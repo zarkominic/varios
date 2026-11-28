@@ -1,0 +1,388 @@
+{
+ "en-gancho": {
+  "duracion": 72.413,
+  "marcas": {
+   "promesa": 0.5,
+   "promesa_fin": 4.887,
+   "importa": 5.687,
+   "importa_fin": 29.623,
+   "bruce": 30.423,
+   "bruce_fin": 71.713
+  },
+  "voz": [
+   0.5,
+   71.713
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    4.887
+   ],
+   [
+    5.687,
+    29.623
+   ],
+   [
+    30.423,
+    71.713
+   ]
+  ]
+ },
+ "en-aviso": {
+  "duracion": 22.813,
+  "marcas": {
+   "pregunta": 0.5,
+   "pregunta_fin": 22.113
+  },
+  "voz": [
+   0.5,
+   22.113
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    22.113
+   ]
+  ]
+ },
+ "en-genesis": {
+  "duracion": 35.777,
+  "marcas": {
+   "genesis": 1.4,
+   "genesis_fin": 35.077
+  },
+  "voz": [
+   1.4,
+   35.077
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    35.077
+   ]
+  ]
+ },
+ "en-escriba": {
+  "duracion": 35.587,
+  "marcas": {
+   "escriba": 0.5,
+   "escriba_fin": 34.887
+  },
+  "voz": [
+   0.5,
+   34.887
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    34.887
+   ]
+  ]
+ },
+ "en-calendario": {
+  "duracion": 44.877,
+  "marcas": {
+   "fijate1": 0.5,
+   "fijate1_fin": 44.177
+  },
+  "voz": [
+   0.5,
+   44.177
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    44.177
+   ]
+  ]
+ },
+ "en-hermon": {
+  "duracion": 66.384,
+  "marcas": {
+   "vigilantes": 1.4,
+   "vigilantes_fin": 37.335,
+   "asael": 38.135,
+   "asael_fin": 65.684
+  },
+  "voz": [
+   1.4,
+   65.684
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    37.335
+   ],
+   [
+    38.135,
+    65.684
+   ]
+  ]
+ },
+ "en-gigantes": {
+  "duracion": 60.839,
+  "marcas": {
+   "gigantes": 0.5,
+   "gigantes_fin": 28.048,
+   "sueno": 28.848,
+   "sueno_fin": 60.139
+  },
+  "voz": [
+   0.5,
+   60.139
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    28.048
+   ],
+   [
+    28.848,
+    60.139
+   ]
+  ]
+ },
+ "en-mal": {
+  "duracion": 41.716,
+  "marcas": {
+   "fijate2": 0.5,
+   "fijate2_fin": 41.016
+  },
+  "voz": [
+   0.5,
+   41.016
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    41.016
+   ]
+  ]
+ },
+ "en-judas": {
+  "duracion": 73.223,
+  "marcas": {
+   "judas": 1.4,
+   "judas_fin": 34.239,
+   "agustin": 35.039,
+   "agustin_fin": 72.523
+  },
+  "voz": [
+   1.4,
+   72.523
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    34.239
+   ],
+   [
+    35.039,
+    72.523
+   ]
+  ]
+ },
+ "en-aksum": {
+  "duracion": 34.49,
+  "marcas": {
+   "monje": 0.5,
+   "monje_fin": 33.79
+  },
+  "voz": [
+   0.5,
+   33.79
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    33.79
+   ]
+  ]
+ },
+ "en-canon": {
+  "duracion": 40.619,
+  "marcas": {
+   "fijate3": 0.5,
+   "fijate3_fin": 39.919
+  },
+  "voz": [
+   0.5,
+   39.919
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    39.919
+   ]
+  ]
+ },
+ "en-bruce": {
+  "duracion": 72.548,
+  "marcas": {
+   "vuelta": 1.5,
+   "vuelta_fin": 42.016,
+   "ajmim": 42.816,
+   "ajmim_fin": 71.848
+  },
+  "voz": [
+   1.5,
+   71.848
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    42.016
+   ],
+   [
+    42.816,
+    71.848
+   ]
+  ],
+  "cartela": "1773"
+ },
+ "en-qumran": {
+  "duracion": 98.897,
+  "marcas": {
+   "cueva": 1.5,
+   "cueva_fin": 31.758,
+   "milik": 32.558,
+   "milik_fin": 63.332,
+   "fechas": 64.132,
+   "fechas_fin": 98.197
+  },
+  "voz": [
+   1.5,
+   98.197
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    31.758
+   ],
+   [
+    32.558,
+    63.332
+   ],
+   [
+    64.132,
+    98.197
+   ]
+  ],
+  "cartela": "1952"
+ },
+ "en-fechar": {
+  "duracion": 45.974,
+  "marcas": {
+   "fijate4": 0.5,
+   "fijate4_fin": 45.274
+  },
+  "voz": [
+   0.5,
+   45.274
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    45.274
+   ]
+  ]
+ },
+ "en-redes": {
+  "duracion": 65.094,
+  "marcas": {
+   "redes": 1.4,
+   "redes_fin": 28.755,
+   "hermon": 29.555,
+   "hermon_fin": 64.394
+  },
+  "voz": [
+   1.4,
+   64.394
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    28.755
+   ],
+   [
+    29.555,
+    64.394
+   ]
+  ]
+ },
+ "en-prohibido": {
+  "duracion": 33.716,
+  "marcas": {
+   "fijate5": 0.5,
+   "fijate5_fin": 33.016
+  },
+  "voz": [
+   0.5,
+   33.016
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    33.016
+   ]
+  ]
+ },
+ "en-etiopia": {
+  "duracion": 36.1,
+  "marcas": {
+   "henok": 1.4,
+   "henok_fin": 35.4
+  },
+  "voz": [
+   1.4,
+   35.4
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    35.4
+   ]
+  ]
+ },
+ "en-cierre": {
+  "duracion": 46.194,
+  "marcas": {
+   "pregunta": 0.5,
+   "pregunta_fin": 22.435,
+   "comentarios": 23.235,
+   "comentarios_fin": 45.494
+  },
+  "voz": [
+   0.5,
+   45.494
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    22.435
+   ],
+   [
+    23.235,
+    45.494
+   ]
+  ]
+ }
+}
