@@ -1,0 +1,469 @@
+{
+ "serie": "ASK Atom",
+ "numero": 50,
+ "estado": "v2",
+ "formato": "16:9",
+ "rotulos": false,
+ "titulo": {
+  "en": "The Book of Enoch: Why It's Not in Your Bible",
+  "es": "El Libro de Enoc: por qué no está en tu Biblia"
+ },
+ "principal": "en",
+ "narracion": "cuento",
+ "parrafo_entero": true,
+ "pausas": {
+  "respiro": 0.15,
+  "parrafo": 0.4,
+  "acto": 0.5,
+  "entrada": 0.2,
+  "salida": 0.25
+ },
+ "voces": {
+  "en": {
+   "motor": "supertonic",
+   "voz": "M1",
+   "lang": "en",
+   "velocidad": 0.95
+  },
+  "es": {
+   "motor": "zonos3",
+   "voz": "Rodrigo_es_M_1",
+   "lang": "es",
+   "controles": {
+    "mood.valence": 0.4,
+    "mood.arousal": 0.3
+   },
+   "headroom": 3
+  }
+ },
+ "lotes": [],
+ "escenas": [
+  {
+   "id": "en-gancho",
+   "estilo": "pixel",
+   "animo": "asombro",
+   "golpes": [
+    "bruce"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 1,
+     "marca": "promesa",
+     "es": "Durante mil años, el Libro de Enoc completo solo sobrevivió en Etiopía.",
+     "en": "For a thousand years, the complete Book of Enoch survived only in Ethiopia.",
+     "visual": "D: un códice etíope de pergamino se abre solo sobre un atril, a la luz de una vela, en lo alto de una montaña; las páginas pasan y se ve un mapa con Etiopía encendida mientras el resto se apaga («mil años»)."
+    },
+    {
+     "n": 2,
+     "marca": "bruce",
+     "es": "Imagina que eres James Bruce, un escocés altísimo que en 1770 lleva meses en Gondar, la capital del emperador de Etiopía, adonde llegó buscando el nacimiento del Nilo, y que en esa corte, entre libros que compras y otros que mandas copiar a los escribas, por fin llega a tus manos un códice de pergamino escrito en ge'ez, la vieja lengua de la Iglesia etíope, que contiene el Libro de Enoc. Tú conoces ese nombre por una sola línea de la Biblia, y sabes que en Europa nadie ha visto ese libro desde hace siglos, así que lo sostienes como quien sostiene la carta de alguien a quien todos daban por muerto.",
+     "en": "Picture yourself as James Bruce, a towering Scotsman who in 1770 has spent months in Gondar, the capital of the Ethiopian emperor, where he came looking for the source of the Nile, and at that court, among books you buy and others you pay scribes to copy for you, a parchment codex written in Ge'ez, the old language of the Ethiopian church, finally reaches your hands, and it contains the Book of Enoch. You know that name from a single line in the Bible, and you know that in Europe nobody has seen that book for centuries, so you hold it the way you'd hold a letter from someone everyone thought was dead.",
+     "visual": "A: Gondar en 1770: los castillos de piedra, la corte; Bruce (chibi muy alto, sombrero, cuaderno) entre escribas que copian para él, recibe por fin el códice; golpe en «Book of Enoch»: el libro brilla; en un globo, Europa con una interrogación.",
+     "es_voz": "Imagina que eres James Bruce, un escocés altísimo que en mil setecientos setenta lleva meses en Gondar, la capital del emperador de Etiopía, adonde llegó buscando el nacimiento del Nilo, y que en esa corte, entre libros que compras y otros que mandas copiar a los escribas, por fin llega a tus manos un códice de pergamino escrito en ge'ez, la vieja lengua de la Iglesia etíope, que contiene el Libro de Enoc. Tú conoces ese nombre por una sola línea de la Biblia, y sabes que en Europa nadie ha visto ese libro desde hace siglos, así que lo sostienes como quien sostiene la carta de alguien a quien todos daban por muerto.",
+     "en_voz": "Picture yourself as James Bruce, a towering Scotsman who in seventeen seventy has spent months in Gondar, the capital of the Ethiopian emperor, where he came looking for the source of the Nile, and at that court, among books you buy and others you pay scribes to copy for you, a parchment codex written in Ge'ez, the old language of the Ethiopian church, finally reaches your hands, and it contains the Book of Enoch. You know that name from a single line in the Bible, and you know that in Europe nobody has seen that book for centuries, so you hold it the way you'd hold a letter from someone everyone thought was dead."
+    },
+    {
+     "n": 3,
+     "marca": "redes",
+     "es": "Eso pasó de verdad, y las copias que Bruce se llevó a Europa en 1773, tres según contó él mismo y probablemente cuatro según los estudios recientes, son la razón de que hoy puedas leer ese libro, que en las redes se vende como «el libro que quitaron de la Biblia», lleno de ángeles caídos, de gigantes y de secretos que la Iglesia no quería que supieras.",
+     "en": "That really happened, and the copies Bruce carried back to Europe in 1773, three by his own account and probably four according to recent research, are the reason you can read that book today, the one social media sells as \"the book they removed from the Bible,\" full of fallen angels, giants and secrets the church didn't want you to know.",
+     "visual": "A y móvil: Bruce embarca con sus libros atados; luego un móvil con vídeos que se deslizan (un ángel en silueta, un gigante, un candado): «el libro que quitaron».",
+     "es_voz": "Eso pasó de verdad, y las copias que Bruce se llevó a Europa en mil setecientos setenta y tres, tres según contó él mismo y probablemente cuatro según los estudios recientes, son la razón de que hoy puedas leer ese libro, que en las redes se vende como «el libro que quitaron de la Biblia», lleno de ángeles caídos, de gigantes y de secretos que la Iglesia no quería que supieras.",
+     "en_voz": "That really happened, and the copies Bruce carried back to Europe in seventeen seventy-three, three by his own account and probably four according to recent research, are the reason you can read that book today, the one social media sells as \"the book they removed from the Bible,\" full of fallen angels, giants and secrets the church didn't want you to know."
+    }
+   ]
+  },
+  {
+   "id": "en-aviso",
+   "estilo": "pixel",
+   "animo": "asombro",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 4,
+     "marca": "pregunta",
+     "es": "Así que hoy te lo voy a contar como lo vivieron quienes lo tuvieron en las manos: el escriba que lo escribió, el monje que lo copió en lo alto de una montaña y el sabio que pasó media vida juntando sus pedazos. Y guárdate esta pregunta para el final, porque vamos a volver a ella: si la Biblia lo cita, ¿por qué no está en la tuya?",
+     "en": "So today I'm going to tell it the way it was lived by the people who held it: the scribe who wrote it, the monk who copied it on top of a mountain, and the scholar who spent half his life piecing it back together. And hold on to this question for the end, because we're coming back to it: if the Bible quotes it, why isn't it in yours?",
+     "visual": "F: Atom en su estudio pone en la pizarra tres siluetas (un cálamo, un monje, unas pinzas) y una gran interrogación con una tiza («guárdate esta pregunta»)."
+    }
+   ]
+  },
+  {
+   "id": "en-genesis",
+   "estilo": "pixel",
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 5,
+     "marca": "genesis",
+     "es": "Para entender por qué existe ese libro hay que volver a unas líneas del Génesis, a una larga lista de antepasados donde todos nacen, tienen hijos y mueren, hasta que la lista llega a un hombre llamado Enoc, que vive trescientos sesenta y cinco años, tantos como días tiene un año, y no muere: el texto solo dice que caminó con Dios y que desapareció, porque Dios se lo llevó. Imagina leer eso de niño, hace más de dos mil años, y hacerte la pregunta que se haría cualquiera: ¿adónde fue, y qué vio allí arriba?",
+     "en": "To understand why that book exists, you have to go back to a few lines in Genesis, to a long list of ancestors where everyone is born, has children and dies, until the list reaches a man named Enoch, who lives three hundred and sixty-five years, as many as the days in a year, and doesn't die: the text only says he walked with God, and then he was gone, because God took him. Imagine reading that as a child more than two thousand years ago and asking what anyone would ask: where did he go, and what did he see up there?",
+     "visual": "B: un rollo con una larga fila de siluetas de antepasados que nacen, tienen hijos y se apagan; la fila llega a Enoc, que camina hacia la luz y desaparece; un niño que lee el rollo levanta la vista al cielo.",
+     "acto": true
+    }
+   ]
+  },
+  {
+   "id": "en-escriba",
+   "estilo": "pixel",
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 6,
+     "marca": "escriba",
+     "es": "Ahora imagina que eres un escriba judío de hace unos dos mil trescientos años, en una Judea gobernada por los generales que se repartieron el imperio de Alejandro Magno, y que de noche, a la luz de una lámpara de aceite, escribes en arameo sobre una piel la respuesta a esa pregunta. En tu libro, un ángel lleva a Enoc de viaje por los cielos y le enseña las puertas por donde sale el sol, los almacenes donde se guardan los vientos y los caminos de la luna, y tú no sientes que estés inventando, sino que rellenas un silencio que el texto antiguo dejó abierto.",
+     "en": "Now picture yourself as a Jewish scribe some two thousand three hundred years ago, in a Judea ruled by the generals who carved up Alexander the Great's empire, writing at night by an oil lamp, in Aramaic on a sheet of leather, the answer to that question. In your book, an angel takes Enoch on a journey through the heavens and shows him the gates the sun rises from, the storehouses where the winds are kept and the paths of the moon, and you don't feel you're making it up, you feel you're filling a silence the old text left open.",
+     "visual": "B: Judea hace 2.300 años, de noche: el escriba escribe en arameo (trazos) a la luz de la lámpara; soldados griegos pasan por la calle; en su libro, el viaje de Enoc por los cielos: las puertas del sol, los almacenes de los vientos, los caminos de la luna."
+    }
+   ]
+  },
+  {
+   "id": "en-calendario",
+   "estilo": "pixel",
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 7,
+     "marca": "fijate1",
+     "es": "Y fíjate en esto, porque ese viaje esconde una idea muy práctica. El ángel le enseña a Enoc un año de trescientos sesenta y cuatro días, que son exactamente cincuenta y dos semanas, así que cada fiesta cae siempre el mismo día de la semana, año tras año, como un reloj perfecto. El problema es que el sol tarda un día y cuarto más que ese calendario en dar la vuelta, y con un año así, en lo que dura una vida, cada fiesta se iría adelantando hasta quedar una estación entera fuera de su sitio, de modo que la fiesta de la cosecha acabaría llegando cuando en los campos todavía no hay nada que recoger, que es justo lo que le pasaría a tu cumpleaños si tu calendario se olvidara de un día cada año.",
+     "en": "And notice this, because that journey hides a very practical idea. The angel shows Enoch a year of three hundred and sixty-four days, exactly fifty-two weeks, so every feast always falls on the same day of the week, year after year, like a perfect clock. The trouble is that the sun takes a day and a quarter longer than that calendar to come around, and with a year like that, within a single lifetime, every feast would keep slipping earlier until it sat a whole season out of place, so the harvest festival would end up arriving while there was still nothing in the fields to gather, which is just what would happen to your birthday if your calendar forgot a day every year.",
+     "visual": "PAUSA: el cielo de Enoc congelado; Atom (al doble) saca un calendario redondo de 52 semanas que gira como un reloj; gag: pone su tarta de cumpleaños en él y, año tras año, la tarta resbala por las estaciones hasta acabar en la que no le toca, con la lluvia de otra estación encima."
+    }
+   ]
+  },
+  {
+   "id": "en-hermon",
+   "estilo": "pixel",
+   "animo": "misterio",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 8,
+     "marca": "vigilantes",
+     "es": "Pero el más famoso de los cinco libros que acabaron reunidos bajo el nombre de Enoc cuenta otra historia, mucho más oscura, que empieza en los días del padre de Enoc, cuando doscientos ángeles, a los que llama los Vigilantes, miran la tierra desde lo alto, ven lo hermosas que son las hijas de los hombres y deciden bajar. Y como ninguno quiere cargar solo con la culpa, suben juntos a la cima del monte Hermón y se juran unos a otros que nadie se echará atrás, como un grupo de amigos que se compromete a hacer una locura para que ninguno pueda arrepentirse después.",
+     "en": "But the most famous of the five books that ended up gathered under Enoch's name tells another story, a much darker one, which begins in the days of Enoch's father, when two hundred angels it calls the Watchers look down on the earth, see how beautiful the daughters of men are, and decide to come down. And since none of them wants to carry the blame alone, they climb together to the top of Mount Hermon and swear to one another that nobody will back out, like a group of friends who commit to something reckless so that no one can change their mind later.",
+     "visual": "C: doscientas luces aladas (siluetas) miran la tierra desde lo alto y bajan a la cima nevada del Hermón; se juntan en corro y juran (manos de luz unidas); gag: Atom se mete en la fila para jurar y, al verlo, retrocede de puntillas.",
+     "acto": true
+    },
+    {
+     "n": 9,
+     "marca": "asael",
+     "es": "Ya en la tierra, se casan y empiezan a enseñar a los humanos lo que todavía no deberían saber, y el libro se detiene en uno de ellos, Asael, que les enseña a sacar el metal de la roca para forjar espadas, pero también para hacer pulseras y pintarse los ojos, como si el mismo regalo sirviera a la vez para adornarse y para hacer la guerra. Imagina ser la primera persona que sostiene una espada y entender, de pronto, que el mundo ya no va a ser el mismo.",
+     "en": "Once on earth, they marry and start teaching humans what they shouldn't know yet, and the book lingers on one of them, Asael, who teaches them to draw metal out of rock to forge swords, but also to make bracelets and paint their eyes, as if the same gift could serve both to adorn and to make war. Imagine being the first person ever to hold a sword and understanding, all at once, that the world is never going to be the same.",
+     "visual": "C: la aldea antigua; Asael (silueta alada) enseña a sacar metal en una forja: salen una espada y, a la vez, pulseras y un tarrito de pintura de ojos; una persona sostiene la primera espada y se queda quieta mirándola."
+    }
+   ]
+  },
+  {
+   "id": "en-gigantes",
+   "estilo": "pixel",
+   "animo": "misterio",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 10,
+     "marca": "gigantes",
+     "es": "De esas uniones nacen gigantes, tan enormes y con tanta hambre que se comen las cosechas de todos los que viven a su alrededor hasta que no queda nada, y entonces la tierra misma, dice el libro, levanta la voz y se queja ante el cielo. Y es aquí donde la historia hace algo muy curioso, porque los Vigilantes, asustados, no se atreven a hablar con Dios, así que le piden a un hombre, a Enoc, que escriba su petición de perdón y que la lleve él.",
+     "en": "From those unions giants are born, so huge and so hungry that they eat the harvests of everyone living around them until nothing is left, and then the earth itself, the book says, raises its voice and complains to heaven. And this is where the story does something very strange, because the Watchers, frightened, don't dare speak to God, so they ask a man, Enoch, to write down their plea for forgiveness and carry it for them.",
+     "visual": "C: gigantes, siempre de lejos y de espaldas, recogen y se comen los campos enteros hasta dejarlos pelados; la tierra se agrieta y sube un rumor hacia el cielo; los Vigilantes, asustados, le dan a Enoc un rollo (la petición)."
+    },
+    {
+     "n": 11,
+     "marca": "sueno",
+     "es": "Imagina a Enoc sentado junto a un río, al pie de ese mismo monte, leyendo en voz alta la petición de los ángeles hasta quedarse dormido, y soñando que sube a un palacio de cristal y de fuego donde la respuesta es que no: no habrá paz ni perdón para quienes abandonaron el cielo, la misma sentencia que el libro ya ha anunciado junto con el gran diluvio que limpiará la tierra. Es la historia de un mensajero que lleva una carta sabiendo, en el fondo, que se la van a rechazar.",
+     "en": "Picture Enoch sitting by a river at the foot of that same mountain, reading the angels' plea aloud until he falls asleep, and dreaming that he rises to a palace of crystal and fire where the answer is no: there will be no peace and no forgiveness for those who abandoned heaven, the same sentence the book has already announced along with the great flood that will wash the earth clean. It's the story of a messenger carrying a letter while knowing, deep down, that it will be refused.",
+     "visual": "C: Enoc sentado junto al río, al pie del Hermón, lee el rollo y se duerme; sueña que sube a un palacio de cristal y fuego; la respuesta llega como una puerta que se cierra; a lo lejos, nubes de lluvia."
+    }
+   ]
+  },
+  {
+   "id": "en-mal",
+   "estilo": "pixel",
+   "animo": "misterio",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 12,
+     "marca": "fijate2",
+     "es": "Y fíjate en esto, porque esa historia no salió de la nada. El Génesis tiene cuatro versículos muy raros, justo antes del diluvio, que hablan de unos «hijos de Dios» que se unen a las mujeres y de unos gigantes, y no explican nada más, así que el Libro de Enoc toma esas cuatro líneas y construye con ellas una respuesta a la pregunta más vieja de todas: de dónde sale el mal. Y la respuesta consuela de una forma extraña, porque si el mal vino de fuera, de unos seres que rompieron las reglas, entonces el mundo no está roto por nuestra culpa y algún día alguien lo arreglará, que es lo mismo que sentimos cada vez que le echamos la culpa de todo a un enemigo lejano.",
+     "en": "And notice this, because that story didn't come out of nowhere. Genesis has four very strange verses, right before the flood, that speak of \"sons of God\" who unite with women and of giants, and they explain nothing more, so the Book of Enoch takes those four lines and builds from them an answer to the oldest question of all: where evil comes from. And the answer is comforting in a strange way, because if evil came from outside, from beings who broke the rules, then the world isn't broken through our own fault and someday someone will fix it, which is the same thing we feel whenever we blame everything on a faraway enemy.",
+     "visual": "PAUSA: el sueño congelado; Atom (al doble) saca un pergamino con cuatro líneas (cuatro trazos) que se convierten en un libro gordo; luego una nube negra que viene «de fuera» y Atom que señala a lo lejos y se encoge de hombros."
+    }
+   ]
+  },
+  {
+   "id": "en-judas",
+   "estilo": "pixel",
+   "animo": "calma",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 13,
+     "marca": "judas",
+     "es": "Siglos después, cuando ya existen las primeras comunidades cristianas, una carta muy corta del Nuevo Testamento, la de Judas, que no es el que traicionó a Jesús, copia una frase del libro casi palabra por palabra: «Mira, el Señor viene con sus santos a millares». Imagina a los primeros cristianos oyendo esa frase en voz alta en una casa cualquiera y asintiendo, porque para muchos de ellos Enoc era un profeta de verdad, tanto que un escritor de Cartago, Tertuliano, llegó a decir que Noé pudo haber salvado el libro del diluvio.",
+     "en": "Centuries later, when the first Christian communities already exist, a very short letter in the New Testament, the Letter of Jude, copies a line from the book almost word for word: \"Behold, the Lord comes with ten thousands of his holy ones.\" Imagine the first Christians hearing that line read aloud in someone's house and nodding, because for many of them Enoch was a real prophet, so much so that a writer from Carthage, Tertullian, went as far as saying that Noah could have saved the book from the flood.",
+     "visual": "B: una casa de los primeros cristianos: alguien lee una carta en voz alta y los demás asienten; Tertuliano (chibi, Cartago) escribe y en un globo Noé mete un libro en el arca.",
+     "acto": true
+    },
+    {
+     "n": 14,
+     "marca": "agustin",
+     "es": "Pero doscientos años más tarde el viento ha cambiado, y Agustín de Hipona, el obispo más influyente de su tiempo, escribe que Enoc pudo dejar algo inspirado, pero que esos escritos son tan antiguos que nadie puede asegurar que sean suyos y que los judíos nunca los guardaron entre sus escrituras, así que el Occidente cristiano deja de copiarlo, y un texto que nadie copia, en un mundo donde los libros se escriben a mano, empieza a morir, hasta que de su versión griega Europa solo conoce unas páginas citadas por un cronista bizantino hacia el año 800, y después, el silencio.",
+     "en": "But two hundred years later the wind has changed, and Augustine of Hippo, the most influential bishop of his time, writes that Enoch may well have left something inspired, but that these writings are so ancient no one can be sure they are really his, and that the Jews never kept them among their scriptures, so the Christian West stops copying it, and a text nobody copies, in a world where books are written by hand, begins to die, until all Europe knows of its Greek version is a few pages quoted by a Byzantine chronicler around the year 800, and after that, silence.",
+     "visual": "B: Agustín (chibi, obispo) escribe en su mesa y aparta el libro; en un mapa del Occidente, las copias se apagan una a una; un cronista bizantino copia unas pocas páginas y luego, oscuridad.",
+     "es_voz": "Pero doscientos años más tarde el viento ha cambiado, y Agustín de Hipona, el obispo más influyente de su tiempo, escribe que Enoc pudo dejar algo inspirado, pero que esos escritos son tan antiguos que nadie puede asegurar que sean suyos y que los judíos nunca los guardaron entre sus escrituras, así que el Occidente cristiano deja de copiarlo, y un texto que nadie copia, en un mundo donde los libros se escriben a mano, empieza a morir, hasta que de su versión griega Europa solo conoce unas páginas citadas por un cronista bizantino hacia el año ochocientos, y después, el silencio.",
+     "en_voz": "But two hundred years later the wind has changed, and Augustine of Hippo, the most influential bishop of his time, writes that Enoch may well have left something inspired, but that these writings are so ancient no one can be sure they are really his, and that the Jews never kept them among their scriptures, so the Christian West stops copying it, and a text nobody copies, in a world where books are written by hand, begins to die, until all Europe knows of its Greek version is a few pages quoted by a Byzantine chronicler around the year eight hundred, and after that, silence."
+    }
+   ]
+  },
+  {
+   "id": "en-aksum",
+   "estilo": "pixel",
+   "animo": "calma",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 15,
+     "marca": "monje",
+     "es": "Mientras tanto, muy al sur, en el reino de Aksum, que se hizo cristiano en el siglo IV, unos monjes traducen la Biblia del griego al ge'ez, y Enoc viaja con ella. Ahora imagina que eres uno de esos monjes, en un monasterio como Debre Damo, en lo alto de una meseta a la que solo se sube trepando por una cuerda de cuero, y que pasas la temporada de lluvias copiando el libro letra a letra sobre piel de cabra, con tintas que tú mismo has preparado, sin saber que en el resto del mundo ese libro casi ha dejado de existir.",
+     "en": "Meanwhile, far to the south, in the kingdom of Aksum, which became Christian in the fourth century, monks translate the Bible from Greek into Ge'ez, and Enoch travels with it. Now picture yourself as one of those monks, in a monastery like Debre Damo, on top of a cliff-sided plateau you can only reach by climbing a leather rope, spending the rainy season copying the book letter by letter onto goatskin, with inks you made yourself, never knowing that in the rest of the world that book has almost ceased to exist.",
+     "visual": "D: Aksum con sus estelas; monjes traducen; luego Debre Damo: la meseta, la cuerda de cuero, el monje copia letra a letra en piel de cabra con sus tintas mientras llueve fuera; gag: Atom intenta subir por la cuerda y se queda colgado dando vueltas."
+    }
+   ]
+  },
+  {
+   "id": "en-canon",
+   "estilo": "pixel",
+   "animo": "calma",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 16,
+     "marca": "fijate3",
+     "es": "Y fíjate en esto, porque aquí está la clave de todo el misterio. Nunca hubo un día en que alguien votara en secreto qué libros entraban en la Biblia y cuáles se quitaban; durante siglos, cada comunidad leyó los libros que tenía, los que le habían llegado, y las listas fueron cuajando poco a poco, de forma distinta en cada lugar. Por eso no hay una sola Biblia, sino varias: la hebrea no lleva a Enoc, ni la de los católicos ni la de los protestantes, pero la de la Iglesia ortodoxa de Etiopía, la más amplia de todas, sí lo lleva, igual que en una familia grande una rama guarda la receta de la abuela y la otra la pierde.",
+     "en": "And notice this, because here is the key to the whole mystery. There was never a day when someone voted in secret on which books went into the Bible and which were taken out; for centuries each community read the books it had, the ones that had reached it, and the lists settled slowly, differently in each place. That's why there isn't one Bible but several: the Hebrew Bible doesn't include Enoch, and neither do the Catholic or Protestant ones, but the Bible of the Ethiopian Orthodox Church, the broadest of all, does, just as in a big family one branch keeps grandma's recipe and the other branch loses it.",
+     "visual": "PAUSA: el taller del monje congelado; Atom (al doble) pone en fila varias Biblias de distinto grosor y una más gruesa; gag: dos libros de recetas de dos ramas de la familia: en uno, la receta de la abuela; en el otro, una mancha."
+    }
+   ]
+  },
+  {
+   "id": "en-bruce",
+   "estilo": "pixel",
+   "animo": "aventura",
+   "golpes": [],
+   "empieza_con": "cartela 1773",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 17,
+     "marca": "vuelta",
+     "es": "Así que imagina a Bruce de vuelta en Europa en 1773, regalándole uno de sus ejemplares al rey de Francia y cargando con los demás hasta Gran Bretaña al año siguiente, convencido de que va a causar sensación, y descubriendo que casi nadie sabe leer ge'ez, de modo que el libro que tanto se había buscado se queda casi medio siglo en una estantería esperando una traducción entera, mientras Bruce envejece contando sus viajes a gente que no le cree. Hasta que en 1821 un profesor de hebreo de Oxford, Richard Laurence, se sienta con paciencia frente a esas páginas y publica por fin la primera traducción completa al inglés.",
+     "en": "So picture Bruce back in Europe in 1773, giving one of his copies to the king of France and hauling the rest to Britain the following year, sure that he's about to cause a sensation, and discovering that hardly anyone can read Ge'ez, so the book so many had searched for sits on a shelf for almost half a century waiting for a full translation, while Bruce grows old telling stories of his travels to people who don't believe him. Until, in 1821, an Oxford professor of Hebrew, Richard Laurence, sits down patiently with those pages and finally publishes the first complete English translation.",
+     "visual": "A y E: Bruce en el barco con sus libros; regala uno al rey de Francia y al año siguiente lleva los demás a Gran Bretaña; el libro en una estantería que acumula polvo, con las estaciones que pasan por la ventana; en 1821, Laurence lo baja y empieza a traducir.",
+     "acto": true,
+     "es_voz": "Así que imagina a Bruce de vuelta en Europa en mil setecientos setenta y tres, regalándole uno de sus ejemplares al rey de Francia y cargando con los demás hasta Gran Bretaña al año siguiente, convencido de que va a causar sensación, y descubriendo que casi nadie sabe leer ge'ez, de modo que el libro que tanto se había buscado se queda casi medio siglo en una estantería esperando una traducción entera, mientras Bruce envejece contando sus viajes a gente que no le cree. Hasta que en mil ochocientos veintiuno un profesor de hebreo de Oxford, Richard Laurence, se sienta con paciencia frente a esas páginas y publica por fin la primera traducción completa al inglés.",
+     "en_voz": "So picture Bruce back in Europe in seventeen seventy-three, giving one of his copies to the king of France and hauling the rest to Britain the following year, sure that he's about to cause a sensation, and discovering that hardly anyone can read Ge'ez, so the book so many had searched for sits on a shelf for almost half a century waiting for a full translation, while Bruce grows old telling stories of his travels to people who don't believe him. Until, in eighteen twenty-one, an Oxford professor of Hebrew, Richard Laurence, sits down patiently with those pages and finally publishes the first complete English translation."
+    },
+    {
+     "n": 18,
+     "marca": "ajmim",
+     "es": "Y la prueba de que los monjes etíopes lo habían copiado bien llegó de Egipto, porque hacia 1886, en Ajmim, junto al Nilo, unos arqueólogos franceses encontraron un pequeño códice de pergamino con buena parte de la historia de los Vigilantes en griego, y al ponerlo al lado de la versión etíope, las dos contaban lo mismo. Imagina a esos monjes de la montaña, que llevaban siglos sin poder enterarse de nada, aprobando un examen que nunca supieron que les iban a poner.",
+     "en": "And the proof that the Ethiopian monks had copied it faithfully came from Egypt, because around 1886, at Akhmim, beside the Nile, French archaeologists found a small parchment codex with much of the Watchers' story in Greek, and when they laid it next to the Ethiopian version, the two told the same story. Imagine those monks on the mountain, centuries beyond hearing the news, passing an exam they never knew they would have to take.",
+     "visual": "E: Ajmim junto al Nilo: arqueólogos franceses sacan un pequeño códice; se pone al lado del etíope y los trazos coinciden; en la montaña, un monje sonríe (un sello de «aprobado»: una marca de verificación).",
+     "es_voz": "Y la prueba de que los monjes etíopes lo habían copiado bien llegó de Egipto, porque hacia mil ochocientos ochenta y seis, en Ajmim, junto al Nilo, unos arqueólogos franceses encontraron un pequeño códice de pergamino con buena parte de la historia de los Vigilantes en griego, y al ponerlo al lado de la versión etíope, las dos contaban lo mismo. Imagina a esos monjes de la montaña, que llevaban siglos sin poder enterarse de nada, aprobando un examen que nunca supieron que les iban a poner.",
+     "en_voz": "And the proof that the Ethiopian monks had copied it faithfully came from Egypt, because around eighteen eighty-six, at Akhmim, beside the Nile, French archaeologists found a small parchment codex with much of the Watchers' story in Greek, and when they laid it next to the Ethiopian version, the two told the same story. Imagine those monks on the mountain, centuries beyond hearing the news, passing an exam they never knew they would have to take."
+    }
+   ],
+   "cartela": "1773"
+  },
+  {
+   "id": "en-qumran",
+   "estilo": "pixel",
+   "animo": "asombro",
+   "golpes": [
+    "milik"
+   ],
+   "empieza_con": "cartela 1952",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 19,
+     "marca": "cueva",
+     "es": "Pero lo mejor estaba por llegar, y llegó en 1952, en los acantilados de Qumrán, junto al mar Muerto, cuando unos beduinos de la tribu ta'amireh se descolgaron hasta una cueva excavada en la roca blanda y encontraron el suelo cubierto de miles de pedacitos de pergamino, algunos del tamaño de una uña. Imagina el polvo, el calor, el haz de una linterna sobre ese suelo, y la sensación de estar pisando una biblioteca que alguien escondió hace dos mil años y que se ha deshecho en confeti.",
+     "en": "But the best was still to come, and it came in 1952, in the cliffs of Qumran by the Dead Sea, when Bedouin of the Ta'amireh tribe lowered themselves into a cave carved in the soft rock and found the floor covered with thousands of scraps of parchment, some no bigger than a fingernail. Imagine the dust, the heat, a flashlight beam on that floor, and the feeling of standing on a library someone hid two thousand years ago that has crumbled into confetti.",
+     "visual": "E: los acantilados de Qumrán; un beduino se descuelga hasta la cueva y la linterna barre un suelo cubierto de pedacitos de pergamino.",
+     "acto": true,
+     "es_voz": "Pero lo mejor estaba por llegar, y llegó en mil novecientos cincuenta y dos, en los acantilados de Qumrán, junto al mar Muerto, cuando unos beduinos de la tribu ta'amireh se descolgaron hasta una cueva excavada en la roca blanda y encontraron el suelo cubierto de miles de pedacitos de pergamino, algunos del tamaño de una uña. Imagina el polvo, el calor, el haz de una linterna sobre ese suelo, y la sensación de estar pisando una biblioteca que alguien escondió hace dos mil años y que se ha deshecho en confeti.",
+     "en_voz": "But the best was still to come, and it came in nineteen fifty-two, in the cliffs of Qumran by the Dead Sea, when Bedouin of the Ta'amireh tribe lowered themselves into a cave carved in the soft rock and found the floor covered with thousands of scraps of parchment, some no bigger than a fingernail. Imagine the dust, the heat, a flashlight beam on that floor, and the feeling of standing on a library someone hid two thousand years ago that has crumbled into confetti."
+    },
+    {
+     "n": 20,
+     "marca": "milik",
+     "es": "Esos pedazos acaban en Jerusalén, en una sala larga de un museo donde un sacerdote polaco llamado Józef Milik pasa años inclinado sobre mesas cubiertas de cristales, moviendo fragmentos con unas pinzas como quien hace un rompecabezas sin la foto de la caja. Y un día, entre esas letras arameas, reconoce frases que conocía por la versión etíope, y entiende que tiene en las manos el Libro de Enoc en su lengua original, en copias que alguien leyó antes de que naciera Jesús.",
+     "en": "Those scraps end up in Jerusalem, in a long museum room where a Polish priest named Józef Milik spends years bent over tables covered in glass plates, moving fragments with tweezers like someone doing a jigsaw puzzle without the picture on the box. And one day, among those Aramaic letters, he recognizes sentences he knew from the Ethiopian version, and he understands that he's holding the Book of Enoch in its original language, in copies someone read before Jesus was born.",
+     "visual": "E: la sala larga del museo de Jerusalén: Milik (chibi, sacerdote, gafas) mueve fragmentos con pinzas sobre mesas de cristal; golpe en la revelación: los trozos encajan y brillan; gag: Atom ayuda y acaba con un fragmento pegado en la frente."
+    },
+    {
+     "n": 21,
+     "marca": "fechas",
+     "es": "Milik tardó más de veinte años en publicarlo, en 1976, y lo que contaban esos pedazos cambió la historia del libro, porque algunos fragmentos del viaje de Enoc por los cielos están entre los manuscritos más antiguos de todo Qumrán, de hacia el año 200 antes de Cristo, así que no podía ser una invención tardía de nadie. Lo curioso es lo que faltaba, porque aparecieron trozos de todos los libros de Enoc menos de uno, el de las Parábolas, el que habla de un misterioso «Hijo del Hombre», y todavía hoy se discute por qué no estaba.",
+     "en": "Milik took more than twenty years to publish it, in 1976, and what those scraps said changed the book's story, because some fragments of Enoch's journey through the heavens are among the oldest manuscripts in all of Qumran, from around 200 BC, so it couldn't be anyone's late invention. The curious part is what was missing, because pieces turned up from every book of Enoch except one, the Parables, the one that speaks of a mysterious \"Son of Man,\" and scholars still argue about why it wasn't there.",
+     "visual": "E: una línea del tiempo con los fragmentos del viaje por los cielos muy a la izquierda («−200»); los cinco libros como cinco piezas: uno, el de las Parábolas, se queda vacío con una interrogación.",
+     "es_voz": "Milik tardó más de veinte años en publicarlo, en mil novecientos setenta y seis, y lo que contaban esos pedazos cambió la historia del libro, porque algunos fragmentos del viaje de Enoc por los cielos están entre los manuscritos más antiguos de todo Qumrán, de hacia el año doscientos antes de Cristo, así que no podía ser una invención tardía de nadie. Lo curioso es lo que faltaba, porque aparecieron trozos de todos los libros de Enoc menos de uno, el de las Parábolas, el que habla de un misterioso «Hijo del Hombre», y todavía hoy se discute por qué no estaba.",
+     "en_voz": "Milik took more than twenty years to publish it, in nineteen seventy-six, and what those scraps said changed the book's story, because some fragments of Enoch's journey through the heavens are among the oldest manuscripts in all of Qumran, from around two hundred B.C., so it couldn't be anyone's late invention. The curious part is what was missing, because pieces turned up from every book of Enoch except one, the Parables, the one that speaks of a mysterious \"Son of Man,\" and scholars still argue about why it wasn't there."
+    }
+   ],
+   "cartela": "1952"
+  },
+  {
+   "id": "en-fechar",
+   "estilo": "pixel",
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 22,
+     "marca": "fijate4",
+     "es": "Y fíjate en esto, porque a lo mejor te preguntas cómo se sabe la edad de un pedazo de pergamino. La letra cambia con el tiempo igual que cambia la moda, y quien ha visto miles de manuscritos reconoce una época por la forma de una letra, como tú reconoces una foto de los años 80 por sus colores, y desde hace más de treinta años eso se comprueba además con el carbono 14 del pergamino, que mide cuándo murió el animal de cuya piel se hizo. En 2025, un programa de inteligencia artificial que aprendió a fechar la letra de los manuscritos del mar Muerto, y al que sus autores llamaron Enoc, propuso que algunos son todavía más antiguos de lo que se creía.",
+     "en": "And notice this, because you may be wondering how anyone knows the age of a scrap of parchment. Handwriting changes over time just like fashion does, and someone who has seen thousands of manuscripts recognizes an era from the shape of a letter, the way you recognize a photo from the 1980s by its colors, and for more than thirty years now that can also be checked with the carbon 14 in the parchment, which measures when the animal whose skin it was made from died. In 2025, an artificial intelligence program that learned to date the handwriting of the Dead Sea Scrolls, which its authors named Enoch, suggested that some of them are even older than people thought.",
+     "visual": "PAUSA: la sala del museo congelada; Atom (al doble) pone en fila letras que cambian de forma como trajes de moda; gag: fecha una foto por sus colores y es una foto suya de pequeño con hombreras; luego una pantalla con una red de puntos que compara letras.",
+     "es_voz": "Y fíjate en esto, porque a lo mejor te preguntas cómo se sabe la edad de un pedazo de pergamino. La letra cambia con el tiempo igual que cambia la moda, y quien ha visto miles de manuscritos reconoce una época por la forma de una letra, como tú reconoces una foto de los años ochenta por sus colores, y desde hace más de treinta años eso se comprueba además con el carbono 14 del pergamino, que mide cuándo murió el animal de cuya piel se hizo. En dos mil veinticinco, un programa de inteligencia artificial que aprendió a fechar la letra de los manuscritos del mar Muerto, y al que sus autores llamaron Enoc, propuso que algunos son todavía más antiguos de lo que se creía.",
+     "en_voz": "And notice this, because you may be wondering how anyone knows the age of a scrap of parchment. Handwriting changes over time just like fashion does, and someone who has seen thousands of manuscripts recognizes an era from the shape of a letter, the way you recognize a photo from the nineteen-eighties by its colors, and for more than thirty years now that can also be checked with the carbon 14 in the parchment, which measures when the animal whose skin it was made from died. In twenty twenty-five, an artificial intelligence program that learned to date the handwriting of the Dead Sea Scrolls, which its authors named Enoch, suggested that some of them are even older than people thought."
+    }
+   ]
+  },
+  {
+   "id": "en-redes",
+   "estilo": "pixel",
+   "animo": "intriga",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 23,
+     "marca": "redes",
+     "es": "Y aquí es donde entra internet, porque hoy el Libro de Enoc es una estrella de las redes, con vídeos que hablan de gigantes de verdad, de esqueletos enormes escondidos por los gobiernos y de «la verdad que la Iglesia no quiere que sepas». Las fotos de esos esqueletos gigantes, por cierto, nacieron en un concurso de retoque fotográfico de 2002, y desde entonces dan la vuelta al mundo una y otra vez, cada vez con una historia nueva.",
+     "en": "And this is where the internet comes in, because today the Book of Enoch is a social media star, with videos about real giants, huge skeletons hidden by governments, and \"the truth the church doesn't want you to know.\" The photos of those giant skeletons, by the way, were born in a photo-editing contest in 2002, and ever since they've gone around the world again and again, each time with a new story attached.",
+     "visual": "F y móvil: el móvil con vídeos de gigantes y esqueletos; la foto del esqueleto gigante se desmonta en capas como un retoque («2002»).",
+     "acto": true,
+     "es_voz": "Y aquí es donde entra internet, porque hoy el Libro de Enoc es una estrella de las redes, con vídeos que hablan de gigantes de verdad, de esqueletos enormes escondidos por los gobiernos y de «la verdad que la Iglesia no quiere que sepas». Las fotos de esos esqueletos gigantes, por cierto, nacieron en un concurso de retoque fotográfico de dos mil dos, y desde entonces dan la vuelta al mundo una y otra vez, cada vez con una historia nueva.",
+     "en_voz": "And this is where the internet comes in, because today the Book of Enoch is a social media star, with videos about real giants, huge skeletons hidden by governments, and \"the truth the church doesn't want you to know.\" The photos of those giant skeletons, by the way, were born in a photo-editing contest in two thousand two, and ever since they've gone around the world again and again, each time with a new story attached."
+    },
+    {
+     "n": 24,
+     "marca": "hermon",
+     "es": "Pero hay una pieza de esa historia que sí es real, y es fascinante, porque en 1869 un oficial británico, Charles Warren, subió a la cima del monte Hermón y encontró, en las ruinas de un templo de la época romana, una piedra con una inscripción en griego que dice algo así como «por orden del dios más grande y santo, los que juran, desde aquí». Algunos especialistas creen que recuerda una vieja tradición local sobre el juramento de los Vigilantes, y es emocionante, pero lo que prueba es que esa historia se contaba allí arriba, no que bajaran ángeles.",
+     "en": "But there's one piece of that story that is real, and it's fascinating, because in 1869 a British officer, Charles Warren, climbed to the top of Mount Hermon and found, in the ruins of a Roman-era temple, a stone with a Greek inscription that says something like \"by command of the greatest and holy god, those who swear an oath, from here.\" Some scholars think it echoes an old local tradition about the Watchers' oath, and that's thrilling, but what it proves is that the story was told up there, not that angels came down.",
+     "visual": "C: la cima del Hermón en 1869: Warren (chibi, uniforme) entre las ruinas de un templo romano encuentra la piedra con su inscripción (trazos griegos que no se leen); en un globo, el corro de los Vigilantes que se borra.",
+     "es_voz": "Pero hay una pieza de esa historia que sí es real, y es fascinante, porque en mil ochocientos sesenta y nueve un oficial británico, Charles Warren, subió a la cima del monte Hermón y encontró, en las ruinas de un templo de la época romana, una piedra con una inscripción en griego que dice algo así como «por orden del dios más grande y santo, los que juran, desde aquí». Algunos especialistas creen que recuerda una vieja tradición local sobre el juramento de los Vigilantes, y es emocionante, pero lo que prueba es que esa historia se contaba allí arriba, no que bajaran ángeles.",
+     "en_voz": "But there's one piece of that story that is real, and it's fascinating, because in eighteen sixty-nine a British officer, Charles Warren, climbed to the top of Mount Hermon and found, in the ruins of a Roman-era temple, a stone with a Greek inscription that says something like \"by command of the greatest and holy god, those who swear an oath, from here.\" Some scholars think it echoes an old local tradition about the Watchers' oath, and that's thrilling, but what it proves is that the story was told up there, not that angels came down."
+    }
+   ]
+  },
+  {
+   "id": "en-prohibido",
+   "estilo": "pixel",
+   "animo": "intriga",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 25,
+     "marca": "fijate5",
+     "es": "Y fíjate en esto, porque nos pasa a todos. Basta con que algo parezca prohibido para que lo deseemos más, y los psicólogos lo llaman reactancia: cuando sentimos que alguien nos quita la libertad de elegir, el cerebro se rebela y le da más valor a lo que nos niegan. Por eso un libro que puedes comprar en cualquier librería por diez dólares se vende mejor como «el libro que no quieren que leas», y por eso vale la pena preguntarse, cada vez que algo se presenta como un secreto, quién gana diciéndote que lo es.",
+     "en": "And notice this, because it happens to all of us. All it takes is for something to seem forbidden for us to want it more, and psychologists call it reactance: when we feel someone is taking away our freedom to choose, the brain rebels and gives more value to whatever we're denied. That's why a book you can buy at any bookstore for ten dollars sells better as \"the book they don't want you to read,\" and why it's worth asking, whenever something is presented as a secret, who gains by telling you it is.",
+     "visual": "PAUSA: el Hermón congelado; Atom (al doble) pone una pegatina de «prohibido» (círculo tachado) en un libro cualquiera y se forma una cola para comprarlo; luego le da la vuelta a la pegatina y la cola se va."
+    }
+   ]
+  },
+  {
+   "id": "en-etiopia",
+   "estilo": "pixel",
+   "animo": "ternura",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 26,
+     "marca": "henok",
+     "es": "Mientras tanto, en Etiopía, el libro nunca dejó de leerse, y hoy, en una iglesia de las montañas, un joven alumno de las escuelas tradicionales de la Iglesia aprende a leer en ge'ez los pasajes de Henok, que es como allí lo llaman, en pergaminos que su monasterio guarda desde hace siglos. Y como el tiempo, la humedad y el fuego también amenazan esos libros, desde hace años equipos etíopes, formados y equipados por bibliotecas de fuera, suben a esos monasterios con cámaras para fotografiarlos página a página, para que ninguna copia vuelva a quedarse sola.",
+     "en": "Meanwhile, in Ethiopia, the book never stopped being read, and today, in a mountain church, a young student of the church's traditional schools learns to read in Ge'ez the passages of Henok, as they call it there, from parchments his monastery has kept for centuries. And because time, damp and fire also threaten those books, for years now Ethiopian teams, trained and equipped by libraries abroad, have been climbing to those monasteries with cameras to photograph them page by page, so that no copy is ever left alone again.",
+     "visual": "D: hoy, una iglesia de montaña en Etiopía: un joven alumno de la escuela de la Iglesia lee un pergamino; un equipo etiope sube con cámaras y fotografía las páginas una a una; las fotos vuelan a muchas pantallas pequeñas.",
+     "acto": true
+    }
+   ]
+  },
+  {
+   "id": "en-cierre",
+   "estilo": "pixel",
+   "animo": "cierre",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 27,
+     "marca": "pregunta",
+     "es": "Así que vuelve a la pregunta que te pedí que guardaras: si la Biblia lo cita, ¿por qué no está en la tuya? Porque no hay una sola Biblia, sino las que cada comunidad fue guardando, y a Enoc no lo quitó nadie en secreto: se quedó donde la gente siguió leyéndolo, en una tierra de montañas que no lo soltó durante mil años mientras el resto del mundo lo olvidaba.",
+     "en": "So go back to the question I asked you to hold on to: if the Bible quotes it, why isn't it in yours? Because there isn't one Bible, but the ones each community kept, and no one removed Enoch in secret: it stayed where people kept reading it, in a land of mountains that held on to it for a thousand years while the rest of the world forgot.",
+     "visual": "D y A: vuelta al principio: el códice en lo alto de la montaña; el mapa con Etiopía encendida durante mil años mientras Europa se apaga; Bruce que se lo lleva."
+    },
+    {
+     "n": 28,
+     "marca": "comentarios",
+     "es": "A veces lo que salva una historia no es que sea secreta, sino que alguien siga copiándola con paciencia, letra a letra, aunque nadie más la quiera. Y tú, si tuvieras ese libro en las manos, ¿lo leerías como historia antigua, como profecía o como una gran obra de literatura? Cuéntamelo en los comentarios, porque tengo mucha curiosidad por saber qué piensas.",
+     "en": "Sometimes what saves a story isn't that it's secret, but that someone keeps copying it patiently, letter by letter, even when nobody else wants it. And you, if you held that book in your hands, would you read it as ancient history, as prophecy or as a great work of literature? Tell me in the comments, because I'm really curious what you think.",
+     "visual": "F: Atom en su estudio pone el códice junto a un cálamo, mira a cámara y señala los comentarios."
+    }
+   ]
+  }
+ ]
+}
