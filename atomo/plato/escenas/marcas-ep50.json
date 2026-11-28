@@ -1,17 +1,17 @@
 {
  "en-gancho": {
-  "duracion": 72.7,
+  "duracion": 71.78,
   "marcas": {
    "promesa": 0.2,
    "promesa_fin": 3.718,
    "importa": 4.212,
    "importa_fin": 27.74,
    "bruce": 29.103,
-   "bruce_fin": 72.45
+   "bruce_fin": 71.53
   },
   "voz": [
    0.2,
-   72.45
+   71.53
   ],
   "fps": 30,
   "frases": [
@@ -25,7 +25,7 @@
    ],
    [
     29.103,
-    72.45
+    71.53
    ]
   ]
  },
@@ -192,20 +192,20 @@
   ]
  },
  "en-aksum": {
-  "duracion": 36.411,
+  "duracion": 36.765,
   "marcas": {
    "monje": 0.2,
-   "monje_fin": 36.161
+   "monje_fin": 36.515
   },
   "voz": [
    0.2,
-   36.161
+   36.515
   ],
   "fps": 30,
   "frases": [
    [
     0.2,
-    36.161
+    36.515
    ]
   ]
  },
@@ -228,26 +228,26 @@
   ]
  },
  "en-bruce": {
-  "duracion": 74.178,
+  "duracion": 73.17,
   "marcas": {
    "vuelta": 1.5,
-   "vuelta_fin": 43.712,
-   "ajmim": 44.112,
-   "ajmim_fin": 73.928
+   "vuelta_fin": 42.704,
+   "ajmim": 43.104,
+   "ajmim_fin": 72.92
   },
   "voz": [
    1.5,
-   73.928
+   72.92
   ],
   "fps": 30,
   "frases": [
    [
     1.5,
-    43.712
+    42.704
    ],
    [
-    44.112,
-    73.928
+    43.104,
+    72.92
    ]
   ],
   "cartela": "1773"
@@ -344,20 +344,20 @@
   ]
  },
  "en-etiopia": {
-  "duracion": 37.973,
+  "duracion": 36.875,
   "marcas": {
    "henok": 0.5,
-   "henok_fin": 37.723
+   "henok_fin": 36.625
   },
   "voz": [
    0.5,
-   37.723
+   36.625
   ],
   "fps": 30,
   "frases": [
    [
     0.5,
-    37.723
+    36.625
    ]
   ]
  },
