@@ -12449,3 +12449,71 @@ export const ELENCO_GB = {
     pal: CLARA({ H: '#6a4422', h: '#8a5e34', C: '#5a8a6a', c: '#426a50', o: '#c8a040', F: '#3a3a44', L: '#2a2018' }) },
 };
 Object.assign(ELENCO_CHIBI, ELENCO_GB);
+
+// ── Episodio 50 · El Libro de Enoc (en) ────────────────────────────────────────────────────────────────────────────
+// La gente que tuvo el libro en las manos, de la Judea de hace 2.300 años a la Etiopía de hoy. Los ángeles y Dios no
+// son personajes (luz y siluetas, en los decorados); Enoc sí, como un anciano de barba blanca.
+export const ELENCO_EN = {
+  // James Bruce en Gondar (1770): escocés muy alto, pelo castaño rojizo recogido, casaca verde oscura y tricornio
+  bruceEN: { ...B20, cuerpo: CUERPO_CASACA_TR, tocado: 'tricornio', ceja: hex('#7a3a1a'),
+    pal: CLARA({ H: '#8a4222', h: '#a85a30', J: '#2a2430', C: '#2e4a36', c: '#203628', W: '#f2eee2', o: '#c8a040', F: '#e8dcc0', w: '#e8dcc0', O: '#c8a040' }) },
+  // la corte de Gondar: el cortesano con su shamma blanca de borde rojo y turbante, y el escriba etíope que copia
+  cortesanoEN: { ...B20, cuerpo: CUERPO_TUNICA_LARGA, tocado: 'turbante', ceja: hex('#1c1424'),
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', C: '#f4f0e4', c: '#cfc8b4', o: '#b8283a', G: '#b8283a', L: '#5a3a1a', A: '#f6f2e8', a: '#d4ccb8', Q: '#b8283a' }) },
+  escribaEtEN: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TUNICA_LARGA, ceja: hex('#1c1424'),
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', C: '#eae4d2', c: '#c4bca6', o: '#3a6ab0', G: '#5a3a1a', L: '#5a3a1a' }) },
+  // el escriba judío de hace 2.300 años: barba oscura, túnica de lana parda y un pañuelo en la cabeza
+  escribaEN: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TUNICA_LARGA, tocado: 'capucha', ceja: hex('#2a1c14'),
+    pal: OLIVA({ H: '#2a1c14', h: '#4a3424', C: '#8a6a44', c: '#6a5032', o: '#e8dcc0', G: '#4a3424', L: '#5a3a1a', B: '#e8dcc0', b: '#c4b898' }) },
+  // el soldado griego de los reinos de los sucesores de Alejandro
+  soldadoEN: { ...B20, cab: CAB_LEGIO, cuerpo: CUERPO_LEGIO, ojosY: 7, bocaY: 10, ceja: hex('#2a1c14'),
+    pal: OLIVA({ Q: '#c8a040', q: '#9a7a2a', Z: '#b8283a', z: '#8a1c2a', G: '#5a3a1a', L: '#5a3a1a' }) },
+  // el niño que lee el rollo del Génesis
+  ninoEN: { ...B20N, cuerpo: CUERPO_TUNICA_NINO_NV, ceja: hex('#2a1c14'),
+    pal: OLIVA({ H: '#2a1c14', h: '#4a3424', C: '#e8dcc0', c: '#c4b898', G: '#8a5a2a', A: '#8a5a2a', a: '#6a4220', W: '#f2eee2', L: '#6a4020' }) },
+  // Enoc: anciano de pelo y barba blancos, túnica clara con el borde azul
+  enocEN: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TUNICA_LARGA, ceja: hex('#d8d4cc'),
+    pal: OLIVA({ H: '#eeeae2', h: '#c8c4bc', C: '#e8e0cc', c: '#c4bca4', o: '#3a5ab0', G: '#8a6a44', L: '#6a4020' }) },
+  // la gente de la aldea antigua (los Vigilantes): túnicas de lino y lana
+  aldeanoEN: { ...B20, cuerpo: CUERPO_TUNICA, ceja: hex('#2a1c14'),
+    pal: MORENA({ H: '#2a1c14', h: '#4a3424', A: '#a8885a', Q: '#86683e', C: '#a8885a', c: '#86683e', G: '#5a3a1a', L: '#5a3a1a' }) },
+  aldeanaEN: { ...B20M, cuerpo: CUERPO_QUITON, ceja: hex('#1c1424'),
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', T: '#c87a4a', t: '#a05a34', G: '#5a3a1a', L: '#5a3a1a' }) },
+  // los primeros cristianos y Tertuliano (Cartago, hacia el 200): toga clara, barba
+  cristianoEN: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TOGA, ceja: hex('#2a1c14'),
+    pal: MORENA({ H: '#2a1c14', h: '#4a3424', T: '#e8e0cc', t: '#c4bca4', A: '#8a5a2a', L: '#6a4020' }) },
+  cristianaEN: { ...B20M, cuerpo: CUERPO_QUITON, tocado: 'manto', ceja: hex('#1c1424'),
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', T: '#6a8ab0', t: '#4e6a8a', A: '#e8dcc0', a: '#c4b898', G: '#5a3a1a', L: '#5a3a1a' }) },
+  tertulianoEN: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TOGA, ceja: hex('#1c1424'),
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', T: '#f4eedc', t: '#c8bc9a', A: '#3a6ab0', L: '#6a4020' }) },
+  // Agustín de Hipona (hacia el 420): obispo de barba gris, casulla parda, sin mitra (aún no se usaba)
+  agustinEN: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_CASULLA_NV, ceja: hex('#8a8a90'),
+    pal: OLIVA({ H: '#9a9aa0', h: '#c0c0c6', C: '#7a5a3a', c: '#5a4028', W: '#f2eee2', w: '#d8d0c0', o: '#c8a040', L: '#3a2a1a' }) },
+  // el cronista bizantino (hacia el 800): monje de hábito negro con capucha y barba
+  cronistaEN: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TUNICA_LARGA, tocado: 'capucha', ceja: hex('#3a2a20'),
+    pal: OLIVA({ H: '#3a2a20', h: '#5a4232', C: '#2a2430', c: '#1c1824', o: '#c8a040', G: '#3a2a1a', L: '#2a2018', B: '#2a2430', b: '#1c1824' }) },
+  // el monje etíope (Aksum y Debre Damo): hábito ocre, gorro y barba
+  monjeEN: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TUNICA_LARGA, tocado: 'capucha', ceja: hex('#1c1424'),
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', C: '#c8902e', c: '#a06e20', o: '#f2eee2', G: '#5a3a1a', L: '#5a3a1a', B: '#c8902e', b: '#a06e20' }) },
+  // Richard Laurence (Oxford, 1821): levita negra, corbatín blanco, patillas
+  laurenceEN: { ...B20, cab: CAB_PATILLAS_NV, cuerpo: CUERPO_LEVITA_NX, ceja: hex('#5a4a3a'),
+    pal: CLARA({ H: '#6a5a4a', h: '#8a7a6a', C: '#2a2430', c: '#1c1824', V: '#5a4a3a', o: '#c8a040', W: '#f2eee2', F: '#2a2430', L: '#1c1424' }) },
+  // el arqueólogo francés de Ajmim (1886): levita clara y salacot
+  francesEN: { ...B20, cuerpo: CUERPO_LEVITA_MS, tocado: 'salacot', bigote: true, ceja: hex('#3a2418'),
+    pal: CLARA({ H: '#3a2418', h: '#5a3a24', C: '#d8ccb0', c: '#b8ac90', o: '#8a5a2a', W: '#f2eee2', L: '#3a2a1c' }) },
+  // el beduino ta'amireh (1952): túnica clara, chaqueta oscura y kufiya
+  beduinoEN: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_CAFTAN_PR, tocado: 'turbante', ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#5a4a3a', c: '#3e3228', I: '#e8e0cc', G: '#8a5a2a', n: '#3e3228', A: '#f2eee2', a: '#b8283a', Q: '#b8283a' }) },
+  // Józef Milik (Jerusalén, años 50): sacerdote de sotana negra y gafas
+  milikEN: { ...B20, cuerpo: CUERPO_SOTANA, tocado: 'gafas', ceja: hex('#3a2a20'),
+    pal: CLARA({ H: '#3a2a20', h: '#5a4232', C: '#1c1c24', c: '#2a2a34', W: '#f2eee2', o: '#5a5a6a', L: '#1c1c24' }) },
+  // Charles Warren (monte Hermón, 1869): oficial de ingenieros, casaca roja y bigote
+  warrenEN: { ...B20, cab: CAB_PATILLAS_NV, cuerpo: CUERPO_UNIFORME_TR, tocado: 'kepi', bigote: true, ceja: hex('#3a2a1c'),
+    pal: CLARA({ H: '#3a2a1c', h: '#5a4230', C: '#b8283a', c: '#8a1c2a', W: '#f2eee2', o: '#f0c040', O: '#f0c040', A: '#2a2430', F: '#2a2430' }) },
+  // hoy en Etiopía: el alumno de la escuela de la Iglesia (shamma blanca) y la fotógrafa del equipo de digitalización
+  alumnoEN: { ...B20, cuerpo: CUERPO_TUNICA_LARGA, ceja: hex('#1c1424'),
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', C: '#f6f2e8', c: '#d4ccb8', o: '#3a8a5a', G: '#c8a040', L: '#3a2a1a' }) },
+  fotografaEN: { ...B20M, cab: CAB_RIZOS, cuerpo: CUERPO_EXPLORADORA_JM, ceja: hex('#1c1424'),
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', C: '#3a6ab0', c: '#2a4e8a', V: '#6a6a5a', v: '#4e4e40', o: '#c8a040', X: '#e8e0d0', F: '#3a3a44', L: '#2a2018' }) },
+};
+Object.assign(ELENCO_CHIBI, ELENCO_EN);
