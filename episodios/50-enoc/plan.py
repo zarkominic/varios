@@ -17,10 +17,10 @@ D = os.path.dirname(os.path.abspath(__file__))
 BANDA = {'tono': 'fa', 'modo': 'menor', 'tempo': 70, 'motivo': [0, 1, 3, 7, 8, 7, 3, 0], 'sampleado': True, 'biblioteca': 'real',
          'paleta': {'solista': 'oboe', 'metal': 'trompa', 'madera': 'clarinete', 'aire': 'flauta'}}
 E = [
- ('en-gancho', None, 1, 3, ['promesa', 'bruce', 'redes'],
-  ['D: un códice etíope de pergamino se abre solo sobre un atril, a la luz de una vela, en lo alto de una montaña; las páginas pasan y se ve un mapa con Etiopía encendida mientras el resto se apaga («mil años»).',
-   'A: Gondar en 1770: los castillos de piedra, la corte; Bruce (chibi muy alto, sombrero, cuaderno) entre escribas que copian para él, recibe por fin el códice; golpe en «Book of Enoch»: el libro brilla; en un globo, Europa con una interrogación.',
-   'A y móvil: Bruce embarca con sus libros atados; luego un móvil con vídeos que se deslizan (un ángel en silueta, un gigante, un candado): «el libro que quitaron».'],
+ ('en-gancho', None, 1, 3, ['promesa', 'importa', 'bruce'],
+  ['D: un códice etíope de pergamino se abre solo sobre un atril, a la luz de una vela, en lo alto de una montaña; a su lado, una Biblia abierta con una línea que brilla; un mapa con Etiopía encendida mientras el resto se apaga.',
+   'C y B: en la página brillan siluetas de ángeles con alas que bajan y gigantes lejanos; una carta antigua con la misma línea; luego Europa de noche con un pentagrama al que le faltan todas las notas menos las últimas («la última frase de una canción»).',
+   'A y móvil: Gondar en 1770: Bruce (chibi muy alto, sombrero, cuaderno), entre escribas que copian para él, recibe por fin el códice; golpe en el hallazgo: el libro brilla y el pentagrama se llena de notas; Bruce embarca con sus libros; luego un móvil con vídeos que se deslizan (un ángel en silueta, un gigante, un candado).'],
   'asombro', ['bruce']),
  ('en-aviso', None, 4, 4, ['pregunta'],
   ['F: Atom en su estudio pone en la pizarra tres siluetas (un cálamo, un monje, unas pinzas) y una gran interrogación con una tiza («guárdate esta pregunta»).'],
