@@ -27,10 +27,13 @@ const dibujar = (t) => {
   T.gondar(R, t, o);
   T.gondarDelante(R, t, o);
   // el códice etíope abierto, grande, que brilla en primer término, y Bruce al doble que lo mira asombrado
-  halo(R, 130, 132, 70, 46, '#ffe0a0', 0.45);
+  halo(R, 130, 132, 84, 56, '#ffe0a0', 0.7);
   T.d_codice(R, 130, 168, { escala: 3, abierto: 1, brillo: 1, t });
   figura(R, T.EN.bruceEN, 238, 178, t, { dir: -1, sorpresa: true }, 2);
   grado(R, { cx: 150, cy: 120, tinte: '#060a14', f: 0.16, desde: 0.55, max: 0.7 });
+  // la franja de arriba, oscurecida hacia el borde, para que el nombre se lea de lejos sobre la sala tan cargada
+  const NOCHE = hex('#0a0810');
+  for (let y = 0; y < 86; y++) { const f = 0.72 * Math.min(1, (86 - y) / 50); for (let x = 0; x < 320; x++) R.pset(x, y, mez(R.pget(x, y), NOCHE, f)); }
   palabra(R, 'BOOK OF ENOCH', 160 - (ancho('BOOK OF ENOCH', 4) >> 1), 12, 4, HUESO, SOMBRA);
   palabra(R, 'ONLY ETHIOPIA', 160 - (ancho('ONLY ETHIOPIA', 3) >> 1), 48, 3, hex('#f0c860'), SOMBRA);
 };
