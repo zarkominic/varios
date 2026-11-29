@@ -11,6 +11,49 @@ const { shape, stroke, ell, arc, rr, rect, spline, quad, push, pop, translate, r
 
 const shadeBand = (x, y, w, h, a = .22) => shape(rect(x, y, w, h), { fill: P.ink, stroke: false, boil: 0, alpha: a });
 
+
+// —— the 1930s THREE-QUARTER HEAD (as in the period shorts): a round skull (black hair cap or bare), a white face mask
+// pushed toward the facing side, two TALL oval eyes touching each other high on the face (big black pie-cut pupils),
+// thick brows that act, a long nose poking out toward the facing side, a wide mouth under it, the far ear behind.
+// h = { x, y, R, d (±1 facing), cap (fill of the skull: P.ink or P.white), look [lx, ly], lid, wink (0|-1|1), eye ('open'|'wide'|'happy'|'shut'),
+//       brows ('up'|'angry'|'sad'|'flat' or a number −1..1 = tilt), mouth {type, w, open}, nose (length k), squash (≥0 stretch, <0 squash), tilt }
+export function head(h) {
+  const R = h.R, d = h.d || 1, st = 1 + (h.squash || 0);
+  push(); translate(h.x, h.y); rotate(h.tilt || 0); scale(1 / Math.sqrt(st), st);
+  // far ear
+  shape(ell(-d * R * .86, R * .02, R * .2, R * .26, 14), { fill: P.white, lw: S.lw * .8, shade: () => stroke(T.arc(-d * R * .86, R * .02, R * .1, R * .14, 0, Math.PI * 2, 12), S.lw * .45) });
+  // the skull
+  shape(ell(0, 0, R, R * .98, 44), { fill: h.cap || P.ink, lw: S.lw });
+  // the face mask: wide cheeks, a widow's-peak notch between the eyes, pushed to the facing side
+  const mx = d * R * .2;
+  const mask = spline([[mx - d * R * .78, -R * .05], [mx - d * R * .62, -R * .58], [mx - d * R * .2, -R * .78], [mx + d * R * .02, -R * .52], [mx + d * R * .3, -R * .8], [mx + d * R * .72, -R * .5], [mx + d * R * .82, R * .1], [mx + d * R * .55, R * .78], [mx, R * .98], [mx - d * R * .6, R * .7]], true, 8);
+  shape(mask, { fill: P.white, lw: S.lw * .9, shade: () => shape(ell(mx - d * R * .7, R * .4, R * .35, R * .7, 20), { fill: P.pale, stroke: false, boil: 0 }) });
+  // eyes: two tall ovals touching, the near one a bit bigger
+  const lk = h.look || [d * .3, .1], ex = mx + d * R * .05, ey = -R * .26;
+  for (const s of [-1, 1]) {
+    const near = s === d, rx = R * (near ? .21 : .18), ry = R * (near ? .33 : .3), cx = ex + s * R * (near ? .205 : .17);
+    const wk = h.wink && h.wink === s;
+    const type = wk ? 'happy' : (h.eye || 'open');
+    pieEye(cx, ey, rx, ry, { type, lx: lk[0], ly: lk[1], lid: h.lid || 0, lidCol: P.white, side: -s, lwk: .9 });
+  }
+  // brows
+  const b = h.brows ?? 'flat';
+  for (const s of [-1, 1]) {
+    const near = s === d, cx = ex + s * R * (near ? .205 : .17), cy = ey - R * (near ? .44 : .4), w = R * .26;
+    const tilt = typeof b === 'number' ? b : b === 'angry' ? .5 : b === 'sad' ? -.5 : 0, up = b === 'up' ? R * .12 : 0;
+    const ix = cx - s * w * .5, ox = cx + s * w * .5;      // inner end = toward the other eye
+    stroke(quad([ix, cy - up + tilt * w * .45], [cx, cy - up - w * .2], [ox, cy - up - tilt * w * .35]), S.lw * 1.9);
+  }
+  // nose: a long bulb poking out toward the facing side
+  const nk = h.nose ?? 1, nx = mx + d * R * (.42 + .16 * nk), ny = R * .12;
+  shape(ell(nx, ny, R * (.2 + .14 * nk), R * .14, 26, d * -.12), { fill: h.noseFill || P.white, lw: S.lw * .9, shade: () => shape(ell(nx - d * R * .1, ny + R * .06, R * .16, R * .06, 14), { fill: P.pale, stroke: false, boil: 0 }) });
+  // mouth
+  const M = h.mouth || { type: 'smile' };
+  mouth(mx + d * R * .2, R * .5, M.w || R * .55, M.type, M);
+  if (h.over) h.over(mx, d);
+  pop();
+}
+
 // arm: shoulder → wrist as a sleeve tube, then the glove; a = { x, y, rot, bend, hand, gk, flip }
 function arm(sh, a, sleeve, w) {
   hose(sh, [a.x, a.y], a.bend ?? 0, w, sleeve);
@@ -35,22 +78,12 @@ export function agent(p) {
   shape([[0, -364], [-48, -388], [-52, -344], [0, -360]], { fill: P.ink, lw: S.lw * .6 }); shape([[0, -364], [48, -388], [52, -344], [0, -360]], { fill: P.ink, lw: S.lw * .6 });
   shape(ell(0, -363, 11, 12, 10), { fill: P.dark, lw: S.lw * .6 });
   if (p.armL) arm([-138, -300], p.armL, P.white, 50);
-  // neck + head
+  // neck + the 3/4 head (slicked black hair = the skull cap), thin round glasses around the tall eyes
   shape(rect(-30, -430, 60, 50), { fill: P.white, lw: S.lw * .8 });
-  for (const s of [-1, 1]) shape(ell(s * 118, hy + 10, 22, 32, 14), { fill: P.white, lw: S.lw * .8 });
-  shape(ell(0, hy, 118, 150, 40), { fill: P.white, lw: S.lw, shade: () => shape(ell(70, hy + 20, 70, 160, 20), { fill: P.pale, stroke: false, boil: 0 }) });
-  // slicked hair with a side parting
-  shape(spline([[-120, hy - 20], [-118, hy - 110], [-60, hy - 160], [20, hy - 162], [96, hy - 128], [122, hy - 40], [110, hy - 70], [40, hy - 108], [-40, hy - 112], [-100, hy - 70]], true, 6), { fill: P.ink, lw: S.lw * .8 });
-  stroke(quad([-40, hy - 150], [-20, hy - 132], [-44, hy - 112]), S.lw * .5, { line: P.dmid });
-  for (const s of [-30, 10, 50]) stroke(quad([s, hy - 150], [s + 30, hy - 140], [s + 50, hy - 116]), S.lw * .35, { line: P.dmid });
-  // eyes behind round glasses
-  const E = { ...(p.eyes || {}), lidCol: P.white };
-  pieEye(-46, hy - 12, 30, 40, { ...E, side: 1 }); pieEye(46, hy - 12, 30, 40, { ...E, side: -1 });
-  for (const s of [-1, 1]) stroke(ell(s * 48, hy - 10, 54, 52, 30), S.lw * .9);
-  stroke(quad([-6, hy - 16], [0, hy - 24], [6, hy - 16]), S.lw * .8); for (const s of [-1, 1]) stroke([[s * 102, hy - 16], [s * 120, hy - 6]], S.lw * .8);
-  if (p.brows) { brow(-48, hy - 76, 46, p.brows, -1); brow(48, hy - 76, 46, p.brows, 1); }
-  shape(spline([[-8, hy + 20], [8, hy + 20], [16, hy + 58], [0, hy + 66], [-16, hy + 58]], true, 5), { fill: P.pale, lw: S.lw * .7 });
-  const M = p.mouth || { type: 'smile' }; mouth(0, hy + 98, M.w || 70, M.type, M);
+  const H = p.head || {};
+  head({ x: (H.dx || 0), y: hy + (H.dy || 0), R: 175, d: H.d ?? 1, cap: P.ink, look: H.look, lid: H.lid, wink: H.wink, eye: H.eye, brows: H.brows, mouth: H.mouth, nose: .8, squash: H.squash, tilt: H.tilt,
+    over: (mx, d) => { const ex = mx + d * 175 * .05, ey = -175 * .26; for (const s2 of [-1, 1]) { const near = s2 === d; stroke(ell(ex + s2 * 175 * (near ? .205 : .17), ey, 175 * (near ? .27 : .24), 175 * (near ? .38 : .35), 30), S.lw * .7); }
+      stroke([[ex - d * 175 * .44, ey - 10], [ex - d * 175 * .78, ey + 6]], S.lw * .6); } });
   if (p.armR) arm([138, -300], p.armR, P.white, 50);
   if (p.over) p.over();
   pop();
@@ -75,35 +108,27 @@ export function boss(p) {
   shape([[-200, -270], [-140, -270], [-150, -296], [-170, -290], [-186, -300]], { fill: P.white, lw: S.lw * .6 });
   for (const [x, y] of [[-50, -150], [50, -150], [-50, -60], [50, -60]]) shape(ell(x, y, 9, 9, 10), { fill: P.light, lw: S.lw * .4 });
   if (p.armL) arm([-220, -300], p.armL, P.dark, 70);
-  // neck + the big jowly head
+  // neck + the 3/4 head: heavy jowls (a wide mask), the scar on the near cheek, the cigar in the near corner of the mouth
   shape(rect(-60, -430, 120, 60), { fill: P.white, lw: S.lw * .8 });
-  for (const s of [-1, 1]) shape(ell(s * 168, hy + 6, 26, 36, 14), { fill: P.white, lw: S.lw * .8 });
-  shape(spline([[-170, hy - 40], [-150, hy - 140], [0, hy - 168], [150, hy - 140], [170, hy - 40], [178, hy + 70], [120, hy + 150], [0, hy + 172], [-120, hy + 150], [-178, hy + 70]], true, 8), { fill: P.white, lw: S.lw, shade: () => {
-    shape(ell(110, hy + 30, 90, 190, 20), { fill: P.pale, stroke: false, boil: 0 });
-    for (let i = 0; i < 46; i++) { const a = Math.PI * (.08 + .84 * (i % 23) / 22), r = 132 + (i > 22 ? 18 : 0); shape(ell(Math.cos(a) * r * 1.02, hy + 40 + Math.sin(a) * r * .8, 2.2, 2.2, 5), { fill: P.light, stroke: false, boil: 0 }); }
-  } });
-  // the scar on the left cheek: three short ticks
-  for (let i = 0; i < 3; i++) stroke([[-112 + i * 9, hy + 6 + i * 16], [-90 + i * 9, hy + 2 + i * 16]], S.lw * .5, { line: P.dmid });
-  const E = { lid: .42, lidTilt: 0, ...(p.eyes || {}), lidCol: P.white };
-  pieEye(-58, hy - 20, 34, 40, { ...E, side: 1 }); pieEye(58, hy - 20, 34, 40, { ...E, side: -1 });
-  brow(-60, hy - 76, 66, p.brows || 'angry', -1); brow(60, hy - 76, 66, p.brows || 'angry', 1);
-  shape(spline([[-26, hy + 6], [26, hy + 6], [34, hy + 54], [0, hy + 66], [-34, hy + 54]], true, 6), { fill: P.pale, lw: S.lw * .8 });
-  const M = p.mouth || { type: 'grin', open: .35 }; mouth(0, hy + 104, M.w || 120, M.type, M);
-  // the cigar from the right corner of the mouth, its ash and a curl of smoke
-  if (p.cigar !== false) {
-    const cx = 52, cy = hy + 108;
-    push(); translate(cx, cy); rotate(-.22);
-    shape(rr(0, -13, 120, 26, 12), { fill: P.dmid, lw: S.lw * .8, shade: () => shape(rect(0, 4, 120, 10), { fill: P.dark, stroke: false, boil: 0 }) });
-    shape(rect(22, -14, 14, 28), { fill: P.light, lw: S.lw * .5 });
-    shape(rr(110, -12, 22, 24, 10), { fill: P.pale, lw: S.lw * .6 });
-    pop();
-    const t = p.t || 0;
-    // smoke: three thin wavy ribbons that rise and drift (never puffs in a row: those read as thought bubbles)
-    for (let i = 0; i < 3; i++) { const pts = []; for (let j = 0; j <= 10; j++) { const v = j / 10; pts.push([cx + 140 + i * 10 + Math.sin(v * 7 + t * 2 + i * 2) * (8 + v * 26), cy - 20 - v * (220 + i * 40)]); }
-      stroke(spline(pts, false, 4), S.lw * (.9 - i * .2), { line: P.pale }); }
-  }
+  const H = p.head || {}, d = H.d ?? 1, HR = 205;
+  head({ x: (H.dx || 0), y: hy + (H.dy || 0), R: HR, d, cap: P.ink, look: H.look, lid: H.lid ?? .3, wink: H.wink, eye: H.eye, brows: H.brows ?? 'angry', mouth: H.mouth || { type: 'grin', open: .3 }, nose: .5, squash: H.squash, tilt: H.tilt,
+    over: (mx, dd) => {
+      for (let i = 0; i < 3; i++) stroke([[mx + dd * (HR * .55 + i * 9), HR * .18 + i * 14], [mx + dd * (HR * .7 + i * 9), HR * .14 + i * 14]], S.lw * .5, { line: P.dmid });
+      for (let i = 0; i < 40; i++) { const a = Math.PI * (.15 + .7 * (i % 20) / 19), r = HR * (.62 + (i > 19 ? .12 : 0)); shape(ell(mx + Math.cos(a) * r * dd * .9, HR * .25 + Math.sin(a) * r * .75, 2.4, 2.4, 5), { fill: P.light, stroke: false, boil: 0 }); }
+      if (p.cigar !== false) {
+        const cx = mx + dd * HR * .62, cy = HR * .55, t = p.t || 0, puff = H.puff || 0;
+        push(); translate(cx, cy); rotate(dd * -.25 + (H.cigarRot || 0)); scale(dd, 1);
+        shape(rr(0, -15, 140, 30, 14), { fill: P.dmid, lw: S.lw * .8, shade: () => shape(rect(0, 4, 140, 12), { fill: P.dark, stroke: false, boil: 0 }) });
+        shape(rect(26, -16, 16, 32), { fill: P.light, lw: S.lw * .5 });
+        shape(rr(128, -14, 26, 28, 12), { fill: P.pale, lw: S.lw * .6 });
+        pop();
+        for (let i = 0; i < 3; i++) { const pts = []; for (let j = 0; j <= 10; j++) { const v = j / 10; pts.push([cx + dd * (150 + i * 10) + Math.sin(v * 7 + t * 2 + i * 2) * (8 + v * 26), cy - 40 - v * (200 + i * 40)]); }
+          stroke(spline(pts, false, 4), S.lw * (.9 - i * .2), { line: P.pale }); }
+        if (puff > 0) for (let i = 0; i < 5; i++) { const a = -1.4 + i * .3; shape(ell(cx + dd * (60 + Math.cos(a) * 120 * puff), cy - 60 + Math.sin(a) * 90 * puff, 30 * puff + 10, 22 * puff + 8, 16), { fill: P.pale, lw: S.lw * .5, alpha: 1 - puff * .5 }); }
+      }
+    } });
   // the fedora: crown with a pinch, a black band, a wide brim tipped forward
-  push(); translate(0, hy - 120); rotate(p.hatRot || -.05);
+  push(); translate((H.dx || 0) + d * 20, hy + (H.dy || 0) - 150 - (H.hatLift || 0)); rotate((p.hatRot ?? -.05) + (H.tilt || 0));
   shape(spline([[-150, 0], [-130, -110], [-60, -142], [0, -120], [60, -142], [130, -110], [150, 0]], true, 6), { fill: P.dark, lw: S.lw, shade: () => shape(rect(60, -160, 100, 170), { fill: P.ink, stroke: false, boil: 0, alpha: .3 }) });
   shape(rect(-152, -34, 304, 34), { fill: P.ink, lw: S.lw * .7 });
   shape(spline([[-250, 6], [-160, -14], [0, -18], [160, -14], [250, 6], [160, 30], [0, 36], [-160, 30]], true, 6), { fill: P.dark, lw: S.lw });
