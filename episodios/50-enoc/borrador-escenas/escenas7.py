@@ -649,7 +649,7 @@ T.rodar(E, R, [[0, f1], [@R(6.10), f2], [@R(11.0), f3], [@R(17.1), f4], [@R(22.0
 # ═══ EN-PROHIBIDO (PAUSA) ═════════════════════════════════════════════════════════════════════════════════════════════
 PROH = r'''
 // los instantes congelados de cada plano (en segundos de en-redes)
-const TF_C7 = 62.96, TF_C3 = 43.9, TF_C5 = 50.6, TF_C2 = 37.9, TF_F1 = 0.05, TF_F3 = 16.9, TF_C6 = 55.0;
+const TF_C7 = 62.967, TF_C3 = 43.9, TF_C5 = 50.6, TF_C2 = 37.9, TF_F1 = 0.05, TF_F3 = 16.9, TF_C6 = 55.0;
 const congela = (f, tf, u = 1) => { f(tf); AT.pausa(R, u); vin(u); };
 const hablaP = (t) => voz(t);
 // el cerebro de juguete (rosa) en su peana; enfado 0–1 lo pone rojo con humo; x, y: la base

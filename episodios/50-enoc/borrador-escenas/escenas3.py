@@ -1194,7 +1194,7 @@ const g13 = (t) => {
 
 MAL = r'''// ══ EN-MAL (PAUSA «fíjate») ═══════════════════════════════════════════════════════════════════════════════════════════
 // los instantes congelados (en segundos de su escena): TFP es el último fotograma de en-gigantes (el palacio)
-const TFP = 62.43, TF_G12 = 54.3, TF_H8 = 37.8, TF_G1 = 4.6, TF_H13 = 63.0, TF_H3 = 14.3, TF_H7 = 30.0, TF_G3 = 14.4;
+const TFP = 62.40, TF_G12 = 54.3, TF_H8 = 37.8, TF_G1 = 4.6, TF_H13 = 63.0, TF_H3 = 14.3, TF_H7 = 30.0, TF_G3 = 14.4;
 const VOZM = [[@M(0.2), @M(3.1)], [@M(4.7), @M(15.3)], [@M(16.0), @M(23.9)], [@M(25.1), @M(42.3)]];
 const hablaM = (t) => (VOZM.some(([a, b]) => t > a && t < b) && Math.sin(t * 17) > -0.2 ? 1 : 0);
 const Q2m = @M(4.70), Q3m = @M(9.40), Q4m = @M(13.02), Q5m = @M(20.08), Q6m = @M(25.08), Q7m = @M(30.42), Q8m = @M(36.00);
