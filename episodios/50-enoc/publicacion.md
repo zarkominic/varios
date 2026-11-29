@@ -153,7 +153,7 @@ enlázalo en cada uno («Vídeo relacionado»).
 - **EN:** Handwriting changes like fashion, carbon 14 tells when the animal behind the parchment died, and in 2025 an AI named Enoch learned to date the Dead Sea Scrolls. The whole story is in the linked video. #DeadSeaScrolls #BookOfEnoch #ASKAtom #Shorts
 - **ES:** La letra cambia como la moda, el carbono 14 dice cuándo murió el animal del pergamino y en 2025 una IA llamada Enoch aprendió a fechar los manuscritos del mar Muerto. La historia entera, en el vídeo enlazado. #MarMuerto #LibroDeEnoc #ASKAtom #Shorts
 
-### Short 3 · Los esqueletos gigantes · tramo 746.42-806.10
+### Short 3 · Los esqueletos gigantes · tramo 746.42-809.15
 - **EN:** Where Do the Giant Skeleton Photos Come From? #Shorts
 - **ES:** ¿De dónde salen las fotos de esqueletos gigantes? #Shorts
 - **EN:** Those viral giant skeletons were born in a photo-editing contest in 2002. But one piece of the story is real: a stone on Mount Hermon, found in 1869, that speaks of an oath. The whole story is in the linked video. #BookOfEnoch #Nephilim #ASKAtom #Shorts
@@ -166,6 +166,8 @@ enlázalo en cada uno («Vídeo relacionado»).
 - EN, frase 9: un hueco de 0,38 s dentro de «all».
 - EN, frase 17: «to Britain» puede sonar «to breast».
 - ES, frase 13: «Noé»; frase 15: «ge'ez»; frase 19: «haz»; frase 20: «Józef Milik»; frase 27: «a Enoc».
+
+**Short 3:** dura 62,7 s, por encima de los 58 del canon: la frase española del final («no que bajaran ángeles») acaba 3 s después que la inglesa y cortarla la dejaba a medias. Los Shorts de más de 60 s se publican igual como Shorts.
 
 **Duración:** 15:26, por encima de los 12–14 min del canon del 43–49. Los capítulos ayudan a navegarlo.
 
