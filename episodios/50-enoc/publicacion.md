@@ -141,23 +141,23 @@ Tres Shorts verticales (1080×1920) sacados del vídeo, con la imagen en cuadrad
 principal, su pista en español (`-es.m4a`) y los subtítulos en los dos idiomas. Súbelos después del vídeo largo y
 enlázalo en cada uno («Vídeo relacionado»).
 
-### Short 1 · El libro que solo guardó Etiopía · tramo 0.0-27.74,29.10-56.40
+### Short 1 · El libro que solo guardó Etiopía · tramo 0.0-56.70
 - **EN:** The Bible Quotes This Book, but It's Not in Yours #Shorts
 - **ES:** La Biblia cita este libro, pero no está en la tuya #Shorts
 - **EN:** The book of the fallen angels and the giants, quoted in the New Testament, and for a thousand years Europe only knew it had existed. Then, in 1770, a Scotsman in Ethiopia held the whole thing in his hands. The whole story is in the linked video. #BookOfEnoch #History #ASKAtom #Shorts
 - **ES:** El libro de los ángeles caídos y los gigantes, citado en el Nuevo Testamento, y durante mil años Europa solo supo que había existido. Hasta que, en 1770, un escocés en Etiopía lo tuvo entero en las manos. La historia entera, en el vídeo enlazado. #LibroDeEnoc #Historia #ASKAtom #Shorts
 
-### Short 2 · El puzle de Qumrán · tramo 631.97-664.42
+### Short 2 · El puzle de Qumrán · tramo 631.72-685.58
 - **EN:** He Found the Book of Enoch in a Pile of Scraps #Shorts
 - **ES:** Encontró el Libro de Enoc en un montón de trocitos #Shorts
-- **EN:** Thousands of parchment scraps, some no bigger than a fingernail, and a priest with tweezers doing a puzzle without the picture on the box, until one day he recognized the words. The whole story is in the linked video. #BookOfEnoch #DeadSeaScrolls #ASKAtom #Shorts
-- **ES:** Miles de trocitos de pergamino, algunos no más grandes que una uña, y un sacerdote con pinzas haciendo un puzle sin la foto de la caja, hasta que un día reconoció las frases. La historia entera, en el vídeo enlazado. #LibroDeEnoc #MarMuerto #ASKAtom #Shorts
+- **EN:** Thousands of parchment scraps, some no bigger than a fingernail, and a priest with tweezers doing a puzzle without the picture on the box, until one day he recognized the words: the Book of Enoch in its original language, from around 200 BC. The whole story is in the linked video. #BookOfEnoch #DeadSeaScrolls #ASKAtom #Shorts
+- **ES:** Miles de trocitos de pergamino, algunos no más grandes que una uña, y un sacerdote con pinzas haciendo un puzle sin la foto de la caja, hasta que un día reconoció las frases: el Libro de Enoc en su lengua original, de hacia el 200 a. C. La historia entera, en el vídeo enlazado. #LibroDeEnoc #MarMuerto #ASKAtom #Shorts
 
-### Short 3 · Los esqueletos gigantes · tramo 746.67-774.04
+### Short 3 · Los esqueletos gigantes · tramo 746.42-774.44,809.12-828.27
 - **EN:** Where Do the Giant Skeleton Photos Come From? #Shorts
 - **ES:** ¿De dónde salen las fotos de esqueletos gigantes? #Shorts
-- **EN:** Real giants, huge skeletons hidden by governments, "the truth the church doesn't want you to know." Those photos were born in a photo-editing contest in 2002. The whole story is in the linked video. #BookOfEnoch #Nephilim #ASKAtom #Shorts
-- **ES:** Gigantes de verdad, esqueletos enormes escondidos por los gobiernos, «la verdad que la Iglesia no quiere que sepas». Esas fotos nacieron en un concurso de retoque fotográfico de 2002. La historia entera, en el vídeo enlazado. #LibroDeEnoc #Nefilim #ASKAtom #Shorts
+- **EN:** Real giants, huge skeletons hidden by governments, "the truth the church doesn't want you to know." Those photos were born in a photo-editing contest in 2002, and "forbidden" is exactly what makes them sell. The whole story is in the linked video. #BookOfEnoch #Nephilim #ASKAtom #Shorts
+- **ES:** Gigantes de verdad, esqueletos enormes escondidos por los gobiernos, «la verdad que la Iglesia no quiere que sepas». Esas fotos nacieron en un concurso de retoque fotográfico de 2002, y lo «prohibido» es justo lo que las hace vender. La historia entera, en el vídeo enlazado. #LibroDeEnoc #Nefilim #ASKAtom #Shorts
 
 ## Avisos
 

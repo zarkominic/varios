@@ -1094,3 +1094,28 @@ del 44.
 - **Pendiente para el próximo:** (1) meter `costura<ep>.mjs` en el workflow de la calidad (lee las parejas de pausas de
   `plan.py`); (2) la regla de interiores de arriba, en `GUIA-ESTILO.md`; (3) el resultado de la prueba de miniaturas
   del 48, que decide si las del 49 en adelante llevan texto.
+
+## Episodio 50 · El Libro de Enoc: por qué no está en tu Biblia (29/11/2026)
+
+- **Producción** [Seguro]: 15:26, el más largo de la serie, ya previsto en el guion aprobado (28 párrafos, ~2.300
+  palabras). −14,0/−14,1 LUFS, efectos el 47 % del tiempo, 244/252 subtítulos sin fallos, peor caída de la música en una
+  cartela 3,7 dB. Calidad: 180 planos, 79 suspensos en la primera revisión, tres rondas (37 agentes, ~6,5 M de tokens,
+  2 h 11 min), aprobada sin planos pendientes. Tras la calidad, --comprobar dio 1 sospecha (en-mal plano 3, quieto
+  justo en el umbral del 1 %: es una pausa, se aceptó) y todos los fundidos bien.
+- **La calidad edita los html, no los módulos** [Seguro]: los agentes de la pasada de calidad tocaron
+  `atomo/plato/escenas/en-*.html` directamente (solo uno tocó `escenas3.py`). Regenerar desde `borrador-escenas/` después
+  habría borrado su trabajo, así que desde la calidad los html son la fuente. Lección: después de la calidad no se
+  regenera nada desde los módulos; o el workflow obliga a editar el módulo, o se da por hecho que el html manda.
+- **Las costuras de las pausas se rompen en la calidad** [Seguro]: los agentes rehicieron el último plano de en-escriba,
+  en-gigantes y en-aksum, pero no las copias congeladas de esos planos que llevan en-calendario, en-mal y en-canon.
+  Escriba→calendario pasó de 11 px a 54.086 px (otro plano entero). Arreglo: copiar el bloque entero de la escena de
+  origen sobre el de la pausa (renombrando lo que choque) y dar a la pausa las marcas de la escena congelada con
+  `FUERA = { escriba: [ini, fin] }` en `en(k, f)`, porque `E.marca` solo conoce las marcas de su propia escena y las
+  ajenas caían en 0–12 s (por eso quedaban 11 px antes). Resultado: 0, 0, 10, 0 y 1 px.
+- **Golpes en la palabra** [Seguro]: «bruce+18.0» («hands», Bruce recibe el códice) y «milik+21.0» («recognizes»).
+  La toma buena de cada frase se identifica por la duración del clip, que es exactamente la de la frase en
+  `linea.json` (hay varias tomas por frase en `clips/`).
+- **Pendiente para el próximo:** (1) que el workflow de la calidad, al tocar el último plano de una escena con pausa
+  detrás, copie también el bloque a la pausa (o que la pausa importe las funciones en vez de copiarlas); (2) que la
+  calidad edite el módulo y regenere, o que la skill diga que tras la calidad manda el html; (3) siguen pendientes la
+  regla de interiores y `costura<ep>.mjs` dentro del workflow (del 49).
