@@ -141,23 +141,23 @@ Tres Shorts verticales (1080×1920) sacados del vídeo, con la imagen en cuadrad
 principal, su pista en español (`-es.m4a`) y los subtítulos en los dos idiomas. Súbelos después del vídeo largo y
 enlázalo en cada uno («Vídeo relacionado»).
 
-### Short 1 · El libro que solo guardó Etiopía · tramo 0.0-56.70
+### Short 1 · El libro que solo guardó Etiopía · tramo 0.0-4.01,28.85-71.93
 - **EN:** The Bible Quotes This Book, but It's Not in Yours #Shorts
 - **ES:** La Biblia cita este libro, pero no está en la tuya #Shorts
-- **EN:** The book of the fallen angels and the giants, quoted in the New Testament, and for a thousand years Europe only knew it had existed. Then, in 1770, a Scotsman in Ethiopia held the whole thing in his hands. The whole story is in the linked video. #BookOfEnoch #History #ASKAtom #Shorts
-- **ES:** El libro de los ángeles caídos y los gigantes, citado en el Nuevo Testamento, y durante mil años Europa solo supo que había existido. Hasta que, en 1770, un escocés en Etiopía lo tuvo entero en las manos. La historia entera, en el vídeo enlazado. #LibroDeEnoc #Historia #ASKAtom #Shorts
+- **EN:** In 1770, in Ethiopia, a Scotsman finally held the whole Book of Enoch in his hands, the book of the fallen angels that the New Testament quotes and Europe had lost for a thousand years. The whole story is in the linked video. #BookOfEnoch #History #ASKAtom #Shorts
+- **ES:** En 1770, en Etiopía, un escocés tuvo por fin en las manos el Libro de Enoc entero, el libro de los ángeles caídos que cita el Nuevo Testamento y que Europa llevaba mil años sin ver. La historia entera, en el vídeo enlazado. #LibroDeEnoc #Historia #ASKAtom #Shorts
 
-### Short 2 · El puzle de Qumrán · tramo 631.72-685.58
-- **EN:** He Found the Book of Enoch in a Pile of Scraps #Shorts
-- **ES:** Encontró el Libro de Enoc en un montón de trocitos #Shorts
-- **EN:** Thousands of parchment scraps, some no bigger than a fingernail, and a priest with tweezers doing a puzzle without the picture on the box, until one day he recognized the words: the Book of Enoch in its original language, from around 200 BC. The whole story is in the linked video. #BookOfEnoch #DeadSeaScrolls #ASKAtom #Shorts
-- **ES:** Miles de trocitos de pergamino, algunos no más grandes que una uña, y un sacerdote con pinzas haciendo un puzle sin la foto de la caja, hasta que un día reconoció las frases: el Libro de Enoc en su lengua original, de hacia el 200 a. C. La historia entera, en el vídeo enlazado. #LibroDeEnoc #MarMuerto #ASKAtom #Shorts
+### Short 2 · ¿Cómo se fecha un pergamino? · tramo 700.46-746.32
+- **EN:** How Do You Date a 2,000-Year-Old Scrap? #Shorts
+- **ES:** ¿Cómo se fecha un trozo de 2.000 años? #Shorts
+- **EN:** Handwriting changes like fashion, carbon 14 tells when the animal behind the parchment died, and in 2025 an AI named Enoch learned to date the Dead Sea Scrolls. The whole story is in the linked video. #DeadSeaScrolls #BookOfEnoch #ASKAtom #Shorts
+- **ES:** La letra cambia como la moda, el carbono 14 dice cuándo murió el animal del pergamino y en 2025 una IA llamada Enoch aprendió a fechar los manuscritos del mar Muerto. La historia entera, en el vídeo enlazado. #MarMuerto #LibroDeEnoc #ASKAtom #Shorts
 
-### Short 3 · Los esqueletos gigantes · tramo 746.42-774.44,809.12-828.27
+### Short 3 · Los esqueletos gigantes · tramo 746.42-806.10
 - **EN:** Where Do the Giant Skeleton Photos Come From? #Shorts
 - **ES:** ¿De dónde salen las fotos de esqueletos gigantes? #Shorts
-- **EN:** Real giants, huge skeletons hidden by governments, "the truth the church doesn't want you to know." Those photos were born in a photo-editing contest in 2002, and "forbidden" is exactly what makes them sell. The whole story is in the linked video. #BookOfEnoch #Nephilim #ASKAtom #Shorts
-- **ES:** Gigantes de verdad, esqueletos enormes escondidos por los gobiernos, «la verdad que la Iglesia no quiere que sepas». Esas fotos nacieron en un concurso de retoque fotográfico de 2002, y lo «prohibido» es justo lo que las hace vender. La historia entera, en el vídeo enlazado. #LibroDeEnoc #Nefilim #ASKAtom #Shorts
+- **EN:** Those viral giant skeletons were born in a photo-editing contest in 2002. But one piece of the story is real: a stone on Mount Hermon, found in 1869, that speaks of an oath. The whole story is in the linked video. #BookOfEnoch #Nephilim #ASKAtom #Shorts
+- **ES:** Esos esqueletos gigantes virales nacieron en un concurso de retoque fotográfico de 2002. Pero una pieza de la historia es real: una piedra en el monte Hermón, hallada en 1869, que habla de un juramento. La historia entera, en el vídeo enlazado. #LibroDeEnoc #Nefilim #ASKAtom #Shorts
 
 ## Avisos
 
