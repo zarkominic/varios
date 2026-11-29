@@ -16,12 +16,12 @@
 // 2 · «and today, in a mountain church» (fondo local: la escuela bajo el árbol del recinto): el maestro explica y los
 //   alumnos leen en voz alta; en «a young student» llega el joven con su pergamino y se sienta; en «schools» el maestro
 //   señala con el bastón.  3 · «learns to read in Ge'ez» (etiopia·iglesia·pagina, 2.º uso, otra página: la de la derecha
-//   es de texto): el índice del alumno (T.brazo) sigue los renglones, que se vuelven de oro; en «Hennok» el renglón brilla
-//   con su órbita.  4 · «from parchments his monastery has kept» (fondo local: el tesoro del monasterio): el monje abre
+//   es de texto; la izquierda, repintada con renglones abstractos): el índice del alumno (T.brazo) sigue los renglones, que se vuelven de oro; en «Hennok» el renglón brilla
+//   con su órbita.  4 · «from parchments his monastery has kept» (fondo local: el tesoro del monasterio, la telaraña en el rincón de la izquierda): el monje abre
 //   el arcón en «monastery», saca un códice y se lo da al alumno en «centuries».  5 · «And because time, damp and fire»
-//   (fondo local, inserto: la hornacina de los libros): en «time» cae polvo y sale la polilla (reloj), en «damp» la gota
+//   (fondo local, inserto: la hornacina de adobe, con desconchones, hollín, la bolsa colgada y un rollo en la balda): en «time» cae polvo y sale la polilla (reloj), en «damp» la gota
 //   cae en la tapa y la mancha crece (gota), en «fire» una corriente aviva la vela (llama); en «threaten» tiemblan en
-//   rojo y en «books» una mano aparta la vela.  6 · «for years now, Ethiopian teams» (fondo local: la sala de
+//   rojo y en «books» la mano (T.brazo con codo) coge el candelero y lo aparta.  6 · «for years now, Ethiopian teams» (fondo local: la sala de
 //   digitalización en Adís): la archivera de fuera enseña en el portátil en «trained»; en «equipped» se abre la caja del
 //   sello del globo y la fotógrafa saca la cámara; en «abroad» dispara de prueba.  7 · «have been climbing» (fondo local:
 //   el sendero tallado en la pared de la amba): el equipo sube con la maleta, el trípode y la mula; el monje saluda desde
@@ -368,8 +368,20 @@ const paginaTexto = (t) => {
   for (const [x0, x1] of [[170, 206], [212, 248]]) for (let k = 0; k < 18; k++) { const y = 50 + k * 5, rojo = k === 0 || k === 9; let x = x0;
     while (x < x1 - 1) { const w = 2 + ri(hh(x, k, 32) * 3); for (let i = 0; i < w && x + i < x1; i++) { R.pset(x + i, y, rojo ? H('#b02a24') : H('#2a1e18')); if (hh(x + i, y, 33) > 0.4) R.pset(x + i, y + 1, rojo ? H('#b02a24') : H('#2a1e18')); } x += w + 1 + (hh(x, k, 34) > 0.8 ? 2 : 0); } }
 };
+// la página izquierda, repintada con renglones abstractos (bloques y rayas, sin formas de letra), como la derecha
+const paginaIzq = () => {
+  for (let y = 44; y <= 143; y++) for (let x = 64; x <= 151; x++) R.pset(x, y, rampa(PERG, 2.6 + (hh(x >> 2, y >> 2, 35) - 0.5) * 0.5 + (x < 68 ? -0.6 : 0) + (x > 147 ? -0.4 : 0) + (hh(x >> 3, y >> 3, 36) < 0.05 ? -0.5 : 0), x, y));
+  R.pset(96, 120, H('#8a6a4a'));   // el agujerito del pergamino
+  for (const [x0, x1, c2] of [[72, 110, 0], [115, 150, 1]]) for (let k = 0; k < 18; k++) { const y = 50 + k * 5, rojo = k < 2 || k === 9 || (k === 15 && c2), tinta = rojo ? H('#b02a24') : H('#2a1e18');
+    for (let x = x0; x <= x1; x++) R.pset(x, y + 2, mez(R.pget(x, y + 2), H('#a8946c'), 0.35));   // el pautado
+    let x = x0 + (k === 0 && !c2 ? 6 : 0); const fin = k === 17 && c2 ? x0 + 20 : x1;
+    while (x < fin - 1) { const w = 2 + ri(hh(x, k + c2 * 20, 37) * 3); for (let i = 0; i < w && x + i < fin; i++) { R.pset(x + i, y, tinta); if (hh(x + i, y, 38) > 0.4) R.pset(x + i, y + 1, tinta); } x += w + 1 + (hh(x, k, 39) > 0.8 ? 2 : 0); } }
+  // la inicial del primer renglón: un bloque rojo con su punto de oro
+  R.rect(72, 49, 76, 53, H('#b02a24')); R.pset(74, 51, H('#e8b830'));
+};
 const e3 = (t) => {
   const g = T.etiopia(R, t, { encuadre: 'iglesia', camara: 'pagina', flash: false });
+  paginaIzq();
   paginaTexto(t);
   // el índice sigue los cinco últimos renglones de la 1.ª columna (y 115–135), uno por segundo
   const L = Math.max(0, Math.min(4.999, (t - en('henok', 0.2464)) / ((en('henok', 0.3875) - en('henok', 0.2464)) / 5))), k = Math.floor(L), f = L - k, ry = 115 + k * 5, fx = ri(72 + f * 36), henok = t > en('henok', 0.3170);
@@ -407,7 +419,9 @@ const fondoE4 = () => capa('e4', () => {
   R.rect(203, 86, 207, 95, H('#ece4cc')); R.rect(206, 86, 207, 95, H('#c8bca0'));
   // la estera bajo el arcón y la telaraña del rincón
   for (let y = 150; y < 168; y++) for (let x = 110 - (y - 150); x < 246 + (y - 150); x++) R.pset(x, y, ((x >> 1) + (y >> 1)) % 2 ? H('#b89a5a') : H('#9a7c44'));
-  for (let a = 0; a < 6; a++) R.linea(300, 14, ri(300 + Math.cos(a * 0.3 + 1.6) * 30), ri(14 + Math.sin(a * 0.3 + 1.6) * 30), H('#6a6258'));
+  { const pt = (a, r) => [ri(Math.cos(a * 0.3) * r), ri(14 + Math.sin(a * 0.3) * r)];   // la telaraña, en el rincón de la izquierda (fuera de la zona de Atom)
+    for (let a = 0; a < 6; a++) R.linea(0, 14, ...pt(a, 26), H('#6a6258'));
+    for (const r of [8, 15, 22]) for (let a = 0; a < 5; a++) R.linea(...pt(a, r), ...pt(a + 1, r - 1), H('#5a544c')); }
 });
 const arcon = (a) => { // el arcón: x 148–208, base y 150; a 0 cerrado … 1 abierto
   R.rect(147, 126, 209, 151, K);
@@ -445,8 +459,25 @@ const fondoE5 = () => capa('e5', () => {
   for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { let v = 2.6 + (hh(x >> 2, y >> 2, 51) - 0.5) * 0.5 + (hh(x, y, 52) - 0.5) * 0.3 - Math.max(0, Math.hypot(x - 160, y - 90) / 260) * 0.8;
     const hum = Math.hypot((x - 200) * 0.8, y - 30); if (hum < 40) v -= (1 - hum / 40) * 0.8; R.pset(x, y, rampa(RAM('#5a4a38', '#7a6a54', '#9a8a70', '#b8aa8c', '#d4c8aa'), v, x, y)); }
   for (const [x, y, l, s] of [[40, 20, 30, 1], [280, 110, 26, 2], [20, 140, 20, 3]]) { let px = x, py = y; for (let i = 0; i < l; i++) { R.pset(px, py, H('#4a3a2a')); px += hh(i, 1, s) > 0.5 ? 1 : 0; py += 1; } }
-  // la hornacina en arco
-  pintaArco(54, 266, 36, 150, (x, y) => R.pset(x, y, rampa(RAM('#2a2018', '#3a2e22', '#4e4030', '#625240'), 1.6 + (y - 36) * 0.012 + (hh(x >> 2, y >> 2, 53) - 0.5) * 0.4 - (x > 230 ? 0.4 : 0), x, y)));
+  // los desconchones: el enlucido caído deja ver el adobe (hiladas con su llaga), con el borde en luz y sombra
+  const ADO = RAM('#4a2e1c', '#6a4430', '#86583e', '#a0704e');
+  for (const [cx, cy, rx, ry, sem] of [[22, 28, 18, 11, 61], [296, 122, 20, 13, 62], [118, 20, 14, 8, 63], [40, 150, 12, 7, 64]]) for (let y = cy - ry - 3; y <= cy + ry + 3; y++) for (let x = cx - rx - 3; x <= cx + rx + 3; x++) {
+    if (x < 0 || x > 319 || y < 15 || y > 179) continue; const d = Math.hypot((x - cx) / rx, (y - cy) / ry) + (hh(x >> 1, y >> 1, sem) - 0.5) * 0.35;
+    if (d < 1) { const f = Math.floor(y / 5), lla = (x + (f % 2) * 5) % 10 === 0 || y % 5 === 0; R.pset(x, y, lla ? H('#3a2a1c') : rampa(ADO, 2 + (hh(x >> 2, f, sem) - 0.5) * 1.2 - (d > 0.8 ? 0.8 : 0), x, y)); }
+    else if (d < 1.14) R.pset(x, y, y < cy ? H('#4a3a2a') : H('#e4d8bc')); }
+  // el humo de siglos de velas: el hollín sube por la pared de encima del arco
+  for (let y = 15; y < 40; y++) for (let x = 150; x < 272; x++) { const a = (1 - Math.abs(x - 214) / 58) * (1 - (y - 15) / 30) * 0.5 + (hh(x >> 2, y >> 2, 65) - 0.5) * 0.15; if (a > di(x, y) * 0.6) R.pset(x, y, mez(R.pget(x, y), H('#3a3026'), Math.min(0.45, a))); }
+  // la bolsa de cuero (mahdar) colgada de una clavija a la izquierda
+  R.disco(34, 44, 1, H('#3a2414')); R.linea(34, 44, 27, 52, H('#3a2414')); R.linea(34, 44, 41, 52, H('#3a2414'));
+  R.rect(26, 52, 42, 68, K); for (let j = 53; j < 68; j++) for (let i = 27; i < 42; i++) R.pset(i, j, rampa(RAM('#3a2010', '#5a3418', '#7a4a24', '#9a6230'), 2 + (i < 30 ? 0.8 : 0) - (j - 52) * 0.04 + ((i * 3 + j) % 6 === 0 ? -0.6 : 0), i, j));
+  R.rect(26, 52, 42, 57, H('#4a2814')); R.linea(26, 57, 42, 57, K); R.pset(34, 58, H('#c8a040')); for (let j = 60; j < 68; j += 3) R.pset(28, j, H('#c8a040'));
+  for (let x = 27; x < 42; x++) for (let y = 69; y < 72; y++) if ((x + y) % 2) R.pset(x, y, mez(R.pget(x, y), K, 0.3));   // su sombra
+  // la hornacina en arco: el fondo de adobe, con sus hiladas, el hollín encima de la vela y la penumbra del fondo
+  pintaArco(54, 266, 36, 150, (x, y) => { const f = Math.floor((y - 46) / 7), lla = y > 46 && ((y - 46) % 7 === 0 || (x + (f % 2) * 8) % 16 === 0), hol = Math.max(0, 1 - Math.hypot((x - 258) * 1.6, y - 60) / 50);
+    R.pset(x, y, rampa(RAM('#1e1610', '#2a2018', '#3a2e22', '#4e4030', '#625240', '#76644e'), 1.9 + (y - 36) * 0.012 + (hh(x >> 3, f, 53) - 0.5) * 0.7 + ((y - 46) % 7 === 1 ? 0.35 : 0) - (lla ? 0.9 : 0) - (x > 230 ? 0.4 : 0) - (x < 80 ? 0.5 : 0) - hol * 1.4, x, y)); });
+  // una telaraña en el rincón alto de la izquierda del arco
+  for (let a = 0; a < 5; a++) R.linea(62, 47, ri(62 + Math.cos(a * 0.38) * 16), ri(47 + Math.sin(a * 0.38) * 16), H('#8a7c66'));
+  for (const r of [6, 11]) for (let a = 0; a < 4; a++) R.linea(ri(62 + Math.cos(a * 0.38) * r), ri(47 + Math.sin(a * 0.38) * r), ri(62 + Math.cos((a + 1) * 0.38) * r), ri(47 + Math.sin((a + 1) * 0.38) * r), H('#7a6c58'));
   marcoArco(54, 266, 36, 150, 4, RAM('#6a5a44', '#8a7a60', '#aa9a7c', '#c8b898', '#e0d4b8'));
   // la viga de arriba, con la grieta por la que gotea
   for (let y = 36; y < 46; y++) for (let x = 58; x < 262; x++) R.pset(x, y, (y - 36) % 10 === 9 ? K : rampa(NOGAL, 2.2 + Math.sin(x * 0.08 + y) * 0.4 + (y === 37 ? 0.8 : 0), x, y));
@@ -482,19 +513,21 @@ const e5 = (t) => {
     for (let k = 0; k < ri(g * 8); k++) R.pset(ri(190 + hh(k, 1, 56) * 12), ri(76 + hh(k, 2, 56) * 12), H('#6a8a4a'));
     if (t < humedad + 0.3) for (let k = 0; k < 6; k++) R.pset(ri(196 + Math.cos(k) * (t - humedad) * 30), ri(78 - Math.abs(Math.sin(k)) * (t - humedad) * 20), H('#d8e8f4'));
     if ((t * 1.2) % 1 < 0.6) R.disco(196, 47, 1, H('#a8c8e0')); }
-  // el fuego: la vela de la derecha; en «fire» una corriente la aviva hacia los libros
-  R.rect(250, 128, 266, 140, K); R.rect(251, 129, 265, 139, H('#8a6a30')); R.rect(251, 129, 265, 130, H('#c8a050'));
-  R.rect(254, 106, 262, 128, K); R.rect(255, 107, 261, 128, H('#ece4cc')); R.rect(260, 107, 261, 128, H('#c8bca0'));
+  // el fuego: la vela de la derecha; en «fire» una corriente la aviva hacia los libros; en «books» la mano la aparta (dx)
+  const llega = ease(tramo(t, en('henok', 0.5960), en('henok', 0.6020))), dx = ri(ease(tramo(t, en('henok', 0.6020), en('henok', 0.6100))) * 12);
+  // el rollo de pergamino tumbado en la balda, entre el códice y la vela
+  R.rect(224, 133, 244, 139, K); for (let x = 225; x < 244; x++) for (let y = 134; y < 139; y++) R.pset(x, y, y === 134 ? H('#f4e8c4') : y === 138 ? H('#b8a070') : H('#e4d2a4')); R.disco(244, 136, 3, K); R.disco(244, 136, 2, H('#d8c494')); R.pset(244, 136, H('#8a6a40')); R.linea(232, 133, 232, 139, H('#b02a24'));
+  R.rect(250 + dx, 128, 266 + dx, 140, K); R.rect(251 + dx, 129, 265 + dx, 139, H('#8a6a30')); R.rect(251 + dx, 129, 265 + dx, 130, H('#c8a050'));
+  R.rect(254 + dx, 106, 262 + dx, 128, K); R.rect(255 + dx, 107, 261 + dx, 128, H('#ece4cc')); R.rect(260 + dx, 107, 261 + dx, 128, H('#c8bca0'));
   const aviva = tramo(t, fuego, fuego + 0.25) * (1 - tramo(t, fuego + 1.6, fuego + 2.4)), inc = aviva * 6;
-  luzCalida(258, 98, 30 + aviva * 14, t, 0.6 + aviva * 0.4);
-  const hl = 7 + ri(aviva * 7); for (let j = 0; j < hl; j++) { const s = ri(-inc * (j / hl) + Math.sin(t * 13 + j) * (j / hl) * 1.2), w = j < 3 ? 2 : j < hl - 3 ? 1 : 0; for (let i = -w; i <= w; i++) R.pset(258 + i + s, 104 - j, j < 3 ? H('#fff4c0') : j < hl - 3 ? H('#ffc040') : H('#e87020')); }
-  if (aviva > 0.3) chispas(250, 96, 16, 22, t, 6, H('#ffc060'), 7);
+  luzCalida(258 + dx, 98, 30 + aviva * 14, t, 0.6 + aviva * 0.4);
+  const hl = 7 + ri(aviva * 7); for (let j = 0; j < hl; j++) { const s = ri(-inc * (j / hl) + Math.sin(t * 13 + j) * (j / hl) * 1.2), w = j < 3 ? 2 : j < hl - 3 ? 1 : 0; for (let i = -w; i <= w; i++) R.pset(258 + dx + i + s, 104 - j, j < 3 ? H('#fff4c0') : j < hl - 3 ? H('#ffc040') : H('#e87020')); }
+  if (aviva > 0.3) chispas(250 + dx, 96, 16, 22, t, 6, H('#ffc060'), 7);
   // los tres símbolos, uno por amenaza, y en «threaten» tiemblan en rojo
   const tiembla = t > en('henok', 0.5863) ? ri(Math.sin(t * 40)) : 0, rojo = t > en('henok', 0.5863) ? H('#ff8a6a') : H('#fff4c0');
   icono('reloj', 88 + tiembla, 62, t, tiempo, rojo, 3); icono('gota', 178 + tiembla, 58, t, humedad, t > en('henok', 0.5863) ? H('#ff8a6a') : H('#a8d0f0'), 3); icono('llama', 246 + tiembla, 58, t, fuego, t > en('henok', 0.5863) ? H('#ff8a6a') : H('#ffc040'), 3);
-  // en «books» una mano aparta la vela de los libros
-  const ap = ease(tramo(t, en('henok', 0.6007), en('henok', 0.6201)));
-  if (ap > 0) T.brazo(R, 330, 170, ri(lerp(318, 276, ap)), ri(lerp(150, 132, ap)), '#e8e0d0', -1, { codo: [ri(lerp(326, 300, ap)), ri(lerp(166, 150, ap))] });
+  // en «books» la mano (T.brazo, con el codo doblado, desde el borde derecho) coge el candelero y lo aparta de los libros
+  if (llega > 0) { const wx = ri(lerp(330, 278, llega)) + dx, wy = ri(lerp(150, 134, llega)); T.brazo(R, wx + 44, wy + 12, wx, wy, '#e8e0d0', -1, { codo: [wx + 18, wy + 24] }); }
 };
 
 // ══ E6 · la sala de digitalización (fondo local): la archivera de fuera enseña; llega la caja con la cámara ══

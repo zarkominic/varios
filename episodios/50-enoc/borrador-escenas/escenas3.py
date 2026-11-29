@@ -1089,6 +1089,20 @@ const g9 = (t) => {
 // «no peace… no forgiveness» se les va apagando la luz uno a uno y bajan las alas; en «abandoned heaven» la rendija de
 // luz del cielo se cierra ──
 const VIG10 = [[158, 150], [184, 155], [212, 148], [240, 156], [268, 151]];
+// un ángel que se apaga (ap 0–1) sin recuadro: se pinta sin halo para saber qué píxeles son la figura; luego con halo;
+// el halo se funde hacia el fondo de antes y la figura pasa a pizarra azulada que guarda el sombreado de sus plumas
+const angelApaga = (x, s, t, o, ap) => { if (ap <= 0) { angel(x, s, t, o); return; }
+  const x0 = Math.max(0, ri(x) - 30), x1 = Math.min(319, ri(x) + 30), y0 = Math.max(0, ri(s) - 54), y1 = Math.min(179, ri(s) + 12), w = x1 - x0 + 1, b = B();
+  const antes = new Uint32Array(w * (y1 - y0 + 1));
+  for (let y = y0; y <= y1; y++) for (let xx = x0; xx <= x1; xx++) antes[(y - y0) * w + xx - x0] = b[y * 320 + xx];
+  angel(x, s, t, { ...o, halo: false });
+  const fig = new Uint8Array(antes.length);
+  for (let y = y0; y <= y1; y++) for (let xx = x0; xx <= x1; xx++) { const i = (y - y0) * w + xx - x0; if (b[y * 320 + xx] !== antes[i]) fig[i] = 1; b[y * 320 + xx] = antes[i]; }
+  angel(x, s, t, o);
+  const P0 = H('#262c46'), P1 = H('#7c86aa');
+  for (let y = y0; y <= y1; y++) for (let xx = x0; xx <= x1; xx++) { const i = (y - y0) * w + xx - x0, j = y * 320 + xx, p = b[j]; if (p === antes[i] && !fig[i]) continue;
+    if (fig[i]) b[j] = mez(p, mez(P0, P1, lum(p) / 255), ap * 0.85); else b[j] = mez(p, antes[i], ap); }
+};
 const g10Fijo = () => {
   cieloT(0, 128, RAM('#2a3050', '#4a5070', '#7a7c90', '#a8a4a8', '#d8c8b0', '#f0e0c0'), [56, 112, 100, 1.4]);
   // el valle con niebla a la izquierda, abajo, y el río
@@ -1107,7 +1121,7 @@ const g10 = (t) => {
   const ci = ease(tramo(t, @G(46.9), @G(47.6))), w = 6 * (1 - ci); if (w > 0.3) { R.halo(196, 36, 18 * (1 - ci) + 4, [H('#8a8aa8'), H('#c8c8e0'), H('#f0f0ff'), H('#ffffff')], 1); R.rect(ri(196 - w / 2), 18, ri(196 + w / 2), 54, H('#fffbe8')); }
   for (let k = 0; k < 3; k++) pajaro(((t * 10 + k * 90) % 360) - 20, 60 + k * 8 + Math.sin(t * 2 + k) * 2, t, H('#3a3a4a'), k);
   // los Vigilantes: se apagan uno a uno
-  VIG10.forEach(([x, s], k) => { const ap = ease(tramo(t, @G(44.4) + k * 0.55, @G(45.2) + k * 0.55)); angel(x, s, t + k * 0.5, { dir: -1, senala: false, alas: 1 - ap * 0.6 }); atenua(x - 18, s - 44, x + 18, s, ap * 0.75, H('#2a3050')); });
+  VIG10.forEach(([x, s], k) => { const ap = ease(tramo(t, @G(44.4) + k * 0.55, @G(45.2) + k * 0.55)); angelApaga(x, s, t + k * 0.5, { dir: -1, senala: false, alas: 1 - ap * 0.6 }, ap > 0 && ap < 1 ? Math.min(1, ap + Math.sin(t * 22 + k) * 0.12) : ap); });
   // Enoc llega con el rollo, lo abre y lee con pena
   const u = ease(tramo(t, @G(43.3), @G(44.6))), abre = t > @G(44.4);
   const a = R.actor(EN.enocEN, ri(lerp(-16, 100, u)), 152, t, { dir: 1, anda: u > 0 && u < 1, sostiene: abre ? [124, 132] : true, habla: abre && t < @G(47.5) && parp(t, 8), triste: t > @G(45.3) });
@@ -1298,7 +1312,8 @@ CAB_GIG = r'''// en-gigantes (frases 10–11; sin cartela ni barra: el mito). Tr
 //   izquierda) y en «carry it» enrolla y se va.  7 · («Picture») El río: llega y se sienta en «river»; lo abre en
 //   «mountain».  8 · («reading») Bajo el sauce: lee en voz alta; se duerme en «falls asleep»; nube de sueño en «dreaming».
 // 9 · («he rises») La subida: destello en «crystal», llamas en «fire», la puerta se cierra en «no».  10 · («There will
-//   be») La ladera al alba: los cinco se apagan uno a uno; la rendija del cielo se cierra en «abandoned heaven».
+//   be») La ladera al alba: los cinco se apagan uno a uno (sin recuadro: el halo se funde y la figura pasa a pizarra);
+//   la rendija del cielo se cierra en «abandoned heaven».
 // 11 · («The same sentence») El códice se abre en «already announced»: la puerta cerrada y la ola.  12 · («the great
 //   flood») La tormenta: rayo, el río crece; en «clean» el claro y el verde.  13 · («It's the story») El palacio: Enoc
 //   alza la carta en «letter», la baja en «deep down»; la puerta se cierra del todo en «refused» (ÚLTIMO PLANO).'''

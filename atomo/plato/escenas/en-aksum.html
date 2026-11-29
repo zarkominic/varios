@@ -11,8 +11,10 @@
 <script type="module">
 // en-aksum (frase 15; sin cartela; años 340 → 480 → 600). Seis planos:
 // 1 · Aksum (etiopia·aksum·general): llega un viajero con su burro; en «Christian» el diácono alza la cruz.
-// 2 · «monks translate» (traductores): los renglones viajan del griego al ge'ez; en «Enoch travels with it» entra el
-//   libro de Enoc y se queda en la mesita, brillando.
+// 2 · «monks translate» (traductores): los renglones viajan del griego al ge'ez y la página derecha del ge'ez se va
+//   llenando bajo el cálamo del copista; en «Enoch travels with it» entra el libro de Enoc y se queda en la mesita,
+//   brillando. Las páginas de los dos atriles se repintan aquí con renglones de trazos de 1 px (paginasAtril), no con
+//   los signos de bloque del decorado, que se leían como letras.
 // 3 · «Now picture yourself» (fondo local): la senda de las tierras altas con la amba al fondo; el monje camina y Atom le
 //   sigue; en «Debra Damo» un rayo de sol enciende el monasterio.
 // 4 · «on top of a flat mountain» (etiopia·debredamo): el monje llega a la cuerda y sube en «climbing a leather rope»;
@@ -22,7 +24,8 @@
 // 6 · «never knowing» (etiopia·debredamo·taller, ÚLTIMO PLANO): el monje copia mientras llueve; en «never» relampaguea y un estornino
 //   mojado se posa en la ventana y el monje alza la vista y sonríe; en «rest of the world» relampaguea, respinga y el
 //   pájaro se va; moja en el rojo, copia y sopla la tinta en «almost ceased»; un ratón roba una paja junto al gato dormido
-//   (todo acaba antes de 36,5 s: el último fotograma, que congela en-canon, no cambia).
+//   (todo acaba antes de 36,5 s: el último fotograma, que congela en-canon, no cambia). Las páginas del códice de las
+//   rodillas se repintan aquí con renglones de trazos de 1 px, negros y con rúbricas rojas (no los signos del decorado).
 import * as T from '/atomo/plato/escenas/en-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 const { E, R, M } = await T.preparar('en-aksum');
@@ -851,15 +854,38 @@ const k1 = (t) => {
   const g = pop(t, en('monje', 0.1143), 0.6); if (g > 0) { R.halo(144, 80, 14 * g, [H('#c8a040'), H('#fff0a0')], 0.7 * g); for (let k = 0; k < 4; k++) { const a = k * 1.57 + t; R.linea(144, 80, ri(144 + Math.cos(a) * 10 * g), ri(80 + Math.sin(a) * 10 * g), H('#fff8d0')); } }
   ETD(o, t);
 };
+// ── las páginas de los códices abiertos, repintadas desde la escena: renglones de trazos de 1 px (tramos de 1–4 px
+// con huecos), negros y con rúbricas rojas, como el manuscrito del plano 5; nada de signos sueltos que se lean como
+// letras. renglon(x0, x1, y, c, sem, hasta, fondo): un renglón; devuelve la x a la que llega lo escrito
+const renglon = (x0, x1, y, c, sem, hasta = 1, fondo = c, largo = 4) => { const fin = x0 + (x1 - x0) * hasta; let x = x0, k = 0;
+  while (x <= fin) { const w = 1 + Math.floor(hh(k, y, sem) * largo); for (let i = 0; i < w && x + i <= fin; i++) R.pset(x + i, y, hh(x + i, y, sem + 1) < 0.22 ? mez(c, fondo, 0.4) : c);
+    x += w + 1 + (hh(k, y, sem + 2) < 0.18 ? 1 : 0); k++; } return Math.min(ri(fin), x1); };
+const TINTA = H('#2a1e18'), TINTAR = H('#b02a24'), PERG = H('#ecdcb0'), PERGL = H('#f8ecc8'), PERGS = H('#c8b080');
+// las dos páginas de un libro de atril (centro del lomo ax; páginas y 121–130, como las pinta el decorado); geez: con
+// rúbricas rojas; der: fracción escrita de la página derecha (0–1). Devuelve la punta de lo escrito [x, y]
+const paginasAtril = (ax, geez, der = 1) => {
+  R.poligono([[ax - 15, 130], [ax - 1, 130], [ax - 1, 121], [ax - 14, 122]], PERG); R.poligono([[ax + 1, 130], [ax + 15, 130], [ax + 14, 122], [ax + 1, 121]], PERGL); R.rect(ax, 121, ax, 130, PERGS);
+  R.rect(ax - 2, 122, ax - 2, 130, mez(PERG, PERGS, 0.5)); R.rect(ax + 2, 122, ax + 2, 130, mez(PERGL, PERGS, 0.35));
+  for (let k = 0; k < 4; k++) { const y = 123 + k * 2; renglon(ax - 12, ax - 4, y, geez && k === 0 ? TINTAR : TINTA, 300 + ax + k, 1, PERG, geez ? 3 : 5); }
+  let punta = [ax + 3, 123], n = der * 4;
+  for (let k = 0; k < 4; k++) { const f = cl(n - k, 0, 1), y = 123 + k * 2; if (f <= 0) break; const c = geez && (k === 0 || k === 3) ? TINTAR : TINTA;
+    punta = [renglon(ax + 4, ax + 12, y, c, 320 + ax + k, f, PERGL, geez ? 3 : 5), y]; }
+  return punta;
+};
 // ── K2 · la sala de los traductores (etiopia·aksum·traductores): el de la izquierda lee el griego en voz alta y los
 // renglones viajan como trazos de oro al libro en ge'ez, que el otro copia; en «Enoch travels with it» entra un
 // tercero con el libro de Enoc y lo deja en la mesita, que brilla ──
 const k2 = (t) => {
   const o = { encuadre: 'aksum', camara: 'traductores' }, d = T.etiopia(R, t, o) || {}, gr = d.griego || [122, 126], gz = d.geez || [190, 126];
+  // las páginas, a renglones finos (encima de las del decorado y antes de los monjes): el griego, entero; en el ge'ez la
+  // página derecha se va llenando a medida que llegan los renglones de oro, y el cálamo sigue la punta de lo escrito
+  paginasAtril(gr[0], false);
+  const escrito = 0.25 + 0.75 * tramo(t, en('monje', 0.1845), en('monje', 0.2560)), [pxE, pyE] = paginasAtril(gz[0], true, escrito);
+  const pluma = escrito < 1 ? [pxE + 1, pyE] : [gz[0] + 2, gz[1] - 2];
   const lee = t > en('monje', 0.1762) && t < en('monje', 0.3057);
   R.actor(EN.monjeEN, 100, 150, t, { dir: 1, habla: lee && parp(t, 14), dedo: t > en('monje', 0.1817) && t < en('monje', 0.2038) });
-  R.actor(EN.monjeEN, 212, 150, t, { dir: -1, sostiene: [gz[0] + 6, gz[1] + 2], pal: { M: H('#c89a5a') }, sonrisa: t > en('monje', 0.2726) });
-  if (t > en('monje', 0.1845)) { const s = ri(Math.sin(t * 18)); R.linea(gz[0] + 6 + s, gz[1] + 2, gz[0] + 2 + s, gz[1] - 2, H('#e8e0d0')); }
+  R.actor(EN.monjeEN, 212, 150, t, { dir: -1, sostiene: [pluma[0] + 4, pluma[1] + 4], pal: { M: H('#c89a5a') }, sonrisa: t > en('monje', 0.2726) });
+  if (t > en('monje', 0.1845)) { const s = escrito < 1 ? ri(Math.sin(t * 18)) : 0; R.linea(pluma[0] + 4 + s, pluma[1] + 4, pluma[0] + s, pluma[1], H('#e8e0d0')); R.pset(pluma[0] + s, pluma[1], TINTA); }
   // los renglones viajan del griego al ge'ez (arcos de trazos de oro)
   for (let k = 0; k < 6; k++) { const a = en('monje', 0.1845) + k * 0.6, u = tramo(t, a, a + 1.1); if (u <= 0 || u >= 1) continue;
     { const v = u, x = ri(lerp(gr[0], gz[0], v)), y = ri(lerp(gr[1] - 8, gz[1] - 8, v) - Math.sin(v * Math.PI) * 26); R.halo(x, y, 9, [H('#8a6a2a'), H('#e0b840')], 0.45); }
@@ -989,6 +1015,13 @@ const gorrion = (x, y, t, dir = 1, vuela = false) => { const X = (i) => ri(x + i
   R.pset(X(-3), y - 2, cs); R.pset(X(-3), y - 1, cs); R.pset(X(2), y - 4, H('#3aa0c8')); R.pset(X(2), y - 5, H('#3aa0c8')); R.pset(X(3), y - 5, H('#3aa0c8')); R.pset(X(3), y - 4, H('#f0e8a0')); R.pset(X(4), y - 4, K);
   if (vuela) { const a = Math.sin(t * 40) > 0; R.pset(X(0), y - 4 - (a ? 1 : 0), cs); R.pset(X(-1), y - 5 - (a ? 1 : 0), cs); R.pset(X(-1), y - 1 + (a ? 0 : 1), cs); }
   else { R.pset(X(0), y, K); R.pset(X(1), y, K); R.pset(X(-1), y - 3, cs); } };
+// la página derecha del códice de las rodillas (centro del lomo 141, base 157): cuatro renglones que se escriben con
+// copia (0–1); puntaK6 da la punta de lo escrito sin pintar nada
+const renglonesK6 = (copia, pinta) => { const n = copia * 4; let punta = [144, 148];
+  for (let k = 0; k < 4; k++) { const f = cl(n - k, 0, 1); if (f <= 0) break; const y = 148 + k * 2;
+    punta = [pinta ? renglon(144, 152, y, k === 0 || k === 3 ? TINTAR : TINTA, 360 + k, f, PERGL, 3) : Math.min(152, ri(144 + 8 * f)), y]; }
+  return punta; };
+const puntaK6 = (copia) => renglonesK6(copia, false), paginaK6 = (copia) => renglonesK6(copia, true);
 const k6 = (t) => {
   T.etiopia(R, t, { ...K6O });
   const vivo = t < 36.5, rayo1 = t > en('monje', 0.8605) && t < en('monje', 0.8702), rayo = t > en('monje', 0.9104) && t < en('monje', 0.9203), mira = t > en('monje', 0.8591) && t < en('monje', 0.9032), moja = t > en('monje', 0.9197) && t < en('monje', 0.9390);
@@ -1010,10 +1043,12 @@ const k6 = (t) => {
   if (rayo && vivo) relampago((t < en('monje', 0.9131) || (t > en('monje', 0.9153) && t < en('monje', 0.9181))) ? 1 : 0.4, true);
   // el monje: alza la vista al pájaro, respinga con el trueno, moja en el rojo, copia y sopla la tinta
   const sopla = vivo && t > en('monje', 0.9514) && t < en('monje', 0.9679), sorp = vivo && t > en('monje', 0.9104) && t < en('monje', 0.9225);
-  const om = { dir: 1, sonrisa: (mira || t > en('monje', 0.9693)) && !sorp, sostiene: moja ? [166, 132] : [146, 140], ropa: H('#c8a86a') };
+  // lo que lleva escrito la página derecha del códice y dónde está la punta (el cálamo la sigue mientras escribe)
+  const copia = 0.3 + 0.6 * tramo(t, en('monje', 0.8536), en('monje', 1.0023)), punta = puntaK6(copia), escribe = !moja && !sopla && !sorp && !mira;
+  const om = { dir: 1, sonrisa: (mira || t > en('monje', 0.9693)) && !sorp, sostiene: moja ? [166, 132] : escribe ? [cl(punta[0] + 2, 144, 152), 140] : [146, 140], ropa: H('#c8a86a') };
   if (sorp) { om.sorpresa = true; om.salto = t < en('monje', 0.9156) ? 1 : 0; } if (sopla) om.habla = parp(t, 10);
   sentado(EN.monjeEN, 132, 141, t, om);
-  if (!moja) { const s = ri(Math.sin(t * 16)); R.linea(146 + s, 140, 150 + s, 135, H('#e8d8b0')); }
+  if (!moja && !escribe) { const s = ri(Math.sin(t * 16)); R.linea(146 + s, 140, 150 + s, 135, H('#e8d8b0')); }
   if (sopla) for (let k = 0; k < 4; k++) { const v = ((t - en('monje', 0.9514)) * 2.2 + k / 4) % 1; R.pset(ri(146 + v * 8), ri(128 + v * 9 + Math.sin(v * 9 + k) * 1.5), mez(H('#e8eef4'), H('#8a7a6a'), v)); }
   // el ratón: entra por la derecha, mordisquea una paja junto al gato dormido y huye antes de que despierte
   if (vivo) { const ve = ease(tramo(t, en('monje', 0.9142), en('monje', 0.9335))), hu = tramo(t, en('monje', 0.9817), en('monje', 0.9990));
@@ -1022,7 +1057,15 @@ const k6 = (t) => {
       if (hu <= 0) { R.linea(x - 7, 174, x - 3, 173, H('#d8b868')); R.pset(x - 8, 175, H('#b89848')); }
       else { R.linea(x + 4, 172, x + 8, 171, H('#d8b868')); }
       if (hu > 0 && hu < 0.4) icono('!', x - 2, 160, t, en('monje', 0.9817), H('#fff4c0'), 1); } }
-  T.etiopiaDelante(R, t, { ...K6O, rodillas: [141, 157], copia: 0.3 + 0.6 * tramo(t, en('monje', 0.8536), en('monje', 1.0023)) });
+  T.etiopiaDelante(R, t, { ...K6O, rodillas: [141, 157], copia: 1 });
+  // las páginas del códice de las rodillas, a renglones finos (encima de las del decorado): rúbrica roja arriba, el
+  // resto negro; la derecha se escribe con copia y el cálamo (la paja) sigue la punta de lo escrito
+  { const x = 141, y = 157; R.rect(x - 13, y - 11, x - 1, y - 11, K); R.rect(x + 1, y - 11, x + 13, y - 11, K); R.rect(x - 12, y - 10, x - 2, y - 3, PERG); R.rect(x - 1, y - 10, x - 1, y - 2, PERGS); R.rect(x + 1, y - 10, x + 12, y - 3, PERGL); R.rect(x - 12, y - 2, x + 12, y - 2, PERGS);
+    R.rect(x - 3, y - 9, x - 3, y - 3, mez(PERG, PERGS, 0.5)); R.rect(x + 2, y - 9, x + 2, y - 3, mez(PERGL, PERGS, 0.35));
+    for (let k = 0; k < 4; k++) renglon(x - 11, x - 4, y - 9 + k * 2, k === 0 ? TINTAR : TINTA, 340 + k, 1, PERG, 3);
+    paginaK6(copia);
+    // el cálamo de paja, de la mano a la punta de lo escrito (solo mientras escribe)
+    if (escribe) { const hx = cl(punta[0] + 2, 144, 152), s = ri(Math.sin(t * 16) * 0.6); R.linea(hx + 1, 139, punta[0] + 1 + s, punta[1] - 1, H('#c8a050')); R.pset(hx + 1, 139, H('#946e30')); R.pset(punta[0] + 1 + s, punta[1], TINTA); } }
 };
 
 const año = (t) => t < en('monje', 0.1735) ? 340 : t < en('monje', 0.3415) ? 480 : 600;

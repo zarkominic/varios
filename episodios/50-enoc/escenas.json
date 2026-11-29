@@ -41,7 +41,7 @@
    ],
    "animo": "asombro",
    "golpes": [
-    "bruce"
+    "bruce+18.0"
    ],
    "empieza_con": "corte desde la escena anterior",
    "termina_con": "",
@@ -271,7 +271,7 @@
    ],
    "animo": "asombro",
    "golpes": [
-    "milik"
+    "milik+21.0"
    ],
    "empieza_con": "cartela 1952",
    "termina_con": "",

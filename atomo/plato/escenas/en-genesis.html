@@ -12,8 +12,9 @@
 // en-genesis (frase 5; sin cartela). Siete planos, cada uno con su corte en la palabra de la voz inglesa:
 // 1 · «To understand why that book exists» (fondo local: la mesa del estudio antiguo a la luz de la lámpara): el códice
 //   etíope brilla en «book»; Atom lo señala, va al rollo en «go back» y lo abre en «Genesis»: un renglón se enciende.
-// 2 · «To a long list of ancestors» (judea·escriba·rollo, genealogía): las figuras nacen, tienen hijos y se apagan en
-//   «born», «children» y «dies»; la mano de un niño sigue la lista.
+// 2 · «To a long list of ancestors» (fondo local: el rollo tendido en la mesa visto desde arriba, luz de mañana con sombra
+//   de hojas): el maestro gira el rodillo y la lista corre; cada antepasado nace (oro), tiene al hijo al lado y se apaga
+//   en «born», «children» y «dies»; el dedo del niño sigue al que nace.
 // 3 · «until the list reaches a man named Enoch» (vigilantes·aldea): Enoc sale de casa, el nieto corre a saludarle y en
 //   «365» sus años suben hasta 365.  4 · «As many as the days in a year» (vigilantes·hermon): Enoc sube por la senda al
 //   atardecer, «365 = sol», el nieto le dice adiós en «doesn't die» y en «walked with God» baja la luz que camina con él.
@@ -161,13 +162,115 @@ const g1 = (t) => {
   icono('!', 150, 112, t, en('genesis', 0.0324));
 };
 
-// ── G2 · la fila de antepasados en el rollo (judea·escriba·rollo, genealogía): nacen, tienen hijos y se apagan; un dedo
-// de niño la sigue ──
+// ── G2 · la genealogía vista desde arriba (fondo local): el rollo tendido en la mesa a la luz de la mañana que entra por
+// la ventana (cuarterones y hojas de la higuera en sombra); el maestro gira el rodillo de la derecha y la lista corre hacia
+// la izquierda: cada antepasado nace pequeño (destello de oro), crece, le nace el hijo al lado y se apaga en trazo pálido;
+// el dedo del niño sigue al que nace. Renglones de trazo seguido (sin glifos). Sincronía: «long list» corre el rollo,
+// «born» brillo, «dies» tic ──
+const TABLA2 = RAM('#22150c', '#3a2614', '#563a20', '#72502c', '#8e6638', '#aa7e48', '#c49a5e');
+const PERG2 = RAM('#4a3420', '#6e5236', '#8e7050', '#ae9068', '#c8ac80', '#dcc496', '#ecdab0');
+const G2X0 = 40, G2X1 = 280, G2Y0 = 62, G2Y1 = 136, G2RP = 160, G2SUELO = 111;
+const G2EDAD = ['930', '912', '905', '910', '895', '962', '365'];
+const g2Fijo = () => {
+  // la mesa: tablones a lo largo con vetas, nudos, juntas a tope y clavos
+  for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const tb = Math.floor((y + 6) / 21), ly = (y + 6) % 21, jx = 40 + ri(hh(tb, 1, 21) * 220);
+    let v = 1.9 + (hh(x >> 3, tb, 22) - 0.5) * 0.5 + (hh(x, y, 23) - 0.5) * 0.45;
+    if (Math.sin(y * 0.95 + Math.sin(x * 0.035 + tb * 2.1) * 2.6 + tb) > 0.8) v -= 0.7;
+    const nx = x - (30 + ri(hh(tb, 2, 21) * 260)), ny = ly - 10, nd = Math.hypot(nx / 3, ny); if (nd < 3.2) v -= (nd < 1.2 ? 1.3 : (Math.floor(nd * 2) % 2 ? 0.7 : 0.1));
+    if (ly === 0) v = 0.3; else if (ly === 1) v += 0.7; else if (ly === 20) v -= 0.6;
+    if (x === jx && ly > 0) v = 0.4; else if (x === jx + 1 && ly > 0) v += 0.4;
+    R.pset(x, y, rampa(TABLA2, v, x, y)); }
+  for (let tb = 0; tb < 10; tb++) { const jx = 40 + ri(hh(tb, 1, 21) * 220), y = tb * 21 - 6 + 10; for (const dx of [-4, 5]) { R.pset(jx + dx, y, H('#1a1410')); R.pset(jx + dx - 1, y - 1, H('#7a7a80')); } }
+  // la sombra del rollo y de sus rodillos (la luz viene de arriba a la izquierda)
+  const somb = (x0, y0, x1, y1) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (x >= 0 && x < 320 && y >= 0 && y < 180) R.pset(x, y, mez(R.pget(x, y), H('#0e0806'), 0.45)); };
+  somb(G2X0 + 3, G2Y1 + 1, G2X1 + 3, G2Y1 + 4); somb(23, 142, 44, 147); somb(283, 142, 304, 147); somb(295, 60, 300, 142); somb(30, 145, 36, 160); somb(290, 145, 296, 160);
+  // arriba: el estuche de cuero de otro rollo (en diagonal), la lámpara apagada y el cuenco de dátiles
+  R.poligono([[62, 44], [140, 32], [143, 41], [65, 53]], H('#120a06')); R.poligono([[60, 41], [138, 29], [140, 37], [62, 49]], K); R.poligono([[61, 42], [138, 30], [139, 36], [62, 48]], H('#7a4424'));
+  R.linea(62, 43, 138, 31, H('#a8683a')); R.linea(62, 47, 139, 35, H('#4a2814')); for (const u of [0.25, 0.7]) { const x = ri(lerp(61, 139, u)), y = ri(lerp(42, 30, u)); R.linea(x, y, x + 1, y + 6, H('#c8a050')); R.linea(x + 1, y, x + 2, y + 6, H('#8a6a2a')); }
+  R.disco(138, 33, 4, K); R.disco(138, 33, 3, H('#5a3018')); R.pset(137, 32, H('#9a6038'));
+  R.disco(203, 33, 9, H('#120a06')); R.disco(200, 30, 9, K); R.disco(200, 30, 8, H('#a8643a')); R.poligono([[206, 26], [216, 29], [216, 32], [206, 34]], K); R.poligono([[207, 27], [215, 30], [215, 31], [207, 33]], H('#a8643a'));
+  R.disco(200, 30, 3, K); R.disco(200, 30, 2, H('#2a1a10')); R.pset(214, 30, H('#1a1010')); R.pset(215, 30, H('#3a2a20')); R.disco(197, 27, 2, H('#c88458')); R.pset(196, 26, H('#e8b080'));
+  R.disco(247, 33, 13, H('#120a06')); R.disco(244, 30, 12, K); R.disco(244, 30, 11, H('#9a5a30')); R.disco(244, 30, 9, H('#6a3a1c')); R.disco(240, 26, 2, H('#c07848'));
+  for (let k = 0; k < 9; k++) { const a = k * 2.4, r = 2 + (k % 3) * 2.2, x = ri(244 + Math.cos(a) * r), y = ri(30 + Math.sin(a) * r); R.disco(x, y, 2, H('#2a120a')); R.pset(x, y, H('#6a2e14')); R.pset(x - 1, y - 1, H('#a85a2a')); R.pset(x + 1, y, H('#4a1e0e')); }
+  // abajo: el tintero, los cálamos, la piedra pómez, unos dátiles sueltos y un higo
+  R.disco(73, 167, 9, H('#120a06')); R.disco(70, 164, 9, K); R.disco(70, 164, 8, H('#7a4a2a')); R.disco(68, 162, 4, H('#9a6a42')); R.disco(70, 164, 4, K); R.disco(70, 164, 3, H('#140c10'));
+  for (let k = 0; k < 3; k++) { const y0 = 171 - k * 3, x1 = 142 - k * 6; R.linea(92 + k * 2, y0 + 2, x1 + 1, y0 - 11, H('#120a06')); R.linea(92 + k * 2, y0, x1, y0 - 13, K); R.linea(93 + k * 2, y0, x1, y0 - 12, H(k % 2 ? '#d8c088' : '#b8a068')); R.pset(92 + k * 2, y0 + 1, H('#2a1a14')); }
+  R.disco(155, 172, 5, H('#120a06')); R.disco(153, 170, 5, K); R.disco(153, 170, 4, H('#b8b0a0')); R.pset(151, 168, H('#e0d8c8')); R.pset(155, 171, H('#8a8478')); R.pset(152, 171, H('#9a9488'));
+  for (const [x, y] of [[246, 170], [253, 174], [240, 175]]) { R.disco(x + 1, y + 1, 2, H('#120a06')); R.disco(x, y, 2, H('#2a120a')); R.pset(x, y, H('#6a2e14')); R.pset(x - 1, y - 1, H('#a85a2a')); }
+  R.disco(264, 168, 6, H('#120a06')); R.disco(262, 166, 6, K); R.disco(262, 166, 5, H('#5a3a5a')); R.disco(260, 164, 2, H('#8a6a8a')); R.pset(262, 166, H('#c8a0b0')); R.linea(266, 161, 269, 158, H('#4a5a2a'));
+};
+// la luz de la ventana: dentro del haz (inclinado) se calienta lo que haya; los cuarterones y las hojas lo cortan
+// ruido de valor (suave, sin periodo) para las manchas de las hojas
+const vruido = (x, y, sem) => { const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+  const a = hh(ix, iy, sem), b = hh(ix + 1, iy, sem), c = hh(ix, iy + 1, sem), d = hh(ix + 1, iy + 1, sem); return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy; };
+const g2Luz = (t) => { const B = R.buf, LZ = H('#ffeec0'); const pj = Math.sin(t * 0.7) * 1.5, bx = t * 26 - 40, by = 20 + t * 9, wx = Math.sin(t * 1.1) * 0.35, wy = Math.sin(t * 0.8 + 1) * 0.25;
+  for (let y = 0; y < 180; y++) { const xa = Math.max(0, Math.floor(y * 0.45) - 26), xb = Math.min(319, Math.ceil(y * 0.45 + 250));
+    for (let x = xa; x <= xb; x++) { const xp = x - y * 0.45 + 20; let a = Math.min(1, Math.min(xp, 266 - xp) / 7); if (a <= 0) continue;
+      if (Math.abs(xp - 120 - pj) < 2.5 || Math.abs(y - 54) < 2) a *= 0.1;
+      if (xp > 150) { const lf = vruido(x / 9 + wx, y / 7 + wy, 24) * 0.75 + vruido(x / 4 + wx * 2, y / 4, 25) * 0.25; if (lf > 0.64 - (xp - 150) * 0.0012) a *= 0.12; }
+      const dbx = x - bx, dby = y - by; if (Math.abs(dby + Math.abs(dbx) * 0.5 - 2) < 1.3 && Math.abs(dbx) < 7) a *= 0.2;
+      if (a > di(x, y)) { const i = y * 320 + x; B[i] = mez(B[i], LZ, 0.22); } } } };
+// el estado de la lista: s = la figura que está en el dedo (cuánto ha corrido el rollo)
+const g2S = (t) => { const u = tramo(t, en('genesis', 0.1502), en('genesis', 0.2823)); return lerp(-0.35, 5.35, 1 - (1 - u) ** 1.4); };
 const g2 = (t) => {
-  const s = lerp(0.2, 5.75, tramo(t, en('genesis', 0.1486), en('genesis', 0.2810))), r = T.judea(R, t, { camara: 'rollo', genealogia: true, fila: s / 7 });
-  // la mano del niño (manga de lino) sigue la figura que nace
-  const i = Math.min(5, Math.floor(s)), fx = 64 + i * 28 + 4 + (s - i) * 10, wx = ri(fx + 10), wy = ri(130 + Math.sin(t * 5) * 1.5);
-  T.brazo(R, wx + 34, 192, wx, wy, '#c8b48a', -1, { codo: [wx + 22, 166] });
+  capa('g2', g2Fijo);
+  const s = g2S(t), off = 30 + 44 * s, sx = (xc) => G2X0 + xc - off;
+  // la piel del rollo (corre con off): manchas, poros, bordes gastados, las rayas secas y las costuras entre pieles
+  for (let y = G2Y0; y <= G2Y1; y++) for (let x = G2X0; x <= G2X1; x++) { const xc = x - G2X0 + ri(off), eT = G2Y0 + (hh(xc >> 3, 1, 25) > 0.6 ? 1 : 0), eB = G2Y1 - (hh(xc >> 3, 2, 25) > 0.6 ? 1 : 0);
+    if (y < eT || y > eB) { R.pset(x, y, rampa(TABLA2, 1.4, x, y)); continue; }
+    const b = Math.min(y - eT, eB - y); let v = 3.1 + (hh(xc >> 4, y >> 3, 26) - 0.5) * 0.9 + (hh(xc >> 1, y >> 1, 27) - 0.5) * 0.45 - (b < 1 ? 1.3 : b < 3 ? 0.5 : 0);
+    if (hh(xc, y, 28) > 0.988) v -= 1.2; if ((y === 79 || y === 113 || y === 65) && (xc & 1)) v -= 0.45;
+    const sc = xc % 150; if (sc === 0) v -= 1.1; else if (sc === 1) v += 0.4; else if ((sc === 149 || sc === 2) && (y % 5) < 2) v -= 1.6;
+    R.pset(x, y, rampa(PERG2, v, x, y)); }
+  R.recorte([G2X0, G2Y0 + 2, G2X1, G2Y1 - 2]);
+  // los renglones: trazos seguidos de tinta, gruesos donde carga el cálamo y más claros al gastarse (sin letras sueltas)
+  const TI = H('#2a1e18'), TM = H('#6a5038');
+  for (const [ry, sem] of [[70, 1], [76, 2], [119, 3], [125, 4], [131, 5]]) { let xc = 4 + ri(hh(sem, 0, 29) * 8), k = 0;
+    while (xc < off + 250) { const L = 12 + ri(hh(sem, k, 30) * 22); if (xc + L > off - 4) for (let i = 0; i < L; i++) { const x = ri(sx(xc + i)); if (x < G2X0 || x > G2X1) continue;
+      const yy = ry + (Math.sin((xc + i) * 0.21 + sem) > 0.6 ? -1 : 0), fin = i > L * 0.75; R.pset(x, yy, fin ? TM : TI); R.pset(x, yy - 1, fin || Math.sin((xc + i) * 0.9 + k) > 0.4 ? TM : TI); }
+      xc += L + 2 + ri(hh(sem, k, 32) * 2); k++; } }
+  // la raya del suelo de la lista y su hierba a trazos
+  for (let x = G2X0; x <= G2X1; x++) { const xc = x - G2X0 + ri(off); R.pset(x, G2SUELO + 1, (xc % 9) < 7 ? TI : TM); if (hh(xc, 1, 33) < 0.07) { R.pset(x, G2SUELO, TI); R.pset(x + 1, G2SUELO - 1, TM); } }
+  // la luz al final de la lista (adonde llegará: Enoc)
+  const lz = cl1((s - 4.2) / 1.1), LX = ri(sx(150 + 44 * 6 + 22));
+  if (lz > 0) { R.halo(LX, 98, 5 + lz * 16, [H('#d8b070'), H('#e8c888'), H('#f4dca0'), H('#fff4d0')], 0.6 + lz * 0.5); R.disco(LX, 98, 1 + ri(lz * 2), H('#fffbe8')); }
+  // las siete figuras: nacen pequeñas con un destello, crecen, el hijo nace al lado (unidos por un arco) y se apagan
+  const ORO = H('#e8a020'), PAL = H('#8a6a48');
+  for (let k = 0; k < 7; k++) { const x = ri(sx(150 + 44 * k)); if (x < G2X0 - 12 || x > G2X1 + 12) continue;
+    const nace = cl1((s - (k - 1.05)) / 0.8); if (nace <= 0) continue; const e = 0.65 + 0.65 * ease(nace), muere = k < 6 ? cl1((s - (k + 0.9)) / 0.4) : 0, c = muere > 0.5 ? PAL : TI, g = G2SUELO;
+    // el arco que le une con su padre
+    if (k > 0) { const xp = ri(sx(150 + 44 * (k - 1))); for (let i = 0; i <= 30; i++) { const u = i / 30, ax = ri(lerp(xp + 4, x - 4, u)), ay = ri(g + 3 + Math.sin(u * Math.PI) * 3); if (u < nace * 1.2 && (i % 2 === 0)) R.pset(ax, ay, muere > 0.5 ? PAL : TM); } }
+    const hy = ri(g - 18 * e), body = [[x - ri(2 * e), ri(g - 14 * e)], [x + ri(3 * e), ri(g - 14 * e)], [x + ri(5 * e), g], [x - ri(5 * e), g]];
+    if (muere > 0.5) { R.linea(body[0][0], body[0][1], body[3][0], body[3][1], c); R.linea(body[1][0], body[1][1], body[2][0], body[2][1], c); R.linea(body[3][0], g, body[2][0], g, c); R.disco(x + 1, hy, Math.max(1, ri(2.5 * e)), c); R.disco(x + 1, hy, Math.max(0, ri(2.5 * e) - 1), PERG2[3]); R.linea(x + ri(6 * e), ri(g - 18 * e), x + ri(6 * e), g, c); }
+    else { R.poligono(body, c); R.disco(x + 1, hy, Math.max(1, ri(2.5 * e)), c); R.linea(x + ri(6 * e), ri(g - 18 * e), x + ri(6 * e), g, c); R.pset(x + 2, hy - 1, PERG2[3]); }
+    // el destello de oro al nacer
+    if (nace > 0 && nace < 1) { const f = Math.sin(nace * Math.PI); for (let a = 0; a < 8; a++) { const an = a / 8 * Math.PI * 2 + t * 2, r1 = 4 + f * 7; if (a % 2 === 0) R.linea(ri(x + Math.cos(an) * 3), ri(g - 10 + Math.sin(an) * 3), ri(x + Math.cos(an) * r1), ri(g - 10 + Math.sin(an) * r1), ORO); } R.pset(x, g - 10, H('#fff4c0')); }
+    // sus años encima (en oro el de Enoc)
+    if (nace > 0.85) R.numero(G2EDAD[k], x + 1, ri(g - 27 - 2 * pop(s, k - 0.3, 0.3)), { centro: true, color: k === 6 ? ORO : muere > 0.5 ? PAL : TI, sombra: false });
+  }
+  R.recorte(null);
+  // los dos rodillos (vistos desde arriba): cilindros de piel que giran, sus discos y sus mangos de madera torneada
+  const rod = (cx, rot, w) => { for (let y = 58; y <= 140; y++) for (let x = cx - w; x <= cx + w; x++) { const n = (x - cx) / w; let v = 4.3 - n * 1.6 - n * n * 2.2 + (hh(x, y, 34) - 0.5) * 0.4; R.pset(x, y, rampa(PERG2, v, x, y)); }
+    for (let k = 0; k < 5; k++) { const a = rot + k * 1.257; if (Math.cos(a) < 0) continue; const x = ri(cx + Math.sin(a) * (w - 1)); for (let y = 59; y <= 139; y++) if ((y + k) % 11 > 1) R.pset(x, y, PERG2[1]); }
+    for (let y = 58; y <= 140; y++) { R.pset(cx - w - 1, y, K); R.pset(cx + w + 1, y, K); }
+    for (const [yy, ky] of [[56, 49], [142, 149]]) { for (let j = -2; j <= 2; j++) for (let i = -(w + 3); i <= w + 3; i++) if ((i / (w + 3.5)) ** 2 + (j / 2.6) ** 2 < 1) R.pset(cx + i, yy + j, j < 0 ? MADERA[4] : j === 0 ? MADERA[3] : MADERA[2]);
+      R.linea(cx - w - 2, yy - 2, cx + w + 2, yy - 2, MADERA[5]); for (let j = Math.min(yy, ky); j <= Math.max(yy, ky); j++) { R.pset(cx - 1, j, MADERA[4]); R.pset(cx, j, MADERA[3]); R.pset(cx + 1, j, MADERA[1]); }
+      R.disco(cx, ky, 4, K); R.disco(cx, ky, 3, MADERA[3]); R.disco(cx - 1, ky - 1, 1, MADERA[5]); R.pset(cx + 1, ky + 1, MADERA[1]); R.pset(cx + ri(Math.sin(rot) * 2), ky + ri(Math.cos(rot) * 2), MADERA[1]); } };
+  rod(32, -off * 0.14, ri(6 + s * 0.25)); rod(288, -off * 0.14, ri(8 - s * 0.25));
+  // la mosca que se posa en la mesa y echa a volar
+  { const fv = (t % 6) / 6, fx = fv < 0.55 ? 22 + fv * 30 : 38 + (fv - 0.55) * 160, fy = fv < 0.55 ? 150 + Math.sin(t * 3) : 150 - (fv - 0.55) * 60 + Math.sin(t * 20) * 3;
+    R.pset(ri(fx), ri(fy), H('#141014')); R.pset(ri(fx) + 1, ri(fy), H('#2a2a30')); if (fv > 0.55 || Math.sin(t * 40) > 0) { R.pset(ri(fx), ri(fy) - 1, H('#c8d0e0')); R.pset(ri(fx) + 1, ri(fy) - 1, H('#9aa4b8')); } }
+  // el agua del vaso que tiembla y el brillo del tintero
+  R.disco(16, 169, 9, H('#120a06')); R.disco(14, 167, 9, K); R.disco(14, 167, 8, H('#8a5a34')); R.disco(14, 167, 6, H('#3a4a5a')); { const r = 1 + ((t * 3) % 5); for (let a = 0; a < 16; a++) { const an = a / 16 * Math.PI * 2; if (r < 6) R.pset(ri(14 + Math.cos(an) * r), ri(167 + Math.sin(an) * r), H('#6a8aa0')); } R.pset(12, 165, H('#c8e0f0')); }
+  if (Math.sin(t * 2.3) > 0) R.pset(69, 163, H('#8a8ab0'));
+  // el dedo del niño sigue al que nace (golpecito al nacer); el maestro gira el mango de abajo del rodillo derecho
+  const fr = s - Math.floor(s), tap = fr > 0.2 && fr < 0.45 ? -2 : 0, wx = G2RP + 42 + ri(Math.sin(t * 1.7)), wy = 116 + tap;
+  T.brazo(R, wx + 44, 196, wx, wy, '#4a6a92', -1, { codo: [wx + 34, 160] });
+  const ga = -off * 0.14, hx = 297 + ri(Math.sin(ga) * 2), hy = 151 + ri(Math.cos(ga) * 1.5);
+  T.brazo(R, 338, 200, hx, hy, '#7a5a3a', -1, { codo: [328, 176] });
+  // la luz de la mañana por encima de todo, y las motas de polvo que flotan en ella
+  g2Luz(t);
+  for (let k = 0; k < 14; k++) { const u = (t * 0.05 + hh(k, 1, 35)) % 1, x = ri(20 + hh(k, 2, 35) * 170 + u * 60 + Math.sin(t * 0.9 + k) * 3), y = ri(10 + u * 150); if (hh(k, 3, 35) > 0.3 && Math.sin(t * 2 + k) > -0.4) R.pset(x, y, H('#fff4d8')); }
 };
 
 // ── G3 · la aldea de Enoc (vigilantes·aldea, general, la forja apagada): Enoc sale en «Enoch», el nieto corre a

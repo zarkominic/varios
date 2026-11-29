@@ -11,9 +11,12 @@
 <script type="module">
 // EN-AVISO (frase 4), en el estudio de Atom. Cinco planos:
 // 1. la mesa de cerca: Atom trae el códice, lo deja en el centro y lo abre («the people who held it»);
-// 2. (fondo local) la pizarra de cerca: Atom dibuja con tiza el cálamo («the scribe») y el monje en lo alto de la amba
-//    («the monk… on top of a mountain»);  3. el estudio entero: Atom va a la pizarra y añade las pinzas y los trozos, que
-//    se juntan en «together»;  4. (fondo local) la balda de cerca: Atom coge la «?» que brilla («this question») y la
+// 2. (fondo local) la pizarra de cerca, llena de cuentas viejas a medio borrar (30, 30, 31, 364), el sol de las doce
+//    puertas, las fases de la luna, dos papeles clavados y el compás colgado: Atom vuela a lo largo de la pizarra con la
+//    tiza justo donde se dibuja: el cálamo grande y su tintero («the scribe»), la amba, el monje en lo alto, la cruz y la
+//    cuerda («the monk… on top of a mountain»), y se posa en la repisa;  3. el estudio entero: Atom despega de la
+//    alfombra, vuela a la pizarra y traza con la tiza las pinzas («scholar») y los tres trozos, que se juntan en
+//    «together»;  4. (fondo local) la balda de cerca: Atom coge la «?» que brilla («this question») y la
 //    guarda en un cofrecillo con cerrojo («for the end»);  5. (fondo local) el banco de una iglesia de hoy: Atom abre la
 //    Biblia por el índice: brilla la carta que lo cita («If the Bible quotes it») y en «why isn't it in yours?» el hueco
 //    se marca con una «?» roja.
@@ -97,55 +100,153 @@ const q1 = (t) => {
 };
 
 // ── 2 · la pizarra de cerca (fondo local): el cálamo y el monje en lo alto de la amba ─────────────────────────────
+// el punto que va en la fracción u de la polilínea P (la punta de la tiza)
+const punta = (P, u) => { const L = []; let tot = 0; for (let i = 0; i < P.length - 1; i++) { const l = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); L.push(l); tot += l; }
+  let r = tot * cl(u); for (let i = 0; i < L.length; i++) { if (r <= L[i] || i === L.length - 1) { const f = L[i] ? cl(r / L[i]) : 1; return [lerp(P[i][0], P[i + 1][0], f), lerp(P[i][1], P[i + 1][1], f)]; } r -= L[i]; } return P[P.length - 1]; };
+// el polvo de tiza que cae de la punta mientras se dibuja
+const polvoTiza = (x, y, t, n = 6) => { for (let k = 0; k < n; k++) { const e = (t * 2.6 + k / n) % 1; tine(x - 2 + hh(k, Math.floor(t * 2.6 + k / n), 7) * 5, y + 2 + e * 14, TIZA, 0.75 * (1 - e)); } };
+// el chorrito de chispas bajo los pies de Atom cuando vuela (x: centro, y: los pies; s: escala)
+const vuelo = (x, y, t, s = 1) => { for (let k = 0; k < 5; k++) { const e = (t * 5 + k / 5) % 1, X = x + (hh(k, Math.floor(t * 5 + k / 5), 9) - 0.5) * 6 * s, Y = y + 1 + e * 7 * s;
+  tine(X, Y, hex('#c8e8ff'), 0.9 * (1 - e)); if (e < 0.3) R.pset(Math.round(X), Math.round(Y), hex('#ffffff')); } };
 const PIZ = () => capa('piz', () => {
   for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const f = y >> 3, j = (x + (f % 2) * 8) % 16 === 0 || y % 8 === 0;
     R.pset(x, y, j ? hex('#4a2a20') : tono(pal('#6a3424', '#7e3e2a', '#924a32', '#a65a3e'), 1.6 + hh((x + (f % 2) * 8) >> 4, f) * 1.2, x, y)); }
+  // el marco de roble, con vetas a lo largo de cada larguero, ingletes en las esquinas y el canto de dentro en sombra
+  const MAR = pal('#2e1a10', '#3a2214', '#52321e', '#6c4428', '#8a5a36', '#a8743a');
   for (let y = 8; y <= 154; y++) for (let x = 6; x <= 314; x++) { const m = x < 14 || x > 306 || y < 16 || y > 146;
-    R.pset(x, y, m ? (x === 6 || x === 314 || y === 8 || y === 154 ? K : tono(pal('#3a2214', '#52321e', '#6c4428', '#8a5a36'), 2 + (y < 12 || x < 10 ? 1 : 0) + Math.sin((x + y) * 0.3) * 0.3, x, y))
-      : tono(pal('#1a2a22', '#22342a', '#2a3e32', '#34483a'), 1.5 + hh(x >> 3, y >> 2) * 0.7 + Math.sin(x * 0.05 + y * 0.02) * 0.3, x, y)); }
-  // restos de borrador, un 7 viejo y unas cuentas a medio borrar
-  for (let k = 0; k < 7; k++) { const cx = 30 + hh(k, 1, 4) * 250, cy = 30 + hh(k, 2, 4) * 100; for (let i = 0; i < 44; i++) tine(cx + i, cy + Math.sin(i * 0.3) * 6 + (i % 5), hex('#8a9a90'), 0.12); }
-  for (const [s_, x, y] of [['7', 286, 40], ['364', 52, 136]]) R.numero(s_, x, y, { centro: true, color: hex('#3c5044'), sombra: false });
-  for (let y = 154; y <= 162; y++) for (let x = 2; x <= 318; x++) R.pset(x, y, y === 154 ? hex('#a8743a') : y === 162 ? K : tono(pal('#3a2214', '#52321e', '#6c4428'), 2 - (y - 154) * 0.2, x, y));
-  R.rect(40, 149, 56, 153, hex('#f4f4ee')); R.rect(62, 150, 70, 153, hex('#e8b0b0')); R.rect(76, 150, 82, 153, hex('#b0c8e8')); R.rect(266, 146, 296, 153, hex('#6a4a2a')); R.rect(266, 151, 296, 153, hex('#c8c8c0'));
-  for (let y = 163; y < 180; y++) for (let x = 0; x < 320; x++) R.pset(x, y, tono(pal('#24140c', '#3a2214', '#52321e'), 1.4 + (x % 24 < 2 ? -1 : 0) + hh(x >> 3, y) * 0.4, x, y));
+    if (!m) { R.pset(x, y, tono(pal('#1a2a22', '#22342a', '#2a3e32', '#34483a'), 1.5 + hh(x >> 3, y >> 2) * 0.7 + Math.sin(x * 0.05 + y * 0.02) * 0.3 + Math.max(0, 1 - Math.hypot(x - 60, y - 40) / 180) * 0.6, x, y)); continue; }
+    if (x === 6 || x === 314 || y === 8 || y === 154) { R.pset(x, y, K); continue; }
+    const dv = Math.min(y - 8, 154 - y), dh = Math.min(x - 6, 314 - x), hor = dv <= dh;
+    const g = hor ? Math.sin(x * 0.11 + Math.sin(x * 0.027 + y * 1.3) * 2.2 + y * 0.9) : Math.sin(y * 0.11 + Math.sin(y * 0.027 + x * 1.3) * 2.2 + x * 0.9);
+    const lz = (y < 11 || x < 9) ? 1 : (y > 151 || x > 311) ? -0.6 : 0, canto = (y === 15 || y === 147 || x === 13 || x === 307) ? -1.6 : 0;
+    R.pset(x, y, dv === dh ? MAR[0] : tono(MAR, 2.6 + g * 0.55 + hh(hor ? x >> 5 : y >> 5, hor ? y >> 2 : x >> 2, 21) * 0.4 + lz + canto, x, y)); }
+  for (const [x, y] of [[62, 11], [236, 150], [9, 104], [311, 128], [150, 151]]) { R.pset(x, y, MAR[0]); R.pset(x + 1, y, MAR[1]); R.pset(x - 1, y, MAR[1]); R.pset(x, y - 1, MAR[4]); }
+  for (const [x, y] of [[10, 12], [310, 12], [10, 150], [310, 150]]) { R.pset(x, y, hex('#e8c860')); R.pset(x + 1, y + 1, hex('#7a5a22')); }
+  // pasadas de borrador, cuentas viejas a medio borrar (los meses de 30, 30 y 31 días; el año de 364) y esquemas tenues
+  for (let k = 0; k < 14; k++) { const cx = 20 + hh(k, 1, 4) * 260, cy = 22 + hh(k, 2, 4) * 118, w = 30 + hh(k, 3, 4) * 40;
+    for (let i = 0; i < w; i++) for (let d = 0; d < 3; d++) tine(cx + i, cy + Math.sin(i * 0.12 + k) * 5 + d * 2 + (i % 5 === 0 ? 1 : 0), hex('#8a9a90'), 0.13); }
+  const FANT = hex('#4a5e50');
+  for (const [s_, x, y] of [['364', 52, 30], ['30', 112, 28], ['30', 138, 28], ['31', 164, 28]]) R.numero(s_, x, y, { centro: true, color: FANT, sombra: false });
+  for (const x of [123, 149]) { R.linea(x - 2, 25, x + 2, 25, FANT); R.linea(x, 23, x, 27, FANT); }
+  // una columna de semanas (7, 14, 21, 28) y una tabla vieja de rayas y cifras en la mitad derecha, casi borradas
+  for (const [s_, y] of [['7', 62], ['14', 78], ['21', 94], ['28', 110]]) R.numero(s_, 280, y, { centro: true, color: FANT, sombra: false });
+  for (let j = 0; j < 6; j++) for (let i = 0; i < 40; i++) if (hh(i >> 2, j, 25) > 0.35) tine(226 + i, 58 + j * 9, hex('#b8c8b8'), 0.16);
+  for (const x of [226, 246, 266]) for (let y = 54; y < 106; y++) tine(x, y, hex('#b8c8b8'), 0.14);
+  // el sol con sus doce puertas (el libro de las luminarias), muy borrado
+  for (let k = 0; k < 64; k++) { const a = k / 64 * 6.283; tine(108 + Math.cos(a) * 11, 100 + Math.sin(a) * 11, hex('#b8c8b8'), 0.3); }
+  for (let k = 0; k < 12; k++) { const a = k / 12 * 6.283; for (let r = 13; r < 17; r++) tine(108 + Math.cos(a) * r, 100 + Math.sin(a) * r, hex('#b8c8b8'), 0.2); }
+  // las fases de la luna en fila y unas cuentas de palotes a la izquierda
+  for (let k = 0; k < 4; k++) { const x = 66 + k * 14, y = 138; for (let a = 0; a < 6.283; a += 0.3) tine(x + Math.cos(a) * 4, y + Math.sin(a) * 4, hex('#b8c8b8'), 0.22);
+    for (let j = -3; j <= 3; j++) for (let i = 0; i <= k + 1; i++) tine(x - 3 + i * 2, y + j, hex('#b8c8b8'), 0.12); }
+  for (let g = 0; g < 4; g++) { const y = 84 + g * 10; for (let i = 0; i < 4; i++) for (let j = 0; j < 6; j++) tine(19 + i * 3, y + j, hex('#c8d8c8'), 0.2); for (let i = 0; i < 12; i++) tine(17 + i, y + 5 - i * 0.5, hex('#c8d8c8'), 0.2); }
+  // el compás de madera de la pizarra, colgado de un clavo del marco de la derecha
+  R.disco(309, 58, 1, hex('#c8a040'));
+  for (const [ex, ey] of [[300, 104], [314, 102]]) { R.linea(309, 60, ex, ey, hex('#3a2214')); R.linea(310, 60, ex + 1, ey, hex('#a8743a')); R.linea(308, 60, ex - 1, ey, hex('#6c4428')); }
+  R.rect(298, 102, 302, 106, hex('#6c4428')); R.rect(299, 106, 301, 109, TIZA); R.pset(314, 103, K); R.disco(309, 61, 2, hex('#8a5a36')); R.pset(309, 61, hex('#e8c860'));
+  // la repisa: madera con vetas, polvo de tiza, las tizas de colores, la caja de tizas y el borrador de fieltro
+  for (let y = 154; y <= 162; y++) for (let x = 2; x <= 318; x++) R.pset(x, y, y === 154 ? hex('#a8743a') : y === 162 ? K : tono(pal('#3a2214', '#52321e', '#6c4428', '#8a5a36'), 2.2 - (y - 154) * 0.22 + Math.sin(x * 0.09 + Math.sin(x * 0.02) * 2 + y) * 0.35, x, y));
+  for (let x = 4; x < 316; x++) if (hh(x, 1, 23) > 0.55) tine(x, 155 + (hh(x, 2, 23) > 0.6 ? 1 : 0), TIZA, 0.35 + hh(x, 3, 23) * 0.3);
+  const tiza = (x0, x1, c) => { R.rect(x0, 150, x1, 153, c); R.rect(x0, 150, x1, 150, mez(c, hex('#ffffff'), 0.5)); R.rect(x0, 153, x1, 153, mez(c, K, 0.3)); R.rect(x1, 151, x1, 153, mez(c, K, 0.2)); };
+  tiza(40, 56, hex('#f4f4ee')); tiza(62, 70, hex('#e8b0b0')); tiza(76, 82, hex('#b0c8e8')); tiza(88, 92, hex('#f0e080'));
+  R.rect(104, 143, 130, 153, K); R.rect(105, 144, 129, 152, hex('#c8a070')); R.rect(105, 144, 129, 145, hex('#e0c090')); R.rect(105, 150, 129, 152, hex('#a07a4a')); R.rect(110, 147, 124, 148, hex('#7a3a2a'));
+  [[107, '#f4f4ee'], [111, '#f4f4ee'], [115, '#e8b0b0'], [119, '#f4f4ee'], [123, '#b0c8e8'], [127, '#f0e080']].forEach(([x, c], k) => R.rect(x, 140 + (k % 2), x + 2, 143, hex(c)));
+  for (let x = 262; x <= 294; x++) for (let k = 0; k < 3; k++) tine(x + k * 2, 155, TIZA, 0.4);
+  R.rect(262, 145, 294, 154, K); for (let y = 146; y <= 149; y++) for (let x = 263; x <= 293; x++) R.pset(x, y, tono(pal('#4a2e18', '#6a4a2a', '#8a6038'), 1.4 + Math.sin(x * 0.3 + y) * 0.4 + (y === 146 ? 0.8 : 0), x, y));
+  for (let x = 263; x <= 293; x++) for (let y = 150; y <= 153; y++) R.pset(x, y, (x + y) % 3 === 0 ? hex('#a8a8a0') : y === 153 ? hex('#e8e8e0') : hex('#c8c8c0'));
+  for (let y = 163; y < 180; y++) for (let x = 0; x < 320; x++) R.pset(x, y, tono(pal('#24140c', '#3a2214', '#52321e'), 1.4 + (x % 24 < 2 ? -1 : 0) + hh(x >> 3, y) * 0.4 + Math.sin(x * 0.07 + y * 0.5) * 0.2, x, y));
 });
-const CALAMO = [[58, 120], [98, 46]], PUNTA = [[56, 124], [58, 118], [62, 120], [56, 124]], GOTA = arco(56, 134, 3, 0, 6.3, 12);
+// un papel clavado con chincheta (x0, y0: la esquina; w, h), con la esquina de abajo que se levanta con la corriente
+const papel = (x0, y0, w, h, t, k, dibujo) => { const lev = 2 + Math.round((Math.sin(t * 1.6 + k * 2.1) + 1) * 1.2), PAP = pal('#b8a888', '#d8ccae', '#ece2c8', '#f6eedc');
+  for (let j = 0; j <= h; j++) for (let i = 0; i <= w; i++) { const s = (w - i) + (h - j); if (s >= lev) tine(x0 + i + 2, y0 + j + 2, K, 0.35); }
+  for (let j = 0; j <= h; j++) for (let i = 0; i <= w; i++) { const s = (w - i) + (h - j), X = x0 + i, Y = y0 + j;
+    if (s < lev) continue; if (s === lev || i === 0 || j === 0 || i === w || j === h) { R.pset(X, Y, PAP[0]); continue; }
+    if ((w - i) < lev && (h - j) < lev && s < lev * 1.7) { R.pset(X, Y, PAP[1]); continue; }   // la esquina doblada, del revés
+    R.pset(X, Y, tono(PAP, 2 + hh(i >> 1, j >> 1, k) * 0.6 - j / h * 0.6 + (i < 3 ? 0.4 : 0), X, Y)); }
+  dibujo(x0, y0);
+  const px = x0 + Math.round(w / 2); R.disco(px, y0 + 2, 2, hex('#a82a20')); R.pset(px - 1, y0 + 1, hex('#ff8a7a')); R.pset(px + 1, y0 + 4, K); };
+const C2 = (P) => P.map(([x, y]) => [40 + (x - 56) * 1.35, 142 + (y - 124) * 1.35]);   // el cálamo, más grande, a la izquierda
+const A2G = (P) => P.map(([x, y]) => [124 + (x - 128) * 1.3, 142 + (y - 132) * 1.12]);   // la amba y el monje, más grandes, en el centro
+const CALAMO = [[58, 120], [98, 46]], PUNTA = [[56, 124], [58, 118], [62, 120], [56, 124]];
 const AMBA = [[128, 132], [146, 84], [150, 74], [158, 70], [222, 70], [230, 76], [234, 86], [254, 132]];
 const ESTRATOS = [[150, 84, 226, 84], [146, 96, 236, 96], [140, 108, 242, 108], [136, 120, 248, 120]];
 const MONJE = [[178, 70], [182, 50], [190, 44], [198, 50], [202, 70], [178, 70]], CAPUCHA = arco(190, 38, 7, 3.0, 6.4, 14), LIBRO = [[196, 54], [208, 50], [208, 60], [196, 63], [196, 54]];
 const CUERDA = [[226, 72], [229, 100], [231, 130]], CRUZ = [[166, 70], [166, 52]], CRUZ2 = [[161, 57], [171, 57]];
+// en el plano 2 el cálamo se dibuja de arriba (la pluma) abajo (la punta), y al lado, el tintero con su gota
+const CAL2 = C2([[98, 46], [58, 120]]), CAL2B = C2([[100, 47], [60, 121]]), PUN2 = C2(PUNTA), BARBAS2 = [0.3, 0.55, 0.8].map((f) => C2([[lerp(58, 98, f) - 2, lerp(120, 46, f)], [lerp(58, 98, f) + 4, lerp(120, 46, f) + 1]]));
+const RAYAS2 = Array.from({ length: 6 }, (_, k) => C2([[64 + k * 4, 100 - k * 2], [68 + k * 4, 96 - k * 2]]));
+const TINTERO = [[20, 129], [20, 141], [33, 141], [33, 129], [30, 126], [23, 126], [20, 129]], GOTA2 = arco(26, 120, 2.5, 0, 6.3, 10);
+const AMBA2 = A2G(AMBA), ESTR2 = ESTRATOS.map(([a, b, c, d]) => A2G([[a, b], [c, d]])), MONJE2 = A2G(MONJE), CAPU2 = A2G(CAPUCHA), LIBRO2 = A2G(LIBRO);
+const CUERDA2 = A2G(CUERDA), CRUZA = A2G(CRUZ), CRUZB = A2G(CRUZ2), SOMBRA2 = Array.from({ length: 7 }, (_, k) => [[244 + k * 3, 98 + k * 6], [250 + k * 3, 94 + k * 6]]);
+// el recorrido de la tiza: [desde, hasta, polilínea]; los tramos sin dibujo son vuelos de un dibujo al siguiente
+const RUTA2 = () => { const fin = (P) => P[P.length - 1];
+  return [[A2, scribe - 0.1, [[78, 92], CAL2[0]]], [scribe - 0.1, wrote + 0.3, CAL2], [wrote + 0.3, wrote + 0.42, [fin(CAL2), TINTERO[0]]], [wrote + 0.42, wrote + 0.75, TINTERO],
+    [wrote + 0.75, monk - 0.15, [fin(TINTERO), AMBA2[0]]], [monk - 0.15, copied + 0.2, AMBA2], [copied + 0.2, copied + 0.45, [fin(AMBA2), MONJE2[0]]], [copied + 0.45, mountain - 0.15, MONJE2],
+    [mountain - 0.15, mountain, [fin(MONJE2), CRUZA[0]]], [mountain, mountain + 0.2, [...CRUZA, ...CRUZB]], [mountain + 0.2, mountain + 0.28, [fin(CRUZB), CUERDA2[0]]], [mountain + 0.28, mountain + 0.55, CUERDA2],
+    [mountain + 0.55, mountain + 0.75, [fin(CUERDA2), [312, 140]]]]; };
 const p2a = (t) => {
   R.copiar(PIZ());
-  const u1 = tramo(t, scribe - 0.1, wrote + 0.3), u2 = tramo(t, monk - 0.15, copied + 0.2), u3 = tramo(t, copied + 0.2, mountain), u4 = tramo(t, mountain - 0.1, mountain + 0.5);
-  trazo(CALAMO, u1, TIZA, 1); trazo(CALAMO.map(([x, y]) => [x + 2, y + 1]), u1, TIZA, 15); for (const f of [0.3, 0.55, 0.8]) if (u1 > f) trazo([[lerp(58, 98, f) - 2, lerp(120, 46, f)], [lerp(58, 98, f) + 4, lerp(120, 46, f) + 1]], 1, TIZA, 16); trazo(PUNTA, u1 * 3 - 2, TIZA, 2); if (u1 >= 1) { trazo(GOTA, tramo(t, wrote + 0.3, wrote + 0.6), hex('#a8c8e8'), 3); for (let k = 0; k < 6; k++) trazo([[64 + k * 4, 100 - k * 2], [68 + k * 4, 96 - k * 2]], 1, TIZA2, 4 + k); }
-  trazo(AMBA, u2, TIZA, 5); ESTRATOS.forEach(([a, b, c, d], k) => trazo([[a, b], [c, d]], u2 * 1.6 - 0.4 - k * 0.1, TIZA2, 6 + k));
-  trazo(MONJE, u3, TIZA, 9); trazo(CAPUCHA, u3, TIZA, 10); trazo(LIBRO, u3 * 1.5 - 0.5, hex('#f0d880'), 11);
-  trazo(CUERDA, u4, hex('#e8c8a0'), 12); trazo(CRUZ, u4, TIZA, 13); trazo(CRUZ2, u4, TIZA, 14);
-  if (u3 > 0.9) luz(190, 52, 22, hex('#f0f8f0'), 0.25 * tramo(t, mountain - 0.3, mountain + 0.3));
-  // Atom dibuja: va de un dibujo al otro con la tiza en la mano
-  const xa = t < monk - 0.4 ? lerp(70, 96, T1(t, A2, scribe + 0.4)) : lerp(96, 214, T1(t, monk - 0.4, monk + 0.4)), anda = (t > monk - 0.4 && t < monk + 0.4);
-  const r = T.AT.atom(R, Math.round(xa), 178, t, { s: 2, dir: t < monk - 0.4 ? -1 : 1, pose: anda ? 'camina' : 'senala', cara: t > mountain ? 'sonrisa' : 'normal', habla: voz(t) });
-  if (r && r.mano && !anda) { const [mx, my] = r.mano.map(Math.round); R.rect(mx - 1, my - 3, mx + 1, my, hex('#f4f4ee')); }
+  luz(70, 50, 70, hex('#fff4d8'), 0.10 + 0.02 * Math.sin(t * 0.7));
+  motas(20, 20, 300, 146, t, 16, hex('#e8eee4'), 5);
+  papel(8, 40, 24, 28, t, 1, (x, y) => { const S = [[5, 8], [10, 12], [16, 10], [19, 17], [12, 20], [6, 22]], I = hex('#6a6050');
+    for (let i = 0; i < S.length - 1; i++) R.linea(x + S[i][0], y + S[i][1], x + S[i + 1][0], y + S[i + 1][1], hex('#a89878'));
+    for (const [a, b] of S) { R.pset(x + a, y + b, I); R.pset(x + a + 1, y + b, I); } R.disco(x + 18, y + 6, 2, hex('#c8a040')); R.pset(x + 17, y + 6, hex('#ece2c8')); });
+  papel(234, 12, 30, 30, t, 2, (x, y) => { for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) { const cx = x + 3 + i * 6, cy = y + 6 + j * 5; R.rect(cx, cy, cx + 4, cy + 3, hex('#a89878')); R.rect(cx + 1, cy + 1, cx + 3, cy + 2, (i + j) % 3 === 0 ? hex('#c87a5a') : hex('#e2d6b8')); }
+    R.numero('364', x + 15, y + 28, { centro: true, color: hex('#7a3a2a'), sombra: false }); });
+  const R2 = RUTA2(), u = (k) => tramo(t, R2[k][0], R2[k][1]);
+  const u1 = u(1), uT = u(3), u2 = u(5), u3 = u(7), uC = u(9), u4 = u(11);
+  trazo(CAL2, u1, TIZA, 1); trazo(CAL2B, u1, TIZA, 15); BARBAS2.forEach((B, k) => { if (u1 > [0.2, 0.45, 0.7][k]) trazo(B, 1, TIZA, 16 + k); }); trazo(PUN2, u1 * 3 - 2, TIZA, 2);
+  if (u1 >= 1) RAYAS2.forEach((P, k) => trazo(P, 1, TIZA2, 4 + k));
+  trazo(TINTERO, uT, TIZA, 3); if (uT >= 1) trazo(GOTA2, tramo(t, R2[3][1], R2[3][1] + 0.25), hex('#a8c8e8'), 3);
+  trazo(AMBA2, u2, TIZA, 5); ESTR2.forEach((P, k) => trazo(P, u2 * 1.6 - 0.4 - k * 0.1, TIZA2, 6 + k)); SOMBRA2.forEach((P, k) => trazo(P, u2 * 2 - 1 - k * 0.08, TIZA2, 40 + k));
+  trazo(MONJE2, u3, TIZA, 9); trazo(CAPU2, u3, TIZA, 10); trazo(LIBRO2, u3 * 1.5 - 0.5, hex('#f0d880'), 11);
+  trazo(CRUZA, uC * 2, TIZA, 13); trazo(CRUZB, uC * 2 - 1, TIZA, 14); trazo(CUERDA2, u4, hex('#e8c8a0'), 12);
+  if (u3 > 0.9) luz(205, 50, 24, hex('#f0f8f0'), 0.25 * tramo(t, mountain - 0.3, mountain + 0.3));
+  // Atom vuela a lo largo de la pizarra con la tiza en la mano, que va justo donde se dibuja
+  let k = R2.findIndex(([a, b]) => t < b); if (k < 0) k = R2.length - 1;
+  const [a, b, P] = R2[k], dib = k % 2 === 1 && k < R2.length - 1, fin = k === R2.length - 1, pos = punta(P, dib ? tramo(t, a, b) : T1(t, a, b));
+  const bob = Math.sin(t * 2.4) > 0.6 ? 1 : 0, ax = pos[0] - 20, suelo = Math.min(158, pos[1] + 18 + 2 * bob), posado = fin && t > b - 0.05;
+  if (dib) polvoTiza(pos[0], pos[1], t);
+  if (!posado) vuelo(Math.round(ax), suelo, t, 2);
+  const r = T.AT.atom(R, Math.round(ax), Math.round(suelo), t, { s: 2, dir: 1, pose: posado ? 'brazos' : 'senala', cara: t > mountain ? 'sonrisa' : 'normal', habla: voz(t) });
+  if (r && r.mano && !posado) { const [mx, my] = r.mano.map(Math.round); R.rect(mx - 1, my - 1, mx + 2, my + 1, hex('#f4f4ee')); R.pset(mx + 2, my + 1, TIZA2); }
 };
 
-// ── 3 · el estudio entero: Atom añade las pinzas y los trozos, que se juntan («together») ──────────────────────────
+// ── 3 · el estudio entero: Atom vuela a la pizarra y traza las pinzas y los trozos, que se juntan («together») ───────
 const TROZOS = [[[0, 0], [9, 0], [8, 6], [0, 8]], [[9, 0], [18, 1], [17, 9], [8, 6]], [[0, 8], [8, 6], [17, 9], [14, 14], [1, 14]]];
+// la geometría de lo que se dibuja en la pizarra del estudio (x0, y0: el hueco), con los trozos separados según j (0–1)
+const G3 = (x0, y0, j) => { const px = x0 + 64, py = y0 + 6, bx = x0 + 60, by = y0 + 38, d = (1 - j) * 6;
+  return { bx, by, pin: [[[px - 1, py - 1], [px + 7, py - 1]], [[px, py], [px + 8, py + 26]], [[px + 6, py], [px + 10, py + 26]]],
+    tro: TROZOS.map((P, k) => [...P, P[0]].map(([x, y]) => [bx + x + [-d, d, 0][k], by + y + [-d * 0.6, -d * 0.4, d][k]])) }; };
+// el recorrido de la mano de Atom: despega de la alfombra, traza las tres rayas de las pinzas y los tres trozos
+const RUTA3 = () => { const g = G3(114, 30, 0), fin = (P) => P[P.length - 1], t0 = half + 0.35, ps = [];
+  ps.push([A3, A3 + 0.8, [[226, 151], [214, 96], g.pin[0][0]]]);
+  const pz = [[A3 + 0.8, A3 + 1.0], [A3 + 1.08, A3 + 1.32], [A3 + 1.4, A3 + 1.62]];
+  g.pin.forEach((P, k) => { if (k) ps.push([pz[k - 1][1], pz[k][0], [fin(g.pin[k - 1]), P[0]]]); ps.push([...pz[k], P]); });
+  ps.push([pz[2][1], t0, [fin(g.pin[2]), g.tro[0][0]]]);
+  g.tro.forEach((P, k) => { const a = t0 + k * 0.3; if (k) ps.push([a - 0.05, a, [fin(g.tro[k - 1]), P[0]]]); ps.push([a, a + 0.25, P]); });
+  ps.push([t0 + 0.85, together, [fin(g.tro[2]), [204, 70]]]);
+  return ps; };
 const pizarra3 = (t) => (R2, tt, [x0, y0, x1, y1]) => {
   const S = (P, dx, dy, s) => P.map(([x, y]) => [x0 + dx + (x - 56) * s, y0 + dy + (y - 46) * s]);
   trazo(S(CALAMO, 6, 8, 0.4), 1, TIZA, 1); trazo(S(PUNTA, 6, 8, 0.4), 1, TIZA, 2);
   trazo(S(AMBA, -26, 4, 0.3), 1, TIZA, 5); trazo(S(MONJE, -26, 4, 0.3), 1, TIZA, 9); trazo(S(CAPUCHA, -26, 4, 0.3), 1, TIZA, 10);
-  // las pinzas («scholar») y los tres trozos que se juntan («piecing it back together»)
-  const up = tramo(tt, scholar - 0.1, half), px = x0 + 64, py = y0 + 10;
-  trazo([[px, py], [px + 8, py + 26]], up, TIZA, 20); trazo([[px + 6, py], [px + 10, py + 26]], up, TIZA, 21); trazo([[px - 1, py - 1], [px + 7, py - 1]], up, TIZA, 22);
-  const j = T1(tt, piecing, together), bx = x0 + 60, by = y0 + 42;
-  if (up > 0.6) TROZOS.forEach((P, k) => { const d = (1 - j) * 6, dx = [-d, d, 0][k], dy = [-d * 0.6, -d * 0.4, d][k]; trazo([...P, P[0]].map(([x, y]) => [bx + x + dx, by + y + dy]), tramo(tt, half + k * 0.15, half + k * 0.15 + 0.4), k === 1 ? hex('#f0d880') : TIZA, 30 + k); });
-  if (j >= 1) { const a = cl(1 - (tt - together) / 1.2); for (let k = 0; k < 8; k++) { const g = k * 0.785 + tt; R.pset(Math.round(bx + 9 + Math.cos(g) * 14), Math.round(by + 7 + Math.sin(g) * 12), a > 0.3 ? hex('#fff0a0') : TIZA2); } }
+  // las pinzas («scholar») y los tres trozos («piecing it back together»), cada raya cuando la traza la mano de Atom
+  const R3 = RUTA3(), j = T1(tt, half + 1.2, together), g = G3(x0, y0, j);
+  g.pin.forEach((P, k) => trazo(P, tramo(tt, ...R3[1 + k * 2].slice(0, 2)), TIZA, 20 + k));
+  g.tro.forEach((P, k) => trazo(P, tramo(tt, ...R3[7 + k * 2].slice(0, 2)), k === 1 ? hex('#f0d880') : TIZA, 30 + k));
+  if (j >= 1) { const a = cl(1 - (tt - together) / 1.2); for (let k = 0; k < 8; k++) { const q = k * 0.785 + tt; R.pset(Math.round(g.bx + 9 + Math.cos(q) * 14), Math.round(g.by + 7 + Math.sin(q) * 12), a > 0.3 ? hex('#fff0a0') : TIZA2); } }
 };
 const q3 = (t) => {
-  const o = { pizarra: pizarra3(t) }; const g = T.estudio(R, t, o);
-  const v = T1(t, A3, scholar + 0.4), ax = Math.round(lerp(266, 176, v)), anda = v > 0 && v < 1;
-  T.AT.atom(R, ax, 160, t, { dir: -1, pose: anda ? 'camina' : t > together ? 'brazos' : 'senala', cara: t > together ? 'sonrisa' : 'normal', habla: voz(t) });
+  const o = { pizarra: pizarra3(t) }; T.estudio(R, t, o);
+  // Atom despega de la alfombra, vuela hasta la pizarra y lleva la tiza justo donde aparece cada raya
+  const R3 = RUTA3(); let k = R3.findIndex(([a, b]) => t < b); if (k < 0) k = R3.length;
+  const ult = k >= R3.length, seg = R3[Math.min(k, R3.length - 1)], dib = !ult && k % 2 === 1 && k < R3.length - 1;   // los tramos impares son rayas
+  const pos = ult ? seg[2][seg[2].length - 1] : punta(seg[2], dib ? tramo(t, seg[0], seg[1]) : T1(t, seg[0], seg[1]));
+  const bob = Math.sin(t * 2.4) > 0.6 ? 1 : 0, ax = pos[0] + 10, suelo = Math.min(160, pos[1] + 9 + bob), enSuelo = suelo >= 159.5;
+  if (dib) polvoTiza(pos[0], pos[1], t, 4);
+  if (!enSuelo) vuelo(Math.round(ax), Math.round(suelo), t, 1);
+  const r = T.AT.atom(R, Math.round(ax), Math.round(suelo), t, { dir: -1, pose: ult ? 'brazos' : enSuelo ? 'quieto' : 'senala', cara: t > together ? 'sonrisa' : 'normal', habla: voz(t) });
+  if (r && r.mano && !ult && !enSuelo) { const [mx, my] = r.mano.map(Math.round); R.pset(mx, my, hex('#f4f4ee')); R.pset(mx - 1, my, hex('#f4f4ee')); }
   T.estudioDelante(R, t, o);
 };
 

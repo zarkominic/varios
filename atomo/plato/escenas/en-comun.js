@@ -266,7 +266,10 @@ export function judeaDelante(R, t, o = {}) {
 //     cañas (y 88–98) con postes en x 198 y 316, herramientas colgadas, estante con lingotes, EL HORNO (cúpula x 266–306,
 //     y 108–150, boca x 278–294, y 134–146, chimenea x 280–292 hasta y 73 con humo), el fuelle de piel que respira
 //     (x 304–318), el YUNQUE sobre su tocón (x 238–254, cara y 139), la MESA (x 204–233, tablero y 132), una artesa y una
-//     cesta de mineral. o.forja 0–1: el fuego se aviva, el hierro al rojo en el yunque echa chispas y en la mesa salen
+//     cesta de mineral. Cielo en tres términos (cirros, nubes lejanas tras el monte, medias y cercanas a tres velocidades)
+//     con dos bandadas en uve; en el suelo, el camino de tierra con rodadas (y ~149–161), el huerto con surcos y brotes
+//     (x 84–190, y 165–179) tras su murete, piedras con sombra, cántaros (x 180–190, y 162), la leña (x 258–292, y
+//     164–179), la cesta de panes (x 224–238, y 167–175), cuatro gallinas que picotean y matas al viento. o.forja 0–1: el fuego se aviva, el hierro al rojo en el yunque echa chispas y en la mesa salen
 //     la ESPADA (0.35), las PULSERAS (0.6) y el TARRITO de pintura de ojos (0.8); o.espada false quita la espada de la
 //     mesa (cuando alguien la tiene en la mano). o.asael true: la silueta alada de luz de Asael junto al horno (x 256,
 //     pies y 150). Suelo y 150, libre x 20–190.
@@ -546,7 +549,8 @@ export function qumranDelante(R, t, o = {}) {
 //   tapa de madera forrada de cuero oscuro con su marco gofrado de puntos y la cruz etíope gofrada con remates, los
 //   cordones de la costura que asoman por el lomo (izquierda), el canto de las hojas (derecha) y la correa de cuero que
 //   cuelga del canto y se mece (con o.t). Abierto (34 × 22): dos hojas de pergamino curvadas hacia el pliegue, con dos
-//   columnas de renglones negros por hoja y el primero y el quinto en rojo (trazos que no se leen), la banda de colores
+//   columnas de renglones por hoja, dibujados en px y no en casillas (trazos de 1 px, con algún px de grueso a escala 2 o
+//   más, partidos en palabras menudas; el primero y el quinto en rojo): escritura que no se lee ni forma letras sueltas, la banda de colores
 //   (harag) arriba de la hoja derecha, la tapa que asoma por debajo y la cinta roja de registro que cuelga del pliegue.
 //   o.abierto 0–1: la tapa gira sobre el lomo (de 0 a 0,5 se estrecha sobre la hoja derecha; de 0,5 a 1 aparece la hoja
 //     izquierda), y el libro se desplaza para que el pliegue acabe en x;
@@ -568,7 +572,7 @@ export function d_codice(R, x, y, o = {}) {
     // la tapa de atrás bajo la hoja derecha (asoma una casilla abajo y a la derecha) y la hoja derecha con su texto
     G.r(g, -22, g + 17, -1, P.k);
     for (let b = -21; b <= -2; b++) for (let a = g; a <= g + 16; a++) G.P(a, b, b === -2 || a === g + 16 ? P.cueroS : P.cuero);
-    f_pzHoja(G, g, g + 15, -21, -3, 1, k, br, o.harag !== false && ab > 0.95);
+    f_pzHoja(G, g, g + 15, -21, -3, 1, k, br, o.harag !== false && ab > 0.95, R);
     if (ab < 0.5) {
       // la tapa de delante, que gira sobre el lomo y se estrecha
       const w = Math.round(17 * Math.cos(Math.PI * ab));
@@ -578,7 +582,7 @@ export function d_codice(R, x, y, o = {}) {
       if (wl >= 1) {
         G.r(g - wl - 1, -22, g, -1, P.k);
         for (let b = -21; b <= -2; b++) for (let a = g - wl; a <= g - 1; a++) G.P(a, b, b === -2 || a === g - wl ? P.cueroS : P.cuero);
-        if (wl >= 2) f_pzHoja(G, g - wl + 1, g - 1, -21, -3, -1, k + 3, br, false);
+        if (wl >= 2) f_pzHoja(G, g - wl + 1, g - 1, -21, -3, -1, k + 3, br, false, R);
       }
       // el pliegue, y la cinta roja de registro que cuelga y se mece
       for (let b = -20; b <= -3; b++) G.P(g, b, f_pzMez(P.pergS, P.pergD, 0.4));
@@ -2747,6 +2751,35 @@ function c_aldeaFijo(R) {
   for (let y = 133; y < 180; y++) for (let x = 0; x < 320; x++) { const i = y * 320 + x; if (B[i] !== c_CIELO && y < 134) continue; const n = h(x >> 1, y >> 1, 54), n2 = h(x, y, 55), pr = (y - 133) / 47;
     let l = 0.55 + (n - 0.5) * 0.3 + pr * 0.1 + (n2 < 0.05 ? 0.3 : n2 > 0.96 ? -0.3 : 0) + (Math.abs(((x * 0.6 + y * 1.3) % 23) - 11) < 0.6 && y > 150 ? -0.15 : 0);
     let c = c_rampa(P.tierra, l, x, y); if (n2 > 0.993) c = P.paja[3]; B[i] = c; }
+  // el camino de tierra pisada que cruza la aldea (y ~149–161): más claro, con dos rodadas, pisadas y piedrecillas
+  const camY = (x) => 155 + Math.sin(x * 0.018 + 0.6) * 3 + Math.sin(x * 0.05) * 1;
+  for (let x = 0; x < 320; x++) { const yc = camY(x);
+    for (let y = Math.floor(yc - 6); y <= Math.ceil(yc + 6); y++) { const dy = y - yc, d = Math.abs(dy) / 6; if (d > 1 || c_u(x, y) < (d - 0.7) * 3.4) continue;
+      const rod = Math.abs(Math.abs(dy) - 2.6) < 0.55 && h(x >> 3, dy > 0 ? 1 : 2, 66) > 0.15;
+      B[y * 320 + x] = c_rampa(P.tierra, 0.98 - d * 0.2 + (h(x >> 1, y, 67) - 0.5) * 0.22 + (rod ? -0.42 : 0) + (dy > 4.6 ? -0.4 : dy < -5 ? -0.2 : 0), x, y); } }
+  for (let k = 0; k < 34; k++) { const x = Math.round(k * 9.4 + h(k, 1, 68) * 5), y = Math.round(camY(x) + (k % 2 ? 1 : -1) * (h(k, 2, 68) * 2)); c_ps(B, x, y, P.tierra[2]); c_ps(B, x + 1, y, P.tierra[1]); if (k % 3 === 0) { c_ps(B, x + 3, y - 1, P.piedraD[3]); c_ps(B, x + 4, y - 1, P.piedraD[1]); } }
+  // el huerto de delante (x 84–190, y 166–179): surcos en perspectiva, tierra removida oscura, brotes de lenteja y el
+  // murete de piedras que lo cierra por arriba
+  for (let y = 166; y < 180; y++) for (let x = 84; x <= 190; x++) { const v = (y - 166) / 13, fx = (x - 137) / (0.55 + v * 0.9), s = ((fx % 7) + 7) % 7, i = y * 320 + x;
+    if ((x < 86 || x > 188) && c_u(x, y) < 0.5) continue;
+    const lomo = s >= 3, l = lomo ? 0.42 + (s === 3 ? 0.22 : 0) + (h(x >> 1, y, 69) - 0.5) * 0.2 : 0.08 + (h(x, y, 69) - 0.5) * 0.12;
+    B[i] = c_rampa(P.tierra, l, x, y);
+    if (lomo && s >= 4.4 && s < 5.4 && h(x >> 1, y >> 1, 70) > 0.45) { B[i] = h(x, y, 71) > 0.5 ? P.hierbaL : P.hierba; if (y > 166) B[i - 320] = h(x, y, 72) > 0.6 ? P.hierba : B[i - 320]; } }
+  for (let x = 82; x <= 192; x += 4) { const w = 3 + Math.round(h(x, 1, 73) * 2); for (let i = 0; i < w; i++) { c_ps(B, x + i, 165, c_rampa(P.piedraD, 0.75 - i / w * 0.5, x + i, 165)); c_ps(B, x + i, 166, P.piedraD[0]); } c_ps(B, x + 1, 164, P.piedraD[3]); }
+  // piedras sueltas por el suelo, con su sombra a la derecha (el sol de la izquierda)
+  for (const [x, y, w] of [[8, 166, 6], [62, 175, 5], [70, 163, 4], [200, 172, 7], [222, 166, 4], [272, 174, 6], [44, 160, 3], [176, 148, 3]]) {
+    for (let i = 0; i <= w + 2; i++) c_ps(B, x + i + 1, y + 1, c_mezcla(B[(y + 1) * 320 + x + i + 1], P.tierra[0], 0.55));
+    for (let j = 0; j < Math.ceil(w / 2); j++) for (let i = j; i <= w - j; i++) c_ps(B, x + i, y - j, c_rampa(P.piedraD, 0.85 - i / w * 0.55 + j * 0.1, x + i, y - j)); }
+  // cántaros apoyados junto al camino, con su sombra
+  for (const [x, y, s] of [[180, 162, 0.55], [188, 163, 0.45], [12, 152, 0.5]]) { for (let i = -3; i <= 6; i++) c_ps(B, x + i, y + 1, c_mezcla(B[(y + 1) * 320 + x + i], P.tierra[0], 0.5)); c_tinaja(R, x, y, s); }
+  // un montón de leña delante de la forja (troncos con sus cortes claros) y una cesta de panes junto al camino
+  for (let r = 0; r < 3; r++) for (let q = 0; q < 4 - r; q++) { const cx = Math.round(264 + q * 7 + r * 3.5), cy = 175 - r * 6;
+    for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) { const e = Math.hypot(i, j); if (e > 3.3) continue;
+      c_ps(B, cx + i, cy + j, e > 2.5 ? (i + j > 0 ? P.madera[0] : P.madera[2]) : e > 1.4 ? (i + j < 0 ? P.paja[3] : P.paja[2]) : e > 0.5 ? P.paja[1] : P.madera[2]); } }
+  for (let i = 258; i <= 292; i++) c_ps(B, i, 179, c_mezcla(B[179 * 320 + i], P.tierra[0], 0.5));
+  for (let j = 0; j < 6; j++) for (let i = -6 + (j > 3 ? 1 : 0); i <= 6 - (j > 3 ? 1 : 0); i++) c_ps(B, 230 + i, 174 - j, j === 5 ? P.paja[1] : c_rampa(P.paja, 0.65 - i / 14 + ((i + j) & 1 ? -0.2 : 0), 230 + i, 174 - j));
+  for (const [i, c] of [[-4, hex('#c88a44')], [-1, hex('#d89a50')], [2, hex('#b87a3a')], [5, hex('#c88a44')]]) { c_ps(B, 230 + i, 168, c); c_ps(B, 231 + i, 168, c); c_ps(B, 230 + i, 167, hex('#e8b870')); }
+  for (let i = -5; i <= 8; i++) c_ps(B, 230 + i, 175, c_mezcla(B[175 * 320 + 230 + i], P.tierra[0], 0.55));
   // la sombra de las casas sobre el suelo
   for (let x = 0; x < 196; x++) for (let y = 134; y < 137; y++) B[y * 320 + x] = c_mezcla(B[y * 320 + x], P.tierra[0], 0.5 - (y - 134) * 0.15);
   // el pozo (x 110–126, y 128–142): brocal de piedra, dos postes y el travesaño con la polea
@@ -2800,12 +2833,33 @@ function c_aldeaFijo(R) {
   return {};
 }
 
+// los tonos de los cirros y de las nubes lejanas (más pálidas, casi del color del cielo)
+const A_CIRRO = c_r(['#9cc2e8', '#c4def4', '#eef6fc']), A_NUBEL = c_r(['#8eb6de', '#b6d4ee', '#dcecf8']);
+// una gallina (5 × 6 px) que anda despacio y picotea a ratos, con su cresta, su pico y su sombra
+function a_gallina(B, x, y, t, k, dir) {
+  x = Math.round(x); y = Math.round(y);
+  const blanca = k % 2 === 0, c = blanca ? hex('#f0ece0') : hex('#a8643a'), cs = blanca ? hex('#bcb4a4') : hex('#6e3c22'), pica = Math.sin(t * 3.1 + k * 2.3) > 0.55;
+  for (let i = -3; i <= 3; i++) c_ps(B, x + i, y + 1, c_mezcla(B[Math.min(179, y + 1) * 320 + Math.max(0, Math.min(319, x + i))], c_P.tierra[0], 0.5));
+  for (const [i, j, q] of [[-2, -1, 1], [-1, -1, 0], [0, -1, 0], [1, -1, 1], [-3, -2, 1], [-2, -2, 0], [-1, -2, 0], [0, -2, 0], [1, -2, 0], [-2, -3, 0], [-1, -3, 0], [0, -3, 2], [-3, -3, 1], [-3, -4, 1]]) c_ps(B, x + i * dir, y + j, q === 1 ? cs : q === 2 ? c_mezcla(c, hex('#ffffff'), 0.4) : c);
+  c_ps(B, x - dir, y, hex('#e0a030')); c_ps(B, x + dir, y, hex('#e0a030'));
+  const hx = x + (pica ? 3 : 2) * dir, hy = y + (pica ? -1 : -4);
+  c_ps(B, hx, hy, c); c_ps(B, hx, hy - 1, c); c_ps(B, hx, hy - 2, hex('#d02a20')); c_ps(B, hx + dir, hy, hex('#e8a020')); c_ps(B, hx - dir * 0, hy - 1, c); c_ps(B, hx + dir, hy - 1, hex('#201818'));
+  if (!pica) c_ps(B, x + dir, y - 3, c);
+}
+
 function c_aldea(R, t, o) {
   const { cat } = c_capa(R, 'vig|aldea', () => c_aldeaFijo(R)), B = R.buf, P = c_P;
   const forja = c_lim(o.forja ?? 0);
   c_cielo(R, cat, 100, P.cieloDia, [30, 40, 90, 0.25]);
-  for (let k = 0; k < 5; k++) { const w = [36, 24, 30, 18, 22][k], y = [38, 52, 30, 62, 46][k], x = ((h(k, 1, 662) * 420 + t * (1.2 + k * 0.6)) % 440) - 60; c_nube(B, cat, x, y, w, k + 21, P.nubeDia, 0.7); }
-  for (let k = 0; k < 4; k++) { const x = ((h(k, 1, 46) * 340 + t * (7 + k * 2)) % 360) - 20, y = 40 + h(k, 2, 46) * 30 + Math.sin(t + k) * 3; c_pajaro(B, x, y, t, k, hex('#3a3a48')); }
+  // el cielo en tres términos: cirros altos que apenas se mueven, nubes lejanas pálidas sobre el horizonte (se esconden
+  // tras el monte), nubes medias y nubes cercanas más grandes y más rápidas; cada una con sombra, cuerpo y luz
+  c_jirones(B, cat, t, [[96, 27, 1.5, 0.8, 1], [70, 33, 1.1, 1.2, 2], [120, 25, 1.3, 0.6, 3], [64, 30, 1.0, 1.0, 4], [84, 35, 1.2, 0.9, 5]], A_CIRRO);
+  for (const [n, yb, w0, w1, vel, ap, pal, sem] of [[5, 76, 14, 22, 0.5, 0.55, A_NUBEL, 31], [4, 58, 22, 30, 1.3, 0.65, P.nubeDia, 41], [3, 42, 34, 44, 2.6, 0.6, P.nubeDia, 51]])
+    for (let k = 0; k < n; k++) { const w = w0 + h(k, sem, 663) * (w1 - w0), y = yb + (h(k, sem, 664) - 0.5) * 8, x = ((k / n * 440 + h(k, sem, 662) * 50 + t * vel) % 440) - 60; c_nube(B, cat, x, y, w, k + sem, pal, ap); }
+  // dos bandadas en uve a distinta altura y velocidad, y algún pájaro suelto que planea
+  for (let f = 0; f < 2; f++) { const n = [7, 5][f], fx = ((h(f, 1, 47) * 400 + t * [9, 6][f]) % 440) - 60, fy = [56, 70][f] + Math.sin(t * 0.5 + f * 2) * 3, c = f ? hex('#5a6884') : hex('#323442');
+    for (let j = 0; j < n; j++) { const fila = Math.ceil(j / 2), lado = j % 2 ? 1 : -1; c_pajaro(B, fx - fila * (5 - f), fy + lado * fila * (3 - f) + Math.sin(t * 2 + j) * 0.6, t, j + f * 7, c); } }
+  for (let k = 0; k < 2; k++) { const x = ((h(k, 1, 46) * 340 + t * (4 + k * 3)) % 360) - 20, y = 48 + h(k, 2, 46) * 24 + Math.sin(t * 0.7 + k) * 4; c_pajaro(B, x, y, t * 0.3, k, hex('#3a3a48')); }
   // los humos: el horno de pan, una casa y la chimenea de la forja (más negro y más fuerte con la forja)
   c_humo(R, 52, 129, t, 1, 30, P.humo, 0.3); c_humo(R, 92, 113, t, 2, 22, P.humo, 0.3);
   c_humo(R, 286, 72, t, 3, 26 + forja * 6, [hex('#3a3436'), hex('#5a5458'), hex('#7a7478')], -0.3);
@@ -2817,6 +2871,9 @@ function c_aldea(R, t, o) {
   const ax = ((t * 9) % 260) - 30; c_gente(R, ax, 136, t, 3, { anda: true, carga: 'tinaja' });
   const bx = 200 - ((t * 6 + 90) % 260); c_gente(R, bx, 138, t, 5, { anda: true, dir: -1, carga: 'haz' });
   c_gente(R, 41, 113, t, 4, { trabaja: true }); c_gente(R, 168, 112, t, 6, { trabaja: true, dir: -1 });
+  // gallinas que picotean por el suelo de delante y matas que se mecen al viento
+  for (let k = 0; k < 4; k++) { const bx0 = [30, 52, 208, 70][k], by = [170, 175, 178, 168][k], mv = Math.sin(t * 0.35 + k * 1.9), x = bx0 + mv * [10, 7, 8, 5][k], dir = Math.cos(t * 0.35 + k * 1.9) >= 0 ? 1 : -1; a_gallina(B, x, by, t, k, dir); }
+  for (const [x, y, n] of [[2, 170, 7], [78, 179, 6], [196, 168, 5], [258, 166, 6], [160, 152, 4], [100, 162, 4]]) for (let i = 0; i < n; i++) c_brizna(R, x + i * 1.6, y, 4 + (i * 5) % 5, Math.sin(t * 1.5 + x * 0.1 + i) * 1.2 + (i - n / 2) * 0.5, i % 3 === 0 ? P.hierbaL : i % 3 === 1 ? P.hierba : P.hierbaS);
   c_cabra(R, 74 + Math.sin(t * 0.3) * 4, 145, t, 1, 1); c_cabra(R, 92, 147, t, 2, -1); c_cabra(R, 160 + Math.sin(t * 0.25 + 1) * 3, 143, t, 3, 1);
   // ── la forja: el fuego de la boca (más vivo con o.forja), el resplandor en el suelo y la pared, el fuelle que respira
   const [bx0, bx1, by0, by1] = c_GEO_A.boca, bc = (bx0 + bx1) / 2, viva = 0.45 + forja * 0.55, bomba = Math.sin(t * 2.4) * 0.5 + 0.5;
@@ -4915,7 +4972,7 @@ function f_pzTapaCodice(G, a0, a1, t, k, det) {
 // una hoja de pergamino (a0–a1, b0–b1) del códice abierto; lado 1: el pliegue a la izquierda (hoja derecha), -1: a la
 // derecha. Curvada hacia el pliegue, con el canto de las hojas fuera, manchas de la piel, dos columnas de renglones
 // (rojos el primero y el quinto) y, con harag, la banda de colores arriba
-function f_pzHoja(G, a0, a1, b0, b1, lado, k, br, harag) {
+function f_pzHoja(G, a0, a1, b0, b1, lado, k, br, harag, R = null) {
   const P = F_PZ, W = a1 - a0 + 1;
   for (let b = b0; b <= b1; b++) for (let a = a0; a <= a1; a++) {
     const dg = lado > 0 ? a - a0 : a1 - a, dout = lado > 0 ? a1 - a : a - a0;
@@ -4932,11 +4989,24 @@ function f_pzHoja(G, a0, a1, b0, b1, lado, k, br, harag) {
   const x0 = lado > 0 ? a0 + 3 : a0 + 2, x1 = lado > 0 ? a1 - 2 : a1 - 3, dos = x1 - x0 >= 9, mid = Math.round((x0 + x1) / 2);
   let r0 = b0 + 2;
   if (harag) { for (let a = x0; a <= x1; a++) { G.P(a, b0 + 2, [P.rojo, P.oro, P.verde, P.azul][(a - x0) & 3]); G.P(a, b0 + 3, ((a - x0) & 1) ? P.tinta : P.oro); } r0 = b0 + 5; }
-  for (let b = r0, r = 0; b <= b1 - 2; b += 2, r++) {
-    const ink = (r === 0 || r === 4) ? P.tintaR : P.tinta;
+  // los renglones, en px y no en casillas: trazos de 1 px de alto (a escala 2 o más, con algún px de grueso debajo y algún
+  // rasgo que sube), en tinta algo desvaída sobre el pergamino, partidos en palabras de 2–6 px con huecos de 1–2 px; rojos
+  // el primero y el quinto. Así se leen como escritura menuda y nunca como letras sueltas
+  if (!R) return;
+  const s = G.s, paso = s === 1 ? 2 : s + 1, py0 = G.Y(r0), py1 = G.Y(b1 - 1) + s - 1;
+  for (let py = py0, r = 0; py <= py1 - (s > 1 ? 1 : 0); py += paso, r++) {
+    const ink = f_pzMez((r === 0 || r === 4) ? P.tintaR : P.tinta, P.perg, (r === 0 || r === 4) ? 0.15 : 0.3 + br * 0.3), fino = f_pzMez(ink, P.perg, 0.5);
     for (const [c0, c1] of dos ? [[x0, mid - 1], [mid + 1, x1]] : [[x0, x1]]) {
-      const fin = b >= b1 - 3 ? c0 + Math.round((c1 - c0) * (0.4 + h(c0, b, k + 3) * 0.4)) : c1;
-      for (let a = c0; a <= fin; a++) if (h(a, b, k + 11) > 0.2 && h(Math.floor((a + r * 3) / 3), b, k + 12) > 0.12) G.tinta(a, b, ink, k);
+      const qx0 = G.X(c0), qx1 = G.X(c1) + s - 1, fin = py + paso > py1 - (s > 1 ? 1 : 0) ? qx0 + Math.round((qx1 - qx0) * (0.35 + h(c0, r, k + 3) * 0.4)) : qx1;
+      let x = qx0 + (h(r, c0, k + 13) > 0.7 ? 1 : 0), pal = 0;
+      while (x <= fin) {
+        const lar = 2 + Math.floor(h(x, py, k + 11 + pal) * (s === 1 ? 4 : 5)), hueco = s === 1 ? 1 : 1 + (h(pal, py, k + 12) > 0.6 ? 1 : 0);
+        for (let q = 0; q < lar && x + q <= fin; q++) { const px = x + q;
+          R.pset(px, py, ink);
+          if (s > 1 && h(px, py, k + 14) > 0.62) R.pset(px, py + 1, fino);
+          else if (s > 1 && h(px, py, k + 15) > 0.93) R.pset(px, py - 1, fino); }
+        x += lar + hueco; pal++;
+      }
     }
   }
 }
@@ -5237,13 +5307,26 @@ function f_pzHojaRecetas(G, a0, a1, b0, b1, lado, vieja) {
 }
 
 // LETRAS · el perchero con las letras vestidas a la moda de su época, la foto de los 80 y la red de puntos
+// cinco letras inventadas de aire arameo (caja de 7 × 9 casillas), de la familia de la escritura cuadrada: una barra
+// de arriba con su remate a la izquierda que cae por la derecha y vuelve por abajo; un tejado con la pata de la izquierda
+// suelta; una onda con su rabo y dos puntos; un tejado sobre dos patas con un pie que sale a la izquierda; una caja abierta
+// cruzada por una pata en diagonal. Trazos suavizados (Catmull-Rom), sin ángulos rectos de L, J, K, T o E. Cada letra:
+// { t: [trazos, cada uno una lista de puntos [u, v]], p: [puntos sueltos] }
 const F_PZGLIFOS = [
-  [[[1, 1], [5, 0]], [[5, 0], [4, 8]], [[1, 5], [4, 4]]],
-  [[[0, 1], [6, 3]], [[3, 2], [3, 8]], [[3, 8], [0, 7]]],
-  [[[1, 0], [1, 6]], [[1, 6], [6, 8]], [[4, 0], [6, 4]]],
-  [[[0, 4], [3, 0]], [[3, 0], [6, 4]], [[3, 4], [3, 8]], [[1, 8], [5, 8]]],
-  [[[0, 0], [5, 1]], [[5, 1], [1, 5]], [[1, 5], [1, 8]], [[3, 6], [6, 8]]],
+  {t: [[[0, 2.2], [0.4, 1], [2.6, 1.2], [5, 0.8]], [[5, 0.8], [5.6, 3.6], [5.2, 6.4], [5.6, 7.6]], [[6, 7.8], [3.4, 7.4], [0.8, 7.6], [0.2, 6.6]]], p: []},
+  {t: [[[0, 0.6], [0.6, 1.4], [3, 1], [5.6, 1.4]], [[5.2, 1.4], [5.8, 4.6], [5.4, 8]], [[1.8, 3.4], [1, 4.2], [1.2, 6.4], [0.8, 8]]], p: []},
+  {t: [[[0, 4], [1.6, 2.6], [3.2, 4.2], [4.8, 2.6], [6, 3.4], [5.6, 6], [3.8, 7.4]]], p: [[1.2, 7], [3, 0.6]]},
+  {t: [[[0.4, 0.8], [2, 1.4], [4.6, 0.6], [6, 1.6]], [[5.4, 1.4], [5.6, 4.2], [5, 8]], [[2.2, 1.4], [2, 4.4], [1.2, 7.8], [0, 8]]], p: []},
+  {t: [[[0, 1.8], [0.4, 0.6], [1.4, 0.8]], [[1.4, 0.8], [3.4, 1.4], [5.4, 0.8], [6, 3.2], [5.2, 5.6], [5.8, 7.8]], [[3, 1.4], [1.4, 4.4], [1.8, 6.6], [0.4, 7.8]], [[2.6, 7.8], [4.4, 7.6], [6, 8]]], p: []},
 ];
+// los puntos de un trazo suavizado (Catmull-Rom, 4 pasos por tramo)
+function f_pzCurva(pts) {
+  const out = [pts[0]];
+  for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    for (let q = 1; q <= 4; q++) { const u = q / 4, u2 = u * u, u3 = u2 * u, f = (a, b, c, d) => 0.5 * (2 * b + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u2 + (-a + 3 * b - 3 * c + d) * u3);
+      out.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]); } }
+  return out;
+}
 
 // el color de la tarjeta, la tinta y el ribete de cada época
 const F_PZEPOCAS = [[F_PZ.pergS, F_PZ.tinta, F_PZ.mad], [F_PZ.perg, F_PZ.tinta, F_PZ.azul], [F_PZ.pergL, F_PZ.tinta, F_PZ.verde], [F_PZ.perg, F_PZ.cueroS, F_PZ.morado], [F_PZ.blanco, F_PZ.k, F_PZ.rojo]];
@@ -5360,26 +5443,32 @@ function f_pzLetras(R, G, t, o, x, y, s) {
   return { arriba: [x, G.Y(-50)], foto, pantalla: pant, perchas };
 }
 
-// una letra inventada (trazos de F_PZGLIFOS) a la moda de la época e en una caja de 7 × 9 casillas con esquina en (a, b):
-// 0 palotes finos, 1 cuadrada de trazos gruesos, 2 redonda (curvas), 3 cursiva inclinada con lazo, 4 formal con remates y
-// punto del color del ribete; mini 1: más pequeña (5 × 6) para la pantalla
-function f_pzGlifo(G, a, b, tr, e, ct, cr, mini = 0) {
-  const k = mini ? 0.62 : 1, map = ([u, v]) => { let px = u * k, py = v * k; if (e === 3) px += (8 - v) * 0.3 * k - 1; if (e === 1) { px = Math.round(px / 2) * 2; py = Math.round(py / 2) * 2; } return [a + px, b + py]; };
-  for (const [p, q] of tr) {
-    const [x0, y0] = map(p), [x1, y1] = map(q);
-    if (e === 2 && !mini) { const mx = (x0 + x1) / 2 + (y1 - y0) * 0.25, my = (y0 + y1) / 2 - (x1 - x0) * 0.25; let lx = x0, ly = y0; for (let u = 0.2; u <= 1.001; u += 0.2) { const nx = (1 - u) * (1 - u) * x0 + 2 * u * (1 - u) * mx + u * u * x1, ny = (1 - u) * (1 - u) * y0 + 2 * u * (1 - u) * my + u * u * y1; G.l(lx, ly, nx, ny, ct); lx = nx; ly = ny; } }
-    else if (e === 1 && !mini) { G.l(x0, y0, x1, y0, ct); G.l(x1, y0, x1, y1, ct); if (Math.abs(x1 - x0) > 0) G.l(x0, y0 + 1, x1, y0 + 1, ct); }
-    else G.l(x0, y0, x1, y1, ct);
-    if (e === 4 && !mini) { G.P(x0 - 1, y0, ct); G.P(x1 + 1, y1, ct); }
+// una letra inventada (F_PZGLIFOS) a la moda de la época e en una caja de 7 × 9 casillas con esquina en (a, b); el
+// trazo es siempre el mismo y la época cambia su grosor y sus remates: 0 trazo fino con un punto de arranque, 1 trazo
+// grueso (doble, con la letra al 80 % para que no se coma la tarjeta), 2 trazo con los cabos redondeados (bolitas), 3 cursiva inclinada con un lazo al final, 4 formal con
+// remates en los cabos y un punto del color del ribete arriba a la derecha; mini 1: más pequeña (5 × 6) para la pantalla
+function f_pzGlifo(G, a, b, gl, e, ct, cr, mini = 0) {
+  const k = mini ? 0.62 : e === 1 ? 0.8 : 1, map = ([u, v]) => { let px = u * k, py = v * k + (e === 1 && !mini ? 0.8 : 0); if (e === 3 && !mini) px += (8 - v) * 0.25 - 1; return [a + px, b + py]; };
+  for (const tr of gl.t) {
+    const c = f_pzCurva(tr.map(map));
+    for (let i = 1; i < c.length; i++) { const [x0, y0] = c[i - 1], [x1, y1] = c[i]; G.l(x0, y0, x1, y1, ct); if (e === 1 && !mini) G.l(x0 + 1, y0, x1 + 1, y1, ct); }
+    const [sx, sy] = c[0], [ex, ey] = c[c.length - 1];
+    if (mini) continue;
+    if (e === 0) G.P(Math.round(sx) - 1, Math.round(sy), ct);
+    if (e === 2) { G.d(sx, sy, 0.8, ct); G.d(ex, ey, 0.8, ct); }
+    if (e === 4) { G.P(Math.round(sx), Math.round(sy) - 1, ct); G.P(Math.round(sx), Math.round(sy) + 1, ct); G.P(Math.round(ex) + 1, Math.round(ey), ct); G.P(Math.round(ex) - 1, Math.round(ey), ct); }
   }
-  if (e === 3 && !mini) { const [lx, ly] = map(tr[tr.length - 1][1]); G.P(lx + 1, ly - 1, ct); G.P(lx + 2, ly, ct); G.P(lx + 1, ly + 1, ct); }
+  for (const pt of gl.p) { const [x, y] = map(pt); G.P(Math.round(x), Math.round(y), ct); if (e === 1 && !mini) G.P(Math.round(x) + 1, Math.round(y), ct); }
   if (e === 4 && !mini) G.P(a + 6, b, cr);
-  if (e === 0 && !mini) { const [x0, y0] = map(tr[0][0]); G.P(x0, y0 - 1, ct); }
+  if (e === 3 && !mini) { const ul = gl.t[gl.t.length - 1], [lx, ly] = map(ul[ul.length - 1]); G.P(Math.round(lx) + 1, Math.round(ly) - 1, ct); G.P(Math.round(lx) + 2, Math.round(ly), ct); G.P(Math.round(lx) + 1, Math.round(ly) + 1, ct); }
 }
 
-// una letra inventada en px (para la pantalla de la red): sus trazos con R.linea a escala sc px por unidad; e 3 la inclina
-function f_pzGlifoPx(R, px, py, tr, sc, e, c) {
-  for (const [p, q] of tr) { const m = ([u, v]) => [Math.round(px + u * sc + (e === 3 ? (8 - v) * 0.35 * sc : 0)), Math.round(py + v * sc)]; const [x0, y0] = m(p), [x1, y1] = m(q); R.linea(x0, y0, x1, y1, c); R.linea(x0 + 1, y0, x1 + 1, y1, c); }
+// una letra inventada en px (para la pantalla de la red): sus trazos suavizados con R.linea a escala sc px por unidad,
+// de dos px de grueso; e 3 la inclina
+function f_pzGlifoPx(R, px, py, gl, sc, e, c) {
+  const m = ([u, v]) => [px + u * sc + (e === 3 ? (8 - v) * 0.35 * sc : 0), py + v * sc];
+  for (const tr of gl.t) { const cv = f_pzCurva(tr.map(m)); for (let i = 1; i < cv.length; i++) { const [x0, y0] = cv[i - 1].map(Math.round), [x1, y1] = cv[i].map(Math.round); R.linea(x0, y0, x1, y1, c); R.linea(x0 + 1, y0, x1 + 1, y1, c); } }
+  for (const pt of gl.p) { const [x, y] = m(pt).map(Math.round); R.rect(x, y, x + 1, y + 1, c); }
 }
 
 // PROHIBIDO · la librería, el libro con su precio, la pegatina y la cola
