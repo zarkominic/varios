@@ -15,7 +15,8 @@
 //   oro en «key»; «?» en «mystery».  2 · Los traductores congelados: la urna; Atom niega en «never»; papeletas, libros que
 //   entran y salen, «X» roja.  3 · Aksum congelada: tres iglesitas reciben libros distintos (3, 5, 4).  4 · La senda
 //   congelada: tres listas crecen y se quedan de largos distintos.  5 · Debre Damo congelado: Atom pone en fila las Biblias
-//   («one Bible», «several»).  6 · El scriptorium congelado: 24, 73, 66 y «X» al librito de Enoc en cada una.  7 · La piel
+//   («one Bible», «several»).  6 · El scriptorium congelado: 24, 73, 66; Atom lanza el librito de Enoc a cada una y
+//   rebota con su «X»; niega en «neither» y lo abraza, triste, en «ones».  7 · La piel
 //   congelada: la etíope se levanta y brilla, «81», visto bueno en «does».  8 · La casa congelada: GAG de la receta de la
 //   abuela: la estrella en un libro y la mancha en el otro.
 import * as T from '/atomo/plato/escenas/en-comun.js';
@@ -414,8 +415,9 @@ const j4 = (t) => {
   T.gato(R, 292, 177, t, { dir: -1 });
 };
 
-// ── J5 · el armario de los rollos (fondo local): una mano pone el rollo de Enoc entre los de los profetas; en
-// «prophet» su etiqueta de oro brilla y se encienden las de los demás ──
+// ── J5 · el armario de los rollos (fondo local): una mano pone el rollo de Enoc entre los de los profetas (encaja en
+// «Enoch»); en «prophet» su etiqueta de oro brilla y se encienden en ola las de los demás; en «so much so» dos
+// palmaditas y la mano se va. Vida: el ratón sale de la cesta y cruza, la polilla del rayo de sol, la araña baja ──
 const j5F = () => {
   enluc(0, 0, 319, 179, RAM('#4a3a2e', '#6a5442', '#8a7058', '#a88c6e', '#c4a884'), 61, (x, y) => (1 - Math.hypot(x - 40, y - 20) / 380) * 1.4 - 0.4);
   tierra(0, 168, 319, 179, RAM('#3a2a1e', '#54402c', '#6a523a'), 62);
@@ -437,18 +439,34 @@ const j5F = () => {
 };
 const j5 = (t) => {
   capa('j5', j5F);
-  // el rayo de sol con las motas y la araña del rincón
+  // el rayo de sol con sus motas y una polilla que revolotea en él
   columna(30, 18, 0, 179, 0.25, t);
   T.motas(R, t, 10, 70, 10, 170, 14, H('#ffe8b0'));
-  { const y = ri(10 + (Math.sin(t * 0.8) + 1) * 6); R.linea(60, 0, 60, y, H('#8a8a8a')); R.disco(60, y + 1, 1, K); R.pset(59, y + 2, K); R.pset(61, y + 2, K); }
-  // el rollo de Enoc entra en su hueco en la mano; en «prophet» la etiqueta de oro brilla y se encienden las demás
-  const ent = ease(tramo(t, 20.200, 21.200)), suelta = t > 21.300, sale = ease(tramo(t, 22.000, 23.400));
-  const sx = ri(lerp(262, 221, ent)), sy = ri(lerp(178, 130, ent));
-  const brilla = tramo(t, 21.600, 22.000);
-  if (brilla > 0) { R.halo(221, 130, 30 * brilla, [H('#5e3818'), H('#8a6a2a'), H('#c8a040')], 0.45 * brilla); for (let k = 0; k < 11; k++) { const x = 86 + k * 15; if (k !== 9) R.halo(x + 8, 138, 6 * brilla, [H('#8a6a2a'), H('#e8c060')], 0.3 * brilla * (0.7 + 0.3 * Math.sin(t * 5 + k))); } }
+  { const mx = ri(25 + Math.sin(t * 1.7) * 8 + Math.sin(t * 4.1) * 2), my = ri(96 + Math.sin(t * 2.3) * 22), al = Math.floor(t * 14) % 2;
+    R.pset(mx, my, H('#6a5a4a')); R.pset(mx + 1, my, H('#6a5a4a')); R.pset(mx - 1, my - al, H('#d8c8a8')); R.pset(mx + 2, my - al, H('#d8c8a8')); R.pset(mx - 1, my + 1 - al, H('#b8a888')); R.pset(mx + 2, my + 1 - al, H('#b8a888')); }
+  // la araña del rincón (fuera de la barra del año): en «so much so» baja a curiosear y vuelve a subir
+  { const baja = tramo(t, 22.300, 22.900) - tramo(t, 23.200, 23.700), y = ri(14 + (Math.sin(t * 0.8) + 1) * 3 + baja * 30); R.linea(12, 0, 12, y, H('#8a8a8a')); R.disco(12, y + 1, 1, K); R.pset(11, y + 2, K); R.pset(13, y + 2, K); R.pset(10, y + 1 + (Math.floor(t * 8) % 2), K); R.pset(14, y + 1 + (Math.floor(t * 8) % 2), K); }
+  // el ratón de la cesta: asoma, salta al suelo, corre, se para a husmear cuando brilla el rollo y se va por la izquierda
+  { const sale = tramo(t, 20.050, 20.350), corre1 = tramo(t, 20.450, 21.000), corre2 = tramo(t, 21.750, 22.700);
+    if (sale < 1) { const y = ri(151 - sale * 3); R.recorte([0, 0, 319, 150]); raton(296, y + 3, t, -1); R.recorte(null); }
+    else if (corre2 < 1) { const x = corre1 < 1 ? ri(lerp(290, 196, corre1)) : ri(lerp(196, -12, corre2)), salto = corre1 < 0.25 ? ri(Math.sin(corre1 / 0.25 * Math.PI) * 6) : 0, y = corre1 < 0.25 ? ri(lerp(152, 177, corre1 / 0.25)) - salto : 177;
+      const husmea = corre1 >= 1 && corre2 <= 0; raton(x, y - (husmea && Math.sin(t * 18) > 0 ? 1 : 0) - (!husmea && Math.floor(t * 16) % 2 ? 1 : 0), t, -1);
+      if (husmea && t > 21.300) R.pset(x - 6, y - 4, Math.sin(t * 9) > 0 ? H('#ffffff') : H('#e8d8b0')); } }
+  // el rollo de Enoc entra en su hueco con la mano (en «Enoch» queda dentro); en «real prophet» su etiqueta de oro brilla y
+  // se encienden en ola las de los demás profetas; en «so much so» la mano le da dos palmaditas y se va
+  const ent = ease(tramo(t, 20.200, 21.050)), suelta = t > 21.100, sale = ease(tramo(t, 23.050, 23.700));
+  const pal = pop(t, 22.600, 0.16) + pop(t, 22.900, 0.16), choca = (t > 21.050 && t < 21.200 ? 1 : 0) + (pal > 0.7 ? 1 : 0);
+  const sx = ri(lerp(262, 221, ent)) - choca, sy = ri(lerp(178, 130, ent));
+  const brilla = tramo(t, 21.750, 22.100);
+  // la balda de los profetas se queda caldeada por la luz de oro, que entra en ola de izquierda a derecha
+  { const ola = tramo(t, 21.800, 22.600); if (ola > 0) { const xf = ri(76 + ola * 168); for (let y = 110; y <= 142; y++) for (let x = 76; x <= xf; x++) R.pset(x, y, mez(R.pget(x, y), H('#ffd070'), 0.16 * (1 - Math.abs(y - 128) / 26) + (xf - x < 6 && ola < 1 ? 0.12 : 0))); } }
+  if (brilla > 0) { R.halo(221, 130, 30 * brilla, [H('#5e3818'), H('#8a6a2a'), H('#c8a040')], 0.45 * brilla);
+    for (let k = 0; k < 11; k++) { if (k === 9) continue; const x = 86 + k * 15, w = tramo(t, 21.800 + k * 0.07, 22.000 + k * 0.07), f = w * (0.75 + 0.25 * (1 - tramo(t, 22.100 + k * 0.07, 22.600 + k * 0.07))); if (w > 0) R.halo(x + 8, 138, 6 + 3 * f, [H('#8a6a2a'), H('#e8c060')], 0.32 * f * (0.8 + 0.2 * Math.sin(t * 5 + k))); } }
   rolloPunta(sx, sy, 6, RAM('#a87a3a', '#e0c080', '#fff0c0'), H('#f0c840'), t, 7);
   if (brilla > 0) chispas(sx + 9, sy + 8, 10, 16, t, 8, H('#fff0a0'), 8);
-  if (!suelta || sale < 1) { const hx = suelta ? ri(lerp(227, 250, sale)) : sx + 6, hy = suelta ? ri(lerp(136, 200, sale)) : sy + 6;
+  // el polvo que levanta al encajar y al palmearlo
+  for (const a of [21.050, 22.600, 22.900]) { const u = tramo(t, a, a + 0.5); if (u > 0 && u < 1) for (let k = 0; k < 6; k++) { const ang = k / 6 * Math.PI * 2, r = 7 + u * 6; R.pset(ri(221 + Math.cos(ang) * r), ri(130 + Math.sin(ang) * r * 0.6 - u * 3), u < 0.5 ? H('#e8d8b8') : H('#b8a080')); } }
+  if (sale < 1) { const hx = !suelta ? sx + 6 : ri(lerp(229 - pal * 4, 252, sale)), hy = !suelta ? sy + 6 : ri(lerp(136, 200, sale));
     T.brazo(R, 262, 214, hx + 10, hy + 8, '#6a7a9a', -1, { codo: [258, 192] }); }
 };
 
@@ -955,13 +973,51 @@ const k5 = (t) => {
   { const a = t * 3, x = ri(30 + Math.cos(a) * 3), y = ri(148 + Math.sin(a) * 2); R.linea(x, y, x + 8, y - 14, K); R.linea(x + 1, y, x + 9, y - 14, H('#9a948c')); R.disco(x + 9, y - 15, 2, H('#9a948c')); }
 };
 // ── K6 · el taller del monje (etiopia·debredamo·taller, ÚLTIMO PLANO: lo congela en-canon): copia en su regazo mientras
-// llueve; en «never knowing» alza la vista a la ventana y sonríe; moja el cálamo y sigue ──
+// llueve; en «never» relampaguea a lo lejos y un estornino mojado entra por la ventana y se posa en el alféizar: el monje alza la vista y
+// sonríe; el pájaro se sacude el agua; en «rest of the world» relampaguea (la ventana y el cuarto se encienden), el monje
+// da un respingo y el pájaro se va volando; moja el cálamo en el rojo; en «that book» sigue copiando; en «almost ceased»
+// sopla la tinta; abajo, un ratón entra a por una paja, la mordisquea junto al gato dormido y huye.
+// Todo lo añadido acaba antes de 36,5 s: el último fotograma (TF_K6 = 36,733) es IDÉNTICO al que congela en-canon.
 const K6O = { encuadre: 'debredamo', camara: 'taller' };
+// un estornino soberbio de las tierras altas (azul brillante y pecho naranja; x, y = patas): ala que bate si vuela
+const gorrion = (x, y, t, dir = 1, vuela = false) => { const X = (i) => ri(x + i * dir), c = H('#2a62b0'), cl = H('#e07a2a'), cs = H('#163a70');
+  R.pset(X(-2), y - 2, cs); for (let i = -1; i <= 2; i++) { R.pset(X(i), y - 2, i < 1 ? c : cl); R.pset(X(i), y - 3, c); } R.pset(X(0), y - 1, cl); R.pset(X(1), y - 1, cl);
+  R.pset(X(-3), y - 2, cs); R.pset(X(-3), y - 1, cs); R.pset(X(2), y - 4, H('#3aa0c8')); R.pset(X(2), y - 5, H('#3aa0c8')); R.pset(X(3), y - 5, H('#3aa0c8')); R.pset(X(3), y - 4, H('#f0e8a0')); R.pset(X(4), y - 4, K);
+  if (vuela) { const a = Math.sin(t * 40) > 0; R.pset(X(0), y - 4 - (a ? 1 : 0), cs); R.pset(X(-1), y - 5 - (a ? 1 : 0), cs); R.pset(X(-1), y - 1 + (a ? 0 : 1), cs); }
+  else { R.pset(X(0), y, K); R.pset(X(1), y, K); R.pset(X(-1), y - 3, cs); } };
 const k6 = (t) => {
   T.etiopia(R, t, { ...K6O });
-  const mira = t > 31.400 && t < 33.000, moja = t > 33.600 && t < 34.300;
-  sentado(EN.monjeEN, 132, 141, t, { dir: mira ? 1 : 1, sonrisa: mira || t > 35.400, sostiene: moja ? [166, 132] : [146, 140], ropa: H('#c8a86a') });
+  const vivo = t < 36.5, rayo1 = t > 31.450 && t < 31.800, rayo = t > 33.260 && t < 33.620, mira = t > 31.400 && t < 33.000, moja = t > 33.600 && t < 34.300;
+  // el gorrión: entra por la ventana en «never knowing», se posa, se sacude y en el relámpago se va
+  if (vivo) { const ent = tramo(t, 31.800, 32.300), sal = tramo(t, 33.300, 33.850);
+    if (ent > 0 && sal < 1) {
+      if (ent < 1) { const u = ease(ent); R.recorte([214, 46, 254, 92]); gorrion(ri(lerp(262, 240, u)), ri(lerp(56, 92, u) - Math.sin(u * Math.PI) * 6), t, -1, true); R.recorte(null); }
+      else if (sal > 0) { const u = ease(sal); R.recorte([214, 46, 254, 92]); gorrion(ri(lerp(240, 222, u)), ri(lerp(92, 50, u)), t, -1, true); R.recorte(null); }
+      else { const sac = t > 32.400 && t < 32.950, pica = Math.sin(t * 9) > 0.7 && !sac, dx = sac ? ri(Math.sin(t * 60)) : 0;
+        gorrion(240 + dx, 92 + (pica ? 1 : 0), t, t > 32.600 ? 1 : -1);
+        if (sac) for (let k = 0; k < 5; k++) { const v = ((t - 32.400) * 3 + k / 5) % 1, a = k * 1.3; R.pset(ri(240 + Math.cos(a) * (3 + v * 7)), ri(88 - Math.sin(a) * 2 + v * 6), H('#b8d0e4')); } } } }
+  // los relámpagos: la ventana en blanco y el cuarto, un instante, en luz fría; el primero, lejano, en «never» (la
+  // tormenta mete al pájaro en casa); el segundo, encima, en «rest of the world» (dos destellos)
+  const relampago = (f, rama) => { for (let y = 46; y <= 92; y++) for (let x = 214; x <= 254; x++) R.pset(x, y, mez(R.pget(x, y), H('#f4f8ff'), 0.75 * f));
+    if (rama) { R.linea(236, 46, 232, 60, H('#ffffff')); R.linea(232, 60, 238, 70, H('#ffffff')); R.linea(238, 70, 234, 84, H('#e8f0ff')); }
+    else { R.linea(246, 46, 244, 56, H('#ffffff')); R.linea(244, 56, 248, 62, H('#e8f0ff')); }
+    tiñe(0, 15, 319, 179, H('#c8d8f0'), 0.16 * f); };
+  if (rayo1 && vivo) relampago(t < 31.600 || t > 31.680 ? 0.7 : 0.3, false);
+  if (rayo && vivo) relampago((t < 33.360 || (t > 33.440 && t < 33.540)) ? 1 : 0.4, true);
+  // el monje: alza la vista al pájaro, respinga con el trueno, moja en el rojo, copia y sopla la tinta
+  const sopla = vivo && t > 34.750 && t < 35.350, sorp = vivo && t > 33.260 && t < 33.700;
+  const om = { dir: 1, sonrisa: (mira || t > 35.400) && !sorp, sostiene: moja ? [166, 132] : [146, 140], ropa: H('#c8a86a') };
+  if (sorp) { om.sorpresa = true; om.salto = t < 33.450 ? 1 : 0; } if (sopla) om.habla = parp(t, 10);
+  sentado(EN.monjeEN, 132, 141, t, om);
   if (!moja) { const s = ri(Math.sin(t * 16)); R.linea(146 + s, 140, 150 + s, 135, H('#e8d8b0')); }
+  if (sopla) for (let k = 0; k < 4; k++) { const v = ((t - 34.750) * 2.2 + k / 4) % 1; R.pset(ri(146 + v * 8), ri(128 + v * 9 + Math.sin(v * 9 + k) * 1.5), mez(H('#e8eef4'), H('#8a7a6a'), v)); }
+  // el ratón: entra por la derecha, mordisquea una paja junto al gato dormido y huye antes de que despierte
+  if (vivo) { const ve = ease(tramo(t, 33.400, 34.100)), hu = tramo(t, 35.850, 36.480);
+    if (ve > 0 && hu < 1) { const x = hu > 0 ? ri(lerp(226, 336, hu)) : ri(lerp(336, 226, ve)), dir = hu > 0 ? 1 : -1, come = ve >= 1 && hu <= 0;
+      raton(x, 174 + (come && Math.sin(t * 22) > 0 ? 1 : 0), t, dir);
+      if (hu <= 0) { R.linea(x - 7, 174, x - 3, 173, H('#d8b868')); R.pset(x - 8, 175, H('#b89848')); }
+      else { R.linea(x + 4, 172, x + 8, 171, H('#d8b868')); }
+      if (hu > 0 && hu < 0.4) icono('!', x - 2, 160, t, 35.850, H('#fff4c0'), 1); } }
   T.etiopiaDelante(R, t, { ...K6O, rodillas: [141, 157], copia: 0.3 + 0.6 * tramo(t, 31.200, 36.600) });
 };
 
@@ -1036,15 +1092,32 @@ const q5 = (t) => {
   AT.atom(R, 70, 176, t, { s: 2, dir: 1, pose: t < en('fijate3', 0.5428) ? 'quieto' : 'senala', cara: t > en('fijate3', 0.5816) ? 'sonrisa' : 'normal', habla: hablaC(t) });
   if (n > 0 && n < 5) R.halo(ri(BBX - 56 + (n - 1) * 15.5), BBY - 20, 10, [H('#8a7a3a'), H('#f0d070')], 0.3);
 };
-// ── Q6 · el scriptorium bizantino congelado: los números de cada Biblia (hebrea 24, católica 73, protestante 66) y un
-// librito de Enoc que Atom acerca a cada una: «X» en cada una ──
+// ── Q6 · el scriptorium bizantino congelado: los números de cada Biblia (hebrea 24, católica 73, protestante 66); Atom
+// se acerca y lanza el librito de Enoc a cada una: rebota («X») en «include», en «Catholic» y en «Protestant»; en
+// «neither» niega con la cabeza; en «ones» lo abraza, triste, y retrocede ──
 const q6 = (t) => {
   congela(j11, TF_J11);
   biblias(t, 5);
+  // Atom se acerca a la fila y lanza el librito de Enoc a cada Biblia; rebota en cada una y vuelve a su mano
+  const TIRO = [[en('fijate3', 0.6252), en('fijate3', 0.6358), en('fijate3', 0.6458)], [en('fijate3', 0.6797), en('fijate3', 0.6901), en('fijate3', 0.6974)], [en('fijate3', 0.6979), en('fijate3', 0.7081), en('fijate3', 0.7185)]];
+  const ax = ri(lerp(70, 98, ease(tramo(t, en('fijate3', 0.6155), en('fijate3', 0.6252)))) - lerp(0, 8, ease(tramo(t, en('fijate3', 0.7197), en('fijate3', 0.7306)))));
+  const anda = (t > en('fijate3', 0.6155) && t < en('fijate3', 0.6252)) || (t > en('fijate3', 0.7197) && t < en('fijate3', 0.7306));
+  const vuela = TIRO.findIndex(([a, , c]) => t > a && t < c);
+  const no = t > en('fijate3', 0.6698) && t < en('fijate3', 0.6785);
+  const mano = [ax + 12, 172];   // donde queda el librito cuando Atom lo sostiene (a escala 2): arranque y vuelta del vuelo
+  if (vuela >= 0) {
+    const [a, b, c] = TIRO[vuela], X = BXi(vuela), Y = 116;
+    let x, y;
+    if (t < b) { const u = ease(tramo(t, a, b)); x = lerp(mano[0], X, u); y = lerp(mano[1], Y, u) - Math.sin(u * Math.PI) * 22; }
+    else { const u = tramo(t, b, c); x = lerp(X, mano[0], u) - Math.sin(u * Math.PI) * 4; y = lerp(Y, mano[1], u) - Math.sin(u * Math.PI) * 30 + (u < 0.15 ? -2 : 0); }
+    T.d_codice(R, ri(x), ri(y), { t, escala: 1 });
+    if (t > b && t < b + 0.3) chispas(X, Y - 6, 14, 10, t, 7, H('#fff4c0'), 9 + vuela);
+  }
   numerosB(t, [[0, 24, en('fijate3', 0.6131)], [1, 73, en('fijate3', 0.6833)], [2, 66, en('fijate3', 0.7003)]]);
-  [[0, en('fijate3', 0.6349)], [1, en('fijate3', 0.6882)], [2, en('fijate3', 0.7051)]].forEach(([i, a]) => { if (t > a) icono('X', BXi(i) - 5, BBY - 36, t, a, H('#e84a3a'), 2); });
-  const a = AT.atom(R, 64, 176, t, { s: 2, dir: 1, pose: 'sostiene', cara: t > en('fijate3', 0.7076) ? 'triste' : 'normal', habla: hablaC(t) });
-  if (a && a.mano) T.d_codice(R, a.mano[0] + 2, a.mano[1] + 6, { t, escala: 1 });
+  TIRO.forEach(([, b], i) => { if (t > b) icono('X', BXi(i) - 5, BBY - 36, t, b, H('#e84a3a'), 2); });
+  const triste = t > en('fijate3', 0.7185);
+  const a = AT.atom(R, ax, 176, t, { s: 2, dir: no ? (Math.floor(t * 8) % 2 ? 1 : -1) : 1, pose: anda ? 'camina' : vuela >= 0 ? 'senala' : 'sostiene', cara: triste ? 'triste' : vuela >= 0 && t > TIRO[vuela][1] ? 'sorpresa' : 'normal', habla: hablaC(t) });
+  if (vuela < 0 && a && a.mano) T.d_codice(R, a.mano[0] + 2, a.mano[1] + 6 + (triste ? 2 : 0), { t, escala: 1 });
 };
 // ── Q7 · la piel de cabra congelada: la Biblia etíope, la más gruesa, se levanta y brilla en «Ethiopian»; «81» en
 // «broadest»; el visto bueno en «does» ──
@@ -1069,8 +1142,8 @@ const q8 = (t) => {
 };
 
 const efectos = [[en('fijate3', 0.0048), 'pasos'], [en('fijate3', 0.0460), 'brillo'], [en('fijate3', 0.0654), 'pop'], [en('fijate3', 0.1575), 'papel'], [en('fijate3', 0.2060), 'pop'], [en('fijate3', 0.2520), 'pop'], [en('fijate3', 0.2641), 'sello'], [en('fijate3', 0.2932), 'whoosh'],
-  [en('fijate3', 0.3635), 'pop'], [en('fijate3', 0.4071), 'papel'], [en('fijate3', 0.5525), 'golpecito'], [en('fijate3', 0.5791), 'golpecito'], [en('fijate3', 0.6349), 'tic'], [en('fijate3', 0.6882), 'tic'], [en('fijate3', 0.7051), 'tic'], [en('fijate3', 0.7609), 'brillo'],
-  [en('fijate3', 0.8142), 'pop'], [en('fijate3', 0.9087), 'brillo'], [en('fijate3', 0.9814), 'boing']];
+  [en('fijate3', 0.3635), 'pop'], [en('fijate3', 0.4071), 'papel'], [en('fijate3', 0.4556), 'tic'], [en('fijate3', 0.5525), 'golpecito'], [en('fijate3', 0.5791), 'golpecito'], [en('fijate3', 0.6155), 'pasos'], [en('fijate3', 0.6358), 'boing'], [en('fijate3', 0.6901), 'golpecito'], [en('fijate3', 0.7081), 'boing'], [en('fijate3', 0.7197), 'papel'], [en('fijate3', 0.7609), 'brillo'],
+  [en('fijate3', 0.8142), 'pop'], [en('fijate3', 0.8408), 'sello'], [en('fijate3', 0.9087), 'brillo'], [en('fijate3', 0.9232), 'masca'], [en('fijate3', 0.9814), 'boing']];
 T.rodar(E, R, [[0, q1], [en('fijate3', 0.1163), q2], [en('fijate3', 0.2787), q3], [en('fijate3', 0.3998), q4], [en('fijate3', 0.5234), q5], [en('fijate3', 0.6143), q6], [en('fijate3', 0.7342), q7], [en('fijate3', 0.8554), q8]], { efectos, año: 600 });
 </script>
 </body>

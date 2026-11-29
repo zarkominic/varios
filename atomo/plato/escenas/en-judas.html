@@ -16,7 +16,8 @@
 //   luz de un renglón viaja a la carta y la mano lo copia palabra a palabra.
 // 3 · «Behold»: un pastor ve llegar ríos de lucecitas sobre los montes; «10000» en «ten thousands».
 // 4 · «Imagine»: dentro de la casa, uno lee la carta en voz alta y los demás, sentados en la estera, asienten en «nodding».
-// 5 · «because»: la mano pone el rollo de Enoc entre los de los profetas; en «prophet» brilla su etiqueta de oro.
+// 5 · «because»: la mano encaja el rollo de Enoc entre los de los profetas en «Enoch»; en «prophet» brilla su etiqueta
+//   de oro y se encienden en ola las demás; dos palmaditas en «so much so». El ratón sale de la cesta y cruza el suelo.
 // 6 · «a writer from Carthage»: Tertuliano escribe en su terraza sobre el puerto circular; alza el dedo en su nombre y
 //   en un globo Noé mete el libro en el arca en «saved»; en «flood» sube el agua.
 // 7 · «But 200 years later»: Hipona; en «the wind has changed» el viento se da la vuelta; sale Agustín y la gente se
@@ -422,8 +423,9 @@ const j4 = (t) => {
   T.gato(R, 292, 177, t, { dir: -1 });
 };
 
-// ── J5 · el armario de los rollos (fondo local): una mano pone el rollo de Enoc entre los de los profetas; en
-// «prophet» su etiqueta de oro brilla y se encienden las de los demás ──
+// ── J5 · el armario de los rollos (fondo local): una mano pone el rollo de Enoc entre los de los profetas (encaja en
+// «Enoch»); en «prophet» su etiqueta de oro brilla y se encienden en ola las de los demás; en «so much so» dos
+// palmaditas y la mano se va. Vida: el ratón sale de la cesta y cruza, la polilla del rayo de sol, la araña baja ──
 const j5F = () => {
   enluc(0, 0, 319, 179, RAM('#4a3a2e', '#6a5442', '#8a7058', '#a88c6e', '#c4a884'), 61, (x, y) => (1 - Math.hypot(x - 40, y - 20) / 380) * 1.4 - 0.4);
   tierra(0, 168, 319, 179, RAM('#3a2a1e', '#54402c', '#6a523a'), 62);
@@ -445,18 +447,34 @@ const j5F = () => {
 };
 const j5 = (t) => {
   capa('j5', j5F);
-  // el rayo de sol con las motas y la araña del rincón
+  // el rayo de sol con sus motas y una polilla que revolotea en él
   columna(30, 18, 0, 179, 0.25, t);
   T.motas(R, t, 10, 70, 10, 170, 14, H('#ffe8b0'));
-  { const y = ri(10 + (Math.sin(t * 0.8) + 1) * 6); R.linea(60, 0, 60, y, H('#8a8a8a')); R.disco(60, y + 1, 1, K); R.pset(59, y + 2, K); R.pset(61, y + 2, K); }
-  // el rollo de Enoc entra en su hueco en la mano; en «prophet» la etiqueta de oro brilla y se encienden las demás
-  const ent = ease(tramo(t, en('judas', 0.6580), en('judas', 0.6914))), suelta = t > en('judas', 0.6948), sale = ease(tramo(t, en('judas', 0.7182), en('judas', 0.7649)));
-  const sx = ri(lerp(262, 221, ent)), sy = ri(lerp(178, 130, ent));
-  const brilla = tramo(t, en('judas', 0.7048), en('judas', 0.7182));
-  if (brilla > 0) { R.halo(221, 130, 30 * brilla, [H('#5e3818'), H('#8a6a2a'), H('#c8a040')], 0.45 * brilla); for (let k = 0; k < 11; k++) { const x = 86 + k * 15; if (k !== 9) R.halo(x + 8, 138, 6 * brilla, [H('#8a6a2a'), H('#e8c060')], 0.3 * brilla * (0.7 + 0.3 * Math.sin(t * 5 + k))); } }
+  { const mx = ri(25 + Math.sin(t * 1.7) * 8 + Math.sin(t * 4.1) * 2), my = ri(96 + Math.sin(t * 2.3) * 22), al = Math.floor(t * 14) % 2;
+    R.pset(mx, my, H('#6a5a4a')); R.pset(mx + 1, my, H('#6a5a4a')); R.pset(mx - 1, my - al, H('#d8c8a8')); R.pset(mx + 2, my - al, H('#d8c8a8')); R.pset(mx - 1, my + 1 - al, H('#b8a888')); R.pset(mx + 2, my + 1 - al, H('#b8a888')); }
+  // la araña del rincón (fuera de la barra del año): en «so much so» baja a curiosear y vuelve a subir
+  { const baja = tramo(t, en('judas', 0.7282), en('judas', 0.7482)) - tramo(t, en('judas', 0.7582), en('judas', 0.7749)), y = ri(14 + (Math.sin(t * 0.8) + 1) * 3 + baja * 30); R.linea(12, 0, 12, y, H('#8a8a8a')); R.disco(12, y + 1, 1, K); R.pset(11, y + 2, K); R.pset(13, y + 2, K); R.pset(10, y + 1 + (Math.floor(t * 8) % 2), K); R.pset(14, y + 1 + (Math.floor(t * 8) % 2), K); }
+  // el ratón de la cesta: asoma, salta al suelo, corre, se para a husmear cuando brilla el rollo y se va por la izquierda
+  { const sale = tramo(t, en('judas', 0.6530), en('judas', 0.6630)), corre1 = tramo(t, en('judas', 0.6664), en('judas', 0.6847)), corre2 = tramo(t, en('judas', 0.7098), en('judas', 0.7415));
+    if (sale < 1) { const y = ri(151 - sale * 3); R.recorte([0, 0, 319, 150]); raton(296, y + 3, t, -1); R.recorte(null); }
+    else if (corre2 < 1) { const x = corre1 < 1 ? ri(lerp(290, 196, corre1)) : ri(lerp(196, -12, corre2)), salto = corre1 < 0.25 ? ri(Math.sin(corre1 / 0.25 * Math.PI) * 6) : 0, y = corre1 < 0.25 ? ri(lerp(152, 177, corre1 / 0.25)) - salto : 177;
+      const husmea = corre1 >= 1 && corre2 <= 0; raton(x, y - (husmea && Math.sin(t * 18) > 0 ? 1 : 0) - (!husmea && Math.floor(t * 16) % 2 ? 1 : 0), t, -1);
+      if (husmea && t > en('judas', 0.6948)) R.pset(x - 6, y - 4, Math.sin(t * 9) > 0 ? H('#ffffff') : H('#e8d8b0')); } }
+  // el rollo de Enoc entra en su hueco con la mano (en «Enoch» queda dentro); en «real prophet» su etiqueta de oro brilla y
+  // se encienden en ola las de los demás profetas; en «so much so» la mano le da dos palmaditas y se va
+  const ent = ease(tramo(t, en('judas', 0.6580), en('judas', 0.6864))), suelta = t > en('judas', 0.6881), sale = ease(tramo(t, en('judas', 0.7532), en('judas', 0.7749)));
+  const pal = pop(t, en('judas', 0.7382), 0.16) + pop(t, en('judas', 0.7482), 0.16), choca = (t > en('judas', 0.6864) && t < en('judas', 0.6914) ? 1 : 0) + (pal > 0.7 ? 1 : 0);
+  const sx = ri(lerp(262, 221, ent)) - choca, sy = ri(lerp(178, 130, ent));
+  const brilla = tramo(t, en('judas', 0.7098), en('judas', 0.7215));
+  // la balda de los profetas se queda caldeada por la luz de oro, que entra en ola de izquierda a derecha
+  { const ola = tramo(t, en('judas', 0.7115), en('judas', 0.7382)); if (ola > 0) { const xf = ri(76 + ola * 168); for (let y = 110; y <= 142; y++) for (let x = 76; x <= xf; x++) R.pset(x, y, mez(R.pget(x, y), H('#ffd070'), 0.16 * (1 - Math.abs(y - 128) / 26) + (xf - x < 6 && ola < 1 ? 0.12 : 0))); } }
+  if (brilla > 0) { R.halo(221, 130, 30 * brilla, [H('#5e3818'), H('#8a6a2a'), H('#c8a040')], 0.45 * brilla);
+    for (let k = 0; k < 11; k++) { if (k === 9) continue; const x = 86 + k * 15, w = tramo(t, en('judas', 0.7115) + k * 0.07, en('judas', 0.7182) + k * 0.07), f = w * (0.75 + 0.25 * (1 - tramo(t, en('judas', 0.7215) + k * 0.07, en('judas', 0.7382) + k * 0.07))); if (w > 0) R.halo(x + 8, 138, 6 + 3 * f, [H('#8a6a2a'), H('#e8c060')], 0.32 * f * (0.8 + 0.2 * Math.sin(t * 5 + k))); } }
   rolloPunta(sx, sy, 6, RAM('#a87a3a', '#e0c080', '#fff0c0'), H('#f0c840'), t, 7);
   if (brilla > 0) chispas(sx + 9, sy + 8, 10, 16, t, 8, H('#fff0a0'), 8);
-  if (!suelta || sale < 1) { const hx = suelta ? ri(lerp(227, 250, sale)) : sx + 6, hy = suelta ? ri(lerp(136, 200, sale)) : sy + 6;
+  // el polvo que levanta al encajar y al palmearlo
+  for (const a of [en('judas', 0.6864), en('judas', 0.7382), en('judas', 0.7482)]) { const u = tramo(t, a, a + 0.5); if (u > 0 && u < 1) for (let k = 0; k < 6; k++) { const ang = k / 6 * Math.PI * 2, r = 7 + u * 6; R.pset(ri(221 + Math.cos(ang) * r), ri(130 + Math.sin(ang) * r * 0.6 - u * 3), u < 0.5 ? H('#e8d8b8') : H('#b8a080')); } }
+  if (sale < 1) { const hx = !suelta ? sx + 6 : ri(lerp(229 - pal * 4, 252, sale)), hy = !suelta ? sy + 6 : ri(lerp(136, 200, sale));
     T.brazo(R, 262, 214, hx + 10, hy + 8, '#6a7a9a', -1, { codo: [258, 192] }); }
 };
 
@@ -963,20 +981,58 @@ const k5 = (t) => {
   { const a = t * 3, x = ri(30 + Math.cos(a) * 3), y = ri(148 + Math.sin(a) * 2); R.linea(x, y, x + 8, y - 14, K); R.linea(x + 1, y, x + 9, y - 14, H('#9a948c')); R.disco(x + 9, y - 15, 2, H('#9a948c')); }
 };
 // ── K6 · el taller del monje (etiopia·debredamo·taller, ÚLTIMO PLANO: lo congela en-canon): copia en su regazo mientras
-// llueve; en «never knowing» alza la vista a la ventana y sonríe; moja el cálamo y sigue ──
+// llueve; en «never» relampaguea a lo lejos y un estornino mojado entra por la ventana y se posa en el alféizar: el monje alza la vista y
+// sonríe; el pájaro se sacude el agua; en «rest of the world» relampaguea (la ventana y el cuarto se encienden), el monje
+// da un respingo y el pájaro se va volando; moja el cálamo en el rojo; en «that book» sigue copiando; en «almost ceased»
+// sopla la tinta; abajo, un ratón entra a por una paja, la mordisquea junto al gato dormido y huye.
+// Todo lo añadido acaba antes de 36,5 s: el último fotograma (TF_K6 = 36,733) es IDÉNTICO al que congela en-canon.
 const K6O = { encuadre: 'debredamo', camara: 'taller' };
+// un estornino soberbio de las tierras altas (azul brillante y pecho naranja; x, y = patas): ala que bate si vuela
+const gorrion = (x, y, t, dir = 1, vuela = false) => { const X = (i) => ri(x + i * dir), c = H('#2a62b0'), cl = H('#e07a2a'), cs = H('#163a70');
+  R.pset(X(-2), y - 2, cs); for (let i = -1; i <= 2; i++) { R.pset(X(i), y - 2, i < 1 ? c : cl); R.pset(X(i), y - 3, c); } R.pset(X(0), y - 1, cl); R.pset(X(1), y - 1, cl);
+  R.pset(X(-3), y - 2, cs); R.pset(X(-3), y - 1, cs); R.pset(X(2), y - 4, H('#3aa0c8')); R.pset(X(2), y - 5, H('#3aa0c8')); R.pset(X(3), y - 5, H('#3aa0c8')); R.pset(X(3), y - 4, H('#f0e8a0')); R.pset(X(4), y - 4, K);
+  if (vuela) { const a = Math.sin(t * 40) > 0; R.pset(X(0), y - 4 - (a ? 1 : 0), cs); R.pset(X(-1), y - 5 - (a ? 1 : 0), cs); R.pset(X(-1), y - 1 + (a ? 0 : 1), cs); }
+  else { R.pset(X(0), y, K); R.pset(X(1), y, K); R.pset(X(-1), y - 3, cs); } };
 const k6 = (t) => {
   T.etiopia(R, t, { ...K6O });
-  const mira = t > 31.400 && t < 33.000, moja = t > 33.600 && t < 34.300;
-  sentado(EN.monjeEN, 132, 141, t, { dir: mira ? 1 : 1, sonrisa: mira || t > 35.400, sostiene: moja ? [166, 132] : [146, 140], ropa: H('#c8a86a') });
+  const vivo = t < 36.5, rayo1 = t > 31.450 && t < 31.800, rayo = t > 33.260 && t < 33.620, mira = t > 31.400 && t < 33.000, moja = t > 33.600 && t < 34.300;
+  // el gorrión: entra por la ventana en «never knowing», se posa, se sacude y en el relámpago se va
+  if (vivo) { const ent = tramo(t, 31.800, 32.300), sal = tramo(t, 33.300, 33.850);
+    if (ent > 0 && sal < 1) {
+      if (ent < 1) { const u = ease(ent); R.recorte([214, 46, 254, 92]); gorrion(ri(lerp(262, 240, u)), ri(lerp(56, 92, u) - Math.sin(u * Math.PI) * 6), t, -1, true); R.recorte(null); }
+      else if (sal > 0) { const u = ease(sal); R.recorte([214, 46, 254, 92]); gorrion(ri(lerp(240, 222, u)), ri(lerp(92, 50, u)), t, -1, true); R.recorte(null); }
+      else { const sac = t > 32.400 && t < 32.950, pica = Math.sin(t * 9) > 0.7 && !sac, dx = sac ? ri(Math.sin(t * 60)) : 0;
+        gorrion(240 + dx, 92 + (pica ? 1 : 0), t, t > 32.600 ? 1 : -1);
+        if (sac) for (let k = 0; k < 5; k++) { const v = ((t - 32.400) * 3 + k / 5) % 1, a = k * 1.3; R.pset(ri(240 + Math.cos(a) * (3 + v * 7)), ri(88 - Math.sin(a) * 2 + v * 6), H('#b8d0e4')); } } } }
+  // los relámpagos: la ventana en blanco y el cuarto, un instante, en luz fría; el primero, lejano, en «never» (la
+  // tormenta mete al pájaro en casa); el segundo, encima, en «rest of the world» (dos destellos)
+  const relampago = (f, rama) => { for (let y = 46; y <= 92; y++) for (let x = 214; x <= 254; x++) R.pset(x, y, mez(R.pget(x, y), H('#f4f8ff'), 0.75 * f));
+    if (rama) { R.linea(236, 46, 232, 60, H('#ffffff')); R.linea(232, 60, 238, 70, H('#ffffff')); R.linea(238, 70, 234, 84, H('#e8f0ff')); }
+    else { R.linea(246, 46, 244, 56, H('#ffffff')); R.linea(244, 56, 248, 62, H('#e8f0ff')); }
+    tiñe(0, 15, 319, 179, H('#c8d8f0'), 0.16 * f); };
+  if (rayo1 && vivo) relampago(t < 31.600 || t > 31.680 ? 0.7 : 0.3, false);
+  if (rayo && vivo) relampago((t < 33.360 || (t > 33.440 && t < 33.540)) ? 1 : 0.4, true);
+  // el monje: alza la vista al pájaro, respinga con el trueno, moja en el rojo, copia y sopla la tinta
+  const sopla = vivo && t > 34.750 && t < 35.350, sorp = vivo && t > 33.260 && t < 33.700;
+  const om = { dir: 1, sonrisa: (mira || t > 35.400) && !sorp, sostiene: moja ? [166, 132] : [146, 140], ropa: H('#c8a86a') };
+  if (sorp) { om.sorpresa = true; om.salto = t < 33.450 ? 1 : 0; } if (sopla) om.habla = parp(t, 10);
+  sentado(EN.monjeEN, 132, 141, t, om);
   if (!moja) { const s = ri(Math.sin(t * 16)); R.linea(146 + s, 140, 150 + s, 135, H('#e8d8b0')); }
+  if (sopla) for (let k = 0; k < 4; k++) { const v = ((t - 34.750) * 2.2 + k / 4) % 1; R.pset(ri(146 + v * 8), ri(128 + v * 9 + Math.sin(v * 9 + k) * 1.5), mez(H('#e8eef4'), H('#8a7a6a'), v)); }
+  // el ratón: entra por la derecha, mordisquea una paja junto al gato dormido y huye antes de que despierte
+  if (vivo) { const ve = ease(tramo(t, 33.400, 34.100)), hu = tramo(t, 35.850, 36.480);
+    if (ve > 0 && hu < 1) { const x = hu > 0 ? ri(lerp(226, 336, hu)) : ri(lerp(336, 226, ve)), dir = hu > 0 ? 1 : -1, come = ve >= 1 && hu <= 0;
+      raton(x, 174 + (come && Math.sin(t * 22) > 0 ? 1 : 0), t, dir);
+      if (hu <= 0) { R.linea(x - 7, 174, x - 3, 173, H('#d8b868')); R.pset(x - 8, 175, H('#b89848')); }
+      else { R.linea(x + 4, 172, x + 8, 171, H('#d8b868')); }
+      if (hu > 0 && hu < 0.4) icono('!', x - 2, 160, t, 35.850, H('#fff4c0'), 1); } }
   T.etiopiaDelante(R, t, { ...K6O, rodillas: [141, 157], copia: 0.3 + 0.6 * tramo(t, 31.200, 36.600) });
 };
 
 const año = (t) => t < en('judas', 0.7766) ? 90 : t < en('agustin', -0.0047) ? 200 : t < en('agustin', 0.5382) ? 420 : t < en('agustin', 0.7316) ? ri(lerp(430, 780, tramo(t, en('agustin', 0.5382), en('agustin', 0.7248)))) : 800;
 const efectos = [[en('judas', -0.0033), 'pasos'], [en('judas', 0.0701), 'puerta'], [en('judas', 0.1403), 'papel'], [en('judas', 0.2505), 'brillo'], [en('judas', 0.2873), 'lapiz'], [en('judas', 0.3992), 'pop'], [en('judas', 0.5044), 'papel'],
-  [en('judas', 0.6647), 'papel'], [en('judas', 0.7081), 'brillo'], [en('judas', 0.8785), 'pop'], [en('judas', 0.9586), 'golpecito'], [en('judas', 0.9787), 'ola'], [en('agustin', 0.0530), 'rafaga'], [en('agustin', 0.0835), 'pasos'], [en('agustin', 0.2091), 'papel'],
-  [en('agustin', 0.2566), 'brillo'], [en('agustin', 0.3618), 'pop'], [en('agustin', 0.4432), 'tic'], [en('agustin', 0.5009), 'papel'], [en('agustin', 0.5993), 'viento'], [en('agustin', 0.8130), 'papel'], [en('agustin', 0.9029), 'pop'], [en('agustin', 0.9453), 'golpecito'], [en('agustin', 0.9793), 'whoosh']];
+  [en('judas', 0.6647), 'papel'], [en('judas', 0.6874), 'golpecito'], [en('judas', 0.7098), 'brillo'], [en('judas', 0.7389), 'toc'], [en('judas', 0.8785), 'pop'], [en('judas', 0.8985), 'lluvia'], [en('judas', 0.9586), 'golpecito'], [en('judas', 0.9787), 'ola'], [en('agustin', 0.0530), 'rafaga'], [en('agustin', 0.0835), 'pasos'], [en('agustin', 0.2091), 'papel'],
+  [en('agustin', 0.2566), 'brillo'], [en('agustin', 0.3618), 'pop'], [en('agustin', 0.4432), 'tic'], [en('agustin', 0.5009), 'papel'], [en('agustin', 0.5484), 'tic'], [en('agustin', 0.5993), 'viento'], [en('agustin', 0.8130), 'papel'], [en('agustin', 0.8537), 'lapiz'], [en('agustin', 0.9029), 'pop'], [en('agustin', 0.9453), 'golpecito'], [en('agustin', 0.9793), 'whoosh']];
 T.rodar(E, R, [[0, j1], [en('judas', 0.1309), j2], [en('judas', 0.3474), j3], [en('judas', 0.4777), j4], [en('judas', 0.6513), j5], [en('judas', 0.7766), j6], [en('agustin', -0.0047), j7], [en('agustin', 0.1955), j8], [en('agustin', 0.4093), j9], [en('agustin', 0.5382), j10], [en('agustin', 0.7316), j11], [en('agustin', 0.9623), j12]], { efectos, año });
 </script>
 </body>

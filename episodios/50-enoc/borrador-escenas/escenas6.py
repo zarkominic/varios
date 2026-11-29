@@ -38,7 +38,8 @@ CAB_Q = r'''// en-qumran (frases 19–21; cartela «1952»). Diecinueve planos, 
 //   local: el museo por fuera): llega el jeep, se abre la puerta, suben las cajas de puros.  8 · «named Józef Milik» (qumran·
 //   museo): levanta la cabeza en «Milik»; en «spends years» vuela el calendario (1952 → 1956).  9 · «moving fragments with
 //   tweezers» (fondo local, inserto: el tapete): un trozo no encaja («X»); la tapa de la caja sin foto, «?»; el bueno entra.
-// 10 · «And one day» (fondo local: el rincón de Milik de noche): GAG: el fragmento pegado en la frente de Atom.  11 · «he
+// 10 · «And one day» (fondo local: el rincón de Milik de noche): el reloj da vueltas y se para; Milik deja la caja de puros
+//   y en «Aramaic letters» alza un trozo a la luz del flexo; GAG: el fragmento pegado en la frente de Atom.  11 · «he
 //   recognizes sentences» (qumran·museo·mesa {encaja}): encajan y brillan; el códice etíope abierto, hilo de oro, «!».
 // 12 · «he's holding the book of Enoch» (fondo local: junto al ventanal): Milik alza la placa; Atom le da el trozo de su
 //   frente y encaja.  13 · «in copies someone read» (judea·escriba, 2.º uso): alguien lee en voz alta; un niño entra a
@@ -566,8 +567,11 @@ const q9 = (t) => {
   if (t > @Q(46.05) && t < @Q(46.9)) R.icono('X', ri(HUECO[0] - 4), ri(HUECO[1] - 26 - 3 * pop(t, @Q(46.05), 0.2)), H('#e84a3a'), K, 2);
   pinzas(ri(tip[0]), ri(tip[1]));
 };
-// ── Q10 · el rincón de Milik de noche (FONDO LOCAL): luna por el ventanal, el flexo sobre la mesa; GAG: Atom ayuda, coge
-//    un fragmento para mirarlo de cerca «among those Aramaic letters» y se le queda pegado en la frente ──
+// ── Q10 · el rincón de Milik de noche (FONDO LOCAL): luna por el ventanal, el flexo sobre la mesa. En «And one day» las
+//    agujas del reloj dan vueltas y se paran, cruza una estrella fugaz; Milik vuelve de la estantería con una caja de
+//    puros, la deja en la mesa (golpecito), saca un trozo con las pinzas y en «Aramaic letters» lo alza a la luz del
+//    flexo, que lo hace brillar; GAG: Atom coge otro trozo para mirarlo de cerca y se le queda pegado en la frente; Milik
+//    se vuelve y se ríe. Vida: una polilla en el flexo, el vapor de la taza y la linterna del sereno por el ventanal ──
 const fondoQ10 = () => {
   sillares(0, 0, 319, 150, 16, 8, RAM('#10141e', '#1a2030', '#252e42', '#323d54', '#424e68'), 71);
   // el ventanal con la noche: estrellas, la luna, las cúpulas y los cipreses
@@ -603,13 +607,30 @@ const fondoQ10 = () => {
 };
 const q10 = (t) => {
   capa('q10', fondoQ10);
+  // «And one day»: las agujas del reloj dan vueltas y se paran
+  { const g = ease(tramo(t, @Q(49.4), @Q(50.45))), am = -Math.PI / 2 + g * Math.PI * 14, ah = -Math.PI / 2 + 0.6 + g * Math.PI * 1.2;
+    R.disco(150, 88, 5, H('#c8c4b4')); R.pset(150, 83, K); R.pset(155, 88, K); R.pset(150, 93, K); R.pset(145, 88, K);
+    R.linea(150, 88, ri(150 + Math.cos(am) * 4), ri(88 + Math.sin(am) * 4), K); R.linea(150, 88, ri(150 + Math.cos(ah) * 3), ri(88 + Math.sin(ah) * 3), H('#5a3a20'));
+    if (g > 0 && g < 1) for (let k = 1; k <= 3; k++) { const b2 = am - k * 0.5; R.pset(ri(150 + Math.cos(b2) * 4), ri(88 + Math.sin(b2) * 4), mez(K, H('#c8c4b4'), k / 4)); } }
+  // por el ventanal: una estrella fugaz y la linterna del sereno que pasa entre las casas
+  { const V = enArco(200, 252, 22, 108), u = tramo(t, @Q(50.0), @Q(50.7));
+    if (u > 0 && u < 1) for (let i = 0; i < 6; i++) { const v = u - i * 0.03, x = ri(lerp(204, 246, v)), y = ri(lerp(30, 54, v)); if (v > 0 && V(x, y)) R.pset(x, y, i === 0 ? H('#ffffff') : mez(H('#c8d8ff'), H('#1a2448'), i / 6)); }
+    const lx = ri(202 + ((t * 7) % 60)), ly = 103 + (Math.floor(t * 4) % 2); if (V(lx, ly)) { R.pset(lx, ly, H('#ffd870')); if (V(lx + 1, ly)) R.pset(lx + 1, ly, H('#c89a3a')); } }
   // el cono del flexo sobre la mesa
   for (let y = 106; y < 134; y++) for (let x = 120; x < 190; x++) { const w = (y - 106) * 1.1 + 4; if (Math.abs(x - 157) < w && di(x, y) < 0.38 + Math.sin(t * 9) * 0.02) R.pset(x, y, mez(R.pget(x, y), H('#ffe0a0'), 0.55)); }
   R.halo(157, 131, 22, [H('#3a2a18'), H('#6a4a24'), H('#a87a3a')], 0.8);
   for (let k = 0; k < 4; k++) { const s = (t * 0.5 + k / 4) % 1; R.pset(ri(183 + Math.sin(s * 8) * 2), ri(128 - s * 14), mez(H('#d8d4cc'), H('#1e2434'), s)); }
-  // Milik con sus pinzas: mira a Atom cuando se le pega el trozo
-  const mira = t > @Q(52.1);
-  R.actor(EN.milikEN, 80, 156, t, { dir: 1, salto: mira ? 0 : -2, sostiene: mira ? false : [112 + ri(Math.sin(t * 2.2) * 3), 131], sonrisa: mira, habla: mira && t > @Q(52.6) && parp(t, 9) });
+  polilla(157, 112, t, 8);
+  // Milik vuelve de la estantería con la caja, la deja, saca un trozo con las pinzas y lo alza a la luz
+  const va = ease(tramo(t, @Q(49.4), @Q(50.2))), deja = t > @Q(50.3), alza = ease(tramo(t, @Q(50.75), @Q(51.45))), mira = t > @Q(52.1);
+  if (deja) puros(101, 127, 13, 7, t > @Q(50.5), 14);
+  const sos = !deja ? true : mira ? false : [ri(lerp(104, 112, alza)), ri(lerp(132, 118, alza)) + ri(Math.sin(t * 2.2))];
+  const m = R.actor(EN.milikEN, ri(lerp(58, 88, va)), 156, t, { dir: 1, anda: va > 0 && va < 1, salto: alza > 0 && !mira ? 0 : deja && !mira ? -1 : 0, sostiene: sos, sonrisa: mira || (alza >= 1 && t > @Q(51.5)), habla: mira && t > @Q(52.6) && parp(t, 9) });
+  if (!deja && m && m.mano) puros(m.mano[0] - 6, m.mano[1] - 4, 13, 7, false, 14);
+  if (deja && !mira && t > @Q(50.6) && m && m.mano) { const [hx, hy] = m.mano, px = hx + 6 + ri(alza * 5), py = hy - 4 - ri(alza * 9);
+    R.linea(hx + 1, hy - 1, px - 1, py + 1, H('#a8b0b8')); R.pset(hx + 2, hy - 2, H('#e8ecf0'));
+    T.d_fragmento(R, px, py, { escala: 1, ancho: 5, alto: 4, semilla: 41, sombra: false });
+    if (alza >= 1) { const b2 = 0.5 + 0.5 * Math.sin(t * 7); R.halo(px, py - 1, 7, [H('#6a4a24'), H('#ffe0a0')], 0.45 * b2); R.pset(px - 1, py - 2, H('#2a1e18')); R.pset(px + 1, py - 2, H('#2a1e18')); R.pset(px, py - 1, H('#2a1e18')); if (b2 > 0.8) R.pset(px + 2, py - 4, H('#fff8e0')); } }
   // Atom coge un fragmento, lo acerca para mirarlo y se le pega en la frente
   const coge = t > @Q(49.9), pega = t > @Q(51.55), cara = pega ? (t < @Q(52.4) ? 'sorpresa' : 'guino') : coge ? 'sonrisa' : 'normal';
   const a = AT.atom(R, 214, 170, t, { dir: -1, pose: pega ? 'brazos' : coge ? 'sostiene' : t > @Q(49.4) ? 'senala' : 'quieto', cara });
@@ -1021,7 +1042,7 @@ const AÑO = (t) => t < @Q(25.52) ? 1952 : t < @Q(32.23) ? null : t < @Q(36.93) 
 const efectos = [[@Q(2.3), 'pasos'], [@Q(3.9), 'burbujas'], [@Q(6.0), 'pasos'], [@Q(9.6), 'golpecito'], [@Q(11.0), 'golpecito'], [@Q(12.95), 'golpecito'], [@Q(15.2), 'brillo'], [@Q(18.05), 'papel'],
   [@Q(21.15), 'golpecito'], [@Q(22.75), 'interruptor'], [@Q(24.3), 'brillo'], [@Q(26.95), 'papel'], [@Q(27.4), 'golpecito'], [@Q(29.35), 'rafaga'],
   [@Q(32.3), 'motor'], [@Q(33.3), 'puerta'], [@Q(35.0), 'pasos'], [@Q(39.0), 'tic'], [@Q(41.0), 'golpecito'], [@Q(43.5), 'tic'], [@Q(46.05), 'boing'], [@Q(47.45), 'pop'], [@Q(48.4), 'tic'],
-  [@Q(50.0), 'papel'], [@Q(51.55), 'pop'], [@Q(53.6), 'tic'], [@Q(54.5), 'tic'], [@Q(55.6), 'brillo'], [@Q(58.6), 'brillo'], [@Q(60.8), 'pop'], [@Q(62.2), 'pasos'],
+  [@Q(49.5), 'tic'], [@Q(50.35), 'golpecito'], [@Q(51.55), 'pop'], [@Q(53.6), 'tic'], [@Q(54.5), 'tic'], [@Q(55.6), 'brillo'], [@Q(58.6), 'brillo'], [@Q(60.8), 'pop'], [@Q(62.2), 'pasos'],
   [@Q(65.6), 'tecleo'], [@Q(68.42), 'golpecito'], [@Q(70.6), 'brillo'], [@Q(75.4), 'whoosh'], [@Q(77.2), 'pasos'], [@Q(79.7), 'tic'], [@Q(80.95), 'pop'],
   [@Q(84.5), 'sello'], [@Q(85.8), 'golpecito'], [@Q(86.6), 'golpecito'], [@Q(87.8), 'golpecito'], [@Q(88.05), 'pop'], [@Q(89.6), 'pop'], [@Q(90.3), 'pop'], [@Q(91.0), 'pop'], [@Q(91.75), 'pop'], [@Q(93.1), 'boing'],
   [@Q(95.4), 'interruptor'], [@Q(98.6), 'palmada'], [@Q(99.4), 'pop']];
