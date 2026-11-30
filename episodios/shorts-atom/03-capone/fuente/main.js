@@ -4,12 +4,12 @@ import * as T from '/styles/rubber-hose/demo/toon.js';
 import { P, glove } from '/styles/rubber-hose/demo/chars.js';
 import { clamp, TAU, mulberry } from '/core/lib.js';
 import { makeFilm, post, RED } from './vfilm.js';
-import { agent, boss } from './cast.js';
+import { figure, useCtx, glove as gl2 } from './figura.js';
 const { shape, stroke, ell, rr, rect, spline, quad, push, pop, translate, rotate, S } = T;
 
 const DUR = 6.8, BEAT = .5;
 const cv = document.getElementById('c');
-const F = makeFilm(cv); T.init(F.scene); const sg = F.sg;
+const F = makeFilm(cv); T.init(F.scene); const sg = F.sg; useCtx(sg);
 const q2 = t => Math.floor(t * 12 + 1e-6) / 12;
 const breath = t => Math.cos(TAU * q2(t) / BEAT);
 
@@ -43,28 +43,12 @@ function shotAbg(t) {
   shape(ell(540, 222, 30, 12, 14), { fill: P.white, lw: S.lw * .6 });
 }
 
-// —— shot B: the boss in his office, the RED money ——
-function shotB(t) {
-  T.frame(t);
-  wall('#7E7C76', 1920);
-  // heavy curtains both sides, a framed painting
-  for (const s of [0, 1]) { const x0 = s ? 860 : 0; shape(rect(x0, 0, 220, 1500), { fill: P.dmid, lw: S.lw, shade: () => { for (let x = x0 + 20; x < x0 + 220; x += 44) shape(rect(x, 0, 14, 1500), { fill: P.dark, stroke: false, boil: 0, alpha: .5 }); } }); }
-  shape(rect(330, 180, 420, 300), { fill: P.light, lw: S.lw, shade: () => { shape(rect(350, 200, 380, 260), { fill: P.mid, stroke: false, boil: 0 }); shape(ell(540, 420, 160, 60, 20), { fill: P.dmid, stroke: false, boil: 0 }); } });
-  const b = breath(t);
-  boss({ x: 540, y: 1560, k: 1.38, t, sy: 1 + b * .012, sx: 1 - b * .008, eyes: { lid: .42, lx: .4, ly: .2 },
-    armL: { x: -300, y: -60, rot: -.2, bend: 40, hand: 'open', gk: 2.9 }, armR: { x: 250, y: -150, rot: -1.1, bend: -30, hand: 'grab', gk: 2.9 } });
-  // the desk, and on it the RED stacks of cash and a fan of bills in his hand
-  shape(rect(-20, 1470, 1120, 470), { fill: P.dark, lw: S.lw, shade: () => shape(rect(-20, 1470, 1120, 28), { fill: P.dmid, stroke: false, boil: 0 }) });
-  const bill = (x, y, r) => { push(); translate(x, y); rotate(r); shape(rr(-70, -32, 140, 64, 6), { fill: RED.mid, lw: S.lw * .7, shade: () => { shape(rr(-60, -24, 120, 48, 4), { fill: RED.light, stroke: false, boil: 0 }); shape(ell(0, 0, 18, 18, 14), { fill: RED.dark, stroke: false, boil: 0 }); } }); pop(); };
-  for (let i = 0; i < 5; i++) bill(890, 1330 - i * 14, -.1 + i * .3);   // the fan in his right glove
-  for (const [x, n] of [[180, 6], [370, 4]]) for (let i = 0; i < n; i++) { push(); translate(x, 1450 - i * 20); shape(rr(-80, -14, 160, 28, 4), { fill: i % 2 ? RED.mid : RED.light, lw: S.lw * .6 }); shape(rect(-12, -14, 24, 28), { fill: P.white, lw: S.lw * .4 }); pop(); }
-  grain(9, 0, 1920);
-}
-
 // —— motion helpers ——
+const lerpN = (a, b, u) => a + (b - a) * u;
 const seg = (u, a, b) => clamp((u - a) / (b - a), 0, 1), ss = x => x * x * (3 - 2 * x);
 const pop1 = (u, c, d = .25) => Math.sin(Math.PI * seg(u, c, c + d));                    // a 0→1→0 bump
 const spring = (u, c, k = 18, z = .3) => u < c ? 0 : 1 - Math.exp(-z * k * (u - c)) * Math.cos(k * (u - c));
+const toS = (o, lx, ly) => [o.x + (lx - 975) * o.k * (o.d || 1), o.y + (ly - 700) * o.k];
 const blink = (u, at) => at.some(b => u > b && u < b + .12);
 
 // shot 1 (0–2.2 s): the boss, smug: a pull on the cigar, a puff of smoke, a wink, the fan of red bills riffles
@@ -73,14 +57,15 @@ function m1(u, t) {
   for (const s0 of [0, 1]) { const x0 = s0 ? 860 : 0; shape(rect(x0, 0, 220, 1500), { fill: P.dmid, lw: S.lw, shade: () => { for (let x = x0 + 20; x < x0 + 220; x += 44) shape(rect(x, 0, 14, 1500), { fill: P.dark, stroke: false, boil: 0, alpha: .5 }); } }); }
   shape(rect(330, 180, 420, 300), { fill: P.light, lw: S.lw, shade: () => { shape(rect(350, 200, 380, 260), { fill: P.mid, stroke: false, boil: 0 }); shape(ell(540, 420, 160, 60, 20), { fill: P.dmid, stroke: false, boil: 0 }); } });
   const uq = q2(u), b = breath(t), puff = seg(uq, .55, 1.3), wink = uq > 1.35 && uq < 1.85;
-  const lean = -.04 * ss(seg(uq, .2, .5)) + .06 * pop1(uq, 1.3, .5);
-  boss({ x: 540, y: 1560, k: 1.38, t, sy: 1 + b * .012, sx: 1 - b * .008, lean,
-    head: { d: 1, look: [.5, .2], lid: uq < .55 ? .3 : .45, wink: wink ? -1 : 0, brows: wink ? -.3 : 'angry', squash: -.05 * pop1(uq, .3, .3) + .06 * pop1(uq, 1.3, .3),
-      mouth: uq > .3 && uq < .6 ? { type: 'pucker', w: 90 } : { type: 'grin', open: .3 + .2 * pop1(uq, 1.35, .5) }, puff: puff > 0 && puff < 1 ? puff : 0, tilt: .08 * pop1(uq, 1.3, .5) },
-    armL: { x: -300, y: -60, rot: -.2, bend: 40, hand: 'open', gk: 2.9 }, armR: { x: 250 + 30 * Math.sin(uq * 9), y: -150 - 40 * pop1(uq, 1.3, .5), rot: -1.1, bend: -30, hand: 'grab', gk: 2.9 } });
+  const lean = -.03 * ss(seg(uq, .2, .5)) + .04 * pop1(uq, 1.3, .5);
+  const O1 = { x: 540, y: 1640, k: 1.72, d: 1, t, lean, squash: b * .01 + .03 * pop1(uq, 1.3, .35), bob: -6 * pop1(uq, 1.3, .4),
+    head: { look: [.4, .2], blink: blink(uq, [1.9]) ? 1 : 0, wink: wink ? 1 : 0, brows: wink ? { up: .3, tilt: -.2 } : { tilt: .6 }, squash: -.05 * pop1(uq, .3, .3) + .06 * pop1(uq, 1.3, .3),
+      mouth: uq > .3 && uq < .6 ? { type: 'pucker' } : { type: 'grin', open: .25 + .2 * pop1(uq, 1.35, .5) }, puff: puff > 0 && puff < 1 ? puff : 0, tilt: -.06 * pop1(uq, 1.3, .5) },
+    armL: { el: [800, 640], wr: [800, 700], hand: 'open', rot: .3, gk: 1.15 }, armR: { el: [1180, 600], wr: [1150 + 18 * Math.sin(uq * 9), 560 - 30 * pop1(uq, 1.3, .5)], hand: 'grab', rot: -.6, gk: 1.15 } };
+  figure('boss', O1);
   shape(rect(-20, 1470, 1120, 470), { fill: P.dark, lw: S.lw, shade: () => shape(rect(-20, 1470, 1120, 28), { fill: P.dmid, stroke: false, boil: 0 }) });
   const bill = (x, y, r) => { push(); translate(x, y); rotate(r); shape(rr(-70, -32, 140, 64, 6), { fill: RED.mid, lw: S.lw * .7, shade: () => { shape(rr(-60, -24, 120, 48, 4), { fill: RED.light, stroke: false, boil: 0 }); shape(ell(0, 0, 18, 18, 14), { fill: RED.dark, stroke: false, boil: 0 }); } }); pop(); };
-  const fx = 890 + 30 * Math.sin(uq * 9), fy = 1330 - 40 * pop1(uq, 1.3, .5);
+  const [fx, fy] = toS(O1, 1150 + 18 * Math.sin(uq * 9), 520 - 30 * pop1(uq, 1.3, .5));
   for (let i = 0; i < 5; i++) bill(fx, fy - i * 14, -.1 + i * (.3 + .06 * Math.sin(uq * 14 + i)));
   for (const [x, n] of [[180, 6], [370, 4]]) for (let i = 0; i < n; i++) { push(); translate(x, 1450 - i * 20); shape(rr(-80, -14, 160, 28, 4), { fill: i % 2 ? RED.mid : RED.light, lw: S.lw * .6 }); shape(rect(-12, -14, 24, 28), { fill: P.white, lw: S.lw * .4 }); pop(); }
   grain(9, 0, 1920);
@@ -91,12 +76,14 @@ function m2(u, t) {
   T.frame(t); shotAbg(t);
   const uq = q2(u), b = breath(t), take = spring(uq, 1.1, 20, .28), pk = pop1(uq, 1.1, .45);
   const flips = Math.floor(clamp(uq / .22, 0, 4));
-  agent({ x: 540, y: 1520, k: 1.5, sy: 1 + b * .012 + .05 * pk, sx: 1 - b * .008 - .03 * pk, lean: uq < 1.05 ? .04 * Math.sin(uq * 14) : -.05 * take,
-    head: { d: uq < .9 ? 1 : -1, look: uq < 1.1 ? [0, .9] : [-.1, .6], eye: uq > 1.15 ? 'wide' : 'open', brows: uq > 1.15 ? 'up' : 'flat', squash: .22 * pk - .06 * pop1(uq, .9, .2),
-      mouth: uq > 1.15 ? { type: 'o', w: 90, open: 1.1 } : { type: 'flat', w: 70 }, tilt: uq < .9 ? .06 : -.08 * take, dy: -60 * pk },
-    armL: { x: -230, y: -150, rot: 0, bend: 30, hand: 'grab', gk: .01 }, armR: { x: 230, y: -150, rot: 0, bend: -30, hand: 'grab', gk: .01 } });
-  ledger(540, 1250 - 40 * pk, uq, flips);
-  const gy = 1130 - 40 * pk; glove(170, gy, -.25, 'grab', 3.2, {}); glove(910 - (uq < .9 ? 60 * Math.abs(Math.sin(uq * 14)) : 0), gy - (uq < .9 ? 50 * Math.abs(Math.sin(uq * 14)) : 0), Math.PI + .25, 'grab', 3.2, { flip: true });
+  const ly = 1250 - 40 * pk, flip = uq < .9 ? Math.abs(Math.sin(uq * 14)) : 0;
+  const O2 = { x: 540, y: 1640, k: 1.8, d: uq < .9 ? 1 : -1, t, squash: b * .01 + .06 * pk, lean: uq < 1.05 ? .02 * Math.sin(uq * 14) : -.04 * take, bob: -30 * pk,
+    head: { look: uq < 1.1 ? [0, 1] : [.2, .3], eye: uq > 1.15 ? 'wide' : 'open', blink: blink(uq, [.5]) ? 1 : 0, brows: uq > 1.15 ? { up: 1 } : { tilt: .1 }, squash: .2 * pk - .05 * pop1(uq, .9, .2),
+      mouth: uq > 1.15 ? { type: 'o', open: 1.2 } : { type: 'flat' }, tilt: uq < .9 ? .05 : -.07 * take, dy: -30 * pk },
+    mid: () => { sg.save(); sg.setTransform(1, 0, 0, 1, 0, 0); T.reset(); ledger(540, ly, uq, flips); sg.restore(); },
+    armL: { el: [800, 560], wr: [778, 470 - 22 * pk], hand: 'grab', rot: -.2, gk: 1.25, gloveFront: true },
+    armR: { el: [1150, 560], wr: [1172 - 30 * flip, 470 - 22 * pk - 30 * flip], hand: 'grab', rot: .2, gk: 1.25, gloveFront: true } };
+  figure('agent', O2);
   if (uq > 1.15) for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + (i - 2.5) * .35, r0 = 330 + 40 * seg(uq, 1.15, 1.6); stroke([[540 + Math.cos(a) * r0, 560 + Math.sin(a) * r0], [540 + Math.cos(a) * (r0 + 70), 560 + Math.sin(a) * (r0 + 70)]], S.lw * 1.1); }
   desk();
   grain(5, 0, 1920);
@@ -123,11 +110,11 @@ function m3(u, t) {
   T.frame(t); wall('#7E7C76', 1920);
   for (const s0 of [0, 1]) { const x0 = s0 ? 860 : 0; shape(rect(x0, 0, 220, 1500), { fill: P.dmid, lw: S.lw, shade: () => { for (let x = x0 + 20; x < x0 + 220; x += 44) shape(rect(x, 0, 14, 1500), { fill: P.dark, stroke: false, boil: 0, alpha: .5 }); } }); }
   shape(rect(330, 180, 420, 300), { fill: P.light, lw: S.lw, shade: () => { shape(rect(350, 200, 380, 260), { fill: P.mid, stroke: false, boil: 0 }); shape(ell(540, 420, 160, 60, 20), { fill: P.dmid, stroke: false, boil: 0 }); } });
-  const uq = q2(u), hit = spring(uq, .5, 16, .25), pk = pop1(uq, .5, .5);
-  boss({ x: 540, y: 1560, k: 1.38, t, hatRot: -.05 - .3 * pk, sy: 1 + .07 * pk, sx: 1 - .05 * pk,
-    head: { d: -1, look: [-.2, -.3], lid: uq < .5 ? .3 : 0, eye: uq > .5 ? 'wide' : 'open', brows: uq > .5 ? 'up' : 'angry', squash: .25 * pk, hatLift: 160 * pk + 40 * clamp(hit, 0, 1),
-      mouth: uq > .5 ? { type: 'wavy', w: 150, open: .7 } : { type: 'grin', open: .3 }, cigarRot: uq > .5 ? -.9 * clamp(hit, 0, 1.2) : 0 },
-    armL: { x: -300, y: -60 - 200 * pk, rot: -.8, bend: 40, hand: 'open', gk: 2.9 }, armR: { x: 300, y: -60 - 200 * pk, rot: -2.2, bend: -40, hand: 'open', gk: 2.9, flip: true } });
+  const uq = q2(u), hit = spring(uq, .5, 16, .25), pk = pop1(uq, .5, .5), cu = clamp(hit, 0, 1);
+  figure('boss', { x: 540, y: 1640, k: 1.72, d: -1, t, squash: .06 * pk, bob: -20 * pk,
+    head: { look: [-.2, -.4], eye: uq > .5 ? 'wide' : 'open', brows: uq > .5 ? { up: 1.2 } : { tilt: .6 }, squash: .22 * pk, hatLift: 150 * pk + 30 * clamp(hit, 0, 1), hatRot: -.4 * pk,
+      mouth: uq > .5 ? { type: 'wavy' } : { type: 'grin', open: .3 }, cigarRot: uq > .5 ? .9 * clamp(hit, 0, 1.2) : 0 },
+    armL: { el: [760, 560], wr: [790 - 20 * cu, lerpN(700, 360, cu) - 60 * pk], hand: 'open', rot: lerpN(.3, Math.PI + .3, cu), gk: 1.15, front: cu > .5 }, armR: { el: [1190, 560], wr: [1160 + 20 * cu, lerpN(700, 360, cu) - 60 * pk], hand: 'open', rot: lerpN(-.3, Math.PI - .3, cu), gk: 1.15, front: cu > .5 } });
   shape(rect(-20, 1470, 1120, 470), { fill: P.dark, lw: S.lw, shade: () => shape(rect(-20, 1470, 1120, 28), { fill: P.dmid, stroke: false, boil: 0 }) });
   for (const [x, n] of [[180, 6], [370, 4]]) for (let i = 0; i < n; i++) { push(); translate(x, 1450 - i * 20); shape(rr(-80, -14, 160, 28, 4), { fill: i % 2 ? RED.mid : RED.light, lw: S.lw * .6 }); shape(rect(-12, -14, 24, 28), { fill: P.white, lw: S.lw * .4 }); pop(); }
   if (uq > .5) for (let i = 0; i < 8; i++) { const a = i / 8 * TAU, r0 = 300 + 60 * seg(uq, .5, 1); stroke([[540 + Math.cos(a) * r0, 760 + Math.sin(a) * r0], [540 + Math.cos(a) * (r0 + 60), 760 + Math.sin(a) * (r0 + 60)]], S.lw * 1.1); }
