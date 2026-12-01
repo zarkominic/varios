@@ -12517,3 +12517,49 @@ export const ELENCO_EN = {
     pal: OSCURA({ H: '#1c1424', h: '#3a3046', C: '#3a6ab0', c: '#2a4e8a', V: '#6a6a5a', v: '#4e4e40', o: '#c8a040', X: '#e8e0d0', F: '#3a3a44', L: '#2a2018' }) },
 };
 Object.assign(ELENCO_CHIBI, ELENCO_EN);
+
+// ── Episodio 51 · Dune, resumen antes de la Parte Tres (dr) ──────────────────────────────────────────────────────────
+// Reutiliza el reparto del 44 (paulNino, paul, chani, jessica, leto, duncan, reverendaMadre, irulan, shaddam, fremen,
+// fremenMujer). DERECHOS: nada de las películas (ni actores ni vestuario): personajes por sus atributos, ropa del desierto
+// NUESTRA. Los de aquí faltaban: la traición, los Fremen con nombre, los Harkonnen y la gente real de las pausas.
+export const ELENCO_DR = {
+  // el doctor Wellington Yueh: bigote largo caído, pelo negro largo recogido, el rombo tatuado en la frente (la escena lo
+  // pinta), bata gris de médico de la casa
+  yuehDR: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TUNICA_LARGA, ceja: hex('#1c1424'),
+    pal: CLARA({ H: '#1c1424', h: '#3a3046', C: '#8a8a94', c: '#6a6a74', W: '#2e6a4a', F: '#4a4a56' }) },
+  // el barón Vladimir Harkonnen: enorme y calvo, túnica negra larga; flota (la escena lo levanta del suelo)
+  baronDR: { ...B20, cab: CAB_CALVO, cuerpo: CUERPO_RECHONCHO, ceja: hex('#9a9090'),
+    pal: CLARA({ S: '#e8dcd0', s: '#c8b8ac', C: '#1a1620', c: '#0e0c14', W: '#3a3446', F: '#0e0c14' }) },
+  // Feyd-Rautha, el sobrino: calvo, piel muy pálida, traje negro ceñido
+  feydDR: { ...B20, cab: CAB_CALVO, cuerpo: CUERPO_TACTICO, ceja: hex('#c8c4c0'),
+    pal: CLARA({ S: '#f2eeea', s: '#d4ccc8', C: '#1a1620', c: '#0e0c14', W: '#3a3446', o: '#3a3446', F: '#0e0c14', I: '#1a1620' }) },
+  // un soldado Harkonnen (negro) y un Sardaukar del emperador (gris con un ribete rojo oscuro), con casco
+  harkonnenDR: { ...B20, cab: CAB_CALVO, cuerpo: CUERPO_SOLDADO_NV, tocado: 'casco', ceja: hex('#5a5050'),
+    pal: CLARA({ S: '#e0d4c8', s: '#c0b0a4', X: '#2a2430', x: '#1a1620', w: '#4a4458', C: '#2a2430', c: '#1a1620', F: '#1a1620', W: '#3a3446', o: '#3a3446' }) },
+  sardaukarDR: { ...B20, cuerpo: CUERPO_SOLDADO_NV, tocado: 'casco', ceja: hex('#2a2028'),
+    pal: OLIVA({ H: '#2a2028', h: '#4a3e4c', X: '#6a6a74', x: '#4a4a56', w: '#8a8a94', C: '#5a5a62', c: '#42424a', F: '#42424a', W: '#6a2a2a', o: '#6a2a2a' }) },
+  // Stilgar, el jefe de la tribu: barba negra espesa, túnica de arena y capa, ojos de especia
+  stilgarDR: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TUNICA_LARGA, ceja: hex('#1c1424'), detras: capa(),
+    pal: MORENA({ ...OJO_ESPECIA, H: '#1c1424', h: '#3a3046', C: '#9a7e52', c: '#7a6238', W: '#3a6aa8', Q: '#6a5034', q: '#4a3622', F: '#5a4830' }) },
+  // Jamis, el Fremen del duelo: barba corta, túnica más oscura
+  jamisDR: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_TUNICA_LARGA, ceja: hex('#2a1c14'),
+    pal: OSCURA({ ...OJO_ESPECIA, H: '#2a1c14', h: '#4a3424', C: '#6a5434', c: '#4a3a24', W: '#3a6aa8', F: '#4a3a24' }) },
+  // Liet-Kynes, la ecóloga del emperador: pelo corto rizado, túnica de arena con un fajín gris de funcionaria imperial
+  kynesDR: { ...B20M, cab: CAB_RIZOS, cuerpo: CUERPO_TUNICA_LARGA, ceja: hex('#1c1424'), detras: capa(),
+    pal: OSCURA({ ...OJO_ESPECIA, H: '#1c1424', h: '#3a3046', C: '#b89a6a', c: '#8a7048', W: '#7a7a86', Q: '#6a5034', q: '#4a3622', F: '#5a4a34' }) },
+  // Gurney Halleck, de joven (antes del 46): pelo rubio corto, la cicatriz de la mejilla (la pinta la escena), chaqueta
+  // verde Atreides
+  gurneyDR: { ...B20, cuerpo: CUERPO_EUROPEO, ceja: hex('#b8a060'),
+    pal: CLARA({ H: '#c8a860', h: '#e0c880', C: '#2e6a4a', c: '#22503a', W: '#d8c89a', o: '#e8c060', F: '#2a3a30' }) },
+  // las pausas: el cazador de lombrices de Florida (gorra y camisa de cuadros), la campesina de la meseta de Loess
+  // (sombrero de paja), la recolectora de azafrán (pañuelo) y una astronauta de la Estación Espacial (mono azul)
+  lombricesDR: { ...B20, cuerpo: CUERPO_CUADROS_AT, tocado: 'beisbol', ceja: hex('#5a3a20'),
+    pal: CLARA({ H: '#6a4422', h: '#8a5e34', C: '#a83a2a', c: '#7a2a20', o: '#e8dcc0', F: '#3a4a6a', W: '#a83a2a' }) },
+  campesinaDR: { ...B20M, cab: CAB_LARGO, cuerpo: CUERPO_TUNICA_LARGA, tocado: 'sombreroPaja', ceja: hex('#1c1424'),
+    pal: CLARA({ H: '#1c1424', h: '#3a3046', C: '#4a6a8a', c: '#36526e', W: '#c8a060', F: '#2a3a4a' }) },
+  recolectoraDR: { ...B20M, cab: CAB_LARGO, cuerpo: CUERPO_TUNICA_LARGA, tocado: 'capucha', ceja: hex('#1c1424'),
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', C: '#7a4a8a', c: '#5a346a', W: '#c8a060', B: '#d84a4a', b: '#a83434', F: '#3a2a3a' }) },
+  astronautaDR: { ...B20M, cuerpo: CUERPO_ESPACIAL_NV, ceja: hex('#5a3a20'),
+    pal: CLARA({ H: '#6a4422', h: '#8a5e34', C: '#3a5a9a', c: '#2a4478', W: '#e8e4dc', o: '#e8c040', F: '#2a4478' }) },
+};
+Object.assign(ELENCO_CHIBI, ELENCO_DR);
