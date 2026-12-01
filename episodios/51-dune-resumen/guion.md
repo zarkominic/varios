@@ -1,6 +1,6 @@
 # Episodio 51 · Dune, resumen: todo lo que pasó antes de la Parte Tres
 
-**Estado:** v2, 1 de diciembre de 2026: verificada por los 3 agentes escépticos (13 correcciones: el orden del duelo e Irulan, la muerte de Leto, Duncan y Kynes al día siguiente, la lágrima de Chani, por qué viaja el emperador y Gurney, Ormuz en pasado por la guerra de 2026, el estudio de respiración, Loess, la Estación Espacial, las lombrices, las horas y la cita de Herbert). Pendiente de la aprobación del usuario.
+**Estado:** v3, 1 de diciembre de 2026: APROBADO por el usuario («ok»), con la pausa de Ormuz cambiada por la del azafrán («nada de Ormuz»). v2: verificada por los 3 agentes escépticos (13 correcciones: el orden del duelo e Irulan, la muerte de Leto, Duncan y Kynes al día siguiente, la lágrima de Chani, por qué viaja el emperador y Gurney, Ormuz en pasado por la guerra de 2026, el estudio de respiración, Loess, la Estación Espacial, las lombrices, las horas y la cita de Herbert).
 
 **Por qué este tema:** sale del análisis del canal del 01/12/2026: las búsquedas y los mejores vídeos vienen de las
 franquicias, y *Dune: Parte Tres* llega a los cines el 18/12/2026 [Seguro, varias fuentes]. El canal ya tiene el 33 (cómo
@@ -24,8 +24,7 @@ Atom te habla de tú y te cuenta las dos películas como una sola historia, desd
 envenenada en el cuello hasta el momento en que declara la guerra al universo. Al final, lo poco que hay que saber de la
 Parte Tres, sin destripar nada, y la idea con la que Herbert escribió el libro. Las pausas explican porqués reales: por
 qué respirar despacio calma el miedo, cómo la Estación Espacial recicla casi toda su agua, por qué un golpe en el suelo
-saca a las lombrices de Florida, cómo se reverdeció la meseta de Loess y por qué un estrecho de mar decide el precio de
-la gasolina.
+saca a las lombrices de Florida, cómo se reverdeció la meseta de Loess y por qué el azafrán es la especia más cara del mundo.
 
 ## Decorados (7)
 
@@ -48,7 +47,7 @@ la gasolina.
 | **3 · Las lombrices** | Atom golpea una estaca en el suelo y le sale una avalancha de lombrices alrededor de los zapatos (pausa 3). |
 | **4 · El gusano** | Atom intenta subirse a un gusano con dos ganchos y acaba colgado boca abajo, dando botes (acto 5). |
 | **5 · El árbol** | Atom planta un arbolito y, detrás de él, una colina entera se vuelve verde de golpe (pausa 4). |
-| **6 · El embudo** | Atom echa un bidón de petróleo por un embudo diminuto y se forma una cola de barquitos esperando (pausa 5). |
+| **6 · La pizca** | Atom va a echar una pizca de azafrán a su olla, mira la etiqueta del precio, se le caen los ojos al suelo y devuelve los hilillos uno a uno al frasco (pausa 5). |
 | **7 · El duelo** | Atom mira el duelo desde detrás de una tienda, tapándose los ojos con los dedos abiertos (acto 7). |
 
 ## La banda del episodio
@@ -119,7 +118,7 @@ agudos)**, motivo [0, 3, 5, 7, 8, 7, 5, 0]: épica de desierto, grave y abierta.
 | En la segunda película, Paul vive como un Fremen más, toma un nombre de la tribu, Usul, y uno de guerrero, Muad'Dib, como un ratoncito del desierto, y el día que monta por primera vez un gusano gigante, agarrado con dos ganchos a los pliegues de su lomo, la tribu entera lo celebra, y Chani empieza a quererlo no como a un profeta, sino como a uno de los suyos. | In the second movie, Paul lives as just another Fremen, he takes a tribe name, Usul, and a warrior name, Muad'Dib, after a little desert mouse, and the day he rides a giant worm for the first time, holding on with two hooks to the folds of its back, the whole tribe cheers, and Chani begins to love him not as a prophet but as one of her own. |
 | Mientras tanto, su madre bebe el Agua de Vida, un veneno sacado de un gusano ahogado, y sobrevive convertida en la nueva reverenda madre de los Fremen, embarazada de una hija, Alia, que nacerá sabiendo todo lo que sabían sus antepasadas, y Jessica empieza a extender la vieja profecía por las tribus del sur, donde los Fremen más creyentes llevan generaciones esperando a un mesías. | Meanwhile, his mother drinks the Water of Life, a poison taken from a drowned worm, and survives it as the Fremen's new Reverend Mother, pregnant with a daughter, Alia, who will be born knowing everything her female ancestors knew, and Jessica begins to spread the old prophecy among the tribes of the south, where the most devout Fremen have waited generations for a messiah. |
 | Al otro lado, los Harkonnen sacan una pieza nueva, Feyd-Rautha, el sobrino del barón, cruel y teatral, criado para heredarlo todo, mientras los Fremen de Paul asaltan las cosechadoras una tras otra hasta que el negocio del imperio empieza a tambalearse, porque sin especia no vuela nada. | On the other side, the Harkonnens bring out a new piece, Feyd-Rautha, the baron's nephew, cruel and theatrical, raised to inherit everything, while Paul's Fremen raid the harvesters one after another until the empire's business starts to wobble, because without spice nothing flies. |
-| Y fíjate en esto, porque «quien controla la especia controla el universo» tiene una versión real: por un solo estrecho de mar, el de Ormuz, entre Irán y Omán, de unos cuarenta kilómetros en su punto más angosto, pasaba cada día, hasta la guerra que estalló en 2026, cerca de una quinta parte de todo el petróleo que consume el mundo, así que cuando hay tensión allí, como se ha visto este mismo año, se mueve el precio de la gasolina al otro lado del planeta, y cuando todo depende de un sitio estrecho, quien manda en ese sitio manda en todos. | And notice this, because "he who controls the spice controls the universe" has a real version: through a single strait, Hormuz, between Iran and Oman, about forty kilometers wide at its narrowest, nearly a fifth of all the oil the world uses used to pass every day, until the war that broke out in 2026, so when there's tension there, as we've seen this very year, the price of gas moves on the other side of the planet, and when everything depends on one narrow place, whoever rules that place rules everyone. |
+| Y fíjate en esto, porque en la Tierra también hay una especia que se paga casi como un tesoro, el azafrán, que son los tres hilillos rojos de una flor de otoño que se recogen a mano, uno a uno, de modo que hacen falta unas ciento cincuenta flores para un solo gramo y unas cuarenta horas de trabajo para juntar un kilo de flores, y por eso es la especia más cara del mundo por su peso, así que cuando algo solo se puede sacar despacio y a mano, quien lo tiene pone el precio. | And notice this, because here on Earth there's also a spice that sells almost like treasure, saffron, which is the three little red threads of an autumn flower, picked by hand, one by one, so it takes about a hundred and fifty flowers to make a single gram and about forty hours of work to gather the flowers for a kilo, which is why it's the most expensive spice in the world by weight, so when something can only be gathered slowly and by hand, whoever has it sets the price. |
 
 ## 6 · El Agua de Vida
 
@@ -170,7 +169,5 @@ agudos)**, motivo [0, 3, 5, 7, 8, 7, 5, 0]: épica de desierto, grave y abierta.
 - La meseta de Loess: Banco Mundial, Loess Plateau Watershed Rehabilitation Project (1994–2005), «Restoring China's
   Loess Plateau» (2007): 15.600 km²; más de 2,5 millones de personas fuera de la pobreza; sedimento al río Amarillo −100
   Mt/año; cubierta vegetal del 17 % al 34 %. No era un desierto: tierra de cultivo erosionada.
-- El estrecho de Ormuz: EIA (2025), unos 20 millones de barriles diarios en 2024, cerca del 20 % del consumo mundial de
-  petróleo; 20,9 Mb/d en el primer
-  semestre de 2025; anchura mínima 21 millas náuticas (≈ 39 km, IEA). Guerra desde el 28/02/2026; en noviembre de 2026 el
-  tráfico sigue un ~65 % por debajo del de antes (UKMTO, Lloyd's List Intelligence).
+- El azafrán: unas 150.000 flores (unos 440.000 estigmas) por kilo, unas 150 flores por gramo; cuarenta horas de trabajo
+  para recoger 150.000 flores; la especia más cara por peso (Wikipedia, «Saffron», y las fuentes que cita).

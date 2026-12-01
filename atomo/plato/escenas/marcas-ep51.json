@@ -1,0 +1,362 @@
+{
+ "dr-gancho": {
+  "duracion": 41.832,
+  "marcas": {
+   "promesa": 0.5,
+   "promesa_fin": 6.371,
+   "historia": 7.171,
+   "historia_fin": 27.623,
+   "destripes": 28.423,
+   "destripes_fin": 41.132
+  },
+  "voz": [
+   0.5,
+   41.132
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    6.371
+   ],
+   [
+    7.171,
+    27.623
+   ],
+   [
+    28.423,
+    41.132
+   ]
+  ]
+ },
+ "dr-caladan": {
+  "duracion": 56.448,
+  "marcas": {
+   "caladan": 1.4,
+   "caladan_fin": 28.69,
+   "prueba": 29.49,
+   "prueba_fin": 55.748
+  },
+  "voz": [
+   1.4,
+   55.748
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    28.69
+   ],
+   [
+    29.49,
+    55.748
+   ]
+  ]
+ },
+ "dr-miedo": {
+  "duracion": 36.813,
+  "marcas": {
+   "fijate1": 0.5,
+   "fijate1_fin": 36.113
+  },
+  "voz": [
+   0.5,
+   36.113
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    36.113
+   ]
+  ]
+ },
+ "dr-arrakis": {
+  "duracion": 77.377,
+  "marcas": {
+   "arrakis": 1.4,
+   "arrakis_fin": 28.239,
+   "llegada": 29.039,
+   "llegada_fin": 55.748,
+   "traje": 56.548,
+   "traje_fin": 76.677
+  },
+  "voz": [
+   1.4,
+   76.677
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    28.239
+   ],
+   [
+    29.039,
+    55.748
+   ],
+   [
+    56.548,
+    76.677
+   ]
+  ]
+ },
+ "dr-agua": {
+  "duracion": 33.006,
+  "marcas": {
+   "fijate2": 0.5,
+   "fijate2_fin": 32.306
+  },
+  "voz": [
+   0.5,
+   32.306
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    32.306
+   ]
+  ]
+ },
+ "dr-traicion": {
+  "duracion": 84.345,
+  "marcas": {
+   "yueh": 1.4,
+   "yueh_fin": 28.045,
+   "diente": 28.845,
+   "diente_fin": 55.168,
+   "huida": 55.968,
+   "huida_fin": 83.645
+  },
+  "voz": [
+   1.4,
+   83.645
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    28.045
+   ],
+   [
+    28.845,
+    55.168
+   ],
+   [
+    55.968,
+    83.645
+   ]
+  ]
+ },
+ "dr-fremen": {
+  "duracion": 44.255,
+  "marcas": {
+   "fremen": 1.4,
+   "fremen_fin": 25.594,
+   "ritmo": 26.394,
+   "ritmo_fin": 43.555
+  },
+  "voz": [
+   1.4,
+   43.555
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    25.594
+   ],
+   [
+    26.394,
+    43.555
+   ]
+  ]
+ },
+ "dr-lombrices": {
+  "duracion": 35.265,
+  "marcas": {
+   "fijate3": 0.5,
+   "fijate3_fin": 34.565
+  },
+  "voz": [
+   0.5,
+   34.565
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    34.565
+   ]
+  ]
+ },
+ "dr-kynes": {
+  "duracion": 26.619,
+  "marcas": {
+   "kynes": 0.5,
+   "kynes_fin": 25.919
+  },
+  "voz": [
+   0.5,
+   25.919
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    25.919
+   ]
+  ]
+ },
+ "dr-verde": {
+  "duracion": 33.974,
+  "marcas": {
+   "fijate4": 0.5,
+   "fijate4_fin": 33.274
+  },
+  "voz": [
+   0.5,
+   33.274
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    33.274
+   ]
+  ]
+ },
+ "dr-muaddib": {
+  "duracion": 68.216,
+  "marcas": {
+   "usul": 1.4,
+   "usul_fin": 23.465,
+   "jessica": 24.265,
+   "jessica_fin": 48.523,
+   "feyd": 49.323,
+   "feyd_fin": 67.516
+  },
+  "voz": [
+   1.4,
+   67.516
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    23.465
+   ],
+   [
+    24.265,
+    48.523
+   ],
+   [
+    49.323,
+    67.516
+   ]
+  ]
+ },
+ "dr-azafran": {
+  "duracion": 31.974,
+  "marcas": {
+   "fijate5": 0.5,
+   "fijate5_fin": 31.274
+  },
+  "voz": [
+   0.5,
+   31.274
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    31.274
+   ]
+  ]
+ },
+ "dr-sur": {
+  "duracion": 83.377,
+  "marcas": {
+   "sur": 1.4,
+   "sur_fin": 29.271,
+   "secreto": 30.071,
+   "secreto_fin": 54.587,
+   "muralla": 55.387,
+   "muralla_fin": 82.677
+  },
+  "voz": [
+   1.4,
+   82.677
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    29.271
+   ],
+   [
+    30.071,
+    54.587
+   ],
+   [
+    55.387,
+    82.677
+   ]
+  ]
+ },
+ "dr-duelo": {
+  "duracion": 53.416,
+  "marcas": {
+   "duelo": 1.4,
+   "duelo_fin": 26.561,
+   "guerra": 27.361,
+   "guerra_fin": 52.716
+  },
+  "voz": [
+   1.4,
+   52.716
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    26.561
+   ],
+   [
+    27.361,
+    52.716
+   ]
+  ]
+ },
+ "dr-cierre": {
+  "duracion": 68.603,
+  "marcas": {
+   "parte3": 1.4,
+   "parte3_fin": 32.884,
+   "advertencia": 33.684,
+   "advertencia_fin": 52.523,
+   "comentarios": 53.323,
+   "comentarios_fin": 67.903
+  },
+  "voz": [
+   1.4,
+   67.903
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    32.884
+   ],
+   [
+    33.684,
+    52.523
+   ],
+   [
+    53.323,
+    67.903
+   ]
+  ]
+ }
+}
