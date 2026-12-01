@@ -41,7 +41,7 @@
    ],
    "animo": "epico",
    "golpes": [
-    "promesa"
+    "promesa+3.88"
    ],
    "empieza_con": "corte desde la escena anterior",
    "termina_con": "",
@@ -279,7 +279,7 @@
    ],
    "animo": "intriga",
    "golpes": [
-    "secreto"
+    "secreto+9.32"
    ],
    "empieza_con": "corte desde la escena anterior",
    "termina_con": "",
@@ -301,7 +301,7 @@
    ],
    "animo": "epico",
    "golpes": [
-    "guerra"
+    "guerra+10.24"
    ],
    "empieza_con": "corte desde la escena anterior",
    "termina_con": "",

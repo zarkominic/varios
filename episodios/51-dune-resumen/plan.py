@@ -8,7 +8,7 @@ Una fila por escena: (id, cartela, frase_ini, frase_fin, [marcas], [guion visual
 - DERECHOS: nada de las películas (ni actores, ni vestuario, ni naves, ni el diseño de sus gusanos): personajes por sus
   atributos, como en el 44 y el 46. Nada morboso: las muertes se cuentan, de lejos y con luz.
 - BANDA: Do menor, 84, instrumentos grabados (chelo solista), la celesta en los arpegios agudos.
-- Los golpes se afinan con la voz real (la palabra exacta): de momento, en la marca de la frase.
+- Los golpes, en la palabra exacta de la voz real: «everything» (gancho), «daughter» (el secreto) y «Holy War» (la guerra).
 """
 import json, os
 
@@ -20,7 +20,7 @@ E = [
   ['A: PRIMER PLANO = la miniatura: Paul de pie sobre el lomo de un gusano gigante bajo las dos lunas, la capa al viento; el gusano asoma de la arena y la cámara sube hasta él.',
    'A y C: una cinta de cine que se desenrolla por la arena con sus fotogramas: la caja y la aguja, el palacio, el gusano y la cosechadora, el duelo, la guerra; Atom camina sobre la cinta como sobre un puente.',
    'G: Atom en su estudio tapa con una mano un cartel con un «3» (sin letras) y con la otra señala la cinta: «solo lo que ya viste».'],
-  'epico', ['promesa']),
+  'epico', ['promesa+3.88']),
  ('dr-caladan', None, 4, 5, ['caladan', 'prueba'],
   ['C: Caladan: el castillo junto al mar en una tormenta; Paul, en su cuarto, sueña con un desierto (la ventana se llena de arena) y con una chica de ojos azules; Jessica, con su manto de la orden, mira desde la puerta.',
    'C: la sala de la prueba: la anciana con su velo, la caja negra, la mano de Paul dentro, la aguja junto al cuello (sin sangre); el sudor, la vela que tiembla; al final la anciana sale y se apoya en la pared.'],
@@ -66,11 +66,11 @@ E = [
   ['A y D: el sietch arrasado (humo de lejos, sin cuerpos); Paul baja al sur por el desierto; bebe el Agua de Vida y cae; Chani mezcla sus lágrimas con el agua brillante y se la da.',
    'D: Paul despierta con los ojos azules y un remolino de futuros a su alrededor; un árbol genealógico que une a Jessica con el barón (un hilo rojo); el consejo del sur que ruge.',
    'F: Paul y Gurney ante un depósito de roca con las atómicas; la Muralla Escudo estalla en una nube de luz (sin muertos); los gusanos entran en la tormenta con los Fremen encima; el campamento del emperador al pie de la montaña.'],
-  'intriga', ['secreto']),
+  'intriga', ['secreto+9.32']),
  ('dr-duelo', None, 26, 27, ['duelo', 'guerra'],
   ['F: el barón cae fuera de plano; Paul ante el emperador señala a Irulan mientras Chani mira; el duelo a cuchillo con Feyd-Rautha en siluetas contra el cielo; Irulan inclina la cabeza; gag: Atom mira desde detrás de una tienda, con los dedos abiertos delante de los ojos.',
    'F y A: las naves de las Grandes Casas en órbita se encienden; Paul alza el brazo y los Fremen corren hacia las naves; Chani se aleja sola por las dunas, clava el martilleador y el gusano asoma tras ella.'],
-  'epico', ['guerra']),
+  'epico', ['guerra+10.24']),
  ('dr-cierre', None, 28, 30, ['parte3', 'advertencia', 'comentarios'],
   ['A y B: años después: el palacio de Arrakeen enorme y lleno de estandartes; Paul en un trono, solo; una sombra que cambia de cara en un pasillo (el cambiaformas, sin rostro); Atom tapa la escena con un telón: «no más».',
    'G: Atom en su estudio pone un cartel de advertencia (un triángulo con una exclamación) sobre un retrato de un líder que sonríe, y la gente detrás camina sin mirar adónde.',
