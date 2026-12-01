@@ -1,361 +1,361 @@
 {
  "dr-gancho": {
-  "duracion": 41.832,
+  "duracion": 38.933,
   "marcas": {
-   "promesa": 0.5,
-   "promesa_fin": 6.371,
-   "historia": 7.171,
-   "historia_fin": 27.623,
-   "destripes": 28.423,
-   "destripes_fin": 41.132
+   "promesa": 0.2,
+   "promesa_fin": 5.733,
+   "historia": 6.542,
+   "historia_fin": 26.734,
+   "destripes": 27.134,
+   "destripes_fin": 38.683
   },
   "voz": [
-   0.5,
-   41.132
+   0.2,
+   38.683
   ],
   "fps": 30,
   "frases": [
    [
-    0.5,
-    6.371
+    0.2,
+    6.142
    ],
    [
-    7.171,
-    27.623
+    6.542,
+    26.734
    ],
    [
-    28.423,
-    41.132
+    27.134,
+    38.683
    ]
   ]
  },
  "dr-caladan": {
-  "duracion": 56.448,
+  "duracion": 56.605,
   "marcas": {
-   "caladan": 1.4,
-   "caladan_fin": 28.69,
-   "prueba": 29.49,
-   "prueba_fin": 55.748
+   "caladan": 0.5,
+   "caladan_fin": 28.304,
+   "prueba": 28.704,
+   "prueba_fin": 56.355
   },
   "voz": [
-   1.4,
-   55.748
+   0.5,
+   56.355
   ],
   "fps": 30,
   "frases": [
    [
-    1.4,
-    28.69
+    0.5,
+    28.304
    ],
    [
-    29.49,
-    55.748
+    28.704,
+    56.355
    ]
   ]
  },
  "dr-miedo": {
-  "duracion": 36.813,
+  "duracion": 35.48,
   "marcas": {
-   "fijate1": 0.5,
-   "fijate1_fin": 36.113
+   "fijate1": 0.2,
+   "fijate1_fin": 35.23
   },
   "voz": [
-   0.5,
-   36.113
+   0.2,
+   35.23
   ],
   "fps": 30,
   "frases": [
    [
-    0.5,
-    36.113
+    0.2,
+    35.23
    ]
   ]
  },
  "dr-arrakis": {
-  "duracion": 77.377,
+  "duracion": 76.442,
   "marcas": {
-   "arrakis": 1.4,
-   "arrakis_fin": 28.239,
-   "llegada": 29.039,
-   "llegada_fin": 55.748,
-   "traje": 56.548,
-   "traje_fin": 76.677
+   "arrakis": 0.5,
+   "arrakis_fin": 27.663,
+   "llegada": 28.063,
+   "llegada_fin": 55.298,
+   "traje": 55.698,
+   "traje_fin": 76.192
   },
   "voz": [
-   1.4,
-   76.677
+   0.5,
+   76.192
   ],
   "fps": 30,
   "frases": [
    [
-    1.4,
-    28.239
+    0.5,
+    27.663
    ],
    [
-    29.039,
-    55.748
+    28.063,
+    55.298
    ],
    [
-    56.548,
-    76.677
+    55.698,
+    76.192
    ]
   ]
  },
  "dr-agua": {
-  "duracion": 33.006,
+  "duracion": 29.894,
   "marcas": {
-   "fijate2": 0.5,
-   "fijate2_fin": 32.306
+   "fijate2": 0.2,
+   "fijate2_fin": 29.644
   },
   "voz": [
-   0.5,
-   32.306
+   0.2,
+   29.644
   ],
   "fps": 30,
   "frases": [
    [
-    0.5,
-    32.306
+    0.2,
+    29.644
    ]
   ]
  },
  "dr-traicion": {
-  "duracion": 84.345,
+  "duracion": 80.049,
   "marcas": {
-   "yueh": 1.4,
-   "yueh_fin": 28.045,
-   "diente": 28.845,
-   "diente_fin": 55.168,
-   "huida": 55.968,
-   "huida_fin": 83.645
+   "yueh": 0.5,
+   "yueh_fin": 26.674,
+   "diente": 27.074,
+   "diente_fin": 52.985,
+   "huida": 53.385,
+   "huida_fin": 79.799
   },
   "voz": [
-   1.4,
-   83.645
+   0.5,
+   79.799
   ],
   "fps": 30,
   "frases": [
    [
-    1.4,
-    28.045
+    0.5,
+    26.674
    ],
    [
-    28.845,
-    55.168
+    27.074,
+    52.985
    ],
    [
-    55.968,
-    83.645
+    53.385,
+    79.799
    ]
   ]
  },
  "dr-fremen": {
-  "duracion": 44.255,
+  "duracion": 41.26,
   "marcas": {
-   "fremen": 1.4,
-   "fremen_fin": 25.594,
-   "ritmo": 26.394,
-   "ritmo_fin": 43.555
+   "fremen": 0.5,
+   "fremen_fin": 23.984,
+   "ritmo": 24.384,
+   "ritmo_fin": 41.01
   },
   "voz": [
-   1.4,
-   43.555
+   0.5,
+   41.01
   ],
   "fps": 30,
   "frases": [
    [
-    1.4,
-    25.594
+    0.5,
+    23.984
    ],
    [
-    26.394,
-    43.555
+    24.384,
+    41.01
    ]
   ]
  },
  "dr-lombrices": {
-  "duracion": 35.265,
+  "duracion": 30.982,
   "marcas": {
-   "fijate3": 0.5,
-   "fijate3_fin": 34.565
+   "fijate3": 0.2,
+   "fijate3_fin": 30.732
   },
   "voz": [
-   0.5,
-   34.565
+   0.2,
+   30.732
   ],
   "fps": 30,
   "frases": [
    [
-    0.5,
-    34.565
+    0.2,
+    30.732
    ]
   ]
  },
  "dr-kynes": {
-  "duracion": 26.619,
+  "duracion": 25.507,
   "marcas": {
-   "kynes": 0.5,
-   "kynes_fin": 25.919
+   "kynes": 0.2,
+   "kynes_fin": 25.257
   },
   "voz": [
-   0.5,
-   25.919
+   0.2,
+   25.257
   ],
   "fps": 30,
   "frases": [
    [
-    0.5,
-    25.919
+    0.2,
+    25.257
    ]
   ]
  },
  "dr-verde": {
-  "duracion": 33.974,
+  "duracion": 31.562,
   "marcas": {
-   "fijate4": 0.5,
-   "fijate4_fin": 33.274
+   "fijate4": 0.2,
+   "fijate4_fin": 31.03
   },
   "voz": [
-   0.5,
-   33.274
+   0.2,
+   31.312
   ],
   "fps": 30,
   "frases": [
    [
-    0.5,
-    33.274
+    0.2,
+    31.312
    ]
   ]
  },
  "dr-muaddib": {
-  "duracion": 68.216,
+  "duracion": 64.979,
   "marcas": {
-   "usul": 1.4,
-   "usul_fin": 23.465,
-   "jessica": 24.265,
-   "jessica_fin": 48.523,
-   "feyd": 49.323,
-   "feyd_fin": 67.516
-  },
-  "voz": [
-   1.4,
-   67.516
-  ],
-  "fps": 30,
-  "frases": [
-   [
-    1.4,
-    23.465
-   ],
-   [
-    24.265,
-    48.523
-   ],
-   [
-    49.323,
-    67.516
-   ]
-  ]
- },
- "dr-azafran": {
-  "duracion": 31.974,
-  "marcas": {
-   "fijate5": 0.5,
-   "fijate5_fin": 31.274
+   "usul": 0.5,
+   "usul_fin": 22.614,
+   "jessica": 23.014,
+   "jessica_fin": 46.8,
+   "feyd": 47.2,
+   "feyd_fin": 64.58
   },
   "voz": [
    0.5,
-   31.274
+   64.729
   ],
   "fps": 30,
   "frases": [
    [
     0.5,
-    31.274
+    22.614
+   ],
+   [
+    23.014,
+    46.8
+   ],
+   [
+    47.2,
+    64.729
+   ]
+  ]
+ },
+ "dr-azafran": {
+  "duracion": 30.17,
+  "marcas": {
+   "fijate5": 0.2,
+   "fijate5_fin": 29.92
+  },
+  "voz": [
+   0.2,
+   29.92
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    29.92
    ]
   ]
  },
  "dr-sur": {
-  "duracion": 83.377,
+  "duracion": 79.742,
   "marcas": {
-   "sur": 1.4,
-   "sur_fin": 29.271,
-   "secreto": 30.071,
-   "secreto_fin": 54.587,
-   "muralla": 55.387,
-   "muralla_fin": 82.677
+   "sur": 0.5,
+   "sur_fin": 25.924,
+   "secreto": 26.324,
+   "secreto_fin": 51.731,
+   "muralla": 52.131,
+   "muralla_fin": 79.492
   },
   "voz": [
-   1.4,
-   82.677
+   0.5,
+   79.492
   ],
   "fps": 30,
   "frases": [
    [
-    1.4,
-    29.271
+    0.5,
+    25.924
    ],
    [
-    30.071,
-    54.587
+    26.324,
+    51.731
    ],
    [
-    55.387,
-    82.677
+    52.131,
+    79.492
    ]
   ]
  },
  "dr-duelo": {
-  "duracion": 53.416,
+  "duracion": 51.481,
   "marcas": {
-   "duelo": 1.4,
-   "duelo_fin": 26.561,
-   "guerra": 27.361,
-   "guerra_fin": 52.716
+   "duelo": 0.5,
+   "duelo_fin": 25.575,
+   "guerra": 25.975,
+   "guerra_fin": 51.231
   },
   "voz": [
-   1.4,
-   52.716
+   0.5,
+   51.231
   ],
   "fps": 30,
   "frases": [
    [
-    1.4,
-    26.561
+    0.5,
+    25.575
    ],
    [
-    27.361,
-    52.716
+    25.975,
+    51.231
    ]
   ]
  },
  "dr-cierre": {
-  "duracion": 68.603,
+  "duracion": 63.565,
   "marcas": {
-   "parte3": 1.4,
-   "parte3_fin": 32.884,
-   "advertencia": 33.684,
-   "advertencia_fin": 52.523,
-   "comentarios": 53.323,
-   "comentarios_fin": 67.903
+   "parte3": 0.5,
+   "parte3_fin": 29.004,
+   "advertencia": 30.773,
+   "advertencia_fin": 49.094,
+   "comentarios": 49.494,
+   "comentarios_fin": 63.315
   },
   "voz": [
-   1.4,
-   67.903
+   0.5,
+   63.315
   ],
   "fps": 30,
   "frases": [
    [
-    1.4,
-    32.884
+    0.5,
+    30.373
    ],
    [
-    33.684,
-    52.523
+    30.773,
+    49.094
    ],
    [
-    53.323,
-    67.903
+    49.494,
+    63.315
    ]
   ]
  }
