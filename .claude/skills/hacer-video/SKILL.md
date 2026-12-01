@@ -192,6 +192,7 @@ Todo se ejecuta desde la raíz del repositorio, salvo lo que diga `cd atomo`.
      que sorprende, algo que no se sabía), no una ficha («cómo X llegó a ser Y» es de calculadora). El gancho del texto,
      el título y la miniatura cuentan lo mismo, y el vídeo lo cumple;
    - la explicación de ASK Atom, en una o dos frases por idea, dentro de la historia, nunca como una clase;
+   - **el primer plano enseña lo que promete la miniatura** (regla del usuario, 01/12/2026): con la promesa en la primera frase, la mitad del público se seguía yendo antes de los 20 s; quien pincha tiene que ver en el primer segundo lo que vio en la miniatura;
    - **la promesa del título en los primeros 10 segundos** (regla aprobada por el usuario el 03/11/2026, sacada de la
      curva de retención del 11): la primera frase del gancho dice el giro que vende el vídeo (en el 11, «la máquina no
      funcionaba y la fundadora está en la cárcel»; en el 19, «Iron Man vuelve como el villano»), corta, de 5–7 s, y con
@@ -577,9 +578,9 @@ bash atomo/herramientas/producir.sh <ep> <carpeta> <pref>
 Si falla a medias, sigue desde ese paso con `--desde fundidos|render|efectos|banda|montar|miniatura|control` (un nombre mal escrito es un error). **Mira la tira y la
 miniatura.** Rellena los huecos de la ficha.
 
-### 12b. Los tres Shorts (siempre, con el vídeo; aprobado por el usuario el 01/11/2026)
+### 12b. Los Shorts (1 o 2 por episodio desde el 01/12/2026; antes 3, aprobado el 01/11/2026)
 
-Con cada episodio van **3 Shorts** sacados del vídeo ya hecho, sin dibujar escenas nuevas. **No se le piden al usuario
+Con cada episodio van **1 o 2 Shorts** (regla del usuario, 01/12/2026, tras el análisis del canal: los Shorts traían unas 40 visualizaciones en 5 días y 6 suscriptores en total; solo de los temas de franquicia, y cada uno con su vídeo largo enlazado como «vídeo relacionado») sacados del vídeo ya hecho, sin dibujar escenas nuevas. **No se le piden al usuario
 para aprobar** («no necesito aprobar nada, lo creas junto al vídeo aprobado»): se hacen y se entregan con él. Se hacen
 aquí, con los fotogramas del render todavía en disco.
 
