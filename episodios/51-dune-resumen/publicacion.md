@@ -1,6 +1,6 @@
 # Episodio 51 · Material para publicar
 
-**Duración:** {DURACION}.
+**Duración:** 12:16.
 - Un solo vídeo: audio principal en inglés (Supertonic 3, voz `M1`, a 0,95) y pista de audio en español (ZONOS3-Mini,
   voz `Rodrigo`).
 - Subtítulos en inglés y en español.
@@ -58,7 +58,15 @@ If you had been in Chani's place that last day, would you have stayed by Paul's 
 me in the comments, and tell me what you most want to see in Part Three.
 
 Chapters:
-{CAPITULOS_EN}
+0:00 Everything before Part Three
+0:38 Caladan and the box
+2:11 Arrakis
+3:57 The betrayal
+5:17 The desert
+7:26 Muad'Dib
+9:01 The Water of Life
+10:21 The duel
+11:13 What comes next
 
 Sources: Dune (2021) and Dune: Part Two (2024), Denis Villeneuve · Frank Herbert, Dune (1965) and Dune Messiah (1969) ·
 Frank Herbert, "Dune Genesis", Omni, July 1980 · M. Y. Balban, D. Spiegel, A. D. Huberman et al., Cell Reports Medicine
@@ -103,7 +111,15 @@ Y tú, si hubieras estado en el lugar de Chani aquel último día, ¿te habrías
 desierto? Cuéntamelo en los comentarios, y dime también qué es lo que más ganas tienes de ver en la Parte Tres.
 
 Capítulos:
-{CAPITULOS_ES}
+0:00 Todo lo de antes de la Parte Tres
+0:38 Caladan y la caja
+2:11 Arrakis
+3:57 La traición
+5:17 El desierto
+7:26 Muad'Dib
+9:01 El Agua de Vida
+10:21 El duelo
+11:13 Lo que viene
 
 Fuentes: las mismas que en la descripción en inglés.
 
@@ -139,4 +155,18 @@ enlázalo en cada uno («Vídeo relacionado»).
 
 ## Avisos
 
-{AVISOS}
+**Título:** el aprobado con el guion («Dune Recap: Everything Before Part Three» / «Dune, resumen: todo lo que pasó
+antes de la Parte Tres») no pasa la regla de títulos del 03/11/2026 («everything» y «todo» son palabras vagas). Va en su
+lugar uno con los números de las películas. Si prefieres el aprobado, se cambia en un momento.
+
+**Para escuchar** (dudosas del control de la voz):
+- EN, frases 21 y 26: «Feyd-Rautha»; frase 7: «Shaddam IV»; frases 11 y 12: «Yueh» puede sonar «Joel»; frase 13: «an
+  heir» puede sonar «in hair»; frases 17 y 18: «Kynes»; frase 23: «sietch» puede sonar «siege».
+- ES, frases 13 y 17: «a Paul» puede sonar «apol»; frase 17: «un Arrakis»; frase 18: «Loess» puede sonar «luz»; frase
+  27: «Paul da» puede sonar «polda»; frase 28: «cambiaformas» puede sonar «cambio a formas».
+
+**Subtítulos en español:** dos del gancho (el 8 y el 9) iban a 20,3 y 20,4 caracteres por segundo. Se adelantó la
+entrada del 8 al silencio de antes (26,70 s) y se movió la frontera entre los dos a 31,00 s. Ahora no queda ninguno
+fuera de norma.
+
+**Voz sintética:** al subirlo, si YouTube lo pide para voces, marca en Studio el aviso de contenido alterado o sintético.

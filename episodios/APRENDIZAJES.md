@@ -1119,3 +1119,30 @@ del 44.
   detrás, copie también el bloque a la pausa (o que la pausa importe las funciones en vez de copiarlas); (2) que la
   calidad edite el módulo y regenere, o que la skill diga que tras la calidad manda el html; (3) siguen pendientes la
   regla de interiores y `costura<ep>.mjs` dentro del workflow (del 49).
+
+## Episodio 51 · Dune, resumen: todo lo que pasó antes de la Parte Tres (01/12/2026)
+
+- **Producción** [Seguro]: 12:16, 30 párrafos, 144 planos. −14,1/−14,0 LUFS; efectos el 59 % del tiempo (todas las
+  escenas entre el 44 y el 69 %); voz 16,3 dB sobre los efectos (p10 10,3); 200/204 subtítulos. Render en 6,5 min.
+  Calidad: 3 rondas, 68 de 144 planos suspendidos en la revisión completa, 68 → 0 en una ronda de pulido (29 agentes,
+  ~6,1 M de tokens, 2 h 30 min). Después, --comprobar dio 0 sospechas y todos los fundidos salieron bien.
+- **Primera regla del 01/12 aplicada (el primer plano = la miniatura)** [Seguro]: el P1 del gancho es Paul de pie sobre
+  el gusano bajo las dos lunas, y la miniatura sale de ese mismo código (`dr-miniatura.html` copia `dr-gancho.html` con
+  `MINI = true`). Ojo: el plano tal cual NO sirve de miniatura. Las dos primeras versiones fallaron: el texto tapaba
+  las lunas y Paul a escala 1 no se leía a 320 × 180. Arreglo: Paul al doble (`figura`), una luna grande de póster
+  (r 34) detrás de él y el texto abajo, sobre el cuerpo del gusano oscurecido.
+- **Costura rota por la calidad, otra vez** [Seguro]: los agentes llenaron de detalle el M13 de dr-muaddib (estrellas,
+  luna, nubes, un tóptero, manga de viento y luces de pista), y la pausa del azafrán, que lo congela, pasó de 5 a
+  2.587 px distintos. Se copió el bloque M13 entero, y `en('feyd', f)` se pasó a segundos fijos (47,2 + 17,38·f, de
+  `linea.json`) en vez de usar `FUERA`. Quedó en 124 px, como las otras cuatro costuras (67–186 px).
+- **El título aprobado no pasaba la regla de títulos** [Seguro]: «Dune Recap: Everything Before Part Three» se aprobó
+  con el guion, pero `titulos.py` lo rechaza («everything» y «todo» son palabras vagas). En la ficha va «Dune Recap:
+  Parts One and Two Before Part Three», y se avisa al entregar. Lección: pasar `titulos.py` ANTES de presentar el guion.
+- **Subtítulos españoles a 20,3 y 20,4 c/s** [Seguro]: los dos del gancho. Se adelantó la entrada al silencio anterior
+  y se movió la frontera entre ellos, como en el 46.
+- **Miniaturas de los Shorts** [Seguro]: dos de los planos más fuertes fallaron en vertical (101 px de columna). Las
+  sombras de la prueba no se leían, y el hilo rojo del tapiz quedaba fuera hasta `desplazar(R, 100)`. Al doble no caben
+  dos chibis en esa columna; a escala 1 sí.
+- **Pendiente para el próximo:** (1) sigue pendiente lo del 50: que la calidad copie el último plano a la pausa que lo
+  congela, o que `costura<ep>.mjs` entre en el workflow; (2) `titulos.py` en el paso del guion; (3) en un episodio de
+  franquicia, la miniatura se compone a la vez que el P1 del gancho, no después.
