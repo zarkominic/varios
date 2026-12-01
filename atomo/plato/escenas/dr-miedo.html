@@ -15,9 +15,10 @@
 // 2 · «When we're afraid» (estudio mesa): en la hoja de la mesa el pulso sube y se acelera; el corazón late cada vez más
 //   deprisa; en «panic feeds on itself» una flecha en bucle lo rodea; Atom se asusta.
 // 3 · «But in a 2023 Stanford study» (la sala del estudio, fondo local): «2023»; los treinta días del calendario se tachan
-//   en «a month»; el reloj marca cinco minutos; los cuatro voluntarios suspiran a la vez en «cyclic sighing».
+//   en «a month»; la enfermera del estudio entra y alza el cronómetro: el reloj marca cinco minutos; los cuatro voluntarios
+//   suspiran a la vez en «cyclic sighing» y la enfermera sonríe.
 // 4 · «one deep breath in» (el porche, fondo local): dos flechas cortas hacia dentro y una larga hacia fuera, que se lleva
-//   las semillas del diente de león.
+//   las semillas del diente de león; el gato llega por la barandilla, se sienta y da zarpazos a las semillas.
 // 5 · «came out of each session calmer» (la sala de las sesiones, fondo local): el pulso del monitor se calma, la planta
 //   crece en «good mood grew» y el calendario deja caer sus hojas en «day after day».
 // 6 · «So slowing your breath» (la cocina, fondo local: GAG de la caja de zapatos): la aguja del medidor del miedo baja de
@@ -224,7 +225,7 @@ const m2 = (t) => {
 };
 // ── M3 · EL ESTUDIO DE 2023 (fondo local, congelado): «2023» en su palabra; cuatro voluntarios en sus sillas; en «a month»
 // se tachan los treinta días del calendario; en «five minutes» el reloj marca su cuña de cinco minutos; en «cyclic sighing»
-// todos suspiran a la vez; Atom toma notas ──
+// todos suspiran a la vez; la enfermera del estudio entra, alza el cronómetro en «five minutes» y sonríe; Atom toma notas ──
 const PARED = RAM('#5a5248', '#7a7064', '#9a9080', '#bab09e', '#d8d0bc');
 const SUELO = RAM('#3a2a1e', '#56402c', '#725438', '#8e6a46');
 const m3fijo = () => {
@@ -253,6 +254,12 @@ const m3 = (t) => {
   // los cuatro voluntarios en sus sillas, de perfil hacia la izquierda, con los ojos cerrados; suspiran a la vez
   const sus = Math.max(pop(t, en('fijate1', 0.4762), 0.7), pop(t, en('fijate1', 0.4967), 0.5));
   [[EL.senora30, 150], [EL.senor30, 186], [EL.estudiante, 222], [EL.abuela, 258]].forEach(([def, x], i) => { silla(x + 14, 146); sentado(def, x, 146, t, { dir: -1, parpadea: t > en('fijate1', 0.4025), salto: ri(sus * 1.5), ropa: [H('#7a4a6a'), H('#4a5a7a'), H('#6a7a4a'), H('#8a6a4a')][i] }); soplo(x - 1, 128, -1, tramo(t, en('fijate1', 0.4864) + i * 0.05, en('fijate1', 0.4864) + 1.1 + i * 0.05), 18); });
+  // la enfermera del estudio entra por la derecha, se para junto a la planta y en «five minutes» alza el cronómetro;
+  // sonríe cuando todos suspiran
+  { const v = ease(tramo(t, en('fijate1', 0.3283), en('fijate1', 0.3825))), ex = ri(lerp(336, 300, v)), cr = t > en('fijate1', 0.4339) && t < en('fijate1', 0.4967);
+    const n = R.actor(EL.enfermera, ex, 162, t, { dir: -1, anda: v > 0 && v < 1, sostiene: cr ? [ex - 3, 136] : true, sonrisa: t > en('fijate1', 0.4796) });
+    if (n && n.mano) { const [cx, cy] = n.mano, cy2 = cy - 3; R.disco(cx, cy2, 4, K); R.disco(cx, cy2, 3, H('#c8c8d0')); R.disco(cx, cy2, 2, H('#f8f8f0')); R.pset(cx, cy2 - 5, K); R.pset(cx, cy2 - 4, H('#a8a8b0'));
+      const an = -Math.PI / 2 + (cr ? (t - en('fijate1', 0.4339)) * 3 : 0); R.linea(cx, cy2, ri(cx + Math.cos(an) * 2), ri(cy2 + Math.sin(an) * 2), H('#c83a2a')); } }
   gris();
   // a color: los días tachados del mes, la cuña de cinco minutos del reloj y los números
   const dias = ri(30 * tramo(t, en('fijate1', 0.4259), en('fijate1', 0.4568))); for (let n = 0; n < dias; n++) { const x = 26 + (n % 6) * 12, y = 39 + Math.floor(n / 6) * 9; R.linea(x + 2, y + 1, x + 8, y + 6, H('#3ac85a')); R.linea(x + 8, y + 1, x + 2, y + 6, H('#3ac85a')); }
@@ -268,7 +275,8 @@ const m3 = (t) => {
 };
 // ── M4 · LAS TRES RESPIRACIONES (fondo local, congelado: el porche con el diente de león): en «one deep breath in» la
 // primera flecha entra hasta Atom; en «a second, shorter one» la segunda, corta; en «one long, slow breath out» la larga
-// sale despacio y se lleva las semillas del diente de león ──
+// sale despacio y se lleva las semillas del diente de león; el gato del porche llega por la barandilla, se sienta y da
+// zarpazos a las semillas que vuelan ──
 const m4fijo = () => {
   // el cielo de tarde con nubes, las colinas, la barandilla del porche y sus tablas
   cieloT(0, 110, RAM('#6a8ab8', '#8aa4c8', '#aec0d8', '#d4dce4', '#ecdcc8'), [250, 90, 100, 1]);
@@ -288,11 +296,22 @@ const m4fijo = () => {
 const dienteLeon = (cx, cy, t, vuela) => { R.linea(cx, 154, cx + 1, cy, H('#4a8a3a')); R.linea(cx - 4, 154, cx - 8, 146, H('#4a8a3a')); R.linea(cx + 4, 154, cx + 9, 147, H('#4a8a3a')); R.disco(cx - 8, 146, 1, H('#5aa04a')); R.disco(cx + 9, 147, 1, H('#5aa04a'));
   R.disco(cx + 1, cy, 2, H('#c8c0a0')); for (let k = 0; k < 18; k++) { const a = k / 18 * 6.283, u = cl1(vuela * 1.6 - hh(k, 1, 156) * 0.6); const x = cx + 1 + Math.cos(a) * 6 + u * (40 + hh(k, 2, 156) * 60), y = cy + Math.sin(a) * 6 - u * (20 + hh(k, 3, 156) * 30) + Math.sin(t * 3 + k) * u * 3;
     if (u < 1) { R.linea(ri(cx + 1 + Math.cos(a) * 2 + u * (x - cx)), ri(cy + Math.sin(a) * 2 + u * (y - cy)), ri(x), ri(y), H('#e8e4d8')); R.pset(ri(x), ri(y), H('#ffffff')); } } };
+// un gato de perfil (dir 1: mira a la derecha) con los pies en y: anda (patas que se alternan), sentado o con la pata alzada
+const gato = (x, y, t, dir, o = {}) => { x = ri(x); const C = H('#3a3a42'), L = H('#6a6a74'), P = (dx, dy, c) => R.pset(x + dx * dir, y + dy, c);
+  const sen = o.sentado ? 1 : 0, pa = o.anda ? (Math.sin(t * 14) > 0 ? 1 : 0) : 0;
+  for (let i = -5; i <= 4; i++) for (let j = -5 + (i < -2 ? sen * 2 : 0) - (sen && i < -2 ? 0 : 0); j <= -2; j++) P(i, j - (sen && i > 0 ? 1 : 0), j === -5 + (i < -2 ? sen * 2 : 0) ? L : C);
+  if (!sen) { for (const [px, f] of [[-4, pa], [-2, 1 - pa], [2, pa], [4, 1 - pa]]) { P(px, -1, C); if (f) P(px + 1, 0, C); else P(px, 0, C); } } else { P(-4, -1, C); P(-3, -1, C); P(-4, 0, C); P(-2, 0, C); P(3, -1, C); P(3, 0, C); }
+  // la cabeza con sus orejas y el ojo; la cola que se mueve
+  const hy = -7 - sen; for (let i = 4; i <= 8; i++) for (let j = hy; j <= hy + 3; j++) P(i, j, C); P(5, hy - 1, C); P(8, hy - 1, C); P(5, hy, L); P(7, hy + 1, H('#e8d040')); P(9, hy + 2, C);
+  if (o.pata) { P(6, -3, C); P(7, -4, C); P(8, -5, C); P(9, -6, L); }
+  const c = Math.sin(t * (o.sentado ? 2.5 : 6)); for (let k = 0; k < 5; k++) P(-6 - (sen ? k * 0.3 : k), -4 - k - ri(c * k * 0.3) + (sen ? 4 : 0), C); };
 const m4 = (t) => {
   capa('m4', m4fijo);
   // las nubes y un pájaro que pasan
   nubes(t, [0, 16, 319, 90], RAM('#ffffff', '#e8e8ec', '#b8bcc8'), [[120, 70, 30, 3]]); pajaro((t * 20) % 360 - 20, 60, t, K);
   const sale = tramo(t, en('fijate1', 0.6469), en('fijate1', 0.6908)); dienteLeon(224, 132, t, sale);
+  // el gato del porche llega por la barandilla, se sienta y en «long, slow breath out» da zarpazos a las semillas que vuelan
+  { const v = ease(tramo(t, en('fijate1', 0.5253), en('fijate1', 0.5938))), za = t > en('fijate1', 0.6594) && t < en('fijate1', 0.6937); gato(lerp(332, 270, v), 111, t, -1, { anda: v > 0 && v < 1, sentado: v >= 1 && !za, pata: za && Math.sin(t * 12) > 0 }); }
   gris();
   // las tres flechas a color: dos cortas hacia dentro y una larga hacia fuera
   const f1 = ease(tramo(t, en('fijate1', 0.5196), en('fijate1', 0.5435))), f2 = ease(tramo(t, en('fijate1', 0.5618), en('fijate1', 0.5852))), f3 = tramo(t, en('fijate1', 0.6469), en('fijate1', 0.6874));

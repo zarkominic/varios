@@ -11,8 +11,9 @@
 <script type="module">
 // DR-GANCHO (frases 1–3), sin cartela. Siete planos, cada uno con su composición; cortan en la palabra de la voz inglesa:
 // 1 · LA MINIATURA (planeta desierto general, noche): NUESTRO gusano (una ola de arena con el lomo anillado, sin boca)
-//   sale de la duna bajo las dos lunas y Paul, de pie en su lomo con los garfios y la capa al viento, queda contra la
-//   luna grande; «3» en «Part 3» y «12/18» en «December 18th».
+//   sale de la duna bajo las dos lunas (lo llama el martilleador de cuatro Fremen en una peña lejana, que alzan los
+//   brazos al verlo) y Paul, de pie en su lomo con los garfios y la capa al viento, queda contra la luna grande; un
+//   ornitóptero cruza por delante de la luna pequeña; «3» en «Part 3» y «12/18» en «December 18th».
 // 2 · «That's two movies» (dunas al ocaso, fondo local): dos bobinas ruedan por la loma y dejan la cinta tendida; Atom
 //   camina por ella; «2», «5» y el reloj, la arena que vuela en «sand», las chispas de especia en «spice» y el cuchillo
 //   que destella en «betrayal».
@@ -179,11 +180,33 @@ const proa = (t, dy) => { for (let x = 0; x < 320; x++) { const yb = 162 - Math.
   for (let k = 0; k < 110; k++) { const u = (t * (0.8 + hh(k, 1, 24) * 0.8) + hh(k, 2, 24)) % 1, a = -1.6 + hh(k, 3, 24) * 1.8, r = u * (24 + hh(k, 4, 24) * 26);
     const x = 296 + Math.cos(a) * r, y = 126 + dy * 0.6 + Math.sin(a) * r + u * u * 34; tin(x, y, H(u < 0.5 ? '#f4dcae' : '#c8a070'), 0.9 * (1 - u)); }
 };
-// ── P1 · LA MINIATURA: el desierto de noche bajo las dos lunas; el gusano sale de la duna y Paul, de pie en su lomo con
-// los garfios y la capa al viento, queda contra la luna grande; «3» en «Part 3» y «12/18» en «December 18th» ──
+// ── P1 · LA MINIATURA: el desierto de noche bajo las dos lunas; en la peña lejana cuatro Fremen hacen latir su
+// martilleador; el gusano sale de la duna y Paul, de pie en su lomo con los garfios y la capa al viento, queda contra la
+// luna grande, y los Fremen alzan los brazos; un ornitóptero cruza por delante de la luna pequeña; «3» en «Part 3» y
+// «12/18» en «December 18th» ──
+// un ornitóptero lejano (silueta con las alas de libélula que baten y la luz roja que parpadea), hacia dir
+const orniLejos = (x, y, t, dir = -1) => { x = ri(x); y = ri(y); const C = H('#0e0a14');
+  for (let i = -4; i <= 4; i++) R.pset(x + i, y, C); R.pset(x - 4 * dir, y - 1, C); R.pset(x + 5 * dir, y + 1, C); R.pset(x + 3 * dir, y + 1, C); R.pset(x + 2 * dir, y - 1, H('#3a3448'));
+  const a = Math.sin(t * 30) > 0 ? 1 : 0; for (const dx of [-1, 2]) { R.linea(x + dx - 3, y - 1 - a, x + dx + 3, y - 2 + a, H('#2a2438')); }
+  if (Math.sin(t * 5) > 0.3) { R.pset(x - 4 * dir, y, H('#ff4a3a')); tin(x - 4 * dir, y - 1, H('#ff8a6a'), 0.5); } };
+// la peña lejana de la izquierda con cuatro Fremen (siluetas) junto a su martilleador: el martilleador late y llama al
+// gusano; cuando sale, los cuatro alzan los brazos
+const penaFremen = (t) => {
+  const C = H('#120c16'), L = H('#4a3a50');
+  for (let x = 0; x < 62; x++) { const top = ri(98 + Math.pow(Math.abs(x - 26) / 34, 1.6) * 16 + Math.sin(x * 0.9) * 0.8); for (let y = top; y < 124; y++) R.pset(x, y, y === top && x > 22 ? L : (hh(x, y, 29) < 0.08 ? H('#1e1622') : C)); }
+  const alza = t > 2.5, bote = (k) => (alza ? ri(Math.max(0, Math.sin(t * 9 + k * 1.7)) * 1.2) : 0);
+  [14, 21, 30, 37].forEach((x, k) => { const yb = 98 + ri(Math.pow(Math.abs(x - 26) / 34, 1.6) * 16) - bote(k);
+    R.rect(x, yb - 6, x + 1, yb - 1, C); R.pset(x - 1, yb - 1, C); R.pset(x + 2, yb - 1, C); R.rect(x, yb - 8, x + 1, yb - 7, C); R.pset(x + 1, yb - 8, L);
+    if (alza) { R.pset(x - 1, yb - 7, C); R.pset(x - 1, yb - 8, C); R.pset(x + 2, yb - 7, C); R.pset(x + 2, yb - 8, C); } else { R.pset(x - 1, yb - 5, C); R.pset(x + 2, yb - 5, C); } });
+  // el martilleador: una estaca que golpea, con su onda de polvo, hasta que el gusano asoma
+  const mx = 46, my = 101, g = t < 2.2 ? Math.max(0, Math.sin(t * 7.5)) : 0; R.rect(mx, my - 7 - ri(g * 2), mx + 1, my, C); R.pset(mx, my - 8 - ri(g * 2), L);
+  if (t < 2.4) { const u = (t * 7.5 / 6.283) % 1; for (let a = 0; a < 3.14; a += 0.25) tin(mx + Math.cos(a) * (3 + u * 10), my + 1 - Math.sin(a) * u * 3, H('#c8a8a0'), 0.5 * (1 - u)); } };
 const p1 = (t) => {
   const g = T.planeta(R, t, { encuadre: 'desierto', hora: 'noche', brillo: 0.5 });
   const sube = ease(tramo(t, 0, 2.4)), dy = ri((1 - sube) * 72 + Math.sin(t * 1.7) * 1.2);
+  // lejos: el ornitóptero que cruza por delante de la luna pequeña y la peña de los Fremen que llaman al gusano
+  orniLejos(196 - t * 34, 40 + Math.sin(t * 1.3) * 1.5, t, -1);
+  penaFremen(t);
   gusano(t, dy);
   // los dos garfios clavados en el lomo, con la cuerda hasta la mano de Paul
   const px = 205, py = ri(lomo(px + 7, dy)), hx = 238, hy = ri(lomo(hx, dy)), gx = 186, gy = ri(lomo(gx, dy));

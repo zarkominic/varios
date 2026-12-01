@@ -187,11 +187,33 @@ const proa = (t, dy) => { for (let x = 0; x < 320; x++) { const yb = 162 - Math.
   for (let k = 0; k < 110; k++) { const u = (t * (0.8 + hh(k, 1, 24) * 0.8) + hh(k, 2, 24)) % 1, a = -1.6 + hh(k, 3, 24) * 1.8, r = u * (24 + hh(k, 4, 24) * 26);
     const x = 296 + Math.cos(a) * r, y = 126 + dy * 0.6 + Math.sin(a) * r + u * u * 34; tin(x, y, H(u < 0.5 ? '#f4dcae' : '#c8a070'), 0.9 * (1 - u)); }
 };
-// ── P1 · LA MINIATURA: el desierto de noche bajo las dos lunas; el gusano sale de la duna y Paul, de pie en su lomo con
-// los garfios y la capa al viento, queda contra la luna grande; «3» en «Part 3» y «12/18» en «December 18th» ──
+// ── P1 · LA MINIATURA: el desierto de noche bajo las dos lunas; en la peña lejana cuatro Fremen hacen latir su
+// martilleador; el gusano sale de la duna y Paul, de pie en su lomo con los garfios y la capa al viento, queda contra la
+// luna grande, y los Fremen alzan los brazos; un ornitóptero cruza por delante de la luna pequeña; «3» en «Part 3» y
+// «12/18» en «December 18th» ──
+// un ornitóptero lejano (silueta con las alas de libélula que baten y la luz roja que parpadea), hacia dir
+const orniLejos = (x, y, t, dir = -1) => { x = ri(x); y = ri(y); const C = H('#0e0a14');
+  for (let i = -4; i <= 4; i++) R.pset(x + i, y, C); R.pset(x - 4 * dir, y - 1, C); R.pset(x + 5 * dir, y + 1, C); R.pset(x + 3 * dir, y + 1, C); R.pset(x + 2 * dir, y - 1, H('#3a3448'));
+  const a = Math.sin(t * 30) > 0 ? 1 : 0; for (const dx of [-1, 2]) { R.linea(x + dx - 3, y - 1 - a, x + dx + 3, y - 2 + a, H('#2a2438')); }
+  if (Math.sin(t * 5) > 0.3) { R.pset(x - 4 * dir, y, H('#ff4a3a')); tin(x - 4 * dir, y - 1, H('#ff8a6a'), 0.5); } };
+// la peña lejana de la izquierda con cuatro Fremen (siluetas) junto a su martilleador: el martilleador late y llama al
+// gusano; cuando sale, los cuatro alzan los brazos
+const penaFremen = (t) => {
+  const C = H('#120c16'), L = H('#4a3a50');
+  for (let x = 0; x < 62; x++) { const top = ri(98 + Math.pow(Math.abs(x - 26) / 34, 1.6) * 16 + Math.sin(x * 0.9) * 0.8); for (let y = top; y < 124; y++) R.pset(x, y, y === top && x > 22 ? L : (hh(x, y, 29) < 0.08 ? H('#1e1622') : C)); }
+  const alza = t > 2.5, bote = (k) => (alza ? ri(Math.max(0, Math.sin(t * 9 + k * 1.7)) * 1.2) : 0);
+  [14, 21, 30, 37].forEach((x, k) => { const yb = 98 + ri(Math.pow(Math.abs(x - 26) / 34, 1.6) * 16) - bote(k);
+    R.rect(x, yb - 6, x + 1, yb - 1, C); R.pset(x - 1, yb - 1, C); R.pset(x + 2, yb - 1, C); R.rect(x, yb - 8, x + 1, yb - 7, C); R.pset(x + 1, yb - 8, L);
+    if (alza) { R.pset(x - 1, yb - 7, C); R.pset(x - 1, yb - 8, C); R.pset(x + 2, yb - 7, C); R.pset(x + 2, yb - 8, C); } else { R.pset(x - 1, yb - 5, C); R.pset(x + 2, yb - 5, C); } });
+  // el martilleador: una estaca que golpea, con su onda de polvo, hasta que el gusano asoma
+  const mx = 46, my = 101, g = t < 2.2 ? Math.max(0, Math.sin(t * 7.5)) : 0; R.rect(mx, my - 7 - ri(g * 2), mx + 1, my, C); R.pset(mx, my - 8 - ri(g * 2), L);
+  if (t < 2.4) { const u = (t * 7.5 / 6.283) % 1; for (let a = 0; a < 3.14; a += 0.25) tin(mx + Math.cos(a) * (3 + u * 10), my + 1 - Math.sin(a) * u * 3, H('#c8a8a0'), 0.5 * (1 - u)); } };
 const p1 = (t) => {
   const g = T.planeta(R, t, { encuadre: 'desierto', hora: 'noche', brillo: 0.5 });
   const sube = ease(tramo(t, 0, 2.4)), dy = ri((1 - sube) * 72 + Math.sin(t * 1.7) * 1.2);
+  // lejos: el ornitóptero que cruza por delante de la luna pequeña y la peña de los Fremen que llaman al gusano
+  orniLejos(196 - t * 34, 40 + Math.sin(t * 1.3) * 1.5, t, -1);
+  penaFremen(t);
   gusano(t, dy);
   // los dos garfios clavados en el lomo, con la cuerda hasta la mano de Paul
   const px = 205, py = ri(lomo(px + 7, dy)), hx = 238, hy = ri(lomo(hx, dy)), gx = 186, gy = ri(lomo(gx, dy));
@@ -434,8 +456,9 @@ T.rodar(E, R, [[0, p1], [⟨6.54⟩, p2], [⟨11.36⟩, p3], [⟨17.98⟩, p4], 
 
 E['dr-gancho'] = ('El gancho', '''// DR-GANCHO (frases 1–3), sin cartela. Siete planos, cada uno con su composición; cortan en la palabra de la voz inglesa:
 // 1 · LA MINIATURA (planeta desierto general, noche): NUESTRO gusano (una ola de arena con el lomo anillado, sin boca)
-//   sale de la duna bajo las dos lunas y Paul, de pie en su lomo con los garfios y la capa al viento, queda contra la
-//   luna grande; «3» en «Part 3» y «12/18» en «December 18th».
+//   sale de la duna bajo las dos lunas (lo llama el martilleador de cuatro Fremen en una peña lejana, que alzan los
+//   brazos al verlo) y Paul, de pie en su lomo con los garfios y la capa al viento, queda contra la luna grande; un
+//   ornitóptero cruza por delante de la luna pequeña; «3» en «Part 3» y «12/18» en «December 18th».
 // 2 · «That's two movies» (dunas al ocaso, fondo local): dos bobinas ruedan por la loma y dejan la cinta tendida; Atom
 //   camina por ella; «2», «5» y el reloj, la arena que vuela en «sand», las chispas de especia en «spice» y el cuchillo
 //   que destella en «betrayal».
@@ -783,8 +806,10 @@ const c9 = (t) => {
   R.linea(31, 132, 31, 128, K); llamaG(31, 128, t, 2, 1.4);
 };
 // ── C10 · LA VELA DE CERCA (fondo local): la vela grande delante, a la derecha, y al fondo Paul con la mano en la caja y la
-// aguja al cuello; cierra los ojos y suda; en «repeating a litany» le rodean anillos de calma; en «fear is the
-// mind-killer» la llama deja de temblar y el brillo del dolor se apaga ──
+// aguja al cuello; un relámpago en la ventana en «endures it»; Paul tiembla y suda, la caja tiñe de rojo la pared, una
+// polilla revolotea loca alrededor de la llama y una gota de cera corre vela abajo; en «repeating a litany» le rodean
+// anillos de calma; en «fear is the mind-killer» la llama deja de temblar, el rojo se apaga, Paul deja de temblar, la
+// gota de cera se para y la polilla se posa tranquila en el borde de la vela ──
 const c10fijo = () => {
   sillares(0, 0, 319, 150, PIEDRA_C, 10, 24, (x, y) => Math.max(0, 1 - Math.hypot(x - 244, (y - 70) * 1.1) / 230) * 4.4 + 0.3, 13);
   // el tapiz del halcón, en la penumbra, y la ventana con la tormenta lejos
@@ -795,31 +820,48 @@ const c10fijo = () => {
   for (let y = 152; y < 172; y++) for (let x = 40; x < 200; x++) { const e = ((x - 120) / 80) ** 2 + ((y - 162) / 10) ** 2; if (e >= 1) continue; const an = Math.atan2((y - 162) * 8, x - 120), m = Math.sin(an * 8) > 0.6 && e > 0.3 && e < 0.6; R.pset(x, y, e > 0.88 ? H('#c8a040') : e > 0.8 ? H('#1a3a28') : m ? H('#c8a040') : e < 0.12 ? H('#6a2a2a') : (x + y) % 5 < 2 ? H('#22503a') : H('#1a4030')); }
   R.rect(96, 142, 116, 150, K); R.rect(97, 143, 115, 150, PIEDRA_C[4]); R.rect(98, 130, 114, 142, K); R.rect(99, 131, 113, 141, H('#141218')); R.rect(99, 131, 113, 131, H('#3a3644'));
 };
+// un resplandor suave (mezcla, no trama) de color c, radios rx × ry y fuerza a, que cae como (1 − d)²
+const brillo = (cx, cy, rx, ry, c, a) => { if (a <= 0.01) return; for (let y = Math.max(0, ri(cy - ry)); y <= Math.min(179, cy + ry); y++) for (let x = Math.max(0, ri(cx - rx)); x <= Math.min(319, cx + rx); x++) { const d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2; if (d < 1) tin(x, y, c, a * (1 - Math.sqrt(d)) ** 2); } };
 const c10 = (t) => {
   capa('c10', c10fijo);
-  const calma = ease(tramo(t, ⟨49.26⟩, ⟨50.3⟩)), tem = lerp(2.6, 0.25, calma);
-  lluvia(t, [30, 32, 58, 88], 10, H('#3a5a60'), 120, 0.3, 132); for (const x of [44]) for (let y = 32; y < 89; y++) R.pset(x, y, H('#2a2a30')); for (const y of [50, 70]) for (let x = 30; x < 59; x++) R.pset(x, y, H('#2a2a30'));
-  // el brillo del dolor en la boca de la caja, que se apaga con la calma
-  const d = (1 - calma) * (0.7 + 0.3 * Math.sin(t * 9)); if (d > 0.05) R.halo(98, 136, 10 * d + 3, RAM('#5a2a10', '#a8501a', '#e88a2a', '#ffc860'), 1.1);
-  // Paul con la mano dentro, los ojos cerrados y el sudor; la anciana con la aguja al cuello
-  const p = R.actor(PA.paulNino, 78, 150, t, { dir: 1, sostiene: [98, 136], parpadea: t > ⟨45.9⟩, sorpresa: t < ⟨45.9⟩ });
+  const calma = ease(tramo(t, ⟨49.26⟩, ⟨50.3⟩)), tem = lerp(2.6, 0.25, calma), posa = ease(tramo(t, ⟨49.6⟩, ⟨50.7⟩));
+  // la tormenta sigue fuera: un relámpago en «endures it» ilumina la ventana y su reflejo en el muro
+  const rel = Math.max(0, 1 - Math.abs(t - ⟨45.62⟩) / 0.16) + Math.max(0, 1 - Math.abs(t - ⟨45.95⟩) / 0.1) * 0.6;
+  lluvia(t, [30, 32, 58, 88], 10, H('#3a5a60'), 120, 0.3, 132);
+  if (rel > 0) { for (let y = 32; y < 89; y++) for (let x = 30; x < 59; x++) tin(x, y, H('#d8e4f8'), Math.min(0.85, rel)); brillo(44, 60, 46, 40, H('#a8b8d8'), 0.35 * Math.min(1, rel)); }
+  for (const x of [44]) for (let y = 32; y < 89; y++) R.pset(x, y, H('#2a2a30')); for (const y of [50, 70]) for (let x = 30; x < 59; x++) R.pset(x, y, H('#2a2a30'));
+  // el brillo del dolor en la boca de la caja tiñe de rojo el muro de detrás y se apaga con la calma; luego, una luz fría
+  const d = (1 - calma) * (0.7 + 0.3 * Math.sin(t * 9));
+  if (d > 0.05) { brillo(98, 126, 66, 44, H('#e0481a'), 0.62 * d); R.halo(98, 136, 10 * d + 3, RAM('#5a2a10', '#a8501a', '#e88a2a', '#ffc860'), 1.1); }
+  if (calma > 0) brillo(88, 118, 46, 30, H('#8ab8f0'), 0.3 * calma);
+  // Paul con la mano dentro, los ojos cerrados y el sudor; tiembla hasta la calma; la anciana con la aguja al cuello
+  const tb = ri(Math.sin(t * 37) * (1 - calma) * 1.3);
+  const p = R.actor(PA.paulNino, 78 + tb, 150, t, { dir: 1, sostiene: [98, 136], parpadea: t > ⟨45.9⟩, sorpresa: t < ⟨45.9⟩ });
   const rm = R.actor(PA.reverendaMadre, 118, 150, t, { dir: -1, sostiene: [99, 125] }); for (let i = 0; i < 13; i++) R.pset(119 + i, 150 - 27 + (i < 2 || i > 10 ? 1 : 0), H('#14101a'));
   T.g_aguja(R, rm.mano[0], rm.mano[1], t, -1, { largo: 8, caida: 1 });
   R.rect(98, 130, 114, 142, K); R.rect(99, 131, 113, 141, H('#141218')); R.rect(99, 131, 113, 131, H('#3a3644'));
   for (let k = 0; k < 4; k++) { const u = (t * (1.2 - calma * 0.8) + k * 0.25) % 1; if (calma < 0.9 || k === 0) R.pset(ri(80 + k * 3 + Math.sin(k) * 2), ri(118 + u * 20), H('#c8e8ff')); }
   // los anillos de calma de la letanía alrededor de la cabeza: nacen en cada palabra y se ensanchan
   if (t > ⟨46.82⟩) for (let k = 0; k < 4; k++) { const u = ((t - ⟨46.82⟩) * 0.55 + k * 0.25) % 1, rx = 8 + u * 30, ry = 4 + u * 13, a = (1 - u) * (0.6 + calma * 0.4);
-    for (let q = 0; q < 60; q++) { const an = q / 60 * 6.283; if (q % 2 === 0) tin(85 + Math.cos(an) * rx, 116 + Math.sin(an) * ry, H('#a8d0ff'), a); } }
+    for (let q = 0; q < 72; q++) { const an = q / 72 * 6.283; tin(85 + Math.cos(an) * rx, 116 + Math.sin(an) * ry, H('#c8e4ff'), Math.min(1, a * 1.2)); } }
   if (calma > 0) icono('!', 85, 80, t, ⟨50.3⟩, H('#a8d0ff'), 1);
   // la vela grande del primer término, con la cera que chorrea y la llama que tiembla hasta la calma
   R.halo(244, 56, 64 + Math.sin(t * 13) * tem, LLAMA, 0.9);
   R.rect(226, 70, 262, 179, K); for (let y = 71; y < 180; y++) for (let x = 227; x < 262; x++) R.pset(x, y, rampa(RAM('#8a7a60', '#b0a080', '#d8c8a8', '#f4ead0', '#fffaf0'), 2.6 - (x - 227) * 0.06 + (x < 233 ? 1.2 : 0) + hh(x, y >> 2, 133) * 0.3 + (y < 74 ? 1 : 0), x, y));
   for (const [dx, L] of [[4, 22], [12, 40], [21, 14], [29, 30]]) { R.rect(227 + dx, 71, 229 + dx, 71 + L, H('#fffaf0')); R.disco(228 + dx, 72 + L, 1, H('#f4ead0')); }
+  // una gota de cera nueva corre vela abajo mientras dura el dolor y se para (se cuaja) en la calma
+  { const u = ease(tramo(t, ⟨45.3⟩, ⟨49.5⟩)) * 0.8 + calma * 0.2, yb = ri(72 + u * 52); R.rect(249, 70, 252, yb, H('#fffaf0')); R.rect(253, 72, 253, yb - 1, H('#b0a080')); R.rect(249, 71, 249, yb, H('#ffffff')); R.disco(251, yb + 2, 3, H('#fffaf0')); R.pset(253, yb + 3, H('#b0a080')); R.pset(250, yb + 1, H('#ffffff')); }
   R.linea(244, 70, 244, 65, K); llamaG(244, 66, t, 3, tem);
+  // la polilla: revolotea loca alrededor de la llama y, en la calma, se posa en el borde de la vela con las alas quietas
+  { const an = t * 6.1 + Math.sin(t * 2.3) * 1.5, r = 15 + Math.sin(t * 3.1) * 5, ox = 244 + Math.cos(an) * r * 1.3, oy = 44 + Math.sin(an) * r * 0.7 + Math.sin(t * 11) * 2;
+    const mx = ri(lerp(ox, 258, posa)), my = ri(lerp(oy, 68, posa)), alas = posa < 1 ? (Math.sin(t * 42) > 0 ? -1 : 1) : (Math.sin(t * 1.6) > 0.85 ? -1 : 0);
+    if (posa < 1) brillo(mx, my, 6, 5, H('#fff4c0'), 0.4);
+    for (let j = -1; j <= 2; j++) R.pset(mx, my + j, j < 0 ? H('#6a5a44') : H('#3a2a1e')); R.pset(mx, my - 2, H('#2a1e14'));
+    for (const s2 of [-1, 1]) { for (let i = 1; i <= 3; i++) { R.pset(mx + s2 * i, my + alas * (i > 1 ? 2 : 1) - (i === 3 ? 0 : 0), i === 3 ? H('#b8a888') : H('#f0e4c8')); R.pset(mx + s2 * i, my + 1 + alas * (i > 1 ? 1 : 0), H('#c8b898')); } R.pset(mx + s2 * 2, my + 2, H('#a89878')); } }
 };
 const efectos = [[⟨3.24⟩, 'ola'], [⟨3.82⟩, 'trueno'], [⟨5.0⟩, 'pasos'], [⟨5.5⟩, 'guau'], [⟨9.8⟩, 'pasos'], [⟨11.8⟩, 'campana'], [⟨13.5⟩, 'golpecito'], [⟨15.0⟩, 'papel'], [⟨17.7⟩, 'brillo'],
   [⟨18.75⟩, 'puerta'], [⟨22.4⟩, 'viento'], [⟨24.42⟩, 'pasos'], [⟨26.1⟩, 'brillo'], [⟨27.8⟩, 'whoosh'], [⟨28.9⟩, 'trueno'], [⟨30.6⟩, 'pasos'], [⟨34.4⟩, 'golpecito'], [⟨37.0⟩, 'zumbido'],
-  [⟨38.0⟩, 'whoosh'], [⟨40.8⟩, 'brillo'], [⟨43.1⟩, 'tic'], [⟨44.62⟩, 'golpecito'], [⟨46.9⟩, 'campana'], [⟨49.3⟩, 'brillo'], [⟨51.7⟩, 'puerta'], [⟨52.3⟩, 'pasos'], [⟨53.1⟩, 'cerrojo'], [⟨53.76⟩, 'pop']];
+  [⟨38.0⟩, 'whoosh'], [⟨40.8⟩, 'brillo'], [⟨43.1⟩, 'tic'], [⟨44.62⟩, 'golpecito'], [⟨45.62⟩, 'trueno'], [⟨46.9⟩, 'campana'], [⟨49.3⟩, 'brillo'], [⟨51.7⟩, 'puerta'], [⟨52.3⟩, 'pasos'], [⟨53.1⟩, 'cerrojo'], [⟨53.76⟩, 'pop']];
 T.rodar(E, R, [[0, c1], [⟨4.70⟩, c2], [⟨9.58⟩, c3], [⟨14.10⟩, c4], [⟨18.62⟩, c5], [⟨23.14⟩, c6], [⟨28.70⟩, c7], [⟨33.24⟩, c8], [⟨38.48⟩, c9], [⟨44.96⟩, c10], [⟨51.24⟩, (t) => pasillo(t, en)]], { efectos, año: 0 });
 '''
 
@@ -841,8 +883,9 @@ E['dr-caladan'] = ('Caladan', '''// DR-CALADAN (frases 4–5), sin cartela. Once
 //   brazo tiembla; baja la mano con la aguja.
 // 9 · «holds a poison needle» (las sombras en el muro, fondo local): la sombra de la aguja llega al cuello; destello en
 //   «gom jabbar»; la sombra de Paul tiembla en «pulls his hand out»; «!» en «he dies».
-// 10 · «and Paul endures it» (la vela de cerca, fondo local): ojos cerrados, sudor, anillos de calma en «litany»; en «fear
-//   is the mind-killer» la llama deja de temblar y el dolor se apaga.
+// 10 · «and Paul endures it» (la vela de cerca, fondo local): relámpago en la ventana; Paul tiembla y suda, el rojo de la caja
+//   en el muro, la polilla loca alrededor de la llama y una gota de cera que baja; anillos de calma en «litany»; en «fear
+//   is the mind-killer» la llama se calma, el rojo se apaga, Paul deja de temblar, la cera se para y la polilla se posa.
 // 11 · «until the old woman leaves» (el pasillo del castillo, fondo local): sale, cierra, se apoya en la pilastra; «!» en
 //   «impressed»; en «admit» se rehace y sonríe mirando la puerta. dr-miedo congela su último fotograma.''', COMUN + PASILLO + CALADAN.replace("(t) => pasillo(t, en)", "(t) => pasillo(t, e)").replace("const efectos", "const e = en;\nconst efectos", 1))
 
@@ -895,7 +938,7 @@ const m2 = (t) => {
 };
 // ── M3 · EL ESTUDIO DE 2023 (fondo local, congelado): «2023» en su palabra; cuatro voluntarios en sus sillas; en «a month»
 // se tachan los treinta días del calendario; en «five minutes» el reloj marca su cuña de cinco minutos; en «cyclic sighing»
-// todos suspiran a la vez; Atom toma notas ──
+// todos suspiran a la vez; la enfermera del estudio entra, alza el cronómetro en «five minutes» y sonríe; Atom toma notas ──
 const PARED = RAM('#5a5248', '#7a7064', '#9a9080', '#bab09e', '#d8d0bc');
 const SUELO = RAM('#3a2a1e', '#56402c', '#725438', '#8e6a46');
 const m3fijo = () => {
@@ -924,6 +967,12 @@ const m3 = (t) => {
   // los cuatro voluntarios en sus sillas, de perfil hacia la izquierda, con los ojos cerrados; suspiran a la vez
   const sus = Math.max(pop(t, ⟨16.88⟩, 0.7), pop(t, ⟨17.6⟩, 0.5));
   [[EL.senora30, 150], [EL.senor30, 186], [EL.estudiante, 222], [EL.abuela, 258]].forEach(([def, x], i) => { silla(x + 14, 146); sentado(def, x, 146, t, { dir: -1, parpadea: t > ⟨14.3⟩, salto: ri(sus * 1.5), ropa: [H('#7a4a6a'), H('#4a5a7a'), H('#6a7a4a'), H('#8a6a4a')][i] }); soplo(x - 1, 128, -1, tramo(t, ⟨17.24⟩ + i * 0.05, ⟨17.24⟩ + 1.1 + i * 0.05), 18); });
+  // la enfermera del estudio entra por la derecha, se para junto a la planta y en «five minutes» alza el cronómetro;
+  // sonríe cuando todos suspiran
+  { const v = ease(tramo(t, ⟨11.7⟩, ⟨13.6⟩)), ex = ri(lerp(336, 300, v)), cr = t > ⟨15.4⟩ && t < ⟨17.6⟩;
+    const n = R.actor(EL.enfermera, ex, 162, t, { dir: -1, anda: v > 0 && v < 1, sostiene: cr ? [ex - 3, 136] : true, sonrisa: t > ⟨17.0⟩ });
+    if (n && n.mano) { const [cx, cy] = n.mano, cy2 = cy - 3; R.disco(cx, cy2, 4, K); R.disco(cx, cy2, 3, H('#c8c8d0')); R.disco(cx, cy2, 2, H('#f8f8f0')); R.pset(cx, cy2 - 5, K); R.pset(cx, cy2 - 4, H('#a8a8b0'));
+      const an = -Math.PI / 2 + (cr ? (t - ⟨15.4⟩) * 3 : 0); R.linea(cx, cy2, ri(cx + Math.cos(an) * 2), ri(cy2 + Math.sin(an) * 2), H('#c83a2a')); } }
   gris();
   // a color: los días tachados del mes, la cuña de cinco minutos del reloj y los números
   const dias = ri(30 * tramo(t, ⟨15.12⟩, ⟨16.2⟩)); for (let n = 0; n < dias; n++) { const x = 26 + (n % 6) * 12, y = 39 + Math.floor(n / 6) * 9; R.linea(x + 2, y + 1, x + 8, y + 6, H('#3ac85a')); R.linea(x + 8, y + 1, x + 2, y + 6, H('#3ac85a')); }
@@ -939,7 +988,8 @@ const m3 = (t) => {
 };
 // ── M4 · LAS TRES RESPIRACIONES (fondo local, congelado: el porche con el diente de león): en «one deep breath in» la
 // primera flecha entra hasta Atom; en «a second, shorter one» la segunda, corta; en «one long, slow breath out» la larga
-// sale despacio y se lleva las semillas del diente de león ──
+// sale despacio y se lleva las semillas del diente de león; el gato del porche llega por la barandilla, se sienta y da
+// zarpazos a las semillas que vuelan ──
 const m4fijo = () => {
   // el cielo de tarde con nubes, las colinas, la barandilla del porche y sus tablas
   cieloT(0, 110, RAM('#6a8ab8', '#8aa4c8', '#aec0d8', '#d4dce4', '#ecdcc8'), [250, 90, 100, 1]);
@@ -959,11 +1009,22 @@ const m4fijo = () => {
 const dienteLeon = (cx, cy, t, vuela) => { R.linea(cx, 154, cx + 1, cy, H('#4a8a3a')); R.linea(cx - 4, 154, cx - 8, 146, H('#4a8a3a')); R.linea(cx + 4, 154, cx + 9, 147, H('#4a8a3a')); R.disco(cx - 8, 146, 1, H('#5aa04a')); R.disco(cx + 9, 147, 1, H('#5aa04a'));
   R.disco(cx + 1, cy, 2, H('#c8c0a0')); for (let k = 0; k < 18; k++) { const a = k / 18 * 6.283, u = cl1(vuela * 1.6 - hh(k, 1, 156) * 0.6); const x = cx + 1 + Math.cos(a) * 6 + u * (40 + hh(k, 2, 156) * 60), y = cy + Math.sin(a) * 6 - u * (20 + hh(k, 3, 156) * 30) + Math.sin(t * 3 + k) * u * 3;
     if (u < 1) { R.linea(ri(cx + 1 + Math.cos(a) * 2 + u * (x - cx)), ri(cy + Math.sin(a) * 2 + u * (y - cy)), ri(x), ri(y), H('#e8e4d8')); R.pset(ri(x), ri(y), H('#ffffff')); } } };
+// un gato de perfil (dir 1: mira a la derecha) con los pies en y: anda (patas que se alternan), sentado o con la pata alzada
+const gato = (x, y, t, dir, o = {}) => { x = ri(x); const C = H('#3a3a42'), L = H('#6a6a74'), P = (dx, dy, c) => R.pset(x + dx * dir, y + dy, c);
+  const sen = o.sentado ? 1 : 0, pa = o.anda ? (Math.sin(t * 14) > 0 ? 1 : 0) : 0;
+  for (let i = -5; i <= 4; i++) for (let j = -5 + (i < -2 ? sen * 2 : 0) - (sen && i < -2 ? 0 : 0); j <= -2; j++) P(i, j - (sen && i > 0 ? 1 : 0), j === -5 + (i < -2 ? sen * 2 : 0) ? L : C);
+  if (!sen) { for (const [px, f] of [[-4, pa], [-2, 1 - pa], [2, pa], [4, 1 - pa]]) { P(px, -1, C); if (f) P(px + 1, 0, C); else P(px, 0, C); } } else { P(-4, -1, C); P(-3, -1, C); P(-4, 0, C); P(-2, 0, C); P(3, -1, C); P(3, 0, C); }
+  // la cabeza con sus orejas y el ojo; la cola que se mueve
+  const hy = -7 - sen; for (let i = 4; i <= 8; i++) for (let j = hy; j <= hy + 3; j++) P(i, j, C); P(5, hy - 1, C); P(8, hy - 1, C); P(5, hy, L); P(7, hy + 1, H('#e8d040')); P(9, hy + 2, C);
+  if (o.pata) { P(6, -3, C); P(7, -4, C); P(8, -5, C); P(9, -6, L); }
+  const c = Math.sin(t * (o.sentado ? 2.5 : 6)); for (let k = 0; k < 5; k++) P(-6 - (sen ? k * 0.3 : k), -4 - k - ri(c * k * 0.3) + (sen ? 4 : 0), C); };
 const m4 = (t) => {
   capa('m4', m4fijo);
   // las nubes y un pájaro que pasan
   nubes(t, [0, 16, 319, 90], RAM('#ffffff', '#e8e8ec', '#b8bcc8'), [[120, 70, 30, 3]]); pajaro((t * 20) % 360 - 20, 60, t, K);
   const sale = tramo(t, ⟨22.86⟩, ⟨24.4⟩); dienteLeon(224, 132, t, sale);
+  // el gato del porche llega por la barandilla, se sienta y en «long, slow breath out» da zarpazos a las semillas que vuelan
+  { const v = ease(tramo(t, ⟨18.6⟩, ⟨21.0⟩)), za = t > ⟨23.3⟩ && t < ⟨24.5⟩; gato(lerp(332, 270, v), 111, t, -1, { anda: v > 0 && v < 1, sentado: v >= 1 && !za, pata: za && Math.sin(t * 12) > 0 }); }
   gris();
   // las tres flechas a color: dos cortas hacia dentro y una larga hacia fuera
   const f1 = ease(tramo(t, ⟨18.4⟩, ⟨19.24⟩)), f2 = ease(tramo(t, ⟨19.88⟩, ⟨20.7⟩)), f3 = tramo(t, ⟨22.86⟩, ⟨24.28⟩);
@@ -1058,9 +1119,10 @@ E['dr-miedo'] = ('Fíjate: el miedo y el aire', '''// DR-MIEDO (frase 6, PAUSA �
 // 2 · «When we're afraid» (estudio mesa): en la hoja de la mesa el pulso sube y se acelera; el corazón late cada vez más
 //   deprisa; en «panic feeds on itself» una flecha en bucle lo rodea; Atom se asusta.
 // 3 · «But in a 2023 Stanford study» (la sala del estudio, fondo local): «2023»; los treinta días del calendario se tachan
-//   en «a month»; el reloj marca cinco minutos; los cuatro voluntarios suspiran a la vez en «cyclic sighing».
+//   en «a month»; la enfermera del estudio entra y alza el cronómetro: el reloj marca cinco minutos; los cuatro voluntarios
+//   suspiran a la vez en «cyclic sighing» y la enfermera sonríe.
 // 4 · «one deep breath in» (el porche, fondo local): dos flechas cortas hacia dentro y una larga hacia fuera, que se lleva
-//   las semillas del diente de león.
+//   las semillas del diente de león; el gato llega por la barandilla, se sienta y da zarpazos a las semillas.
 // 5 · «came out of each session calmer» (la sala de las sesiones, fondo local): el pulso del monitor se calma, la planta
 //   crece en «good mood grew» y el calendario deja caer sus hojas en «day after day».
 // 6 · «So slowing your breath» (la cocina, fondo local: GAG de la caja de zapatos): la aguja del medidor del miedo baja de

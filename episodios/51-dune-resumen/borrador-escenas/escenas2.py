@@ -841,7 +841,8 @@ const p3 = (t) => {
 };
 
 // ═══ 4 · EL RECICLADOR (pausas estacion reciclador): la bolsa de salmuera se exprime en «squeezes», las gotas suben a los
-//     depósitos (las mirillas se llenan) y la pantalla cuenta hasta 98 en «98»; luego, «de cada 100» ═══
+//     depósitos (las mirillas se llenan) y la pantalla cuenta hasta 98 en «98»; luego, «de cada 100»; la astronauta entra
+//     flotando, llena su bolsa mientras sube la cuenta y la alza y sonríe en «98»; una llave inglesa gira en el aire ═══
 const p4 = (t) => {
   const ex = tramo(t, ⟨16.82⟩, ⟨20.6⟩), cifra = Math.round(lerp(93, 98, tramo(t, ⟨17.4⟩, ⟨20.82⟩)));
   const o = { encuadre: 'estacion', camara: 'reciclador', agua: 0.45 + 0.55 * ex, cifra }, g = T.pausas(R, t, o);
@@ -854,6 +855,16 @@ const p4 = (t) => {
   if (n98 > 0) { R.rect(216, 34, 266, 62, K); R.rect(217, 35, 265, 61, hex('#0e2a1a')); R.numero('98', 241, 58 - Math.round((1 - n98) * 4), { tam: 16, centro: true, rampa: hx(['#a8ffc0', '#4ae07a', '#2a8a4a', '#1a5a2a']) });
     for (let a = 0; a < 6.28; a += 0.3) luz(241 + Math.cos(a) * (28 + n98 * 4), 48 + Math.sin(a) * 18, hex('#a8ffc0'), 0.4 * (1 - tramo(t, ⟨21.2⟩, ⟨21.8⟩))); }
   if (n100 > 0) { R.rect(222, 64, 260, 76, K); R.rect(223, 65, 259, 75, hex('#0e2a1a')); R.rect(226, 63, 256, 63, hex('#4ae07a')); R.numero('100', 241, 74, { centro: true, rampa: hx(['#4ae07a', '#a8ffc0', '#4ae07a']) }); }
+  // la astronauta entra flotando por la derecha con su bolsa vacía, la llena en el grifo del reciclador mientras sube la
+  // cuenta y en «98» la alza, sonríe y bebe; una llave inglesa suelta gira despacio en el aire
+  { const v = tramo(t, ⟨16.2⟩, ⟨18.0⟩), vs = v * v * (3 - 2 * v), ax = Math.round(lerp(340, 290, vs)), ay = Math.round(140 + Math.sin(t * 1.3) * 2), alza = t > ⟨20.82⟩;
+    const r = R.actor(DR.astronautaDR, ax, ay, t, { dir: -1, sostiene: alza ? [ax - 1, ay - 19] : [ax - 7, ay - 12], sonrisa: alza, anda: v > 0 && v < 1 });
+    if (r && r.mano) { const [mx, my] = r.mano, ll = tramo(t, ⟨18.0⟩, ⟨20.82⟩); R.rect(mx - 3, my - 7, mx + 3, my + 1, K); R.rect(mx - 2, my - 6, mx + 2, my, hex('#e8f4ff'));
+      const nv = Math.round(ll * 5); if (nv > 0) R.rect(mx - 2, my + 1 - nv, mx + 2, my, hex('#4a9aff')); R.pset(mx - 2, my - 6, hex('#ffffff')); R.linea(mx, my - 8, mx + 1, my - 11, hex('#e84a3a'));
+      if (ll > 0 && ll < 1) for (let k = 0; k < 3; k++) { const u = ((t * 1.6 + k / 3) % 1); discoT(lerp(mx - 18, mx, u), my - 8 - Math.sin(u * 3.14) * 6, 1, hex('#4a9aff')); } }
+    const wx = 300 + Math.sin(t * 0.4) * 7, wy = 64 + Math.cos(t * 0.5) * 4, wa = t * 0.9;
+    for (let i = -5; i <= 5; i++) R.pset(Math.round(wx + Math.cos(wa) * i), Math.round(wy + Math.sin(wa) * i), i > 3 ? hex('#6a6e78') : hex('#a8acb8'));
+    for (const s2 of [-1, 1]) R.pset(Math.round(wx + Math.cos(wa) * 6 + Math.cos(wa + s2 * 1.2) * 2), Math.round(wy + Math.sin(wa) * 6 + Math.sin(wa + s2 * 1.2) * 2), hex('#a8acb8')); }
   // Atom flota delante de los depósitos: señala la bolsa en «squeezes» y celebra en «98»
   const bob = Math.sin(t * 1.7) * 3;
   AT.atom(R, 120, 166 + bob, t, { s: 2, dir: 1, pose: t > ⟨20.82⟩ && t < ⟨21.9⟩ ? 'brazos' : t > ⟨16.6⟩ && t < ⟨18.6⟩ ? 'senala' : t > ⟨21.9⟩ ? 'senala' : 'quieto', cara: t > ⟨20.82⟩ ? 'sonrisa' : 'normal', habla: habla(t) });
@@ -950,7 +961,8 @@ E['dr-agua'] = ('El agua', '''// DR-AGUA (frase 10), PAUSA «fíjate»: la Estac
 //    Atom llega volando y la señala;  2. la Estación (pausas estacion general): la astronauta conecta su bolsa al
 //    reciclador, en «distilled» gira el tambor;  3. el módulo del ejercicio (fondo local): el vaho y el sudor van a la
 //    rejilla del aire en «air system», la pantallita pasa a 2023 en «2023»;  4. el reciclador (pausas estacion
-//    reciclador): la salmuera se exprime en «squeezes», la pantalla cuenta hasta 98 en «98» y luego «100»;  5. la cocina
+//    reciclador): la salmuera se exprime en «squeezes», la pantalla cuenta hasta 98 en «98» y luego «100»; la astronauta
+//    entra flotando, llena su bolsa mientras sube la cuenta y la alza sonriendo en «98»;  5. la cocina
 //    de la estación (fondo local): el vaso da la vuelta entera al circuito; gag de la pajita del destiltraje.''',
     W('dr-agua', COMUN + r'''
 const llama = (x, y, t, s = 1) => {};

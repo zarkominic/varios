@@ -14,8 +14,8 @@
 // 2. la peña alta (fondo local), corta en «and among»: Chani se baja el velo en «Chani»; el bocadillo del sueño de Paul;
 // 3. la sala común (sietch sala general), corta en «and to be accepted»: el corro del duelo de lejos; chocan en «Jamis» y
 //    «knife»; en «he wins» Jamis sale por detrás de la columna; todos alzan los brazos;
-// 4. la cresta de noche (fondo local), corta en «And that night»: Paul solo bajo las dos lunas; el ratoncito; la lágrima en
-//    «kill a man»;
+// 4. la cresta de noche (fondo local), corta en «And that night»: Paul sube solo a la cresta (la hoguera Fremen lejos);
+//    saca el cuchillo en «understands»; el ratoncito; la lágrima en «kill a man»; guarda el cuchillo y mira atrás;
 // 5. la cueva del mural (fondo local), corta en «while the Fremen»: la anciana señala la figura del mural; en «for him» se
 //    vuelven todos hacia Paul, que se enciende como ella;
 // 6. el paso sin ritmo (planeta desierto general, ocaso), corta en «The Fremen teach»: Stilgar camina a saltos; le corrige
@@ -334,22 +334,28 @@ const f3 = (t) => {
   T.sietchDelante(R, t, o);
 };
 
-// ═══ 4 · LA CRESTA DE NOCHE (fondo local): Paul solo en la cresta bajo las dos lunas y la galaxia; pasa una estrella
-//     fugaz; un ratoncito del desierto (el muad'dib) llega saltando y se le queda mirando; en «what it means to kill a man»
-//     Paul baja la cabeza y le cae una lágrima que brilla en la arena ═══
+// ═══ 4 · LA CRESTA DE NOCHE (fondo local): Paul sube solo a la cresta desde el campamento Fremen (su hoguera y un
+//     centinela, lejos a la izquierda) bajo las dos lunas y la Vía Láctea; pasa una estrella fugaz; en «understands» saca
+//     el cuchillo y lo mira; un ratoncito del desierto (el muad'dib) llega saltando y se le queda mirando; en «what it
+//     means to kill a man» Paul baja la cabeza y le cae una lágrima que brilla en la arena; guarda el cuchillo y se vuelve
+//     hacia la hoguera ═══
 const cresta4 = (x) => (x < 150 ? 150 - x * 0.15 : 127.5 + (x - 150) * 0.11) + Math.sin(x * 0.07) * 1.5;
 const NOCHE4 = capaB(() => {
-  for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const gb = 104 - x * 0.15, dg = Math.abs(y - gb) / 16, polvo = Math.sin(x * 0.09 + y * 0.3) * Math.sin(x * 0.03 - y * 0.05);
-    R.pset(x, y, rampa(NOCHE6, Math.min(5, 0.3 + y / 180 * 2.8 + Math.max(0, 1 - dg) * 1.2 - (dg < 0.5 && polvo > 0.3 ? 0.8 : 0) + (H(x >> 1, y >> 1, 100) - 0.5) * 0.3), x, y));
-    if (dg < 1 && H(x, y, 101) > 0.93) R.pset(x, y, hex('#c8c8f0')); }
+  // el cielo y la Vía Láctea: una banda suave en diagonal con el núcleo más claro, una veta de polvo oscura y sinuosa por
+  // el medio y pocas estrellas, unas pálidas y algunas más brillantes en racimos (antes, un granulado blanco que era ruido)
+  for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const gb = 104 - x * 0.15, d = (y - gb) / 18, banda = Math.exp(-d * d * 1.6), veta = Math.exp(-(((y - gb - 2 - Math.sin(x * 0.045) * 3) / 2.6) ** 2)) * (0.5 + 0.5 * Math.sin(x * 0.02 + 1));
+    R.pset(x, y, rampa(NOCHE6, Math.min(5, 0.3 + y / 180 * 2.8 + banda * (1.1 + 0.25 * Math.sin(x * 0.05)) - veta * 0.9 + (H(x >> 2, y >> 2, 100) - 0.5) * 0.25), x, y)); }
+  for (let k = 0; k < 150; k++) { const x = Math.round(H(k, 1, 104) * 319), gb = 104 - x * 0.15, y = Math.round(gb + (H(k, 2, 104) - 0.5) * 2 * 22 * Math.sqrt(H(k, 3, 104)));
+    if (y < 22 || y > 118 || (x > 274 && y < 48)) continue; const brillo = H(k, 4, 104); R.pset(x, y, brillo > 0.9 ? hex('#ffffff') : brillo > 0.6 ? hex('#c8c8f0') : hex('#7a80b8'));
+    if (brillo > 0.95) { R.pset(x - 1, y, hex('#5a6098')); R.pset(x + 1, y, hex('#5a6098')); } }
   luna(208, 56, 20); luna(118, 38, 6, hx(['#8a5a4a', '#b07a5a', '#d4a07a', '#f0c8a0']));
   // tres términos de dunas con el filo a la luz de la luna
   for (const [y0, amp, f, fi, base] of [[118, 6, 0.03, 1, 2.2], [132, 8, 0.022, 3, 2.8]]) for (let x = 0; x < 320; x++) { const c = Math.round(y0 - amp * (0.5 + 0.5 * Math.sin(x * f + fi))), sl = Math.sin((x + 1) * f + fi) - Math.sin(x * f + fi);
     for (let y = c; y < 180; y++) R.pset(x, y, rampa(ARNN, base + (y - c < 1 ? 2 : 0) + sl * 30 - (y - c) * 0.03 + (Math.sin(x * 0.3 + y * 0.9) > 0.85 ? -0.5 : 0), x, y)); }
   for (let x = 0; x < 320; x++) { const c = Math.round(cresta4(x)); for (let y = c; y < 180; y++) { const dd = y - c, riz = Math.sin(x * 0.15 + dd * 0.8 + Math.sin(x * 0.05) * 3);
-    R.pset(x, y, rampa(ARNN, 3.2 + (dd < 1 ? 1.8 : 0) + (x > 150 ? -0.8 : 0.3) - dd * 0.04 + (riz > 0.7 ? -0.9 : 0) + (H(x, y, 102) - 0.5) * 0.4, x, y)); } }
+    const som = Math.max(0, Math.min(1, (x - 150 - dd * 1.6) / 10)); R.pset(x, y, rampa(ARNN, 3.2 + (dd < 1 ? 1.8 : 0) + 0.3 - som * 1.1 - dd * 0.04 + (riz > 0.7 ? -0.9 : 0) + (H(x, y, 102) - 0.5) * 0.4, x, y)); } }
   for (const [x, r] of [[40, 3], [262, 4], [230, 2], [96, 2], [300, 3]]) { const y = Math.round(cresta4(x)) + 12 + (x % 7); R.disco(x + 1, y + 1, r, ARNN[0]); R.disco(x, y, r, ARNN[2]); R.pset(x - 1, y - r + 1, ARNN[5]); }
-  for (let y = 120; y < 180; y++) for (let x = 0; x < 320; x++) { const c = cresta4(x); if (y < c + 2) continue; const riz = Math.sin(x * 0.12 + (y - c) * 0.55 + Math.sin(x * 0.04) * 3); if (riz > 0.9) R.pset(x, y, x > 150 ? ARNN[2] : ARNN[5]); }
+  for (let y = 120; y < 180; y++) for (let x = 0; x < 320; x++) { const c = cresta4(x); if (y < c + 2) continue; const riz = Math.sin(x * 0.12 + (y - c) * 0.55 + Math.sin(x * 0.04) * 3); if (riz > 0.9) R.pset(x, y, x > 150 + (y - c) * 1.6 ? ARNN[2] : ARNN[5]); }
   for (let k = 0; k < 14; k++) { const x = 10 + k * 10 + (k % 2) * 3, y = Math.round(cresta4(x)) + 3 + (k % 2); R.rect(x, y, x + 2, y + 1, ARNN[1]); R.pset(x, y + 2, ARNN[5]); }
   for (const [bx, by] of [[70, 158], [250, 160]]) for (let k = 0; k < 9; k++) { const a = -Math.PI / 2 + (k - 4) * 0.3; R.linea(bx, by, Math.round(bx + Math.cos(a) * (6 + k % 3)), Math.round(by + Math.sin(a) * (6 + k % 3)), k % 2 ? hex('#4a4a6a') : hex('#6a6a8a')); }
 });
@@ -361,14 +367,25 @@ const f4 = (t) => {
   cieloEstrellas(t, 60, 110, 103);
   for (const [y, v, w, ph] of [[70, 2, 50, 0], [88, 3, 40, 200]]) { const cx = ((t * v + ph) % 420) - 50; nubeT(cx, y, w, NUBN); }
   const fu = tramo(t, en('fremen', 0.6387), en('fremen', 0.6643)); if (fu > 0 && fu < 1) for (let i = 0; i < 14; i++) luz(60 + fu * 120 - i * 2, 40 + fu * 26 - i * 0.45, hex('#ffffff'), 0.9 - i * 0.06);
-  const yp = Math.round(cresta4(157));
-  const mira = t > en('fremen', 0.6898) && t < en('fremen', 0.7196), abajo = t > en('fremen', 0.7218);
-  const rp = R.actor(PA.paul, 150, yp, t, { dir: mira ? 1 : abajo ? -1 : 1, triste: abajo, sonrisa: mira });
+    // a lo lejos, en la duna de la izquierda, la hoguera del campamento Fremen, su humo y un centinela que vigila
+  { const fx = 34, fy = 131, f = Math.sin(t * 15) * 0.5 + Math.sin(t * 23) * 0.5;
+    for (let r = 2; r < 12; r += 2) for (let k = 0; k < 10; k++) luz(fx + Math.cos(k * 0.63) * r * 1.4, fy - 1 + Math.sin(k * 0.63) * r * 0.6, hex('#ffb060'), 0.07 * (1 - r / 12) * (1 + f * 0.3));
+    R.pset(fx, fy, hex('#e85a1a')); R.pset(fx + 1, fy, hex('#e85a1a')); R.pset(fx, fy - 1 - Math.round(f), hex('#ffd040')); R.pset(fx + 1, fy - 1, hex('#ff9a2a'));
+    for (let k = 0; k < 6; k++) { const v = (t * 0.25 + k / 6) % 1; luz(fx + v * 14 + Math.sin(v * 6 + t) * 1.5, fy - 3 - v * 24, hex('#6a6a8a'), 0.45 * (1 - v)); }
+    peon(48, 131, t, hex('#3a4a6a'), false); peon(22, 131, t, hex('#4a3a2a'), false); }
+  // Paul sube a la cresta desde el campamento; saca el cuchillo y lo mira («understands»); mira al ratón; en «kill a
+  // man» se le cae una lágrima; guarda el cuchillo y se vuelve hacia la hoguera
+  const pw = ruta(t, [[F4 + 0.02, 104, 0], [en('fremen', 0.6579), 150, 0]], false), yp = Math.round(cresta4(pw.x + 7));
+  const cuchi = t > en('fremen', 0.6622) && t < en('fremen', 0.7856), mira = t > en('fremen', 0.6920) && t < en('fremen', 0.7175), atras = t > en('fremen', 0.7878);
+  const pdir = atras ? -1 : 1;
+  const rp = R.actor(PA.paul, pw.x, yp, t, { dir: pdir, anda: pw.mv, triste: t > en('fremen', 0.7282), sonrisa: mira, sostiene: cuchi ? true : undefined });
+  if (cuchi) { const sale = tramo(t, en('fremen', 0.6622), en('fremen', 0.6749)), brilla = t > en('fremen', 0.6771) && t < en('fremen', 0.6898) ? 1 : 0; cuchillo(rp.mano[0], rp.mano[1] + Math.round((1 - sale) * 3), 1, brilla);
+    if (brilla) for (let i = 1; i < 4; i++) { R.pset(rp.mano[0] + 4, rp.mano[1] - 2 - i, hex('#ffffff')); R.pset(rp.mano[0] + 4 + i, rp.mano[1] - 2, hex('#ffffff')); } }
   // el ratón: llega saltando por la cresta y se para a mirarle
   const ur = tramo(t, en('fremen', 0.6345), en('fremen', 0.6898)), rx = lerp(300, 184, ur), salto = ur > 0 && ur < 1 ? ((t * 3) % 1) : 0; raton(rx, Math.round(cresta4(rx)), t, -1, salto);
   // la lágrima
-  const la = tramo(t, en('fremen', 0.7537), en('fremen', 0.7835)); if (la > 0 && la < 1) { const lx = rp.cabeza[0] - 3, ly = Math.round(lerp(rp.cabeza[1] + 7, yp, la)); R.pset(lx, ly, hex('#8ad8ff')); R.pset(lx, ly - 1, hex('#e0f8ff')); }
-  if (la >= 1 && t < en('fremen', 0.8048)) for (let a = 0; a < 6.28; a += 0.8) luz(rp.cabeza[0] - 3 + Math.cos(a) * 3, yp + Math.sin(a) * 1, hex('#bfefff'), 0.8);
+  const la = tramo(t, en('fremen', 0.7537), en('fremen', 0.7835)); if (la > 0 && la < 1) { const lx = rp.cabeza[0] + 3, ly = Math.round(lerp(rp.cabeza[1] + 7, yp, la)); R.pset(lx, ly, hex('#8ad8ff')); R.pset(lx, ly - 1, hex('#e0f8ff')); }
+  if (la >= 1 && t < en('fremen', 0.8048)) for (let a = 0; a < 6.28; a += 0.8) luz(rp.cabeza[0] + 3 + Math.cos(a) * 3, yp + Math.sin(a) * 1, hex('#bfefff'), 0.8);
   for (let k = 0; k < 24; k++) { const v = (t * 0.6 + k / 24) % 1, x = (k * 41 % 320) + v * 30; luz(x, cresta4(x) - v * 5, hex('#8a84b0'), 0.5 * (1 - v)); }
 };
 
@@ -532,7 +549,7 @@ const f8 = (t) => {
 };
 
 const efectos = [[0.2, 'pasos'], [en('fremen', 0.0213), 'whoosh'], [en('fremen', 0.1022), 'golpecito'], [en('fremen', 0.2236), 'whoosh'], [en('fremen', 0.2683), 'brillo'], [en('fremen', 0.5152), 'toc'], [en('fremen', 0.5472), 'toc'], [en('fremen', 0.5812), 'publico'],
-  [en('fremen', 0.6387), 'brillo'], [en('fremen', 0.8857), 'brillo'], [en('fremen', 0.9262), 'publico'], [F6 + 0.2, 'pasos'], [en('ritmo', 0.2175), 'pasos'], [en('ritmo', 0.4761), 'golpecito'], [en('ritmo', 0.5633), 'golpecito'], [en('ritmo', 0.5964), 'golpecito'],
+  [en('fremen', 0.6387), 'brillo'], [en('fremen', 0.6771), 'brillo'], [en('fremen', 0.8857), 'brillo'], [en('fremen', 0.9262), 'publico'], [F6 + 0.2, 'pasos'], [en('ritmo', 0.2175), 'pasos'], [en('ritmo', 0.4761), 'golpecito'], [en('ritmo', 0.5633), 'golpecito'], [en('ritmo', 0.5964), 'golpecito'],
   [en('ritmo', 0.6265), 'trueno'], [F8 + 0.1, 'golpecito'], [en('ritmo', 0.7468), 'golpecito'], [en('ritmo', 0.7769), 'trueno'], [en('ritmo', 0.8490), 'golpecito'], [en('ritmo', 0.9633), 'whoosh']];
 T.rodar(E, R, [[0, f1], [F2, f2], [F3, f3], [F4, f4], [F5, f5], [F6, f6], [F7, f7], [F8, f8]], { efectos, año: 0 });
 </script>
