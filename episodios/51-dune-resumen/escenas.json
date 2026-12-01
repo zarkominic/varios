@@ -138,8 +138,8 @@
    ],
    "guion_visual": [
     "B y E: el médico, solo en un pasillo, mira la foto de su mujer y baja una palanca; el escudo azul del palacio se apaga; por la ventana, las naves de los Harkonnen y los Sardaukar, de lejos, con luces rojas.",
-    "B: el barón flotando en la penumbra; el duque atado, el diente; una nube verde que llena la sala (sin muertos a la vista); el barón se eleva y escapa por arriba.",
-    "A: una nave deja caer a Paul y a Jessica en el desierto de noche; Duncan, de espaldas, con su espada frente a una puerta mientras ellos huyen; amanece sobre las dunas con solo dos figuras."
+    "B y E: la mesa larga del barón en la penumbra; el duque sentado y quieto al otro extremo, el diente; una nube verde que llena la sala (sin muertos a la vista); el barón se eleva y escapa por arriba.",
+    "A: una nave deja caer a Paul y a Jessica en el desierto de noche; al día siguiente, en una estación de roca, Duncan de espaldas con su espada frente a una puerta mientras ellos huyen; al final, solo dos figuras en las dunas."
    ],
    "animo": "suspense",
    "golpes": [],
@@ -195,7 +195,7 @@
     "kynes"
    ],
    "guion_visual": [
-    "A y D: Liet-Kynes con su cuaderno junto a una plantita protegida por una piedra; en su cuaderno, el planeta que se vuelve verde por capas; al final, su silueta sola en una duna mientras se acerca la tormenta (sin violencia)."
+    "A: un recuerdo con borde de sepia: Liet-Kynes con su cuaderno junto a una plantita protegida por una piedra; en su cuaderno, el planeta verde; luego su silueta sola en una duna, clava un martilleador y a lo lejos se alza la arena (sin violencia, el gusano solo como ola de arena)."
    ],
    "animo": "calma",
    "golpes": [],
@@ -273,9 +273,9 @@
     "muralla"
    ],
    "guion_visual": [
-    "A y D: el sietch arrasado (humo de lejos, sin cuerpos); Paul baja al sur por el desierto; bebe el Agua de Vida y cae; Chani llora y una lágrima brilla sobre sus labios.",
+    "A y D: el sietch arrasado (humo de lejos, sin cuerpos); Paul baja al sur por el desierto; bebe el Agua de Vida y cae; Chani mezcla sus lágrimas con el agua brillante y se la da.",
     "D: Paul despierta con los ojos azules y un remolino de futuros a su alrededor; un árbol genealógico que une a Jessica con el barón (un hilo rojo); el consejo del sur que ruge.",
-    "F: la Muralla Escudo estalla en una nube de luz (sin muertos); los gusanos entran en la tormenta con los Fremen encima; el campamento del emperador al pie de la montaña."
+    "F: Paul y Gurney ante un depósito de roca con las atómicas; la Muralla Escudo estalla en una nube de luz (sin muertos); los gusanos entran en la tormenta con los Fremen encima; el campamento del emperador al pie de la montaña."
    ],
    "animo": "intriga",
    "golpes": [
@@ -296,7 +296,7 @@
     "guerra"
    ],
    "guion_visual": [
-    "F: el claro de arena entre las tiendas; el barón cae fuera de plano; el duelo a cuchillo con Feyd-Rautha en siluetas contra el cielo; Paul tiende la mano hacia Irulan; gag: Atom mira desde detrás de una tienda, con los dedos abiertos delante de los ojos.",
+    "F: el barón cae fuera de plano; Paul ante el emperador señala a Irulan mientras Chani mira; el duelo a cuchillo con Feyd-Rautha en siluetas contra el cielo; Irulan inclina la cabeza; gag: Atom mira desde detrás de una tienda, con los dedos abiertos delante de los ojos.",
     "F y A: las naves de las Grandes Casas en órbita se encienden; Paul alza el brazo y los Fremen corren hacia las naves; Chani se aleja sola por las dunas, clava el martilleador y el gusano asoma tras ella."
    ],
    "animo": "epico",
