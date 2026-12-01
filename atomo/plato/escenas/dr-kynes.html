@@ -17,10 +17,12 @@
 //   habla con el guardia; en «secretly» pasa un ornitóptero, el guardia mira arriba y ella le da un mapa a un Fremen
 //   escondido tras la peña; en «dreamed» vuelve como si nada.
 // 3 · «as the book tells it» (inserto: el cuaderno sobre la losa, con la cantimplora, la lupa, los tubos y la brújula): su
-//   mano traza a lápiz el planeta y en «green Arrakis» lo colorea de verde y azul.
-// 4 · «on the same day Duncan fell» (fondo local: el desierto al atardecer, humo lejano): Kynes señala el ornitóptero
+//   mano traza a lápiz el planeta (abajo en la página, bajo el boceto de las dos lunas) y en «green Arrakis» lo colorea
+//   de verde y azul; el brazo canónico entra en diagonal desde abajo con su codo (≤ 45 px de manga).
+// 4 · «on the same day Duncan fell» (fondo local: el desierto al atardecer, humo lejano, una mesa de roca, rocas con
+//   sombras largas, guijarros, matas secas que se mecen, una lagartija y arena rasante): Kynes señala el ornitóptero
 //   (una libélula de metal: cabina-ojo, abdomen anillado, dos pares de alas y seis patas) y Paul y Jessica corren a su
-//   escotilla; en «escape» las alas baten en V y despega; Kynes se despide y en «cost her her life» se vuelve: en la
+//   escotilla dejando sus huellas; en «escape» las alas baten en V, levantan la arena y despega (su sombra se aleja); Kynes se despide y en «cost her her life» se vuelve: en la
 //   cresta, soldados.
 // 5 · «because the soldiers caught up» (planeta desierto roca, día): llegan los soldados; en «called a worm» clava el
 //   martilleador; la arena se abomba a lo lejos; en «swallowed them all» una ola de arena se alza y el polvo lo cubre
@@ -321,7 +323,7 @@ const k3 = (t) => {
     // la plantita al fondo, con su losita
     R.poligono([[300, 100], [318, 92], [320, 96], [304, 103]], K); R.poligono([[301, 99], [317, 93], [319, 96], [304, 101]], H('#9a7058'));
     // el cuaderno abierto: tapas, lomo, páginas con renglones, el boceto de la plantita y números
-    const NY = 18;
+    const NY = 30;
     for (let y = 84 + NY; y < 178; y++) for (let x = 78; x < 244; x++) tin(x + 4, y, K, 0.3);
     R.rect(84, 66 + NY, 236, 154 + NY, K); R.rect(85, 67 + NY, 235, 153 + NY, H('#4a3a5a')); R.rect(88, 68 + NY, 158, 150 + NY, K); R.rect(162, 68 + NY, 232, 150 + NY, K);
     for (let y = 69 + NY; y < 150 + NY; y++) for (let x = 89; x < 232; x++) { if (x > 157 && x < 163) continue; const dl = x < 160 ? (157 - x) : (x - 163); let c = (y - 72 - NY) % 7 === 0 ? H('#c8d0d8') : H('#f6eedc'); if (dl < 4) c = mez(c, H('#a89878'), (4 - dl) / 5); R.pset(x, y, c); }
@@ -329,21 +331,33 @@ const k3 = (t) => {
     // el boceto de la plantita (página izquierda) y unas cifras
     R.linea(116, 132 + NY, 116, 98 + NY, H('#4a6a3a')); for (const [dx, dy, l] of [[-1, 104, -1], [1, 110, 1], [-1, 116, -1], [1, 122, 1]]) for (let i = 0; i < 10; i++) R.pset(116 + dx + l * i, dy + NY - ri(Math.sin(i / 10 * 3) * 3), H('#5a8a3a'));
     R.linea(102, 134 + NY, 130, 134 + NY, H('#6a5a48')); R.linea(98, 140 + NY, 136, 140 + NY, H('#9a8a70')); R.numero('7', 140, 96 + NY, { color: H('#5a4a3a'), sombra: false }); R.numero('12', 96, 86 + NY, { color: H('#5a4a3a'), sombra: false });
-    R.disco(140, 116 + NY, 3, H('#5a8ae8')); R.pset(140, 112 + NY, H('#5a8ae8')); });
-  // el planeta de la página derecha: el contorno a lápiz se traza en «as the book»; en «green Arrakis» se llena de verde
-  const PX = 197, PY = 126, PR = 24, tr = tramo(t, en('kynes', 0.3751), en('kynes', 0.4270)), verde = ent(t, en('kynes', 0.4390), en('kynes', 0.4949));
-  for (let y = -PR; y <= PR; y++) for (let x = -PR; x <= PR; x++) { const d = Math.hypot(x, y); if (d > PR - 1) continue; const an = (Math.atan2(y, x) + Math.PI) / 6.283;
+    R.disco(140, 116 + NY, 3, H('#5a8ae8')); R.pset(140, 112 + NY, H('#5a8ae8'));
+    // la página derecha, arriba: el boceto de las dos lunas (sombreadas a rayas), un «2» y una duna a lápiz con su sol
+    for (const [cx, cy, r] of [[176, 80 + NY, 6], [191, 77 + NY, 3]]) { for (let a = 0; a < 6.283; a += 0.05) R.pset(ri(cx + Math.cos(a) * r), ri(cy + Math.sin(a) * r), H('#5a4a3a'));
+      for (let y = -r + 1; y < r; y += 2) for (let x = 0; x < r; x++) if (x * x + y * y < r * r && x > -y * 0.3) R.pset(cx + x, cy + y, H('#a89880')); }
+    R.numero('2', 200, 84 + NY, { color: H('#5a4a3a'), sombra: false });
+    for (let x = 206; x < 229; x++) R.pset(x, ri(86 + NY - Math.sin((x - 206) / 22 * Math.PI) * 5 + (x > 217 ? (x - 217) * 0.2 : 0)), H('#6a5a48'));
+    for (let a = 0; a < 6.283; a += 0.3) R.pset(ri(222 + Math.cos(a) * 3), ri(76 + NY + Math.sin(a) * 3), H('#c89a3a')); });
+  // el planeta de la página derecha (más abajo que el boceto de las lunas, para que el brazo no asome más de 45 px):
+  // el contorno a lápiz se traza en «as the book»; en «green Arrakis» se llena de verde y azul
+  const PX = 197, PY = 143, PR = 20, tr = tramo(t, en('kynes', 0.3751), en('kynes', 0.4270)), verde = ent(t, en('kynes', 0.4390), en('kynes', 0.4949));
+  for (let y = -PR; y <= PR; y++) for (let x = -PR; x <= PR; x++) { const d = Math.hypot(x, y); if (d > PR - 1) continue;
     const base = Math.sin(x * 0.35 + y * 0.12) > 0.6 ? H('#c89a68') : H('#e8c49a'); let c = d < PR * tr * 1.1 && tr > 0 ? base : null;
     const g = hh(ri(x / 3), ri(y / 3), 17), alcance = verde * 1.25 - g * 0.25; if (verde > 0 && d / PR < alcance) c = Math.sin(x * 0.3 - y * 0.25) + Math.sin(y * 0.4) > 1.1 ? H('#3a7ad8') : (hh(x, y, 2) > 0.5 ? H('#4aa03a') : H('#6ac04a'));
     if (c !== null) R.pset(PX + x, PY + y, c); }
   for (let a = 0; a < tr * 6.283; a += 0.03) { R.pset(ri(PX + Math.cos(a - 1.57) * PR), ri(PY + Math.sin(a - 1.57) * PR), H('#3a2e28')); }
   if (verde >= 1) AT.anillo(R, PX, PY, PR + 8, PR + 5, t, tramo(t, en('kynes', 0.4949), en('kynes', 0.5148)));
-  // la mano de Kynes con el lápiz verde: traza el contorno y luego colorea a garabatos
-  let hx = 224, hy = 150; if (tr > 0 && tr < 1) { const a = tr * 6.283 - 1.57; hx = PX + Math.cos(a) * PR + 6; hy = PY + Math.sin(a) * PR + 12; } else if (verde > 0 && verde < 1) { hx = PX + Math.cos(t * 11) * PR * 0.5 * verde + 6; hy = PY + Math.sin(t * 13) * PR * 0.4 + 12; } else if (tr >= 1) { hx = 228; hy = 148 + Math.sin(t * 3) * 1; }
-  hx = ri(hx); hy = ri(hy); R.linea(hx - 6, hy - 12, hx - 1, hy - 2, K); R.linea(hx - 5, hy - 12, hx, hy - 2, H('#3a8a3a')); R.linea(hx - 4, hy - 12, hx + 1, hy - 2, H('#6ac04a')); R.pset(hx - 6, hy - 13, H('#2a4a2a'));
-  T.brazo(R, hx + 34, 200, hx + 4, hy + 4, '#b89a6a', -1);
+  // la punta del lápiz verde: traza el contorno, luego colorea a garabatos y descansa abajo a la derecha de la página
+  let px = 224, py = 150 + Math.sin(t * 3); if (tr > 0 && tr < 1) { const a = tr * 6.283 - 1.57; px = PX + Math.cos(a) * PR; py = PY + Math.sin(a) * PR; }
+  else if (verde > 0 && verde < 1) { px = PX + Math.cos(t * 11) * PR * 0.5 * verde; py = PY + Math.sin(t * 13) * PR * 0.4; }
+  // la muñeca va abajo a la derecha de la punta (el lápiz se inclina más cuanto más arriba dibuja) y el brazo canónico
+  // entra en diagonal desde abajo con su codo: como mucho ~45 px de manga a la vista
+  const uL = cl1((py - 123) / 40), wx = ri(px + lerp(10, 12, uL)), wy = ri(py + lerp(17, 6, uL)), tx = ri(px), ty = ri(py);
+  const ex = ri(lerp(tx, wx, 0.7)), ey = ri(lerp(ty, wy, 0.7));
+  R.linea(tx - 1, ty, ex - 1, ey, K); R.linea(tx, ty, ex, ey, H('#3a8a3a')); R.linea(tx + 1, ty, ex + 1, ey, H('#6ac04a')); R.pset(tx, ty, H('#2a4a2a')); R.pset(tx, ty - 1, H('#e8c49a'));
+  T.brazo(R, wx + 20, wy + 52, wx, wy, '#b89a6a', -1, { codo: [wx + 15, wy + 19] });
   // la esquina de la página que se levanta con el viento, granos que corren y un escarabajo que cruza la losa
-  const lev = Math.max(0, Math.sin(t * 1.7)) * 4; R.poligono([[89, 168], [89, ri(168 - lev - 6)], [ri(95 + lev), 168]], H('#e8dcc4')); R.linea(89, ri(168 - lev - 6), ri(95 + lev), 168, H('#a89878'));
+  const lev = Math.max(0, Math.sin(t * 1.7)) * 4; R.poligono([[89, 99], [89, ri(99 + lev + 6)], [ri(95 + lev), 99]], H('#e8dcc4')); R.linea(89, ri(99 + lev + 6), ri(95 + lev), 99, H('#a89878'));
   motasLuz(t, 0, 320, 94, 180, 30, H('#fff0c8'), 3);
   const bx = ri(lerp(-6, 80, tramo(t, en('kynes', 0.3751), en('kynes', 0.5188)))), by = 174 - ri(tramo(t, en('kynes', 0.3751), en('kynes', 0.5188)) * 6); R.disco(bx, by, 2, K); R.pset(bx, by - 1, H('#4a5a8a')); R.pset(bx + 1, by - 1, H('#7a8ab8')); if (Math.sin(t * 20) > 0) { R.pset(bx - 2, by + 2, K); R.pset(bx + 2, by - 2, K); } else { R.pset(bx - 2, by - 2, K); R.pset(bx + 2, by + 2, K); }
   plantita(309, 104, t, 1.2);
@@ -388,6 +402,17 @@ const orniG = (x, y, t, o = {}) => { x = ri(x); y = ri(y); const bate = o.bate ?
   // el buje de las alas y el par de delante (el cercano), por encima del cuerpo
   R.disco(x - 9, y - 18, 3, K); R.disco(x - 9, y - 18, 2, ORG[4]); pares(0.62, 0);
   if (o.polvo) for (let k = 0; k < 28; k++) { const a = hh(k, 1, 5) * 6.28 + t * 3, r = 8 + ((t * 30 + k * 5) % 30); tin(x - 10 + Math.cos(a) * r * 2, o.polvo + Math.sin(a) * 3 - r * 0.15, H('#f0c890'), 0.55 * o.polvoA); } };
+// una roca del ocaso (cx, cy, rx, ry): oscura, con el filo naranja del sol bajo por la derecha y su sombra larga a la izquierda
+const ROCO = RAM('#1e1418', '#3a2428', '#5e3430', '#8a4a3a', '#c8704a', '#f0a060');
+const rocaOcaso = (cx, cy, rx, ry, sem) => { for (let x = 0; x < rx * 5; x++) for (let y = -1; y < 2; y++) tin(cx - x, cy + ry - 1 + y + ri(x * 0.04), K, 0.4 * (1 - x / (rx * 5)) * (y === 0 ? 1 : 0.55));
+  for (let y = -ry - 1; y <= ry; y++) for (let x = -rx - 1; x <= rx + 1; x++) { const w = (x / (rx + 1)) ** 2 + (y / (ry + 1)) ** 2 + (hh(ri(x / 2), ri(y / 2), sem) - 0.5) * 0.35; if (w > 1) continue;
+    let v = 1.5 + x / rx * 1.3 - y / ry * 0.5 + (hh(cx + x, cy + y, sem) - 0.5) * 0.6; if (Math.sin((y + cy) * 1.1 + x * 0.2 + sem) > 0.85) v -= 0.8; if (w > 0.8) v = x > rx * 0.3 && y < ry * 0.5 ? 5 : 0;
+    R.pset(cx + x, cy + y, rampa(ROCO, v, cx + x, cy + y)); } };
+// una mata seca (pie en x, y; s escala) que el viento mece: ramitas oscuras con la punta encendida por el sol
+const mataSeca = (x, y, t, s = 1) => { const m = Math.sin(t * 2.3 + x * 0.7) * 1.2 + Math.sin(t * 5.1 + x) * 0.4;
+  for (let j = -3; j < 4; j++) tin(x - j - 6, y + 1, K, 0.3);
+  for (let k = 0; k < 9; k++) { const a = -1.57 + (k - 4) * 0.3, L = (5 + (k * 7 % 4) * 1.5) * s, ex = ri(x + Math.cos(a) * L + m * (L / 8)), ey = ri(y + Math.sin(a) * L);
+    R.linea(x, y, ex, ey, H('#3a2024')); R.pset(ex, ey, k % 2 ? H('#e89058') : H('#b8683e')); if (k % 3 === 0) R.pset(ri((x + ex) / 2) + 1, ri((y + ey) / 2), H('#7a4a3a')); } };
 const OCA = RAM('#2a1e3a', '#4a2a4a', '#7a3a52', '#b04e50', '#e07a4a', '#f8aa5a', '#ffd88a');
 const k4 = (t) => {
   capa('k4', () => { cieloT(0, 112, OCA, [256, 104, 90, 2.2]);
@@ -395,7 +420,17 @@ const k4 = (t) => {
     luna(70, 44, 9, RAM('#6a5070', '#9a7a8a', '#c8a8a8', '#e8d0c0'));
     dunasF([[106, 3, 0.03, 0.08, 0.6, RAM('#3a2838', '#5a3444', '#7a4448', '#a05a4a'), false], [118, 5, 0.022, 0.061, 1.9, RAM('#4a2a30', '#6e3a36', '#94503a', '#c06c44', '#e89050'), true], [134, 8, 0.016, 0.05, 3.7, RAM('#3a2228', '#5e3030', '#844438', '#b05c40', '#d8804a'), true]], -1);
     arenaT(0, 150, 319, 179, RAM('#4a2a2e', '#6e3a36', '#94503a', '#b8683e', '#d88448'), (x, y) => 2.6 - (y - 150) * 0.02 + Math.sin(x * 0.03) * 0.3, 7);
-    for (let k = 0; k < 11; k++) { const x = 6 + k * 14, y = 168 + (k % 2) * 3; R.pset(x, y, H('#3a2026')); R.pset(x + 1, y, H('#3a2026')); } });
+    for (let k = 0; k < 11; k++) { const x = 6 + k * 14, y = 168 + (k % 2) * 3; R.pset(x, y, H('#3a2026')); R.pset(x + 1, y, H('#3a2026')); }
+    // la mesa de roca lejana sobre la última duna: silueta violeta con el filo de luz a la derecha y sus estratos
+    for (let x = 140; x < 192; x++) { const hm = x < 147 ? (x - 140) * 1.2 : x > 185 ? (192 - x) * 1.3 : 8 + Math.sin(x * 0.5) * 0.8 + (x > 160 && x < 172 ? 3 : 0), top = ri(108 - hm); for (let y = top; y < 108; y++) R.pset(x, y, ((x > 185 && y < top + 2) || (y === top && x > 150)) ? H('#c8704a') : (y - top) % 4 === 2 ? H('#3a2638') : H('#4e3044')); }
+    // guijarros sueltos (oscuros, con su chispa de sol a la derecha) por el medio y el primer término
+    for (let k = 0; k < 70; k++) { const x = ri(hh(k, 1, 41) * 318), y = ri(138 + hh(k, 2, 41) * 41); R.pset(x, y, H('#3a2026')); if (hh(k, 3, 41) > 0.5) R.pset(x + 1, y, H('#2a1a20')); R.pset(x + 1, y - 1, H('#e89058')); }
+    // rocas del ocaso: la luz del sol bajo por la derecha, el filo naranja y la sombra larga hacia la izquierda
+    for (const [cx, cy, rx, ry, sm] of [[190, 125, 4, 2, 1], [44, 129, 5, 2, 2], [300, 146, 7, 4, 3], [8, 149, 6, 3, 4], [122, 141, 4, 2, 5], [14, 172, 8, 4, 6], [64, 176, 11, 5, 7], [106, 170, 4, 3, 8], [198, 173, 9, 4, 9], [250, 167, 5, 3, 10], [300, 173, 13, 6, 11], [284, 159, 3, 2, 12]]) rocaOcaso(cx, cy, rx, ry, sm);
+    // las huellas viejas de Kynes, que llegó andando desde abajo a la izquierda
+    for (let k = 0; k < 9; k++) { const u = k / 8, x = ri(lerp(92, 144, u)) + (k % 2) * 2, y = ri(lerp(181, 168, u)) - (k % 2); R.pset(x, y, H('#3a2026')); R.pset(x + 1, y, H('#4a2a2e')); R.pset(x + 1, y - 1, H('#d88448')); }
+    // las marcas de las seis patas del tóptero en la arena (se ven cuando despega)
+    for (const fx of [208, 224, 242]) { R.linea(fx - 1, 153, fx + 3, 153, H('#3a2026')); R.linea(fx, 154, fx + 2, 154, H('#5a3030')); R.pset(fx + 3, 152, H('#e89058')); } });
   titilan(t, 40, 26, 7, H('#fff0d8')); nubes(t, [0, 16, 319, 96], [H('#ffc890'), H('#d8705a'), H('#7a3a52')], [[10, 64, 52, 1.6], [170, 48, 40, 3.2], [260, 74, 30, 5.1], [-80, 84, 70, 0.9]]);
   vidaCielo(t, 86, 6);
   // el humo lejano a la izquierda (la estación donde cayó Duncan), que se dobla con el viento
@@ -404,12 +439,29 @@ const k4 = (t) => {
   const so = tramo(t, en('kynes', 0.6864), en('kynes', 0.7663)); if (so > 0) for (let k = 0; k < 3; k++) { const x = ri(-6 + so * 40 + k * 9), y = 120 - (k % 2), p = Math.floor(t * 5 + k) % 2; R.rect(x, y - 7, x + 2, y - 2, H('#1a1218')); R.rect(x - 1, y - 9, x + 3, y - 7, H('#1a1218')); R.pset(x + p * 2, y - 1, H('#1a1218')); R.pset(x + 2 - p * 2, y - 1, H('#1a1218')); R.pset(x + 1, y - 10, H('#6a2a2a')); }
   // Paul y Jessica corren hasta la escotilla y suben
   const OX = 234, sube = ent(t, en('kynes', 0.6645), en('kynes', 0.7663)), ox = OX + sube * sube * 150, oy = 148 - sube * 78, dentro = (k) => t > en('kynes', 0.6445) + k * 0.3;
+  // el suelo vivo: las matas secas del medio, que el viento mece
+  for (const [mx, my, ms] of [[92, 148, 0.8], [232, 163, 1], [286, 150, 0.7], [20, 158, 0.9]]) mataSeca(mx, my, t, ms);
+  // las huellas que Paul y Jessica dejan al correr hacia la escotilla, y sus sombras largas hacia la izquierda
+  for (const [k, x0] of [[1, 30], [0, 52]]) { const u = ent(t, en('kynes', 0.5208) + k * 0.15, en('kynes', 0.6425) + k * 0.3), xa = dentro(k) ? 214 - k * 16 : lerp(x0, 214 - k * 16, u);
+    for (let xx = x0 + 3; xx < xa - 5; xx += 5) { const y = 153 + ((xx / 5) & 1); R.pset(xx, y, H('#3a2026')); R.pset(xx + 1, y, H('#4a2a2e')); R.pset(xx + 1, y - 1, H('#d88448')); }
+    if (!dentro(k)) for (let j = 0; j < 24; j++) { tin(xa - 3 - j, 152, K, 0.38 * (1 - j / 24)); if (j < 16) tin(xa - 3 - j, 153, K, 0.22 * (1 - j / 16)); } }
+  for (let j = 0; j < 28; j++) { tin(147 - j, 166, K, 0.4 * (1 - j / 28)); if (j < 18) tin(147 - j, 167, K, 0.24 * (1 - j / 18)); }
+  // la sombra larga del tóptero en la arena: se va a la izquierda y se aclara al subir
+  { const alt = 148 - oy, so = Math.max(0, 1 - sube * 1.6); if (so > 0) for (let i = 0; i < 110; i++) { const xx = ox + 22 - i - alt * 1.4, w = i < 30 ? 2 : i < 80 ? 1.5 : 1; for (let dy = -1; dy <= ri(w); dy++) tin(xx, 153 + dy, K, 0.45 * so * (1 - i / 140)); } }
+  // la arena que levantan las alas al batir: rachas que corren por el suelo hacia fuera y granos que saltan
+  { const ba = tramo(t, en('kynes', 0.6425), en('kynes', 0.6625)) * Math.max(0, 1 - sube * 1.8); if (ba > 0) for (let k = 0; k < 26; k++) { const u = (t * (1.6 + hh(k, 1, 31)) + hh(k, 2, 31)) % 1, sd = k % 2 ? 1 : -1, xx = OX - 10 + sd * (8 + u * 80), yy = 150 + hh(k, 3, 31) * 9 + u * 3;
+    for (let i = 0; i < 10; i++) { tin(xx - sd * i, yy, H('#ffd8a0'), 0.8 * ba * (1 - u * 0.7) * (1 - i / 10)); if (i < 5) tin(xx - sd * i, yy - 1, H('#f0b070'), 0.5 * ba * (1 - u)); }
+    if (k % 2 === 0) { const gy = yy - 2 - Math.sin(u * Math.PI) * 7; tin(xx, gy, H('#fff0c8'), 0.9 * ba * (1 - u)); tin(xx + sd, gy + 1, H('#ffd8a0'), 0.6 * ba * (1 - u)); } } }
   orniG(ox, oy, t, { bate: tramo(t, en('kynes', 0.6425), en('kynes', 0.6625)), quieto: t < en('kynes', 0.6425), puerta: t < en('kynes', 0.6605), polvo: sube < 0.5 && t > en('kynes', 0.6465) ? 152 : 0, polvoA: 1 - sube * 2 });
   for (const [def, k, x0] of [[T.PA.jessica, 1, 30], [T.PA.paul, 0, 52]]) { if (dentro(k)) continue; const u = ent(t, en('kynes', 0.5208) + k * 0.15, en('kynes', 0.6425) + k * 0.3), x = ri(lerp(x0, 214 - k * 16, u)); R.actor(def, x, 152, t, { dir: 1, anda: u > 0 && u < 1, sorpresa: u > 0.85 }); }
   // Kynes en primer término: señala, se despide y se vuelve hacia los soldados
   const vuelve = t > en('kynes', 0.7120), k = R.actor(T.DR.kynesDR, 150, 166, t, { dir: vuelve ? -1 : 1, dedo: t > en('kynes', 0.5268) && t < en('kynes', 0.6465), brazos: t > en('kynes', 0.6665) && t < en('kynes', 0.7064) && Math.sin(t * 9) > -0.5, triste: vuelve, habla: t < en('kynes', 0.6226) ? habla(t, en('kynes', 0.5268)) : 0 });
   // la arena que el viento arrastra por delante
   arenaVuela(t, [[118, 5, 0.022, 0.061, 1.9], [134, 8, 0.016, 0.05, 3.7]], 16, H('#ffc890'), -1, 8);
+  // primer término: dos matas secas, la lagartija que asoma a la roca grande y la arena rasante que arrastra el viento
+  mataSeca(36, 177, t, 1.4); mataSeca(272, 178, t + 1, 1.2);
+  { const lu = Math.sin(t * 1.1) > 0.2 ? 1 : 0, lx = 296 - lu * 5, ly = 167; R.linea(lx, ly, lx + 6, ly, K); R.linea(lx + 1, ly - 1, lx + 5, ly - 1, H('#9a6a3a')); R.pset(lx, ly - 1, K); R.pset(lx + 1, ly - 2, H('#e89058')); R.linea(lx + 6, ly, lx + 11, ly + 1, H('#5a3428')); }
+  for (let k = 0; k < 10; k++) { const u = (t * (0.35 + hh(k, 1, 23) * 0.3) + hh(k, 2, 23)) % 1, x = 330 - u * 360, y = ri(156 + hh(k, 3, 23) * 22), L = 5 + ri(hh(k, 4, 23) * 8); for (let i = 0; i < L; i++) tin(x + i, y + (i > L * 0.6 ? 1 : 0), H('#f0b070'), 0.35 * Math.sin(u * Math.PI) * (1 - i / L)); }
   memoria(t);
 };
 

@@ -766,7 +766,11 @@ const s17 = (t) => {
   for (let k = 0; k < 30; k++) { const u = (t * 1.3 + hh(k, 1, 257)) % 1, xc = NX - LEN + 12; tin(xc + (hh(k, 2, 257) - 0.5) * 24 - u * 14, 164 - u * 12, H('#e0b880'), 0.7 * (1 - u)); }
   // las ráfagas de arena que cruzan por delante, de derecha a izquierda
   for (let k = 0; k < 60; k++) { const u = (t * 2.4 + hh(k, 1, 243)) % 1, y = ri(60 + hh(k, 2, 243) * 120), x = ri(350 - u * 400); R.linea(x, y, x + 6 + ri(hh(k, 3, 243) * 10), y, k % 3 ? H('#d8a870') : H('#f0d0a0')); }
-  if (fl > 0) for (let y = 0; y < 180; y += 1) for (let x = (y & 1); x < 320; x += 2) tin(x, y, H('#fff8f0'), fl * 0.55);
+  // el destello: trama de damero en todo el cuadro; detrás de Atom (desde x 254 e y 60) el damero se funde poco a poco en
+  // un velo liso de la misma luz media, para que no le deje bordes detrás
+  if (fl > 0) { const wA = (x, y) => cl1((x - 254) / 16) * cl1((60 - y) / 10);
+    for (let y = 0; y < 180; y += 1) for (let x = (y & 1); x < 320; x += 2) { const w = x >= 254 && y < 60 ? wA(x, y) : 0; if (w < 1) tin(x, y, H('#fff8f0'), fl * 0.55 * (1 - w)); }
+    for (let y = 0; y < 60; y++) for (let x = 254; x < 320; x++) { const w = wA(x, y); if (w > 0) tin(x, y, H('#fff8f0'), fl * 0.275 * w); } }
 };
 const efectos = [[⟨0.3⟩, 'viento'], [⟨3.4⟩, 'trueno'], [⟨5.3⟩, 'brillo'], [⟨7.6⟩, 'whoosh'], [⟨9.8⟩, 'whoosh'], [⟨11.2⟩, 'tapestop'], [⟨13.45⟩, 'boom'], [⟨15.8⟩, 'pasos'],
   [⟨17.25⟩, 'burbujas'], [⟨18.82⟩, 'golpecito'], [⟨19.5⟩, 'pasos'], [⟨21.3⟩, 'pasos'], [⟨24.85⟩, 'burbujas'], [⟨25.4⟩, 'brillo'], [⟨26.6⟩, 'brillo'], [⟨28.75⟩, 'whoosh'], [⟨29.8⟩, 'brillo'],
@@ -799,7 +803,8 @@ E['dr-sur'] = ('El sur y el Agua de Vida', '''// DR-SUR (frases 23–25), sin ca
 //     boquete (sin muertos); en la loma, Paul, Gurney y dos Fremen se agachan, uno señala la brecha y otra alza los brazos;
 // 17. «while hundreds»: dentro de la tormenta: NUESTRO gusano enorme en arco (anillos que corren, la cabeza hundida en la
 //     ola de proa) con Stilgar, Chani y un Fremen de pie en el lomo, capas al viento y garfios clavados; dos gusanos
-//     lejanos con jinetes; en «worms» se encabrita y el Fremen alza los brazos; en «storm» relámpago y se agachan.''',
+//     lejanos con jinetes; en «worms» se encabrita y el Fremen alza los brazos; en «storm» relámpago y se agachan. Detrás
+//     de Atom, el cielo queda tranquilo: los rollos de polvo se apagan antes y el destello va liso, sin damero.''',
                  _hornea('dr-sur', COMUN + MIS + SUR1 + SUR2 + SUR3 + SUR4 + SUR5 + SUR6))
 
 # ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -927,10 +932,21 @@ const cuchillo = (x, y, dir, t = 0) => { R.linea(x - dir, y + 1, x + dir * 2, y 
 const chispa = (x, y, t, a) => { const u = tramo(t, a, a + 0.35); if (u <= 0 || u >= 1) return; R.halo(x, y, 6 * (1 - u) + 2, RAM('#2a2a3a', '#8a8aa8', '#fff8e0'), 1.4); for (let k = 0; k < 10; k++) { const q = k / 10 * 6.28, r = 2 + u * 12; R.pset(ri(x + Math.cos(q) * r), ri(y + Math.sin(q) * r * 0.8 + u * u * 6), k % 2 ? H('#fff4c0') : H('#ffb040')); } };
 const tienda = (x0, t) => { for (let y = 84; y < 180; y++) { const x1 = ri(x0 + 18 + (y - 84) * 0.42); for (let x = 0; x <= x1; x++) R.pset(x, y, rampa(RAM('#2a2a36', '#3e3e50', '#56566c', '#707088'), 2 + Math.sin(x * 0.5 + y * 0.02) * 0.6 - (x1 - x < 3 ? 1.2 : 0) + (hh(x >> 1, y >> 2, 340) - 0.5) * 0.4 - (y - 84) * 0.006, x, y)); R.pset(x1, y, H('#c8a040')); R.pset(x1 - 1, y, H('#8a6a2a')); }
   for (let x = 0; x < 64; x++) { R.pset(x, 84 + ri(x * 0.15), H('#c8a040')); } for (let y = 130; y < 180; y += 6) R.pset(x0 + 18 + ri((y - 84) * 0.42) - 4, y, H('#2a2a36')); R.linea(x0 + 4, 92, x0 + 50, 180, H('#8a7458')); };
-const atomTapa = (x, s, t) => { const cierra = (t > ⟨17.4⟩ && t < ⟨17.95⟩) || (t > ⟨18.6⟩ && t < ⟨19.1⟩), tiembla = cierra ? ri(Math.sin(t * 40)) : 0;
-  const a = AT.atom(R, x + tiembla, s, t, { s: 2, dir: 1, pose: 'quieto', cara: 'sorpresa' }); const [cx, cy] = a.centro;
-  for (const d of [-1, 1]) { const hx = ri(cx + d * 6 + tiembla), hy = ri(cy - 2); R.rect(hx - 4, hy - 4, hx + 4, hy + 5, K); R.rect(hx - 3, hy - 3, hx + 3, hy + 4, H('#f4ecd8')); R.rect(hx - 3, hy + 3, hx + 3, hy + 4, H('#d8ccb0'));
-    if (!cierra) for (const gx of [-1, 1]) R.linea(hx + gx, hy - 3, hx + gx, hy + 1, K); R.rect(hx - 4, hy + 5, hx + 4, hy + 8, K); R.rect(hx - 3, hy + 5, hx + 3, hy + 7, H('#e8dcc0')); } };
+// el gag (desde la pasada de calidad, con las manos del canon): Atom asoma junto a la tienda con los brazos canónicos
+// (T.brazo desde los hombros, los codos metidos tras la lona) y las manos de 14 px delante de los ojos; entre golpes las
+// separa y mira por la rendija (se le ven los ojos), y en cada choque las junta de golpe y tiembla. Los
+// bracitos del sprite se borran (se repone lo que había debajo) para que no tenga cuatro manos
+const atomTapa = (x, s, t) => { const c = Math.max(ent(t, ⟨17.25⟩, ⟨17.4⟩) * (1 - ent(t, ⟨17.95⟩, ⟨18.3⟩)), ent(t, ⟨18.45⟩, ⟨18.6⟩) * (1 - ent(t, ⟨19.1⟩, ⟨19.45⟩)));
+  const cierra = c > 0.6, tiembla = cierra ? ri(Math.sin(t * 40)) : 0, B = R.buf, antes = B.slice();
+  const a = AT.atom(R, x + tiembla, s, t, { s: 2, dir: 1, pose: 'quieto', cara: 'sorpresa' }), cx = ri(a.centro[0]), cy = ri(a.centro[1]);
+  const BR = new Set([H('#1a1424'), H('#f4e6c8'), H('#ffffff')]);
+  for (let y = cy + 3; y <= Math.min(179, cy + 16); y++) for (let xx = Math.max(0, cx - 18); xx <= Math.min(319, cx + 18); xx++) { const dx = xx - cx + 0.5, dy = y - cy + 0.5, i = y * 320 + xx;
+    if (dx * dx + dy * dy < 110 || (y >= cy + 8 && Math.abs(dx) <= 7.5)) continue; if (BR.has(B[i])) B[i] = antes[i]; }
+  // las manos: abiertas, una rendija de 10 px entre las puntas de los dedos (se ven los dos ojos) (tiemblan un poco, nerviosas); cerradas, se solapan
+  const ab = 1 - c, j = cierra ? 0 : ri(Math.sin(t * 5) * 0.7), hy = cy - 1;
+  const xl = ri(cx - 12 - ab * 5) + tiembla, xr = ri(cx + 12 + ab * 7) + tiembla;
+  T.brazo(R, cx - 8, cy + 6, xl, hy + j, '#f4e6c8', 1, { codo: [cx - 18, cy + 9], sombra: false, puno: '#ffffff' });
+  T.brazo(R, cx + 8, cy + 6, xr, hy - j, '#f4e6c8', -1, { codo: [cx + 18, cy + 9], sombra: false, puno: '#ffffff' }); };
 const d4 = (t) => {
   const o = { encuadre: 'duelo', camara: 'cerca', corro: 0.4 + 0.5 * (pop(t, ⟨17.8⟩, 0.8) + pop(t, ⟨18.75⟩, 0.8)) };
   T.campo(R, t, o);
@@ -1100,8 +1116,8 @@ E['dr-duelo'] = ('El duelo y la guerra santa', '''// DR-DUELO (frases 26–27), 
 // 3. «Because»: el cielo de la noche: dos anillos se funden en una corona («takes it»); las naves, claras a la luz de la
 //    luna, esperan en órbita, encienden sus luces en «Great Houses» y las lanzaderas van y vienen entre ellas;
 // 4. «he fights»: el duelo en siluetas a contraluz contra la luna: se rondan; en «knives» Feyd salta con el cuchillo en
-//    alto (choque y chispa); en «champion» Paul se lanza bajo (otra chispa); las hojas brillan; GAG: Atom mira tras una
-//    tienda con los dedos abiertos;
+//    alto (choque y chispa); en «champion» Paul se lanza bajo (otra chispa); las hojas brillan; GAG: Atom asoma junto a una
+//    tienda con las manos canónicas delante de los ojos y mira por la rendija entre los dedos; en cada choque las junta;
 // 5. «wins»: el claro: Paul alza el cuchillo, el corro ruge; Irulan se acerca y en «agrees» hace una reverencia honda
 //    (el tronco y la cabeza) y señala a su padre; en «spares» Paul baja el cuchillo;
 // 6. «The Great Houses» (golpe «guerra»): la flota alrededor del planeta: luces rojas y motores en «refused»;

@@ -245,6 +245,33 @@ const baronG = (x, s, t, o = {}, rim = hex('#c8b4dc'), ra = 0.6) => { x = Math.r
 };
 // la copa de vino del barón (en su mano)
 const copaB = (x, y, t) => { x = Math.round(x); y = Math.round(y); R.rect(x - 2, y - 7, x + 2, y - 2, K); R.rect(x - 1, y - 6, x + 1, y - 3, hex('#c8ccd8')); R.rect(x - 1, y - 6, x + 1, y - 5 + (Math.sin(t * 3) > 0.6 ? 1 : 0), hex('#6a1a2a')); R.pset(x - 1, y - 6, hex('#ffffff')); R.linea(x, y - 2, x, y, K); R.rect(x - 2, y + 1, x + 2, y + 1, K); };
+// EL BARÓN A ESCALA (planos 6 y 7: domina el cuadro): se pinta a escala 1 en su búfer (con la copa en la mano, para que
+// crezca con él), se pega a escala S y se le pone el filo de luz de 1 px ya a escala; debajo, los chorros de los dos
+// suspensores (A), que tiemblan. x, s como R.actor a escala 1 (s es el bajo de la túnica; el centro de la túnica queda
+// en x + 7·S). o.copa: lo que sube la copa (px a escala 1; undefined = sin copa). Devuelve la cabeza y la mano a escala.
+let BAR_E = null;
+const baronE = (x, s, t, o = {}, S = 2, rim = hex('#c8b4dc'), ra = 0.6) => { x = Math.round(x); s = Math.round(s);
+  if (!BAR_E) BAR_E = R.nuevo();
+  const W = 32, HH = 43, cx = 8, sy = 41, dir = o.dir ?? 1;
+  for (let y = 0; y < HH; y++) BAR_E.fill(0, y * 320, y * 320 + W);
+  const prev = R.usar(BAR_E); const r = R.actor(BARON, cx, sy, t, { quieto: true, ...o });
+  const mx = dir > 0 ? cx + 18 : cx - 4, my = sy - 9;
+  if (o.copa !== undefined) copaB(mx, my - Math.round(o.copa), t);
+  R.usar(prev);
+  const X0 = x - cx * S, Y0 = s - sy * S, b = BAR_E, B = R.buf;
+  const lleno = (px, py) => { const i = Math.floor((px - X0) / S), j = Math.floor((py - Y0) / S); return i >= 0 && i < W && j >= 0 && j < HH && b[j * 320 + i] !== 0; };
+  for (let j = 0; j < HH; j++) for (let i = 0; i < W; i++) { const v = b[j * 320 + i]; if (v) R.rect(X0 + i * S, Y0 + j * S, X0 + i * S + S - 1, Y0 + j * S + S - 1, v); }
+  // el filo de luz (la túnica negra no se pierde contra el basalto)
+  for (let py = Math.max(0, Y0 - 1); py <= Math.min(179, Y0 + HH * S); py++) for (let px = Math.max(0, X0 - 1); px <= Math.min(319, X0 + W * S); px++) {
+    if (lleno(px, py)) continue;
+    if (lleno(px - 1, py) || lleno(px + 1, py) || lleno(px, py - 1) || lleno(px, py + 1)) B[py * 320 + px] = mez(B[py * 320 + px], rim, ra); }
+  // los chorros de los suspensores: dos conos de luz azul que tiemblan bajo el bajo de la túnica
+  if (o.chorro !== 0) { const f = o.chorro ?? 1;
+    for (const dx of [1, 13]) { const xx = X0 + (cx + (dir > 0 ? dx : 14 - dx)) * S + S / 2;
+      for (let k = 1; k < 8 * S; k++) { const w = 1 + k * 0.3, a = (0.9 - k / (8 * S) * 0.8) * f;
+        for (let q = -w; q <= w; q += 1) luz(xx + q + (Math.sin(t * 17 + k + dx) > 0.4 ? 1 : 0), s + 1 + k, Math.abs(q) < w * 0.35 ? hex('#d8f0ff') : hex('#6ab8ff'), a * (1 - Math.abs(q) / (w + 1))); } } }
+  return { cabeza: r.cabeza ? [X0 + r.cabeza[0] * S, Y0 + r.cabeza[1] * S] : null, mano: [X0 + mx * S, Y0 + my * S] };
+};
 
 // ═══ 1 · EL PASILLO DEL ESCUDO (interior pasillo general), de noche: Yueh entra por el arco y se para ante el panel; en
 //     «because» mira atrás (un centinela cruza el otro pasillo); el guardia del panel le saluda sonriendo y se va; en
@@ -449,14 +476,16 @@ const p5 = (t) => {
 };
 
 // ═══ 6 · LA SALA DEL BARÓN (giedi mesa general): dos soldados traen a Leto atado por la derecha («dragged»), lo llevan al
-//     fondo de la mesa y lo sientan en la silla alta; el barón, ENORME, espera en su sillón de primer término con la copa;
+//     fondo de la mesa y lo sientan en la silla alta; el barón, ENORME (a doble escala, baronE), espera en su sillón de
+//     primer término con la copa;
 //     en «Baron Vladimir Harkonnen» se eleva flotando del sillón (los suspensores, su sombra en el suelo), se aparta un
 //     poco y sonríe; un criado retira la jarra y un guardia de la puerta se cuadra ═══
 const p6 = (t) => {
   const o = { encuadre: 'mesa', gas: 0 };
   T.giedi(R, t, o);
-  // un criado con la jarra que cruza al fondo, por detrás de la mesa, y se va al ver entrar a los soldados
-  { const c = ruta(t, [[P6 + 0.05, 84, 124], [⟨28.4⟩, 62, 124], [⟨29.7⟩, -24, 124]], false); if (c.x > -22) { const r = R.actor(DR.harkonnenDR, c.x, 124, t, { dir: c.mv ? -1 : 1, anda: c.mv, sostiene: true, sorpresa: t > ⟨28.1⟩ && t < ⟨28.6⟩, pal: { C: hex('#5a5462'), c: hex('#3a3442'), W: hex('#8a8494') } });
+  // un criado con la jarra que cruza al fondo, por detrás de la mesa, se aparta al ver entrar a los soldados y espera junto
+  // a la silla del fondo; en «Baron» se vuelve hacia su amo (no pasa por detrás de la cabeza del barón)
+  { const c = ruta(t, [[P6 + 0.05, 100, 124], [⟨28.0⟩, 108, 124], [⟨29.2⟩, 128, 122]], false); { const r = R.actor(DR.harkonnenDR, c.x, c.s, t, { dir: c.mv ? 1 : t > ⟨30.0⟩ ? -1 : 1, anda: c.mv, sostiene: true, sorpresa: (t > ⟨28.1⟩ && t < ⟨28.6⟩) || (t > ⟨30.1⟩ && t < ⟨30.7⟩), pal: { C: hex('#5a5462'), c: hex('#3a3442'), W: hex('#8a8494') } });
     R.rect(r.mano[0] - 2, r.mano[1] - 5, r.mano[0] + 2, r.mano[1], K); R.rect(r.mano[0] - 1, r.mano[1] - 4, r.mano[0] + 1, r.mano[1] - 1, hex('#c8963a')); R.pset(r.mano[0] - 1, r.mano[1] - 4, hex('#ffe8a0')); } }
   const L = ruta(t, [[P6 + 0.05, 332, 150], [⟨28.95⟩, 196, 150], [⟨29.35⟩, 186, 140], [⟨30.25⟩, 153, 120]], false);
   const sentado = t >= ⟨30.25⟩;
@@ -466,16 +495,21 @@ const p6 = (t) => {
   const g1 = ruta(t, [[P6 + 0.05, 352, 150], [⟨29.1⟩, 214, 150]], false), g2 = ruta(t, [[P6 + 0.05, 374, 150], [⟨29.3⟩, 240, 150]], false);
   R.actor(DR.harkonnenDR, g1.x, 150, t, { dir: -1, anda: g1.mv, dedo: t > ⟨29.4⟩ && t < ⟨30.2⟩ });
   R.actor(DR.harkonnenDR, g2.x, 150, t, { dir: g2.mv ? -1 : t > ⟨30.4⟩ ? 1 : -1, anda: g2.mv, enfado: t > ⟨30.4⟩ });
-  // el barón: sentado (asoma por encima del respaldo) hasta «Baron»; se eleva y se aparta del sillón, flotando
-  const sube = tramo(t, ⟨30.0⟩, ⟨30.9⟩), e = sube * sube * (3 - 2 * sube), bob = sube > 0 ? Math.sin((t - ⟨30.0⟩) * 2.4) * 1.5 * e : 0;
-  const bx = Math.round(lerp(64, 84, e)), bs = Math.round(lerp(174, 150, e) + bob);
-  if (sube > 0) sombra(bx + 8, 176, Math.round(lerp(13, 9, e)), 0.5 * e);
-  const rb = baronG(bx, bs, t, { dir: 1, sonrisa: t > ⟨30.5⟩, habla: t > ⟨31.0⟩ && t < ⟨31.6⟩ && Math.sin(t * 9) > 0 }, hex('#e8b88a'), 0.55);
-  if (rb) copaB(rb.mano[0], rb.mano[1] - Math.round(tramo(t, ⟨31.0⟩, ⟨31.3⟩) * 4 * (1 - tramo(t, ⟨31.6⟩, ⟨31.9⟩))), t);
+  // el barón, a doble escala (domina el primer término): sentado, asoma enorme por encima del respaldo y desborda el
+  // sillón (respira); en «Baron» se eleva flotando por encima de su sillón (se ve el hueco), con los chorros de los
+  // suspensores que iluminan el respaldo y su sombra en el suelo; sonríe y brinda
+  const sube = tramo(t, ⟨30.0⟩, ⟨30.9⟩), e = sube * sube * (3 - 2 * sube), bob = sube > 0 ? Math.sin((t - ⟨30.0⟩) * 2.4) * 3 * e : (Math.sin(t * 1.7) > 0.4 ? 1 : 0);
+  const bx = Math.round(lerp(58, 60, e)), bs = Math.round(lerp(190, 136, e) + bob);
+  if (sube > 0) sombra(bx + 14, 176, Math.round(lerp(26, 22, e)), 0.5 * e);
+  baronE(bx, bs, t, { dir: 1, sonrisa: t > ⟨30.5⟩, habla: t > ⟨31.0⟩ && t < ⟨31.6⟩ && Math.sin(t * 9) > 0, chorro: e, copa: tramo(t, ⟨31.0⟩, ⟨31.3⟩) * 4 * (1 - tramo(t, ⟨31.6⟩, ⟨31.9⟩)) }, 2, hex('#e8b88a'), 0.55);
   T.giediDelante(R, t, { ...o, pieza: 'primer' });
+  // la luz azul de los suspensores sobre el respaldo y el polvo que levantan alrededor del sillón
+  if (sube > 0) { for (let y = 150; y < 168; y++) for (let x = 54; x <= 90; x++) { const d = Math.min(Math.abs(x - (bx + 3)), Math.abs(x - (bx + 27))); luz(x, y, hex('#8ad0ff'), Math.max(0, 0.5 - d * 0.05 - (y - 150) * 0.025) * e * (0.8 + Math.sin(t * 17) * 0.2)); }
+    for (let k = 0; k < 12; k++) { const v = (t * 1.1 + k / 12) % 1; luz(bx + 14 + Math.cos(k * 2.4) * (24 + v * 16), 176 - v * 6, hex('#a8c8e8'), 0.5 * e * (1 - v)); } }
 };
 
-// ═══ 7 · LA SILLA DEL FONDO (giedi mesa silla): Leto sentado; el barón ENORME entra flotando por la izquierda en «floats»
+// ═══ 7 · LA SILLA DEL FONDO (giedi mesa silla): Leto sentado; el barón ENORME (a doble escala, más cerca de la cámara que
+//     la mesa) entra flotando por la izquierda en «floats»
 //     (su sombra en el suelo, los suspensores azules) y se planta ante la mesa; un guardia se aparta a su paso; en «Yueh has
 //     fitted him» sale el bocadillo con el diente falso, que en «poison gas» enciende su corazón verde; Leto aprieta los
 //     dientes y el barón brinda ═══
@@ -486,10 +520,11 @@ const p7 = (t) => {
   R.actor(DR.harkonnenDR, 238, 150, t, { dir: -1, dedo: t > ⟨35.0⟩ && t < ⟨35.6⟩ }); R.actor(DR.harkonnenDR, g2.x, 150, t, { dir: -1, anda: g2.mv, sorpresa: t > ⟨32.9⟩ && t < ⟨33.4⟩ });
   R.actor(PA.leto, 160, 150, t, { dir: -1, enfado: t > ⟨37.0⟩, sorpresa: t > ⟨32.6⟩ && t < ⟨33.1⟩ });
   T.giediDelante(R, t, o);
-  const u = tramo(t, P7 + 0.05, ⟨33.6⟩), e = 1 - (1 - u) ** 2, bx = Math.round(lerp(-28, 40, e)), lift = Math.round(lerp(4, 16, tramo(t, ⟨32.8⟩, ⟨33.8⟩)) + Math.sin(t * 2.3) * 1.5);
-  if (bx > -24) { sombra(bx + 8, 153, Math.max(6, 13 - lift * 0.3), 0.5);
-    const rb = baronG(bx, 150 - lift, t, { dir: 1, sonrisa: t > ⟨33.0⟩, habla: t > ⟨33.1⟩ && t < ⟨33.8⟩ && Math.sin(t * 9) > 0, enfado: t > ⟨36.9⟩ }, hex('#d8c8e8'), 0.6);
-    if (rb) copaB(rb.mano[0], rb.mano[1] - Math.round(tramo(t, ⟨37.0⟩, ⟨37.3⟩) * 5), t); }
+  // el barón, a doble escala y más cerca de la cámara que la mesa: entra flotando por la izquierda en «floats», sube y se
+  // mece; su sombra en el suelo de delante, los chorros de los suspensores; brinda en «poison gas»
+  const u = tramo(t, P7 + 0.05, ⟨33.6⟩), e = 1 - (1 - u) ** 2, bx = Math.round(lerp(-70, 30, e)), lift = lerp(4, 16, tramo(t, ⟨32.8⟩, ⟨33.8⟩)) + Math.sin(t * 2.3) * 1.5;
+  if (bx > -60) { sombra(bx + 14, 174, Math.round(Math.max(12, 24 - lift * 0.6)), 0.5);
+    baronE(bx, Math.round(172 - lift * 2), t, { dir: 1, sonrisa: t > ⟨33.0⟩, habla: t > ⟨33.1⟩ && t < ⟨33.8⟩ && Math.sin(t * 9) > 0, enfado: t > ⟨36.9⟩, copa: tramo(t, ⟨37.0⟩, ⟨37.3⟩) * 5 }, 2, hex('#d8c8e8'), 0.6); }
   const a = tramo(t, ⟨34.5⟩, ⟨34.8⟩) * (1 - tramo(t, ⟨37.2⟩, ⟨37.5⟩)), verde = t > ⟨36.85⟩ ? 1 : 0;
   bocadilloP(180, 62, 214, 98, 172, 120, a, (x0, y0) => { R.rect(x0, y0, x0 + 32, y0 + 34, hex('#f8f4ea')); diente(x0 + 6, y0 + 4, 2, t, verde); });
 };
@@ -1269,9 +1304,11 @@ E['dr-traicion'] = ('La traición', '''// DR-TRAICION (frases 11–13), sin cart
 //    «Sardaukar» las grises; un centinela las señala y el otro toca la campana;
 // 5. el patio del palacio (fondo local), corta en «the most feared»: desfilan los Sardaukar; en «who supposedly» el
 //    abanderado da la vuelta al estandarte: la corona se vuelve el triángulo negro;
-// 6. la sala del barón (giedi mesa general), corta en «The duke»: traen a Leto atado y lo sientan; el criado se escabulle; el
-//    barón, enorme, se eleva flotando de su sillón en «Baron» y brinda;
-// 7. la silla (giedi mesa silla), corta en «a huge man»: el barón, enorme, entra flotando con su sombra; un guardia se aparta;
+// 6. la sala del barón (giedi mesa general), corta en «The duke»: traen a Leto atado y lo sientan al otro extremo; el criado se
+//    aparta junto a la silla del fondo; el barón, a doble escala en primer término (desborda su sillón), se eleva flotando en «Baron» con su sombra
+//    y los chorros de los suspensores, y brinda;
+// 7. la silla (giedi mesa silla), corta en «a huge man»: el barón, a doble escala y delante de la mesa, entra flotando con su
+//    sombra y sus suspensores; un guardia se aparta;
 //    el bocadillo del diente, verde en «poison gas»;
 // 8. la mesa de cerca (fondo local), corta en «so he can»: las manos atadas; en «bites down» tiembla todo y entra el gas;
 // 9. la bóveda (fondo local), corta en «the Baron rises»: el barón, enorme, sube y sale por el óculo; la niebla se traga a los
