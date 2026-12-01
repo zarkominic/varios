@@ -282,6 +282,10 @@ const orniM = (x, y, t, dir = 1, o = {}) => { x = ri(x); y = ri(y); const X = (u
   R.pset(X(-21), y - 6, Math.floor(t * 2.5) % 2 ? H('#ff3a2a') : H('#6a1a1a'));
 };
 
+// un tóptero lejano de patrulla (centro en x, y; dir): cuerpo, cola, cabina que brilla y las alas que baten
+const topteroL = (x, y, t, dir = 1) => { x = ri(x); y = ri(y); const X = (u) => x + u * dir, a = Math.sin(t * 40) > 0 ? -2 : 1;
+  R.linea(X(-3), y - 1, X(5), y - 1, K); R.linea(X(-3), y, X(5), y, H('#8a8478')); R.linea(X(-8), y - 1, X(-3), y - 1, K); R.pset(X(-8), y - 2, K); R.pset(X(4), y - 1, H('#4a98d0'));
+  R.linea(X(-1), y - 2, X(-5), y - 2 + a, H('#d8d0bc')); R.linea(X(2), y - 2, X(6), y - 2 + a, H('#d8d0bc')); R.pset(X(-8), y - 3, Math.floor(t * 3) % 2 ? H('#ff3a2a') : H('#6a1a1a')); };
 // ── M13 · SIN ESPECIA NO VUELA NADA (fondo local, el campo de aterrizaje de Arrakeen al anochecer): el indicador del silo
 // de especia baja de 100 a 0; en «wobble» se tambalea la pila de cajas y la de arriba cae; en «nothing flies» el
 // ornitóptero bate las alas, se levanta un palmo, tose humo y vuelve a caer; el oficial y el piloto se miran ──
@@ -310,33 +314,49 @@ const m13fondo = () => {
 };
 const m13 = (t) => {
   capa('m13', m13fondo);
-  nubes(t, [0, 22, 319, 70], [H('#f6be8a'), H('#c4706a'), H('#62305a')], [[40, 30, 50, 2], [200, 44, 40, 3.4], [120, 58, 30, 5]]);
+  // el cielo del ocaso en tres términos: las primeras estrellas arriba, la luna fina, jirones altos y lentos encendidos
+  // por debajo, nubes medias y nubes bajas más rápidas
+  const T0 = (60.379), dt = t - T0;
+  titilan(t, 40, 26, 13, H('#e8e0ff'), 80, 270);
+  { const lx = 238, ly = 26; R.disco(lx, ly, 4, H('#f8ecd0')); R.disco(lx + 2, ly - 1, 4, H('#2e2048')); R.pset(lx - 3, ly, H('#ffffff')); }
+  for (const [x, y, w] of [[70, 28, 60], [150, 36, 80], [196, 22, 50], [104, 44, 46]]) { const x0 = ri(x + dt * 0.8); for (let i = 0; i < w; i++) { const xx = x0 + i; if (xx > 270 || xx < 74) continue; const a = Math.sin(i / w * Math.PI) * 0.7, yy = y + ri(Math.sin(i * 0.15 + x) * 1.2); tin(xx, yy, H('#f0a07a'), a); tin(xx, yy + 1, H('#7a3a5a'), a * 0.6); if (i % 3 === 0) tin(xx, yy - 1, H('#ffd8a8'), a * 0.5); } }
+  R.recorte([74, 22, 319, 74]); for (const [x, y, w] of [[150, 50, 34], [212, 46, 28]]) nube3(ri(x + dt * 1.6), y, w, [H('#ffcc96'), H('#d0786a'), H('#6a3460')]); R.recorte(null);
+  nubes(t, [74, 46, 319, 72], [H('#f6be8a'), H('#c4706a'), H('#62305a')], [[40, 56, 50, 3.2], [210, 62, 40, 3.2], [330, 58, 36, 3.2]]);
+  nubes(t, [74, 50, 319, 74], [H('#e8986a'), H('#9a4a5a'), H('#4a2448')], [[120, 66, 30, 6], [280, 68, 26, 6]]);
   for (let k = 0; k < 3; k++) pajaro(ri(90 + k * 10 + t * 5), 48 + (k % 2) * 4, t, H('#1e1630'), k);
+  // un tóptero sin especia baja renqueando sobre la ciudad, soltando humo, a posarse
+  { const u = tramo(t, T0, T0 + 4.2), x = lerp(262, 150, u), y = lerp(52, 70, u * u) + Math.sin(t * 6) * 1.5; R.recorte([0, 0, 319, 74]); topteroL(x, y, t, -1); for (let k = 0; k < 5; k++) { const v = (t * 0.9 + k / 5) % 1; tin(x + 9 + v * 10, y - 1 - v * 4, H('#3a3034'), 0.6 * (1 - v)); } R.recorte(null); }
+  // la manga de viento del borde del campo y las luces de pista, que parpadean en cadena alrededor del círculo y a lo
+  // largo del borde del fondo; el polvo que el viento arrastra por las losas
+  { const mx = 150, my = 96, fl = Math.sin(t * 5) * 1.2; R.linea(mx, my, mx, my - 14, K); R.pset(mx + 1, my - 14, H('#8a8a94')); for (let i = 0; i < 7; i++) { const yy = ri(my - 14 + i * 0.25 + Math.sin(t * 7 + i * 0.8) * fl * (i / 7)); R.pset(mx + 1 + i, yy, i % 2 ? H('#f0f0e8') : H('#e86a2a')); R.pset(mx + 1 + i, yy + 1, i % 2 ? H('#c8c8c0') : H('#a8441a')); } }
+  for (let k = 0; k < 12; k++) { const a = k / 12 * 6.283, x = ri(176 + Math.cos(a) * 34 * 1.6), y = ri(150 + Math.sin(a) * 34 / 1.6); if (x > 186 && x < 318 && y < 140) continue; const on = (Math.floor(t * 6) % 12) === k || (Math.floor(t * 6) + 6) % 12 === k; R.pset(x, y, on ? H('#fff0a0') : H('#8a5a2a')); if (on) { tin(x - 1, y, H('#ffd060'), 0.6); tin(x + 1, y, H('#ffd060'), 0.6); tin(x, y - 1, H('#ffd060'), 0.5); } }
+  for (let k = 0; k < 9; k++) { const x = 84 + k * 12, y = 100, on = Math.sin(t * 4 - k * 0.7) > 0.3; R.pset(x, y, on ? H('#ff6a4a') : H('#5a2a2a')); if (on) tin(x, y - 1, H('#ff8a6a'), 0.5); }
+  for (let k = 0; k < 26; k++) { const u = (t * (0.25 + hh(k, 3, 81) * 0.2) + hh(k, 1, 81)) % 1, x = ri(-10 + u * 340), y = ri(104 + hh(k, 2, 81) * 72 + Math.sin(t * 3 + k) * 2); tin(x, y, H('#d8b484'), 0.5); tin(x - 1, y, H('#d8b484'), 0.3); tin(x - 2, y + (k % 2), H('#b49876'), 0.2); }
   // el nivel de especia del indicador, que baja, y su cifra
-  const nivel = 1 - ent(t, (60.5), (63.2)), top = ri(145 - nivel * 92);
+  const nivel = 1 - ent(t, (60.499), (63.200)), top = ri(145 - nivel * 92);
   for (let y = top; y <= 145; y++) for (let x = 61; x <= 69; x++) R.pset(x, y, x < 63 ? H('#ffc070') : rampa(RAM('#a8481a', '#d86a2a', '#f09a3a'), 1.2 + Math.sin(y * 0.7 + t * 6) * 0.4, x, y));
   if (nivel > 0.05) R.linea(61, top, 69, top, H('#fff0b0'));
   R.numero(String(ri(nivel * 100)), 92, 52, { tam: 16, centro: true }); if (nivel < 0.2) R.pset(63, 144, Math.floor(t * 6) % 2 ? H('#ff3a2a') : H('#6a1a1a'));
   // la pila de cajas de especia que se tambalea en «wobble»; la de arriba cae
-  const tamb = t > (61.3) ? Math.sin((t - (61.3)) * 18) * Math.max(0, 1 - (t - (61.3)) * 0.6) : 0, cae = tramo(t, (61.9), (62.3));
+  const tamb = t > (61.300) ? Math.sin((t - (61.300)) * 18) * Math.max(0, 1 - (t - (61.300)) * 0.6) : 0, cae = tramo(t, (61.900), (62.300));
   const caja = (x, y, dx = 0) => { x = ri(x + dx); R.rect(x, y, x + 16, y + 12, K); R.rect(x + 1, y + 1, x + 15, y + 11, H('#8a6a44')); R.linea(x + 1, y + 1, x + 15, y + 1, H('#b8946a')); R.linea(x + 1, y + 6, x + 15, y + 6, H('#6a4a2e')); R.disco(x + 8, y + 7, 2, H('#e88a3a')); R.pset(x + 8, y + 4, H('#e88a3a')); };
   caja(92, 140); caja(110, 140); caja(101, 128, ri(tamb * 1.5));
   if (cae <= 0) caja(101, 116, ri(tamb * 3)); else { const x = lerp(101 + tamb * 3, 128, cae), y = lerp(116, 140, cae * cae); caja(x, ri(y)); if (cae >= 1) for (let k = 0; k < 6; k++) tin(130 + k * 3, 152, H('#e8a050'), 0.6); }
   // el ornitóptero: en «nothing flies» bate, sube un palmo, tose humo y vuelve a caer
-  const ar = tramo(t, (63.32), (64.4)), lift = ar > 0 && ar < 1 ? Math.sin(Math.min(1, ar * 1.6) * Math.PI) * 7 : 0;
+  const ar = tramo(t, (63.320), (64.399)), lift = ar > 0 && ar < 1 ? Math.sin(Math.min(1, ar * 1.6) * Math.PI) * 7 : 0;
   orniM(170, ri(146 - lift), t, -1, { bate: ar > 0 && ar < 0.85 ? 1 : 0 });
-  if (ar > 0.3) for (let k = 0; k < 10; k++) { const u = ((t - (63.6)) * 0.8 + k / 10) % 1; if (u < 0) continue; tin(186 + u * 18 + Math.sin(k) * 3, 140 - u * 22, H('#3a3034'), 0.7 * (1 - u)); }
+  if (ar > 0.3) for (let k = 0; k < 10; k++) { const u = ((t - (63.600)) * 0.8 + k / 10) % 1; if (u < 0) continue; tin(186 + u * 18 + Math.sin(k) * 3, 140 - u * 22, H('#3a3034'), 0.7 * (1 - u)); }
   // el mozo del puerto llega empujando su carretilla vacía (no queda especia que cargar); se para a mirar las cajas que se
   // tambalean y en «nothing flies» se encoge de hombros
-  { const w = ent(t, (60.45), (61.7)), cx = ri(lerp(-30, 24, w)), cy = 152, enc = t > (63.75) && t < (64.6);
-    R.actor(EL.obrero, cx, cy, t, { dir: 1, anda: w > 0 && w < 1, sostiene: enc ? undefined : [cx + 15, cy - 10], brazos: enc, sorpresa: t > (61.9) && t < (62.8), triste: t > (62.8) && !enc, pal: { C: H('#6a5a4a'), c: H('#4a3e34') } });
+  { const w = ent(t, (60.451), (61.700)), cx = ri(lerp(-30, 24, w)), cy = 152, enc = t > (63.749) && t < (64.601);
+    R.actor(EL.obrero, cx, cy, t, { dir: 1, anda: w > 0 && w < 1, sostiene: enc ? undefined : [cx + 15, cy - 10], brazos: enc, sorpresa: t > (61.900) && t < (62.800), triste: t > (62.800) && !enc, pal: { C: H('#6a5a4a'), c: H('#4a3e34') } });
     const bx = cx + 16, rd = Math.floor(t * 8) % 2 && w > 0 && w < 1;
     R.rect(bx, cy - 12, bx + 18, cy - 4, K); R.rect(bx + 1, cy - 11, bx + 17, cy - 5, H('#5a6270')); R.linea(bx + 1, cy - 11, bx + 17, cy - 11, H('#9aa4b0')); R.rect(bx + 3, cy - 9, bx + 15, cy - 6, H('#2a2e36'));
     if (!enc) R.linea(bx - 1, cy - 10, bx + 1, cy - 12, K);
     for (const wx of [bx + 4, bx + 14]) { R.disco(wx, cy - 2, 2, K); R.pset(wx + (rd ? 1 : -1), cy - 2, H('#8a8a94')); } }
   // el piloto y el oficial
-  R.actor(DR.harkonnenDR, 136, 152, t, { dir: 1, sorpresa: t > (63.9), habla: t > (60.6) && t < (61.6) ? habla(t) : 0, dedo: t > (60.8) && t < (61.5) });
-  R.actor(DR.sardaukarDR, 262, 152, t, { dir: -1, enfado: t > (62.6), brazos: t > (64.1) && t < (64.98) });
+  R.actor(DR.harkonnenDR, 136, 152, t, { dir: 1, sorpresa: t > (63.900), habla: t > (60.600) && t < (61.599) ? habla(t) : 0, dedo: t > (60.800) && t < (61.500) });
+  R.actor(DR.sardaukarDR, 262, 152, t, { dir: -1, enfado: t > (62.600), brazos: t > (64.100) && t < (64.980) });
 };
 
 const TK = 64.95;   // el último fotograma de dr-muaddib (M13)
