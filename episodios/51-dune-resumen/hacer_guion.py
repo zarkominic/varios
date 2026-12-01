@@ -106,7 +106,7 @@ PREVIO = {
 # 16/11/2026). Del 44 y el 46: Paul Atreides, Muad'Dib, Arrakeen, Harkonnen, Duncan Idaho, Herbert y Dune se oyen bien tal
 # cual. Nuevos aquí, pendientes de la muestra de nombres con ZONOS3: Shaddam, Caladan, Bene Gesserit, gom jabbar,
 # Wellington Yueh, Sardaukar, Stilgar, Jamis, Liet-Kynes, Usul, Feyd-Rautha, Irulan, Sopchoppy, Ken Catania, Loess,
-# Ormuz, Robert Pattinson.
+# Ormuz, Robert Pattinson. Muestra del 01/12/2026: el usuario eligió TODOS tal cual («ok con todo»).
 PRONUNCIA = {
     'en': [],
     'es': [],
