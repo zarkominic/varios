@@ -203,11 +203,17 @@ const AZUL = H('#5a8ae8'), AZULC = H('#b8dcff'), AZULR = RAM('#1a2a6a', '#2a4aa8
 const lum = (c) => (c & 255) * 0.3 + ((c >>> 8) & 255) * 0.59 + ((c >>> 16) & 255) * 0.11;
 // los ojos azules de la especia sobre un actor ya pintado (a = lo que devuelve R.actor); solo tiñe los píxeles oscuros
 const ojosAz = (a, dir) => { const x = a.cabeza[0] - 7, y0 = a.cabeza[1]; for (const ex of [8, 12]) { const X = x + (dir > 0 ? ex : 14 - ex); for (const y of [y0 + 4, y0 + 5, y0 + 6]) if (lum(R.pget(X, y)) < 60) R.pset(X, y, y === y0 + 6 ? AZUL : AZULC); } };
-// ATOM BOCA ABAJO: se pinta derecho en una esquina, se lee y se pega volteado con los pies en (X, Y)
-const atomVolteado = (X, Y, t, o) => { const c = capturar(() => AT.atom(R, 20, 37, t, o), 40, 40);
-  for (const [x, y, col] of c.px) { const X1 = ri(X - 20 + x), Y1 = ri(Y + 37 - y); if (X1 >= 0 && Y1 >= 0 && X1 < 320 && Y1 < 180) R.pset(X1, Y1, col); } };
+// ATOM BOCA ABAJO: se pinta derecho en una esquina (a escala s), se lee y se pega volteado con los pies en (X, Y)
+const atomVolteado = (X, Y, t, o, s = 1) => { const W = 40 * s, P = 37 * s, c = capturar(() => AT.atom(R, W / 2, P, t, { ...o, s }), W, W);
+  for (const [x, y, col] of c.px) { const X1 = ri(X - W / 2 + x), Y1 = ri(Y + P - y); if (X1 >= 0 && Y1 >= 0 && X1 < 320 && Y1 < 180) R.pset(X1, Y1, col); } };
 // un actor tumbado boca arriba (la cabeza a la izquierda; la espalda en suelo)
 const tumbado = (def, X, suelo, t, o = {}) => { const c = capturar(() => R.actor(def, 4, 34, t, { quieto: true, dir: 1, ...o }), 24, 36); pegar(c, X, suelo - 19, { rot: 'izq', w: 24 }); };
+// una caravana lejana de Fremen (n figuritas de 6 px, la primera con estandarte) que camina por una cresta en y, hacia la
+// izquierda desde x0; dejan su rastro de arena levantada
+const caravanaLejos = (t, x0, y, n, c, k = 0) => { for (let i = 0; i < n; i++) { const x = ri(x0 + i * 9 + (i % 2)), b = Math.floor(t * 4 + i * 1.7) % 2; if (x < -4 || x > 323) continue;
+  R.pset(x + 1, y - 6, c); R.rect(x, y - 5, x + 2, y - 2, c); R.pset(x + b * 2, y - 1, c); R.pset(x + 2 - b * 2, y - 1, c); R.pset(x + 3, y - 4, mez(c, H('#ffffff'), 0.25));
+  if (i === 0) { R.linea(x - 1, y - 2, x - 1, y - 10, c); R.rect(x - 4, y - 10, x - 2, y - 8, H('#3a6a8a')); }
+  if (i === n - 1) for (let q = 0; q < 4; q++) tin(x + 4 + q * 2, y - 1 - (q % 2), H('#f0c8a0'), 0.35 - q * 0.07); } };
 // un cántaro de barro (boca en x, y)
 const cantaro = (x, y, c = H('#a8643a')) => { x = ri(x); y = ri(y); R.rect(x - 2, y - 1, x + 2, y, K); R.disco(x, y + 4, 4, K); R.disco(x, y + 4, 3, c); R.rect(x - 1, y, x + 1, y + 1, c); R.pset(x - 1, y + 2, H('#e8a878')); R.pset(x - 2, y + 3, H('#d08a5a')); R.linea(x - 2, y + 5, x + 2, y + 5, H('#6a3a1e')); };
 // un corazón de píxeles (símbolo), s escala
@@ -379,11 +385,14 @@ const m2 = (t) => {
   capa('m2', m2fondo);
   nubes(t, [0, 22, 319, 96], [H('#ffe0b8'), H('#e8a48a'), H('#a8687a')], [[30, 34, 44, 2.6], [190, 46, 58, 1.6], [120, 66, 30, 4.2]]);
   for (let k = 0; k < 2; k++) pajaro(ri(150 + k * 14 + t * 6), 54 + k * 4, t, H('#3a2a3a'), k);
+  caravanaLejos(t, 304 - (t - ⟨4.0⟩) * 6, 108, 5, H('#4a2a30'), 2);
   // la tribu en la repisa (suelo 118): dos Fremen detrás, Stilgar, Paul, Chani y una Fremen
   const nombra = t > ⟨5.55⟩ && t < ⟨6.6⟩, vitorea = t > ⟨5.95⟩ && t < ⟨6.9⟩, raton1 = t > ⟨7.66⟩, mira = t > ⟨8.1⟩;
   R.actor(PA.fremen, 62, 119, t, { dir: 1, brazos: vitorea, sonrisa: vitorea });
   R.actor(PA.fremenMujer, 84, 142, t, { dir: 1, brazos: vitorea, sonrisa: vitorea || t > ⟨9.46⟩, sorpresa: t > ⟨7.7⟩ && t < ⟨8.6⟩ });
-  R.actor(DR.stilgarDR, 110, 118, t, { dir: 1, habla: t < ⟨7.6⟩ ? habla(t, ⟨4.0⟩) : 0, dedo: nombra || (t > ⟨7.66⟩ && t < ⟨8.4⟩), sonrisa: t > ⟨8.6⟩ });
+  // Stilgar se acerca a Paul en «he takes a tribe name» y en «Usul» le pone la mano en el hombro; en «Muad'Dib» señala el ratón
+  const sw = ent(t, ⟨4.1⟩, ⟨5.2⟩), sx = ri(lerp(86, 110, sw));
+  R.actor(DR.stilgarDR, sx, 118, t, { dir: 1, anda: sw > 0 && sw < 1, habla: t < ⟨7.6⟩ ? habla(t, ⟨4.0⟩) : 0, sostiene: nombra ? [sx + 15, 104] : undefined, dedo: t > ⟨7.66⟩ && t < ⟨8.4⟩, sonrisa: t > ⟨8.6⟩ || nombra });
   const p = R.actor(PA.paul, 132, 118, t, { dir: mira ? 1 : -1, sorpresa: t > ⟨7.7⟩ && t < ⟨8.3⟩, sonrisa: (t > ⟨6.0⟩ && t < ⟨7.7⟩) || t > ⟨9.3⟩ });
   R.actor(PA.chani, 154, 118, t, { dir: t > ⟨8.3⟩ ? 1 : -1, sonrisa: t > ⟨6.2⟩, habla: t > ⟨9.5⟩ && t < ⟨10.2⟩ ? habla(t) : 0 });
   R.actor(PA.fremen, 28, 147, t, { dir: 1, brazos: vitorea, pal: { C: H('#7a6a52'), c: H('#5a4a3a') }, sorpresa: t > ⟨7.7⟩ && t < ⟨8.6⟩ });
@@ -432,16 +441,17 @@ const m3 = (t) => {
   const p = R.actor(PA.paul, px, py, t, { dir: 1, anda: (corre > 0 && corre < 1) || (sube > 0 && sube < 1), sostiene: manoP, sorpresa: t > ⟨11.8⟩ && t < ⟨12.4⟩, sonrisa: arriba });
   if (clava) for (const [gx] of G) { const gy = ri(lomoM(gx, dy)); garfio(gx, gy, gx - 6, gy - 20); cuerda(p.mano[0], p.mano[1], gx - 6, gy - 20, 2); }
   else for (const dx of [0, 4]) garfio(p.mano[0] + dx + 3, p.mano[1] + 6, p.mano[0] + dx - 3, p.mano[1] - 14);
-  // el gag de Atom: llega por la cresta, alza sus dos garfios, salta y se queda colgado boca abajo del flanco, dando botes
-  const ax = ri(lerp(336, 280, ent(t, ⟨13.0⟩, ⟨14.2⟩))), salta = tramo(t, ⟨15.0⟩, ⟨15.35⟩), colgado = t > ⟨15.35⟩;
-  if (t > ⟨13.0⟩) { if (!colgado) { const ay = ri(lerp(150, lomoM(262, dy) + 30, salta) - Math.sin(salta * Math.PI) * 26), a = AT.atom(R, ri(lerp(ax, 262, salta)), ay, t, { dir: -1, pose: t < ⟨14.2⟩ ? 'camina' : salta > 0 ? 'brazos' : 'sostiene', cara: salta > 0 ? 'sorpresa' : 'sonrisa' });
-      for (const m of [a.mano, a.mano1]) if (m) garfio(m[0] + 2, m[1] + 4, m[0] - 2, m[1] - 10); }
-    else { const u = t - ⟨15.35⟩, bote = Math.sin(u * 12) * 6 * Math.exp(-u * 0.7) + Math.sin(t * 1.7) * 1.2, fx = 262, fy = ri(lomoM(fx, dy) + 8 + Math.max(-2, bote)), sw = ri(Math.sin(u * 7) * 3 * Math.exp(-u * 0.5));
-      for (const gx of [257, 267]) { const gy = ri(lomoM(gx, dy)); garfio(gx, gy, gx - 3, gy + 4); cuerda(gx - 3, gy + 4, fx + sw + (gx - 262) * 0.3, fy + 1, 1); }
-      atomVolteado(fx + sw, fy, t, { dir: -1, pose: 'brazos', cara: 'sorpresa' });
+  // el gag de Atom, AL DOBLE para que se lea de un vistazo: llega por la arena con sus dos garfios en alto, salta, se le
+  // clavan en el flanco y se queda colgado BOCA ABAJO, dando botes (al final, ya quieto, sonríe)
+  const FX = 256, ax = ri(lerp(342, 290, ent(t, ⟨13.0⟩, ⟨14.2⟩))), salta = tramo(t, ⟨15.0⟩, ⟨15.35⟩), colgado = t > ⟨15.35⟩;
+  if (t > ⟨13.0⟩) { if (!colgado) { const ay = ri(lerp(153, lomoM(FX, dy) + 44, salta) - Math.sin(salta * Math.PI) * 30), a = AT.atom(R, ri(lerp(ax, FX, salta)), ay, t, { s: 2, dir: -1, pose: t < ⟨14.2⟩ ? 'camina' : salta > 0 ? 'brazos' : 'sostiene', cara: salta > 0 ? 'sorpresa' : 'sonrisa' });
+      for (const m of [a.mano, a.mano1]) if (m) garfio(m[0] + 2, m[1] + 5, m[0] - 3, m[1] - 13); }
+    else { const u = t - ⟨15.35⟩, bote = Math.sin(u * 12) * 4 * Math.exp(-u * 0.7) + Math.sin(t * 1.7) * 1, fy = ri(lomoM(FX, dy) + 5 + Math.max(-2, bote)), sw = ri(Math.sin(u * 7) * 4 * Math.exp(-u * 0.5)), fx = FX + sw;
+      for (const gx of [FX - 8, FX + 8]) { const gy = ri(lomoM(gx, dy)); garfio(gx, gy, gx - 3, gy + 5); cuerda(gx - 3, gy + 5, fx + (gx - FX) * 0.5, fy + 1, 1); }
+      atomVolteado(fx, fy, t, { dir: -1, pose: 'brazos', cara: u > 2.4 ? 'sonrisa' : 'sorpresa' }, 2);
       // las rayitas del bote, a los dos lados
-      if (Math.abs(bote) > 1.5) for (const s of [-1, 1]) { R.linea(fx + s * 14, fy + 12, fx + s * 17, fy + 9, H('#fff4e0')); R.linea(fx + s * 15, fy + 18, fx + s * 19, fy + 17, H('#fff4e0')); }
-      if (u < 0.7) icono('!', fx + 10, fy - 14, t, ⟨15.35⟩, H('#fff4c0'), 1); } }
+      if (Math.abs(bote) > 1.2) for (const s of [-1, 1]) { R.linea(fx + s * 24, fy + 18, fx + s * 28, fy + 14, H('#fff4e0')); R.linea(fx + s * 25, fy + 26, fx + s * 30, fy + 25, H('#fff4e0')); }
+      if (u < 0.8) icono('!', fx + 26, fy + 2, t, ⟨15.35⟩, H('#fff4c0'), 1); } }
   bermaM(t, 1 - tramo(t, ⟨11.8⟩, ⟨13.4⟩));
   // Stilgar y Chani en la cresta, con el martilleador; vitorean cuando Paul se pone de pie
   const viva = t > ⟨15.6⟩;
@@ -721,7 +731,15 @@ const m10 = (t) => {
     const off = ri(sube * 18); for (let x = X0 + 1; x < X1; x += 4) R.linea(x, Y0 - off, x, Y1 - off, H('#3a3a44')); for (let y = Y0 + 3; y < Y1; y += 5) R.linea(X0, y - off, X1, y - off, H('#2a2a32')); for (let x = X0 + 1; x < X1; x += 4) R.pset(x, Y1 - off + 1, H('#8a8a94'));
     R.recorte(null); if (sube > 0.2) { llama(151, 121, t, 8, 0.5, 1); llama(169, 121, t, 8, 0.5, 2); } }
   // los dos guardias Harkonnen con sus estandartes, a los lados de la puerta
-  for (const [gx, d, k] of [[124, 1, 0], [182, -1, 1]]) { const a = R.actor(DR.harkonnenDR, gx, 142, t, { dir: d, sostiene: [gx + (d > 0 ? 13 : 2), 128] }); estandarte(a.mano[0], a.mano[1], t, k); }
+  // (en «Feyd-Rautha» alzan los estandartes de golpe y los vuelven a bajar)
+  const alzan = ent(t, ⟨50.5⟩, ⟨50.7⟩) * (1 - ent(t, ⟨51.2⟩, ⟨51.5⟩));
+  for (const [gx, d, k] of [[124, 1, 0], [182, -1, 1]]) { const a = R.actor(DR.harkonnenDR, gx, 142, t, { dir: d, sostiene: [gx + (d > 0 ? 13 : 2), ri(128 - alzan * 8)], enfado: alzan > 0.5 }); estandarte(a.mano[0], a.mano[1], t, k); }
+  // el esclavo que rastrilla la arena del ruedo: avanza dejando surcos; cuando sale Feyd se asusta y se va corriendo
+  { const huye = ent(t, ⟨50.0⟩, ⟨51.4⟩), rx = ri(lerp(34, 92, tramo(t, ⟨47.2⟩, ⟨49.9⟩)) - huye * 130), ry = 151;
+    for (let x = 30; x < Math.min(rx - 6, 92); x++) for (const yy of [ry - 1, ry + 1]) tin(x, yy, H('#5a4a3a'), 0.35);
+    if (huye > 0) { R.linea(70, 151, 90, 150, H('#6a4a2a')); R.linea(70, 148, 70, 153, K); }   // el rastrillo, tirado
+    if (rx > -12) { const r = R.actor(EL.obrero, rx, ry, t, { dir: huye > 0 ? -1 : 1, anda: true, pal: { C: H('#5a5048'), c: H('#3a342e') }, sostiene: huye > 0 ? undefined : [rx + 12, ry - 12], sorpresa: huye > 0 });
+      if (huye === 0) { const hx = rx - 8, hy = ry - 1; R.linea(r.mano[0], r.mano[1], hx, hy, H('#6a4a2a')); R.linea(hx, hy - 4, hx, hy + 2, K); for (let j = -4; j <= 2; j += 2) R.pset(hx - 1, hy + j, K); } } }
   // Feyd sale del túnel y se planta en «Feyd-Rautha»
   if (t > ⟨49.0⟩) { const w = ent(t, ⟨49.0⟩, ⟨50.4⟩), fy = ri(lerp(132, 152, w)), arriba = t > ⟨50.56⟩;
     R.actor(DR.feydDR, 153, fy, t, { dir: 1, anda: w > 0 && w < 1, brazos: arriba, sonrisa: arriba, enfado: !arriba }); }
@@ -837,6 +855,14 @@ const m13 = (t) => {
   const ar = tramo(t, ⟨63.32⟩, ⟨64.4⟩), lift = ar > 0 && ar < 1 ? Math.sin(Math.min(1, ar * 1.6) * Math.PI) * 7 : 0;
   orniM(170, ri(146 - lift), t, -1, { bate: ar > 0 && ar < 0.85 ? 1 : 0 });
   if (ar > 0.3) for (let k = 0; k < 10; k++) { const u = ((t - ⟨63.6⟩) * 0.8 + k / 10) % 1; if (u < 0) continue; tin(186 + u * 18 + Math.sin(k) * 3, 140 - u * 22, H('#3a3034'), 0.7 * (1 - u)); }
+  // el mozo del puerto llega empujando su carretilla vacía (no queda especia que cargar); se para a mirar las cajas que se
+  // tambalean y en «nothing flies» se encoge de hombros
+  { const w = ent(t, ⟨60.45⟩, ⟨61.7⟩), cx = ri(lerp(-30, 24, w)), cy = 152, enc = t > ⟨63.75⟩ && t < ⟨64.6⟩;
+    R.actor(EL.obrero, cx, cy, t, { dir: 1, anda: w > 0 && w < 1, sostiene: enc ? undefined : [cx + 15, cy - 10], brazos: enc, sorpresa: t > ⟨61.9⟩ && t < ⟨62.8⟩, triste: t > ⟨62.8⟩ && !enc, pal: { C: H('#6a5a4a'), c: H('#4a3e34') } });
+    const bx = cx + 16, rd = Math.floor(t * 8) % 2 && w > 0 && w < 1;
+    R.rect(bx, cy - 12, bx + 18, cy - 4, K); R.rect(bx + 1, cy - 11, bx + 17, cy - 5, H('#5a6270')); R.linea(bx + 1, cy - 11, bx + 17, cy - 11, H('#9aa4b0')); R.rect(bx + 3, cy - 9, bx + 15, cy - 6, H('#2a2e36'));
+    if (!enc) R.linea(bx - 1, cy - 10, bx + 1, cy - 12, K);
+    for (const wx of [bx + 4, bx + 14]) { R.disco(wx, cy - 2, 2, K); R.pset(wx + (rd ? 1 : -1), cy - 2, H('#8a8a94')); } }
   // el piloto y el oficial
   R.actor(DR.harkonnenDR, 136, 152, t, { dir: 1, sorpresa: t > ⟨63.9⟩, habla: t > ⟨60.6⟩ && t < ⟨61.6⟩ ? habla(t) : 0, dedo: t > ⟨60.8⟩ && t < ⟨61.5⟩ });
   R.actor(DR.sardaukarDR, 262, 152, t, { dir: -1, enfado: t > ⟨62.6⟩, brazos: t > ⟨64.1⟩ && t < ⟨64.98⟩ });
@@ -855,7 +881,7 @@ const efectos = [[⟨1.75⟩, 'tic'], [⟨2.8⟩, 'pasos'], [⟨5.75⟩, 'palmad
   [⟨47.8⟩, 'cerrojo'], [⟨49.3⟩, 'pasos'], [⟨50.56⟩, 'publico'],
   [⟨53.6⟩, 'whoosh'], [⟨54.1⟩, 'publico'], [⟨55.48⟩, 'brillo'],
   [⟨56.6⟩, 'maquina'], [⟨57.4⟩, 'whoosh'], [⟨58.4⟩, 'boom'], [⟨59.3⟩, 'avalancha'],
-  [⟨61.95⟩, 'toc'], [⟨63.32⟩, 'arranque'], [⟨63.95⟩, 'tapestop']];
+  [⟨60.6⟩, 'carro'], [⟨61.95⟩, 'toc'], [⟨63.32⟩, 'arranque'], [⟨63.95⟩, 'tapestop']];
 T.rodar(E, R, [[0, m1], [⟨4.00⟩, m2], [⟨10.38⟩, m3], [⟨16.84⟩, m4], [⟨23.01⟩, m5], [⟨28.41⟩, m6], [⟨33.79⟩, m7], [⟨38.01⟩, m8], [⟨42.49⟩, m9],
   [⟨47.20⟩, m10], [⟨51.56⟩, m11], [⟨56.40⟩, m12], [⟨60.38⟩, m13]], { efectos, año: 0 });
 '''
@@ -975,6 +1001,15 @@ const a5 = (t) => {
   // las moscas y el vapor del té
   { const mx = ri(200 + Math.sin(t * 7) * 30), my = ri(60 + Math.cos(t * 9) * 10); R.pset(mx, my, K); R.pset(mx + (Math.floor(t * 30) % 2), my - 1, H('#c8c8d8')); }
   R.rect(282, 112, 288, 119, K); R.rect(283, 113, 287, 118, H('#c86a2a')); for (let k = 0; k < 5; k++) { const u = (t * 0.6 + k / 5) % 1; tin(285 + Math.sin(u * 8 + k) * 2, 110 - u * 18, H('#f0e8e0'), 0.5 * (1 - u)); }
+  // el tendero, detrás del mostrador (asoma de cintura para arriba): echa especia con la cuchara en un cucurucho; en «most
+  // expensive» se vuelve, asombrado, a mirar el tarro que sube; en «world» aplaude con los brazos en alto
+  { const vuelve = t > ⟨21.5⟩, ap = t > ⟨22.95⟩, ech = !vuelve && Math.sin(t * 5) > 0;
+    R.recorte([0, 0, 319, 123]);
+    const v = R.actor(EL.comerciante, 72, 130, t, { dir: vuelve ? 1 : -1, sostiene: !vuelve ? [62, ech ? 113 : 117] : undefined, brazos: ap, sorpresa: vuelve && !ap, sonrisa: ap });
+    if (!vuelve && v.mano) { R.linea(v.mano[0], v.mano[1], v.mano[0] - 6, v.mano[1] + 2, H('#c89a5a')); R.disco(v.mano[0] - 7, v.mano[1] + 2, 1, H('#e8b020')); if (ech) R.pset(v.mano[0] - 8, v.mano[1] + 5, H('#e8b020')); }
+    R.recorte(null);
+    // el cucurucho de papel sobre el mostrador, donde cae la especia
+    R.poligono([[48, 124], [52, 112], [58, 112], [56, 124]], K); R.poligono([[49, 123], [52, 113], [57, 113], [55, 123]], H('#e8dcc0')); R.linea(52, 113, 57, 113, H('#e8b020')); }
   // el podio (tres escalones con su número) y los tarros
   const pod = [[146, 176, 92, '1'], [118, 146, 104, '2'], [176, 204, 110, '3']];
   for (const [x0, x1, y0, n] of pod) { R.rect(x0, y0, x1, 124, K); R.rect(x0 + 1, y0 + 1, x1 - 1, 124, H('#e8dcc8')); R.linea(x0 + 1, y0 + 1, x1 - 1, y0 + 1, H('#ffffff')); R.linea(x1 - 1, y0 + 1, x1 - 1, 124, H('#b8a890')); R.numero(n, ri((x0 + x1) / 2), y0 + 14, { centro: true }); }
@@ -1006,6 +1041,9 @@ const a6fondo = () => {
   // la pared: yeso liso arriba (tranquilo: barra del año y zona de Atom), listón de madera y azulejos blancos y azules
   for (let y = 0; y < 146; y++) for (let x = 0; x < 320; x++) { let c; if (y < 27) c = rampa(RAM('#c8b8a0', '#d8c8b0', '#e4d6be'), 1.4 + (hh(x >> 2, y >> 2, 3) - 0.5) * 0.4 + (y > 20 ? -0.4 : 0), x, y);
     else { const tx = (x % 14), ty = ((y - 30) % 14), jun = tx === 0 || ty === 0, dib = (Math.floor(x / 14) + Math.floor((y - 30) / 14)) % 3 === 0 && Math.abs(tx - 7) + Math.abs(ty - 7) < 4; c = jun ? H('#9a9aa4') : dib ? H('#3a6ab0') : rampa(RAM('#c0c8d0', '#d8e0e8', '#eef2f6'), 1.5 + (tx < 3 && ty < 3 ? 0.6 : 0) + (hh(x >> 1, y >> 1, 4) - 0.5) * 0.3, x, y); } R.pset(x, y, c); }
+  // el techo: vigas de madera vistas (cabezas cada 40 px) y una moldura con dentellones sobre el listón
+  for (let x = 0; x < 320; x++) { const vb = x % 40; if (vb < 7) for (let y = 0; y < 21; y++) R.pset(x, y, vb === 0 || vb === 6 ? H('#6a4a30') : rampa(RAM('#7a5636', '#9a6c44', '#b8885a'), 1.6 + (vb < 3 ? 0.6 : -0.2) + (Math.sin(y * 0.9 + x) > 0.8 ? -0.6 : 0), x, y)); }
+  for (let x = 0; x < 320; x++) { R.pset(x, 21, H('#b8a68c')); R.pset(x, 22, H('#f0e4d0')); for (let y = 23; y < 27; y++) R.pset(x, y, (x % 6) < 3 ? (y === 26 ? H('#a8967c') : H('#e4d6be')) : H('#b8a68c')); }
   R.rect(0, 27, 319, 30, K); R.rect(0, 27, 319, 29, H('#9a6a44')); R.linea(0, 27, 319, 27, H('#c89a6a'));
   // la ventana (izquierda) con el campo de azafrán al fondo, cortinas y una maceta en el alféizar
   R.rect(12, 44, 66, 114, K); for (let y = 45; y < 113; y++) for (let x = 13; x < 66; x++) R.pset(x, y, y < 92 ? rampa(RAM('#e8b0a0', '#f0c8a8', '#f8e0c0'), (y - 45) / 16, x, y) : y < 96 ? H('#6a5a8a') : (hh(x, y, 4) < 0.4 ? MOR[2 + ((x + y) % 2)] : H('#4a6a2a')));
@@ -1040,6 +1078,14 @@ const a6 = (t) => {
   for (let k = 0; k < 7; k++) { const u = (t * 1.6 + k / 7) % 1; if (u < 0.7) { R.disco(ri(98 + k * 8), ri(114 - Math.sin(u * Math.PI) * 2), 1, H('#fff0c0')); } }
   for (let k = 0; k < 12; k++) { const u = (t * 0.45 + k / 12) % 1; tin(96 + k * 4.5 + Math.sin(u * 6 + k) * 4, 110 - u * 44, H('#ffffff'), 0.55 * (1 - u)); }
   for (let x = 96; x < 148; x += 5) { const f = Math.sin(t * 15 + x); R.pset(x, 146, f > 0 ? H('#4a7ae8') : H('#8ab0ff')); R.pset(x + 1, 146, H('#2a4ab8')); }
+  // por la ventana: un pájaro cruza el cielo del atardecer (recortado al cristal)
+  R.recorte([13, 45, 65, 91]); { const u = ((t - ⟨23.62⟩) * 0.22) % 1, px = ri(lerp(70, 8, u)), py = ri(58 + Math.sin(u * 9) * 3); pajaro(px, py, t, H('#4a3a4a'), 1); } R.recorte(null);
+  // el segundero rojo del reloj, que avanza a saltos
+  { const a = -Math.PI / 2 + Math.floor(t) * Math.PI / 30; R.linea(160, 60, ri(160 + Math.cos(a) * 8), ri(60 + Math.sin(a) * 8), H('#c83a2a')); R.pset(160, 60, K); }
+  // la lámpara del techo, que se mece un poco con el vapor (x 232, lejos de la barra del año y de la zona de Atom)
+  { const sw = Math.sin(t * 1.3) * 0.07, lx = ri(232 + Math.sin(sw) * 24), ly = 24;
+    R.linea(232, 0, lx, ly - 6, K); R.poligono([[lx - 9, ly + 2], [lx - 4, ly - 6], [lx + 4, ly - 6], [lx + 9, ly + 2]], K); R.poligono([[lx - 8, ly + 1], [lx - 3, ly - 5], [lx + 3, ly - 5], [lx + 8, ly + 1]], H('#3a7a5a')); R.linea(lx - 3, ly - 5, lx - 7, ly + 1, H('#6aaa84'));
+    R.disco(lx, ly + 3, 2, H('#fff4c8')); R.halo(lx, ly + 4, 14, RAM('#c8b8a0', '#f0e0b8', '#fff8e0'), 0.35); }
   // el gato de la ventana duerme y mueve la cola
   { const gx = 24, gy = 112; R.disco(gx, gy, 4, K); R.disco(gx, gy, 3, H('#8a7a6a')); R.disco(gx + 4, gy - 2, 3, K); R.disco(gx + 4, gy - 2, 2, H('#8a7a6a')); R.pset(gx + 3, gy - 5, K); R.pset(gx + 6, gy - 5, K); R.linea(gx - 4, gy + 1, gx - 8, ri(gy + 2 + Math.sin(t * 3) * 2), K); }
   // Atom, de pie en la encimera junto a la olla: lleva el tarro, ve la etiqueta, se le caen los ojos, devuelve los hilillos
@@ -1074,10 +1120,12 @@ T.rodar(E, R, [[0, a1], [⟨6.16⟩, a2], [⟨12.32⟩, a3], [⟨16.10⟩, a4], 
 E['dr-muaddib'] = ("Muad'Dib", '''// DR-MUADDIB (frases 19–21), sin cartela, año 0. Trece planos; cortan en la palabra de la voz inglesa:
 // 1 · «In the second movie» (fondo local: la meseta de las trampas de rocío al alba): Paul llena su cántaro en la trampa
 //   y en «just another Fremen» se mete en el hueco de la fila de Fremen que pasa con sus cántaros.
-// 2 · «He takes a tribe name» (fondo local a ras de suelo): Stilgar le da el nombre en «Usul» y la tribu alza los brazos;
+// 2 · «He takes a tribe name» (fondo local a ras de suelo): Stilgar se acerca a Paul y en «Usul» le pone la mano en el
+//   hombro; la tribu alza los brazos; una caravana lejana cruza la duna del fondo;
 //   en «Muad'Dib» el ratón canguro sale de la madriguera en primer término, salta y en «mouse» se planta; Paul sonríe.
 // 3 · «And the day he rides» (planeta desierto general, día): la loma, NUESTRO gusano sale en «worm»; Paul corre, clava
-//   los garfios en «hooks», sube y en «folds» abre un pliegue y se pone de pie. GAG: Atom, colgado boca abajo, botando.
+//   los garfios en «hooks», sube y en «folds» abre un pliegue y se pone de pie. GAG (Atom al doble, para que se lea): llega
+//   con sus garfios, salta y se queda colgado boca abajo del flanco, botando; al final sonríe.
 // 4 · «the whole tribe cheers» (fondo local: la gran duna bajo el cielo): la tribu salta; el gusano se hunde al fondo;
 //   Chani va hacia Paul (corazón en «love»), le pincha el halo de profeta («but») y en «one of her own» se lo lleva.
 // 5 · «Meanwhile, his mother drinks» (sietch cuarto general): el odre, el cuenco que brilla, «poison»: cae.
@@ -1089,13 +1137,15 @@ E['dr-muaddib'] = ("Muad'Dib", '''// DR-MUADDIB (frases 19–21), sin cartela, a
 //   «prophecy» se parte en chispas que encienden los campamentos lejanos; en «south» alzan los brazos.
 // 9 · «where the most devout Fremen» (fondo local: la atalaya del sur): días y noches vuelan y el vigía cambia en cada
 //   vuelta; en «messiah» sale una estrella al alba y el vigía alza los brazos.
-// 10 · «On the other side» (giedi arena general): sube el rastrillo; Feyd sale y en «Feyd-Rautha» alza los brazos.
+// 10 · «On the other side» (giedi arena general): un esclavo rastrilla el ruedo; sube el rastrillo; Feyd sale y en
+//   «Feyd-Rautha» alza los brazos, los guardias alzan los estandartes y el esclavo suelta el rastrillo y huye.
 // 11 · «the Baron's nephew» (giedi arena palco): el barón lo señala; la vuelta teatral; el medallón que Feyd atrapa en
 //   «everything».
 // 12 · «while Paul's Fremen raid» (fondo local: el asalto): saltan al techo de la cosechadora; revientan las lejanas en
 //   «one after another»; en «until» se para y la arena se la traga.
-// 13 · «business» (fondo local: el campo de aterrizaje de Arrakeen): el indicador baja a 0; las cajas se tambalean en
-//   «wobble»; en «nothing flies» el ornitóptero sube un palmo y vuelve a caer.''',
+// 13 · «business» (fondo local: el campo de aterrizaje de Arrakeen): el indicador baja a 0; el mozo llega con su
+//   carretilla vacía; las cajas se tambalean en «wobble»; en «nothing flies» el ornitóptero sube un palmo y vuelve a caer
+//   y el mozo se encoge de hombros.''',
                     _hornea('dr-muaddib', COMUN + MIS + MIO + MUAD1 + MUAD2 + MUAD3 + M13 + MUAD_RODAR))
 
 E['dr-azafran'] = ('Fíjate: el azafrán', '''// DR-AZAFRAN (frase 22, PAUSA «fíjate»), sin cartela, año 0. Seis planos; cortan en la palabra de la voz inglesa:
@@ -1107,9 +1157,11 @@ E['dr-azafran'] = ('Fíjate: el azafrán', '''// DR-AZAFRAN (frase 22, PAUSA «f
 //   se nivela en «gram».
 // 4 · «and about forty hours» (fondo local a ras de las flores): el sol cruza el cielo una y otra vez; el reloj cuenta 40;
 //   en «kilo» la recolectora levanta la cesta llena («1»).
-// 5 · «which is why it's the most expensive spice» (fondo local: el puesto del mercado): el azafrán sube al primer puesto
-//   del podio y en «world» Atom le pone la corona.
+// 5 · «which is why it's the most expensive spice» (fondo local: el puesto del mercado): el tendero echa especia en un
+//   cucurucho; el azafrán sube al primer puesto del podio (el tendero se vuelve, asombrado) y en «world» Atom le pone la
+//   corona y el tendero alza los brazos.
 // 6 · «So when something can only be gathered slowly» (fondo local, GAG: la cocina de Atom): la etiqueta «$$$», los ojos
-//   que se caen, los hilillos que vuelven al tarro uno a uno, y en «sets the price» Atom lo cierra y lo abraza.''',
+//   que se caen, los hilillos que vuelven al tarro uno a uno, y en «sets the price» Atom lo cierra y lo abraza (de fondo:
+//   la olla hierve, la lámpara se mece, el segundero salta, un pájaro pasa por la ventana y el gato mueve la cola).''',
                     _hornea('dr-azafran', COMUN + MIS + MIO + _literal(M13)
  + AZA + AZA_RODAR))

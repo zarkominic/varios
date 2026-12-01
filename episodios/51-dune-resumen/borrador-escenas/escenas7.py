@@ -377,6 +377,11 @@ const c3 = (t) => {
   if (x1 > -18) { const c = R.actor(PA.fremen, x1, 150, t, { dir: sal > 0 ? -1 : 1, anda: (e1 > 0 && e1 < 1) || (sal > 0 && sal < 1), brazos: hail, sostiene: !hail && sal === 0 && e1 > 0.95 ? [x1 + 17, 134] : undefined, sonrisa: hail });
     if (!hail && sal === 0 && e1 > 0.95 && c.mano) cuenco(c.mano[0], c.mano[1], t, 0.3); }
   if (x2 < 334) R.actor(PA.fremenMujer, x2, 150, t, { dir: sal > 0 ? 1 : -1, anda: (e2 > 0 && e2 < 1) || (sal > 0 && sal < 1), brazos: hail, sonrisa: hail });
+  // los dos fedaykin de la guardia, a los lados del trono, con sus lanzas: respiran, golpean el suelo con la lanza cuando
+  // los Fremen aclaman y en «galaxy» alzan la vista al nicho
+  for (const [gx, d, k] of [[122, 1, 0], [186, -1, 1]]) { const golpe = hail ? Math.max(0, Math.sin((t - ⟨10.15⟩) * 9 + k)) * 2 : 0, gy = 134;
+    const g = R.actor(PA.fremen, gx, gy, t, { dir: d, sostiene: [gx + (d > 0 ? 14 : 1), gy - 12], sorpresa: gu > 0 && gu < 1, pal: { C: H('#2a3a4a'), c: H('#1a2430') } });
+    const hx = g.mano[0], hy = ri(g.mano[1] - golpe); R.linea(hx, hy + 12, hx, hy - 20, K); R.linea(hx + 1, hy + 12, hx + 1, hy - 20, H('#8a6a44')); R.poligono([[hx - 1, hy - 20], [hx + 1, hy - 26], [hx + 3, hy - 20]], H('#c8ccd8')); R.pset(hx + 1, hy - 24, H('#ffffff')); }
   const manda = t > ⟨9.8⟩ && t < ⟨10.9⟩;
   R.actor(PA.paulEmperador, 153, 122, t, { dir: 1, dedo: manda, habla: HAB(t, ⟨9.8⟩, ⟨10.8⟩), triste: t > ⟨12.6⟩ });
   T.ciudadelaDelante(R, t, { encuadre: 'trono' });
@@ -772,8 +777,11 @@ const c11 = (t) => {
   for (let k = 0; k < 3; k++) { const a = t * 18 + k * 2.094; R.linea(30, 30, ri(30 + Math.cos(a) * 8), ri(30 + Math.sin(a) * 8), H('#8a94a2')); } R.disco(30, 30, 2, H('#c8c8d0'));
   if (parp(t, 2)) R.halo(176, 30, 8, RAM('#3a1010', '#a82a2a', '#ff6a5a'), 0.6);
   // el proyeccionista
-  const sus = t > ⟨44.95⟩ && t < ⟨46.0⟩, mira = t > ⟨47.3⟩;
-  R.actor(EL.tecnico, 172, 160, t, { dir: sus ? -1 : 1, brazos: sus, sorpresa: sus || (mira && t < ⟨48.9⟩), triste: t > ⟨48.9⟩ });
+  // el proyeccionista: en «ends» se asusta, corre a la bobina que bate y alza las manos para pararla; en «warning» se
+  // vuelve hacia la ventanilla, asombrado, se acerca a mirar y al final se queda mirando, triste
+  const sus = t > ⟨44.95⟩ && t < ⟨45.5⟩, va = ent(t, ⟨45.3⟩, ⟨46.1⟩), para = t > ⟨46.1⟩ && t < ⟨47.2⟩, vuelve = ent(t, ⟨47.35⟩, ⟨48.3⟩), mira = t > ⟨47.3⟩;
+  const px = ri(lerp(172, 112, va) + vuelve * 74), anda = (va > 0 && va < 1) || (vuelve > 0 && vuelve < 1);
+  R.actor(EL.tecnico, px, 160, t, { dir: vuelve > 0 ? 1 : va > 0 && !mira ? -1 : 1, anda, brazos: sus || para, sorpresa: sus || (mira && t < ⟨48.9⟩), triste: t > ⟨48.9⟩, habla: para ? 1 : 0 });
 };
 '''
 
@@ -897,7 +905,7 @@ const c14 = (t) => {
 const año = (t) => (t < ⟨8.3⟩ ? 2 : 2 + 10 * ease(tramo(t, ⟨8.3⟩, ⟨9.6⟩)));
 const efectos = [[⟨0.3⟩, 'viento'], [⟨1.82⟩, 'palmada'], [⟨2.45⟩, 'brillo'],
   [⟨4.35⟩, 'tecleo'], [⟨4.9⟩, 'golpecito'], [⟨6.42⟩, 'papel'], [⟨7.6⟩, 'campana'],
-  [⟨8.3⟩, 'whoosh'], [⟨9.7⟩, 'pasos'], [⟨11.4⟩, 'brillo'],
+  [⟨8.3⟩, 'whoosh'], [⟨9.7⟩, 'pasos'], [⟨10.3⟩, 'toc'], [⟨11.4⟩, 'brillo'],
   [⟨14.06⟩, 'publico'], [⟨14.4⟩, 'jet'],
   [⟨18.0⟩, 'pasos'], [⟨18.4⟩, 'whoosh'],
   [⟨22.7⟩, 'golpecito'], [⟨24.15⟩, 'golpecito'], [⟨24.25⟩, 'interruptor'],
@@ -905,7 +913,7 @@ const efectos = [[⟨0.3⟩, 'viento'], [⟨1.82⟩, 'palmada'], [⟨2.45⟩, 'b
   [⟨32.4⟩, 'pop'], [⟨33.3⟩, 'coche'],
   [⟨37.73⟩, 'aviso'], [⟨38.5⟩, 'brillo'],
   [⟨40.5⟩, 'pasos'], [⟨42.3⟩, 'pop'],
-  [⟨44.0⟩, 'maquina'], [⟨44.95⟩, 'tic'], [⟨47.4⟩, 'zumbido'],
+  [⟨44.0⟩, 'maquina'], [⟨44.95⟩, 'tic'], [⟨45.5⟩, 'pasos'], [⟨47.4⟩, 'zumbido'],
   [⟨49.6⟩, 'pasos'], [⟨51.1⟩, 'brillo'],
   [⟨54.3⟩, 'campana'], [⟨56.35⟩, 'avalancha'], [⟨56.75⟩, 'pop'],
   [⟨58.15⟩, 'lapiz'], [⟨59.25⟩, 'lapiz'], [⟨62.45⟩, 'lapiz']];
@@ -917,7 +925,8 @@ E['dr-cierre'] = ('Lo que viene', '''// DR-CIERRE (frases 28–30), sin cartela;
 // Catorce planos; cortan en la palabra de la voz inglesa:
 // 1. el amanecer después de la Parte Dos: Atom cierra la claqueta del «3» en «3» y señala la ciudadela en «picks up»;
 // 2. «Dune Messiah»: el escritorio de 1969: la mano empuja el libro del «2»; el calendario pasa a 1969; teclea la máquina;
-// 3. «where years have passed»: el salón del trono: pasan los días, Paul emperador; dos Fremen lo aclaman en «rules»;
+// 3. «where years have passed»: el salón del trono: pasan los días, Paul emperador entre dos fedaykin con lanza; dos
+//    Fremen lo aclaman en «rules» (los guardias golpean el suelo con la lanza);
 //    una galaxia en el nicho en «galaxy»; se queda solo;
 // 4. «The freemen»: la plaza: la multitud alza los brazos y despegan las naves en «conquered»; dos encapuchados
 //    cuchichean en «conspire»;
@@ -928,8 +937,8 @@ E['dr-cierre'] = ('Lo que viene', '''// DR-CIERRE (frases 28–30), sin cartela;
 // 8. «So walk into the theater»: el cine de noche: al de la sudadera le sale el aviso en «idea» y le late en «repeating»;
 // 9. «that he wrote Dune»: Atom pega el triángulo de aviso sobre el retrato sonriente de Paul en «warning»;
 // 10. «The kind people follow»: la fila que da vueltas a un pilar siguiendo al abanderado; «?» en «where»;
-// 11. «the second movie ends»: la cabina de proyección: se acaba la bobina en «ends»; la imagen se tiñe de rojo con el
-//     aviso en «warning»;
+// 11. «the second movie ends»: la cabina de proyección: se acaba la bobina en «ends» y el proyeccionista corre a pararla;
+//     la imagen se tiñe de rojo con el aviso en «warning» y él se acerca a la ventanilla a mirar;
 // 12. «And you»: el espejo en la arena: el reflejo de Atom se vuelve Chani en «Chani's place»;
 // 13. «would you have stayed»: el cruce: Paul a la izquierda en «Paul's side», Chani y el gusano a la derecha en
 //     «desert»; «?»;

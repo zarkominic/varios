@@ -18,8 +18,10 @@
 //   escondido tras la peña; en «dreamed» vuelve como si nada.
 // 3 · «as the book tells it» (inserto: el cuaderno sobre la losa, con la cantimplora, la lupa, los tubos y la brújula): su
 //   mano traza a lápiz el planeta y en «green Arrakis» lo colorea de verde y azul.
-// 4 · «on the same day Duncan fell» (fondo local: el desierto al atardecer, humo lejano): Paul y Jessica corren al
-//   ornitóptero; en «escape» despega; Kynes se despide y en «cost her her life» se vuelve: en la cresta, soldados.
+// 4 · «on the same day Duncan fell» (fondo local: el desierto al atardecer, humo lejano): Kynes señala el ornitóptero
+//   (una libélula de metal: cabina-ojo, abdomen anillado, dos pares de alas y seis patas) y Paul y Jessica corren a su
+//   escotilla; en «escape» las alas baten en V y despega; Kynes se despide y en «cost her her life» se vuelve: en la
+//   cresta, soldados.
 // 5 · «because the soldiers caught up» (planeta desierto roca, día): llegan los soldados; en «called a worm» clava el
 //   martilleador; la arena se abomba a lo lejos; en «swallowed them all» una ola de arena se alza y el polvo lo cubre
 //   todo (no se ve nada más); en «them and her» se posa: la repisa vacía y el martilleador que aún golpea.
@@ -348,34 +350,44 @@ const k3 = (t) => {
   memoria(t);
 };
 
-// ═══ K4 · LA HUIDA AL ATARDECER (fondo local): el humo de lejos (la noche en que cayó Duncan); el ornitóptero posado;
+// ═══ K4 · LA HUIDA AL ATARDECER (fondo local): el humo de lejos (la noche en que cayó Duncan); el ornitóptero posado
+// (la libélula de metal, con las alas abiertas en reposo);
 // Kynes señala y Paul y Jessica corren hasta la escotilla; en «escape» las alas baten y despega; Kynes se despide y en
 // «cost her her life» se vuelve: en la cresta asoman los soldados ──
 const ORG = RAM('#2a2630', '#4a4648', '#6e6a68', '#9a948c', '#c4beb2', '#e8e2d4');
+// el ORNITÓPTERO como una libélula de metal (no un helicóptero): cuerpo de insecto (cabina-ojo de cristal delante,
+// tórax con la escotilla y el abdomen largo y anillado que se afila hacia atrás), DOS PARES de alas largas y estrechas,
+// traslúcidas y con venas, que salen del lomo una hacia delante y otra hacia atrás y baten en V (con estela cuando baten
+// rápido), y seis patas articuladas de insecto en vez de patines. o.bate 0–1, o.quieto (alas en reposo, abiertas)
 const orniG = (x, y, t, o = {}) => { x = ri(x); y = ri(y); const bate = o.bate ?? 0;
-  // alas de atrás (traslúcidas) con su nervio
-  // un ala de libélula: hoja alargada traslúcida con su nervio y sus venas, que bate arriba y abajo
-  const ala = (hx, hy, lado, fase, a) => { const ang = o.quieto ? 0.08 : Math.sin(t * 30 + fase) * 0.42 * bate + 0.05, L = 40, ex = hx + lado * L * Math.cos(ang), ey = hy - L * Math.sin(ang);
-    const nx = -(ey - hy) / L, ny = (ex - hx) / L * lado; for (let i = 2; i <= L; i++) { const u = i / L, cx = hx + (ex - hx) * u, cy = hy + (ey - hy) * u, w = Math.sin(Math.min(1, u * 1.15) * Math.PI) * 4.2;
-      for (let s2 = -w; s2 <= w; s2 += 0.5) tin(cx + nx * s2 * lado, cy + ny * s2 + s2 * 0.3, (i % 7 === 0) ? H('#5a5052') : H('#f4ece0'), a); tin(cx + nx * w * lado, cy + ny * w + w * 0.3, K, 0.8); }
-    R.linea(hx, hy, ri(ex), ri(ey), H('#3a3438')); };
-  ala(x - 4, y - 19, -1, 0.6, 0.4); ala(x, y - 19, 1, 1.4, 0.4);
-  // patines
-  R.linea(x - 22, y + 4, x + 18, y + 4, K); R.linea(x - 22, y + 3, x + 18, y + 3, H('#5a5452')); R.linea(x - 14, y - 2, x - 16, y + 3, K); R.linea(x + 10, y - 2, x + 12, y + 3, K);
-  // la cola
-  R.poligono([[x - 26, y - 12], [x - 50, y - 10], [x - 50, y - 7], [x - 26, y - 4]], K); R.poligono([[x - 26, y - 11], [x - 49, y - 9], [x - 49, y - 8], [x - 26, y - 5]], ORG[3]);
-  R.poligono([[x - 48, y - 9], [x - 54, y - 22], [x - 50, y - 22], [x - 44, y - 9]], K); R.poligono([[x - 47, y - 10], [x - 52, y - 20], [x - 50, y - 20], [x - 45, y - 10]], ORG[2]);
-  // el casco: un huso con su panelado, luz arriba y sombra abajo
-  for (let yy = y - 20; yy <= y; yy++) for (let xx = x - 30; xx <= x + 26; xx++) { const u = (xx - x + 2) / 28, v = (yy - y + 10) / 10, w = u * u + v * v * (u > 0.4 ? 1.6 : 1); if (w > 1) continue;
-    if (w > 0.86) { R.pset(xx, yy, K); continue; } let val = 3.4 - v * 1.4 + (hh(xx >> 2, yy >> 2, 3) - 0.5) * 0.3; if ((xx - x + 40) % 11 === 0) val -= 0.8; if (yy === y - 8) val -= 0.7; R.pset(xx, yy, rampa(ORG, val, xx, yy)); }
-  // la cabina de cristal
-  for (let yy = y - 17; yy <= y - 6; yy++) for (let xx = x + 8; xx <= x + 24; xx++) { const u = (xx - x - 14) / 10, v = (yy - y + 10) / 7; if (u * u + v * v > 1) continue; R.pset(xx, yy, u * u + v * v > 0.8 ? K : (xx + yy) % 7 === 0 ? H('#e8f4ff') : v < -0.2 ? H('#8ab8d8') : H('#3a5a7a')); }
+  // un ala: de la raíz (hx, hy) hacia el ángulo a (radianes), largo L; ancho máximo w; a: alfa del velo
+  const ala = (hx, hy, ang, L, w, alfa) => { const ex = hx + Math.cos(ang) * L, ey = hy + Math.sin(ang) * L, nx = -Math.sin(ang), ny = Math.cos(ang);
+    for (let i = 2; i <= L; i++) { const u = i / L, cx = hx + (ex - hx) * u, cy = hy + (ey - hy) * u, ww = Math.sin(Math.min(1, u * 1.1) * Math.PI) * w * (u < 0.2 ? 0.6 : 1);
+      for (let s2 = -ww; s2 <= ww; s2 += 0.5) tin(cx + nx * s2, cy + ny * s2, (i % 6 === 0 || Math.abs(s2) < 0.4) ? H('#6a5e5a') : H('#f8f0e4'), alfa);
+      tin(cx + nx * ww, cy + ny * ww, K, 0.85); tin(cx - nx * ww, cy - ny * ww, H('#3a3438'), 0.6); }
+    R.linea(ri(hx), ri(hy), ri(hx + (ex - hx) * 0.85), ri(hy + (ey - hy) * 0.85), H('#3a3438')); R.pset(ri(ex - nx), ri(ey - ny), H('#c83a2a')); };
+  // el batido: en V, rápido; en reposo, abiertas casi planas
+  const fl = o.quieto ? 0 : Math.sin(t * 34) * bate, fl2 = o.quieto ? 0 : Math.sin(t * 34 + 1.3) * bate;
+  const pares = (alfa, q) => { ala(x - 6, y - 17, -0.32 - fl * 0.55 - q, 46, 4, alfa); ala(x - 12, y - 17, Math.PI + 0.26 + fl2 * 0.55 + q, 44, 4, alfa); };
+  // el par de atrás (el lejano) va detrás del cuerpo
+  pares(0.32, 0.12); if (bate > 0.5 && !o.quieto) { const f0 = fl; ala(x - 6, y - 17, -0.32 + f0 * 0.55, 46, 4, 0.12); ala(x - 12, y - 17, Math.PI + 0.26 - f0 * 0.55, 44, 4, 0.12); }
+  // las seis patas articuladas (muslo hacia fuera, tibia abajo) con su pie
+  for (const [px, d] of [[-20, -1], [-10, 0], [2, 1]]) { const kx = x + px + d * 4, ky = y - 2; R.linea(x + px, y - 6, kx, ky, K); R.linea(kx, ky, kx + d * 2, y + 4, K); R.linea(kx + 1, ky, kx + d * 2 + 1, y + 4, H('#6a6260')); R.linea(kx + d * 2 - 1, y + 4, kx + d * 2 + 2, y + 4, K); }
+  // el abdomen: largo, anillado, que se afila y se curva un poco hacia arriba al final
+  for (let i = 0; i < 40; i++) { const u = i / 40, ax = x - 26 - i, ay = ri(y - 11 - u * u * 6), w = ri(4 - u * 2.4); for (let j = -w - 1; j <= w + 1; j++) R.pset(ax, ay + j, Math.abs(j) > w ? K : rampa(ORG, 3.4 - (j + w) / (2 * w + 1) * 2 + (i % 5 === 0 ? -1.1 : 0), ax, ay + j)); }
+  R.disco(x - 66, ri(y - 17), 2, K); R.pset(x - 66, ri(y - 17), ORG[3]); R.linea(x - 67, ri(y - 18), x - 72, ri(y - 22), K); R.linea(x - 67, ri(y - 16), x - 72, ri(y - 14), K);
+  // el tórax: un huso con paneles, luz arriba y sombra abajo
+  for (let yy = y - 20; yy <= y - 2; yy++) for (let xx = x - 28; xx <= x + 10; xx++) { const u = (xx - x + 9) / 19, v = (yy - y + 11) / 9, w = u * u + v * v; if (w > 1) continue;
+    if (w > 0.84) { R.pset(xx, yy, K); continue; } let val = 3.6 - v * 1.5 + (hh(xx >> 2, yy >> 2, 3) - 0.5) * 0.3; if ((xx - x + 40) % 9 === 0) val -= 0.8; if (yy === y - 9) val -= 0.6; R.pset(xx, yy, rampa(ORG, val, xx, yy)); }
+  // la cabina: un gran ojo de cristal redondo, como el de una libélula, con su reflejo
+  for (let yy = y - 22; yy <= y - 2; yy++) for (let xx = x + 4; xx <= x + 26; xx++) { const u = (xx - x - 15) / 11, v = (yy - y + 12) / 10, w = u * u + v * v; if (w > 1) continue;
+    R.pset(xx, yy, w > 0.82 ? K : (u < -0.2 && v < -0.2 && (xx + yy) % 3 === 0) ? H('#e8f4ff') : ((xx >> 1) + (yy >> 1)) % 4 === 0 ? H('#5a8aaa') : v < -0.1 ? H('#8ab8d8') : H('#2e4e6a')); }
+  R.pset(x + 10, y - 17, H('#ffffff')); R.pset(x + 11, y - 18, H('#ffffff'));
   // la escotilla (abierta: oscura con luz dentro)
-  R.rect(x - 12, y - 15, x, y - 2, K); R.rect(x - 11, y - 14, x - 1, y - 3, o.puerta ? H('#1a1210') : ORG[2]); if (o.puerta) { R.pset(x - 6, y - 10, H('#ffd080')); R.pset(x - 5, y - 10, H('#ffb050')); } else R.linea(x - 11, y - 9, x - 1, y - 9, ORG[1]);
-  // el buje de las alas y las alas de delante
-  R.disco(x - 2, y - 18, 3, K); R.disco(x - 2, y - 18, 2, ORG[4]);
-  ala(x - 2, y - 18, -1, 0, 0.6); ala(x - 2, y - 18, 1, 0.8, 0.6);
-  if (o.polvo) for (let k = 0; k < 24; k++) { const a = hh(k, 1, 5) * 6.28 + t * 3, r = 8 + ((t * 30 + k * 5) % 30); tin(x + Math.cos(a) * r * 1.8, o.polvo + Math.sin(a) * 3 - r * 0.15, H('#f0c890'), 0.55 * o.polvoA); } };
+  R.rect(x - 16, y - 15, x - 6, y - 4, K); R.rect(x - 15, y - 14, x - 7, y - 5, o.puerta ? H('#1a1210') : ORG[2]); if (o.puerta) { R.pset(x - 11, y - 9, H('#ffd080')); R.pset(x - 10, y - 9, H('#ffb050')); } else R.linea(x - 15, y - 9, x - 7, y - 9, ORG[1]);
+  // el buje de las alas y el par de delante (el cercano), por encima del cuerpo
+  R.disco(x - 9, y - 18, 3, K); R.disco(x - 9, y - 18, 2, ORG[4]); pares(0.62, 0);
+  if (o.polvo) for (let k = 0; k < 28; k++) { const a = hh(k, 1, 5) * 6.28 + t * 3, r = 8 + ((t * 30 + k * 5) % 30); tin(x - 10 + Math.cos(a) * r * 2, o.polvo + Math.sin(a) * 3 - r * 0.15, H('#f0c890'), 0.55 * o.polvoA); } };
 const OCA = RAM('#2a1e3a', '#4a2a4a', '#7a3a52', '#b04e50', '#e07a4a', '#f8aa5a', '#ffd88a');
 const k4 = (t) => {
   capa('k4', () => { cieloT(0, 112, OCA, [256, 104, 90, 2.2]);
@@ -441,8 +453,9 @@ const k5 = (t) => {
   memoria(t);
 };
 
-const efectos = [[en('kynes', 0.0040), 'viento'], [en('kynes', 0.1477), 'papel'], [en('kynes', 0.2295), 'motor'], [en('kynes', 0.2913), 'papel'], [en('kynes', 0.3791), 'lapiz'], [en('kynes', 0.4430), 'lapiz'], [en('kynes', 0.4949), 'brillo'], [en('kynes', 0.5268), 'pasos'],
-  [en('kynes', 0.6146), 'puerta'], [en('kynes', 0.6465), 'motor'], [en('kynes', 0.7742), 'pasos'], [en('kynes', 0.8680), 'toc'], [en('kynes', 0.8920), 'toc'], [en('kynes', 0.9059), 'avalancha'], [en('kynes', 0.9678), 'viento']];
+// densidad (control-sonido): el viento y los motores, cortos (el motor por omisión dura 10 s y tapaba la escena entera)
+const efectos = [[en('kynes', 0.0040), 'viento', { dur: 1.6 }], [en('kynes', 0.1477), 'papel'], [en('kynes', 0.2315), 'motor', { dur: 2.0 }], [en('kynes', 0.2913), 'papel'], [en('kynes', 0.3791), 'lapiz'], [en('kynes', 0.4430), 'lapiz'], [en('kynes', 0.4949), 'brillo'], [en('kynes', 0.5268), 'pasos'],
+  [en('kynes', 0.6425), 'motor', { dur: 2.8 }], [en('kynes', 0.6593), 'puerta'], [en('kynes', 0.7742), 'pasos'], [en('kynes', 0.8680), 'toc'], [en('kynes', 0.8920), 'toc'], [en('kynes', 0.9059), 'avalancha']];
 T.rodar(E, R, [[0, k1], [en('kynes', 0.1732), k2], [en('kynes', 0.3696), k3], [en('kynes', 0.5188), k4], [en('kynes', 0.7663), k5]], { efectos, año: 0 });
 </script>
 </body>

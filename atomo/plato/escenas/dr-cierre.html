@@ -13,7 +13,8 @@
 // Catorce planos; cortan en la palabra de la voz inglesa:
 // 1. el amanecer después de la Parte Dos: Atom cierra la claqueta del «3» en «3» y señala la ciudadela en «picks up»;
 // 2. «Dune Messiah»: el escritorio de 1969: la mano empuja el libro del «2»; el calendario pasa a 1969; teclea la máquina;
-// 3. «where years have passed»: el salón del trono: pasan los días, Paul emperador; dos Fremen lo aclaman en «rules»;
+// 3. «where years have passed»: el salón del trono: pasan los días, Paul emperador entre dos fedaykin con lanza; dos
+//    Fremen lo aclaman en «rules» (los guardias golpean el suelo con la lanza);
 //    una galaxia en el nicho en «galaxy»; se queda solo;
 // 4. «The freemen»: la plaza: la multitud alza los brazos y despegan las naves en «conquered»; dos encapuchados
 //    cuchichean en «conspire»;
@@ -24,8 +25,8 @@
 // 8. «So walk into the theater»: el cine de noche: al de la sudadera le sale el aviso en «idea» y le late en «repeating»;
 // 9. «that he wrote Dune»: Atom pega el triángulo de aviso sobre el retrato sonriente de Paul en «warning»;
 // 10. «The kind people follow»: la fila que da vueltas a un pilar siguiendo al abanderado; «?» en «where»;
-// 11. «the second movie ends»: la cabina de proyección: se acaba la bobina en «ends»; la imagen se tiñe de rojo con el
-//     aviso en «warning»;
+// 11. «the second movie ends»: la cabina de proyección: se acaba la bobina en «ends» y el proyeccionista corre a pararla;
+//     la imagen se tiñe de rojo con el aviso en «warning» y él se acerca a la ventanilla a mirar;
 // 12. «And you»: el espejo en la arena: el reflejo de Atom se vuelve Chani en «Chani's place»;
 // 13. «would you have stayed»: el cruce: Paul a la izquierda en «Paul's side», Chani y el gusano a la derecha en
 //     «desert»; «?»;
@@ -367,6 +368,11 @@ const c3 = (t) => {
   if (x1 > -18) { const c = R.actor(PA.fremen, x1, 150, t, { dir: sal > 0 ? -1 : 1, anda: (e1 > 0 && e1 < 1) || (sal > 0 && sal < 1), brazos: hail, sostiene: !hail && sal === 0 && e1 > 0.95 ? [x1 + 17, 134] : undefined, sonrisa: hail });
     if (!hail && sal === 0 && e1 > 0.95 && c.mano) cuenco(c.mano[0], c.mano[1], t, 0.3); }
   if (x2 < 334) R.actor(PA.fremenMujer, x2, 150, t, { dir: sal > 0 ? 1 : -1, anda: (e2 > 0 && e2 < 1) || (sal > 0 && sal < 1), brazos: hail, sonrisa: hail });
+  // los dos fedaykin de la guardia, a los lados del trono, con sus lanzas: respiran, golpean el suelo con la lanza cuando
+  // los Fremen aclaman y en «galaxy» alzan la vista al nicho
+  for (const [gx, d, k] of [[122, 1, 0], [186, -1, 1]]) { const golpe = hail ? Math.max(0, Math.sin((t - en('parte3', 0.3385)) * 9 + k)) * 2 : 0, gy = 134;
+    const g = R.actor(PA.fremen, gx, gy, t, { dir: d, sostiene: [gx + (d > 0 ? 14 : 1), gy - 12], sorpresa: gu > 0 && gu < 1, pal: { C: H('#2a3a4a'), c: H('#1a2430') } });
+    const hx = g.mano[0], hy = ri(g.mano[1] - golpe); R.linea(hx, hy + 12, hx, hy - 20, K); R.linea(hx + 1, hy + 12, hx + 1, hy - 20, H('#8a6a44')); R.poligono([[hx - 1, hy - 20], [hx + 1, hy - 26], [hx + 3, hy - 20]], H('#c8ccd8')); R.pset(hx + 1, hy - 24, H('#ffffff')); }
   const manda = t > en('parte3', 0.3263) && t < en('parte3', 0.3649);
   R.actor(PA.paulEmperador, 153, 122, t, { dir: 1, dedo: manda, habla: HAB(t, en('parte3', 0.3263), en('parte3', 0.3614)), triste: t > en('parte3', 0.4245) });
   T.ciudadelaDelante(R, t, { encuadre: 'trono' });
@@ -756,8 +762,11 @@ const c11 = (t) => {
   for (let k = 0; k < 3; k++) { const a = t * 18 + k * 2.094; R.linea(30, 30, ri(30 + Math.cos(a) * 8), ri(30 + Math.sin(a) * 8), H('#8a94a2')); } R.disco(30, 30, 2, H('#c8c8d0'));
   if (parp(t, 2)) R.halo(176, 30, 8, RAM('#3a1010', '#a82a2a', '#ff6a5a'), 0.6);
   // el proyeccionista
-  const sus = t > en('advertencia', 0.7738) && t < en('advertencia', 0.8311), mira = t > en('advertencia', 0.9021);
-  R.actor(EL.tecnico, 172, 160, t, { dir: sus ? -1 : 1, brazos: sus, sorpresa: sus || (mira && t < en('advertencia', 0.9894)), triste: t > en('advertencia', 0.9894) });
+  // el proyeccionista: en «ends» se asusta, corre a la bobina que bate y alza las manos para pararla; en «warning» se
+  // vuelve hacia la ventanilla, asombrado, se acerca a mirar y al final se queda mirando, triste
+  const sus = t > en('advertencia', 0.7738) && t < en('advertencia', 0.8038), va = ent(t, en('advertencia', 0.7929), en('advertencia', 0.8366)), para = t > en('advertencia', 0.8366) && t < en('advertencia', 0.8966), vuelve = ent(t, en('advertencia', 0.9048), en('advertencia', 0.9567)), mira = t > en('advertencia', 0.9021);
+  const px = ri(lerp(172, 112, va) + vuelve * 74), anda = (va > 0 && va < 1) || (vuelve > 0 && vuelve < 1);
+  R.actor(EL.tecnico, px, 160, t, { dir: vuelve > 0 ? 1 : va > 0 && !mira ? -1 : 1, anda, brazos: sus || para, sorpresa: sus || (mira && t < en('advertencia', 0.9894)), triste: t > en('advertencia', 0.9894), habla: para ? 1 : 0 });
 };
 
 // ── C12 · EL ESPEJO EN LA ARENA (fondo local): a la hora azul, un espejo de pie con marco de bronce clavado en una duna;
@@ -878,7 +887,7 @@ const c14 = (t) => {
 const año = (t) => (t < en('parte3', 0.2736) ? 2 : 2 + 10 * ease(tramo(t, en('parte3', 0.2736), en('parte3', 0.3193))));
 const efectos = [[en('parte3', -0.0070), 'viento'], [en('parte3', 0.0463), 'palmada'], [en('parte3', 0.0684), 'brillo'],
   [en('parte3', 0.1351), 'tecleo'], [en('parte3', 0.1544), 'golpecito'], [en('parte3', 0.2077), 'papel'], [en('parte3', 0.2491), 'campana'],
-  [en('parte3', 0.2736), 'whoosh'], [en('parte3', 0.3228), 'pasos'], [en('parte3', 0.3824), 'brillo'],
+  [en('parte3', 0.2736), 'whoosh'], [en('parte3', 0.3228), 'pasos'], [en('parte3', 0.3438), 'toc'], [en('parte3', 0.3824), 'brillo'],
   [en('parte3', 0.4757), 'publico'], [en('parte3', 0.4877), 'jet'],
   [en('parte3', 0.6139), 'pasos'], [en('parte3', 0.6280), 'whoosh'],
   [en('parte3', 0.7788), 'golpecito'], [en('parte3', 0.8297), 'golpecito'], [en('parte3', 0.8332), 'interruptor'],
@@ -886,7 +895,7 @@ const efectos = [[en('parte3', -0.0070), 'viento'], [en('parte3', 0.0463), 'palm
   [en('advertencia', 0.0888), 'pop'], [en('advertencia', 0.1379), 'coche'],
   [en('advertencia', 0.3797), 'aviso'], [en('advertencia', 0.4218), 'brillo'],
   [en('advertencia', 0.5309), 'pasos'], [en('advertencia', 0.6292), 'pop'],
-  [en('advertencia', 0.7220), 'maquina'], [en('advertencia', 0.7738), 'tic'], [en('advertencia', 0.9075), 'zumbido'],
+  [en('advertencia', 0.7220), 'maquina'], [en('advertencia', 0.7738), 'tic'], [en('advertencia', 0.8038), 'pasos'], [en('advertencia', 0.9075), 'zumbido'],
   [en('comentarios', 0.0077), 'pasos'], [en('comentarios', 0.1162), 'brillo'],
   [en('comentarios', 0.3477), 'campana'], [en('comentarios', 0.4961), 'avalancha'], [en('comentarios', 0.5250), 'pop'],
   [en('comentarios', 0.6263), 'lapiz'], [en('comentarios', 0.7059), 'lapiz'], [en('comentarios', 0.9374), 'lapiz']];

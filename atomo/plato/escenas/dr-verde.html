@@ -21,7 +21,7 @@
 // 5 · «and more than two and a half million people» (fondo local: el pueblo de casas-cueva): la cuenta hasta 2,500,000;
 //   en «climbed out of poverty» una familia sube la escalera y se encienden los faroles.
 // 6 · «the Kynes of the book imagined» (fondo local: GAG del arbolito): Atom abre el libro (un planetita verde), espera
-//   con el reloj en «several generations», planta un arbolito y en «twenty years» la colina de detrás se vuelve verde de
+//   junto a un reloj de arena que se vacía y se gira en «several generations», planta un arbolito y en «twenty years» la colina de detrás se vuelve verde de
 //   golpe.
 import * as T from '/atomo/plato/escenas/dr-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
@@ -284,7 +284,7 @@ const v3 = (t) => {
 };
 
 // ── V4 · EL RÍO AMARILLO (fondo local): el río ancho cruza en diagonal entre cortados de loess; un pescador en su barca
-// echa la red; garzas; en «muddy» el agua lleva remolinos de barro; en «became green again» una ola de color baja por el
+// echa la red; río arriba baja una barquita con su remero; una garza pesca entre los juncos y otras cruzan el cielo; en «muddy» el agua lleva remolinos de barro; en «became green again» una ola de color baja por el
 // río: el agua se vuelve azul verdosa y las laderas de enfrente verdean con sus terrazas ──
 const LOE = RAM('#7a5a34', '#9a7442', '#b88e54', '#d4aa6c', '#e8c888');
 const LOEV = RAM('#2e4a24', '#3e6a2e', '#5a8a3a', '#7aa84a', '#a0c868');
@@ -322,6 +322,17 @@ const v4 = (t) => {
   const p = R.actor(T.DR.campesinaDR, bx - 6, by - 2, t, { dir: 1, sostiene: t > en('fijate4', 0.5579) && t < en('fijate4', 0.5741) ? [bx + 12, by - 18] : true, sonrisa: ola > 0.8, tocado: 'sombreroPaja' });
   R.poligono([[bx - 18, by - 3], [bx + 22, by - 3], [bx + 16, by + 3], [bx - 14, by + 3]], K); R.poligono([[bx - 17, by - 2], [bx + 21, by - 2], [bx + 15, by + 2], [bx - 13, by + 2]], (x, y) => y < by ? H('#a8744a') : H('#6a4428')); R.linea(bx - 14, by - 2, bx + 18, by - 2, H('#d8a46a'));
   if (t > en('fijate4', 0.5644)) { const nu = ent(t, en('fijate4', 0.5644), en('fijate4', 0.5903)), nx = bx + 20 + nu * 20, ny = by + 4; for (let a = 0; a < 3.14; a += 0.25) R.linea(ri(p.mano[0]), ri(p.mano[1]), ri(nx + Math.cos(a) * 10 * nu), ri(ny - Math.sin(a) * 4 * nu), H('#e8e0c8')); for (let k = 0; k < 8; k++) tin(nx + (k - 4) * 2.5 * nu, ny + 1, H('#ffffff'), 0.6); }
+  // una barquita lejana río arriba, con su remero, que baja despacio
+  { const bx2 = ri(18 + (t - en('fijate4', 0.5190)) * 2.5), by2 = ri(orilla(bx2) + 6 + Math.sin(t * 1.7) * 0.6), r = Math.sin(t * 2.4);
+    R.linea(bx2 - 6, by2, bx2 + 6, by2, K); R.linea(bx2 - 5, by2 + 1, bx2 + 5, by2 + 1, H('#5a3a22')); R.rect(bx2 - 1, by2 - 5, bx2, by2 - 1, H('#3a4a6a')); R.pset(bx2, by2 - 6, H('#e8c8a0')); R.linea(bx2 - 2, by2 - 7, bx2 + 2, by2 - 7, H('#d8b870'));
+    R.linea(bx2 + 1, by2 - 3, ri(bx2 + 5 + r * 2), by2 + 2, H('#8a6a44')); tin(bx2 + 7 + r * 2, by2 + 2, H('#ffffff'), 0.6); }
+  // la garza que pesca entre los juncos de esta orilla: patas en el agua, el cuello que baja de golpe y vuelve
+  { const gx = 262, gy = ri(orillaC(gx)) - 1, pica = (t % 2.6) > 2.1, cuello = pica ? 3 : 0, GR = H('#e8e8ec'), GS = H('#a8aab4');
+    R.linea(gx, gy, gx - 1, gy - 7, K); R.linea(gx + 2, gy, gx + 3, gy - 7, K);
+    R.disco(gx + 1, gy - 10, 4, K); R.disco(gx + 1, gy - 10, 3, GR); R.linea(gx - 2, gy - 9, gx - 5, gy - 7, GS); R.linea(gx - 1, gy - 8, gx + 3, gy - 8, GS);
+    const nx = gx + 4, ny = gy - 13; R.linea(nx, ny, nx + 1, ny - 5 + cuello, K); R.linea(nx + 1, ny - 5 + cuello, nx + 3 + cuello, ny - 8 + cuello * 2, K);
+    R.pset(nx + 3 + cuello, ny - 8 + cuello * 2, GR); R.linea(nx + 4 + cuello, ny - 8 + cuello * 2, nx + 8 + cuello, ny - 7 + cuello * 3, H('#e8b040'));
+    for (let k = 0; k < 7; k++) tin(gx - 3 + k, gy + 1, H('#ffffff'), 0.35); if (pica && (t % 2.6) < 2.3) for (let k = 0; k < 4; k++) tin(nx + 8 + k - 2, gy - 2 + (k % 2), H('#ffffff'), 0.8); }
   // las garzas que cruzan
   for (let k = 0; k < 3; k++) { const gx = ((t * 14 + k * 70) % 380) - 30, gy = 40 + k * 8 + Math.sin(t * 2 + k) * 2; pajaro(gx, gy, t, H('#f4f4f0'), k); }
   if (ola > 0 && ola < 1) AT.anillo(R, 160, 112, 140, 30, t, ola);
@@ -370,8 +381,8 @@ const v5 = (t) => {
 };
 
 // ── V6 · GAG: EL ARBOLITO (fondo local): Atom en lo alto de una loma pelada de loess, con la ladera grande detrás. En
-// «the book imagined» abre el libro y sale un planetita verde; en «several generations» el reloj da vueltas despacio y
-// Atom bosteza; en «real people did» planta un arbolito y en «twenty years» la colina entera de detrás se vuelve verde de
+// «the book imagined» abre el libro y sale un planetita verde; en «several generations» pone en el suelo un reloj de
+// arena que se vacía, se le da la vuelta y se vuelve a vaciar, y Atom espera aburrido; en «real people did» planta un arbolito y en «twenty years» la colina entera de detrás se vuelve verde de
 // golpe (terrazas, árboles, pájaros); Atom se queda pasmado y luego sonríe ──
 const v6pinta = (verde) => {
   cieloT(0, 150, RAM('#5a90d0', '#7aacdc', '#a0c8e8', '#cce0f0', '#e4ecf0'), [250, 40, 60, 0.9]);
@@ -399,7 +410,20 @@ const v6 = (t) => {
   const abre = t > en('fijate4', 0.8174) && t < en('fijate4', 0.8466), espera = t > en('fijate4', 0.8485) && t < en('fijate4', 0.9147), planta = t > en('fijate4', 0.9179), AX = 132;
   const a = AT.atom(R, AX, 160, t, { s: 2, dir: 1, pose: t < en('fijate4', 0.8485) ? 'sostiene' : espera ? (Math.sin(t * 2) > 0 ? 'piensa' : 'quieto') : planta && t < en('fijate4', 0.9536) ? 'sostiene' : verde && t < golpe + 0.8 ? 'brazos' : 'quieto', cara: verde && t < golpe + 0.9 ? 'sorpresa' : verde ? 'sonrisa' : espera ? 'triste' : 'normal', habla: habla(t) });
   if (t < en('fijate4', 0.8485)) { LIBRO(a.mano[0], a.mano[1], abre ? 1 : 0); if (abre) { const u = ent(t, en('fijate4', 0.8174), en('fijate4', 0.8336)); const gx = a.mano[0], gy = ri(a.mano[1] - 12 - u * 14); R.disco(gx, gy, 7, K); R.disco(gx, gy, 6, H('#4aa03a')); R.disco(gx - 2, gy - 1, 2, H('#3a7ad8')); R.disco(gx + 2, gy + 2, 2, H('#3a7ad8')); R.pset(gx - 3, gy - 3, H('#c8f0a8')); AT.anillo(R, gx, gy, 10, 5, t, u); } }
-  if (espera) { const u = tramo(t, en('fijate4', 0.8485), en('fijate4', 0.9147)); R.disco(196, 104, 9, K); R.disco(196, 104, 8, H('#f4ecd8')); R.linea(196, 104, ri(196 + Math.cos(u * 12 - 1.57) * 6), ri(104 + Math.sin(u * 12 - 1.57) * 6), K); R.linea(196, 104, ri(196 + Math.cos(u * 1.2 - 1.57) * 4), ri(104 + Math.sin(u * 1.2 - 1.57) * 4), H('#c83a2a')); R.pset(196, 96, K); }
+  // el reloj de arena en el suelo, junto a Atom (en «several generations»): la arena cae, se vacía, se le da la vuelta
+  // (otra generación) y vuelve a caer; luego se queda en la loma
+  if (t > en('fijate4', 0.8485)) { const RX = 196, RB = 151, ap = ent(t, en('fijate4', 0.8485), en('fijate4', 0.8563)), gira = tramo(t, en('fijate4', 0.8810), en('fijate4', 0.8874)), vuelta = gira >= 1;
+    const u = vuelta ? tramo(t, en('fijate4', 0.8874), en('fijate4', 0.9212)) : tramo(t, en('fijate4', 0.8563), en('fijate4', 0.8810)), dy = ri((1 - ap) * 8);
+    for (let x = -9; x <= 9; x++) tin(RX + x + 2, RB, K, 0.3 * (1 - Math.abs(x) / 10));
+    if (gira > 0 && gira < 1) { const a = gira * Math.PI; for (let j = -8; j <= 8; j++) { const px = RX + Math.sin(a) * j, py = RB - 8 + Math.cos(a) * j - dy; R.disco(ri(px), ri(py), Math.abs(j) > 6 ? 3 : 1, Math.abs(j) > 6 ? H('#8a5a34') : H('#d8eef4')); } }
+    else { const yt = RB - 16 - dy, ARE = H('#e8c070');
+      R.rect(RX - 5, yt, RX + 5, yt + 1, K); R.rect(RX - 4, yt, RX + 4, yt, H('#b07a44')); R.rect(RX - 5, RB - 2 - dy, RX + 5, RB - 1 - dy, K); R.rect(RX - 4, RB - 2 - dy, RX + 4, RB - 2 - dy, H('#b07a44'));
+      for (let j = 0; j < 12; j++) { const w = ri(Math.abs(j - 5.5) * 0.7 + 0.6), y = yt + 2 + j; R.pset(RX - w - 1, y, K); R.pset(RX + w + 1, y, K); for (let i = -w; i <= w; i++) R.pset(RX + i, y, i === -w ? H('#f4fbff') : H('#cfe6ee'));
+        // la arena: arriba baja (u), abajo sube
+        if (j < 6 && j >= ri(u * 5.5) + 0.5 && j > 0) for (let i = -w; i <= w; i++) R.pset(RX + i, y, ARE);
+        if (j >= 6 && 11 - j < ri(u * 5.5) + 1) for (let i = -w; i <= w; i++) R.pset(RX + i, y, (i + j) % 3 ? ARE : H('#c89a50')); }
+      if (u > 0 && u < 1) for (let j = 6; j < 11; j++) if ((j + ri(t * 20)) % 2) R.pset(RX, yt + 2 + j, ARE);
+      R.linea(RX - 6, yt, RX - 6, RB - 1 - dy, H('#6a4428')); R.linea(RX + 6, yt, RX + 6, RB - 1 - dy, H('#6a4428')); } }
   // el arbolito: en la mano y luego plantado; crece un poco
   const ax = 164, ay = 158;
   if (planta && t < en('fijate4', 0.9342)) { const [mx, my] = a.mano; plantita(mx, my + 2, t, 1.3); }
