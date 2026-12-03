@@ -1,6 +1,6 @@
 """Genera guion.json (el que leen locutar_frases.py y el plató) a partir de guion.md y escenas.json.
 
-Uso: python3 episodios/51-dune-resumen/hacer_guion.py
+Uso: python3 episodios/52-doomsday-reparto/hacer_guion.py
 
 - guion.md manda en el texto: las frases son las filas | ES | EN | de sus tablas, en orden.
 - escenas.json manda en el reparto: qué frases van en cada escena, su estilo, su cartela, el nombre de
@@ -97,18 +97,23 @@ def hablado(texto, l):
         t = t.replace(x, y)
     return t
 
-# Las fechas con día, como se dicen (antes de leer los años), y los ordinales romanos.
+# Las fechas con día, las siglas y las Tierras, como se dicen (antes de leer los años).
+ORD_EN = {17: 'seventeenth', 18: 'eighteenth', 22: 'twenty-second', 23: 'twenty-third'}
+DIA_ES = {17: 'diecisiete', 18: 'dieciocho', 22: 'veintidós', 23: 'veintitrés'}
 PREVIO = {
-    'en': [('December 18', 'December eighteenth'), ('Shaddam the Fourth', 'Shaddam the Fourth')],
-    'es': [('el 18 de diciembre', 'el dieciocho de diciembre'), ('Shaddam IV', 'Shaddam Cuarto')],
+    'en': [('Earth-828', 'Earth eight-twenty-eight'), ('Robert Downey Jr.', 'Robert Downey Junior'), ('X2 ', 'X two ')]
+          + [(f'{m} {d}', f'{m} {o}') for m in ('November', 'December') for d, o in sorted(ORD_EN.items(), reverse=True)],
+    'es': [('Tierra-828', 'Tierra ocho dos ocho'), ('Robert Downey Jr.', 'Robert Downey Júnior'), ('X2,', 'equis dos,'),
+           ('4 Fantásticos', 'Cuatro Fantásticos')]
+          + [(f'{d} de {m}', f'{t} de {m}') for m in ('noviembre', 'diciembre') for d, t in sorted(DIA_ES.items(), reverse=True)],
 }
 # Desde el 37, en español los nombres extranjeros van TAL CUAL salvo los que el usuario elija de oído (regla del
-# 16/11/2026). Del 44 y el 46: Paul Atreides, Muad'Dib, Arrakeen, Harkonnen, Duncan Idaho, Herbert y Dune se oyen bien tal
-# cual. Nuevos aquí, pendientes de la muestra de nombres con ZONOS3: Shaddam, Caladan, Bene Gesserit, gom jabbar,
-# Wellington Yueh, Sardaukar, Stilgar, Jamis, Liet-Kynes, Usul, Feyd-Rautha, Irulan, Sopchoppy, Ken Catania, Loess,
-# Ormuz, Robert Pattinson. Muestra del 01/12/2026: el usuario eligió TODOS tal cual («ok con todo»).
+# 16/11/2026). Del 19 y el 41 ya se oyeron bien: Doom, Downey, Thor, Loki, Steve Rogers, Hulk, Banner, Wanda, Magneto,
+# Xavier, Cíclope, Gambito, Mística, Rondador Nocturno, Bestia, Lobezno, Deadpool. Nuevos aquí, pendientes de la muestra
+# de nombres con ZONOS3: Feige, Hemsworth, Hiddleston, Shang-Chi, M'Baku, T'Challa, Talokan, Yelena Belova, Sentry,
+# Kelsey Grammer, Alan Cumming, Rebecca Romijn, Andre Geim, Nimega, Jian-Wei Pan, Micius, Hailee Steinfeld, Kamala Khan.
 PRONUNCIA = {
-    'en': [],
+    'en': [('Feige', 'Fy-gee')],
     'es': [],
 }
 # Silencio tras las revelaciones grandes (s), para que se asienten; el resto, la pausa de locutar_frases.py.
@@ -144,9 +149,9 @@ for e in plan['escenas']:
 assert usadas == list(range(1, len(filas) + 1)), 'faltan o sobran frases'
 
 guion = {
-    'serie': 'ASK Atom', 'numero': 51, 'estado': 'v1', 'formato': '16:9', 'rotulos': False,
-    'titulo': {'en': 'Dune Recap: Everything Before Part Three',
-               'es': 'Dune, resumen: todo lo que pasó antes de la Parte Tres'},
+    'serie': 'ASK Atom', 'numero': 52, 'estado': 'v1', 'formato': '16:9', 'rotulos': False,
+    'titulo': {'en': "Avengers: Doomsday Cast: Who's Who and Where We Left Them",
+               'es': 'Avengers: Doomsday, quién es quién: dónde dejamos a cada uno'},
     'principal': 'en',
     # desde el 37, las voces elegidas a ciegas por el usuario el 16/11/2026 (atomo/plato/VOZ.md)
     'narracion': 'cuento',
