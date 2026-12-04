@@ -308,13 +308,15 @@
    "estilo": "pixel",
    "cartela": null,
    "frase_ini": 26,
-   "frase_fin": 27,
+   "frase_fin": 28,
    "marcas": [
     "hulk",
+    "strange",
     "lobezno"
    ],
    "guion_visual": [
-    "C y G: Atom con una lupa recorre una tira de fotogramas; en uno, una luz verde en un búnker vacío; en otro, unas ruinas de piedra con una mano roja que asoma; en el último, una casa con una gran ventana redonda que se llena de luz verde; sobre los tres, un sello: «?».",
+    "C y G: Atom con una lupa recorre una tira de fotogramas; en uno, una luz verde en un búnker vacío; en otro, unas ruinas de piedra con una mano roja que asoma; sobre los dos, un sello: «?».",
+    "C y G: el último fotograma de la tira, de cerca: una casa de piedra con una gran ventana redonda (la del Doctor Strange) que se llena de luz verde; Atom aparta la lupa y le pega encima su etiqueta de «según quienes la han visto».",
     "G: un tablón de corcho con dos siluetas tapadas por cartulinas (garras amarillas y un traje rojo con dos espadas asoman por los bordes); Atom les pega una etiqueta de «sin confirmar» y aparta con la mano un montón de papelitos de rumores a la papelera."
    ],
    "animo": "intriga",
@@ -327,8 +329,8 @@
    "id": "qe-cierre",
    "estilo": "pixel",
    "cartela": null,
-   "frase_ini": 28,
-   "frase_fin": 30,
+   "frase_ini": 29,
+   "frase_fin": 31,
    "marcas": [
     "fechas",
     "chico",

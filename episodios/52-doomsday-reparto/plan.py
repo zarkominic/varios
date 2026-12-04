@@ -7,7 +7,7 @@ Una fila por escena: (id, cartela, frase_ini, frase_fin, [marcas], [guion visual
   D los reinos (Fin del Tiempo de do-comun.js; Wakanda y Talokan, nuevos), E la Tierra-828 (do-comun.js), F la mansión X
   y los Centinelas (dd-comun.js y nuevo) y G el estudio de las pausas (hm-comun.js).
 - DERECHOS: héroes por sus atributos, dibujados por nosotros, sin logos ni imágenes de las películas (como en el 19 y el
-  41). Sin filtraciones, salvo la escena tras los créditos del reestreno de Brand New Day (frase 26), aprobada por el
+  41). Sin filtraciones, salvo la escena tras los créditos del reestreno de Brand New Day (frase 27), aprobada por el
   usuario el 4/12/2026 y contada como «según quienes ya la han visto». Nada de la muerte de Patrick Stewart (decisión del usuario en el 19).
 - BANDA: Si bemol mixolidio, 104, instrumentos grabados (trompeta solista), la celesta en los arpegios agudos.
 - Los golpes, en la palabra exacta de la voz real (se ajustan tras locutar): la promesa, Doom en la escalera y «X-Men».
@@ -71,11 +71,12 @@ E = [
  ('qe-teleporte', None, 25, 25, ['fijate5'],
   ['PAUSA: Atom (al doble) ante una estación entre montañas del Tíbet que lanza un haz de luz a un satélite; una partícula se apaga en tierra y una igual se enciende arriba (un hilo de información entre las dos); gag: Atom se teletransporta, aparece una copia exacta al otro lado, el Atom original se deshace en una nubecita y la copia se encoge de hombros.'],
   'curiosidad', []),
- ('qe-dudas', None, 26, 27, ['hulk', 'lobezno'],
-  ['C y G: Atom con una lupa recorre una tira de fotogramas; en uno, una luz verde en un búnker vacío; en otro, unas ruinas de piedra con una mano roja que asoma; en el último, una casa con una gran ventana redonda que se llena de luz verde; sobre los tres, un sello: «?».',
+ ('qe-dudas', None, 26, 28, ['hulk', 'strange', 'lobezno'],
+  ['C y G: Atom con una lupa recorre una tira de fotogramas; en uno, una luz verde en un búnker vacío; en otro, unas ruinas de piedra con una mano roja que asoma; sobre los dos, un sello: «?».',
+   'C y G: el último fotograma de la tira, de cerca: una casa de piedra con una gran ventana redonda (la del Doctor Strange) que se llena de luz verde; Atom aparta la lupa y le pega encima su etiqueta de «según quienes la han visto».',
    'G: un tablón de corcho con dos siluetas tapadas por cartulinas (garras amarillas y un traje rojo con dos espadas asoman por los bordes); Atom les pega una etiqueta de «sin confirmar» y aparta con la mano un montón de papelitos de rumores a la papelera.'],
   'intriga', []),
- ('qe-cierre', None, 28, 30, ['fechas', 'chico', 'comentarios'],
+ ('qe-cierre', None, 29, 31, ['fechas', 'chico', 'comentarios'],
   ['G: un calendario de diciembre con tres círculos (16, 17 y 18) y un reloj de arena con unas dos horas y media; al fondo, un planeta hecho de trozos con «2027».',
    'A: vuelta al jardín: el chico en el columpio al anochecer; su padre sale al porche y se sienta a su lado; dentro de la casa, en la ventana, las siluetas de los héroes esperan.',
    'A y G: Atom mira a cámara junto al columpio, con la libreta de quién es quién llena, y señala los comentarios; la máscara de Doom se refleja un instante en la ventana.'],
@@ -90,6 +91,6 @@ for id_, cartela, a, b, marcas, vis, animo, golpes in E:
                     'empieza_con': 'cartela ' + cartela if cartela else 'corte desde la escena anterior',
                     'termina_con': '', 'produccion': ''})
 assert [e['frase_ini'] for e in escenas][1:] == [e['frase_fin'] + 1 for e in escenas][:-1]
-assert escenas[-1]['frase_fin'] == 30
+assert escenas[-1]['frase_fin'] == 31
 json.dump({'banda': BANDA, 'escenas': escenas, 'lotes': []}, open(f'{D}/escenas.json', 'w'), ensure_ascii=False, indent=1)
 print(len(escenas), 'escenas')
