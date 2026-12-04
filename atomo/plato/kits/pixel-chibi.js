@@ -12563,3 +12563,196 @@ export const ELENCO_DR = {
     pal: CLARA({ H: '#6a4422', h: '#8a5e34', C: '#3a5a9a', c: '#2a4478', W: '#e8e4dc', o: '#e8c040', F: '#2a4478' }) },
 };
 Object.assign(ELENCO_CHIBI, ELENCO_DR);
+
+// ── Episodio 52 · Avengers: Doomsday, quién es quién (qe) ──────────────────────────────────────────────────────────────
+// Reutiliza el reparto Marvel del 19 (ELENCO_DO: steve, peggy, thor, sam, shangchi, antman, loki, shuri, mbaku, namor,
+// bucky, yelena, guardian, sentry, reed, sue, johnny, antorcha, cosa, doom, xavier, magneto, ciclope, bestia, gambito,
+// mistica, rondador, lobezno, deadpool, feige), el del 41 (ELENCO_DD: usAgentDD, wandaDD, bannerDD, sueNegraDD) y el
+// del 45 (ELENCO_VD: reedJovenVD, victorJovenVD). Aquí van los que faltaban, a escala B19/B20 para que encajen con ellos.
+// Por sus atributos (ropa, pelo, colores), sin logos ni letras ni parecidos forzados. Letras propias: r/R detalle rojo,
+// u/l/p colores sueltos de cada uno, y/Y brillos.
+// la camisa de franela de cuadros (C, las rayas p) remangada en el puño (c) del Steve de los cincuenta
+const CUERPO_FRANELA_QE = parche(CUERPO_CUADROS_AT, [[2, 4, 'c'], [12, 4, 'c']]);
+// el vestido camisero de los cincuenta (Peggy en casa): cuello blanco (W), botones (o), el cinturón (I) y la falda de
+// vuelo por debajo de la rodilla, con dos pliegues (c)
+const CUERPO_CAMISERO_QE = [
+  '....kkWWWkk....',
+  '..kkCCWoWCCkk..',
+  '.kCkCCCoCCCkCk.',
+  '.kCkCCCoCCCkCk.',
+  '.kSkIIIOIIIkSk.',
+  '..kkCCCCCCCkk..',
+  '..kCCcCCCcCCk..',
+  '..kCcCCCCCcCk..',
+  '.kCCcCCCCCcCCk.',
+  '.kkkkkkkkkkkkk.',
+  '....kSk.kSk....',
+  '....kSk.kSk....',
+  '...kLLk.kLLk...',
+];
+// el hijo adolescente de los Rogers: camiseta de rayas (C/W) y vaqueros con el bajo vuelto (f); una fila menos de
+// pierna que un adulto (12 filas: 24 px contra 25, y la niña de 10 años, 22)
+const CUERPO_CHICO_QE = parche(CUERPO_CHAVAL_RAYAS_CF, [[4, 9, 'fff'], [8, 9, 'fff']]);
+// Love: túnica de lana de aldea (C) con el cinturón de cuero (G) y un ribete bordado (u) en el cuello y el bajo
+const CUERPO_TUNICA_LOVE_QE = parche(CUERPO_TUNICA_NINO_NV, [[5, 0, 'uuuuu'], [4, 7, 'uuuuuuu']]);
+// Joaquín Torres, el nuevo Halcón: traje gris (C) con los costados y brazos negros (c/W) y el chevrón rojo (r) en el pecho
+const CUERPO_HALCON_QE = parche(CUERPO_HEROE, [[4, 1, 'r.....r'], [5, 2, 'r...r'], [6, 3, 'r.r'], [7, 4, 'r']]);
+// Cassie: traje rojo (C) con los costados, brazos y piernas lila (c/W/F), el cinturón plateado (I) y una franja lila
+// por el centro del pecho
+const CUERPO_CASSIE_QE = parche(CUERPO_HEROE, [[7, 1, 'c'], [7, 2, 'c'], [7, 3, 'c'], [7, 4, 'c']]);
+// Kamala: túnica roja (C) sobre las mallas azules (F), mangas azules (W), el rayo dorado (O) en el pecho y el pañuelo
+// rojo (Q) al cuello
+const CUERPO_KAMALA_QE = parche(CUERPO_HEROE, [[5, 0, 'QQQQQ'], [4, 1, 'QQ...QQ'], [8, 2, 'O'], [7, 3, 'OO'], [7, 4, 'O'], [6, 5, 'O']]);
+// Ghost: el traje ceñido blanco grisáceo (C) con los brazos y costados grises (W/c) y las costuras oscuras (u)
+const CUERPO_GHOST_QE = parche(CUERPO_HEROE, [[7, 1, 'u'], [7, 2, 'u'], [7, 3, 'u'], [4, 4, 'u'], [10, 4, 'u'], [5, 8, 'u'], [9, 8, 'u']]);
+// Franklin: el pijama de una pieza con pies (C), el cuello claro (W) y el botón (o); 8 filas
+const CUERPO_PIJAMA_QE = [
+  '....kkWWWkk....',
+  '..kkCCCoCCCkk..',
+  '.kCkCCCCCCCkCk.',
+  '.kSkCCCoCCCkSk.',
+  '..kkCCCCCCCkk..',
+  '...kCCCkCCCk...',
+  '...kcCCkCCck...',
+  '...kkkk.kkkk...',
+];
+// la cabeza de Franklin: la corta sin una fila de cara (más redonda y menuda, de crío) y un remolino (h) arriba
+const CAB_CRIO_QE = parche(sinFila(CAB_CORTO, 9), [[5, 1, 'h'], [4, 2, 'hh']]);
+// bruja de Latveria: capucha negra (J/j) con el borde verde (V) y la máscara lisa y pálida (Z/z) de ojos almendrados;
+// no se le ve la cara (sinCara)
+const CAB_BRUJA_QE = [
+  '...kkkkkkkk....',
+  '..kJJJJJJJJk...',
+  '.kJJjJJJJJJJk..',
+  'kJJJJJJJJJJJJk.',
+  'kJJJjVVVVVVVVk.',
+  'kJJJVkZZZZZZZk.',
+  'kJJjVZkkZZZkkZk',
+  'kJJjVZZZZzZZZk.',
+  'kJJJVZZZZzZZZk.',
+  'kJJJVkZZZZZZk..',
+  '.kJJVkzZZZZzk..',
+  '..kJjkkkkkkk...',
+  '...kkk.........',
+];
+// la túnica larga de las brujas: verde muy oscuro (C) con la tira negra del centro (o) y el cinturón negro (G)
+const CUERPO_BRUJA_QE = CUERPO_TUNICA_LARGA;
+// Galileo: la toga negra de erudito (C) con el cuello blanco ancho (W) que cae sobre los hombros
+const CUERPO_GALILEO_QE = parche(CUERPO_TUNICA_LARGA, [[5, 0, 'WWWWW'], [3, 1, 'WWWWWWWWW'], [5, 2, 'WW.WW']]);
+// la maquilladora: ropa negra de rodaje (C/W/F) y el delantal de trabajo (V) con las brochas en el bolsillo (u mango,
+// r/O la punta)
+const CUERPO_MAQUILLAJE_QE = parche(CUERPO_DELANTAL_AT, [[5, 3, 'r.O.r'], [5, 4, 'u.u.u'], [4, 5, 'vvvvvvv']]);
+// Sue en casa (Tierra-828): el vestido acampanado de los sesenta (C) con el cuello blanco (W) y el cinturón fino (I)
+const CUERPO_SESENTA_QE = parche(CUERPO_CAMISERO_QE, [[7, 1, 'W'], [7, 2, 'C'], [7, 3, 'C'], [7, 4, 'I']]);
+
+// el arco de Kate (u morado, k contorno) en la mano de delante, con la cuerda (z) tensa; se guarda si el brazo hace otra cosa
+const ARCO_QE = [[13, -2, 'k'], [14, -1, 'k'], [15, 0, 'k'], [16, 1, 'k'], [16, 2, 'k'], [16, 3, 'k'], [16, 4, 'k'], [16, 5, 'k'], [16, 6, 'k'], [16, 7, 'k'], [16, 8, 'k'], [15, 9, 'k'], [14, 10, 'k'], [13, 11, 'k'],
+  [13, -1, 'u'], [14, 0, 'u'], [15, 1, 'u'], [15, 2, 'u'], [15, 3, 'u'], [15, 4, 'u'], [15, 5, 'k'], [15, 6, 'u'], [15, 7, 'u'], [15, 8, 'u'], [14, 9, 'u'], [13, 10, 'u']];
+const arcoQE = (c) => {
+  if (c.o.sostiene || c.o.brazos || c.o.dedo || c.o.arco === false) return;
+  for (let j = -1; j <= 10; j++) c.cuerpo.px(13, j, c.pal.z);
+  for (const [i, j, l] of ARCO_QE) c.cuerpo.px(i, j, c.pal[l]);
+};
+// los puños de luz de Kamala: un puño grande de luz dorada (y/Y) con el borde azul claro (l) que parpadea, en la mano
+// de delante (o.punos: false los apaga); quieta, t = 0, ya se ve
+const punosQE = (c) => {
+  if (c.o.sostiene || c.o.brazos || c.o.dedo || c.o.punos === false) return;
+  const f = Math.floor(c.t * 6) % 2, Y = c.pal.Y, y = c.pal.y, l = c.pal.l;
+  for (let j = 3; j <= 7; j++) for (let i = 12; i <= 16; i++) {
+    const borde = j === 3 || j === 7 || i === 12 || i === 16, esquina = (j === 3 || j === 7) && (i === 12 || i === 16);
+    if (esquina) continue;
+    c.cuerpo.px(i, j, borde ? ((i + j + f) % 2 ? l : y) : (i === 14 && j === 5 ? Y : y));
+  }
+  if (f) { c.cuerpo.px(17, 5, l); c.cuerpo.px(14, 2, l); c.cuerpo.px(14, 8, l); }
+};
+// el pañuelo de Kamala: el extremo que cuelga por la espalda (Q/q)
+const PANUELO_QE = ['.kk', 'kQk', 'kQk', 'kqk', 'kQk', '.kk'];
+const panueloQE = (c) => c.cuerpo.rej(PANUELO_QE, -1, 1);
+// la fase de Ghost: casi siempre sólida; a ratos (o cuando o.fase) se vuelve translúcida —se ve el fondo a través— y
+// el contorno parpadea en blanco azulado (y). Guarda el fondo de su recuadro antes de pintarse, como los fantasmas del 20
+const faseQE = {
+  detras: (c) => {
+    const fase = c.o.fase ?? Math.sin(c.t * 2.1 + c.x * 0.3) > 0.55;
+    c.faseQE = null;
+    if (!fase || !c.pget || c.o.opaco) return;
+    const x0 = c.x - 4, x1 = c.x + 19, y0 = c.yH - 3, y1 = c.suelo + 1, m = [];
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) m.push(c.pget(x, y));
+    c.faseQE = { x0, x1, y0, y1, m };
+  },
+  delante: (c) => {
+    const F = c.faseQE; if (!F) return;
+    const parpadeo = Math.floor(c.t * 10) % 2, brillo = c.pal.y, K = P.k;
+    let n = 0;
+    for (let y = F.y0; y <= F.y1; y++) for (let x = F.x0; x <= F.x1; x++) {
+      const b = F.m[n++], a = c.pget(x, y); if (a === b) continue;
+      c.pset(x, y, a === K ? (parpadeo ? brillo : mezclaHP(a, b, 0.7)) : mezclaHP(a, b, 0.45));
+    }
+  },
+};
+
+export const ELENCO_QE = {
+  // Steve Rogers de mediana edad en casa (los cincuenta, la vida retirada con Peggy): el hombre de barba del porche. Pelo
+  // y barba corta rubio oscuro, camisa de franela de cuadros granate remangada y pantalón de trabajo caqui
+  steveCasaQE: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_FRANELA_QE, ceja: hex('#8a6430'),
+    pal: CLARA({ H: '#b88c48', h: '#d8ae68', C: '#a83c30', c: '#7a2a24', p: '#3a1c1e', W: '#a83c30', F: '#8a7a56', n: '#4a3424' }) },
+  // Steve en la foto del baile (los cuarenta): el uniforme de paseo del ejército verde oliva, camisa beis y corbata,
+  // el cinturón con la hebilla; rubio y afeitado
+  steveUniformeQE: { ...B20, cuerpo: CUERPO_OFICIAL_DC, ceja: hex('#a8743c'),
+    pal: CLARA({ H: '#e0b860', h: '#f0d088', C: '#6a6a42', c: '#4e4e30', W: '#d8c89a', o: '#c8a040', J: '#5a4a2a', G: '#6a4a2a', O: '#e8c060', F: '#5e5e3a', n: '#3a2a1e' }) },
+  // Peggy en casa (los cincuenta): melena castaña ondulada por los hombros sin sombrero, vestido camisero verde agua con
+  // cuello blanco, botones y el cinturón rojo (el rojo de su sombrero)
+  peggyCasaQE: { ...B20M, cab: CAB_MELENA_H, cuerpo: CUERPO_CAMISERO_QE, ceja: hex('#4a2a14'),
+    pal: CLARA({ H: '#5a3418', h: '#8a5428', C: '#5a9a8a', c: '#3e786a', W: '#f2eee2', o: '#f2eee2', I: '#c8303a', O: '#e8c060', L: '#8a2a28' }) },
+  // el hijo adolescente de Steve y Peggy (unos 15 años): pelo castaño claro, camiseta de rayas azul y blanca, vaqueros
+  // con el bajo vuelto y zapatillas; algo más bajo que un adulto
+  hijoRogersQE: { ...B20, cuerpo: CUERPO_CHICO_QE, altoCuerpo: 12, ceja: hex('#7a5430'), mejillas: [[6, 8]],
+    pal: CLARA({ H: '#a87a48', h: '#c89a62', C: '#f2eee2', W: '#3a5a9a', F: '#3e5a8a', f: '#7a9ac8', n: '#f2eee2' }) },
+  // Love, la niña que adopta Thor (unos 10 años): melena oscura larga, túnica de lana verde salvia de aldea nórdica con
+  // el ribete bordado rojo y el cinturón de cuero, botas
+  loveQE: { ...B20N, cab: CAB_LARGO, cuerpo: CUERPO_TUNICA_LOVE_QE, ceja: hex('#1c1424'), mejillas: [[12, 8]],
+    pal: CLARA({ H: '#2a1c14', h: '#4a3424', C: '#7a8a5a', c: '#5a6a40', u: '#b8403a', G: '#6a4424', L: '#4a3020' }) },
+  // Joaquín Torres, el nuevo Halcón: traje gris con brazos y costados negros, el chevrón rojo, gafas rojas de aviador y
+  // las alas de metal rojas y grises (las de Sam son plateadas); pelo negro corto, piel morena
+  torresQE: { ...B19, ceja: hex('#1c1424'), tocado: 'goggles', detras: (c) => c.cuerpo.rej(ALAS, -1, -4), cuerpo: CUERPO_HALCON_QE,
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#6a6e7a', c: '#2a2a32', W: '#2a2a32', G: '#2a2a32', I: '#c8303a', F: '#4a4e5a', n: '#2a2a32', r: '#d8303a', J: '#2a2430', Z: '#c8303a', z: '#6a6e7a' }) },
+  // Cassie Lang con su propio traje (sin el casco, para que se le vea la cara): rojo con los costados, brazos y piernas
+  // lila, el cinturón plateado; pelo castaño con coleta
+  cassieQE: { ...B19, ceja: hex('#5a3418'), detras: coleta, cuerpo: CUERPO_CASSIE_QE,
+    pal: CLARA({ H: '#6a4428', h: '#8a603a', C: '#c8303a', c: '#8a5ac0', W: '#8a5ac0', G: '#8a5ac0', I: '#c8ccd8', F: '#6a42a0', n: '#c8303a' }) },
+  // Kate Bishop: melena negra larga, chaqueta morada abierta sobre camiseta negra, pantalón y botas negras, el arco
+  // morado en la mano de delante (o.arco: false lo guarda; las flechas moradas, a la escena)
+  kateQE: { ...B19M, cuerpo: CUERPO_CAZADORA_DD, ceja: hex('#1c1424'), delante: arcoQE,
+    pal: CLARA({ H: '#1c1424', h: '#3a3046', C: '#7a3ab0', c: '#5a2888', W: '#2a2430', o: '#5a2888', F: '#2a2430', n: '#1c1424', u: '#8a4ac8', z: '#d8d0e8' }) },
+  // Kamala Khan, Ms. Marvel: pelo negro por los hombros, piel morena, túnica roja con el rayo dorado, mangas y mallas
+  // azules, botas rojas, el pañuelo rojo al cuello y los puños de luz (o.punos: false los apaga)
+  kamalaQE: { ...B19M, cuerpo: CUERPO_KAMALA_QE, ceja: hex('#1c1424'), detras: panueloQE, delante: punosQE,
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#b82838', c: '#8a1a2a', W: '#2a4fa8', G: '#2a4fa8', I: '#e8b830', F: '#2a4fa8', n: '#b82838', O: '#f0c830', Q: '#f0644a', q: '#c03c30', Y: '#fffbe0', y: '#ffd860', l: '#8ae0ff' }) },
+  // Ghost (Ava Starr): traje ceñido blanco grisáceo con brazos grises y costuras oscuras, la capucha-máscara gris que le
+  // tapa la cara (sinCara) con el visor oscuro, y la fase: a ratos translúcida con el contorno que parpadea (o.fase
+  // true/false la fuerza; o.opaco la quita)
+  ghostQE: { ...B19, cab: parche(tapa(CAB_CORTO, { H: 'W', h: 'c', S: 'C', s: 'c' }), [[5, 5, 'kkkkkkkkk'], [5, 6, 'kJJJJJJJJk'], [5, 7, 'kJEJJJJEJk'], [5, 8, 'kkkkkkkkk'], [7, 10, 'cc'], [3, 3, 'c']]), sinCara: true,
+    cuerpo: CUERPO_GHOST_QE, detras: faseQE.detras, delante: faseQE.delante,
+    pal: COLORES({ C: '#d8dae4', c: '#9a9eae', W: '#7a7e8e', G: '#5a5e6e', I: '#5a5e6e', F: '#b8bcc8', n: '#5a5e6e', u: '#5a5e6e', J: '#1c1a24', E: '#8ad8ff', y: '#e8f6ff', S: '#f6c290', s: '#d48a5a' }) },
+  // Franklin Richards, de 2 a 4 años: la cabeza más menuda con el remolino, pelo rubio, mofletes, y el pijama de una
+  // pieza con pies azul de los 4 Fantásticos (sin el 4); más pequeño que una niña de 10 (19 px contra 22)
+  franklinQE: { ...B20N, cab: CAB_CRIO_QE, cuerpo: CUERPO_PIJAMA_QE, altoCuerpo: 8, altoCab: 11, ceja: hex('#c8a050'), mejillas: [[6, 8], [12, 8]],
+    pal: CLARA({ H: '#f0d070', h: '#f8e4a0', s: '#e8a080', C: '#4a8ad8', c: '#2e64a8', W: '#dce8f6', o: '#f2eee2' }) },
+  // bruja de Latveria (las enmascaradas que sirven a Doom en el tráiler): capucha negra con el borde verde, máscara lisa
+  // pálida de ojos almendrados (sin rasgos de terror), túnica larga verde muy oscura con la tira y el cinturón negros
+  // y la capa negra
+  brujaQE: { ...B20, cab: CAB_BRUJA_QE, sinCara: true, cuerpo: CUERPO_BRUJA_QE, detras: capa(),
+    pal: COLORES({ J: '#24202c', j: '#16141c', V: '#2e7a3e', Z: '#e8e2d2', z: '#b8b0a0', C: '#1e4a2e', c: '#14321e', o: '#16141c', G: '#16141c', L: '#16141c', Q: '#24202c', q: '#16141c', S: '#e8e2d2', s: '#b8b0a0' }) },
+  // Galileo Galilei (1638): barba ancha gris blanca, el casquete negro, la toga negra de erudito con el cuello blanco
+  // ancho
+  galileoQE: { ...B20, cab: parche(CAB_BARBA, [[6, 3, 'SSSSSS'], [5, 4, 'S']]), cuerpo: CUERPO_GALILEO_QE, tocado: 'boina', ceja: hex('#a8a8b0'),
+    pal: CLARA({ H: '#c8c8cc', h: '#eeeef0', J: '#1c1a22', j: '#3a3646', C: '#24222a', c: '#16141c', o: '#16141c', W: '#f2eee2', G: '#16141c', L: '#2a2018' }) },
+  // maquilladora del rodaje (genérica): pelo castaño rojizo recogido en un moño, ropa negra de rodaje y el delantal de
+  // trabajo gris pizarra con las brochas en el bolsillo
+  maquilladoraQE: { ...B20, cuerpo: CUERPO_MAQUILLAJE_QE, ceja: hex('#5a2a14'), delante: monoHP, mejillas: [[12, 8]],
+    pal: CLARA({ H: '#8a4a2a', h: '#a8643a', C: '#2a2a32', c: '#1c1c24', W: '#2a2a32', o: '#2a2a32', V: '#5a6a7a', v: '#44525e', u: '#a8743c', r: '#e88aa0', O: '#e8c060', F: '#24242c' }) },
+  // Sue Storm en casa, en la Tierra-828 (la escena del cuarto de Franklin): melena rubia por los hombros, vestido de los
+  // sesenta azul claro con cuello blanco y cinturón fino azul marino
+  sueCasaQE: { ...B20M, cuerpo: CUERPO_SESENTA_QE, ceja: hex('#a8843c'),
+    pal: CLARA({ H: '#f0d070', h: '#f8e4a0', C: '#8ab4e0', c: '#6a94c4', W: '#f2eee2', o: '#f2eee2', I: '#1e2a4a', O: '#1e2a4a', L: '#2e64a8' }) },
+};
+Object.assign(ELENCO_CHIBI, ELENCO_QE);
