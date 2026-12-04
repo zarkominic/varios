@@ -318,26 +318,26 @@
   ]
  },
  "qe-dudas": {
-  "duracion": 65.61,
+  "duracion": 83.158,
   "marcas": {
    "hulk": 1.4,
-   "hulk_fin": 39.658,
-   "lobezno": 40.458,
-   "lobezno_fin": 64.91
+   "hulk_fin": 57.206,
+   "lobezno": 58.006,
+   "lobezno_fin": 82.458
   },
   "voz": [
    1.4,
-   64.91
+   82.458
   ],
   "fps": 30,
   "frases": [
    [
     1.4,
-    39.658
+    57.206
    ],
    [
-    40.458,
-    64.91
+    58.006,
+    82.458
    ]
   ]
  },

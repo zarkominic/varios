@@ -104,7 +104,7 @@ PREVIO = {
     'en': [('Earth-828', 'Earth eight-twenty-eight'), ('Robert Downey Jr.', 'Robert Downey Junior'), ('X2 ', 'X two ')]
           + [(f'{m} {d}', f'{m} {o}') for m in ('November', 'December') for d, o in sorted(ORD_EN.items(), reverse=True)],
     'es': [('Tierra-828', 'Tierra ocho dos ocho'), ('Robert Downey Jr.', 'Robert Downey Júnior'), ('X2,', 'equis dos,'),
-           ('4 Fantásticos', 'Cuatro Fantásticos')]
+           ('4 Fantásticos', 'Cuatro Fantásticos'), ('4 de diciembre', 'cuatro de diciembre')]
           + [(f'{d} de {m}', f'{t} de {m}') for m in ('noviembre', 'diciembre') for d, t in sorted(DIA_ES.items(), reverse=True)],
 }
 # Desde el 37, en español los nombres extranjeros van TAL CUAL salvo los que el usuario elija de oído (regla del
@@ -114,7 +114,10 @@ PREVIO = {
 # Kelsey Grammer, Alan Cumming, Rebecca Romijn, Andre Geim, Nimega, Jian-Wei Pan, Micius, Hailee Steinfeld, Kamala Khan.
 PRONUNCIA = {
     'en': [('Feige', 'Fy-gee')],
-    'es': [],
+    # elegidos de oído por el usuario (muestra ZONOS3 del 4/12/2026) y los del 45 (Dúmsdei, Sícret Uórs, Lat veria)
+    'es': [('Mjolnir', 'Miólnir'), ('Kamala Khan', 'Kámala Jan'), ('Charles Xavier', 'Charls Xavier'), ('Ian McKellen', 'Ían Makélen'),
+           ('Andre Geim', 'Ándrei Gueim'), ('Talokan', 'Talokán'), ('de Love,', 'de Lav,'),
+           ('Doomsday', 'Dúmsdei'), ('Secret Wars', 'Sícret Uórs'), ('Latveria', 'Lat veria')],
 }
 # Silencio tras las revelaciones grandes (s), para que se asienten; el resto, la pausa de locutar_frases.py.
 # Desde la v5 van solo en el campo `pausas` de cada escena de escenas.json (los números de aquí eran los de la v4
