@@ -1,6 +1,6 @@
 # Episodio 52 · Avengers: Doomsday, quién es quién: el reparto y dónde dejamos a cada uno
 
-**Estado:** v2, 3 de diciembre de 2026: verificada por los 3 agentes escépticos (25 correcciones: la ciencia de las cinco pausas, Loki en *Endgame Encore*, Franklin y Galactus, los Centinelas nuevos, Hulk solo como voz, el tráiler de julio, Kate y Cassie, Lobezno y Deadpool, la fecha en España y Latinoamérica, y otras). Sin la escena de perdón Xavier–Magneto: la contó Joe Russo en una entrevista y es un destripe.
+**Estado:** v2, 4 de diciembre de 2026: APROBADO por el usuario («ok con todo, deja lo de Stewart así»): guion, banda, título principal y A/B; Stewart sin mencionar su muerte. Del 3 de diciembre: verificada por los 3 agentes escépticos (25 correcciones: la ciencia de las cinco pausas, Loki en *Endgame Encore*, Franklin y Galactus, los Centinelas nuevos, Hulk solo como voz, el tráiler de julio, Kate y Cassie, Lobezno y Deadpool, la fecha en España y Latinoamérica, y otras). Sin la escena de perdón Xavier–Magneto: la contó Joe Russo en una entrevista y es un destripe.
 
 **Por qué este tema:** sale del análisis del canal del 01/12/2026: las búsquedas y los mejores vídeos vienen de las
 franquicias, y *Avengers: Doomsday* llega a los cines el 18/12/2026 en EE. UU. [Seguro]. El canal ya tiene el 19 (lo que

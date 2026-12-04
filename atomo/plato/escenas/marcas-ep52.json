@@ -1,0 +1,374 @@
+{
+ "qe-gancho": {
+  "duracion": 64.219,
+  "marcas": {
+   "promesa": 0.5,
+   "promesa_fin": 6.306,
+   "jardin": 7.106,
+   "jardin_fin": 33.558,
+   "chico": 34.358,
+   "chico_fin": 63.519
+  },
+  "voz": [
+   0.5,
+   63.519
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    6.306
+   ],
+   [
+    7.106,
+    33.558
+   ],
+   [
+    34.358,
+    63.519
+   ]
+  ]
+ },
+ "qe-doom": {
+  "duracion": 66.706,
+  "marcas": {
+   "doom": 1.4,
+   "doom_fin": 31.271,
+   "escalera": 32.071,
+   "escalera_fin": 66.006
+  },
+  "voz": [
+   1.4,
+   66.006
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    31.271
+   ],
+   [
+    32.071,
+    66.006
+   ]
+  ]
+ },
+ "qe-caras": {
+  "duracion": 29.781,
+  "marcas": {
+   "fijate1": 0.5,
+   "fijate1_fin": 29.081
+  },
+  "voz": [
+   0.5,
+   29.081
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    29.081
+   ]
+  ]
+ },
+ "qe-steve": {
+  "duracion": 64.19,
+  "marcas": {
+   "steve": 1.4,
+   "steve_fin": 32.368,
+   "thor": 33.168,
+   "thor_fin": 63.49
+  },
+  "voz": [
+   1.4,
+   63.49
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    32.368
+   ],
+   [
+    33.168,
+    63.49
+   ]
+  ]
+ },
+ "qe-sam": {
+  "duracion": 60.839,
+  "marcas": {
+   "sam": 0.5,
+   "sam_fin": 34.048,
+   "antman": 34.848,
+   "antman_fin": 60.139
+  },
+  "voz": [
+   0.5,
+   60.139
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    34.048
+   ],
+   [
+    34.848,
+    60.139
+   ]
+  ]
+ },
+ "qe-hormiga": {
+  "duracion": 34.813,
+  "marcas": {
+   "fijate2": 0.5,
+   "fijate2_fin": 34.113
+  },
+  "voz": [
+   0.5,
+   34.113
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    34.113
+   ]
+  ]
+ },
+ "qe-reinos": {
+  "duracion": 60.513,
+  "marcas": {
+   "loki": 1.4,
+   "loki_fin": 31.206,
+   "wakanda": 32.006,
+   "wakanda_fin": 59.813
+  },
+  "voz": [
+   1.4,
+   59.813
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    31.206
+   ],
+   [
+    32.006,
+    59.813
+   ]
+  ]
+ },
+ "qe-torre": {
+  "duracion": 69.545,
+  "marcas": {
+   "abrazo": 1.4,
+   "abrazo_fin": 33.787,
+   "mesa": 34.587,
+   "mesa_fin": 68.845
+  },
+  "voz": [
+   1.4,
+   68.845
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    33.787
+   ],
+   [
+    34.587,
+    68.845
+   ]
+  ]
+ },
+ "qe-fantasticos": {
+  "duracion": 64.061,
+  "marcas": {
+   "reed": 1.4,
+   "reed_fin": 34.368,
+   "sue": 35.168,
+   "sue_fin": 63.361
+  },
+  "voz": [
+   1.4,
+   63.361
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    34.368
+   ],
+   [
+    35.168,
+    63.361
+   ]
+  ]
+ },
+ "qe-invisible": {
+  "duracion": 39.91,
+  "marcas": {
+   "fijate3": 0.5,
+   "fijate3_fin": 39.21
+  },
+  "voz": [
+   0.5,
+   39.21
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    39.21
+   ]
+  ]
+ },
+ "qe-xmen": {
+  "duracion": 89.635,
+  "marcas": {
+   "ciclope": 1.4,
+   "ciclope_fin": 29.206,
+   "xavier": 30.006,
+   "xavier_fin": 56.587,
+   "magneto": 57.387,
+   "magneto_fin": 88.935
+  },
+  "voz": [
+   1.4,
+   88.935
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    29.206
+   ],
+   [
+    30.006,
+    56.587
+   ],
+   [
+    57.387,
+    88.935
+   ]
+  ]
+ },
+ "qe-rana": {
+  "duracion": 35.845,
+  "marcas": {
+   "fijate4": 0.5,
+   "fijate4_fin": 35.145
+  },
+  "voz": [
+   0.5,
+   35.145
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    35.145
+   ]
+  ]
+ },
+ "qe-mutantes": {
+  "duracion": 61.613,
+  "marcas": {
+   "gambito": 0.5,
+   "gambito_fin": 26.565,
+   "maquillaje": 27.365,
+   "maquillaje_fin": 60.913
+  },
+  "voz": [
+   0.5,
+   60.913
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    26.565
+   ],
+   [
+    27.365,
+    60.913
+   ]
+  ]
+ },
+ "qe-teleporte": {
+  "duracion": 40.49,
+  "marcas": {
+   "fijate5": 0.5,
+   "fijate5_fin": 39.79
+  },
+  "voz": [
+   0.5,
+   39.79
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    39.79
+   ]
+  ]
+ },
+ "qe-dudas": {
+  "duracion": 65.61,
+  "marcas": {
+   "hulk": 1.4,
+   "hulk_fin": 39.658,
+   "lobezno": 40.458,
+   "lobezno_fin": 64.91
+  },
+  "voz": [
+   1.4,
+   64.91
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    39.658
+   ],
+   [
+    40.458,
+    64.91
+   ]
+  ]
+ },
+ "qe-cierre": {
+  "duracion": 77.506,
+  "marcas": {
+   "fechas": 1.4,
+   "fechas_fin": 33.4,
+   "chico": 34.2,
+   "chico_fin": 55.942,
+   "comentarios": 56.742,
+   "comentarios_fin": 76.806
+  },
+  "voz": [
+   1.4,
+   76.806
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    33.4
+   ],
+   [
+    34.2,
+    55.942
+   ],
+   [
+    56.742,
+    76.806
+   ]
+  ]
+ }
+}
