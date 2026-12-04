@@ -10,7 +10,7 @@ Una fila por escena: (id, cartela, frase_ini, frase_fin, [marcas], [guion visual
   41). Sin filtraciones, salvo la escena tras los créditos del reestreno de Brand New Day (frase 27), aprobada por el
   usuario el 4/12/2026 y contada como «según quienes ya la han visto». Nada de la muerte de Patrick Stewart (decisión del usuario en el 19).
 - BANDA: Si bemol mixolidio, 104, instrumentos grabados (trompeta solista), la celesta en los arpegios agudos.
-- Los golpes, en la palabra exacta de la voz real (se ajustan tras locutar): la promesa, Doom en la escalera y «X-Men».
+- Los golpes, en la palabra exacta de la voz real: «one» (la promesa), «walks» (Doom baja la escalera) y «X-Men».
 """
 import json, os
 
@@ -22,11 +22,11 @@ E = [
   ['PRIMER PLANO = la miniatura: la máscara de Doom en el centro, con su capa verde, y alrededor los tres equipos por sus atributos (el escudo de estrellas y el martillo; el «4» y el hombre de piedra; las gafas de rayos y la capa de Magneto), que se van encendiendo uno a uno.',
    'A: la casa de campo al atardecer; el chico en el columpio; un destello en el jardín y cuatro siluetas (una de piedra naranja); el más alto tiende la mano a un hombre de barba en el porche; el chico mira a su padre con la boca abierta.',
    'A y G: gag del timbre: Atom llama a la puerta con un ramo de flores, la puerta se abre y detrás aparecen treinta héroes de golpe; Atom se esconde detrás del columpio y saca una libreta para apuntar quién es quién.'],
-  'epico', ['promesa']),
+  'epico', ['promesa+3.38']),
  ('qe-doom', None, 4, 5, ['doom', 'escalera'],
   ['B: el castillo de Latveria sobre la ciudad, de noche y con niebla verde; dentro, el trono vacío; una fila de sillas de director con nombres (sin letras legibles) y en la última, la capa verde.',
    'B: recuerdos en marco verde (una mano junto a un niño, una voz en un búnker, unos ojos que se abren entre piedras); Doom baja la escalera de piedra entre brujas enmascaradas; un martillo de luz se para ante dos dedos de metal; plano cerrado de los ojos tras la máscara.'],
-  'suspense', ['escalera']),
+  'suspense', ['escalera+18.02']),
  ('qe-caras', None, 6, 6, ['fijate1'],
   ['PAUSA: el castillo congelado; Atom (al doble) ante un cerebro de dibujo con un cronómetro que marca 0,2 s; una cara se va tapando hasta dejar solo los ojos y el cerebro aún se ilumina; gag: Atom intenta parar con dos dedos, como Doom, un martillo de juguete que cae de una estantería, y el martillo lo aplasta como un sello.'],
   'suspense', []),
@@ -60,7 +60,7 @@ E = [
   ['F: la mansión X al atardecer; un hombre con gafas de rayos levanta el brazo y grita, y alrededor se forma un círculo de héroes frente a los Centinelas gigantes; un cartel con «2000» en una pared que se va llenando de años.',
    'F: un aula de la escuela con pupitres; un hombre calvo en silla de ruedas sonríe a sus alumnos; un póster en la pared con su silueta; la luz entra por la ventana.',
    'F: en el campo de batalla, el hombre calvo y un anciano con capa y casco morado espalda con espalda contra los Centinelas; luego, en calma, los dos viejos amigos frente a un tablero de ajedrez.'],
-  'epico', ['ciclope']),
+  'epico', ['ciclope+3.26']),
  ('qe-rana', None, 22, 22, ['fijate4'],
   ['PAUSA: Atom (al doble) ante el gran imán de laboratorio de 1997 (un cilindro con un agujero); una rana flota tranquila dentro; una gota de agua con flechitas que la empujan; gag: Atom se mete en el imán con la rana, los dos flotan y Atom da vueltas como una peonza mientras la rana lo mira aburrida.'],
   'epico', []),
