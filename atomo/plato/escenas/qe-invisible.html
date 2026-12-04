@@ -384,12 +384,11 @@ const ODG = { encuadre: 'duke', camara: 'general' };
 const i6 = (t) => {
   const g = T.pausas(R, t, ODG), su = g.suelo, DAV = en('fijate3', 0.8027), AVISA = en('fijate3', 0.8331), LEJOS = en('fijate3', 0.8559);
   const ajusta = t < DAV;
-  // los dos están DETRÁS del banco: se pintan aparte y se pegan solo por encima del tablero (y < 118)
-  aparte(() => { R.actor(EL.cientifico, 148, 128, t, { dir: ajusta ? -1 : 1, sostiene: ajusta ? [140, 111 + Math.round(Math.sin(t * 6))] : undefined, dedo: t > AVISA, habla: t > DAV && voz(t) > 0.3 });
-    R.actor(EL.estudiante, 198, 128, t, { dir: -1, sonrisa: t < AVISA, triste: t > LEJOS, sorpresa: t > AVISA && t < LEJOS }); });
-  pegarTMP(1, t, 130, 80, 230, 117);
-  if (ajusta) for (let k = 0; k < 2; k++) if (Math.sin(t * 6 + k * 3) > 0.6) destello(132 + k * 6, 108, 2, hex('#fff4b0'));
-  if (t > LEJOS) R.icono('?', 152, 70 - Math.round(Math.sin((t - LEJOS) * 4) * 2), hex('#e8b830'), K, 2);
+  // los dos, de pie delante del banco (desde la pasada de decorados el tablero está en y 136, a la altura de los chibis)
+  R.actor(EL.cientifico, 148, su, t, { dir: ajusta ? -1 : 1, sostiene: ajusta ? [138, 130 + Math.round(Math.sin(t * 6))] : undefined, dedo: t > AVISA, habla: t > DAV && voz(t) > 0.3 });
+  R.actor(EL.estudiante, 198, su, t, { dir: -1, sonrisa: t < AVISA, triste: t > LEJOS, sorpresa: t > AVISA && t < LEJOS });
+  if (ajusta) for (let k = 0; k < 2; k++) if (Math.sin(t * 6 + k * 3) > 0.6) destello(132 + k * 6, 128, 2, hex('#fff4b0'));
+  if (t > LEJOS) R.icono('?', 140, 104 - Math.round(Math.sin((t - LEJOS) * 4) * 2), hex('#e8b830'), K, 2);
   AT.atom(R, 252, su + 2, t, { s: 2, dir: -1, pose: t < AVISA ? 'senala' : 'piensa', cara: t > LEJOS ? 'triste' : 'normal', habla: voz(t) });
   T.pausasDelante(R, t, ODG);
 };

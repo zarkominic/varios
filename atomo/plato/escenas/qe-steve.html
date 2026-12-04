@@ -337,7 +337,7 @@ const p3 = (t) => {
 //     Peggy discuten en voz baja a los lados de la mesa (ella da un paso en «over whether» y le señala); en
 //     «their son» los dos miran arriba: la puerta del chico se abre un poco más y él asoma en el rellano; en «later his
 //     voice» Steve se vuelve hacia la ventana ═══
-const OI = { encuadre: 'interior' };
+const OI = { encuadre: 'interior', luz: 'noche' };
 const p4 = (t) => {
   const g = T.casa(R, t, OI), [x1, x2] = g.actores || [98, 190];
   const HIJO = en('steve', 0.6551), mira = t > HIJO - 0.1 && t < en('steve', 0.7026);
