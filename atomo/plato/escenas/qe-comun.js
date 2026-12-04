@@ -227,7 +227,8 @@ export function pausasDelante(R, t, o = {}) { return {}; }
 //   'tablon' (por omisión): UN TABLÓN DE CORCHO grande con marco de madera (x 40–280, y 20–150): chinchetas, hilos rojos,
 //     notas de papel en blanco con renglones sin letras, una TIRA DE FOTOGRAMAS horizontal (cinco fotogramas con sus
 //     perforaciones: o.fotogramas lista de lo que se ve en cada uno: 'bunker' (una luz verde en un búnker vacío),
-//     'ruinas' (unas ruinas con una mano roja que asoma), 'vacio', 'cielo'…); DOS SILUETAS TAPADAS por cartulinas
+//     'ruinas' (unas ruinas con una mano roja que asoma), 'sanctum' (una casa de
+//     piedra con una gran ventana redonda de travesaños en abanico que se llena de luz verde), 'vacio', 'cielo'…); DOS SILUETAS TAPADAS por cartulinas
 //     (x 90 y 210): por los bordes de una asoman unas garras amarillas y de la otra un trozo de traje rojo con dos empuñaduras;
 //     o.etiquetas 0–1: se pegan dos etiquetas amarillas con un «?» encima de las cartulinas; o.sello 0–1: un sello rojo
 //     redondo con un «?» que baja sobre la tira. A la derecha, una PAPELERA de rejilla (x 296, y 160) que se llena de
