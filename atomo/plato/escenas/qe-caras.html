@@ -10,12 +10,17 @@
 <canvas id="lienzo"></canvas>
 <script type="module">
 // QE-CARAS (frase 6), PAUSA «fíjate»: el cerebro reconoce una cara conocida en dos décimas, y le basta con los ojos.
-// Cinco planos: 1. el balcón de Doomstadt congelado en gris azulado; Atom llega, señala la máscara y le rodea los ojos
-// (que vuelven a color) en «familiar faces»;  2. la mesa del estudio: el cronómetro cuenta 0.0 → 0.2 en «two tenths» y
-// las fichas de caras pasan por el cerebro a dos montones (las que conoce, las que no) en «sorting»;  3. la sala del
-// museo en gris: una persiana tapa el retrato hasta dejar los ojos en «around the eyes» y el cerebro aún se enciende;
-// 4. la consulta: Thor en el diván piensa en una cara de hierro roja y dorada que en «villain» se vuelve la máscara
-// de Doom;  5. GAG: el martillo de juguete cae de la estantería en «Thor» y aplasta a Atom como un sello.
+// Cinco planos: 1. empalma con el último fotograma de qe-doom (el balcón con el ventanal verde, Doom al doble con los
+// ojos encendidos) y se congela en gris azulado; Atom entra volando, aterriza, señala en «notice this», se toca la cabeza
+// en «brain» y en «familiar faces» rodea la máscara y los ojos vuelven a color;  2. la mesa del estudio: Atom levanta el
+// cronómetro, lo pone en marcha en «two tenths» (0.0 → 0.2), lo deja en la mesa y en «sorting» las fichas de caras pasan
+// por el cerebro a dos montones (✓ y ?);  3. la sala del museo en gris: dos visitantes entran y comentan el paisaje,
+// el vigilante cabecea en su silla; Atom tira del cordón y la persiana tapa el retrato hasta los ojos; en «eyes» el
+// cerebro da un fogonazo, el vigilante se levanta de un salto y los visitantes se vuelven y señalan;  4. la consulta:
+// Thor en el diván cuenta y Atom, en «said», pasa a máquina lo que dice (la hoja sube renglón a renglón); en «facing the
+// man» sale el bocadillo con la cara de hierro roja y dorada, que en «villain» se vuelve la máscara de Doom;
+// 5. GAG: Atom va a la estantería y el martillo de juguete que se balancea lo hipnotiza; un ratón cruza la alfombra y se
+// para a husmear; en «Thor» el martillo cae, aplasta a Atom como un sello, el ratón huye tras el sillón y Atom rebota.
 import * as T from '/atomo/plato/escenas/qe-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 import { PIEZAS_DO } from '/atomo/plato/kits/pixel-chibi.js';
@@ -63,6 +68,11 @@ const nube3 = (cx, cy, w, c) => { const bolas = [[0, 0, 0.3], [-0.3, 0.06, 0.22]
 const pajaro = (x, y, t, k, c) => { const a = Math.sin(t * 9 + k) > 0; x = Math.round(x); y = Math.round(y); R.pset(x, y, c); R.pset(x - 1, y - (a ? 1 : 0), c); R.pset(x - 2, y - (a ? 2 : 0), c); R.pset(x + 1, y - (a ? 1 : 0), c); R.pset(x + 2, y - (a ? 2 : 0), c); };
 const sombra = (x, y, w = 7) => { for (let i = -w; i <= w; i++) for (const dy of [0, 1]) { if (dy && Math.abs(i) > w - 2) continue; R.pset(x + i, y + dy, mez(R.pget(x + i, y + dy), K, 0.3)); } };
 const grisR = (x0, y0, x1, y1) => { const B = R.buf; for (let y = Math.max(0, y0); y <= Math.min(179, y1); y++) for (let x = Math.max(0, x0); x <= Math.min(319, x1); x++) { const i = y * 320 + x, c = B[i], l = 0.3 * (c & 255) + 0.59 * ((c >> 8) & 255) + 0.11 * ((c >> 16) & 255); B[i] = (0xff000000 | (Math.round(l * 0.62 + 30) << 16) | (Math.round(l * 0.55 + 22) << 8) | Math.round(l * 0.5 + 18)) >>> 0; } };
+const BUFG = R.nuevo();
+const gris = (f, x0, y0, x1, y1) => { for (let y = y0; y <= y1; y++) BUFG.fill(0, y * 320 + x0, y * 320 + x1 + 1);
+  const prev = R.usar(BUFG); f(); R.usar(prev); const B = R.buf;
+  for (let y = Math.max(0, y0); y <= Math.min(179, y1); y++) for (let x = Math.max(0, x0); x <= Math.min(319, x1); x++) { const c = BUFG[y * 320 + x]; if (!c) continue;
+    const l = 0.3 * (c & 255) + 0.59 * ((c >> 8) & 255) + 0.11 * ((c >> 16) & 255); B[y * 320 + x] = (0xff000000 | (Math.round(l * 0.62 + 30) << 16) | (Math.round(l * 0.55 + 22) << 8) | Math.round(l * 0.5 + 18)) >>> 0; } };
 const voz = (t) => Math.min(1, (E.energia(t) || 0) * 1.4);
 const parpadeo = (t, k = 0) => 0.82 + 0.1 * Math.sin(t * 13 + k) + 0.08 * Math.sin(t * 29 + k * 2);
 // pega lo que pinta f con otra escala en x y en y (el sello del gag)
@@ -89,15 +99,29 @@ const P2 = en('fijate1', 0.1369), P3 = en('fijate1', 0.3582), P4 = en('fijate1',
 // ═══ 1 · PAUSA: el balcón de Doomstadt (el último plano de qe-doom: Doom al doble tras la balaustrada) congelado en gris
 //     azulado; Atom llega volando, aterriza a la derecha y en «notice this» señala a Doom; en «brain» se toca la cabeza
 //     (piensa); en «familiar faces» traza su órbita alrededor de la máscara y los ojos vuelven a color, verdes ═══
-const TF = 2.0;
+// TF: el último fotograma de qe-doom (dura 59,26 s, a 30 fps): el mismo castillo con el ventanal encendido, la misma nieve,
+// Doom con la misma pose (actorEsc de qe-doom: esquina 121, 60, al doble, mirando a la derecha) y los ojos verdes encendidos
+const TF = 59.233;
+const BUFA = R.nuevo();
+const by = (x, y) => (B4[((y & 3) << 2) | (x & 3)] + 0.5) / 16;
+const actorEsc = (def, x0, y0, s, t, o = {}) => {
+  for (let y = 0; y < 56; y++) BUFA.fill(0, y * 320, y * 320 + 56);
+  const prev = R.usar(BUFA); const r = R.actor(def, 20, 44, t, o); R.usar(prev);
+  for (let j = 0; j < 56; j++) for (let i = 0; i < 56; i++) { const c = BUFA[j * 320 + i]; if (!c) continue; const px = x0 + (i - 8) * s, py = y0 + (j - 4) * s; R.rect(px, py, px + s - 1, py + s - 1, c); }
+  const m = (p) => [x0 + (p[0] - 8) * s, y0 + (p[1] - 4) * s]; return { mano: m(r.mano), cabeza: m(r.cabeza) };
+};
 let OJOS = [[166, 101], [174, 101]];
 const balcon = capaBuf(() => {
-  const o = { encuadre: 'doomstadt', camara: 'balcon' };
+  const o = { encuadre: 'doomstadt', camara: 'balcon', ventanal: 1 };
   T.castillo(R, TF, o);
-  const X = 135, Y = 140 - 34 * 2;
-  const r = AT.escalado(R, () => R.actor(EL.doom, 5, 34, TF, { dir: 1, quieto: true }), 26, 36, X, Y, 2);
-  if (r && r.cabeza) OJOS = [[X + 13 * 2, Y + (r.cabeza[1] + 5) * 2], [X + 17 * 2, Y + (r.cabeza[1] + 5) * 2]];
+  const r = actorEsc(EL.doom, 121, 60, 2, TF, { dir: 1 });
   T.castilloDelante(R, TF, o);
+  // los ojos encendidos tras la máscara, como acaba qe-doom
+  const e = 0.85 + 0.15 * Math.sin(TF * 6), [cx, cy] = r.cabeza, VERDEL = hex('#8affc0');
+  OJOS = [];
+  for (const sx of [-5, 5]) { const ex = cx + sx + 2, ey = cy + 11; OJOS.push([ex - 1, ey - 1]);
+    for (let y = -6; y <= 6; y++) for (let x = -9; x <= 9; x++) { const d = Math.hypot(x / 9, y / 6); if (d < 1 && by(ex + x, ey + y) < (1 - d) * e) R.pset(ex + x, ey + y, mez(R.pget(ex + x, ey + y), VERDEL, 0.6)); }
+    R.rect(ex - 1, ey, ex + 1, ey, hex('#e8fff0')); }
 });
 const p1 = (t) => {
   R.copiar(balcon());
@@ -239,9 +263,19 @@ const p3 = (t) => {
   R.copiar(sala());
   { const L = lienzoColor(); for (let y = 31; y <= 119; y++) for (let x = 99; x <= 167; x++) R.buf[y * 320 + x] = L[y * 320 + x]; }
   luz(133, 40, 46, hex('#fff0c8'), 0.22, 30);
-  // la vigilante que dormita en su silla y un visitante que mira el paisaje (en gris, como la sala)
-  { const cab = Math.sin(t * 1.4) > 0.3 ? 1 : 0; R.actor(EL.guardia, 287, 131 + cab, t, { dir: -1, quieto: true }); R.rect(284, 128, 306, 132, hex('#7a4a24')); grisR(280, 100, 310, 134); }
-  { const w = Math.sin(t * 0.8); R.actor(EL.senora30, 34 + Math.round(w * 3), 160, t, { dir: 1, anda: Math.abs(Math.cos(t * 0.8)) > 0.5 }); grisR(28, 128, 56, 162); }
+  // el vigilante que dormita en su silla (cabecea) y en el fogonazo de «eyes» se despierta de golpe y se pone de pie;
+  // dos visitantes entran por la izquierda, se paran bajo el paisaje y lo comentan; en «eyes» se vuelven al retrato y él
+  // lo señala (todos en gris, como la sala: solo sus píxeles)
+  const OJ = en('fijate1', 0.5060), desp = t > OJ;
+  { const cab = !desp && Math.sin(t * 1.4) > 0.3 ? 1 : 0, sube = tramo(t, OJ + 0.15, OJ + 0.5);
+    const pa = tramo(t, OJ + 0.5, OJ + 1.0); gris(() => R.actor(EL.guardia, Math.round(287 - pa * 14), Math.round(131 + cab + sube * 29), t, { dir: -1, quieto: !desp, anda: pa > 0 && pa < 1, sorpresa: desp }), 250, 90, 318, 166);
+    if (sube < 0.5) { const S0 = sala(); for (let y = 128; y <= 132; y++) for (let x = 284; x <= 306; x++) R.buf[y * 320 + x] = S0[y * 320 + x]; } }
+  { const vin = tramo(t, P3 + 0.15, P3 + 2.0), vx = Math.round(lerp(-18, 28, vin)), anda = vin > 0 && vin < 1;
+    const charla = t > P3 + 2.2 && t < OJ - 0.3;
+    gris(() => {
+      R.actor(EL.senora30, vx + 18, 161, t, { dir: desp || anda ? 1 : -1, anda, habla: charla && t < P3 + 3.1 && Math.sin(t * 8) > 0, sorpresa: desp, sonrisa: charla && t > P3 + 3.1 });
+      R.actor(EL.turista, vx, 163, t, { dir: 1, anda, habla: charla && t > P3 + 3.1 && Math.sin(t * 7) > 0, dedo: desp || (charla && t > P3 + 2.4 && t < P3 + 2.9), sorpresa: desp && t < OJ + 0.6 });
+    }, 0, 120, 70, 170); }
   // la persiana de papel sube a tirones
   const tir = [en('fijate1', 0.3786), en('fijate1', 0.4041), en('fijate1', 0.4332), en('fijate1', 0.4624), en('fijate1', 0.4915)], alto = [116, 104, 92, 80, 70, 62];
   let k = 0; while (k < tir.length && t > tir[k]) k++;
@@ -274,10 +308,18 @@ const mascaraDoom = (cx, cy, t) => { R.disco(cx, cy - 1, 14, K); R.disco(cx, cy 
   R.rect(cx - 2, cy + 6, cx + 2, cy + 6, K); };
 const p4 = (t) => {
   const g = T.estudio(R, t, OC);
-  // Atom detrás del escritorio, apuntando
-  const notas = t > en('fijate1', 0.6335) && t < en('fijate1', 0.6990);
-  AT.atom(R, 252, 142, t, { s: 2, dir: -1, pose: notas ? 'piensa' : t > en('fijate1', 0.7500) ? 'senala' : 'quieto', cara: t > en('fijate1', 0.7449) ? 'sorpresa' : 'normal', habla: voz(t) });
+  // Atom detrás del escritorio: en «said» se arrima a la máquina de escribir y pasa a máquina lo que cuenta Thor (la hoja
+  // sube renglón a renglón, las teclas saltan); en «villain» para en seco, sorprendido, y señala el bocadillo
+  const ESC0 = en('fijate1', 0.6170), ESC1 = en('fijate1', 0.6990), VIL = en('fijate1', 0.7449), escribe = t > ESC0 && t < ESC1;
+  const ax = Math.round(lerp(252, 240, tramo(t, ESC0 - 0.5, ESC0)));
+  AT.atom(R, ax, 142, t, { s: 2, dir: -1, pose: t > ESC0 - 0.2 && t < VIL ? 'sostiene' : t > VIL + 0.1 ? 'senala' : 'piensa', cara: t > VIL ? 'sorpresa' : escribe ? 'normal' : 'sonrisa', habla: voz(t) });
   T.estudioDelante(R, t, OC);
+  // la máquina (c_maquina en 197, 115): la hoja sale por arriba con sus renglones; una tecla se hunde a cada golpe
+  { const u = tramo(t, ESC0, ESC1), n = Math.min(6, Math.floor(u * 6 + (t > ESC0 ? 1 : 0))), crema = hex('#f4eedc');
+    if (n > 0) { R.rect(206, 115 - n, 218, 115, K); R.rect(207, 116 - n, 217, 116, crema); R.rect(217, 116 - n, 217, 116, hex('#d8d0bc'));
+      for (let k = 0; k < n; k++) { const yy = 116 - n + k + 1; if (yy > 121) break; const w = 3 + Math.round(H(k, 4, 9) * 6); R.rect(208, yy, 208 + w, yy, hex('#4a4a5a')); } }
+    if (escribe && Math.sin(t * 40) > 0) { const k = Math.floor(t * 20), r = [13, 15, 17][k % 3], i = 6 + 2 * Math.floor(H(k, 2, 5) * 9); R.pset(197 + i, 115 + r, hex('#f4eedc')); R.pset(197 + i, 116 + r, K); }
+    if (escribe) { const c = Math.round(u * 6) % 7; R.pset(203 - c, 123, hex('#d8dce4')); } }
   // Thor en el diván
   const hablaT = t > en('fijate1', 0.5825) && t < en('fijate1', 0.6808) && Math.sin(t * 9) > 0;
   R.actor(EL.thor, 66, 128, t, { dir: 1, habla: hablaT, dedo: t > en('fijate1', 0.6189) && t < en('fijate1', 0.6589), sorpresa: t > en('fijate1', 0.7449), triste: t > en('fijate1', 0.6954) && t < en('fijate1', 0.7427) });
@@ -303,6 +345,13 @@ const p4 = (t) => {
 //     como un sello; el martillo rebota y rueda, y Atom vuelve a inflarse, mareado ═══
 const martilloLado = (X, Y) => { R.rect(X - 1, Y - 7, X + 16, Y - 3, K); R.rect(X, Y - 6, X + 15, Y - 4, hex('#9a5a2a')); for (let i = 2; i < 15; i += 3) R.pset(X + i, Y - 5, hex('#5a3418')); R.disco(X - 2, Y - 5, 3, K); R.disco(X - 2, Y - 5, 1, hex('#c8a040'));
   R.rect(X + 15, Y - 13, X + 28, Y, K); R.rect(X + 16, Y - 12, X + 27, Y - 1, hex('#c0c4d4')); R.rect(X + 16, Y - 12, X + 27, Y - 11, hex('#eef0f8')); R.rect(X + 16, Y - 2, X + 27, Y - 1, hex('#7c8094')); R.rect(X + 16, Y - 7, X + 27, Y - 6, hex('#7c8094')); };
+// el ratón del estudio (8 px), de perfil hacia dir; corre: las patas alternan; husmea: el hocico tiembla
+const raton = (x, y, t, dir, corre) => { x = Math.round(x); y = Math.round(y); const G = hex('#8a8494'), g = hex('#4e4858'), L = hex('#c0bac8'), P = hex('#e8a0b0');
+  const tail = Math.round(Math.sin(t * 7) * (corre ? 0.5 : 1.5)); R.linea(x - dir * 4, y - 2, x - dir * 9, y - 3 + tail, hex('#c890a0')); R.pset(x - dir * 10, y - 4 + tail, hex('#c890a0'));
+  R.rect(x - 4, y - 4, x + 4, y, K); R.rect(x - 3, y - 4, x + 3, y - 1, G); R.rect(x - 3, y - 4, x + 2, y - 4, L); R.rect(x - 3, y - 1, x + 3, y - 1, g);
+  const hx = x + dir * 5, hus = !corre && Math.sin(t * 30) > 0 ? 1 : 0; R.rect(Math.min(hx, hx + dir * 2), y - 3, Math.max(hx, hx + dir * 2), y - 1, K); R.rect(Math.min(hx, hx + dir), y - 3, Math.max(hx, hx + dir), y - 2, G);
+  R.pset(hx + dir * (2 + hus), y - 2, P); R.pset(hx, y - 3, K); R.rect(x + dir * 2, y - 7, x + dir * 3, y - 5, K); R.pset(x + dir * 2, y - 6, P);
+  const p = corre && Math.floor(t * 18) % 2; R.pset(x - 3 + p, y + 1, g); R.pset(x + 2 - p, y + 1, g); };
 const espiral = (cx, cy, t, c) => { for (let k = 0; k < 26; k++) { const a = k * 0.5 - t * 6, r = k * 0.32; R.pset(Math.round(cx + Math.cos(a) * r), Math.round(cy + Math.sin(a) * r * 0.8), c); } };
 const p5 = (t) => {
   T.estudio(R, t, {});
@@ -324,6 +373,11 @@ const p5 = (t) => {
     AT.atom(R, ax, 160 - rebote, t, { s: 2, dir: 1, pose: 'brazos', cara: 'sonrisa', habla: voz(t) });
     for (let k = 0; k < 3; k++) { const a = t * 5 + k * 2.1; R.icono('estrella', Math.round(ax - 3 + Math.cos(a) * 14), Math.round(84 + Math.sin(a) * 4), hex('#ffd34a'), K, 1); }
   }
+  // el ratón: sale de detrás de la cesta de la derecha, cruza la alfombra y se para a husmear; cuando cae el martillo da
+  // un salto y huye a la izquierda, a esconderse tras el sillón
+  { const ent = tramo(t, P5 + 0.4, P5 + 1.6), hu = tramo(t, CAE + 0.15, CAE + 0.9);
+    const x = hu > 0 ? lerp(156, -14, hu) : lerp(330, 156, ent), y = 172 - (hu > 0 && hu < 0.25 ? Math.round(Math.sin(hu / 0.25 * Math.PI) * 6) : 0);
+    if (x > -14 && t > P5 + 0.4) raton(x, y, t, -1, (ent > 0 && ent < 1) || hu > 0); }
   T.estudioDelante(R, t, {});
   // el martillo (al final, delante de todo)
   if (t <= CAE) martilloLado(ax - 18 + Math.round(osc), 31);
@@ -332,7 +386,16 @@ const p5 = (t) => {
   else { const u = tramo(t, SUELTA, SUELTA + 0.6); if (u < 0.5) mjolnir(Math.round(lerp(ax, ax + 26, u * 2)), Math.round(132 - Math.sin(u * Math.PI) * 18), 1.6, false); else martilloLado(Math.round(lerp(ax + 14, ax + 40, (u - 0.5) * 2)), 164); }
 };
 
-const efectos = [[0.06, 'tapestop'], [en('fijate1', 0.1740), 'bip'], [en('fijate1', 0.2621), 'papel'], [en('fijate1', 0.3786), 'papel'], [en('fijate1', 0.5082), 'brillo'], [en('fijate1', 0.6335), 'pop'], [en('fijate1', 0.7449), 'aviso'], [en('fijate1', 0.9451), 'sello'], [en('fijate1', 0.9793), 'boing']];
+const f = (x, n) => [en('fijate1', x), n];
+const efectos = [[0.06, 'tapestop'], [0.25, 'whoosh'], f(0.058, 'tic'), f(0.1012, 'brillo'),
+  // 2 · el cronómetro y las fichas
+  f(0.1740, 'bip'), f(0.2097, 'bip'), f(0.2476, 'toc'), f(0.2621, 'papel'), f(0.3250, 'papel'),
+  // 3 · el museo: los pasos de los visitantes, la persiana a tirones, el fogonazo y el vigilante que se levanta
+  [P3 + 0.2, 'pasos'], f(0.3786, 'papel'), f(0.4332, 'papel'), f(0.4915, 'papel'), f(0.5082, 'brillo'),
+  // 4 · la consulta: el reloj, el lápiz, el bocadillo y la máscara
+  [P4 + 0.3, 'tic'], f(0.6190, 'tecleo'), f(0.6335, 'pop'), f(0.7449, 'aviso'),
+  // 5 · el gag
+  f(0.8360, 'zumbido'), f(0.9327, 'whoosh'), f(0.9451, 'sello'), f(0.9793, 'boing')];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5]], { efectos, año: 2026 });
 </script>
 </body>

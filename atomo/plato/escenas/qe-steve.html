@@ -12,8 +12,9 @@
 // QE-STEVE (frases 7–8): dónde dejamos a Steve Rogers y a Thor. Diez planos:
 // 1. el cuarto del chico de noche: Steve lo arropa y en «Captain America» apaga la lámpara;  2. la foto del baile en la
 // pared: en «went back in time» el reloj corre hacia atrás y la pareja baila; corazón en «Peggy Carter» (2019);  3. el
-// banco del lago: Steve anciano le da el escudo a Sam en «handed his shield»;  4. la cocina: discuten en voz baja; en
-// «their son» el chico asoma en el rellano;  5. el desván: Steve destapa el escudo en «what was needed»; luz verde en
+// banco del lago: Steve anciano le da el escudo a Sam en «handed his shield»;  4. la cocina: Steve deja su taza de café en
+// la mesa en «arguing», discuten en voz baja, Peggy da un paso y le señala; en «their son» el chico asoma en el rellano y
+// en «later his voice» él se vuelve a la ventana;  5. el desván: Steve destapa el escudo en «what was needed»; luz verde en
 // «consequences»;  6. el muelle de la aldea (2022): Thor y Love de la mano; en «father of Love» la sube a hombros;
 // 7. la casa larga: Love le enseña su dibujo en «real daughter»;  8. la mesa del mapa: la mano de Thor lleva su
 // figura de la casa a las espadas en «battle»;  9. la aldea: Thor se eleva entre rayos dorados en «rises»; un rayo
@@ -332,7 +333,8 @@ const p3 = (t) => {
   caja(144, 136, 220, 140, hex('#a06a40')); R.rect(145, 137, 219, 137, hex('#c8905a')); R.rect(148, 140, 151, 152, K); R.rect(212, 140, 215, 152, K);
 };
 
-// ═══ 4 · LA COCINA, de noche (casa interior general): Steve y Peggy discuten en voz baja a los lados de la mesa; en
+// ═══ 4 · LA COCINA, de noche (casa interior general): Steve llega con su taza y la deja en la mesa en «arguing»; Steve y
+//     Peggy discuten en voz baja a los lados de la mesa (ella da un paso en «over whether» y le señala); en
 //     «their son» los dos miran arriba: la puerta del chico se abre un poco más y él asoma en el rellano; en «later his
 //     voice» Steve se vuelve hacia la ventana ═══
 const OI = { encuadre: 'interior' };
@@ -343,8 +345,15 @@ const p4 = (t) => {
   const asoma = tramo(t, HIJO - 0.3, HIJO + 0.3) * (1 - tramo(t, en('steve', 0.7097), en('steve', 0.7275)));
   if (asoma > 0) { R.recorte([226, 20, 274, 64]); R.actor(EL.hijoRogersQE, Math.round(lerp(256, 240, asoma)), 58, t, { dir: -1, sorpresa: true }); R.recorte(null); R.rect(262, 31, 266, 57, hex('#f8d890')); }
   const vuelve = t > en('steve', 0.7062), sx = Math.round(lerp(x1, x1 - 12, tramo(t, en('steve', 0.7062), en('steve', 0.7417))));
-  R.actor(EL.steveCasaQE, sx, 152, t, { dir: vuelve ? -1 : 1, anda: t > en('steve', 0.7062) && t < en('steve', 0.7417), habla: !mira && ((t > P4 && t < en('steve', 0.5642)) || (t > en('steve', 0.6068) && t < en('steve', 0.6494))) && Math.sin(t * 7) > 0.2, dedo: t > en('steve', 0.6281) && t < HIJO, triste: vuelve, sostiene: t > P4 + 0.1 && t < en('steve', 0.6033) ? [x1 + 24, 134] : undefined });
-  R.actor(EL.peggyCasaQE, x2, 152, t, { dir: -1, habla: !mira && t > en('steve', 0.5642) && t < en('steve', 0.6068) && Math.sin(t * 8) > 0.1, dedo: t > en('steve', 0.5820) && t < en('steve', 0.6033), sorpresa: mira, triste: t > en('steve', 0.7062) });
+  // Steve llega con su taza de café y en «arguing» la deja en la mesa (un golpecito); Peggy, en «over whether», da un paso
+  // hacia la mesa y le señala; en «their son» los dos miran arriba; en «later his voice» él se vuelve a la ventana y ella
+  // se aparta, de espaldas
+  const DEJA = en('steve', 0.6033), PASO = tramo(t, en('steve', 0.6068), en('steve', 0.6210)) * (1 - tramo(t, en('steve', 0.7062), en('steve', 0.7310)));
+  const st = R.actor(EL.steveCasaQE, sx, 152, t, { dir: vuelve ? -1 : 1, anda: t > en('steve', 0.7062) && t < en('steve', 0.7417), habla: !mira && ((t > P4 && t < en('steve', 0.5642)) || (t > en('steve', 0.6068) && t < en('steve', 0.6494))) && Math.sin(t * 7) > 0.2, dedo: t > en('steve', 0.6281) && t < HIJO, triste: vuelve, sostiene: t > P4 + 0.1 && t < DEJA ? [x1 + 24, 134] : undefined });
+  const taza = (x, y) => { x = Math.round(x); y = Math.round(y); R.rect(x - 2, y - 4, x + 2, y, K); R.rect(x - 1, y - 3, x + 1, y - 1, hex('#e8e4d8')); R.pset(x - 1, y - 3, hex('#ffffff')); R.pset(x + 3, y - 3, K); R.pset(x + 3, y - 2, K); R.pset(x + 2, y - 4, hex('#5a3a20'));
+    for (let k = 0; k < 2; k++) { const f = (t * 0.7 + k * 0.5) % 1; R.pset(Math.round(x + Math.sin(t * 3 + k * 2) * 1.5), Math.round(y - 6 - f * 7), mez(hex('#d8d4cc'), hex('#8a8a90'), f)); } };
+  if (t > P4 + 0.1 && t < DEJA) taza(st.mano[0] + 1, st.mano[1] + 1); else taza(132, 139);
+  R.actor(EL.peggyCasaQE, Math.round(x2 - PASO * 8), 152, t, { dir: t > en('steve', 0.7240) ? 1 : -1, anda: (PASO > 0 && PASO < 1), habla: !mira && t > en('steve', 0.5642) && t < en('steve', 0.6068) && Math.sin(t * 8) > 0.1, dedo: t > en('steve', 0.5820) && t < en('steve', 0.6033) || (t > en('steve', 0.6210) && t < en('steve', 0.6420)), sorpresa: mira, triste: t > en('steve', 0.7062) });
   if (mira) for (const x of [sx + 8, x2 + 6]) R.icono('?', x, 112, hex('#e8e0c0'), K, 1);
   T.casaDelante(R, t, OI);
 };
@@ -557,8 +566,27 @@ const p10 = (t) => {
   if (destello > 0) tinta(0, 22, 319, 179, hex('#dfeaff'), 0.35 * destello);
 };
 
-const efectos = [[en('steve', 0.0994), 'interruptor'], [en('steve', 0.2647), 'tapestop'], [en('steve', 0.3265), 'brillo'], [en('steve', 0.4400), 'golpecito'], [en('steve', 0.6529), 'puerta'], [en('steve', 0.8659), 'brillo'], [en('steve', 0.9652), 'viento'],
-  [en('thor', 0.0853), 'pajaros'], [en('thor', 0.3392), 'papel'], [en('thor', 0.5127), 'toc'], [en('thor', 0.6318), 'trueno'], [en('thor', 0.8293), 'whoosh'], [en('thor', 0.8557), 'trueno'], [en('thor', 0.9791), 'trueno']];
+const fs = (x, n) => [en('steve', x), n], ft = (x, n) => [en('thor', x), n];
+// la casa de noche suena íntima: la colcha, los pasos en la tarima, el reloj, la taza, la puerta; nada de golpes
+const efectos = [[0.45, 'papel'], fs(0.0420, 'pasos'), fs(0.0994, 'interruptor'), fs(0.1180, 'puerta'),
+  // 2 · la foto: el reloj de la pared, la campanada de «2019», el reloj que corre hacia atrás y el corazón
+  [P2 + 0.3, 'tic'], fs(0.2090, 'campana'), fs(0.2647, 'tapestop'), fs(0.3265, 'brillo'),
+  // 3 · el lago: los pasos de Sam, el escudo que pasa de mano y el agua
+  [P3 + 0.4, 'pasos'], fs(0.4400, 'golpecito'), fs(0.4542, 'brillo'), fs(0.5000, 'ola'),
+  // 4 · la cocina: el reloj, la taza en la mesa, la puerta de arriba, los pasos hacia la ventana
+  [P4 + 0.3, 'tic'], fs(0.6033, 'toc'), fs(0.6529, 'puerta'), fs(0.7100, 'pasos'),
+  // 5 · el desván: los peldaños, el farol en el suelo, la manta, el brillo del escudo y la racha
+  [P5 + 0.1, 'pasos'], fs(0.8126, 'golpecito'), fs(0.8247, 'papel'), fs(0.8659, 'brillo'), fs(0.9652, 'viento'),
+  // 6 · el muelle: el agua bajo las tablas, la gaviota, el corazón
+  [P6 + 0.2, 'ola'], ft(0.0853, 'pajaros'), ft(0.1826, 'pop'),
+  // 7 · la casa larga: el lápiz de Love, sus pasos, el dibujo
+  [P7 + 0.3, 'lapiz'], ft(0.2850, 'pasos'), ft(0.3392, 'papel'),
+  // 8 · la mesa del mapa: coge la figura, el golpe en «battle» y las velas doradas
+  ft(0.4379, 'golpecito'), ft(0.5127, 'toc'), ft(0.5930, 'brillo'),
+  // 9 · la aldea: el trueno de «rises», la racha y el rayo azul
+  ft(0.6318, 'trueno'), ft(0.6700, 'rafaga'), ft(0.7186, 'flash'),
+  // 10 · el jardín: Mjolnir que llega y los truenos
+  ft(0.8293, 'whoosh'), ft(0.8557, 'trueno'), ft(0.9791, 'trueno')];
 const año = (t) => t < P2 ? 2026 : t < P4 ? 2019 : t < P6 ? 2026 : t < P8 ? 2022 : 2026;
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10]], { efectos, año });
 </script>

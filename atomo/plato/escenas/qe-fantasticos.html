@@ -16,7 +16,9 @@
 // steps»;  4. el espacio: Galactus se inclina sobre el planeta 828; el cohete llega en «saved»; los ojos en «Galactus»;
 // su sombra en «eats worlds»; el portal se lo traga;  5. la valla de la granja: Reed habla a Steve en «asks Steve» y en
 // «stretches like rubber» el brazo se estira por encima de la valla y se dan la mano;  6. la pizarra de la universidad:
-// el joven Victor escribe y en «close friends» choca la mano con el joven Reed;  7. las viñetas (1962): entran en
+// el joven Victor escribe una cuenta, Reed entra con sus libros, los deja en la repisa y la señala; en «close friends»
+// chocan la mano y se ríen a saltitos; en «Doom at university» Victor dibuja en tiza a los dos de la mano; un estudiante
+// copia en su libreta y el conserje friega el suelo y se para a mirar;  7. las viñetas (1962): entran en
 // «comics» y Reed y Doom se plantan cara en «rivals»;  8. la terraza: la Antorcha entra volando en «Johnny Storm» y da la
 // voltereta; el perro llega en «Ben Grimm» y la Cosa lo acaricia; salta en «Orange Rock»;  9. el cuarto de día: Sue,
 // invisible, aparece en «Invisible Woman» y hace cosquillas a Franklin en «Mother»;  10. la azotea: el bebé brilla en
@@ -345,22 +347,74 @@ const f5 = (t) => {
   for (let k = 0; k < 8; k++) { const x = Math.round(H(k, 1, 48) * 318), y = 160 + Math.round(H(k, 2, 48) * 14); R.pset(x, y, hex('#3a6ae8')); R.pset(x + 1, y, hex('#5a8af8')); R.pset(x, y + 1, hex('#4a7a2a')); }
 };
 
-// ═══ 6 · LA PIZARRA DE LA UNIVERSIDAD: los jóvenes Victor y Reed escriben juntos; en «close friends» chocan la mano y
-//     se ríen; caen motas de tiza ═══
+// ═══ 6 · LA PIZARRA DE LA UNIVERSIDAD (de noche): Victor escribe una cuenta con la tiza; Reed entra por la derecha con
+//     sus libros, los deja en la repisa y señala la cuenta; en «close friends» se acercan, chocan la mano y se ríen a
+//     saltitos; en «Doom at university» Victor dibuja en la pizarra a los dos de la mano con un corazón y Reed lo señala.
+//     Vida: un estudiante copia la pizarra en su libreta, el conserje entra con el cubo y friega el suelo de delante
+//     (deja el suelo mojado con brillos); los dos se paran a mirar el choque y sonríen; caen motas de tiza ═══
 const OP = { encuadre: 'laboratorio', camara: 'pizarra' };
+const LIBROS = hx('#c84a3a', '#3a6ac8', '#e8b830');
+// tres libros apilados con el lomo de color y el canto claro; (x, y) = el centro de abajo
+const libros = (x, y) => { x = Math.round(x); y = Math.round(y); for (let k = 0; k < 3; k++) { const yy = y - k * 3, dx = k === 1 ? 1 : 0; R.rect(x - 5 + dx, yy - 2, x + 4 + dx, yy, K); R.rect(x - 4 + dx, yy - 1, x + 3 + dx, yy - 1, LIBROS[k]); R.pset(x + 3 + dx, yy - 1, hex('#f4f0e6')); R.pset(x - 4 + dx, yy - 1, mez(LIBROS[k], K, 0.4)); } };
+// la cabeza de tiza: un aro de 5 × 5
+const aroTiza = (cx, cy, c) => { for (const [dx, dy] of [[-1, -2], [0, -2], [1, -2], [-2, -1], [2, -1], [-2, 0], [2, 0], [-2, 1], [2, 1], [-1, 2], [0, 2], [1, 2]]) R.pset(cx + dx, cy + dy, c); };
+// el dibujo de tiza de los dos amigos de la mano (trazo a trazo): [tipo, x0, y0, x1, y1]
+const AMIGOS = [['aro', 151, 116], ['l', 151, 118, 151, 122], ['l', 151, 122, 149, 127], ['l', 151, 122, 153, 127], ['l', 151, 119, 147, 122], ['l', 151, 119, 156, 120],
+  ['aro', 162, 116], ['l', 162, 118, 162, 122], ['l', 162, 122, 160, 127], ['l', 162, 122, 164, 127], ['l', 162, 119, 166, 122], ['l', 162, 119, 157, 120], ['cor', 156, 111]];
+// el conserje: la fregona (mango de madera desde la mano hasta la mopa) y el cubo amarillo con agua
+const fregona = (mx, my, hx0, hy0) => { R.linea(hx0, hy0, mx, my - 3, K); R.linea(hx0 + 1, hy0, mx + 1, my - 3, hex('#c8985a'));
+  for (let k = -4; k <= 4; k++) { R.linea(mx + k, my - 3, mx + k + Math.round(Math.sin(k) * 1), my, k % 2 ? hex('#e8e4d8') : hex('#c8c4b8')); } R.rect(mx - 3, my - 4, mx + 3, my - 3, hex('#3a6ac8')); };
+const cubo = (x, y) => { R.poligono([[x - 6, y - 10], [x + 6, y - 10], [x + 5, y], [x - 5, y]], K); R.poligono([[x - 5, y - 9], [x + 5, y - 9], [x + 4, y - 1], [x - 4, y - 1]], hex('#e8c030'));
+  R.rect(x - 4, y - 8, x - 3, y - 2, hex('#f8e070')); R.rect(x + 3, y - 8, x + 3, y - 2, hex('#b08a18')); R.rect(x - 5, y - 10, x + 5, y - 10, hex('#7ab0d8')); R.pset(x - 2, y - 10, hex('#d8f0ff')); R.linea(x - 6, y - 11, x, y - 15, K); R.linea(x, y - 15, x + 6, y - 11, K); };
 const f6 = (t) => {
-  const g = T.universidad(R, t, OP), AMI = en('reed', 0.8212), DOOM = en('reed', 0.8407);
-  const vx = 104, rx = 150, su = g.suelo;
-  const choca = t > AMI - 0.1 && t < AMI + 0.6, escribe = t < AMI - 0.5;
-  // la tiza nueva que escribe Victor: rayitas que aparecen bajo la fórmula
-  const n = Math.floor(tramo(t, P6 + 0.2, AMI - 0.5) * 14);
-  for (let k = 0; k < n; k++) { const x = 86 + k * 3, y = 116 + (k % 3 === 0 ? 0 : 1); R.pset(x, y, hex('#f0f0e8')); R.pset(x + 1, y + (k & 1), hex('#d8d8d0')); }
-  if (escribe) for (let k = 0; k < 4; k++) { const u = ((t * 1.4 + k * 0.25) % 1); R.pset(Math.round(86 + n * 3 + k), Math.round(118 + u * 20), hex('#e8e8e0')); }
-  const v = R.actor(EL.victorJovenVD, vx, su, t, { dir: escribe ? -1 : 1, sostiene: escribe ? [86 + n * 3, 118] : choca ? [vx + 22, su - 26] : undefined, sonrisa: t > AMI, habla: !escribe && !choca && voz(t) > 0.3 && t > DOOM });
-  if (escribe) { const [mx, my] = v.mano; R.rect(mx - 1, my - 3, mx, my, hex('#f8f8f0')); }
-  R.actor(EL.reedJovenVD, rx, su, t, { dir: -1, dedo: t > P6 + 0.6 && t < AMI - 0.3, sostiene: choca ? [rx - 6, su - 26] : undefined, sonrisa: true, habla: t < AMI - 0.3 && voz(t) > 0.3 });
-  if (t > AMI && t < AMI + 0.5) { destello(vx + 22 + 1, su - 30, 5, hex('#fff4b0')); aros(vx + 23, su - 30, tramo(t, AMI, AMI + 0.5), 3, 14, hex('#ffffff'), 2); }
-  if (t > AMI + 0.6) { const u = ((t - AMI) * 2) % 1; corazon(126, Math.round(su - 40 - u * 8)); }
+  const g = T.universidad(R, t, OP), su = g.suelo, TIZA = hex('#f0f0e8'), TIZA2 = hex('#c8d0c4');
+  const LLEGA = en('reed', 0.7760), DEJA = en('reed', 0.7830), ESCRITO = en('reed', 0.7920), JUNTA = en('reed', 0.8000),
+    AMI = en('reed', 0.8212), DOOM = en('reed', 0.8527), UNI = en('reed', 0.8800);
+  // la cuenta de Victor, columna a columna, y el dibujo de los dos amigos
+  const escribe = t < ESCRITO, nC = Math.floor(tramo(t, P6 + 0.15, ESCRITO) * 48);
+  if (nC > 0) R.numero('12+30=42', 172, 127, { fina: true, color: TIZA, sombra: false, n: nC });
+  const dib = tramo(t, DOOM - 0.15, UNI), nD = dib * AMIGOS.length, dibuja = dib > 0 && dib < 1;
+  let punta = null;
+  AMIGOS.forEach(([tipo, x0, y0, x1, y1], k) => { if (k >= nD) return; const u = Math.min(1, nD - k);
+    if (tipo === 'aro') { if (u > 0.5) aroTiza(x0, y0, TIZA); punta = [x0 + 2, y0]; }
+    else if (tipo === 'cor') { if (u > 0.5) { R.dibujo(['.p.p.', 'ppppp', '.ppp.', '..p..'], x0 - 2, y0 - 2, 1, { p: hex('#f0a0b8') }); } punta = [x0, y0]; }
+    else { const xe = Math.round(lerp(x0, x1, u)), ye = Math.round(lerp(y0, y1, u)); R.linea(x0, y0, xe, ye, TIZA); punta = [xe, ye]; } });
+  // las motas de tiza que caen de la mano que escribe
+  const mano = escribe && nC > 0 ? [173 + nC, 125] : dibuja && punta ? punta : null;
+  if (mano) for (let k = 0; k < 4; k++) { const u = ((t * 1.4 + k * 0.25) % 1); R.pset(Math.round(mano[0] + k - 1), Math.round(mano[1] + 2 + u * 22), k % 2 ? TIZA : TIZA2); }
+  // el suelo mojado que deja la fregona (brillos fríos que se van secando)
+  const jx = Math.round(lerp(338, 266, ease(tramo(t, P6, P6 + 1.1)))), friega = t > P6 + 1.1 && !(t > AMI - 0.1 && t < AMI + 1.1);
+  const mx = Math.round(jx - 12 + (friega ? Math.sin((t - P6) * 5) * 8 : 0));
+  for (let y = 160; y <= 179; y++) for (let x = Math.max(0, jx - 36); x <= Math.min(319, jx + 8); x++) { if (t < P6 + 1.2) break; const h = H(x, y, 61); if (h < 0.16 && (x + y) % 2 === 0) R.pset(x, y, mez(R.pget(x, y), hex('#9ac0d8'), 0.22 + (h < 0.04 ? 0.25 : 0))); }
+  // el estudiante de la izquierda copia la pizarra en su libreta; en el choque se vuelve y sonríe
+  const est = R.actor(EL.estudiante, 34, su, t, { dir: t > AMI - 0.2 && t < AMI + 1.4 ? 1 : -1, sostiene: true, sorpresa: t > AMI - 0.2 && t < AMI + 0.2, sonrisa: t > AMI + 0.2 && t < AMI + 1.4 });
+  { const [nx, ny] = est.mano; R.rect(nx - 3, ny - 3, nx + 3, ny + 1, K); R.rect(nx - 2, ny - 2, nx + 2, ny, hex('#f4f0e6')); R.pset(nx - 1, ny - 1, hex('#8a8ab0')); R.pset(nx + 1, ny - 1, hex('#8a8ab0'));
+    if (!(t > AMI - 0.2 && t < AMI + 1.4)) { const lp = Math.round(Math.sin(t * 7) * 2); R.pset(nx + lp, ny - 3, hex('#e8b830')); R.pset(nx + lp, ny - 2, K); } }
+  // Victor: escribe, se vuelve, se acerca, choca la mano, se ríe y dibuja a los dos
+  // (mientras escribe se corre hacia la derecha con la tiza; en «Doom» da dos pasos atrás para dibujar)
+  const vx = Math.round(t < DOOM - 0.4 ? (t < JUNTA ? lerp(148, 170, nC / 48) : lerp(170, 176, ease(tramo(t, JUNTA, AMI - 0.05)))) : lerp(176, 160, ease(tramo(t, DOOM - 0.4, DOOM - 0.1))));
+  const choca = t > AMI - 0.1 && t < AMI + 0.5, rie = t > AMI + 0.5 && t < DOOM - 0.15;
+  const salV = rie ? Math.max(0, Math.round(Math.sin((t - AMI) * 13) * 2)) : 0;
+  const v = R.actor(EL.victorJovenVD, vx, su, t, { dir: dibuja || (t > DOOM - 0.4 && t < DOOM - 0.1) ? -1 : 1, salto: salV, anda: (escribe && nC > 0 && nC < 48) || (t > JUNTA && t < AMI - 0.05) || (t > DOOM - 0.4 && t < DOOM - 0.1),
+    sostiene: escribe && nC > 0 ? mano : choca ? [196, su - 27] : dibuja ? punta : undefined,
+    sonrisa: t > ESCRITO + 0.3, habla: !escribe && !choca && !dibuja && t < JUNTA && voz(t) > 0.3 });
+  if ((escribe && nC > 0) || dibuja) { const [cx, cy] = v.mano; R.rect(cx - 1, cy - 3, cx, cy, hex('#f8f8f0')); }
+  // Reed: entra con los libros, los deja en la repisa, señala la cuenta, se acerca, choca, se ríe y señala el dibujo
+  const ure = ease(tramo(t, P6, LLEGA));
+  const rx = Math.round(t < JUNTA ? lerp(334, 240, ure) : lerp(240, 202, ease(tramo(t, JUNTA, AMI - 0.05))));
+  const salR = rie ? Math.max(0, Math.round(Math.sin((t - AMI) * 13 + 1.6) * 2)) : 0;
+  if (t >= DEJA) libros(234, 129);
+  const re = R.actor(EL.reedJovenVD, rx, su, t, { dir: -1, anda: (ure > 0 && ure < 1) || (t > JUNTA && t < AMI - 0.05), salto: salR,
+    sostiene: t < DEJA ? (t > LLEGA ? [234, 128] : true) : choca ? [196, su - 27] : undefined,
+    dedo: (t > DEJA + 0.15 && t < JUNTA) || t > UNI - 0.1, brazos: rie && t < AMI + 1.1,
+    sonrisa: true, habla: ((t > DEJA + 0.15 && t < JUNTA) || t > UNI) && voz(t) > 0.3 });
+  if (t < DEJA && re.mano) libros(re.mano[0], re.mano[1] + 2);
+  if (t > AMI && t < AMI + 0.5) { destello(196, su - 29, 5, hex('#fff4b0')); aros(196, su - 29, tramo(t, AMI, AMI + 0.5), 3, 14, hex('#ffffff'), 2); }
+  if (t > AMI + 0.4 && t < AMI + 1.2) { const u = tramo(t, AMI + 0.4, AMI + 1.2); corazon(196, Math.round(su - 36 - u * 8)); }
+  // el conserje: entra con el cubo, friega a ras del suelo, se apoya en la fregona para mirar el choque y sigue
+  cubo(jx + 24, 178);
+  const co = R.actor(EL.conserje, jx, 178, t, { dir: -1, anda: t < P6 + 1.1, sostiene: [jx - 2, 160], sonrisa: t > AMI && t < AMI + 1.1 });
+  fregona(mx, 179, co.mano[0], co.mano[1]);
   T.universidadDelante(R, t, OP);
 };
 
@@ -531,7 +585,7 @@ const efectos = [[en('reed', 0.0000), 'publico'], [en('reed', 0.0227), 'flash'],
   [en('reed', 0.3308), 'pop'], [en('reed', 0.3860), 'jet'],
   [en('reed', 0.4379), 'jet'], [en('reed', 0.4800), 'trueno'], [en('reed', 0.5352), 'whoosh'],
   [en('reed', 0.6957), 'boing'], [en('reed', 0.7174), 'palmada'],
-  [en('reed', 0.7492), 'lapiz'], [en('reed', 0.8212), 'palmada'],
+  [en('reed', 0.7492), 'lapiz'], [en('reed', 0.7830), 'papel'], [en('reed', 0.8212), 'palmada'], [en('reed', 0.8540), 'lapiz'],
   [en('reed', 0.9195), 'papel'], [en('reed', 0.9471), 'papel'], [en('reed', 0.9756), 'trueno'],
   [en('sue', 0.0254), 'whoosh'], [en('sue', 0.1052), 'guau'], [en('sue', 0.1632), 'guau'],
   [en('sue', 0.2719), 'brillo'], [en('sue', 0.3190), 'pop'],

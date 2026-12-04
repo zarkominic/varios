@@ -16,8 +16,9 @@
 // live frog inside» y en «powerful» las agujas suben hasta 16;  4. dentro del imán: la rana flota en «floated» y, en el
 // GAG, Atom se tira dentro y gira como una peonza mientras la rana lo mira aburrida;  5. la mesa del estudio: Atom se
 // señala en «just like yours», las flechitas del imán empujan la gota en «gently pushes», el imán crece en «strong» y la
-// gota vence a la gravedad en «beat gravity»;  6. el escenario del Ig Nobel (2000): confeti y avioncitos en «frog joke»
-// y la rana con pajarita hace la reverencia en «Ig Nobel»;  7. la medalla (2010): el año corre a 2010 y la medalla
+// gota vence a la gravedad en «beat gravity»;  6. el escenario del Ig Nobel (2000): el físico entra y el foco pasa a la
+// rana en «a frog»; el presentador le da el trofeo en «earned him»; lo levanta en «joke prize» (risas, confeti y
+// avioncitos que tira el público) y en «Ig Nobel» la rana hace la reverencia y él le acerca el trofeo;  7. la medalla (2010): el año corre a 2010 y la medalla
 // brilla en «won a real Nobel»; la rana sube a la mesa de dos saltos.
 import * as T from '/atomo/plato/escenas/qe-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
@@ -279,53 +280,118 @@ const r5 = (t) => {
   T.estudioDelante(R, t, OE);
 };
 
-// ═══ 6 · EL ESCENARIO DEL IG NOBEL (fondo local, 2000): telones rojos, candilejas, el atril y, en el pedestal bajo el
-//     foco, la rana con pajarita; en «frog joke» llueve confeti y el público tira avioncitos de papel; en «Ig Nobel» la
-//     rana hace una reverencia; Atom aplaude y se ríe a la derecha ═══
+// ═══ 6 · EL ESCENARIO DEL IG NOBEL (fondo local, 2000): un teatro con el telón de fondo de terciopelo violeta a
+//     pliegues, dos medallones dorados colgados (una rana y una bombilla), la barra de focos de colores, telones rojos
+//     con sus alzapaños, el tablado de madera con vetas y las candilejas, y el público en dos filas. El físico entra por
+//     la izquierda; el foco pasa del atril a la rana en «a frog»; en «earned him» el presentador, tras el atril, le
+//     tiende el trofeo y él lo coge; en «joke prize» lo levanta, el público se ríe y aplaude, llueve confeti y vuelan
+//     avioncitos de papel que aterrizan en el tablado; en «Ig Nobel» la rana hace la reverencia y él le acerca el
+//     trofeo; el presentador aplaude y Atom aplaude y se ríe a la derecha ═══
+const VEL = hx('#1a1028', '#2a1a40', '#3a2656', '#4e3470'), ORO = hx('#7a5a18', '#c8a040', '#f0d070', '#fff6c0');
+// un medallón dorado colgado de dos cordones, con su pictograma
+const medallon = (cx, cy, r, pinta) => { R.linea(cx - 8, 30, cx - 5, cy - r + 2, ORO[0]); R.linea(cx + 8, 30, cx + 5, cy - r + 2, ORO[0]);
+  R.disco(cx + 1, cy + 2, r, hex('#120a1c')); R.disco(cx, cy, r, ORO[0]); R.disco(cx, cy, r - 1, ORO[1]); R.disco(cx - 1, cy - 1, r - 3, ORO[2]); R.disco(cx, cy, r - 4, ORO[1]);
+  R.disco(cx, cy, r - 5, hex('#1a2a5a')); R.disco(cx - 1, cy - 1, r - 7, hex('#24387a'));
+  for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; R.pset(Math.round(cx + Math.cos(a) * (r - 2)), Math.round(cy + Math.sin(a) * (r - 2)), ORO[k % 3 === 0 ? 3 : 0]); }
+  R.pset(cx - r + 3, cy - 4, ORO[3]); R.pset(cx - r + 4, cy - 6, ORO[3]); pinta(cx, cy); };
 const ESCENARIO = capaBuf(() => {
-  // la pared del fondo, oscura, y el telón de arriba con sus pliegues
-  for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) R.pset(x, y, (x + y) % 11 === 0 ? hex('#1e1428') : hex('#2a1e36'));
-  const telon = (x0, x1, y0, y1, k) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const v = Math.sin((x + Math.sin(y * 0.05 + k) * 3) * 0.42 + k); R.pset(x, y, v > 0.7 ? hex('#e84a4a') : v > 0 ? hex('#b82a32') : v > -0.7 ? hex('#8a1a24') : hex('#5a0e18')); } };
+  // el telón de fondo: terciopelo violeta a pliegues, más oscuro arriba y templado abajo por la luz de las candilejas
+  for (let y = 0; y < 122; y++) for (let x = 0; x < 320; x++) {
+    const v = Math.sin(x * 0.31 + Math.sin(y * 0.04 + x * 0.01) * 0.9), u = (v + 1) / 2 * 3 - (y < 60 ? (60 - y) / 60 * 0.9 : 0);
+    const i = Math.max(0, Math.min(3, Math.floor(u) + (dz(x, y, u - Math.floor(u)) ? 1 : 0)));
+    let c = VEL[Math.min(3, i)]; if (y > 80) c = mez(c, hex('#8a4a5a'), (y - 80) / 42 * 0.35); if (H(x, y, 140) < 0.03) c = mez(c, VEL[3], 0.5); R.pset(x, y, c); }
+  // los medallones: la rana a la izquierda, la bombilla a la derecha
+  medallon(108, 64, 15, (cx, cy) => { R.dibujo(['.w...w.', 'wkw.wkw', 'ggggggg', 'gGGGGGg', 'gGllGGg', '.g...g.'], cx - 7, cy - 6, 2, { w: BL, k: K, g: hex('#3a8a2a'), G: hex('#5ab83a'), l: hex('#d8f0a0') }); R.pset(cx - 9, cy - 9, ORO[3]); R.pset(cx + 9, cy + 7, ORO[3]); });
+  medallon(214, 64, 15, (cx, cy) => { R.disco(cx, cy - 2, 6, hex('#f0d040')); R.disco(cx - 1, cy - 3, 4, hex('#fff6a0')); R.pset(cx - 3, cy - 5, BL); R.rect(cx - 3, cy + 4, cx + 3, cy + 8, hex('#9aa0b0')); R.rect(cx - 3, cy + 5, cx + 3, cy + 5, hex('#5a6070')); R.rect(cx - 3, cy + 7, cx + 3, cy + 7, hex('#5a6070'));
+    for (let k = 0; k < 6; k++) { const a = -Math.PI / 2 + (k - 2.5) * 0.45; R.pset(Math.round(cx + Math.cos(a) * 10), Math.round(cy - 2 + Math.sin(a) * 10), hex('#fff6c0')); } });
+  // los telones de los lados, con sus pliegues y sus alzapaños dorados
+  const telon = (x0, x1, y0, y1, k) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const recoge = y > 84 && y < 104 ? 1.6 : 1, v = Math.sin((x * recoge + Math.sin(y * 0.05 + k) * 3) * 0.42 + k); R.pset(x, y, v > 0.7 ? hex('#e84a4a') : v > 0 ? hex('#b82a32') : v > -0.7 ? hex('#8a1a24') : hex('#5a0e18')); } };
   telon(0, 44, 0, 146, 1); telon(276, 319, 0, 146, 2);
-  for (let y = 0; y < 34; y++) for (let x = 0; x < 320; x++) { const fes = 26 + Math.round(6 * Math.abs(Math.sin(x * Math.PI / 40))); if (y > fes) continue; const v = Math.sin(x * 0.42 + y * 0.05); R.pset(x, y, y === fes ? hex('#5a0e18') : v > 0.7 ? hex('#e84a4a') : v > 0 ? hex('#b82a32') : hex('#8a1a24')); }
-  for (let x = 0; x < 320; x += 40) for (let y = 30; y < 38; y++) R.pset(x + 20, y, hex('#e8b830'));
-  for (const x of [44, 276]) for (let y = 90; y < 100; y++) R.rect(x - 4, y, x + 4, y, hex('#e8b830'));
-  // el tablado de madera, el borde con sus candilejas
-  for (let y = 120; y < 150; y++) for (let x = 0; x < 320; x++) { const z = (y - 120) / 30, xs = 160 + (x - 160) / (0.7 + z * 0.3); R.pset(x, y, Math.floor(xs / 14) % 2 ? hex('#8a5a30') : hex('#9a6a3a')); if (Math.round(xs) % 14 === 0) R.pset(x, y, hex('#5a3418')); }
-  R.rect(0, 120, 319, 121, hex('#b07a48')); R.rect(0, 148, 319, 152, hex('#3a2414')); R.rect(0, 148, 319, 148, hex('#c08a50'));
-  for (let x = 12; x < 320; x += 22) { caja(x - 4, 144, x + 4, 149, hex('#2a2a32')); R.rect(x - 3, 145, x + 3, 145, hex('#fff6c0')); }
-  // la platea oscura
-  for (let y = 152; y < 180; y++) for (let x = 0; x < 320; x++) R.pset(x, y, hex('#120c18'));
-  // el atril de madera, sin letras, con su micrófono
-  caja(66, 92, 96, 122, hex('#6a3e20')); R.rect(67, 93, 95, 95, hex('#9a6a3a')); R.poligono([[62, 88], [100, 88], [96, 94], [66, 94]], hex('#8a5a30')); R.linea(88, 88, 92, 72, K); R.disco(92, 71, 2, hex('#3a3a44'));
-  R.disco(81, 106, 6, hex('#c8a040')); R.disco(81, 106, 4, hex('#e8c060'));
-  // el pedestal con su tela
-  caja(142, 96, 178, 122, hex('#e8e4d8')); R.rect(143, 97, 177, 99, BL); R.rect(140, 92, 180, 96, hex('#3a5ab8')); R.rect(140, 92, 180, 92, hex('#6a8ae8')); for (let x = 142; x < 180; x += 6) R.rect(x, 96, x + 2, 100, hex('#3a5ab8'));
+  for (let x = 0; x < 320; x++) { R.pset(x, 146, hex('#3a0810')); }
+  for (const [x0, x1] of [[0, 46], [274, 319]]) { R.rect(x0, 92, x1, 95, ORO[0]); R.rect(x0, 92, x1, 93, ORO[1]); for (let x = x0; x <= x1; x += 3) R.pset(x, 92, ORO[2]); }
+  for (const x of [46, 274]) { R.disco(x, 94, 3, ORO[0]); R.disco(x, 93, 2, ORO[2]); R.linea(x, 96, x - 1, 108, ORO[1]); R.rect(x - 2, 108, x + 1, 112, ORO[1]); R.linea(x - 2, 112, x + 1, 112, ORO[0]); }
+  // la bambalina de arriba con sus festones y el fleco dorado con borlas
+  for (let y = 0; y < 34; y++) for (let x = 0; x < 320; x++) { const fes = 26 + Math.round(6 * Math.abs(Math.sin(x * Math.PI / 40))); if (y > fes) continue; const v = Math.sin(x * 0.42 + y * 0.05); R.pset(x, y, y === fes ? hex('#5a0e18') : v > 0.7 ? hex('#e84a4a') : v > 0 ? hex('#b82a32') : hex('#8a1a24')); if (y === fes - 1 && x % 2 === 0) R.pset(x, y, ORO[1]); }
+  for (let x = 0; x < 320; x += 40) { R.rect(x + 19, 30, x + 21, 36, ORO[1]); R.pset(x + 20, 31, ORO[3]); R.rect(x + 18, 36, x + 22, 38, ORO[0]); }
+  // el tablado de madera en perspectiva: tablas con vetas, nudos, clavos y el brillo del barniz
+  for (let y = 122; y < 150; y++) for (let x = 0; x < 320; x++) { const z = (y - 122) / 28, xs = 160 + (x - 160) / (0.7 + z * 0.3), tb = Math.floor(xs / 14);
+    let c = tb % 2 ? hex('#8a5a30') : hex('#9a6a3a'); if (H(tb, Math.floor(y / 3), 141) < 0.25) c = mez(c, hex('#6a4020'), 0.3); if (Math.sin(xs * 1.7 + y * 0.6 + tb) > 0.86) c = mez(c, hex('#5a3418'), 0.5);
+    if (Math.round(xs) % 14 === 0) c = hex('#5a3418'); else if (Math.round(xs) % 14 === 1 && y % 2) c = mez(c, hex('#c89a60'), 0.45); if ((y === 128 || y === 141) && Math.round(xs) % 14 === 3) c = hex('#3a2010'); R.pset(x, y, c); }
+  R.rect(0, 120, 319, 121, hex('#b07a48')); R.rect(0, 122, 319, 122, hex('#5a3418'));
+  // el borde del tablado: la moldura y las candilejas
+  R.rect(0, 148, 319, 155, hex('#3a2414')); R.rect(0, 148, 319, 148, hex('#c08a50')); R.rect(0, 151, 319, 151, hex('#5a3a20'));
+  for (let x = 0; x < 320; x += 4) R.pset(x, 153, hex('#2a180c'));
+  for (let x = 12; x < 320; x += 22) { caja(x - 4, 143, x + 4, 149, hex('#2a2a32')); R.rect(x - 3, 144, x + 3, 144, hex('#fff6c0')); R.pset(x + 3, 146, hex('#5a5a6a')); }
+  // la platea: la penumbra con el respaldo de las butacas al fondo
+  for (let y = 156; y < 180; y++) for (let x = 0; x < 320; x++) R.pset(x, y, dz(x, y, (y - 156) / 30) ? hex('#120c18') : hex('#1e1424'));
+  // el pedestal con su tela de flecos y el cojín rojo de la rana
+  caja(142, 98, 178, 122, hex('#e8e4d8')); R.rect(143, 99, 145, 121, BL); R.rect(174, 99, 177, 121, hex('#c8c2b4'));
+  for (let y = 102; y < 122; y += 5) R.rect(146, y, 173, y, hex('#d8d2c4'));
+  R.rect(140, 92, 180, 98, K); R.rect(141, 93, 179, 97, hex('#3a5ab8')); R.rect(141, 93, 179, 93, hex('#6a8ae8')); for (let x = 142; x < 180; x += 4) { R.rect(x, 98, x + 1, 101, hex('#3a5ab8')); R.pset(x, 101, ORO[1]); }
+  R.poligono([[146, 92], [174, 92], [171, 88], [149, 88]], hex('#a8203a')); R.rect(150, 88, 170, 88, hex('#e84a5a')); R.disco(147, 91, 1, ORO[2]); R.disco(173, 91, 1, ORO[2]);
 });
-const BROMA = en('fijate4', 0.8478), IG = en('fijate4', 0.8924);
-fx(BROMA, 'publico'); fx(BROMA + 0.6, 'papel'); fx(IG, 'brillo');
+// el atril (por delante del presentador): madera con su sello dorado y el micrófono de cuello de cisne
+const atril = () => { caja(52, 104, 78, 124, hex('#6a3e20')); R.rect(53, 105, 77, 106, hex('#9a6a3a')); for (let y = 109; y < 124; y += 3) R.rect(54, y, 76, y, hex('#5a3418')); R.rect(76, 105, 77, 123, hex('#4a2a14'));
+  R.poligono([[48, 100], [82, 100], [78, 105], [52, 105]], hex('#8a5a30')); R.linea(48, 100, 82, 100, hex('#c08a50'));
+  R.disco(65, 114, 4, ORO[0]); R.disco(65, 114, 3, ORO[1]); R.pset(64, 113, ORO[3]); R.linea(74, 100, 76, 94, K); R.linea(76, 94, 79, 91, K); R.disco(80, 90, 1, hex('#3a3a44')); };
+// el trofeo del Ig Nobel: una copa dorada pequeña sobre su peana; (x, y) = el centro de abajo
+const trofeo = (x, y, brilla = 0) => { x = Math.round(x); y = Math.round(y); R.rect(x - 4, y - 2, x + 4, y, K); R.rect(x - 3, y - 1, x + 3, y - 1, hex('#5a3418'));
+  R.rect(x - 1, y - 5, x + 1, y - 3, K); R.pset(x, y - 4, ORO[1]); R.rect(x - 4, y - 10, x + 4, y - 5, K); R.rect(x - 3, y - 9, x + 3, y - 6, ORO[1]); R.rect(x - 3, y - 9, x - 2, y - 7, ORO[2]); R.pset(x + 3, y - 7, ORO[0]);
+  R.pset(x - 5, y - 9, K); R.pset(x - 5, y - 8, ORO[0]); R.pset(x + 5, y - 9, K); R.pset(x + 5, y - 8, ORO[0]); if (brilla > 0) destello(x - 2, y - 9, 2 + Math.round(brilla * 2), hex('#fff0a0')); };
+// el avioncito de papel; (x, y) = la punta
+const avion = (x, y, d = 1) => { x = Math.round(x); y = Math.round(y); R.poligono([[x, y], [x - 9 * d, y - 3], [x - 6 * d, y]], BL); R.poligono([[x, y], [x - 9 * d, y - 3], [x - 7 * d, y + 2]], hex('#c8ccd8')); R.pset(x - 5 * d, y, hex('#9aa0b4')); };
+const ENTREGA = en('fijate4', 0.8500), BROMA = en('fijate4', 0.8750), IG = en('fijate4', 0.9058), RANA6 = en('fijate4', 0.8269);
+fx(ENTREGA, 'pop'); fx(BROMA, 'publico'); fx(BROMA + 0.6, 'papel'); fx(IG, 'brillo');
+const PUB6 = [];   // el público: dos filas de bustos (tipo, ropa, pelo, x, y)
+{ const tipos = ['rizos', 'calvo', 'mujer', 'peluca', 'rizos', 'mujer', 'calvo'], ropas = ['#5e5e70', '#8a4a3a', '#3a6a8a', '#c8a040', '#4a7a4a', '#7a4a8a', '#2a2a3a'], pelos = ['#2c2232', '#8a5428', '#d8b860', '#5a3418', '#a8a8b0'];
+  for (let f = 0; f < 2; f++) for (let k = 0; k < 18; k++) { const x = 2 + k * 18 + (f ? 9 : 0); if (x > 312) continue; PUB6.push([tipos[(k + f * 3) % 7], ropas[(k * 3 + f) % 7], pelos[(k + f * 2) % 5], x, f ? 166 : 157, f]); } }
 const r6 = (t) => {
   R.copiar(ESCENARIO());
-  // el foco: un cono de luz sobre el pedestal, con motas
-  for (let y = 0; y < 122; y++) { const w = 8 + y * 0.28; for (let x = Math.round(160 - w); x <= 160 + w; x++) if (!(y < 22 && x < 174) && dz(x, y, 0.3 + 0.1 * Math.sin(t * 2))) R.pset(x, y, mez(R.pget(x, y), hex('#fff6d0'), 0.45)); }
-  luz(160, 94, 34, hex('#fff6d0'), 0.45, 12);
-  for (let k = 0; k < 10; k++) { const y = (H(k, 1, 131) * 120 + t * 6) % 120, x = 160 + (H(k, 2, 131) - 0.5) * (12 + y * 0.5); if (y > 22) R.pset(Math.round(x), Math.round(y), hex('#fff6d0')); }
-  // la rana con pajarita: hace la reverencia en «Ig Nobel»
-  const rev = tramo(t, IG, IG + 0.7), b = Math.sin(rev * Math.PI);
-  rana(160, 92 + Math.round(b * 3), t, { s: 2, pajarita: true, dir: 1, salta: 0 });
-  if (rev > 0.3 && rev < 0.8) destello(176, 66, 3, hex('#fff0a0'));
-  // el confeti y los avioncitos de papel
+  // la barra de focos de colores bajo la bambalina: cada foco con su halo que titila
+  R.rect(46, 38, 272, 39, hex('#3a3a46')); R.rect(46, 38, 272, 38, hex('#6a6a7a'));
+  [[70, '#ff8a8a'], [118, '#8ad0ff'], [202, '#ffe08a'], [250, '#b08aff']].forEach(([x, c], k) => { caja(x - 3, 39, x + 3, 45, hex('#2a2a32')); R.rect(x - 2, 45, x + 2, 45, hex(c)); luz(x, 47, 7, hex(c), 0.35 + 0.15 * Math.sin(t * 3 + k * 2)); });
+  // el foco principal: pasa del atril a la rana en «a frog»
+  const fu = ease(tramo(t, RANA6 - 0.2, RANA6 + 0.4)), fxc = lerp(84, 160, fu), fyc = lerp(106, 96, fu);
+  for (let y = 40; y < 122; y++) { const v = (y - 40) / (fyc - 40), cx = 160 + (fxc - 160) * Math.min(1, v), w = 3 + (y - 40) * 0.3; if (v > 1.25) break;
+    for (let x = Math.round(cx - w); x <= cx + w; x++) if (dz(x, y, 0.3 + 0.08 * Math.sin(t * 2))) R.pset(x, y, mez(R.pget(x, y), hex('#fff6d0'), 0.4)); }
+  luz(fxc, fyc + 22, 30, hex('#fff6d0'), 0.4, 10); luz(fxc, fyc - 4, 20, hex('#fff6d0'), 0.25);
+  for (let k = 0; k < 10; k++) { const v = (H(k, 1, 131) + t * 0.08) % 1, y = 44 + v * (fyc - 44), cx = 160 + (fxc - 160) * v, x = cx + (H(k, 2, 131) - 0.5) * (6 + (y - 40) * 0.5); R.pset(Math.round(x), Math.round(y), hex('#fff6d0')); }
+  // el confeti que ya ha caído al tablado y los avioncitos aterrizados
   const uc = t - BROMA;
-  if (uc > 0) for (let k = 0; k < 40; k++) { const x = Math.round(40 + H(k, 1, 132) * 240 + Math.sin(t * 3 + k) * 4), y = Math.round(-6 + (uc * (30 + H(k, 2, 132) * 30)) - H(k, 3, 132) * 40); if (y < 0 || y > 150 || zonaAtom(x, y) || (y < 22 && x < 174)) continue; R.rect(x, y, x + (Math.sin(t * 8 + k) > 0 ? 1 : 0), y, hex(['#e84a6a', '#f0c040', '#3ab8e8', '#7ae84a', '#c87aff'][k % 5])); }
-  for (let k = 0; k < 2; k++) { const u = tramo(t, BROMA + 0.3 + k * 0.5, BROMA + 1.8 + k * 0.5); if (u <= 0 || u >= 1) continue; const x = Math.round(lerp(60 + k * 120, 120 + k * 50, u)), y = Math.round(170 - Math.sin(u * Math.PI) * 70 - u * 20);
-    R.poligono([[x - 5, y], [x + 4, y - 1], [x - 3, y - 4]], BL); R.poligono([[x - 5, y], [x + 4, y - 1], [x - 2, y + 2]], hex('#c8ccd8')); }
+  if (uc > 0.5) for (let k = 0; k < Math.min(46, Math.floor((uc - 0.5) * 22)); k++) { const x = Math.round(30 + H(k, 4, 133) * 260), y = Math.round(124 + H(k, 5, 133) * 22); R.pset(x, y, hex(['#e84a6a', '#f0c040', '#3ab8e8', '#7ae84a', '#c87aff'][k % 5])); }
+  // la rana con pajarita en su cojín: mira al físico, croa (le late el buche) y hace la reverencia en «Ig Nobel»
+  const rev = tramo(t, IG, IG + 0.7), b = Math.sin(rev * Math.PI);
+  rana(160, 90 + Math.round(b * 3), t, { s: 2, pajarita: true, dir: t < IG ? -1 : 1, salta: 0 });
+  if (t > RANA6 && t < RANA6 + 0.5 && Math.floor(t * 8) % 2) { R.disco(160, 87, 2, hex('#d8f0a0')); R.pset(160, 86, BL); }
+  if (rev > 0.3 && rev < 0.8) destello(176, 66, 3, hex('#fff0a0'));
+  // el presentador, junto al atril: presenta, tiende el trofeo en «earned him» y aplaude
+  const dado = t > ENTREGA;
+  atril();
+  sombra(89, 128, 7, 0.3);
+  const pr = R.actor(EL.presentadorDU ?? EL.presentador, 80, 128, t, { dir: 1, sostiene: dado ? undefined : t > ENTREGA - 0.45 ? [101, 116] : true, brazos: dado && t > ENTREGA + 0.4 && Math.floor(t * 7) % 2 === 0,
+    sonrisa: true, habla: !dado && voz(t) > 0.3 });
+  if (!dado && pr.mano) trofeo(pr.mano[0], pr.mano[1] + 2);
+  // el físico: entra por la izquierda, coge el trofeo, lo levanta en «joke prize» y se lo acerca a la rana en «Ig Nobel»
+  const gu = ease(tramo(t, R6, ENTREGA - 0.35)), gx = Math.round(lerp(14, 106, gu)), GS = 140;
+  sombra(gx + 9, GS, 7, 0.3);
+  const alto = t > BROMA - 0.1 && t < IG, ofrece = t >= IG;
+  const gm = R.actor(EL.fisico, gx, GS, t, { dir: t < ENTREGA - 0.35 ? 1 : dado ? 1 : -1, anda: gu > 0 && gu < 1,
+    sostiene: !dado ? (t > ENTREGA - 0.35 ? [103, 118] : undefined) : alto ? [gx + 22, GS - 31] : ofrece ? [gx + 24, GS - 22] : true,
+    sonrisa: dado, sorpresa: t > ENTREGA - 0.1 && t < ENTREGA + 0.2, habla: ofrece && voz(t) > 0.3 });
+  if (dado && gm.mano) trofeo(gm.mano[0], gm.mano[1] + 2, alto ? Math.max(0, Math.sin((t - BROMA) * 6)) : 0);
+  // el confeti que cae y los avioncitos de papel que tira el público y aterrizan en el tablado
+  if (uc > 0) for (let k = 0; k < 40; k++) { const x = Math.round(40 + H(k, 1, 132) * 240 + Math.sin(t * 3 + k) * 4), y = Math.round(-6 + (uc * (30 + H(k, 2, 132) * 30)) - H(k, 3, 132) * 40); if (y < 40 || y > 146 || zonaAtom(x, y)) continue; R.rect(x, y, x + (Math.sin(t * 8 + k) > 0 ? 1 : 0), y, hex(['#e84a6a', '#f0c040', '#3ab8e8', '#7ae84a', '#c87aff'][k % 5])); }
+  const AV = [[0.15, 62, 120, 136], [0.55, 236, 196, 132], [0.95, 128, 214, 140]];
+  AV.forEach(([d, x0, x1, y1], k) => { const u = tramo(t, BROMA + d, BROMA + d + 1.2); if (u <= 0) return; const dd = x1 > x0 ? 1 : -1, x = lerp(x0, x1, u), y = lerp(166, y1, u) - Math.sin(u * Math.PI) * 54; avion(x, y, dd); });
   // Atom aplaude y se ríe
   const apl = t > BROMA && t < IG + 1;
   AT.atom(R, 236, 122, t, { s: 2, dir: -1, pose: apl ? (Math.floor(t * 7) % 2 ? 'brazos' : 'sostiene') : 'senala', cara: t > BROMA ? 'sonrisa' : 'normal', habla: voz(t) });
-  // el público, por delante: cabezas a contraluz que se mueven y alguna mano que tira el avión
-  for (let k = 0; k < 15; k++) { const x = 8 + k * 22 + (k % 2) * 6, bob = Math.round(Math.sin(t * (uc > 0 && uc < 2 ? 9 : 1.5) + k) * (uc > 0 && uc < 2 ? 2 : 0.6)), y = 172 - (k % 2) * 4 + bob;
-    R.disco(x, y, 8, hex('#06040a')); R.rect(x - 11, y + 6, x + 11, 179, hex('#06040a')); R.pset(x - 3, y - 6, hex('#3a2a4a')); R.pset(x - 4, y - 5, hex('#3a2a4a')); }
-  if (uc > 0.2 && uc < 1.4) for (const x of [74, 194]) { R.rect(x, 150, x + 2, 162, hex('#06040a')); R.disco(x + 1, 149, 2, hex('#06040a')); }
+  // el público, por delante: la luz cálida de las candilejas les da en la cara; se ríen, aplauden y uno tira cada avión
+  luz(160, 150, 175, hex('#ffd8a0'), 0.18, 10);
+  const fiesta = uc > 0 && uc < 2.6;
+  PUB6.forEach(([tipo, ropa, pelo, x, y, f], k) => { const bob = fiesta && Math.sin(t * 9 + k) > 0.6 ? 1 : 0, tira = AV.some(([d, x0]) => Math.abs(x0 - x - 4) < 10 && uc > d - 0.2 && uc < d + 0.15);
+    R.busto(tipo, { C: hex(ropa), c: mez(hex(ropa), K, 0.3), H: hex(pelo), h: mez(hex(pelo), BL, 0.2), V: hex(pelo) }, x, y - bob, t + k * 0.7, { rie: (fiesta || t > IG) && k % 3 !== 1, saluda: tira || (fiesta && (k + f) % 4 === 0) }); });
+  for (let x = 0; x < 320; x++) { R.pset(x, 178, hex('#3a0e18')); R.pset(x, 179, hex('#2a0810')); }
 };
 
 // ═══ 7 · LA MEDALLA (fondo local, 2010): una mesa de terciopelo azul con la caja de madera que se abre; en «ten years
