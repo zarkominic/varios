@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ep52 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// QE-MINIATURA · ep52: la composición del 50 y del 51 (el nombre en grande, SIN Atom) y lo mismo que enseña el PRIMER
+// PLANO del vídeo (regla del 01/12/2026): el P1 de qe-gancho en su último instante, con la máscara de Doom en el centro de
+// su tormenta verde, los ojos encendidos y las tres peanas encendidas, con todos vueltos hacia la máscara. En las peanas
+// de los lados, al doble para que se lean a 320 × 180, los Vengadores (Steve y Thor) y los X-Men (Cíclope y Magneto); en la
+// de abajo, como en el plano, los 4 Fantásticos a su tamaño (Reed, Sue, Johnny con sus chispas y la Cosa), por debajo de
+// la capucha: nada tapa la máscara. Arriba, «DOOMSDAY» en pixel grande, hueso sobre sombra verde. Nada de las películas:
+// la máscara, los trajes y los héroes son los nuestros, por sus atributos.
+import * as T from '/atomo/plato/escenas/qe-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { figura, grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+import { palabra, ancho } from '/atomo/plato/escenas/gb-mini-letras.js';
+const { R } = await T.preparar('qe-gancho');
+const { hex } = R;
+const TM = 2.4;   // un instante con relámpago apagado y la máscara ya revelada
+// los 4 Fantásticos en la peana de abajo, como en el P1 (pies en y 168, mirando a la máscara)
+const ABAJO = [['reed', 114, { dedo: true }], ['sue', 134, { sonrisa: true }], ['johnny', 154, { brazos: true }], ['cosa', 176, { brazos: true }]];
+const dibujar = (t) => {
+  T.portada(R, t, { mascara: 1, ojos: 1, encendido: [1, 1, 1] });
+  // los lados, al doble, de pie en sus peanas (pies en y 138), mirando hacia la máscara
+  halo(R, 70, 104, 46, 44, '#8ab8ff', 0.22);
+  figura(R, EL.steve, 38, 138, t, { dir: 1, sonrisa: true }, 2);
+  figura(R, EL.thor, 80, 138, t, { dir: 1, brazos: true }, 2);
+  halo(R, 250, 104, 46, 44, '#ffe070', 0.22);
+  figura(R, EL.magneto, 228, 138, t, { dir: -1, brazos: true }, 2);
+  figura(R, EL.ciclope, 274, 138, t, { dir: -1, sonrisa: true }, 2);
+  for (const [clave, x, g] of ABAJO) {
+    R.actor(EL[clave], x, 168, t, { dir: x + 7 < 160 ? 1 : -1, ...g });
+    if (clave === 'johnny') for (let i = 0; i < 4; i++) { const f = (t * 3 + i / 4) % 1; R.pset(x + 7 + Math.round(Math.sin(t * 9 + i) * 2), Math.round(168 - 30 - f * 6), f < 0.5 ? hex('#ffd84a') : hex('#ff7a2a')); }
+  }
+  T.portadaDelante(R, t, {});
+  grado(R, { cx: 160, cy: 92, tinte: '#04060a', f: 0.12, desde: 0.64, max: 0.55 });
+  // una franja oscura arriba, para que el nombre se lea sobre la tormenta
+  for (let y = 0; y < 40; y++) { const f = 0.6 * (1 - y / 40); for (let x = 0; x < 320; x++) { const c = R.pget(x, y), k = 1 - f;
+    R.pset(x, y, (0xff000000 | (Math.round(((c >>> 16) & 255) * k) << 16) | (Math.round(((c >>> 8) & 255) * k) << 8) | Math.round((c & 255) * k)) >>> 0); } }
+  palabra(R, 'DOOMSDAY', 160 - (ancho('DOOMSDAY', 4) >> 1), 5, 4, hex('#f4f0e4'), hex('#0e2a16'));
+};
+window.__frame = async () => { dibujar(TM); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>
