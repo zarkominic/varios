@@ -24,9 +24,9 @@
 - **ES:** Avengers: Doomsday: 32 personajes y dónde los dejamos
 
 **Miniatura** (`ep52-miniatura.jpg`): la composición del 50 y del 51, sin Atom y con el nombre en grande. Es lo mismo que
-enseña el primer plano: la máscara de Doom en el centro, en su tormenta verde, y a los lados, al doble y encendidos en sus
-peanas, los Vengadores (Steve y Thor), los X-Men (Cíclope y Magneto) y los 4 Fantásticos (Reed y la Cosa). Arriba,
-«DOOMSDAY» en pixel grande.
+enseña el primer plano: la máscara de Doom en el centro, en su tormenta verde, con los ojos encendidos; a los lados, al
+doble y en sus peanas encendidas, los Vengadores (Steve y Thor) y los X-Men (Cíclope y Magneto); abajo, como en el plano,
+los 4 Fantásticos. Arriba, «DOOMSDAY» en pixel grande.
 
 ## Descripción (EN)
 

@@ -4,7 +4,8 @@
 //   B el castillo de Latveria y la universidad del 45 (vd-comun.js: castillo = latveria, universidad, c_mascara);
 //   C la sala de reuniones de los Vengadores del 41 (dd-comun.js: sala 'reunion'); D el Fin del Tiempo del 19
 //   (do-comun.js: tiempo 'fin' y 'arbol') y Wakanda (do-comun.js: mundo 'wakanda'); E la Tierra de los sesenta y el
-//   cuarto de los 4 del 19 (do-comun.js: sesenta, casa4 = latveria 'cuarto', galactusGrande, e_mascara); F la mansión
+//   cuarto de los 4 del 19 (do-comun.js: sesenta — su ciudad 'general' es aquí la avenida en picado —, casa4 =
+//   latveria 'cuarto', galactusGrande — con el casco más bajo, volumen en el traje y la zona de Atom libre —, e_mascara); F la mansión
 //   del 19 (do-comun.js: vacio 'mansion') y el campo de batalla con los Centinelas, las ruinas de Wundagore, el búnker y
 //   las viñetas del 41 (dd-comun.js: batalla, wundagore, bunker, comic, a_luzVerde); G el estudio de las pausas del 43
 //   (hm-comun.js: estudio, c_cerebro, c_relojArena, c_lupa).
@@ -37,7 +38,17 @@ export { primerT, cielo, arbol, bandada, viento, gato, mano, brazo, silla, visto
 // B · Latveria y la universidad (del 45)
 export { latveria as castillo, latveriaDelante as castilloDelante, universidad, universidadDelante, c_mascara } from '/atomo/plato/escenas/vd-comun.js';
 // D · el Fin del Tiempo y Wakanda; E · la Tierra de los sesenta y el cuarto de los 4; F · la mansión (del 19)
-export { tiempo, tiempoDelante, mundo, k_mundoDelante, sesenta, latveria as casa4, latveriaDelante as casa4Delante, galactusGrande, e_mascara, vacio } from '/atomo/plato/escenas/do-comun.js';
+export { tiempo, tiempoDelante, mundo, k_mundoDelante, latveria as casa4, latveriaDelante as casa4Delante, e_mascara, vacio } from '/atomo/plato/escenas/do-comun.js';
+import { sesenta as do_sesenta, galactusGrande as do_galactusGrande } from '/atomo/plato/escenas/do-comun.js';
+// sesenta y galactusGrande del 19, con dos ajustes del 52 (sin tocar el 19): la cámara 'general' de la ciudad es la
+// avenida EN PICADO (do-comun 'picado': tejados de enfrente, calle que cruza, el público por encima de las cabezas del
+// desfile; misma carroza: cubierta y 142, x0 y x1 como en 'general'), y Galactus lleva las puntas del casco más bajas,
+// volumen en el traje y nada suyo en la zona de Atom (o.alasBajas, o.textura, o.tranquila; la misma cara en (x, y)).
+export function sesenta(R, t, o = {}) {
+  if ((o.encuadre ?? 'ciudad') === 'ciudad' && (o.camara ?? 'general') === 'general') return do_sesenta(R, t, { ...o, camara: 'picado' });
+  return do_sesenta(R, t, o);
+}
+export function galactusGrande(R, x, y, t, o = {}) { return do_galactusGrande(R, x, y, t, { alasBajas: true, textura: true, tranquila: true, ...o }); }
 // C · la sala de los Vengadores; F · el campo de batalla de los Centinelas; las ruinas, el búnker y las viñetas (del 41)
 export { sala, salaDelante, batalla, batallaDelante, wundagore, wundagoreDelante, bunker, bunkerDelante, comic, comicDelante, a_luzVerde } from '/atomo/plato/escenas/dd-comun.js';
 // G · el estudio de las pausas (del 43)
@@ -405,7 +416,7 @@ export function escuelaDelante(R, t, o = {}) {
 //     (x 272–319, tapa y 126) con libros y la esfera armilar que gira; una cesta con rollos. Suelo y 156, libre x 40–290.
 //     Cámara 'mesa': el tablero de cerca (y 104–166) con el libro grande (la viga empotrada con su peso y los dos huesos),
 //     el tintero, la pluma, la vela grande (x 250), la esfera armilar (x 290, y 104), compás, lente, salvadera, papeles con
-//     lunas; detrás, la ventana (x 0–55) y la LÁMINA grande de la pared (x 118–246, y 18–96: los cubos y los huesos con
+//     lunas; detrás, la ventana (x 0–55) y la LÁMINA grande de la pared (x 118–246, y 23–96: los cubos y los huesos con
 //     o.lamina; si no, la Luna en seis fases) y el telescopio. Suelo y 162 (de pie sobre el tablero), libre x 10–96.
 //   'sendero': UN SENDERO DE HORMIGAS A RAS DE SUELO. Cámara 'general': cielo con nubes y pájaros, árboles y prado
 //     desenfocados con manchas de luz y flores, hierbas gigantes que se mecen, un trébol, la GOTA DE ROCÍO (x 214, y 70)
@@ -448,7 +459,11 @@ export function escuelaDelante(R, t, o = {}) {
 //     o.haz true el HAZ verde azulado sube de la cúpula (196, 84) y lo sigue, con pulsos. Suelo y 160, libre x 20–300.
 //     Cámara 'cielo': el satélite de cerca (centro ≈ 196, 78: lámina dorada, dos alas de paneles con su brillo que corre,
 //     antena, piloto, el telescopio que mira abajo en (190, 98)), la Tierra curva abajo de noche con nubes, luces y la
-//     capa azul, y con o.haz el haz que llega desde la estación (86, 152) con sus fotones. Libre x 16–100 (Atom flota).
+//     capa azul y una aurora verde que ondea en el borde, y con o.haz el haz que llega desde la estación (86, 152) con sus
+//     fotones; el cielo, cargado: nebulosa tramada en tres violetas con velos turquesa, la Vía Láctea con su franja de
+//     polvo, la LUNA gibosa (g1_LUNA: 54, 56, r 13) con mares y cráteres, estrellas que titilan (las fuertes en cruz),
+//     otra estación lejana que cruza por arriba (y 32–39) y un panel suelto que da vueltas y pasa por detrás del ala
+//     izquierda. Libre x 16–100 (Atom flota).
 // pausasDelante (mismas opciones), DESPUÉS DE LOS ACTORES: en 'galileo' general, infolios y un mapa enrollado abajo a la
 // izquierda (x 0–44, y 157–179); en 'mesa', el canto del tablero (y 166–179). En 'sendero', briznas de delante en las
 // esquinas de abajo. En 'duke' general, el carrito con el rollo de coaxial (x 0–30); en 'ondas', espuma abajo (x 0–200,
@@ -3886,6 +3901,7 @@ const g1_bandera = ['#3a6ad8', '#f4f4f4', '#d83a3a', '#3aa84a', '#f0c830'].map(h
 // la matriz de Bayer 4 × 4 (umbral 0–1 de cada píxel) y una rampa tramada: v entre 0 y n − 1
 const g1_BY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
 
+const g1_LUNA = [54, 56, 13];
 const g1_um = (x, y) => g1_BY[((y & 3) << 2) | (x & 3)];
 
 const g1_lim = (u) => (u < 0 ? 0 : u > 1 ? 1 : u);
@@ -4155,7 +4171,7 @@ function g1_mesaFijo(B, F, R, lamina) {
   const G = g1_C, { rect, pset, linea, poligono, disco } = R;
   g1_yeso(B, 0, 0, 319, 104, 30);
   for (let y = 0; y < 10; y++) for (let x = 0; x < 320; x++) if (g1_um(x, y) > y / 10) B[y * 320 + x] = G.yesoD;
-  for (const [x, y, n, k] of [[120, 12, 22, 6], [300, 52, 26, 7], [196, 70, 14, 8]]) g1_grieta(R, x, y, n, k);
+  for (const [x, y, n, k] of [[204, 6, 18, 6], [300, 52, 26, 7], [196, 70, 14, 8]]) g1_grieta(R, x, y, n, k);
   // la ventana de la izquierda, cortada por el borde, con la Toscana y la contraventana
   rect(0, 12, 66, 96, G.piedraS); rect(0, 13, 65, 95, G.piedra); rect(0, 13, 65, 14, G.piedraL); rect(64, 13, 65, 95, G.piedraS);
   poligono([[61, 16], [56, 20], [56, 88], [61, 92]], G.yesoS);
@@ -4163,10 +4179,12 @@ function g1_mesaFijo(B, F, R, lamina) {
   rect(0, 89, 63, 93, G.piedraL); rect(0, 89, 63, 89, G.blanco); rect(0, 94, 66, 96, G.piedraS);
   poligono([[66, 16], [80, 10], [80, 100], [66, 94]], (x, y) => (x % 5 === 0 ? G.castanoS : h(x, y >> 2, 4) > 0.85 ? G.castanoL : G.castano));
   rect(67, 30, 79, 31, G.castanoD); rect(67, 78, 79, 79, G.castanoD);
-  // la lámina grande en la pared (los cubos y los huesos) o, sin ella, los dibujos de la Luna
-  rect(118, 18, 246, 96, G.papelD); rect(119, 18, 245, 95, G.papel); rect(119, 18, 245, 19, G.blanco); poligono([[238, 95], [245, 88], [245, 95]], G.papelS);
-  for (let y = 22; y < 94; y += 3) for (let x = 121; x < 244; x++) if (h(x >> 3, y, 1) > 0.93) pset(x, y, G.papelS);
-  for (const x of [124, 240]) { disco(x, 22, 1.5, G.laton); pset(x - 1, 21, G.latonL); }
+  // la lámina grande en la pared (los cubos y los huesos) o, sin ella, los dibujos de la Luna; su filo de arriba en
+  // y 23, por debajo de las cifras del año (los dibujos no se mueven: las escenas pintan encima de ellos); su sombra
+  rect(247, 25, 248, 98, G.yesoS); rect(121, 97, 248, 98, G.yesoS);
+  rect(118, 23, 246, 96, G.papelD); rect(119, 23, 245, 95, G.papel); rect(119, 23, 245, 23, G.blanco); poligono([[238, 95], [245, 88], [245, 95]], G.papelS);
+  for (let y = 27; y < 94; y += 3) for (let x = 121; x < 244; x++) if (h(x >> 3, y, 1) > 0.93) pset(x, y, G.papelS);
+  for (const x of [124, 240]) { disco(x, 28, 1.5, G.laton); pset(x - 1, 27, G.latonL); }
   if (lamina) {
     const cubo = (x, y, l) => { const d = Math.round(l * 0.45); poligono([[x, y], [x + l, y], [x + l + d, y - d], [x + d, y - d]], G.yesoL); poligono([[x + l, y], [x + l + d, y - d], [x + l + d, y + l - d], [x + l, y + l]], G.yesoD); rect(x, y, x + l, y + l, G.yeso);
       for (let j = 2; j < l; j += 3) linea(x + l + 1, y + j, x + l + d - 1, y + j - d + 1, G.yesoS);
@@ -4927,10 +4945,34 @@ function g1_tibet(R, t, o, cam) {
   if (cam === 'cielo') {
     const F = g1_capa(R, 'tibet-cielo', (B, F) => {
       g1_degradado(B, 0, 179, [G.noche0, G.noche0, G.noche1, G.noche2]);
-      for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const cxv = 60 + y * 1.4, d = Math.abs(x - cxv) / 40; if (d < 1 && (1 - d) * (0.4 + h(x >> 1, y >> 1, 4) * 0.6) > g1_um(x, y) + 0.3) B[y * 320 + x] = G.via; }
+      // la nebulosa tramada en tres tonos de violeta (más densa junto a la Vía Láctea) y velos turquesa; tenue en la
+      // barra del año y nada en la esquina de Atom
+      const vn = (x, y, k) => { const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi, sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy), a = h(xi, yi, k), b = h(xi + 1, yi, k), c = h(xi, yi + 1, k), d = h(xi + 1, yi + 1, k); return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy; };
+      const NEB = [hex('#241a42'), hex('#3c2660'), hex('#6a3a80'), hex('#a8609e')], TUR = [hex('#14303e'), hex('#1e4c5a'), hex('#2e6e74')];
+      for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { if (x > 272 && y < 50) continue; const u = g1_um(x, y), calma = y < 20 && x > 14 && x < 176 ? 0.45 : 0;
+        const band = Math.max(0, 1 - Math.abs(x - (60 + y * 1.4)) / 80);
+        const fv = (vn(x / 40, y / 28, 41) * 0.6 + vn(x / 15, y / 12, 42) * 0.3 + vn(x / 6, y / 5, 43) * 0.1 - 0.42) * 2.3 + band * 0.55 - calma;
+        const fg = (vn(x / 46 + 3, y / 32, 44) * 0.6 + vn(x / 17, y / 13, 45) * 0.3 + vn(x / 7, y / 6, 46) * 0.1 - 0.5) * 2.6 - band * 0.3 - calma;
+        if (fv > 0.18 + u * 0.45) B[y * 320 + x] = fv > 1.05 + u * 0.3 ? NEB[3] : fv > 0.78 + u * 0.3 ? NEB[2] : fv > 0.48 + u * 0.3 ? NEB[1] : NEB[0];
+        else if (fg > 0.2 + u * 0.45) B[y * 320 + x] = fg > 0.75 + u * 0.3 ? TUR[2] : fg > 0.48 + u * 0.3 ? TUR[1] : TUR[0]; }
+      for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const cxv = 60 + y * 1.4, d = Math.abs(x - cxv) / 40; if (d < 1 && (1 - d) * (0.4 + h(x >> 1, y >> 1, 4) * 0.6) > g1_um(x, y) + 0.3) B[y * 320 + x] = G.via;
+        if (d < 0.4 && vn(x / 9, y / 7, 47) < 0.24 && g1_um(x, y) < 0.45) B[y * 320 + x] = hex('#1c1634'); }
+      // la Luna (gibosa, la luz por la derecha) con sus mares, cráteres con su filo de luz y la cara oscura con luz cenicienta
+      const [lx, ly, lr] = g1_LUNA;
+      for (let y = ly - lr - 1; y <= ly + lr + 1; y++) for (let x = lx - lr - 1; x <= lx + lr + 1; x++) { const dx = x + 0.5 - lx, dy = y + 0.5 - ly, d = Math.hypot(dx, dy); if (d > lr + 0.6) continue;
+        const i = y * 320 + x, luz = dx / lr * 0.9 + 0.35 - Math.max(0, d / lr - 0.85) * 0.6, mar = vn(x / 5 + 7, y / 4, 48);
+        if (d > lr - 0.6) { B[i] = luz > 0.1 ? hex('#fff6e0') : hex('#3a4060'); continue; }
+        B[i] = luz > 0.12 + g1_um(x, y) * 0.12 ? (mar < 0.38 ? hex('#a8a296') : luz > 0.6 ? hex('#f4f0e2') : hex('#d8d2c2')) : luz > -0.05 && g1_um(x, y) < 0.5 ? hex('#5a5e70') : hex('#2c3046'); }
+      for (const [cx, cy, r] of [[lx + 5, ly - 4, 2], [lx + 2, ly + 6, 1.5], [lx + 8, ly + 3, 1.2], [lx - 1, ly - 7, 1.2]]) { R.disco(cx, cy, r, hex('#b8b2a4')); R.pset(Math.round(cx + r * 0.6), Math.round(cy), hex('#fffaf0')); }
     });
     R.buf.set(F.b);
-    for (const [x, y, b, f] of g1_ESTRELLAS) { const yy = Math.round(y * 1.5); if (yy > 179) continue; const tw = Math.sin(t * (2 + f * 3) + b * 20) > 0.3; R.pset(x, yy, b > 0.8 && tw ? G.blanco : b > 0.4 ? G.viaL : G.via); }
+    for (const [x, y, b, f] of g1_ESTRELLAS) { const yy = Math.round(y * 1.5); if (yy > 179 || Math.hypot(x - g1_LUNA[0], yy - g1_LUNA[1]) < g1_LUNA[2] + 2) continue; const s = Math.sin(t * (2 + f * 3) + b * 20), tw = s > 0.3; R.pset(x, yy, b > 0.8 && tw ? G.blanco : b > 0.4 ? G.viaL : G.via);
+      if (b > 0.9 && s > 0.8 && !(x > 272 && yy < 50) && !(yy < 20 && x > 14 && x < 176)) { R.pset(x - 1, yy, G.via); R.pset(x + 1, yy, G.via); R.pset(x, yy - 1, G.via); R.pset(x, yy + 1, G.via); } }
+    // otra estación espacial, lejana, que cruza despacio por arriba (paneles y su luz que parpadea), y un trozo de
+    // chatarra (un panel suelto con su tornillo) que da vueltas y pasa por detrás del ala izquierda del satélite
+    { const u = (t * 0.03 + 0.15) % 1, x = Math.round(262 - u * 290), y = Math.round(32 + u * 7); if (x > -6) { R.rect(x - 1, y, x + 2, y, G.aluL); R.rect(x - 5, y - 1, x - 3, y + 1, G.panel); R.rect(x + 4, y - 1, x + 6, y + 1, G.panel); R.pset(x - 4, y, G.panelL); R.pset(x + 5, y, G.panelL); if (Math.floor(t * 2.5) % 3 === 0) R.pset(x, y - 1, G.piloto); } }
+    { const u = (t * 0.045 + 0.35) % 1, x = -8 + u * 150, y = 98 - u * 16 + Math.sin(t * 0.7) * 2, a = t * 1.6, ca = Math.cos(a) * 4, sa = Math.sin(a) * 2;
+      R.linea(Math.round(x - ca), Math.round(y - sa), Math.round(x + ca), Math.round(y + sa), G.panel); R.linea(Math.round(x - ca), Math.round(y - sa + 1), Math.round(x + ca), Math.round(y + sa + 1), G.panelS); R.pset(Math.round(x + ca), Math.round(y + sa), Math.sin(a) > 0 ? G.panelL : G.aluL); R.pset(Math.round(x - ca * 0.5 + 1), Math.round(y - sa * 0.5 - 2), G.aluS); }
     // la Tierra curva abajo: el lado de noche con nubes que pasan a la luz de la luna, luces de ciudades, la capa azul
     const cxT = 160, cyT = 520, rT = 380;
     for (let y = 130; y < 180; y++) for (let x = 0; x < 320; x++) { const d = Math.hypot(x - cxT, y - cyT) - rT; if (d > 6) continue;
@@ -4938,6 +4980,9 @@ function g1_tibet(R, t, o, cam) {
       const lon = (x - cxT) / rT + t * 0.004, lat = (y - 140) / 40, nube = Math.sin(lon * 34 + lat * 5) + Math.sin(lon * 15 - lat * 9 + 1) + (h(Math.floor(lon * 120), y >> 2, 2) - 0.5) * 0.6;
       let c = nube > 0.9 ? (nube > 1.3 ? hex('#6a7a9a') : g1_um(x, y) < 0.5 ? hex('#5a6a8a') : hex('#3a4a6a')) : g1_tono([G.tierraN, G.tierraNL], 0.4 + (h(x >> 3, y >> 2, 5) - 0.5) * 0.3 + (y - 150) * -0.01, x, y);
       if (nube < 0.2 && h(Math.floor(lon * 600), y >> 1, 8) > 0.985) c = hex('#ffc860'); R.pset(x, y, c); }
+    // la aurora verde que ondea sobre el borde de la Tierra, a la derecha
+    for (let x = 190; x < 320; x++) { const yl = cyT - Math.sqrt(rT * rT - (x - cxT) ** 2), al = 3 + 7 * (0.5 + 0.5 * Math.sin(x * 0.13 + t * 1.4)) * (0.5 + 0.5 * Math.sin(x * 0.031 - t * 0.5)) * Math.min(1, (x - 190) / 30);
+      for (let j = 0; j < al; j++) { const y = Math.round(yl - 7 - j); if (g1_um(x, y) < (1 - j / al) * 0.55) R.pset(x, y, j < al * 0.4 ? hex('#5af0a8') : hex('#2aa878')); } }
     // el haz que sube desde un punto de la Tierra (la estación) hasta el telescopio del satélite, con sus fotones
     const sx = 196 + Math.sin(t * 0.4) * 2, sy = 78 + Math.sin(t * 0.6) * 1.5, gx = 86, gy = 152;
     if (haz) { for (let k = 0; k <= 120; k++) { const u = k / 120, x = gx + (sx - 6 - gx) * u, y = gy + (sy + 10 - gy) * u; for (let w = -1; w <= 1; w++) if (g1_um(Math.round(x + w), Math.round(y)) < (w === 0 ? 0.9 : 0.35)) R.pset(Math.round(x + w), Math.round(y), w === 0 ? G.haz : G.hazS); }

@@ -12,14 +12,18 @@
 // QE-RANA (frase 22), PAUSA «fíjate»: el granito de verdad de Magneto (la rana que flotó en un imán). Siete planos:
 // 1. el campo de batalla de qe-xmen congelado en gris azulado: Atom llega, Magneto vuelve a color en «Magneto's» y le
 // sale un granito dorado en «grain of truth»;  2. el laboratorio del imán (1997): el físico entra con la rana en un
-// tarro, sube el 1997 y en «physicist» la levanta;  3. la tapa del imán: la rana baja en su cestita por la boca en «put a
-// live frog inside» y en «powerful» las agujas suben hasta 16;  4. dentro del imán: la rana flota en «floated» y, en el
-// GAG, Atom se tira dentro y gira como una peonza mientras la rana lo mira aburrida;  5. la mesa del estudio: Atom se
+// tarro, sube el 1997 y en «physicist» la levanta;  3. la tapa del imán, con la pared llena del equipo de 1997 y el
+// cuerpo de acero con sus registros, rejilla, óxido y el dewar: la rana baja en su cestita por la boca en «put a live
+// frog inside» y en «powerful» las agujas suben hasta 16, el osciloscopio se dispara y gira la baliza;  4. dentro del
+// imán (las esquinas de arriba en penumbra): la rana flota en «floated» y, en el GAG, Atom se tira dentro y gira como
+// una peonza mientras la rana lo mira aburrida;  5. la mesa del estudio: Atom se
 // señala en «just like yours», las flechitas del imán empujan la gota en «gently pushes», el imán crece en «strong» y la
 // gota vence a la gravedad en «beat gravity»;  6. el escenario del Ig Nobel (2000): el físico entra y el foco pasa a la
 // rana en «a frog»; el presentador le da el trofeo en «earned him»; lo levanta en «joke prize» (risas, confeti y
-// avioncitos que tira el público) y en «Ig Nobel» la rana hace la reverencia y él le acerca el trofeo;  7. la medalla (2010): el año corre a 2010 y la medalla
-// brilla en «won a real Nobel»; la rana sube a la mesa de dos saltos.
+// avioncitos que tira el público) y en «Ig Nobel» la rana hace la reverencia y él le acerca el trofeo;  7. la medalla
+// (2010), en la mesa de la cena de gala con la vela, la copa, las flores, el programa y la foto de la rana, delante del
+// salón (cortinas, araña, pantalla e invitados en sus mesas): el año corre a 2010, el estuche de terciopelo se abre y la
+// medalla brilla en «won a real Nobel» entre flashes y aplausos; la rana sube a la mesa de dos saltos.
 import * as T from '/atomo/plato/escenas/qe-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 import { PIEZAS_DO } from '/atomo/plato/kits/pixel-chibi.js';
@@ -170,20 +174,100 @@ const r2 = (t) => {
 };
 
 // ═══ 3 · LA TAPA DEL IMÁN, DE CERCA (fondo local, 1997): la cabeza del imán vista desde arriba (el anillo de cobre con
-//     sus tornillos y la boca escarchada), las tuberías y la consola con sus agujas; una varilla baja colgada del torno con
+//     sus tornillos y la boca escarchada), las tuberías y la consola con sus agujas; detrás, la pared de hormigón con el
+//     equipo de 1997 (osciloscopio, fuente, armario, corcho, avisos de pictogramas, automáticos, seta de emergencia,
+//     herramientas, baliza) y abajo el cuerpo de acero (registros, rejilla, placa, remaches con óxido), el armario del
+//     ventilador y el dewar de helio con su manguera; una varilla baja colgada del torno con
 //     la rana en su cestita y se mete por la boca en «put a live frog inside»; en «powerful» las agujas suben y la
 //     pantallita marca 16; en «one day» parpadean los pilotos; Atom mira desde la caja de la izquierda ═══
+const MET = hx('#2e323c', '#3a3e4a', '#4a4e5a', '#5a5e6a', '#6e7280', '#8a8e9a', '#a8acb8', '#c8ccd8', '#e0e4f0');
+// una sombra elíptica sobre lo que ya hay pintado
+const sombraE = (cx, cy, rx, ry, a) => { for (let y = Math.max(0, Math.floor(cy - ry)); y <= Math.min(179, cy + ry); y++) for (let x = Math.max(0, Math.floor(cx - rx)); x <= Math.min(319, cx + rx); x++) { const d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2; if (d < 1) R.pset(x, y, mez(R.pget(x, y), K, a * (1 - d * 0.6))); } };
+// una manguera corrugada de una curva de Bézier (p0, p1 control, p2), con sus anillos
+const manguera = (p0, p1, p2, r, c) => { for (let u = 0, k = 0; u <= 1; u += 0.03, k++) { const x = (1 - u) ** 2 * p0[0] + 2 * (1 - u) * u * p1[0] + u * u * p2[0], y = (1 - u) ** 2 * p0[1] + 2 * (1 - u) * u * p1[1] + u * u * p2[1];
+  R.disco(Math.round(x), Math.round(y), r, k % 2 ? c[0] : c[1]); R.pset(Math.round(x) - 1, Math.round(y) - r + 1, c[2]); } };
 const TAPA = capaBuf(() => {
-  // la pared de hormigón con sus juntas y las bandejas de cable
-  for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) R.pset(x, y, (y % 30 === 29 || x % 64 === 0) ? hex('#3a3e4a') : H(x >> 1, y >> 1, 121) < 0.12 ? hex('#4a4e5a') : H(x, y, 122) < 0.05 ? hex('#6a6e7a') : hex('#565a68'));
+  // la pared de hormigón con sus juntas, las manchas de humedad y los agujeros de los encofrados
+  for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { let c = (y % 30 === 29 || x % 64 === 0) ? hex('#3a3e4a') : H(x >> 1, y >> 1, 121) < 0.12 ? hex('#4a4e5a') : H(x, y, 122) < 0.05 ? hex('#6a6e7a') : hex('#565a68');
+    const m = H(x >> 4, y >> 4, 127); if (m > 0.78 && dz(x, y, (m - 0.78) * 3.5 * (1 - (y % 16) / 24))) c = hex('#4e5260'); R.pset(x, y, c); }
+  for (let x = 32; x < 320; x += 64) for (let y = 44; y < 180; y += 30) { R.pset(x, y, hex('#2a2e38')); R.pset(x + 1, y + 1, hex('#6a6e7a')); }
+  // EL EQUIPO DE 1997 EN LA PARED. La balda con el osciloscopio beis (su pantalla verde con la retícula) y la fuente de
+  // alimentación con sus dos galvanómetros (las agujas y los pilotos van en el plano)
+  R.rect(2, 37, 60, 38, hex('#8a8e9a')); R.rect(2, 37, 60, 37, hex('#c8ccd8')); R.rect(2, 39, 60, 39, hex('#2a2e38')); for (const bx of [6, 54]) R.linea(bx, 39, bx + 2, 42, hex('#3a3e4a'));
+  caja(4, 21, 30, 36, hex('#c8c0a8')); R.rect(5, 22, 29, 22, hex('#e8e2cc')); R.rect(5, 35, 29, 35, hex('#9a927a'));
+  caja(6, 23, 21, 33, hex('#0a1a10')); for (let y = 25; y < 33; y += 3) for (let x = 8; x < 21; x += 3) R.pset(x, y, hex('#1a3a22')); R.pset(7, 24, hex('#3a5a42'));
+  for (const [kx, ky] of [[25, 25], [25, 30], [28, 27]]) { R.disco(kx, ky, 1, hex('#3a3a3a')); R.pset(kx, ky - 1, hex('#8a8a8a')); }
+  for (let x = 7; x < 21; x += 3) R.rect(x, 34, x + 1, 34, hex('#5a5448'));
+  caja(32, 23, 58, 36, hex('#7a8090')); R.rect(33, 24, 57, 24, hex('#a8aebc')); R.rect(33, 35, 57, 35, hex('#4a5060'));
+  for (const mx of [34, 46]) { caja(mx, 26, mx + 9, 31, hex('#f2eee2')); for (let k = 0; k < 4; k++) R.pset(mx + 2 + k * 2, 27, hex('#8a8478')); R.rect(mx + 1, 31, mx + 8, 31, hex('#c8c4b4')); }
+  for (let k = 0; k < 5; k++) R.pset(36 + k * 4, 34, hex('#2a2a2a'));
+  for (const bx of [12, 44]) R.rect(bx, 39, bx, 41, hex('#1a1a1c'));
+  // el armario metálico verde gris de dos puertas, con sus rejillas, los tiradores, la etiqueta y los pilotos
+  caja(64, 16, 100, 39, hex('#7a8a80')); R.rect(65, 17, 99, 17, hex('#a8b8ac')); R.rect(82, 17, 82, 38, hex('#4a5850')); R.rect(65, 38, 99, 38, hex('#5a6a60'));
+  for (let y = 19; y < 26; y += 2) for (const [a, b] of [[67, 79], [85, 97]]) { R.rect(a, y, b, y, hex('#3a4840')); R.rect(a, y + 1, b, y + 1, hex('#9aaaa0')); }
+  for (const tx of [79, 84]) { R.rect(tx, 28, tx + 1, 32, hex('#c8ccd8')); R.pset(tx + 1, 32, hex('#3a3e4a')); }
+  caja(67, 33, 75, 37, hex('#e8e4d6')); R.rect(68, 35, 74, 35, hex('#8a8e9a')); for (let y = 30; y < 39; y++) if (H(66, y, 133) < 0.5) R.pset(98, y, hex('#8a5a30'));
+  // el corcho con las hojas clavadas: una gráfica con su curva, el dibujo de las líneas del campo y la foto de una rana
+  caja(104, 18, 146, 38, hex('#a87a48'), hex('#5a3a1c')); for (let y = 19; y < 38; y++) for (let x = 105; x < 146; x++) if (H(x, y, 128) < 0.3) R.pset(x, y, H(x, y, 129) < 0.5 ? hex('#8a6038') : hex('#c8986a'));
+  caja(107, 20, 121, 32, hex('#f2eee2'), hex('#b8b4a4')); for (let x = 109; x < 120; x += 2) for (let y = 22; y < 31; y += 2) R.pset(x, y, hex('#c8d8e8')); for (let x = 109; x < 120; x++) R.pset(x, Math.round(30 - (x - 109) ** 2 / 15), hex('#c8303a'));
+  caja(124, 21, 138, 35, hex('#f8f4e8'), hex('#b8b4a4')); for (const r of [2, 4, 6]) for (let a = 0; a < 28; a++) { const q = a / 28 * Math.PI * 2; R.pset(Math.round(131 + Math.cos(q) * r), Math.round(28 + Math.sin(q) * r * 0.6), hex('#3a6ad8')); } R.rect(130, 27, 132, 29, hex('#c8303a'));
+  caja(139, 25, 145, 35, hex('#f8f8f0'), hex('#b8b4a4')); R.rect(140, 26, 144, 31, hex('#5ab83a')); R.pset(141, 27, BL); R.pset(143, 27, BL); R.rect(140, 29, 144, 29, hex('#3a8a2a'));
+  for (const [px, py, c] of [[114, 20, '#e83a3a'], [131, 21, '#3a6ad8'], [142, 25, '#e8d83a']]) { R.pset(px, py, hex(c)); R.pset(px + 1, py + 1, hex('#2a1a10')); }
+  // los avisos (solo pictogramas): el triángulo amarillo del imán, el marcapasos tachado, la flecha obligatoria y el
+  // reloj tachado
+  R.poligono([[179, 27], [187, 39], [171, 39]], K); R.poligono([[179, 29], [185, 38], [173, 38]], hex('#f0c830'));
+  R.rect(177, 33, 177, 36, K); R.rect(181, 33, 181, 36, K); R.rect(177, 36, 181, 36, K); R.pset(177, 33, hex('#c8303a')); R.pset(181, 33, hex('#c8303a'));
+  R.disco(196, 33, 6, hex('#c8303a')); R.disco(196, 33, 4, BL); R.icono('corazon', 194, 31, K, K); R.linea(192, 29, 200, 37, hex('#c8303a')); R.linea(193, 29, 201, 37, hex('#c8303a'));
+  R.disco(212, 33, 6, hex('#2a5ab8')); R.disco(212, 33, 5, hex('#3a6ad8')); R.rect(212, 29, 212, 35, BL); R.linea(209, 33, 212, 36, BL); R.linea(215, 33, 212, 36, BL);
+  R.disco(228, 33, 6, hex('#c8303a')); R.disco(228, 33, 4, BL); R.disco(228, 33, 2, K); R.pset(228, 33, BL); R.pset(228, 32, K); R.rect(227, 28, 229, 29, K); R.rect(227, 37, 229, 38, K); R.linea(224, 29, 232, 37, hex('#c8303a')); R.linea(225, 29, 233, 37, hex('#c8303a'));
+  for (const sx of [179, 196, 212, 228]) R.pset(sx, 27, hex('#c8ccd8'));
+  // el soporte de la baliza (la luz va en el plano)
+  caja(251, 35, 261, 39, hex('#4a4e5a')); R.rect(252, 36, 260, 36, hex('#8a8e9a'));
+  // debajo de la bandeja: el cuadro de los automáticos, la caja amarilla de la seta de emergencia y el tablero de
+  // herramientas (llaves, el rollo de cable y las gafas)
+  caja(100, 49, 134, 74, hex('#8a8e9a')); caja(102, 51, 132, 72, hex('#a8acb8'), hex('#5a5e6a'));
+  for (const ry of [54, 62]) for (let x = 105; x < 130; x += 4) { R.rect(x, ry, x + 2, ry + 5, hex('#2a2e38')); R.rect(x + 1, ry + (H(x, ry, 134) < 0.8 ? 1 : 3), x + 1, ry + (H(x, ry, 134) < 0.8 ? 2 : 4), hex('#e8ecf8')); }
+  R.poligono([[128, 52], [131, 57], [125, 57]], hex('#f0c830')); R.pset(128, 54, K); R.pset(128, 55, K);
+  caja(138, 49, 150, 60, hex('#f0c830')); R.rect(139, 50, 149, 50, hex('#f8e070')); R.disco(144, 55, 3, hex('#8a1a1a')); R.disco(144, 54, 3, hex('#e83a3a')); R.pset(143, 53, hex('#ffb0a0'));
+  caja(176, 48, 238, 72, hex('#b89a6a'), hex('#6a5030')); for (let y = 51; y < 72; y += 4) for (let x = 179; x < 237; x += 4) R.pset(x, y, hex('#6a5030'));
+  for (const [wx, l] of [[182, 14], [188, 11], [194, 9]]) { R.rect(wx, 52, wx + 1, 52 + l, hex('#8a8e9a')); R.rect(wx, 52, wx, 52 + l, hex('#c8ccd8')); R.disco(wx, 52, 2, hex('#8a8e9a')); R.pset(wx, 52, hex('#b89a6a')); R.rect(wx - 1, 52 + l, wx + 2, 53 + l, hex('#6a6e7a')); }
+  for (let r = 6; r >= 3; r--) for (let a = 0; a < r * 7; a++) { const q = a / (r * 7) * Math.PI * 2; R.pset(Math.round(210 + Math.cos(q) * r), Math.round(58 + Math.sin(q) * r * 0.8), r % 2 ? hex('#e8702a') : hex('#a84a1a')); }
+  R.rect(209, 50, 211, 52, hex('#3a3e4a'));
+  R.rect(220, 55, 234, 55, hex('#2a2a2e')); for (const gx of [223, 231]) { R.disco(gx, 57, 3, hex('#2a2a2e')); R.disco(gx, 57, 2, hex('#7ab4ea')); R.pset(gx - 1, 56, BL); }
   for (let x = 0; x < 320; x++) { R.pset(x, 40, hex('#2a2e38')); R.pset(x, 41, hex('#8a8e9a')); R.pset(x, 46, hex('#2a2e38')); if (x % 6 === 0) R.rect(x, 41, x, 46, hex('#2a2e38')); }
   for (const [y, c] of [[43, '#c8303a'], [44, '#3a6ad8'], [45, '#e8b830']]) for (let x = 0; x < 320; x++) if (Math.sin(x * 0.05 + y) > -0.6) R.pset(x, y, hex(c));
+  // los cables que cuelgan de la bandeja haciendo comba
+  for (const [a, b, sag, c] of [[104, 128, 9, '#1a1a1c'], [112, 150, 13, '#c8303a'], [156, 174, 7, '#2a3a8a'], [60, 90, 6, '#1a1a1c']]) for (let x = a; x <= b; x++) { const u = (x - a) / (b - a); R.pset(x, Math.round(47 + Math.sin(u * Math.PI) * sag), hex(c)); }
   // las tuberías de helio con sus codos y la escarcha
   for (const [y, w] of [[60, 5], [72, 4]]) { R.rect(0, y - w, 90, y + w, hex('#8a8e9a')); R.rect(0, y - w, 90, y - w + 1, hex('#c8ccd8')); R.rect(0, y + w, 90, y + w, hex('#3a3e4a')); for (let x = 6; x < 90; x += 18) caja(x, y - w - 2, x + 3, y + w + 2, hex('#6a6e7a')); for (let x = 0; x < 90; x += 2) if (H(x, y, 123) < 0.3) R.pset(x, y - w + 2, hex('#e8f4ff')); }
   R.rect(84, 55, 96, 100, hex('#8a8e9a')); R.rect(84, 55, 85, 100, hex('#c8ccd8'));
-  // el cuerpo del imán: un cilindro enorme, de acero, que sale por abajo
-  for (let y = 98; y < 180; y++) for (let x = 40; x <= 280; x++) { const v = (x - 40) / 240; let c = v < 0.08 ? hex('#4a4e5a') : v < 0.3 ? hex('#a8acb8') : v < 0.45 ? hex('#d8dce8') : v < 0.85 ? hex('#8a8e9a') : hex('#5a5e6a'); if ((y - 98) % 26 === 25) c = hex('#3a3e4a'); R.pset(x, y, c); }
-  for (let x = 48; x < 280; x += 20) for (const y of [130, 156]) { R.disco(x, y, 2, hex('#3a3e4a')); R.pset(x - 1, y - 1, hex('#e8ecf8')); }
+  // el armario eléctrico de la izquierda: el ventilador redondo (las aspas giran en el plano), la rejilla, el tirador,
+  // la etiqueta de barras y el tubo de cables que entra en el imán
+  caja(2, 80, 35, 148, hex('#8a9488')); R.rect(3, 81, 34, 81, hex('#b8c4b8')); R.rect(3, 147, 34, 147, hex('#4a544a')); R.rect(34, 82, 34, 146, hex('#5a645a'));
+  R.disco(18, 97, 9, hex('#4a544a')); R.disco(18, 97, 8, hex('#1a1e26'));
+  for (let y = 112; y < 126; y += 2) { R.rect(6, y, 30, y, hex('#3a443a')); R.rect(6, y + 1, 30, y + 1, hex('#aab6aa')); }
+  R.rect(29, 129, 30, 136, hex('#c8ccd8')); R.pset(30, 136, hex('#3a3e4a'));
+  caja(6, 130, 16, 137, hex('#e8e4d6')); R.rect(8, 132, 14, 132, hex('#8a8e9a')); R.rect(8, 134, 12, 134, hex('#8a8e9a'));
+  for (let y = 84; y < 146; y++) if (H(3, y, 135) < 0.3) R.pset(4, y, hex('#7a5a3a'));
+  R.rect(35, 130, 44, 135, hex('#5a5e6a')); R.rect(35, 130, 44, 130, hex('#a8acb8')); for (const cx of [37, 41]) R.rect(cx, 129, cx, 136, hex('#3a3e4a'));
+  // EL CUERPO DEL IMÁN: un cilindro de acero con su luz (tramada, con el arañazo del cepillado), las juntas de las
+  // virolas, la sombra del anillo, las tapas de registro atornilladas, la rejilla, la placa de barras, los remaches con
+  // sus chorretones de óxido y los brillos
+  for (let y = 98; y < 180; y++) for (let x = 40; x <= 280; x++) { const v = (x - 40) / 240, l = Math.max(0, Math.cos((v - 0.36) * 2.4));
+    let s = 0.5 + l * l * 6.8 - (v < 0.05 ? (0.05 - v) * 50 : 0) + (H(x, y >> 2, 130) - 0.5) * 0.6; const fy = (y - 98) % 26; if (fy === 25) s = 0.2; else if (fy === 0) s += 1.2;
+    const fl = Math.floor(s); R.pset(x, y, MET[Math.max(0, Math.min(8, fl + (dz(x, y, s - fl) ? 1 : 0)))]); }
+  for (let x = 40; x <= 280; x++) { const d = (x - 160) / 124; if (Math.abs(d) >= 1) continue; const yb = Math.round(100 + 38 * Math.sqrt(1 - d * d)); for (let k = 0; k < 6; k++) R.pset(x, yb + k, mez(R.pget(x, yb + k), K, 0.45 * (1 - k / 6))); }
+  for (const [a, b] of [[54, 106], [214, 266]]) { for (let y = 142; y <= 170; y++) for (let x = a; x <= b; x++) R.pset(x, y, mez(R.pget(x, y), K, 0.14));
+    R.rect(a, 142, b, 142, hex('#1e2028')); R.rect(a, 142, a, 170, hex('#1e2028')); R.rect(a + 1, 170, b, 170, hex('#c8ccd8')); R.rect(b, 143, b, 170, hex('#a8acb8'));
+    for (const [sx, sy] of [[a + 3, 145], [b - 3, 145], [a + 3, 167], [b - 3, 167]]) { R.pset(sx, sy, hex('#2a2e38')); R.pset(sx - 1, sy - 1, hex('#e8ecf8')); } }
+  caja(62, 150, 80, 158, hex('#f0c830')); for (let x = 63; x < 80; x += 4) R.linea(x, 157, x + 3, 151, K); R.rect(84, 152, 98, 152, hex('#1e2028')); R.rect(84, 156, 94, 156, hex('#1e2028'));
+  R.disco(240, 156, 7, K); R.disco(240, 156, 6, hex('#f2eee2')); for (let k = 0; k < 5; k++) { const q = Math.PI * (1.1 + k * 0.2); R.pset(Math.round(240 + Math.cos(q) * 5), Math.round(156 + Math.sin(q) * 5), K); } R.pset(240, 156, K); R.rect(238, 163, 242, 165, hex('#5a5e6a'));
+  caja(126, 146, 194, 162, hex('#3a3e4a'), hex('#1a1c22')); for (let y = 148; y < 161; y += 2) { R.rect(128, y, 192, y, hex('#14161c')); R.rect(128, y + 1, 192, y + 1, hex('#7a7e8a')); }
+  caja(140, 165, 180, 174, hex('#c8a040'), hex('#6a4a10')); R.rect(141, 166, 179, 166, hex('#f0d070')); R.rect(145, 168, 172, 168, hex('#7a5a18')); R.rect(145, 171, 164, 171, hex('#7a5a18')); for (const sx of [142, 178]) R.pset(sx, 170, hex('#3a2a10'));
+  for (const ry of [127, 177]) for (let x = 48; x < 280; x += 20) { R.disco(x, ry, 2, hex('#3a3e4a')); R.pset(x - 1, ry - 1, hex('#e8ecf8'));
+    if (H(x, ry, 131) > 0.35) { const n = 3 + Math.floor(H(x, ry, 136) * 9); for (let k = 1; k <= n && ry + 2 + k < 180; k++) if (dz(x, ry + 2 + k, 1 - k / (n + 1))) { R.pset(x, ry + 2 + k, mez(R.pget(x, ry + 2 + k), hex('#8a4a22'), 0.6)); if (k < n / 2) R.pset(x + 1, ry + 2 + k, mez(R.pget(x + 1, ry + 2 + k), hex('#a85a2a'), 0.4)); } } }
+  for (const sy of [149, 175]) for (let x = 44; x < 278; x += 7) if (H(x, sy, 137) < 0.28) { const n = 3 + Math.floor(H(x, sy, 138) * 6); for (let k = 1; k <= n && sy + k < 180; k++) if (dz(x, sy + k, 1 - k / (n + 1))) R.pset(x, sy + k, mez(R.pget(x, sy + k), hex('#7a4a2a'), 0.55)); }
+  for (const [gx, gy] of [[127, 132], [131, 176], [124, 150]]) { R.pset(gx, gy, BL); R.pset(gx, gy - 1, hex('#e0e4f0')); R.pset(gx, gy + 1, hex('#e0e4f0')); }
   // la cabeza: el anillo de cobre en elipse, los tornillos y la boca
   for (let y = 60; y < 140; y++) for (let x = 36; x <= 284; x++) { const d = Math.hypot((x - 160) / 124, (y - 100) / 38); if (d >= 1) continue;
     let c = d > 0.93 ? hex('#7a4a22') : d > 0.86 ? hex('#e8a060') : d > 0.5 ? (((Math.atan2(y - 100, (x - 160) / 3.2) * 12 / Math.PI) | 0) % 2 ? hex('#c87a3a') : hex('#b86a30')) : d > 0.42 ? hex('#5a5e6a') : hex('#c8ccd8');
@@ -195,12 +279,37 @@ const TAPA = capaBuf(() => {
   caja(250, 50, 316, 120, hex('#c8c4b0')); R.rect(251, 51, 315, 54, hex('#e8e4d0')); R.rect(250, 120, 316, 124, hex('#6a6658'));
   for (const cx of [266, 298]) { R.disco(cx, 72, 10, K); R.disco(cx, 72, 9, hex('#f2eee2')); for (let k = 0; k < 7; k++) { const a = Math.PI * (1.1 + k * 0.13); R.pset(Math.round(cx + Math.cos(a) * 8), Math.round(72 + Math.sin(a) * 8), K); } }
   caja(258, 88, 308, 104, hex('#1a2a1a'));
+  R.rect(252, 115, 314, 115, hex('#a8a490')); for (let x = 256; x < 312; x += 3) R.rect(x, 116, x + 1, 118, hex('#8a8674'));
+  // el dewar de helio de la derecha: el cilindro de aluminio, el cuello escarchado, la rueda de la válvula, el manómetro
+  // y la manguera corrugada que entra en el imán
+  for (let y = 136; y < 180; y++) for (let x = 288; x <= 314; x++) { const v = (x - 288) / 26, l = Math.max(0, Math.cos((v - 0.35) * 2.6)), s = 1 + l * l * 6.5 + (H(x, y >> 2, 139) - 0.5) * 0.4, fl = Math.floor(s); R.pset(x, y, MET[Math.max(0, Math.min(8, fl + (dz(x, y, s - fl) ? 1 : 0)))]); }
+  for (let y = 130; y < 136; y++) { const w = Math.round(13 * Math.sqrt(1 - ((136 - y) / 7) ** 2)); for (let x = 301 - w; x <= 301 + w; x++) R.pset(x, y, x < 297 ? hex('#c8ccd8') : hex('#8a8e9a')); }
+  for (let y = 134; y < 142; y++) for (let x = 288; x <= 314; x++) if (H(x, y, 140) < 0.6) R.pset(x, y, H(x, y, 141) < 0.5 ? hex('#e8f4ff') : hex('#bfe0f0'));
+  R.rect(288, 160, 314, 162, hex('#3a8a4a')); R.rect(288, 160, 314, 160, hex('#6aba7a'));
+  R.rect(300, 126, 302, 130, hex('#8a8e9a')); for (let a = 0; a < 16; a++) { const q = a / 16 * Math.PI * 2; R.pset(Math.round(301 + Math.cos(q) * 4), Math.round(126 + Math.sin(q) * 1.5), hex('#c8303a')); }
+  R.disco(306, 148, 4, K); R.disco(306, 148, 3, hex('#f2eee2')); R.linea(306, 148, 308, 146, hex('#c8303a'));
+  manguera([290, 146], [282, 176], [270, 160], 2, hx('#2a2a2e', '#46464e', '#7a7a84'));
+  caja(266, 156, 272, 164, hex('#8a8e9a'));
 });
 const POTENTE = en('fijate4', 0.3553), DIA = en('fijate4', 0.3986), BAJA3 = en('fijate4', 0.2868);
 fx(BAJA3, 'motor'); fx(POTENTE, 'zumbido'); fx(DIA, 'bip');
 const r3 = (t) => {
   R.copiar(TAPA());
-  const G = TAPA();
+  const G = TAPA(), pw = tramo(t, POTENTE, POTENTE + 0.7);
+  // la vida del equipo: la traza del osciloscopio (se dispara en «powerful»), los pilotos de la fuente y del armario,
+  // las agujas de los galvanómetros, el ventilador del armario eléctrico, la baliza que gira y el vaho del dewar
+  for (let x = 7; x <= 20; x++) R.pset(x, Math.round(28 + Math.sin(x * 0.9 - t * 7) * (1.5 + 2.5 * pw) + (pw > 0 ? (H(x, Math.floor(t * 12), 150) - 0.5) * 2 : 0)), hex('#6af08a'));
+  luz(13, 28, 9, hex('#6af08a'), 0.18, 6);
+  for (let k = 0; k < 5; k++) { const on = H(k, Math.floor(t * 2.5 + k * 0.3), 151) > (0.5 - pw * 0.3); R.pset(36 + k * 4, 34, on ? hex(['#3ae84a', '#3ae84a', '#e8b830', '#e83a3a', '#3ae84a'][k]) : hex('#2a2a2a')); }
+  for (const [mx, k] of [[34, 0], [46, 1]]) { const q = Math.PI * (1.2 + 0.6 * (0.15 + pw * (0.6 + k * 0.15)) + Math.sin(t * 5 + k) * 0.03); R.linea(mx + 4, 31, Math.round(mx + 4 + Math.cos(q) * 4), Math.round(31 + Math.sin(q) * 4), hex('#c8303a')); }
+  for (const [lx, c, f] of [[90, '#3ae84a', 1.3], [94, '#e8b830', 2.1]]) R.pset(lx, 35, Math.sin(t * f * 3) > 0 ? hex(c) : hex('#2a3a30'));
+  for (const [lx, c, f] of [[8, '#3ae84a', 1.7], [12, '#e83a3a', 0.9]]) R.pset(lx, 141, Math.sin(t * f * 3 + lx) > 0 ? hex(c) : hex('#2a302a'));
+  { const ang = t * (3 + 12 * pw); for (let k = 0; k < 3; k++) { const q = ang + k * 2.094; R.linea(18, 97, Math.round(18 + Math.cos(q) * 7), Math.round(97 + Math.sin(q) * 7), hex('#8a8e9a')); R.linea(18, 97, Math.round(18 + Math.cos(q + 0.3) * 6), Math.round(97 + Math.sin(q + 0.3) * 6), hex('#5a5e6a')); }
+    for (const r of [4, 7]) for (let a = 0; a < r * 6; a++) { const q = a / (r * 6) * Math.PI * 2; R.pset(Math.round(18 + Math.cos(q) * r), Math.round(97 + Math.sin(q) * r), hex('#3a443a')); } R.disco(18, 97, 1, hex('#c8ccd8')); }
+  R.disco(256, 32, 3, pw > 0 ? (Math.cos(t * 9) > 0 ? hex('#ffd060') : hex('#e8901a')) : hex('#7a5a20')); R.pset(255, 30, pw > 0 ? BL : hex('#a88a50'));
+  if (pw > 0) { luz(256 + Math.cos(t * 9) * 6, 32, 10, hex('#ffb030'), 0.45 * pw, 7); luz(256, 32, 6, hex('#fff0c0'), 0.4 * pw); }
+  for (let k = 0; k < 4; k++) { const u = (t * 0.35 + k / 4) % 1; luz(Math.round(292 - u * 14), Math.round(136 - u * 12), 2 + u * 3, hex('#e8f4ff'), 0.5 * (1 - u)); }
+  { const gu = (t * 0.45) % 1.6; if (gu < 1) destello(127, Math.round(142 + gu * 32), Math.round(1 + 2 * Math.sin(gu * Math.PI)), hex('#e0e4f0')); }
   // la niebla fría que sale de la boca
   for (let k = 0; k < 12; k++) { const u = (t * 0.25 + k / 12) % 1, x = Math.round(130 + H(k, 1, 126) * 60 + Math.sin(t + k) * 6), y = Math.round(98 - u * 50); R.disco(x, y, 3 + Math.round(u * 5), mez(hex('#d8ecff'), hex('#565a68'), u)); }
   // la varilla con la cestita que baja del torno y entra en la boca
@@ -229,11 +338,17 @@ const r3 = (t) => {
 //     agujero, tan tranquila; en «without a scratch» se mira y destella; GAG: Atom se tira dentro, flota también y empieza
 //     a girar como una peonza, mareado, mientras la rana lo mira aburrida ═══
 const OT = { encuadre: 'iman', camara: 'tubo' };
+const penumbra4 = () => { const B = R.buf, col = hex('#10151c');
+  for (let y = 0; y < 60; y++) { const ay = y <= 46 ? 1 : ease(1 - (y - 46) / 14); for (let x = 0; x < 320; x++) { const ax = x >= 254 ? ease(Math.min(1, (x - 254) / 22)) : x <= 64 ? ease(Math.min(1, (64 - x) / 22)) : 0; const a = ax * ay * 0.86;
+    if (a > 0.01) { const i = y * 320 + x; B[i] = mez(B[i], col, a); } } } };
 const FLOTA = en('fijate4', 0.4432), RASGUNO = en('fijate4', 0.5011), ENTRA = en('fijate4', 0.5157);
 fx(FLOTA, 'burbujas'); fx(ENTRA, 'boing'); fx(ENTRA + 0.7, 'whoosh');
 const r4 = (t) => {
   const fl = tramo(t, FLOTA - 0.3, FLOTA + 0.3);
   T.pausas(R, t, { ...OT, flota: fl });
+  // las dos esquinas de arriba quedan en la penumbra de la nave (la lámpara solo alumbra el agujero): la zona de Atom
+  // y la barra del año, tranquilas y oscuras
+  penumbra4();
   const subida = ease(tramo(t, FLOTA, FLOTA + 1.0)), ry = Math.round(lerp(166, 116, subida) + Math.sin(t * 2.2) * 3 * subida), rx = 136 + Math.round(Math.sin(t * 0.9) * 2);
   const gira = t > ENTRA + 0.5;
   rana(rx, ry, t, { s: 2, dir: 1, aburrida: gira, parpadea: !gira });
@@ -394,40 +509,146 @@ const r6 = (t) => {
   for (let x = 0; x < 320; x++) { R.pset(x, 178, hex('#3a0e18')); R.pset(x, 179, hex('#2a0810')); }
 };
 
-// ═══ 7 · LA MEDALLA (fondo local, 2010): una mesa de terciopelo azul con la caja de madera que se abre; en «ten years
-//     before» el número corre de 2000 a 2010; en «won a real Nobel» brilla la medalla de oro (un perfil genérico, sin
-//     letras) junto a la carpeta del diploma; la rana sube a la mesa de dos saltos y se sienta a su lado; Atom se queda
-//     boquiabierto ═══
+// ═══ 7 · LA MEDALLA (fondo local, 2010): la mesa de terciopelo azul de la cena de gala (candelabro, copa, jarrón de
+//     flores, programa tumbado, foto enmarcada de la rana y la carpeta del diploma) con el estuche de madera que se abre
+//     (por dentro, terciopelo acolchado con su ribete y un brillo que lo recorre); detrás, el salón: damasco, zócalo,
+//     cortinas recogidas, aplique, araña, la pantalla con la medalla y la rana, y los invitados en sus mesas redondas con
+//     velas; en «ten years before» el número corre de 2000 a 2010; en «won a real Nobel» brilla la medalla (destellos por
+//     el canto), saltan los flashes y aplauden; la rana sube de dos saltos; Atom, boquiabierto y luego aplaude ═══
+const VEL7 = hx('#141c4a', '#1e2a6a', '#2a3888', '#3a4aa8', '#5a6ad8', '#8a9af0'), MAD7 = hx('#2a160a', '#4a2a12', '#6a3e1c', '#8a5428', '#b07038'), DOR7 = hx('#6a4a10', '#a87a20', '#e8b830', '#f8e070', '#fff6c0');
+const tono = (pal, s, x, y) => { const f = Math.floor(s); return pal[Math.max(0, Math.min(pal.length - 1, f + (dz(x, y, s - f) ? 1 : 0)))]; };
+// las mesas redondas del fondo (centro x, y del canto, radio) y los invitados sentados detrás (mesa, dx, tipo, ropa, pelo)
+const MESAS7 = [[62, 104, 30], [160, 106, 32], [256, 104, 30]];
+const INV7 = [[0, -18, 'mujer', '#7a2a4a', '#3a2418'], [0, -4, 'calvo', '#1e1e2a', '#a8a8b0'], [0, 12, 'rizos', '#2a4a6a', '#5a3418'],
+  [1, -20, 'peluca', '#3a3a4a', '#c8a060'], [1, -6, 'mujer', '#c8a040', '#1c1424'], [1, 14, 'rizos', '#1e1e2a', '#2c2232'],
+  [2, -18, 'rizos', '#4a2a5a', '#8a5428'], [2, -4, 'mujer', '#2a6a5a', '#d8b860'], [2, 12, 'calvo', '#2a2a3a', '#5a3418']];
+// una vela con su llama que tiembla y su halo
+const llama = (x, y, t, k, g = 1) => { const f = Math.sin(t * 13 + k) * 0.5 + Math.sin(t * 7.3 + k * 2) * 0.5; luz(x, y - 2, 7 * g + f, hex('#ffc870'), 0.32 * g);
+  R.pset(x, y, hex('#ffd060')); R.pset(x, y - 1, hex('#fff6c0')); R.pset(x + (f > 0.4 ? 1 : f < -0.4 ? -1 : 0), y - 2, hex('#ffb040')); if (g > 1) { R.pset(x - 1, y, hex('#ff9a30')); R.pset(x + 1, y, hex('#ff9a30')); R.pset(x, y - 3, hex('#ff9a30')); } };
 const MESA = capaBuf(() => {
-  // la pared oscura con luces desenfocadas (bokeh)
-  for (let y = 0; y < 116; y++) for (let x = 0; x < 320; x++) R.pset(x, y, mez(hex('#1a1424'), hex('#3a2a3a'), y / 116 + (H(x >> 3, y >> 3, 141) - 0.5) * 0.15));
-  for (let k = 0; k < 18; k++) { const x = Math.round(H(k, 1, 142) * 320), y = Math.round(24 + H(k, 2, 142) * 80), r = 5 + Math.round(H(k, 3, 142) * 9); if (zonaAtom(x, y - r) || (y - r < 22 && x < 180)) continue; const c = [hex('#e8b860'), hex('#c87a8a'), hex('#8a8ae8')][k % 3]; luz(x, y, r, c, 0.5); R.disco(x, y, Math.round(r * 0.5), mez(c, hex('#2a1e2e'), 0.5)); }
-  // el terciopelo azul de la mesa, con pliegues y su brillo
-  for (let y = 116; y < 180; y++) for (let x = 0; x < 320; x++) { const v = Math.sin(x * 0.03 + y * 0.12) * 0.5 + (H(x, y, 143) - 0.5) * 0.4; R.pset(x, y, v > 0.35 ? hex('#3a4aa8') : v > -0.2 ? hex('#2a3888') : hex('#1e2a6a')); }
-  R.rect(0, 116, 319, 117, hex('#5a6ad8'));
-  // la carpeta de piel del diploma, entreabierta, con su cinta
-  R.poligono([[220, 150], [286, 146], [292, 168], [226, 172]], hex('#5a2418')); R.poligono([[224, 148], [284, 144], [288, 162], [228, 166]], hex('#f2eee2'));
-  for (let k = 0; k < 4; k++) R.linea(234, 152 + k * 3, 276, 150 + k * 3, hex('#c8c4b4')); R.disco(270, 160, 4, hex('#c8303a')); R.linea(270, 164, 266, 172, hex('#c8303a')); R.linea(271, 164, 276, 172, hex('#c8303a'));
+  // la pared del salón: papel pintado granate con su damasco tramado, la cornisa con dentículos, el listón dorado y el
+  // zócalo de madera con sus cuarterones
+  for (let y = 0; y < 62; y++) for (let x = 0; x < 320; x++) { const u = (x + (Math.floor(y / 18) % 2) * 9) % 18 - 9, v = y % 18 - 9, r = Math.abs(u) / 9 + Math.abs(v) / 9;
+    let c = dz(x, y, 0.55 + (H(x >> 2, y >> 2, 141) - 0.5) * 0.5 - y / 200) ? hex('#3a1a2a') : hex('#2e1422');
+    if (r > 0.86 && r < 1.02) c = hex('#4e2638'); else if (r < 0.36 && (Math.abs(u) + Math.abs(v)) % 2 === 0) c = hex('#5a2c40'); R.pset(x, y, c); }
+  for (let x = 0; x < 320; x++) { R.pset(x, 0, MAD7[0]); R.pset(x, 1, MAD7[2]); R.pset(x, 2, x % 4 < 2 ? MAD7[3] : MAD7[1]); R.pset(x, 3, MAD7[1]); R.pset(x, 4, MAD7[0]); }
+  tablas(0, 62, 319, 81, [MAD7[0], MAD7[2], MAD7[3], MAD7[1]], 40, true, 3);
+  for (let x = 6; x < 320; x += 40) { R.rect(x, 66, x + 30, 66, MAD7[0]); R.rect(x, 66, x, 78, MAD7[0]); R.rect(x + 1, 78, x + 30, 78, MAD7[4]); R.rect(x + 30, 67, x + 30, 78, MAD7[3]); }
+  for (let x = 0; x < 320; x++) { R.pset(x, 60, DOR7[1]); R.pset(x, 61, DOR7[3]); R.pset(x, 62, MAD7[0]); }
+  // el suelo de tarima, más oscuro al fondo
+  tablas(0, 82, 319, 115, [MAD7[0], MAD7[2], MAD7[4], MAD7[1]], 5, false, 7); tinta(0, 82, 319, 92, K, 0.3);
+  // la pantalla del fondo: la medalla y la rana proyectadas, con su pie de barras
+  caja(112, 16, 208, 51, hex('#d8d4e0'), hex('#14101c')); for (let y = 17; y < 51; y++) for (let x = 113; x < 208; x++) R.pset(x, y, tono(hx('#a8a4b8', '#c8c4d4', '#e8e4f0', '#f8f6fc'), 3.2 - Math.hypot(x - 160, (y - 32) * 2) / 40, x, y));
+  R.poligono([[136, 20], [144, 20], [142, 28], [138, 28]], hex('#3a6ad8')); R.disco(140, 33, 7, DOR7[0]); R.disco(140, 33, 6, DOR7[2]); R.disco(139, 32, 4, DOR7[3]); R.disco(140, 33, 2, DOR7[1]);
+  for (let y = 38; y <= 44; y++) for (let x = 163; x <= 193; x++) { const d = ((x - 178) / 15) ** 2 + ((y - 41) / 3.5) ** 2; if (d < 1) R.pset(x, y, d > 0.7 ? hex('#5a8a6a') : hex('#8ab89a')); } rana(178, 40, 0, { s: 2, dir: -1, parpadea: false });
+  for (const [x0, x1, y] of [[126, 194, 45], [134, 186, 48]]) R.rect(x0, y, x1, y, hex('#8a86a0'));
+  // el aplique de la izquierda y la araña de cristal (las bombillas y los cristales brillan en el plano)
+  caja(82, 30, 88, 40, DOR7[2], DOR7[0]); R.linea(85, 36, 77, 30, DOR7[1]); R.linea(85, 36, 93, 30, DOR7[1]); for (const bx of [77, 93]) { R.rect(bx - 1, 26, bx + 1, 30, hex('#f2eee2')); R.rect(bx - 2, 30, bx + 2, 31, DOR7[2]); }
+  for (let y = 0; y < 11; y++) R.pset(238, y, y % 2 ? DOR7[1] : DOR7[3]);
+  R.rect(233, 11, 243, 13, DOR7[2]); R.rect(237, 13, 239, 24, DOR7[1]); R.rect(237, 13, 237, 24, DOR7[3]); R.disco(238, 18, 2, DOR7[2]);
+  for (const sgn of [-1, 1]) for (let k = 0; k <= 20; k++) { const x = 238 + sgn * k, y = Math.round(24 + Math.sin(k / 20 * Math.PI) * 4 - (k / 20) * 4); R.pset(x, y, DOR7[2]); R.pset(x, y + 1, DOR7[0]); }
+  for (const cx of [218, 228, 238, 248, 258]) { R.rect(cx - 1, 15, cx + 1, 20, hex('#f2eee2')); R.rect(cx - 2, 20, cx + 2, 21, DOR7[2]); }
+  // las cortinas de terciopelo rojo, recogidas con su cordón dorado (la de la derecha, en sombra)
+  for (const [x0, x1, dir] of [[0, 34, 1], [286, 319, -1]]) for (let y = 0; y < 116; y++) { const g = y < 70 ? 1 - y / 70 * 0.35 : 0.65 + (y - 70) / 46 * 0.35;
+    for (let x = x0; x <= x1; x++) { const d = dir > 0 ? x - x0 : x1 - x; if (d > (x1 - x0) * g) continue; const f = Math.sin(d / g * 0.62 + y * 0.015);
+      R.pset(x, y, tono(hx('#2a0810', '#4a1018', '#6a1a26', '#8a2434', '#b03444'), 2 + f * 1.8 - (d > (x1 - x0) * g - 2 ? 1 : 0), x, y)); } }
+  for (const [x0, x1] of [[0, 24], [296, 319]]) for (let x = x0; x <= x1; x++) { R.pset(x, 69, DOR7[1]); R.pset(x, 70, DOR7[3]); R.pset(x, 71, DOR7[2]); R.pset(x, 72, DOR7[0]); }
+  R.rect(22, 71, 23, 80, DOR7[2]); R.disco(22, 81, 2, DOR7[3]); R.rect(297, 71, 298, 80, DOR7[2]); R.disco(298, 81, 2, DOR7[3]);
+  // el terciopelo azul de la mesa de la ceremonia, con sus pliegues, su brillo y el canto
+  for (let y = 116; y < 180; y++) for (let x = 0; x < 320; x++) { const v = Math.sin(x * 0.035 + y * 0.1 + Math.sin(x * 0.011) * 2) * 0.5 + 0.5; R.pset(x, y, tono(VEL7, 0.6 + v * 2.6 - (y - 116) / 70 + (H(x, y, 143) - 0.5) * 0.5, x, y)); }
+  R.rect(0, 116, 319, 116, VEL7[5]); R.rect(0, 117, 319, 117, VEL7[4]);
+  // el candelabro con su vela (la llama, en el plano)
+  sombraE(100, 131, 13, 3, 0.5);
+  for (let y = 126; y <= 131; y++) for (let x = 88; x <= 104; x++) { const d = ((x - 96) / 8) ** 2 + ((y - 128.5) / 3) ** 2; if (d < 1) R.pset(x, y, x < 94 ? DOR7[3] : d > 0.6 ? DOR7[0] : DOR7[2]); }
+  R.rect(94, 112, 98, 126, DOR7[1]); R.rect(95, 112, 95, 126, DOR7[3]); R.rect(98, 112, 98, 126, DOR7[0]); R.rect(93, 118, 99, 119, DOR7[2]); R.pset(93, 118, DOR7[4]); R.rect(91, 110, 101, 112, DOR7[2]); R.rect(91, 110, 101, 110, DOR7[4]);
+  R.rect(93, 92, 99, 109, hex('#f2eee2')); R.rect(93, 92, 93, 109, hex('#fffaf0')); R.rect(98, 92, 99, 109, hex('#d0c8b8')); R.rect(94, 93, 94, 99, hex('#fffaf0')); R.rect(97, 93, 97, 96, hex('#e0d8c8')); R.pset(96, 91, K);
+  // la copa de vino, con su reflejo
+  sombraE(238, 137, 8, 2, 0.4);
+  for (let y = 135; y <= 137; y++) for (let x = 232; x <= 244; x++) if (((x - 238) / 6) ** 2 + ((y - 136) / 1.6) ** 2 < 1) R.pset(x, y, y === 135 ? hex('#e8f0ff') : hex('#a8b8d8'));
+  R.rect(237, 126, 238, 134, hex('#c8d8f0')); R.pset(237, 128, BL);
+  for (let y = 110; y <= 126; y++) { const w = y < 117 ? 6 : Math.round(6 - (y - 117) * 0.6); for (let x = 238 - w; x <= 238 + w; x++) { const borde = x === 238 - w || x === 238 + w || y === 126;
+    R.pset(x, y, borde ? hex('#b8c8e8') : y > 117 ? (y === 118 ? hex('#c8384a') : x < 236 ? hex('#9a2234') : hex('#6a1424')) : mez(R.pget(x, y), BL, 0.18)); } }
+  R.rect(232, 110, 244, 110, hex('#d8e4f8')); R.rect(234, 111, 234, 116, BL);
+  // la foto enmarcada de la rana con su pajarita, de pie sobre su patilla
+  sombraE(280, 135, 15, 2, 0.45);
+  caja(264, 104, 292, 134, DOR7[1], DOR7[0]); R.rect(265, 105, 291, 105, DOR7[4]); R.rect(265, 105, 265, 133, DOR7[3]); R.rect(291, 106, 291, 133, DOR7[0]);
+  for (let y = 108; y <= 130; y++) for (let x = 268; x <= 288; x++) R.pset(x, y, y < 122 ? tono(hx('#7ab4ea', '#a8d0f0', '#d8ecf8'), 2.4 - (y - 108) / 8, x, y) : tono(hx('#2a6a3a', '#3a8a4a', '#5aa85a'), 1 + (H(x, y, 146) - 0.3) * 1.5, x, y));
+  for (let x = 269; x <= 287; x++) if (Math.sin(x * 0.8) > 0.2) R.pset(x, 121, hex('#4a9a5a'));
+  R.disco(278, 128, 6, hex('#3a7a2a')); R.disco(278, 127, 5, hex('#5aa83a'));
+  rana(278, 127, 0, { s: 1, dir: 1, parpadea: false });
+  R.rect(267, 107, 289, 107, DOR7[0]); R.rect(267, 107, 267, 131, DOR7[0]);
+  // el programa de la ceremonia, tumbado, con la medalla dibujada y sus renglones de barras
+  sombraE(26, 168, 20, 5, 0.4);
+  R.poligono([[7, 156], [40, 153], [44, 171], [10, 174]], DOR7[1]); R.poligono([[8, 157], [39, 154], [43, 170], [11, 173]], hex('#f2eee2')); R.poligono([[10, 159], [38, 156], [41, 168], [13, 171]], hex('#e8e0cc'));
+  R.disco(24, 160, 3, DOR7[2]); R.pset(23, 159, DOR7[4]); for (const [y, l] of [[164, 20], [166, 16], [168, 18]]) R.linea(15, y + 1, 15 + l, y, hex('#9a927a'));
+  // la carpeta de piel del diploma, entreabierta, con su cinta y el sello
+  sombraE(256, 172, 36, 3, 0.4);
+  R.poligono([[220, 150], [286, 146], [292, 168], [226, 172]], hex('#5a2418')); R.poligono([[224, 148], [284, 144], [288, 162], [228, 166]], hex('#f2eee2')); R.linea(224, 148, 284, 144, hex('#fffaf0'));
+  for (let k = 0; k < 4; k++) R.linea(234, 152 + k * 3, 276, 150 + k * 3, hex('#c8c4b4')); R.disco(270, 160, 4, hex('#c8303a')); R.disco(269, 159, 2, hex('#e85a5a')); R.linea(270, 164, 266, 172, hex('#c8303a')); R.linea(271, 164, 276, 172, hex('#c8303a'));
+  // la sombra de la caja de la medalla sobre el terciopelo
+  sombraE(158, 151, 52, 3, 0.5);
+  // las esquinas de arriba en penumbra (la luz cae sobre la mesa): la zona de Atom, oscura y tranquila
+  for (let y = 0; y < 62; y++) { const ay = y <= 48 ? 1 : 1 - (y - 48) / 14; for (let x = 250; x < 320; x++) { const a = ease(Math.min(1, (x - 250) / 24)) * ay * 0.72; R.pset(x, y, mez(R.pget(x, y), hex('#0a0610'), a)); } }
+  for (let y = 0; y < 30; y++) for (let x = 0; x < 44; x++) R.pset(x, y, mez(R.pget(x, y), hex('#0a0610'), 0.5 * (1 - y / 30) * (1 - x / 44)));
 });
 const GANO = en('fijate4', 0.9576), SALTA1 = en('fijate4', 0.9882);
 fx(R7 + 0.1, 'cerrojo'); fx(GANO, 'brillo'); fx(SALTA1, 'boing');
 const r7 = (t) => {
   R.copiar(MESA());
-  // el bokeh que respira
-  for (let k = 0; k < 6; k++) { const x = 30 + k * 50, y = 60 + (k % 2) * 30; luz(x, y, 10, hex('#e8c880'), 0.15 + 0.1 * Math.sin(t * 1.5 + k)); }
-  // la caja: la base y la tapa que se abre (gira hacia atrás)
+  // la araña y el aplique: las bombillas que titilan, el halo cálido y los cristales que destellan
+  for (const [k, cx] of [218, 228, 238, 248, 258].entries()) llama(cx, 14, t, k, 0.8);
+  for (const bx of [77, 93]) llama(bx, 25, t, bx, 0.8);
+  luz(238, 20, 34, hex('#ffd8a0'), 0.16, 22);
+  for (let k = 0; k < 9; k++) { const x = 220 + k * 4 + (k % 2), y = 28 + (k % 3) * 2, on = Math.sin(t * 3 + k * 1.7) > 0.7; R.pset(x, y, on ? BL : hex('#a8c8e8')); R.pset(x, y + 1, hex('#6a88a8')); if (on && k % 3 === 0) destello(x, y, 2, hex('#d8ecff')); }
+  // los invitados en sus mesas redondas: miran, se ríen y aplauden en «won a real Nobel»; detrás de las mesas
+  const apl = t > GANO + 0.15 && t < GANO + 3.2;
+  INV7.forEach(([m, dx, tipo, ropa, pelo], k) => { const [cx, cy] = MESAS7[m], bob = apl && Math.sin(t * 9 + k) > 0.5 ? 1 : 0;
+    R.busto(tipo, { C: hex(ropa), c: mez(hex(ropa), K, 0.3), H: hex(pelo), h: mez(hex(pelo), BL, 0.2), V: hex(pelo) }, cx + dx - 4, cy - 17 - bob, t + k * 0.7, { rie: apl && k % 3 !== 1, saluda: apl && (k + Math.floor(t * 4)) % 3 === 0 }); });
+  for (const [cx, cy, r] of MESAS7) {
+    for (let y = cy; y <= 114; y++) for (let x = cx - r; x <= cx + r; x++) { const f = Math.sin((x - cx) * 0.55); R.pset(x, y, y === 114 ? hex('#6a6470') : tono(hx('#8a8494', '#b8b4bc', '#d8d4d8', '#f0ece8'), 2 + f * 0.9 - (y - cy) / 14 - Math.abs(x - cx) / r * 0.8, x, y)); }
+    for (let y = cy - 6; y <= cy; y++) for (let x = cx - r; x <= cx + r; x++) if (((x - cx) / r) ** 2 + ((y - cy + 3) / 3.5) ** 2 < 1) R.pset(x, y, tono(hx('#d8d4d8', '#f0ece8', '#fffaf6'), 1.6 - (y - cy + 6) / 6 + (x < cx ? 0.3 : -0.2), x, y));
+    for (const dx of [-8, 8]) { R.rect(cx + dx, cy - 8, cx + dx, cy - 4, hex('#f2eee2')); llama(cx + dx, cy - 9, t, cx + dx); }
+    R.disco(cx, cy - 6, 2, hex('#c8303a')); R.pset(cx - 1, cy - 8, hex('#f0c040')); R.pset(cx + 2, cy - 7, hex('#f8f0f0')); R.rect(cx - 1, cy - 4, cx + 1, cy - 3, hex('#3a6a4a'));
+    for (const dx of [-20, 18]) { R.pset(cx + dx, cy - 6, hex('#c8d8f0')); R.pset(cx + dx, cy - 5, hex('#9a2234')); R.pset(cx + dx, cy - 4, hex('#a8b8d8')); } }
+  // los flashes de las cámaras de los invitados cuando brilla la medalla
+  for (let k = 0; k < 4; k++) { const tf = GANO + 0.1 + k * 0.55, [m, dx] = INV7[[2, 4, 6, 0][k]], x = MESAS7[m][0] + dx + 4, y = MESAS7[m][1] - 12;
+    if (t > tf && t < tf + 0.09) { luz(x, y, 16, BL, 0.85); R.rect(x - 2, y - 1, x + 2, y + 1, K); R.pset(x, y, BL); } }
+  // la vela grande y las flores del jarrón, que se mecen un poco con el aire de la sala
+  llama(96, 90, t, 9, 1.4);
+  { const vx = 305; sombraE(vx + 1, 137, 9, 2, 0.4);
+    const FL = [[-7, 100, '#e84a6a'], [1, 93, '#f8f0f0'], [7, 101, '#f0c040'], [-3, 107, '#c8303a'], [5, 109, '#f8f0f0'], [-9, 110, '#e8a0c0']];
+    FL.forEach(([dx, y, c], k) => { const sw = Math.round(Math.sin(t * 1.3 + k) * 1.2); R.linea(vx, 118, vx + dx + sw, y, hex('#3a7a3a')); if (k % 2) { R.pset(vx + Math.round(dx / 2) - 1, Math.round((118 + y) / 2), hex('#5aa85a')); R.pset(vx + Math.round(dx / 2) - 2, Math.round((118 + y) / 2) - 1, hex('#5aa85a')); }
+      R.disco(vx + dx + sw, y, 3, mez(hex(c), K, 0.25)); R.disco(vx + dx + sw - 1, y - 1, 2, hex(c)); R.pset(vx + dx + sw, y, hex('#f0c040')); });
+    for (let y = 117; y <= 136; y++) { const w = Math.round(4 + Math.sin((y - 117) / 19 * Math.PI) * 3); for (let x = vx - w; x <= vx + w; x++) R.pset(x, y, x === vx - w || x === vx + w ? hex('#6a7a9a') : y >= 125 && y <= 127 ? hex('#3a6ad8') : x < vx - 1 ? BL : hex('#d8e0ec')); } }
+  // la caja: la base de madera con su veta, el raso arrugado y el hueco de la medalla
   const ab = ease(tramo(t, R7 + 0.05, R7 + 0.6));
-  caja(110, 124, 202, 150, hex('#7a4a22')); R.rect(111, 125, 201, 127, hex('#a86a38')); R.rect(114, 128, 198, 146, hex('#e8dcc0')); for (let y = 129; y < 146; y += 2) R.rect(115, y, 197, y, hex('#d8ccb0'));
-  // la medalla con su cinta y el perfil genérico
+  caja(110, 124, 202, 150, MAD7[2], MAD7[0]); for (let x = 111; x < 202; x++) { R.pset(x, 125, MAD7[4]); R.pset(x, 126, MAD7[3]); for (let y = 146; y < 150; y++) R.pset(x, y, Math.sin(x * 0.3 + Math.sin(x * 0.07) * 3 + y * 0.8) > 0.6 ? MAD7[1] : MAD7[3]); }
+  for (let y = 128; y <= 145; y++) for (let x = 114; x <= 198; x++) R.pset(x, y, tono(hx('#a89870', '#c8b898', '#e0d4b8', '#f2e8d0', '#fffaf0'), 2.4 + Math.sin((x - 110) * 0.22 + (y - 128) * 0.5) * 1.1 - (y === 128 ? 1.2 : 0), x, y));
+  R.disco(156, 137, 13, hex('#8a7a58')); R.disco(156, 138, 12, hex('#a89870'));
+  R.rect(154, 147, 158, 149, DOR7[2]); R.pset(156, 148, K);
+  // la medalla con su cinta y el perfil genérico (sin letras)
   const mx = 156, my = 137, br = tramo(t, GANO, GANO + 0.5);
-  R.poligono([[mx - 6, 128], [mx + 6, 128], [mx + 2, my - 8], [mx - 2, my - 8]], hex('#3a6ad8'));
+  R.poligono([[mx - 6, 128], [mx + 6, 128], [mx + 2, my - 8], [mx - 2, my - 8]], hex('#3a6ad8')); R.linea(mx - 5, 128, mx - 2, my - 8, hex('#7a9af0'));
   R.disco(mx, my, 11, hex('#8a6a1a')); R.disco(mx, my, 10, hex('#e8b830')); R.disco(mx - 1, my - 1, 8, hex('#f0c84a'));
   R.disco(mx, my - 2, 3, hex('#c89a2a')); R.rect(mx - 2, my + 1, mx + 3, my + 4, hex('#c89a2a')); R.pset(mx + 3, my - 2, hex('#c89a2a'));
-  for (let a = 0; a < 40; a++) { const p = a / 40 * Math.PI * 2; if (a % 2) R.pset(Math.round(mx + Math.cos(p) * 8.6), Math.round(my + Math.sin(p) * 8.6), hex('#c89a2a')); }
-  if (br > 0) { luz(mx, my, 40, hex('#fff0b0'), 0.5 * Math.sin(br * Math.PI) + 0.15); destello(mx + 6, my - 6, Math.round(2 + 4 * Math.sin(br * Math.PI)), BL); for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2 + t; R.pset(Math.round(mx + Math.cos(a) * (16 + br * 6)), Math.round(my + Math.sin(a) * (16 + br * 6)), hex('#fff0a0')); } }
-  // la tapa (por encima de la base, de pie según se abre)
+  for (let a = 0; a < 40; a++) { const q = a / 40 * Math.PI * 2; if (a % 2) R.pset(Math.round(mx + Math.cos(q) * 8.6), Math.round(my + Math.sin(q) * 8.6), hex('#c89a2a')); }
+  R.pset(mx - 6, my - 5, DOR7[4]); R.pset(mx - 5, my - 6, DOR7[4]);
+  if (br > 0) { luz(mx, my, 40, hex('#fff0b0'), 0.5 * Math.sin(br * Math.PI) + 0.15); destello(mx + 6, my - 6, Math.round(2 + 4 * Math.sin(br * Math.PI)), BL); for (let k = 0; k < 8; k++) { const q = k / 8 * Math.PI * 2 + t; R.pset(Math.round(mx + Math.cos(q) * (16 + br * 6)), Math.round(my + Math.sin(q) * (16 + br * 6)), hex('#fff0a0')); } }
+  // los destellos que recorren el canto de la medalla mientras la miran
+  if (t > GANO) for (let k = 0; k < 3; k++) { const ph = (t * 1.1 + k / 3) % 1, n = Math.floor(t * 1.1 + k / 3), q = H(k, n, 145) * Math.PI * 2; destello(mx + Math.cos(q) * 9, my + Math.sin(q) * 9, Math.round(1 + 3 * Math.sin(ph * Math.PI)), DOR7[3], BL); }
+  // la tapa: por fuera madera con su veta y el escudito; abierta, el terciopelo acolchado con su sombra arriba, el
+  // ribete dorado y el brillo que lo recorre
   const th = Math.round(lerp(4, 30, ab)), ty = 124 - th;
-  caja(110, ty, 202, 124, hex('#6a3e1c')); R.rect(112, ty + 2, 200, 124 - 2, ab > 0.5 ? hex('#3a4aa8') : hex('#8a5a30')); R.rect(110, ty, 202, ty, hex('#a86a38'));
+  caja(110, ty, 202, 124, MAD7[2], MAD7[0]); R.rect(111, ty, 201, ty, MAD7[4]);
+  if (ab > 0.5) { const sx = ((t * 22) % 200) - 40;
+    for (let y = ty + 2; y <= 122; y++) for (let x = 112; x <= 200; x++) { const u = (y - ty - 2) / Math.max(1, 120 - ty), dd = Math.abs((x - 112) - (y - ty) * 1.4 - sx);
+      const qa = ((x - 116) + (y - ty) * 2) % 22, qb = ((x - 116) - (y - ty) * 2 + 440) % 22, cos = qa < 2 || qb < 2;
+      let s2 = 0.7 + u * 1.8 + (H(x, y, 144) - 0.5) * 0.6 + (dd < 10 ? (1 - dd / 10) * 2.6 : 0) - (cos ? 1.5 : 0) + (qa >= 2 && qa < 5 ? 0.6 : 0); if (x < 116 || y < ty + 5) s2 -= 1.2; if (x > 196 || y > 119) s2 += 0.6; R.pset(x, y, tono(VEL7, s2, x, y)); }
+    for (let y = ty + 7; y < 118; y++) for (let x = 118; x < 196; x++) { const qa = ((x - 116) + (y - ty) * 2) % 22, qb = ((x - 116) - (y - ty) * 2 + 440) % 22; if (qa === 0 && qb === 0) { R.pset(x, y, VEL7[0]); R.pset(x - 1, y - 1, VEL7[5]); } }
+    for (let x = 112; x <= 200; x++) R.pset(x, ty + 2, mez(R.pget(x, ty + 2), K, 0.5));
+    for (let x = 116; x <= 196; x++) R.pset(x, ty + 5, DOR7[2]); for (let y = ty + 5; y <= 119; y++) { R.pset(116, y, DOR7[1]); R.pset(196, y, DOR7[3]); } for (let x = 116; x <= 196; x++) R.pset(x, 119, DOR7[3]);
+  } else { for (let y = ty + 1; y < 124; y++) for (let x = 111; x <= 201; x++) R.pset(x, y, Math.sin(x * 0.25 + y * 1.3 + Math.sin(x * 0.05) * 3) > 0.55 ? MAD7[1] : MAD7[3]); R.disco(156, 122, 2, DOR7[2]); }
+  for (const hxx of [124, 186]) { R.rect(hxx, 122, hxx + 6, 125, DOR7[1]); R.rect(hxx, 122, hxx + 6, 122, DOR7[3]); R.pset(hxx + 3, 124, DOR7[0]); }
   // el año que corre
   const uy = tramo(t, R7 + 0.1, GANO), anyo = 2000 + Math.round(10 * uy);
   if (t < GANO + 1.2) { const v = 1 - tramo(t, GANO + 0.6, GANO + 1.2); luz(160, 64, 40, hex('#fff6c0'), 0.3 * v, 14); if (v > 0.1) R.numero(String(anyo), 160, Math.round(70 + (1 - v) * 10), { tam: 16, centro: true }); }

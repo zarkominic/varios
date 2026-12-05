@@ -15,9 +15,13 @@
 // 2. la estación del Tíbet: la cúpula se abre, «2017», salen los técnicos, sube el haz en «pulled it off»;  3. el
 // satélite: se enciende el receptor en «satellite», la cota con 1400 en «kilometers»;  4. la mesa óptica: la partícula
 // salta y la cadenita la retiene en «never left the ground», la flechita del estado sube y la de arriba se enciende en
-// «rebuilt»;  5. el detector: en «destroyed» la aguja salta y la partícula se deshace; Atom mira la lupa;  6. GAG de las
-// cabinas: Atom entra, la copia aparece en «copy», el original se deshace en una nubecita, la copia se encoge de hombros
-// y se aparta de la máquina.
+// «rebuilt» (la cúpula por dentro con gajos remachados, la rendija con la Vía Láctea y las cumbres nevadas, la pared con
+// tablero de herramientas, bastidor con ventilador, pantalla con traza viva, baliza que gira y suelo de chapa estriada);
+// 5. el detector: en «destroyed» la aguja salta y la partícula se deshace; Atom mira la lupa (osciloscopio con traza
+// viva, criostato con vapor, bastidor con pilotos, pizarra con nota e imanes, cajones de chapa);  6. GAG de las cabinas:
+// Atom entra, la copia aparece en «copy» (la pantalla cuenta el envío hasta 100), el original se deshace en una nubecita,
+// la copia se encoge de hombros dos veces, se vuelve a mirar la cabina con sudor y se aleja a buen paso hacia la
+// izquierda antes del final. Los decorados de 4–6 se pintan a color y se pasan a gris una vez en su búfer (pausaFija).
 import * as T from '/atomo/plato/escenas/qe-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 import * as D19 from '/atomo/plato/escenas/do-comun.js';
@@ -239,38 +243,141 @@ const q3 = (t) => {
 //     cúpula, el satélite con la suya apagada. En «original particle» un aro la rodea; en «never left the ground» salta
 //     y la cadenita la devuelve al suelo; en «its state» la flechita de su estado sube por el hilo; en «rebuilt» la de
 //     arriba se enciende igual ═══
+// ── la chapa de los decorados de la pausa (planos 4–6): se pintan con esta rampa, de la sombra al brillo, y se pasan a
+//    gris UNA vez dentro de su búfer (pausaFija, con los brillos de cristal después); lo vivo (pilotos, pantallas,
+//    vapor, balizas) se pinta encima en cada fotograma ──
+const G = ['#101014', '#2a2c34', '#3e424c', '#545862', '#6a6e78', '#80848e', '#989ca6', '#b4b8c2', '#d0d4dc', '#eceef2'].map((c) => hex(c));
+const gi = (n) => G[n < 0 ? 0 : n > 9 ? 9 : n];
+const BRI = hex('#bccadf');   // el brillo del cristal, más claro que lo que deja la pausa
+const remache = (x, y) => { R.pset(x, y, G[8]); R.pset(x + 1, y + 1, G[1]); };
+// una chapa: cuerpo, filo de luz arriba a la izquierda, sombra abajo a la derecha, vetas de cepillado y remaches
+const chapa = (x0, y0, x1, y1, n = 4, rem = true) => {
+  R.rect(x0, y0, x1, y1, gi(n)); R.rect(x0, y0, x1, y0, gi(n + 2)); R.rect(x0, y0, x0, y1, gi(n + 1)); R.rect(x0, y1, x1, y1, gi(n - 2)); R.rect(x1, y0, x1, y1, gi(n - 2));
+  if (y1 - y0 > 5) for (let x = x0 + 2; x < x1 - 1; x++) if (H(x, y0, 9) < 0.3) { const y = y0 + 2 + ri(H(x, y1, 8) * (y1 - y0 - 5)), l = 1 + ri(H(x, x0, 3) * 5); R.linea(x, y, x, Math.min(y1 - 2, y + l), gi(n + (H(x, 5) < 0.5 ? 1 : -1))); }
+  if (rem && x1 - x0 > 10 && y1 - y0 > 10) for (const [x, y] of [[x0 + 2, y0 + 2], [x1 - 3, y0 + 2], [x0 + 2, y1 - 3], [x1 - 3, y1 - 3]]) remache(x, y);
+};
+// un cajón de chapa: bisel, el tirador con su brillo y su sombra, y el portaetiquetas con un pictograma de puntos
+const cajon = (x0, y0, x1, y1, k = 0) => { chapa(x0, y0, x1, y1, 4, false); const cx = ri((x0 + x1) / 2), cy = ri((y0 + y1) / 2) + 1;
+  R.rect(cx - 6, cy - 1, cx + 6, cy + 1, G[1]); R.rect(cx - 5, cy - 1, cx + 5, cy - 1, G[8]); R.rect(cx - 5, cy, cx + 5, cy, G[6]); R.pset(cx - 4, cy - 1, G[9]); R.rect(cx - 5, cy + 2, cx + 5, cy + 2, G[2]);
+  if (y1 - y0 >= 8) { R.rect(x0 + 3, y0 + 2, x0 + 10, y0 + 5, G[1]); R.rect(x0 + 4, y0 + 3, x0 + 9, y0 + 4, G[8]); R.pset(x0 + 5 + (k % 3), y0 + 3, G[2]); R.pset(x0 + 6 + (k % 3), y0 + 4, G[2]); } };
+const pausaFija = (k, f, brillos) => fijo(k, () => { f(); AT.pausa(R, 1, false); if (brillos) brillos(); });
+// la chapa estriada del suelo: resaltes en diagonal que alternan de sentido, juntas y manchas; os(x, y) oscurece 0–2
+const estriada = (y0, y1, os) => { for (let y = y0; y < y1; y++) for (let x = 0; x < 320; x++) {
+  const cx = x & 7, cy = (y - y0) % 6, alt = ((x >> 3) + (((y - y0) / 6) | 0)) & 1; let n = 4 - os(x, y);
+  if (cy >= 1 && cy <= 3) { const bx = alt ? cy + 2 : 6 - cy; if (cx === bx) n += 2; else if (cx === bx + 1) n -= 1; }
+  if (x % 64 === 0 || y === y0 + 21) n = 1; else if (x % 64 === 1 || y === y0 + 22) n = 6;
+  if (H(x >> 3, y >> 2, 12) < 0.05) n -= 1;
+  R.pset(x, y, gi(n)); } };
+const cable = (p, c) => { for (let i = 0; i < p.length - 1; i++) { R.linea(p[i][0], p[i][1] - 1, p[i + 1][0], p[i + 1][1] - 1, G[6]); R.linea(p[i][0], p[i][1], p[i + 1][0], p[i + 1][1], c); } };
+
 const pintaOptica = () => {
-  // la cúpula por dentro: nervios de acero y la rendija abierta al cielo
-  for (let y = 0; y < 110; y++) for (let x = 0; x < 320; x++) { const a = Math.atan2(y - 120, x - 160), nerv = Math.abs(((a * 8 / Math.PI) % 1 + 1) % 1 - 0.5) > 0.46; R.pset(x, y, nerv ? hex('#5a6070') : H(x >> 2, y >> 2, 3) < 0.15 ? hex('#3e4450') : hex('#444a56')); }
-  for (let y = 0; y < 80; y++) for (let x = 150; x < 250; x++) R.pset(x, y, dz(x, y, y / 80) ? hex('#1e2a5a') : hex('#121a3e'));
-  for (let k = 0; k < 30; k++) R.pset(152 + ri(H(k, 1) * 96), ri(H(k, 2) * 76), hex('#e8e8ff'));
-  R.rect(146, 0, 149, 82, hex('#2a2e38')); R.rect(250, 0, 253, 82, hex('#2a2e38')); R.rect(146, 80, 253, 83, hex('#2a2e38'));
-  // el satélite pequeño arriba, con su celda
-  R.rect(176, 26, 196, 32, hex('#3a5ac8')); R.rect(214, 26, 234, 32, hex('#3a5ac8')); caja(197, 20, 213, 38, hex('#d8b040')); R.rect(203, 38, 207, 44, K); R.disco(205, 46, 4, K); R.disco(205, 46, 3, hex('#cfe8ff'));
-  // la pared baja con el bastidor de aparatos y la mesa óptica de agujeros
-  for (let y = 84; y < 128; y++) for (let x = 0; x < 320; x++) R.pset(x, y, (y - 84) % 10 === 0 ? hex('#3a3e48') : hex('#50545e'));
-  caja(4, 88, 40, 128, hex('#2a2e38')); for (let k = 0; k < 4; k++) { R.rect(8, 92 + k * 9, 36, 98 + k * 9, hex('#3e4250')); for (let j = 0; j < 3; j++) R.pset(30 + j * 2, 95 + k * 9, hex('#8a8a96')); }
-  caja(16, 128, 260, 136, hex('#8a8e98')); for (let y = 130; y < 135; y += 2) for (let x = 20; x < 258; x += 4) R.pset(x, y, hex('#5a5e68'));
-  for (const x of [26, 246]) { R.rect(x, 136, x + 6, 176, K); R.rect(x + 1, 136, x + 5, 175, hex('#6a6e78')); }
-  // el láser, los espejos en sus postes y el periscopio que sube a la rendija
-  caja(24, 114, 58, 128, hex('#3a3e48')); R.rect(54, 119, 60, 122, K);
-  for (const x of [84, 150]) { R.rect(x, 112, x + 1, 128, K); R.linea(x - 3, 108, x + 4, 115, hex('#c8d8e8')); R.linea(x - 3, 109, x + 4, 116, K); }
-  R.rect(196, 84, 214, 92, hex('#3a3e48')); R.rect(200, 92, 210, 128, hex('#5a5e68')); R.rect(200, 92, 201, 128, hex('#7a7e88'));
-  // el suelo de chapa
-  for (let y = 137; y < 180; y++) for (let x = 0; x < 320; x++) R.pset(x, y, (x + (y >> 3) * 8) % 24 === 0 || (y - 137) % 12 === 0 ? hex('#3a3e48') : H(x >> 2, y >> 2, 6) < 0.1 ? hex('#5a5e68') : hex('#62666e'));
-  // bajo la mesa: dos armarios de cajones, la caja de herramientas y los cables por el suelo
-  for (const [x0, x1] of [[52, 104], [150, 224]]) { caja(x0, 140, x1, 172, hex('#4a4e58')); for (let y = 143; y < 170; y += 9) { R.rect(x0 + 3, y, x1 - 3, y + 6, hex('#5a5e68')); R.rect(ri((x0 + x1) / 2) - 4, y + 2, ri((x0 + x1) / 2) + 4, y + 3, hex('#8a8e98')); } }
-  caja(114, 162, 142, 174, hex('#a83a3a')); R.rect(115, 163, 141, 165, hex('#c85a4a')); R.rect(124, 158, 132, 159, K); R.rect(123, 159, 123, 162, K); R.rect(133, 159, 133, 162, K);
-  R.linea(24, 176, 60, 174, K); R.linea(60, 174, 110, 178, K); R.linea(140, 177, 240, 175, hex('#2a2e38')); for (let x = 30; x < 240; x += 40) R.rect(x, 175, x + 3, 177, hex('#e8c040'));
-  for (let x = 236; x < 262; x++) for (let y = 168; y < 180; y++) if ((x + y) % 8 < 4) R.pset(x, y, hex('#a89a3a'));   // la franja de aviso
+  // la cúpula por dentro: gajos de chapa entre nervios remachados, anillos de refuerzo y la luz que entra por la rendija
+  // (en la esquina de Atom, sin remaches)
+  for (let y = 0; y < 86; y++) for (let x = 0; x < 320; x++) {
+    const dx = x - 200, dy = y - 172, r = Math.hypot(dx, dy), s = (((Math.atan2(dy, dx) + Math.PI) * 9 / Math.PI) % 1 + 1) % 1, q = r % 38;
+    const lz = Math.max(0, 1 - Math.abs(dx) / 160) * 0.7, calma = x > 268 && y < 50;
+    let n;
+    if (s < 0.03 || s > 0.975) n = 2;
+    else if (s < 0.05) n = !calma && ri(r) % 7 === 0 ? 8 : 6;
+    else if (s > 0.955) n = 1;
+    else if (q < 1) n = 6; else if (q < 3) n = 2;
+    else if (q > 19 && q < 20) n = 3;
+    else n = dz(x, y, lz) ? 5 : H(x >> 2, y >> 1, 3) < 0.07 ? 3 : 4;
+    R.pset(x, y, G[n]);
+  }
+  // la rendija abierta: noche tramada, la Vía Láctea en diagonal, estrellas y dos cordilleras del Tíbet, la de delante nevada
+  for (let y = 0; y < 80; y++) for (let x = 150; x < 250; x++) { const d = Math.abs((x - 150) * 0.55 - y + 6);
+    R.pset(x, y, d < 11 && H(x, y, 11) < 0.4 * (1 - d / 11) ? hex('#3a4a8a') : dz(x, y, y / 95) ? hex('#1e2a5a') : hex('#0c1434')); }
+  for (let k = 0; k < 70; k++) { const x = 151 + ri(H(k, 1) * 97), y = ri(H(k, 2) * 60); R.pset(x, y, k % 6 ? hex('#a0a8d0') : BLANCO); if (k % 11 === 0) for (const [i, j] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) R.pset(x + i, y + j, hex('#5a68a8')); }
+  for (let x = 150; x < 250; x++) { const h2 = 58 + ri(Math.sin(x * 0.07 + 2) * 4 + Math.sin(x * 0.19) * 2); for (let y = h2; y < 80; y++) R.pset(x, y, dz(x, y, 0.5) ? hex('#3a4670') : hex('#2e3860'));
+    const h = 66 + ri(Math.sin(x * 0.09) * 5 + Math.sin(x * 0.23 + 1) * 3 + H(x, 4) * 1.5); for (let y = h; y < 80; y++) R.pset(x, y, h < 65 && y < h + (65 - h) + ri(H(x, 7) * 2) ? (H(x, y, 8) < 0.2 ? hex('#a8b4cc') : hex('#d8e0f0')) : (x + y) % 5 === 0 ? hex('#3a4058') : hex('#262a40')); }
+  // el satélite: paneles de células con su filo de luz, el cuerpo de papel dorado arrugado, la antena y el receptor
+  for (const x0 of [174, 214]) { R.rect(x0, 25, x0 + 22, 33, K); R.rect(x0 + 1, 26, x0 + 21, 32, hex('#2a4aa8')); for (let x = x0 + 1; x < x0 + 22; x += 4) R.linea(x, 26, x, 32, hex('#5a7ad8')); R.linea(x0 + 1, 29, x0 + 21, 29, hex('#5a7ad8')); R.linea(x0 + 1, 26, x0 + 21, 26, hex('#9ab0f0')); }
+  R.rect(196, 28, 214, 30, K);
+  caja(197, 20, 213, 38, hex('#c8a038')); for (let k = 0; k < 26; k++) R.pset(198 + ri(H(k, 31) * 14), 21 + ri(H(k, 32) * 16), k % 2 ? hex('#f0d070') : hex('#8a6a20'));
+  R.rect(198, 21, 212, 21, hex('#f8e8a0')); R.rect(203, 38, 207, 42, K); R.rect(204, 38, 206, 41, hex('#8a8e98')); R.disco(205, 46, 4, K); R.disco(205, 46, 3, hex('#cfe8ff')); R.pset(204, 45, BLANCO);
+  R.linea(205, 19, 205, 13, K); R.disco(205, 12, 2, K); R.pset(205, 12, hex('#e8e8f0'));
+  // las hojas de la compuerta recogidas a los lados, los raíles con su cremallera y el marco de abajo
+  for (const [x0, x1] of [[136, 145], [254, 263]]) { R.rect(x0, 0, x1, 84, K); for (let y = 0; y < 84; y++) R.rect(x0 + 1, y, x1 - 1, y, y % 6 === 0 ? G[6] : y % 6 === 1 ? G[2] : G[4]); R.rect(x0 + 1, 0, x0 + 1, 84, G[7]); }
+  for (const x of [146, 250]) { R.rect(x, 0, x + 3, 84, G[1]); R.rect(x + 1, 0, x + 1, 84, G[3]); for (let y = 1; y < 84; y += 3) R.pset(x === 146 ? x + 3 : x, y, G[6]); }
+  R.rect(146, 80, 253, 84, G[2]); R.rect(146, 80, 253, 80, G[6]); for (let x = 150; x < 252; x += 8) remache(x, 82);
+  // el anillo de la base de la cúpula y la pared de paneles remachados, más oscura hacia abajo
+  R.rect(0, 84, 319, 88, G[2]); R.rect(0, 84, 319, 84, G[6]); for (let x = 4; x < 320; x += 10) remache(x, 86);
+  for (let y = 89; y < 137; y++) for (let x = 0; x < 320; x++) { const px = x % 40, py = (y - 89) % 18;
+    R.pset(x, y, px === 0 || py === 0 ? G[1] : px === 1 || py === 1 ? G[6] : dz(x, y, 0.1 + (y - 89) / 70) ? G[3] : H(x >> 1, y >> 2, 6) < 0.06 ? G[2] : G[4]); }
+  for (let x = 0; x < 320; x += 40) for (let y = 89; y < 137; y += 18) { remache(x + 3, y + 3); remache(x + 36, y + 3); }
+  // el conducto de cables con sus abrazaderas, la caja de empalmes y la bajante de la derecha
+  R.rect(40, 91, 319, 94, G[3]); R.rect(40, 91, 319, 91, G[7]); R.rect(40, 92, 319, 92, G[5]); R.rect(40, 94, 319, 94, G[1]);
+  for (let x = 48; x < 320; x += 34) { R.rect(x, 90, x + 2, 95, K); R.pset(x + 1, 90, G[6]); }
+  R.rect(111, 87, 129, 100, K); chapa(112, 88, 128, 99, 5, false); for (const [x, y] of [[114, 90], [125, 90], [114, 97], [125, 97]]) R.pset(x, y, G[1]);
+  R.rect(311, 95, 316, 124, K); R.rect(312, 95, 315, 124, G[4]); R.rect(312, 95, 312, 124, G[7]); for (let y = 100; y < 124; y += 9) R.rect(310, y, 317, y + 1, G[2]);
+  // el tablero perforado con las herramientas colgadas: llave, llaves allen, rollo de cable, alicates y una montura de repuesto
+  R.rect(55, 96, 109, 111, K); chapa(56, 97, 108, 110, 5, false); for (let y = 99; y < 109; y += 3) for (let x = 58; x < 107; x += 3) R.pset(x, y, G[2]);
+  R.rect(60, 99, 64, 101, K); R.pset(62, 99, G[5]); R.rect(61, 101, 63, 108, K); R.rect(62, 101, 62, 107, G[8]);
+  for (const [x, l] of [[68, 6], [72, 4], [75, 3]]) { R.linea(x, 100, x, 100 + l, G[1]); R.linea(x, 100 + l, x + 2, 100 + l, G[1]); }
+  R.pset(84, 99, K); R.pset(84, 100, K); R.disco(84, 104, 4, K); R.disco(84, 104, 3, hex('#c83a3a')); R.disco(84, 104, 1, G[5]); R.pset(82, 102, hex('#ff8a7a'));
+  R.rect(93, 99, 95, 101, K); R.linea(93, 101, 91, 108, G[7]); R.linea(95, 101, 97, 108, G[7]); R.pset(91, 108, K); R.pset(97, 108, K);
+  R.rect(100, 101, 105, 106, K); R.disco(102, 103, 1, G[8]);
+  // los cables del bastidor que cuelgan hasta la caja de empalmes
+  for (const [c, dy] of [[hex('#c83a3a'), 0], [hex('#3a6ac8'), 2], [hex('#e8c040'), 4]]) { let py = 96 + dy; for (let x = 42; x <= 112; x++) { const y = ri(96 + dy + Math.sin((x - 41) / 71 * Math.PI) * (6 - dy)); R.linea(x - 1, py, x, y, c); py = y; } }
+  // el bastidor: cuatro módulos con rejilla, mando y el hueco de los pilotos; el segundo de abajo, con su ventilador
+  R.rect(2, 87, 42, 137, K); chapa(3, 88, 41, 137, 2, false);
+  for (let k = 0; k < 4; k++) { const y = 91 + k * 8; chapa(6, y, 38, y + 6, 5, false); if (k !== 2) for (let x = 8; x < 20; x += 2) R.linea(x, y + 2, x, y + 4, G[2]); R.disco(24, y + 3, 2, K); R.pset(24, y + 2, G[8]); R.rect(29, y + 2, 35, y + 4, G[1]); }
+  R.disco(13, 110, 3, K); R.disco(13, 110, 2, G[3]);
+  // la pantalla de la pared (la traza va viva), la señal de láser y la base de la baliza giratoria
+  R.rect(236, 115, 238, 123, G[2]); R.rect(217, 94, 257, 116, K); chapa(218, 95, 256, 115, 3, false); R.rect(220, 97, 254, 112, hex('#0c1620')); for (let y = 99; y < 112; y += 4) for (let x = 222; x < 254; x += 4) R.pset(x, y, hex('#1e3440')); R.pset(253, 114, G[8]);
+  R.poligono([[272, 96], [282, 112], [262, 112]], K); R.poligono([[272, 99], [279, 110], [265, 110]], hex('#e8c040')); R.disco(272, 106, 1, K); for (const [i, j] of [[-3, 0], [3, 0], [0, -3], [-2, -2], [2, -2]]) R.pset(272 + i, 106 + j, K);
+  R.rect(294, 99, 306, 102, K); R.rect(295, 100, 305, 101, G[5]); R.disco(300, 96, 4, K);
+  // el suelo de chapa estriada, con la sombra de la mesa
+  estriada(137, 180, (x, y) => (x > 12 && x < 264 ? (y < 142 ? 2 : y < 152 && dz(x, y, 1 - (y - 142) / 10) ? 1 : 0) : 0));
+  // la mesa óptica: tablero de agujeros visto un poco desde arriba, canto de acero cepillado con tornillos
+  R.rect(13, 123, 263, 138, K); R.rect(14, 124, 262, 129, G[6]); R.rect(14, 124, 262, 124, G[8]);
+  for (let y = 125; y < 129; y += 2) for (let x = 15 + (y & 2); x < 262; x += 4) R.pset(x, y, G[3]);
+  R.rect(14, 130, 262, 137, G[3]); R.rect(14, 130, 262, 130, G[7]); R.rect(14, 131, 262, 131, G[5]); R.rect(14, 137, 262, 137, G[1]);
+  for (let x = 16; x < 262; x++) if (H(x, 33) < 0.25) R.linea(x, 132, x, 132 + ri(H(x, 34) * 4), G[4]);
+  for (let x = 20; x < 262; x += 60) { R.rect(x, 133, x + 3, 135, G[1]); R.pset(x + 1, 133, G[6]); }
+  // las patas neumáticas con su fuelle y su pie
+  for (const x of [22, 236]) { R.rect(x, 138, x + 12, 176, K); R.rect(x + 1, 138, x + 11, 175, G[4]); R.rect(x + 2, 138, x + 3, 175, G[7]); R.rect(x + 9, 138, x + 10, 175, G[2]);
+    for (let y = 141; y < 152; y += 2) { R.rect(x + 1, y, x + 11, y, G[2]); R.pset(x + 2, y + 1, G[8]); }
+    sombra(x + 6, 177, 10, 0.4); R.rect(x - 2, 172, x + 14, 176, K); R.rect(x - 1, 173, x + 13, 175, G[3]); R.rect(x - 1, 173, x + 13, 173, G[6]); }
+  // bajo la mesa: dos armarios de cajones de chapa con su sombra arriba, la caja de herramientas y los cables del suelo
+  for (const [x0, x1] of [[50, 104], [148, 224]]) { sombra(ri((x0 + x1) / 2), 175, ri((x1 - x0) / 2) + 2, 0.4); R.rect(x0 - 1, 139, x1 + 1, 173, K); R.rect(x0, 139, x1, 172, G[2]);
+    for (let k = 0; k < 3; k++) cajon(x0 + 2, 142 + k * 10, x1 - 2, 150 + k * 10, k + x0);
+    R.rect(x0, 139, x1, 141, G[1]); R.rect(x0 + 2, 173, x0 + 5, 175, K); R.rect(x1 - 5, 173, x1 - 2, 175, K); }
+  sombra(127, 175, 16, 0.4); R.rect(112, 162, 142, 174, K); R.rect(113, 163, 141, 173, hex('#a83a3a')); R.rect(113, 163, 141, 164, hex('#e06a5a')); R.rect(113, 168, 141, 168, hex('#6a2020')); R.rect(141, 165, 141, 173, hex('#6a2020'));
+  for (const x of [117, 134]) { R.rect(x, 166, x + 3, 169, K); R.rect(x + 1, 167, x + 2, 168, G[7]); R.pset(x + 1, 167, BLANCO); }
+  R.rect(121, 158, 133, 159, K); R.rect(120, 159, 120, 162, K); R.rect(134, 159, 134, 162, K); R.rect(122, 158, 132, 158, G[7]);
+  cable([[36, 176], [60, 174], [110, 177]], K); cable([[142, 177], [190, 175], [236, 176]], G[1]);
+  for (let x = 14; x < 264; x++) for (const y of [178, 179]) R.pset(x, y, ((x + y) >> 2) & 1 ? hex('#e8c040') : K);   // la franja de seguridad
+  // el láser con sus aletas y su pictograma, el cable al bastidor
+  R.rect(23, 111, 57, 124, K); chapa(24, 112, 56, 123, 5, false); for (let x = 27; x < 52; x += 2) R.linea(x, 112, x, 115, G[2]); R.rect(24, 116, 56, 116, G[7]);
+  R.rect(56, 117, 60, 122, K); R.rect(57, 118, 59, 121, G[3]); R.pset(59, 119, hex('#5ad8ff'));
+  R.poligono([[47, 117], [51, 122], [43, 122]], hex('#e8c040')); R.pset(47, 120, K);
+  // los espejos en monturas con sus dos tornillos, la lente, el detector, el periscopio, la bobina de fibra y postes sueltos
+  for (const x of [84, 150]) { R.rect(x - 4, 105, x + 4, 117, K); chapa(x - 3, 106, x + 3, 116, 3, false); R.linea(x - 3, 108, x + 3, 114, G[9]); R.linea(x - 3, 109, x + 3, 115, G[6]);
+    R.disco(x + 5, 108, 1, K); R.pset(x + 5, 108, G[7]); R.disco(x + 5, 114, 1, K); R.pset(x + 5, 114, G[7]); R.rect(x, 117, x + 1, 124, G[7]); R.rect(x + 1, 117, x + 1, 124, G[3]); R.rect(x - 3, 122, x + 4, 124, K); R.rect(x - 2, 122, x + 3, 123, G[5]); }
+  R.rect(102, 106, 106, 117, K); R.rect(103, 107, 105, 116, G[4]); R.rect(104, 108, 104, 115, G[9]); R.rect(104, 117, 105, 124, G[6]); R.rect(101, 122, 107, 124, K);
+  R.rect(166, 114, 180, 124, K); chapa(167, 115, 179, 123, 3, false); R.disco(173, 118, 2, G[1]); R.pset(172, 117, G[8]); R.linea(180, 121, 194, 123, K);
+  R.rect(195, 83, 215, 93, K); chapa(196, 84, 214, 92, 4, false); R.rect(199, 86, 203, 90, G[1]); R.pset(200, 87, G[9]);
+  R.rect(199, 93, 211, 124, K); R.rect(200, 93, 210, 123, G[5]); R.rect(201, 93, 202, 123, G[8]); R.rect(208, 93, 209, 123, G[3]); for (const y of [100, 112]) { R.rect(198, y, 212, y + 2, K); R.rect(199, y, 211, y, G[7]); }
+  R.rect(196, 122, 214, 124, K);
+  R.disco(240, 118, 5, K); R.disco(240, 118, 4, hex('#e8c040')); R.disco(240, 118, 2, G[2]); R.pset(238, 116, BLANCO); R.rect(235, 123, 245, 124, K);
+  for (const x of [66, 186, 226, 254]) { R.rect(x, 117, x + 1, 124, G[7]); R.pset(x + 1, 118, G[3]); R.rect(x - 2, 123, x + 3, 124, K); }
 };
 const celda = (x, y, col, on, s = 1) => { R.rect(x - 7 * s, y + 6 * s, x + 7 * s, y + 9 * s, hex('#4a4e58')); R.disco(x, y, 7 * s, K); R.disco(x, y, 6 * s, hex('#3a4458')); for (let k = -4; k <= 4; k++) R.pset(x - 4 * s + 1, y + k, hex('#8aa0b8'));
   if (on > 0) { luz(x, y, 12 * s, col, 0.5 * on, 12 * s); bola(x, y, 2.6 * s, col, on); R.pset(x - 1, y - 1, BLANCO); } };
 const flechita = (x, y, ang, c) => { x = ri(x); y = ri(y); R.disco(x, y, 4, K); R.disco(x, y, 3, hex('#e8f8ff')); const dx = Math.cos(ang), dy = Math.sin(ang); R.linea(ri(x - dx * 2), ri(y - dy * 2), ri(x + dx * 2), ri(y + dy * 2), c); R.pset(ri(x + dx * 2 - dy), ri(y + dy * 2 + dx), c); R.pset(ri(x + dx * 2 + dy), ri(y + dy * 2 - dx), c); };
 const q4 = (t) => {
   const ORIG = en('fijate5', 0.5086), SUELO = en('fijate5', 0.5403), ESTADO = en('fijate5', 0.6017), LLEGA = en('fijate5', 0.6461), REHECHA = en('fijate5', 0.6505);
-  R.copiar(fijo('optica', pintaOptica)); AT.pausa(R, 1, false);
-  for (let k = 0; k < 8; k++) if (Math.sin(t * 3 + k * 1.3) > 0) R.pset(30 + (k % 3) * 2, 95 + (k >> 1) * 9, k % 2 ? hex('#5ae87a') : hex('#e85a5a'));   // los pilotos
+  R.copiar(pausaFija('optica', pintaOptica));
+  // lo vivo del fondo: los pilotos del bastidor, el ventilador, la traza de la pantalla, la baliza que gira, las estrellas
+  // que titilan y la luz de posición del satélite
+  for (let k = 0; k < 4; k++) for (let j = 0; j < 3; j++) if (Math.sin(t * (2 + j) + k * 1.7 + j) > -0.1) R.pset(30 + j * 2, 94 + k * 8, j === 0 ? hex('#5ae87a') : j === 1 ? hex('#e8c040') : hex('#e85a5a'));
+  for (let k = 0; k < 3; k++) { const a = t * 9 + k * 2.09; R.linea(13, 110, ri(13 + Math.cos(a) * 2), ri(110 + Math.sin(a) * 2), G[7]); }
+  dentro([220, 97, 254, 112], () => { let py = 105; for (let x = 220; x <= 254; x++) { const u = ((x - 220) / 34 + t * 0.6) % 1, y = ri(106 - Math.exp(-((u - 0.5) ** 2) * 120) * 7 + Math.sin(x * 0.9 + t * 7) * 0.8); R.linea(x - 1, py, x, y, hex('#5ae8a0')); py = y; } });
+  const bz = t * 4; R.disco(300, 96, 3, Math.cos(bz) > 0 ? hex('#ff9a3a') : hex('#c85a2a')); R.pset(ri(300 + Math.cos(bz) * 2), 95, hex('#fff0c0')); luz(ri(300 + Math.sin(bz) * 8), 96, 10, hex('#ff9a3a'), 0.25, 6);
+  for (let k = 0; k < 10; k++) if (Math.sin(t * 2.3 + k * 2.7) > 0.6) { const x = 151 + ri(H(k * 7, 1) * 97), y = ri(H(k * 7, 2) * 60); R.pset(x, y, BLANCO); R.pset(x - 1, y, hex('#8a98d8')); R.pset(x + 1, y, hex('#8a98d8')); }
+  if (Math.sin(t * 5) > 0.5) R.pset(205, 12, hex('#ff5a3a'));
   // el haz del láser por los espejos y por el periscopio, que late
   const hz = hex('#5ad8ff'); R.linea(60, 120, 84, 112, hz); R.linea(84, 112, 150, 112, hz); R.linea(150, 112, 205, 92, hz);
   for (let k = 0; k < 4; k++) { const u = (t * 1.5 + k / 4) % 1; R.pset(ri(lerp(84, 150, u)), 112, BLANCO); }
@@ -292,38 +399,78 @@ const q4 = (t) => {
   AT.atom(R, 284, 176, t, { s: 2, dir: -1, pose, cara: t > REHECHA ? 'sonrisa' : t > SUELO && t < SUELO + 1 ? 'sorpresa' : 'normal', habla: voz(t) });
 };
 
-// ═══ 5 · EL DETECTOR (fondo local gris, inserto): la celda con la partícula original junto al medidor de aguja. Atom
-//     acerca la lupa en «while the original»; en «destroyed» la aguja salta y la partícula se deshace en puntitos; en
-//     «measured» el medidor marca y Atom se queda mirando la lupa vacía ═══
+// ═══ 5 · EL DETECTOR (fondo local gris, inserto): la celda con la partícula original junto al medidor de aguja, el
+//     osciloscopio, el criostato y el bastidor. Atom acerca la lupa en «while the original»; en «destroyed» la aguja
+//     salta y la partícula se deshace en puntitos; en «measured» el medidor marca y Atom se queda mirando la lupa vacía ═══
 const pintaDetector = () => {
-  for (let y = 0; y < 120; y++) for (let x = 0; x < 320; x++) R.pset(x, y, (x % 40) === 0 ? hex('#3a3e48') : (y % 30) === 0 ? hex('#3e424c') : H(x >> 2, y >> 2, 4) < 0.1 ? hex('#4a4e58') : hex('#52565f'));
-  for (let y = 4; y < 44; y++) for (let x = 276; x < 320; x++) R.pset(x, y, hex('#4e525c'));   // la esquina de Atom, lisa
-  // la bandeja de cables del techo y un bastidor con aparatos
-  R.rect(0, 14, 260, 18, hex('#2a2e38')); for (let x = 4; x < 260; x += 8) R.linea(x, 18, x + 3, 22 + (x % 3), [hex('#c83a3a'), hex('#3a6ac8'), hex('#e8c040')][x % 3]);
-  caja(258, 50, 316, 128, hex('#2a2e38')); for (let k = 0; k < 6; k++) { R.rect(262, 54 + k * 12, 312, 62 + k * 12, hex('#3e4250')); rayas(266, 56 + k * 12, 290, 60 + k * 12, hex('#6a6e78')); }
-  // la mesa
-  // la pizarra blanca con la onda y la partícula dibujadas (sin letras), y una balda con cajas
-  caja(10, 30, 96, 98, hex('#c8c8d4')); R.rect(13, 33, 93, 95, hex('#eeeef2')); for (let x = 16; x < 90; x++) R.pset(x, ri(56 + Math.sin(x * 0.25) * 10 * Math.exp(-(((x - 52) / 22) ** 2))), hex('#3a6ac8'));
-  R.disco(52, 80, 5, hex('#3a6ac8')); R.disco(52, 80, 3, hex('#eeeef2')); R.linea(58, 80, 76, 80, hex('#c83a3a')); R.linea(72, 77, 76, 80, hex('#c83a3a')); R.linea(72, 83, 76, 80, hex('#c83a3a')); R.disco(84, 80, 3, hex('#c83a3a'));
-  R.rect(14, 96, 40, 97, hex('#8a8a96')); R.rect(18, 94, 22, 96, hex('#3a6ac8')); R.rect(25, 94, 28, 96, hex('#c83a3a'));
-  R.rect(104, 40, 150, 42, hex('#6a6e78')); for (const [x, w, h, c] of [[106, 12, 10, '#a8784a'], [120, 10, 14, '#8a8e98'], [132, 14, 8, '#a8784a']]) { R.rect(x, 40 - h, x + w, 39, K); R.rect(x + 1, 41 - h, x + w - 1, 39, hex(c)); }
-  caja(0, 128, 319, 136, hex('#7a7e88')); R.rect(0, 136, 319, 179, hex('#3a3e48')); for (let x = 20; x < 320; x += 50) { caja(x, 140, x + 30, 176, hex('#42464f')); R.rect(x + 11, 150, x + 19, 151, hex('#8a8e98')); R.rect(x + 11, 164, x + 19, 165, hex('#8a8e98')); }
-  caja(20, 120, 56, 128, hex('#e8e0d0')); R.linea(38, 121, 38, 127, hex('#8a8a96')); rayas(22, 122, 36, 126, hex('#8a8a96')); rayas(40, 122, 54, 126, hex('#8a8a96'));   // el cuaderno abierto
-  R.rect(144, 118, 152, 128, K); R.rect(145, 119, 151, 127, hex('#e8e8f0')); R.rect(152, 121, 154, 125, K);   // la taza
-
-  // el medidor de aguja grande
-  caja(160, 52, 252, 124, hex('#2a2e38')); caja(166, 58, 246, 104, hex('#f2ece0'));
+  // la pared de paneles: juntas con su filo de luz, la luz cenital tramada y remaches (ni en la barra del año ni en la esquina de Atom)
+  for (let y = 0; y < 128; y++) for (let x = 0; x < 320; x++) { const px = x % 40, py = y % 30, lz = Math.max(0, 1 - Math.abs(x - 120) / 150) * Math.max(0, 1 - y / 110) * 0.6;
+    R.pset(x, y, px === 0 || py === 0 ? G[2] : px === 1 || py === 1 ? G[6] : dz(x, y, lz) ? G[5] : H(x >> 2, y >> 2, 4) < 0.07 ? G[3] : G[4]); }
+  for (let x = 0; x < 320; x += 40) for (let y = 30; y < 128; y += 30) if (!(x > 250 && y < 50)) { remache(x + 3, y + 3); remache(x + 36, y + 3); }
+  // la bandeja de cables (por debajo de la barra del año), sus ménsulas y los cables que cuelgan en bucles
+  R.rect(0, 22, 262, 26, K); R.rect(0, 23, 262, 25, G[3]); R.rect(0, 23, 262, 23, G[7]); for (let x = 4; x < 262; x += 6) R.pset(x, 24, G[1]);
+  for (const [c, s] of [[hex('#c83a3a'), 3], [hex('#3a6ac8'), 5], [hex('#e8c040'), 7]]) for (let x0 = 6; x0 < 250; x0 += 52) { let py = 26; for (let x = x0 + 1; x <= Math.min(261, x0 + 52); x++) { const y = ri(26 + Math.sin((x - x0) / 52 * Math.PI) * s); R.linea(x - 1, py, x, y, c); py = y; } }
+  for (let x = 6; x < 262; x += 52) { R.rect(x - 1, 26, x + 1, 29, K); R.pset(x, 27, G[6]); }
+  // la rejilla de ventilación sobre el medidor
+  R.rect(167, 35, 251, 48, K); chapa(168, 36, 250, 47, 4, false); for (let y = 38; y < 46; y += 2) { R.rect(171, y, 247, y, G[1]); R.rect(171, y + 1, 247, y + 1, G[6]); } for (const x of [170, 248]) { R.pset(x, 37, G[8]); R.pset(x, 45, G[8]); }
+  // la pizarra con marco de aluminio: la onda y la partícula, manchas de borrar, imanes, una nota y la bandeja con rotuladores
+  R.rect(9, 37, 97, 101, K); R.rect(10, 38, 96, 100, G[7]); R.rect(10, 38, 96, 38, G[9]); R.rect(96, 38, 96, 100, G[5]); R.rect(10, 100, 96, 100, G[5]);
+  R.rect(13, 41, 93, 97, hex('#eeeef2')); for (let k = 0; k < 40; k++) R.pset(14 + ri(H(k, 41) * 78), 42 + ri(H(k, 42) * 54), hex('#d0d0da'));
+  for (let x = 16; x < 90; x++) R.pset(x, ri(64 + Math.sin(x * 0.25) * 10 * Math.exp(-(((x - 52) / 22) ** 2))), hex('#3a6ac8'));
+  R.disco(52, 86, 5, hex('#3a6ac8')); R.disco(52, 86, 3, hex('#eeeef2')); R.linea(58, 86, 76, 86, hex('#c83a3a')); R.linea(72, 83, 76, 86, hex('#c83a3a')); R.linea(72, 89, 76, 86, hex('#c83a3a')); R.disco(84, 86, 3, hex('#c83a3a'));
+  R.rect(70, 45, 82, 55, hex('#e8d870')); R.rect(70, 55, 82, 56, hex('#b8a840')); for (const y of [49, 52]) R.linea(72, y, 76 + ri(H(y, 3) * 4), y, hex('#8a7a40'));
+  for (const [x, y, c] of [[18, 45, '#c83a3a'], [76, 44, '#3a6ac8'], [88, 92, '#5aa85a']]) { R.disco(x, y, 2, K); R.disco(x, y, 1, hex(c)); R.pset(x - 1, y - 1, BLANCO); }
+  R.rect(12, 101, 94, 104, K); R.rect(13, 101, 93, 103, G[6]); R.rect(13, 101, 93, 101, G[8]);
+  R.rect(20, 99, 29, 101, K); R.rect(21, 100, 28, 100, hex('#3a6ac8')); R.rect(32, 99, 41, 101, K); R.rect(33, 100, 40, 100, hex('#c83a3a')); R.rect(46, 97, 57, 101, K); R.rect(47, 98, 56, 100, G[3]); R.rect(47, 98, 56, 98, G[6]);
+  // el osciloscopio en su balda (la traza va viva): pantalla con retícula, mandos con su brillo y bornes de colores
+  R.rect(104, 82, 154, 85, K); R.rect(105, 83, 153, 84, G[6]); R.poligono([[108, 85], [113, 85], [108, 90]], K); R.poligono([[150, 85], [145, 85], [150, 90]], K);
+  R.rect(102, 44, 156, 82, K); chapa(103, 45, 155, 81, 3, false);
+  R.rect(106, 48, 136, 74, K); R.rect(107, 49, 135, 73, hex('#0c1a14')); for (let y = 51; y < 73; y += 5) for (let x = 108; x < 135; x += 2) R.pset(x, y, hex('#1e3a2a')); for (let x = 111; x < 135; x += 6) for (let y = 50; y < 73; y += 2) R.pset(x, y, hex('#1e3a2a'));
+  for (let k = 0; k < 3; k++) { R.disco(146, 52 + k * 9, 3, K); R.disco(146, 52 + k * 9, 2, G[6]); R.pset(145, 51 + k * 9, G[9]); R.pset(146 + (k - 1), 50 + k * 9, K); }
+  for (const [x, c] of [[110, '#c83a3a'], [119, '#1a1a1a'], [128, '#e8c040']]) { R.disco(x, 78, 2, K); R.disco(x, 78, 1, hex(c)); }
+  // el criostato con su tapa, la válvula, el pictograma del frío y la escarcha (el vapor va vivo), y su manguera a la celda
+  sombra(75, 129, 13, 0.35); R.rect(63, 104, 87, 128, K); R.rect(64, 105, 86, 127, G[6]); R.rect(66, 105, 68, 127, G[9]); R.rect(83, 105, 85, 127, G[3]); R.rect(64, 116, 86, 117, G[4]);
+  R.rect(67, 99, 83, 104, K); R.rect(68, 100, 82, 103, G[3]); R.rect(68, 100, 82, 100, G[7]); R.rect(73, 95, 77, 99, K); R.rect(74, 96, 76, 98, G[5]);
+  R.rect(71, 107, 79, 114, K); R.rect(72, 108, 78, 113, hex('#cfe8ff')); R.linea(75, 108, 75, 113, hex('#3a6ac8')); R.linea(72, 110, 78, 111, hex('#3a6ac8')); R.linea(72, 111, 78, 110, hex('#3a6ac8'));
+  for (let k = 0; k < 16; k++) R.pset(65 + ri(H(k, 51) * 20), 119 + ri(H(k, 52) * 7), BLANCO);
+  R.linea(86, 110, 98, 113, K); R.linea(86, 111, 98, 114, G[5]);
+  // el bastidor: seis módulos con rejilla, mando, una pantallita (va viva) y portaetiquetas; dos latiguillos de colores
+  R.rect(257, 49, 317, 128, K); chapa(258, 50, 316, 127, 2, false);
+  for (let k = 0; k < 6; k++) { const y = 53 + k * 12; chapa(261, y, 313, y + 9, 4, false); for (let x = 264; x < 284; x += 2) R.linea(x, y + 2, x, y + 7, G[2]); R.disco(290, y + 4, 2, K); R.pset(289, y + 3, G[8]); R.rect(295, y + 2, 303, y + 7, k === 2 ? hex('#0c1a14') : G[2]); if (k !== 2) { R.rect(296, y + 3, 302, y + 4, G[8]); R.pset(297 + k, y + 3, G[1]); } }
+  for (const [y0, y1, c] of [[58, 82, hex('#c83a3a')], [70, 106, hex('#3a6ac8')]]) { let px = 292, py = y0; for (let i = 1; i <= 16; i++) { const u = i / 16, x = ri(292 - Math.sin(u * Math.PI) * 9), y = ri(lerp(y0, y1, u)); R.linea(px, py, x, y, c); px = x; py = y; } }
+  // el medidor de aguja: caja de chapa remachada, la esfera con su escala, mandos con brillo y el pictograma del rayo
+  R.rect(159, 51, 253, 125, K); chapa(160, 52, 252, 124, 2); R.rect(165, 57, 247, 105, K); R.rect(166, 58, 246, 104, hex('#f2ece0')); R.rect(166, 103, 246, 104, hex('#d8d0bc'));
   for (let k = 0; k <= 10; k++) { const a = Math.PI + k / 10 * Math.PI, l = k % 5 === 0 ? 6 : 3; R.linea(ri(206 + Math.cos(a) * 34), ri(100 + Math.sin(a) * 34), ri(206 + Math.cos(a) * (34 - l)), ri(100 + Math.sin(a) * (34 - l)), K); }
   for (let k = 0; k < 20; k++) { const a = Math.PI * 1.7 + k / 20 * Math.PI * 0.3; R.pset(ri(206 + Math.cos(a) * 30), ri(100 + Math.sin(a) * 30), hex('#e84a3a')); }
   R.numero('0', 176, 98, { color: K, sombra: false }); R.numero('1', 236, 98, { color: K, sombra: false });
-  for (const x of [176, 196, 216, 236]) { R.disco(x, 114, 4, K); R.disco(x, 114, 3, hex('#5a5e68')); }
-  // el cable de la celda al medidor
+  for (const x of [176, 196, 216, 236]) { R.disco(x, 114, 4, K); R.disco(x, 114, 3, G[5]); R.pset(x - 1, 112, G[9]); R.linea(x, 114, x + 2, 112, K); }
+  R.poligono([[247, 108], [251, 116], [243, 116]], K); R.poligono([[247, 110], [250, 115], [244, 115]], hex('#e8c040')); R.pset(247, 112, K); R.pset(246, 113, K); R.pset(247, 114, K);
+  // la encimera con su canto de luz y la sombra de lo que hay encima
+  R.rect(0, 128, 319, 136, K); R.rect(0, 129, 319, 135, G[5]); R.rect(0, 129, 319, 129, G[8]); R.rect(0, 130, 319, 130, G[6]); R.rect(0, 135, 319, 135, G[2]); for (let x = 0; x < 320; x++) if (H(x, 61) < 0.2) R.pset(x, 132 + ri(H(x, 62) * 2), G[4]);
+  // la fila de cajones de chapa con tiradores y portaetiquetas, el zócalo y el suelo encerado que refleja
+  R.rect(0, 136, 319, 179, G[1]); R.rect(0, 136, 319, 138, G[0]);
+  for (let x = 4; x < 316; x += 52) for (let k = 0; k < 3; k++) cajon(x, 140 + k * 11, x + 48, 149 + k * 11, k + x);
+  R.rect(0, 172, 319, 175, G[1]); R.rect(0, 172, 319, 172, G[3]);
+  for (let y = 176; y < 180; y++) for (let x = 0; x < 320; x++) R.pset(x, y, (x % 52 > 6 && x % 52 < 48 && dz(x, y, 0.5 - (y - 176) * 0.12)) ? G[4] : G[2]);
+  // el cuaderno abierto con su lápiz, la taza (su vapor va vivo) y el cable de la celda al medidor
+  caja(20, 120, 56, 128, hex('#e8e0d0')); R.linea(38, 121, 38, 127, hex('#8a8a96')); rayas(22, 122, 36, 126, hex('#8a8a96')); rayas(40, 122, 54, 126, hex('#8a8a96')); R.linea(58, 127, 64, 124, hex('#3a6ac8')); R.pset(64, 124, K);
+  R.rect(144, 118, 152, 128, K); R.rect(145, 119, 151, 127, hex('#e8e8f0')); R.rect(152, 121, 154, 125, K); R.rect(146, 119, 146, 126, BLANCO);
   R.linea(130, 126, 160, 116, K); R.linea(130, 127, 160, 117, hex('#c83a3a'));
+};
+// los brillos de cristal del detector, ya sobre el gris: la esfera del medidor, la pantalla del osciloscopio y la pizarra
+const brillosDetector = () => {
+  for (let k = 0; k < 22; k++) { R.pset(170 + k, 102 - k * 2, BRI); if (k % 2) R.pset(174 + k, 102 - k * 2, BRI); }
+  for (let k = 0; k < 10; k++) R.pset(109 + k, 72 - k * 2, mez(BRI, hex('#0c1a14'), 0.5));
+  for (let k = 0; k < 14; k++) R.pset(16 + k, 96 - k * 2, BRI);
 };
 const q5 = (t) => {
   const ACERCA = en('fijate5', 0.7062), ROTA = en('fijate5', 0.7335), MIDE = en('fijate5', 0.7784);
-  R.copiar(fijo('detector', pintaDetector)); AT.pausa(R, 1, false);
-  for (let k = 0; k < 6; k++) if (Math.sin(t * 4 + k) > 0.2) R.pset(306, 57 + k * 12, k % 2 ? hex('#5ae87a') : hex('#e8c040'));
+  R.copiar(pausaFija('detector', pintaDetector, brillosDetector));
+  // lo vivo del fondo: pilotos del bastidor, su pantallita, la traza del osciloscopio y el vapor del criostato y de la taza
+  for (let k = 0; k < 6; k++) if (Math.sin(t * 4 + k) > 0.2) R.pset(309, 57 + k * 12, k % 2 ? hex('#5ae87a') : hex('#e8c040'));
+  dentro([296, 78, 302, 83], () => { for (let x = 296; x <= 302; x++) { const h = 1 + ri((Math.sin(x * 1.7 + t * 6) * 0.5 + 0.5) * 4); R.linea(x, 83, x, 83 - h, hex('#5ae8a0')); } });
+  dentro([107, 49, 135, 73], () => { const g = t > ROTA ? 1 + 2 * tramo(t, ROTA, ROTA + 0.3) * (1 - tramo(t, ROTA + 0.5, ROTA + 1.5)) : 1; let py = 61; for (let x = 107; x <= 135; x++) { const y = ri(61 + Math.sin(x * 0.55 - t * 8) * 6 * g + Math.sin(x * 1.3 + t * 3) * 1.5); R.linea(x - 1, py, x, y, hex('#7af0a0')); py = y; } });
+  vapor(75, 94, t, 4, 18, hex('#d8e4f0')); vapor(148, 117, t, 2, 9);
   // la aguja: tiembla, salta en «destroyed» y se queda marcando
   const sa = tramo(t, ROTA, ROTA + 0.25), ang = Math.PI * (1.08 + 0.75 * sa) + (sa < 1 ? Math.sin(t * 25) * 0.03 : Math.sin(t * 9) * 0.01);
   R.linea(206, 100, ri(206 + Math.cos(ang) * 32), ri(100 + Math.sin(ang) * 32), hex('#c83a3a')); R.disco(206, 100, 3, K);
@@ -342,49 +489,117 @@ const q5 = (t) => {
 };
 
 // ═══ 6 · GAG: LAS DOS CABINAS (fondo local gris): Atom entra en la cabina de la izquierda en «So what arrives»; el rayo
-//     cruza y en «copy» aparece la copia en la de la derecha; el Atom de la izquierda se deshace en una nubecita; la copia
-//     sale y se encoge de hombros en «keep anyone up»; en «machine like that» mira la cabina con un sudor y se aparta ═══
+//     cruza y en «copy» aparece la copia en la de la derecha (la pantalla grande cuenta el envío hasta 100); el Atom de
+//     la izquierda se deshace en una nubecita; la copia sale andando y se encoge de hombros dos veces en «keep anyone
+//     up»; en «machine like that» se vuelve a mirar la cabina con sudor y se aleja a buen paso hacia la izquierda, y al
+//     final echa una mirada atrás ═══
 const pintaCabinas = () => {
-  for (let y = 0; y < 128; y++) for (let x = 0; x < 320; x++) { const px = x % 32, py = y % 26; R.pset(x, y, px === 0 || py === 0 ? hex('#3a3e48') : px === 1 || py === 1 ? hex('#6a6e78') : H(x >> 3, y >> 3, 5) < 0.1 ? hex('#4e525c') : hex('#555963')); }
-  for (let y = 4; y < 46; y++) for (let x = 276; x < 320; x++) R.pset(x, y, hex('#50545e'));
-  R.rect(0, 20, 270, 22, hex('#2a2e38')); for (let x = 10; x < 270; x += 30) R.rect(x, 22, x + 1, 26, K);
-  caja(120, 40, 200, 84, hex('#2a2e38')); R.rect(124, 44, 196, 80, hex('#1e2a3a')); rayas(128, 48, 170, 76, hex('#3a6a8a'), 4);   // la pantalla grande
-  for (let y = 128; y < 180; y++) for (let x = 0; x < 320; x++) R.pset(x, y, (x + (y >> 2) * 3) % 20 === 0 || (y - 128) % 10 === 0 ? hex('#3a3e48') : hex('#5e626b'));
-  // las dos cabinas: base, cilindro de cristal y tapa
-  for (const cx of [72, 248]) { caja(cx - 30, 138, cx + 30, 150, hex('#6a6e78')); R.rect(cx - 26, 136, cx + 26, 138, hex('#8a8e98')); caja(cx - 30, 44, cx + 30, 58, hex('#6a6e78')); R.rect(cx - 24, 40, cx + 24, 44, hex('#4a4e58'));
-    for (let y = 58; y < 136; y++) for (let x = cx - 26; x <= cx + 26; x++) R.pset(x, y, Math.abs(x - cx) > 24 ? hex('#8a8e98') : mez(R.pget(x, y), hex('#a8c8d8'), 0.18)); R.rect(cx - 20, 60, cx - 18, 132, hex('#c8d8e8')); }
-  // las tuberías, el manómetro, la caja de fusibles y la franja de aviso al pie de las cabinas
-  R.rect(14, 26, 18, 128, hex('#6a6e78')); R.rect(14, 26, 14, 128, hex('#8a8e98')); R.rect(24, 30, 28, 128, hex('#6a6e78')); R.disco(21, 70, 7, K); R.disco(21, 70, 6, hex('#e8e8f0')); R.linea(21, 70, 25, 66, hex('#c83a3a'));
-  for (const y of [40, 100]) R.rect(12, y, 30, y + 2, hex('#4a4e58'));
-  caja(286, 64, 314, 112, hex('#6a6e78')); for (let k = 0; k < 3; k++) for (let j = 0; j < 4; j++) R.rect(290 + k * 8, 68 + j * 10, 294 + k * 8, 74 + j * 10, hex('#3a3e48'));
-  for (const cx of [72, 248]) for (let x = cx - 34; x <= cx + 34; x++) for (let y = 151; y <= 155; y++) R.pset(x, y, (x + y) % 8 < 4 ? hex('#a89a3a') : hex('#2a2e38'));
-  // los cables entre las dos y la consola de la palanca
-  R.linea(102, 146, 218, 146, K); R.linea(102, 148, 218, 150, hex('#3a3e48'));
-  caja(144, 116, 176, 150, hex('#4a4e58')); R.rect(148, 120, 172, 130, hex('#1e2a3a')); R.rect(158, 104, 160, 116, K); R.disco(159, 104, 3, hex('#c83a3a'));
+  // la pared de paneles remachados, unos más claros que otros (la esquina de Atom, sin remaches)
+  for (let y = 0; y < 128; y++) for (let x = 0; x < 320; x++) { const px = x % 32, py = y % 26, lz = 0.12 + H(x >> 5, (y / 26) | 0, 5) * 0.3;
+    R.pset(x, y, px === 0 || py === 0 ? G[1] : px === 1 || py === 1 ? G[6] : dz(x, y, lz) ? G[5] : H(x >> 2, y >> 2, 5) < 0.06 ? G[3] : G[4]); }
+  for (let x = 0; x < 320; x += 32) for (let y = 26; y < 128; y += 26) if (!(x > 250 && y < 50)) { remache(x + 3, y + 3); remache(x + 28, y + 3); }
+  // la viga del techo (por debajo del año) con sus tirantes, remaches y la lámpara de campana sobre la pantalla
+  for (const x of [190, 236]) R.rect(x, 0, x + 1, 22, G[2]);
+  R.rect(0, 22, 270, 28, K); R.rect(0, 23, 270, 27, G[3]); R.rect(0, 23, 270, 23, G[7]); R.rect(0, 27, 270, 27, G[1]); for (let x = 6; x < 270; x += 12) remache(x, 25);
+  R.rect(159, 28, 160, 31, K); R.poligono([[154, 31], [165, 31], [169, 36], [150, 36]], K); R.poligono([[155, 32], [164, 32], [167, 35], [152, 35]], G[5]); R.rect(155, 32, 164, 32, G[7]);
+  for (let y = 37; y < 40; y++) for (let x = 146; x < 174; x++) if (dz(x, y, 0.5 - (y - 37) * 0.15)) R.pset(x, y, G[7]);
+  // la tira de pilotos sobre la pantalla (se encienden en cada fotograma) y la pantalla grande con su marco atornillado
+  R.rect(121, 30, 147, 37, K); R.rect(172, 30, 199, 37, K); chapa(122, 31, 146, 36, 3, false); chapa(173, 31, 198, 36, 3, false); for (let x = 125; x < 198; x += 6) if (x < 145 || x > 175) R.pset(x, 33, G[1]);
+  R.rect(119, 39, 201, 85, K); chapa(120, 40, 200, 84, 3); R.rect(123, 43, 197, 81, K); R.rect(124, 44, 196, 80, hex('#0c1620')); for (let y = 46; y < 80; y += 4) for (let x = 126; x < 196; x += 4) R.pset(x, y, hex('#16263a'));
+  // las tuberías de la izquierda con bridas, el manómetro grande (su aguja va viva) y el volante de la válvula
+  for (const x of [11, 22]) { R.rect(x, 28, x + 6, 128, K); R.rect(x + 1, 28, x + 5, 128, G[4]); R.rect(x + 2, 28, x + 2, 128, G[7]); R.rect(x + 5, 28, x + 5, 128, G[2]);
+    for (const y of [44, 92, 118]) { R.rect(x - 1, y, x + 7, y + 3, K); R.rect(x, y + 1, x + 6, y + 1, G[6]); R.rect(x, y + 2, x + 6, y + 2, G[3]); } }
+  R.disco(20, 68, 9, K); R.disco(20, 68, 8, G[6]); R.disco(20, 68, 7, hex('#f2ece0')); for (let k = 0; k <= 6; k++) { const a = Math.PI * 0.8 + k / 6 * Math.PI * 1.4; R.pset(ri(20 + Math.cos(a) * 6), ri(68 + Math.sin(a) * 6), K); }
+  for (let k = 0; k < 5; k++) { const a = Math.PI * 1.9 + k / 5 * Math.PI * 0.3; R.pset(ri(20 + Math.cos(a) * 5), ri(68 + Math.sin(a) * 5), hex('#e84a3a')); }
+  R.disco(33, 104, 5, K); R.disco(33, 104, 4, hex('#c83a3a')); R.disco(33, 104, 2, K); R.disco(33, 104, 1, G[5]); for (const [i, j] of [[-3, 0], [3, 0], [0, -3], [0, 3]]) R.pset(33 + i, 104 + j, K); R.pset(31, 101, hex('#ff8a7a')); R.rect(28, 104, 29, 106, K);
+  // los conductos verticales entre cabinas y pantalla, la rejilla y el interfono con su pictograma
+  for (const x of [104, 214]) { R.rect(x, 28, x + 3, 128, K); R.rect(x + 1, 28, x + 2, 128, G[5]); R.pset(x + 1, 28, G[8]); for (let y = 40; y < 128; y += 20) { R.rect(x - 1, y, x + 4, y + 1, K); R.pset(x, y, G[6]); } }
+  R.rect(107, 88, 118, 106, K); chapa(108, 89, 117, 105, 4, false); for (let y = 91; y < 104; y += 2) R.rect(110, y, 115, y, G[1]);
+  R.rect(201, 90, 212, 106, K); chapa(202, 91, 211, 105, 5, false); R.rect(204, 93, 209, 97, G[1]); for (let k = 0; k < 4; k++) R.pset(204 + (k % 2) * 3, 100 + (k >> 1) * 2, G[2]);
+  // la caja de fusibles: palancas con brillo, el pictograma del rayo y la bajante al suelo
+  R.rect(299, 112, 302, 128, K); R.rect(300, 112, 301, 128, G[5]);
+  R.rect(285, 63, 315, 113, K); chapa(286, 64, 314, 112, 4); R.poligono([[300, 66], [305, 74], [295, 74]], K); R.poligono([[300, 68], [303, 73], [297, 73]], hex('#e8c040')); R.pset(300, 70, K); R.pset(299, 71, K);
+  for (let k = 0; k < 3; k++) for (let j = 0; j < 3; j++) { const x = 290 + k * 8, y = 78 + j * 11; R.rect(x, y, x + 5, y + 8, K); R.rect(x + 1, y + 1, x + 4, y + 7, G[2]); const up = H(k, j, 21) < 0.7; R.rect(x + 2, up ? y + 2 : y + 4, x + 3, up ? y + 4 : y + 6, G[8]); }
+  // el suelo de baldosas en perspectiva: juntas que se abren hacia delante, baldosas de dos tonos, motas y rozaduras
+  const FY = [128, 131, 135, 140, 146, 153, 161, 170, 181];
+  for (let y = 128; y < 180; y++) { let f = 0; while (FY[f + 1] <= y) f++; const sp = 18 * (y - 40) / 88, jh = y === FY[f] && y > 128, lh = y === FY[f] + 1 && y > 129;
+    for (let x = 0; x < 320; x++) { const u = (x - 160) / sp + 0.5, k = Math.floor(u), jv = (u - k) * sp < 1;
+      R.pset(x, y, jh || jv ? G[2] : lh ? G[6] : ((k + f) & 1) && dz(x, y, 0.3) ? G[5] : H(x >> 1, y, 13) < 0.04 ? G[3] : G[4]); } }
+  for (let k = 0; k < 6; k++) { const x = 40 + ri(H(k, 71) * 240), y = 160 + ri(H(k, 72) * 16); R.linea(x, y, x + 5, y + 1, G[3]); }
+  // el sumidero, la línea de paso con sus flechas y el protector de cables
+  R.rect(30, 166, 50, 172, K); for (let x = 32; x < 49; x += 3) R.rect(x, 167, x + 1, 171, G[2]); R.rect(31, 166, 49, 166, G[6]);
+  for (let x = 110; x < 212; x += 6) R.rect(x, 163, x + 3, 163, hex('#e8c040'));
+  for (const x of [122, 146, 170, 194]) { R.linea(x, 167, x + 3, 170, hex('#e8c040')); R.linea(x + 3, 170, x, 173, hex('#e8c040')); R.linea(x + 1, 167, x + 4, 170, hex('#e8c040')); R.linea(x + 4, 170, x + 1, 173, hex('#e8c040')); }
+  // las dos cabinas: manguera al techo, tapa con su corona de focos, cilindro de cristal con bobinas, plataforma y base atornillada
+  for (const cx of [72, 248]) {
+    for (let x = cx - 26; x <= cx + 26; x++) for (let y = 156; y < 177; y++) if (dz(x, y, (0.5 - (y - 156) / 40) * (1 - Math.abs(x - cx) / 30))) R.pset(x, y, G[6]);   // el reflejo en el suelo
+    for (let y = 28; y < 44; y++) { const x = cx + 14 + ri(Math.sin((y - 28) / 16 * Math.PI) * 3); R.rect(x - 3, y, x + 3, y, K); R.rect(x - 2, y, x + 2, y, (y & 1) ? G[5] : G[3]); R.pset(x - 2, y, G[7]); }
+    R.rect(cx - 25, 39, cx + 25, 44, K); R.rect(cx - 24, 40, cx + 24, 43, G[3]); R.rect(cx - 24, 40, cx + 24, 40, G[7]);
+    R.rect(cx - 31, 43, cx + 31, 59, K); chapa(cx - 30, 44, cx + 30, 58, 4); for (let i = -24; i <= 24; i += 6) { R.disco(cx + i, 54, 1, K); R.pset(cx + i, 54, G[3]); }
+    for (let y = 59; y < 136; y++) for (let x = cx - 26; x <= cx + 26; x++) { const e = Math.abs(x - cx); R.pset(x, y, e > 24 ? (x < cx ? G[7] : G[2]) : mez(R.pget(x, y), hex('#c8dcec'), 0.22 + (e > 18 ? 0.12 : 0))); }
+    for (let y = 130; y < 136; y++) for (let x = cx - 22; x <= cx + 22; x++) if (((x - cx) / 22) ** 2 + ((y - 133) / 3) ** 2 < 1) R.pset(x, y, ((x - cx) / 22) ** 2 + ((y - 133) / 3) ** 2 < 0.4 ? G[6] : G[4]);
+    for (const y of [72, 102]) { R.rect(cx - 26, y, cx + 26, y + 3, K); R.rect(cx - 25, y + 1, cx + 25, y + 2, hex('#b8743a')); R.rect(cx - 25, y + 1, cx + 25, y + 1, hex('#f0b070')); for (let x = cx - 24; x < cx + 25; x += 4) R.pset(x, y + 2, hex('#7a4420')); }
+    R.rect(cx - 31, 135, cx + 31, 151, K); R.rect(cx - 27, 136, cx + 27, 137, G[8]); chapa(cx - 30, 138, cx + 30, 150, 4); for (let x = cx - 22; x < cx + 22; x += 3) R.rect(x, 142, x + 1, 146, G[2]);
+    for (let x = cx - 34; x <= cx + 34; x++) for (let y = 151; y <= 155; y++) R.pset(x, y, ((x + y) >> 2) & 1 ? hex('#e8c040') : K);
+  }
+  // los cables entre las dos cabinas, con su brillo, y la consola de la palanca: tablero inclinado, pantallita y botones
+  cable([[102, 147], [160, 149], [218, 147]], K); cable([[102, 149], [160, 152], [218, 150]], G[2]);
+  R.rect(143, 114, 177, 151, K); R.poligono([[148, 115], [172, 115], [176, 122], [144, 122]], G[5]); R.rect(148, 115, 172, 115, G[7]); chapa(144, 122, 176, 150, 3);
+  R.rect(149, 124, 171, 132, K); R.rect(150, 125, 170, 131, hex('#0c1620'));
+  for (let i = 0; i < 4; i++) { R.rect(148 + i * 6, 135, 152 + i * 6, 139, K); R.rect(149 + i * 6, 136, 151 + i * 6, 138, hex(['#c83a3a', '#5aa85a', '#e8c040', '#3a6ac8'][i])); R.pset(149 + i * 6, 136, BLANCO); }
+  for (let y = 142; y < 148; y += 2) R.rect(150, y, 170, y, G[1]);
+  R.rect(155, 112, 163, 115, K); R.rect(156, 113, 162, 114, G[5]); R.rect(158, 104, 160, 112, K); R.rect(159, 104, 159, 112, G[7]); R.disco(159, 103, 3, K); R.disco(159, 103, 2, hex('#c83a3a')); R.pset(158, 102, hex('#ff9a8a'));
+  sombra(160, 152, 18, 0.35);
+};
+// los brillos del cristal de las cabinas y de la pantalla, ya sobre el gris
+const brillosCabinas = () => {
+  for (const cx of [72, 248]) { for (let y = 60; y < 134; y++) { if (y < 72 || y > 75) R.pset(cx - 19, y, BRI); if ((y & 3) === 0 && !(y > 101 && y < 106)) R.pset(cx - 17, y, BRI); if (y % 7 < 4 && y > 64 && y < 128) R.pset(cx + 21, y, mez(BRI, G[5], 0.4)); } }
+  for (let k = 0; k < 12; k++) R.pset(128 + k, 78 - k * 3, mez(BRI, hex('#0c1620'), 0.55));
 };
 const q6 = (t) => {
   const ENTRA = en('fijate5', 0.8082), CRUZA = en('fijate5', 0.8297), LADO = en('fijate5', 0.8399), COPIA = en('fijate5', 0.8570), NUBE = en('fijate5', 0.8709), NOCHE = en('fijate5', 0.8937), MAQUINA = en('fijate5', 0.9438);
-  R.copiar(fijo('cabinas', pintaCabinas)); AT.pausa(R, 1, false);
-  if (Math.sin(t * 3) > 0) R.rect(150, 122, 152, 124, hex('#5ae87a'));
+  R.copiar(pausaFija('cabinas', pintaCabinas, brillosCabinas));
+  const on1 = tramo(t, ENTRA + 0.4, CRUZA) - tramo(t, NUBE, NUBE + 0.4), on2 = tramo(t, LADO, LADO + 0.3), env = tramo(t, CRUZA, LADO + 0.5);
+  // lo vivo del fondo: la tira de pilotos que corre, la aguja del manómetro, la pantallita de la consola, sus botones, los
+  // pilotos de los fusibles y la corona de focos de cada cabina cuando está encendida
+  const CI = hex('#5ad8ff');
+  for (let x = 125, i = 0; x < 198; x += 6, i++) if ((x < 145 || x > 175) && (i + Math.floor(t * 6)) % 4 === 0) { R.pset(x, 33, CI); R.pset(x, 32, mez(CI, BLANCO, 0.5)); }
+  const ma = Math.PI * 0.8 + (0.25 + 0.55 * Math.max(on1, on2) + Math.sin(t * 1.7) * 0.04) * Math.PI * 1.4; R.linea(20, 68, ri(20 + Math.cos(ma) * 6), ri(68 + Math.sin(ma) * 6), hex('#c83a3a')); R.pset(20, 68, K);
+  dentro([150, 125, 170, 131], () => { for (let x = 150; x <= 170; x += 2) { const h = 1 + ri((Math.sin(x * 0.8 + t * 5) * 0.5 + 0.5) * 5); R.linea(x, 131, x, 131 - h, hex('#5ae8a0')); } });
+  if (Math.sin(t * 3) > 0) R.pset(156, 137, BLANCO);
+  for (let j = 0; j < 3; j++) if (Math.sin(t * 2.5 + j * 2) > 0) R.pset(288, 81 + j * 11, j === 1 ? hex('#e8c040') : hex('#5ae87a'));
+  for (const [cx, o] of [[72, on1], [248, on2]]) if (o > 0.3) for (let i = -24; i <= 24; i += 6) if (((i / 6) + Math.floor(t * 8)) % 3 !== 0) R.pset(cx + i, 54, CI);
+  // la pantalla grande: las dos cabinas en pictograma, la flecha que corre, la onda y la cifra del envío
+  dentro([124, 44, 196, 80], () => {
+    const P = hex('#8ad8ff');
+    for (const [x0, o] of [[130, on1 > 0 ? 1 : 0.5], [172, on2 > 0 ? 1 : 0.5]]) { const c = mez(hex('#16263a'), P, o); R.linea(x0, 50, x0 + 16, 50, c); R.linea(x0, 50, x0, 66, c); R.linea(x0 + 16, 50, x0 + 16, 66, c); R.linea(x0, 66, x0 + 16, 66, c); R.disco(x0 + 8, 56, 2, c); R.linea(x0 + 8, 59, x0 + 8, 63, c); }
+    for (let x = 150; x < 170; x += 4) { const u = ((x - 150) / 20 + t * 1.2) % 1; R.linea(ri(150 + u * 18), 58, ri(151 + u * 18), 58, env > 0 && env < 1 ? BLANCO : P); }
+    R.linea(166, 56, 168, 58, P); R.linea(166, 60, 168, 58, P);
+    let py = 74; for (let x = 124; x <= 196; x++) { const y = ri(74 + Math.sin(x * 0.4 - t * 6) * (1 + 2 * Math.max(on1, on2))); R.linea(x - 1, py, x, y, mez(P, hex('#16263a'), 0.35)); py = y; }
+    R.numero(String(Math.round(100 * env)), 160, 79, { color: P, sombra: false, centro: true });
+  });
   for (const [cx, on] of [[72, t > en('fijate5', 0.8139) && t < en('fijate5', 0.8899)], [248, t > en('fijate5', 0.8399)]]) { R.disco(cx, 38, 3, K); R.disco(cx, 38, 2, on ? (Math.floor(t * 6) % 2 ? hex('#ff5a3a') : hex('#ffb03a')) : hex('#6a3a3a')); if (on) luz(cx, 38, 10, hex('#ff8a3a'), 0.4, 6); }   // las balizas
   // los pads de las cabinas que se encienden
-  const on1 = tramo(t, ENTRA + 0.4, CRUZA) - tramo(t, NUBE, NUBE + 0.4), on2 = tramo(t, LADO, LADO + 0.3);
-  if (on1 > 0) { luz(72, 136, 30, hex('#5ad8ff'), 0.6 * on1, 8); for (let y = 60; y < 136; y += 3) if (dz(y, ri(t * 30), on1)) R.linea(48, y, 96, y, mez(hex('#5ad8ff'), BLANCO, 0.3)); }
-  if (on2 > 0) luz(248, 136, 30, hex('#5ad8ff'), 0.6 * on2, 8);
+  if (on1 > 0) { luz(72, 136, 30, CI, 0.6 * on1, 8); for (let y = 60; y < 136; y += 3) if (dz(y, ri(t * 30), on1)) R.linea(48, y, 96, y, mez(CI, BLANCO, 0.3)); }
+  if (on2 > 0) luz(248, 136, 30, CI, 0.6 * on2, 8);
   // el rayo que cruza de una cabina a otra
   const v = tramo(t, CRUZA, LADO); if (v > 0 && v < 1) { for (let i = 0; i < 30; i++) { const u = i / 30 * v, x = lerp(80, 240, u), y = 70 - Math.sin(u * Math.PI) * 30 + Math.sin(i * 1.3 + t * 30) * 2; R.pset(ri(x), ri(y), i % 3 ? hex('#aaf0ff') : BLANCO); } destello(lerp(80, 240, v), 70 - Math.sin(v * Math.PI) * 30, 4, hex('#aaf0ff')); }
   // el Atom original: entra, se queda en la cabina y se deshace en una nubecita que sube
   const ent = tramo(t, T6, ENTRA), nb = tramo(t, NUBE, NUBE + 0.4);
   if (nb < 0.5) AT.atom(R, ri(lerp(30, 72, ent)), 168, t, { s: 2, dir: 1, pose: ent > 0 && ent < 1 ? 'camina' : 'quieto', cara: t > CRUZA ? 'sorpresa' : 'sonrisa', habla: voz(t) });
   if (nb > 0) { const sb = tramo(t, NUBE, NUBE + 1.8), y = 120 - sb * 40; bola(72, y + 1, 9, hex('#a8acb8'), 1 - sb * 0.6); bola(68, y, 7, hex('#d8dce4'), 1 - sb * 0.6); bola(77, y - 2, 6, hex('#e8ecf2'), 1 - sb * 0.6); if (nb < 1) destello(72, 120, 6, hex('#aaf0ff')); }
-  // la copia: aparece en «copy», sale, se encoge de hombros; mira la cabina con sudor y se aparta
-  const ap = tramo(t, COPIA - 0.2, COPIA + 0.3), sale = tramo(t, NUBE + 0.2, NUBE + 0.8), aparta = tramo(t, MAQUINA + 0.2, MAQUINA + 1.2);
-  if (ap > 0) { const x = ri(lerp(248, 212, sale) + aparta * 30), pose = sale > 0 && sale < 1 ? 'camina' : aparta > 0 && aparta < 1 ? 'camina' : t > NOCHE && t < MAQUINA ? 'brazos' : 'quieto';
+  // la copia: aparece en «copy» y sale andando; en «keep anyone up» se encoge de hombros dos veces (la luna de las noches
+  // sin dormir); en «machine like that» se vuelve a mirar la cabina con sudor, se aleja a buen paso hacia la izquierda y,
+  // ya lejos, echa una mirada atrás
+  const ap = tramo(t, COPIA - 0.2, COPIA + 0.3), sale = tramo(t, NUBE + 0.2, NUBE + 0.8), huye = tramo(t, MAQUINA + 0.6, MAQUINA + 2.1);
+  if (ap > 0) {
+    const andaS = sale > 0 && sale < 1, andaH = huye > 0 && huye < 1, hombros = t > NOCHE && t < MAQUINA && (t - NOCHE) % 0.8 < 0.42, mira = t > MAQUINA && !andaH;
+    const x = ri(lerp(248, 212, sale) - ease(huye) * 92), pose = andaS || andaH ? 'camina' : hombros ? 'brazos' : 'quieto', dir = andaS || andaH ? -1 : mira ? 1 : -1;
     if (ap < 1) { for (let y = 100; y < 170; y += 2) if (dz(y, 3, ap)) R.linea(222, y, 274, y, hex('#aaf0ff')); }
-    if (ap > 0.4) { const a = AT.atom(R, x, 168, t, { s: 2, dir: t > MAQUINA ? -1 : 1, pose, cara: t > MAQUINA ? 'sorpresa' : t > NOCHE ? 'triste' : 'sorpresa', habla: voz(t) });
-      if (t > MAQUINA) for (let k = 0; k < 2; k++) { const u = (t * 1.5 + k / 2) % 1; R.rect(ri(a.centro[0] - 14 - k * 4), ri(a.centro[1] - 8 + u * 10), ri(a.centro[0] - 13 - k * 4), ri(a.centro[1] - 6 + u * 10), hex('#8ac8f0')); }
-      if (t > NOCHE && t < MAQUINA) { R.disco(a.centro[0] + 20, a.centro[1] - 22, 5, hex('#f4f0c8')); R.disco(a.centro[0] + 22, a.centro[1] - 24, 4, hex('#555963')); }   // la luna de las noches sin dormir
-      if (t > MAQUINA + 0.4) R.icono('!', ri(a.centro[0] - 2), ri(a.centro[1] - 34), hex('#f8d040'), K, 2); } }
+    if (ap > 0.4) { const a = AT.atom(R, x, hombros ? 167 : 168, t, { s: 2, dir, pose, cara: t > MAQUINA ? 'sorpresa' : t > NOCHE ? 'triste' : 'sorpresa', habla: voz(t) });
+      if (t > MAQUINA) for (let k = 0; k < 2; k++) { const u = (t * 1.5 + k / 2) % 1, sx = ri(a.centro[0] - dir * (14 + k * 4)); R.rect(sx, ri(a.centro[1] - 8 + u * 10), sx + 1, ri(a.centro[1] - 6 + u * 10), hex('#8ac8f0')); }
+      if (t > NOCHE && t < MAQUINA) { R.disco(a.centro[0] + 20, a.centro[1] - 22, 5, hex('#f4f0c8')); const fo = R.pget(a.centro[0] + 27, a.centro[1] - 27); R.disco(a.centro[0] + 22, a.centro[1] - 24, 4, fo); }
+      if (mira && t > MAQUINA + 0.15) R.icono('!', ri(a.centro[0] - 2), ri(a.centro[1] - 34), hex('#f8d040'), K, 2); } }
 };
 
 const efectos = [[en('fijate5', 0.0855), 'whoosh'], [en('fijate5', 0.0903), 'pop'], [en('fijate5', 0.1425), 'papel'],
@@ -392,7 +607,7 @@ const efectos = [[en('fijate5', 0.0855), 'whoosh'], [en('fijate5', 0.0903), 'pop
   [en('fijate5', 0.3914), 'bip'], [en('fijate5', 0.4320), 'pop'],
   [en('fijate5', 0.5086), 'bip'], [en('fijate5', 0.5416), 'boing'], [en('fijate5', 0.6017), 'whoosh'], [en('fijate5', 0.6505), 'brillo'],
   [en('fijate5', 0.7062), 'bip'], [en('fijate5', 0.7335), 'pop'], [en('fijate5', 0.7784), 'tic'],
-  [en('fijate5', 0.8139), 'puerta'], [en('fijate5', 0.8297), 'zumbido'], [en('fijate5', 0.8570), 'brillo'], [en('fijate5', 0.8709), 'pop'], [en('fijate5', 0.9501), 'pasos']];
+  [en('fijate5', 0.8139), 'puerta'], [en('fijate5', 0.8297), 'zumbido'], [en('fijate5', 0.8570), 'brillo'], [en('fijate5', 0.8709), 'pop'], [en('fijate5', 0.9628), 'pasos']];
 T.rodar(E, R, [[0, q1], [T2, q2], [T3, q3], [T4, q4], [T5, q5], [T6, q6]],
   { efectos, año: (t) => (t < T2 || t >= T6 ? 2026 : 2017) });
 </script>

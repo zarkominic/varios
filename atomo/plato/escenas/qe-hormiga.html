@@ -282,8 +282,9 @@ const h3 = (t) => {
 
 // ═══ 4 · LA MACETA EN CORTE, SOBRE LA MESA: una hormiga cruza el tablero con un terrón de azúcar más grande que ella; en
 //     «the smaller you are» Atom intenta levantar el suyo, que es de su tamaño, y apenas lo despega (tiembla, gota de
-//     sudor); en «for your size» lo deja caer de golpe y mira a la hormiga, que pasa tan tranquila ═══
-const OF = { encuadre: 'estudio', camara: 'maceta' };
+//     sudor); en «for your size» lo deja caer de golpe y mira a la hormiga, que pasa tan tranquila (la planta de la maceta
+//     va con copaBaja, para que sus hojas no suban a las cifras del año) ═══
+const OF = { encuadre: 'estudio', camara: 'maceta', copaBaja: true };   // la planta baja: su copa no sube a la barra del año
 const azucar = (x, y, l) => { x = Math.round(x); y = Math.round(y); const d = Math.max(2, Math.round(l * 0.35));
   R.poligono([[x, y - l], [x + l, y - l], [x + l + d, y - l - d], [x + d, y - l - d]], hex('#ffffff'));
   R.poligono([[x + l, y - l], [x + l + d, y - l - d], [x + l + d, y - d], [x + l, y]], hex('#c8d0dc'));

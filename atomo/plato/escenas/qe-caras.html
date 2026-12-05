@@ -19,7 +19,9 @@
 // cerebro da un fogonazo, el vigilante se levanta de un salto y los visitantes se vuelven y señalan;  4. la consulta:
 // Thor en el diván cuenta y Atom, en «said», pasa a máquina lo que dice (la hoja sube renglón a renglón); en «facing the
 // man» sale el bocadillo con la cara de hierro roja y dorada, que en «villain» se vuelve la máscara de Doom;
-// 5. GAG: Atom va a la estantería y el martillo de juguete que se balancea lo hipnotiza; un ratón cruza la alfombra y se
+// 5. GAG: la pizarra llena de tiza (cara → cerebro → ✓/?, 0.2, la máscara con los ojos rodeados, el péndulo del martillo,
+// la espiral que gira mientras Atom está hipnotizado y su «sello»; brillo de luna y polvo que se sacude en el golpe);
+// Atom va a la estantería y el martillo de juguete que se balancea lo hipnotiza; un ratón cruza la alfombra y se
 // para a husmear; en «Thor» el martillo cae, aplasta a Atom como un sello, el ratón huye tras el sillón y Atom rebota.
 import * as T from '/atomo/plato/escenas/qe-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
@@ -353,8 +355,75 @@ const raton = (x, y, t, dir, corre) => { x = Math.round(x); y = Math.round(y); c
   R.pset(hx + dir * (2 + hus), y - 2, P); R.pset(hx, y - 3, K); R.rect(x + dir * 2, y - 7, x + dir * 3, y - 5, K); R.pset(x + dir * 2, y - 6, P);
   const p = corre && Math.floor(t * 18) % 2; R.pset(x - 3 + p, y + 1, g); R.pset(x + 2 - p, y + 1, g); };
 const espiral = (cx, cy, t, c) => { for (let k = 0; k < 26; k++) { const a = k * 0.5 - t * 6, r = k * 0.32; R.pset(Math.round(cx + Math.cos(a) * r), Math.round(cy + Math.sin(a) * r * 0.8), c); } };
+// la pizarra del estudio, llena de la clase de la pausa (solo símbolos y números): arriba, la cara → el cerebro → ✓ / ?
+// con «0.2» bajo la flecha; abajo a la izquierda, la máscara de Doom con los ojos rodeados en amarillo y la flecha que sube
+// a la cara; en medio, un diagrama viejo medio borrado; a la derecha, el péndulo del martillo (el martillo, su fantasma
+// punteado y el arco con dos puntas), la espiral hipnótica (gira mientras Atom está hipnotizado) y el «sello» de Atom
+// aplastado con su estallido. Encima, el brillo de la luna que barre la pizarra y el polvo de tiza en el canto de abajo.
+const PZ = hex('#2c4a3a'), TZ = hex('#e8eee0'), TZA = hex('#f0d860'), TZR = hex('#f0a0b8'), TZB = hex('#a8d0f0'), TZV = hex('#4a6a58');
+const tz = (x0, y0, x1, y1, c, s = 0) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1), cS = mez(c, PZ, 0.45);
+  for (let i = 0; i <= n; i++) { const x = Math.round(lerp(x0, x1, i / n)), y = Math.round(lerp(y0, y1, i / n)), h = H(x, y, s); if (h < 0.08) continue; R.pset(x, y, h < 0.24 ? cS : c); } };
+const tzOval = (cx, cy, rx, ry, c, a0 = 0, a1 = Math.PI * 2, puntos = false, s = 0, gi = 0) => { const n = Math.ceil((rx + ry) * 3 * (a1 - a0) / (Math.PI * 2)) + 2, cS = mez(c, PZ, 0.45);
+  for (let i = 0; i <= n; i++) { if (puntos && Math.floor(i / 2) % 2) continue; const a = lerp(a0, a1, i / n), ca = Math.cos(a) * rx, sa = Math.sin(a) * ry, x = Math.round(cx + ca * Math.cos(gi) - sa * Math.sin(gi)), y = Math.round(cy + ca * Math.sin(gi) + sa * Math.cos(gi)), h = H(x, y, s);
+    if (h < 0.07) continue; R.pset(x, y, h < 0.22 ? cS : c); } };
+const tzFlecha = (x0, y0, x1, y1, c) => { tz(x0, y0, x1, y1, c, 3); const a = Math.atan2(y1 - y0, x1 - x0);
+  for (const d of [-0.7, 0.7]) R.linea(x1, y1, Math.round(x1 - Math.cos(a + d) * 3), Math.round(y1 - Math.sin(a + d) * 3), c); };
+const pizarra5 = (R2, t, [x0, y0, x1, y1]) => {
+  // borrones viejos del borrador (nubes claras tramadas) y un diagrama de barras medio borrado
+  for (const [bx, by, rx, ry] of [[152, 74, 11, 8], [186, 34, 9, 4], [120, 50, 6, 3]]) for (let y = by - ry; y <= by + ry; y++) for (let x = bx - rx; x <= bx + rx; x++) {
+    const d = ((x - bx) / rx) ** 2 + ((y - by) / ry) ** 2; if (d < 1 && dz(x, y, (1 - d) * 0.55) && H(x, y, 520) > 0.25) R.pset(x, y, hex('#3e5e4c')); }
+  for (let k = 0; k < 4; k++) { const bx = 144 + k * 3, bh = [6, 10, 4, 12][k]; tz(bx, 86, bx, 86 - bh, TZV, 30 + k); tz(bx + 1, 86, bx + 1, 86 - bh, TZV, 34 + k); }
+  tz(142, 87, 157, 87, TZV, 42); tz(142, 87, 142, 68, TZV, 43);
+  // arriba: la cara (ojos, cejas y sonrisa) → el cerebro → ✓ arriba, ? abajo; «0.2» bajo la primera flecha
+  tzOval(142, 43, 8, 8, TZ, 0, Math.PI * 2, false, 50);
+  tz(138, 41, 139, 41, TZ, 51); tz(145, 41, 146, 41, TZ, 52); R.pset(139, 42, TZ); R.pset(145, 42, TZ);
+  tz(137, 38, 140, 38, TZ, 53); tz(144, 38, 147, 38, TZ, 54); tzOval(142, 45, 3, 2, TZ, 0.3, Math.PI - 0.3, false, 55); tz(142, 43, 142, 44, mez(TZ, PZ, 0.4));
+  tzFlecha(152, 43, 159, 43, TZ);
+  R.numero('0.2', 151, 53, { fina: true, color: TZA, sombra: false });
+  tz(150, 54, 162, 54, mez(TZA, PZ, 0.35), 56);
+  tzOval(170, 43, 8, 6, TZR, 0, Math.PI * 2, false, 60); for (let y = 38; y <= 48; y++) R.pset(170 + (y & 2 ? 1 : 0), y, TZR);
+  tzOval(166, 41, 2, 1, TZR, 0, Math.PI, false, 61); tzOval(174, 41, 2, 1, TZR, 0, Math.PI, false, 62); tzOval(166, 45, 2, 1, TZR, Math.PI, Math.PI * 2, false, 63); tzOval(174, 45, 2, 1, TZR, Math.PI, Math.PI * 2, false, 64);
+  tz(178, 43, 182, 43, TZ, 67); tzFlecha(182, 43, 186, 38, TZ); tzFlecha(182, 43, 186, 48, TZ);
+  tz(189, 37, 191, 39, TZA, 65); tz(191, 39, 196, 33, TZA, 66);
+  R.numero('?', 189, 54, { fina: true, color: TZ, sombra: false });
+  // abajo a la izquierda: la máscara de Doom (capucha, frente, pómulos y barbilla) con los ojos rodeados en amarillo
+  tzOval(127, 66, 9, 8, TZ, Math.PI, Math.PI * 2, false, 70); tz(118, 66, 119, 78, TZ, 71); tz(136, 66, 135, 78, TZ, 72); tz(119, 78, 124, 84, TZ, 73); tz(135, 78, 130, 84, TZ, 74); tz(124, 84, 130, 84, TZ, 75);
+  tzOval(127, 64, 12, 11, mez(TZ, PZ, 0.35), Math.PI * 1.05, Math.PI * 1.95, true, 76); tz(115, 66, 117, 84, mez(TZ, PZ, 0.35), 77); tz(139, 66, 137, 84, mez(TZ, PZ, 0.35), 78);
+  tz(121, 69, 125, 69, TZ, 79); tz(129, 69, 133, 69, TZ, 80); tz(127, 71, 127, 77, mez(TZ, PZ, 0.3), 81); tz(122, 79, 132, 79, TZ, 82); for (let x = 123; x <= 131; x += 2) R.pset(x, 80, mez(TZ, PZ, 0.3));
+  tzOval(127, 69, 10, 3, TZA, 0, Math.PI * 2, false, 83);
+  tz(137, 60, 138, 56, TZA, 84); tzFlecha(138, 56, 140, 52, TZA);
+  // a la derecha: el péndulo del martillo, la espiral y Atom aplastado como un sello
+  tz(176, 55, 188, 55, TZ, 85); for (let x = 177; x <= 187; x += 3) R.pset(x + 1, 54, mez(TZ, PZ, 0.4)); R.disco(182, 57, 1, TZ);
+  const cabeza = (hx, hy, punteado) => { const c = punteado ? mez(TZ, PZ, 0.35) : TZ;
+    if (punteado) { for (let x = hx - 5; x <= hx + 5; x += 2) { R.pset(x, hy - 2, c); R.pset(x, hy + 2, c); } for (let y = hy - 2; y <= hy + 2; y += 2) { R.pset(hx - 5, y, c); R.pset(hx + 5, y, c); } return; }
+    tz(hx - 5, hy - 2, hx + 5, hy - 2, c, 86); tz(hx - 5, hy + 2, hx + 5, hy + 2, c, 87); R.linea(hx - 5, hy - 2, hx - 5, hy + 2, c); R.linea(hx + 5, hy - 2, hx + 5, hy + 2, c);
+    for (let x = hx - 3; x <= hx + 3; x += 2) R.pset(x, hy + ((x >> 1) & 1 ? 1 : 0), mez(TZ, PZ, 0.45)); };
+  for (let i = 0; i <= 12; i += 2) R.pset(Math.round(lerp(182, 175, i / 12)), Math.round(lerp(57, 69, i / 12)), mez(TZ, PZ, 0.35)); cabeza(175, 71, true);
+  tz(182, 57, 189, 69, TZ, 88); cabeza(189, 71, false);
+  tzOval(182, 57, 21, 21, TZA, 1.22, 1.92, true, 95); R.linea(190, 76, 188, 74, TZA); R.linea(190, 76, 188, 77, TZA); R.linea(174, 76, 176, 74, TZA); R.linea(174, 76, 176, 77, TZA);
+  // la espiral hipnótica: gira solo mientras Atom está hipnotizado (el giro se acumula, sin saltos)
+  const h0 = en('fijate1', 0.8337), h1 = en('fijate1', 0.9327) - 0.2, giro = -7 * (Math.max(h0, Math.min(h1, t)) - h0) + 0.4;
+  for (let k = 0; k < 32; k++) { const a = k * 0.5 + giro, r = k * 0.23; R.pset(Math.round(165 + Math.cos(a) * r), Math.round(81 + Math.sin(a) * r * 0.85), k < 4 ? TZ : TZB); }
+  // Atom (el símbolo del átomo: núcleo y dos órbitas) bajo el martillo, en el suelo de tiza
+  for (let k = 0; k < 3; k++) tzOval(195, 84, 7, 2.5, k ? TZ : TZB, 0, Math.PI * 2, false, 96 + k, k * Math.PI / 3); R.disco(195, 84, 1, TZA);
+  // el polvo de tiza en el canto de abajo (tramado) y unas motas que caen hacia la repisa
+  for (let y = y1 - 3; y <= y1; y++) for (let x = x0; x <= x1; x++) if (dz(x, y, (y - y1 + 4) * 0.12) && H(x, y, 99) > 0.35) R.pset(x, y, hex('#7a8c80'));
+  for (let k = 0; k < 7; k++) { const x = x0 + 6 + Math.floor(H(k, 1, 100) * (x1 - x0 - 12)), y = y1 - 4 + ((t * (2 + k % 3) + k * 1.3) % 5); R.pset(x, Math.round(y), hex('#c8d0c4')); }
+  // el brillo de la luna de la ventana: una banda diagonal tenue que barre la pizarra (lo de debajo se aclara, tramado)
+  const B = R.buf, cb = x0 - 30 + ((t * 9) % (x1 - x0 + 70));
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const a = 1 - Math.abs(x + (y - y0) * 0.6 - cb) / 12; if (a > 0 && dz(x, y, a * 0.7)) B[y * 320 + x] = mez(B[y * 320 + x], hex('#b8d8c8'), 0.18); }
+};
+// las motas de tiza en el aire delante de la pizarra y, en el golpe del martillo, la nube que se sacude del canto y la repisa
+const polvo5 = (t, golpe) => {
+  for (let k = 0; k < 6; k++) { const ph = (t * 0.12 + k / 6) % 1, x = 118 + ((k * 37) % 84) + Math.sin(t * 0.8 + k) * 3, y = 94 - ph * 60; if (ph > 0.1 && ph < 0.9 && H(k, Math.floor(t * 2), 7) > 0.3) R.pset(Math.round(x), Math.round(y), hex('#d8e0d0')); }
+  const u = (t - golpe) / 1.4; if (u <= 0 || u >= 1) return;
+  for (let k = 0; k < 34; k++) { const sx = 108 + H(k, 2, 110) * 102, vy = -4 - H(k, 3, 111) * 10, vx = (H(k, 4, 112) - 0.5) * 16;
+    const x = Math.round(sx + vx * u), y = Math.round(97 + vy * u * 2 + 26 * u * u * 2);
+    if (H(k, 5, 113) < u * 1.2) continue; R.pset(x, y, k % 3 ? hex('#e8eee0') : hex('#b8c4b4')); if (k % 4 === 0 && u < 0.5) R.pset(x + 1, y, hex('#c8d0c4')); }
+};
 const p5 = (t) => {
-  T.estudio(R, t, {});
+  T.estudio(R, t, { pizarra: pizarra5 });
+  polvo5(t, en('fijate1', 0.9327) + 0.34);
   const CAE = en('fijate1', 0.9327), GOLPE = CAE + 0.34, SUELTA = GOLPE + 0.75, ARRIBA = SUELTA + 0.15;
   // el martillo de juguete en lo alto de la estantería: se balancea más y más, y cae
   const bal = tramo(t, en('fijate1', 0.8264), CAE), osc = Math.sin(t * 7) * (0.5 + bal * 2.2);

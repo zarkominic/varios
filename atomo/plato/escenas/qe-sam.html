@@ -18,7 +18,8 @@
 // 6. el patio del monasterio (2021): los diez anillos salen en «Ten Rings» y suben en aro en «2021»;  7. el espacio:
 // los anillos mandan pulsos como un faro en «signal» y «beacon»; «?» en «nobody knowing»;  8. el reino cuántico (2023):
 // Scott y Cassie saltan a la puerta de luz en «got out»;  9. el garaje: crecen de golpe en «Hope» y «Cassie»; Cassie
-// luce su traje en «own suit»;  10. el cine (2026): en la pantalla, Cassie en «a shot of Cassie» y una flecha morada en
+// luce su traje en «own suit»;  10. el cine (2026): en la pantalla, Cassie (a escala 2, sin el recorte de la pantalla
+// mientras se escala) salta en la azotea y levanta los puños delante de la ciudad en «a shot of Cassie» y una flecha morada en
 // «comes»;  11. la azotea (2023): Kate se vuelve en «a face» y dispara en «Kate Bishop»;  12. el cuarto de una fan
 // (2021): corazones en «idolizing Hawkeye», la flecha de ventosa al póster y el salto en «apprentice»;  13. el rellano
 // (2023): Kamala llama en «went» y «looking», Kate abre en «to form» y celebran en «young heroes».
@@ -460,7 +461,7 @@ const p8 = (t) => {
 // ═══ 9 · EL GARAJE-LABORATORIO (2023): la plataforma se enciende; en «Hope» aparece un puntito rojo en el centro y
 //     Scott crece de golpe; en «Cassie» crece ella a su lado, con su traje; en «her own suit» Cassie levanta los brazos
 //     y Scott la señala, orgulloso ═══
-const OL = { encuadre: 'laboratorio', camara: 'general', relojes: [2021, 2022, 2023] };
+const OL = { encuadre: 'laboratorio', camara: 'general', relojes: [2021, 2022, 2023], esquinaLibre: true };
 const p9 = (t) => {
   const CRECE1 = en('antman', 0.1920), CRECE2 = en('antman', 0.2331), TRAJE = en('antman', 0.3047);
   const viaje = Math.min(tramo(t, S9, S9 + 0.4), 1 - tramo(t, en('antman', 0.2549), en('antman', 0.2853)));
@@ -499,8 +500,15 @@ const pantalla = (R, t, [x0, y0, x1, y1]) => {
   } else if (t < CORTE) {
     for (let y = y0; y <= y1; y++) { const v = (y - y0) / h; for (let x = x0; x <= x1; x++) R.pset(x, y, dz(x, y, v) ? hex('#e8907a') : hex('#8a6aa8')); }
     for (let k = 0; k < 14; k++) { const bx = x0 + k * 16, bh = 20 + Math.round(H(k, 5) * 34); R.rect(bx, y1 - bh, bx + 13, y1, hex('#3a2a4a')); for (let yy = y1 - bh + 3; yy < y1; yy += 4) for (let xx = bx + 2; xx < bx + 12; xx += 3) if (H(xx, yy) > 0.5) R.pset(xx, yy, hex('#f8d88a')); }
-    const sube = tramo(t, CASSIE + 0.2, CASSIE + 0.5);
-    AT.escalado(R, () => R.actor(EL.cassieQE, 5, 34, t, { dir: 1, brazos: sube > 0.5, sonrisa: true, quieto: true }), 26, 36, x0 + w / 2 - 26, y1 - 72 - Math.round(sube * 3), 2);
+    // primer término: el pretil de la azotea donde está Cassie (ladrillo con el filo encendido por el atardecer)
+    R.rect(x0, y1 - 9, x1, y1, hex('#2a1e36'));
+    for (let x = x0; x <= x1; x++) { R.pset(x, y1 - 9, hex('#e8a08a')); if (x % 2 === 0) R.pset(x, y1 - 8, hex('#a8708a')); if (H(x, 7) > 0.85) R.pset(x, y1 - 7, hex('#4a3456')); }
+    for (let y = y1 - 6; y <= y1; y += 2) for (let x = x0 + (y % 4 ? 0 : 3); x <= x1; x += 6) R.pset(x, y, hex('#1a1224'));
+    const sube = tramo(t, CASSIE + 0.2, CASSIE + 0.5), bote = Math.round(Math.sin(sube * Math.PI) * 4);
+    // escalado pinta en la esquina (0..26, 0..36) del búfer: con el recorte de la pantalla puesto saldría vacío
+    R.recorte(null);
+    AT.escalado(R, () => R.actor(EL.cassieQE, 5, 34, t, { dir: 1, brazos: sube > 0.5, sonrisa: true, quieto: true }), 26, 36, x0 + w / 2 - 26, y1 - 77 - bote, 2);
+    R.recorte([x0, y0, x1, y1]);
   } else {
     R.rect(x0, y0, x1, y1, hex('#0c0814'));
     const u = tramo(t, CORTE + 0.08, CORTE + 0.4), fx = Math.round(lerp(x0 - 10, x1 + 30, u)), fy = y0 + 52;

@@ -374,7 +374,9 @@ export function bostonDelante(R, t, o = {}) {
 //     en la mesa, sobres de semillas y una taza que humea. o.hoyo: el hoyo abierto con su montón; o.cofre 0–1: el cofre
 //     (PIEZAS_CF.cofre a escala 2; o.sinCaja) baja por el hoyo hasta el fondo; o.tapa 0–1: el hoyo se rellena de tierra
 //     removida (por omisión, tapado cuando o.cofre llega a 1); o.llave 0–1: la llave (a escala 2) sube desde el fondo
-//     del hoyo hasta asomar entera, con su destello; o.pala false quita la pala de juguete. Delante: la lupa y un lápiz.
+//     del hoyo hasta asomar entera, con su destello; o.pala false quita la pala de juguete; o.copaBaja (del 52): la planta
+//     más baja y tupida (tallo hasta y 38, ninguna hoja por encima de y 30: deja libre la barra del año). Delante: la lupa
+//     y un lápiz.
 //   'mapa': el mapa mural de Norteamérica a pantalla completa (un inserto, sin sitio para personajes): el mapa grabado
 //     de mapa() en su marco, con doce chinchetas, hilos rojos a cuatro fotos sujetas en el mar, uno de nuestros cuadros
 //     y la nota con los que faltan (número y «?»). o.puntos (0–12; 12 por omisión): cuántas chinchetas han caído;
@@ -4708,10 +4710,13 @@ function f_maceta(R, t, o = {}) {
   if (cof > 0) { PIEZAS_CF.cofre?.(R, cx, cy, { s: 2, sinCaja: !!o.sinCaja });
     if (tapa > 0) { const fondo = cy + 2; for (let x = cx - 29; x <= cx + 29; x++) { const sup = f_macSup(x), lim = lerp(fondo, sup - 1, tapa) + Math.sin(x * 0.5) * 1.5 * (1 - tapa); for (let y = Math.max(sup, Math.ceil(lim)); y <= fondo; y++) if (y > lim && (Math.abs(x - cx) > 26 || y < cy - 44)) pset(x, y, h(x, y, 131) < 0.3 ? F.tierraL : h(x, y, 132) < 0.4 ? F.tierra0 : hex('#6a4a2e')); } } }
   // las raíces y la planta: el tallo que se mece y sus hojas grandes
-  const px = 126; f_raices(R, px, M.tierra);
+  // (o.copaBaja, del 52: la planta más baja y tupida, con la copa por debajo de y 30, lejos de las cifras del año)
+  const px = 126, baja = !!o.copaBaja, cima = baja ? 38 : 26; f_raices(R, px, M.tierra);
   { const m = (y) => Math.sin(t * 1.2) * (M.tierra - y) * 0.035 + Math.sin(t * 2.1 + 1) * (M.tierra - y) * 0.012; let ax = px, ay = M.tierra + 1;
-    for (let y = M.tierra; y >= 26; y--) { const x = Math.round(px + Math.sin((M.tierra - y) * 0.05) * 5 + m(y)); rect(x - 2, y, x + 2, y, F.k); rect(x - 1, y, x + 1, y, F.hoja); pset(x - 1, y, F.hojaL); ax = x; ay = y; }
-    for (const [y, a, l] of [[60, -0.5, 30], [52, Math.PI + 0.45, 28], [42, -0.75, 26], [36, Math.PI + 0.7, 22], [30, -1.0, 12], [29, Math.PI + 1.0, 11]]) { const x = px + Math.sin((M.tierra - y) * 0.05) * 5 + m(y); f_hoja(R, x, y, a + Math.sin(t * 1.2 + y) * 0.05, l); }
+    for (let y = M.tierra; y >= cima; y--) { const x = Math.round(px + Math.sin((M.tierra - y) * 0.05) * 5 + m(y)); rect(x - 2, y, x + 2, y, F.k); rect(x - 1, y, x + 1, y, F.hoja); pset(x - 1, y, F.hojaL); ax = x; ay = y; }
+    const hojas = baja ? [[66, -0.42, 30], [62, Math.PI + 0.38, 29], [56, -0.55, 26], [51, Math.PI + 0.5, 24], [46, -0.6, 20], [43, Math.PI + 0.62, 18], [40, -0.85, 11], [39, Math.PI + 0.9, 10]]
+      : [[60, -0.5, 30], [52, Math.PI + 0.45, 28], [42, -0.75, 26], [36, Math.PI + 0.7, 22], [30, -1.0, 12], [29, Math.PI + 1.0, 11]];
+    for (const [y, a, l] of hojas) { const x = px + Math.sin((M.tierra - y) * 0.05) * 5 + m(y); f_hoja(R, x, y, a + Math.sin(t * 1.2 + y) * 0.05, l); }
     rect(ax - 1, ay - 3, ax + 1, ay - 1, F.hojaC); pset(ax, ay - 4, F.hojaC); }
   // la llavecita: o.llave 0–1 sube desde lo hondo hasta asomar entera por encima de la tierra, con su destello
   const ll = f_cl(o.llave ?? 0), lx = cx, ly = Math.round(lerp(M.tierra + 20, M.tierra - 6, ll));
@@ -4727,7 +4732,7 @@ function f_maceta(R, t, o = {}) {
   for (const [sx, sy, c, k] of [[246, 150, '#e8dcc0', 0], [262, 153, '#d8e8c8', 1]]) { rect(sx, sy - 22, sx + 15, sy, F.k); rect(sx + 1, sy - 21, sx + 14, sy - 1, hex(c)); rect(sx + 1, sy - 21, sx + 14, sy - 18, k ? F.hoja : F.rojo); disco(sx + 7, sy - 10, 3, k ? F.oro : hex('#f08aa8')); pset(sx + 7, sy - 10, k ? F.robleD : F.oroL); linea(sx + 7, sy - 6, sx + 7, sy - 3, F.hojaS); pset(sx + 8, sy - 5, F.hoja); rect(sx + 2, sy + 1, sx + 17, sy + 1, F.robleS); }
   { const tx = 38, ty = 150; rect(tx - 9, ty - 16, tx + 9, ty, F.k); rect(tx - 8, ty - 15, tx + 8, ty - 1, hex('#e8e4d8')); rect(tx - 8, ty - 15, tx - 6, ty - 1, F.blanco); rect(tx + 6, ty - 15, tx + 8, ty - 1, hex('#b8b4a8')); rect(tx - 8, ty - 9, tx + 8, ty - 7, hex('#3e6a9a')); rect(tx - 7, ty - 15, tx + 7, ty - 14, hex('#6a4a2e')); rect(tx + 10, ty - 12, tx + 13, ty - 5, F.k); rect(tx + 10, ty - 10, tx + 11, ty - 7, F.robleL); rect(tx - 8, ty + 1, tx + 12, ty + 1, F.robleS);
     for (let k = 0; k < 3; k++) { const u = (t * 0.4 + k / 3) % 1, x = Math.round(tx - 3 + k * 3 + Math.sin(u * 6 + k) * 2), y = Math.round(ty - 18 - u * 16); if (u < 0.85) { pset(x, y, F.blanco); pset(x, y - 1, hex('#e8f0f0')); if (u < 0.5) pset(x + 1, y, F.blanco); } } }
-  return { suelo: 150, mesa: 150, maceta: { cx: M.cx, y0: M.y0, y1: M.y1, x0: M.cx - 72, x1: M.cx + 72 }, tierra: M.tierra, hoyo: [cx, M.tierra], cofre: [cx, cy], cofreFondo: [cx, 134], llave: [lx, ly], llaveFuera: [lx, M.tierra - 6], planta: [px, 26], pala: [112, M.tierra + 5], libre: [[232, 60, 268, 120]] };
+  return { suelo: 150, mesa: 150, maceta: { cx: M.cx, y0: M.y0, y1: M.y1, x0: M.cx - 72, x1: M.cx + 72 }, tierra: M.tierra, hoyo: [cx, M.tierra], cofre: [cx, cy], cofreFondo: [cx, 134], llave: [lx, ly], llaveFuera: [lx, M.tierra - 6], planta: [px, cima], pala: [112, M.tierra + 5], libre: [[232, 60, 268, 120]] };
 }
 // por delante en la maceta de cerca: en el canto de la mesa, la lupa (con su reflejo que se mueve) y un lápiz
 function f_macetaDelante(R, t, o = {}) {
