@@ -1,6 +1,6 @@
 # Episodio 52 · Material para publicar
 
-**Duración:** {DURACION}.
+**Duración:** 14:30.
 - Un solo vídeo: audio principal en inglés (Supertonic 3, voz `M1`, a 0,95) y pista de audio en español (ZONOS3-Mini,
   voz `Rodrigo`).
 - Subtítulos en inglés y en español.
@@ -158,7 +158,12 @@ enlázalo en cada uno («Vídeo relacionado»).
 
 ## Avisos
 
-{AVISOS}
+**Título A/B:** la alternativa aprobada dice «32 personajes», pero el vídeo nombra a unos 36 confirmados y a 6 más que
+nadie confirma (Hulk, Wanda, Lobezno, Deadpool, Strange y Capitana Marvel). Con «32» el título promete una cifra que el
+vídeo no cuenta. Propongo no hacer la prueba A/B y quedarse con el título principal; si la quieres, se cuenta la cifra
+exacta antes de subirla.
+
+**Duración:** 14:30, más que el 8:30–9:30 de la guía; la decidió el guion aprobado (un personaje por tramo).
 
 **Para escuchar** (dudosas del control de la voz; casi todas son falsas alarmas de la grafía española, como «Dúmsdei»):
 - ES, frase 13: «y Namor» puede sonar junto, «inamor».
