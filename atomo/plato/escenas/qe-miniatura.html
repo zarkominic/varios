@@ -29,11 +29,11 @@ const dibujar = (t) => {
   T.portada(R, t, { mascara: 1, ojos: 1, encendido: [1, 1, 1] });
   // los lados, al doble, de pie en sus peanas (pies en y 138), mirando hacia la máscara
   halo(R, 70, 104, 46, 44, '#8ab8ff', 0.22);
-  figura(R, EL.steve, 50, 138, t, { dir: 1, dedo: true }, 2);
-  figura(R, EL.thor, 88, 138, t, { dir: 1, brazos: true }, 2);
+  figura(R, EL.steve, 38, 138, t, { dir: 1, sonrisa: true }, 2);
+  figura(R, EL.thor, 80, 138, t, { dir: 1, brazos: true }, 2);
   halo(R, 250, 104, 46, 44, '#ffe070', 0.22);
-  figura(R, EL.magneto, 234, 138, t, { dir: -1, brazos: true }, 2);
-  figura(R, EL.ciclope, 272, 138, t, { dir: -1, dedo: true }, 2);
+  figura(R, EL.magneto, 228, 138, t, { dir: -1, brazos: true }, 2);
+  figura(R, EL.ciclope, 274, 138, t, { dir: -1, sonrisa: true }, 2);
   for (const [clave, x, g] of ABAJO) {
     R.actor(EL[clave], x, 168, t, { dir: x + 7 < 160 ? 1 : -1, ...g });
     if (clave === 'johnny') for (let i = 0; i < 4; i++) { const f = (t * 3 + i / 4) % 1; R.pset(x + 7 + Math.round(Math.sin(t * 9 + i) * 2), Math.round(168 - 30 - f * 6), f < 0.5 ? hex('#ffd84a') : hex('#ff7a2a')); }
