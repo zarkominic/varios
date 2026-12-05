@@ -140,7 +140,21 @@ propios. La narración está hecha con voces sintéticas (IA).
 
 ## Shorts
 
-{SHORTS}
+Dos Shorts verticales (1080×1920) sacados del vídeo, con la imagen en cuadrado. Cada uno lleva la voz en inglés como
+pista principal, su pista en español (`-es.m4a`) y los subtítulos en los dos idiomas. Súbelos después del vídeo largo y
+enlázalo en cada uno («Vídeo relacionado»).
+
+### Short 1 · Doom no es Tony Stark · tramos 77.34-93.40, 123.36-151.25
+- **EN:** Doctor Doom Is Robert Downey Jr., but Not Tony Stark #Shorts
+- **ES:** Doctor Doom es Robert Downey Jr., pero no Tony Stark #Shorts
+- **EN:** Robert Downey Jr. was Iron Man for 11 years, and now he's Victor von Doom, and Marvel insists it isn't Tony Stark. So why does your brain still see him? Who's who in Avengers: Doomsday, in the linked video. #AvengersDoomsday #DoctorDoom #Marvel #ASKAtom #Shorts
+- **ES:** Robert Downey Jr. fue Iron Man durante 11 años y ahora es Victor von Doom, y Marvel insiste en que no es Tony Stark. ¿Por qué tu cerebro lo sigue viendo? Quién es quién en Avengers: Doomsday, en el vídeo enlazado. #AvengersDoomsday #DoctorDoom #Marvel #ASKAtom #Shorts
+
+### Short 2 · Magneto y la rana · tramos 542.29-548.15, 570.55-582.87, 600.00-630.32
+- **EN:** Magneto and the Frog That Floated Inside a Magnet #Shorts
+- **ES:** Magneto y la rana que flotó dentro de un imán #Shorts
+- **EN:** Xavier and Magneto are back in Doomsday, and Magneto's power has a grain of truth: in 1997 a live frog floated inside a magnet, unharmed. Who's who in Avengers: Doomsday, in the linked video. #AvengersDoomsday #XMen #Magneto #ASKAtom #Shorts
+- **ES:** Xavier y Magneto vuelven en Doomsday, y el poder de Magneto tiene algo de verdad: en 1997 una rana viva flotó dentro de un imán, sin un rasguño. Quién es quién en Avengers: Doomsday, en el vídeo enlazado. #AvengersDoomsday #XMen #Magneto #ASKAtom #Shorts
 
 ## Avisos
 
