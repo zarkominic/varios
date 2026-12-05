@@ -1174,6 +1174,11 @@ del 44.
   máscara. «DOOMSDAY» con `gb-mini-letras.js` sobre una franja oscurecida arriba.
 - **Título A/B con una cifra que no cuadra** [Seguro]: «32 Characters» se aprobó con el guion, pero el vídeo nombra
   unos 36 confirmados y 6 sin confirmar. Lección: contar los personajes en el guion antes de proponer una cifra.
-- **Pendiente para el próximo:** (1) meter en el workflow de pasadas la comprobación de `git diff` sobre los `*-comun.js`
+- **Los cortes de los Shorts, en silencios de LOS DOS idiomas** [Seguro]: los tramos elegidos por las frases inglesas
+  cortaban la pista española a mitad de frase (ZONOS3 parte las oraciones en otros sitios: «y si su cara te suena»
+  empezaba 1,3 s antes que «And if his face», y «…el Nobel de verdad» acababa 1,7 s después que «…the real Nobel»). El
+  Short 2 de Magneto y la rana se cambió por el de la capa de Duke: la rana sola duraba 32 s y con Magneto pasaba de 58.
+  Regla: elegir cada corte donde `palabras.en` y `palabras.es` están callados a la vez.
+- **Pendiente para el próximo:** (0) que `short.py` avise si un corte cae dentro de una palabra española; (1) meter en el workflow de pasadas la comprobación de `git diff` sobre los `*-comun.js`
   de otros episodios; (2) sigue pendiente `costura<ep>.mjs` dentro del workflow (del 49–51), aunque aquí bastó medir
   sobre los fotogramas; (3) partir en el guion los párrafos de más de ~40 s.

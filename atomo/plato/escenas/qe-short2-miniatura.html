@@ -9,25 +9,29 @@
 <body>
 <canvas id="lienzo"></canvas>
 <script type="module">
-// QE-SHORT2-MINIATURA · ep52, vertical («Magneto y la rana que flotó dentro de un imán»): lo que cuenta va en la columna
-// central (x 110–210). El agujero del imán por dentro, como en el plano de la rana (T.pausas 'iman' 'tubo'), y flotando
-// en el centro, donde flotó la rana, Magneto al doble con las manos alzadas, con un halo violeta y aros de campo que le rodean. La rana no sale: nada de animalitos
-// con cara en las miniaturas. Sin palabras, sin Atom.
+// QE-SHORT2-MINIATURA · ep52, vertical («la capa de invisibilidad de Duke, 2006»): lo que cuenta va en la columna
+// central (x 110–210). Los anillos de Duke vistos desde arriba con las ondas que los rodean (T.pausas 'duke' 'ondas', el
+// plano del vídeo) y, delante, Sue al doble, que se borra de abajo arriba en trama (la mitad de abajo ya es solo su
+// contorno azul claro): la idea del Short, ser invisible sin magia. Sin palabras, sin Atom.
 import * as T from '/atomo/plato/escenas/qe-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 import { figura, grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
-const { R } = await T.preparar('qe-rana');
+const { R } = await T.preparar('qe-invisible');
 const { hex } = R;
-const TM = 1.2, O = { encuadre: 'iman', camara: 'tubo', flota: 1 };
+const TM = 1.6, O = { encuadre: 'duke', camara: 'ondas' };
+const BY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], di = (x, y) => (BY[(y & 3) * 4 + (x & 3)] + 0.5) / 16;
 const dibujar = (t) => {
   T.pausas(R, t, O);
-  grado(R, { cx: 160, cy: 100, rx: 90, ry: 110, tinte: '#0a0614', f: 0.25, desde: 0.45, max: 0.7 });
-  halo(R, 160, 112, 50, 62, '#c8a0ff', 0.4);
-  // aros de campo magnético alrededor de él (elipses de puntos violetas y blancos)
-  for (const [rx, ry, c] of [[40, 16, '#e8d8ff'], [50, 22, '#b088f0'], [60, 28, '#8a5ac8']]) for (let a = 0; a < Math.PI * 2; a += 0.09) {
-    const x = Math.round(160 + Math.cos(a) * rx), y = Math.round(112 + Math.sin(a) * ry); if (Math.sin(a * 3) > -0.2) R.pset(x, y, hex(c)); }
-  figura(R, EL.magneto, 146, 150 + Math.round(Math.sin(t * 2) * 2), t, { dir: 1, brazos: true, enfado: true }, 2);
-  T.pausasDelante(R, t, O);
+  grado(R, { cx: 160, cy: 96, rx: 90, ry: 110, tinte: '#06101a', f: 0.15, desde: 0.5, max: 0.6 });
+  halo(R, 160, 140, 34, 34, '#a8e0ff', 0.18);
+  // Sue al doble en un búfer aparte: arriba se ve entera; de y 140 hacia abajo se borra en trama y queda su contorno
+  const fondo = R.buf.slice();
+  const b = figura(R, EL.sue, 146, 168, t, { dir: 1, sonrisa: true }, 2);
+  if (b) { const B = R.buf, FIL = hex('#c8f0ff');
+    for (let y = b.y0; y <= b.y1; y++) for (let x = b.x0; x <= b.x1; x++) { const i = y * 320 + x; if (B[i] === fondo[i]) continue;
+      const u = Math.max(0, Math.min(1, (y - 140) / 22)); if (u <= 0 || di(x, y) >= u) continue;
+      const borde = [i - 1, i + 1, i - 320, i + 320].some((j) => B[j] === fondo[j]);
+      B[i] = borde ? FIL : fondo[i]; } }
 };
 window.__frame = async () => { dibujar(TM); R.presentar(); };
 window.__listo = true;
