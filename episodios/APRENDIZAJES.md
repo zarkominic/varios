@@ -1179,6 +1179,17 @@ del 44.
   empezaba 1,3 s antes que «And if his face», y «…el Nobel de verdad» acababa 1,7 s después que «…the real Nobel»). El
   Short 2 de Magneto y la rana se cambió por el de la capa de Duke: la rana sola duraba 32 s y con Magneto pasaba de 58.
   Regla: elegir cada corte donde `palabras.en` y `palabras.es` están callados a la vez.
+- **Apoyo, profundidad y escala: lo vio el usuario, no la revisión** [Seguro] (05/12/2026): «a veces parecen atrás de las
+  bancas, o unos delante de otros, o flotando en el aire, así como el bus». En el gancho, el autobús escolar flota sobre
+  su sombra y apenas pasa de la cabeza de los padres. El detector nuevo encontró dos más en qe-dudas, que las tres
+  revisiones dejaron pasar: en el plano 9 (cine) dos personajes en el mismo sitio, y en el 15 dos personajes tapados
+  por el escritorio. Cambios:
+  - `R.actor` apunta su posición en `globalThis.__actores` solo si existe; sin él, pinta igual que antes;
+  - `medir-planos --comprobar` da SOLAPE: dos personajes en la misma línea de suelo (±4 px) a menos de 9 px en x;
+  - el fallo 9 de NIVEL-RESUMEN («Apoyo, profundidad y escala»);
+  - la regla, en los dos workflows;
+  - el paso 3b del revisor de calidad: `--comprobar` del lote y repaso de la mitad de abajo de cada plano.
+  El autobús (un objeto, no un actor) solo lo ven los ojos: por eso el paso 3b.
 - **Pendiente para el próximo:** (0) que `short.py` avise si un corte cae dentro de una palabra española; (1) meter en el workflow de pasadas la comprobación de `git diff` sobre los `*-comun.js`
   de otros episodios; (2) sigue pendiente `costura<ep>.mjs` dentro del workflow (del 49–51), aunque aquí bastó medir
   sobre los fotogramas; (3) partir en el guion los párrafos de más de ~40 s.

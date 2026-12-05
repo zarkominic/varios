@@ -470,8 +470,8 @@ ir más rápido, reparte los grupos en 3 llamadas a la vez, con grupos distintos
    En el 11 entregado había 9 fundidos ROTOS (18–48 % del cuadro) en 7 escenas, y nadie los vio.
 
    Y la red barata de lo grosero: `node atomo/herramientas/medir-planos.mjs <ep> --comprobar` (unos 5 min, sin
-   agentes) da sospechas de zonas de un color, planos quietos, detalle detrás de Atom, planos repetidos seguidos y
-   errores de página. Ojo: está calibrada para que el 11 casi no dé ninguna y en el 12, antes de la calidad, no dio
+   agentes) da sospechas de zonas de un color, planos quietos, detalle detrás de Atom, planos repetidos seguidos,
+   personajes que se pisan en la misma línea de suelo (SOLAPE, desde el 52) y errores de página. Ojo: está calibrada para que el 11 casi no dé ninguna y en el 12, antes de la calidad, no dio
    ninguna; los fallos de criterio (poco detalle, brazos, orden de dibujo) solo los ven tus ojos y los agentes.
 2. Con lo que ya sabes (fundidos ROTOS, sospechas de `--comprobar` que se confirmen, los «fondo local» y los fallos de
    decorado que dejaron en sus avisos las pasadas de movimiento y decorados), apunta un fallo concreto por plano, con

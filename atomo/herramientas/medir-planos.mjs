@@ -19,7 +19,9 @@
 // - QUIETO: el % de píxeles que cambian entre el inicio y el final del plano;
 // - ATOM: los píxeles con borde (cambio fuerte de color con el vecino) en las esquinas de la zona de Atom, fuera de su
 //   disco: algo con detalle detrás de Atom;
-// - REPITE: dos planos de la misma escena o de escenas seguidas con el centro casi igual en miniatura (40×22).
+// - REPITE: dos planos de la misma escena o de escenas seguidas con el centro casi igual en miniatura (40×22);
+// - SOLAPE (desde el 52): dos personajes en la misma línea de suelo (±4 px) a menos de 9 px en x, con lo que uno tapa
+//   medio cuerpo del otro (lo apunta R.actor de pixel-chibi.js en globalThis.__actores).
 // La hoja tiene una fila por plano y tres columnas: inicio (+0,4 s, ya fuera del fundido de 0,35 s), centro y final
 // (−0,35 s), a 640×360 (2 px por píxel del lienzo) y con su etiqueta; con más de 5 planos se parte en varias imágenes (-1,
 // -2…) para que ninguna pase de 2000 px; con cartela de año, su fila dice «cartela» y «plano N» es la entrada N de
@@ -80,7 +82,7 @@ const lienzo = (t) => pg.evaluate(async (t) => {
 }, t);
 let rotos = 0;
 // --comprobar: las medidas de un fotograma (RGB 320×180)
-const UMB = { liso: 30, mancha: 100, quieto: 1, atom: 120, repite: 3 };
+const UMB = { liso: 30, mancha: 100, quieto: 1, atom: 120, repite: 3, solape: 9 };
 const enCalma = (x, y) => (x >= 278 && y <= 44) || (x >= 20 && x <= 170 && y <= 14);
 function liso(F) {
   const B = 8, nx = 40, ny = 22, lisos = new Uint8Array(nx * ny); let total = 0, n = 0;
@@ -156,6 +158,12 @@ for (const id of ids) {
       if (l.pct > UMB.liso || l.mayor > UMB.mancha) sospechas.push(`LISO    ${n}: ${l.pct.toFixed(0)} % del cuadro en bloques de un color, mancha de ${l.mayor} bloques (t=${m.toFixed(2)})`);
       if (q < UMB.quieto) sospechas.push(`QUIETO  ${n}: solo cambia el ${q.toFixed(1)} % entre el inicio y el final`);
       if (at > UMB.atom) sospechas.push(`ATOM    ${n}: ${at} píxeles con borde detrás de Atom (t=${m.toFixed(2)})`);
+      // SOLAPE (desde el 52, el usuario: «unos delante de otros»): dos personajes en la misma línea de suelo (±4 px) cuyos
+      // cuerpos de 15 px se pisan en más de 6 px; abrazos y apretones de manos quedan a 9 px o más y no saltan
+      const act = await pg.evaluate(async (t) => { globalThis.__actores = []; await window.__frame(t); const a = globalThis.__actores; globalThis.__actores = null; return a; }, m);
+      const pis = []; for (let u = 0; u < act.length; u++) for (let v = u + 1; v < act.length; v++) { const A = act[u], B = act[v];
+        if (Math.abs(A.suelo - B.suelo) <= 4 && Math.abs(A.x - B.x) < UMB.solape) pis.push(`x ${A.x} y ${B.x}, suelo ${A.suelo}`); }
+      if (pis.length) sospechas.push(`SOLAPE  ${n}: ${pis.length} pares de personajes que se pisan (${pis.slice(0, 3).join('; ')}) (t=${m.toFixed(2)})`);
       firmas.push({ n, f: miniatura(M), t: m, e: ids.indexOf(id) });
     }
     if (errores.length) sospechas.push(`ERROR   ${id}: ${errores.join(' | ')}`);

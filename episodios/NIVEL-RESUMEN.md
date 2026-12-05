@@ -49,6 +49,19 @@ cuesta después una ronda de revisor, escéptico y pulido:
    la hoja a 640 px. Es el fallo que más salió en el 13 (21 de 96). Lo importante del plano se ve sin buscarlo: más
    grande, más cerca, con contraste o con un filo claro.
 
+9. **Apoyo, profundidad y escala (regla del usuario, 05/12/2026, tras el 52: «aveces parecen atrás de las bancas, o unos
+   delante de otros, o flotando en el aire, así como el bus»):**
+   - **Apoyo:** los pies, las ruedas y las patas tocan el suelo, con la sombra pegada debajo. Ni un hueco de 1 px entre la
+     rueda y su sombra (el autobús del gancho del 52 flotaba sobre su propia sombra). Quien se sienta, en el asiento.
+   - **Profundidad:** quien está más cerca tiene los pies más abajo. Si alguien va detrás de un banco, una mesa o una
+     valla, se le tapan las piernas y asoman la cabeza y los hombros; si va delante, el mueble se pinta antes que él.
+     Nadie queda tapado del todo por un mueble (en el 52, dos guionistas detrás de un escritorio).
+   - **Nadie encima de nadie:** dos personajes en la misma línea de suelo, a 10 px o más en x (15 px de cuerpo), salvo un
+     abrazo o un apretón de manos. En el 52, en el cine, dos personajes en el mismo sitio parecían uno solo.
+     `medir-planos.mjs --comprobar` lo mide (SOLAPE).
+   - **Escala:** un autobús mide al menos el doble que un chibi, una puerta 1,3 veces, un coche lo mismo de alto. En el
+     52 el autobús escolar apenas pasaba de la cabeza de los padres.
+
 En el 13, la calidad suspendió 47 de los 102 planos del borrador, con 96 fallos: algo que no se lee 21, quieto 15,
 composición repetida 13, zonas casi lisas 13, brazos 11, orden de dibujo 6, letras 4. Son los que hay que mirar antes de
 entregar un borrador.

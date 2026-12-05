@@ -950,6 +950,9 @@ export function conChibi(R) {
     if (toc) { const [g, dy] = TOCADOS[toc]; dibujo(g, x, yH + dy, dir, pal); }
     if (def.delante) def.delante(ctx);
     if (salto > 0) for (let i = -5; i <= 5; i++) if (Math.abs(i) > 2 - salto * 0.2) pset(x + 7 + i, suelo + 1, COL.mad1);
+    // ep52: con globalThis.__actores (lo pone medir-planos --comprobar), apunta dónde queda cada actor pintado en la
+    // pantalla (no en búferes aparte), para medir los que se pisan unos a otros
+    if (globalThis.__actores && R.buf === R.PANT) globalThis.__actores.push({ x: Math.round(x), suelo: Math.round(suelo - salto), yH: Math.round(yH) });
     return { cabeza: [x + 7, yH], mano: sostiene ?? [dir > 0 ? x + 15 : x, yH - 4] };
   };
 
