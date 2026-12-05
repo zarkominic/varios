@@ -1146,3 +1146,34 @@ del 44.
 - **Pendiente para el próximo:** (1) sigue pendiente lo del 50: que la calidad copie el último plano a la pausa que lo
   congela, o que `costura<ep>.mjs` entre en el workflow; (2) `titulos.py` en el paso del guion; (3) en un episodio de
   franquicia, la miniatura se compone a la vez que el P1 del gancho, no después.
+
+## Episodio 52 · Avengers: Doomsday, quién es quién (05/12/2026)
+
+- **Producción** [Seguro]: 14:30, 16 escenas, 169 planos. −14,1/−14,0 LUFS; efectos el 51 % del tiempo (todas las
+  escenas entre el 36 y el 66 %); voz 15,4 dB sobre los efectos (p10 10,0); 244/253 subtítulos, 0 fuera de norma.
+  Render en 7,6 min. Calidad: 69 de 169 planos suspendidos en la revisión completa, 69 → 0 en una ronda de pulido (29
+  agentes, ~6,2 M de tokens, 2 h 50 min). Después, --comprobar dio 2 sospechas de Atom (irrelevantes por el canon del
+  43) y 3 fundidos en REVISAR (3–8 %, animación).
+- **Supertonic corta los párrafos de ~45 s o más** [Seguro]: en inglés la voz se comía el final. Arreglo: partir esas
+  filas del guion en dos antes de locutar.
+- **Los golpes de la banda, con el desfase sacado de `linea.json`** [Seguro]: `'marca+offset'` se mide desde la marca
+  de la escena; el tiempo de la palabra sale de `palabras.en` (global) menos el inicio de la escena y la marca.
+- **La calidad tocó un decorado de otro episodio para todos** [Seguro]: un pulidor cambió las lámparas y la esquina del
+  laboratorio del lago de `do-comun.js` sin opción, y eso cambiaba do-snap y do-steve del 19. Se pasó a
+  `o.esquinaLibre` (solo qe-sam lo pide). Lo demás que añadió en do-comun y cf-comun ya iba con opciones (`picado`,
+  `alasBajas`, `textura`, `tranquila`, `copaBaja`). Regla: en un `*-comun.js` de otro episodio, todo cambio va detrás de
+  una opción nueva con el valor por omisión intacto; revisar `git diff` de esos archivos tras cada pasada.
+- **Fallos de decorados ajenos esquivados desde la escena** [Seguro]: en dd-comun, el «vestibulo mapa» enciende las
+  `fechas` en otro orden, y las ruinas de Wundagore lanzan relámpagos solos (el corte se movió a 21,45 s).
+- **Costuras** [Seguro]: las cinco escenas que siguen el plano de la anterior (doom→caras, sam→hormiga,
+  fantasticos→invisible, xmen→rana, mutantes→teleporte) quedaron en 102–432 px de diferencia entre el fotograma antes
+  y después del corte, medidas sobre los fotogramas del render. El agente de qe-xmen dejó el plano 16 sin tocar porque
+  qe-rana lo congela. Lo pendiente del 50/51 se cumplió esta vez por cuidado de los agentes, no por el workflow.
+- **Miniatura** [Seguro]: sale del P1 del gancho (`T.preparar('qe-gancho')` y `T.portada`), sin Atom. Los equipos de
+  los lados al doble; los 4 Fantásticos a escala 1 en la peana de abajo, porque al doble tapaban la barbilla de la
+  máscara. «DOOMSDAY» con `gb-mini-letras.js` sobre una franja oscurecida arriba.
+- **Título A/B con una cifra que no cuadra** [Seguro]: «32 Characters» se aprobó con el guion, pero el vídeo nombra
+  unos 36 confirmados y 6 sin confirmar. Lección: contar los personajes en el guion antes de proponer una cifra.
+- **Pendiente para el próximo:** (1) meter en el workflow de pasadas la comprobación de `git diff` sobre los `*-comun.js`
+  de otros episodios; (2) sigue pendiente `costura<ep>.mjs` dentro del workflow (del 49–51), aunque aquí bastó medir
+  sobre los fotogramas; (3) partir en el guion los párrafos de más de ~40 s.
