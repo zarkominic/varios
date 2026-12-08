@@ -1190,6 +1190,13 @@ del 44.
   - la regla, en los dos workflows;
   - el paso 3b del revisor de calidad: `--comprobar` del lote y repaso de la mitad de abajo de cada plano.
   El autobús (un objeto, no un actor) solo lo ven los ojos: por eso el paso 3b.
-- **Pendiente para el próximo:** (0) que `short.py` avise si un corte cae dentro de una palabra española; (1) meter en el workflow de pasadas la comprobación de `git diff` sobre los `*-comun.js`
+- **El 52 se publica tal cual** (el usuario, 08/12/2026: «no arregles el 52, déjalo el aprendizaje para el 53»): el
+  autobús y los dos SOLAPE de qe-dudas se quedan; la regla nueva se estrena en el 53.
+- **Voz inglesa: sigue Supertonic 3 `M1`** (el usuario, 08/12/2026: «deja las voces como estaban»). Se buscaron
+  alternativas gratis para uso comercial y sin tarjeta gráfica (Phonon 31M, Pocket TTS, Qwen3-TTS); ninguna es mejor de
+  forma clara en las medidas (Supertonic 4,47 de UTMOS, a la par que las mejores). No se vuelve a proponer sin un motivo
+  nuevo (una queja concreta del público o que Supertonic deje de mantenerse).
+- **Pendiente para el próximo:** (A) en el 53, estrenar el fallo 9 (apoyo, profundidad y escala): SOLAPE en
+  `--comprobar` antes de la calidad y el paso 3b del revisor; mirar a mano los vehículos y los muebles; (0) que `short.py` avise si un corte cae dentro de una palabra española; (1) meter en el workflow de pasadas la comprobación de `git diff` sobre los `*-comun.js`
   de otros episodios; (2) sigue pendiente `costura<ep>.mjs` dentro del workflow (del 49–51), aunque aquí bastó medir
   sobre los fotogramas; (3) partir en el guion los párrafos de más de ~40 s.
