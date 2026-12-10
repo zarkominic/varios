@@ -1,7 +1,7 @@
 {
  "serie": "ASK Atom",
  "numero": 53,
- "estado": "v1",
+ "estado": "v3",
  "formato": "16:9",
  "rotulos": false,
  "titulo": {
@@ -52,23 +52,32 @@
     {
      "n": 1,
      "marca": "promesa",
-     "es": "Una arqueóloga dice que la tumba perdida de Alejandro Magno está debajo de un parque.",
-     "en": "An archaeologist says Alexander the Great's lost tomb is under a city park.",
+     "es": "El cuerpo de Alejandro Magno fue robado, y hoy su tumba perdida podría estar debajo de un parque.",
+     "en": "Alexander the Great's body was stolen, and his lost tomb may lie under a park.",
      "visual": "H: PRIMER PLANO = la miniatura: el parque de Shallalat arriba, con palmeras, un banco y niños jugando; debajo, en corte, la excavación de diez metros con su escalera y los cimientos enormes de caliza iluminados por un farol; golpe en «parque»."
     },
     {
      "n": 2,
-     "marca": "paseas",
-     "es": "Imagina que paseas por Alejandría, en Egipto, una tarde cualquiera, entre el ruido de los coches, las palmeras y los niños que juegan en unos jardines llamados Shallalat. Y justo debajo de tus pies, al fondo de una excavación de unos diez metros que un equipo griego lleva casi veinte años cavando, asoman los cimientos de piedra de un edificio enorme, casi cuadrado, de unos cuarenta metros por lado, que nadie había visto desde hacía muchísimos siglos.",
-     "en": "Picture yourself strolling through Alexandria, in Egypt, on an ordinary afternoon, among the noise of the traffic, the palm trees and the kids playing in a park called the Shallalat Gardens. And right under your feet, at the bottom of a pit some ten meters deep that a Greek team has been digging for almost twenty years, lie the stone foundations of a huge, almost square building, about forty meters on each side, that nobody had seen for many, many centuries.",
-     "visual": "H: Alejandría de hoy, la calle con coches y palmeras junto a la verja del parque; la cámara baja por la excavación hasta los cimientos y el túnel medio inundado, con el polvo flotando en la luz del farol."
+     "marca": "camino",
+     "es": "Imagina un camino polvoriento de Siria, en el año 321 antes de Cristo, por el que avanza despacio un pequeño templo de oro sobre ruedas, con columnas, campanillas que suenan a cada paso y sesenta y cuatro mulas tirando de él. La gente de los pueblos sale corriendo a verlo pasar, porque dentro va el hombre que conquistó medio mundo antes de cumplir treinta y tres años.",
+     "en": "Picture a dusty road in Syria, in the year 321 BC, along which a small golden temple on wheels is slowly rolling, with columns, little bells that ring with every step and sixty-four mules pulling it. People from the villages come running out to watch it pass, because inside lies the man who conquered half the known world before he turned thirty-three.",
+     "visual": "G: 321 a. C., un camino polvoriento de Siria al atardecer: el carro de oro (un pequeño templo con columnas y campanillas, a su escala: el doble de un chibi o más, ruedas en el suelo con su sombra) avanza tirado por una larga fila de mulas; la gente sale de un pueblo de adobe a verlo pasar.",
+     "es_voz": "Imagina un camino polvoriento de Siria, en el año trescientos veintiuno antes de Cristo, por el que avanza despacio un pequeño templo de oro sobre ruedas, con columnas, campanillas que suenan a cada paso y sesenta y cuatro mulas tirando de él. La gente de los pueblos sale corriendo a verlo pasar, porque dentro va el hombre que conquistó medio mundo antes de cumplir treinta y tres años.",
+     "en_voz": "Picture a dusty road in Syria, in the year three twenty-one B.C., along which a small golden temple on wheels is slowly rolling, with columns, little bells that ring with every step and sixty-four mules pulling it. People from the villages come running out to watch it pass, because inside lies the man who conquered half the known world before he turned thirty-three."
     },
     {
      "n": 3,
+     "marca": "jinetes",
+     "es": "Ese carro tenía que llevarlo, casi con seguridad, a casa, a Macedonia, pero en algún punto del camino gira hacia el sur, hacia Egipto, mientras unos hombres enviados por el regente del imperio lo persiguen para detenerlo. Pero no lo consiguen, porque en Siria le sale al encuentro un ejército entero, y al frente de ese ejército va uno de los amigos de juventud de Alejandro.",
+     "en": "That carriage was almost certainly meant to take him home to Macedonia, but somewhere along the way it turns south, toward Egypt, while men sent by the regent of the empire chase after it to stop it. But they fail, because in Syria a whole army comes out to meet it, and at the head of that army rides one of Alexander's boyhood friends.",
+     "visual": "G y B: en un cruce, el carro gira hacia el sur (en el mapa, la ficha del carro tuerce hacia Egipto); a lo lejos, jinetes que galopan levantando polvo; en lo alto de una loma aparece una fila de soldados con lanzas, y delante, de espaldas y a contraluz, un jinete con capa (sin cara: es el ladrón en secreto)."
+    },
+    {
+     "n": 4,
      "marca": "calliope",
-     "es": "Ella se llama Calliope Limneos-Papakosta, y está convencida de que ese edificio era el Sema, el mausoleo donde durante siglos descansó el hombre que conquistó medio mundo antes de cumplir treinta y tres años; un cuerpo tan valioso que hasta uno de sus amigos de juventud lo robó, y que hace más de mil seiscientos años desapareció sin dejar rastro.",
-     "en": "Her name is Calliope Limneos-Papakosta, and she's convinced that building was the Sema, the mausoleum where, for centuries, lay the man who conquered half the known world before he turned thirty-three; a body so precious that even one of his boyhood friends stole it, and that, more than sixteen hundred years ago, vanished without a trace.",
-     "visual": "H y G: la arqueóloga (chibi, sombrero de ala y farol) junto a los cimientos mira el hueco del centro; detrás, como un recuerdo dorado, el carro de oro que se desvanece en arena."
+     "es": "Ese amigo se lleva el cuerpo a Egipto, y durante siglos reyes y emperadores bajan a verlo a su tumba de Alejandría, hasta que, hace más de mil seiscientos años, la tumba desaparece y nadie vuelve a saber dónde está. Y este año, en unos jardines de Alejandría llamados Shallalat, entre palmeras y niños jugando, una arqueóloga griega, Calliope Limneos-Papakosta, ha anunciado que en los cimientos de un edificio enorme, al fondo de una excavación de diez metros, está por fin el mausoleo perdido.",
+     "en": "That friend takes the body to Egypt, and for centuries kings and emperors go down to see it in its tomb in Alexandria, until, more than sixteen hundred years ago, the tomb vanishes and nobody ever knows where it is again. And this year, in a park in Alexandria called the Shallalat Gardens, among palm trees and kids at play, a Greek archaeologist, Calliope Limneos-Papakosta, announced that the lost mausoleum lies at last in the foundations of a huge building, at the bottom of a pit ten meters deep.",
+     "visual": "H: Alejandría de hoy: la calle con coches y palmeras junto a la verja de Shallalat; la cámara baja por la excavación hasta los cimientos y el túnel medio inundado; la arqueóloga (chibi, sombrero de ala y farol) junto al hueco del centro."
     }
    ]
   },
@@ -82,11 +91,11 @@
    "produccion": "",
    "frases": [
     {
-     "n": 4,
+     "n": 5,
      "marca": "primero",
-     "es": "Pero para saber si de verdad es él, primero tienes que saber quién fue y por qué su cuerpo valía tanto, así que hoy te voy a contar su vida entera, desde el principio. Y guárdate el nombre de ese amigo, Ptolomeo, porque al final vamos a volver a él y a este parque.",
-     "en": "But to know whether it's really him, you first need to know who he was and why his body was worth so much, so today I'm going to tell you his whole life, from the very beginning. And hold on to that friend's name, Ptolemy, because at the end we're coming back to him, and to this park.",
-     "visual": "I y B: Atom en su estudio despliega el gran mapa de Grecia a la India sobre la mesa y pone una ficha con una corona en Macedonia; con la otra mano deja en la esquina una ficha pequeña con un sol de Egipto («guárdate a Ptolomeo»)."
+     "es": "Pero para saber si tiene razón, primero tienes que saber quién fue Alejandro, por qué su cuerpo valía tanto como para robarlo y quién se atrevió a hacerlo, así que hoy te voy a contar su vida entera, desde el principio. Y presta atención a cada amigo que aparezca, porque uno de ellos es el ladrón.",
+     "en": "But to know whether she's right, you first need to know who Alexander was, why his body was worth so much that someone stole it, and who dared to do it, so today I'm going to tell you his whole life, from the very beginning. And pay attention to every friend who shows up, because one of them is the thief.",
+     "visual": "I y B: Atom en su estudio despliega el gran mapa de Grecia a la India sobre la mesa y pone una ficha con una corona en Macedonia; luego coloca en fila, boca abajo, unas fichas pequeñas con siluetas de amigos (los sospechosos) y le da la vuelta a una con un interrogante pintado."
     }
    ]
   },
@@ -100,7 +109,7 @@
    "produccion": "",
    "frases": [
     {
-     "n": 5,
+     "n": 6,
      "marca": "nace",
      "es": "Alejandro nace en el verano del 356 antes de Cristo en Pela, la capital de Macedonia, un reino de montañas y caballos al norte de Grecia al que muchos griegos del sur miraban por encima del hombro. Su padre, el rey Filipo, casi siempre está lejos, en alguna guerra, y su madre, Olimpia, le repite desde la cuna que por sus venas corre la sangre de Aquiles, el héroe de las historias que se contaban junto al fuego.",
      "en": "Alexander is born in the summer of 356 BC in Pella, the capital of Macedonia, a kingdom of mountains and horses to the north of Greece that many southern Greeks looked down on. His father, King Philip, is almost always far away at some war, and his mother, Olympias, tells him from the cradle that the blood of Achilles runs in his veins, the hero of the stories told around the fire.",
@@ -110,14 +119,14 @@
      "en_voz": "Alexander is born in the summer of three fifty-six B.C. in Pella, the capital of Macedonia, a kingdom of mountains and horses to the north of Greece that many southern Greeks looked down on. His father, King Philip, is almost always far away at some war, and his mother, Olympias, tells him from the cradle that the blood of Achilles runs in his veins, the hero of the stories told around the fire."
     },
     {
-     "n": 6,
+     "n": 7,
      "marca": "llanura",
      "es": "Imagina a ese niño en la llanura donde su padre está probando un caballo negro enorme que un comerciante quiere venderle y que no deja que nadie lo monte, hasta que el rey, harto, ordena que se lo lleven. Pero Alejandro se ha fijado en algo que los mayores no ven, que el caballo se asusta de su propia sombra, así que le gira la cabeza hacia el sol y, cuando la sombra queda detrás, se sube a su lomo. Ese caballo se llamaba Bucéfalo, y desde aquel día ya nunca se separaron.",
      "en": "Picture that boy on the plain where his father is trying out an enormous black horse a dealer wants to sell him, one that won't let anyone mount it, until the king, fed up, orders it taken away. But Alexander has noticed something the grown-ups can't see, that the horse is frightened of its own shadow, so he turns its head toward the sun and, once the shadow falls behind it, climbs onto its back. That horse was called Bucephalus, and from that day on, they were never apart.",
      "visual": "A: la llanura junto al palacio: Filipo y un comerciante con el caballo negro, que se encabrita y no deja que nadie lo monte; el niño Alejandro le gira la cabeza hacia el sol, la sombra queda detrás y él sube; gag de la sombra: Atom se asusta de la suya y se gira hacia el sol."
     },
     {
-     "n": 7,
+     "n": 8,
      "marca": "fijate",
      "es": "Y fíjate en esto, porque aquel niño acertó. Un caballo tiene los ojos a los lados de la cabeza y ve casi todo lo que le rodea, pero le cuesta calcular a qué distancia está cada cosa y tarda en acostumbrarse a los cambios de luz; así que, para un animal que en la naturaleza sobrevive huyendo, una mancha oscura que se mueve a sus pies puede ser un depredador. Con el sol de frente, la sombra desaparece, y el miedo con ella.",
      "en": "And notice this, because that boy got it right. A horse has its eyes on the sides of its head and sees almost everything around it, but it struggles to judge how far away things are and is slow to adjust to changes in light; so, for an animal that survives in the wild by running away, a dark shape moving at its feet could be a predator. With the sun in front, the shadow disappears, and the fear goes with it.",
@@ -136,14 +145,14 @@
    "produccion": "",
    "frases": [
     {
-     "n": 8,
+     "n": 9,
      "marca": "trece",
      "es": "Cuando cumple trece años, su padre le busca el mejor maestro posible, el filósofo Aristóteles, y lo manda con otros chicos nobles a estudiar a Mieza, un santuario entre bosques y cuevas, lejos del palacio. Allí, entre lecciones de medicina, de plantas y de poesía, crece a su lado, según se cree, Hefestión, que será como su hermano, y de su maestro se lleva algo que guardará toda su vida: una Ilíada corregida por Aristóteles que, según cuentan, tenía cada noche debajo de la almohada, junto a un puñal.",
      "en": "When he turns thirteen, his father finds him the best teacher there is, the philosopher Aristotle, and sends him with other noble boys to study at Mieza, a sanctuary among woods and caves, far from the palace. There, between lessons in medicine, plants and poetry, Hephaestion, it's believed, grows up at his side, and he'll be like a brother to him, and from his teacher he takes something he'll keep his whole life: a copy of the Iliad corrected by Aristotle, which, they say, he kept every night under his pillow, next to a dagger.",
      "visual": "A: Mieza: el santuario entre bosques y cuevas; Aristóteles con un rollo y una planta; los chicos alrededor, Hefestión al lado de Alejandro; gag de la almohada: Atom intenta dormir sobre un rollo enorme que se le desenrolla."
     },
     {
-     "n": 9,
+     "n": 10,
      "marca": "banquete",
      "es": "Pero a los dieciocho, después de mandar una de las alas del ejército de su padre en la batalla de Queronea, Alejandro choca con él. Imagina el banquete de la nueva boda de Filipo, en el 337 antes de Cristo, cuando el tío de la novia brinda por que nazca por fin un heredero «legítimo» y Alejandro le lanza su copa; su padre se levanta tambaleándose, tropieza y cae, y su hijo le suelta delante de todos que quiere cruzar a Asia y no es capaz de pasar de un diván a otro. Poco después, por ponerse de su lado, destierran a varios amigos suyos, entre ellos a un joven diez años mayor llamado Ptolomeo.",
      "en": "But at eighteen, after commanding one wing of his father's army at the battle of Chaeronea, Alexander clashes with him. Picture the banquet for Philip's new wedding, in 337 BC, when the bride's uncle toasts to a 'legitimate' heir at last and Alexander throws his cup at him; his father gets up, swaying, trips and falls, and his son tells everyone that this man wants to cross into Asia and can't even make it from one couch to the next. Soon after, several of his friends are banished for taking his side, among them a young man ten years older named Ptolemy.",
@@ -164,7 +173,7 @@
    "produccion": "",
    "frases": [
     {
-     "n": 10,
+     "n": 11,
      "marca": "egas",
      "es": "Un año después, en el 336 antes de Cristo, Filipo entra en el teatro de Egas para celebrar la boda de su hija, rodeado de invitados de toda Grecia, y uno de sus propios guardaespaldas lo mata delante de todos. Imagina a Alejandro esa tarde: tiene veinte años, el reino entero lo mira, en las ciudades griegas ya celebran que Macedonia se hunda, y él tiene unas pocas semanas para demostrar que no es un niño.",
      "en": "A year later, in 336 BC, Philip walks into the theater at Aegae to celebrate his daughter's wedding, surrounded by guests from all over Greece, and one of his own bodyguards kills him in front of everyone. Picture Alexander that afternoon: he's twenty, the whole kingdom is watching him, the Greek cities are already celebrating Macedonia's fall, and he has just a few weeks to prove he's not a boy.",
@@ -174,14 +183,14 @@
      "en_voz": "A year later, in three thirty-six B.C., Philip walks into the theater at Aegae to celebrate his daughter's wedding, surrounded by guests from all over Greece, and one of his own bodyguards kills him in front of everyone. Picture Alexander that afternoon: he's twenty, the whole kingdom is watching him, the Greek cities are already celebrating Macedonia's fall, and he has just a few weeks to prove he's not a boy."
     },
     {
-     "n": 11,
+     "n": 12,
      "marca": "diogenes",
      "es": "Y lo demuestra con mano dura, porque cuando la ciudad de Tebas se rebela, la arrasa, y el miedo hace que toda Grecia vuelva a obedecer. Cuentan que en Corinto quiso conocer a Diógenes, un filósofo que vivía en la calle sin nada, y que lo encontró tumbado al sol; Alejandro, el hombre más poderoso de Grecia, le dijo que le pidiera lo que quisiera, y Diógenes solo le contestó que se apartara un poco, que le estaba tapando el sol.",
      "en": "And he proves it with an iron fist, because when the city of Thebes rebels, he razes it, and fear brings all of Greece back into line. They say that in Corinth he wanted to meet Diogenes, a philosopher who lived in the street with nothing at all, and found him lying in the sun; Alexander, the most powerful man in Greece, told him to ask for anything he wanted, and Diogenes simply replied that he should step aside a little, because he was blocking the sun.",
      "visual": "B y C: en el mapa, Atom aparta una ficha de Tebas con un suspiro y las fichas de Grecia se ponen en fila; Corinto: Diógenes tumbado al sol junto a su tinaja, Alejandro le hace sombra; gag del reloj de sol: Atom tapa el reloj y la sombra se para."
     },
     {
-     "n": 12,
+     "n": 13,
      "marca": "estrecho",
      "es": "En la primavera del 334 antes de Cristo cruza el estrecho que separa Europa de Asia con más de treinta mil hombres, y cuentan que, antes de que su barco toque tierra, lanza su lanza y la clava en la arena, como diciendo que todo aquello ya era suyo. Pero lo primero que hace no es ir a la guerra, sino subir a Troya, la ciudad de la Ilíada, que entonces era un pueblo pequeño sobre las ruinas de la leyenda, para dejar una corona en la tumba de Aquiles, mientras Hefestión, según cuentan, deja otra en la de Patroclo.",
      "en": "In the spring of 334 BC, he crosses the strait between Europe and Asia with more than thirty thousand men, and they say that before his ship touches land, he hurls his spear and plants it in the sand, as if to say that all of it already belonged to him. But the first thing he does isn't to go to war; it's to climb up to Troy, the city of the Iliad, by then a small town over the ruins of the legend, and lay a wreath on the tomb of Achilles, while Hephaestion, they say, lays another on the tomb of Patroclus.",
@@ -202,7 +211,7 @@
    "produccion": "",
    "frases": [
     {
-     "n": 13,
+     "n": 14,
      "marca": "gordio",
      "es": "Al año siguiente llega a Gordio, en el corazón de lo que hoy es Turquía, donde se guarda un carro antiguo atado con un nudo tan enredado que no se le ven los cabos, y una profecía dice que quien lo deshaga reinará en Asia. Imagina a Alejandro delante de ese nudo sin encontrar por dónde empezar; según la versión más famosa, al final saca la espada y lo corta de un tajo, aunque otra dice que sacó la clavija que lo sujetaba.",
      "en": "The next year he reaches Gordium, in the heart of what is now Turkey, where an ancient cart is kept, tied with a knot so tangled that its ends can't be seen, and a prophecy says that whoever undoes it will rule Asia. Picture Alexander in front of that knot, unable to find where to begin; in the most famous version, he finally draws his sword and cuts it with one stroke, though another says he pulled out the peg that held it.",
@@ -210,7 +219,7 @@
      "acto": true
     },
     {
-     "n": 14,
+     "n": 15,
      "marca": "iso",
      "es": "En noviembre del 333 antes de Cristo, junto a Iso, se encuentra por fin frente al rey de Persia, Darío III, el hombre más poderoso del mundo, con un ejército mucho mayor que el suyo. Alejandro carga directo hacia el carro de Darío, y Darío da la vuelta y huye, tan deprisa que deja atrás su arco, su manto y hasta a su propia familia.",
      "en": "In November 333 BC, near Issus, he finally comes face to face with the king of Persia, Darius the Third, the most powerful man in the world, with an army far bigger than his own. Alexander charges straight at Darius's chariot, and Darius turns and flees, so fast that he leaves behind his bow, his cloak and even his own family.",
@@ -219,7 +228,7 @@
      "en_voz": "In November three thirty-three B.C., near Issus, he finally comes face to face with the king of Persia, Darius the Third, the most powerful man in the world, with an army far bigger than his own. Alexander charges straight at Darius's chariot, and Darius turns and flees, so fast that he leaves behind his bow, his cloak and even his own family."
     },
     {
-     "n": 15,
+     "n": 16,
      "marca": "sisigambis",
      "es": "Imagina a la madre de Darío, Sisigambis, que la noche de la batalla llora a su hijo por muerto, hasta que Alejandro le manda decir que sigue vivo. Y cuentan que al día siguiente entran en su tienda Alejandro y Hefestión, que ella se arrodilla delante de Hefestión, el más alto, y que al darse cuenta del error se muere de vergüenza; pero Alejandro la levanta y le dice que no se ha equivocado, porque Hefestión también es Alejandro, y desde ese día la trata como a una madre.",
      "en": "Picture Darius's mother, Sisygambis, who on the night of the battle mourns her son as dead, until Alexander sends word that he's still alive. And they say that the next day Alexander and Hephaestion step into her tent, that she kneels before Hephaestion, the taller one, and that when she realizes her mistake she's mortified; but Alexander lifts her up and tells her she hasn't made a mistake, because Hephaestion is Alexander too, and from that day on he treats her like a mother.",
@@ -238,7 +247,7 @@
    "produccion": "",
    "frases": [
     {
-     "n": 16,
+     "n": 17,
      "marca": "tiro",
      "es": "Luego baja por la costa hasta Tiro, una ciudad construida en una isla a casi un kilómetro de tierra, con murallas que salían del agua y que todos creían imposible de tomar; y como no tiene barcos suficientes, Alejandro hace algo que parecía una locura: construir un camino de piedra y tierra a través del mar. Durante siete meses, sus hombres echan rocas al agua mientras desde las murallas les llueven flechas, hasta que el camino llega al pie de las murallas y, con la flota que por fin consigue reunir, sus barcos abren una brecha y la isla cae.",
      "en": "Then he heads down the coast to Tyre, a city built on an island almost a kilometer from shore, with walls rising straight out of the water, which everyone believed impossible to take; and since he doesn't have enough ships, Alexander does something that seemed insane: he builds a road of stone and earth across the sea. For seven months his men dump rocks into the water while arrows rain down from the walls, until the road reaches the foot of the walls and, with the fleet he finally manages to gather, his ships batter a breach and the island falls.",
@@ -246,7 +255,7 @@
      "acto": true
     },
     {
-     "n": 17,
+     "n": 18,
      "marca": "fijate",
      "es": "Y fíjate en esto, porque ese camino de piedra sigue ahí todavía. La isla frenaba las olas del mar abierto, y detrás de ella, como la arena que se queda detrás de una piedra en un río, se había ido formando un banco de arena a solo uno o dos metros bajo el agua; los ingenieros de Alejandro construyeron el dique justo encima, y desde entonces la arena se fue acumulando a los dos lados, siglo tras siglo, hasta unir la isla con la costa. Hoy Tiro es una península, y quien pasea por ella camina, sin saberlo, sobre la obra de Alejandro.",
      "en": "And notice this, because that stone road is still there today. The island broke the waves from the open sea, and behind it, like the sand that gathers behind a rock in a river, a sandbank had been building up just one or two meters underwater; Alexander's engineers built the causeway right on top of it, and from then on sand kept piling up on both sides, century after century, until the island was joined to the coast. Today Tyre is a peninsula, and anyone walking there is, without knowing it, walking on Alexander's work.",
@@ -265,7 +274,7 @@
    "produccion": "",
    "frases": [
     {
-     "n": 18,
+     "n": 19,
      "marca": "egipto",
      "es": "En el 332 antes de Cristo entra en Egipto, donde lo reciben como a un libertador, y en la costa, junto a un puerto natural, decide fundar una ciudad con su nombre, Alejandría. Cuentan que, como no tenían tiza para marcar las calles en el suelo, usaron harina de cebada, y que de pronto bajaron miles de pájaros y se comieron el plano entero; pero sus adivinos dijeron que era una buena señal, que esa ciudad daría de comer a gente de todo el mundo. Y guárdate el nombre de esta ciudad, porque es aquí donde termina su historia.",
      "en": "In 332 BC he enters Egypt, where he's welcomed as a liberator, and on the coast, beside a natural harbor, he decides to found a city bearing his name: Alexandria. They say that since they had no chalk to mark the streets on the ground, they used barley flour, and suddenly thousands of birds swooped down and ate the whole plan; but his seers said it was a good sign, that the city would feed people from all over the world. And keep this city in mind, because this is where his story ends.",
@@ -274,7 +283,7 @@
      "en_voz": "In three thirty-two B.C. he enters Egypt, where he's welcomed as a liberator, and on the coast, beside a natural harbor, he decides to found a city bearing his name: Alexandria. They say that since they had no chalk to mark the streets on the ground, they used barley flour, and suddenly thousands of birds swooped down and ate the whole plan; but his seers said it was a good sign, that the city would feed people from all over the world. And keep this city in mind, because this is where his story ends."
     },
     {
-     "n": 19,
+     "n": 20,
      "marca": "siwa",
      "es": "Y entonces hace algo que desconcierta a sus generales: se mete en el desierto durante días para consultar a un oráculo en el oasis de Siwa. Imagina esa caravana perdida entre las dunas, con el agua casi agotada, hasta que una lluvia inesperada les salva la vida; y cuando por fin llega, el sacerdote lo saluda como hijo del dios Amón, y Alejandro sale del templo sin contarle a nadie lo que le han dicho.",
      "en": "And then he does something that baffles his generals: he heads into the desert for days to consult an oracle at the oasis of Siwa. Picture that caravan lost among the dunes, with the water almost gone, until an unexpected rain saves their lives; and when he finally arrives, the priest greets him as the son of the god Amun, and Alexander walks out of the temple without telling anyone what he's been told.",
@@ -294,7 +303,7 @@
    "produccion": "",
    "frases": [
     {
-     "n": 20,
+     "n": 21,
      "marca": "luna",
      "es": "En septiembre del 331 antes de Cristo, Alejandro avanza hacia el corazón de Persia, y una noche, recién cruzado el río Tigris, con el ejército de Darío esperándolo a unos días de marcha, la luna se oscurece y se vuelve roja sobre su campamento. Imagina a esos soldados, lejos de casa, mirando el cielo sin saber qué significa, hasta que los adivinos de Alejandro les anuncian que es la señal de que el reino de Persia va a caer.",
      "en": "In September 331 BC, Alexander pushes toward the heart of Persia, and one night, just after crossing the Tigris, with Darius's army waiting a few days' march ahead, the moon darkens and turns red over his camp. Picture those soldiers, far from home, staring at the sky without knowing what it means, until Alexander's seers announce that it's a sign the kingdom of Persia is about to fall.",
@@ -304,7 +313,7 @@
      "en_voz": "In September three thirty-one B.C., Alexander pushes toward the heart of Persia, and one night, just after crossing the Tigris, with Darius's army waiting a few days' march ahead, the moon darkens and turns red over his camp. Picture those soldiers, far from home, staring at the sky without knowing what it means, until Alexander's seers announce that it's a sign the kingdom of Persia is about to fall."
     },
     {
-     "n": 21,
+     "n": 22,
      "marca": "fijate",
      "es": "Y fíjate en esto, porque gracias a esa luna sabemos la fecha exacta. En Babilonia, unos astrónomos llevaban siglos apuntando cada noche lo que veían en el cielo en tablillas de barro, y una de ellas, que hoy se guarda en el Museo Británico, describe aquel eclipse y, unas líneas después, la batalla en la que huyó el rey de Persia. Como los eclipses se pueden calcular hacia atrás con total precisión, sabemos que la luna se apagó el veinte de septiembre del 331 antes de Cristo, y que la batalla llegó once días después.",
      "en": "And notice this, because thanks to that moon, we know the exact date. In Babylon, astronomers had spent centuries writing down what they saw in the sky every night on clay tablets, and one of them, now kept in the British Museum, describes that eclipse and, a few lines later, the battle in which the king of Persia fled. Since eclipses can be calculated backward with perfect precision, we know the moon went dark on September twentieth, 331 BC, and that the battle came eleven days later.",
@@ -313,7 +322,7 @@
      "en_voz": "And notice this, because thanks to that moon, we know the exact date. In Babylon, astronomers had spent centuries writing down what they saw in the sky every night on clay tablets, and one of them, now kept in the British Museum, describes that eclipse and, a few lines later, the battle in which the king of Persia fled. Since eclipses can be calculated backward with perfect precision, we know the moon went dark on September twentieth, three thirty-one B.C., and that the battle came eleven days later."
     },
     {
-     "n": 22,
+     "n": 23,
      "marca": "gaugamela",
      "es": "En Gaugamela, Darío vuelve a huir, y esta vez lo pierde todo, porque las capitales más ricas del mundo le van abriendo sus puertas a Alejandro, que con veinticinco años es ya el dueño del imperio persa. Pero cuando por fin alcanza a Darío, en el verano del 330 antes de Cristo, lo encuentra muerto, apuñalado y abandonado por sus propios nobles, y cuentan que Alejandro se quitó su manto, lo cubrió con él y mandó enterrarlo como a un rey.",
      "en": "At Gaugamela, Darius flees again, and this time he loses everything, because the richest capitals in the world open their gates to Alexander one after another, and at twenty-five he is already master of the Persian Empire. But when he finally catches up with Darius, in the summer of 330 BC, he finds him dead, stabbed and left behind by his own nobles, and they say Alexander took off his cloak, covered him with it and ordered him buried like a king.",
@@ -334,7 +343,7 @@
    "produccion": "",
    "frases": [
     {
-     "n": 23,
+     "n": 24,
      "marca": "samarcanda",
      "es": "Ahora imagina ser uno de sus viejos soldados macedonios y ver cómo tu rey, el muchacho que creció entre ustedes, empieza a vestirse como un rey persa y a pedir que la gente se arrodille ante él. Una noche, en Samarcanda, con mucho vino de por medio, su amigo Clito, el que le había salvado la vida en su primera batalla en Asia, se lo echa en cara delante de todos, y Alejandro, fuera de sí, lo mata; y después pasa tres días encerrado, sin comer, sin poder perdonarse.",
      "en": "Now imagine being one of his old Macedonian soldiers and watching your king, the young man who grew up among you, start dressing like a Persian king and asking people to kneel before him. One night in Samarkand, with plenty of wine flowing, his friend Cleitus, the man who had saved his life in his first battle in Asia, throws it in his face in front of everyone, and Alexander, beside himself, kills him; and afterward he spends three days shut away, not eating, unable to forgive himself.",
@@ -342,7 +351,7 @@
      "acto": true
     },
     {
-     "n": 24,
+     "n": 25,
      "marca": "poro",
      "es": "En el 326 antes de Cristo cruza las montañas hasta la India, y junto al río Hidaspes se enfrenta al rey Poro, que lo espera al otro lado con una muralla de elefantes de guerra. Alejandro gana, y cuando le traen a Poro, herido y altísimo, y le pregunta cómo quiere que lo trate, Poro le contesta: «Como a un rey»; y a Alejandro le gusta tanto la respuesta que le devuelve su reino y lo convierte en su aliado.",
      "en": "In 326 BC he crosses the mountains into India, and beside the Hydaspes River he faces King Porus, who waits on the other bank with a wall of war elephants. Alexander wins, and when Porus is brought to him, wounded and towering, and he asks how he wishes to be treated, Porus answers, 'Like a king'; and Alexander likes the answer so much that he gives him back his kingdom and makes him an ally.",
@@ -363,21 +372,21 @@
    "produccion": "",
    "frases": [
     {
-     "n": 25,
+     "n": 26,
      "marca": "bucefalo",
      "es": "Pero allí, junto a ese río, muere Bucéfalo, el caballo que domó de niño dándole la vuelta hacia el sol, que ya tenía unos treinta años. Y Alejandro, que había llamado Alejandría a tantas ciudades, funda una con el nombre de su caballo, Bucéfala, para que el mundo no olvide a quien lo había llevado hasta allí.",
      "en": "But there, by that river, Bucephalus dies, the horse he tamed as a boy by turning it toward the sun, by then about thirty years old. And Alexander, who had named so many cities Alexandria, founds one with his horse's name, Bucephala, so that the world won't forget who had carried him that far.",
      "visual": "F: la orilla del río al atardecer; Bucéfalo, ya viejo, tumbado en la hierba con Alejandro arrodillado acariciándole la crin; después, las primeras piedras de una ciudad con una cabeza de caballo en la puerta."
     },
     {
-     "n": 26,
+     "n": 27,
      "marca": "hifasis",
      "es": "Unos meses después, a orillas del río Hífasis, sus soldados, que llevan ocho años lejos de casa y han caminado miles de kilómetros, se niegan a dar un paso más. Imagina a Alejandro, convencido de que el gran océano que rodeaba el mundo estaba a pocos días de allí, quizá porque su viejo maestro Aristóteles había escrito que se veía desde aquellas montañas; se encierra tres días en su tienda esperando que cambien de opinión, y al final es él quien cede y ordena volver.",
      "en": "A few months later, on the banks of the Hyphasis River, his soldiers, eight years away from home and thousands of kilometers on foot, refuse to take another step. Picture Alexander, convinced that the great ocean surrounding the world was only a few days away, perhaps because his old teacher Aristotle had written that it could be seen from those mountains; he shuts himself in his tent for three days, waiting for them to change their minds, and in the end he's the one who gives in and orders the return.",
      "visual": "F y B: la tienda junto al Hífasis bajo la lluvia del monzón; los soldados sentados con los escudos en el suelo; Alejandro dentro, solo; en el mapa, el borde del mundo con un océano dibujado más allá; Atom quita la ficha de avance y la pone mirando hacia atrás."
     },
     {
-     "n": 27,
+     "n": 28,
      "marca": "gedrosia",
      "es": "El camino de vuelta cruza el desierto de Gedrosia, en lo que hoy es el sur de Irán y de Pakistán, y es lo más duro de toda la campaña, porque muchísimos no sobreviven a la sed y al calor. Cuentan que un día unos soldados encuentran un poco de agua en un charco y se la llevan a su rey en un casco, y que Alejandro, delante de todo el ejército, les da las gracias y la derrama en la arena, porque no quería beber mientras sus hombres no podían.",
      "en": "The way back crosses the Gedrosian Desert, in what is now southern Iran and Pakistan, and it's the hardest part of the whole campaign, because a great many don't survive the thirst and the heat. They say that one day some soldiers find a little water in a puddle and bring it to their king in a helmet, and Alexander, in front of the whole army, thanks them and pours it out onto the sand, because he didn't want to drink while his men couldn't.",
@@ -395,7 +404,7 @@
    "produccion": "",
    "frases": [
     {
-     "n": 28,
+     "n": 29,
      "marca": "ecbatana",
      "es": "En el otoño del 324 antes de Cristo, en la ciudad de Ecbatana, Hefestión cae enfermo con fiebre y muere en pocos días. Imagina lo que siente Alejandro, que había crecido con él desde Mieza y que una vez le dijo a Sisigambis que Hefestión también era Alejandro: se queda a su lado sin dejar que nadie se acerque, deja de comer y manda que en todo el imperio se apaguen los fuegos sagrados, como cuando muere un rey.",
      "en": "In the autumn of 324 BC, in the city of Ecbatana, Hephaestion falls ill with a fever and dies within days. Imagine what Alexander feels, having grown up with him since Mieza, the man who once told Sisygambis that Hephaestion was Alexander too: he stays by his side without letting anyone near, stops eating and orders the sacred fires put out across the whole empire, as when a king dies.",
@@ -405,7 +414,7 @@
      "en_voz": "In the autumn of three twenty-four B.C., in the city of Ecbatana, Hephaestion falls ill with a fever and dies within days. Imagine what Alexander feels, having grown up with him since Mieza, the man who once told Sisygambis that Hephaestion was Alexander too: he stays by his side without letting anyone near, stops eating and orders the sacred fires put out across the whole empire, as when a king dies."
     },
     {
-     "n": 29,
+     "n": 30,
      "marca": "babilonia",
      "es": "Ocho meses después, en junio del 323 antes de Cristo, en Babilonia, el propio Alejandro empieza a tener fiebre después de un banquete y se va debilitando día tras día. Cuentan que, cuando aún podía hablar, le preguntaron a quién dejaba su imperio y contestó: «Al más fuerte»; y que cuando ya no podía, sus soldados exigieron verlo y desfilaron uno a uno junto a su cama, mientras él los saludaba con los ojos. Tenía treinta y dos años, y aquellos mismos astrónomos de Babilonia apuntaron en su tablilla, sin más, que el rey había muerto.",
      "en": "Eight months later, in June 323 BC, in Babylon, Alexander himself develops a fever after a banquet and grows weaker day by day. They say that while he could still speak, they asked him who he was leaving his empire to, and he answered, 'To the strongest'; and that when he no longer could, his soldiers demanded to see him and filed past his bed one by one, while he greeted them with his eyes. He was thirty-two, and those same astronomers in Babylon simply wrote on their tablet that the king had died.",
@@ -426,7 +435,7 @@
    "produccion": "",
    "frases": [
     {
-     "n": 30,
+     "n": 31,
      "marca": "fijate",
      "es": "Y fíjate en esto, porque casi todo lo que te he contado tiene un problema. De lo que escribieron sobre él quienes lo conocieron no nos ha llegado casi nada: los libros más completos que conservamos se escribieron entre casi trescientos y casi quinientos años después de su muerte, a partir de otros que se perdieron. Y uno de esos libros perdidos, en el que se apoya el relato que hoy se considera más fiable, lo escribió alguien que estuvo a su lado desde el principio y que tenía muchísimo interés en cómo se le recordara: Ptolomeo.",
      "en": "And notice this, because almost everything I've told you has a problem. Of what was written about him by people who knew him, almost nothing has survived: the fullest accounts we still have were written between almost three hundred and almost five hundred years after his death, based on others that were lost. And one of those lost books, the one behind the account historians trust most today, was written by someone who had been at his side from the start and who cared a great deal about how he'd be remembered: Ptolemy.",
@@ -439,28 +448,26 @@
    "estilo": "pixel",
    "animo": "misterio",
    "golpes": [
-    "ptolomeo+2"
+    "acuerdas+1"
    ],
    "empieza_con": "cartela 321",
    "termina_con": "",
    "produccion": "",
    "frases": [
     {
-     "n": 31,
+     "n": 32,
      "marca": "carro",
-     "es": "Mientras sus generales se pelean por el imperio, los artesanos de Babilonia pasan casi dos años construyendo el carro que tenía que llevar su cuerpo de vuelta a Macedonia: un pequeño templo de oro sobre ruedas, con columnas, redes doradas y campanillas que sonaban a su paso, del que tiraban sesenta y cuatro mulas. Imagina ver pasar ese carro por los caminos de Asia, con la gente saliendo de los pueblos para verlo brillar.",
-     "en": "While his generals fight over the empire, the craftsmen of Babylon spend almost two years building the carriage that was meant to carry his body home to Macedonia: a small golden temple on wheels, with columns, golden nets and little bells that rang as it passed, pulled by sixty-four mules. Picture that carriage rolling along the roads of Asia, with people coming out of their villages to watch it shine.",
-     "visual": "G: el carro de oro sobre ruedas, como un pequeño templo con columnas y campanillas, tirado por muchas mulas (a su escala: mucho mayor que un chibi, ruedas en el suelo con sombra); la gente sale de los pueblos a verlo pasar; gag de las mulas: Atom cuenta con los dedos y se le acaban.",
+     "es": "Mientras sus generales se pelean por el imperio, los artesanos de Babilonia pasan casi dos años construyendo el carro de oro que tenía que llevar su cuerpo de vuelta a Macedonia, aquel que viste al principio en un camino de Siria. Y ahora ya sabes lo suficiente para entender por qué alguien se atrevió a desviarlo.",
+     "en": "While his generals fight over the empire, the craftsmen of Babylon spend almost two years building the golden carriage that was meant to carry his body home to Macedonia, the very one you saw at the start on a road in Syria. And now you know enough to understand why someone dared to steer it away.",
+     "visual": "G: Babilonia: los artesanos terminan el carro de oro (andamios, redes doradas, campanillas que cuelgan), a su escala: mucho mayor que un chibi, ruedas en el suelo con sombra; las mulas esperan enganchadas; gag de las mulas: Atom cuenta con los dedos y se le acaban.",
      "acto": true
     },
     {
-     "n": 32,
-     "marca": "ptolomeo",
-     "es": "Pero aquel carro de oro nunca llegó a Macedonia, porque en el 321 antes de Cristo, en Siria, le salió al encuentro un ejército, y al frente iba aquel viejo amigo, Ptolomeo, que se había quedado con Egipto en el reparto del imperio y que se llevó el cuerpo a Egipto; porque Ptolomeo sabía algo que los demás tardaron en entender: que quien tuviera el cuerpo de Alejandro tendría un pedazo de su gloria, y nadie se atrevería a discutirle que era su heredero.",
-     "en": "But that golden carriage never reached Macedonia, because in 321 BC, in Syria, an army came out to meet it, and at its head rode that old friend, Ptolemy, who had taken Egypt when the empire was divided up and who carried the body off to Egypt; because Ptolemy understood something the others were slow to grasp: whoever held Alexander's body held a piece of his glory, and no one would dare to argue that he wasn't his heir.",
-     "visual": "G y B: un camino de Siria; jinetes con el sol de Egipto en el escudo salen al paso; Ptolomeo (chibi adulto) se pone delante del carro; en el mapa, la ficha del carro gira hacia Egipto; golpe en «Ptolomeo».",
-     "es_voz": "Pero aquel carro de oro nunca llegó a Macedonia, porque en el trescientos veintiuno antes de Cristo, en Siria, le salió al encuentro un ejército, y al frente iba aquel viejo amigo, Ptolomeo, que se había quedado con Egipto en el reparto del imperio y que se llevó el cuerpo a Egipto; porque Ptolomeo sabía algo que los demás tardaron en entender: que quien tuviera el cuerpo de Alejandro tendría un pedazo de su gloria, y nadie se atrevería a discutirle que era su heredero.",
-     "en_voz": "But that golden carriage never reached Macedonia, because in three twenty-one B.C., in Syria, an army came out to meet it, and at its head rode that old friend, Ptolemy, who had taken Egypt when the empire was divided up and who carried the body off to Egypt; because Ptolemy understood something the others were slow to grasp: whoever held Alexander's body held a piece of his glory, and no one would dare to argue that he wasn't his heir."
+     "n": 33,
+     "marca": "acuerdas",
+     "es": "¿Te acuerdas de aquel ejército que le salió al encuentro al carro en Siria? Al frente iba Ptolomeo, aquel amigo desterrado por serle fiel, que se había quedado con Egipto en el reparto del imperio y que se había puesto de acuerdo con el jefe del cortejo para desviar el carro hacia el sur. Porque Ptolomeo sabía algo que los demás tardaron en entender: que quien tuviera el cuerpo de Alejandro tendría un pedazo de su gloria, y nadie se atrevería a discutirle que era su heredero.",
+     "en": "Remember that army that came out to meet the carriage in Syria? At its head rode Ptolemy, the friend who'd been exiled for standing by him, who had taken Egypt when the empire was divided up and who had made a deal with the head of the funeral procession to turn the carriage south. Because Ptolemy understood something the others were slow to grasp: whoever held Alexander's body held a piece of his glory, and no one would dare to argue that he wasn't his heir.",
+     "visual": "G y B: vuelta al camino de Siria del gancho, ahora de frente: el jinete de la loma se gira y es Ptolomeo (chibi adulto, el sol de Egipto en el escudo); a su lado, el jefe del cortejo le da la mano; en el mapa, la ficha del carro llega a Egipto; golpe en «Ptolomeo»."
     }
    ],
    "cartela": "321"
@@ -475,7 +482,7 @@
    "produccion": "",
    "frases": [
     {
-     "n": 33,
+     "n": 34,
      "marca": "augusto",
      "es": "Durante siglos, su tumba en Alejandría es uno de los lugares más visitados del mundo antiguo. Imagina al emperador Augusto, en el 30 antes de Cristo, recién llegado a Egipto, bajando a la cripta para dejar una corona de oro y unas flores; le ofrecen visitar también las tumbas de los Ptolomeos, y él contesta que ha venido a ver a un rey, no a unos muertos. Así de grande seguía siendo Alejandro casi trescientos años después, tanto que el emperador Calígula se llevó su coraza para ponérsela.",
      "en": "For centuries, his tomb in Alexandria is one of the most visited places in the ancient world. Picture the emperor Augustus, in 30 BC, just arrived in Egypt, going down into the crypt to leave a golden crown and some flowers; they offer to show him the tombs of the Ptolemies as well, and he replies that he came to see a king, not corpses. That's how great Alexander still was almost three hundred years later, so great that the emperor Caligula took his breastplate to wear it himself.",
@@ -484,7 +491,7 @@
      "en_voz": "For centuries, his tomb in Alexandria is one of the most visited places in the ancient world. Picture the emperor Augustus, in thirty B.C., just arrived in Egypt, going down into the crypt to leave a golden crown and some flowers; they offer to show him the tombs of the Ptolemies as well, and he replies that he came to see a king, not corpses. That's how great Alexander still was almost three hundred years later, so great that the emperor Caligula took his breastplate to wear it himself."
     },
     {
-     "n": 34,
+     "n": 35,
      "marca": "rastro",
      "es": "Pero con los siglos, el rastro de la tumba se fue perdiendo entre guerras, incendios y hasta un tsunami que golpeó Alejandría en el año 365, y hacia el año 390 un predicador de Antioquía, Juan Crisóstomo, ya preguntaba en un sermón dónde estaba la tumba de Alejandro, porque nadie lo sabía. Desde entonces la han buscado bajo iglesias, mezquitas y cementerios arqueólogos, aventureros y curiosos, y nadie la ha encontrado.",
      "en": "But over the centuries, the trail of the tomb was lost amid wars, fires and even a tsunami that struck Alexandria in the year 365, and around the year 390 a preacher in Antioch, John Chrysostom, was already asking in a sermon where the tomb of Alexander was, because nobody knew. Since then, archaeologists, adventurers and the merely curious have searched for it beneath churches, mosques and cemeteries, and nobody has found it.",
@@ -505,7 +512,7 @@
    "produccion": "",
    "frases": [
     {
-     "n": 35,
+     "n": 36,
      "marca": "fijate",
      "es": "Y fíjate en esto, porque encontrar un edificio antiguo no basta. Para demostrar que es la tumba de Alejandro haría falta una inscripción con su nombre o restos que se pudieran estudiar, y en Shallalat no ha aparecido nada de eso, y su estudio, que ella misma publicó en internet, todavía no lo han revisado otros expertos. Una comisión egipcia dice, solo como hipótesis, que podría ser la tumba real que mandó construir Ptolomeo IV, sin mencionar a Alejandro; y lo curioso es que, según un autor antiguo, fue justo Ptolomeo IV quien reunió en un mausoleo a sus propios antepasados junto con Alejandro.",
      "en": "And notice this, because finding an ancient building isn't enough. To prove it's Alexander's tomb, you'd need an inscription with his name or remains that could be studied, and none of that has turned up at Shallalat, and her study, which she published online herself, hasn't been reviewed by other experts yet. An Egyptian committee says, only as a hypothesis, that it could be the royal tomb Ptolemy the Fourth had built, without mentioning Alexander; and the curious thing is that, according to an ancient writer, it was precisely Ptolemy the Fourth who gathered his own ancestors in a mausoleum together with Alexander.",
@@ -525,7 +532,7 @@
    "produccion": "",
    "frases": [
     {
-     "n": 36,
+     "n": 37,
      "marca": "acuerdas",
      "es": "¿Te acuerdas de ese parque de Alejandría, con los niños jugando encima de una excavación? Si la arqueóloga tiene razón, esos niños juegan justo encima del lugar donde durante siglos descansó el chico que domó a un caballo dándole la vuelta hacia el sol y que llegó hasta la India; y si no la tiene, la búsqueda seguirá, como sigue desde el día en que su viejo amigo Ptolomeo decidió que ese cuerpo valía más que un ejército.",
      "en": "Remember that park in Alexandria, with the kids playing on top of a dig? If the archaeologist is right, those kids are playing right above the place where, for centuries, lay the boy who tamed a horse by turning it toward the sun and who made it all the way to India; and if she isn't, the search will go on, as it has since the day his old friend Ptolemy decided that body was worth more than an army.",
@@ -533,7 +540,7 @@
      "acto": true
     },
     {
-     "n": 37,
+     "n": 38,
      "marca": "pregunta",
      "es": "Y ahora te pregunto yo: si pudieras bajar al fondo de esa excavación y hacerle una sola pregunta a Alejandro, ¿qué le preguntarías? Te leo en los comentarios.",
      "en": "And now I'll ask you: if you could climb down to the bottom of that dig and ask Alexander just one question, what would you ask him? I'll read you in the comments.",

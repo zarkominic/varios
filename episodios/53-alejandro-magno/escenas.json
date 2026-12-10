@@ -28,16 +28,18 @@
    "estilo": "pixel",
    "cartela": null,
    "frase_ini": 1,
-   "frase_fin": 3,
+   "frase_fin": 4,
    "marcas": [
     "promesa",
-    "paseas",
+    "camino",
+    "jinetes",
     "calliope"
    ],
    "guion_visual": [
     "H: PRIMER PLANO = la miniatura: el parque de Shallalat arriba, con palmeras, un banco y niños jugando; debajo, en corte, la excavación de diez metros con su escalera y los cimientos enormes de caliza iluminados por un farol; golpe en «parque».",
-    "H: Alejandría de hoy, la calle con coches y palmeras junto a la verja del parque; la cámara baja por la excavación hasta los cimientos y el túnel medio inundado, con el polvo flotando en la luz del farol.",
-    "H y G: la arqueóloga (chibi, sombrero de ala y farol) junto a los cimientos mira el hueco del centro; detrás, como un recuerdo dorado, el carro de oro que se desvanece en arena."
+    "G: 321 a. C., un camino polvoriento de Siria al atardecer: el carro de oro (un pequeño templo con columnas y campanillas, a su escala: el doble de un chibi o más, ruedas en el suelo con su sombra) avanza tirado por una larga fila de mulas; la gente sale de un pueblo de adobe a verlo pasar.",
+    "G y B: en un cruce, el carro gira hacia el sur (en el mapa, la ficha del carro tuerce hacia Egipto); a lo lejos, jinetes que galopan levantando polvo; en lo alto de una loma aparece una fila de soldados con lanzas, y delante, de espaldas y a contraluz, un jinete con capa (sin cara: es el ladrón en secreto).",
+    "H: Alejandría de hoy: la calle con coches y palmeras junto a la verja de Shallalat; la cámara baja por la excavación hasta los cimientos y el túnel medio inundado; la arqueóloga (chibi, sombrero de ala y farol) junto al hueco del centro."
    ],
    "animo": "misterio",
    "golpes": [
@@ -51,13 +53,13 @@
    "id": "am-aviso",
    "estilo": "pixel",
    "cartela": null,
-   "frase_ini": 4,
-   "frase_fin": 4,
+   "frase_ini": 5,
+   "frase_fin": 5,
    "marcas": [
     "primero"
    ],
    "guion_visual": [
-    "I y B: Atom en su estudio despliega el gran mapa de Grecia a la India sobre la mesa y pone una ficha con una corona en Macedonia; con la otra mano deja en la esquina una ficha pequeña con un sol de Egipto («guárdate a Ptolomeo»)."
+    "I y B: Atom en su estudio despliega el gran mapa de Grecia a la India sobre la mesa y pone una ficha con una corona en Macedonia; luego coloca en fila, boca abajo, unas fichas pequeñas con siluetas de amigos (los sospechosos) y le da la vuelta a una con un interrogante pintado."
    ],
    "animo": "misterio",
    "golpes": [],
@@ -69,8 +71,8 @@
    "id": "am-pela",
    "estilo": "pixel",
    "cartela": "356",
-   "frase_ini": 5,
-   "frase_fin": 7,
+   "frase_ini": 6,
+   "frase_fin": 8,
    "marcas": [
     "nace",
     "llanura",
@@ -91,8 +93,8 @@
    "id": "am-mieza",
    "estilo": "pixel",
    "cartela": "343",
-   "frase_ini": 8,
-   "frase_fin": 9,
+   "frase_ini": 9,
+   "frase_fin": 10,
    "marcas": [
     "trece",
     "banquete"
@@ -111,8 +113,8 @@
    "id": "am-rey",
    "estilo": "pixel",
    "cartela": "336",
-   "frase_ini": 10,
-   "frase_fin": 12,
+   "frase_ini": 11,
+   "frase_fin": 13,
    "marcas": [
     "egas",
     "diogenes",
@@ -133,8 +135,8 @@
    "id": "am-gordio",
    "estilo": "pixel",
    "cartela": "333",
-   "frase_ini": 13,
-   "frase_fin": 15,
+   "frase_ini": 14,
+   "frase_fin": 16,
    "marcas": [
     "gordio",
     "iso",
@@ -155,8 +157,8 @@
    "id": "am-tiro",
    "estilo": "pixel",
    "cartela": "332",
-   "frase_ini": 16,
-   "frase_fin": 17,
+   "frase_ini": 17,
+   "frase_fin": 18,
    "marcas": [
     "tiro",
     "fijate"
@@ -175,8 +177,8 @@
    "id": "am-egipto",
    "estilo": "pixel",
    "cartela": null,
-   "frase_ini": 18,
-   "frase_fin": 19,
+   "frase_ini": 19,
+   "frase_fin": 20,
    "marcas": [
     "egipto",
     "siwa"
@@ -195,8 +197,8 @@
    "id": "am-luna",
    "estilo": "pixel",
    "cartela": "331",
-   "frase_ini": 20,
-   "frase_fin": 22,
+   "frase_ini": 21,
+   "frase_fin": 23,
    "marcas": [
     "luna",
     "fijate",
@@ -219,8 +221,8 @@
    "id": "am-oriente",
    "estilo": "pixel",
    "cartela": "328",
-   "frase_ini": 23,
-   "frase_fin": 24,
+   "frase_ini": 24,
+   "frase_fin": 25,
    "marcas": [
     "samarcanda",
     "poro"
@@ -239,8 +241,8 @@
    "id": "am-hifasis",
    "estilo": "pixel",
    "cartela": null,
-   "frase_ini": 25,
-   "frase_fin": 27,
+   "frase_ini": 26,
+   "frase_fin": 28,
    "marcas": [
     "bucefalo",
     "hifasis",
@@ -261,8 +263,8 @@
    "id": "am-hefestion",
    "estilo": "pixel",
    "cartela": "324",
-   "frase_ini": 28,
-   "frase_fin": 29,
+   "frase_ini": 29,
+   "frase_fin": 30,
    "marcas": [
     "ecbatana",
     "babilonia"
@@ -281,8 +283,8 @@
    "id": "am-fuentes",
    "estilo": "pixel",
    "cartela": null,
-   "frase_ini": 30,
-   "frase_fin": 30,
+   "frase_ini": 31,
+   "frase_fin": 31,
    "marcas": [
     "fijate"
    ],
@@ -299,19 +301,19 @@
    "id": "am-carro",
    "estilo": "pixel",
    "cartela": "321",
-   "frase_ini": 31,
-   "frase_fin": 32,
+   "frase_ini": 32,
+   "frase_fin": 33,
    "marcas": [
     "carro",
-    "ptolomeo"
+    "acuerdas"
    ],
    "guion_visual": [
-    "G: el carro de oro sobre ruedas, como un pequeño templo con columnas y campanillas, tirado por muchas mulas (a su escala: mucho mayor que un chibi, ruedas en el suelo con sombra); la gente sale de los pueblos a verlo pasar; gag de las mulas: Atom cuenta con los dedos y se le acaban.",
-    "G y B: un camino de Siria; jinetes con el sol de Egipto en el escudo salen al paso; Ptolomeo (chibi adulto) se pone delante del carro; en el mapa, la ficha del carro gira hacia Egipto; golpe en «Ptolomeo»."
+    "G: Babilonia: los artesanos terminan el carro de oro (andamios, redes doradas, campanillas que cuelgan), a su escala: mucho mayor que un chibi, ruedas en el suelo con sombra; las mulas esperan enganchadas; gag de las mulas: Atom cuenta con los dedos y se le acaban.",
+    "G y B: vuelta al camino de Siria del gancho, ahora de frente: el jinete de la loma se gira y es Ptolomeo (chibi adulto, el sol de Egipto en el escudo); a su lado, el jefe del cortejo le da la mano; en el mapa, la ficha del carro llega a Egipto; golpe en «Ptolomeo»."
    ],
    "animo": "misterio",
    "golpes": [
-    "ptolomeo+2"
+    "acuerdas+1"
    ],
    "empieza_con": "cartela 321",
    "termina_con": "",
@@ -321,8 +323,8 @@
    "id": "am-sema",
    "estilo": "pixel",
    "cartela": "30",
-   "frase_ini": 33,
-   "frase_fin": 34,
+   "frase_ini": 34,
+   "frase_fin": 35,
    "marcas": [
     "augusto",
     "rastro"
@@ -341,8 +343,8 @@
    "id": "am-prueba",
    "estilo": "pixel",
    "cartela": "2026",
-   "frase_ini": 35,
-   "frase_fin": 35,
+   "frase_ini": 36,
+   "frase_fin": 36,
    "marcas": [
     "fijate"
    ],
@@ -359,8 +361,8 @@
    "id": "am-cierre",
    "estilo": "pixel",
    "cartela": null,
-   "frase_ini": 36,
-   "frase_fin": 37,
+   "frase_ini": 37,
+   "frase_fin": 38,
    "marcas": [
     "acuerdas",
     "pregunta"

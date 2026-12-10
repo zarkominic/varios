@@ -144,7 +144,7 @@ for e in plan['escenas']:
 assert usadas == list(range(1, len(filas) + 1)), 'faltan o sobran frases'
 
 guion = {
-    'serie': 'ASK Atom', 'numero': 53, 'estado': 'v1', 'formato': '16:9', 'rotulos': False,
+    'serie': 'ASK Atom', 'numero': 53, 'estado': 'v3', 'formato': '16:9', 'rotulos': False,
     'titulo': {'en': "Alexander the Great's Lost Tomb: Under a City Park?",
                'es': 'La tumba perdida de Alejandro Magno: ¿bajo un parque?'},
     'principal': 'en',
