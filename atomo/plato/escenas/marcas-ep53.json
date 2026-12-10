@@ -350,26 +350,26 @@
   ]
  },
  "am-carro": {
-  "duracion": 52.651,
+  "duracion": 53.184,
   "marcas": {
    "carro": 1.5,
-   "carro_fin": 21.064,
-   "acuerdas": 21.464,
-   "acuerdas_fin": 52.401
+   "carro_fin": 21.597,
+   "acuerdas": 21.997,
+   "acuerdas_fin": 52.934
   },
   "voz": [
    1.5,
-   52.401
+   52.934
   ],
   "fps": 30,
   "frases": [
    [
     1.5,
-    21.064
+    21.597
    ],
    [
-    21.464,
-    52.401
+    21.997,
+    52.934
    ]
   ],
   "cartela": "321"
