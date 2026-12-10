@@ -12759,3 +12759,106 @@ export const ELENCO_QE = {
     pal: CLARA({ H: '#f0d070', h: '#f8e4a0', C: '#8ab4e0', c: '#6a94c4', W: '#f2eee2', o: '#f2eee2', I: '#1e2a4a', O: '#1e2a4a', L: '#2e64a8' }) },
 };
 Object.assign(ELENCO_CHIBI, ELENCO_QE);
+
+// ── Episodio 53 · Alejandro Magno (pref. am): la vida entera y el cuerpo robado. Macedonios con quitón, himatión o
+// coraza de bronce; persas con caftán y tiara; babilonios con su túnica de flecos; romanos con toga; la arqueóloga de hoy.
+export const ELENCO_AM = {
+  // Alejandro niño (unos 10 años, Pela): pelo rizado castaño dorado («de león»), túnica blanca con el borde púrpura
+  alejandroNinoAM: { ...B20N, cab: CAB_RIZOS, cuerpo: CUERPO_TUNICA_NINO_NV, ceja: hex('#8a5a28'), mejillas: [[6, 8]],
+    pal: CLARA({ H: '#b8843a', h: '#d8a650', C: '#f4eedc', c: '#c8bc9a', G: '#6a2a7a', A: '#6a2a7a', a: '#4e1e5a', W: '#f6f2e8', L: '#6a4020' }) },
+  // Alejandro adolescente (Mieza, la boda de Filipo): el mismo pelo, quitón blanco ceñido con el cinturón púrpura
+  alejandroJovenAM: { ...B20, cab: CAB_RIZOS, cuerpo: CUERPO_QUITON, ceja: hex('#8a5a28'),
+    pal: CLARA({ H: '#b8843a', h: '#d8a650', T: '#f4eedc', t: '#c8bc9a', G: '#6a2a7a', L: '#6a4020' }) },
+  // Alejandro rey (de los 20 a la India): afeitado, pelo rizado dorado, coraza de bronce dorado y faldón y capa púrpura
+  alejandroAM: { ...B20, cab: CAB_RIZOS, cuerpo: CUERPO_LEGIO, ceja: hex('#8a5a28'),
+    pal: CLARA({ H: '#b8843a', h: '#d8a650', Q: '#e0b440', q: '#a8822a', Z: '#6a2a7a', z: '#4e1e5a', G: '#6a4020', L: '#6a4020' }) },
+  // Alejandro a la persa (Samarcanda, Babilonia): himatión púrpura y oro, la diadema blanca (la cinta de los reyes persas)
+  alejandroPersaAM: { ...B20, cab: CAB_RIZOS, cuerpo: CUERPO_HIMATION_GZ, ceja: hex('#8a5a28'),
+    pal: CLARA({ H: '#b8843a', h: '#d8a650', J: '#f6f2e8', j: '#d8d0c0', T: '#f4eedc', t: '#e0b440', M: '#6a2a7a', m: '#4e1e5a', L: '#6a4020' }) },
+  // Filipo II: barba negra espesa, himatión rojo oscuro con el borde dorado
+  filipoAM: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_HIMATION_GZ, ceja: hex('#1c1424'),
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', T: '#f0e8d4', t: '#c8bc9a', M: '#8a2a2a', m: '#6a1e1e', L: '#6a4020' }) },
+  // Olimpia: melena negra larga con un manto granate por la cabeza, quitón crema
+  olimpiaAM: { ...B20M, cuerpo: CUERPO_QUITON, tocado: 'manto', ceja: hex('#1c1424'),
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', T: '#ece4cc', t: '#c4b898', A: '#7a2a3a', a: '#5a1e2a', G: '#c8a040', L: '#6a4020' }) },
+  // Aristóteles (unos 40 años en Mieza): barba corta castaña con canas, himatión azul y el rollo
+  aristotelesAM: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_HIMATION_GZ, ceja: hex('#5a4a3a'),
+    pal: OLIVA({ H: '#6a5a4a', h: '#8a7a6a', T: '#f0e8d4', t: '#c8bc9a', M: '#2a4a7a', m: '#1e3860', L: '#6a4020' }) },
+  // Hefestión: el más alto (sin barba, pelo corto negro), quitón azul de joven y coraza de bronce con capa azul de adulto
+  hefestionJovenAM: { ...B20, cuerpo: CUERPO_QUITON, ceja: hex('#1c1424'),
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', T: '#5a7ab0', t: '#3e5a8a', G: '#5a3a1a', L: '#5a3a1a' }) },
+  hefestionAM: { ...B20, cuerpo: CUERPO_LEGIO, altoCuerpo: 14, ceja: hex('#1c1424'),
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', Q: '#c89a4a', q: '#9a7232', Z: '#3e5a8a', z: '#2a446a', G: '#5a3a1a', L: '#5a3a1a' }) },
+  // Ptolomeo: diez años mayor, pelo castaño corto, la barbilla marcada; de joven, quitón verde; de general (y de ladrón
+  // en el gancho, de espaldas), coraza de bronce con capa roja (el sol de Egipto en el escudo lo pinta la escena)
+  ptolomeoJovenAM: { ...B20, cuerpo: CUERPO_QUITON, ceja: hex('#4a2a18'),
+    pal: OLIVA({ H: '#4a2a18', h: '#6a4228', T: '#5a7a4a', t: '#3e5a32', G: '#5a3a1a', L: '#5a3a1a' }) },
+  ptolomeoAM: { ...B20, cuerpo: CUERPO_LEGIO, ceja: hex('#4a2a18'),
+    pal: OLIVA({ H: '#4a2a18', h: '#6a4228', Q: '#c89a4a', q: '#9a7232', Z: '#a8302a', z: '#7a2020', G: '#5a3a1a', L: '#5a3a1a' }) },
+  // el comerciante de caballos de Tesalia: barba, túnica parda, sombrero de ala (petaso)
+  comercianteAM: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TUNICA, tocado: 'petasoGZ', ceja: hex('#2a1c14'),
+    pal: MORENA({ H: '#2a1c14', h: '#4a3424', J: '#a8885a', j: '#c8a87a', A: '#8a6a44', Q: '#6a5032', C: '#8a6a44', c: '#6a5032', G: '#4a3424', L: '#4a3424' }) },
+  // el tío de la novia (Átalo): barba corta, himatión verde oscuro
+  taloAM: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_HIMATION_GZ, ceja: hex('#2a1c14'),
+    pal: OLIVA({ H: '#2a1c14', h: '#4a3424', T: '#f0e8d4', t: '#c8bc9a', M: '#3e5a3a', m: '#2a4028', L: '#6a4020' }) },
+  // Diógenes: barba gris larga y desgreñada, túnica parda remendada y descalzo
+  diogenesAM: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TUNICA_LARGA, ceja: hex('#8a8a90'),
+    pal: OLIVA({ H: '#9a9a9a', h: '#bababa', C: '#7a6040', c: '#5a4630', o: '#5a4630', G: '#4a3a28', L: '#c08a5a', B: '#7a6040', b: '#5a4630' }) },
+  // soldado macedonio: casco de bronce con penacho, coraza de lino y bronce, faldón rojo
+  soldadoAM: { ...B20, cab: CAB_LEGIO, cuerpo: CUERPO_LEGIO, ojosY: 7, bocaY: 10, ceja: hex('#2a1c14'),
+    pal: OLIVA({ Q: '#c89a4a', q: '#9a7232', Z: '#a8302a', z: '#7a2020', G: '#5a3a1a', L: '#5a3a1a' }) },
+  // los hombres del regente que persiguen el carro (Polemón): la misma coraza con la capa azul
+  perseguidorAM: { ...B20, cab: CAB_LEGIO, cuerpo: CUERPO_LEGIO, ojosY: 7, bocaY: 10, ceja: hex('#2a1c14'),
+    pal: OLIVA({ Q: '#a8a8b0', q: '#7a7a84', Z: '#3e5a8a', z: '#2a446a', G: '#5a3a1a', L: '#5a3a1a' }) },
+  // Clito el Negro: barba negra, coraza y capa granate
+  clitoAM: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_LEGIO, ceja: hex('#14101a'),
+    pal: OLIVA({ H: '#14101a', h: '#2e2638', Q: '#c89a4a', q: '#9a7232', Z: '#6a1e2a', z: '#4a141e', G: '#5a3a1a', L: '#5a3a1a' }) },
+  // el adivino Aristandro: barba blanca, túnica larga blanca y corona de laurel
+  adivinoAM: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TUNICA_LARGA, tocado: 'laurel', ceja: hex('#c8c4bc'),
+    pal: OLIVA({ H: '#e8e4dc', h: '#c8c4bc', C: '#f4eedc', c: '#c8bc9a', o: '#c8a040', G: '#c8a040', L: '#6a4020', V: '#5aa83a', v: '#3a7a24', B: '#f4eedc', b: '#c8bc9a' }) },
+  // el arquitecto de Alejandría (Dinócrates): himatión ocre y la tablilla
+  arquitectoAM: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_HIMATION_GZ, ceja: hex('#3a2418'),
+    pal: OLIVA({ H: '#3a2418', h: '#5a3a28', T: '#f0e8d4', t: '#c8bc9a', M: '#c8902e', m: '#a06e20', L: '#6a4020' }) },
+  // el sacerdote de Amón en Siwa: cabeza rapada, túnica de lino blanca hasta los pies con la banda de leopardo ocre
+  sacerdoteAmonAM: { ...B20, cab: CAB_CALVO, cuerpo: CUERPO_TUNICA_LARGA, ceja: hex('#1c1424'),
+    pal: MORENA({ C: '#f6f2e8', c: '#d4ccb8', o: '#c8902e', G: '#c8902e', L: '#6a4020', B: '#f6f2e8', b: '#d4ccb8' }) },
+  // Darío III: barba negra rizada, la tiara alta, caftán púrpura con el borde de oro
+  darioAM: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_CAFTAN_PR, tocado: 'turbanteAltoPR', ceja: hex('#14101a'),
+    pal: OLIVA({ H: '#14101a', h: '#2e2638', X: '#e0b440', x: '#a8822a', W: '#f6f2e8', O: '#e0b440', C: '#5a2a7a', c: '#3e1e5a', I: '#e0b440', G: '#e0b440', n: '#3e1e5a', A: '#e0b440', a: '#a8822a', Q: '#e0b440', M: '#5a2a7a', m: '#3e1e5a' }) },
+  // Sisigambis: anciana de pelo blanco con el velo, vestido largo granate oscuro
+  sisigambisAM: { ...B20M, cuerpo: CUERPO_QUITON, tocado: 'manto', ceja: hex('#c8c4bc'),
+    pal: OLIVA({ H: '#eeeae2', h: '#c8c4bc', T: '#6a2a3a', t: '#4e1e2a', A: '#f2eee2', a: '#c8c0b0', G: '#c8a040', L: '#4a3020' }) },
+  // soldado persa: barba, gorro de tela (turbante), caftán azul
+  persaAM: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_CAFTAN_PR, tocado: 'turbante', ceja: hex('#1c1424'),
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', C: '#3a5a9a', c: '#2a447a', I: '#e8c060', G: '#e8c060', n: '#2a447a', A: '#e8dcc0', a: '#c4b898', Q: '#e8dcc0' }) },
+  // el astrónomo de Babilonia: barba negra rizada, la túnica de flecos y el gorro redondo
+  astronomoAM: { ...B20, cab: CAB_BARBA_RIZOS_TR, cuerpo: CUERPO_BABILONIO_TR, ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#e8dcc0', c: '#c4b898', D: '#3a6ab0', G: '#3a6ab0', Y: '#c8a040', L: '#6a4020' }) },
+  // Poro: altísimo, barba negra, turbante blanco, túnica larga azafrán
+  poroAM: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TUNICA_LARGA, tocado: 'turbante', altoCuerpo: 15, ceja: hex('#14101a'),
+    pal: OSCURA({ H: '#14101a', h: '#2e2638', A: '#f6f2e8', a: '#d4ccb8', Q: '#f6f2e8', C: '#e0902e', c: '#b8701e', o: '#c8303a', G: '#c8303a', L: '#4a3020', B: '#e0902e', b: '#b8701e' }) },
+  // el artesano de Babilonia que hace el carro: delantal sobre la túnica corta
+  artesanoAM: { ...B20, cuerpo: CUERPO_TUNICA, ceja: hex('#2a1c14'),
+    pal: MORENA({ H: '#2a1c14', h: '#4a3424', A: '#c8a878', Q: '#a8885a', C: '#c8a878', c: '#a8885a', G: '#5a3a1a', L: '#5a3a1a' }) },
+  // Arrideo, el jefe del cortejo fúnebre: barba corta gris, himatión negro (el luto)
+  arrideoAM: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_HIMATION_GZ, ceja: hex('#6a6a70'),
+    pal: OLIVA({ H: '#7a7a80', h: '#9a9aa0', T: '#c8c0b0', t: '#a8a090', M: '#2a2430', m: '#1c1824', L: '#4a3020' }) },
+  // Augusto (30 a. C., 33 años): joven, afeitado, pelo castaño claro, toga blanca con la banda púrpura y laurel
+  augustoAM: { ...B20, cuerpo: CUERPO_TOGA, tocado: 'laurel', ceja: hex('#8a6a40'),
+    pal: CLARA({ H: '#a88050', h: '#c8a070', T: '#f4eedc', t: '#c8bc9a', A: '#6a2a8a', V: '#5aa83a', v: '#3a7a24', L: '#6a4020' }) },
+  // Calígula: pelo castaño, toga púrpura entera (la coraza de Alejandro la lleva la escena)
+  caligulaAM: { ...B20, cuerpo: CUERPO_TOGA, ceja: hex('#5a3a20'),
+    pal: CLARA({ H: '#6a4a2a', h: '#8a6440', T: '#6a2a8a', t: '#4e1e6a', A: '#e0b440', L: '#6a4020' }) },
+  // Juan Crisóstomo (Antioquía, hacia el 390): barba castaña rala, túnica negra y manto oscuro de predicador
+  crisostomoAM: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TUNICA_LARGA, ceja: hex('#4a3424'),
+    pal: OLIVA({ H: '#4a3424', h: '#6a4a34', C: '#2a2430', c: '#1c1824', o: '#e8dcc0', G: '#3a2a1a', L: '#2a2018', B: '#2a2430', b: '#1c1824' }) },
+  // Calliope Limneos-Papakosta (hoy, en Shallalat): pelo gris rubio corto, sombrero de ala, camisa de campo caqui
+  calliopeAM: { ...B20M, cuerpo: CUERPO_EXPLORADORA_JM, tocado: 'salacot', ceja: hex('#8a7a5a'),
+    pal: CLARA({ H: '#c8b890', h: '#e0d4b0', C: '#c8b078', c: '#a8905a', V: '#6a6a5a', v: '#4e4e40', o: '#c8a040', X: '#e8e0d0', F: '#5a5a4a', L: '#3a2a1c', W: '#e8e0c0', w: '#c8c0a0' }) },
+  // los niños del parque de Shallalat (hoy): camiseta roja y vaqueros; la niña, vestido amarillo y coletas
+  ninoParqueAM: { ...B20N, cuerpo: CUERPO_NINO, ceja: hex('#1c1424'), mejillas: [[6, 8]],
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#c8303a', c: '#a02430', F: '#3e5a8a', n: '#f2eee2' }) },
+  ninaParqueAM: { ...B20N, cab: CAB_LARGO, cuerpo: CUERPO_NINA, ceja: hex('#1c1424'), mejillas: [[12, 8]],
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#f0c840', c: '#c8a030', W: '#f6f6f6', L: '#c8303a' }) },
+};
+Object.assign(ELENCO_CHIBI, ELENCO_AM);
