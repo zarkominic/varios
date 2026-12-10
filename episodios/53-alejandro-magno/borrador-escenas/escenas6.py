@@ -339,7 +339,6 @@ const p2 = (t) => {
   const ac = Math.sin(t * 2) * 1.5, oA = { dir: 1, quieto: false, sostiene: [164 + ac, 101], sonrisa: t > W(6.3) && t < W(8.3), triste: t > W(8.4) };
   arrodillado(EL.alejandroAM, 144, 114, t, ROPA_AL, oA);
   bucefalo(150, 120, t, { dir: 1, alza: al, ojos: true, lento: true });
-  manoEncima(EL.alejandroAM, 144, 114, t, oA, [158, 85, 174, 103]);
   tintar(hex('#f0a060'), 0.1, 122, 179);
   const n30 = tramo(t, W(7.5), W(7.85)); numeroSube('30', 244, 78, n30, tramo(t, W(8.7), W(9.05)));
   canas(0, 44, 180, 46, t, 3, hex('#1e1018'), hex('#2e1a24'), hex('#1a0e14')); canas(288, 320, 180, 38, t, 4, hex('#1e1018'), hex('#2e1a24'), hex('#1a0e14'));
@@ -1018,7 +1017,6 @@ const h5 = (t) => {
     for (let x = 4; x < 320; x += 16) { for (let y = 104; y < 132; y++) if ((y - 104) % 8 < 1) ps(x, y, hex('#6a4a3a')); }
     // la ventana alta con la luna y las nubes de la noche
     rr(232, 30, 290, 84, hex('#1a1018')); for (let y = 33; y <= 81; y++) for (let x = 235; x <= 287; x++) R.pset(x, y, mez(hex('#1a2448'), hex('#2a3a6a'), (y - 33) / 48)); for (let k = 0; k < 14; k++) ps(236 + ri(hh(k, 1, 253) * 50), 34 + ri(hh(k, 2, 253) * 44), hex('#c8d0f0'));
-    R.disco(268, 48, 7, hex('#f0ecd8')); R.disco(266, 46, 2, hex('#d8d4c0')); R.disco(270, 51, 1, hex('#d8d4c0'));
     for (let y = 33; y <= 81; y++) { ps(261, y, hex('#1a1018')); ps(262, y, hex('#1a1018')); } for (let x = 235; x <= 287; x++) ps(x, 57, hex('#1a1018'));
     for (let y = 84; y < 136; y++) for (let x = 226; x < 296; x++) if (tr(x, y, 0.4 - (y - 84) / 90 - Math.abs(x - 262) / 120)) aclara(x, y, hex('#8a9ac8'), 0.3);
     // el tapiz con el león, los ganchos con el escudo y la espada envainada (de Hefestión)
@@ -1033,8 +1031,9 @@ const h5 = (t) => {
     // la alfombra al pie de la cama
     for (let y = 160; y < 176; y++) for (let x = 150; x < 270; x++) { const b = y === 160 || y === 175 || x === 150 || x === 269; R.pset(x, y, b ? hex('#e0b440') : (x + y) % 6 === 0 ? hex('#c8a050') : hex('#3a4a7a')); }
   });
+  { const mx = ri(lerp(246, 280, tramo(t, H5, H6))); R.recorte([235, 33, 287, 81]); halo(mx, 50, 10, hex('#f0ecd8'), 0.4, 0.25); R.disco(mx, 50, 7, hex('#f0ecd8')); R.disco(mx - 2, 48, 2, hex('#d8d4c0')); nubesC(t * 4, [[0, 70, 30, 3], [150, 60, 24, 2.5]], hex('#1a2040'), hex('#2a3460'), hex('#4a5a88')); R.recorte(null); for (let y = 33; y <= 81; y++) { ps(261, y, hex('#1a1018')); ps(262, y, hex('#1a1018')); } for (let x = 235; x <= 287; x++) ps(x, 57, hex('#1a1018')); }
   camaVacia(156, 262, 140, t, { manto: hex('#2a4a8a') });
-  lampara(292, 128, t, { k: 6 }); R.linea(296, 130, 296, 170, hex('#8a6020')); rr(290, 170, 302, 172, hex('#6a4818')); sombra(296, 173, 7, 0.4);
+  lampara(292, 128, t, { k: 6, apaga: 0.45 * tramo(t, H5, H6) }); R.linea(296, 130, 296, 170, hex('#8a6020')); rr(290, 170, 302, 172, hex('#6a4818')); sombra(296, 173, 7, 0.4);
   // la mesita con la bandeja intacta: el vapor se apaga en «stops eating»
   rr(92, 146, 120, 149, hex('#7a4a1a')); rr(94, 150, 96, 166, hex('#5a3a12')); rr(116, 150, 118, 166, hex('#5a3a12')); sombra(106, 167, 14, 0.35);
   R.disco(100, 144, 3, hex('#e8d8b0')); R.disco(100, 143, 2, hex('#c89a50')); R.disco(110, 144, 3, hex('#8a4a2a')); ps(108, 142, hex('#c83a2a')); ps(111, 141, hex('#6a8a3a')); ps(113, 143, hex('#c83a2a'));
@@ -1046,6 +1045,7 @@ const h5 = (t) => {
   const ve = tramo(t, W(20.0), PARA), DEJA = W(21.9), vuelve = tramo(t, W(22.3), H6 - 0.1);
   const xc = vuelve > 0 ? lerp(70, -20, ease(vuelve)) : lerp(-20, 70, ease(ve));
   const rc = R.actor(EL.artesanoAM, ri(xc), 168, t, { dir: vuelve > 0 ? -1 : 1, anda: (ve > 0 && ve < 1) || (vuelve > 0 && vuelve < 1), sostiene: t < DEJA ? true : false, sorpresa: t > PARA && t < DEJA, triste: t > DEJA }); sombra(ri(xc) + 7, 169, 6);
+  tintar(hex('#0c0a20'), 0.22 * tramo(t, W(22.6), H6), 0, 179);
   { const [bx, by] = t < DEJA ? rc.mano : [104, 146]; if (t < DEJA || true) { rr(bx - 5, by - 1, bx + 5, by, hex('#c8963e')); R.disco(bx - 2, by - 2, 2, hex('#e8d8b0')); R.disco(bx + 2, by - 2, 2, hex('#a8402a')); } }
 };
 
@@ -1292,7 +1292,7 @@ const h13 = (t) => {
 const h14 = (t) => {
   fijo('azotea14', () => {
     degradado(0, 319, [[0, hex('#0c1028')], [80, hex('#1e2448')], [130, hex('#3a3058')]]);
-    for (let y = 0; y < 120; y++) for (let x = 0; x < 320; x++) { const d = Math.abs(y - (110 - x * 0.32)); if (d < 22 && tr(x, y, (1 - d / 22) * 0.5 * hh(x >> 2, y >> 2, 321))) aclara(x, y, hex('#c8c0e0'), 0.35); }
+    for (let y = 0; y < 120; y++) for (let x = 0; x < 320; x++) { const d = Math.abs(y - (110 - x * 0.32)); if (d < 22 && libre(x, y) && tr(x, y, (1 - d / 22) * 0.5 * hh(x >> 2, y >> 2, 321))) aclara(x, y, hex('#c8c0e0'), 0.35); }
     for (let k = 0; k < 160; k++) { const x = ri(hh(k, 1, 322) * 319), y = ri(hh(k, 2, 322) * 116); if (libre(x, y)) ps(x, y, k % 6 ? hex('#8a90c0') : BL); }
     // la ciudad de abajo: tejados planos con lámparas, el río y el zigurat a la izquierda
     for (let k = 0; k < 6; k++) { const w = 26 - k * 4, y1 = 128 - k * 6; rr(60 - w, y1 - 6, 60 + w, y1, mez(hex('#2a2238'), hex('#1e1830'), k / 6)); rr(60 - w, y1 - 6, 60 + w, y1 - 6, hex('#3e3450')); }
@@ -1311,7 +1311,8 @@ const h14 = (t) => {
     R.disco(306, 160, 6, hex('#a85a30')); rr(304, 150, 308, 154, hex('#a85a30')); ps(303, 157, hex('#d88a5a')); sombra(306, 167, 7, 0.4);
   });
   // la luna, el humo del incienso, los murciélagos
-  halo(250, 40, 18, hex('#f0ecd8'), 0.5, 0.25); R.disco(250, 40, 7, hex('#f0ecd8')); R.disco(252, 38, 2, hex('#d0ccb8'));
+  { const my = ri(lerp(38, 70, tramo(t, H14, H14 + 5.3))); halo(240, my, 18, hex('#f0ecd8'), 0.5, 0.25); R.disco(240, my, 7, hex('#f0ecd8')); R.disco(242, my - 2, 2, hex('#d0ccb8')); }
+  R.recorte([0, 50, 319, 118]); nubesC(t * 3, [[0, 96, 60, 2], [150, 84, 44, 1.5], [280, 100, 50, 2.4]], hex('#1a1a38'), hex('#2a2a4e'), hex('#3e3e66')); R.recorte(null);
   lampara(110, 140, t, { k: 9 }); humo(30, 150, t, hex('#a8a0b8'), 4, 40); R.disco(30, 156, 3, hex('#8a6020')); rr(28, 158, 32, 166, hex('#6a4818')); sombra(30, 167, 4, 0.35);
   // el compañero con la lámpara señala el cielo en «those same astronomers»
   R.actor(EL.astronomoAM, 82, 166, t, { dir: 1, dedo: t > W(60.0) && t < W(61.4), sonrisa: false, habla: t > W(60.1) && t < W(61.0) && parla(t, 2) }); sombra(89, 167, 6);

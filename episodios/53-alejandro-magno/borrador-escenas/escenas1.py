@@ -11,9 +11,8 @@ const mix = (a, b, f) => { const r = (a & 255) + ((b & 255) - (a & 255)) * f, g 
 const lin = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
 const ease = (u) => u * u * (3 - 2 * u);
 const H = (s) => hex(s);
-// la barra del año con el signo de los años antes de Cristo (la del kit pinta el número sin signo)
-{ const bt = R.barraTiempo; R.barraTiempo = (t, a, o = {}) => { bt(t, a, { ...o, numero: a == null || a >= 0 }); if (a != null && a < 0) { const x = Math.round((o.x0 ?? 22) + (a + 360) / 2387 * ((o.x1 ?? 168) - (o.x0 ?? 22)));
-  R.numero('-' + Math.abs(Math.round(a)), Math.max(22, x), (o.y ?? 5) + (o.alto ?? 2) + 13, { centro: true }); } }; }
+// la barra del año: la del kit pinta el número sin signo y el marcador a la izquierda del 0 dice «antes de Cristo»
+// (como en los episodios de Roma); las cartelas, igual: solo el número.
 // capas fijas en búfer (se pintan una vez): opacas o con hueco (VACIO) para pegarlas encima de lo animado
 const VACIO = 0x01020304;
 const CAPAS = new Map();
