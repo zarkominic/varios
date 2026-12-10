@@ -53,7 +53,7 @@ siglos después y qué haría falta para demostrar que una tumba es la suya.
 
 | **Gag** | **Qué pasa** |
 |---|---|
-| **1 · La sombra** | En el establo, Atom se asusta de su propia sombra, y se da la vuelta hacia el sol para que desaparezca (acto 1). |
+| **1 · La sombra** | En la llanura, Atom se asusta de su propia sombra, y se da la vuelta hacia el sol para que desaparezca (acto 1). |
 | **2 · La almohada** | Atom intenta dormir sobre un rollo de la Ilíada enorme que se le desenrolla debajo de la cabeza (acto 1). |
 | **3 · El reloj de sol** | Atom se pone delante de un reloj de sol y la sombra deja de moverse; se aparta y la hora salta de golpe (acto 2). |
 | **4 · El nudo** | Atom intenta deshacer el nudo de sus cordones, se enreda las manos y acaba sacando unas tijeras (acto 3). |
