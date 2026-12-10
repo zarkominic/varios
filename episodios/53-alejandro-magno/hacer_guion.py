@@ -109,7 +109,9 @@ PREVIO = {
 # Bucéfalo, Hefestión, Sisigambis, Gaugamela, Hidaspes, Hífasis, Gedrosia, Ecbatana, Juan Crisóstomo.
 PRONUNCIA = {
     'en': [],
-    'es': [],
+    # Elegidas de oído por el usuario con la muestra de ZONOS3 (10/12/2026): con la grafía normal sonaban
+    # «jefestión», «Gífasis», «Sigwa» y «ecobatana».
+    'es': [('Hefestión', 'Efestión'), ('Hífasis', 'Ífasis'), ('Siwa', 'Síua'), ('Ecbatana', 'Ecbátana')],
 }
 # Silencio tras las revelaciones grandes (s), para que se asienten; el resto, la pausa de locutar_frases.py.
 # Desde la v5 van solo en el campo `pausas` de cada escena de escenas.json (los números de aquí eran los de la v4
