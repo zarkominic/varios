@@ -1,6 +1,6 @@
 # Búsquedas en tendencia en EE. UU.
 
-Registro diario del RSS de Google Trends (8 días: 2026-10-26 → 2026-11-23; 90 búsquedas distintas).
+Registro diario del RSS de Google Trends (9 días: 2026-10-26 → 2026-12-10; 100 búsquedas distintas).
 Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 
 | Días | Tráfico máx. | Búsqueda | Noticia que la explica |
@@ -26,6 +26,8 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 2.000 | john summit | [John Summit Calls Out the Grammys After Receiving No Nominations](https://variety.com/2026/music/news/john-summit-calls-out-grammys-after-no-nominations-1236949004/) (Variety) |
 | 1 | 2.000 | us employment based green card proposal | [Trump administration proposes restrictions for employer-sponsored green cards](https://www.washingtonpost.com/immigration/2026/11/16/trump-administration-proposes-restrictions-employer-sponsored-green-cards/) (The Washington Post) |
 | 1 | 2.000 | alexander zverev | [Alexander Zverev improved to 7-0 vs. Ben Shelton. advancing to ATP Finals semis](https://www.espn.com/tennis/story/_/id/50513841/alexander-zverev-beats-ben-shelton-semis-atp-finals) (ESPN) |
+| 1 | 2.000 | taylor swift new hairstyle | [Taylor Swift Steps Out in $5.000 Prada Bib Dress at 2026 Society of Composers and Lyricists Holiday Dinner](https://people.com/taylor-swift-appears-at-2026-society-of-composers-and-lyricists-holiday-dinner-in-prada-dress-12360399) (People.com) |
+| 1 | 2.000 | new covid variants | [A ‘Bewildering’ New COVID Variant Has Emerged. How Worried Should You Be About P.J.2.1?](https://time.com/article/2026/12/10/new-covid-variant-pj21/) (Time Magazine) |
 | 1 | 1.000 | anthony rivers iii | [15-year-old arrested in connection to weekend mass shooting on Perry Street](https://www.wctv.tv/2026/10/26/tallahassee-police-provide-update-weekend-mass-shooting-perry-street/) (WCTV) |
 | 1 | 1.000 | the walking dead | [The Walking Dead franchise is on the verge of making its biggest mistake](https://undeadwalking.com/the-walking-dead-franchise-verge-making-biggest-twd-mistake) (Undead Walking) |
 | 1 | 1.000 | new dwarf planet | [‘It’s big’: Astronomers make startling discovery of a possible dwarf planet beyond Pluto](https://www.cnn.com/2026/10/28/science/ed138-dwarf-planet-candidate-beyond-pluto) (CNN) |
@@ -41,6 +43,8 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 1.000 | college basketball rankings | [Michigan State up to No. 2 in AP men's poll behind Florida](https://www.espn.com/mens-college-basketball/story/_/id/50503030/michigan-state-no-2-ap-men-poll-florida) (ESPN) |
 | 1 | 1.000 | drew mestemaker | [Drew Mestemaker injury status revealed for Oklahoma State football game vs Arizona State](https://sports.yahoo.com/articles/drew-mestemaker-injury-status-revealed-035043730.html) (Yahoo Sports) |
 | 1 | 1.000 | iran war hormuz | [Iranian attacks in the Strait of Hormuz are at the highest levels since the conflict began](https://www.cnn.com/2026/11/22/middleeast/hormuz-attacks-highest-levels-iran-war-intl) (CNN) |
+| 1 | 1.000 | juventus | [LIVE Alle 18.45 Hapoel Beer Sheva-Juve: Spalletti lancia Nico Gonzalez con Ekhator e Kolo Muani](https://www.gazzetta.it/Calcio/Serie-A/Juventus/10-12-2026/hapoel-beer-sheva-juventus-live-risultato-e-gol-in-diretta-europa-league.shtml) (La Gazzetta dello Sport) |
+| 1 | 1.000 | super el niño 2027 | [Super El Niño to peak in early 2027. on track to be among strongest in history](https://www.foxweather.com/weather-news/super-el-nino-strengthens-pattern-dominates-global-weather) (FOX Weather) |
 | 1 | 500 | matthew perry | [“The One About Matthew Perry” Docuseries Comes to Netflix](https://www.nytimes.com/2026/10/26/arts/television/matthew-perry-netflix-documentary.html) (The New York Times) |
 | 1 | 500 | santos vs palmeiras | [Santos x Palmeiras: onde assistir ao vivo. horário e escalações](https://ge.globo.com/sp/santos-e-regiao/futebol/brasileirao-serie-a/noticia/2026/10/28/santos-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml) (ge) |
 | 1 | 500 | jaydon blue | [Eagles sign RB Jaydon Blue to the active roster. add three to the practice squad](https://www.philadelphiaeagles.com/news/eagles-sign-rb-jaydon-blue-to-the-active-roster-add-three-to-the-practice-squad-dameon-pierce) (Philadelphia Eagles) |
@@ -70,6 +74,9 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 500 | hyundai elantra | [View Exterior Photos of the 2027 Hyundai Elantra](https://www.caranddriver.com/photos/a74470042/2027-hyundai-elantra-revealed-exterior-gallery/) (Car and Driver) |
 | 1 | 500 | gta6 chapter 3 | [How Long Is Chapter 3 in GTA 6? All Missables and Mission List](https://www.vice.com/en/article/gta-6-chapter-3-length-missions-missables/) (VICE) |
 | 1 | 500 | crwd stock | [CrowdStrike to Buy Zscaler in $43.9 Billion Stock Swap](https://www.wsj.com/business/deals/crowdstrike-to-buy-zscaler-in-43-9-billion-stock-swap-4c926031) (WSJ) |
+| 1 | 500 | conference league | [Confirmed lineups: SC Freiburg vs. Panathinaikos](https://sports.yahoo.com/soccer/articles/confirmed-lineups-sc-freiburg-vs-164900376.html) (Yahoo Sports) |
+| 1 | 500 | ticket master | [What's on sale on Ticketmaster today? Bruno Mars. Backstreet Boys and Ella Langley sale times](https://www.nacionale.com/en/articles/ticketmaster-uk-what-tickets-go-on-sale-today-bruno-mars-backstreet-boys-ella-langley) (Nacionale) |
+| 1 | 500 | kalani sitake | [Report: Player safety concerns arise about games in below-freezing temperatures on BYU's natural grass field](https://247sports.com/college/indiana/article/report-player-safety-concerns-arise-about-games-in-below-freezing-temperatures-on-byus-natural-grass-field-college-football-playoffs-no-9-indiana-at-no-8-byu-294182745/) (247Sports) |
 | 1 | 200 | world | [Russia to stage World Weightlifting Championships. first major hosting since full-scale Ukraine invasion](https://www.nytimes.com/athletic/7726237/2026/10/26/russia-world-championship-olympic-moscow/) (The New York Times) |
 | 1 | 200 | racing sausages world series milwaukee | [Column: Sausage race controversy erupts as Fox Sports ignores Milwaukee’s finest tradition during World Series](https://www.chicagotribune.com/2026/10/26/world-series-milwaukee-brewers-sausage-race/) (Chicago Tribune) |
 | 1 | 200 | vegemite | [Murderer’s bid to eat Vegemite in Australian prison rejected by judge](https://www.cnn.com/2026/10/26/australia/prisoner-vegemite-rejected-judge-scli-intl) (CNN) |
@@ -88,6 +95,9 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 200 | puka nacua news | [Rams rumors: ESPN insider opens door to shocking Puka Nacua free agency gambit](https://sports.yahoo.com/articles/rams-rumors-espn-insider-opens-170340411.html) (Yahoo Sports) |
 | 1 | 200 | bernie sanders | [Hakeem Jeffries outlines healthcare areas where Democrats "can explore coming together" with Trump](https://www.cbsnews.com/news/hakeem-jeffries-trump-democrats-healthcare/) (CBS News) |
 | 1 | 200 | strands hint today | [NYT Strands Hints for November 23. 2026](https://www.nytimes.com/2026/11/22/crosswords/strands-sidekick-995.html) (The New York Times) |
+| 1 | 200 | omonoia vs celtic | ['All or nothing' for Celtic against Omonia. says manager Martin O'Neill](https://www.bbc.com/sport/football/live/c9p83rpmn50et) (BBC) |
+| 1 | 200 | cahill | [Hogan Lovells and Cahill Gordon Merge as Big Law Consolidates Further](https://www.nytimes.com/2026/12/10/business/hogan-lovells-cahill-gordon-merge.html) (The New York Times) |
+| 1 | 200 | polio | [Namibia: integration helps protect over 500.000 children from measles. rubella and polio](https://polioeradication.org/news/namibia-integration-helps-protect-600-000-children-from-measles-rubella-and-polio/) (Global Polio Eradication) |
 | 1 | 100 | rockstar | [New GTA VI Footage Looks So Stunning Fans Can’t Believe It](https://rockstarintel.com/new-gta-vi-footage-looks-so-stunning-fans-cant-believe-it/) (RockstarINTEL) |
 | 1 | 100 | jennifer aniston | [Jennifer Aniston Says ‘The Rachel’ Was Anything But Effortless](https://www.elle.com/beauty/hair/a74347544/jennifer-aniston-hair-routine-lolavie-hairspray/) (ELLE) |
 | 1 | 100 | mstr stock | [MSTR Stock Jumps In Premarket As Bitcoin Reclaims $61K After Brutal Nasdaq Sell-Off](https://finance.yahoo.com/markets/crypto/articles/mstr-stock-jumps-premarket-bitcoin-094438906.html) (Yahoo Finance) |
