@@ -745,23 +745,27 @@ const p16 = (t) => {
   const mo = ease(tramo(t, VIERTE + 0.4, FIN + 0.6)); if (mo > 0) { const rx = 3 + mo * 9; for (let j = -2; j <= 2; j++) for (let i = -rx; i <= rx; i++) if ((i / rx) ** 2 + (j / 2.6) ** 2 <= 1) { const X = ri(hxm - 8 + i), Y = 168 + j; R.pset(X, Y, mez(R.pget(X, Y), hex('#6a4224'), 0.6 * (1 - tramo(t, en('gedrosia', 0.9481), en('gedrosia', 1.0060)) * 0.4))); } for (let k = 0; k < 4; k++) { const u = (t * 0.8 + k / 4) % 1; aclara(hxm - 12 + k * 3 + Math.sin(u * 6 + k) * 2, 165 - u * 16, BL, 0.4 * (1 - u) * mo); } }
 };
 
+// el cincel del cantero del plano 4 da en la piedra cuando |sin(5t)| pasa por cero
+const golpeCincel = (t0) => Math.ceil(t0 * 5 / Math.PI) * Math.PI / 5;
 const efectos = [
-  [0.4, 'pajaros', { dur: 2 }], [en('bucefalo', 0.0367), 'pasos', { dur: 1.2 }],
-  [en('bucefalo', 0.3883), 'brillo'],
-  [en('bucefalo', 0.5326), 'brillo'], [en('bucefalo', 0.7608), 'toc'],
-  [en('bucefalo', 0.8028), 'golpecito'], [en('bucefalo', 0.9051), 'toc'],
-  [P5 + 0.1, 'lluvia', { dur: 4.5 }], [en('hifasis', 0.0164), 'trueno'],
-  [en('hifasis', 0.1418), 'pop'], [en('hifasis', 0.2399), 'chof'],
-  [en('hifasis', 0.2671), 'toc'], [en('hifasis', 0.2732), 'publico', { dur: 1.2 }],
-  [en('hifasis', 0.4303), 'ola'],
-  [en('hifasis', 0.6315), 'papel'],
-  [en('hifasis', 0.7324), 'whoosh'], [en('hifasis', 0.7838), 'tic'], [en('hifasis', 0.8155), 'tic'], [en('hifasis', 0.8472), 'tic'],
+  [0.4, 'pajaros', { n: 4 }], [en('bucefalo', 0.0367), 'pasos', { n: 4, ritmo: 0.45 }], [3.0, 'viento', { dur: 2.6 }],
+  [P2 + 0.6, 'pajaros', { n: 3 }], [en('bucefalo', 0.3883), 'brillo'],
+  ...ALEJ.map(([, s], k) => [s, 'aldea', { k }]), [en('bucefalo', 0.5956), 'aldea', { k: 4 }], [en('bucefalo', 0.6087), 'aldea', { k: 5 }],
+  [en('bucefalo', 0.7608), 'toc'],
+  [golpeCincel(P4 + 0.2), 'golpecito'], [en('bucefalo', 0.7949), 'maquina', { dur: 2.2, ritmo: 4 }], [golpeCincel(P4 + 2.9), 'golpecito'],
+  [en('bucefalo', 0.9046), 'toc'], [en('bucefalo', 0.9104), 'pasos', { n: 3, ritmo: 0.4 }],
+  [P5 + 0.1, 'lluvia'], [en('hifasis', 0.0164), 'trueno'], [P5 + 1.5, 'lluvia'], [P5 + 2.9, 'lluvia'], [en('hifasis', 0.1088), 'pasos', { n: 3, ritmo: 0.5 }],
+  [P6 + 0.1, 'lluvia'], [en('hifasis', 0.1418), 'pop'], [P6 + 1.8, 'lluvia'], [en('hifasis', 0.2399), 'chof'],
+  [en('hifasis', 0.2671), 'toc'], [en('hifasis', 0.2732), 'publico', { dur: 1.2 }], [P7 + 2.2, 'lluvia'], [P7 + 3.6, 'trueno'],
+  [P8 + 0.2, 'viento', { dur: 3 }], [en('hifasis', 0.4303), 'ola'], [en('hifasis', 0.4303) + 1.6, 'brillo'],
+  [P9 + 0.3, 'lapiz'], [en('hifasis', 0.6315), 'papel'],
+  [P10 + 0.1, 'lluvia'], [en('hifasis', 0.7324), 'whoosh'], [en('hifasis', 0.7838), 'tic'], [en('hifasis', 0.8155), 'tic'], [en('hifasis', 0.8472), 'tic'], [P10 + 3.4, 'lluvia'],
   [en('hifasis', 0.9394), 'toc'], [en('hifasis', 0.9650), 'whoosh'], [en('hifasis', 0.9959), 'toc'],
-  [P12 + 0.2, 'viento', { dur: 4 }],
+  [P12 + 0.2, 'viento', { dur: 4 }], [P12 + 1.0, 'pasos', { n: 6, ritmo: 0.55 }],
   [en('gedrosia', 0.3624), 'golpecito'],
-  [en('gedrosia', 0.5599), 'pop'], [en('gedrosia', 0.5854), 'burbujas'],
-  [P15 + 0.2, 'pasos', { dur: 1.6 }], [en('gedrosia', 0.6603), 'brillo'], [en('gedrosia', 0.7336), 'publico', { dur: 1.2 }],
-  [en('gedrosia', 0.8357), 'chof'], [en('gedrosia', 0.9481), 'publico', { dur: 1.6 }],
+  [P14 + 0.3, 'pasos', { n: 5, ritmo: 0.4 }], [en('gedrosia', 0.5599), 'pop'], [en('gedrosia', 0.5854), 'burbujas', { dur: 1 }],
+  [P15 + 0.2, 'pasos', { n: 5 }], [en('gedrosia', 0.6603), 'brillo'], [en('gedrosia', 0.7336), 'publico', { dur: 1.2 }],
+  [P16 + 0.2, 'viento', { dur: 2.4 }], [en('gedrosia', 0.8357), 'chof'], [en('gedrosia', 0.9481), 'publico', { dur: 1.6 }],
 ];
 const año = (t) => t >= P12 ? -325 : -326;
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10], [P11, p11], [P12, p12], [P13, p13], [P14, p14], [P15, p15], [P16, p16]], { efectos, año });

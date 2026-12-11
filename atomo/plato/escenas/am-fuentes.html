@@ -11,19 +11,26 @@
 <script type="module">
 // AM-FUENTES (frase 31, «fíjate»), la PAUSA: casi todo lo que sabemos de Alejandro viene de libros perdidos, y uno de
 // ellos lo escribió Ptolomeo. Siete planos (sin cartela; la barra del año solo en el recuerdo de Mieza):
-// 1. el estudio entero: Atom trae el último libro y lo pone en lo alto de la pila de la mesa; la pila se tambalea y en
-//    «problem» se le sale el de abajo, roto y en blanco: «!»; en la pizarra, la pila de tiza con un «?»;
-// 2. la biblioteca de rollos: siete estuches con un emblema (los que le conocieron) se encienden en «people who knew him»
-//    y en «almost nothing has survived» se deshacen en polvo uno tras otro; queda un jirón; el bibliotecario se asusta;
+// 1. el estudio entero: Atom trae el último libro (camina) y lo pone en lo alto de la pila; la pila se tambalea y en
+//    «problem» se le sale el de abajo, roto y en blanco: «!»; una hoja en blanco vuela hasta Atom, que la coge y le da la
+//    vuelta (en blanco por las dos caras) y se queda triste; en la pizarra, la pila de tiza con un «?»;
+// 2. la biblioteca de rollos: el bibliotecario entra con un cesto; siete estuches con un emblema (los que le conocieron)
+//    se encienden en «people who knew him» y en «almost nothing has survived» se deshacen en polvo uno tras otro; queda
+//    un jirón; al bibliotecario se le cae el cesto y los rollos ruedan; un ratón cruza por el zócalo, tras las patas;
 // 3. la calzada de los miliarios: Atom anda por una calzada romana que pasa en travelling; miliarios 100, 200…; en «300»
-//    y «500» se encienden los dos libros que nos quedan, con su número grande;
-// 4. el cuarto del copista romano: el calígrafo copia de un rollo viejo a uno nuevo; en «lost» el viejo se deshace;
-// 5. una biblioteca de hoy: un historiador lee el libro en el que más confían; sobre él aparece el rollo perdido,
+//    se para a la izquierda del miliario y lo señala (se enciende el libro que nos queda, con su número grande); sigue
+//    andando y en «500» señala el último; un viajero con su burro viene de frente, por detrás de los miliarios;
+// 4. el cuarto del copista romano: el calígrafo, tras la mesa (cabeza y hombros), escribe con el cálamo en el rollo
+//    nuevo, se vuelve a leer el viejo con el dedo y moja en el tintero; un mozo entra con rollos nuevos y los deja en el
+//    cesto; en «lost» el viejo se deshace y los dos se asustan; nubes por la ventana, el gorrión y el perro;
+// 5. una biblioteca de hoy: el historiador entra con el libro en el que más confían, lo deja en el escritorio, lo abre y
+//    pasa hojas; un estudiante sube por la escalera y coge un libro; sobre el escritorio aparece el rollo perdido,
 //    fantasma, y un hilo de oro los une en «behind the account»; el historiador asiente en «trust»;
-// 6. Mieza de noche (343): Aristóteles señala la luna y los dos chicos, en el banco, uno al lado del otro; Atom,
-//    luciérnaga, traza su órbita alrededor del amigo en «at his side»;
-// 7. el estudio, la mesa de cerca: Atom desenrolla el rollo perdido; en la pizarra, un perfil con corona de laurel
-//    («remembered»); en «Ptolemy» sale del rollo el sol de Egipto y Atom levanta una ceja.
+// 6. Mieza de noche (343): Aristóteles se acerca y señala la luna; los dos chicos en el banco; Atom, luciérnaga, traza
+//    su órbita alrededor del amigo en «at his side», y Ptolomeo le pone la mano en el hombro a Alejandro;
+// 7. el estudio, la mesa de cerca: Atom llega, desenrolla el rollo perdido; en la pizarra, un perfil con corona de
+//    laurel que Atom señala («remembered»); en «Ptolemy» sale del rollo el sol de Egipto y Atom levanta una ceja; una
+//    polilla da vueltas a la lámpara y la taza echa vaho.
 import * as T from '/atomo/plato/escenas/am-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 import * as EN from '/atomo/plato/escenas/en-comun.js';
@@ -102,15 +109,23 @@ const p1 = (t) => {
   pila.forEach(([w, h, c, ob], k) => { y -= h + 1; const dx = Math.round(temb * (k / 7)) + (k === 0 ? Math.round(sale * 9) : 0) + (k > 0 && sale > 0 ? Math.round(Math.sin(t * 30) * (1 - sale) ) : 0);
     libroLado(Math.round(px - w / 2) + dx + (k % 2 ? 1 : -1), y + (k > 0 ? Math.round(sale * 1) : 0), w, h, COLS[c], ob); });
   const topY = y;
-  // Atom trae el último libro
-  const ida = tramo(t, 0.35, 1.75), x = lerp(150, 206, ease(ida));
-  const r = atom(Math.round(x), 160, t, { s: 2, dir: t > PROBLEM + 1.4 ? -1 : 1, pose: ida > 0 && ida < 1 ? 'camina' : t < 2.25 ? 'sostiene' : t > PROBLEM + 1.4 ? 'piensa' : 'quieto', cara: t > PROBLEM && t < PROBLEM + 1.4 ? 'sorpresa' : t > PROBLEM + 1.4 ? 'normal' : 'sonrisa', habla: voz(t) });
+  // Atom trae el último libro (camina), lo pone en lo alto; en «problem» se escapan las hojas en blanco del de abajo y
+  // una vuela hacia Atom: la coge al aire y le da la vuelta (en blanco por las dos caras)
+  const ida = tramo(t, 0.35, 1.75), x = lerp(150, 206, ease(ida)), COGE = PROBLEM + 0.85, coge = t > COGE;
+  const r = atom(Math.round(x), 160, t, { s: 2, dir: 1, pose: ida > 0 && ida < 1 ? 'camina' : t < 2.25 || coge ? 'sostiene' : 'quieto', cara: t > PROBLEM && t < COGE + 0.3 ? 'sorpresa' : t > PROBLEM + 1.7 ? 'triste' : t > PROBLEM ? 'normal' : 'sonrisa', habla: voz(t) });
   if (pone < 1) { const [mx, my] = r.mano; const bx = lerp(mx - 4, px - 14, pone), by = lerp(my - 6, topY - 6, pone); libroLado(Math.round(bx), Math.round(by), 28, 5, COLS[7]); }
   else libroLado(px - 14 + Math.round(temb), topY - 6, 28, 5, COLS[7]);
+  const hojaB = hex('#f4f0e4'), hojaS = hex('#c8c0a8');
   if (sale > 0) { // hojas en blanco que se escapan del libro de abajo
-    for (let k = 0; k < 4; k++) { const s = Math.max(0, t - PROBLEM - k * 0.12); if (s <= 0) continue; const hx = px + 18 + s * 16 + k * 3, hy = tab - 6 + s * s * 14 - Math.sin(s * 6 + k) * 3; if (hy < 160) { R.rect(Math.round(hx), Math.round(hy), Math.round(hx) + 3, Math.round(hy) + 2, hex('#f4f0e4')); R.pset(Math.round(hx) + 3, Math.round(hy) + 2, K); } }
+    for (let k = 0; k < 4; k++) { const s = Math.max(0, t - PROBLEM - k * 0.12); if (s <= 0) continue; const hx = px + 18 + s * 16 + k * 3, hy = tab - 6 + s * s * 14 - Math.sin(s * 6 + k) * 3; if (hy < 160) { R.rect(Math.round(hx), Math.round(hy), Math.round(hx) + 3, Math.round(hy) + 2, hojaB); R.pset(Math.round(hx) + 3, Math.round(hy) + 2, K); } }
     R.icono('!', px + 16, topY - 30 - Math.round(Math.sin(tramo(t, PROBLEM, PROBLEM + 0.3) * Math.PI) * 5), hex('#ffe070'), K, 3);
   }
+  // la hoja que vuela hasta la mano de Atom (planea en zigzag) y, cogida, gira: anverso y reverso, los dos en blanco
+  if (t > PROBLEM && r?.mano) { const [mx, my] = r.mano.map(Math.round);
+    const v = tramo(t, PROBLEM + 0.1, COGE), hx = Math.round(lerp(px - 16, mx, ease(v)) + Math.sin(v * 9) * 4 * (1 - v)), hy = Math.round(lerp(tab - 8, my - 6, v) - Math.sin(v * Math.PI) * 10);
+    const gira = coge ? Math.cos((t - COGE) * 3.2) : 1, w = Math.max(1, Math.round(Math.abs(gira) * 5));
+    R.rect(hx - w - 1, hy - 1, hx + w + 1, hy + 9, K); R.rect(hx - w, hy, hx + w, hy + 8, gira > 0 ? hojaB : hex('#ece6d6')); R.rect(hx - w, hy + 8, hx + w, hy + 8, hojaS);
+    if (w > 2) R.pset(hx + w - 1, hy, hojaS); }
   T.estudioDelante(R, t, o);
 };
 
@@ -183,10 +198,20 @@ const p2 = (t) => {
   R.rect(lx - 7, ly - 2, lx + 7, ly + 3, K); R.rect(lx - 6, ly - 1, lx + 6, ly + 2, hex('#b8823a')); R.rect(lx - 6, ly - 1, lx + 6, ly - 1, hex('#e0b060'));
   const fl = Math.sin(t * 13) * Math.sin(t * 5.3) > 0 ? 1 : 0; R.rect(lx + 7, ly - 4 - fl, lx + 8, ly - 1, hex('#ffd060')); R.pset(lx + 7, ly - 5 - fl, hex('#fff4c0'));
   T.motas(R, t, 150, 260, 60, 118, 16, hex('#fff0c0'));
-  // el bibliotecario entra con un cesto de rollos y se asusta
-  const bu = tramo(t, P2 + 0.2, P2 + 2.4), bx = lerp(-16, 30, bu);
-  const rb = actor(EL.escriba1, bx, 150, t, { dir: 1, anda: bu > 0 && bu < 1, sorpresa: t > NOTHING + 0.2 && t < SURVIVED + 0.8, triste: t > SURVIVED + 0.8, sostiene: true });
-  if (rb?.mano) { const [mx, my] = rb.mano.map(Math.round); R.rect(mx - 4, my - 2, mx + 4, my + 4, K); R.rect(mx - 3, my - 1, mx + 3, my + 3, hex('#a8783a')); for (let i = -2; i <= 2; i += 2) R.disco(mx + i, my - 2, 1.6, hex('#eadcb4')); }
+  // un ratón que corre por el zócalo, detrás de la mesa (las patas de la mesa lo tapan al pasar)
+  { const u = tramo(t, P2 + 2.4, P2 + 4.6); if (u > 0 && u < 1) { const mx = Math.round(lerp(300, -12, u)), pa = Math.floor(t * 14) % 2;
+    for (const [dx, dy, c] of [[0, 0, '#6a5a4a'], [1, 0, '#6a5a4a'], [2, 0, '#6a5a4a'], [3, 0, '#6a5a4a'], [1, -1, '#8a7a6a'], [2, -1, '#8a7a6a'], [3, -1, '#6a5a4a'], [-1, -1, '#2a2020'], [0, -2, '#8a7a6a'], [4, 0, '#5a4a3a'], [5, -1, '#5a4a3a'], [6, -1, '#5a4a3a'], [7, -2 + pa, '#5a4a3a'], [1, 1 - pa, '#3a2a20'], [3, pa, '#3a2a20']]) {
+      const x = mx + dx; if ((x >= 60 && x <= 70) || (x >= 250 && x <= 260)) continue; R.pset(x, 135 + dy, hex(c)); } } }
+  // el bibliotecario entra con un cesto de rollos; en «nothing» se asusta y se le cae el cesto: los rollos ruedan
+  const bu = tramo(t, P2 + 0.2, P2 + 2.4), bx = lerp(-16, 30, bu), SUELTA = NOTHING + 0.25;
+  const rb = actor(EL.escriba1, bx, 150, t, { dir: 1, anda: bu > 0 && bu < 1, sorpresa: t > NOTHING + 0.2 && t < SURVIVED + 0.8, triste: t > SURVIVED + 0.8, sostiene: t < SUELTA ? true : undefined, brazos: t > SURVIVED + 0.9 && t < SURVIVED + 1.3 });
+  const cesto = (mx, my) => { R.rect(mx - 4, my - 2, mx + 4, my + 4, K); R.rect(mx - 3, my - 1, mx + 3, my + 3, hex('#a8783a')); R.linea(mx - 3, my + 1, mx + 3, my + 1, hex('#80582a')); };
+  if (t < SUELTA && rb?.mano) { const [mx, my] = rb.mano.map(Math.round); cesto(mx, my); for (let i = -2; i <= 2; i += 2) R.disco(mx + i, my - 2, 1.6, hex('#eadcb4')); }
+  else if (rb?.mano) { const c = tramo(t, SUELTA, SUELTA + 0.22), cx = Math.round(lerp(rb.mano[0], 48, c)), cy = Math.round(lerp(rb.mano[1], 152, c * c));
+    sombraC(48, 156, 10, 0.3 * c); cesto(cx, cy + (c >= 1 ? 0 : 0));
+    // tres rollos que salen rodando hacia la izquierda, por delante de él, y se paran
+    for (let k = 0; k < 3; k++) { const s = Math.max(0, t - SUELTA - 0.15 - k * 0.08); if (s <= 0) continue; const d = (1 - Math.exp(-s * 2.2)) * (24 + k * 9), rx = Math.round(44 - d), ry = 155 + (k % 2) - (s < 0.25 ? Math.round(Math.sin(s / 0.25 * Math.PI) * 3) : 0), giro = d * 0.5;
+      sombraC(rx, 158 + (k % 2), 6, 0.3); R.disco(rx, ry, 2.8, K); R.disco(rx, ry, 2.2, hex(['#eadcb4', '#d8c08a', '#c8a870'][k])); R.pset(rx + Math.round(Math.cos(giro) * 1.4), ry + Math.round(Math.sin(giro) * 1.4), hex('#5a3a20')); } }
   // los siete estuches sobre la mesa
   for (let k = 0; k < 7; k++) {
     const cx = 82 + k * 26, ord = ORDEN[k], c0 = NOTHING + (ord < 0 ? 4.5 : ord) * 0.17, u = tramo(t, c0, c0 + 0.55);
@@ -201,7 +226,11 @@ const p2 = (t) => {
 };
 
 // ── 3 · la calzada de los miliarios: de su muerte a los libros que nos quedan (300 y 500 años) ──
-const camX = (t) => 360 * ease(tramo(t, P3 + 0.15, P4 - 0.8));
+// Atom anda por la calzada (en el mundo): se para a la izquierda del miliario 300 cuando la voz lo dice (no lo tapa) y
+// sigue hacia el 500, que señala desde lejos; la cámara le sigue
+const atomW = (t) => t < N300 - 0.3 ? lerp(40, 354, ease(tramo(t, P3 + 0.15, N300 - 0.3))) : lerp(354, 470, ease(tramo(t, N300 + 0.3, P4 - 0.7)));
+const anda3 = (t) => (t > P3 + 0.2 && t < N300 - 0.35) || (t > N300 + 0.35 && t < P4 - 0.75);
+const camX = (t) => Math.max(0, Math.min(360, atomW(t) - 120));
 const MX = (k) => 70 + k * 110;
 const monte = (wx, k) => Math.sin(wx * 0.013 + k) * 8 + Math.sin(wx * 0.031 + k * 2) * 4 + Math.sin(wx * 0.071) * 2;
 const cipres = (x, base, h, t) => { const sw = Math.round(Math.sin(t * 1.4 + x) * 1); R.poligono([[x - 3, base], [x + 3, base], [x + 1 + sw, base - h], [x - 1 + sw, base - h]], hex('#1e3a22')); R.linea(x - 1, base - 2, x + sw, base - h + 2, hex('#2e5a32')); R.pset(x, base - h, hex('#1e3a22')); R.rect(x - 1, base, x + 1, base + 1, hex('#4a3020')); };
@@ -232,6 +261,9 @@ const p3 = (t) => {
     else c = (hs(w >> 1, y >> 1) > 0.7 ? hex('#6a8a34') : hex('#7a9a3e'));
     R.pset(x, y, c); }
   for (let x = 0; x < 320; x++) { const w = x + cam; if (hs(w, 3) > 0.9) { R.pset(x, 158 + (w % 9), hex('#e8d040')); } if (hs(w, 4) > 0.93) R.pset(x, 166 + (w % 11), hex('#e05a5a')); }
+  // un viajero con su burro que viene de frente (en el mundo; por detrás de los miliarios)
+  const vx = Math.round(640 - (t - P3) * 20 - cam);
+  if (vx > -30 && vx < 340) { sombraC(vx + 9, 141, 22, 0.35); R.caballo(vx - 4, 141, t, { dir: -1, color: hex('#8a8078'), sombra: hex('#5a5048') }); actor(EL.romanoPileo2, vx + 24, 141, t, { dir: -1, anda: true }); }
   // los miliarios: 0 es la estela de su muerte (con la corona); luego cada cien años
   for (let k = 0; k <= 5; k++) { const x = Math.round(MX(k) - cam); if (x < -20 || x > 340) continue; const base = 160;
     sombraC(x + 2, base, 16, 0.4);
@@ -247,12 +279,9 @@ const p3 = (t) => {
       for (let l = 0; l < 3; l++) { R.linea(bx - 7, base - 19 + l * 2, bx - 2, base - 19 + l * 2, hex('#9a9080')); R.linea(bx + 2, base - 19 + l * 2, bx + 7, base - 19 + l * 2, hex('#9a9080')); }
       if (on > 0) R.numero(String(k * 100), bx, base - 40 - Math.round(on * 6), { tam: 16, centro: true }); }
   }
-  // un viajero con su burro que viene de frente (en el mundo)
-  const vx = Math.round(560 - (t - P3) * 14 - cam);
-  if (vx > -30 && vx < 340) { sombraC(vx + 9, 141, 22, 0.35); R.caballo(vx - 4, 141, t, { dir: -1, color: hex('#8a8078'), sombra: hex('#5a5048') }); actor(EL.romanoPileo2, vx + 24, 141, t, { dir: -1, anda: true }); }
-  // Atom anda por la calzada
-  const ua = tramo(t, P3 + 0.15, P4 - 0.8), ax = Math.round(lerp(40, 196, ease(ua)));
-  atom(ax, 150, t, { s: 2, dir: 1, pose: ua > 0 && ua < 1 ? 'camina' : t > N500 ? 'senala' : 'quieto', cara: t > N300 ? 'sonrisa' : 'normal', habla: voz(t) });
+  // Atom anda por la calzada; en «300» se para y señala el miliario; en «500» lo señala desde lejos
+  const ax = Math.round(atomW(t) - cam), anda = anda3(t);
+  atom(ax, 150, t, { s: 2, dir: 1, pose: anda ? 'camina' : (t > N300 - 0.3 && t < N300 + 0.35) || t > N500 - 0.2 ? 'senala' : 'quieto', cara: t > N300 ? 'sonrisa' : 'normal', habla: voz(t) });
   // matas del primer término (más deprisa que la calzada)
   for (let k = 0; k < 9; k++) { const x = Math.round(((k * 61 - cam * 1.25) % 400 + 400) % 400) - 40, y = 178; const sw = Math.round(Math.sin(t * 2 + k) * 1);
     for (let i = 0; i < 7; i++) R.linea(x + i * 2, y, x + i * 2 + sw + (i - 3), y - 7 - (i % 3) * 2, i % 2 ? hex('#3a6a2a') : hex('#4a8a34')); if (k % 3 === 0) R.disco(x + 6, y - 10, 1.5, hex('#e8d040')); }
@@ -321,41 +350,69 @@ const p4 = (t) => {
   R.rect(dx0 + 15, dy0 - 9, dx0 + 22, dy0 - 3, K); R.rect(dx0 + 16, dy0 - 8, dx0 + 21, dy0 - 4, hex('#b8844a')); R.pset(dx0 + 20, dy0 - 6, K); R.rect(dx0 + 16, dy0 - 9, dx0 + 17, dy0 - 7, hex('#8a5a30'));
   R.linea(dx0, dy0 - 4, dx0 - 4, dy0 - 6 + cola, K); R.linea(dx0, dy0 - 3, dx0 - 4, dy0 - 5 + cola, hex('#b8844a'));
   if (Math.sin(t * 1.3) > 0.6) { R.pset(dx0 + 24, dy0 - 12, hex('#e8e8f0')); R.pset(dx0 + 26, dy0 - 15, hex('#e8e8f0')); }
-  // el calígrafo detrás de la mesa: copia mirando del rollo viejo al nuevo; en «lost» se asusta
-  const mira = Math.floor((t - P4) / 1.1) % 2 === 1 && t < LOST, asusta = t > LOST && t < LOST + 1.0;
-  actor(EL.caligrafo, 150, 137, t, { dir: mira || asusta ? -1 : 1, sorpresa: asusta, brazos: t > LOST + 1.0, triste: t > LOST + 1.0, habla: t < LOST && Math.sin(t * 9) > 0.3, sinSombra: true });
+  // dos nubes pequeñas que pasan por la ventana (recortadas a su hueco)
+  R.recorte([206, 52, 254, 79]);
+  for (const [x0, y, v, w] of [[200, 58, 3.2, 7], [238, 64, 2.2, 5]]) { const nx = 206 + ((x0 - 206 + t * v) % 70 + 70) % 70 - 10;
+    R.disco(nx, y + 1, w * 0.6, hex('#c8dcec')); R.disco(nx + w * 0.5, y, w * 0.55, hex('#eef6fb')); R.disco(nx - w * 0.4, y + 1, w * 0.4, hex('#eef6fb')); R.disco(nx + w * 0.3, y - 1, w * 0.3, hex('#ffffff')); }
+  R.recorte(null);
+  // el mozo entra con un brazado de rollos nuevos y los deja en el cesto; en «lost» se vuelve hacia la mesa, asustado
+  const mu = tramo(t, P4 + 0.15, P4 + 1.7), mx0 = Math.round(lerp(-16, 56, ease(mu))), deja = tramo(t, P4 + 1.9, P4 + 2.3);
+  const rm = actor(EL.romanoPileo, mx0, 160, t, { dir: 1, anda: mu > 0 && mu < 1, sostiene: t < P4 + 2.5 ? (deja > 0 ? [80, 146] : true) : undefined, sorpresa: t > LOST + 0.1 && t < LOST + 1.2, sonrisa: t > P4 + 2.5 && t < LOST });
+  if (t < P4 + 2.3 && rm?.mano) { const [hx, hy] = rm.mano.map(Math.round); for (let k = 0; k < 3; k++) { R.disco(hx - 2 + k * 2, hy - 2 - (k % 2) * 2, 2.2, K); R.disco(hx - 2 + k * 2, hy - 2 - (k % 2) * 2, 1.6, hex('#f4ecd4')); } }
+  if (t >= P4 + 2.3) for (let k = 0; k < 3; k++) { R.disco(84 + k * 5, 144 - (k % 2), 2.4, K); R.disco(84 + k * 5, 144 - (k % 2), 1.8, hex('#f4ecd4')); }
+  // el calígrafo detrás de la mesa (asoman la cabeza y los hombros): escribe en el rollo nuevo con el cálamo y, a ratos,
+  // se vuelve a leer el viejo con el dedo; moja en el tintero; en «lost» se asusta y se queda triste
+  const mira = Math.floor((t - P4) / 1.1) % 2 === 1 && t < LOST, asusta = t > LOST && t < LOST + 1.0, moja = !mira && t < LOST && ((t - P4) % 2.2) > 1.9;
+  const esc = 171 + Math.round(((t - P4) * 9) % 10), mano = asusta || t > LOST + 1.0 ? undefined : mira ? [145, 127] : moja ? [158, 125] : [esc, 127 - (Math.sin(t * 22) > 0 ? 1 : 0)];
+  const rc = actor(EL.caligrafo, 156, 136, t, { dir: mira || asusta ? -1 : 1, sorpresa: asusta, triste: t > LOST + 1.0, sostiene: mano, habla: t < LOST && mira && Math.sin(t * 9) > 0.3, sinSombra: true });
   // la mesa de escribir (por delante): tablero en perspectiva y el frente de tablas con dos cuarterones
   const me = hex('#7a4a28'), meL = hex('#a8703c'), meS = hex('#4a2a18');
-  R.rect(96, 124, 224, 134, K); R.rect(97, 125, 223, 132, meL); for (let x = 99; x < 222; x += 9) R.linea(x, 126, x + 3, 131, mezcla(meL, me, 0.5)); R.rect(97, 133, 223, 133, meS);
-  R.rect(100, 134, 220, 157, K); R.rect(101, 134, 219, 156, me);
-  for (const [a, b] of [[106, 156], [164, 214]]) { R.rect(a, 138, b, 152, meS); R.rect(a + 1, 139, b - 1, 151, me); R.rect(a + 1, 139, b - 1, 139, meL); R.rect(a + 1, 139, a + 1, 151, meL); R.disco((a + b) / 2, 145, 2, hex('#c8a040')); }
-  for (let x = 98; x < 223; x++) { osc(x, 158, 0.38); osc(x, 159, 0.2); }
+  R.rect(96, 129, 224, 138, K); R.rect(97, 130, 223, 136, meL); for (let x = 99; x < 222; x += 9) R.linea(x, 131, x + 3, 135, mezcla(meL, me, 0.5)); R.rect(97, 137, 223, 137, meS);
+  R.rect(100, 138, 220, 158, K); R.rect(101, 138, 219, 157, me);
+  for (const [a, b] of [[106, 156], [164, 214]]) { R.rect(a, 141, b, 154, meS); R.rect(a + 1, 142, b - 1, 153, me); R.rect(a + 1, 142, b - 1, 142, meL); R.rect(a + 1, 142, a + 1, 153, meL); R.disco((a + b) / 2, 147.5, 2, hex('#c8a040')); }
+  for (let x = 98; x < 223; x++) { osc(x, 159, 0.38); osc(x, 160, 0.2); }
   // el rollo viejo (izquierda) que se pierde en «lost» y el nuevo (derecha) que se va escribiendo
   const u = tramo(t, LOST - 0.1, LOST + 0.7);
-  rolloMesa(108, 124, 38, true, 3, u, 4);
-  if (u > 0 && t < LOST + 1.6) for (let q = 0; q < 30; q++) { const s0 = t - LOST - hs(q, 2) * 0.5; if (s0 <= 0) continue; const px = 110 + hs(q, 3) * 36 + s0 * 22, py = 125 + hs(q, 5) * 7 - s0 * 14 + Math.sin(s0 * 5 + q) * 2; R.pset(Math.round(px), Math.round(py), hex(['#8a7a62', '#b0a080', '#6a5a42'][q % 3])); }
-  if (u > 0) R.rect(112, 130, 140, 131, hex('#8a7a62'));
-  rolloMesa(166, 124, 40, false, 3 * tramo(t, P4 + 0.2, LOST - 0.3), 0, 5);
-  // el tintero con el cálamo y la lucerna con su llama y su humo
-  R.rect(153, 124, 159, 131, K); R.rect(154, 125, 158, 130, hex('#3a3a46')); R.pset(155, 125, hex('#6a6a7a'));
-  const fl = Math.sin(t * 12) * Math.sin(t * 4.7) > 0 ? 1 : 0; R.halo(216, 118, 18, [hex('#f8d070'), hex('#fff0b0')], 0.9);
-  R.rect(209, 124, 221, 128, K); R.rect(210, 125, 220, 127, hex('#b8823a')); R.rect(210, 125, 220, 125, hex('#e0b060')); R.rect(221, 121 - fl, 222, 124, hex('#ffd060')); R.pset(221, 120 - fl, hex('#fff4c0'));
-  for (let q = 0; q < 4; q++) { const s0 = (t * 0.7 + q * 0.25) % 1; R.pset(222 + Math.round(Math.sin(s0 * 6 + q) * 1.5), Math.round(118 - s0 * 16), mezcla(hex('#8a8a90'), hex('#e8d8b0'), s0)); }
+  rolloMesa(108, 129, 38, true, 3, u, 4);
+  if (u > 0 && t < LOST + 1.6) for (let q = 0; q < 30; q++) { const s0 = t - LOST - hs(q, 2) * 0.5; if (s0 <= 0) continue; const px = 110 + hs(q, 3) * 36 + s0 * 22, py = 130 + hs(q, 5) * 7 - s0 * 14 + Math.sin(s0 * 5 + q) * 2; R.pset(Math.round(px), Math.round(py), hex(['#8a7a62', '#b0a080', '#6a5a42'][q % 3])); }
+  if (u > 0) R.rect(112, 135, 140, 136, hex('#8a7a62'));
+  rolloMesa(166, 129, 38, false, 3 * tramo(t, P4 + 0.2, LOST - 0.3), 0, 5);
+  // el tintero; el cálamo en la mano del calígrafo (o tirado en la mesa cuando se asusta)
+  R.rect(155, 129, 161, 136, K); R.rect(156, 130, 160, 135, hex('#3a3a46')); R.pset(157, 130, hex('#6a6a7a'));
+  if (rc?.mano && mano) { const [hx, hy] = rc.mano.map(Math.round); if (!mira) { R.linea(hx + 1, hy - 1, hx + 5, hy - 7, hex('#c8a870')); R.pset(hx + 5, hy - 8, hex('#8a6a3a')); R.pset(hx, hy + 1, hex('#2a2a3a')); } }
+  else { R.linea(186, 133, 194, 131, hex('#c8a870')); R.pset(185, 134, hex('#2a2a3a')); }
+  // la lucerna con su llama y su humo
+  const fl = Math.sin(t * 12) * Math.sin(t * 4.7) > 0 ? 1 : 0; R.halo(216, 123, 18, [hex('#f8d070'), hex('#fff0b0')], 0.9);
+  R.rect(209, 129, 221, 133, K); R.rect(210, 130, 220, 132, hex('#b8823a')); R.rect(210, 130, 220, 130, hex('#e0b060')); R.rect(221, 126 - fl, 222, 129, hex('#ffd060')); R.pset(221, 125 - fl, hex('#fff4c0'));
+  for (let q = 0; q < 4; q++) { const s0 = (t * 0.7 + q * 0.25) % 1; R.pset(222 + Math.round(Math.sin(s0 * 6 + q) * 1.5), Math.round(123 - s0 * 16), mezcla(hex('#8a8a90'), hex('#e8d8b0'), s0)); }
 };
 
 // ── 5 · una biblioteca de hoy: el libro en el que más confían y, detrás, el rollo perdido ──
 const p5 = (t) => {
   const o = { encuadre: 'oxford' };
   EN.qumran(R, t, o);
-  // el libro abierto del historiador, sobre el escritorio (tapa granate, hojas con renglones)
+  // un estudiante sube por la escalera de la estantería, coge un libro de la balda y lo hojea allí arriba
+  const esc = (y) => 95 + 9 * (y - 28) / 118 - 7;   // x del estudiante en la escalera, según la altura de sus pies
+  const sube = tramo(t, P5 + 0.2, P5 + 1.9), pie = 120 - Math.floor(sube * 2.999) * 12, coge = t > P5 + 2.4;
+  const re = actor(EL.estudiante, Math.round(esc(pie)), pie, t, { dir: -1, quieto: sube > 0 && sube < 1, sostiene: t > P5 + 2.0 ? (coge ? true : [84, pie - 22]) : undefined, sonrisa: coge, sinSombra: true });
+  if (re?.mano && t > P5 + 2.0) { const [hx, hy] = re.mano.map(Math.round); R.rect(hx - 3, hy - 5, hx + 2, hy + 1, K); R.rect(hx - 2, hy - 4, hx + 1, hy, hex('#3a6a4a')); R.rect(hx - 2, hy - 4, hx - 2, hy, hex('#c8a040')); }
+  // el historiador entra con el libro en el que más confían, lo deja en el escritorio, lo abre y lee; asiente en «trust»
+  const hu = tramo(t, P5 + 0.1, P5 + 1.6), hx0 = Math.round(lerp(-14, 150, ease(hu))), deja = t > P5 + 1.85, abre = tramo(t, P5 + 1.9, P5 + 2.3);
   const bx = 196, by = 127, brilla = tramo(t, TRUST - 0.2, TRUST + 0.3);
-  if (brilla > 0) R.halo(bx, by - 4, 18 * brilla, [hex('#f8d870'), hex('#fff2b0')], 1.0);
-  R.rect(bx - 17, by - 6, bx + 17, by + 1, K); R.rect(bx - 16, by - 1, bx + 16, by, hex('#7a2030'));
-  R.rect(bx - 15, by - 5, bx - 1, by - 1, hex('#f4ecd8')); R.rect(bx + 1, by - 5, bx + 15, by - 1, hex('#f4ecd8')); R.rect(bx, by - 6, bx, by, hex('#5a1a24'));
-  for (let l = 0; l < 2; l++) { R.linea(bx - 13, by - 4 + l * 2, bx - 3, by - 4 + l * 2, hex('#8a8070')); R.linea(bx + 3, by - 4 + l * 2, bx + 13, by - 4 + l * 2, hex('#8a8070')); }
-  const pasa = Math.floor(t * 0.7) % 3 === 0 ? Math.round(Math.sin((t * 0.7 % 1) * Math.PI) * 6) : 0; if (pasa > 0) { R.rect(bx + 1, by - 5 - pasa, bx + 12 - pasa, by - 1, hex('#fffaf0')); R.rect(bx + 12 - pasa, by - 5 - pasa, bx + 12 - pasa, by - 1, hex('#c8c0a8')); }
-  // el historiador lee, y asiente en «trust»
-  actor(EL.profesor, 150, 150, t, { dir: 1, sonrisa: t > TRUST, dedo: t > TRUST + 0.2 && t < TRUST + 0.9, habla: t > TRUST && Math.sin(t * 8) > 0.4 });
+  const rh = actor(EL.profesor, hx0, 150, t, { dir: 1, anda: hu > 0 && hu < 1, sostiene: deja ? (t < P5 + 2.4 ? [bx - 18, by - 3] : undefined) : true, sonrisa: t > TRUST, dedo: t > TRUST + 0.2 && t < TRUST + 0.9, habla: t > TRUST && Math.sin(t * 8) > 0.4 });
+  if (!deja && rh?.mano) { const [mx, my] = rh.mano.map(Math.round), lx = Math.round(lerp(mx, bx - 6, tramo(t, P5 + 1.6, P5 + 1.85))), ly = Math.round(lerp(my, by - 3, tramo(t, P5 + 1.6, P5 + 1.85)));
+    R.rect(lx - 6, ly - 4, lx + 6, ly + 2, K); R.rect(lx - 5, ly - 3, lx + 5, ly + 1, hex('#7a2030')); R.rect(lx + 4, ly - 3, lx + 5, ly + 1, hex('#f4ecd8')); }
+  else {
+    if (brilla > 0) R.halo(bx, by - 4, 18 * brilla, [hex('#f8d870'), hex('#fff2b0')], 1.0);
+    if (abre < 1) { const w = Math.round(lerp(8, 17, abre)); R.rect(bx - 6, by - 5, bx + w - 6, by + 1, K); R.rect(bx - 5, by - 4, bx + w - 7, by, hex('#7a2030')); }
+    else {
+      R.rect(bx - 17, by - 6, bx + 17, by + 1, K); R.rect(bx - 16, by - 1, bx + 16, by, hex('#7a2030'));
+      R.rect(bx - 15, by - 5, bx - 1, by - 1, hex('#f4ecd8')); R.rect(bx + 1, by - 5, bx + 15, by - 1, hex('#f4ecd8')); R.rect(bx, by - 6, bx, by, hex('#5a1a24'));
+      for (let l = 0; l < 2; l++) { R.linea(bx - 13, by - 4 + l * 2, bx - 3, by - 4 + l * 2, hex('#8a8070')); R.linea(bx + 3, by - 4 + l * 2, bx + 13, by - 4 + l * 2, hex('#8a8070')); }
+      // pasa una hoja de vez en cuando
+      const ph = (t - P5 - 2.3) % 1.6; if (ph > 0 && ph < 0.45 && t < TRUST - 0.3) { const pasa = Math.round(Math.sin(ph / 0.45 * Math.PI) * 6); R.rect(bx + 1, by - 5 - pasa, bx + 12 - pasa, by - 1, hex('#fffaf0')); R.rect(bx + 12 - pasa, by - 5 - pasa, bx + 12 - pasa, by - 1, hex('#c8c0a8')); }
+    }
+  }
   // el rollo perdido, fantasma, que aparece encima; y el hilo de oro que lo une al libro
   const g = tramo(t, LOSTB - 0.4, LOSTB + 0.5), gx = 226, gy = 84 + Math.round(Math.sin(t * 1.6) * 2);
   if (g > 0) {
@@ -376,9 +433,12 @@ const p5 = (t) => {
 const p6 = (t) => {
   const o = { encuadre: 'bosque', luz: 'noche' };
   T.mieza(R, t, o);
-  actor(EL.aristotelesAM, 168, 150, t, { dir: -1, dedo: t < SIDE + 0.6, habla: Math.sin(t * 6) > 0.2 && t < SIDE });
-  actor(EL.alejandroJovenAM, 96, 146, t, { dir: 1, sonrisa: t > SIDE, sinSombra: true });
-  actor(EL.ptolomeoJovenAM, 116, 146, t, { dir: t > SIDE - 0.3 ? -1 : 1, sonrisa: t > SIDE, habla: t > SIDE + 0.2 && t < SIDE + 1.4 && Math.sin(t * 9) > 0, sinSombra: true });
+  // Aristóteles se acerca dos pasos y señala la luna, explicando; en «at his side» se vuelve a mirarlos y sonríe
+  const au = tramo(t, P6 + 0.1, P6 + 1.0);
+  actor(EL.aristotelesAM, Math.round(lerp(186, 168, ease(au))), 150, t, { dir: -1, anda: au > 0 && au < 1, dedo: au >= 1 && t < SIDE - 0.2, habla: Math.sin(t * 6) > 0.2 && t < SIDE - 0.2 && au >= 1, sonrisa: t > SIDE });
+  // los dos chicos en el banco miran la luna; en «at his side» Ptolomeo se vuelve y le pone la mano en el hombro al amigo
+  actor(EL.alejandroJovenAM, 96, 146, t, { dir: t > SIDE + 0.1 ? 1 : 1, sonrisa: t > SIDE, habla: t > SIDE + 0.6 && t < SIDE + 1.6 && Math.sin(t * 8) > 0, sinSombra: true });
+  actor(EL.ptolomeoJovenAM, 116, 146, t, { dir: t > SIDE - 0.3 ? -1 : 1, sonrisa: t > SIDE, sostiene: t > SIDE - 0.1 ? [110, 136] : undefined, habla: t > SIDE + 0.2 && t < SIDE + 0.6 && Math.sin(t * 9) > 0, sinSombra: true });
   T.miezaDelante(R, t, { ...o, banco: true });
   // Atom, luciérnaga, traza su órbita alrededor del amigo
   const u = tramo(t, P6 + 0.5, SIDE + 0.2), a = u * Math.PI * 2 - Math.PI / 2;
@@ -407,10 +467,23 @@ const p7 = (t) => {
   // en «Ptolemy» sale del rollo el sol de Egipto
   const su = tramo(t, PTOLEMY - 0.15, PTOLEMY + 0.45), sy = Math.round(lerp(140, 112, ease(su)));
   if (su > 0) solEgipto(x0 + 30, sy, 7, t, su);
-  const r = atom(206, 150, t, { s: 2, dir: -1, pose: t < P7 + 1.8 && t > P7 + 0.3 ? 'senala' : t > PTOLEMY + 0.3 ? 'piensa' : 'quieto', cara: t > PTOLEMY && t < PTOLEMY + 0.4 ? 'sorpresa' : 'normal', habla: voz(t) });
+  // Atom llega a la mesa, empuja el rollo (se desenrolla), señala la corona de la pizarra en «remembered»; en «Ptolemy»
+  // sorpresa y la ceja levantada
+  const ll = tramo(t, P7 + 0.0, P7 + 0.45), axx = Math.round(lerp(232, 206, ease(ll)));
+  const r = atom(axx, 150, t, { s: 2, dir: -1, pose: ll < 1 && t > P7 ? 'camina' : (t < P7 + 1.8 && t > P7 + 0.3) || (t > REMEMBERED - 0.7 && t < REMEMBERED + 0.4) ? 'senala' : t > PTOLEMY + 0.3 ? 'piensa' : 'quieto', cara: t > PTOLEMY && t < PTOLEMY + 0.4 ? 'sorpresa' : t > REMEMBERED - 0.7 && t < PTOLEMY ? 'sonrisa' : 'normal', habla: voz(t) });
+  // la polilla que da vueltas a la lámpara y el vaho de la taza
+  { const a = t * 4.2, mx = Math.round(282 + Math.cos(a) * 11 + Math.sin(t * 9) * 1.5), my = Math.round(93 + Math.sin(a) * 4 + Math.sin(t * 7) * 1), ala = Math.floor(t * 18) % 2;
+    R.pset(mx, my, hex('#8a7a6a')); R.pset(mx - 1, my - ala, hex('#c8b8a0')); R.pset(mx + 1, my - ala, hex('#c8b8a0')); R.pset(mx - 1, my + 1 - ala, hex('#a89880')); R.pset(mx + 1, my + 1 - ala, hex('#a89880')); }
+  for (let q = 0; q < 5; q++) { const s0 = (t * 0.45 + q * 0.2) % 1, vx = Math.round(303 + Math.sin(s0 * 7 + q * 2) * 2.5), vy = Math.round(138 - s0 * 20); if (bay(vx, vy) < 0.75 - s0 * 0.5) R.pset(vx, vy, mezcla(R.pget(vx, vy) || K, hex('#ffffff'), 0.5 * (1 - s0))); }
   if (t > PTOLEMY + 0.35 && r?.centro) { const [cx, cy] = r.centro.map(Math.round); R.rect(cx - 8, cy - 9, cx - 3, cy - 8, K); R.pset(cx - 2, cy - 10, K); }   // la ceja levantada
 };
-const efectos = [[2.05, 'papel'], [PROBLEM, 'boing'], [KNEW - 0.6, 'brillo'], [NOTHING + 0.1, 'papel'], [P3 + 0.4, 'pasos'], [N300, 'pop'], [N500, 'pop'], [P4 + 0.4, 'lapiz'], [LOST, 'papel'], [LOSTB - 0.3, 'brillo'], [P7 + 0.5, 'papel'], [P7 + 1.2, 'lapiz'], [PTOLEMY, 'brillo']];
+const efectos = [[0.45, 'pasos', { n: 4 }], [2.05, 'papel'], [PROBLEM, 'boing'], [PROBLEM + 0.3, 'papel'], [PROBLEM + 1.0, 'papel'],
+  [P2 + 0.4, 'pasos', { n: 5 }], [KNEW - 0.6, 'brillo'], [NOTHING + 0.1, 'papel'], [NOTHING + 0.35, 'toc'], [SURVIVED, 'papel'],
+  [P3 + 0.3, 'pasos', { n: 5 }], [N300, 'pop'], [N500, 'pop'],
+  [P4 + 0.2, 'pasos', { n: 4 }], [P4 + 0.5, 'lapiz'], [P4 + 2.0, 'papel'], [LOST, 'papel'],
+  [P5 + 0.2, 'pasos', { n: 4 }], [P5 + 1.8, 'golpecito'], [LOSTB - 0.3, 'brillo'], [BEHIND, 'brillo'], [TRUST - 0.4, 'papel'],
+  [P6 + 0.15, 'pasos', { n: 2 }], [SIDE - 0.1, 'brillo'],
+  [P7 + 0.5, 'papel'], [P7 + 1.2, 'lapiz'], [REMEMBERED - 0.6, 'lapiz'], [PTOLEMY, 'brillo']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7]], { efectos, año: (t) => (t >= P6 && t < P7 ? -343 : null) });
 </script>
 </body>

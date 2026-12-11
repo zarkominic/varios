@@ -17,7 +17,8 @@
 // 3. (hasta «They») sema cripta general: Augusto baja por la escalera, sube el podio y deja la corona de oro en «crown» y
 //    las flores en «flowers»; un legionario espera en la puerta.
 // 4. (hasta «replies») LA GALERÍA DE LOS PTOLOMEOS (fondo local): el sacerdote entra con la antorcha y señala los
-//    sarcófagos (cerrados) de los Ptolomeos en sus nichos; un ratón cruza.
+//    sarcófagos (cerrados) de los Ptolomeos en sus nichos; Augusto entra detrás, mira los nichos a un lado y a otro y se
+//    queda serio; un murciélago sale de la puerta del fondo; un ratón cruza.
 // 5. (hasta «That's») sema cripta cerca: Augusto niega con la cabeza y en «king» señala el sarcófago con la corona, que
 //    brilla; en «not corpses» vuelve a negar; el sacerdote baja la antorcha.
 // 6. (hasta «so great») LA PLAZA DE LA ESTATUA (fondo local): la estatua de Alejandro en su pedestal; una madre se la
@@ -26,13 +27,14 @@
 //    del soporte en «took» y se la pone delante en «wear it»; el guardia se queda boquiabierto; Calígula se va.
 // 8. (hasta «and even») ALEJANDRÍA EN GUERRA, DE NOCHE (fondo local): incendios en los tejados en «fires», una fila de
 //    lanzas que pasa por la muralla en «wars»; la cúpula del Sema a contraluz.
-// 9. (hasta «and around») sema siglos general: la ola del 365 entra en la ciudad; un pescador en la peña se asusta.
+// 9. (hasta «and around») sema siglos general: la ola del 365 entra en la ciudad; un pescador en la peña se asusta,
+//    retrocede señalándola y se queda triste; las gaviotas echan a volar.
 // 10. (hasta «was already») LA BASÍLICA DE ANTIOQUÍA (fondo local, de lejos): los fieles de espaldas, Crisóstomo en el
-//    ambón con las lámparas; en «John Chrysostom» levanta el dedo.
+//    ambón con las lámparas; en «John Chrysostom» levanta el dedo; un diácono cruza el ábside con el incensario.
 // 11. (hasta «Since») EL AMBÓN DE CERCA (fondo local): Crisóstomo abre los brazos en «where», sube un «?»; en «nobody
 //    knew» los fieles se miran y niegan.
 // 12. (hasta «for») LOS BUSCADORES DE NOCHE (fondo local): entre ruinas, un arqueólogo cava en «archaeologists», una
-//    aventurera alza el farol en «adventurers» y un curioso hurga en «curious»: nada.
+//    aventurera alza el farol en «adventurers» y un curioso hurga en «curious»: nada; un búho en la columna, murciélagos.
 // 13. (hasta el final) EL PLANO VIEJO DE ALEJANDRÍA (fondo local): chinchetas en «churches», «mosques» y «cemeteries»;
 //    la estrella del Sema se apaga en «nobody has found it» y queda un «?».
 import * as T from '/atomo/plato/escenas/am-comun.js';
@@ -274,6 +276,12 @@ const p4 = (t) => {
   luz(150, 96, 12, hex('#ff9a40'), 0.35);
   // el ratón que cruza el suelo
   const rx = Math.round(lerp(60, 250, tramo(t, P4 + 0.8, P4 + 2.6))); if (t > P4 + 0.8 && t < P4 + 2.6) { R.rect(rx - 3, 168, rx + 2, 170, hex('#6a6070')); R.rect(rx + 2, 167, rx + 4, 169, hex('#7a7080')); R.pset(rx + 4, 168, K); R.linea(rx - 3, 170, rx - 8, 168 + (Math.floor(t * 12) & 1), hex('#8a7a8a')); R.pset(rx - 2, 171, K); R.pset(rx + 1, 171, K); }
+  // un murciélago sale de la puerta del fondo y vuela hacia la cámara, creciendo, y se va por arriba
+  { const u = tramo(t, P4 + 0.3, P4 + 1.6); if (u > 0 && u < 1) { const bx = Math.round(lerp(150, 60, u) + Math.sin(u * 14) * 6), by = Math.round(lerp(92, 30, u) + Math.sin(u * 9) * 4), e = 1 + Math.round(u * 3), al = Math.floor(t * 16) % 2;
+    R.rect(bx - 1, by - 1, bx + 1, by + 1, hex('#1a1420')); for (let i = 1; i <= e + 1; i++) { R.pset(bx - 1 - i, by - (al ? i >> 1 : -(i >> 1)), hex('#2a2230')); R.pset(bx + 1 + i, by - (al ? i >> 1 : -(i >> 1)), hex('#2a2230')); } } }
+  // Augusto entra detrás del sacerdote, mira los nichos a un lado y a otro y se queda serio, sin moverse hacia ellos
+  const au = tramo(t, P4 + 0.5, P4 + 2.0), axx = Math.round(lerp(-18, 92, au)), mira = t > A(0.53) && t < A(0.585);
+  act(EL.augustoAM, axx, 174, t, { dir: au < 1 ? 1 : mira ? (Math.floor((t - A(0.53)) * 2.5) % 2 ? 1 : -1) : 1, anda: au > 0 && au < 1, enfado: t > A(0.585) - 0.1, sonrisa: au < 1 });
   // el sacerdote entra con la antorcha y la levanta hacia los nichos en «tombs of the Ptolemies»
   const u = tramo(t, P4, P4 + 1.3), x = Math.round(lerp(330, 232, u)), alto = t > A(0.53) && t < A(0.585);
   const mano = alto ? [x - 6, 132] : true;
@@ -428,8 +436,12 @@ const p8 = (t) => {
 const p9 = (t) => {
   const sg = lerp(0.21, 0.45, tramo(t, P9, P10));
   T.sema(R, t, { encuadre: 'siglos', siglo: sg });
-  const ola = sg > 0.265 && sg < 0.37;
-  act(EL.comercianteAM, 40, 172, t, { dir: 1, sorpresa: ola, dedo: sg > 0.3 && sg < 0.36, triste: sg > 0.37 });
+  const ola = sg > 0.265 && sg < 0.37, ta = P9 + (0.265 - 0.21) / 0.24 * (P10 - P9);
+  // las gaviotas del puerto echan a volar cuando llega la ola
+  if (sg > 0.25) pajaros(t - ta, 5, 70 - Math.round((t - ta) * 6), hex('#f4f4f0'), { v: 40, x: 150 });
+  // el pescador de la peña mira el mar; con la ola se asusta, retrocede dos pasos señalándola y luego se queda triste
+  const re = tramo(t, ta + 0.3, ta + 1.0), fx = Math.round(lerp(46, 26, re));
+  act(EL.comercianteAM, fx, 172, t, { dir: 1, anda: re > 0 && re < 1, sorpresa: ola, dedo: sg > 0.3 && sg < 0.36, triste: sg > 0.37, habla: sg < 0.25 && Math.sin(t * 7) > 0.4 });
   T.semaDelante(R, t, { encuadre: 'siglos' });
 };
 
@@ -470,6 +482,11 @@ const p10 = (t) => {
   // Crisóstomo en el ambón; en «John Chrysostom» levanta el dedo
   const cr = act(EL.crisostomoAM, 114, 120, t, { dir: 1, dedo: t > B(0.425), habla: Math.sin(t * 8) > -0.2 && voz(t) > 0.2 });
   ambon(108, 120, 1);
+  // un diácono cruza el ábside despacio, meciendo el incensario: el humo sube y se deshace
+  { const dx = Math.round(lerp(232, 148, tramo(t, P10 + 0.2, P11 - 0.3))), sw = Math.sin(t * 3.2) * 5;
+    fig(dx, 125, t, hex('#8a2a3a'), { anda: t > P10 + 0.2 && t < P11 - 0.3, dir: -1 });
+    const ix = Math.round(dx - 3 + sw), iy = 123; R.linea(dx - 2, 118, ix, iy - 1, hex('#a8822a')); R.disco(ix, iy, 1.5, hex('#e0b440'));
+    for (let k = 0; k < 7; k++) { const u = ((t * 0.5 + k / 7) % 1), hx = Math.round(ix + Math.sin(u * 8 + k) * 3 * u + (dx - ix) * u * 0.3), hy = Math.round(iy - 2 - u * 26); if (bz(hx, hy) < 0.8 - u * 0.6) R.pset(hx, hy, mez(R.pget(hx, hy), hex('#e8e4f0'), 0.6 * (1 - u))); } }
   fieles(t, 132, 4, 1.15, 3);
 };
 
@@ -518,6 +535,12 @@ const fondo12 = capa2(() => { cielo(110, ['#080a1c', '#10163a', '#1c2456', '#2c3
 const p12 = (t) => {
   R.copiar(fondo12.cielo()); nubes(t, 30, 70, HX(['#1c2240', '#2e3660', '#465080']), { n: 2, lejos: '#1c2456' });
   pegar(fondo12.resto());
+  // un búho en lo alto de la columna: parpadea y gira la cabeza; dos murciélagos cruzan el cielo
+  { const bx = 303, by = 44, gira = Math.sin(t * 0.9) > 0.3 ? 1 : 0, ojo = (t % 3.1) < 0.15 ? hex('#4a3a2a') : hex('#ffd040');
+    R.rect(bx - 3, by - 5, bx + 3, by + 1, hex('#5a4a3a')); R.rect(bx - 2, by - 4, bx + 2, by, hex('#8a7058')); R.pset(bx - 3, by - 6, hex('#5a4a3a')); R.pset(bx + 3, by - 6, hex('#5a4a3a'));
+    R.pset(bx - 1 + gira, by - 3, ojo); R.pset(bx + 1 + gira, by - 3, ojo); R.pset(bx + gira, by - 2, hex('#e0a040')); R.rect(bx - 2, by + 1, bx + 2, by + 1, hex('#e0a040')); }
+  for (let k = 0; k < 2; k++) { const u = ((t * 0.09 + k * 0.45) % 1), x = Math.round(lerp(-10, 330, u)), y = Math.round(60 + k * 12 + Math.sin(t * 5 + k) * 4), al = Math.floor(t * 14 + k) % 2; if (enZona(x, y)) continue;
+    R.pset(x, y, hex('#0c0a14')); R.pset(x - 1, y - al, hex('#0c0a14')); R.pset(x + 1, y - al, hex('#0c0a14')); R.pset(x - 2, y - 1 + al, hex('#0c0a14')); R.pset(x + 2, y - 1 + al, hex('#0c0a14')); }
   const ar = B(0.703), av = B(0.744), cu = B(0.791);
   // el arqueólogo cava en «archaeologists»: la pala sube y baja y salta la tierra
   const cav = t > ar - 0.2 && t < ar + 1.6, pz = cav ? Math.abs(Math.sin((t - ar) * 6)) : 0;
@@ -596,7 +619,19 @@ const p13 = (t) => {
 };
 
 const año = (t) => t < P7 ? -30 : t < P8 ? 40 : t < P9 ? Math.round(lerp(40, 300, tramo(t, P8, P9))) : t < P10 ? 365 : t < P12 ? 390 : t < P13 ? Math.round(lerp(1798, 1990, tramo(t, P12, P13))) : Math.round(lerp(1990, 2026, tramo(t, P13, B(0.96))));
-const efectos = [[A(0.30), 'ola'], [A(0.345), 'golpecito'], [A(0.432) + 0.25, 'brillo'], [P4 + 0.4, 'pasos'], [A(0.644), 'brillo'], [A(0.75), 'pajaros'], [A(0.809), 'pop'], [A(0.923), 'golpecito'], [B(0.09), 'pasos'], [B(0.135), 'whoosh'], [B(0.198), 'ola'], [B(0.517), 'pop'], [B(0.703), 'toc'], [B(0.854), 'toc'], [B(0.891), 'toc'], [B(0.915), 'toc'], [B(0.957), 'tapestop']];
+const efectos = [[1.6, 'publico', { dur: 1.4 }], [3.3, 'papel'], [4.9, 'pasos', { n: 4 }],
+  [P2 + 0.4, 'pajaros'], [A(0.30), 'ola'], [A(0.345), 'golpecito'], [A(0.35) + 0.1, 'pasos', { n: 3 }],
+  [P3 + 0.3, 'pasos', { n: 5 }], [A(0.432) + 0.25, 'brillo'], [A(0.465) + 0.1, 'papel'],
+  [P4 + 0.4, 'pasos', { n: 5 }], [P4 + 0.5, 'whoosh'], [A(0.53), 'brillo'],
+  [P5 + 0.2, 'tic'], [A(0.644), 'brillo'], [A(0.672) + 0.3, 'whoosh'],
+  [P6 + 0.2, 'burbujas'], [P6 + 0.7, 'pasos', { n: 3 }], [A(0.75), 'pajaros'], [A(0.809), 'pop'],
+  [A(0.89), 'pasos', { n: 3 }], [A(0.923), 'golpecito'], [A(0.969), 'brillo'], [A(0.969) + 0.55, 'pasos', { n: 4 }],
+  [B(0.09), 'pasos'], [B(0.135), 'whoosh'], [P8 + 1.2, 'miau'],
+  [P9 + 0.2, 'viento'], [B(0.198), 'ola'], [B(0.2) + 0.3, 'pajaros'],
+  [P10 + 0.1, 'campana'], [B(0.425), 'tic'],
+  [B(0.517), 'pop'], [B(0.596), 'publico', { dur: 1.2 }],
+  [B(0.703), 'toc'], [B(0.703) + 0.5, 'toc'], [B(0.744), 'brillo'], [B(0.791), 'golpecito'],
+  [B(0.854), 'toc'], [B(0.891), 'toc'], [B(0.915), 'toc'], [B(0.957), 'tapestop']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10], [P11, p11], [P12, p12], [P13, p13]], { cartela: '30', efectos, año });
 </script>
 </body>

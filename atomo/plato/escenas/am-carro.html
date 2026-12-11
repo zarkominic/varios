@@ -14,6 +14,8 @@
 // la loma del camino de Siria del gancho, el jinete se gira y es Ptolomeo (golpe en «Ptolemy»). El mapa: su ficha se
 // va a Egipto y los demás se reparten el imperio. El trato en el cruce (Ptolomeo da la mano a Arrideo; el hombre del
 // regente, a un lado, sin poder hacer nada), los generales que no entienden, y la llegada a Menfis con la gloria.
+// En la loma (plano 5) el jinete va AL DOBLE (búfer aparte copiado a 2×): sube a contraluz y en «Ptolemy» se gira, sonríe
+// y sale el sol de Egipto; en Menfis (plano 9) los egipcios son artesanoAM vestidos de lino (paletas LINO) y vitorean.
 import * as T from '/atomo/plato/escenas/am-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 const { E, R, M } = await T.preparar('am-carro');
@@ -59,6 +61,12 @@ const blit = (b, x0, y0, x1, y1) => { for (let y = Math.max(0, y0); y <= Math.mi
 // pinta f() y oscurece (silueta a contraluz) los píxeles que cambian dentro de la caja; u 1 silueta, 0 a color
 const silueta = (caja, u, f) => { const [x0, y0, x1, y1] = caja, antes = []; for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) antes.push(R.pget(x, y));
   const r = f(); if (u > 0) { let i = 0; for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++, i++) { const c = R.pget(x, y); if (c !== antes[i]) R.pset(x, y, mezcla(c, hex('#2a2032'), u * 0.88)); } } return r; };
+// pinta f() en un búfer aparte (fondo de MARCA) y copia la caja [x0, y0, x1, y1] AL DOBLE con la esquina en (dx, dy)
+const MARCA = 0xff01fe02 >>> 0;
+let BJ = null;
+const doble = (caja, dx, dy, f) => { if (!BJ) BJ = R.nuevo(); BJ.fill(MARCA); const prev = R.usar(BJ); f(); R.usar(prev);
+  for (let y = caja[1]; y <= caja[3]; y++) for (let x = caja[0]; x <= caja[2]; x++) { const c = BJ[y * 320 + x]; if (c === MARCA) continue;
+    const X = dx + (x - caja[0]) * 2, Y = dy + (y - caja[1]) * 2; for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) if (X + i >= 0 && X + i < 320 && Y + j >= 0 && Y + j < 180) R.pset(X + i, Y + j, c); } };
 
 // ── 1 · el mapa de cerca, Babilonia: los generales se pelean por el imperio (fichas que se empujan) ──
 const q1 = (t) => {
@@ -191,21 +199,23 @@ const q4 = (t) => {
 const q5 = (t) => {
   const o = { encuadre: 'loma', camara: 'cerca', luz: 'dia', ejercito: lerp(0.25, 1, tramo(t, C5 + 0.1, ARMY + 1.6)) };
   const g = T.caminoSiria(R, t, o);
-  // el jinete sube por la cresta hasta el hueco; a contraluz hasta «Ptolemy»; se gira y se ve quién es
-  const sube = tramo(t, C5 + 1.6, HEAD), hx = Math.round(lerp(128, 187, ease(sube))), vuelve = tramo(t, PTOLEMY - 0.1, PTOLEMY + 0.25);
-  const gira = t > PTOLEMY;
-  silueta([hx - 4, 86, hx + 34, 128], 1 - vuelve, () => {
-    sombraC(hx + 13, 124, 22, 0.35);
-    R.caballo(hx, 123, t, { dir: gira ? -1 : 1, galopa: sube > 0 && sube < 1 });
+  // el jinete sube por la cresta hasta el hueco; a contraluz hasta «Ptolemy»; se gira y se ve quién es. Va AL DOBLE (se
+  // pinta en un búfer aparte y se copia a 2×) para que se lean el giro, la cara y el sol de Egipto de su escudo
+  const sube = tramo(t, C5 + 1.6, HEAD), hx = Math.round(lerp(112, 160, ease(sube))), vuelve = tramo(t, PTOLEMY - 0.1, PTOLEMY + 0.25);
+  const gira = t > PTOLEMY, galopa = sube > 0 && sube < 1, bote = galopa ? Math.round(Math.abs(Math.sin(t * 9)) * 2) : 0;
+  const CJ = [30, 22, 78, 61], dy = 124 - (61 - 22) * 2 - bote;   // la caja del búfer (x0, y0, x1, y1) y dónde cae en pantalla
+  sombraC(hx + 26, 124, 46, 0.38);
+  silueta([hx - 22, dy, hx - 20 + (CJ[2] - CJ[0]) * 2 + 2, 125], 1 - vuelve, () => doble(CJ, hx - (40 - CJ[0]) * 2, dy, () => {
+    R.caballo(40, 60, t, { dir: gira ? -1 : 1, galopa });
     // la capa granate de Ptolomeo, que ondea
-    const cw = Math.sin(t * 5) * 1.5, cdir = gira ? -1 : 1, kx = hx + (gira ? 13 : 3);
-    R.poligono([[kx, 100], [kx - cdir * 3, 100], [kx - cdir * (9 + cw), 112], [kx - cdir * 2, 112]], hex('#8a2028'));
-    actor(EL.ptolomeoAM, hx + 3, 114, t, { dir: gira ? -1 : 1, sonrisa: gira, sinSombra: true });
-  });
-  // el golpe: un anillo de oro y el sol de Egipto que brilla en su escudo
-  const gl = tramo(t, PTOLEMY, PTOLEMY + 0.6);
-  if (gl > 0 && gl < 1) for (let k = 0; k < 40; k++) { const an = k / 40 * Math.PI * 2, rr = 8 + gl * 26; R.pset(Math.round(hx + 11 + Math.cos(an) * rr), Math.round(102 + Math.sin(an) * rr * 0.8), hex('#ffe070')); }
-  if (gira) solEgipto(hx + (11), 80 - Math.round(tramo(t, PTOLEMY, PTOLEMY + 0.4) * 6), 3, t, tramo(t, PTOLEMY, PTOLEMY + 0.4));
+    const cw = Math.sin(t * 5) * 1.5, cdir = gira ? -1 : 1, kx = 40 + (gira ? 13 : 3);
+    R.poligono([[kx, 37], [kx - cdir * 3, 37], [kx - cdir * (9 + cw), 49], [kx - cdir * 2, 49]], hex('#8a2028'));
+    R.actor(EL.ptolomeoAM, 43, 51, t, { dir: gira ? -1 : 1, sonrisa: gira, habla: gira && t > PTOLEMY + 0.5 && Math.sin(t * 8) > 0.3, dedo: t > PTOLEMY + 1.1 });
+  }));
+  // el golpe: un anillo de oro y el sol de Egipto que brilla sobre él
+  const cxJ = hx + 26, gl = tramo(t, PTOLEMY, PTOLEMY + 0.6);
+  if (gl > 0 && gl < 1) for (let k = 0; k < 48; k++) { const an = k / 48 * Math.PI * 2, rr = 16 + gl * 34; R.pset(Math.round(cxJ + Math.cos(an) * rr), Math.round(84 + Math.sin(an) * rr * 0.8), hex('#ffe070')); }
+  if (gira) solEgipto(cxJ, 40 - Math.round(tramo(t, PTOLEMY, PTOLEMY + 0.4) * 6), 4, t, tramo(t, PTOLEMY, PTOLEMY + 0.4));
   T.caminoSiriaDelante(R, t, o);
 };
 
@@ -306,7 +316,11 @@ const fondoMenfis = () => {
   R.usar(prev); R.copiar(BF9);
 };
 // la gente de Menfis, al fondo, que levanta los brazos cuando el carro brilla
-const egipcios = (t, lista) => { for (const [x, d, k] of lista) { const sube = t > GLORY + k * 0.12; actor(d, x, 130, t, { dir: x < 160 ? 1 : -1, brazos: sube && Math.sin(t * 5 + k) > -0.6, sonrisa: sube, sorpresa: !sube && t > C9 + 0.8 }); } };
+// los egipcios de Menfis: artesanoAM con el lino blanco (y, a ratos, un collar azul o un manto ocre), del reparto del episodio
+const LINO = [{ H: hex('#14101a'), h: hex('#2a2030'), A: hex('#f0ece0'), Q: hex('#c8c0ac'), C: hex('#f0ece0'), c: hex('#c8c0ac') },
+  { H: hex('#14101a'), h: hex('#2a2030'), A: hex('#f0ece0'), Q: hex('#c8c0ac'), C: hex('#f0ece0'), c: hex('#c8c0ac'), G: hex('#2a6ab0'), L: hex('#2a6ab0') },
+  { H: hex('#2a1c14'), h: hex('#4a3424'), A: hex('#e0b86a'), Q: hex('#b08a48'), C: hex('#e0b86a'), c: hex('#b08a48') }];
+const egipcios = (t, lista) => { for (const [x, d, k] of lista) { const sube = t > GLORY + k * 0.12; actor(d, x, 130, t, { pal: LINO[k % 3], dir: x < 160 ? 1 : -1, brazos: sube && Math.sin(t * 5 + k) > -0.6, sonrisa: sube, sorpresa: !sube && t > C9 + 0.8 }); } };
 const q9 = (t) => {
   fondoMenfis();
   R.recorte([0, 0, 319, 50]); nubes(t, [[40, 18, 36, 3], [200, 14, 30, 3]], [hex('#c8d4e4'), hex('#eaf0f6'), hex('#ffffff')]); R.recorte(null);
@@ -316,7 +330,7 @@ const q9 = (t) => {
   const fx = Math.round(((t - C9) * 10 + 20) % 360) - 20; R.poligono([[fx, 104], [fx + 16, 104], [fx + 13, 107], [fx + 3, 107]], hex('#5a3a20')); R.linea(fx + 8, 104, fx + 8, 88, hex('#5a3a20')); R.poligono([[fx + 8, 88], [fx + 8, 103], [fx + 18, 102]], hex('#f4ecd8'));
   // banderolas del pilono
   for (const mx of [200, 272]) { R.rect(mx, 48, mx, 136, hex('#6a4a2a')); const w = Math.sin(t * 5 + mx) * 1.5; R.poligono([[mx + (mx < 240 ? -1 : 1), 49], [mx + (mx < 240 ? -10 : 10), 51 + w], [mx + (mx < 240 ? -1 : 1), 54]], mx < 240 ? hex('#c83a2a') : hex('#3a6aa8')); }
-  egipcios(t, [[18, EL.campesino, 0], [40, EL.egipcia, 1], [150, EL.campesino, 2], [168, EL.egipcia, 3], [248, EL.campesino, 4], [272, EL.egipcia, 5]]);
+  egipcios(t, [[18, EL.artesanoAM, 0], [40, EL.artesanoAM, 1], [150, EL.artesanoAM, 2], [168, EL.artesanoAM, 3], [248, EL.artesanoAM, 4], [272, EL.artesanoAM, 5]]);
   // el carro llega y se para; en «glory» se enciende
   const lleg = tramo(t, C9, GLORY - 0.3), cx = Math.round(lerp(-40, 104, ease(lleg))), br = tramo(t, GLORY - 0.3, GLORY + 0.5);
   if (br > 0) { R.halo(cx, 120, 60 * br, [hex('#f8c860'), hex('#fce690'), hex('#fff6c8')], 0.8); for (let k = 0; k < 12; k++) { const an = k / 12 * Math.PI * 2 + t * 0.3; R.linea(cx + Math.cos(an) * 40, 118 + Math.sin(an) * 30, cx + Math.cos(an) * (48 + br * 14), 118 + Math.sin(an) * (36 + br * 10), hex('#ffe890')); } }

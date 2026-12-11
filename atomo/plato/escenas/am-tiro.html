@@ -12,8 +12,9 @@
 // AM-TIRO (frases 17–18), 332 a. C., cartela «332». Trece planos:
 // 1. la costa de Fenicia desde el camino: el ejército llega con Bucéfalo; Alejandro señala la isla de Tiro en «Tyre» y en
 //    «kilometer» aparece la doble flecha punteada del brazo de mar (fondo local);
-// 2. «walls rising straight out of the water»: desde una barca, al pie de la muralla; la escalera no llega ni a un tercio
-//    en «impossible» (fondo local);
+// 2. «walls rising straight out of the water»: la barca llega remando al pie de la muralla y los soldados apoyan la
+//    escalera enseguida: no llega ni a dos tercios (la raya punteada marca lo que falta); en «impossible» un defensor deja
+//    caer una piedra que salpica junto a la proa; bajan la escalera y se retiran remando (fondo local);
 // 3. la playa: dos barcos varados frente a la flota de Tiro; Ptolomeo los cuenta; Alejandro lanza una piedra al mar en
 //    «insane» y los otros dos se quedan con la boca abierta (fondo local);
 // 4. «a road of stone and earth across the sea»: el dique de lado, en corte: el obrero echa piedras que se hunden y la
@@ -23,7 +24,8 @@
 // 6. «the foot of the walls»: la torre de asedio rueda por el dique hasta la muralla; las flechas se clavan en las pieles
 //    (fondo local);
 // 7. tiro general: la flota, el ariete, la brecha en «breach» y la bandera de Macedonia en «falls»;
-// 8. PAUSA: el estudio: Atom entra con la bandeja de arena y agua, la deja en la mesa; en la pizarra, el dique con su órbita;
+// 8. PAUSA: el estudio: Atom, a la escala de las pausas, entra con la bandeja de arena y agua, la deja en la mesa, se vuelve
+//    y señala el dique de tiza con su órbita; en «still there today» mira a cámara y guiña;
 // 9. la isla desde el cielo: las olas rodean la isla y detrás queda el agua en calma, donde se posa la arena (fondo local);
 // 10. la mesa del estudio: Atom echa la piedra en la bandeja («rock») y detrás crece la lengua de arena (c_maquetaTiro);
 // 11. el corte bajo el agua: el banco de arena a 1–2 m y el dique que se levanta encima; la arena sube (fondo local);
@@ -217,23 +219,34 @@ const p2 = (t) => {
   for (const x of [154, 242]) for (let j = 0; j < 26; j++) { const on = Math.round(Math.sin(t * 2 + j * 0.3 + x) * (j / 26) * 1.6); for (let i = 0; i < 7; i++) R.pset(x + 6 + i + on, 50 + j, j === 25 && i % 2 ? hex('#e0b440') : i === 0 ? hex('#a8408a') : i === 6 ? hex('#4a1c48') : hex('#7a2a6a')); }
   const asomo = t > en('tiro', 0.2689) ? 2 : 0;
   for (let k = 0; k < 7; k++) { const x = 80 + Math.round(hs(k, 1, 50) * 220 + Math.sin(t * 0.5 + k * 2) * 6), base = (x > 146 && x < 176) || (x > 234 && x < 264) ? 42 : 46; if (x > 274 && base < 47) continue; const a = Math.sin(t * 1.1 + k * 1.7) > -0.2 || (asomo && Math.abs(x - 186) < 30) ? asomo + 1 : 0; if (!a) continue; R.pset(x, base - a, hex('#e0b440')); R.pset(x + 1, base - a, hex('#b8823a')); R.pset(x, base - a - 1, hex('#f8e08a')); R.pset(x + 1, base - a + 1, hex('#c8875a')); }
-  // la barca entra remando, se acerca al pie de la muralla y levanta la escalera
-  const bx = Math.round(lerp(70, 168, suave(tramo(t, P2 - 0.4, en('tiro', 0.2275))))), by = 158 + Math.round(Math.sin(t * 2.2)), rema = t < en('tiro', 0.2301);
-  const lev = suave(tramo(t, en('tiro', 0.2353), en('tiro', 0.2611))) - suave(tramo(t, en('tiro', 0.2973), en('tiro', 0.3154))), ang = lerp(0.12, 1.36, lev), lx0 = bx + 24, ly0 = by - 6, LL = 48;
-  const lx1 = Math.round(lx0 + Math.cos(ang) * LL * 0.35), ly1 = Math.round(ly0 - Math.sin(ang) * LL);
-  act(EL.soldadoAM, bx - 26, by, t, { dir: 1, sostiene: [bx - 14, by - 10] });
-  act(EL.ptolomeoAM, bx - 6, by, t, { dir: 1, sorpresa: t > en('tiro', 0.2741) && t < en('tiro', 0.2947), triste: t > en('tiro', 0.2947), dedo: t > en('tiro', 0.2456) && t < en('tiro', 0.2715) });
-  act(EL.soldadoAM, bx + 12, by, t, { dir: 1, sostiene: [Math.round(lerp(lx0, lx1, 0.45)), Math.round(lerp(ly0, ly1, 0.45))] });
+  // la barca entra remando y se arrima al pie de la muralla; los soldados levantan la escalera enseguida y la apoyan en
+  // el muro (no llega ni a dos tercios: la raya punteada marca lo que falta hasta las almenas); en «impossible» un
+  // defensor deja caer una piedra que salpica junto a la proa; bajan la escalera y la barca se retira remando
+  const llega = suave(tramo(t, P2 - 0.4, en('tiro', 0.2050))), vuelve = suave(tramo(t, en('tiro', 0.2990), P3 + 0.4));
+  const bx = Math.round(lerp(70, 168, llega) - 46 * vuelve), by = 158 + Math.round(Math.sin(t * 2.2)), rema = llega < 1 || vuelve > 0;
+  const lev = suave(tramo(t, en('tiro', 0.2060), en('tiro', 0.2240))) - suave(tramo(t, en('tiro', 0.2890), en('tiro', 0.3000))), ang = lerp(0.12, 1.36, lev), lx0 = bx + 24, ly0 = by - 6, LL = 48;
+  const lx1 = Math.round(lx0 + Math.cos(ang) * LL * 0.35), ly1 = Math.round(ly0 - Math.sin(ang) * LL), apoyada = lev > 0.97;
+  const susto = t > en('tiro', 0.2741) && t < en('tiro', 0.2947);
+  act(EL.soldadoAM, bx - 26, by, t, { dir: 1, sostiene: [bx - 14, by - 10], sorpresa: susto });
+  act(EL.ptolomeoAM, bx - 6, by, t, { dir: 1, sorpresa: susto, triste: t > en('tiro', 0.2947), dedo: t > en('tiro', 0.2250) && t < en('tiro', 0.2715) });
+  act(EL.soldadoAM, bx + 12, by, t, { dir: 1, sostiene: [Math.round(lerp(lx0, lx1, 0.45)), Math.round(lerp(ly0, ly1, 0.45))], sorpresa: susto });
   // la escalera (dos largueros y sus peldaños)
   { const nx = -Math.sin(ang) * 3, ny = -Math.cos(ang) * 3; for (const s of [-1, 1]) { R.linea(lx0 + nx * s + 1, ly0 + ny * s, lx1 + nx * s + 1, ly1 + ny * s, K); R.linea(lx0 + nx * s, ly0 + ny * s, lx1 + nx * s, ly1 + ny * s, hex('#e0a050')); } for (let k = 1; k < 10; k++) { const u = k / 10, x = lerp(lx0, lx1, u), y = lerp(ly0, ly1, u); R.linea(x - nx, y - ny + 1, x + nx, y + ny + 1, hex('#5a3418')); R.linea(x - nx, y - ny, x + nx, y + ny, hex('#f0c070')); }
-    // la marca de hasta dónde llega: una raya de luz en la muralla y, arriba, lo que falta (flecha punteada hasta las almenas)
-    if (t > en('tiro', 0.2741) && t < en('tiro', 0.2973)) for (let y = 54; y < ly1 - 3; y += 3) { R.pset(lx1 + 2, y, hex('#fff6c8')); R.pset(lx1 + 3, y, K); } }
-  if (t > en('tiro', 0.2741) && t < en('tiro', 0.2947)) R.icono('!', bx + 3, by - 44, hex('#ffe060'), K, 2);
+    // lo que falta hasta las almenas: una raya punteada de luz que sube parpadeando mientras la escalera está apoyada
+    if (apoyada && t < en('tiro', 0.2950)) { const f = Math.floor(t * 6) & 1; for (let y = 54; y < ly1 - 3; y += 3) { R.pset(lx1 + 2, y + f, hex('#fff6c8')); R.pset(lx1 + 3, y + f, K); } R.pset(lx1 + 1, 55, hex('#fff6c8')); R.pset(lx1 + 3, 55, hex('#fff6c8')); }
+    // el golpecito del larguero contra la muralla, con su polvo
+    const g = tramo(t, en('tiro', 0.2240), en('tiro', 0.2240) + 0.4); if (g > 0 && g < 1) for (let k = 0; k < 4; k++) R.pset(lx1 + 2 + Math.round(g * (2 + k)), ly1 - 1 + (k - 1) * 2 - Math.round(g * 2), hex('#e8dcc0')); }
+  if (susto) R.icono('!', bx + 3, by - 44, hex('#ffe060'), K, 2);
+  // la piedra que deja caer un defensor desde la almena y la salpicadura junto a la proa
+  { const C0 = en('tiro', 0.2741), v = tramo(t, C0, C0 + 0.55), px = bx + 40, py = Math.round(lerp(50, by - 2, v * v));
+    if (v > 0 && v < 1) { R.disco(px, py, 2.4, K); R.disco(px, py, 1.8, hex('#9a9282')); R.pset(px - 1, py - 1, hex('#d8d0c0')); for (let k = 1; k < 4; k++) R.pset(px, py - 3 * k, mez(R.pget(px, py - 3 * k), hex('#ffffff'), 0.4 / k)); }
+    const sp = tramo(t, C0 + 0.55, C0 + 1.3); if (sp > 0 && sp < 1) { for (let k = 0; k < 9; k++) { const a = Math.PI * (0.15 + 0.7 * k / 8), r = sp * 9, x = px + Math.round(Math.cos(a) * r * 1.3), y = by - 2 - Math.round(Math.sin(a) * r * 1.6 * (1 - sp) * 2); R.pset(x, y, hex('#f4fbff')); }
+      for (let i = -Math.round(sp * 8); i <= Math.round(sp * 8); i += 2) R.pset(px + i, by + 1, hex('#eef8fc')); } }
   // el casco de la barca, por delante de las piernas, con el remo
   R.poligono([[bx - 34, by - 8], [bx + 34, by - 8], [bx + 30, by + 1], [bx - 30, by + 1]], hex('#6a4426'));
   R.linea(bx - 34, by - 8, bx + 34, by - 8, hex('#b08050')); R.linea(bx - 32, by - 5, bx + 32, by - 5, hex('#c83a2a')); R.linea(bx - 30, by + 1, bx + 30, by + 1, hex('#3a2414'));
   R.pset(bx + 30, by - 6, hex('#f0e6d0')); R.pset(bx + 31, by - 6, K);
-  { const p = rema ? Math.sin(t * 5) * 4 : 0; R.linea(bx - 14, by - 10, bx - 30 + p, by + 6, hex('#a07848')); R.linea(bx - 31 + p, by + 5, bx - 28 + p, by + 8, hex('#c8a070')); if (rema && Math.sin(t * 5) > 0.6) R.pset(bx - 32 + p, by + 9, hex('#eef8fc')); }
+  { const p = rema ? Math.sin(t * (vuelve > 0 ? -5 : 5)) * 4 : 0; R.linea(bx - 14, by - 10, bx - 30 + p, by + 6, hex('#a07848')); R.linea(bx - 31 + p, by + 5, bx - 28 + p, by + 8, hex('#c8a070')); if (rema && Math.sin(t * 5) > 0.6) R.pset(bx - 32 + p, by + 9, hex('#eef8fc')); }
   for (let i = -30; i <= 30; i += 2) R.pset(bx + i, by + 2, (i + Math.floor(t * 4)) & 2 ? hex('#eef8fc') : hex('#9ac8e0'));
 };
 
@@ -424,8 +437,8 @@ const p7 = (t) => {
   T.e_tiroDelante(R, t, {});
 };
 
-// ═══ 8 · PAUSA · EL ESTUDIO (decorado, cámara general): Atom entra con la bandeja de arena y agua, la deja en la mesa y en
-//     «that stone road» la pizarra enseña el dique de tiza con su órbita; en «still there today» mira a cámara ═══
+// ═══ 8 · PAUSA · EL ESTUDIO (decorado, cámara general): Atom (s 2) entra con la bandeja de arena y agua, la deja en la mesa,
+//     y en «that stone road» señala el dique de tiza de la pizarra con su órbita; en «still there today» mira a cámara ═══
 const P9 = en('fijate', 0.1296);
 const pizTiro = (t) => (R2, tt, r) => { const [x0, y0, x1, y1] = r, W = x1 - x0, Hh = y1 - y0, X = (u) => Math.round(x0 + u * W), Y = (v) => Math.round(y0 + v * Hh), tiza = hex('#e8ece4'), tizaS = hex('#b8c4b8');
   for (let i = 0; i <= 40; i++) { const v = i / 40; R.pset(X(0.18 + Math.sin(v * 5) * 0.03), Y(0.08 + v * 0.84), tiza); R.pset(X(0.17 + Math.sin(v * 5) * 0.03), Y(0.08 + v * 0.84), tizaS); }
@@ -434,17 +447,30 @@ const pizTiro = (t) => (R2, tt, r) => { const [x0, y0, x1, y1] = r, W = x1 - x0,
   for (let k = 0; k < 3; k++) for (let i = 0; i < 8; i++) R.pset(X(0.9) + i - 4 + (i > 3 ? 0 : 0), Y(0.25 + k * 0.25) + Math.round(Math.sin(i) * 1), tizaS);
   const u = suave(tramo(tt, en('fijate', 0.0363), en('fijate', 0.0555))); for (let i = 0; i < Math.round(u * 30); i++) { const v = i / 30, x = X(0.2 + v * 0.42), y = Y(0.5); R.pset(x, y - 1, tiza); R.pset(x, y, tiza); R.pset(x, y + 1, (i & 1) ? tiza : tizaS); } };
 let gEst = null;
-const bandejita = (x, y) => { R.rect(x - 9, y - 4, x + 9, y, hex('#5a3a1c')); R.rect(x - 8, y - 3, x + 8, y - 1, hex('#3a84a4')); R.rect(x - 8, y - 3, x - 4, y - 1, hex('#dcb87a')); R.pset(x + 4, y - 2, hex('#8a8478')); R.pset(x + 1, y - 3, hex('#d8f2fa')); R.rect(x - 9, y, x + 9, y, hex('#3a2210')); };
+// la bandeja de arena y agua a escala de pausa (x: centro, y: el fondo): marco de madera con vetas, la playa de arena a
+// la izquierda y el agua con sus rizos, que se mece al moverla (mece: 0 quieta … 1 recién movida)
+const bandeja = (x, y, t, mece = 0) => { x = Math.round(x); y = Math.round(y);
+  R.rect(x - 15, y - 7, x + 15, y, hex('#5a3a1c')); R.linea(x - 15, y - 7, x + 15, y - 7, hex('#8a5a30')); R.linea(x - 15, y, x + 15, y, hex('#3a2210'));
+  for (let i = -14; i <= 14; i += 5) R.pset(x + i, y - 1, hex('#6e4826'));
+  for (let j = -6; j <= -2; j++) for (let i = -13; i <= 13; i++) { const ola = Math.round(Math.sin(t * 9 + i * 0.6) * mece); const arena = i < -6 + (j & 1);
+    R.pset(x + i, y + j, arena ? (hs(i, j, 60) < 0.3 ? hex('#c8a066') : hex('#dcb87a')) : j === -6 + Math.max(0, ola) ? hex('#a8dcec') : (j + i + Math.floor(t * 3)) % 7 === 0 ? hex('#5aa4c4') : hex('#3a84a4')); }
+  R.pset(x + 4, y - 4, hex('#8a8478')); R.pset(x + 5, y - 4, hex('#6a6458')); R.pset(x + 1, y - 6, hex('#e8f8fc'));
+  sombra(x, y + 1, 15, 0.3); };
 const p8 = (t) => {
   const g = T.estudio(R, t, { pizarra: pizTiro(t) }); gEst = g;
-  const [mx0, my0, mx1, my1] = g.mesa, s = g.suelo ?? 160, mesaY = my1;
-  const u = suave(tramo(t, P8 + 0.1, en('fijate', 0.0390))), ax = lerp(g.puerta ? g.puerta[0] + 6 : 20, (mx0 + mx1) / 2 + 30, u), deja = en('fijate', 0.0473);
-  const pose = t < deja ? (u < 1 ? 'camina' : 'sostiene') : t > en('fijate', 0.0747) ? 'senala' : 'quieto';
-  const a = T.AT.atom(R, ax, s, t, { dir: t > en('fijate', 0.0747) ? -1 : 1, pose: u > 0 && u < 1 ? 'camina' : pose, cara: t > en('fijate', 0.0747) ? 'sonrisa' : 'normal' });
-  if (t < deja) bandejita(Math.round(a.mano[0] + 4), Math.round(a.mano[1] + 1));
-  else bandejita(Math.round((mx0 + mx1) / 2 + 18), Math.round(mesaY));
-  // la órbita alrededor del dique de tiza
-  if (g.pizarra) { const [x0, y0, x1, y1] = g.pizarra, v = tramo(t, en('fijate', 0.0473), en('fijate', 0.0665)); if (v > 0) T.AT.anillo(R, Math.round(x0 + (x1 - x0) * 0.41), Math.round(y0 + (y1 - y0) * 0.5), Math.round((x1 - x0) * 0.26), 7, t, v); }
+  const s = g.suelo ?? 160, tab = g.tablero ?? 134;
+  // Atom, a la escala de las pausas, entra con la bandeja, la deja en la mesa junto a la pizarra, se vuelve y señala el
+  // dique de tiza; en «still there today» mira a cámara y guiña
+  const u = suave(tramo(t, P8 + 0.05, en('fijate', 0.0420))), ax = Math.round(lerp(36, 214, u)), deja = en('fijate', 0.0473), SEN = en('fijate', 0.0500), MIRA = en('fijate', 0.0850);
+  const pose = u > 0 && u < 1 ? 'camina' : t < deja ? 'sostiene' : t < SEN ? 'quieto' : t < MIRA ? 'senala' : 'brazos';
+  sombra(ax, s + 1, 10);
+  const a = T.AT.atom(R, ax, s, t, { s: 2, dir: t > SEN && t < MIRA ? -1 : 1, pose, cara: t > en('fijate', 0.1000) ? 'guino' : t > SEN ? 'sonrisa' : 'normal' });
+  const bx = 250, v = tramo(t, en('fijate', 0.0420), deja);
+  if (t < en('fijate', 0.0420)) bandeja(a.mano[0] + 6, a.mano[1] + 4, t, 0.6);
+  else bandeja(lerp(a.mano[0] + 6, bx, suave(v)), lerp(a.mano[1] + 4, tab, suave(v)) - Math.sin(v * Math.PI) * 3, t, Math.max(0, 1 - tramo(t, deja, deja + 1.2)));
+  // la órbita alrededor del dique de tiza y el destello de la mano que señala
+  if (g.pizarra) { const [x0, y0, x1, y1] = g.pizarra, w = tramo(t, deja, en('fijate', 0.0665)); if (w > 0) T.AT.anillo(R, Math.round(x0 + (x1 - x0) * 0.41), Math.round(y0 + (y1 - y0) * 0.5), Math.round((x1 - x0) * 0.26), 7, t, w);
+    if (t > SEN && t < MIRA && Math.floor(t * 4) % 2) for (let k = 0; k < 3; k++) R.pset(a.mano[0] - 3 - k * 2, a.mano[1] - 2 - k, hex('#fff8d8')); }
   T.estudioDelante(R, t, {});
 };
 
@@ -575,11 +601,18 @@ const p13 = (t) => {
 };
 
 const año = (t) => (t < P12 ? -332 : t < P13 ? Math.round(lerp(-332, 2026, suave(tramo(t, CRECE0, CRECE1)))) : 2026);
-const efectos = [[1.6, 'pasos'], [en('tiro', 0.1176), 'brillo'], [P2 + 0.2, 'ola'], [en('tiro', 0.2598), 'toc'], [en('tiro', 0.2741), 'pop'], [CAE, 'chof'],
-  [T1 + 0.35, 'chof'], [T2 + 0.35, 'chof'], [P5 + 0.6, 'viento'], [P5 + DIA * 3.85, 'golpecito'], [P5 + DIA * 6.85, 'golpecito'],
-  [P6 + 0.3, 'carro'], [LLEGA, 'toc'], [P7 + 0.4, 'ola'], [en('tiro', 0.9333), 'golpecito'], [BRECHA, 'avalancha'], [CAIDA + 0.1, 'publico'],
-  [en('fijate', 0.0116), 'pasos'], [en('fijate', 0.0473), 'toc'], [P9 + 0.4, 'ola'], [ENTRA, 'chof'], [en('fijate', 0.4673), 'chof'], [en('fijate', 0.5305), 'chof'], [en('fijate', 0.5881), 'burbujas'],
-  [CRECE0 + 0.2, 'whoosh'], [CRECE1, 'brillo'], [en('fijate', 0.9258), 'brillo']];
+const efectos = [[1.6, 'pasos', { n: 6 }], [3.6, 'ola'], [5.4, 'pajaros', { n: 3 }], [en('tiro', 0.1176), 'brillo'],
+  [P2 + 0.2, 'ola'], [en('tiro', 0.2240), 'toc'], [en('tiro', 0.2741), 'pop'], [en('tiro', 0.2741) + 0.55, 'chof'], [en('tiro', 0.2990) + 0.2, 'ola'],
+  [P3 + 0.3, 'ola'], [TIRA, 'whoosh'], [CAE, 'chof'], [CAE + 1.4, 'pajaros', { n: 3 }],
+  [P4 + 0.2, 'carro', { largo: 1.4 }], [T1 + 0.35, 'chof'], [T2 + 0.35, 'chof'], [T2 + 1.2, 'burbujas', { dur: 0.9 }],
+  [P5 + 0.6, 'viento', { dur: 3 }], [P5 + DIA * 2.3, 'chof'], [P5 + DIA * 3.85, 'golpecito'], [P5 + DIA * 5.2, 'chof'], [P5 + DIA * 6.85, 'golpecito'],
+  [P6 + 0.3, 'carro', { largo: 2.4 }], [LLEGA, 'toc'], [LLEGA + 0.7, 'golpecito'], [LLEGA + 1.5, 'chof'],
+  [P7 + 0.4, 'ola'], [en('tiro', 0.9333), 'golpecito'], [BRECHA, 'avalancha'], [CAIDA + 0.1, 'publico', { dur: 2.2 }],
+  [en('fijate', 0.0116), 'pasos', { n: 5, ritmo: 0.3 }], [en('fijate', 0.0363), 'lapiz'], [en('fijate', 0.0473), 'toc'], [en('fijate', 0.0480) + 0.2, 'burbujas', { dur: 0.8 }], [en('fijate', 0.1000), 'brillo'],
+  [P9 + 0.4, 'ola'], [P9 + 2.2, 'ola'], [P9 + 3.4, 'pajaros', { n: 3 }],
+  [ENTRA, 'chof'], [en('fijate', 0.4673), 'chof'], [en('fijate', 0.5305), 'chof'], [en('fijate', 0.5881), 'burbujas', { dur: 1.2 }],
+  [P12 - 1.6, 'ola'], [CRECE0 + 0.2, 'whoosh'], [CRECE0 + 1.6, 'coche', { dur: 2.5 }], [CRECE1, 'brillo'],
+  [P13 + 0.3, 'pasos', { n: 6 }], [P13 + 2.0, 'coche', { dur: 2.5 }], [P13 + 4.6, 'pajaros', { n: 3 }], [en('fijate', 0.9258), 'brillo']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10], [P11, p11], [P12, p12], [P13, p13]], { cartela: '332', efectos, año });
 </script>
 </body>

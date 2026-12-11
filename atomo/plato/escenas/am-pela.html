@@ -28,20 +28,21 @@
 // 8. «one that won't»: la tribuna (fondo local): el mozo intenta subir, el caballo se encabrita y el mozo cae sentado;
 //    en «king, fed up» Filipo se enfada y en «orders» manda que se lo lleven («X»);
 // 9. «But Alexander»: el niño, sentado en la valla, ve la sombra larga delante del caballo («!»); la sombra se marca;
+//    Filipo, harto, se da la vuelta y se va hacia el carro sin mirar (los mayores no lo ven);
 // 10. GAG «frightened»: Atom paseando se asusta de su sombra en «shadow», huye y en «turns» se vuelve hacia el sol;
 // 11. «and, once»: a ras de hierba (pela llanura cerca): el niño gira el caballo hacia el sol, la sombra pasa detrás en
 //     «behind» y en «climbs» sube; Filipo se queda de piedra;
 // 12. «That horse»: el niño galopa en Bucéfalo hacia el sol de la tarde; en «day on» se alza; corazón en «never apart»;
 // 13. PAUSA «And notice»: el galope congelado en gris; Atom entra y en «got it right» rodea al niño y sale la marca;
 // 14. «A horse has»: la pizarra: la cabeza de perfil con el ojo a un lado y, vista desde arriba, el abanico casi entero
-//     de lo que ve (con su punto ciego «X»);
+//     de lo que ve (con su punto ciego «X»); Atom entra desde el borde, señala, retrocede un paso y abre los brazos;
 // 15. «but it struggles»: la cuadra: el caballo duda ante un palo («?» en «how far») y en «light» le deslumbra el sol;
 // 16. «So, for an animal»: la estepa: un lobo asoma en «wild» y la manada huye en «running away»;
 // 17. «a dark shape»: la sombra del halcón cruza el prado hasta sus patas, se alza como un lobo oscuro y en «predator»
 //     el caballo se encabrita;
 // 18. «With the sun»: la mesa del estudio (estudio mesa): Atom pasa la lucerna de detrás del caballito a delante; la
 //     sombra salta y en «disappears» desaparece; en «fear goes» el caballito se mece (corazón).
-// Sonido: 25 efectos en 91 s, cada uno con su acción.
+// Sonido: 41 efectos en 91 s (un 51 % del tiempo), cada uno con su acción.
 import * as T from '/atomo/plato/escenas/am-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 import { b_caballo } from '/atomo/plato/escenas/te-comun.js';
@@ -50,6 +51,7 @@ const { tramo, lerp, hex } = R;
 const en = (k, f) => T.momento(M, k, f);
 const K = hex('#1a1424'), H = (s) => hex(s), ease = (u) => u * u * (3 - 2 * u), cl = (u) => Math.max(0, Math.min(1, u));
 const lin = (t, a, b) => cl((t - a) / Math.max(1e-6, b - a));
+const mov = (t, t0, t1, a, b) => lerp(a, b, ease(lin(t, t0, t1)));
 const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], bay = (x, y) => (B4[((y & 3) << 2) | (x & 3)] + 0.5) / 16;
 const hh = (x, y, k = 0) => { const v = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return v - Math.floor(v); };
 const rgb = (c) => [c & 255, (c >> 8) & 255, (c >> 16) & 255];
@@ -484,7 +486,8 @@ const p9 = (t) => {
   if (t > cant) { const a = tramo(t, cant, cant + 0.4); for (let x = hx + 4; x < hx + 66; x += 3) if (bay(x, 160) < a) R.pset(x, 166 + Math.round(Math.sin(x * 0.2 + t * 6)), H('#fff8e0')); if (t > cant + 0.3) for (let k = 0; k < 4; k++) R.pset(hx + 24 + k * 4, 132 + k * 7, H('#fff8e0')); }
   const m = A(EL.comercianteAM, 268, 160, t, { dir: -1, sostiene: true, enfado: true });
   R.linea(m.mano[0], m.mano[1], hx + 18, 152 - 25, H('#8a6a3a'));
-  A(EL.filipoAM, 216, 124, t, { dir: -1, habla: 0.3 });
+  // Filipo, harto, se da la vuelta y se va hacia el carro sin mirar al caballo: los mayores no ven lo que ve el niño
+  { const u = lin(t, P9 + 0.5, cant + 0.2), fx = lerp(216, 284, ease(u)); A(EL.filipoAM, fx, 124, t, { dir: u > 0 ? 1 : -1, anda: u > 0 && u < 1, enfado: true, habla: t < P9 + 0.5 ? 0.4 : 0 }); }
   // el niño, sentado en el tronco de arriba (el tronco le tapa las piernas), ve lo que nadie ve
   R.actor(EL.alejandroNinoAM, 70, 138, t, { dir: 1, sorpresa: t > noticed && t < cant, sonrisa: t > cant, dedo: t > cant });
   for (let x = 62; x <= 92; x++) { const yy = 132 + Math.round(x * 0.04); R.pset(x, yy - 3, H('#c8a070')); R.rect(x, yy - 2, x, yy + 1, H('#9a7a50')); R.pset(x, yy + 2, H('#5a3e24')); }
@@ -617,7 +620,10 @@ const p14 = (t) => {
     if (u > 0.95) { R.icono('X', cx - 3, cy + 30, H('#e85a5a'), H('#2e5844')); } }
   R.recorte(null);
   // Atom, al doble, junto a la pizarra, señala lo que dibuja
-  T.AT.atom(R, 286, 166, t, { s: 2, dir: -1, pose: t > sees ? 'senala' : 'sostiene', cara: t > around ? 'sorpresa' : 'normal', habla: voz(t) });
+  // (entra desde el borde, se para a señalar la cabeza; en «sees» retrocede un paso para enseñar el abanico entero y en
+  // «around» abre los brazos)
+  const ax = t < sides ? mov(t, P14, P14 + 0.9, 318, 272) : mov(t, sees - 0.5, sees, 272, 288), andando = (t > P14 && t < P14 + 0.9) || (t > sees - 0.5 && t < sees);
+  T.AT.atom(R, ax, 166, t, { s: 2, dir: -1, pose: andando ? 'camina' : t > around && t < around + 1.2 ? 'brazos' : t > P14 + 0.9 ? 'senala' : 'sostiene', cara: t > around ? 'sorpresa' : 'normal', habla: voz(t) });
 };
 
 // ── 15 · la cuadra: de la sombra a la luz, el caballo duda en la puerta ───────────────────────────────────────
@@ -753,6 +759,11 @@ const efectos = [
   [en('llanura', 0.0820), 'pasos'], [en('llanura', 0.2429), 'boing'], [en('llanura', 0.2644), 'golpecito'], [en('llanura', 0.3400), 'palmada'],
   [en('llanura', 0.6013), 'boing'], [en('llanura', 0.6469), 'whoosh'], [en('llanura', 0.6977), 'pasos'], [en('llanura', 0.7902), 'whoosh'], [en('llanura', 0.8117), 'palmada'],
   [P12 + 0.2, 'pasos'], [en('llanura', 0.9355), 'viento'],
+  // (pasada de movimiento) más sonido, cada uno con lo que se ve: pasos de Olimpia, viento en el prado, el mar del sur,
+  // los pájaros, la hoguera de noche y Aquiles, Filipo que se va, el «!», Atom que entra, el caballo en la cuadra y la lucerna
+  [1.25, 'pasos', { n: 4 }], [P2 + 0.3, 'viento'], [P3 + 0.4, 'ola'], [P4 + 1.8, 'pajaros'], [P5 + 0.2, 'pasos'], [P6 + 0.7, 'viento'], [en('nace', 0.905), 'brillo'],
+  [P7 + 0.4, 'pajaros'], [P9 + 0.6, 'pasos'], [en('llanura', 0.5185), 'tic'], [P10 + 0.1, 'pasos', { n: 3 }],
+  [en('fijate', 0.285), 'lapiz'], [P15 + 0.4, 'pasos', { n: 3, ritmo: 0.42 }], [en('fijate', 0.3808), 'tic'], [P16 + 0.15, 'viento'], [en('fijate', 0.872), 'toc'],
   [P13 + 0.05, 'tapestop'], [en('fijate', 0.0616), 'brillo'], [en('fijate', 0.1392), 'lapiz'], [en('fijate', 0.2389), 'lapiz'], [en('fijate', 0.4646), 'brillo'],
   [en('fijate', 0.6544), 'pasos'], [en('fijate', 0.7139), 'whoosh'], [en('fijate', 0.7873), 'boing'], [en('fijate', 0.9140), 'brillo'],
 ];

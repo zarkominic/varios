@@ -11,10 +11,12 @@
 <script type="module">
 // am-rey (frases 11–13) · 17 planos · cartela 336 · barra del año −336 → −335 (en Tebas) → −334 (en el estrecho)
 // 1 pela palacio general: la mañana de la boda; Filipo cruza el patio · 2 egas cerca: la procesión; Filipo entra solo
-// 3 egas general: revuelo en la entrada en «bodyguards» (no se ve nada más) · 4 egas gradas: Alejandro, 20, se levanta
+// 3 egas general: revuelo en la entrada en «bodyguards» (no se ve nada más) · 4 egas gradas: Alejandro, 20, se levanta;
+// un criado recoge guirnaldas por la grada y se para a mirarle; Hefestión da unos pasos hacia él
 // 5 fondo local Atenas: el corro que baila; el estandarte al fuego en «fall» · 6 mapaRuta cerca (Pela): Tebas se
 // rebela y Atom la quita · 7 fondo local inserto de la mesa: las fichas se ponen en fila · 8 fondo local Corinto:
-// Diógenes y su tinaja · 9 pela llanura general: la sombra de Alejandro · 10 fondo local la muralla del Craneo: la
+// Diógenes y su tinaja · 9 fondo local el Craneo (cipreses, gimnasio con atletas que corren, el golfo con un barco y el
+// Acrocorinto): Alejandro llega y su sombra tapa a Diógenes · 10 fondo local la muralla del Craneo: la
 // oferta y «apártate» · 11 fondo local GAG del reloj de sol · 12 fondo local el estrecho desde lo alto · 13 asia
 // estrecho general: «30000» · 14 asia estrecho cerca: la lanza · 15 fondo local la arena de Asia · 16 asia troya
 // general · 17 asia troya cerca: las coronas en «wreath» y «lays».
@@ -291,7 +293,12 @@ const p4 = (t) => {
   const o = { camara: 'gradas', luz: 'tarde', publico: 0 }; T.egas(R, t, o);
   const veinte = en('egas', 0.6489), mira = en('egas', 0.6891);
   // abajo, en la orquesta, Hefestión, Ptolomeo y un soldado le miran desde el suelo
-  for (const [d, x, k] of [[EL.soldadoAM, 12, 0], [EL.ptolomeoAM, 30, 1], [EL.hefestionAM, 48, 2]]) A(d, x, 176, t, { dir: 1, dedo: k === 1 && t > mira && t < mira + 1, sonrisa: k === 2 && t > mira + 0.6 });
+  // en la grada de arriba, un criado recoge las guirnaldas de la fiesta, se para y mira a Alejandro en «watching him»
+  { const u = lin(t, P4 + 0.2, mira - 0.1), x = lerp(312, 222, ease(u)), r = A(EL.artesanoAM, x, 127, t, { dir: -1, anda: u > 0 && u < 1, sostiene: true, triste: t > mira });
+    const [mx, my] = r.mano; guirnalda(mx - 6, my - 1, mx + 4, my - 1, t, 3, 5); }
+  // abajo, en la orquesta, el soldado, Ptolomeo y Hefestión le miran; en «watching him» Hefestión da unos pasos hacia él
+  const hx = mov(t, mira + 0.2, mira + 1.4, 48, 66);
+  for (const [d, x, k] of [[EL.soldadoAM, 12, 0], [EL.ptolomeoAM, 30, 1], [EL.hefestionAM, hx, 2]]) A(d, x, 176, t, { dir: 1, anda: k === 2 && t > mira + 0.2 && t < mira + 1.4, dedo: k === 1 && t > mira && t < mira + 1, sonrisa: k === 2 && t > mira + 1.4, habla: k === 0 && habla(t, P4 + 0.6, veinte) });
   if (t < mira) sentado(EL.alejandroJovenAM, 172, 145, t, { dir: -1, triste: true }, H('#4e1e5a'));
   else A(EL.alejandroJovenAM, 172, 145, t, { dir: -1, salto: t < mira + 0.25 ? 2 : 0, sorpresa: t < mira + 0.7 });
   if (t > veinte) { const e = lin(t, veinte, veinte + 0.3); R.numero('20', 196, rd(126 - e * 6), { tam: 8, centro: true }); }
@@ -450,11 +457,65 @@ const p8 = (t) => {
   { const v = lin(t, P8 + 0.2, P9 - 0.2), x = lerp(330, -20, v); const r2 = A(EL.comercianteAM, x, 176, t, { dir: -1, anda: true, sostiene: true }); const [mx, my] = r2.mano; R.rect(mx - 2, my - 8, mx + 2, my, H('#c8784a')); }
 };
 
-// ── 9 · el campo del Craneo (pela llanura general): Diógenes tumbado al sol; Alejandro llega y su sombra le tapa ──────
+// ── 9 · el Craneo (fondo local): el bosquete de cipreses a las afueras de Corinto, con el golfo, los montes de enfrente
+//    y el Acrocorinto a la derecha; los atletas corren ante el gimnasio, un barco cruza el golfo y la gente va por el
+//    camino; Diógenes tumbado al sol junto a su tinaja; Alejandro llega por la izquierda y su sombra le tapa ──────────
 const SOL9 = [44, 58];
+// un ciprés de h px que se mece con el viento (sw: lo que se va la punta)
+const cipres = (x, base, h, k = 0, sw = 0) => { for (let j = 0; j < h; j++) { const u = j / h, pr = u < 0.12 ? 0.72 + u * 2.2 : Math.pow(1 - u, 0.75) * 1.12, w = Math.max(0, rd(pr * h / 7)), dx = rd(sw * u * u);
+    for (let i = -w; i <= w; i++) R.pset(x + i + dx, base - j, i < -w / 3 ? H('#4a7a44') : i > w / 3 ? H('#1a3a22') : hh(i + 9, j >> 1, k) > 0.7 ? H('#30603a') : H('#264a2c')); }
+  R.rect(x - 1, base - 2, x + 1, base, H('#4a3020')); sombraPie(x, base, 4, 0.3); };
+// la roca del Acrocorinto: su perfil (tope en x 252, y 60)
+const acro = (x) => rd(60 + ((x - 252) / 60) ** 2 * 30 + hh(x >> 2, 1, 31) * 4 + Math.sin(x * 0.13) * 2);
 const p9 = (t) => {
-  const o = { encuadre: 'llanura', camara: 'general', sol: SOL9 }; const g = T.pela(R, t, o); const sd = g.sombra || { dx: 1, largo: 1.3 };
-  const alex = en('diogenes', 0.6220), powerful = en('diogenes', 0.6644);
+  R.copiar(horno('p9c', () => { rampa(0, 0, 319, 96, [H('#4a88cc'), H('#6aa0d8'), H('#94bce4'), H('#d4e4ec')]);
+    for (let r = 16; r > 0; r -= 3) R.disco(SOL9[0], SOL9[1], r + 5, mez(H('#94bce4'), H('#fff6d4'), 1 - r / 16)); R.disco(SOL9[0], SOL9[1], 8, H('#fff6d8')); R.disco(SOL9[0] - 1, SOL9[1] - 1, 6, H('#fffef0')); }));
+  pasan(t, [[150, 18, 50, 1.8], [300, 34, 36, 3.2], [40, 26, 28, 5.2]]);
+  bandada(t, 210, 40, -6, 3);
+  pegar(horno('p9t', () => {
+    // los montes de la otra orilla del golfo, azulados
+    sierra(5.3, 92, 16, [H('#a8b4d0'), H('#8e9cc0'), H('#7686aa')], null, 96);
+    // el golfo, con su brillo junto a la orilla
+    for (let y = 95; y <= 107; y++) for (let x = 0; x < 320; x++) R.pset(x, y, hh(x >> 1, y, 34) > 0.96 ? H('#d8ecf4') : y < 98 ? H('#8abcd8') : y > 104 ? H('#4e8cbc') : H('#5e9ac6'));
+    // el Acrocorinto: la roca (luz a la izquierda), el matorral, la muralla en zigzag y el templo arriba
+    for (let x = 160; x < 320; x++) { const top = acro(x); if (top > 112) continue; const dl = acro(x + 2) - acro(x - 2);
+      for (let y = top; y <= 112; y++) { let c = dl > 1 ? H('#7c7a6a') : dl < -1 ? H('#bcb8a2') : H('#9e9a86'); if (y < top + 2) c = mez(c, H('#ffffff'), 0.25); else if (hh(x >> 1, y >> 1, 32) > 0.86) c = H('#6e8a5a'); else if (hh(x, y, 33) > 0.95) c = mez(c, K, 0.25); R.pset(x, y, c); } }
+    for (let k = 0; k < 5; k++) for (let x = 176; x < 320; x++) { const y = rd(acro(x) + 6 + k * 9 + Math.sin(x * 0.08 + k) * 2); if (y < 110 && (x + k) % 6) R.pset(x, y, mez(H('#9e9a86'), K, 0.2)); }
+    for (let x = 206; x < 300; x++) { const y = acro(x) + 5; R.pset(x, y, H('#e4dcc4')); R.pset(x, y + 1, H('#c8bca0')); if (x % 5 === 0) R.rect(x, y - 2, x + 1, y - 1, H('#e4dcc4')); }
+    { const x0 = 243, b = 59; R.rect(x0, b - 1, x0 + 18, b, H('#d8ccb0')); for (let i = x0 + 1; i <= x0 + 17; i += 3) R.rect(i, b - 7, i + 1, b - 2, H('#f0e8d4')); R.rect(x0 - 1, b - 9, x0 + 19, b - 8, H('#e8dcc0')); R.poligono([[x0 - 1, b - 9], [x0 + 9, b - 12], [x0 + 19, b - 9]], H('#f4ecd8')); }
+    // la llanura de la costa: campos en franjas, olivares y las casas de Corinto al pie de la roca
+    for (let y = 106; y <= 128; y++) for (let x = 0; x < 320; x++) { if (y < 113 && x > 170 && y >= acro(x)) continue; const f = Math.floor((x + y * 3) / 26) % 3;
+      R.pset(x, y, hh(x, y, 35) > 0.93 ? H('#6a8a4a') : f === 0 ? H('#c8c078') : f === 1 ? H('#9ab060') : H('#b4b46c')); }
+    for (let x = 0; x < 320; x++) if (x % 26 === 0) for (let y = 107; y < 128; y += 2) R.pset(x - (y >> 2), y, H('#8a9a58'));
+    arboleda(112, 36, [H('#8aa06a'), H('#6a8458'), H('#4a6440')], 2, 7);
+    for (let q = 0; q < 12; q++) casa(186 + q * 11 + rd(hh(q, 1, 37) * 4), 114 + rd(hh(q, 2, 37) * 3), 9 + rd(hh(q, 3, 37) * 4), 6, q + 60);
+    // el camino de tierra clara por la llanura (por él pasa la gente)
+    for (let x = 0; x < 320; x++) { const y = rd(124 - x * 0.03); R.pset(x, y, H('#e8dcb8')); R.pset(x, y + 1, H('#d8c8a0')); if (x % 9 === 0) R.pset(x, y + 1, H('#b8a47c')); }
+    // el gimnasio del Craneo: su pórtico de columnas, el tejado y el patio de arena delante
+    { const x0 = 92, b = 122; R.rect(x0 - 2, b + 1, x0 + 62, b + 3, H('#e8d8b0')); R.rect(x0, b - 18, x0 + 60, b, H('#6a5a48'));
+      for (let x = x0 + 1; x <= x0 + 57; x += 7) columna(x, b - 14, b, 3, [H('#f8f0dc'), H('#e4d8bc'), H('#b0a488')], false);
+      R.rect(x0 - 2, b - 19, x0 + 62, b - 15, H('#e8dcc0')); R.rect(x0 - 2, b - 19, x0 + 62, b - 19, H('#fff8e8')); for (let x = x0; x < x0 + 60; x += 4) R.pset(x + 1, b - 17, H('#b0a488'));
+      tejado(x0 - 3, b - 26, x0 + 63, 6, [H('#d87050'), H('#b85036'), H('#7a3020')]); }
+    // el bosquete de cipreses detrás (lejos, más pequeños) y una herma junto a la senda
+    for (const [x, b, h, k] of [[8, 130, 30, 1], [24, 128, 26, 2], [70, 131, 34, 3], [164, 130, 30, 4], [178, 132, 36, 5], [262, 131, 28, 6], [282, 133, 34, 7], [306, 132, 30, 8]]) cipres(x, b, h, k);
+    // la hierba seca del campo, con flores, piedras y la senda pisada que baja hacia nosotros
+    prado(0, 128, 319, 179, [H('#d4cc8a'), H('#b4ac6c'), H('#8a8450')], 38, [H('#e84a4a'), H('#f8f0d8'), H('#f0c840')]);
+    for (let y = 128; y <= 179; y++) { const c = 140 - (y - 128) * 0.9, w = 10 + (y - 128) * 0.5; for (let x = rd(c - w); x <= rd(c + w); x++) { const r = hh(x, y, 39); R.pset(x, y, r > 0.93 ? H('#f4e8c8') : r < 0.08 ? H('#a89070') : H('#dccaa0')); } }
+    huellas(60, 134, 200, 179, 40, H('#a88a62'), H('#8a9a4a'));
+    { const x = 60, b = 140; R.rect(x - 3, b - 16, x + 3, b, H('#e8e0d0')); R.rect(x + 1, b - 16, x + 3, b, H('#b0a890')); R.disco(x, b - 20, 4, H('#e8e0d0')); R.pset(x - 2, b - 21, H('#8a8070')); R.pset(x + 2, b - 19, H('#b0a890')); R.rect(x - 5, b - 1, x + 5, b + 1, H('#c8bca8')); sombraPie(x + 3, b + 1, 7, 0.3); }
+    for (const [x, y, r] of [[34, 168, 3], [260, 150, 4], [274, 176, 3], [118, 174, 2]]) { R.disco(x, y, r, H('#9a9486')); R.disco(x - 1, y - 1, r - 1, H('#c4beae')); osc(x + 1, y + r, 0.35); }
+  }));
+  // el agua del golfo se mueve y un barco de vela cruza despacio
+  R.recorte([0, 88, 168, 107]);
+  olas(0, 96, 168, 106, t, H('#e4f2fa'), H('#ffffff'), 9, 26, 4);
+  { const bx = rd(((24 + t * 3.2) % 200) - 20), by = 101; R.poligono([[bx - 7, by], [bx + 7, by], [bx + 5, by + 2], [bx - 5, by + 2]], H('#5a3a24')); R.linea(bx, by - 9, bx, by, H('#3a2418')); R.poligono([[bx - 4, by - 8], [bx + 4, by - 8], [bx + 3, by - 2], [bx - 3, by - 2]], H('#f0e4c8')); R.linea(bx - 3, by - 5, bx + 3, by - 5, H('#c8403a')); R.linea(bx + 8, by + 1, bx + 14, by + 1, H('#d8ecf4')); }
+  R.recorte(null);
+  // por el camino: un aguador que va a la ciudad y una mujer con su burro (lejos, pequeños)
+  { const x = 30 + ((t * 5) % 160); gentecilla(x, rd(124 - x * 0.03), t, H('#c8a060'), 1, true, 1); }
+  { const x = 300 - ((t * 4 + 60) % 150); gentecilla(x, rd(124 - x * 0.03), t, H('#a8486a'), 2, true, -1); const bx = rd(x + 7), by = rd(124 - bx * 0.03), p = Math.floor(t * 5) % 2; R.rect(bx - 3, by - 5, bx + 3, by - 2, H('#8a8478')); R.rect(bx - 5, by - 7, bx - 3, by - 4, H('#8a8478')); R.pset(bx - 5, by - 8, H('#5a5448')); R.pset(bx - 2 + p, by - 1, K); R.pset(bx + 2 - p, by - 1, K); }
+  // dos atletas corren ante el pórtico del gimnasio, de un extremo al otro
+  for (const [k, c] of [[0, H('#c87a4a')], [1, H('#b86a3a')]]) { const f = ((t * 0.32 + k * 0.4) % 1), u = f < 0.5 ? f * 2 : 2 - f * 2; gentecilla(96 + u * 52, 124, t * 1.8, c, k, true, f < 0.5 ? 1 : -1); }
+  const alex = en('diogenes', 0.6220), powerful = en('diogenes', 0.6644), sd = { dx: 1, largo: 1.3 };
   tinaja(222, 153, 1.2, -1);
   perrito(250, 157, t, { duerme: t < alex + 0.4, dir: -1, color: H('#c8a070') });
   // Diógenes tumbado, la cabeza a la izquierda; en la sombra frunce el ceño
@@ -464,7 +525,9 @@ const p9 = (t) => {
   sombraActor(EL.alejandroAM, ax, 153, t, oa, sd.dx, sd.largo * 1.4, 0.55, 0.12);
   A(EL.alejandroAM, ax, 153, t, oa);
   for (const [k, x0] of [[0, -48], [1, -66]]) { const v = lin(t, P9 + 0.9, alex + 0.6), x = lerp(x0 + 60, 92 + k * 18, ease(v)); sombraActor(EL.soldadoAM, x, 146, t, { dir: 1, anda: v > 0 && v < 1 }, sd.dx, sd.largo, 0.3, 0.12); A(EL.soldadoAM, x, 146, t, { dir: 1, anda: v > 0 && v < 1, sorpresa: t > powerful + 0.2 && k === 1 }); }
-  T.pelaDelante(R, t, o);
+  // delante: dos cipreses grandes que se mecen con el viento y unas matas secas
+  cipres(6, 178, 56, 11, Math.sin(t * 1.1) * 1.6); cipres(304, 176, 62, 12, Math.sin(t * 1.1 + 0.8) * 1.8);
+  matas(t, 120, 179, 8, [H('#8a8450'), H('#d4cc8a')], 3); matas(t, 232, 179, 9, [H('#8a8450'), H('#d4cc8a')], 4);
 };
 
 // ── 10 · junto a la muralla del Craneo, a pleno sol: la tinaja de Diógenes; la sombra larga de Alejandro le tapa;
@@ -688,10 +751,15 @@ const p17 = (t) => {
 };
 
 const efectos = [
-  [en('egas', 0.1316), 'pasos'], [en('egas', 0.3220), 'publico'], [en('egas', 0.4536), 'publico'], [en('egas', 0.4571), 'pajaros'], [en('egas', 0.6908), 'viento'],
+  [en('egas', 0.1316), 'pasos'], [en('egas', 0.3220), 'publico'], [en('egas', 0.4536), 'publico'], [en('egas', 0.4900), 'pajaros'], [en('egas', 0.6908), 'viento'],
   [en('egas', 0.7999), 'publico'], [en('egas', 0.8692), 'whoosh'], [en('diogenes', 0.1034), 'golpecito'], [en('diogenes', 0.1465), 'pop'],
   [en('diogenes', 0.2061), 'tic'], [en('diogenes', 0.2551), 'golpecito'], [en('diogenes', 0.3485), 'pasos'], [en('diogenes', 0.4048), 'guau'], [en('diogenes', 0.5008), 'golpecito'],
   [en('diogenes', 0.5638), 'pasos'], [en('diogenes', 0.8552), 'guau'], [en('diogenes', 0.8949), 'pasos'], [en('diogenes', 0.9281), 'boing'],
+  // (pasada de movimiento) más sonido, cada uno con lo que se ve: pájaros y pasos de la boda, Filipo que entra, el corro
+  // que da palmas en Atenas, Atom por el mapa, la fuente de Pirene, el viento en los cipreses del Craneo, el mar y los pasos
+  [1.0, 'pajaros'], [2.2, 'pasos', { n: 3 }], [P2 + 0.3, 'pasos'], [P4 + 0.5, 'pajaros'], [P5 + 0.35, 'palmada'], [en('egas', 0.93), 'palmada'], [P6 + 0.5, 'pasos', { n: 3 }],
+  [P8 + 3.8, 'burbujas'], [P9 + 2.0, 'viento'], [P10 + 0.4, 'pajaros'],
+  [P12 + 2.0, 'viento'], [P12 + 4.0, 'ola'], [P13 + 0.1, 'ola'], [P14 + 0.2, 'ola'], [P15 + 1.6, 'pasos'], [P15 + 3.0, 'ola'], [P16 + 2.4, 'pajaros'], [P16 + 4.2, 'viento'], [en('estrecho', 0.8550), 'pasos'],
   [en('estrecho', 0.0178), 'ola'], [en('estrecho', 0.1880), 'brillo'], [en('estrecho', 0.3397), 'whoosh'], [en('estrecho', 0.3772), 'toc'],
   [en('estrecho', 0.4348), 'chof'], [en('estrecho', 0.5908), 'publico'], [en('estrecho', 0.6560), 'pasos'], [en('estrecho', 0.8233), 'brillo'], [en('estrecho', 0.9354), 'brillo'],
 ];
