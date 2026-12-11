@@ -1,0 +1,125 @@
+# Episodio 53 · Material para publicar
+
+**Duración:** {DURACION}.
+- Un solo vídeo: audio principal en inglés (Supertonic 3, voz `M1`, a 0,95) y pista de audio en español (ZONOS3-Mini,
+  voz `Rodrigo`).
+- Subtítulos en inglés y en español.
+- **Estilo:** relato hablado a lo Farid, humanizado; Atom en escena y cinco pausas «fíjate» en el estudio; pixel chibi
+  con el detalle de siempre. El primer plano enseña lo mismo que la miniatura: el parque de Shallalat, en Alejandría,
+  con sus palmeras arriba y, en corte, la excavación de diez metros con los cimientos enormes a la luz de un farol.
+  **Música:** instrumentos grabados de verdad, en Mi dórico a 96, con el oboe de solista.
+- **Tono:** la violencia nunca se ve: las batallas van en el mapa de la ruta, con fichas, y las muertes se cuentan de
+  lejos o fuera de plano. Ni cuerpos ni restos a la vista: el sarcófago siempre cerrado. Lo que no está confirmado (que
+  Shallalat sea el Sema) se cuenta como no confirmado.
+
+**Publicar:** después del 52 (que sale entre el 13 y el 15/12), hacia el 18–20/12, mientras la noticia de Shallalat
+sigue viva.
+
+## Títulos
+
+- **EN:** Alexander the Great's Lost Tomb: Under a City Park?
+- **ES:** La tumba perdida de Alejandro Magno: ¿bajo un parque?
+
+**Alternativa A/B** (si usas «Probar y comparar»):
+- **EN:** Alexander the Great's Body Was Stolen. Where Is It Now?
+- **ES:** Robaron el cuerpo de Alejandro Magno: ¿dónde está?
+
+**Miniatura** (`ep53-miniatura.jpg`): lo mismo que el primer plano. El parque de Shallalat a la luz de la tarde, con los
+niños jugando; debajo, el hueco de la excavación con un halo dorado; y la arqueóloga, al doble, asomada. Arriba,
+«ALEXANDER» en pixel grande.
+
+## Descripción (EN)
+
+In 321 BC, on a dusty road in Syria, a golden carriage carrying the body of Alexander the Great turned south, and one of
+his childhood friends took it. Twenty-three centuries later, an archaeologist says his tomb may lie ten meters under a
+city park in Alexandria. This is Alexander's whole life, from the boy who wanted to be Achilles to the king who died in
+Babylon at thirty-two, and the story of the body that never reached home.
+
+What we cover:
+- Pella, Philip and Olympias; Bucephalus, the horse afraid of its own shadow, and why a horse sees almost all the way
+  around itself;
+- Aristotle in Mieza, the Iliad under the pillow, and the friends who would follow him to the end of the world;
+- the wedding banquet, the cup, the exile, and the theater of Aegae;
+- the spear on the beach of Asia, Troy, the Gordian knot, Issus and Darius's family;
+- Tyre, the island he turned into a peninsula, and why the causeway is still there;
+- Alexandria drawn in flour, the oracle of Siwa, and the red moon before Gaugamela, written down by Babylonian astronomers;
+- Darius, Cleitus, Porus, the death of Bucephalus and the river where the army said no;
+- the Gedrosian desert, the helmet of water, Hephaestion, and Babylon in June 323 BC;
+- the golden carriage, the thief, Alexandria, Augustus, the last people who saw the tomb, and the Shallalat Gardens.
+
+🎧 Audio in English and Spanish: choose the track in ⚙️ → Audio track.
+
+If you could ask Alexander one question, what would it be? Tell me in the comments.
+
+Chapters:
+{CAPITULOS_EN}
+
+Sources: Plutarch, Life of Alexander · Arrian, Anabasis and Events after Alexander · Diodorus Siculus, Library of History
+16–18 · Quintus Curtius Rufus, Histories of Alexander · Strabo, Geography 17.1.8 · Pausanias 1.6.3 · Suetonius, Augustus
+18 and Caligula 52 · Cassius Dio 51.16 · Ammianus Marcellinus 26.10 · John Chrysostom, Homily 26 on 2 Corinthians ·
+Aristotle, Meteorology I.13 · Babylonian astronomical diaries (Sachs and Hunger, ADART, -330 and -322) · N. Marriner,
+C. Morhange and N. Meulé-Marchand, PNAS 104 (2007) · Calliope Limneos-Papakosta, Hellenic Research Institute of the
+Alexandrian Civilization, as reported by Live Science and Greek Reporter (December 2026). The identification of the
+Shallalat structure as Alexander's tomb has not been confirmed by Egypt's Supreme Council of Antiquities or by
+peer-reviewed publication.
+
+Music: original score, played with sampled real instruments. Piano: "Salamander Grand Piano V3" by Alexander Holm,
+licensed under CC BY 3.0.
+
+This video is an independent explanation, and every drawing is our own. The narration is AI-generated (synthetic
+voices).
+
+#AlexanderTheGreat #History #Alexandria #ASKAtom
+
+## Descripción (ES)
+
+En el 321 a. C., en un camino polvoriento de Siria, un carro de oro con el cuerpo de Alejandro Magno giró hacia el sur,
+y uno de sus amigos de juventud se lo llevó. Veintitrés siglos después, una arqueóloga dice que su tumba podría estar a
+diez metros bajo un parque de Alejandría. Esta es la vida entera de Alejandro, del niño que quería ser Aquiles al rey que
+murió en Babilonia a los treinta y dos años, y la historia del cuerpo que nunca llegó a casa.
+
+Lo que contamos:
+- Pela, Filipo y Olimpia; Bucéfalo, el caballo que tenía miedo de su sombra, y por qué un caballo ve casi todo a su
+  alrededor;
+- Aristóteles en Mieza, la Ilíada bajo la almohada y los amigos que lo seguirían hasta el fin del mundo;
+- el banquete de la boda, la copa, el destierro y el teatro de Egas;
+- la lanza en la playa de Asia, Troya, el nudo gordiano, Iso y la familia de Darío;
+- Tiro, la isla que convirtió en península, y por qué el dique sigue ahí;
+- Alejandría dibujada con harina, el oráculo de Siwa y la luna roja antes de Gaugamela, que apuntaron los astrónomos de
+  Babilonia;
+- Darío, Clito, Poro, la muerte de Bucéfalo y el río donde el ejército dijo que no;
+- el desierto de Gedrosia, el casco con agua, Hefestión y Babilonia en junio del 323 a. C.;
+- el carro de oro, el ladrón, Alejandría, Augusto, los últimos que vieron la tumba y los jardines de Shallalat.
+
+🎧 Audio en inglés y en español: elige la pista en ⚙️ → Pista de audio.
+
+Si pudieras hacerle una sola pregunta a Alejandro, ¿cuál sería? Cuéntamelo en los comentarios.
+
+Capítulos:
+{CAPITULOS_ES}
+
+Fuentes: las mismas que en la descripción en inglés. Ni el Consejo Supremo de Antigüedades de Egipto ni una publicación
+revisada por pares han confirmado que el edificio de Shallalat sea la tumba de Alejandro.
+
+Música: banda original, tocada con muestras de instrumentos reales. Piano: «Salamander Grand Piano V3», de Alexander
+Holm, con licencia CC BY 3.0.
+
+Este vídeo es una explicación independiente, y todos los dibujos son propios. La narración está hecha con voces
+sintéticas (IA).
+
+#AlejandroMagno #Historia #Alejandria #ASKAtom
+
+## Etiquetas
+
+- **EN:** `Alexander the Great, Alexander the Great tomb, Alexander the Great body, tomb of Alexander, Alexandria, Shallalat Gardens, Soma, Bucephalus, Aristotle, Philip II, Gordian knot, Battle of Issus, Siege of Tyre, Gaugamela, Darius III, Hephaestion, Ptolemy, Babylon, ancient history, ASK Atom`
+- **ES:** `Alejandro Magno, tumba de Alejandro Magno, cuerpo de Alejandro Magno, Alejandría, jardines de Shallalat, Sema, Bucéfalo, Aristóteles, Filipo II, nudo gordiano, batalla de Iso, sitio de Tiro, Gaugamela, Darío III, Hefestión, Ptolomeo, Babilonia, historia antigua, ASK Atom`
+
+## Shorts
+
+{SHORTS}
+
+## Avisos
+
+{AVISOS}
+
+**Voz sintética:** al subirlo, si YouTube lo pide para voces, marca en Studio el aviso de contenido alterado o sintético.
