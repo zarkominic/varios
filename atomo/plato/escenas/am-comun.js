@@ -140,8 +140,9 @@ export function pelaDelante(R, t, o = {}) {
 // atributos. o.luz 'dia' (por omisión) o 'noche' (en 'bosque': la luna entre los árboles, la lámpara encendida en la
 // cueva, luciérnagas y una lechuza; la 'cueva' es siempre de noche).
 // o.encuadre:
-//   'bosque' (por omisión): cámara 'general': EL CLARO. Arriba, las copas de robles y plátanos enmarcan un trozo de cielo
-//     con nubes y golondrinas (de noche, la luna en x 118, y 24); al fondo, el bosque lejano azulado y la LADERA DE CALIZA
+//   'bosque' (por omisión): cámara 'general': EL CLARO. Arriba, la copa del plátano (x 170–266) y, a los lados, copas
+//     bajas (el roble a la izquierda desde y 20, follaje sobre la ladera a la derecha desde y 46) dejan un cielo abierto
+//     con nubes y golondrinas (de noche, la luna en x 118, y 24); la esquina de Atom y la barra del año, cielo; al fondo, el bosque lejano azulado y la LADERA DE CALIZA
 //     con sus estratos, grietas, musgo y hiedra que cuelga y se mece. A la izquierda, el MANANTIAL de las ninfas: un
 //     nicho con tres ninfas en relieve, el caño que vierte en la pila de piedra (x 10–42, y 116–130) y el reguero que
 //     brilla por el suelo. La GALERÍA de postes de madera con su tejadillo (x 40–160, y 62–132): dentro, la pared de
@@ -357,6 +358,9 @@ export function egas(R, t, o = {}) {
 // Alejandría, papiro y paleta de escriba; Pela, tablilla de cera y kílix con vino; Iso y Gordio, la cuerda del nudo y
 // el tintero; el Hífasis, caracola y vela; Susa y Gaugamela, lupa y taza que humea. Atom a escala 2 de pie sobre el mapa.
 // Las fichas van con c_ficha (o.s 2 en la cámara 'cerca').
+// ZONAS TRANQUILAS: en la barra del año (x 20–170, y 0–20) y en la esquina de Atom (x 278–318, y 4–44) el mapa no pinta
+// rutas, anillos, halos ni pictogramas de ciudad (una ciudad que cae ahí de cerca queda en un puntito de tinta desvaída;
+// su posición sigue en r.lugares, pero no le pongas fichas ahí); en la orla de esas zonas la tinta de la ruta va tenue.
 // Devuelve { encuadre, camara, suelo, libre, lugares, ruta: [x, y] (la punta roja), carro, giro, paso, pasoCarro, mesa,
 // mapa: [x0, y0, x1, y1], atom, s (1 general, 2 cerca) }.
 export function mapaRuta(R, t, o = {}) {
@@ -381,13 +385,14 @@ export function mapaRuta(R, t, o = {}) {
   R.recorte([Math.max(0, caja[0]), Math.max(0, caja[1]), Math.min(319, caja[2]), Math.min(179, caja[3])]);
   if (o.oceano > 0) c_oceano(R, P, t, o.oceano);
   const lugares = {}; for (const k in c_LUGARES) { const [x, y] = P.f(...c_LUGARES[k]); lugares[k] = [Math.round(x), Math.round(y)]; }
-  for (const k of o.encendidas || []) if (lugares[k]) c_halo(R, lugares[k][0], lugares[k][1], (6 + Math.sin(t * 4 + k.length) * 1.2) * s, c_K.llamaL, 0.55);
+  for (const k of o.encendidas || []) if (lugares[k] && !c_enZona(lugares[k][0] - 7 * s, lugares[k][1] - 7 * s, lugares[k][0] + 7 * s, lugares[k][1] + 7 * s)) c_halo(R, lugares[k][0], lugares[k][1], (6 + Math.sin(t * 4 + k.length) * 1.2) * s, c_K.llamaL, 0.55);
   const RU = c_camino(c_RUTA), CA = c_camino(c_CARRO), FA = c_camino(c_FANTASMA);
   const u = Math.max(0, Math.min(1, o.ruta ?? 0)), uc = Math.max(0, Math.min(1, o.rutaCarro ?? 0));
   // las ciudades por las que ya ha pasado la ruta: un anillo rojo (y un destello al llegar)
   for (const k in RU.paso) if (RU.paso[k] <= u && u > 0 && lugares[k]) {
-    const [x, y] = lugares[k], d = (u - RU.paso[k]) / 0.025;
-    R.anillo(x + 0.5, y + 0.5, 2.6 * s, c_K.rojo); if (d < 1) R.anillo(x + 0.5, y + 0.5, (3 + d * 5) * s, d < 0.5 ? c_K.rojoL : c_K.rojo, 2);
+    const [x, y] = lugares[k], d = (u - RU.paso[k]) / 0.025, ra = 3.6 * s, rd = (4 + d * 5) * s;
+    if (!c_enZona(x - ra, y - ra, x + ra, y + ra)) R.anillo(x + 0.5, y + 0.5, 2.6 * s, c_K.rojo);
+    if (d < 1 && !c_enZona(x - rd, y - rd, x + rd, y + rd)) R.anillo(x + 0.5, y + 0.5, (3 + d * 5) * s, d < 0.5 ? c_K.rojoL : c_K.rojo, 2);
   }
   const ruta = u > 0 ? c_trazo(R, P, RU, u, c_K.rojo, c_K.rojoS, c_K.rojoL, t) : null;
   let carro = null;
@@ -1421,11 +1426,12 @@ export function semaDelante(R, t, o = {}) {
 //     con pictogramas de casco y una baliza que parpadea, y la GRÚA TORRE de celosía (mástil x 238, pluma hasta x 166 en
 //     y 41–45) con el carro que va y viene y su carga de tablones; detrás del parque, en la bruma, la ciudad lejana con
 //     una cúpula y su alminar. Paseantes pequeños por la acera de enfrente (y 111) y un semáforo (x 124) que cambia. El
-//     tráfico va A SU TAMAÑO frente a un chibi de 18 px: por los raíles (y 128, hacia la izquierda) el TRANVÍA amarillo de
-//     124 × 40 con su pantógrafo en el cable (y 74) y coches de 44–46 px (19 de alto); por el carril de cerca (y 143, hacia
-//     la derecha) el AUTOBÚS urbano blanco y azul de 124 × 40, taxis y coches. Todo por detrás de la acera. La acera de los personajes (baldosas en damero, una alcantarilla): y 158
-//     (bordillo y 146–149); junto al bordillo, el carrito del maíz asado (x 220–262, suelo 151) con su humo, su sombrilla a
-//     rayas y un gato sentado, y palomas que picotean (x 90–112).
+//     tráfico va A SU TAMAÑO frente al chibi de la acera (~26 px): por los raíles (y 128, hacia la izquierda) el TRANVÍA
+//     amarillo de 150 × 50 con su pantógrafo en el cable (y 64) y coches de 44–46 px (19 de alto); por el carril de cerca
+//     (y 143, hacia la derecha) el AUTOBÚS urbano blanco y azul de 150 × 54 (más del doble del chibi), taxis y coches.
+//     Todo por detrás de la acera. La acera de los personajes (baldosas en damero, una alcantarilla): y 158
+//     (bordillo y 146–149); junto al bordillo, a la IZQUIERDA, el carrito del maíz asado (x 16–67, suelo 151; lejos de
+//     quien cruza por x 84–330) con su humo, su sombrilla a rayas y un gato sentado, y palomas que picotean (x 90–112).
 //     Cámara 'cerca': delante de la verja (acera y 160): la verja grande con sus lanzas y pilares sobre el murete, el
 //     parque detrás (césped, troncos, palmeras), y la lona de obra con un HUECO (x 150–212) por el que se ve, recortado,
 //     el pozo: el andamio, la luz del farol abajo y un obrero; la sombra de los barrotes sobre la acera; un gato que pasea
@@ -2306,11 +2312,13 @@ function a_bosqueFijo(R) {
   for (const [x0, d] of [[248, -1], [262, 1]]) for (let i = 0; i < 26; i++) { const x = x0 + d * i, y = 136 + Math.round(i * 0.25 + Math.sin(i * 0.4) * 1); pset(x, y, M.plat2); pset(x, y - 1, M.plat1); if (i < 14) pset(x, y + 1, M.plat3); }
   // los rayos de luz que entran entre las copas
   for (let y = 0; y <= 150; y++) for (let x = 0; x < 320; x++) { const b = ((x + y * 0.6) % 90 + 90) % 90; if (b < 12 && B[y * 320 + x] !== a_VACIO && a_umbral(x, y) < 0.5 - Math.abs(b - 6) / 14) B[y * 320 + x] = a_mezcla(B[y * 320 + x], hex('#fff4c8'), 0.22); }
-  // las copas de los árboles que enmarcan el cielo (la esquina de Atom, tranquila)
+  // las copas de los árboles que enmarcan el cielo: la del plátano arriba en el centro (x 170–266) y, a los lados, las
+  // copas bajas (el roble a la izquierda desde y 20; a la derecha, follaje bajo sobre la ladera desde y 46): la esquina
+  // de Atom (x 278–318, y 4–44) y la barra del año (x 20–170, y 0–20) quedan de cielo tranquilo
   const rampC = [M.hoja0, M.hoja1, M.hoja2, M.hoja3];
   // las ramas del plátano y del roble que suben a las copas
-  for (const [x0, y0, x1, y1, g] of [[255, 24, 236, 4, 3], [256, 30, 214, 22, 2], [258, 26, 286, 8, 2], [4, 40, 40, 30, 2], [40, 30, 66, 24, 1]]) for (let k = 0; k < g; k++) linea(x0, y0 + k, x1, y1 + k, k === 0 ? M.cort2 : M.cort1);
-  for (const [cx, cy, rx, ry, s, r] of [[10, 8, 40, 30, 80, rampC], [52, -6, 34, 18, 81, rampC], [6, 50, 22, 20, 82, rampC], [228, 2, 38, 22, 83, rampC], [196, 18, 26, 14, 85, rampC], [266, 48, 24, 14, 86, rampC], [304, 20, 38, 36, 84, [M.hoja0, M.hoja1, M.hoja1, a_mezcla(M.hoja1, M.hoja2, 0.5)]]]) a_follaje(R, cx, cy, rx, ry, s, r, [-0.5, -0.85], 5);
+  for (const [x0, y0, x1, y1, g] of [[255, 24, 236, 4, 3], [256, 30, 214, 22, 2], [261, 40, 284, 56, 2], [4, 48, 16, 38, 2]]) for (let k = 0; k < g; k++) linea(x0, y0 + k, x1, y1 + k, k === 0 ? M.cort2 : M.cort1);
+  for (const [cx, cy, rx, ry, s, r] of [[-6, 46, 24, 24, 80, rampC], [6, 56, 22, 18, 82, rampC], [228, 2, 38, 22, 83, rampC], [196, 18, 26, 14, 85, rampC], [262, 58, 22, 12, 86, rampC], [302, 66, 28, 16, 84, rampC]]) a_follaje(R, cx, cy, rx, ry, s, r, [-0.5, -0.85], 5);
   // las macetas de plantas que se estudian, en el escalón de la galería
   for (const [x, c] of [[164, P.verdeC], [174, M.musgoL]]) { a_sombra(R, x, 136, 5, 1, 0.4); poligono([[x - 4, 126], [x + 4, 126], [x + 3, 135], [x - 3, 135]], P.pithos); rect(x - 4, 126, x + 4, 127, P.pithosL); rect(x + 2, 128, x + 3, 134, P.pithosS);
     for (let k = 0; k < 7; k++) { const a = -Math.PI / 2 + (k - 3) * 0.35; linea(x, 126, Math.round(x + Math.cos(a) * 8), Math.round(126 + Math.sin(a) * 9), k % 2 ? c : P.hierbaAS); } pset(x - 2, 118, C.rosa); pset(x + 3, 119, C.blanco); }
@@ -4076,12 +4084,15 @@ function c_mapaFijo(R, P, luz, objetos) {
       R.poligono([pnt, iz, [x, y]], k === 0 ? c_K.rojo : c_K.tintaL); R.poligono([pnt, de, [x, y]], k === 0 ? c_K.rojoS : c_K.tinta); }
     R.disco(x, y, 1.2 * s, c_K.oro);
   }
-  for (const k in c_LUGARES) { // las ciudades
+  for (const k in c_LUGARES) { // las ciudades (de cerca, la que cae en la barra del año o en la esquina de Atom se queda en
+    // un puntito de tinta desvaída, sin pictograma: esas zonas, tranquilas)
     const [x, y] = pf(...c_LUGARES[k]), pic = c_PICTO_DE[k];
+    if (!gen) { const f = pic ? c_PICTOS[pic] : null, rw = Math.max(f ? f[0].length * s / 2 + 1 : 0, 2 * s), rh = f ? f.length * s + s + 1 : 2 * s;
+      if (c_enZona(x - rw, y - rh, x + rw, y + 2 * s)) { c_puntoTenue(R, x, y, s); continue; } }
     if (pic && (!gen || !['atenas'].includes(k))) { const f = c_PICTOS[pic]; c_picto(R, f, x - Math.floor(f[0].length * s / 2), y - f.length * s - s, s, { k: c_K.tinta, o: c_PERG[5], s: c_PERG[1], x: c_K.rojo, g: c_K.bosque, r: c_K.rojo }); }
     R.disco(x + 0.5, y + 0.5, 1.6 * s, c_K.tinta); R.disco(x + 0.5, y + 0.5, 0.8 * s, k === 'babilonia' || k === 'pela' ? c_K.rojo : c_PERG[5]);
   }
-  if (!gen) for (const [a, b, pic] of c_PICTOS_OESTE) { const [x, y] = pf(a, b), f = c_PICTOS[pic]; c_picto(R, f, x - Math.floor(f[0].length * s / 2), y - f.length * s - s, s, { k: c_K.tinta, o: c_PERG[5], s: c_PERG[1], g: c_K.bosque, r: c_K.rojo }); R.disco(x + 0.5, y + 0.5, 1.6 * s, c_K.tinta); R.disco(x + 0.5, y + 0.5, 0.8 * s, c_PERG[5]); }
+  if (!gen) for (const [a, b, pic] of c_PICTOS_OESTE) { const [x, y] = pf(a, b), f = c_PICTOS[pic]; if (c_enZona(x - f[0].length * s / 2 - 1, y - f.length * s - s - 1, x + f[0].length * s / 2 + 1, y + 2 * s)) { c_puntoTenue(R, x, y, s); continue; } c_picto(R, f, x - Math.floor(f[0].length * s / 2), y - f.length * s - s, s, { k: c_K.tinta, o: c_PERG[5], s: c_PERG[1], g: c_K.bosque, r: c_K.rojo }); R.disco(x + 0.5, y + 0.5, 1.6 * s, c_K.tinta); R.disco(x + 0.5, y + 0.5, 0.8 * s, c_PERG[5]); }
   R.recorte(null);
   // 4. los objetos de la mesa
   if (gen) c_objetosMapa(R); else c_objetosCerca(R, objetos);
@@ -4282,10 +4293,15 @@ function c_oceano(R, P, t, a) {
 }
 // una ruta que se va dibujando hasta la fracción u: dos tonos (cl y cs), punteada, con un punto que late en la punta;
 // fant: solo un punteado claro (el camino previsto). Devuelve la punta [x, y].
+// las zonas tranquilas del cuadro: la barra del año (x 20–170, y 0–20) y la esquina de Atom (x 278–318, y 4–44);
+// c_enZona dice si la caja [x0, y0, x1, y1] las toca (el mapa no pinta en ellas ni rutas, ni anillos, ni pictogramas)
+const c_enZona = (x0, y0, x1, y1) => (x1 >= 20 && x0 <= 170 && y0 <= 20) || (x1 >= 278 && x0 <= 318 && y1 >= 4 && y0 <= 44);
+// la ciudad que cae en una zona tranquila: solo un puntito de tinta desvaída sobre el pergamino
+function c_puntoTenue(R, x, y, s) { const r = 1.2 * s; for (let j = -Math.ceil(r); j <= Math.ceil(r); j++) for (let i = -Math.ceil(r); i <= Math.ceil(r); i++) if (i * i + j * j <= r * r) { const b = R.pget(x + i, y + j); if (b) R.pset(x + i, y + j, c_mez(b, c_K.tinta, 0.3)); } }
 function c_trazo(R, P, C0, u, cl, cs, cp, t, fant = false) {
   const meta = u * C0.tot, s = P.s; let acum = 0, prev = null, punta = null;
-  // en la barra del año y en la esquina de Atom, la tinta se queda tenue (zonas tranquilas)
-  const pon = (x, y, c) => { if ((y < 21 && x < 176) || (x > 271 && y < 49)) { const b = R.pget(x, y); if (b) R.pset(x, y, c_mez(b, c, 0.35)); } else R.pset(x, y, c); };
+  // en la barra del año y en la esquina de Atom no se pinta (zonas tranquilas); en su orla, la tinta se queda tenue
+  const pon = (x, y, c) => { if (c_enZona(x, y, x, y)) return; if ((y < 24 && x < 176) || (x > 271 && y < 49)) { const b = R.pget(x, y); if (b) R.pset(x, y, c_mez(b, c, 0.35)); } else R.pset(x, y, c); };
   for (let i = 1; i < C0.pts.length && C0.L[i - 1] < meta; i++) {
     const [a0, b0] = C0.pts[i - 1], [a1, b1] = C0.pts[i], segL = C0.L[i] - C0.L[i - 1], fin = Math.min(1, (meta - C0.L[i - 1]) / segL), n = Math.max(2, Math.ceil(segL * 4 * s * fin));
     for (let k = 0; k <= n; k++) {
@@ -4298,7 +4314,7 @@ function c_trazo(R, P, C0, u, cl, cs, cp, t, fant = false) {
       prev = q; punta = q;
     }
   }
-  if (punta && !fant && u < 1) { const r = (1.6 + Math.sin(t * 8) * 0.6) * s; R.disco(punta[0] + 0.5, punta[1] + 0.5, r + 0.8, cs); R.disco(punta[0] + 0.5, punta[1] + 0.5, r, cp); }
+  if (punta && !fant && u < 1 && !c_enZona(punta[0] - 3 * s, punta[1] - 3 * s, punta[0] + 3 * s, punta[1] + 3 * s)) { const r = (1.6 + Math.sin(t * 8) * 0.6) * s; R.disco(punta[0] + 0.5, punta[1] + 0.5, r + 0.8, cs); R.disco(punta[0] + 0.5, punta[1] + 0.5, r, cp); }
   return punta;
 }
 
@@ -10471,8 +10487,9 @@ function i_calleGeneral(R, t, luz) {
       let c = j ? I_P.losaS : (bx + by) % 2 ? hex('#c8a888') : I_P.losa; if (!j && h(x, y, 1023) < 0.04) c = I_P.losaL; if (!j && h(x >> 2, y >> 1, 1024) < 0.03) c = I_P.losaS; R.buf[y * 320 + x] = tn(c); }
     rect(196, 168, 214, 172, C.k); for (let x = 198; x < 213; x += 2) rect(x, 169, x, 171, tn(I_P.gris));
     // los postes del cable del tranvía
-    for (const px of [92, 262]) { rect(px - 1, 70, px + 1, 112, C.k); rect(px, 70, px, 112, tn(I_P.gris)); rect(px - 12, 72, px + 2, 73, C.k); }
-    rect(0, 74, 319, 74, tn(hex('#3a3a44'))); for (let x = 0; x < 320; x += 1) m[74 * 320 + x] = 0;
+    // (el cable va en y 64, por encima del tranvía de 50 px con su pantógrafo)
+    for (const px of [92, 262]) { rect(px - 1, 60, px + 1, 112, C.k); rect(px, 60, px, 112, tn(I_P.gris)); rect(px - 12, 62, px + 2, 63, C.k); for (let y = 60; y <= 112; y++) for (let x = px - 12; x <= px + 2; x++) if (y <= 63 || x >= px - 1) m[y * 320 + x] = 0; }
+    rect(0, 64, 319, 64, tn(hex('#3a3a44'))); for (let x = 0; x < 320; x += 1) m[64 * 320 + x] = 0;
   });
   i_nubes(R, t, 84, luz, m, 6); i_gaviotas(R, t, 5, 18, 50);
   // las copas del parque por encima de la verja: palmeras y ficus que se mecen
@@ -10488,22 +10505,23 @@ function i_calleGeneral(R, t, luz) {
   // la gente de la acera de enfrente
   for (let k = 0; k < 5; k++) { const d = k % 2 ? -1 : 1, v = 6 + k * 1.6, u = (t * v + k * 71) % 380, x = d > 0 ? u - 30 : 350 - u; i_paseante(R, x, 111, t, k, d, true, tn, 1.25); }
   i_semaforo(R, 124, 112, t, tn);
-  // el tráfico a su tamaño frente a los personajes (un chibi mide unos 18 px): por el carril de enfrente (raíles y 128,
-  // hacia la izquierda) el tranvía (40 px de alto) y coches del mismo alto que un chibi; por el de cerca (y 143, hacia la
-  // derecha) el autobús (40 px) y coches y taxis. Cada carril es una fila que avanza a su velocidad, sin solaparse
-  { const s = t * 40 + 42; for (const [off, tipo, L] of [[0, 'tranvia', 124], [160, 2, 44], [240, 0, 46], [480, 4, 44], [560, 0, 46], [700, 1, 44]]) {
+  // el tráfico a su tamaño frente a los personajes (un chibi de la acera mide unos 26 px): por el carril de enfrente
+  // (raíles y 128, hacia la izquierda) el tranvía (150 × 50, casi dos chibis aunque está más lejos) y coches; por el de
+  // cerca (y 143, hacia la derecha) el autobús (150 × 54: más del doble de un chibi) y coches y taxis. Cada carril es
+  // una fila que avanza a su velocidad, sin solaparse
+  { const s = t * 40 + 42; for (const [off, tipo, L] of [[0, 'tranvia', 150], [186, 2, 44], [266, 0, 46], [506, 4, 44], [586, 0, 46], [726, 1, 44]]) {
       const f = 340 - (((s - off) % 900) + 900) % 900; if (f > 320 || f + L < 0) continue;
-      if (tipo === 'tranvia') i_tranviaGrande(R, f + L, 128, t, -1, L, 40, 74, tn); else i_coche(R, f + L, 128, tipo, -1, L, t, tn); } }
-  { const s = t * 52 + 400; for (const [off, tipo, L] of [[0, 'bus', 124], [150, 0, 46], [220, 1, 46], [400, 3, 46], [470, 0, 46], [640, 2, 44]]) {
+      if (tipo === 'tranvia') i_tranviaGrande(R, f + L, 128, t, -1, L, 50, 64, tn); else i_coche(R, f + L, 128, tipo, -1, L, t, tn); } }
+  { const s = t * 52 + 400; for (const [off, tipo, L] of [[0, 'bus', 150], [150, 0, 46], [220, 1, 46], [400, 3, 46], [470, 0, 46], [640, 2, 44]]) {
       const x = ((((s - off) % 1000) + 1000) % 1000) - 150; if (x > 320 || x + L < 0) continue;
-      if (tipo === 'bus') i_autobus(R, x, 143, t, 1, L, 40, tn); else i_coche(R, x, 143, tipo, 1, L, t, tn); } }
-  // el carrito de maíz asado junto al bordillo (sin el vendedor, que ha ido a por carbón), con su humo, y un gato que
-  // espera al lado; palomas que picotean en la acera
-  i_carritoMaiz(R, 236, 151, t, tn);
+      if (tipo === 'bus') i_autobus(R, x, 143, t, 1, L, 54, tn); else i_coche(R, x, 143, tipo, 1, L, t, tn); } }
+  // el carrito de maíz asado junto al bordillo, a la izquierda (x 16–67, lejos de donde cruzan los niños, x 84–330),
+  // sin el vendedor, que ha ido a por carbón, con su humo, y un gato que espera al lado; palomas que picotean en la acera
+  i_carritoMaiz(R, 36, 151, t, tn);
   for (let k = 0; k < 3; k++) { const px = 92 + k * 9 + Math.round(Math.sin(t * 0.4 + k) * 3), py = 153 + (k % 2) * 3, pic = Math.sin(t * 5 + k * 2) > 0.4 ? 1 : 0, d = k % 2 ? -1 : 1;
     rect(px - 1, py - 3, px + 1, py - 1, tn(I_P.paloma)); pset(px - 2 * d, py - 2, tn(I_P.palomaS)); pset(px + 2 * d, py - 4 + pic * 2, tn(I_P.palomaS)); pset(px + 3 * d, py - 4 + pic * 2, tn(I_P.naranja)); pset(px, py, tn(I_P.naranja)); pset(px, py - 2, tn(hex('#6a8a7a'))); rect(px - 1, py + 1, px + 1, py + 1, tn(I_P.losaS)); }
-  if (noche) for (const x of [92, 262]) { const g = 0.25 + Math.sin(t * 5 + x) * 0.03; i_luz(R, x - 10, 74, 10, g, I_P.farol, 0, 60, 319, 112); }
-  return { suelo: 158, acera: 158, libre: [64, 290], carril: [128, 143], tranvia: 128, verja: [69, 319, 84, 99], lona: [150, 250, 72, 99], mar: [41, 57, 72], carrito: [236, 151], sol: sol.slice(0, 2), horizonte: 72 };
+  if (noche) for (const x of [92, 262]) { const g = 0.25 + Math.sin(t * 5 + x) * 0.03; i_luz(R, x - 10, 64, 10, g, I_P.farol, 0, 50, 319, 112); }
+  return { suelo: 158, acera: 158, libre: [64, 290], carril: [128, 143], tranvia: 128, verja: [69, 319, 84, 99], lona: [150, 250, 72, 99], mar: [41, 57, 72], carrito: [36, 151], sol: sol.slice(0, 2), horizonte: 72 };
 }
 // el carrito del maíz asado de la Corniche (x: el centro; suelo): la caja de madera sobre dos ruedas, el brasero con las
 // mazorcas que se doran, las brasas que parpadean, el humo que sube y la sombrilla a rayas; un gato sentado al lado
