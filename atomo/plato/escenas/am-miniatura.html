@@ -31,7 +31,22 @@ const dibujar = (t) => {
   halo(R, 159, 146, 18, 16, '#fff0b0', 0.6);
   // la arqueóloga al doble, en el fondo del pozo, con la mano hacia el hueco
   halo(R, 112, 140, 30, 34, '#ffe9a8', 0.18);
-  figura(R, EL.calliopeAM, 96, 168, t, { dir: 1, dedo: true, sorpresa: true }, 2);
+  // la linterna en la mano, a la altura del pecho, apuntando al hueco (con el dedo levantado parecía que bebía); amarilla
+  // y corta, con el haz bien visible, para que no se lea como una cámara ni un arma
+  const linterna = (R, [x, y]) => {
+    R.rect(x - 1, y - 1, x + 4, y + 1, hex('#2a1e08'));                          // el contorno
+    R.rect(x, y, x + 3, y, hex('#f0c030')); R.pset(x + 1, y - 1, hex('#ffe68a'));      // el cuerpo amarillo con su brillo
+    R.rect(x + 5, y - 2, x + 5, y + 2, hex('#2a1e08')); R.rect(x + 6, y - 2, x + 6, y + 2, hex('#fffbe0'));   // la cabeza y el cristal
+  };
+  const ca = figura(R, EL.calliopeAM, 96, 168, t, { dir: 1, sorpresa: true, sostiene: [72, 81], cosa: linterna }, 2);
+  // el haz: un cono de luz tramada del cristal al hueco
+  if (ca && ca.mano) {
+    const x0 = ca.mano[0] + 14, y0 = ca.mano[1], x1 = 172, y1 = 150, L = hex('#fffbe6');
+    for (let x = x0; x <= x1; x++) { const f = (x - x0) / (x1 - x0), yc = y0 + (y1 - y0) * f, ab = 1.5 + 12 * f;
+      for (let y = Math.round(yc - ab); y <= Math.round(yc + ab); y++) { const borde = Math.abs(y - yc) / ab;
+        if (borde > 0.8 && ((x + y) & 1)) continue;
+        const k = (0.6 - 0.25 * f) * (1 - 0.5 * borde), c = R.pget(x, y);
+        R.pset(x, y, (0xff000000 | (Math.round((c & 255) + ((L & 255) - (c & 255)) * k)) | (Math.round(((c >>> 8) & 255) + (((L >>> 8) & 255) - ((c >>> 8) & 255)) * k) << 8) | (Math.round(((c >>> 16) & 255) + (((L >>> 16) & 255) - ((c >>> 16) & 255)) * k) << 16)) >>> 0); } } }
   T.shallalatDelante(R, t, { encuadre: 'parque', camara: 'general' });
   grado(R, { cx: 160, cy: 120, tinte: '#0a0604', f: 0.10, desde: 0.62, max: 0.5 });
   // franja oscura arriba, para que el nombre se lea sobre el cielo
