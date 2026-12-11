@@ -1206,7 +1206,7 @@ del 44.
 - **Producción** [Seguro]: 19:11 (la vida entera, aprobado con el guion), 17 escenas, 214 planos. −14,1/−14,2 LUFS
   (picos −2,5/−2,6); efectos el 51 % del tiempo (escenas entre el 36 y el 61 %); voz 17,7 dB sobre los efectos en
   inglés y 18,1 en español (p10 11,7/12,2); peor caída de la música en una cartela 6,7 dB; 291/293 subtítulos, 0 fuera de
-  norma. Render de 28.000 fotogramas en 8,3 min; `producir.sh` entero, 1 h 10 min.
+  norma. Render en 8,3 min.
 - **Calidad** [Seguro]: 121 de 214 planos suspendidos en la revisión completa (el 52: 69 de 169), 121 → 2 → 0 en tres
   rondas; 37 agentes, 8,44 M de tokens, 3 h 33 min. Fallos (`aprendizaje.py`): algo no se lee 31, liso 28, orden de
   dibujo o flota 24, composición repetida 17, quieto 16, brazo o mano 11, zona de Atom 10, sincronía 2. Escenas con
