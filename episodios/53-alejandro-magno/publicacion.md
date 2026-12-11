@@ -1,6 +1,6 @@
 # Episodio 53 · Material para publicar
 
-**Duración:** {DURACION}.
+**Duración:** 19:11 (1151 s).
 - Un solo vídeo: audio principal en inglés (Supertonic 3, voz `M1`, a 0,95) y pista de audio en español (ZONOS3-Mini,
   voz `Rodrigo`).
 - Subtítulos en inglés y en español.
@@ -52,7 +52,16 @@ What we cover:
 If you could ask Alexander one question, what would it be? Tell me in the comments.
 
 Chapters:
-{CAPITULOS_EN}
+0:00 Alexander's body was stolen
+1:49 The boy who wanted to be Achilles
+4:37 King at twenty
+6:14 The knot and the king of kings
+7:40 The island and the desert
+10:01 The red moon
+11:39 The end of the world
+14:05 Babylon
+15:47 The body that traveled
+18:32 Under a city park?
 
 Sources: Plutarch, Life of Alexander · Arrian, Anabasis and Events after Alexander · Diodorus Siculus, Library of History
 16–18 · Quintus Curtius Rufus, Histories of Alexander · Strabo, Geography 17.1.8 · Pausanias 1.6.3 · Suetonius, Augustus
@@ -96,7 +105,16 @@ Lo que contamos:
 Si pudieras hacerle una sola pregunta a Alejandro, ¿cuál sería? Cuéntamelo en los comentarios.
 
 Capítulos:
-{CAPITULOS_ES}
+0:00 Robaron el cuerpo de Alejandro
+1:49 El niño que quería ser Aquiles
+4:37 Rey a los veinte años
+6:14 El nudo y el rey de reyes
+7:40 La isla y el desierto
+10:01 La luna roja
+11:39 El fin del mundo
+14:05 Babilonia
+15:47 El cuerpo que viajaba
+18:32 ¿Bajo un parque?
 
 Fuentes: las mismas que en la descripción en inglés. Ni el Consejo Supremo de Antigüedades de Egipto ni una publicación
 revisada por pares han confirmado que el edificio de Shallalat sea la tumba de Alejandro.
@@ -134,6 +152,13 @@ enlázalo en cada uno («Vídeo relacionado»).
 
 ## Avisos
 
-{AVISOS}
+Lo que hay que escuchar antes de publicar (del control automático de la voz, `informe.json`; el resto de sus avisos son
+cifras romanas leídas como número o una «a» que Whisper no separa, y no se oyen):
+- **14:27 (ES):** «apaguen» puede sonar «apague en».
+- **13:45 (ES):** «a la sed» puede sonar «al aced».
+- **18:15 (ES):** un hueco de 0,34 s dentro de «sin».
+- **15:07 (EN):** un hueco de 0,27 s dentro de «simply».
+- **0:59 (ES):** «verlo a» puede sonar «verla».
+Si alguno molesta, dímelo: se vuelve a locutar solo esa frase y se monta de nuevo la pista, sin tocar la imagen.
 
 **Voz sintética:** al subirlo, si YouTube lo pide para voces, marca en Studio el aviso de contenido alterado o sintético.
