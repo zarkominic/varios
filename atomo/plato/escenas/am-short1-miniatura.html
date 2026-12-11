@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ep53 · Short 1 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// AM-SHORT1-MINIATURA · ep53, vertical (el gancho: «robaron el cuerpo de Alejandro»): lo que cuenta va en la columna
+// central (x 110–210, lo que queda en 9:16). El CARRO DE ORO, de lado en el camino de Siria al
+// atardecer (caminoSiria 'camino' cerca, luz 'tarde'), con el sol bajo detrás y sus destellos; a su lado, Ptolomeo joven
+// al doble, el amigo que se lo lleva, delante a la derecha, mirándolo. Sin palabras, sin Atom; el sarcófago no se ve.
+import * as T from '/atomo/plato/escenas/am-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { figura, grado, halo, desplazar } from '/atomo/plato/escenas/mini-chibi.js';
+const { R } = await T.preparar('am-gancho');
+const TM = 2.6;
+const dibujar = (t) => {
+  const g = T.caminoSiria(R, t, { encuadre: 'camino', camara: 'cerca', luz: 'tarde' });
+  desplazar(R, 160 - g.sol[0]);                                   // el sol, en el centro de la columna
+  halo(R, 160, 96, 70, 56, '#ffd070', 0.30);
+  const ca = T.c_carroOro(R, 140, 160, t, { dir: -1, mulas: 4, brillo: 1 });
+  halo(R, 140, 124, 36, 40, '#fff0b0', 0.14);
+  figura(R, EL.ptolomeoJovenAM, 174, 178, t, { dir: -1 }, 2);
+  T.caminoSiriaDelante(R, t, { encuadre: 'camino', camara: 'cerca', luz: 'tarde' });
+  grado(R, { cx: 160, cy: 110, rx: 120, ry: 120, tinte: '#1a0a04', f: 0.12, desde: 0.6, max: 0.6 });
+};
+window.__frame = async () => { dibujar(TM); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>
