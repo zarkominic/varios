@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ep53 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// AM-MINIATURA · ep53: lo mismo que enseña el PRIMER PLANO del vídeo (regla del 01/12/2026): los jardines de Shallalat en
+// corte, con la vida del parque arriba (niños que juegan, el tranvía) y, debajo de sus pies, la excavación de diez metros
+// con los cimientos enormes y el HUECO de los cimientos, que brilla en oro (la promesa: «¿la tumba de Alejandro, bajo un
+// parque?»). Abajo, la arqueóloga al doble con su linterna, mirando al hueco. Arriba, «ALEXANDER» en pixel grande, hueso
+// sobre sombra, como en el 50–52. Sin Atom. El sarcófago no se ve: solo la luz del hueco.
+import * as T from '/atomo/plato/escenas/am-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { figura, grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+import { palabra, ancho } from '/atomo/plato/escenas/gb-mini-letras.js';
+const { R } = await T.preparar('am-gancho');
+const { hex } = R;
+const TM = 3.2;
+const dibujar = (t) => {
+  const g = T.shallalat(R, t, { encuadre: 'parque', camara: 'general', luz: 'tarde' });
+  // los niños, en el césped libre de la derecha, encima de los cimientos
+  R.actor(EL.ninoParqueAM, 222, 92, t, { dir: -1, sonrisa: true, brazos: true });
+  R.actor(EL.ninaParqueAM, 246, 92, t, { dir: -1, sonrisa: true });
+  // el hueco de los cimientos, en oro: la luz que sale de dentro
+  halo(R, 159, 146, 46, 30, '#ffc84a', 0.55);
+  halo(R, 159, 146, 18, 16, '#fff0b0', 0.6);
+  // la arqueóloga al doble, en el fondo del pozo, con la mano hacia el hueco
+  halo(R, 112, 140, 30, 34, '#ffe9a8', 0.18);
+  // la linterna en la mano, a la altura del pecho, apuntando al hueco (con el dedo levantado parecía que bebía); amarilla
+  // y corta, con el haz bien visible, para que no se lea como una cámara ni un arma
+  const linterna = (R, [x, y]) => {
+    R.rect(x - 1, y - 1, x + 4, y + 1, hex('#2a1e08'));                          // el contorno
+    R.rect(x, y, x + 3, y, hex('#f0c030')); R.pset(x + 1, y - 1, hex('#ffe68a'));      // el cuerpo amarillo con su brillo
+    R.rect(x + 5, y - 2, x + 5, y + 2, hex('#2a1e08')); R.rect(x + 6, y - 2, x + 6, y + 2, hex('#fffbe0'));   // la cabeza y el cristal
+  };
+  const ca = figura(R, EL.calliopeAM, 96, 168, t, { dir: 1, sorpresa: true, sostiene: [72, 81], cosa: linterna }, 2);
+  // el haz: un cono de luz tramada del cristal al hueco
+  if (ca && ca.mano) {
+    const x0 = ca.mano[0] + 14, y0 = ca.mano[1], x1 = 172, y1 = 150, L = hex('#fffbe6');
+    for (let x = x0; x <= x1; x++) { const f = (x - x0) / (x1 - x0), yc = y0 + (y1 - y0) * f, ab = 1.5 + 12 * f;
+      for (let y = Math.round(yc - ab); y <= Math.round(yc + ab); y++) { const borde = Math.abs(y - yc) / ab;
+        if (borde > 0.8 && ((x + y) & 1)) continue;
+        const k = (0.6 - 0.25 * f) * (1 - 0.5 * borde), c = R.pget(x, y);
+        R.pset(x, y, (0xff000000 | (Math.round((c & 255) + ((L & 255) - (c & 255)) * k)) | (Math.round(((c >>> 8) & 255) + (((L >>> 8) & 255) - ((c >>> 8) & 255)) * k) << 8) | (Math.round(((c >>> 16) & 255) + (((L >>> 16) & 255) - ((c >>> 16) & 255)) * k) << 16)) >>> 0); } } }
+  T.shallalatDelante(R, t, { encuadre: 'parque', camara: 'general' });
+  grado(R, { cx: 160, cy: 120, tinte: '#0a0604', f: 0.10, desde: 0.62, max: 0.5 });
+  // franja oscura arriba, para que el nombre se lea sobre el cielo
+  for (let y = 0; y < 34; y++) { const f = 0.55 * (1 - y / 34); for (let x = 0; x < 320; x++) { const c = R.pget(x, y), k = 1 - f;
+    R.pset(x, y, (0xff000000 | (Math.round(((c >>> 16) & 255) * k) << 16) | (Math.round(((c >>> 8) & 255) * k) << 8) | Math.round((c & 255) * k)) >>> 0); } }
+  palabra(R, 'ALEXANDER', 160 - (ancho('ALEXANDER', 3) >> 1), 5, 3, hex('#f4f0e4'), hex('#5a3a10'));
+};
+window.__frame = async () => { dibujar(TM); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>

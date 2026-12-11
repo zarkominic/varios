@@ -1,0 +1,352 @@
+{
+ "banda": {
+  "tono": "sib",
+  "modo": "mixolidio",
+  "tempo": 104,
+  "motivo": [
+   0,
+   4,
+   7,
+   9,
+   10,
+   9,
+   7,
+   12
+  ],
+  "sampleado": true,
+  "biblioteca": "real",
+  "paleta": {
+   "solista": "trompeta",
+   "metal": "trompa",
+   "madera": "clarinete",
+   "aire": "flauta"
+  }
+ },
+ "escenas": [
+  {
+   "id": "qe-gancho",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 1,
+   "frase_fin": 3,
+   "marcas": [
+    "promesa",
+    "jardin",
+    "chico"
+   ],
+   "guion_visual": [
+    "PRIMER PLANO = la miniatura: la máscara de Doom en el centro, con su capa verde, y alrededor los tres equipos por sus atributos (el escudo de estrellas y el martillo; el «4» y el hombre de piedra; las gafas de rayos y la capa de Magneto), que se van encendiendo uno a uno.",
+    "A: la casa de campo al atardecer; el chico en el columpio; un destello en el jardín y cuatro siluetas (una de piedra naranja); el más alto tiende la mano a un hombre de barba en el porche; el chico mira a su padre con la boca abierta.",
+    "A y G: gag del timbre: Atom llama a la puerta con un ramo de flores, la puerta se abre y detrás aparecen treinta héroes de golpe; Atom se esconde detrás del columpio y saca una libreta para apuntar quién es quién."
+   ],
+   "animo": "epico",
+   "golpes": [
+    "promesa+3.38"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "qe-doom",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 4,
+   "frase_fin": 5,
+   "marcas": [
+    "doom",
+    "escalera"
+   ],
+   "guion_visual": [
+    "B: el castillo de Latveria sobre la ciudad, de noche y con niebla verde; dentro, el trono vacío; una fila de sillas de director con nombres (sin letras legibles) y en la última, la capa verde.",
+    "B: recuerdos en marco verde (una mano junto a un niño, una voz en un búnker, unos ojos que se abren entre piedras); Doom baja la escalera de piedra entre brujas enmascaradas; un martillo de luz se para ante dos dedos de metal; plano cerrado de los ojos tras la máscara."
+   ],
+   "animo": "suspense",
+   "golpes": [
+    "escalera+18.02"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "qe-caras",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 6,
+   "frase_fin": 6,
+   "marcas": [
+    "fijate1"
+   ],
+   "guion_visual": [
+    "PAUSA: el castillo congelado; Atom (al doble) ante un cerebro de dibujo con un cronómetro que marca 0,2 s; una cara se va tapando hasta dejar solo los ojos y el cerebro aún se ilumina; gag: Atom intenta parar con dos dedos, como Doom, un martillo de juguete que cae de una estantería, y el martillo lo aplasta como un sello."
+   ],
+   "animo": "suspense",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "qe-steve",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 7,
+   "frase_fin": 8,
+   "marcas": [
+    "steve",
+    "thor"
+   ],
+   "guion_visual": [
+    "A: dentro de la casa, de noche: el hombre y la mujer discuten en voz baja en la cocina; en la pared, una foto antigua de un baile; arriba, la puerta del chico entornada; un escudo de estrellas envuelto en una manta en el desván.",
+    "A y C: un recuerdo: Thor con una niña de la mano en una aldea nórdica junto al mar; luego Thor se levanta rodeado de rayos dorados; en el jardín de los Rogers, el hombre de barba levanta un martillo y el cielo se enciende."
+   ],
+   "animo": "aventura",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "qe-sam",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 9,
+   "frase_fin": 10,
+   "marcas": [
+    "sam",
+    "antman"
+   ],
+   "guion_visual": [
+    "C y F: Sam con el escudo y alas a su lado (Torres) frente a la mansión X; una pelea en el jardín, Sam agarra a uno con gafas de rayos (sin violencia: un forcejeo); Shang-Chi con diez anillos de luz que laten como una señal.",
+    "C: un hombre del tamaño de una hormiga que crece de golpe junto a su hija con su propio traje; a su lado una arquera con flechas moradas; una chica con puños de luz que llama a la puerta de la arquera."
+   ],
+   "animo": "aventura",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "qe-hormiga",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 11,
+   "frase_fin": 11,
+   "marcas": [
+    "fijate2"
+   ],
+   "guion_visual": [
+    "PAUSA: Atom (al doble) ante una lámina con un cubo pequeño y uno grande (área y volumen) y un retrato de Galileo con su libro de 1638; una fila de hormigas con hojas enormes por un sendero; gag: Atom, encogido al tamaño de una hormiga, intenta levantar una vaca, y al final es la vaca la que lo levanta a él con la lengua."
+   ],
+   "animo": "aventura",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "qe-reinos",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 12,
+   "frase_fin": 13,
+   "marcas": [
+    "loki",
+    "wakanda"
+   ],
+   "guion_visual": [
+    "D: el Fin del Tiempo: un trono solo en el vacío y un hombre con cuernos dorados que sostiene ramas de luz que se retuercen como un árbol; la cámara se aleja y el árbol crece hasta llenar la pantalla.",
+    "D: Wakanda entre montañas verdes; una joven con el traje de pantera en una playa al atardecer; un guerrero de las montañas con su bastón; del mar sale un rey con alas en los tobillos y los dos se dan la mano sobre la arena."
+   ],
+   "animo": "calma",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "qe-torre",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 14,
+   "frase_fin": 15,
+   "marcas": [
+    "abrazo",
+    "mesa"
+   ],
+   "guion_visual": [
+    "C: el vestíbulo de la torre de cristal; el hombre de barba entra y un hombre con brazo de metal se le echa al cuello en un abrazo; detrás, una joven rubia con chaleco negro mira con los brazos cruzados.",
+    "C: la mesa larga de la torre: un grandullón con traje rojo y estrella que gesticula contando batallitas, uno con escudo rayado, una figura que atraviesa la pared y, apartado, un hombre rubio con una sombra que le crece detrás; gag: Atom se sienta al lado del rubio, la luz se apaga un instante y Atom aparece debajo de la mesa."
+   ],
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "qe-fantasticos",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 16,
+   "frase_fin": 17,
+   "marcas": [
+    "reed",
+    "sue"
+   ],
+   "guion_visual": [
+    "E: la Nueva York retrofuturista: coches con aletas, monorraíl, un robot que barre un porche; un gigante morado se aleja en el cielo; el hombre elástico se estira hasta el jardín de los Rogers; un recuerdo en cómic: dos estudiantes en un laboratorio que acaban de espaldas.",
+    "E: un chico en llamas que da una voltereta, el hombre de piedra que acaricia a un perro, y una mujer que entra en el cuarto de su hijo: el niño juega en la alfombra junto a una silueta de capa verde de espaldas (sin cara)."
+   ],
+   "animo": "asombro",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "qe-invisible",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 18,
+   "frase_fin": 18,
+   "marcas": [
+    "fijate3"
+   ],
+   "guion_visual": [
+    "PAUSA: Atom (al doble) ante unos anillos concéntricos sembrados de piezas de cobre; las ondas (líneas onduladas) rodean un cilindro como el agua una piedra y se juntan detrás; gag: Atom se pone una capa de anillos de cobre y presume de invisible, pero solo le desaparecen los zapatos."
+   ],
+   "animo": "asombro",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "qe-xmen",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 19,
+   "frase_fin": 21,
+   "marcas": [
+    "ciclope",
+    "xavier",
+    "magneto"
+   ],
+   "guion_visual": [
+    "F: la mansión X al atardecer; un hombre con gafas de rayos levanta el brazo y grita, y alrededor se forma un círculo de héroes frente a los Centinelas gigantes; un cartel con «2000» en una pared que se va llenando de años.",
+    "F: un aula de la escuela con pupitres; un hombre calvo en silla de ruedas sonríe a sus alumnos; un póster en la pared con su silueta; la luz entra por la ventana.",
+    "F: en el campo de batalla, el hombre calvo y un anciano con capa y casco morado espalda con espalda contra los Centinelas; luego, en calma, los dos viejos amigos frente a un tablero de ajedrez."
+   ],
+   "animo": "epico",
+   "golpes": [
+    "ciclope+3.26"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "qe-rana",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 22,
+   "frase_fin": 22,
+   "marcas": [
+    "fijate4"
+   ],
+   "guion_visual": [
+    "PAUSA: Atom (al doble) ante el gran imán de laboratorio de 1997 (un cilindro con un agujero); una rana flota tranquila dentro; una gota de agua con flechitas que la empujan; gag: Atom se mete en el imán con la rana, los dos flotan y Atom da vueltas como una peonza mientras la rana lo mira aburrida."
+   ],
+   "animo": "epico",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "qe-mutantes",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 23,
+   "frase_fin": 24,
+   "marcas": [
+    "gambito",
+    "maquillaje"
+   ],
+   "guion_visual": [
+    "F: un científico de pelo azul con gafas que se asoma por una puerta; un hombre con gabardina lanza una carta que brilla rosa; un letrero de chiste con letras revueltas (sin texto legible) que se endereza.",
+    "F: la sala de maquillaje del rodaje: un reloj en la pared que da vueltas y un hombre azul con cola al que pintan tatuajes uno a uno; el reloj se acelera y hoy apenas da media vuelta; una mujer azul en la silla de al lado que mira el reloj con nostalgia; gag: Atom se sienta en la silla, el reloj da cinco vueltas y sale con un solo tatuaje pintado en la frente."
+   ],
+   "animo": "ternura",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "qe-teleporte",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 25,
+   "frase_fin": 25,
+   "marcas": [
+    "fijate5"
+   ],
+   "guion_visual": [
+    "PAUSA: Atom (al doble) ante una estación entre montañas del Tíbet que lanza un haz de luz a un satélite; una partícula se apaga en tierra y una igual se enciende arriba (un hilo de información entre las dos); gag: Atom se teletransporta, aparece una copia exacta al otro lado, el Atom original se deshace en una nubecita y la copia se encoge de hombros."
+   ],
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "qe-dudas",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 26,
+   "frase_fin": 28,
+   "marcas": [
+    "hulk",
+    "strange",
+    "lobezno"
+   ],
+   "guion_visual": [
+    "C y G: Atom con una lupa recorre una tira de fotogramas; en uno, una luz verde en un búnker vacío; en otro, unas ruinas de piedra con una mano roja que asoma; sobre los dos, un sello: «?».",
+    "C y G: el último fotograma de la tira, de cerca: una casa de piedra con una gran ventana redonda (la del Doctor Strange) que se llena de luz verde; Atom aparta la lupa y le pega encima su etiqueta de «según quienes la han visto».",
+    "G: un tablón de corcho con dos siluetas tapadas por cartulinas (garras amarillas y un traje rojo con dos espadas asoman por los bordes); Atom les pega una etiqueta de «sin confirmar» y aparta con la mano un montón de papelitos de rumores a la papelera."
+   ],
+   "animo": "intriga",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "qe-cierre",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 29,
+   "frase_fin": 31,
+   "marcas": [
+    "fechas",
+    "chico",
+    "comentarios"
+   ],
+   "guion_visual": [
+    "G: un calendario de diciembre con tres círculos (16, 17 y 18) y un reloj de arena con unas dos horas y media; al fondo, un planeta hecho de trozos con «2027».",
+    "A: vuelta al jardín: el chico en el columpio al anochecer; su padre sale al porche y se sienta a su lado; dentro de la casa, en la ventana, las siluetas de los héroes esperan.",
+    "A y G: Atom mira a cámara junto al columpio, con la libreta de quién es quién llena, y señala los comentarios; la máscara de Doom se refleja un instante en la ventana."
+   ],
+   "animo": "cierre",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  }
+ ],
+ "lotes": []
+}

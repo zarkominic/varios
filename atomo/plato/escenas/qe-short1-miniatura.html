@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ep52 · Short 1 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// QE-SHORT1-MINIATURA · ep52, vertical («Doctor Doom no es Tony Stark»): lo que cuenta va en la columna central
+// (x 110–210, lo que queda en 9:16). La máscara de Doom del primer plano (T.portada 'general': capucha x 118–202), en su
+// tormenta verde, con los ojos encendidos y un relámpago detrás; abajo, en la peana cercana, Thor de espaldas al público,
+// al doble, frente a ella (lo que cuenta el Short: Hemsworth ante el hombre que fue Tony Stark). Sin palabras, sin Atom.
+import * as T from '/atomo/plato/escenas/qe-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { figura, grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+const { R } = await T.preparar('qe-gancho');
+const TM = 2.4;
+const dibujar = (t) => {
+  T.portada(R, t, { mascara: 1, ojos: 1, encendido: [0, 0, 1] });
+  halo(R, 160, 84, 60, 60, '#3ae88a', 0.25);
+  halo(R, 160, 150, 34, 28, '#a8d8ff', 0.25);
+  figura(R, EL.thor, 146, 176, t, { dir: -1, brazos: true }, 2);
+  T.portadaDelante(R, t, {});
+  grado(R, { cx: 160, cy: 96, rx: 110, ry: 120, tinte: '#04060a', f: 0.12, desde: 0.6, max: 0.6 });
+};
+window.__frame = async () => { dibujar(TM); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>
