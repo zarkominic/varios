@@ -25,7 +25,7 @@ sigue viva.
 - **ES:** Robaron el cuerpo de Alejandro Magno: ¿dónde está?
 
 **Miniatura** (`ep53-miniatura.jpg`): lo mismo que el primer plano. El parque de Shallalat a la luz de la tarde, con los
-niños jugando; debajo, el hueco de la excavación con un halo dorado; y la arqueóloga, al doble, asomada. Arriba,
+niños jugando; debajo, el hueco de la excavación con un halo dorado; y la arqueóloga, al doble, con su linterna apuntando al hueco. Arriba,
 «ALEXANDER» en pixel grande.
 
 ## Descripción (EN)
