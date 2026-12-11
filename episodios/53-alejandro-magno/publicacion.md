@@ -116,7 +116,21 @@ sintéticas (IA).
 
 ## Shorts
 
-{SHORTS}
+Dos Shorts verticales (1080×1920) sacados del vídeo, con la imagen en cuadrado. Cada uno lleva la voz en inglés como
+pista principal, su pista en español (`-es.m4a`) y los subtítulos en los dos idiomas. Súbelos después del vídeo largo y
+enlázalo en cada uno («Vídeo relacionado»).
+
+### Short 1 · El cuerpo robado · tramo 0.00-53.95
+- **EN:** Alexander the Great's Body Was Stolen on the Road #Shorts
+- **ES:** Robaron el cuerpo de Alejandro Magno en el camino #Shorts
+- **EN:** In 321 BC a golden temple on wheels carried Alexander's body across Syria, until it turned toward Egypt and an old friend rode out to meet it. His whole life, and where his tomb may be today, in the linked video. #AlexanderTheGreat #History #AncientHistory #ASKAtom #Shorts
+- **ES:** En el 321 a. C., un templete de oro sobre ruedas llevaba el cuerpo de Alejandro por Siria, hasta que giró hacia Egipto y un viejo amigo salió a su encuentro. Su vida entera, y dónde puede estar hoy su tumba, en el vídeo enlazado. #AlejandroMagno #Historia #HistoriaAntigua #ASKAtom #Shorts
+
+### Short 2 · Bucéfalo y su sombra · tramos 139.82-170.97, 174.00-200.35
+- **EN:** Bucephalus Was Afraid of His Own Shadow #Shorts
+- **ES:** Bucéfalo tenía miedo de su propia sombra #Shorts
+- **EN:** Nobody could ride the black horse, until a boy noticed it was afraid of its own shadow and turned it toward the sun. Why that works, and the rest of Alexander's life, in the linked video. #AlexanderTheGreat #Bucephalus #Horses #ASKAtom #Shorts
+- **ES:** Nadie podía montar al caballo negro, hasta que un niño vio que le daba miedo su propia sombra y lo puso de cara al sol. Por qué funciona, y el resto de la vida de Alejandro, en el vídeo enlazado. #AlejandroMagno #Bucefalo #Caballos #ASKAtom #Shorts
 
 ## Avisos
 
