@@ -217,14 +217,7 @@ const q4 = (t) => {
     const o = { tipo: 'amigo', s: 4 }; if (k === 3) o.gira = gira;
     if (k === 3 && gira >= 1) { const l = lin(t, THIEF - 0.1, THIEF + 0.3); if (l > 0) halo(R, FX(k), FY, 22, 16, '#ff5a3a', 0.45 * l * (0.75 + 0.25 * Math.sin(t * 9))); }
     T.c_ficha(R, FX(k), y, t, o);
-    // la cara volteada: un «?» pintado bien claro (el de c_ficha a s 4 se lee mal)
-    if (k === 3 && gira >= 1) {
-      const cx = FX(k), cy = FY - 1, cara = H('#d6b474');
-      for (let yy = -6; yy <= 6; yy++) for (let xx = -12; xx <= 12; xx++) if ((xx * xx) / 144 + (yy * yy) / 36 <= 1) R.pset(cx + xx, cy + yy, cara);
-      // «?» de 10×10: el glifo de 5×7 ensanchado ×2 y alargado ×1,5
-      const G = ['.###.', '#...#', '...#.', '..#..', '..#..', '.....', '..#..'];
-      for (let yy = 0; yy < 10; yy++) { const j = Math.min(6, Math.floor(yy / 1.5)); for (let i = 0; i < 5; i++) if (G[j][i] === '#') { R.pset(cx - 5 + i * 2, cy - 5 + yy, H('#5a2e12')); R.pset(cx - 4 + i * 2, cy - 5 + yy, H('#5a2e12')); } }
-    } }
+  }
   // «thief»: un «?» rojo grande salta sobre la ficha volteada, a la izquierda de la mano de Atom
   const q = lin(t, THIEF - 0.15, THIEF + 0.15); if (q > 0) R.icono('?', FX(3) - 22, Math.round(FY - 46 - q * 6 + Math.sin(t * 8) * 1), H('#ff5a3a'), K, 3);
 };

@@ -746,7 +746,6 @@ const p18 = (t) => {
   // Atom lleva una lucerna de barro: de detrás del caballito (sombra larga delante, que salta) hasta delante (sin sombra)
   const u = tramo(t, P18 + 0.2, front + 0.2), ax = lerp(116, 212, u), aS = 150;
   const lx = lerp(98, 198, u), ly = lerp(128, 112, u) + Math.sin(u * Math.PI) * -14;
-  luz(164, 140, 64, 12, H('#ffe8b0'), 0.55);
   T.c_caballito(R, 164, 140, t, { dir: 1, lampara: [lx, ly], frente: t > dis, sombra: 1 - tramo(t, dis - 0.4, dis), mece: t > fear ? 1 : t > dis ? 0 : 0.6 });
   const a = T.AT.atom(R, ax, aS, t, { s: 2, dir: u < 0.5 ? 1 : -1, pose: 'sostiene', cara: t > dis ? 'sonrisa' : 'normal', habla: voz(t) });
   { const [mx, my] = a.mano; R.poligono([[mx - 6, my - 2], [mx + 6, my - 2], [mx + 4, my + 3], [mx - 4, my + 3]], H('#b8643a')); R.rect(mx + 5, my - 3, mx + 8, my - 1, H('#8a4a2a')); llama(mx + 7, my - 4, t, 1); luz(mx + 7, my - 6, 26, 20, H('#fff0b0'), 0.25); }
