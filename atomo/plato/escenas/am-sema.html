@@ -27,7 +27,7 @@
 //    del soporte en «took» y se la pone delante en «wear it»; el guardia se queda boquiabierto; Calígula se va.
 // 8. (hasta «and even») ALEJANDRÍA EN GUERRA, DE NOCHE (fondo local): incendios en los tejados en «fires», una fila de
 //    lanzas que pasa por la muralla en «wars»; la cúpula del Sema a contraluz.
-// 9. (hasta «and around») sema siglos general: la ola del 365 entra en la ciudad; un pescador en la peña se asusta,
+// 9. (hasta «and around») sema siglos cerca: la ola del 365 entra en la ciudad; un pescador en la peña se asusta,
 //    retrocede señalándola y se queda triste; las gaviotas echan a volar.
 // 10. (hasta «was already») LA BASÍLICA DE ANTIOQUÍA (fondo local, de lejos): los fieles de espaldas, Crisóstomo en el
 //    ambón con las lámparas; en «John Chrysostom» levanta el dedo; un diácono cruza el ábside con el incensario.
@@ -435,14 +435,14 @@ const p8 = (t) => {
 // ═══ 9 · LOS SIGLOS: la ola del 365 ═══
 const p9 = (t) => {
   const sg = lerp(0.21, 0.45, tramo(t, P9, P10));
-  T.sema(R, t, { encuadre: 'siglos', siglo: sg });
+  T.sema(R, t, { encuadre: 'siglos', camara: 'cerca', siglo: sg });
   const ola = sg > 0.265 && sg < 0.37, ta = P9 + (0.265 - 0.21) / 0.24 * (P10 - P9);
   // las gaviotas del puerto echan a volar cuando llega la ola
   if (sg > 0.25) pajaros(t - ta, 5, 70 - Math.round((t - ta) * 6), hex('#f4f4f0'), { v: 40, x: 150 });
   // el pescador de la peña mira el mar; con la ola se asusta, retrocede dos pasos señalándola y luego se queda triste
   const re = tramo(t, ta + 0.3, ta + 1.0), fx = Math.round(lerp(46, 26, re));
   act(EL.comercianteAM, fx, 172, t, { dir: 1, anda: re > 0 && re < 1, sorpresa: ola, dedo: sg > 0.3 && sg < 0.36, triste: sg > 0.37, habla: sg < 0.25 && Math.sin(t * 7) > 0.4 });
-  T.semaDelante(R, t, { encuadre: 'siglos' });
+  T.semaDelante(R, t, { encuadre: 'siglos', camara: 'cerca' });
 };
 
 // ═══ 10 · LA BASÍLICA DE ANTIOQUÍA, de lejos ═══
