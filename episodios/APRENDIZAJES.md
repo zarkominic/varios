@@ -1200,3 +1200,33 @@ del 44.
   `--comprobar` antes de la calidad y el paso 3b del revisor; mirar a mano los vehículos y los muebles; (0) que `short.py` avise si un corte cae dentro de una palabra española; (1) meter en el workflow de pasadas la comprobación de `git diff` sobre los `*-comun.js`
   de otros episodios; (2) sigue pendiente `costura<ep>.mjs` dentro del workflow (del 49–51), aunque aquí bastó medir
   sobre los fotogramas; (3) partir en el guion los párrafos de más de ~40 s.
+
+## Episodio 53 · Alejandro Magno: el cuerpo robado y la tumba bajo un parque (11/12/2026)
+
+- **Producción** [Seguro]: 19:11 (la vida entera, aprobado con el guion), 17 escenas, 214 planos. −14,1/−14,2 LUFS
+  (picos −2,5/−2,6); efectos el 51 % del tiempo (escenas entre el 36 y el 61 %); voz 17,7 dB sobre los efectos en
+  inglés y 18,1 en español (p10 11,7/12,2); peor caída de la música en una cartela 6,7 dB; 291/293 subtítulos, 0 fuera de
+  norma. Render de 28.000 fotogramas en 8,3 min; `producir.sh` entero, 1 h 10 min.
+- **Calidad** [Seguro]: 121 de 214 planos suspendidos en la revisión completa (el 52: 69 de 169), 121 → 2 → 0 en tres
+  rondas; 37 agentes, 8,44 M de tokens, 3 h 33 min. Fallos (`aprendizaje.py`): algo no se lee 31, liso 28, orden de
+  dibujo o flota 24, composición repetida 17, quieto 16, brazo o mano 11, zona de Atom 10, sincronía 2. Escenas con
+  más: am-luna 18, am-hefestion 17, am-pela 17. El borrador salió más flojo que el del 52 (57 % frente a 41 %), con
+  decorados que las escenas tuvieron que hornear en local (am-gordio, am-rey, am-hefestion, am-pela).
+- **Tokens** [Seguro]: borrador de decorados 2,73 M; escenas 0,84 + 0,81 + 0,42 M; movimiento 0,85 M; decorados
+  0,77 + 0,84 + 0,80 M; calidad 8,44 M. Unos 16,5 M en subagentes.
+- **Lo pendiente del 52** [Seguro]: (A) el fallo 9 se estrenó: «orden de dibujo o flota» fue el tercer fallo (24), lo
+  que dice que la regla nueva encuentra cosas; (1) el `git diff` de los `*-comun.js` de otros episodios, a mano tras
+  cada pasada: ninguna tocó uno ajeno; (3) no hizo falta partir párrafos (ningún clip inglés cortado).
+- **Una excepción al canon que se coló en una pasada** [Seguro]: la pasada de movimiento dibujó al jinete de am-carro
+  P5 al doble con una función local `doble()`. Se mandó a la calidad como fallo concreto y volvió a la escala normal.
+  Regla: buscar `doble(` / `escala: 2` en las escenas tras cada pasada.
+- **La miniatura** [Seguro]: con `dedo: true` la arqueóloga parecía beber; con una linterna oscura en horizontal
+  parecía un arma. Quedó con una linterna amarilla corta (`sostiene` + `cosa`) y un haz tramado que entra en el hueco.
+  Lección: lo que sostiene un chibi al doble se mira a 320 × 180 antes de darlo por bueno.
+- **Short 1 con el pico en −1,7 dB** [Seguro]: `short.py` deja el pico por encima de −2 cuando el tramo empieza con
+  efectos fuertes; se arregló con `alimiter` (0,708) sobre la pista del mp4 sin recodificar la imagen (−14,2 LUFS,
+  pico −3,0). Arreglo de herramienta pendiente: que `short.py` limite igual que `montar-largo.sh`.
+- **Pendiente para el próximo:** (0) que `short.py` limite el pico a −2 dB y avise si un corte cae dentro de una
+  palabra española; (1) meter en el workflow de pasadas el `git diff` de los `*-comun.js` ajenos y la búsqueda de
+  `doble(`; (2) el borrador de decorados con la cámara 'cerca' distinta de la general desde el principio (en el 53
+  varios grupos la rehicieron en la pasada de decorados); (3) sigue pendiente `costura<ep>.mjs` en el workflow.
