@@ -1,6 +1,6 @@
 # Búsquedas en tendencia en EE. UU.
 
-Registro diario del RSS de Google Trends (9 días: 2026-10-26 → 2026-12-10; 100 búsquedas distintas).
+Registro diario del RSS de Google Trends (10 días: 2026-10-26 → 2026-12-13; 110 búsquedas distintas).
 Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 
 | Días | Tráfico máx. | Búsqueda | Noticia que la explica |
@@ -12,6 +12,7 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 10.000 | italia - francia | [¿A qué hora es el partido Italia vs Francia y cómo verlo en TV y streaming online?](https://www.si.com/es-us/a-que-hora-es-el-partido-italia-vs-francia-y-como-verlo-en-tv-y-streaming-online-12-11-2026) (Sports Illustrated) |
 | 1 | 10.000 | kenneth walker | [Chiefs RB Kenneth Walker III (groin) misses practice. status uncertain](https://www.espn.com/nfl/story/_/id/50473948/chiefs-rb-walker-groin-misses-practice-status-uncertain) (ESPN) |
 | 1 | 10.000 | zverev | [Shelton defeats Jodar. now awaits Nitto ATP Finals SF fate](https://www.atptour.com/en/news/shelton-jodar-nitto-atp-finals-2026-thursday) (ATP Tour) |
+| 1 | 10.000 | mike evans | [Deebo Samuel Sr.. Puni ACTIVE vs. Rams; Week 14 Inactives #LARvsSF](https://www.49ers.com/news/deebo-samuel-sr-puni-active-vs-rams-week-14-inactives-larvssf) (49ers.com) |
 | 1 | 5.000 | georgia tech vs clemson | [Hours from a career milestone. Dabo Swinney will put on the headset for the 250th time as a head coach](https://www.wltx.com/article/sports/football/hours-from-a-career-milestone-dabo-swinney-will-put-on-the-headset-for-the-250th-time-as-a-head-coach/101-7adfc7d8-423d-4d4c-8104-ff5f4e50e7c1) (WLTX) |
 | 1 | 5.000 | nebraska vs rutgers | [Game 10: Football vs. Nebraska](https://scarletknights.com/news/2026/11/9/game-10-football-vs-nebraska) (Rutgers University Athletics) |
 | 1 | 2.000 | pga tour | [Seamus Power. Austin Smotherman head to Monday playoff as Butterfield Bermuda Championship shortened to 54 holes](https://www.pgatour.com/article/news/latest/2026/10/25/seamus-power-austin-smotherman-head-to-monday-playoff-after-weather-delay-tournament-shortened-to-54-holes-butterfield-bermuda-championship) (PGA Tour) |
@@ -45,6 +46,9 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 1.000 | iran war hormuz | [Iranian attacks in the Strait of Hormuz are at the highest levels since the conflict began](https://www.cnn.com/2026/11/22/middleeast/hormuz-attacks-highest-levels-iran-war-intl) (CNN) |
 | 1 | 1.000 | juventus | [LIVE Alle 18.45 Hapoel Beer Sheva-Juve: Spalletti lancia Nico Gonzalez con Ekhator e Kolo Muani](https://www.gazzetta.it/Calcio/Serie-A/Juventus/10-12-2026/hapoel-beer-sheva-juventus-live-risultato-e-gol-in-diretta-europa-league.shtml) (La Gazzetta dello Sport) |
 | 1 | 1.000 | super el niño 2027 | [Super El Niño to peak in early 2027. on track to be among strongest in history](https://www.foxweather.com/weather-news/super-el-nino-strengthens-pattern-dominates-global-weather) (FOX Weather) |
+| 1 | 1.000 | skattebo | [Inactives: Running backs Cam Skattebo. Tyrone Tracy Jr. return](https://www.giants.com/news/inactives-running-backs-cam-skattebo-tyrone-tracy-jr-return-week-14-seattle-seahawks) (Giants.com) |
+| 1 | 1.000 | natalie portman | [Jenna Ortega Movie Removed From Almost 500 Theaters After Bad Reviews & Low Box Office](https://www.yahoo.com/entertainment/movies/box-office-results/articles/jenna-ortega-movie-removed-almost-180805273.html) (Yahoo) |
+| 1 | 1.000 | dominic zvada | [Giants continue to be patient with Dominic Zvada: ‘We’ll know when enough’s enough’](https://www.bigblueview.com/new-york-giants-discussion/183449/giants-continue-to-be-patient-with-dominic-zvada-well-know-when-enoughs-enough) (Big Blue View) |
 | 1 | 500 | matthew perry | [“The One About Matthew Perry” Docuseries Comes to Netflix](https://www.nytimes.com/2026/10/26/arts/television/matthew-perry-netflix-documentary.html) (The New York Times) |
 | 1 | 500 | santos vs palmeiras | [Santos x Palmeiras: onde assistir ao vivo. horário e escalações](https://ge.globo.com/sp/santos-e-regiao/futebol/brasileirao-serie-a/noticia/2026/10/28/santos-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml) (ge) |
 | 1 | 500 | jaydon blue | [Eagles sign RB Jaydon Blue to the active roster. add three to the practice squad](https://www.philadelphiaeagles.com/news/eagles-sign-rb-jaydon-blue-to-the-active-roster-add-three-to-the-practice-squad-dameon-pierce) (Philadelphia Eagles) |
@@ -77,6 +81,11 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 500 | conference league | [Confirmed lineups: SC Freiburg vs. Panathinaikos](https://sports.yahoo.com/soccer/articles/confirmed-lineups-sc-freiburg-vs-164900376.html) (Yahoo Sports) |
 | 1 | 500 | ticket master | [What's on sale on Ticketmaster today? Bruno Mars. Backstreet Boys and Ella Langley sale times](https://www.nacionale.com/en/articles/ticketmaster-uk-what-tickets-go-on-sale-today-bruno-mars-backstreet-boys-ella-langley) (Nacionale) |
 | 1 | 500 | kalani sitake | [Report: Player safety concerns arise about games in below-freezing temperatures on BYU's natural grass field](https://247sports.com/college/indiana/article/report-player-safety-concerns-arise-about-games-in-below-freezing-temperatures-on-byus-natural-grass-field-college-football-playoffs-no-9-indiana-at-no-8-byu-294182745/) (247Sports) |
+| 1 | 500 | rashid shaheed | [Seahawks are paying steep price for choosing Rashid Shaheed over Kenneth Walker](https://12thmanrising.com/seattle-seahawks-paying-steep-price-choosing-rashid-shaheed-over-kenneth-walker) (12th Man Rising) |
+| 1 | 500 | chivas vs cruz azul final | [A qué hora y dónde ver el Chivas vs. Cruz Azul de Final Vuelta](https://www.tudn.com/futbol/liga-mx/chivas-vs-cruz-azul-a-que-hora-y-donde-ver-el-partido-de-final-vuelta-de-la-liga-mx-apertura-2026) (TUDN) |
+| 1 | 500 | mercy miller | [Men's Basketball vs Penn St. on 12/12/26 - Box Score - University of Illinois Athletics](https://fightingillini.com/sports/mens-basketball/stats/2026-27/penn-state/boxscore/29604) (University of Illinois Athletics) |
+| 1 | 500 | bloomington shooting | [Suspect in Normandale shooting used ‘Frankenstein’ gun borrowed from victim. police say](https://bringmethenews.com/minnesota-news/suspect-in-normandale-shooting-used-frankenstein-gun-borrowed-from-victim-police-say) (Bring Me The News) |
+| 1 | 500 | jermod mccoy | [Raiders’ Jermod McCoy Available Against Chargers After Sitting Out Browns Game](https://sports.yahoo.com/nfl/articles/raiders-jermod-mccoy-available-against-223808361.html) (Yahoo Sports) |
 | 1 | 200 | world | [Russia to stage World Weightlifting Championships. first major hosting since full-scale Ukraine invasion](https://www.nytimes.com/athletic/7726237/2026/10/26/russia-world-championship-olympic-moscow/) (The New York Times) |
 | 1 | 200 | racing sausages world series milwaukee | [Column: Sausage race controversy erupts as Fox Sports ignores Milwaukee’s finest tradition during World Series](https://www.chicagotribune.com/2026/10/26/world-series-milwaukee-brewers-sausage-race/) (Chicago Tribune) |
 | 1 | 200 | vegemite | [Murderer’s bid to eat Vegemite in Australian prison rejected by judge](https://www.cnn.com/2026/10/26/australia/prisoner-vegemite-rejected-judge-scli-intl) (CNN) |
@@ -98,6 +107,7 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 200 | omonoia vs celtic | ['All or nothing' for Celtic against Omonia. says manager Martin O'Neill](https://www.bbc.com/sport/football/live/c9p83rpmn50et) (BBC) |
 | 1 | 200 | cahill | [Hogan Lovells and Cahill Gordon Merge as Big Law Consolidates Further](https://www.nytimes.com/2026/12/10/business/hogan-lovells-cahill-gordon-merge.html) (The New York Times) |
 | 1 | 200 | polio | [Namibia: integration helps protect over 500.000 children from measles. rubella and polio](https://polioeradication.org/news/namibia-integration-helps-protect-600-000-children-from-measles-rubella-and-polio/) (Global Polio Eradication) |
+| 1 | 200 | patrick mahomes grabbed his left hamstring late in the fourth quarter of the chiefs' week 14 game against the bengals after a run. | [Will Patrick Mahomes play today? Injury news. update for Chiefs QB](https://sports.yahoo.com/nfl/articles/patrick-mahomes-play-today-injury-123053800.html) (Yahoo Sports) |
 | 1 | 100 | rockstar | [New GTA VI Footage Looks So Stunning Fans Can’t Believe It](https://rockstarintel.com/new-gta-vi-footage-looks-so-stunning-fans-cant-believe-it/) (RockstarINTEL) |
 | 1 | 100 | jennifer aniston | [Jennifer Aniston Says ‘The Rachel’ Was Anything But Effortless](https://www.elle.com/beauty/hair/a74347544/jennifer-aniston-hair-routine-lolavie-hairspray/) (ELLE) |
 | 1 | 100 | mstr stock | [MSTR Stock Jumps In Premarket As Bitcoin Reclaims $61K After Brutal Nasdaq Sell-Off](https://finance.yahoo.com/markets/crypto/articles/mstr-stock-jumps-premarket-bitcoin-094438906.html) (Yahoo Finance) |
