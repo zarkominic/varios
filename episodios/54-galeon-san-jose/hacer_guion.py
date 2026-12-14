@@ -146,7 +146,7 @@ for e in plan['escenas']:
 assert usadas == list(range(1, len(filas) + 1)), 'faltan o sobran frases'
 
 guion = {
-    'serie': 'ASK Atom', 'numero': 54, 'estado': 'v2', 'formato': '16:9', 'rotulos': False,
+    'serie': 'ASK Atom', 'numero': 54, 'estado': 'v3', 'formato': '16:9', 'rotulos': False,
     'titulo': {'en': 'San José Galleon: Who Owns the $20 Billion Shipwreck?',
                'es': 'El San José: ¿de quién es el naufragio de 20.000 millones?'},
     'principal': 'en',

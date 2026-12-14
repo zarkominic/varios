@@ -1,7 +1,7 @@
 {
  "serie": "ASK Atom",
  "numero": 54,
- "estado": "v2",
+ "estado": "v3",
  "formato": "16:9",
  "rotulos": false,
  "titulo": {
@@ -131,8 +131,8 @@
     {
      "n": 8,
      "marca": "problema",
-     "es": "Pero el San José escondía un problema, porque en Cartagena le habían reparado el casco tan mal que hacía agua, y para colmo encalló al salir de la bahía. Según el fiscal del Consejo de Indias, en Portobelo lo tenían apartado del resto de la flota, junto al castillo, para que nadie lo notara.",
-     "en": "But the San José was hiding a problem: in Cartagena its hull had been repaired so badly that it leaked, and to make things worse it ran aground leaving the bay. According to a royal prosecutor, in Portobelo they kept it apart from the fleet, beside the castle, so that nobody would notice.",
+     "es": "Pero el San José escondía un problema, porque en Cartagena le habían reparado el casco tan mal que hacía agua, y para colmo encalló al salir de la bahía. Y en Portobelo, según el fiscal del Consejo de Indias, lo tenían apartado junto al castillo para que nadie lo notara.",
+     "en": "But the San José was hiding a problem: in Cartagena its hull had been repaired so badly that it leaked, and to make things worse it ran aground leaving the bay. And in Portobelo, a royal prosecutor said, they kept it apart by the castle so nobody would notice.",
      "visual": "A y D: el galeón escorado en la playa de Cartagena para la carena, con carpinteros que tapan una grieta deprisa; la bodega del San José con un hilo de agua que entra por el casco; gag del cubo: Atom achica con un cubito de playa y el chorro se lo vuelve a llenar; al salir de la bahía de Cartagena, la quilla roza un bajo de arena y el barco entero se sacude; en Portobelo, el galeón solo junto al castillo, apartado del resto de la flota.",
      "acto": true
     },
@@ -188,8 +188,8 @@
     {
      "n": 12,
      "marca": "trinquete",
-     "es": "Los hombres del trinquete sobrevivieron al naufragio porque estaban arriba, en las velas, y aguantaron agarrados toda la noche y casi todo el día siguiente, hasta que, ya al anochecer, los recogieron los propios ingleses. Entre los que no volvieron estaba el capitán de mar y guerra, Sebastián Xijón, que murió junto a su hijo Pedro, y que había zarpado de Cádiz cuando todavía le debían la mitad del sueldo de cuatro años.",
-     "en": "The men on the foremast survived the sinking because they were up in the sails, and they held on all night and most of the next day, until, as night fell again, the English themselves picked them up. Among the lost was the ship's fighting captain, Sebastián Xijón, who died with his son Pedro, and who had sailed from Cádiz still owed half of four years' pay.",
+     "es": "Los hombres del trinquete sobrevivieron al naufragio porque estaban arriba, en las velas, y aguantaron agarrados toda la noche y casi todo el día siguiente, hasta que, ya al anochecer, los recogieron los propios ingleses. Entre los que no volvieron estaba el capitán de mar y guerra, Sebastián Xijón, que murió junto a su hijo Pedro.",
+     "en": "The men on the foremast survived the sinking because they were up in the sails, and they held on all night and most of the next day, until, as night fell again, the English themselves picked them up. Among the lost was the ship's fighting captain, Sebastián Xijón, who died with his son Pedro.",
      "visual": "C y A: el amanecer en calma, el mar como un espejo, y el sol que cruza el cielo hasta la tarde: el palo trinquete flotando con siete hombres agarrados, de lejos; ya al anochecer, un bote inglés se acerca y los sube; después, en una casa de Cádiz, una mesa con un retrato pequeño de un padre con su hijo y una mujer que dobla una carta con lacre para la Corona."
     }
    ]
@@ -434,11 +434,9 @@
     {
      "n": 29,
      "marca": "honesta",
-     "es": "Así que, si me preguntas de quién es el oro del San José, la respuesta honesta es que hoy lo tiene Colombia, que España sigue reclamándolo y que dos tribunales tienen que decidir si se les debe algo a dos empresas, la que dice que lo encontró en 1982 y la que contrató el robot de 2015. Pero, a seiscientos metros, es sobre todo la tumba de casi seiscientas personas, y quizá su verdadero tesoro no sea el oro, sino todo lo que todavía puede contarnos de ellas.",
-     "en": "So if you ask me who owns the San José's gold, the honest answer is that Colombia holds it, Spain still claims it, and two tribunals must decide whether two companies are owed anything, the one that says it found it in 1982 and the one that hired the 2015 robot. But six hundred meters down it's above all the grave of almost six hundred people, and maybe its real treasure isn't the gold, but what it can still tell us about them.",
-     "visual": "G y E: primero, dos salas de tribunal una junto a otra, con sus sillas altas de espaldas y las luces encendidas; después, el pecio a seiscientos metros, quieto, con su luz tenue, sin nadie: unas flores blancas bajan despacio desde la superficie y se posan junto a un cañón (una tumba, con respeto); Atom, luciérnaga, flota a su lado en silencio.",
-     "es_voz": "Así que, si me preguntas de quién es el oro del San José, la respuesta honesta es que hoy lo tiene Colombia, que España sigue reclamándolo y que dos tribunales tienen que decidir si se les debe algo a dos empresas, la que dice que lo encontró en mil novecientos ochenta y dos, y la que contrató el robot de dos mil quince. Pero, a seiscientos metros, es sobre todo la tumba de casi seiscientas personas, y quizá su verdadero tesoro no sea el oro, sino todo lo que todavía puede contarnos de ellas.",
-     "en_voz": "So if you ask me who owns the San José's gold, the honest answer is that Colombia holds it, Spain still claims it, and two tribunals must decide whether two companies are owed anything, the one that says it found it in nineteen eighty-two and the one that hired the twenty fifteen robot. But six hundred meters down it's above all the grave of almost six hundred people, and maybe its real treasure isn't the gold, but what it can still tell us about them."
+     "es": "Así que, si me preguntas de quién es el oro del San José, la respuesta honesta es que hoy lo tiene Colombia, que España sigue reclamándolo y que dos tribunales tienen que decidir todavía si se les debe algo a las dos empresas que lo buscaron. Pero, a seiscientos metros, es sobre todo la tumba de casi seiscientas personas, y quizá su verdadero tesoro no sea el oro, sino todo lo que todavía puede contarnos de ellas.",
+     "en": "So if you ask me who owns the San José's gold, the honest answer is that Colombia holds it, Spain still claims it, and two tribunals must still decide whether the two companies that searched for it are owed anything. But six hundred meters down it's above all the grave of almost six hundred people, and maybe its real treasure isn't the gold, but what it can still tell us about them.",
+     "visual": "G y E: primero, dos salas de tribunal una junto a otra, con sus sillas altas de espaldas y las luces encendidas; después, el pecio a seiscientos metros, quieto, con su luz tenue, sin nadie: unas flores blancas bajan despacio desde la superficie y se posan junto a un cañón (una tumba, con respeto); Atom, luciérnaga, flota a su lado en silencio."
     },
     {
      "n": 30,
