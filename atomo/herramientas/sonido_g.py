@@ -22,8 +22,9 @@ Uso:
       el final lineal: loudnorm I=-14 TP=-2 LRA=11 en dos pasadas con linear=true, comprobando en el JSON de la segunda
       que normalization_type es «linear». ffmpeg vuelve a dinámico sin avisar si el pico real pasaría de TP o si la LRA
       de la fuente pasa de la pedida: en ese segundo caso se sube LRA= solo lo justo. Si aun así sale dinámico, el
-      respaldo es una ganancia fija (−14 − I medido) y un limitador de pico real (alimiter a 192 kHz, sobremuestreo ×4,
-      latency=true), y se avisa. Sale con 1 si no queda a −14 ±0,5 LUFS o con el pico real por encima de TP.
+      respaldo es una ganancia fija (−14 − I medido, corregida con ebur128 si el limitador baja la sonoridad) y un
+      limitador de pico real (alimiter a 192 kHz, sobremuestreo ×4, latency=true), y se avisa. Sale con 1 si no queda
+      a −14 ±0,5 LUFS o con el pico real por encima de TP.
 """
 import json, math, os, re, subprocess, sys
 
@@ -94,7 +95,9 @@ def final_lineal(pre, fin, tp=-2.0, lra=LRA):
     j2 = _json_loudnorm(r2.stderr); info['pasada2'] = j2
     info['normalizacion'] = j2.get('normalization_type')
     if info['normalizacion'] != 'linear':
-        # respaldo: ganancia fija y limitador de pico real a 192 kHz (latency=true: sin retraso)
+        # respaldo: ganancia fija y limitador de pico real a 192 kHz (latency=true: sin retraso). La ganancia sigue siendo
+        # una sola para toda la pista, pero se corrige con la medida del control (ebur128) si el limitador se come
+        # sonoridad: con golpes fuertes sobre una mezcla baja, −14 − I dejaba la pista en −14,7 LUFS (prueba del 14/12/2026)
         G0 = LUFS - mI; techo = tp - 0.3; intentos = []
         for _ in range(6):
             lim = 10 ** (techo / 20)
@@ -102,17 +105,20 @@ def final_lineal(pre, fin, tp=-2.0, lra=LRA):
                             f'volume={G0:.4f}dB,aresample=192000,alimiter=limit={lim:.6f}:attack=1:release=50:level=false'
                             f':latency=true,aresample=48000', '-c:a', 'pcm_f32le', fin], check=True)
             I_, TP_, _ = medir(fin)
-            intentos.append({'techo_dbfs_192k': round(techo, 2), 'I': I_, 'TP': TP_})
-            if TP_ <= tp:
+            intentos.append({'ganancia_db': round(G0, 3), 'techo_dbfs_192k': round(techo, 2), 'I': I_, 'TP': TP_})
+            if TP_ <= tp and abs(I_ - LUFS) <= 0.2:
                 break
-            techo -= (TP_ - tp) + 0.05
-        info['respaldo'] = {'ganancia_fija_db': round(G0, 3), 'intentos': intentos}
+            if TP_ > tp:
+                techo -= (TP_ - tp) + 0.05
+            if abs(I_ - LUFS) > 0.2:
+                G0 += LUFS - I_
+        info['respaldo'] = {'ganancia_fija_db': intentos[-1]['ganancia_db'], 'intentos': intentos}
     I_, TP_, L_ = medir(fin)
     info['final'] = {'I': I_, 'TP': TP_, 'LRA': L_}
     return info
 
 
-def limitar_pico(wav, salida, tp, techo_db):
+def limitar_pico(wav, salida, techo_db):
     """Un limitador de pico real (alimiter a 192 kHz, latency=true) con el techo dado, sobre un wav ya final."""
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', wav, '-af',
                     f'aresample=192000,alimiter=limit={10 ** (techo_db / 20):.6f}:attack=1:release=50:level=false'

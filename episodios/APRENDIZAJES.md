@@ -1226,7 +1226,35 @@ del 44.
 - **Short 1 con el pico en −1,7 dB** [Seguro]: `short.py` deja el pico por encima de −2 cuando el tramo empieza con
   efectos fuertes; se arregló con `alimiter` (0,708) sobre la pista del mp4 sin recodificar la imagen (−14,2 LUFS,
   pico −3,0). Arreglo de herramienta pendiente: que `short.py` limite igual que `montar-largo.sh`.
-- **Pendiente para el próximo:** (0) que `short.py` limite el pico a −2 dB y avise si un corte cae dentro de una
-  palabra española; (1) meter en el workflow de pasadas el `git diff` de los `*-comun.js` ajenos y la búsqueda de
+- **La pista española y la G (13/12/2026)** [Seguro salvo donde se dice]: el usuario se quejó del español del 53
+  («para, arranca», «parece que se acerca al micro, como que se acopla por volumen»). Dos causas medidas: el español
+  terminaba cada párrafo 5–8 s antes que el inglés y se quedaba en silencio (31 huecos, 183,7 s), y el loudnorm de una
+  pasada subía y bajaba la mezcla entera (en el tramo 366–462 s, LRA 9,0 y 16 subidas de la música por la mezcla).
+  Siete muestras del tramo: **A** la de hoy; **B** con el retiempo de los silencios; **C** B con la música volviendo más
+  despacio (release 2000, antes 700); **D** C con la voz pedida más despacio a ZONOS3 (párrafos P12–P16: pedido
+  14,4–15,7, real 16,2–17,0 B/s frente al natural 17,3–19,2; la fórmula directa los dejaba 2,2–6,0 s cortos y hizo
+  falta una segunda ronda calibrada); **E** D con el final lineal en dos pasadas (ganancia constante +2,86 dB, LRA del
+  tramo 3,1, 0 subidas, pero la música sola 4,6 dB más baja que en A); **F** E con la llave de la música adelantada
+  150 ms y attack 80; **G** E con la música a −7,7 dB (antes −9) para acercar la música sola a la de hoy (3,5 dB por
+  debajo de A de mediana, entre 2,3 y 4,6). Huecos en la G: 3,25 / 1,86 / 2,65 s en vez de 7,8 / 3,4 / 5,1 / 8,4, y el
+  español a 0,93 s de media del dibujo. Episodio entero con la G: +2,86/+2,87 dB constantes, −14,0 LUFS, −3,1 dBTP el
+  mp3 y −2,5 el AAC, LRA 6,3/2,6. **El usuario eligió la G de oído: «Déjala para siguientes».** Es canon desde el 54;
+  el 53 se queda como está. Lo que no se pudo: la caída de la música al volver la voz sigue en ~13 dB en 100 ms (12,6
+  en la G frente a 13,2 en A: el attack del compresor no hace un fundido), y en la G la música sola (huecos y pasajes
+  sin voz) queda 3–4 dB por debajo de la de hoy.
+- **La G en las herramientas (13/12/2026)** [Seguro]: `sonido_g.py` decide (número del guion ≥ 54, o `'sonido'` en el
+  guion) y hace el final lineal; `retiempo.py` es el de la muestra (reproduce la voz de la D byte a byte);
+  `locutar_frases.py`, `montar-largo.sh` y `short.py` la siguen por `linea.json`, y `producir.sh` para si guion y
+  locución no casan. Comprobado: el 53 remontado con las herramientas nuevas sale idéntico (el mp3 byte a byte, el AAC
+  del mp4 paquete a paquete; la locución de prueba en modo B, idéntica en sus ocho archivos); con la G forzada, el
+  inglés idéntico paquete a paquete a la muestra y el español a −49,4 dB de residuo (la voz de la D mide 3,47 dB de
+  nivel y la muestra iba fija a 3,45; a 3,45 sale idéntico); el control (`medir-sonido.py`) pasa igual (efectos 51 %,
+  voz − efectos 17,7/17,9 dB, peor caída en una cartela 6,7 dB: se mide sobre `musica.wav`, antes de la mezcla, y no ve
+  la G). En la locución de prueba (6 párrafos), 4 de los 5 de la D salieron de la caché idénticos; P15 no, porque la
+  calibración de la herramienta (en proporción) le da la casilla 14 y la D se calibró a mano en la 15. A 14,4 B/s, una
+  toma se inventó «bueno, nos vemos en el próximo video» y Whisper la descartó.
+- **Pendiente para el próximo:** (0) hecho el 13/12/2026: `short.py` deja el pico real en −2 dBTP o menos (el short1,
+  rehecho con la herramienta, sale a −14,2 LUFS y −3,1 dBTP) y avisa si un corte o su fundido cae dentro de una palabra
+  (en el short1 avisa de «Alejandro.», que acaba a 0,04 s del corte); (1) meter en el workflow de pasadas el `git diff` de los `*-comun.js` ajenos y la búsqueda de
   `doble(`; (2) el borrador de decorados con la cámara 'cerca' distinta de la general desde el principio (en el 53
   varios grupos la rehicieron en la pasada de decorados); (3) sigue pendiente `costura<ep>.mjs` en el workflow.

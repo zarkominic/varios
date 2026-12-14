@@ -27,6 +27,25 @@ Escribe en <salida>:
 - clips/: caché de síntesis y de Whisper.
 
 Con --marcas, escribe además las marcas de cada escena para la vista previa del plató.
+
+La G (canon desde el 54; el usuario, 13/12/2026, de oído con el 53: «Déjala para siguientes»; sonido_g.py dice cuándo
+va: 'sonido' en guion.json o, si no está, su 'numero' >= 54). Con ZONOS3 en el idioma que no es el principal y cada
+párrafo entero ('parrafo_entero'), el español ya no termina cada párrafo 5–8 s antes que el inglés:
+  5. Cada párrafo se locuta primero como siempre (velocidad natural, ~18 bytes/s). Si dura menos que su inglés menos
+     G_MARGEN, se pide a ZONOS3 más despacio con --speaking-rate en dos rondas (ritmo_g): la primera con la fórmula
+     directa (bytes / (inglés − G_MARGEN), entre 15,5 y 18,2) y la segunda calibrada con lo que salió en la primera
+     (Rodrigo habla 1,0–1,4 B/s más rápido de lo pedido y ZONOS3 solo tiene 30 casillas de ritmo, sacadas del gguf).
+     Dos semillas por ronda (y una tercera si ninguna sale sin fallos nuevos). Vale una toma que no pase la duración
+     inglesa y no vaya más rápida que la natural; entre las que valen, la de la segunda ronda sin fallos nuevos
+     (los de la toma natural son del control, no de la voz), sin saltos de más de 3 dB del balance graves−medios entre
+     oraciones y con el balance más cerca de la mediana del español del episodio (el «se acerca al micro» del 53); si
+     ninguna vale, o todas las que valen tienen fallos nuevos, la natural. Nunca más despacio que 14,4 (lo más lento
+     que se ha oído) ni más rápido que la natural.
+     Si el español ya es más largo que el inglés, va como siempre. La línea de tiempo no cambia (manda el inglés).
+  6. Retiempo de la pista ya nivelada (retiempo.py): el silencio que sobra al final de cada párrafo se reparte entre sus
+     pausas de oración (hasta 1,1 s) y delante y detrás del párrafo. Las palabras y los subtítulos de ese idioma siguen
+     los tiempos nuevos. linea.json lleva 'sonido': 'G' (montar-largo.sh y short.py hacen entonces la mezcla G).
+  informe.json lleva en cada clip español la «g»: natural, inglés, rondas y la toma elegida.
 """
 import difflib, hashlib, json, os, re, subprocess, sys, tempfile, unicodedata
 import numpy as np, soundfile as sf
@@ -147,7 +166,8 @@ def limpiar(a):
     a[:fi] *= np.linspace(0, 1, fi); a[-fo:] *= np.linspace(1, 0, fo) ** 2
     return a
 
-def sintetizar(texto, l, vel):
+def sintetizar(texto, l, vel, ritmo=None):
+    """ritmo: solo con zonos3, el --speaking-rate de esta toma (la G); sin él, el de la voz si lo tiene."""
     v = VOCES[l]
     if v.get('motor') == 'chatterbox':
         # «vel» es aquí el número de intento: cada intento es otra toma (otra semilla), no otra velocidad
@@ -173,7 +193,9 @@ def sintetizar(texto, l, vel):
         # v['ritmo'] (desde el 44): la velocidad de habla en bytes UTF-8 por segundo (--speaking-rate de ZONOS3); Rodrigo
         # habla a ~18 por su cuenta, y el usuario la pidió un 10 % más rápida (20/11/2026). Sin ritmo, la clave de la
         # caché es la de siempre
-        ritmo = f"|r{v['ritmo']}" if v.get('ritmo') else ''
+        # La G pasa el ritmo de cada toma aquí: la clave es la misma que con v['ritmo'] (|r<valor>)
+        r_ = ritmo if ritmo is not None else v.get('ritmo')
+        ritmo = f"|r{r_}" if r_ else ''
         clave = hashlib.sha1(f"z3m|{v['voz']}|{ctl}|{v.get('headroom', 3)}{ritmo}|{vel}|{texto}".encode()).hexdigest()[:16]   # z3m: con --max 1500 (desde el 45)
         f = f'{CLIPS}/{l}-{clave}.wav'
         if not os.path.exists(f):
@@ -183,8 +205,8 @@ def sintetizar(texto, l, vel):
                          '--seed', str(1 + int(vel)), '--headroom-db', str(v.get('headroom', 3))]
                 for c, dosis in ctl:
                     orden += ['--control', f'{c}={dosis}']
-                if v.get('ritmo'):
-                    orden += ['--speaking-rate', str(v['ritmo'])]
+                if r_:
+                    orden += ['--speaking-rate', str(r_)]
                 # --max: ZONOS3 genera como mucho 450 tramas (~29 s) por omisión y corta ahí SIN avisar (eos_frame=-1):
                 # así se perdió el «-to» de «a propósito» en el 44 y el final de 13 párrafos en la primera voz del 45.
                 # Con 1500 tramas (~100 s) los párrafos acaban solos; si aun así no llega al final, es un fallo
@@ -384,6 +406,85 @@ if 'salida' in _pz: SALIDA = float(_pz['salida'])
 # oraciones, para que la entonación siga de una oración a la siguiente como en un relato hablado
 PARRAFO_ENTERO = bool(g.get('parrafo_entero'))
 
+# La G (desde el 54; ver el docstring, sonido_g.py y retiempo.py)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sonido_g import que_sonido
+SONIDO = que_sonido(g)
+G_VOZ = SONIDO == 'G' and VOCES[OTRO].get('motor') == 'zonos3'
+if SONIDO == 'G' and not G_VOZ:
+    print(f"la G: la voz pausada va con ZONOS3 en el idioma que no es el principal; aquí ({OTRO}: "
+          f"{VOCES[OTRO].get('motor', 'kokoro')}) solo cambia la mezcla", flush=True)
+if G_VOZ and (not PARRAFO_ENTERO or VOCES[OTRO].get('ritmo') or VOCES[OTRO].get('ritmo_base')):
+    sys.exit("la G calibra el ritmo de cada párrafo entero: guion.json necesita 'parrafo_entero': True y la voz "
+             f"{OTRO} sin 'ritmo' (el canon desde el 45); o 'sonido': 'B' para locutar como hasta el 53")
+G_MARGEN = 1.5             # s: el objetivo de cada párrafo español es su inglés menos esto (lo que dejó la D del 53)
+G_PEDIDO = (15.5, 18.2)    # bytes/s de la primera ronda (la fórmula directa de la D)
+G_MAS_LENTO = 14.4         # bytes/s pedidos: lo más lento que se ha oído (P16 del 53, en la G); nunca por debajo
+G_SALTO = 3.0              # dB: salto máximo del balance graves−medios entre dos oraciones seguidas de una toma
+_casillas = None
+def casillas_ritmo():
+    """Los bordes de las 30 casillas de --speaking-rate de ZONOS3 (bytes UTF-8/s), del gguf: ZONOS3 toma
+    bisect_right(bordes, ritmo), así que dos ritmos de la misma casilla dan la misma toma."""
+    global _casillas
+    if _casillas is None:
+        import struct
+        with open(f'{modelos}/zonos3/backbone-ptq.gguf', 'rb') as fh:
+            assert fh.read(4) == b'GGUF'
+            fh.read(4); _, nkv = struct.unpack('<QQ', fh.read(16))
+            TIPO = {0: 'B', 1: 'b', 2: 'H', 3: 'h', 4: 'I', 5: 'i', 6: 'f', 7: '?', 10: 'Q', 11: 'q', 12: 'd'}
+            def cadena():
+                n, = struct.unpack('<Q', fh.read(8)); return fh.read(n).decode('utf-8', 'replace')
+            def valor(t):
+                if t == 8: return cadena()
+                if t == 9:
+                    it, = struct.unpack('<I', fh.read(4)); n, = struct.unpack('<Q', fh.read(8))
+                    return [valor(it) for _ in range(n)]
+                c = TIPO[t]; return struct.unpack('<' + c, fh.read(struct.calcsize(c)))[0]
+            for _ in range(nkv):
+                k = cadena(); t, = struct.unpack('<I', fh.read(4)); v = valor(t)
+                if k == 'zonos3.condition.edges.speaking_rate':
+                    _casillas = [float(x) for x in v]
+                    break
+        if not _casillas:
+            sys.exit('la G: el gguf de ZONOS3 no trae las casillas de --speaking-rate')
+    return _casillas
+def casilla(r):
+    import bisect
+    return bisect.bisect_right(casillas_ritmo(), r)
+def ritmo_de_casilla(k):
+    """El ritmo que se pide para la casilla k: su centro con un decimal (así la caché no guarda dos veces la misma toma)."""
+    b = casillas_ritmo(); c = (b[k - 1] + b[k]) / 2
+    v = round(c, 1)
+    return v if casilla(v) == k else round(c, 2)
+
+def balance_voz(a, sents):
+    """Balance graves (60–250 Hz) − medios (1–4 kHz) en dB, del clip entero y de cada oración [(i, f)], en los marcos con
+    voz (a menos de 25 dB del p95). Medido así en el diagnóstico del 53 («parece que se acerca al micro»)."""
+    from scipy.signal import stft
+    fr, t, Z = stft(a, SR, nperseg=1024, noverlap=512)
+    P = np.abs(Z) ** 2
+    lo = P[(fr >= 60) & (fr < 250)].sum(0); mid = P[(fr >= 1000) & (fr < 4000)].sum(0); lvl = 10 * np.log10(P[fr >= 60].sum(0) + 1e-20)
+    db10 = lambda x: 10 * np.log10(x + 1e-20)
+    act = lvl > np.percentile(lvl, 95) - 25
+    tot = float(db10(lo[act].sum()) - db10(mid[act].sum()))
+    por = []
+    for i, f_ in sents:
+        m = (t >= i) & (t <= f_) & act
+        por.append(float(db10(lo[m].sum()) - db10(mid[m].sum())) if m.sum() >= 10 else None)
+    return tot, por
+
+def oraciones_de(texto, ws):
+    """[(inicio, fin)] de cada oración del clip: fines del texto del guion alineado con las palabras de Whisper."""
+    from retiempo import fines_por_guion
+    ws = [w if isinstance(w, dict) else {'p': w[0], 'i': w[1], 'f': w[2]} for w in ws]
+    if not ws:
+        return []
+    fines = fines_por_guion(texto, ws)
+    out, k0 = [], 0
+    for j in fines + [len(ws) - 1]:
+        out.append((ws[k0]['i'], ws[j]['f'])); k0 = j + 1
+    return out
+
 def frase_voz(texto, l, velocidades):
     """La frase en trozos limpios unidos con su pausa: (audio, oídas, velocidad, fallos, avisos)."""
     partes, oidas, prob, av, vels, t = [], [], [], [], [], 0.0
@@ -420,6 +521,8 @@ palabras = {l: [] for l in IDIOMAS}
 subtitulos = {l: [] for l in IDIOMAS}
 lineas, informe, t_global = [], [], 0.0
 v0 = {l: VOCES[l].get('velocidad', 1.0) for l in IDIOMAS}
+escenas_col = []   # (colocados, muestras) de cada escena: las pistas se montan al final (la G cambia clips del otro idioma)
+par_g = []         # con la G: cada párrafo, con dónde está su clip del otro idioma en colocados, palabras, subtítulos e informe
 for e in escenas:
     entrada = ENTRADA_CARTELA if e.get('cartela') else ENTRADA
     if e['frases'][0].get('acto'):
@@ -457,11 +560,17 @@ for e in escenas:
         marcas[f['marca']] = round(t, 3)
         marcas[f['marca'] + '_fin'] = round(t + d_p, 3)
         frases.append([round(t, 3), round(t + hueco, 3)])
+        p0 = len(palabras[OTRO])
         for l, a in ((PRINCIPAL, a_p), (OTRO, a_o)):
             ini = t_global + t
             for w, s, x in oidas[l]:
                 palabras[l].append({'p': w, 'i': round(ini + s, 3), 'f': round(ini + x, 3), 'escena': e['id']})
             subtitulos[l].append((ini, ini + len(a) / SR, f[l]))
+        if G_VOZ:
+            par_g.append({'escena': e['id'], 'n': f['n'], 'ini': ini, 'texto': texto[OTRO], 'sub': f[OTRO], 'd_p': d_p,
+                          'a': a_o, 'oid': oid_o, 'prob': prob_o, 'av': av_o, 'vel': vel_o, 'colocados': colocados,
+                          'k_col': len(colocados) - 1, 'pal': (p0, len(palabras[OTRO])), 'k_sub': len(subtitulos[OTRO]) - 1,
+                          'k_inf': len(informe) + 1})
         for l, vel_, tempo_, prob, av in ((PRINCIPAL, vel_p, 1.0, prob_p, av_p), (OTRO, vel_o, tempo, prob_o, av_o)):
             informe.append({'escena': e['id'], 'frase': f['n'], 'idioma': l, 'velocidad': round(vel_, 3),
                             'tempo': round(tempo_, 3), 'duracion': round(len(a_p if l == PRINCIPAL else a_o) / SR, 2),
@@ -472,12 +581,7 @@ for e in escenas:
     fin_voz = t
     duracion = round(fin_voz + SALIDA, 3)
     n = int(round(duracion * SR))
-    for l in IDIOMAS:
-        buf = np.zeros(n)
-        for t0, a in colocados:
-            i = int(round(t0 * SR))
-            buf[i:i + len(a[l])] += a[l][:n - i]
-        pistas[l].append(buf)
+    escenas_col.append((colocados, n))
     linea = {'id': e['id'], 'estilo': e['estilo'], 'inicio': round(t_global, 3), 'duracion': duracion,
              'voz': [entrada, round(fin_voz, 3)], 'marcas': marcas, 'frases': frases}
     if e.get('cartela'):
@@ -486,7 +590,103 @@ for e in escenas:
     print(f"{e['id']:18s} {duracion:5.1f} s · {len(e['frases'])} frases", flush=True)
     t_global += duracion
 
+def toma_g(texto, ritmo, vel, conocidos, mediana):
+    """Una toma de la G (ZONOS3 con --speaking-rate ritmo y la semilla de la toma vel) y sus medidas."""
+    a, f = sintetizar(texto, OTRO, vel, ritmo)
+    ws = oir(f, OTRO)
+    prob, av = problemas(texto, a, ws)
+    tot, por = balance_voz(a, oraciones_de(texto, ws))
+    pv = [b for b in por if b is not None]
+    return {'a': a, 'oid': [tuple(w) for w in ws], 'clip': os.path.basename(f), 'ritmo': ritmo, 'casilla': casilla(ritmo),
+            'toma': vel, 'dur': len(a) / SR, 'bps': len(texto.encode()) / (len(a) / SR), 'problemas': prob, 'avisos': av,
+            'nuevos': [x for x in prob if x not in conocidos or 'final' in x or 'seco' in x],
+            'balance': tot, 'dist': abs(tot - mediana), 'salto': max([abs(u - v) for u, v in zip(pv, pv[1:])], default=0.0)}
+
+def ronda_g(texto, ritmo, conocidos, mediana):
+    """Las tomas 0 y 1 de un ritmo, y la 2 si ninguna sale sin fallos nuevos (como la tercera de clip_limpio)."""
+    tomas = {v: toma_g(texto, ritmo, v, conocidos, mediana) for v in (0, 1)}
+    if all(m['nuevos'] for m in tomas.values()):
+        tomas[2] = toma_g(texto, ritmo, 2, conocidos, mediana)
+    return tomas
+
+def escoger_g(tomas):
+    """La de la D del 53: sin fallos nuevos, sin saltos de balance de más de G_SALTO y la más cerca de la mediana; si
+    todas tienen fallos nuevos, la de menos (y luego la mediana). ritmo_g solo la llama con alguna sin fallos nuevos."""
+    ok = [m for m in tomas if not m['nuevos']]
+    ok3 = [m for m in ok if m['salto'] <= G_SALTO]
+    if ok3 or ok:
+        return min(ok3 or ok, key=lambda m: m['dist'])
+    return min(tomas, key=lambda m: (len(m['nuevos']), m['dist']))
+
+def ritmo_g(p, mediana):
+    """La toma de la G de un párrafo (None: se queda la natural) y lo que se hizo, para informe.json."""
+    texto, d_p, d_nat = p['texto'], p['d_p'], len(p['a']) / SR
+    b = len(texto.encode()); obj = d_p - G_MARGEN
+    info = {'ingles_s': round(d_p, 3), 'natural_s': round(d_nat, 3), 'natural_bps': round(b / d_nat, 2), 'objetivo_s': round(obj, 3)}
+    if d_nat >= obj:
+        info['eleccion'] = 'natural: ya dura lo del inglés (menos el margen) o más'
+        return None, info
+    conocidos = set(p['prob'])
+    r1 = round(float(np.clip(b / obj, *G_PEDIDO)), 1)
+    t1 = ronda_g(texto, r1, conocidos, mediana)
+    q1 = float(np.mean([m['bps'] for m in t1.values()]))
+    # segunda ronda: lo pedido, corregido en proporción a lo que salió (real = q1 con r1; se quiere b/obj)
+    k2 = int(np.clip(casilla(r1 * (b / obj) / q1), casilla(G_MAS_LENTO), casilla(G_PEDIDO[1])))
+    t2 = ronda_g(texto, ritmo_de_casilla(k2), conocidos, mediana) if k2 != casilla(r1) else {}
+    vale = lambda m: d_nat <= m['dur'] <= d_p        # ni más larga que el inglés ni más rápida que la natural
+    rondas = [[m for m in t.values() if vale(m)] for t in ((t2, t1) if t2 else (t1,))]
+    # solo una toma sin fallos nuevos: una con un fallo nuevo (un final cortado, una palabra que falta o que se inventa)
+    # sería peor que la natural, que ya pasó el control; entonces se queda la natural (el español, como hasta el 53)
+    elegida = next((escoger_g(r) for r in rondas if any(not m['nuevos'] for m in r)), None)
+    resumen = lambda m: {'ritmo': m['ritmo'], 'casilla': m['casilla'], 'toma': m['toma'], 'clip': m['clip'],
+                         'dur': round(m['dur'], 3), 'bps': round(m['bps'], 2), 'balance': round(m['balance'], 2),
+                         'salto': round(m['salto'], 2), 'problemas': m['problemas'], 'nuevos': m['nuevos'], 'vale': vale(m)}
+    info['mediana_balance'] = round(mediana, 2)
+    info['rondas'] = [[resumen(m) for m in t.values()] for t in ((t1, t2) if t2 else (t1,))]
+    if elegida is None:
+        info['eleccion'] = ('natural: las tomas más lentas que caben tienen fallos nuevos' if any(rondas) else
+                            'natural: ninguna toma más lenta cabe sin pasar del inglés ni ir más rápida')
+        return None, info
+    info['eleccion'] = resumen(elegida)
+    return elegida, info
+
+if G_VOZ:
+    # la mediana del balance graves−medios del otro idioma en el episodio, sobre las tomas naturales (oración a oración)
+    todas = [b for p in par_g for b in balance_voz(p['a'], oraciones_de(p['texto'], p['oid']))[1] if b is not None]
+    mediana_g = float(np.median(todas)) if todas else 0.0
+    print(f"la G: voz {OTRO} pausada en los párrafos más cortos que su inglés (balance mediano {mediana_g:.2f} dB)", flush=True)
+    for j, p in enumerate(par_g):
+        m, info = ritmo_g(p, mediana_g)
+        informe[p['k_inf']]['g'] = info
+        if m is None:
+            if 'rondas' in info:
+                print(f"  G {p['escena']} frase {p['n']}: {info['eleccion']}", flush=True)
+            continue
+        p['a'], p['oid'] = m['a'], m['oid']
+        t0, aa = p['colocados'][p['k_col']]
+        p['colocados'][p['k_col']] = (t0, {PRINCIPAL: aa[PRINCIPAL], OTRO: m['a']})
+        inf = informe[p['k_inf']]
+        inf.update(velocidad=m['toma'], duracion=round(m['dur'], 2), problemas=m['problemas'], avisos=m['avisos'], ritmo=m['ritmo'])
+        print(f"  {'⚠' if m['problemas'] else ' '} G {p['escena']} frase {p['n']}: {info['natural_s']:.1f} → {m['dur']:.1f} s "
+              f"(inglés {p['d_p']:.1f}; {info['natural_bps']:.1f} → {m['bps']:.1f} B/s, pedido {m['ritmo']}, toma {m['toma']})"
+              + (f": {'; '.join(m['problemas'] + m['avisos'])}" if m['problemas'] or m['avisos'] else ''), flush=True)
+    # palabras y subtítulos del otro idioma con las tomas nuevas (los tiempos de cada párrafo, los de siempre)
+    pal = []
+    for p in par_g:
+        pal += [{'p': w, 'i': round(p['ini'] + s, 3), 'f': round(p['ini'] + x, 3), 'escena': p['escena']} for w, s, x in p['oid']]
+        subtitulos[OTRO][p['k_sub']] = (p['ini'], p['ini'] + len(p['a']) / SR, p['sub'])
+    palabras[OTRO] = pal
+
+for colocados, n in escenas_col:
+    for l in IDIOMAS:
+        buf = np.zeros(n)
+        for t0, a in colocados:
+            i = int(round(t0 * SR))
+            buf[i:i + len(a[l])] += a[l][:n - i]
+        pistas[l].append(buf)
+
 from nivelar_voz import nivelar_idioma
+MAPA_G = None
 energia = {}
 for l in IDIOMAS:
     voz = np.concatenate(pistas[l])
@@ -502,6 +702,15 @@ for l in IDIOMAS:
     # empezar la siguiente, en los dos idiomas (el usuario lo oyó en el 39 y el 40).
     voz = nivelar_idioma(voz, SR, l)
     sf.write(f'{salida}/voz-{l}.wav', voz, SR)
+    if G_VOZ and l == OTRO:
+        # la G: el retiempo de los silencios, sobre la pista ya escrita en 16 bits (como en la muestra del 53)
+        from retiempo import retiempo, textos_guion, resumen as resumen_retiempo
+        x, _ = sf.read(f'{salida}/voz-{l}.wav', dtype='float64')
+        voz, MAPA_G = retiempo(x, SR, {'escenas': lineas, 'palabras': palabras}, textos_guion(g, {'escenas': lineas}, l), l)
+        sf.write(f'{salida}/voz-{l}.wav', voz, SR)
+        palabras[l] = MAPA_G['palabras']
+        json.dump({k: v for k, v in MAPA_G.items() if k != 'palabras'}, open(f'{salida}/retiempo-{l}.json', 'w'), ensure_ascii=False, indent=1)
+        print('retiempo de la voz ' + l + ': ' + resumen_retiempo(MAPA_G).split('\n')[0], flush=True)
     v = SR // FPS
     nf = int(np.ceil(len(voz) / v))
     en = np.array([np.sqrt(np.mean(voz[i * v:(i + 1) * v] ** 2)) for i in range(nf)])
@@ -514,6 +723,24 @@ def hms(x):
 from subtitulos import trozos   # cortes legibles: en un signo o antes de «que», «y»…, nunca tras «de», «la», «the»…
 
 for l in IDIOMAS:
+    if MAPA_G is not None and l == OTRO:
+        # la G: los mismos trozos, con sus tiempos llevados a la voz recolocada; ninguno pisa al siguiente
+        from retiempo import mapear
+        seg = MAPA_G['segmentos']; cues = []
+        for ini, fin, texto in subtitulos[l]:
+            partes = trozos(texto)
+            total = sum(len(p) for p in partes)
+            t0 = ini
+            for p in partes:
+                t1 = t0 + (fin - ini) * len(p) / total
+                cues.append([mapear(t0, seg), mapear(t1, seg) + (0.25 if p is partes[-1] else 0), p])
+                t0 = t1
+        for c, c2 in zip(cues, cues[1:]):
+            c[1] = min(c[1], c2[0])
+        with open(f'{salida}/subtitulos-{l}.srt', 'w') as fsrt:
+            for k, (a, b, p) in enumerate(cues, 1):
+                fsrt.write(f"{k}\n{hms(a)} --> {hms(b)}\n{p}\n\n")
+        continue
     with open(f'{salida}/subtitulos-{l}.srt', 'w') as fsrt:
         k = 0
         for ini, fin, texto in subtitulos[l]:
@@ -529,7 +756,7 @@ for l in IDIOMAS:
 nf = int(np.ceil(t_global * FPS))
 comun = np.maximum(*(np.pad(energia[l], (0, max(0, nf - len(energia[l]))))[:nf] for l in IDIOMAS))
 json.dump({'fps': FPS, 'duracion': round(t_global, 3), 'fotogramas': nf, 'principal': PRINCIPAL, 'escenas': lineas,
-           'palabras': palabras, 'energia': [round(float(x), 3) for x in comun]},
+           'palabras': palabras, 'energia': [round(float(x), 3) for x in comun], **({'sonido': 'G'} if SONIDO == 'G' else {})},
           open(f'{salida}/linea.json', 'w'), ensure_ascii=False)
 json.dump(informe, open(f'{salida}/informe.json', 'w'), ensure_ascii=False, indent=1)
 json.dump({l: [0, 0] for l in IDIOMAS}, open(f'{salida}/nivelado.json', 'w'))   # nivelar_voz.py no la vuelve a nivelar

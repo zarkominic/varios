@@ -33,6 +33,13 @@ paso() { echo "── $(date +%H:%M:%S) $1"; }
 falla() { echo "ERROR: $1" >&2; exit 1; }
 [[ " ${pasos[*]} " == *" $DESDE "* ]] || falla "paso desconocido: $DESDE (${pasos[*]})"
 [ -f "$L/linea.json" ] || falla "no hay $L/linea.json: primero la locución (paso 3)"
+# el sonido (la G desde el 54, sonido_g.py): la voz de linea.json tiene que ser la que pide guion.json, o la mezcla no
+# casaría con ella (la G mezcla con su final lineal la voz pausada y retiempada que deja locutar_frases.py)
+if [ -f "episodios/$CARPETA/guion.json" ]; then
+  pide=$("$PY" atomo/herramientas/sonido_g.py guion "episodios/$CARPETA/guion.json"); tiene=$("$PY" atomo/herramientas/sonido_g.py linea "$L/linea.json")
+  [ "$pide" = "$tiene" ] || falla "guion.json pide el sonido $pide y $L/linea.json es de $tiene: vuelve a locutar (paso 3)"
+  paso "sonido $tiene"
+fi
 mkdir -p atomo/build/salida
 
 if toca fundidos; then

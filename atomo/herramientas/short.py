@@ -10,11 +10,18 @@ efectos.wav. Escribe:
 - <salida>-es.m4a: la pista en español, de la misma duración, para subirla como pista de audio extra;
 - <salida>-en.srt y <salida>-es.srt: los subtítulos de cada idioma con los tiempos del Short.
 La imagen: cada plano recortado en cuadrado (1080×1080) donde hay más movimiento, en el centro, sobre el mismo plano
-ampliado, difuminado y oscurecido; sin letras (el canon del canal). El sonido: la mezcla «B» de montar-largo.sh (se lee de allí), con fundidos cortos en cada
-unión.
+ampliado, difuminado y oscurecido; sin letras (el canon del canal). El sonido: la mezcla del episodio, leída de
+montar-largo.sh, con fundidos cortos en cada unión: la «B» hasta el 53 (con su loudnorm de una pasada) y, desde el 54, la
+G (lo dice linea.json, 'sonido'; SONIDO=G|B lo fuerza), con su final lineal en dos pasadas sobre el Short
+(sonido_g.py). En las dos, el pico real del mp4 y del m4a queda en −2 dBTP o menos: si el AAC lo sube (el short1 del 53
+salió a −1,7), un limitador de pico real sobre la pista y se vuelve a codificar; si no hace falta, no se toca nada.
+Avisa si un corte (o su fundido) cae dentro de una palabra de linea.json (la española es la que se mueve: ZONOS3 y, en
+la G, el retiempo).
 """
-import os, re, shutil, subprocess, sys, tempfile
+import json, os, re, shutil, subprocess, sys, tempfile
 import numpy as np, soundfile as sf
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sonido_g import final_lineal, limitar_pico, linea_final, medir, sonido_linea
 
 D, tramos_txt, salida = sys.argv[1:4]
 # --x k=x,k=x: fija a mano la x (0–140, en el lienzo de 320) del recorte del plano k del Short (0 = el primero, -1 = el
@@ -27,6 +34,11 @@ montar = open(os.path.join(raiz, 'montar-largo.sh')).read()
 MUS = re.search(r'\[ -f "\$D/musica-banda.json" \] && MUS="([^"]+)"', montar).group(1)
 EFXF = re.search(r'EFXF="([^"]+)"', montar).group(1)
 LIM = re.search(r'(alimiter=[^,]+),loudnorm', montar).group(1)
+SONIDO = sonido_linea(json.load(open(f'{D}/linea.json')))
+if SONIDO == 'G':   # la G (desde el 54): la música y el alimiter a 192 kHz de montar-largo.sh, y el final lineal
+    MUS = re.search(r'^MUS_G="([^"]+)"', montar, re.M).group(1)
+    LIM = re.search(r'^LIM_G="([^"]+)"', montar, re.M).group(1)
+TP_MAX = -2.0       # el pico real del mp4 y del m4a, como mucho (paso 12b de la skill)
 
 def ganancia(voz):
     v, sr = sf.read(voz); v = v if v.ndim == 1 else v[:, 0]; w = int(.4 * sr)
@@ -36,20 +48,45 @@ def ganancia(voz):
 def corre(*a):
     subprocess.run(a, check=True)
 
+# 0. que ningún corte (ni su fundido) caiga dentro de una palabra: en el 53 la española se movía respecto a la inglesa
+def cortes_en_palabras():
+    pal = json.load(open(f'{D}/linea.json')).get('palabras', {})
+    avisos = []
+    for l in ('es', 'en'):
+        for w in pal.get(l, []):
+            for k, (t0, t1) in enumerate(tramos):
+                if w['f'] > t0 and w['i'] < t0 + FUNDE and t0 > 0:
+                    avisos.append(f"el corte de entrada {t0:.2f} s (tramo {k + 1}) cae {'dentro de' if w['i'] < t0 else 'en el fundido de'} "
+                                  f"«{w['p']}» ({l}, {w['i']:.2f}–{w['f']:.2f} s)")
+                if w['i'] < t1 and w['f'] > t1 - FUNDE:
+                    avisos.append(f"el corte de salida {t1:.2f} s (tramo {k + 1}) cae {'dentro de' if w['f'] > t1 else 'en el fundido de'} "
+                                  f"«{w['p']}» ({l}, {w['i']:.2f}–{w['f']:.2f} s)")
+    for a_ in avisos:
+        print(f'  AVISO: {a_}: mueve el corte', flush=True)
+    return avisos
+AVISOS_CORTE = cortes_en_palabras()
+
 tmp = tempfile.mkdtemp()
+FINALES = {}
 # 1. la mezcla completa de cada idioma (voz, música y efectos, como en el montaje), sin normalizar
 for l in ('en', 'es'):
     g = ganancia(f'{D}/voz-{l}.wav')
     corre('ffmpeg', '-y', '-loglevel', 'error', '-i', f'{D}/voz-{l}.wav', '-i', f'{D}/musica.wav', '-i', f'{D}/efectos.wav', '-filter_complex',
           f'[0:a]aresample=48000,aformat=sample_fmts=flt,volume={g}dB,pan=stereo|c0=c0|c1=c0,asplit=3[voz][llave][llave2];[1:a]{MUS}[fondo];'
-          f'[2:a]aresample=48000,{EFXF}[efx];[voz][fondo][efx]amix=inputs=3:duration=first:normalize=0,{LIM}[a]', '-map', '[a]', f'{tmp}/mezcla-{l}.wav')
+          f'[2:a]aresample=48000,{EFXF}[efx];[voz][fondo][efx]amix=inputs=3:duration=first:normalize=0,{LIM}[a]', '-map', '[a]',
+          *(['-c:a', 'pcm_f32le'] if SONIDO == 'G' else []), f'{tmp}/mezcla-{l}.wav')
     # 2. los tramos, con un fundido corto en cada unión, y la normalización final a −14 LUFS
     a, sr = sf.read(f'{tmp}/mezcla-{l}.wav'); trozos = []
     for t0, t1 in tramos:
         x = a[int(t0 * sr):int(t1 * sr)].copy(); n = int(FUNDE * sr)
         x[:n] *= np.linspace(0, 1, n)[:, None]; x[-n:] *= np.linspace(1, 0, n)[:, None]; trozos.append(x)
-    sf.write(f'{tmp}/corte-{l}.wav', np.concatenate(trozos), sr)
-    corre('ffmpeg', '-y', '-loglevel', 'error', '-i', f'{tmp}/corte-{l}.wav', '-af', 'loudnorm=I=-14:TP=-2:LRA=11', '-ar', '48000', f'{tmp}/short-{l}.wav')
+    if SONIDO == 'G':   # el final lineal en dos pasadas sobre el Short entero (una ganancia constante), como el episodio
+        sf.write(f'{tmp}/corte-{l}.wav', np.concatenate(trozos), sr, subtype='FLOAT')
+        FINALES[l] = final_lineal(f'{tmp}/corte-{l}.wav', f'{tmp}/short-{l}.wav', TP_MAX)
+        print(f"  {l}: {'' if FINALES[l]['normalizacion'] == 'linear' else 'AVISO: '}{linea_final(FINALES[l])}", flush=True)
+    else:
+        sf.write(f'{tmp}/corte-{l}.wav', np.concatenate(trozos), sr)
+        corre('ffmpeg', '-y', '-loglevel', 'error', '-i', f'{tmp}/corte-{l}.wav', '-af', 'loudnorm=I=-14:TP=-2:LRA=11', '-ar', '48000', f'{tmp}/short-{l}.wav')
 # 3. la imagen vertical: cada plano, recortado en cuadrado (1080×1080, el 56 % de la pantalla; elegido por el usuario el
 #    12/11/2026 con una muestra del 33, frente al 32 % del cuadro entero y a la columna 9:16, que perdía media acción)
 #    donde más movimiento hay, sobre el mismo plano ampliado, difuminado y oscurecido
@@ -105,9 +142,31 @@ for k, (a, b) in enumerate(segs):
               '-r', str(FPS), f'{tmp}/p{k}.mp4')
         partes.append(f"file '{tmp}/p{k}.mp4'")
 open(f'{tmp}/lista.txt', 'w').write('\n'.join(partes))
-corre('ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{tmp}/lista.txt', '-i', f'{tmp}/short-en.wav', '-map', '0:v', '-map', '1:a',
-      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-metadata:s:a:0', 'language=eng', '-shortest', '-movflags', '+faststart', f'{salida}.mp4')
-corre('ffmpeg', '-y', '-loglevel', 'error', '-i', f'{tmp}/short-es.wav', '-c:a', 'aac', '-b:a', '192k', f'{salida}-es.m4a')
+def codifica(l, wav):
+    if l == 'en':
+        corre('ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{tmp}/lista.txt', '-i', wav, '-map', '0:v', '-map', '1:a',
+              '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-metadata:s:a:0', 'language=eng', '-shortest', '-movflags', '+faststart', f'{salida}.mp4')
+        return f'{salida}.mp4'
+    corre('ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-c:a', 'aac', '-b:a', '192k', f'{salida}-es.m4a')
+    return f'{salida}-es.m4a'
+# el pico real, como mucho −2 dBTP en lo que se sube: el AAC lo sube unas décimas sobre el de la pista (el short1 del 53
+# salió a −1,7 con la «B»). Si pasa, un limitador de pico real sobre la pista con el techo bajado lo que sobra, y otra vez.
+# Si no pasa de −2, la pista va tal cual (los Shorts que ya cumplían salen idénticos).
+for l in ('en', 'es'):
+    wav = f'{tmp}/short-{l}.wav'
+    f = codifica(l, wav)
+    I, TP, _ = medir(f); techo = medir(wav)[1]
+    for intento in range(6):
+        if TP <= TP_MAX:
+            break
+        techo -= (TP - TP_MAX) + 0.2
+        limitar_pico(f'{tmp}/short-{l}.wav', f'{tmp}/short-{l}-lim.wav', techo)
+        wav = f'{tmp}/short-{l}-lim.wav'
+        f = codifica(l, wav)
+        I, TP, _ = medir(f)
+        print(f'  {l}: el pico real pasaba de {TP_MAX} dBTP: limitador de pico real a {techo:.2f} dBFS → {I} LUFS, {TP} dBTP', flush=True)
+    estado = 'ok  ' if abs(I + 14) <= 0.5 and TP <= TP_MAX else 'MAL '
+    print(f'  {estado} {os.path.basename(f)}: {I} LUFS, pico real {TP} dBTP (−14 ±0,5; ≤ {TP_MAX:g})', flush=True)
 # 4. los subtítulos de cada idioma, con los tiempos del Short
 def lee(f):
     b = re.split(r'\n\s*\n', open(f, encoding='utf-8').read().strip())
@@ -130,4 +189,5 @@ for l in ('en', 'es'):
     open(f'{salida}-{l}.srt', 'w', encoding='utf-8').write('\n'.join(cues))
 shutil.rmtree(tmp, ignore_errors=True)   # las mezclas temporales ocupan ~230 MB por Short (se acumulaban en /tmp)
 dur = sum(t1 - t0 for t0, t1 in tramos)
-print(f'{salida}.mp4: {dur:.1f} s, 1080×1920, voz inglesa; {salida}-es.m4a; subtítulos en y es ({n - 1} en español)')
+print(f'{salida}.mp4: {dur:.1f} s, 1080×1920, voz inglesa; {salida}-es.m4a; subtítulos en y es ({n - 1} en español); sonido {SONIDO}'
+      + (f'; {len(AVISOS_CORTE)} AVISOS de corte dentro de una palabra (arriba)' if AVISOS_CORTE else ''))

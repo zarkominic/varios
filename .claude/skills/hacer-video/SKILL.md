@@ -36,6 +36,18 @@ ahorrar tiempo bajarlo por ninguna circunstancia».
     fuertes que otras»;
   - **la voz española «B»:** cada frase entera de una vez y sin estirar con rubberband (`locutar_frases.py`, `ENTERA`):
     partida en las comas y estirada «se entrecorta».
+  - **la G (canon desde el 54; el usuario, 13/12/2026, de oído entre siete muestras del 53, A–G: «Déjala para
+    siguientes»),** tras su queja con la pista española del 53 («para, arranca», «parece que se acerca al micro, como
+    que se acopla por volumen»). Tres cambios: la voz española pausada y retiempada (abajo, «El ritmo de la
+    narración»); en `montar-largo.sh`, la música a −7,7 dB (antes −9) con release 2000 (antes 700) y el resto igual; y
+    el **final lineal** (`sonido_g.py final`: loudnorm en dos pasadas sobre la pista entera, una ganancia constante, en
+    vez del de una pasada, que subía y bajaba la mezcla). Las dos pistas igual, y los Shorts con ella. **Nadie la
+    activa:** `locutar_frases.py` la pone si el `numero` de `guion.json` es 54 o más (o si el guion dice
+    `'sonido': 'G'`; `'sonido': 'B'` la quita) y la apunta en `linea.json`, de donde la leen `montar-largo.sh` y
+    `short.py`; `producir.sh` para si los dos no casan. **El 53 y los anteriores no cambian**: remontados con las
+    herramientas nuevas salen idénticos (el mp3 byte a byte y el audio del mp4 paquete a paquete, comprobado el 13/12/2026). En el 53 con la G: +2,86/+2,87 dB
+    constantes, −14,0 LUFS, −3,1 dBTP (mp3) y −2,5 (AAC). Lo que no arregla: la música aún cae ~13 dB en 100 ms al volver
+    la voz, y la música sola queda 3–4 dB por debajo de la de antes.
 - **El ritmo de la narración (canon desde el 45, el usuario el 21/11/2026: «reduce la velocidad a como estaba antes, en
   ambos idiomas»):** en `hacer_guion.py`, inglés a `velocidad` 0,95 y español sin `ritmo` (ZONOS3 a su velocidad natural,
   ~18 bytes/s), como en el 43. En el 44 se probó inglés a 1,045 y español con `'ritmo': 'igualar'` (hasta 21 bytes/s), y
@@ -43,6 +55,23 @@ ahorrar tiempo bajarlo por ninguna circunstancia».
   se quedan (el usuario las pidió aparte: «que no haya esas pausas largas de silencio entre escenas»):
   `'pausas': {'respiro': 0.15, 'parrafo': 0.4, 'acto': 0.5, 'entrada': 0.2, 'salida': 0.25}`. Aun así, revisa el final
   de cada frase española (un clip que acaba en seco, o una última palabra que Whisper no oye entera) antes de entregar.
+  **Desde el 54, la voz española de la G** (elegida de oído por el usuario el 13/12/2026, «Déjala para siguientes»; el
+  53 y los anteriores, como estaban): hasta el 53 el español terminaba cada párrafo 5–8 s antes que el inglés y se
+  quedaba en silencio (en el 53, 31 huecos, 183,7 s). `locutar_frases.py` lo hace solo, sin `ritmo` en `voces` (sigue
+  prohibido el `'igualar'` del 44) y con `parrafo_entero`:
+  - cada párrafo se locuta primero a su velocidad natural, como siempre; si dura menos que su inglés menos 1,5 s, se pide
+    a ZONOS3 **más despacio** con `--speaking-rate` (bytes UTF-8/s) en dos rondas: la fórmula directa
+    (bytes / duración, entre 15,5 y 18,2) y otra calibrada con lo que salió (Rodrigo habla 1,0–1,4 B/s más rápido de lo
+    pedido y solo hay 30 casillas de ritmo, sacadas del gguf). Vale una toma que **no pase la duración inglesa y no vaya
+    más rápida que la natural**, nunca pedida por debajo de 14,4 (lo más lento que se ha oído); se elige la de la segunda
+    ronda sin fallos nuevos de Whisper, sin saltos de más de 3 dB de graves entre oraciones y con el balance de graves
+    más cerca de la mediana del episodio (el «se acerca al micro»); si todas tienen fallos nuevos, la natural. Si el
+    español ya es más largo, va como siempre;
+  - después, el **retiempo** (`retiempo.py`) reparte el silencio que sobra al final de cada párrafo entre sus pausas de
+    oración (hasta 1,1 s) y delante y detrás del párrafo; las palabras y los subtítulos españoles siguen los tiempos
+    nuevos. La línea de tiempo no se mueve: manda el inglés.
+  En el 53 (P12–P16): pedido 14,4–15,7, real 16,2–17,0 B/s frente al natural 17,3–19,2; huecos de 3,25 / 1,86 / 2,65 s en
+  vez de 7,8 / 3,4 / 5,1 / 8,4, y el español a 0,93 s de media del dibujo [Seguro].
 - **La música con instrumentos sampleados (canon desde el 44, elegido de oído por el usuario el 20/11/2026):** en
   `plan.py`, `BANDA` lleva `'sampleado': True` y una `'paleta'` propia del episodio (qué instrumento hace de solista, de
   color, de metal, de aire…; los nombres, en `atomo/herramientas/sonido/tramo_sf.py`). Dos episodios seguidos no
@@ -299,8 +328,11 @@ tiempo deja el hueco. Las descripciones llevan la línea de voz sintética (paso
    `python3 atomo/herramientas/marcas-provisionales.py episodios/<carpeta>/guion.json atomo/plato/escenas/marcas-<ep>.json`
    (en el 11 se desvió un +4,6 % en total). Se pueden subir con el resto. Hazlo ANTES de lanzar la voz: la locución las
    sustituye por las reales al acabar, y la herramienta no pisa unas marcas reales.
-4. Lanza la locución con Bash en segundo plano (`run_in_background`, `timeout` 3600000). Tarda unos 40 minutos y deja
-   los clips en caché. Mientras tanto, sigue con los pasos 4–6:
+4. Lanza la locución con Bash en segundo plano (`run_in_background`, `timeout` 7200000). Tarda unos 40 minutos y deja
+   los clips en caché; desde el 54, con la G, de 45 min a 1,5 h más [Probable]: cada párrafo español corto se vuelve a
+   locutar 4–6 veces (dos rondas de dos o tres tomas) y pasa por Whisper (13–14 s por toma con Whisper en párrafos de
+   17–22 s, medido el 14/12/2026 [Seguro]). Si se corta, se relanza igual: lo hecho está en la caché. Mientras tanto,
+   sigue con los pasos 4–6:
 
    ```
    VOZ=$(bash atomo/herramientas/preparar-voz.sh) && cd atomo && $VOZ/venv/bin/python herramientas/locutar_frases.py ../episodios/<carpeta>/guion.json build/largo/<ep> $VOZ/modelos --marcas plato/escenas/marcas-<ep>.json
@@ -310,7 +342,14 @@ tiempo deja el hueco. Las descripciones llevan la línea de voz sintética (paso
    nombres escritos a la española es normal. Apunta las frases dudosas para que el usuario las escuche. Cuando la voz
    quede bien, guarda las pronunciaciones nuevas para los siguientes:
    `python3 atomo/herramientas/pronuncia.py episodios/<carpeta>/guion.md --anadir`.
-6. El español sale con la frase entera y sin estirar (desde el 16). Si una frase española es más larga que la inglesa,
+6. **Con la G (desde el 54)**, el log trae una línea `G <escena> frase <n>: natural → elegida s (inglés …; B/s …, pedido
+   …, toma …)` por párrafo y `retiempo de la voz es: …`; `informe.json` lleva en cada clip español la clave `g` (natural,
+   inglés, rondas y la elegida) y `retiempo-es.json` los huecos antes y después. Mira tres cosas: que ninguna elegida
+   pase su inglés ni vaya más rápida que la natural (lo garantiza la herramienta; míralo igual), que ninguna toma con
+   `⚠` tenga un fallo nuevo de verdad (en el 53, «Efestión» oído «se festión» era el control; a 14,4 una toma de prueba
+   se inventó «bueno, nos vemos en el próximo video» y el control la descartó) y que `linea.json` lleve `"sonido": "G"`.
+   Para locutar un 54 o posterior como hasta el 53, `'sonido': 'B'` en `hacer_guion.py` (y preguntar antes: es canon).
+7. El español sale con la frase entera y sin estirar (desde el 16). Si una frase española es más larga que la inglesa,
    la línea de tiempo deja el hueco; con Kokoro (hasta el 36) no se aceleraba más allá de 1,10, y ZONOS3 no se acelera. Para rehacer el español de
    un episodio YA montado sin mover el vídeo: `$VOZ/venv/bin/python atomo/herramientas/revocear-otro.py
    atomo/build/largo/<ep> episodios/<carpeta>/guion.json` (solo para episodios de Kokoro, hasta el 36: acelera con su velocidad, como mucho
@@ -563,7 +602,14 @@ bash atomo/herramientas/producir.sh <ep> <carpeta> <pref>
   fotogramas. Con `--faltan` solo dibuja lo que falte: es para seguir un render que se cortó sin que nada cambiara
   entre medias;
 - **efectos** y **banda**;
-- **montar**: monta con `montar-largo.sh` y comprueba que el mp4 y el mp3 son de ahora;
+- **sonido** (antes de nada): que `linea.json` es de la locución que pide `guion.json` (la G desde el 54; si no casan,
+  para y hay que volver a locutar);
+- **montar**: monta con `montar-largo.sh` y comprueba que el mp4 y el mp3 son de ahora. Con la G, cada pista pasa por la
+  premezcla entera y el final lineal: imprime `final lineal: linear (ganancia constante +x dB)` y deja
+  `<ep>/final-en.json` y `final-es.json`. Si dice `AVISO … RESPALDO`, loudnorm no pudo ir lineal y se usó una ganancia
+  fija con un limitador de pico real: mira el JSON antes de seguir. Para comprobar el sonido sin fotogramas:
+  `SOLO_AUDIO=1 PYTHON=$VOZ/venv/bin/python bash atomo/herramientas/montar-largo.sh <carpeta> <salida>` (deja
+  `<salida>-en.m4a` en vez del mp4);
 - **miniatura**;
 - **control**:
   - el sonido, con `medir-sonido.py`: −14 LUFS, el pico, la densidad de efectos en las dos pistas y la música en cada
@@ -612,7 +658,11 @@ aquí, con los fotogramas del render todavía en disco.
    - `-es.m4a`: la pista en español, con la misma duración;
    - `-en.srt` y `-es.srt`: los subtítulos con los tiempos del Short.
 
-   La mezcla es la «B» y se lee de `montar-largo.sh`. Si los fotogramas ya se borraron, primero:
+   La mezcla es la del episodio y se lee de `montar-largo.sh`: la «B» hasta el 53 y la G desde el 54 (con su final lineal
+   sobre el Short; lo dice `linea.json`). `short.py` deja él solo el pico real del mp4 y del m4a en −2 dBTP o menos (si
+   el AAC lo sube, pasa un limitador de pico real y vuelve a codificar: el short1 del 53 salió a −1,7) y **avisa si un
+   corte o su fundido cae dentro de una palabra** (`AVISO: el corte de salida … cae en el fundido de «Alejandro.» (es…)`):
+   con un aviso, mueve el corte y vuelve a sacarlo. Si los fotogramas ya se borraron, primero:
    `node atomo/herramientas/render-escenas.mjs atomo/build/largo/<ep> --solo <ids>`.
 3. **La miniatura vertical** de cada Short va en `atomo/plato/escenas/<pref>-short<N>-miniatura.html`.
    - Partes de `dc-short1-miniatura.html` y dibujas en el lienzo de siempre, pero todo lo que cuenta va en la columna
