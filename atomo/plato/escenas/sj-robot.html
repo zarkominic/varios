@@ -35,8 +35,9 @@
 //    y viene con sus pulsos a los dos lados («pulses») y las franjas del fondo se dibujan detrás; Atom, de pie abajo a la
 //    izquierda, señala los pulsos y luego los ecos.
 // 7. ⏸ «and anything sticking up casts a shadow, like a tree at sunset» — el fondo de 200 m: el ROV pasa con su foco y
-//    el fondo queda en penumbra fuera de su charco de luz, y la cesta, las rocas y los barriles echan sombras largas que
-//    giran con él; Atom planta un arbolito delante de la cesta («tree») y su sombra se alarga hacia él («sunset»).
+//    el fondo queda en penumbra fuera de su charco de luz, y la cesta, las rocas y los barriles echan las sombras que
+//    pinta el decorado (b_sombrasFoco), que giran con él; Atom planta un arbolito delante de la cesta («tree») y su
+//    sombra, con la misma luz, se alarga hacia él («sunset»).
 // 8. ⏸ GAG DEL CORTACÉSPED: «and since each pass covers only a strip, it sweeps back and forth, like mowing a lawn» —
 //    a ras del fondo, junto a la sombra de la roca: Atom empuja un cortacésped y deja su franja rayada; en «back and
 //    forth» lo rodea y corta otra franja delante, de vuelta; al fondo, el robot hace lo mismo; en «lawn», Atom, orgulloso.
@@ -48,8 +49,9 @@
 // 11. «Bronze survives seawater far better than iron» — la cesta de dragado de hierro, oxidada: el grillete de bronce
 //    de la cadena brilla («Bronze»); en «iron» se suelta un barrote podrido y cae en una nube de óxido; el cangrejo sale.
 // 12. «so those dolphins could be matched to the records of the San José's cannons» — la mesa de la casa a la luz de la
-//    vela: el pliego viejo con el dibujo del cañón y su delfín; una mano (jersey) trae la foto del fondo y la deja al
-//    lado («matched»); dos círculos rojos rodean los dos delfines, el «=» y en «cannons» la marca de visto.
+//    vela (la sombra del visillo en la pared, la del decorado): el pliego viejo con el dibujo del cañón y su delfín; una
+//    mano (jersey) trae la foto del fondo y la deja al lado («matched»); dos círculos rojos rodean los dos delfines, el
+//    «=» y en «cannons» la marca de visto.
 // 13. «and later gold coins minted in Lima in 1707 backed it up» (barra 2025: el estudio de las monedas es de 2025) —
 //    la bandeja del laboratorio: la lupa de brazo baja sobre la moneda de Lima («gold coins»), que se ve grande con su
 //    cruz; en «1707» se escribe la cifra en una etiqueta nueva; en «backed» cae el visto verde.
@@ -58,7 +60,8 @@
 //    dispara; el público aplaude en «galleon».
 // 15. «And the old question comes back stronger than ever, because the treasure is no longer a legend, but a place» —
 //    la carta se abre en corte por primera vez; un «?» sube del galeón partido y crece en «stronger»; en «place» cae y se
-//    hace un punto de luz que se queda sobre el galeón.
+//    hace el punto de luz del decorado (o.punto de la carta en corte: fogonazo, halo y dos ondas, recortado a la lámina)
+//    que se queda latiendo sobre el galeón.
 import * as T from '/atomo/plato/escenas/sj-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 const { E, R, M } = await T.preparar('sj-robot');
@@ -299,17 +302,17 @@ const arbolito = (x, y, k, t) => { if (k <= 0) return; const s = k; x = Math.rou
 const p7 = (t) => {
   const v = 0.86 * tramo(t, P7 - 0.3, P8), arbol = F(0.691), tarde = F(0.704);
   const g = T.fondoMar(R, t, { encuadre: 'somero', rov: v });
-  const [lx, ly] = g.rov;
-  // las sombras largas de lo que sobresale, opuestas al foco
+  // el decorado ya pinta el charco de luz del foco y las sombras de la cesta, las rocas y los barriles (b_sombrasFoco,
+  // desde el centro del charco, x del ROV + 14); la escena solo añade la del arbolito, con la misma luz
+  const [lx, ly] = g.rov, cx = lx + 14;
   T.fondoMarDelante(R, t, { encuadre: 'somero' });
   pausa(0.35);
   // fuera del charco de luz del ROV, el fondo se queda en penumbra (así se leen la luz que pasa y las sombras)
   for (let y = 112; y < 180; y++) for (let x = 0; x < 320; x++) { const d = Math.hypot((x - lx) / 1.7, (y - 150) * 1.2), f = Math.min(0.45, Math.max(0, (d - 50) / 150) * 0.45); if (f > 0.02) osc(x, y, f, hex('#06101c')); }
-  for (const [bx, by, w, h, gr] of [[30, 160, 16, 12, 0], [274, 156, 18, 14, 0], [122, 134, 14, 10, 0], [96, 148, 8, 10, 0], [232, 138, 8, 10, 0], [172, 156, 40, 24, 6]]) sombraLarga(bx, by, w, h, lx, ly, 0.8, 120, gr);
   motas(t, 7, 10);
   // Atom trae el arbolito, lo planta en «tree» y su sombra se alarga en «sunset»
   const planta = t > arbol, ax = 100, S = 158, tx = 132;
-  if (planta) { const k = Math.min(1, (t - arbol) / 0.25) * 1.4; sombraLarga(tx, S + 1, 10, 22 * k, lx, ly - 30, 0.9, 130, 3); arbolito(tx, S, k, t); for (let i = -5; i <= 5; i++) osc(tx + i, S + 1, 0.4); }
+  if (planta) { const k = Math.min(1, (t - arbol) / 0.25) * 1.4; sombraLarga(tx, S + 1, 10, 22 * k, cx, ly - 30, 0.9, 130, 3); arbolito(tx, S, k, t); for (let i = -5; i <= 5; i++) osc(tx + i, S + 1, 0.4); }
   const r = atom(ax, S, t, { s: 2, dir: 1, pose: !planta ? 'sostiene' : t > tarde && t < tarde + 1.2 ? 'senala' : 'quieto', cara: t > tarde ? 'sonrisa' : 'normal', habla: voz(t) });
   if (!planta) arbolito(r.mano[0] + 3, r.mano[1] + 6, 1, t);
 };
@@ -417,9 +420,8 @@ const p11 = (t) => {
 // ── 12 · la casa a la luz de la vela: el pliego del cañón y la foto del fondo, frente a frente ──
 const p12 = (t) => {
   const trae = tramo(t, P12 + 0.25, D(0.615)), suelta = tramo(t, D(0.625), D(0.66)), registros = D(0.648), canones = D(0.721);
+  // el decorado ya pinta la sombra del visillo que mece el aire en el hueco de luz del balcón (b_mesaCasa)
   T.cadiz(R, t, { encuadre: 'casa', camara: 'cerca', carta: 1, luz: 'tarde' });
-  // la sombra del visillo que mece el aire, en el borde del hueco de luz del balcón (la pared de arriba)
-  for (let y = 2; y < 60; y++) { const xe = 172 + y * 0.4 + Math.sin(t * 1.3 + y * 0.09) * 5; for (let x = Math.round(xe); x < xe + 10; x++) if (bay(x, y) < 0.55) osc(x, y, 0.1, hex('#5a3a24')); }
   // el pliego viejo con el dibujo a tinta del cañón y su delfín (en el cascabel)
   const px0 = 92, py0 = 112, px1 = 168, py1 = 152, tin = hex('#3a2a1e'), pap = hex('#e8d8b0'), papS = hex('#c0a878');
   R.poligono([[px0 + 3, py0 + 1], [px1, py0], [px1 + 3, py1], [px0, py1 + 1]], K);
@@ -498,17 +500,16 @@ const p14 = (t) => {
 
 // ── 15 · la carta se abre en corte por primera vez; el «?» se hace un punto de luz en el galeón ──
 const p15 = (t) => {
-  const abre = ease(tramo(t, P15 + 0.1, A(0.70))), q0 = A(0.574), fuerte = A(0.678), leyenda = A(0.904), sitio = A(0.962);
-  const g = T.carta(R, t, { encuadre: 'corte', abre });
+  const abre = ease(tramo(t, P15 + 0.1, A(0.70))), q0 = A(0.574), fuerte = A(0.678), sitio = A(0.962);
+  // en «place» se enciende el punto de luz del decorado (fogonazo, halo que late y dos ondas), recortado a la lámina; a
+  // ritmo lineal, para que el fogonazo (punto 0,15–0,55) caiga justo en la palabra, cuando se apaga el «?»
+  const punto = Math.max(0, Math.min(1, (t - sitio + 0.12) / 0.6));
+  const g = T.carta(R, t, { encuadre: 'corte', abre, punto });
   T.cartaDelante(R, t, { encuadre: 'corte', abre });
   const [gx, gy] = g.galeon ?? [240, 165];
-  // el «?» que sube del galeón y crece; en «place» cae y se enciende
-  if (t > q0 && t < sitio) { const sube = ease(tramo(t, q0, q0 + 0.8)), esc = t > fuerte ? 3 : 2, cae = ease(tramo(t, sitio - 0.5, sitio)), y = Math.round(lerp(gy - 8, 96, sube) + cae * (gy - 104) + Math.sin(t * 3) * 2);
+  // el «?» que sube del galeón y crece; en «place» cae hasta el galeón (el pie justo encima, sin pisar el marco) y se apaga
+  if (t > q0 && t < sitio) { const sube = ease(tramo(t, q0, q0 + 0.8)), esc = t > fuerte ? 3 : 2, cae = ease(tramo(t, sitio - 0.5, sitio)), y = Math.round(lerp(gy - 8, 96, sube) + cae * (gy - 117) + Math.sin(t * 3) * 2 * (1 - cae));
     R.icono('?', gx - 3 * esc, y, hex('#ffd34a'), K, esc); }
-  if (t > sitio) { const k = t - sitio, pul = 0.5 + 0.5 * Math.sin(t * 5);
-    if (k < 0.5) R.disco(gx, gy, Math.round(12 * (1 - k * 2)) + 2, hex('#fff6c0'));
-    for (let j = 0; j < 2; j++) { const rr = ((k * 18 + j * 9) % 18) + 3; for (let a = 0; a < Math.PI * 2; a += 0.12) R.pset(Math.round(gx + Math.cos(a) * rr), Math.round(gy + Math.sin(a) * rr * 0.6), hex('#ffd34a')); }
-    R.disco(gx, gy, 3, K); R.disco(gx, gy, 2, hex('#ffd34a')); R.pset(gx, gy, hex('#ffffff')); if (pul > 0.5) chispa(gx, gy - 1, 3, hex('#fff6c0')); }
 };
 
 const efectos = [

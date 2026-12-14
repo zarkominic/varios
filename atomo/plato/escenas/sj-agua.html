@@ -25,14 +25,16 @@
 //    Aduana: en «warnings» se abre la puerta y entra el mensajero con la carta lacrada; en «English warships» la alza y
 //    los cuatro se sorprenden; en «votes» tres levantan la mano y el cuarto duda; Santillán, junto a la ventana, se
 //    vuelve a mirarlos y en «first» vuelve a mirar al mar.
-// 5. «But the decision is Santillán's alone, and, trusting his cannons» — la ventana de la Aduana: Santillán solo, con
-//    el bastón; en «alone» da dos pasos a la luz, en «trusting» coge el catalejo y en «cannons» mira: en la vista, las
-//    portas de su San José destellan una a una.
+// 5. «But the decision is Santillán's alone, and, trusting his cannons» — la ventana de la Aduana: Santillán solo cruza
+//    la sala hasta la luz y en «alone» se planta junto al alféizar; en «trusting» alarga el brazo y saca el catalejo de
+//    su estuche (el del decorado, que queda vacío: o.catalejo false), se lo lleva al ojo y en «cannons» mira: en la
+//    vista, las portas de su San José destellan una a una.
 // 6. «and fearing the English will gather more ships, he sails.» — la mesa del estudio: tres fichas inglesas frente al
 //    galeón; en «gather more ships» brotan otras tres (seis); Atom, al doble, se sorprende, en «he» gira la ficha del
 //    galeón y en «sails» la empuja hacia ellas.
 // 7. «So on May 28th, 1708, with barely any wind,» — a ras de agua, la proa del San José: el agua como un espejo; el
-//    ancla sube goteando del fondo hasta la serviola; en «barely any wind» la bandera cuelga y una pluma cae recta.
+//    ancla de leva (la del decorado, o.ancla) arranca de la arena, sube por el escobén soltando burbujas, rompe el agua
+//    y queda colgada chorreando; en «barely any wind» la bandera cuelga y una pluma cae recta.
 // 8. «rowboats tow the fleet's three great galleons out of the bay.» — el remolque desde el agua: el bote con cuatro
 //    remeros (el de popa, el patrón, marca la boga y en «three great galleons» señala los otros dos), la cuerda tensa hasta
 //    la proa; detrás, otros botes tiran de los otros dos galeones; todos avanzan despacio hacia la boca.
@@ -191,19 +193,26 @@ const p4 = (t) => {
   if (ex > 0) R.icono('!', rd(mx) + 4, rd(118 - ex * 6), hex('#ffd34a'), hex('#1a1424'), 2);
 };
 
-// 5 · la ventana: Santillán solo, el catalejo
+// 5 · la ventana: Santillán solo saca el catalejo del estuche del alféizar y mira sus cañones
 const SOLO = J(0.3346), CONF = J(0.3759), CANON = J(0.418);
 const p5 = (t) => {
-  const o = { encuadre: 'aduana', camara: 'cerca' };
+  // cruza hasta la luz (llega en «alone»), alarga el brazo al estuche en «trusting», lo coge y se lo lleva al ojo
+  const paso = tramo(t, P5 + 0.3, SOLO + 0.2), sx = lerp(104, 146, ease(paso));
+  const alarga = ease(tramo(t, CONF - 0.25, CONF + 0.05)), cogido = t >= CONF + 0.05, mira = ease(tramo(t, CONF + 0.1, CONF + 0.5));
+  const o = { encuadre: 'aduana', camara: 'cerca', catalejo: !cogido };
   const r = T.portobelo(R, t, o);
-  // en el alféizar, el estuche abierto del catalejo (forrado de rojo), ya vacío: Santillán lo lleva en la mano
-  { const K = hex('#1a1424'); R.rect(161, 124, 188, 129, K); R.rect(162, 125, 187, 128, hex('#6a3a1c')); R.rect(163, 125, 186, 127, hex('#8a1e24')); R.rect(164, 126, 185, 126, hex('#b8323a')); R.rect(162, 121, 187, 123, K); R.rect(163, 121, 186, 122, hex('#8a5428')); }
-  const mira0 = tramo(t, SOLO + 0.8, SOLO + 1.0) * (1 - tramo(t, CONF - 0.2, CONF)), sdir = mira0 > 0 ? -1 : 1;
-  const paso = tramo(t, P5 + 0.3, SOLO - 0.1) + tramo(t, CONF, CONF + 0.6), sx = lerp(104, 140, ease(paso / 2));
-  const mira = tramo(t, CONF + 0.05, CONF + 0.45);
-  const sost = sdir > 0 ? [rd(sx) + 5 + rd(mira * 4), rd(lerp(150, 140, mira))] : true;
-  const ra = act(EL.santillanSJ, sx, 158, t, { dir: sdir, anda: (paso > 0 && paso < 1) || (paso > 1 && paso < 2), sostiene: sost });
-  if (ra?.mano) T.c_gag(R, rd(ra.mano[0]), rd(ra.mano[1]), t, { que: 'catalejo', ang: sdir > 0 ? 0.5 * mira : 0, dir: sdir, brillo: mira >= 1 && Math.sin(t * 5) > 0 ? 1 : 0 });
+  // la mano: de junto al pecho al catalejo del estuche (r.catalejo: x 150–170 sobre el alféizar) y, ya cogido, arriba
+  const cat = r.catalejo ?? [160, 141], coge = [cat[0] - 3, cat[1]], hombro = [rd(sx) + 5, 147];
+  const sost = alarga <= 0 ? null : !cogido ? [rd(lerp(hombro[0] + 4, coge[0], alarga)), rd(lerp(152, coge[1], alarga))]
+    : [rd(lerp(coge[0], hombro[0] + 5, mira)), rd(lerp(coge[1], 138, mira))];
+  const ra = act(EL.santillanSJ, sx, 158, t, sost ? { dir: 1, sostiene: sost } : { dir: 1, anda: paso > 0 && paso < 1, sinObjeto: true });
+  if (cogido && ra?.mano) {
+    // el catalejo en la mano: sale del estuche justo donde estaba (la mano en su tramo de en medio, sin pisar la cara) y
+    // sube apuntando al San José hasta el ojo; al mirar, tiembla un pelo
+    const ang = mira * (0.42 + Math.sin(t * 1.7) * 0.02 * mira);
+    const cx = lerp(cat[0], ra.mano[0] + 1, mira), cy = lerp(cat[1], ra.mano[1] - 2, mira);
+    T.c_gag(R, rd(cx), rd(cy), t, { que: 'catalejo', ang, dir: 1, brillo: mira >= 1 && Math.sin(t * 5) > 0 ? 1 : 0 });
+  }
   // en «cannons», las portas del San José destellan una a una, recortadas a la ventana
   const [vx0, vy0, vx1, vy1] = r.ventana ?? [156, 51, 292, 129], sj = r.sanJose ?? [212, 110];
   R.recorte([vx0, vy0, vx1, vy1]);
@@ -240,35 +249,15 @@ const p6 = (t) => {
   T.AT.atom(R, ax, 150, t, { s: 2, dir: 1, pose, cara: t > MAS - 0.3 && t < HE ? 'sorpresa' : t > ZARPA + 0.9 ? 'sonrisa' : 'normal' });
 };
 
-// 7 · a ras de agua: el ancla de leva sube goteando por el escobén; sin viento
+// 7 · a ras de agua: el ancla de leva (la del decorado) sube goteando por el escobén; sin viento
 const MAYO = J(0.6863), POCO = J(0.8102);
-// el ancla con la cruz en (x, y): la caña, el arganeo, el cepo, los brazos y las uñas; bajo el agua, teñida de mar
-const ancla = (x, y, agua) => { const K = hex('#1a1424'), H = ['#2e2e38', '#4a4a56', '#6e6e7c', '#9a9aa8'].map(hex), MAR = hex('#2a8aa0');
-  const ps = (px, py, c) => { if (py > agua) { const m = R.pget(px, py); c = (0xff000000 | (rd(((c >> 16) & 255) * 0.5 + ((MAR >> 16) & 255) * 0.5) << 16) | (rd(((c >> 8) & 255) * 0.5 + ((MAR >> 8) & 255) * 0.5) << 8) | rd((c & 255) * 0.5 + (MAR & 255) * 0.5)) >>> 0; } R.pset(px, py, c); };
-  for (let j = 0; j <= 22; j++) { ps(x - 2, y - j, K); ps(x + 2, y - j, K); ps(x - 1, y - j, H[2]); ps(x, y - j, H[1]); ps(x + 1, y - j, H[0]); }
-  for (let i = -3; i <= 3; i++) { ps(x + i, y - 26, K); ps(x + i, y - 22, K); } for (const i of [-3, 3]) for (let j = 23; j <= 25; j++) ps(x + i, y - j, K); ps(x - 2, y - 25, H[3]);
-  for (let i = -8; i <= 8; i++) { ps(x + i, y - 19, K); ps(x + i, y - 17, K); ps(x + i, y - 18, i < 0 ? H[3] : H[2]); }
-  for (let i = -9; i <= 9; i++) { const yy = y - rd(Math.max(0, 9 - Math.abs(i)) * 0) - rd((Math.abs(i) / 9) ** 2 * 8); ps(x + i, yy + 1, K); ps(x + i, yy, H[1]); ps(x + i, yy - 1, H[2]); ps(x + i, yy - 2, K); }
-  for (const sx of [-1, 1]) for (let j = 0; j < 5; j++) for (let i = 0; i <= 4 - j; i++) ps(x + sx * (9 - i + 1), y - 8 - j + 1, j === 0 || i === 4 - j ? K : H[2]); };
 const p7 = (t) => {
-  const o = { encuadre: 'bahia', camara: 'cerca', varada: 0 };
+  // el ancla arranca de la arena, sube por el escobén (74, 54), rompe el agua (en el «chof») y queda colgada chorreando:
+  // el cable, la nube de arena, las burbujas, la espuma y las gotas las pinta el decorado con o.ancla
+  const sube = ease(tramo(t, P7 + 0.25, POCO - 0.25));
+  const o = { encuadre: 'bahia', camara: 'cerca', varada: 0, ancla: sube };
   const r = T.cartagena(R, t, o);
-  const agua = r.agua ?? 92, hx = 80, hy = 60;
-  // el escobén en la amura: el agujero con su labio de bronce y el churrete de óxido
-  for (let j = 4; j < 20; j++) if (j % 4) R.pset(hx + (j % 2), hy + j, hex('#8a4a22'));
-  R.disco(hx, hy, 4, hex('#1a1424')); R.disco(hx, hy, 3, hex('#b8863a')); R.disco(hx, hy, 2, hex('#0e0a10'));
-  // sube desde la arena hasta quedar colgada bajo el escobén
-  const sube = ease(tramo(t, P7 + 0.25, POCO - 0.25)), ay = rd(lerp(162, hy + 30, sube));
-  // el cable, de cáñamo, mojado por debajo del agua
-  for (let y = hy + 3; y <= ay - 26; y++) { R.pset(hx, y, y > agua ? hex('#3a5a50') : hex('#6a4a28')); R.pset(hx + 1, y, y > agua ? hex('#2a4a44') : hex('#a8803e')); if (y % 3 === 0) R.pset(hx + (y % 2), y, hex('#1a1424')); }
-  // la nube de arena al arrancar del fondo
-  const ar = tramo(t, P7 + 0.2, P7 + 1.4); if (ar > 0 && ar < 1) for (let k = 0; k < 18; k++) { const an = hh(k, 7, 1) * Math.PI, rr = 3 + ar * (6 + hh(k, 7, 2) * 10); R.pset(rd(hx + Math.cos(an) * rr * 1.6), rd(163 - Math.sin(an) * rr * 0.8), k % 3 ? hex('#d8cc98') : hex('#bfb27a')); }
-  ancla(hx, ay, agua);
-  // al romper el agua: la espuma alrededor y los anillos; fuera, chorrea
-  const asoma = ay - 26 < agua && ay > agua - 8;
-  for (let k = 0; k < 3; k++) { const f = ((t * 0.8 + k / 3) % 1), rr = 2 + f * 9; if (f > 0.92) continue; for (let i = -rr; i <= rr; i++) if ((rd(i) & 1) === 0) R.pset(rd(hx + i), agua - 1, hex('#e8f8ff')); }
-  if (asoma) for (let i = -10; i <= 10; i += 2) R.pset(hx + i, agua - 1 - (Math.abs(i) < 4 ? 1 : 0), hex('#ffffff'));
-  if (ay < agua + 4) for (let k = 0; k < 6; k++) { const f = ((t * 2.0 + k * 0.29) % 1), x0 = hx + [-9, -5, 0, 4, 9, 1][k], y0 = ay + (Math.abs(x0 - hx) > 6 ? -7 : 1), dy = rd(f * Math.max(2, agua - y0)); if (y0 + dy < agua) R.pset(x0, y0 + dy, hex('#bfeaff')); }
+  const agua = r.agua ?? 92;
   // sin viento: la pluma que cae recta y se posa en el agua (en «barely any wind»)
   const pl = tramo(t, POCO - 1.0, POCO + 0.9), py = rd(lerp(30, agua - 1, pl)), pxp = rd(196 + Math.sin(pl * 9) * 2);
   if (pl > 0 && pl < 1) { R.linea(pxp - 3, py, pxp + 3, py - 1, hex('#f4f0e4')); R.linea(pxp - 2, py + 1, pxp + 3, py, hex('#c8c4bc')); R.pset(pxp + 4, py - 1, hex('#8a8478')); }

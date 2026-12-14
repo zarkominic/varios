@@ -14,7 +14,8 @@
 // 1. [0–4,9] el tope del trinquete de noche, mirando hacia arriba, con el viento en la jarcia [viento]: siete hombres
 //    agarrados a la verga y a la cofa; la vela, encendida de naranja por debajo, se va apagando («survived the sinking»:
 //    miran abajo); en «up in the sails» el del extremo trepa por los obenques hasta la cofa y el de arriba le agarra la
-//    mano [palmada];
+//    mano [palmada]; la verga con el marchapié y la cofa son las piezas de delante del decorado (galeonDelante con
+//    o.pieza 'verga' y 'cofa'), pintadas detrás de los actores;
 // 2. [4,9–9,3] el mar en calma, de lejos («held on all night and most of the next day»): el sol cruza el cielo de la
 //    mañana a la tarde, las nubes corren y el palo flota con sus siete siluetas; dos gaviotas cruzan el cielo y bajan
 //    a mirarlo [pajaros]; una ola rompe contra la cabeza del palo y la espuma salta y cae [ola]; en «until» asoma por la
@@ -24,9 +25,12 @@
 //    resto); en «picked them up» un marinero les lanza un cabo [whoosh] y el oficial, con el farol en alto, los llama; el
 //    bote toca la escala [golpecito]; a lo lejos, el palo ya vacío;
 // 4. [13,5–20,4] el tablero de una mesa de Cádiz, de tarde: el retrato pequeño de un padre con su hijo (con su crespón
-//    negro); la mano de luto dobla la carta («fighting captain») en dos tiempos [papel, papel], la luz de la vela sube en
-//    el retrato en «Sebastián Xijón» [brillo], el lacre se calienta en la llama [vapor], gotea y se sella en «his son
-//    Pedro» [sello]; motas de polvo en la luz del balcón y una polilla en la vela. Sin caras ni nombres escritos.
+//    negro); la mano de luto dobla la carta («fighting captain») en tres tiempos, siguiendo el borde que se dobla
+//    (g.pliegue del decorado), y entre doblez y doblez el papel espera a que la mano pase al borde siguiente [papel al
+//    caer el primero, papel en el de los lados]; la luz de la vela sube en el retrato en «Sebastián Xijón» [brillo], el
+//    lacre se calienta en la llama [vapor], gotea y se sella en «his son Pedro» [sello]. La sombra de la reja y del
+//    visillo, las motas, el cuadrito de la marina, el vapor del chocolate y la polilla de la vela los pinta el decorado
+//    (cadiz 'casa' cerca). Sin caras ni nombres escritos.
 import * as T from '/atomo/plato/escenas/sj-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 const { E, R, M } = await T.preparar('sj-trinquete');
@@ -38,17 +42,12 @@ const mix = (a, b, f) => { const r = (a & 255) + ((b & 255) - (a & 255)) * f, g 
   return (0xff000000 | (Math.round(bl) << 16) | (Math.round(g) << 8) | Math.round(r)) >>> 0; };
 const ease = (u) => u * u * (3 - 2 * u);
 const rd = Math.round;
-const luma = (c) => 0.3 * (c & 255) + 0.59 * ((c >> 8) & 255) + 0.11 * ((c >> 16) & 255);
 // sombra de contacto (elipse oscura bajo los pies)
 const sombraPie = (cx, y, rx, a = 0.45) => { const B = R.buf; for (let x = rd(cx - rx); x <= rd(cx + rx); x++) for (const yy of [y, y + 1]) { if (x < 0 || x > 319 || yy < 0 || yy > 179) continue; const d = Math.abs(x - cx) / rx; if (d <= 1 && (yy === y || d < 0.7)) B[yy * 320 + x] = mix(B[yy * 320 + x], K, a * (1 - d * 0.5)); } };
 // un chibi del reparto con su sombra pegada a los pies (x = borde izquierdo del sprite de 15 px)
 const actor = (d, x, s, t, o = {}, sombra = true) => { if (sombra) sombraPie(x + 7, s, 6); return R.actor(d, rd(x), rd(s), t, o); };
 // Atom de pie (x = el centro), con su sombra
 const atom = (x, s, t, o = {}, sombra = true) => { if (sombra) sombraPie(x, s, 5 * (o.s ?? 1)); return T.AT.atom(R, rd(x), rd(s), t, o); };
-// tiñe una caja hacia un color
-const tintar = (x0, y0, x1, y1, c, a) => { const B = R.buf; for (let y = Math.max(0, y0); y <= Math.min(179, y1); y++) for (let x = Math.max(0, x0); x <= Math.min(319, x1); x++) { const i = y * 320 + x; B[i] = mix(B[i], c, a); } };
-// guarda una franja del fondo y la vuelve a pegar (lo que va delante de los personajes y el decorado no trae)
-const guardar = (x0, y0, x1, y1) => { const B = R.buf, s = []; for (let y = y0; y <= y1; y++) s.push(B.slice(y * 320 + x0, y * 320 + x1 + 1)); return () => { const D = R.buf; s.forEach((f, j) => D.set(f, (y0 + j) * 320 + x0)); }; };
 // el farol de mano (asa, chapa, cristal con la llama) colgado de la mano (x, y)
 const farolMano = (x, y, t, luz = 0.35) => { x = rd(x); y = rd(y);
   R.halo(x + 0.5, y + 6, 20, [hex('#3a2a28'), hex('#8a6a40'), hex('#e0b060')], luz);
@@ -65,17 +64,17 @@ const P2 = c(0.2356), P3 = c(0.4537), P4 = c(0.6643);
 
 // ── 1 · el tope del trinquete: los siete ──
 const p1 = (t) => {
-  const fu = 1 - tramo(t, c(0.04), c(0.14));
-  T.galeon(R, t, { encuadre: 'gavias', camara: 'cerca', fuego: fu });
-  const verga = guardar(28, 109, 274, 115), cofa = guardar(170, 56, 248, 70);
+  const fu = 1 - tramo(t, c(0.04), c(0.14)), o = { encuadre: 'gavias', camara: 'cerca', fuego: fu };
+  T.galeon(R, t, o);
   const abajo = t > c(0.07) && t < c(0.17);
-  // los cuatro del marchapié, agarrados a la verga (la verga se vuelve a pegar delante de su cintura)
+  // los cuatro del marchapié, agarrados a la verga (la verga del decorado va luego delante de su cintura)
   [[SJ.naufragoSJ, 44], [SJ.marinero2SJ, 78], [SJ.naufrago2SJ, 112], [SJ.marinero3SJ, 146]].forEach(([d, x], k) =>
     actor(d, x, 120, t, { dir: k % 2 ? -1 : 1, sostiene: [x + 7 + (k % 2 ? -6 : 6), 107 + rd(Math.sin(t * 2 + k) * 0.6)], sorpresa: abajo && k % 2 === 0, triste: t > c(0.17) && k === 2 }, false));
   // el del extremo de estribor trepa por los obenques hasta la cofa
   const sube = tramo(t, c(0.11), c(0.19)), tx = lerp(234, 226, sube), ty = lerp(120, 70, ease(sube));
   if (sube <= 0 || sube >= 1) actor(SJ.marineroSJ, tx, ty, t, { dir: -1, sostiene: sube <= 0 ? [tx + 2, 107] : [tx - 2, 58], sonrisa: sube >= 1 }, false);
-  verga();
+  // la verga del trinquete y el marchapié bajo sus pies, del decorado, por delante de su cintura
+  T.galeonDelante(R, t, { ...o, pieza: 'verga' });
   // las manos de los cuatro, agarradas encima de la verga
   // (los antebrazos cruzados encima de la verga, con las manos agarradas al borde)
   [44, 78, 112, 146].forEach((x, k) => { const b = rd(Math.sin(t * 2 + k) * 0.6), ab = abajo && k % 2 === 0 ? 1 : 0;
@@ -83,7 +82,8 @@ const p1 = (t) => {
   // los dos de la cofa: asoman de cintura para arriba; uno tiende la mano al que sube
   actor(SJ.carpinteroSJ, 182, 70, t, { dir: 1, sorpresa: abajo }, false);
   actor(SJ.vigiaSJ, 202, 70, t, { dir: 1, sostiene: t > c(0.12) ? [222, rd(lerp(70, 58, tramo(t, c(0.12), c(0.19))))] : undefined, sonrisa: sube >= 1 }, false);
-  cofa();
+  // la cofa del decorado, por delante de los que van en ella (asoman cabeza y hombros)
+  T.galeonDelante(R, t, { ...o, pieza: 'cofa' });
   if (sube > 0 && sube < 1) actor(SJ.marineroSJ, tx, ty, t, { dir: -1, brazos: true }, false);
 };
 
@@ -146,37 +146,33 @@ const p3 = (t) => {
 
 // ── 4 · la mesa de Cádiz: la carta y el lacre ──
 const p4 = (t) => {
-  const carta = ease(tramo(t, c(0.69), c(0.79))), lacre = tramo(t, c(0.812), c(0.99));
+  // la carta se dobla en tres tiempos («fighting captain»): el tercio de abajo, el de arriba y los lados; entre doblez y
+  // doblez el papel se queda quieto mientras la mano pasa al borde siguiente. [v0, v1, carta0, carta1] en fracción de
+  // c(0.69)–c(0.79)
+  const T0 = c(0.69), T1 = c(0.79), v = (t - T0) / (T1 - T0);
+  const DOB = [[0, 0.29, 0, 1 / 3], [0.38, 0.62, 1 / 3, 2 / 3], [0.7, 1, 2 / 3, 1]];
+  let carta = v <= 0 ? 0 : 1, pasa = -1, up = 0;
+  if (v > 0 && v < 1) DOB.forEach(([a, b, c0, c1], k) => { if (v >= a && v < b) carta = lerp(c0, c1, ease((v - a) / (b - a)));
+    const sig = DOB[k + 1]; if (sig && v >= b && v < sig[0]) { carta = c1; pasa = k; up = ease((v - b) / (sig[0] - b)); } });
+  const lacre = tramo(t, c(0.812), c(0.99));
   const g = T.cadiz(R, t, { encuadre: 'casa', camara: 'cerca', luz: 'tarde', carta, lacre });
-  // la sombra de la reja del balcón sobre la luz de la pared y las motas de polvo que flotan en ella
-  { const B = R.buf; for (let y = 4; y < 74; y++) for (let x = 150; x < 278; x++) { const i = y * 320 + x, p = B[i]; if (luma(p) < 200) continue; const v = (x - (y - 4) * 0.55) % 14; if (v > 11 || (y % 16) === 0) B[i] = mix(p, hex('#8a6a4a'), 0.35); } }
-  for (let k = 0; k < 14; k++) { const u = (t * 0.06 + hh(k, 1, 7)) % 1, x = 160 + rd(hh(k, 2, 7) * 110 + Math.sin(t * 0.8 + k) * 4), y = 70 - rd(u * 60); if (x < 276 || y > 46) R.pset(x, y, hex('#fff4dc')); }
   // en «Sebastián Xijón» la luz de la vela sube un poco sobre el retrato
   const lu = tramo(t, c(0.81), c(0.84)) * (1 - tramo(t, c(0.95), c(1)));
   const [rx, ry] = g.retrato ?? [120, 84];
   if (lu > 0) R.halo(rx, ry, 26, [hex('#5a3a20'), hex('#b08040'), hex('#ffd890')], 0.25 * lu);
   // el crespón negro de luto en la esquina del marco
   R.rect(rx + 7, ry - 19, rx + 11, ry - 17, K); R.pset(rx + 6, ry - 18, K); R.pset(rx + 12, ry - 18, K); R.linea(rx + 8, ry - 16, rx + 7, ry - 12, K); R.linea(rx + 10, ry - 16, rx + 12, ry - 12, K); R.pset(rx + 9, ry - 18, hex('#3a3440'));
-  // la polilla que ronda la llama de la vela
-  { const [vx, vy] = g.vela ?? [232, 84], an = t * 2.3, px = rd(vx + Math.cos(an) * 9), py = rd(vy - 4 + Math.sin(an * 1.7) * 5), ala = Math.floor(t * 16) % 2; R.pset(px, py, hex('#6a5a48')); R.pset(px - 1, py - ala, hex('#a8987c')); R.pset(px + 1, py - ala, hex('#a8987c')); }
-  // un cuadrito de una marina colgado en la pared de la izquierda, en penumbra (marco de nogal con filete dorado)
-  { const x0 = 34, y0 = 30, w = 50, h = 34, B = R.buf;
-    R.linea(x0 + 10, y0, x0 + 25, y0 - 8, hex('#5a4a3a')); R.linea(x0 + 40, y0, x0 + 25, y0 - 8, hex('#5a4a3a')); R.pset(x0 + 25, y0 - 9, K);
-    tintar(x0 + 3, y0 + h + 1, x0 + w + 2, y0 + h + 2, K, 0.18); tintar(x0 + w + 1, y0 + 3, x0 + w + 2, y0 + h + 2, K, 0.18);
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const X = x0 + x, Y = y0 + y, borde = Math.min(x, y, w - 1 - x, h - 1 - y);
-      let col = borde === 0 ? K : borde < 3 ? (borde === 1 && (x + y) % 5 === 0 ? hex('#8a6a40') : hex('#6a4a2a')) : borde === 3 ? hex('#c8a040') : y < h * 0.55 ? mix(hex('#f0c890'), hex('#c89068'), (y - 4) / (h * 0.55)) : mix(hex('#4a6a7a'), hex('#2a3a4a'), (y - h * 0.55) / (h * 0.45));
-      if (borde > 3 && y >= h * 0.55 && (x * 3 + y * 7) % 11 === 0) col = hex('#7a9aaa');
-      B[Y * 320 + X] = mix(col, hex('#3a2a20'), 0.2); }
-    const sx = x0 + 22, sy = y0 + 21; R.rect(sx - 7, sy - 1, sx + 8, sy + 1, hex('#3a2418')); R.rect(sx - 5, sy - 3, sx - 3, sy - 2, hex('#3a2418')); R.rect(sx, sy - 12, sx, sy - 2, hex('#3a2418'));
-    R.rect(sx - 4, sy - 11, sx - 1, sy - 4, hex('#efe2c8')); R.rect(sx + 1, sy - 10, sx + 5, sy - 4, hex('#efe2c8')); R.pset(sx, sy - 13, hex('#b83020')); }
-  // la mano de luto: entra por abajo, coge el borde de la carta y la dobla («fighting captain»), baja por delante de la
-  // mesa hasta la barra de lacre y luego sigue a r.agarre (la barra a la llama, la gota y el sello)
-  const kf = [[P4, 214, 200], [c(0.69), 198, 140], [c(0.72), 198, 128], [c(0.735), 198, 112], [c(0.755), 198, 124], [c(0.765), 208, 124], [c(0.79), 194, 124], [c(0.80), 216, 168], [c(0.812), 0, 0]];
+  // la mano de luto: entra por abajo hasta el borde de la carta; mientras se dobla sigue el borde que se dobla
+  // (g.pliegue, que es g.agarre); entre doblez y doblez pasa del borde que acaba de doblar (a 6 px del centro de la carta,
+  // abajo o arriba: donde queda el doblez) al siguiente; luego, por delante del candelero, a la barra de lacre, y desde
+  // c(0.812) sigue a g.agarre (la barra a la llama, la gota y el sello)
+  const [cx, cy] = g.carta ?? [180, 124], pl = g.pliegue ?? [cx + 16, cy + 18], ag = g.agarre ?? [258, 160];
   let mx, my;
-  const [gx, gy] = g.agarre ?? [258, 160];
-  if (t >= c(0.812)) { mx = gx; my = gy; }
-  else { let i = 0; while (i + 2 < kf.length && t > kf[i + 1][0]) i++; const [t0, x0, y0] = kf[i], [t1, x1, y1] = kf[i + 1], u = ease(tramo(t, t0, t1));
-    const X1 = i + 1 === kf.length - 1 ? gx : x1, Y1 = i + 1 === kf.length - 1 ? gy : y1; mx = lerp(x0, X1, u); my = lerp(y0, Y1, u); }
+  if (t < T0) { const u = ease(tramo(t, P4, T0)); mx = lerp(214, pl[0], u); my = lerp(200, pl[1], u); }
+  else if (t < T1) { if (pasa >= 0) { mx = lerp(cx + 16, pl[0], up); my = lerp(cy + (pasa === 0 ? -6 : 6), pl[1], up); } else [mx, my] = pl; }
+  else if (t < c(0.812)) { const u = ease(tramo(t, T1, c(0.812))), a = (1 - u) * (1 - u), b = 2 * (1 - u) * u, d = u * u;
+    mx = a * pl[0] + b * 216 + d * ag[0]; my = a * pl[1] + b * 170 + d * ag[1]; }
+  else [mx, my] = ag;
   const wx = rd(mx + 6), wy = rd(my + 2), sh = [wx + 30, 200], co = [wx + 22, Math.min(196, wy + 30)];
   T.brazo(R, sh[0], sh[1], wx, wy, '#1e1a22', -1, { codo: co });
 };

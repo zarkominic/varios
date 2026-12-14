@@ -14,15 +14,16 @@
 // 1. [0–6,2] el castillo de proa a mediodía: el marinero de guardia cruza hacia la proa mirando el mar; en «lookouts» se
 //    para, en «spot» señala y las cuatro velas inglesas asoman en el horizonte («four … sails»); el de la campana la tañe;
 // 2. [6,2–13,3] el combés (GAG 3, EL CATALEJO): el vigía de la cofa señala; Atom se lleva el catalejo al ojo al revés
-//    («wind») y en el círculo de la lente las velas salen diminutas («?»); le da la vuelta («three warships») y la lente se
-//    llena de velas enormes («fire ship»); da un salto y corre a esconderse detrás del barril, de donde asoma temblando
+//    («wind») y en el círculo de la lente (el mismo combés con o.tamVelas: el horizonte y la borda de este barco) las velas
+//    salen diminutas («?»); le da la vuelta («three warships») y la lente se llena de velas enormes («fire ship»); da un salto y corre a esconderse detrás del barril, de donde asoma temblando
 //    («Commodore Charles Wager»); un marinero corre a su cañón y lo empuja hacia la porta;
 // 3. [13,3–17,9] la carta a la luz del día: entran las cuatro fichas inglesas, ligeras, y Atom las cuenta con el dedo
 //    («Three warships»: 1, 2, 3 y un «3» grande; el brulote, sin número); se vuelve a las siete fichas españolas, gordas y
 //    cargadas («seven»: 1…7 y un «7» grande) y en «sounds easy» sale el «>» entre los dos («7 > 3») y Atom levanta los brazos;
-// 4. [17,9–22,3] la bodega llena hasta los baos: el último fardo baja colgado por la escotilla y el estibador lo guía hasta
-//    lo alto de la pila («warehouses»); en «overloaded» crujen los baos, cae polvo y un saco rueda de lo alto: el otro
-//    estibador da un salto atrás («!»); el farol se mece despacio («slow»);
+// 4. [17,9–22,3] la bodega del decorado llena hasta los baos (carga 1): el último fardo baja colgado por la escotilla
+//    (o.baja) hasta lo alto de la pila (r.posa) y el estibador, al pie, lo guía con la retenida («warehouses») y la suelta;
+//    en «overloaded» crujen los baos, cae polvo y un saco de cacao rueda de lo alto de la pila de estribor: el otro
+//    estibador da un salto atrás («!») y el saco se revienta a sus pies; el farol se mece despacio («slow»);
 // 5. [22,3–28,3] el mar de Barú al atardecer, de lejos: las velas inglesas llegan con el viento a favor («built only to
 //    fight») y en «Expedition» el navío del comodoro se pone al costado del San José; el primer fogonazo en «Wager's ship»;
 // 6. [28,3–34,8] desde la verga de gavia, de noche: el Expedition al costado dispara; un marinero lo señala («goes after
@@ -114,10 +115,11 @@ const p2 = (t) => {
   const bub = tramo(t, ALZA + 0.15, ALZA + 0.45) * (1 - tramo(t, HUYE - 0.1, HUYE + 0.2));
   if (bub > 0) {
     const tam = lerp(0.3, 3, ease(tramo(t, GIRA1, GIRA1 + 0.45)));
-    const prev = R.usar(lente); T.galeon(R, t, { encuadre: 'cubierta', camara: 'cerca', luz: 'dia', velasInglesas: 1, tamVelas: tam }); R.usar(prev);
+    // (el mismo combés en el búfer de la lente, con las cuatro velas al tamaño del gag, centradas en x 118)
+    const prev = R.usar(lente); T.galeon(R, t, { encuadre: 'cubierta', luz: 'dia', velasInglesas: 1, tamVelas: tam }); R.usar(prev);
     const B = R.buf, cx = 112, cy = 62, rr = Math.max(2, rd(31 * ease(bub)));
     for (let j = -rr - 2; j <= rr + 2; j++) for (let i = -rr - 2; i <= rr + 2; i++) { const d = Math.hypot(i, j), X = cx + i, Y = cy + j; if (d > rr + 2) continue;
-      B[Y * 320 + X] = d > rr + 0.5 ? (d > rr + 1.5 ? K : hex('#c8a040')) : d > rr - 0.5 ? K : lente[(86 + j) * 320 + 206 + i]; }
+      B[Y * 320 + X] = d > rr + 0.5 ? (d > rr + 1.5 ? K : hex('#c8a040')) : d > rr - 0.5 ? K : lente[(82 + j) * 320 + 118 + i]; }
     // el reflejo curvo del cristal y la línea de puntos que lo une al catalejo
     for (let k = 0; k < 7; k++) { const an = -2.4 + k * 0.12; R.pset(rd(cx + Math.cos(an) * (rr - 4)), rd(cy + Math.sin(an) * (rr - 4)), hex('#ffffff')); }
     if (bub > 0.9) for (let k = 1; k < 8; k++) if (k % 2) R.pset(rd(lerp(cx + rr * 0.75, ax - 30, k / 8)), rd(lerp(cy + rr * 0.7, r.centro[1] - 6, k / 8)), hex('#fff4c8'));
@@ -152,64 +154,37 @@ const p3 = (t) => {
 };
 
 // ── 4 · la bodega llena hasta los baos ──
-const luzB = (x, y) => Math.max(0.22, Math.min(1, 1.2 - Math.hypot(x - 139, (y - 98) * 1.3) / 120));
-const OSC = hex('#140c08');
-const oscu = (c, L) => mix(c, OSC, (1 - L) * 0.6);
-// un fardo de lona atado (x0, y0 la esquina de arriba): cuatro tonos, la cuerda en cruz, la trama y la marca del mercader
-const LONAS = [['#dcc49a', '#b8996a', '#8a6c46', '#5a442c'], ['#c8c0a0', '#a49c78', '#7a7458', '#4e4a38'], ['#d8b890', '#b48c62', '#8a6440', '#5a3e28']];
-const fardo = (x0, y0, w, h, k) => { const L = luzB(x0 + w / 2, y0 + h / 2), C4 = LONAS[k % 3].map(hex), cu = hex('#4a3420');
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { if ((x === 0 || x === w - 1) && (y === 0 || y === h - 1)) continue;
-    let c = x === 0 || x === w - 1 || y === 0 || y === h - 1 ? K : C4[y < 2 ? 0 : y < h * 0.5 ? 1 : y < h * 0.85 ? 2 : 3];
-    if (c !== K && x === 1) c = C4[Math.min(3, (y < h * 0.5 ? 1 : 2) + 1)];
-    if (c !== K && (x === rd(w * 0.3) || x === rd(w * 0.7) || y === rd(h * 0.55))) c = cu;
-    if (c !== K && (x + y * 3 + k) % 7 === 0) c = mix(c, K, 0.18);
-    R.pset(x0 + x, y0 + y, oscu(c, L)); }
-  if (k % 2 === 0 && w > 13) { const mx = x0 + rd(w * 0.5), my = y0 + 3, m = oscu(hex('#3a2418'), L); R.pset(mx, my, m); R.pset(mx - 1, my + 1, m); R.pset(mx + 1, my + 1, m); R.pset(mx, my + 2, m); } };
-// una caja de porcelana de tablas con su refuerzo en diagonal, clavos y paja que asoma
-const caja = (x0, y0, w, h, k) => { const L = luzB(x0 + w / 2, y0 + h / 2), M = (k % 3 === 1 ? ['#c09060', '#9a6a40', '#6e4628'] : ['#b89a68', '#947446', '#6a5030']).map(hex);
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let c = x === 0 || x === w - 1 || y === 0 || y === h - 1 ? K : y < 3 ? M[0] : (x % 6 === 5) ? M[2] : M[1];
-    if (c !== K && y > 3 && Math.abs((x - 1) - (y - 4) * (w - 3) / Math.max(1, h - 5)) < 1) c = M[0];
-    if (c !== K && x === w - 2) c = M[2];
-    R.pset(x0 + x, y0 + y, oscu(c, L)); }
-  for (const nx of [x0 + 2, x0 + w - 3]) R.pset(nx, y0 + 4, oscu(hex('#e8e0d0'), L));
-  if (k % 4 === 0) for (let i = 2; i < w - 2; i += 3) R.pset(x0 + i, y0 - 1, oscu(hex('#e8c870'), L)); };
-// un saco de cacao, panzudo, atado arriba
-const saco = (cx, base, w, h, k) => { const L = luzB(cx, base - h / 2), C = ['#c4a47a', '#9e7e56', '#74583a'].map(hex);
-  for (let y = 0; y < h; y++) { const v = y / h, half = Math.max(1, rd(w / 2 * (0.6 + 0.4 * Math.sin(Math.PI * Math.min(1, 0.15 + v))))); for (let x = -half; x <= half; x++) {
-    const c = Math.abs(x) === half || y === 0 || y === h - 1 ? K : x < -half / 3 ? C[0] : x < half / 3 ? C[1] : C[2]; R.pset(cx + x, base - h + y, oscu(c, L)); } }
-  R.rect(cx - 1, base - h - 2, cx + 1, base - h, oscu(hex('#5a4030'), L)); if (k % 2) R.pset(cx + 2, base - 1, oscu(hex('#3a2010'), L)); };
-const bodegaLlena = () => {
-  // babor, al fondo: fardos hasta los baos
-  for (let r = 0; r < 4; r++) for (let q = 0; q < 2; q++) fardo(56 + q * 15 - (r % 2) * 3, 138 - (r + 1) * 11, 15, 11, r * 3 + q);
-  saco(64, 94, 10, 9, 1); saco(78, 93, 10, 8, 2);
-  // babor, delante: la pila grande de fardos, hasta el bao de delante, con sacos arriba
-  for (let r = 0; r < 7; r++) for (let q = 0; q < 3; q++) { const w = 20 + (hh(r, q, 3) > 0.6 ? 2 : 0); fardo(-6 + q * 21 + (r % 2) * 4, 160 - (r + 1) * 15 + (q === 2 ? 2 : 0), w, 15, 40 + r * 3 + q); }
-  saco(10, 55, 14, 10, 3); saco(28, 54, 13, 9, 4); saco(46, 57, 12, 9, 5);
-  // estribor, al fondo: cajas de porcelana apiladas
-  for (let r = 0; r < 4; r++) for (let q = 0; q < 2; q++) caja(222 + q * 16 + (r % 2) * 2, 140 - (r + 1) * 12, 16, 12, r * 2 + q);
-  // estribor, delante: cajas grandes y sacos de cacao encima
-  for (let r = 0; r < 6; r++) for (let q = 0; q < 2; q++) caja(262 + q * 24 - (r % 2) * 3, 164 - (r + 1) * 17, 24, 17, 20 + r * 2 + q);
-  saco(272, 62, 13, 10, 6); saco(290, 63, 13, 10, 7); saco(306, 62, 12, 10, 8);
-  // la pila de debajo de la escotilla, al fondo
-  for (let r = 0; r < 3; r++) for (let q = 0; q < 3 - r; q++) fardo(146 + q * 15 + r * 7, 140 - (r + 1) * 10, 15, 10, 70 + r * 3 + q);
-};
+// un cabo de cuerda (de a a b) que cuelga con su seno (com: cuánto cede)
+// (torcido: un píxel claro y uno oscuro, para que se lea contra la luz de la escotilla y contra las tablas)
+const CABO = [hex('#c8a070'), hex('#4a3420')];
+const cabo = (ax, ay, bx, by, com) => { const n = Math.max(2, Math.ceil(Math.hypot(bx - ax, by - ay))); let px = null, py = null, j = 0;
+  for (let k = 0; k <= n; k++) { const u = k / n, x = rd(lerp(ax, bx, u)), y = rd(lerp(ay, by, u) + Math.sin(u * Math.PI) * com); if (x !== px || y !== py) R.pset(x, y, CABO[j++ % 2]); px = x; py = y; } };
 const p4 = (t) => {
-  T.galeon(R, t, { encuadre: 'bodega', luz: 'dia', carga: 0 });
-  bodegaLlena();
-  // el último fardo baja colgado por la escotilla y queda en lo alto de la pila («warehouses»)
-  const baja = ease(tramo(t, P4 + 0.2, a(0.772))), fy = rd(lerp(84, 99, baja)), fx = 161 + rd(Math.sin(t * 2.2) * (1 - baja) * 2);
-  R.linea(169, 80, fx + 7, fy, hex('#8a6a40')); R.pset(fx + 7, fy - 1, hex('#5a5a60')); fardo(fx, fy, 15, 10, 99);
-  // el estibador lo guía con la mano; luego se limpia el sudor y resopla («slow»)
-  const guia = t < a(0.79);
-  actor(SJ.estibadorSJ, 134, 160, t, { dir: 1, sostiene: guia ? [158, rd(lerp(120, 112, baja))] : undefined, dedo: !guia && t > a(0.85), sorpresa: t > a(0.821) && t < a(0.845), habla: t > a(0.86) && Math.sin(t * 8) > 0 });
-  // en «overloaded» crujen los baos: cae polvo del techo y un saco rueda de lo alto; el otro estibador da un salto atrás
-  const cruje = t - a(0.821), sal = tramo(t, a(0.835), a(0.855)), x2 = rd(lerp(192, 204, sal));
-  actor(SJ.estibador2SJ, x2, 162, t, { dir: -1, salto: sal > 0 && sal < 1 ? rd(Math.sin(sal * Math.PI) * 4) : 0, sorpresa: t > a(0.83), sostiene: t < a(0.83) ? [x2 - 4, 142] : undefined });
-  if (cruje > 0 && cruje < 1.8) for (let k = 0; k < 26; k++) { const x = 60 + rd(hh(k, 1, 31) * 190), y = 70 + rd((cruje - hh(k, 3, 31) * 0.4) * (34 + hh(k, 2, 31) * 30)); if (y > 70 && y < 158) R.pset(x, y, hex(k % 3 ? '#c8a878' : '#f0dcb0')); }
-  if (cruje > 0 && cruje < 0.5) for (const x of [96, 150, 214]) R.linea(x - 8, 72 + rd(Math.sin(t * 60) * 1), x + 8, 72, hex('#f0dcb0'));
-  const cae = tramo(t, a(0.823), a(0.845)), sx = rd(lerp(196, 214, cae)), sy = rd(lerp(98, 158, cae * cae));
-  if (cae > 0) { sombraPie(sx, 159, 5, 0.35 * cae); R.disco(sx, sy - 3, 5, K); R.disco(sx, sy - 3, 4, hex('#8a6a3a')); R.pset(sx - 2, sy - 5, hex('#b08a50')); R.rect(sx - 1, sy - 9, sx + 1, sy - 7, hex('#5a3a20')); }
-  if (t > a(0.83) && t < a(0.86)) R.icono('!', x2 + 5, 124, hex('#fff4c8'), K, 2);
+  // la bodega del decorado, llena hasta los baos (carga 1): el último fardo baja por la escotilla colgado de su cabo y se
+  // posa en lo alto de la pila de debajo («warehouses»; r.posa es donde se posa)
+  const baja = ease(tramo(t, P4 + 0.2, a(0.772))), guia = t < a(0.79);
+  const r = T.galeon(R, t, { encuadre: 'bodega', luz: 'dia', carga: 1, baja });
+  const [hx, py] = r.posa, ey = r.escotilla[2], by = rd(ey + 8 + baja * (py - ey - 8)), bx = rd(hx + Math.sin(t * 2) * 1.5 * (1 - baja));
+  // el estibador, al pie de la pila, lo guía con la retenida (el cabo que cuelga de la esquina del fardo) para que no
+  // gire; cuando se posa la suelta; en «overloaded» se sobresalta, y luego señala los baos que crujen y resopla («slow»)
+  const e1 = actor(SJ.estibadorSJ, 136, 156, t, { dir: 1, sostiene: guia ? [bx - 5, by] : undefined, dedo: !guia && t > a(0.85), sorpresa: t > a(0.821) && t < a(0.845), habla: t > a(0.86) && Math.sin(t * 8) > 0 });
+  if (guia) cabo(bx - 5, by - 1, e1.mano[0], e1.mano[1] - 1, (1 - baja) * 2 + 1);
+  else cabo(bx - 5, by - 1, bx - 7, Math.min(128, by + 14), 0);
+  // el otro estibador, delante a la derecha, sujeta con la mano la pila de estribor; en «overloaded» crujen los baos, cae
+  // polvo y un saco de cacao rueda de lo alto de esa pila: da un salto atrás («!») y el saco se revienta a sus pies
+  const cruje = t - a(0.821), sal = tramo(t, a(0.835), a(0.855)), x2 = rd(lerp(196, 182, ease(sal)));
+  actor(SJ.estibador2SJ, x2, 162, t, { dir: 1, salto: sal > 0 && sal < 1 ? rd(Math.sin(sal * Math.PI) * 4) : 0, sorpresa: t > a(0.83), sostiene: t < a(0.83) ? [x2 + 19, 148] : undefined });
+  if (cruje > 0 && cruje < 1.8) for (let k = 0; k < 30; k++) { const x = 60 + rd(hh(k, 1, 31) * 196), y = 52 + rd((cruje - hh(k, 3, 31) * 0.4) * (40 + hh(k, 2, 31) * 34)); if (y > 52 && y < 158) R.pset(x, y, hex(k % 3 ? '#c8a878' : '#f0dcb0')); }
+  if (cruje > 0 && cruje < 0.5) for (const x of [96, 150, 214]) { const tb = rd(Math.sin(t * 60)); R.linea(x - 8, 50 + tb, x + 8, 50, hex('#f0dcb0')); R.pset(x - 3, 52 + tb, hex('#c8a878')); R.pset(x + 4, 53, hex('#c8a878')); }
+  // el saco: se desliza del borde de la pila, cae dando vueltas y bota; al reventarse suelta unos granos
+  const cae = tramo(t, a(0.823), a(0.845)), sx = rd(lerp(238, 222, cae)), sy = rd(lerp(66, 158, cae * cae)), gira = cae * 7;
+  if (cae > 0) {
+    sombraPie(sx, 159, 5, 0.4 * cae * cae);
+    R.disco(sx, sy - 4, 5, K); R.disco(sx, sy - 4, 4, hex('#9e7e56')); R.disco(sx - 1, sy - 5, 2, hex('#c4a47a')); R.pset(sx + 2, sy - 2, hex('#74583a')); R.pset(sx + 3, sy - 3, hex('#74583a'));
+    const ax = rd(sx + Math.cos(gira) * 5), ay = rd(sy - 4 + Math.sin(gira) * 5); R.rect(ax - 1, ay - 1, ax + 1, ay + 1, hex('#5a4030')); R.pset(ax, ay, hex('#3a2010'));
+    if (cae >= 1) for (let k = 0; k < 9; k++) { const gx = sx - 9 + rd(hh(k, 5, 7) * 20), gy = 157 + rd(hh(k, 6, 7) * 4); R.pset(gx, gy, hex(k % 2 ? '#4a2a14' : '#6a3c1c')); }
+  }
+  if (t > a(0.83) && t < a(0.86)) R.icono('!', x2 + 5, 126, hex('#fff4c8'), K, 2);
   T.galeonDelante(R, t, { encuadre: 'bodega', luz: 'dia' });
 };
 

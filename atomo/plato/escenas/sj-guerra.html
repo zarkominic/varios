@@ -37,9 +37,9 @@
 //    suben los cofres grandes por la rampa [pasos] y dejan el primero a bordo [toc]; el mercader mira con las manos
 //    juntas; en «king's» sube el cofre chico del rey con su corona, que brilla [brillo].
 // 10. «most belonged to traders trusting the San José with everything they had.» la casa de un cargador de Cádiz (1706):
-//    el cargador mete las bolsas de monedas en el arcón, su mujer le trae su collar, que destella al pasar de mano
-//    [brillo]; cierran y echan la llave en «everything… had» [cerrojo] y ella se va hacia el balcón, en silencio, por donde se
-//    ven las velas de la flota.
+//    el cargador mete las bolsas de monedas en el arcón del decorado (abierto con o.abierto), su mujer le trae su
+//    collar, que destella al pasar de mano [brillo]; la tapa baja (abierto = 1 − cierra) y echan la llave en
+//    «everything… had» [cerrojo] y ella se va hacia el balcón, en silencio, por donde se ven las velas de la flota.
 import * as T from '/atomo/plato/escenas/sj-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 const { E, R, M } = await T.preparar('sj-guerra');
@@ -259,16 +259,11 @@ const p9 = (t) => {
 
 // 10. LA CASA DEL CARGADOR (Cádiz, 1706): todo lo que tienen va en el arcón con la flota
 const p10 = (t) => {
-  const o = { encuadre: 'casa' };
-  const g = T.cadiz(R, t, o);
+  // el arcón es el del decorado (x 22–74, tapa en y 126): abierto del todo, con la tapa echada atrás, su forro rojo y,
+  // dentro, las bolsas y el oro que brilla; en «everything… had» la tapa baja (o.abierto = 1 − cierra) y se echa la llave
   const cierra = tramo(t, W.everything, W.had - 0.05);
-  // el arcón abierto (x 22–74, tapa en y 126): la tapa echada atrás con su forro rojo y, dentro, las bolsas y el oro
-  if (cierra < 1) { const h = Math.round(20 * Math.cos(cierra * Math.PI / 2)), y0 = 126 - h;
-    R.rect(23, 124, 73, 130, K); R.rect(24, 125, 72, 129, hex('#2a1810'));
-    for (let k = 0; k < 9; k++) { const x = 27 + k * 5; R.pset(x, 128, T.C.oroS); R.pset(x + 1, 127, Math.sin(t * 6 + k * 1.9) > 0.5 ? T.C.oroL : T.C.oro); }
-    for (const x of [34, 50, 62]) { R.disco(x, 127, 3, K); R.disco(x, 127, 2, hex('#8a5a2e')); R.pset(x, 124, hex('#c8902e')); }
-    if (h > 1) { R.rect(22, y0, 74, 125, K); R.rect(23, y0 + 1, 73, 124, hex('#6a3a22')); if (h > 5) { R.rect(26, y0 + 3, 70, 122, hex('#a8302a')); for (let y = y0 + 3; y <= 122; y += 2) R.rect(26, y, 70, y, hex('#8a2224')); R.rect(26, y0 + 3, 70, y0 + 3, hex('#d04a40')); }
-      for (const x of [32, 64]) { R.rect(x - 1, 122, x + 2, 126, K); R.rect(x, 123, x + 1, 125, T.C.hierro); } } }
+  const o = { encuadre: 'casa', abierto: 1 - cierra };
+  const g = T.cadiz(R, t, o);
   // el cargador mete las bolsas de monedas; luego recibe el collar de su mujer; cierra y echa la llave
   const mete = tramo(t, P10 + 0.15, W.traders + 0.2), coge = t > W.trusting + 0.75 && t < W.everything - 0.2, guarda = tramo(t, W.trusting + 1.3, W.everything - 0.2);
   const mano = t < W.traders + 0.25 ? [lerp(80, 52, mete), lerp(132, 121, mete)] : coge ? [lerp(94, 54, guarda), lerp(130, 121, guarda)] : t < W.had ? [70, 126] : [52, 136];

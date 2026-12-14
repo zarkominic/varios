@@ -16,12 +16,12 @@
 // 2. «it declares the whole wreck cultural heritage that can never be sold» — la carta general: el SELLO de lacre con el
 //    escudo y el cóndor cae sobre la ficha del galeón junto a Cartagena («declares»), se aplasta en «wreck» y se queda;
 //    en «never be sold» la etiqueta del precio ($) que colgaba de la ficha recibe su X roja y se cae.
-// 3. «And in 2022 it shows videos of gold coins,» — el laboratorio de Cartagena (el tanque, todavía VACÍO: el cañón no
-//    subió hasta 2025): el oficial de la Armada entra, se pone bajo la pantalla y en «shows videos» la señala; el vídeo
-//    del ROV pasa las monedas de oro; en «gold coins» flash del fotógrafo y la reportera tiende el micrófono.
-// 4. «cannons and Chinese cups that look almost new.» — el pecio a 600 m con el ROV y su cable: su foco se detiene en el
-//    cañón («cannons») y luego en la taza china («cups»), que destella en «almost new»; al final, el mundo se congela en
-//    gris azulado con el ⏸ (empieza la pausa).
+// 3. «And in 2022 it shows videos of gold coins,» — el laboratorio de Cartagena (el tanque, todavía VACÍO, con o.canon
+//    false: el agua limpia y los calzos sin el cañón, que no subió hasta 2025): el oficial de la Armada entra, se pone
+//    bajo la pantalla y en «shows videos» la señala; el vídeo del ROV pasa las monedas de oro; en «gold coins» flash del fotógrafo y la reportera tiende el micrófono.
+// 4. «cannons and Chinese cups that look almost new.» — el pecio a 600 m con el ROV y su cable: sus dos focos (los del
+//    decorado, apuntados con o.blanco) alumbran el cañón («cannons») y lo recorren, y se pasan a la taza china
+//    («cups»), que destella en «almost new»; al final, el mundo se congela en gris azulado con el ⏸ (empieza la pausa).
 // 5. «And notice this, because after three centuries the gold still shines, and the silver doesn't.» — el estudio, la
 //    mesa: Atom al doble con la moneda de oro y el terrón de plata negra; en «three centuries» la tiza escribe «300» en la
 //    pizarra; en «shines» la de oro destella sola; GAG DE LA MONEDA NEGRA: frota el terrón con el trapo y en «doesn't» el
@@ -126,24 +126,10 @@ const p2 = (t) => {
   T.cartaDelante(R, t, o);
 };
 
-// 3 · el laboratorio de Cartagena (2022): el vídeo del ROV en la pantalla; el tanque todavía vacío
+// 3 · el laboratorio de Cartagena (2022): el vídeo del ROV en la pantalla; el tanque todavía vacío (o.canon false: el
+// decorado pinta el agua limpia y los dos calzos sin el cañón, que no subió hasta 2025)
 const mez = (a, b, k) => { const r0 = a & 255, g0 = (a >> 8) & 255, b0 = (a >> 16) & 255, r1 = b & 255, g1 = (b >> 8) & 255, b1 = (b >> 16) & 255;
   return (0xff000000 | (Math.round(b0 + (b1 - b0) * k) << 16) | (Math.round(g0 + (g1 - g0) * k) << 8) | Math.round(r0 + (r1 - r0) * k)) >>> 0; };
-const tanqueVacio = (t) => {
-  // el cañón no subió hasta 2025 (FALLO DECORADO: cartagenaHoy 'lab' lo pinta siempre): el tanque se queda con agua sola.
-  // Cada fila se rellena con el agua más oscura de su tramo limpio (x 128–137) y se le vuelven a poner, con las mismas
-  // cuentas del decorado, las cáusticas, las burbujas del difusor y los dos rayos de luz
-  const B = R.buf;
-  for (let y = 121; y < 149; y++) { let best = B[y * 320 + 132], bl = 1e9;
-    for (let x = 128; x <= 137; x++) { const c = B[y * 320 + x], l = (c & 255) * 0.3 + ((c >> 8) & 255) * 0.59 + ((c >> 16) & 255) * 0.11; if (l < bl) { bl = l; best = c; } }
-    for (let x = 36; x < 128; x++) B[y * 320 + x] = best; }
-  const esp = hex('#d8fbff');
-  for (let y = 121; y < 149; y++) for (let x = 36; x < 128; x++) { const v = Math.sin(x * 0.42 + Math.sin(y * 0.6 + t * 1.6) * 1.6 + t) * Math.sin(y * 0.55 - x * 0.12 + t * 1.3);
-    if (v > (y > 141 ? 0.55 : 0.8)) B[y * 320 + x] = mez(B[y * 320 + x], esp, y > 141 ? 0.35 : 0.22); }
-  for (const [a, b] of [[44, 7], [112, 4]]) for (let y = 121; y < 149; y++) for (let w = 0; w < b; w++) { const x = a + w + Math.round((y - 117) * 0.35); if (x < 128 && (x + y) % 2 === 0) B[y * 320 + x] = mez(B[y * 320 + x], hex('#ffffff'), 0.22); }
-  for (let k = 0; k < 16; k++) { const u = (t * (0.32 + (k % 4) * 0.06) + hh(k, 1, 810)) % 1, sx = k < 10 ? 42 : 60 + (k % 6) * 12, x = Math.round(sx + Math.sin(u * 9 + k) * 1.5 + (k < 10 ? (k % 3) - 1 : 0)), y = Math.round(146 - u * 27);
-    if (y < 121 || x >= 128) continue; if (k % 3 === 0 && k < 10) { R.pset(x, y, hex('#e8fcff')); R.pset(x + 1, y, hex('#a8e0e8')); R.pset(x, y + 1, hex('#a8e0e8')); } else R.pset(x, y, hex('#d8f6fa')); }
-};
 // el oro que aparece en el vídeo del ROV en «gold coins» (recortado a la pantalla)
 const oroEnPantalla = (t, u) => {
   if (u <= 0) return; R.recorte([172, 48, 260, 98]);
@@ -155,9 +141,8 @@ const oroEnPantalla = (t, u) => {
   R.recorte(null);
 };
 const p3 = (t) => {
-  const o = { encuadre: 'lab', camara: 'general', mesa: false, pantalla: 'pecio' };
+  const o = { encuadre: 'lab', camara: 'general', mesa: false, pantalla: 'pecio', canon: false };
   T.cartagenaHoy(R, t, o);
-  tanqueVacio(t);
   const senala = c(0.618), oro = c(0.683);
   oroEnPantalla(t, tramo(t, oro - 0.3, oro + 0.3));
   // la reportera, a la izquierda, mira la pantalla y tiende el micrófono en «gold coins»
@@ -173,21 +158,37 @@ const p3 = (t) => {
   T.cartagenaHoyDelante(R, t, o);
 };
 
-// 4 · el pecio a 600 m: el ROV y sus focos; el foco se para en el cañón y luego en la taza; al final, la pausa
+// 4 · el pecio a 600 m: el ROV y sus dos focos (los del decorado, apuntados con o.blanco): en «cannons» alumbran el
+// cañón y lo recorren de los extremos al centro, en «cups» se pasan a la taza y se quedan en ella; al final, la pausa
 const p4 = (t) => {
   const fin = P5 - 0.34, tt = Math.min(t, fin);
-  const can = c(0.778), taza = c(0.856), nueva = c(0.94);
-  const lc = tramo(tt, can - 0.2, can + 0.3) * (1 - tramo(tt, taza - 0.4, taza)), lt = tramo(tt, taza - 0.3, taza + 0.2);
-  const luces = []; if (lc > 0) luces.push([90, 154, 30, 1.8 * lc]); if (lt > 0) luces.push([160, 171, 22, 2 * lt]);
-  const o = { encuadre: 'pecio', camara: 'general', luz: 'focos', robot: 'rov', luces };
+  const taza = c(0.856), nueva = c(0.94);
+  // «cannons» llega 0,2 s después del corte: los focos ya están en el cañón (sin moverse durante el fundido)
+  const lc = 1 - tramo(tt, taza - 0.4, taza), lt = tramo(tt, taza - 0.3, taza + 0.2);
+  // los charcos de luz que dejan los focos al pararse (en el cañón y en la taza)
+  const luces = []; if (lc > 0) luces.push([94, 155, 30, 1.8 * lc]); if (lt > 0) luces.push([160, 171, 22, 2 * lt]);
+  // adónde apuntan los dos focos: en el cañón, uno a la boca y otro al delfín, que recorren hacia el centro del tubo; en
+  // «cups» los dos se pasan a la taza y en «almost new» se estrechan sobre ella
+  const ju = ease(tramo(tt, P4 + 0.65, taza - 0.6)), ta = ease(tramo(tt, taza - 0.6, taza)), ce = ease(tramo(tt, nueva - 0.4, nueva));
+  const A = [lerp(lerp(70, 84, ju), lerp(156, 160, ce), ta), lerp(lerp(155, 156, ju), lerp(168, 172, ce), ta)];
+  const B2 = [lerp(lerp(116, 104, ju), lerp(166, 161, ce), ta), lerp(lerp(158, 158, ju), lerp(176, 174, ce), ta)];
+  const o = { encuadre: 'pecio', camara: 'general', luz: 'focos', robot: 'rov', luces, blanco: [A, B2] };
   const gp = T.pecio(R, tt, o);
-  // el haz del ROV que se para en el cañón y luego en la taza
-  { const [rx, ry] = gp?.robot ?? [66, 58], lx = rx + 12, ly = ry + 8, v = ease(tramo(tt, taza - 0.6, taza)), on = Math.max(lc, lt);
-    const tx = lerp(90, 160, v), ty = lerp(154, 171, v), rr = lerp(24, 16, v);
-    if (on > 0) { const B = R.buf, dx = tx - lx, dy = ty - ly, L = Math.hypot(dx, dy);
-      for (let y = Math.max(0, ly); y < 180; y++) for (let x = 0; x < 320; x++) { const px = x - lx, py = y - ly, a = (px * dx + py * dy) / L; if (a < 0 || a > L + rr) continue;
-        const d = Math.abs(px * dy - py * dx) / L, w = 1.5 + (rr - 1.5) * Math.min(1, a / L); if (d > w) continue;
-        const f = (1 - d / w) * 0.45 * on * (a > L ? 1 - (a - L) / rr : 0.55 + 0.45 * a / L); if (BAYER[((y & 3) << 2) | (x & 3)] / 16 < f * 1.6) B[y * 320 + x] = mez(B[y * 320 + x], hex('#dcecff'), Math.min(0.6, f + 0.12)); } } }
+  // el limo que levanta el ROV (FALLO DECORADO: pecio general oscurece sus nubecillas al deshacerse y, bajo los focos,
+  // se leen como bolas negras sobre el cañón): se repintan con el agua de alrededor (la media de un anillo fuera de
+  // todas ellas) y un velo de limo en trama que brilla más cuanta más luz le llega y se deshace al subir
+  { const [rx] = gp?.robot ?? [66, 58], Bf = R.buf, N = [];
+    for (let k = 0; k < 5; k++) { const u = (tt * 0.4 + k * 0.2) % 1; N.push([Math.round(rx - 20 + k * 7 + u * 10), Math.round(150 - u * 12), 2 + u * 4, u]); }
+    const fuera = (x, y) => N.every(([a, b, r]) => Math.hypot(x - a, y - b) > r + 0.8);
+    const tintes = N.map(([px, py, r]) => { let sr = 0, sg = 0, sb = 0, n = 0;
+      for (let a = 0; a < 16; a++) for (const d of [2, 4]) { const x = Math.round(px + Math.cos(a * 0.3927) * (r + d)), y = Math.round(py + Math.sin(a * 0.3927) * (r + d));
+        if (x < 0 || x > 319 || y < 0 || y > 179 || !fuera(x, y)) continue; const q = Bf[y * 320 + x]; sr += q & 255; sg += (q >> 8) & 255; sb += (q >> 16) & 255; n++; }
+      return n ? (0xff000000 | (Math.round(sb / n) << 16) | (Math.round(sg / n) << 8) | Math.round(sr / n)) >>> 0 : null; });
+    N.forEach(([px, py, r], k) => { if (tintes[k] !== null) R.disco(px, py, r + 0.5, tintes[k]); });
+    N.forEach(([px, py, r, u], k) => { const b0 = tintes[k]; if (b0 === null) return;
+      const l = (b0 & 255) * 0.3 + ((b0 >> 8) & 255) * 0.59 + ((b0 >> 16) & 255) * 0.11, vel = mez(b0, hex('#b4c2d2'), 0.12 + 0.4 * Math.min(1, l / 110)), den = (1 - u) * 0.7;
+      for (let y = Math.max(0, Math.floor(py - r)); y <= Math.min(179, py + r); y++) for (let x = Math.max(0, Math.floor(px - r)); x <= Math.min(319, px + r); x++) {
+        const d = Math.hypot(x - px, y - py) / r; if (d > 1) continue; if (BAYER[((y & 3) << 2) | (x & 3)] / 16 < den * (1 - d * 0.6)) Bf[y * 320 + x] = vel; } }); }
   T.pecioDelante(R, tt, o);
   // la taza «casi nueva»: destella
   if (tt > nueva && tt < nueva + 0.6) { const k = Math.sin(Math.PI * (tt - nueva) / 0.6), d = Math.round(2 + k * 4), x = 160, y = 168;

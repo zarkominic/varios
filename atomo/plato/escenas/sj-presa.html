@@ -12,14 +12,14 @@
 // SJ-PRESA (frase 14), 1708 → 1980. Tres planos (entre corchetes, sus efectos de sonido; desde el control de sonido del
 // borrador, solo los que tienen su acción en pantalla):
 // 1. baru 'presa' general, de madrugada con la luna alta: un bote inglés con cuatro remeros va del Expedition al Santa
-//    Cruz; en «takes» la bandera de Borgoña del Santa Cruz baja por su asta y en «Santa Cruz» sube la enseña roja inglesa
-//    (sin efecto: la imagen basta);
+//    Cruz; de «takes» a «Santa Cruz» la bandera de Borgoña del Santa Cruz baja por la driza del palo mayor y luego sube
+//    la enseña roja inglesa (las dos del decorado: o.bandera y o.ensena; sin efecto: la imagen basta);
 // 2. baru 'presa' cerca, la pasarela entre los dos cascos: dos marineros ingleses pasan un cofre del Santa Cruz al
 //    Expedition y lo dejan a los pies del comodoro Wager [golpecito]; se abre: plata y oro («rich», Wager sonríe)
 //    [brillo]. En «But the great treasure» se le borra la sonrisa; un marinero se asoma al agua negra y, abajo, un brillo
 //    de oro se hunde entre burbujas y se apaga («bottom») [burbujas, desde que empieza a hundirse];
-// 3. pecio 'corte' general, o.siglos: las últimas burbujas suben desde el pecio y se deshacen; sin barcas ni robot;
-//    arriba pasan deprisa veleros, vapores y un barco de hoy; el pecio se cubre de sedimento en la oscuridad;
+// 3. pecio 'corte' general, o.siglos (de 0, el principio de los siglos, a 1): las últimas burbujas suben desde el pecio
+//    y se deshacen; sin barcas ni robot; arriba pasan deprisa veleros, vapores y un barco de hoy; el pecio se cubre de sedimento en la oscuridad;
 //    Atom, luciérnaga, baja al casco en «San José» y su luz se apaga; la barra del año corre de 1708 a 1980.
 import * as T from '/atomo/plato/escenas/sj-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
@@ -51,27 +51,15 @@ const trazos = (x0, y0, x1, y1, c, fase = 0) => { const n = Math.max(1, Math.rou
 const pr = (f) => en('presa', f);
 const P2 = pr(0.27), P3 = pr(0.64);
 const TAKES = pr(0.069), CRUZ = pr(0.21), SILVER = pr(0.287), RICH = pr(0.429), BUT = pr(0.493), BOTTOM = pr(0.59), LOST = pr(0.70), DARK = pr(0.899);
-const siglos = (t) => Math.max(0.002, tramo(t, P3 + 0.5, E.duracion - 0.3));
+const siglos = (t) => tramo(t, P3 + 0.5, E.duracion - 0.3);   // también el 0: el decorado lo toma como el principio de los siglos
 
 // 1. el Santa Cruz arría su bandera; el bote inglés va a tomarlo
 const p1 = (t) => {
-  const r = T.baru(R, t, { encuadre: 'presa', camara: 'general', luz: 'noche', bandera: tramo(t, TAKES + 0.1, CRUZ + 0.3) });
+  // en el palo mayor del Santa Cruz, las del decorado: la bandera de Borgoña baja por su driza de «takes» a «Santa Cruz»
+  // (y con ella la pequeña del asta de popa) y, en cuanto llega a cubierta, sube la enseña roja inglesa
+  T.baru(R, t, { encuadre: 'presa', camara: 'general', luz: 'noche', bandera: tramo(t, TAKES, CRUZ), ensena: tramo(t, CRUZ + 0.25, P2 - 0.25) });
   // el bote de los que abordan: sale de la popa del Expedition y llega al costado del Santa Cruz
   const u = tramo(t, 0.3, P2 - 0.3), bx = lerp(84, 160, u);
-  // en el palo mayor del Santa Cruz: la bandera de Borgoña baja («takes»… «Santa Cruz») y sube la enseña roja inglesa
-  const mx = 201, top = 80, pie = 112, baja = tramo(t, TAKES, CRUZ), sube = tramo(t, CRUZ + 0.25, P2 - 0.25);
-  const ola = (k) => Math.round(Math.sin(t * 6 + k * 0.9) * 0.8);
-  const bandera = (y, esp) => {
-    y = Math.round(y); rr(mx + 1, y - 1, mx + 11, y + 7, K);
-    for (let i = 0; i < 10; i++) for (let j = 0; j < 7; j++) {
-      const yy = y + j + ola(i) * (i > 3 ? 1 : 0);
-      let c;
-      if (esp) { const d1 = Math.abs(j - i * 0.6), d2 = Math.abs(j - (6 - i * 0.6)); c = d1 < 1 || d2 < 1 ? hex('#c0282a') : (i + j) % 5 === 0 ? hex('#d8d4c8') : hex('#f2eee2'); }
-      else c = i < 4 && j < 3 ? ((i === 1 || j === 1) ? hex('#f2eee2') : hex('#2a3a7a')) : (j > 4 ? hex('#9a2020') : hex('#c8302a'));
-      ps(mx + 1 + i, yy, c);
-    }
-  };
-  if (baja < 1) bandera(lerp(top, pie, baja), true); else if (sube > 0) bandera(lerp(pie, top, sube), false);
   T.c_bote(R, Math.round(bx), 158, t, { escala: 0.62, dir: 1, figuras: 4, remos: u < 0.97 ? 1 : 0, marcha: u > 0.02 && u < 0.97 ? 1 : 0, cabecea: true, luz: 'noche' });
   // el farol de proa del bote: un punto que se refleja en el agua negra
   const fx = Math.round(bx + 16), fl = 0.7 + 0.3 * Math.sin(t * 9);
