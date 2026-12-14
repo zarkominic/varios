@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lo que dice la ley · ep54</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// SJ-LEY (frase 26): LA PAUSA «fíjate» entera, en gris azulado con Atom al doble. Cuatro planos:
+// 1. «And notice this, because Spain has its reasons. For many countries,» — el puerto de Cádiz de 1706 se congela en
+//    gris en «notice»; Atom entra con la maqueta de un buque de guerra en brazos y en «Spain» señala la bandera de la
+//    Cruz de Borgoña del San José, que recobra el color y ondea; en «many countries» alza la maqueta.
+// 2. «a sunken warship is still a piece of the state it served, wherever it lies,» — el estudio, la mesa: Atom, subido
+//    al canto de la pecera, suelta la maqueta en «sunken»: rompe el agua, se hunde y levanta la arena; su banderita SIGUE
+//    ONDEANDO bajo el agua; en «piece of the state» Atom la rodea con su órbita; en «wherever it lies» la tiza de la
+//    pizarra pone el barquito en tres sitios del mundo.
+// 3. «and a UNESCO convention from 2001 also bans trading in underwater heritage.» — ⏸ el escritorio de 1982 (gris): el
+//    libro grueso (a color) con el templo de la UNESCO en la tapa; Atom lo abre en «convention», sale «2001»; en «bans»
+//    una mano va a coger la moneda de oro de la página y la tapa se cierra suavemente sobre ella; la mano sale vacía.
+// 4. «But Colombia isn't part of that convention, and the wreck lies in its waters.» — ⏸ la carta, el Caribe rasante
+//    (gris): en «Colombia» brota la banderita de Colombia en la costa de Cartagena; en «isn't part» Atom enseña el libro
+//    y sale una X entre los dos; en «wreck» la ficha del galeón se vuelca en el pecio y la línea de las aguas de
+//    Colombia (a color) lo rodea.
+import * as T from '/atomo/plato/escenas/sj-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+const { E, R, M } = await T.preparar('sj-ley');
+const { tramo, lerp, hex } = R;
+const en = (k, f) => T.momento(M, k, f);
+const voz = (t) => Math.min(1, (E.energia ? E.energia(t) : 0) * 1.4);
+const ease = (u) => u * u * (3 - 2 * u);
+const hh = (a, b, c) => { const s = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return s - Math.floor(s); };
+const CACHE = new Map();
+const horno = (k, f) => { if (!CACHE.has(k)) { const b = R.nuevo(), prev = R.usar(b); f(); R.usar(prev); CACHE.set(k, b); } return CACHE.get(k); };
+// LA PAUSA: el decorado congelado en un instante y pasado a gris azulado con el ⏸, en búfer
+const gris = (k, f) => horno(k, () => { f(); T.AT.pausa(R, 1, true); });
+// lo que el decorado pone delante de los actores, ya en gris: los píxeles en que «full» se distingue de «base»
+const delanteDe = (base, full) => { const B = R.buf; for (let i = 0; i < 57600; i++) if (full[i] !== base[i]) B[i] = full[i]; };
+// las motas doradas de la pausa: el mundo está quieto, pero el polvo de Atom flota y parpadea (fuera de su zona y del año)
+const motas = (t, k0, n = 16, zona = [24, 270, 28, 168]) => { const [ax, bx, ay, by] = zona;
+  for (let k = 0; k < n; k++) { const v = 2.5 + hh(k, k0, 9) * 4, x = Math.round(ax + hh(k, k0, 3) * (bx - ax) + Math.sin(t * 0.8 + k * 1.3) * 5),
+    y = Math.round(ay + ((hh(k, k0, 5) * (by - ay) - t * v) % (by - ay) + (by - ay)) % (by - ay)), tw = Math.sin(t * 2.6 + k * 1.9);
+    if (tw > -0.2) { R.pset(x, y, tw > 0.7 ? hex('#fff8d0') : hex('#e0c070')); if (tw > 0.92) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) R.pset(x + dx, y + dy, hex('#e0c070')); } } };
+// Atom tiznado (el gag de la moneda negra): se pinta Atom y lo que ha cambiado se ennegrece con hollín a manchas, salvo
+// lo casi blanco (los ojos y los guantes), en la proporción u
+const atomHollin = (x, s, t, o, u) => {
+  if (u <= 0) return T.AT.atom(R, x, s, t, o);
+  const B = R.buf, sc = o.s ?? 1, x0 = Math.max(0, Math.round(x - 28 * sc)), x1 = Math.min(319, Math.round(x + 28 * sc)), y0 = Math.max(0, Math.round(s - 46 * sc)), y1 = Math.min(179, Math.round(s + 3 * sc)), w = x1 - x0 + 1;
+  const antes = new Uint32Array(w * (y1 - y0 + 1));
+  for (let y = y0; y <= y1; y++) for (let xx = x0; xx <= x1; xx++) antes[(y - y0) * w + xx - x0] = B[y * 320 + xx];
+  const r = T.AT.atom(R, x, s, t, o), [cx, cy] = r.centro;
+  for (let y = y0; y <= y1; y++) for (let xx = x0; xx <= x1; xx++) { const i = y * 320 + xx, c = B[i]; if (c === antes[(y - y0) * w + xx - x0]) continue;
+    if (Math.hypot(xx - cx, (y - cy) * 1.1) > 9.5 * sc && !(y > cy + 3 * sc && Math.abs(xx - cx) < 6 * sc)) continue;
+    const rr = c & 255, g = (c >> 8) & 255, b = (c >> 16) & 255, l = 0.3 * rr + 0.59 * g + 0.11 * b; if (l > 228) continue;
+    const n = hh(xx >> 1, y >> 1, 7), m = Math.min(1, u * (1.25 - n * 0.5)), d = l * 0.16 + 16 + n * 20;
+    B[i] = (0xff000000 | (Math.round(b + (d + 6 - b) * m) << 16) | (Math.round(g + (d - g) * m) << 8) | Math.round(rr + (d - rr) * m)) >>> 0; }
+  return r;
+};
+// dos dibujos en el mismo sitio: se ve fB en la fracción u, en trama ordenada (de la plata limpia a la negra)
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const funde = (x0, y0, x1, y1, u, fA, fB) => {
+  if (u <= 0) return fA(); if (u >= 1) return fB();
+  const B = R.buf, w = x1 - x0 + 1, n = w * (y1 - y0 + 1), base = new Uint32Array(n), a = new Uint32Array(n);
+  const lee = (dst) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) dst[(y - y0) * w + x - x0] = B[y * 320 + x]; };
+  lee(base); fA(); lee(a); for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) B[y * 320 + x] = base[(y - y0) * w + x - x0];
+  const r = fB(); for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if ((BAYER[((y & 3) << 2) | (x & 3)] + 0.5) / 16 > u) B[y * 320 + x] = a[(y - y0) * w + x - x0];
+  return r;
+};
+
+const L = (f) => en('fijate', f);
+const P2 = L(0.215), P3 = L(0.464), P4 = L(0.765);
+
+// 1 · el puerto de Cádiz se congela; Atom con la maqueta señala la bandera del San José
+const p1 = (t) => {
+  const o = { encuadre: 'puerto', camara: 'general', luz: 'dia', zarpa: 0 };
+  const T0 = 0.3, gu = tramo(t, 0.15, 0.45);
+  if (gu < 1) { T.cadiz(R, Math.min(t, T0), o); T.AT.pausa(R, gu, gu > 0.5); }
+  else R.copiar(gris('l1', () => T.cadiz(R, T0, o)));
+  const spain = L(0.066), muchos = L(0.163);
+  // la bandera de la Cruz de Borgoña en el asta de popa del San José (x 250–266, y 64–80) recobra el color y ondea en
+  // «Spain»: sus píxeles salen del puerto vivo, pintado aparte, y lo demás sigue congelado en gris
+  const bc = tramo(t, spain, spain + 0.3), fx = 258, fy = 72;
+  if (bc > 0 && gu >= 1) { const vivo = horno('vivo', () => {}), prev = R.usar(vivo); T.cadiz(R, t, o); R.usar(prev);
+    const B = R.buf; for (let y = 60; y <= 84; y++) for (let x = 246; x <= 270; x++) { const i = y * 320 + x, c = vivo[i], r0 = c & 255, g0 = (c >> 8) & 255, b0 = (c >> 16) & 255;
+      if ((r0 > 140 && g0 < 120 && b0 < 120) || (r0 > 205 && g0 > 196 && b0 > 170 && Math.abs(r0 - b0) < 60)) B[i] = bc >= 1 ? c : (BAYER[((y & 3) << 2) | (x & 3)] / 16 < bc ? c : B[i]); } }
+  // Atom entra con la maqueta en brazos
+  const ent = tramo(t, 0.5, spain - 0.1), ax = Math.round(lerp(-10, 126, ease(ent)));
+  const alza = tramo(t, muchos - 0.2, muchos + 0.3);
+  const pose = t > spain && t < muchos - 0.3 ? 'senala' : alza > 0 ? 'brazos' : ent > 0 && ent < 1 ? 'camina' : 'sostiene';
+  const r = T.AT.atom(R, ax, 156, t, { s: 2, dir: 1, pose: pose === 'senala' ? 'senala' : pose, cara: t > spain + 0.5 ? 'sonrisa' : 'normal', habla: voz(t) });
+  if (r?.mano && pose !== 'senala') { const [mx, my] = (pose === 'brazos' ? r.mano : r.mano1).map(Math.round);
+    T.c_maqueta(R, pose === 'brazos' ? mx - 6 : mx + 2, my + 3 - Math.round(alza * 6), t, { escala: 0.36, dir: 1 }); }
+  if (t > spain + 0.1 && t < spain + 1.6) T.AT.anillo(R, fx, fy, 14, 11, t, tramo(t, spain + 0.1, spain + 0.6));
+  if (gu >= 1) motas(t, 11);
+};
+
+// 2 · el estudio: la maqueta cae en la pecera y su banderita sigue ondeando bajo el agua
+const p2 = (t) => {
+  const suelta = L(0.229), pieza = L(0.324), donde = L(0.407);
+  const pizarra = (R, t, [x0, y0, x1, y1]) => {
+    // un mundo de tiza y el barquito que aparece en tres sitios en «wherever it lies»
+    const cx = Math.round((x0 + x1) / 2), cy = Math.round(y1 - 14), tiza = hex('#e8f0e0');
+    const u = tramo(t, donde - 0.6, donde);
+    if (u > 0) { for (let a = 0; a < 60 * u; a++) { const p = a / 60 * Math.PI * 2; R.pset(Math.round(cx + Math.cos(p) * 11), Math.round(cy + Math.sin(p) * 9), tiza); }
+      for (let k = 0; k < 3; k++) { const tk = donde + k * 0.25; if (t < tk) break; const [bx, by] = [[cx - 6, cy - 3], [cx + 5, cy + 2], [cx - 1, cy + 6]][k];
+        R.linea(bx - 2, by, bx + 2, by, tiza); R.pset(bx - 1, by + 1, tiza); R.pset(bx + 1, by + 1, tiza); R.linea(bx, by - 1, bx, by - 3, tiza); R.pset(bx + 1, by - 3, hex('#f8d870')); } }
+  };
+  const o = { camara: 'mesa', pizarra };
+  T.estudio(R, t, o);
+  const ent = t < suelta ? 0.18 : 0.18 + 0.82 * tramo(t, suelta, L(0.305));
+  const rp = T.c_pecera(R, 165, 146, t, { escala: 1.5, barco: true, bandera: 'borgona', entra: ent });
+  // Atom, subido al canto de la pecera, la suelta; luego baja a la mesa y señala la banderita
+  const baja = tramo(t, L(0.29), L(0.305) + 0.2);
+  const ax = Math.round(lerp(205, 228, ease(baja))), as = Math.round(lerp(rp?.borde?.[1] ?? 76, 150, baja) - Math.sin(Math.PI * baja) * 16);
+  const r = T.AT.atom(R, ax, as, t, { s: 2, dir: -1, pose: t < suelta ? 'sostiene' : t > pieza - 0.1 && t < pieza + 1.1 ? 'senala' : 'quieto', cara: t > suelta && t < suelta + 0.6 ? 'sorpresa' : 'sonrisa', habla: voz(t) });
+  if (t > pieza && t < pieza + 1.6 && rp?.bandera) T.AT.anillo(R, rp.bandera[0] + 3, rp.bandera[1] + 2, 10, 8, t, tramo(t, pieza, pieza + 0.5));
+};
+
+// 3 · ⏸ el escritorio de 1982 en gris: el libro de la UNESCO se cierra sobre la mano que iba a por la moneda
+const p3 = (t) => {
+  const o = { encuadre: 'oficina', camara: 'cerca' };
+  R.copiar(gris('l3', () => { T.partes(R, 2, o); T.partesDelante(R, 2, o); }));
+  const abre = L(0.5), dosmil = L(0.544), mano = L(0.62), bans = L(0.636), sale = L(0.705);
+  const lx = 150, es = 1.6, cae = tramo(t, P3 + 0.15, L(0.485));
+  const ly = Math.round(170 - (1 - cae * cae) * 70);
+  const ci = t < abre ? 1 : t < bans ? 1 - tramo(t, abre, abre + 0.7) : tramo(t, bans, bans + 1.0);
+  // la sombra del libro que cae y el polvo al tocar la mesa
+  if (cae < 1) { const w = Math.round(14 + cae * 26); R.linea(lx + 21 - w, 171, lx + 21 + w, 171, hex('#1a1e26')); }
+  { const k = tramo(t, L(0.485), L(0.485) + 0.5); if (k > 0 && k < 1) for (let i = 0; i < 10; i++) { const a = i * 0.7, d = 30 + k * 16; R.pset(Math.round(lx + 21 + Math.cos(a) * d), Math.round(168 - Math.abs(Math.sin(a)) * k * 8), hex('#d8d0c0')); } }
+  const rb = T.c_libro(R, lx, ly, t, { escala: es, cierra: ci, capa: 'fondo' });
+  const [qx, qy] = rb?.pagina ?? [lx + 21, ly - 29];
+  // la moneda de oro en la página
+  T.c_moneda(R, qx, qy + 2, t, { tipo: 'oro', escala: 1.8, inclina: 0.55, sombra: true });
+  // la mano que va a cogerla (entra por abajo) y sale vacía
+  const va = tramo(t, mano - 0.4, bans + 0.1), vuelve = tramo(t, sale, sale + 0.6);
+  const hy = Math.round(lerp(196, qy + 6, ease(va)) + (vuelve > 0 ? ease(vuelve) * 50 : 0)), hx = Math.round(qx + 8 - va * 4);
+  if (va > 0 && vuelve < 1) T.brazo(R, hx + 10, 196, hx, hy, '#2a3a5a', -1, {});
+  T.c_libro(R, lx, ly, t, { escala: es, cierra: ci, capa: 'tapa' });
+  // 2001
+  const n = tramo(t, dosmil, dosmil + 0.4) * (1 - tramo(t, sale + 0.6, sale + 0.9));
+  if (n > 0) R.numero('2001', lx, ly - 66 - Math.round((1 - n) * 6), { centro: true, tam: 16 });
+  // Atom, a la derecha, sobre el tablero
+  const en3 = tramo(t, P3 + 0.1, P3 + 0.9);
+  T.AT.atom(R, Math.round(lerp(300, 246, ease(en3))), 150, t, { s: 2, dir: -1, pose: en3 < 1 ? 'camina' : t > abre - 0.2 && t < abre + 0.7 ? 'senala' : t > sale ? 'saluda' : 'quieto', cara: t > bans && t < sale ? 'sorpresa' : t > sale ? 'guino' : 'normal', habla: voz(t) });
+  motas(t, 13);
+};
+
+// 4 · ⏸ la carta, el Caribe rasante (gris): la banderita de Colombia y la línea de sus aguas alrededor del pecio
+const p4 = (t) => {
+  const col = L(0.814), nopart = L(0.833), pecio = L(0.92), aguas = L(0.933);
+  const T0 = 2, o0 = { encuadre: 'carta', camara: 'cerca' };
+  const base = horno('l4c', () => T.carta(R, T0, o0)), gb = gris('l4', () => T.carta(R, T0, o0));
+  const ag = tramo(t, aguas, aguas + 1.0);
+  if (ag > 0) { T.carta(R, T0, { ...o0, aguas: ag }); const B = R.buf; for (let i = 0; i < 57600; i++) if (B[i] === base[i]) B[i] = gb[i]; }
+  else R.copiar(gb);
+  // la ficha del galeón en el pecio; en «wreck» se vuelca
+  T.c_ficha(R, 172, 99, t, { tipo: 'galeon', escala: 1.4, cae: 0.5 * tramo(t, pecio, pecio + 0.5) });
+  // la banderita de Colombia brota en la costa de Cartagena
+  const bu = tramo(t, col, col + 0.4);
+  if (bu > 0) T.c_banderita(R, 230, 90 + Math.round((1 - ease(bu)) * 6), t, { parte: 'colombia', escala: 1.4 * ease(bu) + 0.01 });
+  // Atom con el librito de la UNESCO: en «isn't part», la X entre el libro y la bandera
+  const con = t > nopart - 0.3 && t < pecio;
+  const r = T.AT.atom(R, 270, 150, t, { s: 2, dir: -1, pose: con ? 'sostiene' : t > aguas + 0.3 ? 'senala' : 'quieto', cara: t > nopart && t < pecio ? 'triste' : t > aguas ? 'sonrisa' : 'normal', habla: voz(t) });
+  if (con && r?.mano) { const [mx, my] = r.mano.map(Math.round), lb = T.c_libro(R, mx - 6, my + 6, t, { escala: 0.55, cierra: 1 });
+    if (t > nopart) { const k = tramo(t, nopart, nopart + 0.15), X0 = (lb?.tapa?.[0] ?? mx - 6) - 1, Y0 = (lb?.tapa?.[1] ?? my - 12) + 2; R.icono('X', X0, Y0, hex('#e8202a'), T.C.k, k < 1 ? 1 : 2); } }
+  T.cartaDelante(R, T0, o0);
+  motas(t, 14);
+};
+
+const efectos = [[0.3, 'tapestop'], [L(0.066), 'whoosh'], [L(0.163), 'pop'], [L(0.229) + 0.6, 'chof'], [L(0.305), 'burbujas'], [L(0.407), 'lapiz'],
+  [L(0.485), 'toc'], [L(0.5) + 0.1, 'papel'], [L(0.544), 'pop'], [L(0.636) + 0.9, 'golpecito'], [L(0.814), 'pop'], [L(0.833) + 0.1, 'boing'], [L(0.92), 'toc'], [L(0.933), 'lapiz']];
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4]], { efectos, año: 2026 });
+</script>
+</body>
+</html>
