@@ -25,8 +25,8 @@
 // en <x>Delante, que la escena llama DESPUÉS de los actores. La barra del año (x 20–170, y 0–14; las cifras bajan hasta
 // y ≈ 20 bajo x 20–45) y la zona de Atom (x 278–318, y 4–44) quedan tranquilas: ni mástiles, ni cofas, ni torres, ni
 // lámparas, ni rosas de los vientos, ni banderas ahí; si un mástil sube, que sea a la izquierda de x 270 o se corte antes.
-// ESQUELETOS: cada función de abajo es todavía un relleno provisional con la geometría que devolverá (las escenas pueden
-// escribirse contra ella); su cabecera es el ENCARGO del decorado de verdad (hacer-video-borrador, un grupo por bloque).
+// Primera versión de los decorados (hacer-video-borrador, 14/12/2026, 10 grupos); cada cabecera dice qué se ve, sus
+// opciones y la geometría de la que dependen las escenas. Las pasadas de decorados y de calidad la llevan al nivel del 11.
 //
 //   import * as T from '/atomo/plato/escenas/sj-comun.js';
 //   const { E, R, M } = await T.preparar('sj-gancho');
