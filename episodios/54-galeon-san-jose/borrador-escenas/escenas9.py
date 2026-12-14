@@ -182,6 +182,16 @@ const p4 = (t) => {
   const xA = Math.round(lerp(112, 146, suave(tramo(t, P4 + 0.1, FORT))));
   sombra(xA - 7, 160, 9, 0.35);
   AT.atom(R, xA, 160, t, { dir: 1, pose: xA < 145 && t < FORT ? 'camina' : pose, cara: t > LEG + 0.3 ? 'sonrisa' : t > FAR - 0.2 ? 'sorpresa' : t > FORT ? 'sonrisa' : 'normal' });
+  // en el suelo: dos talegas de monedas atadas (una abierta) y el gato de la aduana, sentado en la luz de la ventana
+  for (const [x, y, abierta] of [[30, 172, false], [46, 174, true]]) {
+    for (let i = -7; i <= 7; i++) osc(x + i, y + 1, 0.45);
+    R.poligono([[x - 6, y], [x + 6, y], [x + 7, y - 6], [x + 4, y - 11], [x - 4, y - 11], [x - 7, y - 6]], K);
+    R.poligono([[x - 5, y - 1], [x + 5, y - 1], [x + 6, y - 6], [x + 3, y - 10], [x - 3, y - 10], [x - 6, y - 6]], hex('#b8946a'));
+    R.linea(x + 3, y - 9, x + 5, y - 2, hex('#8a6a44')); R.linea(x - 4, y - 7, x - 3, y - 3, hex('#d8b88a'));
+    if (!abierta) { R.rect(x - 3, y - 12, x + 3, y - 11, hex('#5a3a22')); R.rect(x - 1, y - 15, x + 1, y - 12, hex('#b8946a')); R.pset(x, y - 15, K); }
+    else { R.rect(x - 4, y - 12, x + 4, y - 10, hex('#7a5a38')); for (const [dx, dy] of [[-2, -12], [1, -13], [3, -11], [9, -1], [12, 0]]) { R.disco(x + dx, y + dy, 1, hex('#a8822a')); R.pset(x + dx, y + dy, hex('#f8e08a')); } }
+  }
+  T.gato(R, 66, 168, t, { dir: 1 });
   T.portobeloDelante(R, t, { encuadre: 'aduana', camara: 'cerca' });
 };
 
@@ -216,7 +226,7 @@ E['sj-cierre'] = ('El cierre', '''// SJ-CIERRE (frases 28–30), sin cartela; 17
 const a = (f) => en('acuerdas', f), b = (f) => en('honesta', f), c = (f) => en('pregunta', f);
 const P2 = a(0.1867), P3 = a(0.4526), P4 = a(0.6955), P5 = b(-0.004), P6 = b(0.2381), P7 = b(0.399), P8 = b(0.5837), P9 = b(0.8022), P10 = c(0.1744);
 const MEN = a(0.0286), FORE = a(0.0583), DAWN = a(0.1381);
-const OWNERS = a(0.2997), EACH = a(0.3702), REAS = a(0.404);
+const OWNERS = a(0.2997), EVER = a(0.3304), EACH = a(0.3702), REAS = a(0.404);
 const COL = a(0.4797), CANNON = a(0.5932), PORC = a(0.63);
 const COINS = a(0.7129), ROPE = a(0.7814), CAME = a(0.8172), STUD = a(0.9082), NOT = a(0.9593);
 const ASK = b(0.0157), OWNS = b(0.0411), HONEST = b(0.1237), COLH = b(0.1841), HOLDS = b(0.2008);
@@ -251,10 +261,11 @@ const p2 = (t) => {
     const popaX = (rb.popa ?? [x - dd * 40])[0], orden = bc.map((q, i) => [Math.abs(q[0] + 7 - popaX), i]).sort((p, q) => p[0] - q[0]);
     const ip = orden.length ? orden[0][1] : -1, iq = orden.length > 2 ? orden[orden.length - 2][1] : -1, haciaPopa = popaX > x ? 1 : -1;
     const alto = tirando ? Math.round(Math.min(1, (t - OWNERS + 0.35) * 2.5) * 10) : 0;
-    if (gente[1] && bc[iq]) R.actor(gente[1], bc[iq][0], bc[iq][1], t, { dir: -haciaPopa, habla: t < OWNERS && parp(t + k, 5), dedo: t > EACH + k * 0.2 && t < EACH + 1.2 + k * 0.2, sonrisa: t > REAS + 0.6 });
+    const choque = (k === 1 || k === 2) && entre(t, EVER, EVER + 0.75);
+    if (gente[1] && bc[iq]) R.actor(gente[1], bc[iq][0], bc[iq][1], t, { dir: -haciaPopa, habla: t < OWNERS && parp(t + k, 5), dedo: t > EACH + k * 0.2 && t < EACH + 1.2 + k * 0.2, sonrisa: t > REAS + 0.6, sorpresa: choque });
     let mano = null;
     if (bc[ip]) { const [px, py] = bc[ip], hala = tirando ? Math.round((Math.sin((t + k * 0.3) * 6) * 0.5 + 0.5) * 4) : 0;
-      const ra = R.actor(gente[0], px, py - alto, t, { dir: haciaPopa, sostiene: tirando ? [px + 7 + haciaPopa * (9 - hala), py - 6 - alto + hala] : null, enfado: tirando && t < EACH, habla: !tirando && parp(t + k * 0.7, 4), sonrisa: t > REAS + 0.4 });
+      const ra = R.actor(gente[0], px, py - alto, t, { dir: haciaPopa, sostiene: tirando ? [px + 7 + haciaPopa * (9 - hala), py - 6 - alto + hala] : null, enfado: tirando && t < EACH && !choque, sorpresa: choque, habla: !tirando && parp(t + k * 0.7, 4), sonrisa: t > REAS + 0.4 });
       if (tirando) mano = ra?.mano; }
     T.c_bote(R, x, ag, t, { ...op, capa: 'borda' });
     if (mano && rb.popa) { const [hx, hy] = mano.map(Math.round), [qx, qy] = rb.popa.map(Math.round); R.linea(hx, hy, qx, qy, hex('#7a6a40')); R.linea(hx, hy - 1, qx, qy - 1, hex('#e0d090')); }
@@ -262,8 +273,10 @@ const p2 = (t) => {
     const u = tramo(t, OWNERS - 0.2, OWNERS + 0.8); if (u > 0 && u < 1) { const sx = Math.round(x - dd * 40); for (let i = 0; i < 9; i++) { const a0 = (i / 8 - 0.5) * 2.4, rr = 3 + u * 10; R.pset(Math.round(sx + Math.sin(a0) * rr), Math.round(ag - 2 - Math.cos(a0) * rr * 0.6 * (1 - u)), hex('#f4fbff')); } }
     manos.push([Math.round(x), ag, razon, k]);
   }
-  // la luz de la tarde, cálida, sobre todo el plano
-  T.tinte(R, 0, 179, [255, 146, 74], 0.2);
+  // las popas de España y de la empresa casi chocan: el golpe de agua entre las dos
+  { const u = tramo(t, EVER - 0.05, EVER + 0.7); if (u > 0 && u < 1) for (let i = 0; i < 14; i++) { const a0 = (i / 13 - 0.5) * 2.8, rr = 2 + u * 13, x = Math.round(160 + Math.sin(a0) * rr), y = Math.round(94 - Math.cos(a0) * rr * 0.8 * (1 - u)); R.pset(x, y, hex('#f4fbff')); if (i % 3 === 0) R.pset(x, y - 1, hex('#c8ecf8')); } }
+  // la luz de la tarde, cálida, más fuerte arriba
+  T.tinte(R, 0, 100, [255, 140, 70], 0.27); T.tinte(R, 101, 179, [255, 150, 90], 0.1);
   // cada uno con sus razones: los bocadillos salen uno tras otro
   for (const [x, ag, razon, k] of manos) { const u = tramo(t, EACH + k * 0.2, EACH + k * 0.2 + 0.3);
     bocadillo(x, ag - 46, u, (bx, by) => { if (razon === 'pila') { for (let j = 0; j < 3; j++) { R.rect(bx - 4 + j, by + 2 - j * 2, bx + 3 - j, by + 3 - j * 2, hex('#a8acb4')); R.rect(bx - 4 + j, by + 2 - j * 2, bx + 3 - j, by + 2 - j * 2, hex('#e8ecf0')); } }
@@ -312,9 +325,10 @@ const p4 = (t) => {
   const st = tramo(t, NOT - 0.12, NOT + 0.05);
   if (st > 0) { const sx = 72, sy = 86, s = st < 1 ? 1.6 - st * 0.6 : 1;
     R.disco(sx, sy, Math.round(9 * s) + 1, K); R.disco(sx, sy, Math.round(9 * s), hex('#f4efe2'));
-    R.numero('$', sx + 1, sy + 4, { centro: true, color: hex('#2a6a3a'), sombra: false });
-    if (st >= 1) { for (let d = -7; d <= 7; d++) { R.pset(sx + d, sy + d, hex('#c8202a')); R.pset(sx + d + 1, sy + d, hex('#c8202a')); R.pset(sx + d, sy - d, hex('#c8202a')); R.pset(sx + d + 1, sy - d, hex('#c8202a')); }
-      for (let a0 = 0; a0 < 6.283; a0 += 0.08) R.pset(Math.round(sx + Math.cos(a0) * 10), Math.round(sy + Math.sin(a0) * 10), hex('#c8202a')); } }
+    // el «$» a mano (5 × 9, verde) y, al caer el sello, el círculo rojo con su barra
+    ['..#..', '.####', '#.#..', '#.#..', '.###.', '..#.#', '..#.#', '####.', '..#..'].forEach((f, j) => { for (let i = 0; i < 5; i++) if (f[i] === '#') { R.pset(sx - 2 + i, sy - 4 + j, hex('#1e6a34')); R.pset(sx - 1 + i, sy - 4 + j, hex('#1e6a34')); } });
+    if (st >= 1) { const rojo = hex('#c8202a'); for (let d = -7; d <= 7; d++) { R.pset(sx + d, sy + d, rojo); R.pset(sx + d + 1, sy + d, rojo); }
+      for (let a0 = 0; a0 < 6.283; a0 += 0.06) { R.pset(Math.round(sx + Math.cos(a0) * 10), Math.round(sy + Math.sin(a0) * 10), rojo); R.pset(Math.round(sx + Math.cos(a0) * 11), Math.round(sy + Math.sin(a0) * 11), rojo); } } }
 };
 
 // ── 5 · el atril vacío: Atom contesta ──────────────────────────────────────────────────────────────────────────────────
@@ -425,7 +439,7 @@ const p10 = (t) => {
   T.cartaDelante(R, t, { encuadre: 'corte', abre: 1 });
 };
 
-const efectos = [[0.4, 'ola'], [OWNERS - 0.1, 'ola'], [EACH, 'pop'], [COL, 'golpecito'], [COL + 0.3, 'burbujas'], [CANNON, 'brillo'], [PORC, 'toc'],
+const efectos = [[0.4, 'ola'], [OWNERS - 0.1, 'ola'], [EVER, 'golpecito'], [EACH + 0.3, 'pop'], [COL, 'golpecito'], [COL + 0.3, 'burbujas'], [CANNON, 'brillo'], [PORC, 'toc'],
   [COINS + 0.05, 'brillo'], [CAME + 0.1, 'papel'], [NOT, 'sello'], [ASK, 'whoosh'], [HOLDS, 'brillo'], [TRIB, 'interruptor'], [DECIDE - 0.2, 'pasos'],
   [COMP + 0.1, 'papel'], [SEARCH + 0.3, 'golpecito'], [ANY, 'pop'], [TELL, 'brillo'], [YOU, 'pasos'], [TO, 'pop']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10]],
