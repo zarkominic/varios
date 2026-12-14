@@ -28,6 +28,7 @@
 //    Andes llega a la aduana; el arriero se vuelve hacia los montes en «ancestors»;  12. la puerta del arbitraje: los
 //    dos llaman («asked to join») y la árbitra cierra con suavidad («turned away»);  13. GAG DE LA TARTA: Atom reparte
 //    una tarta-galeón entre las cuatro banderitas y su platito se queda siempre vacío.
+// En 4 y 12 la zona de Atom queda tal cual la pinta el decorado (sin resplandor encima: ya es tranquila).
 import * as T from '/atomo/plato/escenas/sj-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 const { E, R, M } = await T.preparar('sj-tribunal');
@@ -43,11 +44,6 @@ const sombra = (x, y, w) => { for (let i = -w; i <= w; i++) { const X = Math.rou
 // un banco de pececillos plateados que cruza el agua (n peces, v px/s; v < 0 hacia la izquierda)
 const banco = (t, y, x0, n, v) => { for (let k = 0; k < n; k++) { const X = Math.round(((x0 + t * v + (k % 3) * 9 + k * 5) % 380 + 380) % 380 - 30), Y = Math.round(y + (k % 4) * 4 - (k % 2) * 3 + Math.sin(t * 3 + k) * 1.5), d = v > 0 ? 1 : -1;
   R.rect(X - 2, Y, X + 2, Y, hex('#a8c8e0')); R.pset(X + 2 * d, Y, hex('#e8f4ff')); R.pset(X - 3 * d, Y - 1, hex('#6a90b0')); R.pset(X - 3 * d, Y + 1, hex('#6a90b0')); R.pset(X - 1, Y + 1, hex('#5a7a98')); } };
-// la zona de Atom (x 278–318, y 4–44) en calma: se acerca al tono medio de la pared (las vetas y listones se apagan)
-const calma = () => { let r = 0, g = 0, bb = 0, n = 0; for (let Y = 4; Y <= 44; Y += 4) for (let X = 278; X <= 318; X += 4) { const px = R.pget(X, Y); r += px & 255; g += (px >> 8) & 255; bb += (px >> 16) & 255; n++; }
-  const m = (0xff000000 | (Math.round(bb / n) << 16) | (Math.round(g / n) << 8) | Math.round(r / n)) >>> 0;
-  const luz = mezcla(m, hex('#fff4dc'), 0.12);
-  for (let Y = 0; Y <= 52; Y++) for (let X = 266; X <= 319; X++) { const d = Math.hypot(X - 298, (Y - 24) * 1.1), e = Math.max(0, Math.min(1, (30 - d) / 12)); if (e > 0) R.pset(X, Y, mezcla(R.pget(X, Y), luz, e * 0.62)); } };
 // el bolígrafo del dueño (7 px, azul con capuchón dorado) en (x, y), inclinado
 const boli = (x, y, ang = -0.6) => { const dx = Math.cos(ang), dy = Math.sin(ang); for (let k = -4; k <= 4; k++) { const X = Math.round(x + dx * k), Y = Math.round(y + dy * k); R.pset(X, Y, k > 2 ? hex('#f0c040') : k < -3 ? hex('#c8ccd4') : hex('#3a50c0')); R.pset(X, Y + 1, K); } };
 // la cruz roja de las coordenadas (13 px), con su contorno
@@ -120,7 +116,7 @@ const ESC = [[a(0.7475), 0.84, 0.66], [a(0.8222), 0.66, 0.52], [a(0.8858), 0.52,
 const p4 = (t) => {
   let m = 0.84; for (const [t0, m0, m1] of ESC) if (t > t0) m = lerp(m0, m1, tramo(t, t0, t0 + 0.35));
   const carp = lerp(0.45, 1, tramo(t, P4 + 0.3, P5 - 0.6));
-  T.tribunal(R, t, { encuadre: 'arbitraje', monton: m, carpetas: carp }); calma();
+  T.tribunal(R, t, { encuadre: 'arbitraje', monton: m, carpetas: carp });
   // al fondo, el conserje sale por la puerta con otra caja de archivo
   const v = tramo(t, P4 + 0.4, P4 + 3.2), w = tramo(t, P4 + 4.0, P4 + 6.2), cx = Math.round(lerp(34, 80, v) - lerp(0, 50, w));
   if (cx > 22) { const r = R.actor(EL.conserje, cx, 120, t, { dir: w > 0 ? -1 : 1, anda: (v > 0 && v < 1) || (w > 0 && w < 1), sostiene: w === 0 }); if (w === 0) { const [hx, hy] = r.mano; R.rect(hx - 4, hy - 5, hx + 5, hy + 1, K); R.rect(hx - 3, hy - 4, hx + 4, hy, hex('#c8a878')); R.rect(hx - 3, hy - 4, hx + 4, hy - 4, hex('#e0c898')); R.rect(hx - 1, hy - 2, hx + 2, hy - 2, hex('#6a5030')); } }
@@ -250,7 +246,6 @@ const LLAMA = c(0.7249), FUERA = c(0.8506);
 const p12 = (t) => {
   const cierra = tramo(t, FUERA - 0.6, FUERA + 0.8), llama = (t > LLAMA && t < LLAMA + 0.7) || (t > LLAMA + 1.1 && t < LLAMA + 1.5) ? 1 : 0;
   T.tribunal(R, t, { encuadre: 'arbitraje', camara: 'puerta', puerta: 1 - cierra, llama, visitas: true });
-  calma();
   const p = 1 - cierra, gR = Math.round(160 + 18 * p) - 1;
   if (gR > 163) { const guarda = []; for (let Y = 110; Y < 156; Y++) for (let X = 150; X < 196; X++) guarda.push(R.pget(X, Y));
     T.c_banderita(R, 177, 136, t, { parte: 'andino', dir: -1, llama: llama ? 1 : 0 }); T.c_banderita(R, 164, 146, t, { parte: 'espana', dir: 1, llama: llama ? 1 : 0 });

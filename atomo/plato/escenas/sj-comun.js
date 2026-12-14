@@ -389,7 +389,8 @@ const V_CADIZ = {
 //     Cámara 'cerca': EL ALCÁZAR DEL SAN JOSÉ DESDE EL MUELLE (lo pinta este decorado, no c_galeon): la popa alta de tres
 //     cuartos con el coronamiento dorado, el ESCUDO REAL tallado (sin letras), las dos galerías de ventanas con su
 //     balaustrada, las portas guardatimones, el timón con sus machos, la galería de cuarto con su cupulín y su pinjante,
-//     LOS TRES FAROLES (encendidos de tarde, con su halo) y la Cruz de Borgoña en su asta; el costado en perspectiva con
+//     LOS TRES FAROLES (encendidos de tarde, con su halo) y la Cruz de Borgoña en su asta corta (el paño en x 5–29,
+//     y 29–51: no toca las cifras del año, que bajan hasta y 20); el costado en perspectiva con
 //     las cintas, las dos baterías de portas con las tapas rojas y los cañones de bronce y la mesa de guarnición; el palo
 //     de mesana con su cofa, la entena con la vela aferrada y la jarcia con los flechastes, por donde TRES MARINEROS
 //     pequeños suben, bajan y aferran; abajo, el agua con el reflejo de la popa que tiembla, una barca amarrada que
@@ -11874,9 +11875,10 @@ function b_popa(R, t, o) {
   const B = R.buf;
   b_nubes(R, t, 140, tarde ? 'tarde' : 'dia', M.cielo, 4, 0.8);
   for (let k = 0; k < 4; k++) { const x = ((h(k, 1, 563) * 340 + t * (6 + k * 2) * (k % 2 ? 1 : -1)) % 360 + 360) % 360 - 20, y = 30 + h(k, 2, 563) * 60 + Math.sin(t * 0.9 + k) * 5; if (!(x > 270 && y < 48) && M.cielo[Math.round(y) * 320 + Math.round(x)]) b_gaviota(R, x, y, t, k, tn(hex('#f6f6f2')), tn(hex('#6a7080'))); }
-  // la Cruz de Borgoña en su asta de popa
-  R.linea(40, 60, 26, 20, C.k); R.linea(41, 60, 27, 20, tn(C.cascoL)); R.pset(26, 19, tn(C.oroL));
-  b_borgona(R, 25, 21, 24, 17, t, -1, 0.95, tn, 2);
+  // la Cruz de Borgoña en su asta de popa (asta corta: el tope en y 29 y el paño en x 5–29, y 29–51, a diez píxeles por
+  // debajo de las cifras del año, que bajan hasta y 20)
+  R.linea(40, 60, 30, 30, C.k); R.linea(41, 60, 31, 30, tn(C.cascoL)); R.pset(30, 29, tn(C.oroL));
+  b_borgona(R, 29, 31, 24, 17, t, -1, 0.95, tn, 2);
   // los tres faroles de popa (encendidos de tarde, con su halo)
   b_farol(R, 81, 39, 1.25, t, tn, 0, tarde); b_farol(R, 44, 47, 0.95, t, tn, 1, tarde); b_farol(R, 118, 47, 0.95, t, tn, 2, tarde);
   // marineros pequeños en la jarcia: uno sube y otro baja por los flechastes; otro, en la entena, aferra la vela
