@@ -27,7 +27,8 @@ Uso como orden (la misma del prototipo de la muestra):
 El mapa (JSON) trae: parametros; parrafos (antes/después, hueco, lo que se reparte, cortes); fronteras (cada fin de
 oración dentro de un párrafo: pausa antes/después y si se cortó o por qué no); segmentos (trozos movidos:
 orig [a, b] -> desplazamiento en s); huecos (silencio entre párrafos seguidos, antes/después); palabras (palabras del
-idioma con i/f recolocados, para subtítulos). mapear(t, segmentos) lleva un tiempo original al nuevo.
+idioma con i/f recolocados, cada una entera con el trozo de su centro, para subtítulos). mapear(t, segmentos) lleva un
+tiempo original al nuevo; mapear_palabra(i, f, segmentos), una palabra.
 """
 import argparse, bisect, difflib, json, re, unicodedata
 import numpy as np, soundfile as sf
@@ -93,6 +94,22 @@ def mapear(t, segmentos):
     if i >= 0 and t <= segmentos[i][1]:
         return t + segmentos[i][2]
     return t
+
+
+def mapear_palabra(i, f, segmentos):
+    """(i, f) de una palabra en el tiempo nuevo, entera en el trozo de su centro. Si Whisper la hiciera empezar antes de un
+    corte (en el silencio de la pausa) o antes del trozo de su párrafo, sus dos bordes irían con desplazamientos distintos
+    y la palabra (y el subtítulo que empieza en ella) saldría antes que su voz: el borde que se sale se recorta al trozo."""
+    a = [s[0] for s in segmentos]
+
+    def trozo(t):
+        k = bisect.bisect_right(a, t) - 1
+        return k if k >= 0 and t <= segmentos[k][1] else None
+    k = next((x for x in (trozo((i + f) / 2), trozo(i), trozo(f)) if x is not None), None)
+    if k is None:                        # fuera de los trozos movidos: como mapear()
+        return mapear(i, segmentos), mapear(f, segmentos)
+    s0, s1, d = segmentos[k]             # dentro del trozo, lo mismo que mapear()
+    return max(i, s0) + d, min(f, s1) + d
 
 
 def retiempo(x, sr, L, textos=None, idioma='es', tramo=None, oraciones=None, min_silencio=0.30, umbral_db=35.0,
@@ -219,7 +236,7 @@ def retiempo(x, sr, L, textos=None, idioma='es', tramo=None, oraciones=None, min
                            'hueco_antes': round(voz_ext[j + 1][0] - voz_ext[j][1], 3),
                            'despues': [round(nf, 3), round(ni, 3)], 'hueco_despues': round(ni - nf, 3),
                            'cambio_escena': P[j]['escena'] != P[j + 1]['escena']})
-    pal = [dict(w, i=round(mapear(w['i'], segmentos), 3), f=round(mapear(w['f'], segmentos), 3)) for w in W]
+    pal = [dict(w, i=round(n[0], 3), f=round(n[1], 3)) for w in W for n in [mapear_palabra(w['i'], w['f'], segmentos)]]
     parametros = {'idioma': idioma, 'tramo': tramo, 'oraciones': oraciones, 'min_silencio': min_silencio,
                   'umbral_db': umbral_db, 'pausa_max': pausa_max, 'separacion': separacion,
                   'fundido_entrada': fundido_entrada, 'fundido_salida': fundido_salida}

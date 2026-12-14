@@ -2,7 +2,14 @@
 # Pone en voz-es.wav, en su sitio y con el mismo nivel, las tomas elegidas por calmar-voz.py; luego producir.sh --desde montar.
 import json, sys, numpy as np, soundfile as sf
 D, C = sys.argv[1], sys.argv[2]
-L = json.load(open(f'{D}/linea.json')); E = json.load(open(f'{C}/elegidas.json'))
+L = json.load(open(f'{D}/linea.json'))
+if L.get('sonido') == 'G':
+    sys.exit("empalmar-voz.py: linea.json dice 'sonido': 'G' (la voz española pausada y retiempada, desde el 54) y esta "
+             "herramienta no la conoce: pondría las tomas de calmar-voz.py frase a frase en su sitio de antes, sin la G, "
+             "y las palabras y los subtítulos de linea.json ya no casarían. En un 54 o posterior se vuelve a locutar con "
+             "locutar_frases.py (con la caché, lo que no cambia sale igual; si una escena cambia de duración, se "
+             "vuelve a renderizar).")
+E = json.load(open(f'{C}/elegidas.json'))
 a, SR = sf.read(f'{D}/voz-es.wav'); mono = a.ndim == 1
 pos = {}; n = 0
 for e in L['escenas']:

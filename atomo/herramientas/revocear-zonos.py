@@ -14,6 +14,12 @@ from math import gcd
 from scipy.signal import resample_poly
 D, guion = sys.argv[1], sys.argv[2]
 g = json.load(open(guion)); V = g['voces']['es']; L = json.load(open(f'{D}/linea.json'))
+if L.get('sonido') == 'G':
+    sys.exit("revocear-zonos.py: linea.json dice 'sonido': 'G' (la voz española pausada y retiempada, desde el 54) y esta "
+             "herramienta no la conoce: reharía la voz por oraciones, frase a frase en su sitio de antes, sin la G, y las "
+             "palabras y los subtítulos de linea.json ya no casarían. En un 54 o posterior se vuelve a locutar con "
+             "locutar_frases.py (con la caché, lo que no cambia sale igual; si una escena cambia de duración, se "
+             "vuelve a renderizar).")
 M = '/root/.cache/ask-atom/voz/modelos'; CLI = '/root/.cache/ask-atom/voz/zonos3/repo/servers/ggml/build/zonos3-cli'
 NIVELADOR = 'dynaudnorm=f=300:g=11:p=0.5:m=4:r=0.1'
 viejo, SR = sf.read(f'{D}/voz-es.wav'); viejo = viejo.mean(1) if viejo.ndim > 1 else viejo

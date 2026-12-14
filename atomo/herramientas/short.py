@@ -14,7 +14,8 @@ ampliado, difuminado y oscurecido; sin letras (el canon del canal). El sonido: l
 montar-largo.sh, con fundidos cortos en cada unión: la «B» hasta el 53 (con su loudnorm de una pasada) y, desde el 54, la
 G (lo dice linea.json, 'sonido'; SONIDO=G|B lo fuerza), con su final lineal en dos pasadas sobre el Short
 (sonido_g.py). En las dos, el pico real del mp4 y del m4a queda en −2 dBTP o menos: si el AAC lo sube (el short1 del 53
-salió a −1,7), un limitador de pico real sobre la pista y se vuelve a codificar; si no hace falta, no se toca nada.
+salió a −1,7), un limitador de pico real sobre la pista y se vuelve a codificar; si no hace falta, no se toca nada. Si aun
+así el mp4 o el m4a quedan fuera de −14 ±0,5 LUFS o por encima de −2 dBTP, lo dice («MAL») y sale con 1.
 Avisa si un corte (o su fundido) cae dentro de una palabra de linea.json (la española es la que se mueve: ZONOS3 y, en
 la G, el retiempo).
 """
@@ -152,6 +153,7 @@ def codifica(l, wav):
 # el pico real, como mucho −2 dBTP en lo que se sube: el AAC lo sube unas décimas sobre el de la pista (el short1 del 53
 # salió a −1,7 con la «B»). Si pasa, un limitador de pico real sobre la pista con el techo bajado lo que sobra, y otra vez.
 # Si no pasa de −2, la pista va tal cual (los Shorts que ya cumplían salen idénticos).
+MAL = []   # lo que queda fuera de −14 ±0,5 LUFS o por encima de TP_MAX: se escribe todo igual y se sale con 1 al final
 for l in ('en', 'es'):
     wav = f'{tmp}/short-{l}.wav'
     f = codifica(l, wav)
@@ -165,8 +167,10 @@ for l in ('en', 'es'):
         f = codifica(l, wav)
         I, TP, _ = medir(f)
         print(f'  {l}: el pico real pasaba de {TP_MAX} dBTP: limitador de pico real a {techo:.2f} dBFS → {I} LUFS, {TP} dBTP', flush=True)
-    estado = 'ok  ' if abs(I + 14) <= 0.5 and TP <= TP_MAX else 'MAL '
+    estado = 'ok  ' if I is not None and abs(I + 14) <= 0.5 and TP is not None and TP <= TP_MAX else 'MAL '
     print(f'  {estado} {os.path.basename(f)}: {I} LUFS, pico real {TP} dBTP (−14 ±0,5; ≤ {TP_MAX:g})', flush=True)
+    if estado == 'MAL ':
+        MAL.append(f'{os.path.basename(f)} ({I} LUFS, {TP} dBTP)')
 # 4. los subtítulos de cada idioma, con los tiempos del Short
 def lee(f):
     b = re.split(r'\n\s*\n', open(f, encoding='utf-8').read().strip())
@@ -191,3 +195,5 @@ shutil.rmtree(tmp, ignore_errors=True)   # las mezclas temporales ocupan ~230 MB
 dur = sum(t1 - t0 for t0, t1 in tramos)
 print(f'{salida}.mp4: {dur:.1f} s, 1080×1920, voz inglesa; {salida}-es.m4a; subtítulos en y es ({n - 1} en español); sonido {SONIDO}'
       + (f'; {len(AVISOS_CORTE)} AVISOS de corte dentro de una palabra (arriba)' if AVISOS_CORTE else ''))
+if MAL:
+    sys.exit(f"ERROR: el sonido del Short no cumple (−14 ±0,5 LUFS y pico real ≤ {TP_MAX:g} dBTP): {'; '.join(MAL)}")

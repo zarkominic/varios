@@ -95,7 +95,9 @@ lista.
   El español, desde el 16, con cada frase entera de una vez y sin estirar (la «B» que eligió el usuario de oído el
   30/10/2026: partida en las comas y estirada sonaba entrecortada). `locutar_frases.py` lo hace solo; para un episodio
   ya montado, `revocear-otro.py` la rehace sin mover la línea de tiempo. Desde el 54, entera y sin estirar, pero pedida
-  más despacio a ZONOS3 cuando se queda corta frente al inglés (la G, abajo).
+  más despacio a ZONOS3 cuando se queda corta frente al inglés (la G, abajo). En un 54 o posterior no sirven
+  `revocear-otro.py`, `revocear-zonos.py` ni `empalmar-voz.py` (no conocen la G y se paran si `linea.json` dice
+  `"sonido": "G"`): se vuelve a locutar con `locutar_frases.py`, que con la caché deja igual lo que no cambia.
 - **Música con emoción en cada escena** (`herramientas/banda.cjs`): suspense, misterio, intriga o cierre, con golpes en los momentos clave. Tiene que oírse, también en el altavoz de un móvil.
 - **Todas las melodías al mismo volumen percibido** (desde el 29/10/2026, el usuario: «hay melodías que suenan más fuertes
   que otras»): cada ánimo se iguala en LUFS (`ANIMO` en `banda.cjs`) y un nivelador frena los picos dentro de un tramo.
@@ -150,6 +152,9 @@ lista.
   - en un signo, o delante de «que», «y», «that», «until»…;
   - nunca detrás de «de», «la», «the»….
 - **Sin solapes;** cada subtítulo dura al menos 1 s y se lee a 20 caracteres por segundo como mucho.
+- **Con la G (desde el 54),** cada subtítulo español empieza en su primera palabra ya retiempada (`locutar_frases.py`
+  lo coloca por las palabras; repartido por letras, tras una pausa alargada salía hasta 1,25 s antes de la voz). Si un
+  trozo se dice a más de 20 car/s, se adelanta él o se retrasa el siguiente lo justo; si pasa de 0,12 s, lo avisa.
 
 ## Narración
 

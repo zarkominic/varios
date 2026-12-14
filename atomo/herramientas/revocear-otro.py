@@ -9,9 +9,15 @@ con la velocidad propia de Kokoro (natural, sin estirar el audio), como mucho a 
 """
 import json, sys
 import numpy as np, soundfile as sf
-from kokoro_onnx import Kokoro
 D, guion = sys.argv[1:3]
 g = json.load(open(guion)); l = json.load(open(f'{D}/linea.json'))
+if l.get('sonido') == 'G':
+    sys.exit("revocear-otro.py: linea.json dice 'sonido': 'G' (la voz española pausada y retiempada, desde el 54) y esta "
+             "herramienta no la conoce: reharía la voz con Kokoro, frase a frase en su sitio de antes, sin la G, y las "
+             "palabras y los subtítulos de linea.json ya no casarían. En un 54 o posterior se vuelve a locutar con "
+             "locutar_frases.py (con la caché, lo que no cambia sale igual; si una escena cambia de duración, se "
+             "vuelve a renderizar).")
+from kokoro_onnx import Kokoro
 PRINCIPAL = g.get('principal', 'en'); OTRO = 'es' if PRINCIPAL == 'en' else 'en'; V = g['voces'][OTRO]
 K = Kokoro('/root/.cache/ask-atom/voz/modelos/kokoro-v1.0.onnx', '/root/.cache/ask-atom/voz/modelos/voices-v1.0.bin')
 viejo, SR = sf.read(f'{D}/voz-{OTRO}.wav'); nuevo = np.zeros_like(viejo)

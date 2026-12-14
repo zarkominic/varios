@@ -43,8 +43,9 @@ párrafo entero ('parrafo_entero'), el español ya no termina cada párrafo 5–
      que se ha oído) ni más rápido que la natural.
      Si el español ya es más largo que el inglés, va como siempre. La línea de tiempo no cambia (manda el inglés).
   6. Retiempo de la pista ya nivelada (retiempo.py): el silencio que sobra al final de cada párrafo se reparte entre sus
-     pausas de oración (hasta 1,1 s) y delante y detrás del párrafo. Las palabras y los subtítulos de ese idioma siguen
-     los tiempos nuevos. linea.json lleva 'sonido': 'G' (montar-largo.sh y short.py hacen entonces la mezcla G).
+     pausas de oración (hasta 1,1 s) y delante y detrás del párrafo. Las palabras de ese idioma siguen los tiempos
+     nuevos y cada subtítulo empieza en su primera palabra (subtitulos.por_palabras), dentro de la norma. linea.json
+     lleva 'sonido': 'G' (montar-largo.sh y short.py hacen entonces la mezcla G).
   informe.json lleva en cada clip español la «g»: natural, inglés, rondas y la toma elegida.
 """
 import difflib, hashlib, json, os, re, subprocess, sys, tempfile, unicodedata
@@ -673,7 +674,9 @@ if G_VOZ:
     # palabras y subtítulos del otro idioma con las tomas nuevas (los tiempos de cada párrafo, los de siempre)
     pal = []
     for p in par_g:
+        k0 = len(pal)
         pal += [{'p': w, 'i': round(p['ini'] + s, 3), 'f': round(p['ini'] + x, 3), 'escena': p['escena']} for w, s, x in p['oid']]
+        p['k_pal'] = (k0, len(pal))   # sus palabras en palabras[OTRO], para colocar sus subtítulos
         subtitulos[OTRO][p['k_sub']] = (p['ini'], p['ini'] + len(p['a']) / SR, p['sub'])
     palabras[OTRO] = pal
 
@@ -724,19 +727,31 @@ from subtitulos import trozos   # cortes legibles: en un signo o antes de «que�
 
 for l in IDIOMAS:
     if MAPA_G is not None and l == OTRO:
-        # la G: los mismos trozos, con sus tiempos llevados a la voz recolocada; ninguno pisa al siguiente
+        # la G: los mismos trozos, cada uno desde su primera palabra ya retiempada (palabras[l], que siguen a la voz
+        # recolocada) hasta el siguiente; el último de cada frase, hasta el final de su clip más 0,25 s. Repartidos en
+        # proporción a las letras, como en la B, el trozo que va detrás de una pausa alargada salía antes que su voz (1,25 s
+        # en la prueba del 14/12/2026). Sin solapes y en norma (1 s, 20 car/s): un trozo dicho más deprisa que 20 car/s
+        # toma lo que le falta adelantándose él o retrasando el siguiente unas centésimas (a_norma); se avisa si pasa de 0,12 s
         from retiempo import mapear
-        seg = MAPA_G['segmentos']; cues = []
-        for ini, fin, texto in subtitulos[l]:
-            partes = trozos(texto)
-            total = sum(len(p) for p in partes)
-            t0 = ini
-            for p in partes:
-                t1 = t0 + (fin - ini) * len(p) / total
-                cues.append([mapear(t0, seg), mapear(t1, seg) + (0.25 if p is partes[-1] else 0), p])
-                t0 = t1
-        for c, c2 in zip(cues, cues[1:]):
-            c[1] = min(c[1], c2[0])
+        from subtitulos import a_norma, por_palabras
+        seg = MAPA_G['segmentos']; cues = []; rango = {p['k_sub']: p['k_pal'] for p in par_g}
+        for k, (ini, fin, texto) in enumerate(subtitulos[l]):
+            a_, b_ = rango.get(k, (0, 0))
+            c = por_palabras(texto, palabras[l][a_:b_], mapear(fin, seg))
+            if c is None:   # sin palabras que casen con el texto: en proporción a sus letras, llevado a la voz recolocada
+                print(f"  ⚠ subtítulos {l}, frase {k + 1}: sus palabras no casan con el texto; repartidos por letras", flush=True)
+                partes = trozos(texto); total = sum(len(p) for p in partes); t0 = ini; c = []
+                for p in partes:
+                    t1 = t0 + (fin - ini) * len(p) / total
+                    c.append((mapear(t0, seg), mapear(t1, seg) + (0.25 if p is partes[-1] else 0), p))
+                    t0 = t1
+            cues += [[a, b, p] for a, b, p in c]
+        corrido, fuera = a_norma(cues)
+        if corrido > 0.12:
+            print(f"  ⚠ subtítulos {l}: para la norma, algún inicio se movió {corrido:.2f} s de su palabra (más de 0,12)", flush=True)
+        for n in fuera:
+            a, b, p = cues[n]
+            print(f"  ⚠ subtítulo {l} {n + 1} fuera de norma (1 s, 20 car/s): {b - a:.2f} s para {len(p)} caracteres: {p}", flush=True)
         with open(f'{salida}/subtitulos-{l}.srt', 'w') as fsrt:
             for k, (a, b, p) in enumerate(cues, 1):
                 fsrt.write(f"{k}\n{hms(a)} --> {hms(b)}\n{p}\n\n")
