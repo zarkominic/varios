@@ -1791,7 +1791,8 @@ export function buqueDelante(R, t, o = {}) {
 //     las hélices verticales, el armazón de tubos blancos y naranjas con el equipo dentro (el depósito, la caja de
 //     conexiones), los patines, dos hélices horizontales que giran atrás, la cámara en su cabeza giratoria, CUATRO FOCOS
 //     delante con sus haces potentes (o.focos, por omisión true) y DOS BRAZOS que se mueven con sus pinzas; el cable
-//     umbilical que sube hasta arriba y se mece (o.cable false lo quita).
+//     umbilical que sube hasta arriba y se mece (o.cable false lo quita; o.cable 'borde': se tumba hacia atrás y sale
+//     entero por el borde de atrás entre y 31 y 47, sin desvanecerse, con flotadores cada 22 px; lo usa fondoMar 'somero').
 //   'sub1981': EL SUMERGIBLE BLANCO DE 1981 (unos 60 × 36 px a escala 1): casco blanco redondeado con la franja azul, la
 //     torreta naranja con su escotilla y la argolla del cable, el ojo de buey delante (cálido por dentro), dos focos bajo
 //     el morro (o.focos: sus haces), los patines amarillos, el brazo plegado y la hélice en tobera que gira (o.helice).
@@ -8945,7 +8946,7 @@ function f_somero(R, t, o) {
   let rov = null;
   if (o.rov) { const q = typeof o.rov === 'number' ? o.rov : (t * 0.05) % 1, x = -50 + q * 420, y = 74 + Math.sin(t * 0.7) * 2; rov = [Math.round(x), Math.round(y)];
     if (!tenue) { f_haces(R, x + 4, y + 10, x + 14, 150, 26, 0.14); f_charco(R, x + 14, 152, 40, 9, 0.3); b_sombrasFoco(R, x + 14, G.sombras); }
-    c_robot(R, rov[0], rov[1], t, { tipo: 'rov', dir: 1, escala: 0.9 }); }
+    c_robot(R, rov[0], rov[1], t, { tipo: 'rov', dir: 1, escala: 0.9, cable: 'borde' }); }   // el umbilical sale por el borde izquierdo
   return { encuadre: 'somero', camara: 'general', suelo: 156, libre: [20, 140], cesta: G.cesta, cestaCaja: G.caja, cadena: G.cadena, rov: rov ?? [-50, 74] };
 }
 // el búfer fijo de los 200 m: el agua todavía azul con su luz, la bruma, el fondo de roca con manchas de arena, las rocas
@@ -10253,7 +10254,21 @@ function g_rov(R, x, y, t, o) {
   // el cable umbilical: sale de la argolla, se curva hacia arriba Y HACIA ATRÁS (lo arrastra la marcha) y se mece, y se
   // funde con el agua antes de llegar arriba (pasada de decorados): se desvanece en 5 px, de y 27 a y 22, y nunca entra
   // en la barra del año (x 18–192, y < 24) ni en la esquina de Atom (x > 272, y < 50)
-  if (o.cable !== false) { const y0 = Y(-18), B = R.buf, c0 = tn(hex('#1a1a1e')), c1 = tn(hex('#d8a040'));
+  // o.cable 'borde' (el de los 200 m, pulido 2): el cable NO se desvanece: sale de la argolla, sube empinado y se tumba
+  // hacia atrás arrastrado por la marcha hasta salir entero por el borde de atrás (x 0 si mira a la derecha) entre y 31
+  // y 47 (más alto cuanto más lejos del borde va el robot), con su vaivén y sus flotadores; nunca sube de y 28
+  if (o.cable === 'borde') { const B = R.buf, c0 = tn(hex('#1a1a1e')), c1 = tn(hex('#d8a040')), cF = tn(hex('#f0c870')), cS = tn(hex('#0c0c10'));
+    const ax = x, ay = Y(-18), ex = d > 0 ? -2 : 321, dist = Math.abs(ax - ex), ye = 47 - 15 * Math.min(1, dist / 190);
+    const n = Math.max(20, Math.ceil((dist + Math.abs(ay - ye)) * 1.6)); let px = null, py = null, arco = 0;
+    for (let k = 0; k <= n; k++) { const u = k / n, f = 1 - (1 - u) * (1 - u), mec = Math.sin(Math.PI * Math.min(1, u * 1.15)) * Math.sin(t * 0.6 + u * 4.2) * 2.3;
+      const xx = Math.round(ax + (ex - ax) * u + Math.sin(t * 0.45 + u * 3) * 1.2 * u * (1 - u) * 4), yy = Math.round(Math.max(28, ay + (ye - ay) * f + mec));
+      if (px !== null) arco += Math.hypot(xx - px, yy - py); const em = px === null ? 2 : Math.abs(yy - py) >= Math.abs(xx - px) ? 1 : 0; px = xx; py = yy;
+      if (xx < 0 || xx > 319 || yy < 0 || yy > 179) continue; const a = 1 - 0.22 * u, flot = (arco % 22) < 2.2 && u > 0.08;
+      const pinta = (X, Yy, c, q) => { if (X < 0 || X > 319 || Yy < 0 || Yy > 179) return; const i = Yy * 320 + X; B[i] = q >= 1 ? c : g_mez(B[i], c, q); };
+      // el alma oscura, la funda ámbar al lado (arriba si va tumbado) y una sombra tenue debajo; cada 22 px, un flotador
+      pinta(xx, yy, c0, a); if (em) pinta(xx + 1, yy, flot ? cF : c1, a); else { pinta(xx, yy - 1, flot ? cF : c1, a); pinta(xx, yy + 1, cS, 0.35 * a); }
+      if (flot) { pinta(xx - 1, yy, c1, a); pinta(xx + (em ? 2 : 1), yy, c1, a); pinta(xx, yy + (em ? 1 : 2), cS, 0.4 * a); } } }
+  else if (o.cable !== false) { const y0 = Y(-18), B = R.buf, c0 = tn(hex('#1a1a1e')), c1 = tn(hex('#d8a040'));
     for (let k = 0; k <= 90; k++) { const v = k / 90, yy = Math.round(y0 - v * Math.max(8, y0 - 18)), xx = Math.round(x - d * (v * v * 34 + v * 6) + Math.sin(t * 0.6 + v * 3) * 2.2 * v);
       let a = Math.min(1, Math.max(0, (yy - 22) / 5)); if (xx > 266) a = Math.min(a, Math.max(0, (yy - 50) / 6)); if (a <= 0) break;
       for (const [dx, c] of [[0, c0], [1, c1]]) { const X = xx + dx; if (X < 0 || X > 319 || yy < 0 || yy > 179) continue; const i = yy * 320 + X; B[i] = a >= 1 ? c : g_mez(B[i], c, a * 0.9); } } }
