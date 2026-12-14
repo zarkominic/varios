@@ -126,8 +126,9 @@ def a_norma(cues, tope=0.5, minimo=1.0, cps=20.0):
     pegado = [k + 1 < n and E[k] >= w[k + 1] for k in range(n)]
 
     def antes(h):
-        """Los inicios más tempranos que dejan a cada uno su duración, sin moverse más de h ms (None si no cabe)."""
-        L = [w[0] - h]
+        """Los inicios más tempranos que dejan a cada uno su duración, sin moverse más de h ms (None si no cabe). Nunca
+        antes de 0: un primer trozo a 0,3 s adelantado 0,4 s daría un SRT con «-1:59:59,9…»."""
+        L = [max(0, w[0] - h)]
         for k in range(1, n):
             L.append(max(w[k] - h, L[-1] + need[k - 1]))
         return L if all(L[k] <= w[k] + h for k in range(n)) else None
