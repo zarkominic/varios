@@ -12,8 +12,11 @@
 // SJ-PAPEL (frases 15–16), cartela «1980». Nueve planos:
 // 1. buque 'sumergible' general, de día: el barco blanco de investigación; el gruista tira de las palancas y la grúa baja
 //    el sumergible hasta el agua (o.baja); el inversor de la compañía sale con su maletín a mirar (1980 → 1981);
-// 2. buque 'sumergible' cerca: por el ojo de buey, el buscador señala fuera en «explore» y el piloto se vuelve; pasa un
-//    pez grande por delante del cristal;
+// 2. buque 'sumergible' cerca: el sumergible avanza despacio 13 px (la escena lo repinta desplazado sobre el agua del
+//    decorado), con la hélice que gira, burbujas de la tobera y del propulsor y las luces de navegación que parpadean;
+//    por el ojo de buey, el buscador va al cristal y apoya en él el brazo señalando fuera en «explore» (el cristal se
+//    empaña) y el piloto suelta los mandos y se vuelve de un salto, de cuerpo entero, en «waters»; un mero grande pasa
+//    cerca y despacio por delante del cristal;
 // 3. estudio 'mesa': en «hands over» cae sobre la mesa una carpeta lacrada junto a la banderita de Colombia; Atom
 //    (escala 2) rompe el lacre en «secret», la abre en «report»: un mapa con una cruz que brilla en «coordinates»; en
 //    «may be» sale un «?» y Atom se queda pensando (1982);
@@ -150,28 +153,162 @@ const p1 = (t) => {
   T.buqueDelante(R, t, { encuadre: 'sumergible', camara: 'general', luz: 'dia' });
 };
 
-// 2. bajo el agua: los dos del sumergible miran por el ojo de buey
-const p2 = (t) => {
-  const r = T.buque(R, t, { encuadre: 'sumergible', camara: 'cerca', luz: 'dia' });
-  R.recorte(r.recorte ?? [128, 74, 172, 118]);
-  // dentro: la cabina a media luz, el cuadro de pilotos que parpadean
-  halo(150, 92, 26, 20, hex('#ffcf80'), 0.35);
-  for (let k = 0; k < 5; k++) { const on = Math.sin(t * (3 + k) + k) > 0; ps(156 + k * 3, 84, on ? [hex('#ff4040'), hex('#40ff70'), hex('#ffd040')][k % 3] : hex('#303844')); }
-  const señala = t > EXPLORE - 0.15 && t < Y1982 + 0.3;
-  A(EL.buscadorSJ, 128, 118, t, { dir: -1, dedo: señala, habla: señala && voz(t) > 0.3, sonrisa: t > WATERS + 0.3 });
-  const vuelve = t > WATERS - 0.1;
-  A(EL.pilotoSubSJ, 148, 118, t, { dir: vuelve ? -1 : 1, sorpresa: t > WATERS && t < WATERS + 1.0, sonrisa: t > WATERS + 1.0 });
-  R.recorte(null);
-  T.buqueDelante(R, t, { encuadre: 'sumergible', camara: 'cerca', luz: 'dia' });
-  // un mero pasa por delante del cristal, de derecha a izquierda (lo que señala el buscador)
-  const u = tramo(t, EXPLORE - 0.3, Y1982 + 0.2), px = Math.round(lerp(330, -40, u)), py = 112 + Math.round(Math.sin(t * 2.2) * 3);
-  if (u > 0 && u < 1) {
-    const C1 = hex('#5a6a3a'), C2 = hex('#7a8a4a'), C3 = hex('#a8b070');
-    for (let j = -6; j <= 6; j++) for (let i = -14; i <= 14; i++) { const e = (i / 14) ** 2 + (j / 6) ** 2; if (e <= 1) ps(px + i, py + j, e > 0.82 ? K : j < -2 ? C3 : j < 2 ? C2 : C1); }
-    const cola = Math.round(Math.sin(t * 10) * 2); R.poligono([[px + 13, py], [px + 21, py - 5 + cola], [px + 21, py + 5 + cola]], K); R.poligono([[px + 14, py], [px + 20, py - 4 + cola], [px + 20, py + 4 + cola]], C1);
-    ps(px - 9, py - 2, hex('#ffffff')); ps(px - 9, py - 1, K); R.linea(px - 14, py + 2, px - 10, py + 2, K);
-    for (let k = 0; k < 4; k++) ps(px - 2 + k * 4, py - 1 + (k % 2) * 2, hex('#4a5a2a'));
+// 2. bajo el agua: el sumergible avanza despacio 13 px hacia la izquierda (con un cabeceo de 1 px), la hélice gira con su
+// estela, suelta burbujas por la tobera y por el propulsor de arriba, los focos deslumbran y las luces de navegación
+// parpadean (roja en la antena, verde en la popa); por el ojo de buey, el piloto lleva los mandos y el buscador le habla;
+// el buscador se vuelve, va al cristal y apoya en él el brazo señalando fuera el mero que llega por la izquierda
+// («explore»: el cristal se empaña donde lo toca); el piloto suelta los mandos y se vuelve de un salto, de cuerpo entero
+// («waters»); el mero, grande y cerca, pasa despacio por delante del cristal y se va hacia la cola, y el buscador lo sigue
+// con la mirada (1982).
+// El decorado pinta el sumergible fijo: la escena saca una vez su silueta del búfer fijo (lo que no es el degradado del
+// agua) y en cada fotograma la vuelve a pintar desplazada; donde estaba, repone el agua (degradado, rayos, cáusticas y los
+// peces que pasan por detrás) y repinta el cable, el destello de la torreta y el canto del ojo de buey en su sitio nuevo
+// (por eso no llama a buqueDelante).
+const AGUA = ['#5ab4e0', '#3a98cc', '#2a7cb8', '#1e64a0', '#164e88', '#103c6c', '#0a2a50'].map(hex), CLARO = hex('#c8f0ff'), BLANCO = hex('#ffffff');
+let SUB = null, SUBC = null, RAYOS = [];
+const F0 = new Uint32Array(57600), F1 = new Uint32Array(57600);
+const calma = (x, y) => (x > 268 && y < 50) || (y < 22 && x > 14 && x < 178);
+const subEn = (x, y) => x >= 0 && x < 320 && y >= 0 && y < 180 && SUB[y * 320 + x] === 1;
+// la silueta del casco (1) sacada del búfer fijo del decorado: se le pide el fotograma una vez a un búfer aparte y se
+// guarda el búfer fijo que copia (R.copiar), para compararlo con el degradado del agua
+const silueta = (t) => {
+  const cop = R.copiar, prev = R.usar(R.nuevo()); let fijo = null;
+  R.copiar = (b) => { fijo = b; return cop(b); };
+  try { T.buque(R, t, { encuadre: 'sumergible', camara: 'cerca', luz: 'dia' }); } finally { R.copiar = cop; R.usar(prev); }
+  SUB = new Uint8Array(57600); if (!fijo) return;
+  let x0 = 319, y0 = 179, x1 = 0, y1 = 0;
+  for (let y = 0; y < 180; y++) { const k = Math.min(5, Math.floor(y / 179 * 6));
+    for (let x = 0; x < 320; x++) { const v = fijo[y * 320 + x]; if (v === AGUA[k] || v === AGUA[k + 1]) continue; SUB[y * 320 + x] = 1; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+  SUBC = [x0, y0, x1, y1];
+};
+// el agua sola en un píxel (como la pinta el decorado): el degradado tramado, los rayos que bajan y las cáusticas de arriba
+const aguaEn = (x, y, t) => {
+  const p = y / 179 * 6, k = Math.min(5, Math.floor(p)); let c = p - k > bay(x, y) ? AGUA[k + 1] : AGUA[k];
+  for (const [x0, w0, n] of RAYOS) { const w = w0 + y * 0.05, f = 1 - Math.abs(x - x0 - y * 0.42) / w; if (f <= 0) continue;
+    const a = 0.2 * (1 - y / 190) * (0.6 + 0.4 * Math.sin(t * 0.7 + n * 2 + y * 0.01)); if (f * a * 3 > bay(x, y) * 0.9 + 0.05) c = mez(c, CLARO, a); }
+  if (y < 14 && !calma(x, y)) { const w = Math.sin(x * 0.12 + t * 1.3 + Math.sin(y * 0.6 + t) * 2) + Math.sin(x * 0.05 - t * 0.9 + y * 0.3); if (w > 1.3 - y * 0.03) c = mez(c, CLARO, 0.35 - y * 0.02); }
+  return c;
+};
+// el casco desplazado (dx, dy): lo de dentro de la silueta se copia desde su sitio de antes y lo destapado vuelve a ser agua
+const pegaSub = (dx, dy, t) => {
+  const B = R.buf, [a0, b0, a1, b1] = SUBC; F0.set(B);
+  RAYOS = [0, 1, 2, 3, 4].map((k) => [-40 + k * 78 + Math.sin(t * 0.25 + k * 1.7) * 14, 5 + (k % 3) * 3, k]);
+  for (let y = Math.max(0, b0 + Math.min(0, dy)); y <= Math.min(179, b1 + Math.max(0, dy)); y++) for (let x = Math.max(0, a0 + Math.min(0, dx)); x <= Math.min(319, a1 + Math.max(0, dx)); x++) {
+    const i = y * 320 + x; if (subEn(x - dx, y - dy)) B[i] = F0[(y - dy) * 320 + x - dx]; else if (SUB[i]) B[i] = aguaEn(x, y, t);
   }
+  // los peces que pasan por detrás (los dos jureles y el banco de abajo), también por donde estaba el casco
+  const pez = (px, py, d, l, c, cS, cL) => { px = Math.round(px); py = Math.round(py); const p = (X, Y, col) => { if (X >= 0 && X < 320 && Y >= 0 && Y < 180 && SUB[Y * 320 + X] && !subEn(X - dx, Y - dy)) B[Y * 320 + X] = col; };
+    for (let i = 0; i < l; i++) { p(px + d * i, py, c); if (i < l * 0.25 || i <= l - 2) { p(px + d * i, py - 1, cL); p(px + d * i, py + 1, cS); } }
+    p(px + d * l, py - 1, cS); p(px + d * l, py + 1, cS); p(px + d * (l + 1), py - 2, cS); p(px + d * (l + 1), py + 2, cS); p(px + d, py - 1, hex('#0a1020')); };
+  for (let k = 0; k < 13; k++) { const bx = ((t * 7 + hh(k, 1, 71) * 30) % 420) - 60; pez(300 - bx + (k % 4) * 6 + Math.sin(t * 2 + k) * 2, 158 + (k % 5) * 4 + Math.sin(t * 1.3 + k * 0.7) * 2, -1, 4, hex('#9ac0d8'), hex('#4a7a9a'), hex('#d8f0ff')); }
+  for (let k = 0; k < 2; k++) pez(((t * 14 + k * 160) % 400) - 40, 22 + k * 10 + Math.sin(t + k) * 2, 1, 9, hex('#a8c8dc'), hex('#5a7a94'), hex('#eaf6ff'));
+  // el cable del decorado baja a la argolla de antes: se borra y se tiende, con su comba, hasta la argolla de ahora
+  const sw = Math.sin(t * 0.8) * 6;
+  for (let y = 0; y <= 28; y++) { const u = 1 - y / 28, x = Math.round(224 + sw * u * u); for (const X of [x, x + 1]) if (!subEn(X - dx, y - dy)) B[y * 320 + X] = aguaEn(X, y, t); }
+  const yA = 28 + dy;
+  for (let y = 0; y <= yA; y++) { const v = y / yA, u = 1 - v, x = Math.round(224 + dx * v + sw * u * u + Math.sin(v * Math.PI) * 1.5); if (subEn(x - dx, y - dy)) continue; R.pset(x, y, hex('#1a2430')); R.pset(x + 1, y, hex('#5a6a78')); }
+  // el destello de la torreta: lo que cayó en el agua se borra y se repinta junto a la torreta desplazada
+  if ((t % 1.6) < 0.12) {
+    for (let y = 27; y <= 43; y++) for (let x = 192; x <= 208; x++) if (!SUB[y * 320 + x] && !subEn(x - dx, y - dy)) B[y * 320 + x] = aguaEn(x, y, t);
+    const cx = 200 + dx, cy = 35 + dy;
+    for (let y = cy - 3; y <= cy + 3; y++) for (let x = cx - 3; x <= cx + 3; x++) if (Math.hypot(x - cx, y - cy) <= 2.5 && !subEn(x - dx, y - dy)) R.pset(x, y, BLANCO);
+    for (let k = 3; k < 7; k++) for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = cx + i * k, Y = cy + j * k; if (!subEn(X - dx, Y - dy)) osc(X, Y, 0.6 - k * 0.07, BLANCO); }
+  }
+};
+// el canto del ojo de buey (centro ox, oy) por delante de los dos: el aro y los picos del recorte vuelven del fotograma sin
+// ellos (F1); en el cristal, el velo azulado, los dos reflejos en arco, el brillo que corre y el vaho donde se apoya el
+// buscador (toque [x, y, a, onda 0–1])
+const ojoDelante = (ox, oy, t, toque) => {
+  const B = R.buf, cV = hex('#6ab8e0'), cH = hex('#e8f6ff');
+  for (let y = Math.max(0, oy - 32); y <= Math.min(179, oy + 32); y++) for (let x = Math.max(0, ox - 32); x <= Math.min(319, ox + 32); x++) {
+    const d = Math.hypot(x + 0.5 - ox, y + 0.5 - oy), i = y * 320 + x;
+    if (d > 21.6) { if (d < 32.5) B[i] = F1[i]; continue; }
+    if (d > 21.5) continue;
+    if (((x + y) & 3) === 0) B[i] = mez(B[i], cV, 0.18);
+    const a = Math.atan2(y - oy, x - ox); if (a > -2.6 && a < -1.7 && (Math.abs(d - 18) < 0.8 || (Math.abs(d - 15.5) < 0.6 && a > -2.4 && a < -1.95))) B[i] = mez(B[i], BLANCO, 0.6);
+    if (toque && toque[2] > 0) { const e = Math.hypot(x - toque[0], (y - toque[1]) * 1.15); if (e < 6.5) B[i] = mez(B[i], cH, Math.min(0.85, toque[2] * (1.15 - e / 6.5) * (0.7 + 0.6 * bay(x, y))));
+      if (toque[3] > 0 && toque[3] < 1 && Math.abs(e - (2.5 + toque[3] * 8)) < 0.7) B[i] = mez(B[i], BLANCO, 0.7 * (1 - toque[3])); }
+  }
+  const g = (t * 0.5) % 2.4; if (g < 1) { const a = -2.8 + g * 1.6; R.pset(Math.round(ox + Math.cos(a) * 20.5), Math.round(oy + Math.sin(a) * 20.5), BLANCO); }
+};
+// una línea teñida (lo translúcido: las palas que giran)
+const tlinea = (x0, y0, x1, y1, a, col) => { const n = Math.max(1, Math.round(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)))); for (let i = 0; i <= n; i++) osc(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, a, col); };
+// una burbuja como las del decorado: el aro claro, el hueco y el brillo
+const burbuja = (x, y, r) => { x = Math.round(x); y = Math.round(y); if (x < -3 || x > 322 || y < -3 || calma(x, y)) return; R.disco(x, y, r + 0.6, hex('#a8dcf4')); if (r > 1.1) R.disco(x, y, r - 0.5, hex('#3a90c4')); R.pset(x - 1, y - 1, BLANCO); };
+// un mero grande, cerca de la cámara, que nada hacia la derecha (px, py: el centro del cuerpo): lomo oscuro y vientre claro
+// con manchas pálidas y escamas, la aleta dorsal de espinas que ondea, la pectoral que rema, la cola redonda que bate, el
+// ojo dorado, la boca grande y el opérculo, y las burbujas que suelta por las agallas (no por delante del ojo de buey:
+// evita [x, y, r]); luz 0–1: lo aclara el foco
+const mero = (px, py, t, luz = 0, evita = null) => {
+  const L = 24, H = 10, Co = hex('#262814'), Cd = hex('#3c4224'), Cm = hex('#5a6634'), Cl = hex('#7e884a'), Cv = hex('#aaa872'), Cp = hex('#c4c48e'), Cs = hex('#a4c094'), Cg = hex('#d0a848');
+  const ond = (i) => Math.sin(t * 6 - i * 0.16) * (0.3 + 0.7 * (1 - (i + L) / (2 * L))) * 1.4;   // la onda del cuerpo, más fuerte hacia la cola
+  const alto = (u) => H * (u < 0.62 ? 0.3 + 0.7 * Math.sqrt(Math.max(0, 1 - ((0.62 - u) / 0.62) ** 2)) : Math.sqrt(Math.max(0, 1 - ((u - 0.62) / 0.38) ** 2)));
+  const tin = (c) => (luz > 0 ? mez(c, hex('#f4f8e0'), luz * 0.3) : c), P = (x, y, c) => ps(px + x, y, tin(c)), O = (x, y, a, c) => osc(px + x, y, a, tin(c));
+  // la cola redonda que bate, con sus radios
+  const bate = Math.sin(t * 6 + 2.6) * 2.2;
+  for (let i = 1; i <= 10; i++) { const yc = py + ond(-L) + bate * (i / 10), hw = 2.6 + i * 0.55 - (i > 8 ? (i - 8) * 1.2 : 0);
+    for (let j = -Math.ceil(hw); j <= Math.ceil(hw); j++) { if (Math.abs(j) > hw) continue; const borde = Math.abs(j) > hw - 1 || i === 10; P(-L - i, Math.round(yc + j), borde ? Co : (j + 21) % 3 === 0 ? Cd : i > 7 ? Cl : Cm); } }
+  // la aleta dorsal de espinas (membrana translúcida entre espinas) y la anal y la pélvica, por detrás del cuerpo
+  for (let i = -L + 9; i <= 10; i++) { const u = (i + L) / (2 * L), top = Math.round(py + ond(i) - alto(u)), fh = 2 + Math.round(3 * Math.sin(Math.PI * (u - 0.18) / 0.54) + Math.sin(t * 5 + i * 0.5) * 0.7);
+    for (let k = 1; k <= fh; k++) { if ((i + 40) % 3 === 0) P(i, top - k, k === fh ? Co : Cd); else if (k < fh) O(i, top - k, 0.7, Cm); } }
+  for (const [i0, n] of [[2, 4], [-13, 5]]) { const b = Math.round(py + ond(i0) + alto((i0 + L) / (2 * L)) * 0.9); for (let k = 0; k < n; k++) for (let j = 1; j <= n - k; j++) O(i0 - k, b + j, 0.8, j === n - k ? Cd : Cm); }
+  // el cuerpo: contorno, la luz de la superficie en el lomo, las bandas de lomo a vientre, manchas pálidas y escamas
+  for (let i = -L; i <= L; i++) { const u = (i + L) / (2 * L), a = alto(u); if (a < 0.6) continue; const cy = py + ond(i), top = Math.round(cy - a), bot = Math.round(cy + a * 0.9);
+    for (let y = top; y <= bot; y++) { const j = y - cy, v = j / a + (bay(px + i, y) - 0.5) * 0.3;
+      let c = v < -0.55 ? Cd : v < -0.05 ? Cm : v < 0.45 ? Cl : Cv;
+      if (y === top || y === bot) c = Co; else if (y === top + 1) c = mez(c, Cs, 0.45);
+      else if (hh(Math.floor((i + 60) / 4), Math.floor((j + 30) / 3), 7) > 0.7 && v < 0.5) c = mez(c, Cp, 0.45);
+      else if (((i * 2 + y * 3) & 7) === 0) c = mez(c, Co, 0.25);
+      P(i, y, c); } }
+  // el opérculo, el ojo dorado con su brillo y la boca grande con el labio claro
+  for (let j = -6; j <= 5; j++) { const x = 9 + Math.round(Math.abs(j) * 0.35), y = Math.round(py + ond(9) + j); P(x, y, Co); P(x - 1, y, Cl); }
+  { const ie = 17, ey = Math.round(py + ond(ie) - 3); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) P(ie + a, ey + b, a === 0 && b === 0 ? K : Cg); P(ie + 1, ey - 1, BLANCO); for (let a = -1; a <= 2; a++) P(ie + a, ey - 2, Cd); }
+  { const cy = py + ond(L - 4); for (let k = 0; k <= 8; k++) { const y = Math.round(cy + 1 + k * 0.2); P(L - 1 - k, y, Co); if (k > 0) P(L - 1 - k, y + 1, Cv); } P(L - 1, Math.round(cy + 2), Co); }
+  // la pectoral que rema (un abanico translúcido detrás del opérculo)
+  { const ang = 2.5 + Math.sin(t * 5.5) * 0.45, cy = py + ond(5) + 2; for (let l = 1; l <= 8; l++) for (let w = -2; w <= 2; w++) { const s = w * (0.25 + l * 0.06); O(5 + Math.cos(ang + s) * l, cy + Math.sin(ang + s) * l, l === 8 ? 0.9 : 0.75, l === 8 || Math.abs(w) === 2 ? Cd : w === 0 ? Cv : Cl); } }
+  // burbujas de las agallas
+  for (let k = 0; k < 3; k++) { const u = (t * 0.9 + k / 3) % 1, x = px + 10 - u * 6 + Math.sin(u * 8 + k) * 1.2, y = py - 7 - u * 24; if (!evita || Math.hypot(x - evita[0], y - evita[1]) > evita[2]) burbuja(x, y, 0.5 + u * 0.8); }
+};
+
+const p2 = (t) => {
+  T.buque(R, t, { encuadre: 'sumergible', camara: 'cerca', luz: 'dia' });
+  if (!SUB) silueta(t);
+  // el sumergible avanza despacio (13 px en el plano) con un cabeceo leve
+  const dx = SUBC ? -Math.round(13 * tramo(t, P2 + 0.1, P3 + 0.2)) : 0, dy = SUBC ? Math.round(Math.sin((t - P2) * 1.7) * 1.2 * lin(t, P2 + 0.7, P2 + 1.2)) : 0;   // el cabeceo empieza pasado el fundido
+  if (SUBC) pegaSub(dx, dy, t);
+  F1.set(R.buf);
+  const ox = 150 + dx, oy = 96 + dy, pie = 118 + dy;
+  R.recorte([ox - 22, oy - 22, ox + 22, oy + 22]);
+  // dentro: la cabina a media luz y el cuadro de pilotos que parpadean
+  halo(ox, oy - 4, 26, 20, hex('#ffcf80'), 0.35);
+  for (let k = 0; k < 5; k++) { const on = Math.sin(t * (3 + k) + k) > 0; ps(ox + 6 + k * 3, oy - 12, on ? [hex('#ff4040'), hex('#40ff70'), hex('#ffd040')][k % 3] : hex('#303844')); }
+  // el buscador: habla al piloto, se vuelve, va al cristal y apoya en él el brazo, con dos toques, señalando el mero que
+  // llega por fuera; en 1982 lo sigue con la mirada
+  const va = lin(t, EXPLORE - 0.6, EXPLORE - 0.2), señala = t > EXPLORE - 0.2 && t < Y1982 - 0.15, xb = ox - 9 - Math.round(4 * va);
+  const dirB = t < EXPLORE - 0.6 || t >= Y1982 - 0.15 ? 1 : -1, toc = [EXPLORE - 0.2, EXPLORE + 0.2].map((a) => lin(t, a, a + 0.45));
+  const golpe = señala && toc.some((u) => u > 0 && u < 0.22) ? 4 : 0;   // la mano se separa un poco del cristal y vuelve
+  const b = A(EL.buscadorSJ, xb, pie, t, { dir: dirB, anda: va > 0 && va < 1, sostiene: señala ? [ox - 21 + golpe, oy + 5] : false, habla: (t < EXPLORE - 0.7 || señala) && voz(t) > 0.3, sonrisa: t >= Y1982 - 0.15 });
+  // el piloto: lleva los mandos y, en «waters», los suelta y se vuelve de un salto, de cuerpo entero, hacia el buscador
+  const vuelve = t > WATERS - 0.1, sal = lin(t, WATERS - 0.1, WATERS + 0.16), xp = ox + 2 - Math.round(4 * lin(t, WATERS - 0.05, WATERS + 0.3));
+  A(EL.pilotoSubSJ, xp, pie, t, { dir: vuelve ? -1 : 1, sostiene: !vuelve, salto: sal > 0 && sal < 1 ? Math.round(Math.sin(sal * Math.PI) * 2) : 0, sorpresa: t > WATERS && t < WATERS + 0.9, sonrisa: t >= WATERS + 0.9 });
+  R.recorte(null);
+  // el cristal, con el vaho donde se apoya la mano del buscador (y la onda al tocarlo)
+  const ap = señala ? 0.6 : t >= Y1982 - 0.15 ? Math.max(0, 0.6 - (t - Y1982 + 0.15) * 0.6) : 0, onda = toc.find((u) => u > 0 && u < 1) ?? 0;
+  ojoDelante(ox, oy, t, [señala ? b.mano[0] - 1 : ox - 20, señala ? b.mano[1] : oy + 6, ap, onda]);
+  // fuera: los focos que deslumbran, la hélice que gira con su estela, las burbujas de la tobera y del propulsor de arriba
+  brilla(113 + dx, 62 + dy, 7, 5, hex('#fff8d8'), 0.4); brilla(103 + dx, 132 + dy, 7, 5, hex('#fff8d8'), 0.4);
+  const hx = 306 + dx, hy = 118 + dy, ah = t * 9;
+  for (let k = 0; k < 3; k++) for (const [de, al] of [[0.35, 0.4], [0.7, 0.2]]) { const an = ah + k * 2.09 - de; tlinea(hx, hy, hx + Math.sin(an) * 2, hy + Math.cos(an) * 9, al, hex('#c8d4dc')); }
+  osc(hx, hy - 1, 0.6, BLANCO);
+  for (let s = 0; s < 3; s++) for (let i = 0; i < 22; i++) osc(hx + 6 + i, hy + (s - 1) * 5 + Math.sin(i * 0.5 - t * 12 + s * 2) * 1.2, 0.3 * (1 - i / 22), hex('#d8f4ff'));
+  for (let k = 0; k < 16; k++) { const u = (t * 0.8 + hh(k, 1, 5)) % 1; burbuja(hx + 5 + u * 26 + Math.sin(u * 9 + k) * 1.5, hy + (hh(k, 2, 5) - 0.5) * 12 * (0.5 + u) - u * 9, 0.5 + u * 1.3); }
+  for (let k = 0; k < 7; k++) { const u = (t * 0.6 + hh(k, 3, 5)) % 1; burbuja(275 + dx + (hh(k, 4, 5) - 0.5) * 12 + Math.sin(u * 8 + k) * 2 - u * 4, 52 + dy - u * 28, 0.5 + u); }
+  // las luces de navegación que parpadean: la roja en la punta de la antena y la verde en la popa
+  { const x = 250 + dx, y = 19 + dy; if ((t * 1.1) % 1 < 0.22) { brilla(x, y, 6, 6, hex('#ff5a40'), 0.6); R.disco(x, y, 1.4, hex('#ff3a2a')); R.pset(x, y - 1, hex('#ffd0c0')); } else R.disco(x, y, 1.3, hex('#7a2420')); }
+  { const x = 297 + dx, y = 82 + dy; if ((t * 1.1 + 0.5) % 1 < 0.22) { brilla(x, y, 6, 6, hex('#60ff90'), 0.55); R.disco(x, y, 1.4, hex('#3ae870')); R.pset(x, y - 1, hex('#d0ffe0')); } else { R.disco(x, y, 1.4, hex('#1e3a2a')); R.pset(x, y, hex('#2a6a40')); } }
+  // el mero: llega por la izquierda en la luz de los focos, pasa despacio por delante del cristal y se va hacia la cola
+  const uM = lin(t, P2 + 0.15, P3 + 0.15), eM = uM + 0.12 * Math.sin(uM * Math.PI * 2), mx = Math.round(lerp(-46, 330, eM)), my = Math.round(lerp(130, 116, eM) + Math.sin(t * 2.3) * 1.2);
+  if (mx > -40 && mx < 356) mero(mx, my, t, cl((96 + dx - mx) / 50), [ox, oy, 31]);
 };
 
 // 3. 1982: la carpeta lacrada cae sobre la mesa y Atom la abre

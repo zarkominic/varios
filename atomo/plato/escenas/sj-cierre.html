@@ -10,8 +10,11 @@
 <canvas id="lienzo"></canvas>
 <script type="module">
 // SJ-CIERRE (frases 28–30), sin cartela; 1708 → 2026 → 2025 → 2026. Diez planos que respiran, sin prisa:
-// 1. [0–4,15] baru 'trinquete' general, al amanecer: el mar como un espejo; en «those men on the foremast» asoma a lo lejos el
-//    palo con sus siete siluetas, como un recuerdo, y después de «dawn» se vuelve a borrar en el mar (pelícanos rasantes).
+// 1. [0–4,15] baru 'trinquete' general, al amanecer: el mar como un espejo con el reguero ancho del sol bajo; en «those men»
+//    asoma, como un recuerdo, el palo trinquete a contraluz (lo pinta la escena, el decorado va con palo 0): el tronco
+//    oscuro con su filo dorado a flor de agua (x 74–234, y ≈ 138) y las SIETE SILUETAS separadas 20 px, cada una con su
+//    contorno encendido, contra el brillo; entero (pa = 1) de 1,4 a 3,5 s, todo «foremast»; en «waiting for dawn» el de
+//    x 186 levanta el brazo hacia el sol y lo agita; después de «dawn» se vuelve a borrar en el mar (pelícanos rasantes).
 // 2. [4,15–9,35] pecio 'corte' cerca con o.luz 'tarde' (el cielo y el mar de la tarde los pone el decorado): las cuatro
 //    barcas (Colombia, España, la empresa y las naciones andinas) donde las pinta el decorado (x 40, 120, 200 y 280, escala
 //    1,15), repintadas en dos capas con la gente dentro; en «owners» el de la segunda bancada se pone de pie y hala de la
@@ -76,9 +79,110 @@ const TREAS = b(0.8458), GOLD2 = b(0.8832), TELL = b(0.9547);
 const ASKYOU = c(0.0741), YOU = c(0.1125), DECISION = c(0.261), WHO = c(0.4726), TO = c(0.6677), READ = c(0.8326);
 
 // ── 1 · el amanecer en calma y el recuerdo del palo ───────────────────────────────────────────────────────────────────
+// El palo lo pinta la escena (el decorado va con palo 0): a contraluz, a flor de agua y dentro del reguero ancho del sol,
+// para que las siete siluetas se cuenten a 640 px (pulido: antes era un tronco con motas sobre el brillo).
+// EL REGUERO ANCHO: el sol bajo (x 150, en el horizonte) abre hacia la cámara un camino de luz que se ensancha
+// (5 px en el horizonte, ±65 px a la altura del palo): la base se aclara con trama (el agua de debajo conserva su
+// textura) y encima corren destellos cortos que tiemblan; es el fondo claro contra el que se recortan las siluetas
+const SOLX = 150, PX = 150, PY = 138;
+const reguero = (t) => {
+  const cl = hex('#ffd6ae'), g1 = hex('#fff6de'), g2 = hex('#ffc896');
+  for (let y = 84; y < 172; y++) {
+    const v = (y - 84) / 88, hw = 5 + v * 118, f = v < 0.47 ? 0.4 + 0.6 * Math.sin(v / 0.47 * Math.PI / 2) : Math.max(0.18, 1 - (v - 0.47) * 1.55);
+    const fila = Math.floor(t * (2 + (y % 3))), dx = (y & 1 ? 1 : -1) * t * (3 + (y % 4));
+    for (let x = Math.max(0, Math.floor(SOLX - hw * 1.5)); x <= Math.min(319, Math.ceil(SOLX + hw * 1.5)); x++) {
+      const e = (x - SOLX) / hw, I = f / (1 + e * e * e * e); if (I < 0.08) continue;
+      const s = hs(Math.floor((x + dx) / 4), y, fila);
+      if (s < I * 0.2) R.pset(x, y, g1); else if (s < I * 0.42) R.pset(x, y, g2);
+      else { const c = R.pget(x, y); R.pset(x, y, mezcla(c, cl, I * (I * 0.6 > bay(x, y) ? 0.62 : 0.34))); }
+    }
+  }
+};
+// EL PALO TRINQUETE Y LOS SIETE (pa 0–1 lo vela: se compone en un búfer propio y se funde entero con el mar): el tronco
+// (x 80–206) a flor de agua, un poco en diagonal, oscuro a contraluz con su FILO CLARO arriba (y un destello que corre
+// por él), la veta, los zunchos con su remache encendido, la cofa rota (x 206–216) y el mastelero astillado (hasta
+// x 228), con la jarcia que cae al agua; debajo su reflejo oscuro roto por la ola y los anillos que se abren.
+// LAS SIETE SILUETAS, separadas 18 px (centros x 92–200) y cada una con su contorno encendido (arriba, y del lado del
+// sol): tres DETRÁS del palo (cabeza y hombros por encima, los antebrazos echados sobre él y las manos colgando por
+// delante) y cuatro DELANTE (de espaldas, más abajo, con los hombros en el agua, su anillo de espuma y las manos en el
+// canto); una gorra, una montera, un pañuelo con su nudo y un sombrero las distinguen, y cada una cabecea con la ola a
+// su ritmo. En «waiting for dawn» el de detrás de x 182 suelta el palo, levanta el brazo hacia el sol y lo agita.
+const paloSiete = (t, pa) => {
+  if (pa <= 0.01) return;
+  const b = Math.sin(t * 1.1) * 0.8, Y = (i) => PY - i * 0.04 + b + Math.sin(i * 0.07 + t * 0.9) * 0.5;
+  const x0 = PX - 80, y0 = PY - 36, W = 192, H = 50, cb = new Uint32Array(W * H), tp = new Uint8Array(W * H);
+  const put = (x, y, c, k) => { x = Math.round(x) - x0; y = Math.round(y) - y0; if (x >= 0 && x < W && y >= 0 && y < H) { cb[y * W + x] = c; tp[y * W + x] = k; } };
+  const tpd = (x, y) => (x >= 0 && x < W && y >= 0 && y < H ? tp[y * W + x] : 0);
+  const sil = [hex('#1e1426'), hex('#170e1a')], tronco = hex('#2e1e2c'), veta = hex('#3e2a36'), zun = hex('#120a12');
+  const filo = hex('#ffc65e'), filo2 = hex('#d0783e'), rimT = hex('#ffaa58'), rimS = hex('#c86a3a'), esp = hex('#fff8ea'), esp2 = hex('#ffd8b4');
+  // el reflejo oscuro del palo, roto por la ola, y los anillos grandes que se abren en el agua (directos en la pantalla)
+  const refl = hex('#3a2038');
+  for (let i = -76; i <= 84; i++) for (let j = 3; j < 11; j++) { const xx = PX + i, yy = Math.round(Y(i)) + j;
+    if ((yy + Math.floor(t * 4)) % 3 && hs(xx >> 1, yy, Math.floor(t * 3)) > 0.18 + j * 0.05) osc(xx, yy, (0.62 - j * 0.045) * pa, refl); }
+  if (pa > 0.3) for (let r = 0; r < 3; r++) { const u = (t * 0.28 + r / 3) % 1, rx = 84 + u * 30, ry = 5 + u * 7, cc = mezcla(hex('#ffe6c4'), hex('#c8a0b8'), u);
+    for (let q = 0; q < Math.PI * 2; q += 0.03) { const xx = Math.round(PX + 4 + Math.cos(q) * rx), yy = Math.round(PY + 3 + Math.sin(q) * ry);
+      if (xx >= 0 && xx < 320 && yy < 180 && hs(xx, yy, Math.floor(t * 3)) > 0.45 + u * 0.35) R.pset(xx, yy, mezcla(R.pget(xx, yy), cc, pa * (1 - u * 0.6))); } }
+  const D = [-64, -44, -24, -4, 16, 36, 55];
+  const fig = D.map((d, k) => ({ k, d, fx: PX + d, my: Math.round(Y(d)), w: Math.round(Math.sin(t * 1.5 + k * 1.1) * 0.9), delante: k % 2 === 0 }));
+  const elipse = (cx, cy, a, bb, c, k) => { for (let j = -Math.ceil(bb); j <= Math.ceil(bb); j++) for (let i = -Math.ceil(a); i <= Math.ceil(a); i++) if ((i / a) ** 2 + (j / bb) ** 2 <= 1) put(cx + i, cy + j, c, k); };
+  const grueso = (xa, ya, xb, yb, c, k) => { const n = Math.max(Math.abs(xb - xa), Math.abs(yb - ya), 1); for (let s = 0; s <= n; s++) { const xx = xa + (xb - xa) * s / n, yy = ya + (yb - ya) * s / n; put(xx, yy, c, k); put(xx + 1, yy, c, k); } };
+  // el brazo que se levanta hacia el sol en «waiting for dawn» (el de detrás de x 182)
+  const alza = suave(tramo(t, FORE + 0.55, DAWN - 0.35)) * (1 - suave(tramo(t, DAWN + 0.5, DAWN + 0.95)));
+  // LOS DE DETRÁS (antes que el palo, que les tapa el cuerpo): hombros, cuello, cabeza y los brazos que bajan al palo
+  for (const { k, fx, my, w, delante } of fig) { if (delante) continue; const c = sil[0], id = 10 + k, hy = my - 13 + w;
+    elipse(fx, my - 6 + w, 5.2, 2.4, c, id); for (let j = my - 10 + w; j <= my - 8 + w; j++) for (let i = -1; i <= 1; i++) put(fx + i, j, c, id);
+    elipse(fx, hy, k === 5 ? 3.9 : 3.6, k === 5 ? 3.9 : 3.6, c, id);
+    if (k === 1) { for (let i = -4; i <= 3; i++) put(fx + i, hy - 3, c, id); for (let i = 3; i <= 6; i++) put(fx + i, hy - 2, c, id); } // la gorra con su visera
+    if (k === 3) { put(fx + 1, hy - 4, c, id); put(fx + 2, hy - 5, c, id); put(fx + 3, hy - 5, c, id); put(fx + 4, hy - 4, c, id); put(fx + 5, hy - 3, c, id); } // la montera caída
+    for (const sg of [-1, 1]) { if (k === 5 && sg === -1 && alza > 0.25) continue; grueso(fx + sg * 5, my - 6 + w, fx + sg * 6, my - 4, c, id); }
+    // el brazo en alto, con su codo: del hombro sale hacia fuera, el antebrazo sube y la mano se agita hacia el sol
+    if (k === 5 && alza > 0) { const ola = Math.round(Math.sin(t * 8) * 1.5 * alza), ex = fx - 6 - Math.round(alza * 4), ey = my - 7 - Math.round(alza * 5), hx = ex - 1 + ola, hy2 = ey - Math.round(alza * 7);
+      grueso(fx - 4, my - 7 + w, ex, ey, c, id); put(fx - 4, my - 6 + w, c, id); grueso(ex, ey, hx, hy2 + 1, c, id); elipse(hx + 0.5, hy2 - 0.5, 1.5, 1.6, c, id); } }
+  // el palo: el tronco, la cofa rota y el mastelero astillado
+  for (let i = -76; i <= 62; i++) { const yy = Y(i); for (let j = -4; j <= 2; j++) put(PX + i, yy + j, (i + 76) % 17 < 2 && i < 56 ? zun : hs(i >> 2, j, 3) < 0.25 ? veta : tronco, 1); }
+  for (let i = 62; i <= 72; i++) { const yy = Y(i), top = i === 62 || i === 72 ? -6 : -7; for (let j = top; j <= 2; j++) put(PX + i, yy + j, j === -4 || i === 66 ? zun : tronco, 1); }
+  for (let i = 59; i <= 75; i++) put(PX + i, Y(i) - 8 + (i > 72 ? 1 : 0), i % 4 === 0 ? zun : tronco, 1);
+  for (let i = 72; i <= 84; i++) { const yy = Y(i), top = -2 + (i > 80 && i % 2 ? 1 : 0), bot = i > 81 ? (i % 2 ? 0 : 1) : 1; for (let j = top; j <= bot; j++) put(PX + i, yy + j, tronco, 1); }
+  // los de detrás: los antebrazos echados sobre el palo y las manos que cuelgan por delante
+  for (const { k, fx, my, delante } of fig) { if (delante) continue; const c = sil[0], id = 10 + k;
+    for (const sg of [-1, 1]) { if (k === 5 && sg === -1 && alza > 0.25) continue; grueso(fx + sg * 6 - (sg > 0 ? 1 : 0), my - 5, fx + sg * 8 - (sg > 0 ? 1 : 0), my - 5, c, id); put(fx + sg * 8, my - 4, c, id); put(fx + sg * 8, my - 3, c, id); } }
+  // la ola que lame el palo por delante
+  for (let i = -76; i <= 84; i++) if (hs(i >> 1, 7, Math.floor(t * 5)) < 0.55) put(PX + i, Y(i) + 3, (i + Math.floor(t * 6)) % 5 ? esp2 : esp, 2);
+  // LOS DE DELANTE (más cerca, de espaldas, con los hombros en el agua): la cabeza asoma entera por encima del canto
+  for (const { k, fx, my, w, delante } of fig) { if (!delante) continue; const c = sil[1], id = 10 + k, wy = my + 4, hy = my - 8 + w;
+    elipse(fx, wy - 3 + w, 5.6, 2.8, c, id); for (let j = wy - 8 + w; j <= wy - 6 + w; j++) for (let i = -1; i <= 1; i++) put(fx + i, j, c, id);
+    elipse(fx, hy, 3.7, 3.7, c, id);
+    if (k === 2) { put(fx + 4, hy - 1, c, id); put(fx + 5, hy - 2, c, id); put(fx + 5, hy, c, id); } // el nudo del pañuelo
+    if (k === 4) { for (let i = -6; i <= 6; i++) put(fx + i, hy - 2, c, id); for (let i = -3; i <= 3; i++) { put(fx + i, hy - 4, c, id); put(fx + i, hy - 5, c, id); } } // el sombrero
+    if (k === 6) { put(fx, hy + 4, c, id); put(fx, hy + 5, c, id); } // la coleta
+    for (const sg of [-1, 1]) { grueso(fx + sg * 5 - (sg > 0 ? 1 : 0), wy - 4 + w, fx + sg * 6 - (sg > 0 ? 1 : 0), my - 4, c, id); put(fx + sg * 6, my - 5, c, id); put(fx + sg * 7, my - 5, c, id); }
+    // su anillo de espuma en el agua, con huecos que corren
+    for (let i = -8; i <= 8; i++) { if ((i + k + Math.floor(t * 5)) % 4 === 0) continue; put(fx + i, wy + 1 + (Math.abs(i) > 6 ? -1 : 0), Math.abs(i) > 4 ? esp2 : esp, 2); } }
+  // el contorno encendido: arriba en todos; del lado del sol en las siluetas; el filo claro del palo y su segunda línea
+  const out = new Uint32Array(W * H);
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const q = tp[j * W + i]; if (!q) continue; let c = cb[j * W + i];
+    if (q >= 10) { const sx = x0 + i < SOLX ? 1 : -1; if (tpd(i, j - 1) !== q) c = rimT; else if (tpd(i + sx, j) !== q) c = rimS; }
+    else if (q === 1) { if (tpd(i, j - 1) === 0) c = filo; else if (tpd(i, j - 1) === 1 && tpd(i, j - 2) === 0) c = filo2; }
+    out[j * W + i] = c; }
+  // un destello que corre por el filo del palo
+  const gi = Math.floor((t * 44) % 150) - 76, gj = Math.round(Y(gi)) - 4 - y0, gx = PX + gi - x0;
+  for (const dd of [-1, 0, 1]) if (tpd(gx + dd, gj) === 1 && tpd(gx + dd, gj - 1) === 0) out[gj * W + gx + dd] = dd ? filo : hex('#ffffff');
+  // la jarcia: un cabo cae de la cofa al agua, con su seno (detrás de la cofa, delante del mar)
+  for (let q = 0; q <= 18; q++) { const xx = PX + 70 + q, yy = Math.round(Y(70) - 8 + q * 0.45 + q * q * 0.03 + Math.sin(q * 0.6 + t) * 0.4); const ii = xx - x0, jj = yy - y0; if (ii >= 0 && ii < W && jj >= 0 && jj < H && !tp[jj * W + ii]) { tp[jj * W + ii] = 3; out[jj * W + ii] = sil[0]; } }
+  // se funde entero con el mar según pa
+  for (let j = 0; j < H; j++) { const Yp = y0 + j; if (Yp < 0 || Yp > 179) continue;
+    for (let i = 0; i < W; i++) { if (!tp[j * W + i]) continue; const X = x0 + i; if (X < 0 || X > 319) continue;
+      R.pset(X, Yp, pa > 0.995 ? out[j * W + i] : mezcla(R.pget(X, Yp), out[j * W + i], pa)); } }
+  // las gotas que saltan del palo al cabecear
+  if (pa > 0.5) for (let k = 0; k < 9; k++) { const u = (t * 1.2 + k * 0.37) % 1, sx = PX - 70 + ((k * 31) % 136), sy = Math.round(Y(sx - PX)) - 5 - Math.round(Math.sin(u * Math.PI) * (2 + (k % 3))); if (u < 0.7 && sy >= 0) { R.pset(sx, sy, esp); if (u < 0.35) R.pset(sx + 1, sy + 1, esp2); } }
+};
 const p1 = (t) => {
-  const pa = suave(tramo(t, MEN - 0.3, FORE + 0.6)) * (1 - 0.85 * suave(tramo(t, DAWN + 0.25, P2 - 0.05)));
-  T.baru(R, t, { encuadre: 'trinquete', camara: 'general', luz: 'amanecer', palo: pa });
+  // el recuerdo aparece con «those men» y se queda entero (pa = 1) desde antes de «foremast» hasta después de «dawn»
+  // (de MEN + 0,35 ≈ 1,4 s a DAWN + 0,3 ≈ 3,5 s: «foremast» va de 1,65 a 2,3 s); luego se borra en el mar
+  const pa = suave(tramo(t, MEN - 0.55, MEN + 0.35)) * (1 - 0.85 * suave(tramo(t, DAWN + 0.3, P2 - 0.05)));
+  T.baru(R, t, { encuadre: 'trinquete', camara: 'general', luz: 'amanecer', palo: 0 });
+  reguero(t);
+  paloSiete(t, pa);
   // tres pelícanos que planean a ras del agua, de derecha a izquierda, con su reflejo
   for (let k = 0; k < 3; k++) { const x = Math.round(300 - t * 26 - k * 13), y = 96 + k * 2 + Math.round(Math.sin(t * 1.3 + k) * 0.6); if (x < -10 || x > 330) continue;
     const ala = Math.floor(t * 3 + k) % 4 === 0 ? -1 : 0, cP = hex('#3a3040'), cL = hex('#8a6a6a');

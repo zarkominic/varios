@@ -11,8 +11,10 @@
 <script type="module">
 // SJ-LEY (frase 26): LA PAUSA «fíjate» entera, en gris azulado con Atom al doble. Cuatro planos:
 // 1. «And notice this, because Spain has its reasons. For many countries,» — el puerto de Cádiz de 1706 se congela en
-//    gris en «notice»; Atom entra con la maqueta de un buque de guerra en brazos y en «Spain» señala la bandera de la
-//    Cruz de Borgoña del San José, que recobra el color y ondea; en «many countries» alza la maqueta.
+//    gris en «notice»; Atom entra desde fuera del cuadro con la maqueta del buque colgada de la mano de atrás, a su
+//    costado y por detrás de él (nunca le tapa la cara; su sombra en el muelle), y en «Spain» señala con la otra mano,
+//    sin soltarla, la bandera de la Cruz de Borgoña del San José, que recobra el color y ondea; en «many countries» la
+//    sube en un arco por encima de la cabeza y la sostiene con las dos manos (popa y proa). Se ve en todos los fotogramas.
 // 2. «a sunken warship is still a piece of the state it served, wherever it lies,» — el estudio, la mesa: Atom, subido
 //    al canto de la pecera, suelta la maqueta en «sunken»: rompe el agua, se hunde y levanta la arena; su banderita SIGUE
 //    ONDEANDO bajo el agua; en «piece of the state» Atom la rodea con su órbita; en «wherever it lies» la tiza de la
@@ -85,13 +87,35 @@ const p1 = (t) => {
   if (bc > 0 && gu >= 1) { const vivo = horno('vivo', () => {}), prev = R.usar(vivo); T.cadiz(R, t, o); R.usar(prev);
     const B = R.buf; for (let y = 60; y <= 84; y++) for (let x = 246; x <= 270; x++) { const i = y * 320 + x, c = vivo[i], r0 = c & 255, g0 = (c >> 8) & 255, b0 = (c >> 16) & 255;
       if ((r0 > 140 && g0 < 120 && b0 < 120) || (r0 > 205 && g0 > 196 && b0 > 170 && Math.abs(r0 - b0) < 60)) B[i] = bc >= 1 ? c : (BAYER[((y & 3) << 2) | (x & 3)] / 16 < bc ? c : B[i]); } }
-  // Atom entra con la maqueta en brazos
-  const ent = tramo(t, 0.5, spain - 0.1), ax = Math.round(lerp(-10, 126, ease(ent)));
-  const alza = tramo(t, muchos - 0.2, muchos + 0.3);
-  const pose = t > spain && t < muchos - 0.3 ? 'senala' : alza > 0 ? 'brazos' : ent > 0 && ent < 1 ? 'camina' : 'sostiene';
-  const r = T.AT.atom(R, ax, 156, t, { s: 2, dir: 1, pose: pose === 'senala' ? 'senala' : pose, cara: t > spain + 0.5 ? 'sonrisa' : 'normal', habla: voz(t) });
-  if (r?.mano && pose !== 'senala') { const [mx, my] = (pose === 'brazos' ? r.mano : r.mano1).map(Math.round);
-    T.c_maqueta(R, pose === 'brazos' ? mx - 6 : mx + 2, my + 3 - Math.round(alza * 6), t, { escala: 0.36, dir: 1 }); }
+  // Atom entra (desde fuera del cuadro) con la maqueta colgada de la mano de atrás, a su costado: la popa con su banderita
+  // a la vista y la proa por detrás de él, así nunca le tapa la cara; se para, en «Spain» señala la bandera con la otra
+  // mano SIN SOLTARLA, y en «many countries» la sube en un arco corto por encima de la cabeza y la sostiene con las dos
+  // manos, una en la popa y otra en la proa. La maqueta se pinta en todos los fotogramas, por detrás de Atom: se pinta
+  // Atom para saber dónde caen sus manos, luego la maqueta y luego Atom otra vez encima (sus guantes quedan sobre la peana)
+  const ent = tramo(t, 0.25, spain - 0.2), ax = Math.round(lerp(-30, 126, ease(ent)));
+  const sube = tramo(t, muchos - 0.2, muchos + 0.04);
+  const pose = sube > 0 ? 'brazos' : ent < 1 ? 'camina' : t > spain && t < muchos - 0.3 ? 'senala' : 'quieto';
+  const oA = { s: 2, dir: 1, pose, cara: t > spain + 0.5 ? 'sonrisa' : 'normal', habla: voz(t) };
+  const r = T.AT.atom(R, ax, 156, t, oA);
+  // al costado: el guante de la mano de atrás agarra el canto derecho de la peana (centro 8 px a su izquierda, base 2 px
+  // por debajo); en alto: centrada entre las dos manos, la peana asomando sobre la cabeza y los guantes en popa y proa.
+  // La subida es un volteo rápido (0,24 s: en el primer fotograma ya ha dejado la cadera, y frena al llegar), pasa un poco
+  // por encima y cae en las manos, con tres estelas de aire detrás desde la cadera
+  const lado = pose === 'brazos' ? [ax - 20, 150] : [Math.round(r.mano1[0]) - 8, Math.round(r.mano1[1]) + 2];
+  const alto = pose === 'brazos' ? [Math.round((r.mano[0] + r.mano1[0]) / 2) - 1, Math.round(r.mano[1]) + 2] : lado;
+  const va = (u) => { const e = u <= 0 ? 0 : 0.3 + 0.7 * (1 - (1 - u) * (1 - u)); return [lerp(lado[0], alto[0], e), lerp(lado[1], alto[1], e) - Math.sin(Math.PI * u) * 9]; };
+  const [qx, qy] = va(sube).map(Math.round);
+  if (sube > 0 && sube < 1) for (let j = 1; j <= 3; j++) { const u = sube - j * 0.11; if (u <= -0.11) break; const [sx, sy] = va(Math.max(0, u)).map(Math.round), c = j === 1 ? hex('#eef2fa') : hex('#b8c4d8');
+    for (const lx of [-15, 16]) for (let d = 0; d < 4 - j; d++) R.pset(sx + lx + (lx < 0 ? -d : d), sy - 7 + d, c); }
+  // su sombra en el muelle mientras va al costado (se borra al subir): una mancha tramada bajo la peana
+  { const so = 1 - tramo(t, muchos - 0.2, muchos - 0.05), B = R.buf;
+    if (so > 0) for (let y = 157; y <= 158; y++) for (let x = qx - 12 + (y - 157) * 2; x <= qx + 12 - (y - 157) * 2; x++) if (x >= 0 && x < 320 && ((x + y) & 1 || y === 157) && hh(x, y, 3) < so) {
+      const i = y * 320 + x, c = B[i]; B[i] = (0xff000000 | ((((c >> 16) & 255) * 0.72) << 16) | ((((c >> 8) & 255) * 0.72) << 8) | ((c & 255) * 0.72)) >>> 0; } }
+  // la maqueta (sin la raya de sombra que deja en la mesa: va en el aire), y Atom otra vez por delante
+  { const B = R.buf, fila = []; if (qy >= 0 && qy < 180) for (let x = qx - 13; x <= qx + 13; x++) if (x >= 0 && x < 320) fila.push([x, B[qy * 320 + x]]);
+    T.c_maqueta(R, qx, qy, t, { escala: 0.36, dir: 1 });
+    for (const [x, c] of fila) B[qy * 320 + x] = c; }
+  T.AT.atom(R, ax, 156, t, oA);
   if (t > spain + 0.1 && t < spain + 1.6) T.AT.anillo(R, fx, fy, 14, 11, t, tramo(t, spain + 0.1, spain + 0.6));
   if (gu >= 1) motas(t, 11);
 };

@@ -16,15 +16,17 @@
 // 3. la mesa de los abogados: el abogado de la empresa abre los brazos y el pliego se desenrolla con el montón en
 //    «twenty billion»; una raya roja lo parte por la mitad en «half»; la abogada de Colombia levanta el dedo en «But» y
 //    el montón empieza a encoger en «shrinking»;  4. la sala entera: el montón encoge a escalones (con el contorno del
-//    de antes) en «November 2026», «word», «now asks» y «six point six»; las cajas crecen; la barra pasa a 2026;
+//    de antes) en «November 2026», «word», «now asks» y «six point six»; las cajas crecen; la barra pasa a 2026; los tres
+//    de las mesas, con los pies en y 139, asoman cabeza y hombros por encima del tablero (y 133);
 // 5. la carta en corte: Atom clava la punta de la cinta en el bajo de 1982 («1982»), el 200 de la escala se enciende
 //    («two hundred») y señala el galeón a 600 m («deep»);  6. el bajo pintado: Atom echa la cinta pendiente abajo, sale el
 //    600 («six hundred») y la cinta se le enreda («and that its robots»);  7. el ROV pasa con su foco por las rocas
 //    («rocks») y la cesta de dragado («basket»); Atom le cuelga la etiqueta 1981;  8. la cesta de cerca: la cruz roja de
 //    1982 tiembla y se corre («measured wrong») y se queda sin posarse; Atom piensa («hasn't decided yet»);
 // 9. Cádiz de tarde: la popa del San José, el escudo real brilla («still Spanish») y suena la salva de cortesía
-//    («warship»);  10. la mesa de las partes, solo España y el tejido andino: la banderita de España se inclina ante la
-//    corona («grave») y Atom señala la veta de plata («Bolivia»);  11. Portobelo: la recua de mulas con la plata de los
+//    («warship»);  10. la mesa de las partes, solo España y el tejido andino: la banderita de España se inclina de
+//    verdad (inclina −1, unos 29°) hacia la corona de flores de pie en su atril (x 68–94, y 91–129), que se ilumina con
+//    un halo cálido («grave»), y Atom señala la veta de plata («Bolivia»);  11. Portobelo: la recua de mulas con la plata de los
 //    Andes llega a la aduana; el arriero se vuelve hacia los montes en «ancestors»;  12. la puerta del arbitraje: los
 //    dos llaman («asked to join») y la árbitra cierra con suavidad («turned away»);  13. GAG DE LA TARTA: Atom reparte
 //    una tarta-galeón entre las cuatro banderitas y su platito se queda siempre vacío.
@@ -120,11 +122,12 @@ const p4 = (t) => {
   // al fondo, el conserje sale por la puerta con otra caja de archivo
   const v = tramo(t, P4 + 0.4, P4 + 3.2), w = tramo(t, P4 + 4.0, P4 + 6.2), cx = Math.round(lerp(34, 80, v) - lerp(0, 50, w));
   if (cx > 22) { const r = R.actor(EL.conserje, cx, 120, t, { dir: w > 0 ? -1 : 1, anda: (v > 0 && v < 1) || (w > 0 && w < 1), sostiene: w === 0 }); if (w === 0) { const [hx, hy] = r.mano; R.rect(hx - 4, hy - 5, hx + 5, hy + 1, K); R.rect(hx - 3, hy - 4, hx + 4, hy, hex('#c8a878')); R.rect(hx - 3, hy - 4, hx + 4, hy - 4, hex('#e0c898')); R.rect(hx - 1, hy - 2, hx + 2, hy - 2, hex('#6a5030')); } }
-  // los abogados detrás de sus mesas (asoman cabeza y hombros)
-  const paso = ESC.some(([t0]) => t > t0 && t < t0 + 0.6);
-  R.actor(EL.duenoSJ, 60, 144, t, { dir: 1, triste: t > ESC[3][0], habla: t > P4 + 0.6 && t < P4 + 1.6 && Math.sin(t * 8) > 0 });
-  R.actor(EL.abogado2, 100, 144, t, { dir: -1, habla: t > P4 + 0.9 && t < P4 + 1.8 && Math.sin(t * 7) > 0, sorpresa: paso });
-  R.actor(EL.abogadaSJ, 174, 144, t, { dir: 1, dedo: t > ESC[1][0] && t < ESC[1][0] + 0.9, sonrisa: t > ESC[3][0] + 0.3 });
+  // los abogados detrás de sus mesas: pies en y 139 (5 px más arriba que r.detras, 144) para que asomen cabeza y hombros
+  // sobre el tablero (y 133); tribunalDelante, que va después, les tapa las piernas
+  const paso = ESC.some(([t0]) => t > t0 && t < t0 + 0.6), DET = 139;
+  R.actor(EL.duenoSJ, 60, DET, t, { dir: 1, triste: t > ESC[3][0], habla: t > P4 + 0.6 && t < P4 + 1.6 && Math.sin(t * 8) > 0 });
+  R.actor(EL.abogado2, 100, DET, t, { dir: -1, habla: t > P4 + 0.9 && t < P4 + 1.8 && Math.sin(t * 7) > 0, sorpresa: paso });
+  R.actor(EL.abogadaSJ, 174, DET, t, { dir: 1, dedo: t > ESC[1][0] && t < ESC[1][0] + 0.9, sonrisa: t > ESC[3][0] + 0.3 });
   T.tribunalDelante(R, t, { encuadre: 'arbitraje', carpetas: carp });
   // el abogado de la empresa, de pie junto al caballete, toca el pliego en cada escalón
   R.actor(EL.abogadoSJ, 216, 160, t, { dir: 1, dedo: paso, habla: !paso && t > ESC[2][0] && t < ESC[3][0] && Math.sin(t * 8) > 0 });
@@ -217,11 +220,11 @@ const p9 = (t) => {
 // Atom señala la veta de plata del tejido andino
 const TUMBA = c(0.2542), INDIG = c(0.3948), BOLIVIA = c(0.4676);
 const p10 = (t) => {
-  const inc = tramo(t, TUMBA, TUMBA + 0.6) * (1 - tramo(t, TUMBA + 2.2, TUMBA + 2.8)) * -0.45, and = tramo(t, BOLIVIA, BOLIVIA + 0.4) * (1 - tramo(t, BOLIVIA + 1.6, BOLIVIA + 2)) * -0.3;
+  const inc = tramo(t, TUMBA, TUMBA + 0.6) * (1 - tramo(t, TUMBA + 2.2, TUMBA + 2.8)) * -1, and = tramo(t, BOLIVIA, BOLIVIA + 0.4) * (1 - tramo(t, BOLIVIA + 1.6, BOLIVIA + 2)) * -0.3;
   T.partes(R, t, { objetos: true, banderas: { colombia: false, empresa: false, espana: { inclina: inc }, andino: { inclina: and } } });
   const vuelve = t > INDIG, w = tramo(t, INDIG, INDIG + 0.9);
   AT.atom(R, Math.round(lerp(148, 170, w)), 127, t, { pose: w > 0 && w < 1 ? 'camina' : t > BOLIVIA - 0.1 ? 'senala' : 'quieto', dir: vuelve ? 1 : -1, cara: t > TUMBA && t < INDIG ? 'triste' : vuelve ? 'normal' : 'normal' });
-  if (t > TUMBA && t < INDIG + 0.6) { const e = tramo(t, TUMBA, TUMBA + 0.8) * (1 - tramo(t, INDIG, INDIG + 0.6)), pul = 0.5 + 0.5 * Math.sin(t * 3); for (let j = -14; j <= 6; j++) for (let i = -18; i <= 18; i++) { const d = Math.hypot(i, j * 1.4) / 18; if (d < 1 && ((i + j) & 1) === 0) { const X = 84 + i, Y = 120 + j, px = R.pget(X, Y); R.pset(X, Y, mezcla(px, hex('#fff0c0'), (1 - d) * 0.35 * e * (0.7 + 0.3 * pul))); } } }
+  if (t > TUMBA && t < INDIG + 0.6) { const e = tramo(t, TUMBA, TUMBA + 0.8) * (1 - tramo(t, INDIG, INDIG + 0.6)), pul = 0.5 + 0.5 * Math.sin(t * 3); for (let j = -22; j <= 22; j++) for (let i = -18; i <= 18; i++) { const d = Math.hypot(i, j * 0.82) / 18; if (d < 1 && ((i + j) & 1) === 0) { const X = 81 + i, Y = 110 + j, px = R.pget(X, Y); R.pset(X, Y, mezcla(px, hex('#fff0c0'), (1 - d) * 0.35 * e * (0.7 + 0.3 * pul))); } } }
   T.partesDelante(R, t, {});
   if (t > BOLIVIA) { const on = Math.floor((t - BOLIVIA) * 3) % 2 === 0; R.disco(257, 116, on ? 2 : 1, hex(on ? '#60ff70' : '#2a8a3a')); }
   if (t > BOLIVIA) { const k = (t - BOLIVIA) % 0.8; for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) R.pset(239 + dx * Math.round(2 + k * 4), 120 + dy * Math.round(2 + k * 4), hex('#f0f8ff')); R.pset(239, 120, hex('#ffffff')); }
