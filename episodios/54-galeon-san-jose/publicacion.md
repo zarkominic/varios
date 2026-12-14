@@ -1,6 +1,6 @@
 # Episodio 54 · Material para publicar
 
-**Duración:** {DURACION}.
+**Duración:** 10:13.
 - Un solo vídeo: audio principal en inglés (Supertonic 3, voz `M1`, a 0,95) y pista de audio en español (ZONOS3-Mini,
   voz `Rodrigo`, pausada y retiempada: la G, canon desde el 54).
 - Subtítulos en inglés y en español.
@@ -63,7 +63,15 @@ video doesn't decide either.
 If the decision were yours, who would you give the San José to? Tell me in the comments.
 
 Chapters:
-{CAPITULOS_EN}
+0:00 Who owns the San José?
+1:08 Money for a war
+2:05 The leaking galleon
+2:50 The night off Barú
+4:35 A paper with coordinates
+5:26 Six hundred meters down
+6:48 Whose is it?
+8:59 How much gold, really?
+9:19 The answer
 
 Sources: Jaramillo Arango, "De la explosión masiva a la mala reparación", Anuario de Estudios Americanos 82(1) (2025) ·
 Jaramillo Arango et al., El hundimiento del galeón San José. Carta y diario de a bordo de Pedro García de Asarta (ICANH,
@@ -119,7 +127,15 @@ tampoco lo decide.
 Si la decisión fuera tuya, ¿a quién le darías el San José? Cuéntamelo en los comentarios.
 
 Capítulos:
-{CAPITULOS_ES}
+0:00 ¿De quién es el San José?
+1:08 El dinero de una guerra
+2:05 El galeón que hacía agua
+2:50 La noche de Barú
+4:35 Un papel con coordenadas
+5:26 Seiscientos metros
+6:48 ¿De quién es?
+8:59 Cuánto oro hay de verdad
+9:19 El cierre
 
 Fuentes: las mismas que en la descripción en inglés. Nadie ha comprobado la cifra de 20.000 millones de dólares, y no se
 conoce ningún inventario completo del San José. En diciembre de 2026, ni el arbitraje ni el caso del CIADI estaban
@@ -150,6 +166,16 @@ sintéticas (IA).
 6. Publícalo después del 53, y los Shorts después del vídeo largo, enlazándolo en cada uno («Vídeo relacionado»).
 
 ## Shorts
+
+### Short 1 · El gancho (0:00–0:46.6 del vídeo, 46,6 s)
+
+Archivos: `ep54-short1.mp4`, `ep54-short1-es.m4a`, `ep54-short1-miniatura.jpg`, `ep54-short1-en.srt`, `ep54-short1-es.srt`.
+
+- **Título EN:** Who Owns the $20 Billion San José Shipwreck? #Shorts
+- **Título ES:** ¿De quién es el naufragio de 20.000 millones? #Shorts
+- **Descripción EN:** Seven men survived the night the San José sank in 1708, clinging to its foremast. Today its gold lies 600 meters down, and four parties claim it. Who really owns it? The full story is in the complete episode (linked as Related video).
+- **Descripción ES:** Siete hombres sobrevivieron a la noche en que se hundió el San José, en 1708, agarrados a su palo de trinquete. Hoy su oro está a 600 metros de profundidad, y cuatro partes lo reclaman. ¿De quién es de verdad? La historia entera, en el episodio completo (enlazado como vídeo relacionado).
+- **Hashtags:** #SanJose #Shipwreck #History #Colombia #AskAtom
 
 ## Avisos
 
@@ -184,4 +210,3 @@ Xijón en 3:52 («Zijan»).
 
 Si alguno molesta, dímelo: se vuelve a locutar solo esa frase y se monta de nuevo la pista, sin tocar la imagen.
 
-{AVISOS}

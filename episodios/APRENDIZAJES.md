@@ -1258,3 +1258,25 @@ del 44.
   (en el short1 avisa de «Alejandro.», que acaba a 0,04 s del corte); (1) meter en el workflow de pasadas el `git diff` de los `*-comun.js` ajenos y la búsqueda de
   `doble(`; (2) el borrador de decorados con la cámara 'cerca' distinta de la general desde el principio (en el 53
   varios grupos la rehicieron en la pasada de decorados); (3) sigue pendiente `costura<ep>.mjs` en el workflow.
+
+## Episodio 54 · El galeón San José: ¿de quién es el oro? (14/12/2026)
+
+- **Primero con el sonido G** (la voz española a ritmo del inglés y la mezcla elegida de oído con el 53). Control final [Seguro]:
+  10:13; −14,0 LUFS las dos pistas, pico −2,8 (EN) y −3,2 (ES) dBTP; efectos el 47 % del tiempo, voz − efectos mediana
+  15,8 dB (p10 10,6 EN / 11,1 ES); peor caída de la música en una cartela 5,4 dB; subtítulos 143 EN y 172 ES, 0 fuera de
+  norma. 14 escenas, 113 planos.
+- **Horas:** unas 11,5 h de reloj desde el guion (23:05) hasta la entrega (presupuesto 9–11 h). Lo que se pasó: la
+  calidad, ~4 h, con un reinicio del contenedor en la de decorados y un fallo de orden (`d_gvCostado` usada antes de
+  declararse: ninguna escena cargaba).
+- **Calidad:** la primera revisión suspendió 46 fallos en 37 planos (algo no se lee 10, orden de dibujo 10, composición
+  repetida 8, zona de Atom o barra del año 6); en la segunda, 51 de 52 planos pulidos aprobaron. **El usuario pidió
+  ahorrar créditos** («no es por el tiempo, es por los créditos; si hay algún agente que esté de más lo paramos»): se
+  paró la tercera ronda, que iba a gastar un pulidor y un verificador en UN plano (el cable del ROV en sj-robot 7); el
+  arreglo del pulidor ya estaba escrito, se comprobó con dos capturas y se dio por bueno.
+- **Un solo Short** (el gancho, 46,6 s), no dos: la regla permite 1–2 y los Shorts solo traen público en temas de
+  franquicia. Con el sonido G el español va más largo que el inglés: el corte de salida tuvo que caer entre el final de
+  «fondo» (ES, 46,48 s) y el principio de «Colombia» (EN, 46,62 s); `short.py` avisa de «fundido» aunque la palabra está entera.
+- **Pendiente para el próximo:** (1) propuesto al usuario, sin aplicar: que la pasada de calidad se pare sola cuando
+  queden 1–2 planos tras la segunda revisión y me los devuelva para arreglarlos yo (ahorra dos agentes por ronda);
+  (2) escuchar «Sí Sérch Armáda» (5:05 y 7:26): Whisper lo oyó mal dos veces; si molesta, se relocutan solo las frases
+  16 y 23 en español; (3) con el sonido G, buscar los cortes de los Shorts donde las dos pistas callan a la vez.
