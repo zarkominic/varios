@@ -111,7 +111,11 @@ PREVIO = {
 # Xijón, Santillán, Barú, Portobelo, Cádiz.
 PRONUNCIA = {
     'en': [],
-    'es': [],
+    # Los nombres extranjeros como se dicen en español de México (regla del 05/11/2026); elegidos por quien coordina con
+    # permiso del usuario (14/12/2026, «Apruébalo tú y produce»), a revisar de oído: «Chárls» como en el 29.
+    'es': [('Charles Wager', 'Chárls Uéiyer'), ('Wager', 'Uéiyer'), ('Expedition', 'Ekspedíshon'),
+           ('Glocca Morra', 'Glóka Mórra'), ('Sea Search Armada', 'Sí Sérch Armáda'),
+           ('Carla Rahn Phillips', 'Carla Ran Fílips'), ('Xijón', 'Jijón'), ('UNESCO', 'Unesco')],
 }
 # Silencio tras las revelaciones grandes (s), para que se asienten; el resto, la pausa de locutar_frases.py.
 # Desde la v5 van solo en el campo `pausas` de cada escena de escenas.json (los números de aquí eran los de la v4
