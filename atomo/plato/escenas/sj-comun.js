@@ -6372,6 +6372,7 @@ const e_GV = { hor: 30, popa: 102, cx: 160, escotilla: [160, 160], mesana: [160,
 // casi de bandas paralelas, algo más ancho hacia nosotros por la perspectiva
 const e_gvAncho = (y) => { const u = Math.max(0, y - e_GV.popa); return 34 + 33 * (1 - Math.exp(-u / 28)) + 0.02 * u; };
 // las doce portas de la batería que se ven en el costado (seis por banda), cada una con su ritmo de disparo
+const d_gvCostado = (y) => 3 + Math.max(0, y - e_GV.popa) * 0.055;
 const e_GV_PORTAS = Array.from({ length: 12 }, (_, i) => { const lado = i < 6 ? -1 : 1, y = 121 + (i % 6) * 10; return { lado, y, x: Math.round(e_GV.cx + lado * (e_gvAncho(y) + 2 + d_gvCostado(y) * 0.45)), per: 2.3 + h(i, 1, 801) * 1.9, fase: h(i, 2, 801) * 4 }; });
 // una bocanada de humo: cinco bolas alrededor del centro (fijas por sem), con su sombra y su luz; abajo true: la luz
 // viene de abajo (el fuego), si no, de arriba. cols = [sombra, cuerpo, luz]
@@ -16373,7 +16374,6 @@ const h_VIDP = ['#dde4e5', '#d0d8da', '#eef2f2'].map(hex);
 const h_TARDE = ['#5e78b0', '#9c94bc', '#e0a08c', '#f6c496', '#fff0d0', '#ffd27a'].map(hex);
 
 // lo que se ve del costado por fuera de la regala (el casco se abre hacia la flotación): de 3 px en popa a 7 abajo
-const d_gvCostado = (y) => 3 + Math.max(0, y - e_GV.popa) * 0.055;
 
 // los cañones de la cubierta (y de cada pieza; una por banda), los tres fanales de popa y los faroles de combate (x, y
 // del cristal; g: grande), y las luces que se cuecen en la tablazón: [x, y, fuerza, radio]
