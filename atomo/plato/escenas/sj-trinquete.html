@@ -9,20 +9,24 @@
 <body>
 <canvas id="lienzo"></canvas>
 <script type="module">
-// SJ-TRINQUETE (frase 12), junio de 1708; la barra marca 1708. Cuatro planos con ternura, NADA MORBOSO:
-// 1. [0–4,9] el tope del trinquete de noche, mirando hacia arriba: siete hombres agarrados a la verga y a la cofa; la vela,
-//    encendida de naranja por debajo, se va apagando («survived the sinking»: miran abajo); en «up in the sails» el del
-//    extremo trepa por los obenques hasta la cofa y el de arriba le tiende la mano;
+// SJ-TRINQUETE (frase 12), junio de 1708; la barra marca 1708. Cuatro planos con ternura, NADA MORBOSO (entre corchetes,
+// sus efectos de sonido; el viento, el mar, el bote y la carta, nunca nada del naufragio):
+// 1. [0–4,9] el tope del trinquete de noche, mirando hacia arriba, con el viento en la jarcia [viento]: siete hombres
+//    agarrados a la verga y a la cofa; la vela, encendida de naranja por debajo, se va apagando («survived the sinking»:
+//    miran abajo); en «up in the sails» el del extremo trepa por los obenques hasta la cofa y el de arriba le agarra la
+//    mano [palmada];
 // 2. [4,9–9,3] el mar en calma, de lejos («held on all night and most of the next day»): el sol cruza el cielo de la
-//    mañana a la tarde, las nubes corren y el palo flota con sus siete siluetas; en «until» asoma por la derecha el bote
-//    inglés;
-// 3. [9,3–13,5] el costado del Expedition al anochecer: un bote llega remando al pie de la escala con un remero inglés,
-//    un farol a proa y tres de los rescatados envueltos en mantas (detrás, el otro bote con el resto); en «picked them
-//    up» un marinero les lanza un cabo y el oficial, con el farol en alto, los llama; a lo lejos, el palo ya vacío;
+//    mañana a la tarde, las nubes corren y el palo flota con sus siete siluetas; dos gaviotas cruzan el cielo y bajan
+//    a mirarlo [pajaros]; una ola rompe contra la cabeza del palo y la espuma salta y cae [ola]; en «until» asoma por la
+//    derecha el bote inglés;
+// 3. [9,3–13,5] el costado del Expedition al anochecer: un bote llega remando [chof, en una palada] al pie de la escala
+//    con un remero inglés, un farol a proa y tres de los rescatados envueltos en mantas (detrás, el otro bote con el
+//    resto); en «picked them up» un marinero les lanza un cabo [whoosh] y el oficial, con el farol en alto, los llama; el
+//    bote toca la escala [golpecito]; a lo lejos, el palo ya vacío;
 // 4. [13,5–20,4] el tablero de una mesa de Cádiz, de tarde: el retrato pequeño de un padre con su hijo (con su crespón
-//    negro); la mano de luto dobla la carta («fighting captain»), la luz de la vela sube en el retrato en «Sebastián Xijón»
-//    y el lacre gotea y se sella en «his son Pedro»; motas de polvo en la luz del balcón y una polilla en la vela. Sin
-//    caras ni nombres escritos.
+//    negro); la mano de luto dobla la carta («fighting captain») en dos tiempos [papel, papel], la luz de la vela sube en
+//    el retrato en «Sebastián Xijón» [brillo], el lacre se calienta en la llama [vapor], gotea y se sella en «his son
+//    Pedro» [sello]; motas de polvo en la luz del balcón y una polilla en la vela. Sin caras ni nombres escritos.
 import * as T from '/atomo/plato/escenas/sj-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 const { E, R, M } = await T.preparar('sj-trinquete');
@@ -84,9 +88,28 @@ const p1 = (t) => {
 };
 
 // ── 2 · el mar en calma: el sol cruza el cielo ──
+// una gaviota en vuelo hacia la derecha (x, y = el cuerpo; bate las alas), con su contorno oscuro
+const GV = [['N.....N', '.G...G.', '.SBBBP.'], ['.......', 'NGGBGGN', '.SBBBP.'], ['.......', '.SBBBP.', 'NG...GN']];
+const GVC = { N: hex('#24242c'), G: hex('#a4acb8'), S: hex('#6a7280'), B: hex('#f6f6f2'), P: hex('#f0a830') };
+const gaviota = (x, y, t, k) => { const F = GV[Math.floor(t * 10 + k * 1.7) % 3]; x = rd(x); y = rd(y);
+  F.forEach((f, j) => [...f].forEach((ch, i) => { if (ch !== '.') for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) { const q = F[j + dy]?.[i + dx]; if (!q || q === '.') R.pset(x + i - 3 + dx, y + j - 1 + dy, K); } }));
+  F.forEach((f, j) => [...f].forEach((ch, i) => { if (ch !== '.') R.pset(x + i - 3, y + j - 1, GVC[ch]); })); };
+const GAV2 = P2 + 1.2, OLA2 = P2 + 2.7;   // las gaviotas cruzan hacia el palo; la ola rompe en su cabeza
 const p2 = (t) => {
   const u = tramo(t, P2, P3), tt = P2 + (t - P2) * 3;   // el tiempo pasa deprisa: nubes y olas al triple
   T.baru(R, tt, { encuadre: 'trinquete', luz: 'dia', sol: u, palo: 1, bote: tramo(t, c(0.405), P3) * 0.34 });
+  // dos gaviotas cruzan el cielo y bajan a mirar el palo (por debajo de la zona de Atom)
+  for (let k = 0; k < 2; k++) { const v = tramo(t, GAV2 + k * 0.3, GAV2 + 1.7 + k * 0.3); if (v > 0 && v < 1) gaviota(lerp(-8, 328, v), 52 + k * 8 + Math.sin(v * Math.PI) * 18 + Math.sin(v * 11 + k) * 2, t, k); }
+  // una ola rompe contra la cabeza del palo: la espuma salta y cae (los siete se agarran)
+  const e = t - OLA2;
+  if (e > 0 && e < 0.9) {
+    // la espuma al pie: un abanico blanco con su filo azul oscuro (sobre el agua clara) que se abre y se deshace
+    const ab = Math.sin(Math.PI * Math.min(1, e / 0.9)), an = rd(5 + 9 * ab), ALTO = 9 * ab;
+    for (let i = -an - 1; i <= an + 1; i++) { const f = 1 - (i / (an + 2)) ** 2, h = rd(f * ALTO + (hh(i, 1, rd(t * 12)) - 0.5) * 2 * ab);
+      for (let j = -1; j <= h + 1; j++) R.pset(107 + i, 127 - j, j > h || Math.abs(i) > an ? hex('#3a80a8') : j === h ? hex('#ffffff') : (i + j) % 3 ? hex('#f0fbff') : hex('#c0e6f4')); }
+    // las gotas que saltan por encima de la cabeza del palo y caen: blancas, con su sombra azul debajo
+    for (let k = 0; k < 16; k++) { const vx = (hh(k, 3, 2) - 0.6) * 44, vy = -34 - hh(k, 4, 2) * 34, x = rd(108 + vx * e), y = rd(124 + vy * e + 84 * e * e);
+      if (y < 126) { const g = k % 3 ? 1 : 2; R.rect(x, y + 1, x + g, y + 1, hex('#3a80a8')); R.rect(x, y, x + g - 1, y, hex('#ffffff')); R.pset(x + g, y, hex('#c0e6f4')); if (g === 2) R.pset(x, y - 1, hex('#ffffff')); } } }
 };
 
 // ── 3 · el costado del Expedition al anochecer: el bote vuelve ──
@@ -158,7 +181,13 @@ const p4 = (t) => {
   T.brazo(R, sh[0], sh[1], wx, wy, '#1e1a22', -1, { codo: co });
 };
 
-const efectos = [[0.3, 'viento'], [P2 + 0.2, 'ola'], [c(0.556), 'whoosh'], [c(0.72), 'papel'], [c(0.812) + (c(0.99) - c(0.812)) * 0.8, 'sello']];
+// los efectos, cada uno con su acción (como mucho uno por segundo); nada morboso: el viento, el mar, el bote y la carta
+const LACRE = (f) => c(0.812) + (c(0.99) - c(0.812)) * f;                 // un instante de la animación del lacre (o.lacre)
+const REMO3 = 1 + 4 / 3 * Math.ceil((P3 + 0.3 - 1) * 0.75);               // una palada del bote (los remos bogan a 0,75 Hz)
+const efectos = [[0.3, 'viento'], [c(0.19), 'palmada'],                                                        // 1 el tope: el viento; las manos se agarran
+  [GAV2 + 0.3, 'pajaros', { n: 3 }], [OLA2, 'ola'],                                                              // 2 las gaviotas y la ola en el palo
+  [REMO3, 'chof'], [c(0.556), 'whoosh'], [c(0.6), 'golpecito'],                                                 // 3 la palada, el cabo y el bote en la escala
+  [c(0.72), 'papel'], [c(0.77), 'papel'], [c(0.81), 'brillo'], [LACRE(0.3), 'vapor'], [LACRE(0.8), 'sello']];  // 4 la carta, la luz, el lacre y el sello
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4]], { efectos, año: 1708 });
 </script>
 </body>

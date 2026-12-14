@@ -9,15 +9,18 @@
 <body>
 <canvas id="lienzo"></canvas>
 <script type="module">
-// SJ-PRESA (frase 14), 1708 → 1980. Tres planos:
+// SJ-PRESA (frase 14), 1708 → 1980. Tres planos (entre corchetes, sus efectos de sonido; desde el control de sonido del
+// borrador, solo los que tienen su acción en pantalla):
 // 1. baru 'presa' general, de madrugada con la luna alta: un bote inglés con cuatro remeros va del Expedition al Santa
-//    Cruz; en «takes» la bandera del Santa Cruz baja por su asta (o.bandera) y suena la campana de a bordo;
+//    Cruz; en «takes» la bandera de Borgoña del Santa Cruz baja por su asta y en «Santa Cruz» sube la enseña roja inglesa
+//    (sin efecto: la imagen basta);
 // 2. baru 'presa' cerca, la pasarela entre los dos cascos: dos marineros ingleses pasan un cofre del Santa Cruz al
-//    Expedition y lo dejan a los pies del comodoro Wager; se abre: plata y oro («rich», Wager sonríe). En «But the great
-//    treasure» se le borra la sonrisa; un marinero se asoma al agua negra y, abajo, un brillo de oro se hunde y se apaga
-//    («bottom»);
-// 3. pecio 'corte' general, o.siglos: sin barcas ni robot; arriba pasan deprisa veleros, vapores y un barco de hoy; el
-//    pecio se cubre de sedimento en la oscuridad; la barra del año corre de 1708 a 1980.
+//    Expedition y lo dejan a los pies del comodoro Wager [golpecito]; se abre: plata y oro («rich», Wager sonríe)
+//    [brillo]. En «But the great treasure» se le borra la sonrisa; un marinero se asoma al agua negra y, abajo, un brillo
+//    de oro se hunde entre burbujas y se apaga («bottom») [burbujas, desde que empieza a hundirse];
+// 3. pecio 'corte' general, o.siglos: las últimas burbujas suben desde el pecio y se deshacen; sin barcas ni robot;
+//    arriba pasan deprisa veleros, vapores y un barco de hoy; el pecio se cubre de sedimento en la oscuridad;
+//    Atom, luciérnaga, baja al casco en «San José» y su luz se apaga; la barra del año corre de 1708 a 1980.
 import * as T from '/atomo/plato/escenas/sj-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 const { E, R, M } = await T.preparar('sj-presa');
@@ -118,6 +121,12 @@ const p2 = (t) => {
 const p3 = (t) => {
   const s = siglos(t);
   T.pecio(R, t, { encuadre: 'corte', camara: 'general', siglos: s });
+  // las últimas burbujas del oro hundido suben desde el pecio y se deshacen antes de la superficie
+  const bu = t - P3;
+  if (bu < 2.0) for (let k = 0; k < 10; k++) { const sube = (bu * (24 + k * 3) + k * 8) % 72, by = Math.round(118 - sube), bx = 150 + (k % 3) * 8 - 8 + Math.round(Math.sin(t * 4 + k * 1.7) * 2);
+    if (by > 46 && sube > 2 && bu < 1.5 + k * 0.05) { const r = k % 3 === 0 ? 2 : 1;   // anillos de burbuja con su brillo, que crecen al subir
+      if (r === 2) { for (const [dx, dy] of [[-1, -2], [0, -2], [1, -2], [-2, -1], [2, -1], [-2, 0], [2, 0], [-1, 1], [0, 1], [1, 1]]) ps(bx + dx, by + dy, hex('#8ac8e8')); ps(bx - 1, by - 1, hex('#ffffff')); ps(bx, by - 1, hex('#2a4a68')); ps(bx, by, hex('#2a4a68')); }
+      else { ps(bx, by - 1, hex('#8ac8e8')); ps(bx - 1, by, hex('#8ac8e8')); ps(bx + 1, by, hex('#8ac8e8')); ps(bx, by + 1, hex('#8ac8e8')); ps(bx - 1, by - 1, hex('#e8f8ff')); } } }
   // Atom, luciérnaga, baja hasta el casco en «the San José stayed in the dark» y su luz se va apagando
   const SAN = pr(0.81), b = tramo(t, SAN - 0.6, SAN + 1.0);
   if (b > 0) T.AT.luciernaga(R, Math.round(lerp(196, 150, b)), Math.round(lerp(56, 122, b)), t, { brillo: 1 - 0.65 * tramo(t, DARK, E.duracion), cara: t > DARK ? 'triste' : 'normal', dir: -1 });
@@ -125,7 +134,11 @@ const p3 = (t) => {
 };
 
 const año = (t) => (t < P3 ? 1708 : Math.round(lerp(1708, 1980, siglos(t))));
-const efectos = [[0.3, 'ola'], [TAKES + 0.2, 'campana'], [P2 + 0.2, 'pasos'], [RICH - 0.4, 'golpecito'], [RICH + 0.05, 'brillo'], [BOTTOM, 'burbujas'], [P3 + 0.4, 'whoosh'], [DARK, 'ola']];
+// los efectos (control de sonido del borrador: sonaban el 78 % del tiempo; ahora, en el 40–60 %): solo los de una acción
+// clara y única, el cofre en el suelo, el cofre que se abre y las burbujas del oro que se hunde (desde que empieza a
+// hundirse). Quitados: la ola del principio y la de «dark» (sin acción), la campana (no se veía), los pasos de la pasarela
+// (relleno bajo el paseo del cofre) y el whoosh de los barcos (tapado por las burbujas, sin un instante claro)
+const efectos = [[RICH - 0.4, 'golpecito'], [RICH + 0.05, 'brillo'], [BUT + 0.15, 'burbujas']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3]], { efectos, año });
 </script>
 </body>
