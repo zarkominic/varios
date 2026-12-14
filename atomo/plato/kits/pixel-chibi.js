@@ -12862,3 +12862,217 @@ export const ELENCO_AM = {
     pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#f0c840', c: '#c8a030', W: '#f6f6f6', L: '#c8303a' }) },
 };
 Object.assign(ELENCO_CHIBI, ELENCO_AM);
+
+// ── Episodio 54 · El galeón San José (pref. sj): Cádiz, Cartagena, Portobelo y Barú (1706–1708), los buscadores de
+// 1981–1983, la Corte Suprema (2007), el hallazgo (2015) y el arbitraje (2022–2026). Los de 1708 con la ropa del
+// tiempo de Felipe V: los oficiales y los mercaderes con casaca hasta la rodilla, chupa, corbata blanca, medias, peluca
+// larga de rizos (alonga) o corta con lazo y tricornio; los marineros con camisa de lino, almilla, fajín, calzones
+// anchos, descalzos y con gorro de lana o pañuelo; los ingleses con la chaqueta corta y la camisa de cuadros. En 1708
+// ni la Armada ni la Royal Navy tenían uniforme de oficial [Probable]: los colores de las casacas son nuestros. Las
+// personas reales (Santillán, Xijón, Wager, Santos, Phillips), solo por lo que se sabe de ellas (edad, cargo, ropa);
+// nada de caricaturas. Nadie de 1708 sale de cerca en el agua: los del trinquete se ven de lejos.
+
+// la casaca de general (C/c) con la banda roja en diagonal (A), los galones de oro en la bocamanga (O) y la corbata
+// blanca (W): Santillán
+const CUERPO_CASACA_BANDA_SJ = parche(CUERPO_CASACA_TR, [[2, 4, 'O'], [12, 4, 'O'], [5, 2, 'A'], [6, 3, 'A'], [7, 4, 'A'], [8, 5, 'A'], [9, 6, 'A']]);
+// la casaca abierta (C/c) sobre la chupa (V, sus botones o), con la corbata blanca (W) y las vueltas de las mangas (X):
+// los capitanes, Xijón y su hijo, los mercaderes, Wager y su teniente
+const CUERPO_CASACA_CHUPA_SJ = parche(CUERPO_CASACA_TR, [[6, 2, 'VWV'], [6, 3, 'VoV'], [6, 4, 'VVV'], [6, 5, 'VoV'], [6, 6, 'VVV'], [2, 4, 'X'], [12, 4, 'X']]);
+// el marinero español con la almilla (V, el chaleco corto) abierta sobre la camisa de lino (W): el fajín (G), los
+// calzones anchos (F/f) y descalzo
+const CUERPO_ALMILLA_SJ = parche(CUERPO_GALERA_PR, [[4, 2, 'V'], [10, 2, 'V'], [4, 3, 'VV'], [9, 3, 'VV'], [4, 4, 'VV'], [9, 4, 'VV']]);
+// el marinero inglés: la chaqueta corta de paño (C/c) abierta sobre la camisa de cuadros (W/w), los calzones anchos
+// (F/f) y descalzo
+const CUERPO_CHAQUETA_MAR_SJ = parche(CUERPO_GALERA_PR, [[3, 1, 'CCW'], [9, 1, 'WCC'], [2, 2, 'C'], [4, 2, 'C'], [10, 2, 'C'], [12, 2, 'C'],
+  [2, 3, 'C'], [4, 3, 'C'], [6, 3, 'w'], [8, 3, 'w'], [10, 3, 'C'], [12, 3, 'C'], [2, 4, 'c'], [4, 4, 'C'], [6, 4, 'w'], [10, 4, 'C'], [12, 4, 'c'], [4, 5, 'C'], [10, 5, 'C']]);
+// el poncho de lana (C/c) hasta la rodilla con dos franjas de colores a cada lado (u, y) y las botas (L): el arriero de
+// 1708 y el mallku de hoy
+const CUERPO_PONCHO_SJ = parche(CUERPO_KEPENEK_NX, [1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((j) => [[3, j, 'uy'], [9, j, 'yu']]));
+// la pollera (C/c) con la franja de color en el bajo (u), la blusa (C) y la manta tejida a rayas (M, y) sobre los
+// hombros, anudada delante (o): la mama t'alla
+const CUERPO_POLLERA_SJ = parche(CUERPO_1840_TR, [[2, 1, 'kMMMMMMMMMk'], [1, 2, 'kMkyyyoyyykMk'], [1, 3, 'kMkMMMMMMMkMk'], [2, 10, 'uuuuuuuuuuu']]);
+// la bata de laboratorio con los guantes de nitrilo (u): la conservadora del laboratorio de Cartagena
+const CUERPO_BATA_GUANTES_SJ = parche(CUERPO_BATA_DC, [[2, 5, 'u'], [12, 5, 'u']]);
+
+export const ELENCO_SJ = {
+  // ── 1706–1708: el mando del San José ──
+  // José Fernández de Santillán, conde de Casa Alegre, general de la flota (casi 71 años en 1708): peluca larga blanca,
+  // arrugas, casaca azul oscuro con la banda roja y los galones de oro, tricornio con galón y el bastón de mando
+  santillanSJ: { ...B20, cab: CAB_ALONGA_TR, cuerpo: CUERPO_CASACA_BANDA_SJ, tocado: 'tricornio', ceja: hex('#b8b4ac'), delante: varios(arrugasDC, bastonNV('alguacil')),
+    pal: CLARA({ H: '#f2f0ea', h: '#cfcac0', J: '#1e1a24', j: '#d8a838', C: '#1e2a52', c: '#141c3a', A: '#c8283a', O: '#e0b040', W: '#f6f4ee', o: '#e0b040', F: '#1e2a52', w: '#f2f0ea' }) },
+  // Sebastián Xijón, capitán de mar y guerra (no se sabe su edad: unos 50): peluca larga castaña oscura, casaca de ante
+  // con la chupa y las vueltas rojas, tricornio negro (sale en el retrato pequeño de Cádiz con su hijo)
+  xijonSJ: { ...B20, cab: CAB_ALONGA_TR, cuerpo: CUERPO_CASACA_CHUPA_SJ, tocado: 'tricornio', ceja: hex('#3a2418'),
+    pal: CLARA({ H: '#4a3020', h: '#6a4630', J: '#1e1a24', j: '#3a3440', C: '#c8a26a', c: '#a07e4a', V: '#a8302a', X: '#a8302a', W: '#f6f4ee', o: '#e0b040', F: '#a07e4a', w: '#f2f0ea', O: '#c8ccd8' }) },
+  // Pedro Xijón, su hijo (joven; su edad no consta): su pelo castaño con el lazo atrás, sin peluca ni sombrero, casaca
+  // azul y chupa blanca
+  pedroXijonSJ: { ...B20, cuerpo: CUERPO_CASACA_CHUPA_SJ, ceja: hex('#6a4428'), detras: lazo,
+    pal: CLARA({ H: '#6a4428', h: '#8a6040', J: '#1e1a24', C: '#3a6aa8', c: '#2a5088', V: '#f2eee2', X: '#f2eee2', W: '#f6f4ee', o: '#c8ccd8', F: '#2a5088', w: '#f2f0ea', O: '#c8ccd8' }) },
+  // Ana Altamirano, la viuda de Xijón, en Cádiz: de luto, el manto negro por la cabeza (la cara entera) y el vestido
+  // negro de falda ancha con el cuello blanco
+  viudaXijonSJ: { ...B20M, cab: CAB_VICTORIA_NV, cuerpo: CUERPO_1840_TR, tocado: 'manto', ceja: hex('#3a2418'), mejillas: [[6, 8], [12, 8]],
+    pal: CLARA({ H: '#3a2418', h: '#5a3a24', A: '#2a2830', a: '#3e3c48', C: '#2a2630', c: '#1c1a22', W: '#f6f2ea' }) },
+  // los capitanes de la junta de Portobelo: peluca corta gris con lazo, casaca verde botella con chupa crema y tricornio
+  // con galón; y el otro, peluca larga negra, bigotillo, casaca granate con la chupa dorada
+  capitanSJ: { ...B20, cab: CAB_PELUCA, cuerpo: CUERPO_CASACA_CHUPA_SJ, tocado: 'tricornio', ceja: hex('#6a5a4a'), detras: lazo,
+    pal: CLARA({ H: '#d8d4cc', h: '#b0aca4', J: '#1e1a24', j: '#d8a838', C: '#2a5a3a', c: '#1e4430', V: '#e8dcb8', X: '#e8dcb8', W: '#f6f4ee', o: '#e0b040', F: '#1e4430', w: '#f2f0ea', O: '#e0b040' }) },
+  capitan2SJ: { ...B20, cab: CAB_ALONGA_TR, cuerpo: CUERPO_CASACA_CHUPA_SJ, tocado: 'tricornio', ceja: hex('#1c1424'), delante: bigoteTR,
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', J: '#1e1a24', j: '#3a3440', C: '#6a1e2a', c: '#4a141e', V: '#d8b048', X: '#d8b048', W: '#f6f4ee', o: '#e0b040', F: '#4a141e', w: '#f2f0ea', O: '#c8ccd8' }) },
+  // ── 1708: los ingleses ──
+  // el comodoro Charles Wager (42 años en 1708; su retrato conocido es de mayor): peluca larga castaña, casaca gris
+  // marengo con la chupa azul y el galón de oro, tricornio con galón
+  wagerSJ: { ...B20, cab: CAB_ALONGA_TR, cuerpo: CUERPO_CASACA_CHUPA_SJ, tocado: 'tricornio', ceja: hex('#6a4a2a'),
+    pal: CLARA({ H: '#8a6440', h: '#a8825a', J: '#1e1a24', j: '#d8a838', C: '#5a5a62', c: '#44444c', V: '#2a4a8a', X: '#2a4a8a', W: '#f6f4ee', o: '#e0b040', F: '#44444c', w: '#f2f0ea', O: '#e0b040' }) },
+  // el teniente del bote inglés que recoge a los del trinquete: peluca corta castaña con lazo, casaca marrón y chupa crema
+  oficialInglesSJ: { ...B20, cab: CAB_PELUCA, cuerpo: CUERPO_CASACA_CHUPA_SJ, tocado: 'tricornio', ceja: hex('#4a2a18'), detras: lazo,
+    pal: CLARA({ H: '#6a4428', h: '#8a6040', J: '#2a2430', j: '#4a4450', C: '#5a3a28', c: '#422a1c', V: '#e8dcb8', X: '#e8dcb8', W: '#f6f4ee', o: '#c8a040', F: '#422a1c', w: '#f2f0ea', O: '#c8ccd8' }) },
+  // marineros ingleses: chaqueta corta azul, camisa de cuadros azules, calzones blancos y el gorro de lana rojo con la
+  // borla; el otro, patillas, chaqueta gris, camisa de cuadros rojos y gorro gris
+  marineroInglesSJ: { ...B20, cuerpo: CUERPO_CHAQUETA_MAR_SJ, tocado: 'gorroLana', ceja: hex('#8a5a28'),
+    pal: CLARA({ H: '#9a6434', h: '#c08448', J: '#b8302a', j: '#8a2020', Y: '#e8dcc0', C: '#2a3a6a', c: '#1e2a50', W: '#e8eef6', w: '#6a8ac0', G: '#2a2430', F: '#d8ccb0', f: '#b8ac90' }) },
+  marineroIngles2SJ: { ...B20, cab: CAB_PATILLAS_NV, cuerpo: CUERPO_CHAQUETA_MAR_SJ, tocado: 'gorroLana', ceja: hex('#2a1c14'),
+    pal: CLARA({ H: '#2a1c14', h: '#4a3424', J: '#6a6a72', j: '#50505a', Y: '#6a6a72', C: '#6a6a72', c: '#50505a', W: '#f2eee2', w: '#c8303a', G: '#2a2430', F: '#8a7a5a', f: '#6a5c42' }) },
+  // ── 1708: los marineros del San José ──
+  // el vigía de la cofa: joven, pelo rizado castaño claro, sin gorro, almilla roja y fajín amarillo
+  vigiaSJ: { ...B20, cab: CAB_RIZOS, cuerpo: CUERPO_ALMILLA_SJ, ceja: hex('#8a5a28'),
+    pal: CLARA({ H: '#9a6a34', h: '#c08a4a', V: '#a8302a', W: '#f2eee2', G: '#d8a838', F: '#6a5a44', f: '#4e4232' }) },
+  // el marinero de las gavias (el del gancho) y los remeros: pelo negro con coleta, gorro de lana rojo ceñido, camisa de
+  // lino, fajín rojo y calzones pardos
+  marineroSJ: { ...B20, cuerpo: CUERPO_GALERA_PR, tocado: 'pileo', ceja: hex('#1c1424'), detras: coleta,
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', J: '#b8302a', j: '#8a2020', W: '#ece6d4', G: '#b8302a', F: '#7a6448', f: '#5a4832' }) },
+  // otro marinero: pañuelo azul a la cabeza, almilla verde oliva y calzones grises
+  marinero2SJ: { ...B20, cuerpo: CUERPO_ALMILLA_SJ, tocado: 'panuelo', ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', J: '#2a4a8a', y: '#3a5a9a', V: '#5a6a3a', W: '#e8e0cc', G: '#3a3046', F: '#4a4a5a', f: '#36364a' }) },
+  // el marinero mayor: barba corta castaña, boina negra, camisa cruda, fajín azul y calzones gris azulado
+  marinero3SJ: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_GALERA_PR, tocado: 'boina', ceja: hex('#5a3a20'),
+    pal: CLARA({ H: '#5a3a20', h: '#7a5434', J: '#2a2a34', j: '#44444e', W: '#d8ccb0', G: '#2a4a7a', F: '#5a6a7a', f: '#46525e' }) },
+  // los del trinquete (siempre de lejos): sin gorro, el pelo revuelto y la barba de un día, la camisa mojada
+  naufragoSJ: { ...B20, cab: CAB_GRENAS, cuerpo: CUERPO_GALERA_PR, ceja: hex('#4a2a18'),
+    pal: CLARA({ H: '#4a2a18', h: '#6a4228', u: '#8a6a50', r: '#e0a080', W: '#d0ccc0', G: '#6a5a48', F: '#5a5a62', f: '#44444c' }) },
+  naufrago2SJ: { ...B20, cab: CAB_GRENAS, cuerpo: CUERPO_GALERA_PR, ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', u: '#5a3a28', r: '#b87a54', W: '#a89878', G: '#3a3046', F: '#3a4a5a', f: '#2a3644' }) },
+  // ── 1706–1708: Cartagena, Cádiz y Portobelo ──
+  // el carpintero de ribera de Cartagena (la carena): camisa remangada, mandil de cuero y sombrero de paja
+  carpinteroSJ: { ...B20, cuerpo: CUERPO_TALLER_NV, tocado: 'sombreroPaja', ceja: hex('#1c1424'),
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', T: '#d8c07a', t: '#b89a58', D: '#6a4020', W: '#e8e0cc', B: '#8a5a30', b: '#6a4422', G: '#4a3020', F: '#5a4a3a', n: '#3a2a1c' }) },
+  // el calafate (tapa las juntas con estopa y brea): barba corta, pañuelo granate a la cabeza, camisa parda y fajín ocre
+  calafateSJ: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_GALERA_PR, tocado: 'panuelo', ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', J: '#8a2a2a', y: '#a84a3a', W: '#b8a888', G: '#c89a3a', F: '#6a5040', f: '#4e3a2e' }) },
+  // los estibadores del muelle (Cádiz) y de las rampas (Portobelo): bigote, sombrero de paja, camisa ocre y fajín rojo;
+  // y el otro, gorro de lana pardo, almilla parda y fajín amarillo
+  estibadorSJ: { ...B20, cuerpo: CUERPO_GALERA_PR, tocado: 'sombreroPaja', ceja: hex('#3a2418'), delante: bigoteTR,
+    pal: OLIVA({ H: '#3a2418', h: '#5a3a24', T: '#c8a868', t: '#a8884a', D: '#8a2a2a', W: '#c8a878', G: '#8a2a2a', F: '#4a4a5a', f: '#36364a' }) },
+  estibador2SJ: { ...B20, cuerpo: CUERPO_ALMILLA_SJ, tocado: 'pileo', ceja: hex('#1c1424'),
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', J: '#6a4a2a', j: '#4e3420', V: '#8a6a3a', W: '#e8e0cc', G: '#c89a3a', F: '#6a6a5a', f: '#4e4e44' }) },
+  // la mujer del muelle de Cádiz que despide a la flota: pañuelo verde oliva, vestido azul con el delantal blanco
+  gaditanaSJ: { ...B20M, tocado: 'panuelo', ceja: hex('#3a2418'), mejillas: [[6, 8], [12, 8]],
+    pal: CLARA({ H: '#3a2418', h: '#5a3a24', J: '#5a6a3a', y: '#7a8a52', C: '#3a5a8a', c: '#2a4470', W: '#f2eee2', L: '#3a2a1c' }) },
+  // la vendedora de la feria de Portobelo: pañuelo amarillo con lunares rojos, vestido naranja con el delantal blanco
+  vendedoraSJ: { ...B20M, tocado: 'panuelo', ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]],
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', J: '#e0a020', y: '#c8303a', C: '#c8602a', c: '#a04a20', W: '#f2eee2', L: '#3a2a1c' }) },
+  // los mercaderes de Lima en la feria: el criollo, peluca larga negra, casaca tabaco con la chupa amarilla y tricornio;
+  // el mayor, peluca corta blanca con lazo, quevedos, casaca negra y chupa gris (el que mira su caja con las manos juntas)
+  mercaderLimaSJ: { ...B20, cab: CAB_ALONGA_TR, cuerpo: CUERPO_CASACA_CHUPA_SJ, tocado: 'tricornio', ceja: hex('#1c1424'),
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', J: '#2a2430', j: '#4a4450', C: '#6a4a2a', c: '#4e361e', V: '#e0b848', X: '#4e361e', W: '#f6f4ee', o: '#e0b040', F: '#4e361e', w: '#f2f0ea', O: '#c8ccd8' }) },
+  mercaderLima2SJ: { ...B20, cab: CAB_PELUCA, cuerpo: CUERPO_CASACA_CHUPA_SJ, tocado: 'gafas', ceja: hex('#8a8a90'), detras: lazo, delante: varios(arrugasDC, cristalHP),
+    pal: CLARA({ H: '#eeeae2', h: '#c8c4bc', J: '#1e1a24', C: '#24222a', c: '#16141a', V: '#8a8a94', X: '#16141a', W: '#f6f4ee', o: '#c8ccd8', F: '#16141a', w: '#f2f0ea', O: '#c8ccd8' }) },
+  // el cargador de Cádiz que viaja con la flota: peluca corta castaña con lazo, casaca gris perla y chupa verde
+  cargadorSJ: { ...B20, cab: CAB_PELUCA, cuerpo: CUERPO_CASACA_CHUPA_SJ, tocado: 'tricornio', ceja: hex('#5a3a20'), detras: lazo,
+    pal: CLARA({ H: '#8a6a48', h: '#a8865e', J: '#2a2430', j: '#4a4450', C: '#a8a8b0', c: '#8a8a94', V: '#3a6a3a', X: '#3a6a3a', W: '#f6f4ee', o: '#c8ccd8', F: '#8a8a94', w: '#f2f0ea', O: '#c8ccd8' }) },
+  // el oficial de la balanza (gag de la balanza): sin peluca, con entradas y canas, quevedos y casaca parda cerrada
+  pesadorSJ: { ...B20, cab: CAB_CALVA_ENTRADAS_DC, cuerpo: CUERPO_CASACA_TR, tocado: 'gafas', ceja: hex('#6a6a70'), delante: cristalHP,
+    pal: CLARA({ H: '#8a8a90', h: '#a8a8ae', C: '#6a5a48', c: '#4e4234', W: '#f2eee2', o: '#c8ccd8', F: '#4e4234', w: '#e8e2d4', O: '#c8ccd8' }) },
+  // el arriero de las recuas de mulas: poncho pardo rojizo con franjas azules y amarillas, sombrero de paja
+  arrieroSJ: { ...B20, cuerpo: CUERPO_PONCHO_SJ, tocado: 'sombreroPaja', ceja: hex('#1c1424'),
+    pal: NATIVA({ C: '#8a4a2a', c: '#6a3420', u: '#2a3a6a', y: '#e0b040', T: '#c8a868', t: '#a8884a', D: '#2a2430', L: '#5a3a20' }) },
+  // ── 1981–2007: la búsqueda y el pleito ──
+  // el piloto del sumergible de 1981: pelo castaño con raya, bigote, mono azul claro
+  pilotoSubSJ: { ...B20, cab: CAB_LADO_DC, cuerpo: CUERPO_MONO_AT, ceja: hex('#5a3a20'), delante: bigoteTR,
+    pal: CLARA({ H: '#5a3a20', h: '#7a5434', C: '#8ab4d8', c: '#6a94b8', o: '#c8ccd8', u: '#6a94b8', G: '#2a2430', n: '#2a2430' }) },
+  // el buscador de 1981 que mira por el ojo de buey: barba corta rubia, gorra blanca, polo rojo y pantalón caqui
+  buscadorSJ: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_POLO_DC, tocado: 'beisbol', ceja: hex('#a87a3a'),
+    pal: CLARA({ H: '#c8a060', h: '#e0bc80', J: '#f2eee2', j: '#c8c0b0', C: '#c8303a', c: '#a02430', W: '#f2eee2', o: '#f2eee2', F: '#c8b890', n: '#6a4a2a' }) },
+  // el de la grúa del barco de investigación: casco blanco y mono naranja
+  gruistaSJ: { ...B20, cuerpo: CUERPO_MONO_AT, tocado: 'cascoObra', ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', J: '#f2eee2', j: '#c8c4bc', C: '#e8782a', c: '#c05a1e', o: '#c8ccd8', u: '#c05a1e', G: '#2a2430', n: '#2a2430' }) },
+  // el funcionario colombiano del despacho (1982): bigote, gafas de pasta, traje marrón y corbata mostaza
+  funcionarioSJ: { ...B20, cuerpo: CUERPO_TRAJE_DC, ceja: hex('#1c1424'), delante: varios(bigoteDobleDC, gafasPastaDC),
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', C: '#6a4a30', c: '#4e3622', W: '#e8e0cc', o: '#c89a3a', F: '#4e3622' }) },
+  // el inversor de la compañía de 1980–1982 (el del maletín): pelo rubio con raya, traje beige y corbata roja
+  empresarioSJ: { ...B20, cab: CAB_LADO_DC, cuerpo: CUERPO_TRAJE_DC, ceja: hex('#a87a3a'),
+    pal: CLARA({ H: '#c8a060', h: '#e0bc80', C: '#d8ccb0', c: '#b8ac90', W: '#f2f2ee', o: '#c8303a', F: '#b8ac90' }) },
+  // un dueño de la empresa (desde 1983; el de la gráfica de tarta): canoso con entradas, gafas, traje azul marino
+  duenoSJ: { ...B20, cab: CAB_CALVA_ENTRADAS_DC, cuerpo: CUERPO_TRAJE_DC, ceja: hex('#7a7a84'), delante: gafasFinasDC,
+    pal: CLARA({ H: '#9a9aa4', h: '#babac4', C: '#24304e', c: '#1a2440', W: '#f2f2ee', o: '#8a2a3a', F: '#1a2440' }) },
+  // los magistrados de la Corte Suprema (2007): toga negra con el cuello blanco; él canoso con gafas, ella media melena
+  magistradoSJ: { ...B20, cuerpo: CUERPO_TOGA_JUEZ_TR, ceja: hex('#5a5a64'), delante: gafasFinasDC,
+    pal: OLIVA({ H: '#8a8a94', h: '#aaaab4', C: '#1c1c24', c: '#121218', o: '#2a2a34', G: '#1c1c24', W: '#f2f2ee', L: '#121218' }) },
+  magistradaSJ: { ...B20M, cab: CAB_MEDIA_TR, cuerpo: CUERPO_TOGA_JUEZ_TR, ceja: hex('#2a1c14'), mejillas: [[6, 8], [12, 8]],
+    pal: MORENA({ H: '#2a1c14', h: '#4a3424', C: '#1c1c24', c: '#121218', o: '#2a2a34', G: '#1c1c24', W: '#f2f2ee', L: '#121218' }) },
+  // ── 2015: el hallazgo ──
+  // los marinos de la Armada colombiana en cubierta: camisa de faena azul marino con bolsillos y gorra azul; el otro
+  // con el chaleco salvavidas naranja de bandas reflectantes
+  marinoSJ: { ...B20, cuerpo: CUERPO_CAMPO_GZ, tocado: 'beisbol', ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', J: '#1e2a4a', j: '#2a3a60', C: '#2a3a60', c: '#1e2a4a', o: '#c8ccd8', u: '#1e2a4a', G: '#1c1c24', F: '#2a3a60', n: '#1c1c24' }) },
+  marino2SJ: { ...B20, cuerpo: CUERPO_REFLECTANTE_AT, tocado: 'beisbol', ceja: hex('#1c1424'),
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', J: '#1e2a4a', j: '#2a3a60', C: '#2a3a60', c: '#1e2a4a', V: '#f08a2a', Y: '#e8eef2', F: '#2a3a60', n: '#1c1c24' }) },
+  // el oficial de la Armada (cubierta y el anuncio): uniforme blanco con los galones de oro y la gorra de plato
+  oficialArmadaSJ: { ...B20, cab: CAB_ENGOMINADO, cuerpo: CUERPO_GALA_BLANCA_DC, tocado: 'gorraNavalDC', ceja: hex('#2a1c14'),
+    pal: OLIVA({ H: '#2a1c14', h: '#4a3424', C: '#f6f4ee', c: '#c8c4b8', W: '#f6f4ee', F: '#e8e4da', o: '#e8b830', O: '#e8b830', J: '#1c1c24', X: '#f6f6f6', x: '#c8ccd8', n: '#2a2430' }) },
+  // los oceanógrafos estadounidenses que manejan el robot: él, barba corta canosa, gorra roja y forro polar gris; ella,
+  // coleta rubia, gafas y forro polar azul celeste
+  oceanografoSJ: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_MANGA, tocado: 'beisbol', ceja: hex('#8a8a94'),
+    pal: CLARA({ H: '#9a9aa4', h: '#babac4', J: '#b8302a', j: '#8a2020', C: '#6a6e78', c: '#50545e', F: '#3a3a44', n: '#2a2430' }) },
+  oceanografaSJ: { ...B20M, cab: CAB_CORTA_VM, cuerpo: CUERPO_MANGA, ceja: hex('#a87a3a'), detras: coleta, delante: gafasFinasDC,
+    pal: CLARA({ H: '#c8a060', h: '#e0bc80', C: '#4a9ab8', c: '#3a7a98', F: '#3a3a44', n: '#2a2430' }) },
+  // el técnico colombiano de la sala de pantallas (el del café): los auriculares con micrófono, polo gris claro
+  tecnicoSJ: { ...B20, cuerpo: CUERPO_POLO_DC, tocado: 'auriculares', ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', M: '#3a3a44', C: '#c8ccd4', c: '#a8acb4', W: '#f2f2ee', o: '#f2f2ee', F: '#3a4a6a', n: '#2a2430' }) },
+  // el presidente Juan Manuel Santos (64 años en 2015): pelo canoso peinado hacia atrás con entradas, las cejas
+  // oscuras, traje oscuro y corbata azul (como pide el guion visual)
+  santosSJ: { ...B20, cab: CAB_ENTRADAS, cuerpo: CUERPO_TRAJE_DC, ceja: hex('#4a4450'), delante: arrugasDC,
+    pal: CLARA({ H: '#c8c8cc', h: '#e4e4e8', C: '#1e2438', c: '#141a2a', W: '#f6f6f2', o: '#3a5a9a', F: '#141a2a' }) },
+  // la prensa del anuncio: el fotógrafo con el chaleco de bolsillos, la gorra y la cámara al cuello; la reportera con la
+  // chaqueta roja y el micrófono
+  fotografoSJ: { ...B20, cuerpo: CUERPO_BUSCADOR, tocado: 'beisbol', ceja: hex('#2a1c14'), delante: camaraCuelloNX,
+    pal: MORENA({ H: '#2a1c14', h: '#4a3424', J: '#2a2430', j: '#44404c', C: '#3a3a44', V: '#8a8a6a', o: '#6a6a4a', G: '#2a2430', F: '#3a4a6a', f: '#2a3654', L: '#2a2430' }) },
+  reporteraSJ: { ...B20M, cab: CAB_MEDIA_TR, cuerpo: CUERPO_SASTRE, ceja: hex('#1c1424'), delante: conMicro, mejillas: [[6, 8], [12, 8]],
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#c8303a', c: '#a02430', W: '#f2f2ee', o: '#f2f2ee', I: '#1c1c24' }) },
+  // la historiadora Carla Rahn Phillips (unos 72 años en 2015): pelo blanco corto, gafas, chaqueta burdeos (el libro
+  // grueso lo pinta la escena)
+  phillipsSJ: { ...B20M, cab: CAB_CORTA_VM, cuerpo: CUERPO_SASTRE, ceja: hex('#9a9aa4'), delante: varios(gafasFinasDC, arrugasDC),
+    pal: CLARA({ H: '#e4e4e8', h: '#c4c4cc', C: '#5a2a3a', c: '#42202c', W: '#f2eee2', o: '#c8a040', I: '#42202c' }) },
+  // ── 2022–2026: el oro, el arbitraje y el laboratorio ──
+  // la arqueóloga que mira los vídeos de 2022: pelo negro ondulado con coleta, camisa de campo caqui
+  arqueologaSJ: { ...B20M, cab: CAB_ONDAS_LF, cuerpo: CUERPO_CAMPO_GZ, ceja: hex('#1c1424'), detras: coleta,
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#c8b078', c: '#a8905a', o: '#6a5a3a', u: '#a8905a', G: '#4a3a28', F: '#5a5a4a', n: '#3a2a1c' }) },
+  // los tres árbitros (casi siempre de espaldas en sus sillas altas): él, pelo blanco, gafas y traje gris marengo; ella,
+  // media melena gris y traje negro; el tercero, entradas, pelo castaño y traje azul marino con la corbata verde
+  arbitroSJ: { ...B20, cuerpo: CUERPO_TRAJE_DC, ceja: hex('#9a9aa4'), delante: gafasFinasDC,
+    pal: CLARA({ H: '#e4e4e8', h: '#c4c4cc', C: '#3a3a44', c: '#2a2a32', W: '#f2f2ee', o: '#5a6a8a', F: '#2a2a32' }) },
+  arbitraSJ: { ...B20M, cab: CAB_MEDIA_TR, cuerpo: CUERPO_SASTRE, ceja: hex('#5a5a64'),
+    pal: CLARA({ H: '#8a8a94', h: '#aaaab4', C: '#1c1c24', c: '#121218', W: '#f2f2ee', o: '#c8ccd8', I: '#121218' }) },
+  arbitro3SJ: { ...B20, cab: CAB_CALVA_ENTRADAS_DC, cuerpo: CUERPO_TRAJE_DC, ceja: hex('#3a2418'),
+    pal: OLIVA({ H: '#3a2418', h: '#5a3a24', C: '#24304e', c: '#1a2440', W: '#f2f2ee', o: '#3a6a4a', F: '#1a2440' }) },
+  // el abogado de la empresa (el del maletín y el dibujo de las monedas): pelo peinado hacia atrás, traje gris claro y
+  // corbata amarilla; la abogada de Colombia: media melena negra, gafas, traje azul marino
+  abogadoSJ: { ...B20, cab: CAB_ENGOMINADO, cuerpo: CUERPO_TRAJE_DC, ceja: hex('#4a2a18'),
+    pal: CLARA({ H: '#4a2a18', h: '#6a4228', C: '#8a8e98', c: '#6a6e78', W: '#f2f2ee', o: '#d8a838', F: '#6a6e78' }) },
+  abogadaSJ: { ...B20M, cab: CAB_MEDIA_TR, cuerpo: CUERPO_SASTRE, ceja: hex('#1c1424'), delante: gafasFinasDC, mejillas: [[6, 8], [12, 8]],
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#24304e', c: '#1a2440', W: '#f2f2ee', o: '#c8ccd8', I: '#1a2440' }) },
+  // el representante de España: barba corta canosa, traje negro y corbata granate
+  diplomaticoSJ: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_TRAJE_DC, ceja: hex('#6a6a70'),
+    pal: CLARA({ H: '#8a8a90', h: '#a8a8ae', C: '#1c1c24', c: '#121218', W: '#f2f2ee', o: '#8a1e2a', F: '#121218' }) },
+  // los representantes de las naciones indígenas de Bolivia (Killakas, Carangas, Charkas…), con respeto: el mallku con
+  // el poncho granate de franjas verdes y amarillas y el sombrero negro; la mama t'alla con la manta tejida a rayas, la
+  // pollera negra con la franja dorada, la trenza y el sombrero negro
+  mallkuSJ: { ...B20, cuerpo: CUERPO_PONCHO_SJ, tocado: 'sombreroPaja', ceja: hex('#1c1424'),
+    pal: NATIVA({ C: '#6a1e2a', c: '#4e141e', u: '#2a6a4a', y: '#e0b040', T: '#2a2430', t: '#3e3a48', D: '#c8303a', L: '#2a2430' }) },
+  mamaTallaSJ: { ...B20M, cuerpo: CUERPO_POLLERA_SJ, tocado: 'sombreroPaja', ceja: hex('#1c1424'), delante: trenza, mejillas: [[6, 8], [12, 8]],
+    pal: NATIVA({ M: '#c8303a', y: '#2a8a6a', o: '#e0b040', C: '#2a2430', c: '#1c1a22', u: '#e0b040', W: '#f2eee2', T: '#2a2430', t: '#3e3a48', D: '#e0b040', r: '#c8303a' }) },
+  // la conservadora del laboratorio de Cartagena (2025, el cañón en su tanque): pelo castaño oscuro con coleta, gafas,
+  // bata blanca y guantes azules de nitrilo
+  conservadoraSJ: { ...B20M, cab: CAB_ONDAS_LF, cuerpo: CUERPO_BATA_GUANTES_SJ, ceja: hex('#3a2418'), detras: coleta, delante: gafasFinasDC,
+    pal: MORENA({ H: '#4a2a18', h: '#6a4228', C: '#f2f2ee', c: '#d0d0ca', W: '#8ab4d8', o: '#8ab4d8', F: '#3a4a6a', n: '#2a2430', u: '#4a8ad8' }) },
+};
+Object.assign(ELENCO_CHIBI, ELENCO_SJ);

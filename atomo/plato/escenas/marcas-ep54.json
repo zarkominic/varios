@@ -1,0 +1,355 @@
+{
+ "sj-gancho": {
+  "duracion": 65.765,
+  "marcas": {
+   "promesa": 0.5,
+   "promesa_fin": 5.726,
+   "velas": 6.626,
+   "velas_fin": 25.529,
+   "verdad": 26.329,
+   "verdad_fin": 44.716,
+   "reclaman": 45.516,
+   "reclaman_fin": 65.065
+  },
+  "voz": [
+   0.5,
+   65.065
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    5.726
+   ],
+   [
+    6.626,
+    25.529
+   ],
+   [
+    26.329,
+    44.716
+   ],
+   [
+    45.516,
+    65.065
+   ]
+  ]
+ },
+ "sj-guerra": {
+  "duracion": 55.994,
+  "marcas": {
+   "empieza": 1.5,
+   "empieza_fin": 18.726,
+   "flota": 19.526,
+   "flota_fin": 38.429,
+   "bodegas": 39.229,
+   "bodegas_fin": 55.294
+  },
+  "voz": [
+   1.5,
+   55.294
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    18.726
+   ],
+   [
+    19.526,
+    38.429
+   ],
+   [
+    39.229,
+    55.294
+   ]
+  ],
+  "cartela": "1700"
+ },
+ "sj-agua": {
+  "duracion": 41.903,
+  "marcas": {
+   "problema": 1.5,
+   "problema_fin": 18.274,
+   "junta": 19.074,
+   "junta_fin": 41.203
+  },
+  "voz": [
+   1.5,
+   41.203
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    18.274
+   ],
+   [
+    19.074,
+    41.203
+   ]
+  ],
+  "cartela": "1708"
+ },
+ "sj-velas": {
+  "duracion": 43.416,
+  "marcas": {
+   "velas": 1.4,
+   "velas_fin": 23.594,
+   "fuego": 24.394,
+   "fuego_fin": 42.716
+  },
+  "voz": [
+   1.4,
+   42.716
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    23.594
+   ],
+   [
+    24.394,
+    42.716
+   ]
+  ]
+ },
+ "sj-trinquete": {
+  "duracion": 20.103,
+  "marcas": {
+   "trinquete": 0.5,
+   "trinquete_fin": 19.403
+  },
+  "voz": [
+   0.5,
+   19.403
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    19.403
+   ]
+  ]
+ },
+ "sj-porque": {
+  "duracion": 22.297,
+  "marcas": {
+   "fijate": 0.5,
+   "fijate_fin": 21.597
+  },
+  "voz": [
+   0.5,
+   21.597
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    21.597
+   ]
+  ]
+ },
+ "sj-presa": {
+  "duracion": 16.49,
+  "marcas": {
+   "presa": 0.5,
+   "presa_fin": 15.79
+  },
+  "voz": [
+   0.5,
+   15.79
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    15.79
+   ]
+  ]
+ },
+ "sj-papel": {
+  "duracion": 50.355,
+  "marcas": {
+   "papel": 1.5,
+   "papel_fin": 26.919,
+   "decretos": 27.719,
+   "decretos_fin": 49.655
+  },
+  "voz": [
+   1.5,
+   49.655
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    26.919
+   ],
+   [
+    27.719,
+    49.655
+   ]
+  ],
+  "cartela": "1980"
+ },
+ "sj-robot": {
+  "duracion": 77.503,
+  "marcas": {
+   "bordo": 1.5,
+   "bordo_fin": 18.468,
+   "fijate": 19.268,
+   "fijate_fin": 42.106,
+   "delfines": 42.906,
+   "delfines_fin": 63.035,
+   "anuncio": 63.835,
+   "anuncio_fin": 76.803
+  },
+  "voz": [
+   1.5,
+   76.803
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    18.468
+   ],
+   [
+    19.268,
+    42.106
+   ],
+   [
+    42.906,
+    63.035
+   ],
+   [
+    63.835,
+    76.803
+   ]
+  ],
+  "cartela": "2015"
+ },
+ "sj-oro": {
+  "duracion": 36.355,
+  "marcas": {
+   "colombia": 1.5,
+   "colombia_fin": 15.952,
+   "fijate": 16.752,
+   "fijate_fin": 35.655
+  },
+  "voz": [
+   1.5,
+   35.655
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    15.952
+   ],
+   [
+    16.752,
+    35.655
+   ]
+  ],
+  "cartela": "2020"
+ },
+ "sj-tribunal": {
+  "duracion": 64.606,
+  "marcas": {
+   "arbitraje": 0.5,
+   "arbitraje_fin": 22.887,
+   "responde": 23.687,
+   "responde_fin": 44.203,
+   "espana": 45.003,
+   "espana_fin": 63.906
+  },
+  "voz": [
+   0.5,
+   63.906
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    22.887
+   ],
+   [
+    23.687,
+    44.203
+   ],
+   [
+    45.003,
+    63.906
+   ]
+  ]
+ },
+ "sj-ley": {
+  "duracion": 21.135,
+  "marcas": {
+   "fijate": 0.5,
+   "fijate_fin": 20.435
+  },
+  "voz": [
+   0.5,
+   20.435
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    20.435
+   ]
+  ]
+ },
+ "sj-cuanto": {
+  "duracion": 19.777,
+  "marcas": {
+   "acuerdas": 1.4,
+   "acuerdas_fin": 19.077
+  },
+  "voz": [
+   1.4,
+   19.077
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    19.077
+   ]
+  ]
+ },
+ "sj-cierre": {
+  "duracion": 54.797,
+  "marcas": {
+   "acuerdas": 1.4,
+   "acuerdas_fin": 20.174,
+   "honesta": 20.974,
+   "honesta_fin": 45.813,
+   "pregunta": 46.613,
+   "pregunta_fin": 54.097
+  },
+  "voz": [
+   1.4,
+   54.097
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    20.174
+   ],
+   [
+    20.974,
+    45.813
+   ],
+   [
+    46.613,
+    54.097
+   ]
+  ]
+ }
+}
