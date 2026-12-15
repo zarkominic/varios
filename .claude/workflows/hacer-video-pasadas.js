@@ -14,7 +14,7 @@ export const meta = {
 // Comunes: { paso, ep: 'ep12', pref: 'xx', carpeta: '12-tema', tema: 'nombre corto del episodio', sc: '<scratchpad>' }
 // decorados:  grupos: [{ g: 'A', fns: ['farmacia', …], indicaciones: '…', dependencias: '…' }]   (4–7 funciones por grupo)
 // movimiento: grupos: [{ k: 0, ids: ['xx-gancho', …], indicaciones: '…' }]                         (2–5 escenas por grupo)
-// calidad:    lotes: [['xx-gancho', 'xx-vuelta', …], …], rondas: 3                                    (4–6 escenas por lote)
+// calidad:    lotes: [['xx-gancho', 'xx-vuelta', …], …], rondas: 3, pararSiQuedan: 2 (por omisión) (4–6 escenas por lote)
 //             fallos: [{ escena, plano, nota, fallos: […], origen: 'escena' | 'decorado', funcion, encargo }] (opcional: tu
 //             propia revisión; se pule eso primero y luego se revisa lo pulido, sin la primera revisión)
 // Rondas: la primera revisión independiente es completa (revisor + escéptico, todos los planos). Desde ahí, un verificador
@@ -171,6 +171,11 @@ ENTREGA (salida estructurada, CORTA: listas y frases breves, sin redacción; cad
 if (paso === 'calidad') {
   const lotes = A.lotes
   const rondas = Math.max(0, Math.floor(Number(A.rondas ?? 3)) || 0)
+  // ahorro de créditos (aprobado por el usuario el 15/12/2026, con el 54): si tras una verificación quedan 1–2 planos,
+  // la pasada se para y los devuelve en quedan (paraMi: true) para que los arregle y compruebe la conversación
+  // principal con capturas; un pulidor y un verificador por un solo plano costaban dos agentes. 0 lo desactiva
+  const pararSiQuedan = Math.max(0, Math.floor(Number(A.pararSiQuedan ?? 2)) || 0)
+  let paraMi = false
   const ids = new Set(lotes.flat())
   // el nombre de escena que devuelven los agentes, como id: sin ruta, sin .html y sin el -N de la hoja
   const norm = (e) => { const x = String(e || '').replace(/^.*\//, '').replace(/\.(html|jpg)$/, ''); return ids.has(x) ? x : ids.has(x.replace(/-\d+$/, '')) ? x.replace(/-\d+$/, '') : x }
@@ -316,6 +321,11 @@ ENTREGA (salida estructurada, CORTA: listas y frases breves, sin redacción; cad
     }
     quedan = fallos
     if (!fallos.length || r === rondas) break
+    { const h = historial[historial.length - 1]
+      if (!h.completa && !h.dados && pararSiQuedan && fallos.length <= pararSiQuedan && !fallos.some((p) => p.sinRevisar)) {
+        paraMi = true
+        log(`PARA TI: quedan ${fallos.length} planos tras la verificación de la ronda ${r}; la pasada se para aquí para no gastar un pulidor y un verificador en ellos: arréglalos tú y compruébalos con capturas`)
+        break } }
     pulidosAntes = fallos.filter((p) => !p.sinRevisar)
 
     // primero, solo, el agente del archivo de decorados (si no, los demás capturarían un archivo a medio editar);
@@ -367,13 +377,13 @@ ENTREGA (salida estructurada, CORTA: listas y frases breves, sin redacción; cad
     } else for (let k = 0; k < lista.length; k += 5) pendientes.push(lista.slice(k, k + 5))
     historial[historial.length - 1].pulido = pulidos.filter(Boolean).map((p) => ({ escenas: p.escenas, resumen: p.resumen, avisos: p.avisos }))
   }
-  if (quedan.length) log(`QUEDAN ${quedan.length} planos sin pasar después de ${rondas} rondas: díselo al usuario, no se entrega en silencio`)
+  if (quedan.length && !paraMi) log(`QUEDAN ${quedan.length} planos sin pasar después de ${rondas} rondas: díselo al usuario, no se entrega en silencio`)
   // la respuesta, corta: lo que queda y los recuentos. Los resúmenes de cada pulido están en el journal.jsonl del
   // workflow (en el 12, devolverlos enteros metió 108.000 caracteres en la conversación principal); de sus avisos solo
   // vuelve el principio, para ver si algo pide intervenir
   const corto = (t, n = 300) => { t = String(t || ''); return t.length > n ? t.slice(0, n) + '…' : t }
   return {
-    paso, aprobado: !quedan.length, quedan,
+    paso, aprobado: !quedan.length, quedan, paraMi,
     rondas: historial.map((h) => ({ ronda: h.ronda, completa: !!h.completa, revisados: h.planos, suspensos: h.suspensos.length,
       errores: h.errores, sinRevisar: h.sinRevisar, decoCaido: h.decoCaido,
       avisos: (h.pulido || []).map((p) => `${p.escenas.join(',')}: ${corto(p.avisos)}`).filter((a) => !/:\s*(ninguno|—|-)?\.?$/i.test(a)) })),

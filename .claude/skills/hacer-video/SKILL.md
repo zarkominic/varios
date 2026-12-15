@@ -536,7 +536,12 @@ ir más rápido, reparte los grupos en 3 llamadas a la vez, con grupos distintos
    **Tu ojo, al final y con medida:** cuando el workflow acabe, mira tú 3 o 4 hojas, no más. Elige las de los planos que
    aprobaron con la nota más justa (4), los que más rondas necesitaron y uno al azar. Sácalas con `--planos` y míralas
    junto a la referencia. Si alguno no aguanta, va a `quedan`.
-4. Si devuelve `aprobado: false`, lo que queda en `quedan` se arregla tú o se le dice al usuario. Para arreglarlo tú,
+4. **Si quedan 1–2 planos tras una verificación, la pasada se para sola** (aprobado por el usuario el 15/12/2026, con el
+   54: «es por los créditos»): devuelve `paraMi: true` y esos planos en `quedan`. Los arreglas tú (el encargo del
+   verificador dice qué falla y qué se mantiene) y compruebas cada uno con `capturar.mjs` en sus instantes; si alguno no
+   aguanta, se le dice al usuario. Así no se gastan un pulidor y un verificador por un plano. `pararSiQuedan: 0` lo
+   desactiva; no se baja nada más del listón: la revisión completa y la primera verificación siguen enteras.
+   Si devuelve `aprobado: false` sin `paraMi`, lo que queda en `quedan` se arregla tú o se le dice al usuario. Para arreglarlo tú,
    mira solo esos planos (`--planos`, o `capturar.mjs` en un instante). Nunca se entrega en
    silencio.
 5. Vuelve a pasar `control-sonido.sh` (el pulido toca efectos) y haz commit.
