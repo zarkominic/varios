@@ -40,6 +40,7 @@ lista.
 
 ## Imagen
 
+- **Sin números en pantalla, salvo el año** (regla del usuario, 17/12/2026: «no pongas más números en los vídeos, solo el de los años, o algo importante»): la barra y las cartelas del año sí; nada de numerar personas u objetos («2 3 4 5» sobre los marineros del 54), ni repetir en pantalla la cifra que dice la voz (los «600» del medidor de profundidad, el «50 %» de un gráfico). Una cifra solo si es EL dato del episodio, una vez y sin repetirla. Para enseñar cuántos son, que se vean: tantos chibis, tantos barcos.
 - **Un plano nuevo cada 4–7 s,** con su propia composición: otro decorado, otro encuadre o un inserto de objeto.
   `medir-planos.mjs` avisa por debajo de 3,5 s y por encima de 7,2 s; un plano de 3,5–4 s solo vale como transición
   rápida (el 11 tiene alguno).

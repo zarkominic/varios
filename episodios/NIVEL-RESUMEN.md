@@ -74,6 +74,7 @@ llevaba 595 en 532 s y sonaban el 75 % del tiempo.
 ## Reglas que no se rompen
 
 - **Sin letras en pantalla:** solo números y símbolos (`R.numero`, `R.icono`).
+- **Sin números en pantalla, salvo el año** (regla del usuario, 17/12/2026: «no pongas más números en los vídeos, solo el de los años, o algo importante»): la barra y las cartelas del año sí; nada de numerar personas u objetos («2 3 4 5» sobre los marineros del 54), ni repetir en pantalla la cifra que dice la voz (los «600» del medidor de profundidad, el «50 %» de un gráfico). Una cifra solo si es EL dato del episodio, una vez y sin repetirla. Para enseñar cuántos son, que se vean: tantos chibis, tantos barcos.
 - **Personajes pequeños:** el chibi de ~25 px, sin primeros planos. Una mano es siempre la canónica de 14 px (`T.mano`, o al final de `T.brazo`). El plano medio se hace con un vehículo o con el decorado. El pelo nunca tapa la cara.
 - **Zonas tranquilas:** la de Atom (x 278–318, y 4–44) y la barra del año (x 20–170, y 0–14; las cifras del año bajan hasta y ≈ 20: nada en y 15–20 bajo x 20–45).
 - **Orden de dibujo:**

@@ -50,6 +50,7 @@ const MOVIMIENTO = `CADA PLANO (cada entrada [inicio, función] de T.rodar) TIEN
 - Sincronía: lo importante cae cuando la voz inglesa lo dice, con en('marca', fracción). Cada acción con sonido lleva su efecto, dentro del presupuesto.
 - Planos de 4–7 s.
 - El detalle del decorado más los objetos que pongas: nada de zonas casi lisas (NIVEL-RESUMEN.md, fallo 3).
+- Sin números en pantalla salvo el año (regla del usuario, 17/12/2026): ni personas u objetos numerados, ni la cifra que dice la voz repetida en un cartel, un medidor o un gráfico; una cifra solo si es EL dato del episodio, una vez. Para enseñar cuántos son, que se vean.
 - Apoyo, profundidad y escala (NIVEL-RESUMEN.md, fallo 9; el usuario los vio en el 52): pies y ruedas en el suelo con la sombra pegada; quien está más cerca, con los pies más abajo; detrás de un banco o una mesa asoman cabeza y hombros, delante, el mueble se pinta antes; dos personajes en la misma línea de suelo a 10 px o más en x (salvo abrazo o apretón); un autobús, al menos el doble de alto que un chibi. medir-planos --comprobar mide los solapes (SOLAPE).`
 
 const SALIDA = {
