@@ -143,20 +143,20 @@ const taza = (x, y, t, cr) => {
   const por = hex('#f4f2ec'), porS = hex('#c8ccd8'), azul = hex('#3a5aa8'), te = hex('#a8702a');
   // el platillo
   R.rect(x - 6, y, x + 6, y + 1, K); R.rect(x - 5, y, x + 5, y, por); R.pset(x - 5, y + 1, porS);
-  const ab = cr < 0 ? 0 : Math.min(2, cr * 6), sh = cr < 0 ? 0 : Math.round(ab);
+  const ab = cr < 0 ? 0 : Math.min(3, cr * 8), sh = cr < 0 ? 0 : Math.round(ab);
   for (const lado of [-1, 1]) { const dx = lado * sh, inc = cr < 0 ? 0 : lado;
     // media taza: de x a x±4, alto 5
     for (let j = 0; j < 5; j++) for (let i = 0; i <= 4; i++) { const px = x + lado * i + dx, py = y - 1 - j + (i > 2 && inc ? (j > 3 ? 1 : 0) : 0); if (i === 4 || j === 4 || j === 0) R.pset(px, py, K); else R.pset(px, py, j === 2 ? azul : i === 3 ? porS : por); }
     if (lado < 0) R.pset(x - 5 + dx, y - 3, K); else { R.pset(x + 5 + dx, y - 3, K); R.pset(x + 6 + dx, y - 3, K); R.pset(x + 6 + dx, y - 2, K); } }
   if (cr >= 0) { // la raja en zigzag, el té que se sale y la mancha que crece
     for (let j = 0; j < 5; j++) R.pset(x + ((j & 1) ? 1 : -1) * (sh > 0 ? 0 : 1), y - 1 - j, K);
-    const m = Math.min(1, cr * 1.5); for (let i = -Math.round(8 * m); i <= Math.round(8 * m); i++) R.pset(x + i, y + 1, i % 3 ? te : hex('#7a4a1a'));
+    const m = Math.min(1, cr * 1.5); for (let i = -Math.round(8 * m); i <= Math.round(8 * m); i++) { R.pset(x + i, y + 1, i % 3 ? te : hex('#7a4a1a')); if (Math.abs(i) < 6 * m) R.pset(x + i, y + 2, hex('#7a4a1a')); }
     if (cr < 0.4) for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2, r = 4 + cr * 22; R.pset(Math.round(x + Math.cos(a) * r), Math.round(y - 3 + Math.sin(a) * r * 0.6), hex('#ffffff')); }
   } else { R.pset(x - 1, y - 4, te); R.pset(x, y - 4, te); R.pset(x + 1, y - 4, te); }
 };
 // la taza al doble de tamaño (para que se lea), con el vapor y las esquirlas pintados en la pantalla
 const tazaGrande = (X, Y, t, cr) => {
-  T.AT.escalado(R, () => taza(8, 7, t, cr), 17, 10, X - 16, Y - 14, 2);
+  T.AT.escalado(R, () => taza(9, 7, t, cr), 19, 10, X - 18, Y - 14, 2);
   if (cr < 0) for (let k = 0; k < 6; k++) { const u = ((t * 0.45 + k / 6) % 1), yy = Y - 14 - u * 20, xx = X + Math.sin(u * 6 + t + k) * 3; osc(xx, yy, 0.4 * (1 - u), hex('#ffffff')); }
   else if (cr < 0.7) for (let k = 0; k < 7; k++) { const a = -Math.PI * (0.15 + k / 7 * 0.7), r = 6 + cr * 30; R.pset(Math.round(X + Math.cos(a) * r), Math.round(Y - 8 + Math.sin(a) * r * 0.7 + cr * cr * 30), hex(k % 2 ? '#ffffff' : '#c8ccd8')); }
 };
@@ -187,7 +187,7 @@ const p2 = (t) => {
   const g = T.carta(R, t, { flotas: 1, cerco: 1, negra: u });
   const neg = g.tramos.negra, roja = g.tramos.roja, fx = lerp(neg[0], g.negraVa[0], u);
   // el rastro de tinta del salto: un arco de puntos desde su sitio hasta las imperiales
-  if (u > 0) for (let i = 0; i <= 40 * u; i++) { const q = i / 40, x = lerp(neg[0], g.negraVa[0], q), y = lerp(neg[1], g.negraVa[1], q) - Math.sin(q * Math.PI) * 26 - 8; if (i % 3 === 0) { R.pset(Math.round(x), Math.round(y), K); R.pset(Math.round(x) + 1, Math.round(y), hex('#3a3a44')); } }
+  if (u > 0) for (let i = 0; i <= 40 * u; i++) { const q = i / 40, x = lerp(neg[0], g.negraVa[0], q), y = lerp(neg[1], g.negraVa[1], q) - Math.sin(q * Math.PI) * 26 - 8; if (i % 3 === 0) { R.rect(Math.round(x), Math.round(y), Math.round(x) + 1, Math.round(y) + 1, K); R.pset(Math.round(x), Math.round(y) - 1, hex('#f8f4e8')); } }
   // Atom en el mar pintado: señala la negra, luego la roja, la sigue andando y se queda pensativo
   const anda = cl((t - (v0 + 0.15)) / 1.3), ax = 246 - anda * 26, sigue = t > v0;
   const pose = t > @(11.56) ? 'piensa' : sigue && anda < 1 ? 'camina' : (t > @(6.6) && t < @(7.6)) || (t > @(8.0) && t < @(8.9)) ? 'senala' : 'quieto';
@@ -339,11 +339,14 @@ const p8 = (t) => {
   // el escribiente en el estrado, a la izquierda de la mesa
   { const x = 112, r = actor(EL.escribienteCS, x, 140, t, { dir: 1, sostiene: [x + 16, 133 + (Math.sin(t * 7) > 0 ? 1 : 0)] }); R.linea(r.mano[0], r.mano[1], r.mano[0] + 2, r.mano[1] - 5, hex('#3a2a20')); }
   // Bai Ling tras la mesa: se inclina hacia ella y asiente en «pardoned»
-  actor(EL.bailingCS, 153 - Math.round(inclina * 2), 133 + Math.round(inclina) + asiente, t, { dir: -1, sinSombra: true, habla: t > @(43.54) && t < par && voz(t) > 0.3, sonrisa: t > par + 0.6 });
+  actor(EL.bailingCS, 153 - Math.round(inclina * 2), 133 + Math.round(inclina) + asiente, t, { dir: -1, sinSombra: true, habla: t > @(43.54) && t < par && voz(t) > 0.3, dedo: t > @(44.0) && t < @(45.2), sonrisa: t > par + 0.6 });
+  // un criado cruza al fondo con la bandeja del té (por detrás del guardia)
+  { const u = cl((t - @(41.6)) / 2.4), xc = lerp(-14, 38, ease(u)); if (u > 0) { const r = actor(EL.cocineraCS, xc, 150, t, { dir: 1, anda: u < 1, sostiene: [xc + 17, 141] }); T.c_gagCS(R, r.mano[0] + 2, r.mano[1] + 1, t, { tipo: 'te', escala: 0.5 }); } }
   T.residenciaDelante(R, t, { encuadre: 'salon', camara: 'general' });
   // ella en la alfombra: habla y, tras el sí, hace una reverencia
   const rev = t > par + 1.0 && t < par + 2.6 ? 1 : 0;
-  actor(EL.chingCS, 138, 172 + rev, t, { dir: 1, habla: t > @(41.10) && t < @(43.4) && voz(t) > 0.3, sonrisa: t > par + 0.4 });
+  const llega = cl((t - @(40.98)) / 1.3), xch = lerp(112, 138, ease(llega));
+  actor(EL.chingCS, xch, 172 + rev, t, { dir: 1, anda: llega > 0 && llega < 1, habla: t > @(41.6) && t < @(43.4) && voz(t) > 0.3, sonrisa: t > par + 0.4 });
   // los guardias a los lados
   for (const [x, d, k] of [[66, 1, 0], [242, -1, 1]]) { const r = actor(EL.guardiaCS, x, 156, t, { dir: d, sostiene: [x + (d > 0 ? 17 : -2), 140] }); lanza(r.mano[0], r.mano[1], 0, t, k); }
 };
@@ -370,7 +373,8 @@ const p9 = (t) => {
   T.residenciaDelante(R, t, { encuadre: 'salon', camara: 'cerca', sellos: sl, selloEnMesa: false });
   // por delante de la mesa, solo su brazo con el sello (lo demás del cuerpo queda tras el tablero)
   const bx0 = d > 0 ? x + 15 : x - 14, bx1 = d > 0 ? x + 30 : x - 1;
-  R.recorte([bx0, 128, bx1, 156]); actor(EL.bailingCS, x, 142, t, { ...o, sinSombra: true }); R.recorte(null);
+  const ga = globalThis.__actores; globalThis.__actores = null;
+  R.recorte([bx0, 128, bx1, 156]); actor(EL.bailingCS, x, 142, t, { ...o, sinSombra: true }); R.recorte(null); globalThis.__actores = ga;
   const hm = R.actor ? hand : hand; selloJade(Math.round(hm[0]), Math.round(hm[1] + 3));
 };
 

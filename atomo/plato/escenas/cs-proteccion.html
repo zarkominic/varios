@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fíjate: la protección · ep55</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// CS-PROTECCION (frase 14), la pausa «fíjate». Cuatro planos:
+// 1. «And notice this… They sold protection»: el estudio se congela con el ⏸; Atom, al doble y a color, levanta una
+//    moneda en «rich», niega con la cabeza en «wasn't just attacking», y en «protection» estampa el sello de la flota
+//    en un pase: GAG 3, el sello se le queda pegado a la mano y lo sacude sin poder soltarlo.
+// 2. «a merchant, a salt boat, or a fisherman paid a fee…»: el mostrador de la oficina de los pases: pasan por turnos un
+//    mercader, un barquero de sal y un pescador; dejan sus monedas y se llevan su pase; en «seal» el sello baja.
+// 3. «no pirate would touch him… offices on land»: las islas al atardecer: el barco de sal con su pase rojo en el palo;
+//    un junco pirata pasa de largo y saluda bajando la bandera; en «offices on land» Atom luciérnaga vuela a la aldea.
+// 4. «a second government»: la aldea de los pilotes: la oficina abierta, la cola de vecinos; la clienta paga y en
+//    «government» el escribiente estampa su pase.
+import * as T from '/atomo/plato/escenas/cs-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+const { E, R, M } = await T.preparar('cs-proteccion');
+const { tramo, lerp, hex } = R;
+const en = (k, f) => T.momento(M, k, f);
+const rd = Math.round, ease = (u) => u * u * (3 - 2 * u);
+const hh = (a, b, c) => { const s = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return s - Math.floor(s); };
+const K = hex('#141018');
+const mez = (c1, c2, a) => { const r1 = c1 & 255, g1 = (c1 >>> 8) & 255, b1 = (c1 >>> 16) & 255;
+  return (0xff000000 | (Math.round(b1 + (((c2 >>> 16) & 255) - b1) * a) << 16) | (Math.round(g1 + (((c2 >>> 8) & 255) - g1) * a) << 8) | Math.round(r1 + ((c2 & 255) - r1) * a)) >>> 0; };
+const osc = (x, y, a) => { x = rd(x); y = rd(y); if (x < 0 || x > 319 || y < 0 || y > 179) return; R.pset(x, y, mez(R.pget(x, y), K, a)); };
+const aclara = (x, y, c, a) => { x = rd(x); y = rd(y); if (x < 0 || x > 319 || y < 0 || y > 179) return; R.pset(x, y, mez(R.pget(x, y), c, a)); };
+const sombra = (cx, y, w = 7, a = 0.42) => { for (let i = -w; i <= w; i++) { osc(cx + i, y, a); if (Math.abs(i) < w - 2) osc(cx + i, y + 1, a * 0.7); } };
+// un chibi por su CENTRO, con la sombra pegada a los pies
+const act = (def, cx, suelo, t, o = {}, conSombra = true) => { if (conSombra) sombra(cx, suelo, 7); return R.actor(def, rd(cx - 7), rd(suelo), t, o); };
+const CACHE = new Map();
+const horno = (k, f) => { if (!CACHE.has(k)) { const b = R.nuevo(), prev = R.usar(b); f(); R.usar(prev); CACHE.set(k, b); } return CACHE.get(k); };
+const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const trama = (x, y) => (B4[((y & 3) << 2) | (x & 3)] + 0.5) / 16;
+// degradado tramado de franjas (cols de arriba abajo) entre y0 e y1
+const grad = (y0, y1, cols) => { const n = cols.length - 1;
+  for (let y = y0; y <= y1; y++) { const u = (y - y0) / Math.max(1, y1 - y0) * n, k = Math.min(n - 1, Math.floor(u)), f = u - k;
+    for (let x = 0; x < 320; x++) R.pset(x, y, f > trama(x, y) ? cols[k + 1] : cols[k]); } };
+// una nube de tres tonos (sombra abajo, cuerpo, luz arriba) en (cx, cy)
+const nube = (cx, cy, w, c) => { const h = Math.max(3, rd(w * 0.32));
+  for (let j = -h; j <= h; j++) for (let i = -w; i <= w; i++) { const bul = Math.sin((i / w + 1) * 4.1 + cx * 0.01) * 0.25 + 0.75, e = (i / w) ** 2 + (j / (h * bul)) ** 2;
+    if (e > 1 || j > h * 0.55) continue; const x = rd(cx + i), y = rd(cy + j); if (x < 0 || x > 319 || y < 0) continue;
+    R.pset(x, y, j > h * 0.18 ? c[0] : j < -h * 0.35 && i < w * 0.4 ? c[2] : c[1]); } };
+// tres capas de nubes a tres velocidades (lejos lentas y pequeñas)
+const nubes = (t, c, y0 = 26, k0 = 0) => { for (let k = 0; k < 7; k++) { const capa = k % 3, v = [1.2, 2.6, 4.5][capa], w = [10, 16, 24][capa], y = y0 + [10, 4, -4][capa] + rd(hh(k, k0, 2) * 18);
+  const W = 320 + 2 * w + 40, x = ((hh(k, k0, 1) * W + t * v) % W) - w - 20; nube(x, y, w + rd(hh(k, k0, 3) * 6), c); } };
+// gaviotas que aletean
+const gaviotas = (t, n, y0, y1, col, k0 = 0) => { for (let k = 0; k < n; k++) { const v = 6 + hh(k, k0, 5) * 6, W = 360, x = rd(((hh(k, k0, 6) * W + t * v) % W) - 20), y = rd(y0 + hh(k, k0, 7) * (y1 - y0) + Math.sin(t * 0.9 + k) * 2);
+  const a = Math.sin(t * 9 + k * 2) > 0 ? -1 : 0; R.pset(x, y, col); R.pset(x - 1, y + a, col); R.pset(x - 2, y + a, col); R.pset(x + 1, y + a, col); R.pset(x + 2, y + a, col); if (x >= 278 && x <= 318 && y <= 44) continue; } };
+// el mar de los insertos: rayas de ola que corren y brillos
+const olas = (t, hor, c, k0 = 0) => { for (let k = 0; k < 70; k++) { const y = rd(hor + 2 + (179 - hor) * hh(k, k0, 11) ** 1.4), d = (y - hor) / (180 - hor), L = rd(3 + d * 16), v = 2 + d * 7;
+  const x = rd(((hh(k, k0, 12) * 380 + t * v) % 380) - 30); R.linea(x, y, x + L, y, k % 3 ? c[0] : c[1]); if (k % 5 === 0) R.linea(x + 2, y - 1, x + L - 3, y - 1, c[2]); } };
+// llovizna fina (gris)
+const llovizna = (t, col, n = 60) => { for (let k = 0; k < n; k++) { const x = rd((hh(k, 3, 1) * 340 + t * 30) % 340) - 10, y = rd((hh(k, 3, 2) * 200 + t * 140) % 200) - 10; aclara(x, y, col, 0.45); aclara(x - 1, y - 2, col, 0.3); } };
+// el tablero de palo de rosa de los insertos: vetas que ondulan, los poros, las juntas de las tablas y el canto
+const tablero = (k, extra) => horno('tablero' + k, () => { const C0 = hex('#5a2218'), C1 = hex('#6e2c1e'), C2 = hex('#84382a'), C3 = hex('#9a4a34'), CJ = hex('#2a0e0a');
+  for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const tb = Math.floor((y + 6) / 44), yy = y + tb * 17;
+    const v = Math.sin(x * 0.045 + Math.sin(yy * 0.21 + tb) * 2.2 + Math.sin(x * 0.013 + tb * 3) * 1.6) * 0.5 + 0.5 + (hh(x >> 2, yy, tb) - 0.5) * 0.18;
+    let c = v > 0.82 ? C3 : v > 0.58 ? C2 : v > 0.3 ? C1 : C0; if (hh(x, y, 9) > 0.985) c = C0; if ((y + 6) % 44 === 0) c = CJ; if ((y + 6) % 44 === 1) c = C3;
+    R.pset(x, y, c); }
+  // la luz de la lámpara que cae de arriba a la izquierda
+  for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const d = Math.hypot(x - 60, (y - 20) * 1.3) / 260; if (d < 1 && (1 - d) * 0.35 > trama(x, y)) aclara(x, y, hex('#ffcf90'), 0.22); else if (d > 1.05) osc(x, y, Math.min(0.35, (d - 1.05) * 0.8)); }
+  if (extra) extra(); });
+// «grande»: pinta f() en un búfer aparte sobre el color clave y lo copia a escala s con la esquina en (x0, y0); lo
+// oscurecido por las sombras de c_gagCS sobre el color clave se copia como sombra
+let TMP = null;
+const KEY = hex('#ff00ff');
+const grande = (W, H, x0, y0, s, f, post) => { TMP ??= R.nuevo(); const prev = R.usar(TMP); const B = R.buf; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) B[y * 320 + x] = KEY;
+  const r = f(); if (post) post(); R.usar(prev);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const c = B[y * 320 + x]; if (c === KEY) continue; const cr = c & 255, cg = (c >>> 8) & 255, cb = (c >>> 16) & 255;
+    const sh = cg < 40 && cr > 60 && Math.abs(cr - cb) < 14;
+    for (let j = 0; j < s; j++) for (let i = 0; i < s; i++) { const X = rd(x0 + x * s + i), Y = rd(y0 + y * s + j); if (sh) osc(X, Y, 1 - cr / 255); else R.pset(X, Y, c); } }
+  return r; };
+// el sello rojo cuadrado con su greca blanca (la marca de c_gagCS), a escala s, con el centro en (cx, cy)
+const marca = (cx, cy, s, a = 1) => { const ROJ = hex('#b8202a'), ROJ2 = hex('#d84a3a'), BL = hex('#f4ead8');
+  for (let j = -3; j <= 2; j++) for (let i = -3; i <= 2; i++) { const b = i === -3 || i === 2 || j === -3 || j === 2, g = (i === -1 && j < 1) || (j === -1 && i > -2) || (i === 1 && j === 0);
+    for (let q = 0; q < s; q++) for (let p = 0; p < s; p++) { const X = rd(cx + i * s + p), Y = rd(cy + j * s + q); if (hh(X, Y, 4) > a + 0.1) continue; R.pset(X, Y, g && !b ? BL : (hh(X >> 1, Y >> 1, 7) > 0.85 ? ROJ2 : ROJ)); } } };
+// un saco de arroz de estera (w × h) con la boca atada, apoyado en (cx, y)
+const saco = (cx, y, w = 9, h = 8, col = '#c8b07a') => { const c = hex(col), cs = mez(c, K, 0.35), cl = mez(c, hex('#fff6e0'), 0.35);
+  for (let j = 0; j < h; j++) { const ww = rd(w / 2 - (j < 2 ? 2 - j : 0) - (j > h - 2 ? 1 : 0)); for (let i = -ww; i <= ww; i++) R.pset(rd(cx + i), rd(y - j), i === -ww || i === ww || j === 0 ? K : i < -ww + 2 ? cl : i > ww - 2 ? cs : (i + j) % 3 === 0 ? cs : c); }
+  R.linea(rd(cx - w / 2 + 1), rd(y - h), rd(cx + w / 2 - 1), rd(y - h), K); R.pset(rd(cx), rd(y - h - 1), K); R.pset(rd(cx - 1), rd(y - h - 1), cs); R.pset(rd(cx + 1), rd(y - h - 1), cs); };
+// un cofrecito lacado con herrajes, apoyado en (cx, y)
+const cofre = (cx, y, w = 10, h = 7) => { const L = hex('#8a1e1a'), LS = hex('#5a1210'), D = hex('#d8a838'); cx = rd(cx); y = rd(y);
+  R.rect(cx - w / 2, y - h, cx + w / 2, y, K); R.rect(cx - w / 2 + 1, y - h + 1, cx + w / 2 - 1, y - 1, L); R.rect(cx - w / 2 + 1, y - h + 1, cx + w / 2 - 1, y - h + 2, mez(L, hex('#ffffff'), 0.25)); R.rect(cx - w / 2 + 1, y - 2, cx + w / 2 - 1, y - 1, LS);
+  R.pset(cx, y - h + 3, D); R.pset(cx, y - h + 4, D); R.pset(cx - w / 2 + 1, y - h + 1, D); R.pset(cx + w / 2 - 1, y - h + 1, D); };
+
+const F = (f) => en('fijate', f);
+const P2 = F(0.2618), P3 = F(0.5229), P4 = F(0.8155);
+const NOTICE = F(0.0058), RICH = F(0.0956), ATTACK = F(0.1355), SOLD = F(0.2003), PROT = F(0.2153);
+const MERCH = F(0.2660), SALT = F(0.2993), FISH = F(0.3558), FEE = F(0.3890), PASS = F(0.4431), SEAL = F(0.4913);
+const PASS2 = F(0.5486), PIRATE = F(0.5736), TOUCH = F(0.6093), THEY = F(0.6883), OFFICES = F(0.7215), LAND = F(0.7556);
+const TOWNS = F(0.8412), COAST = F(0.8919), GOV = F(0.9734);
+
+// 1 · la pausa en el estudio: el sello pegado
+const pase2 = (x, y, sinSello) => grande(40, 30, x - 20 * 2, y - 26 * 2, 2, () => T.c_gagCS(R, 20, 26, 0, { tipo: 'pase' }), () => { if (sinSello) for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) R.pset(13 + i, 20 + j, hex('#f4ecd8')); });
+let GEO = null;
+const p1 = (t) => {
+  const o = { encuadre: 'estudio', camara: 'mesa' }, T0 = NOTICE + 0.12, gu = tramo(t, NOTICE, NOTICE + 0.35);
+  if (gu < 1) { GEO = T.estudio(R, Math.min(t, T0), o); T.AT.pausa(R, gu, gu > 0.5); }
+  else R.copiar(horno('pausa', () => { GEO = T.estudio(R, T0, o); T.AT.pausa(R, 1, true); }));
+  // el pase sobre la mesa (a color): Atom lo deja en «because»
+  const deja = t > F(0.054) + 0.3;
+  if (deja) pase2(128, 150, t < PROT);
+  // Atom al doble
+  const ent = ease(tramo(t, NOTICE + 0.3, F(0.054) + 0.2)), ax = rd(lerp(300, 168, ent));
+  const niega = t > ATTACK - 0.3 && t < ATTACK + 0.9, sella = tramo(t, SOLD - 0.25, PROT + 0.25), pegado = t > PROT + 0.25;
+  const sacude = pegado ? Math.sin((t - PROT) * 22) : 0, dirA = niega ? (Math.floor(t * 6) % 2 ? 1 : -1) : -1;
+  const pose = ent > 0 && ent < 1 ? 'camina' : !deja ? 'sostiene' : t > RICH - 0.3 && t < ATTACK - 0.3 ? 'saluda' : sella > 0 && !pegado ? 'sostiene' : pegado ? (sacude > 0 ? 'brazos' : 'saluda') : 'quieto';
+  const cara = pegado ? 'sorpresa' : t > RICH - 0.2 && t < ATTACK - 0.3 ? 'sonrisa' : niega ? 'normal' : 'normal';
+  const at = T.AT.atom(R, ax + rd(sacude * 3), 150, t, { s: 2, dir: dirA, pose, cara });
+  const [mx, my] = at.mano ?? [ax - 14, 126];
+  // lo que lleva en la mano: el pase al entrar; la moneda en «rich»; el sello del gag
+  if (!deja && ent > 0) pase2(mx - 2, my + 14, true);
+  if (t > RICH - 0.3 && t < ATTACK - 0.3) { T.c_gagCS(R, rd(mx), rd(my - 4), t, { tipo: 'moneda', escala: 2, gira: true }); if (t > RICH && t < RICH + 0.5) for (const [dx, dy] of [[-6, -8], [6, -9], [0, -12]]) R.pset(rd(mx + dx), rd(my + dy), hex('#fff2b0')); }
+  if (sella > 0 && !pegado) { const baja = sella < 0.5 ? 0 : Math.sin((sella - 0.5) / 0.5 * Math.PI) * 1; const sx = rd(lerp(mx, 128, Math.min(1, sella * 2))), sy = rd(lerp(my + 8, 136, baja));
+    grande(12, 16, sx - 6 * 2, sy - 13 * 2 + 4, 2, () => T.c_gagCS(R, 6, 13, t, { tipo: 'sello', alto: 0, pegado: true })); }
+  if (t > PROT) marca(122, 140, 2, 1);
+  if (pegado) { grande(12, 16, rd(mx) - 6 * 2, rd(my) - 13 * 2 + 24, 2, () => T.c_gagCS(R, 6, 13, t, { tipo: 'sello', alto: 0, pegado: true }));
+    for (let k = 0; k < 3; k++) { const a = (t * 20 + k * 2.1); R.pset(rd(mx + Math.cos(a) * 14), rd(my + 6 + Math.sin(a) * 6), hex('#ffffff')); }
+    if (Math.floor(t * 3) % 2) R.icono('!', rd(ax) + 18, 84, hex('#ffd040'), K, 2); }
+};
+
+// 2 · el mostrador de la oficina: tres clientes por turnos, monedas y pases
+const p2 = (t) => {
+  const o = { encuadre: 'aldea', camara: 'cerca', hora: 'dia' };
+  T.costa(R, t, o);
+  const clientes = [[EL.mercaderCantonCS, P2 - 1.2, MERCH + 0.2, SALT - 0.1], [EL.campesinoCS, SALT - 0.6, SALT + 0.4, FISH - 0.2], [EL.pescadorCS, FISH - 0.6, FEE, 99]];
+  const vuelos = [];
+  clientes.forEach(([def, ent, paga, sale], k) => {
+    const e = ease(tramo(t, ent, ent + 0.7)), s = ease(tramo(t, sale, sale + 0.8)), cx = s > 0 ? lerp(90, -24, s) : lerp(-24, 90, e);
+    if (cx < -20) return;
+    const tienePase = t > paga + (k === 2 ? 2.9 : 0.5);
+    const r = act(def, cx, 164, t, { dir: s > 0 ? -1 : 1, anda: (e > 0 && e < 1) || (s > 0 && s < 1), sostiene: (t > paga - 0.3 && t < paga + 0.2) || tienePase ? true : undefined, sonrisa: tienePase, habla: e >= 1 && t < paga - 0.3 && Math.sin(t * 7) > 0.3 });
+    if (k === 1 && !(t > paga - 0.3 && t < paga + 0.2) && !tienePase) saco(cx + 9, 158, 8, 7, '#e8e4dc');
+    if (tienePase && s < 1) { const [mx, my] = r.mano; R.rect(rd(mx) - 1, rd(my) - 7, rd(mx) + 4, rd(my) - 1, K); R.rect(rd(mx), rd(my) - 6, rd(mx) + 3, rd(my) - 2, hex('#f4ecd8')); R.pset(rd(mx) + 1, rd(my) - 3, hex('#c02a2a')); }
+    // la moneda vuela al montón del mostrador
+    const v = tramo(t, paga - 0.1, paga + 0.35); if (v > 0 && v < 1) vuelos.push([lerp(r.mano[0], 186, v), lerp(r.mano[1], 132, v) - Math.sin(v * Math.PI) * 10]);
+  });
+  // el escribiente detrás del mostrador
+  const es = tramo(t, SEAL - 0.4, SEAL + 0.5), sellando = es > 0 && es < 1, altoS = es < 0.5 ? (1 - es / 0.5) * 8 : ((es - 0.5) / 0.5) * 8;
+  const ce = act(EL.escribienteCS, 197, 141, t, { dir: -1, habla: Math.sin(t * 6) > 0.5 && t < FEE, sonrisa: t > SEAL, sostiene: sellando ? [184, rd(128 - altoS)] : undefined }, false);
+  T.costaDelante(R, t, o);
+  for (const [x, y] of vuelos) T.c_gagCS(R, rd(x), rd(y), t, { tipo: 'moneda', gira: true });
+  // el pase del pescador: se desliza al sitio del sello; la mano del escribiente lo estampa en «seal»
+  const desliza = ease(tramo(t, PASS - 0.2, PASS + 0.4)), da = ease(tramo(t, SEAL + 0.5, SEAL + 0.75));
+  if (desliza > 0 && da < 1) { const px = rd(lerp(196, 182, desliza) - da * 66), py = 134; R.rect(px - 4, py - 3, px + 4, py + 1, K); R.rect(px - 3, py - 2, px + 3, py, hex('#f4ecd8')); if (es >= 0.5) R.rect(px - 1, py - 2, px + 1, py - 1, hex('#c02a2a')); }
+  if (sellando) T.c_gagCS(R, rd(ce.mano[0]), rd(ce.mano[1]) + 9, t, { tipo: 'sello', alto: 0, pegado: true });
+  if (es > 0.5 && es < 0.75) for (const [dx, dy] of [[-6, -2], [6, -2], [0, -6]]) R.pset(182 + dx, 128 + dy, hex('#fff2b0'));
+};
+
+// 3 · las islas al atardecer: el barco de sal con su pase; el junco pirata pasa de largo y saluda; Atom vuela a la aldea
+const p3 = (t) => {
+  const o = { encuadre: 'islas', camara: 'general', hora: 'atardecer', barco: false };
+  T.costa(R, t, o);
+  const sx = 152 + (t - P3) * 7, sal = T.c_junco(R, sx, 150, t, { tipo: 'mercante', escala: 0.45, luz: 'atardecer', estela: 0.6, dir: 1 });
+  // el pase rojo clavado en el palo del barco de sal, que ondea
+  const [mxp] = [sx - 1], my = rd(150 - 0.45 * 52), on = Math.sin(t * 7) > 0 ? 1 : 0, br = t > PASS2 - 0.2 && t < PASS2 + 0.8 && Math.floor(t * 8) % 2;
+  R.rect(rd(mxp) - 1, my - 1, rd(mxp) + 5 + on, my + 6, K); R.rect(rd(mxp), my, rd(mxp) + 4 + on, my + 5, br ? hex('#ff8a6a') : hex('#d8202a')); R.pset(rd(mxp) + 2, my + 2, hex('#f4ead8'));
+  // el junco pirata, más cerca, que pasa de largo y saluda bajando la bandera en «touch him»
+  const px = 300 - (t - P3) * 19, saluda = Math.sin(tramo(t, TOUCH - 0.4, TOUCH + 1.0) * Math.PI) * 0.45;
+  T.c_junco(R, px, 122, t, { tipo: 'guerra', escala: 0.38, luz: 'atardecer', dir: -1, arria: saluda, estela: 0.8 });
+  // Atom luciérnaga vuela hacia la aldea de pilotes y le traza su órbita
+  const v = ease(tramo(t, THEY, OFFICES + 0.4)), lx = lerp(248, 112, v), ly = lerp(70, 112, v) - Math.sin(v * Math.PI) * 16;
+  if (v > 0) T.AT.luciernaga(R, rd(lx), rd(ly), t, { dir: -1, cara: t > LAND ? 'sonrisa' : 'normal' });
+  if (t > LAND - 0.1) T.AT.anillo(R, 112, 126, 26, 9, t, ease(tramo(t, LAND - 0.1, LAND + 0.8)));
+  T.costaDelante(R, t, o);
+};
+
+// 4 · la aldea de los pilotes: la oficina abierta, la cola, y en «government» el sello
+const p4 = (t) => {
+  const o = { encuadre: 'aldea', camara: 'general', hora: 'dia' };
+  T.costa(R, t, o);
+  // una niña corre por el muelle detrás de un pato
+  const n = tramo(t, P4 + 0.3, COAST), nx = lerp(20, 110, n);
+  if (n > 0 && n < 1) act(EL.nina2CS, nx, 160, t, { dir: 1, anda: true, sonrisa: true });
+  const avanza = ease(tramo(t, GOV + 0.3, GOV + 0.9));
+  const cola = [[EL.pescadoraCS, 128], [EL.campesinoCS, 152], [EL.mercader2CS, 176]];
+  cola.forEach(([def, x], k) => act(def, x + avanza * 22 * (k === 2 ? 0.6 : 1), 150, t, { dir: 1, anda: avanza > 0 && avanza < 1, habla: k === 1 && t > TOWNS && t < COAST && Math.sin(t * 6) > 0, sonrisa: k === 0 && t > GOV }));
+  // la clienta paga y recibe su pase sellado
+  const paga = tramo(t, P4 + 0.4, P4 + 0.9), recibe = t > GOV + 0.4;
+  const rc = act(EL.cocineraCS, 220, 150, t, { dir: 1, sostiene: (paga > 0 && paga < 1) || recibe ? true : undefined, sonrisa: recibe, habla: t > P4 + 1.2 && t < GOV - 0.6 && Math.sin(t * 6) > 0.4 });
+  const es = tramo(t, GOV - 0.35, GOV + 0.5), altoS = es < 0.5 ? (1 - es / 0.5) * 7 : ((es - 0.5) / 0.5) * 7;
+  const ce = act(EL.escribienteCS, 264, 143, t, { dir: -1, habla: t > P4 + 1.2 && t < GOV - 0.6 && Math.sin(t * 6 + 1) > 0.4, sostiene: es > 0 && es < 1 ? [254, rd(124 - altoS)] : undefined }, false);
+  T.costaDelante(R, t, o);
+  if (paga > 0 && paga < 1) T.c_gagCS(R, rd(lerp(rc.mano[0], 244, paga)), rd(lerp(rc.mano[1], 131, paga) - Math.sin(paga * Math.PI) * 8), t, { tipo: 'moneda', gira: true });
+  if (es > 0 && es < 1) T.c_gagCS(R, rd(ce.mano[0]), rd(ce.mano[1]) + 9, t, { tipo: 'sello', alto: 0, pegado: true });
+  if (es >= 0.5 && !recibe) { R.rect(244, 129, 250, 133, K); R.rect(245, 130, 249, 132, hex('#f4ecd8')); R.pset(247, 131, hex('#c02a2a')); }
+  if (recibe) { const [mx, my] = rc.mano; R.rect(rd(mx) - 1, rd(my) - 7, rd(mx) + 4, rd(my) - 1, K); R.rect(rd(mx), rd(my) - 6, rd(mx) + 3, rd(my) - 2, hex('#f4ecd8')); R.pset(rd(mx) + 1, rd(my) - 3, hex('#c02a2a')); }
+};
+
+const efectos = [[NOTICE, 'tapestop'], [RICH, 'brillo'], [PROT, 'sello'], [PROT + 0.5, 'boing'], [MERCH + 0.2, 'tic'], [SALT + 0.4, 'tic'], [FEE, 'tic'], [SEAL, 'sello'],
+  [TOUCH, 'viento'], [LAND, 'brillo'], [P4 + 0.6, 'tic'], [GOV, 'sello']];
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4]], { efectos, año: 1807 });
+</script>
+</body>
+</html>

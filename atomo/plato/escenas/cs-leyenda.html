@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leyenda · ep55</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// CS-LEYENDA (frase 26), cartela «1935». Cuatro planos:
+// 1. «And then the legend grew… the Argentine writer Jorge Luis Borges»: la mesa de la biblioteca de Buenos Aires de
+//    cerca; Borges entra con su bastón, se pone a la mesa y en «writer» empieza a escribir en el cuaderno del junco;
+//    Atom, luciérnaga, baja de la ventana a la lupa y mira.
+// 2. «told her story in The Widow Ching, Pirate»: el cuento, como en sueños, en tinta sepia: el mar en la niebla y los
+//    tres juncos que salen uno tras otro en «told», «Widow» y «Pirate»; Atom, luciérnaga, se asusta con cada uno.
+// 3. «and with the legend the numbers were repeated and grew»: Lantau de noche; la fila de siluetas sale y se alarga
+//    deprisa; Atom, en las rocas, las va señalando y en «grew» se marea.
+// 4. «Some say she commanded 1,800 ships and 80,000 pirates»: la biblioteca entera; del cuaderno sale el humo rojo y los
+//    juncos de humo crecen hasta llenar la sala; Borges levanta la vista en «commanded» y en «pirates» da un paso atrás.
+import * as T from '/atomo/plato/escenas/cs-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+const { E, R, M } = await T.preparar('cs-leyenda');
+const { tramo, lerp, hex } = R;
+const en = (k, f) => T.momento(M, k, f);
+const L = (f) => en('borges', f);
+const P2 = L(0.2853), P3 = L(0.5157), P4 = L(0.7142);
+const crece = L(0.0384), escritor = L(0.2019), borges = L(0.2556);
+const viuda = L(0.3939), pirata = L(0.4553), repite = L(0.6155), crecio = L(0.6616);
+const manda = L(0.7625), barcos = L(0.8349), piratas = L(0.9512);
+// Atom luciérnaga mareado: unas estrellitas que giran alrededor
+const mareo = (x, y, t) => { for (let k = 0; k < 3; k++) { const a = t * 6 + k * 2.1, X = Math.round(x + Math.cos(a) * 9), Y = Math.round(y - 9 + Math.sin(a) * 3); R.pset(X, Y, T.C.doradoL); R.pset(X - 1, Y, T.C.dorado); R.pset(X + 1, Y, T.C.dorado); R.pset(X, Y - 1, T.C.dorado); R.pset(X, Y + 1, T.C.dorado); } };
+const p1 = (t) => {
+  const r = T.biblioteca(R, t, { encuadre: 'sala', camara: 'cerca' });
+  // Borges entra con el bastón y se pone a escribir en «writer»
+  const e = tramo(t, 1.5, crece + 1.6), bx = Math.round(lerp(-12, 124, e)), escribe = t > escritor;
+  R.actor(EL.borgesCS, bx, 164, t, { dir: 1, anda: e > 0 && e < 1, sostiene: escribe ? [148 + Math.round(Math.sin(t * 7) * 2) + Math.round(tramo(t, escritor, P2) * 6), 147 + (Math.sin(t * 13) > 0 ? 1 : 0)] : undefined, habla: false });
+  T.bibliotecaDelante(R, t, { encuadre: 'sala', camara: 'cerca' });
+  // Atom luciérnaga: baja de la ventana a la lupa y mira el cuaderno
+  const a = tramo(t, crece, borges - 0.3);
+  T.AT.luciernaga(R, Math.round(lerp(238, 214, a)), Math.round(lerp(58, 128, a) + Math.sin(t * 3) * 2), t, { dir: -1, cara: t > borges ? 'sorpresa' : 'normal', brillo: 0.6 });
+};
+const p2 = (t) => {
+  const u = t < viuda ? lerp(0, 0.36, tramo(t, P2, viuda)) : t < pirata ? lerp(0.36, 0.7, tramo(t, viuda, pirata)) : lerp(0.7, 1, tramo(t, pirata, P3 - 0.4));
+  T.barcoIngles(R, t, { encuadre: 'niebla', juncos: u, sombra: 0 });
+  T.barcoInglesDelante(R, t, { encuadre: 'niebla' });
+  T.tinte(R, 22, 179, [170, 120, 70], 0.22);   // la tinta sepia del cuento
+  // Atom luciérnaga en medio de la niebla: se vuelve hacia cada junco que sale, con un «!»
+  const golpes = [P2 + 0.1, viuda, pirata], ult = golpes.filter((g) => t > g).length - 1;
+  const hacia = [-1, 1, 1][Math.max(0, ult)], sx = ult >= 0 && t - golpes[ult] < 0.5 ? -hacia * 6 * (1 - (t - golpes[ult]) / 0.5) : 0;
+  const ax = Math.round(160 + sx + Math.sin(t * 1.3) * 4), ay = Math.round(126 + Math.sin(t * 2.1) * 3);
+  T.AT.luciernaga(R, ax, ay, t, { dir: hacia, cara: 'sorpresa', brillo: 0.7 });
+  if (ult >= 0 && t - golpes[ult] < 0.7) R.icono('!', ax - 3, ay - 20, T.C.fuegoL, T.C.k);
+};
+const p3 = (t) => {
+  const salen = Math.min(1, tramo(t, P3 - 0.2, crecio + 0.3) * 1.05);
+  T.lantau(R, t, { encuadre: 'noche', camara: 'general', salen, fuego: 0, viento: 0.6 });
+  // los farolillos de popa de la fila, que salen por la boca y se alargan hacia abajo a la izquierda: cada vez más
+  const ruta = [[176, 101], [156, 112], [110, 130], [40, 160], [-20, 186]];
+  const enRuta = (p) => { const q = Math.max(0, Math.min(0.999, p)) * (ruta.length - 1), i = Math.floor(q), f = q - i; return [lerp(ruta[i][0], ruta[i + 1][0], f), lerp(ruta[i][1], ruta[i + 1][1], f)]; };
+  for (let i = 0; i < 18; i++) {
+    const p = salen * 1.9 - i * 0.1; if (p <= 0 || p >= 1) continue;
+    const [x, y] = enRuta(p), s = 0.4 + p * 1.6, X = Math.round(x), Y = Math.round(y - 6 * s);
+    T.c_junco(R, X + Math.round(6 * s), Math.round(y), t, { escala: 0.07 + 0.2 * p, dir: -1, luz: 'noche', faroles: true, gente: false, k: i, lejos: 0.3 * (1 - p) });
+    R.halo?.(X, Y, Math.round(3 + 3 * s), [T.C.fuego, T.C.farolL], 0.35);
+    R.pset(X, Y, T.C.farolL); if (s > 1) { R.pset(X, Y + 1, T.C.farol); R.pset(X + 1, Y, T.C.fuego); }
+    for (let k = 1; k <= Math.round(2 + 3 * s); k += 2) R.pset(X, Y + 4 + k, T.C.fuego);   // su reflejo en el agua
+  }
+  T.lantauDelante(R, t, { encuadre: 'noche', camara: 'general' });
+  // Atom en las rocas: señala la fila uno a uno, cada vez más deprisa, y en «grew» se marea
+  const mar = t > crecio;
+  const ax = 294 + (mar ? Math.round(Math.sin(t * 8) * 2) : 0);
+  T.AT.atom(R, ax, 168, t, { pose: mar ? 'quieto' : 'senala', dir: -1, cara: mar ? 'sorpresa' : 'normal' });
+  if (mar) { mareo(ax, 152, t); R.icono('?', ax - 3, 126, T.C.blanco, T.C.k); }
+};
+const p4 = (t) => {
+  const flota = tramo(t, P4 + 0.1, piratas + 0.6);
+  const r = T.biblioteca(R, t, { encuadre: 'sala', camara: 'general', flota });
+  // Borges escribe hasta «commanded», levanta la vista y en «pirates» da un paso atrás
+  const atras = tramo(t, piratas - 0.3, piratas + 0.5), bx = Math.round(lerp(r.escritor[0], r.escritor[0] - 16, atras)), escribe = t < manda;
+  R.actor(EL.borgesCS, bx, r.escritor[1], t, { dir: 1, sostiene: escribe ? [r.cuaderno[0] - 6 + Math.round(Math.sin(t * 7) * 2), r.cuaderno[1] - 1] : undefined, sorpresa: t > manda && t < piratas + 0.8, anda: atras > 0 && atras < 1, salto: t > barcos && t < barcos + 0.25 ? 1 : 0 });
+  T.bibliotecaDelante(R, t, { encuadre: 'sala', camara: 'general' });
+};
+const efectos = [[1.7, 'pasos'], [escritor + 0.1, 'lapiz'], [P2 + 0.2, 'viento'], [viuda, 'ola'], [pirata, 'ola'], [repite, 'rafaga'], [crecio + 0.1, 'boing'], [P4 + 0.4, 'whoosh'], [barcos, 'brillo'], [piratas, 'whoosh']];
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4]], { cartela: '1935', efectos, año: 1935 });
+</script>
+</body>
+</html>
