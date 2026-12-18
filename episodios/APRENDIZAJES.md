@@ -1280,3 +1280,24 @@ del 44.
   queden 1–2 planos tras la segunda revisión y me los devuelva para arreglarlos yo (ahorra dos agentes por ronda);
   (2) escuchar «Sí Sérch Armáda» (5:05 y 7:26): Whisper lo oyó mal dos veces; si molesta, se relocutan solo las frases
   16 y 23 en español; (3) con el sonido G, buscar los cortes de los Shorts donde las dos pistas callan a la vez.
+
+## Episodio 55 · Ching Shih: le ganó a un imperio y se retiró rica (18/12/2026)
+
+- **Control final [Seguro]:** 9:09; −14,0 LUFS las dos pistas, pico −2,8 (EN) y −3,1 (ES) dBTP; efectos el 50 % del
+  tiempo, voz − efectos mediana 17,1 dB (p10 11,6 EN / 11,7 ES); peor caída de la música en una cartela 7,2 dB (límite
+  7,5); subtítulos 142 EN y 145 ES, 0 fuera de norma. 14 escenas, 98 planos.
+- **Calidad, primera con la parada sola** (`pararSiQuedan: 2`): revisión completa con 28 planos suspendidos, segunda
+  ronda con 2, y ahí se paró y me los devolvió (el brazo del sello en cs-viuda 10, la tablilla del patio en cs-rendicion 6);
+  los arreglé con 3 capturas. 23 agentes, 3,75 M de tokens, 64 min. Fallos por tipo (`aprendizaje.py`): **letras en
+  pantalla 11** (el primero, nuevo en cabeza: tablillas, sellos y papeles chinos con trazos que se leen como letras
+  latinas), composición repetida 5, zona de Atom 5, algo no se lee 3, orden de dibujo 3, brazo o mano 3.
+- **La tablilla del patio se arregló dos veces:** el pulidor de cs-gancho la tapó desde la escena y dejó el decorado
+  igual, y cs-rendicion, que usa el mismo encuadre, siguió con las «letras». Cuando un fallo está en un decorado
+  compartido, se arregla en `<pref>-comun.js`, no en la escena.
+- **La miniatura:** con `dedo: true` el chibi levanta la mano junto a la cabeza y se lee como un saludo; para señalar
+  lejos, `sostiene: [x, y]` a la altura del hombro y sin `dedo`.
+- **Un solo Short** (el gancho entero, 53,8 s), cortado donde callan las dos pistas (ES acaba en 52,7 s, EN en 53,4 s).
+- **Pendiente para el próximo:** (1) en el borrador de decorados y escenas, la escritura china va como trazos que NO se
+  parezcan a letras latinas (o rombos y motivos), para no repetir los 11 fallos de letras; (2) el usuario no eligió las
+  grafías de los nombres: escuchar «Ching Shi» y «Chéng Yi» (0:31, 1:23); (3) cs-junco quedó con el 65 % de efectos y
+  lo recorta `efectos.cjs`: mirar en el borrador que ninguna escena pase del 60 %.
