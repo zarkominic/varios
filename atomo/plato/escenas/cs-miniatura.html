@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ep55 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// CS-MINIATURA · ep55 (primer borrador, con los decorados de la primera versión): lo mismo que enseña el PRIMER PLANO del
+// vídeo (regla del 01/12/2026): la POPA ALTA del junco de la Bandera Roja al atardecer (junco 'popa' general), con ELLA al
+// doble, de pie en la toldilla y el brazo extendido dando la orden, la bandera roja enorme ondeando detrás y el mar lleno
+// de velas rojas de listones; en el horizonte, los barcos del imperio que viran. Una sola idea: la mujer que manda la
+// mayor flota pirata (la promesa del título: «le ganó a un imperio y se retiró rica»). Sin palabras; solo «1809» en
+// blanco hueso. Personas reales solo con hechos: ella, firme, sin caricatura.
+import * as T from '/atomo/plato/escenas/cs-comun.js';
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { figura, grado, halo, cifra } from '/atomo/plato/escenas/mini-chibi.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const X = 118, SUELO = 132;   // ella en la toldilla (suelo y 132, de x 60 a 180)
+const dibujar = (t) => {
+  T.junco(R, t, { encuadre: 'popa', camara: 'general', hora: 'atardecer' });
+  // el sol del atardecer detrás de ella, para recortarla
+  halo(R, X + 14, SUELO - 40, 70, 46, '#ffb060', 0.28);
+  figura(R, EL.chingCS, X, SUELO, t, { dir: 1, dedo: true }, 2);
+  T.juncoDelante(R, t, { encuadre: 'popa', camara: 'general', hora: 'atardecer' });
+  grado(R, { cx: 160, cy: 96, rx: 190, ry: 110, tinte: '#1a0a0a', f: 0.06, desde: 0.6, max: 0.5 });
+  cifra(R, '1809', 258, 22, 14);
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>
