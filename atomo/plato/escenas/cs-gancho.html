@@ -10,15 +10,16 @@
 <canvas id="lienzo"></canvas>
 <script type="module">
 // CS-GANCHO (frases 1–4), sin cartela; barra del año 1809 (1810 desde la residencia). Nueve planos:
-// 1. MINIATURA: la popa alta del junco al atardecer; ella con el brazo extendido da la orden, la bandera roja ondea, el
-//    timonel en la caña, el mar de velas rojas; en «woman» baja el brazo hacia la derecha y la flota de cerca arranca;
-// 2. la flota a media distancia: el junco grande cabecea, dos marineros cazan la escota y Atom luciérnaga se posa en el
-//    gallardete; la barra del año en «1809»;  3. desde lo alto del palo: el círculo de juncos se cierra, los botes corren
+// 1. MINIATURA: la popa alta del junco al atardecer; ella, en el centro de la popa con el halo cálido del sol detrás,
+//    habla con su banderín de mando en alto y en «woman» lo barre hacia la flota (brazo extendido, salto, rayos); la
+//    tripulación de la cubierta baja la vitorea, una marinera corre a la porta y dos gaviotas cruzan al empezar;
+// 2. la flota a media distancia: el junco grande cabecea y rompe dos olas en la proa (roción), dos marineros cazan la
+//    escota y Atom luciérnaga se posa en el gallardete; la barra del año en «1809»;  3. desde lo alto del palo: el círculo de juncos se cierra, los botes corren
 //    y en «navy» y «Portugal's» las bocanadas lejanas se quedan cortas; un vigía en la verga;
-// 4. la cubierta: ella en el centro señala en «orders», los marineros tensan cabos; en «real name» Atom da la vuelta a
-//    su cabeza y se queda con un «?»;  5. la carta: Atom pone la ficha roja frente a Cantón; en «Zheng Yi Cao» la ficha
+// 4. la cubierta: ella en el centro señala en «orders», los marineros tensan cabos, la cocinera remueve el wok y echa
+//    algo dos veces (bocanadas de vapor); en «real name» Atom da la vuelta a su cabeza y se queda con un «?»;  5. la carta: Atom pone la ficha roja frente a Cantón; en «Zheng Yi Cao» la ficha
 //    se mece;  6. la mesa del estudio: el retrato con el nombre borrado; el borrón cambia en cada nombre y Atom se rasca
-//    la cabeza;  7. la playa cerrada: los soldados miran pasar las velas rojas lejos; en «empire» uno deja caer la lanza;
+//    la cabeza;  7. la playa cerrada: cruzan tres gaviotas; los soldados miran pasar las velas rojas lejos; en «empire» uno deja caer la lanza;
 // 8. el patio del virrey: la puerta se abre en «walked» y ella entra sola, los guardias se cuadran, y en «negotiated»
 //    inclina la cabeza;  9. la popa de noche: Atom con la moneda que gira como un electrón; el cofre se abre en
 //    «fortune»; en «keep this question» se la guarda en su órbita; «?» en «How».
@@ -39,22 +40,64 @@ const fortune = d(0.6751), keepQ = d(0.7552), how = d(0.8835), empire2 = d(0.960
 const ease = (u) => u * u * (3 - 2 * u);
 const AT = T.AT;
 
+// gaviota en vuelo (local): cuerpo blanco, puntas oscuras y aleteo; k cambia la fase
+const gaviota = (x, y, t, k = 0, d = 1) => {
+  const X = Math.round(x), Y = Math.round(y), al = Math.sin(t * 9 + k * 1.7) > 0 ? -1 : 1, B = hex('#f4f0ea'), S = hex('#9a9aa8'), N = hex('#2a2430');
+  R.pset(X, Y, B); R.pset(X + d, Y, B); R.pset(X - d, Y, S); R.pset(X + 2 * d, Y, hex('#e8a040'));
+  for (const s of [-1, 1]) { R.pset(X + s * 1, Y + al, B); R.pset(X + s * 2, Y + al * 2, B); R.pset(X + s * 3, Y + al * 2, S); R.pset(X + s * 4, Y + al, N); }
+};
+// dos gaviotas que cruzan entre t0 y t1 (de x0 a x1, a la altura y)
+const gaviotas = (t, t0, t1, x0, x1, y, n = 2) => { const u = tramo(t, t0, t1); if (u <= 0 || u >= 1) return;
+  for (let k = 0; k < n; k++) gaviota(lerp(x0, x1, u) - k * 9 * Math.sign(x1 - x0), y + k * 5 + Math.sin(t * 2 + k) * 2, t, k, Math.sign(x1 - x0)); };
+// el banderín de mando de ella: asta de bambú desde la mano (mx, my) con ángulo ang y la banderola roja que ondea
+const banderinMando = (mx, my, ang, t, L = 22) => {
+  const ex = mx + Math.cos(ang) * L, ey = my + Math.sin(ang) * L, bx = mx - Math.cos(ang) * 4, by = my - Math.sin(ang) * 4;
+  R.linea(Math.round(bx), Math.round(by) + 1, Math.round(ex), Math.round(ey) + 1, hex('#2a1408'));
+  R.linea(Math.round(bx), Math.round(by), Math.round(ex), Math.round(ey), hex('#c89a50'));
+  for (let q = 4; q < L; q += 5) R.pset(Math.round(mx + Math.cos(ang) * q), Math.round(my + Math.sin(ang) * q), hex('#6a4a20'));
+  R.disco(Math.round(ex), Math.round(ey), 1, hex('#f4d070'));
+  // la banderola sale de la punta y flamea a sotavento (hacia la derecha, como la bandera grande)
+  for (let i = 0; i < 12; i++) { const f = i / 12, w = Math.max(1, Math.round(6 * (1 - f * 0.75))), on = Math.round(Math.sin(t * 9 - i * 0.8) * f * 2);
+    const cx = Math.round(ex + 1 + i), cy = Math.round(ey - 1 + on + f * 2);
+    R.linea(cx, cy - 1, cx, cy + w, hex('#2a0a0a')); R.linea(cx, cy, cx, cy + w - 1, i % 4 === 3 ? hex('#a01818') : i < 2 ? hex('#ff6a4a') : hex('#d42a24'));
+    if (i % 3 === 1) R.pset(cx, cy, hex('#ffb070')); }
+};
+
 // 1 · la popa al atardecer (la miniatura)
 const p1 = (t) => {
   const o = { encuadre: 'popa', camara: 'general', hora: 'atardecer', bandera: 'roja' };
   T.junco(R, t, o);
-  R.actor(EL.pirata3CS, 93, 132, t, { dir: 1, sostiene: [110, 121 + (t > woman && t < woman + 1 ? 1 : 0)] });
-  // ella: habla, alza el brazo y en «woman» lo extiende hacia la flota; en «rich» sonríe
-  const alza = t > 1.0 && t < woman, extiende = t >= woman && t < rich + 0.3;
-  R.actor(EL.chingCS, 126, 132, t, { dir: 1, dedo: alza, sostiene: extiende ? [152, 110 - Math.round(2 * tramo(t, woman, woman + 0.25))] : false, habla: t < woman && Math.sin(t * 9) > 0, sonrisa: t > rich });
-  // en la cubierta baja: dos marineros cazan un cabo y uno corre a la porta
-  const tira = Math.sin(t * 3) > 0, vitorea = t > woman + 0.15 && t < woman + 1.3;
+  gaviotas(t, 0.2, 2.4, 330, 200, 48, 2);
+  const CX = 140, CY = 134;   // ella, en el centro de la popa, en su borde de delante
+  // el halo cálido del atardecer detrás de ella (crece un poco en «woman»)
+  const hz = 26 + 4 * tramo(t, woman - 0.2, woman + 0.3) + Math.sin(t * 1.7);
+  for (let k = 0; k < 14; k++) { const an = k / 14 * Math.PI * 2 + t * 0.15, r0 = 14, r1 = hz + 10 + (k % 2) * 8;   // rayos que giran despacio
+    for (let q = r0; q < r1; q += 2) R.pset(Math.round(CX + 7 + Math.cos(an) * q), Math.round(110 + Math.sin(an) * q * 0.8), q < r1 - 8 ? hex('#ffd890') : hex('#f8a860')); }
+  R.halo(CX + 7, 110, hz, [hex('#e8803a'), hex('#f8a050'), hex('#ffc870'), hex('#ffe0a0'), hex('#fff0c8')], 1.4);
+  // el timonel en la caña, a la izquierda, atento a ella
+  R.actor(EL.pirata3CS, 84, 132, t, { dir: 1, sostiene: [101, 121 + (t > woman && t < woman + 1 ? 1 : 0)], sonrisa: t > rich });
+  // ella: habla con el banderín en alto y en «woman» lo barre hacia la flota con el brazo extendido; en «rich» sonríe
+  const barre = ease(tramo(t, woman - 0.15, woman + 0.3)), da = t > woman - 0.2 && t < woman + 0.15 ? -1 : 0;
+  const ching = R.actor(EL.chingCS, CX, CY, t, { dir: 1, salto: t > woman - 0.05 && t < woman + 0.2 ? 1 : 0,
+    sostiene: [Math.round(lerp(CX + 14, CX + 26, barre)), Math.round(lerp(CY - 20, CY - 18, barre)) + da], habla: t > 0.6 && t < woman - 0.3 && Math.sin(t * 9) > 0, sonrisa: t > rich, enfado: t > woman - 0.3 && t < woman + 0.6 });
+  if (ching && ching.mano) { const [mx, my] = ching.mano, ang = lerp(-Math.PI / 2 + 0.25 + Math.sin(t * 2) * 0.05, -0.32, barre);
+    banderinMando(mx, my, ang, t, 24);
+    if (t > woman && t < woman + 0.7) for (let k = 0; k < 6; k++) { const r = 4 + (t - woman) * 30, a = -0.32 + (k - 2.5) * 0.12; R.pset(Math.round(mx + Math.cos(a) * (24 + r)), Math.round(my + Math.sin(a) * (24 + r)), hex('#fff0b0')); } }
+  // en la cubierta baja: dos marineros cazan un cabo y, cuando ella da la orden, la vitorean
+  const tira = Math.sin(t * 3) > 0, vitorea = t > woman + 0.9 && t < woman + 2.3;
   R.actor(EL.pirata2CS, 214, 150, t, { dir: 1, sostiene: vitorea ? false : [232, tira ? 130 : 134], brazos: vitorea, sonrisa: vitorea, salto: vitorea ? Math.round(Math.abs(Math.sin((t - woman) * 8)) * 3) : 0 });
-  R.actor(EL.pirataCS, 240, 150, t, { dir: -1, sostiene: vitorea ? false : [240, tira ? 132 : 136], brazos: vitorea, sonrisa: vitorea });
+  R.actor(EL.pirataCS, 240, 150, t, { dir: -1, sostiene: vitorea ? false : [240, tira ? 132 : 136], brazos: vitorea, sonrisa: vitorea, salto: vitorea ? Math.round(Math.abs(Math.sin((t - woman) * 8 + 1)) * 3) : 0 });
   const u = tramo(t, woman + 0.2, P2 - 0.3);
   R.actor(EL.pirataMujerCS, Math.round(lerp(330, 276, u)), 150, t, { dir: -1, anda: u > 0 && u < 1, sorpresa: t > woman && t < woman + 0.8 });
   T.juncoDelante(R, t, o);
 };
+
+// el roción de una ola que rompe contra la proa en (x, y), empezando en t0 (dura 0,9 s)
+const rocion = (x, y, t, t0) => { const u = tramo(t, t0, t0 + 0.9); if (u <= 0 || u >= 1) return;
+  for (let k = 0; k < 14; k++) { const a = -Math.PI / 2 + (k / 13 - 0.5) * 2.2, v = 10 + (k * 7 % 5) * 3, px = x + Math.cos(a) * v * u * 1.4, py = y + Math.sin(a) * v * u * 1.6 + 26 * u * u;
+    if (py < y + 4) R.pset(Math.round(px), Math.round(py), k % 3 ? hex('#ffffff') : hex('#cfe4f0')); }
+  if (u < 0.5) { R.linea(x - 6, y + 2, x + 6, y + 2, hex('#ffffff')); R.linea(x - 4, y + 1, x + 4, y + 1, hex('#e8f4ff')); } };
+const OLA2a = 6.0, OLA2b = 9.5;   // los dos rociones del plano 2 (en segundos, dentro del plano)
 
 // 2 · el junco grande de costado, con la flota detrás
 const p2 = (t) => {
@@ -71,6 +114,8 @@ const p2 = (t) => {
   const v = ease(tramo(t, P2 + 0.3, mil809 - 0.2));
   AT.luciernaga(R, lerp(20, tope[0] + 6, v), lerp(60, tope[1] - 8, v) + Math.sin(t * 5) * (v < 1 ? 3 : 1), t, { cara: t > mil809 ? 'sonrisa' : 'normal' });
   T.costaDelante(R, t, o);
+  // la proa rompe una ola dos veces: el roción sube en abanico y cae (con su efecto)
+  for (const t0 of [OLA2a, OLA2b]) rocion(206, 131, t, t0);
 };
 
 // 3 · desde lo alto del palo: el círculo que se cierra
@@ -98,6 +143,7 @@ const p3 = (t) => {
   T.juncoDelante(R, t, o);
 };
 
+const VAP4a = 17.4, VAP4b = 23.0;   // el vapor del wok en el plano 4
 // 4 · la cubierta: ella en el centro da las órdenes
 const p4 = (t) => {
   const o = { encuadre: 'cubierta', camara: 'cerca', hora: 'atardecer' };
@@ -107,6 +153,11 @@ const p4 = (t) => {
   const manos = [[134, 140 + h * 3], [196, 141 - h * 2], [222, 140 + h * 2]];
   for (const [hx, hy] of manos) { R.linea(hx, hy + 1, 185, 52 + tira, cabS); R.linea(hx, hy, 186, 52 + tira, cab); }
   R.actor(EL.pirataCS, 118, 158, t, { dir: 1, sostiene: manos[0] });
+  // el cocinero remueve el wok del fogón; echa algo en VAP4a y en VAP4b, y sube una bocanada de vapor
+  const rem = Math.sin(t * 5), coc = R.actor(EL.pirataMujerCS, 50, 158, t, { dir: -1, sostiene: [42, 131 + Math.round(rem)], sonrisa: t > VAP4b });
+  if (coc && coc.mano) { const [mx, my] = coc.mano; R.linea(mx, my, mx - 9 + Math.round(rem * 2), my - 3, hex('#2a1408')); R.linea(mx, my - 1, mx - 9 + Math.round(rem * 2), my - 4, hex('#a8a8b0')); }
+  for (const t0 of [VAP4a, VAP4b]) { const u = tramo(t, t0, t0 + 1.4); if (u > 0 && u < 1) for (let k = 0; k < 4; k++) { const yy = Math.round(124 - u * 30 - k * 5), xx = Math.round(30 + Math.sin(u * 6 + k) * 3 + k * 2), rr = Math.max(1, Math.round(2 + u * 3 - k * 0.4));
+    R.disco(xx, yy, rr, k % 2 ? hex('#c8c0c8') : hex('#e8e4ea')); R.pset(xx - 1, yy - 1, hex('#ffffff')); } }
   R.actor(EL.pirata3CS, 202, 158, t, { dir: -1, sostiene: manos[1] });
   R.actor(EL.pirata2CS, 226, 158, t, { dir: -1, sostiene: manos[2], sonrisa: t > orders + 1 });
   R.actor(EL.chingCS, 153, 158, t, { dir: t > orders ? -1 : 1, dedo: t > orders && t < woman2 + 1, habla: t > P4 + 0.3 && t < orders + 1 && Math.sin(t * 8) > 0 });
@@ -181,6 +232,7 @@ const p7 = (t) => {
   const o = { encuadre: 'playa', hora: 'atardecer' };
   T.costa(R, t, o);
   for (let k = 0; k < 4; k++) { const x = ((t * 5 + k * 80) % 380) - 30; T.c_junco(R, x, 62, t, { escala: 0.14, lejos: 0.5, luz: 'atardecer', gente: false }); }
+  gaviotas(t, P7 + 0.4, P7 + 3.2, -10, 250, 44, 3);
   const cae = tramo(t, empire, empire + 0.5);
   const r1 = R.actor(EL.soldadoQingCS, 112, 156, t, { dir: -1, sostiene: cae > 0 ? false : [112, 140], triste: t > empire });
   if (cae <= 0) R.linea(112, 112, 112, 158, hex('#6a4a2a'));
@@ -233,8 +285,15 @@ const p9 = (t) => {
   T.lantauDelante(R, t, o);
 };
 
-const efectos = [[woman, 'palmada'], [woman + 0.3, 'ola'], [mil809, 'brillo'], [navy, 'boom'], [portugal, 'boom'], [orders, 'palmada'], [realName + 1.4, 'pop'],
-  [xiYang + 1.4, 'golpecito'], [cao, 'toc'], [zyi, 'lapiz'], [qing, 'lapiz'], [mrs, 'lapiz'], [empire + 0.4, 'golpecito'], [walked - 0.2, 'puerta'], [fortune, 'cerrojo'], [fortune + 0.3, 'brillo'], [keepQ + 1, 'golpecito'], [how, 'pop']];
+const efectos = [[0.3, 'pajaros', { n: 5 }], [woman, 'rafaga'], [woman + 1, 'publico', { dur: 1.4 }],
+  [OLA2a, 'ola'], [mil809, 'brillo'], [OLA2b, 'ola'],
+  [P3 + 0.5, 'pasos', { n: 6 }], [navy, 'boom'], [portugal, 'boom'],
+  [VAP4a, 'vapor'], [orders, 'palmada'], [realName - 0.2, 'whoosh'], [realName + 1.4, 'pop'], [VAP4b, 'vapor'],
+  [xiYang + 1.4, 'golpecito'], [cao, 'toc'],
+  [zyi, 'lapiz'], [qing, 'lapiz'], [mrs, 'lapiz'],
+  [P7 + 0.4, 'pajaros', { n: 5 }], [empire + 0.4, 'golpecito'],
+  [P8 + 0.3, 'pasos', { n: 5 }], [walked - 0.2, 'puerta'], [walked + 0.8, 'pasos', { n: 4 }],
+  [fortune, 'cerrojo'], [fortune + 0.3, 'brillo'], [keepQ + 1, 'golpecito'], [how, 'pop']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9]], { efectos, año: (t) => t < P8 ? 1809 : 1810 });
 </script>
 </body>

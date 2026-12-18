@@ -189,8 +189,13 @@ const p6 = (t) => {
   T.cartaDelante(R, t, o);
 };
 
-const efectos = [[0.3, 'ola'], [navies - 0.2, 'pasos'], [closed, 'viento'], [she, 'pasos'], [fight, 'flash'], [work, 'golpecito'], [work + 0.5, 'golpecito'],
-  [when2, 'papel'], [empire2, 'pop'], [deal, 'papel'], [walked, 'pasos'], [askYou, 'toc'], [surrendered, 'toc'], [sailing, 'toc'], [comments, 'brillo']];
+// 1: la ola en el casco, la ráfaga en la bandera, los pasos del grumete, la ola del bergantín y el viento;  2: el agua del
+// río, la joven que sale y el farol;  3: Atom entra, la carga que cae en la bodega y la vela que se pliega;  4: el rollo
+// que se desenrolla y el que pasa por la mesa;  5: el vapor de los fideos y sus pasos por el empedrado;  6: Atom llega, la
+// moneda que brilla, las fichas y el saludo
+const efectos = [[0.3, 'ola'], [a(0.0696), 'rafaga'], [navies - 0.2, 'pasos'], [empire, 'ola'], [closed, 'viento'], [she, 'pasos'], [a(0.5564), 'ola'], [fight, 'flash'],
+  [a(0.8220), 'pasos'], [work, 'golpecito'], [work + 0.5, 'golpecito'], [when2, 'papel'], [empire2, 'pop'], [b(0.1820), 'papel'], [deal, 'papel'],
+  [walked, 'pasos'], [b(0.4968), 'vapor'], [b(0.5323), 'pasos'], [askYou, 'toc'], [b(0.6645), 'pasos'], [b(0.7253), 'brillo'], [surrendered, 'toc'], [sailing, 'toc'], [comments, 'brillo']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6]], { efectos, año: (t) => t < P2 ? 1809 : t < P3 ? 1801 : t < P4 ? 1809 : t < P5 ? 1810 : 1840 });
 </script>
 </body>

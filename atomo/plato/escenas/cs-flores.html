@@ -11,7 +11,8 @@
 <script type="module">
 // CS-FLORES (frases 5–7), 1801, cartela «1801». Once planos (cortes en la palabra que abre cada uno):
 // 1. «It all begins in Canton…» canton 'puerto' general, de día: una madre llega por el muelle con su niña en brazos y en
-//    «born» la levanta; el hombre del noray deja el cabo y la saluda; un mozo con un saco cruza por delante. Año 1775.
+//    «born» la levanta; el hombre del noray deja el cabo y la saluda; un mozo con un saco cruza por delante; al final
+//    cruzan tres gaviotas. Año 1775.
 // 2. «as a young woman…» canton 'rio' cerca, el salón: ella, joven, entra y sirve té a dos mercaderes; el músico toca la
 //    pipa. GAG 1: Atom se abanica delante del biombo y en «pleasure» (y otra vez en «port») el abanico se le cierra en la cara.
 // 3. «where merchants came to drink…» canton 'puerto' cerca, de noche: en «drink» los dos mercaderes beben en el puesto de
@@ -23,15 +24,18 @@
 // 6. «where the Tây Sơn rebels…» vietnam cerca: Zheng Yi y dos piratas llegan ante el oficial Tây Sơn; en «short of
 //    sailors» el oficial se encoge de hombros ante el armero; en «hired» lo contrata; en «ships» señala el gran junco.
 // 7. «ranks and a place to sell their loot…» vietnam general: en «ranks» el oficial le da el banderín de mando; en «loot»
-//    el mercader pone la plata en la balanza; en «fell» bajan las banderas amarillas y la flota pirata zarpa. Año 1802.
+//    el mercader pone la plata en la balanza; pasan gaviotas; en «fell» bajan las banderas amarillas y la flota pirata
+//    zarpa. Año 1802.
 // 8. «and thousands of hardened sailors…» costa 'aldea' general, gris: tres marineros con hatillo llegan al muelle,
 //    sueltan el hatillo, miran a todos lados; el tercero encuentra la oficina vacía: «?» en «nowhere»; detrás atracan juncos.
 // 9. «Now picture that coast…» costa 'islas' general: el pescador del mirador señala y Atom luciérnaga vuela a cada cosa
-//    que dice: las islas, las calas, la aldea; el barco imperial apenas avanza.
+//    que dice: las islas, las calas, la aldea (cada hallazgo, una nota); el barco imperial apenas avanza; cruzan gaviotas.
 // 10. «and an imperial navy too slow…» carta cerca: la ficha imperial avanza a paso de tortuga; Atom tapa una cala con el
 //    dedo y aparece otra al lado (y otra); en «perfect place» la ficha roja asoma por detrás de Lantau.
 // 11. «and for his wife it was a school…» junco 'camara' cerca: tras la mesa, ella desenrolla la carta en «school» y señala
-//    una cala con el pincel; él deja las monedas, se vuelve en «partner» y en «listened» asiente.
+//    una cala con el pincel; él deja caer una moneda en la pila, se vuelve en «partner» y en «listened» asiente.
+// Efectos (desde la pasada de movimiento): pasos de quien camina, la pipa del músico (notas de «aldea»), el té, las tazas,
+// los dados, las gaviotas, el viento de las banderas que bajan, las calas de la carta, el papel, el pincel y la moneda.
 import * as T from '/atomo/plato/escenas/cs-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 const { E, R, M } = await T.preparar('cs-flores');
@@ -78,6 +82,18 @@ const farolillo = (x, y, t, luz) => {   // un farolillo de papel rojo grande col
 };
 const año = (t) => t < P2 ? 1775 : t < P4 ? 1795 : t < P5 ? 1801 : t < P7 ? 1797 : t < en('vietnam', 0.6893) ? 1798 : t < P9 ? 1802 : 1803;
 
+// gaviota en vuelo (local): cuerpo blanco, puntas oscuras y aleteo; k cambia la fase
+const gaviota = (x, y, t, k = 0, d = 1) => {
+  const X = Math.round(x), Y = Math.round(y), al = Math.sin(t * 9 + k * 1.7) > 0 ? -1 : 1, B = K('#f4f0ea'), S = K('#9a9aa8'), N = K('#2a2430');
+  R.pset(X, Y, B); R.pset(X + d, Y, B); R.pset(X - d, Y, S); R.pset(X + 2 * d, Y, K('#e8a040'));
+  for (const s of [-1, 1]) { R.pset(X + s, Y + al, B); R.pset(X + s * 2, Y + al * 2, B); R.pset(X + s * 3, Y + al * 2, S); R.pset(X + s * 4, Y + al, N); }
+};
+// n gaviotas que cruzan entre t0 y t1 (de x0 a x1, a la altura y)
+const gaviotas = (t, t0, t1, x0, x1, y, n = 2) => { const u = ss(t, t0, t1); if (u <= 0 || u >= 1) return;
+  for (let k = 0; k < n; k++) gaviota(lerp(x0, x1, u) - k * 9 * Math.sign(x1 - x0), y + k * 5 + Math.sin(t * 2 + k) * 2, t, k, Math.sign(x1 - x0)); };
+// los instantes de los efectos que no caen en una palabra (dentro de su plano)
+const GAV1 = 7.0, GAV7 = 43.6, GAV9 = 52.3, MONEDA11 = 64.7;
+
 // 1 · Cantón, el puerto de día: la madre con su niña en brazos
 const p1 = (t) => {
   T.canton(R, t, { encuadre: 'puerto', camara: 'general', hora: 'dia' });
@@ -95,6 +111,7 @@ const p1 = (t) => {
   if (v > 0 && v < 1) { const z = R.actor(EL.pescadorCS, zx, 172, t, { dir: -1, anda: true, sostiene: [zx + 4, 146] });
     R.rect(z.mano[0] - 6, z.mano[1] - 8, z.mano[0] + 6, z.mano[1] + 1, NEG); R.rect(z.mano[0] - 5, z.mano[1] - 7, z.mano[0] + 5, z.mano[1], K('#e8dcb8')); R.rect(z.mano[0] - 5, z.mano[1] - 3, z.mano[0] + 5, z.mano[1] - 2, K('#b02a24')); R.rect(z.mano[0] - 5, z.mano[1] - 1, z.mano[0] + 5, z.mano[1], K('#c8b890')); }
   T.cantonDelante(R, t, { encuadre: 'puerto', camara: 'general', hora: 'dia' });
+  gaviotas(t, GAV1, GAV1 + 1.8, 250, 30, 46, 3);
   // Atom luciérnaga: de los sacos a mirar a la niña
   const a = ss(t, nace - 0.3, nace + 0.6);
   T.AT.luciernaga(R, lerp(30, m.mano[0] + 16, a), lerp(104, m.mano[1] - 14, a) + Math.sin(t * 2.4) * 2, t, { cara: a > 0.9 ? 'sonrisa' : 'normal', dir: 1 });
@@ -230,6 +247,7 @@ const p7 = (t) => {
   lingote(m1.mano[0], m1.mano[1]); if (pone >= 1 && quita <= 0) lingote(184, 128);
   R.actor(EL.mercaderCantonCS, 234, 152, t, { dir: -1, habla: t > loot && t < cae && Math.sin(t * 7) > 0, sorpresa: t > cae + 0.2 && t < cae + 1, dedo: t > cae + 1 });
   T.vietnamDelante(R, t, { camara: 'general' });
+  gaviotas(t, GAV7, GAV7 + 2.2, 330, 150, 58, 3);
   T.AT.luciernaga(R, 52 + Math.sin(t * 1.5) * 4, lerp(96, 120, ss(t, cae, cae + 0.6)) + Math.sin(t * 2) * 2, t, { cara: t > cae ? 'sorpresa' : 'normal', dir: -1 });
 };
 
@@ -261,6 +279,7 @@ const p9 = (t) => {
   T.costa(R, t, { encuadre: 'islas', camara: 'general', hora: 'dia', barcoX: Math.round(lerp(80, 96, ss(t, P9, P10))) });
   R.actor(EL.pescadorCS, 262, 158, t, { dir: -1, dedo: t > islas - 0.3, habla: t > en('costa', 0.02) && Math.sin(t * 8) > 0.1, sonrisa: t > aldeas });
   T.costaDelante(R, t, { encuadre: 'islas', camara: 'general', hora: 'dia' });
+  gaviotas(t, GAV9, GAV9 + 2.6, -10, 240, 40, 3);
   const pts = [[252, 112], [186, 62], [40, 96], [112, 118]], tt = [P9, islas - 0.3, calas - 0.3, aldeas - 0.3];
   let k = 0; while (k < 3 && t > tt[k + 1]) k++;
   const q = k === 0 ? 0 : ss(t, tt[k], tt[k] + 0.7), a = pts[Math.max(0, k - 1)], b = pts[k];
@@ -310,23 +329,26 @@ const p11 = (t) => {
   }
   // el pincel en su mano, con la punta en la cala
   if (t > escuela) { const [hx, hy] = c.mano; const px = apunta ? x0 + 26 : hx + 4, py = apunta ? y0 + 3 : hy + 6; R.linea(hx, hy, px, py, K('#6a4a2a')); R.pset(px, py, NEG); R.pset(hx, hy, K('#e8c8a0')); }
-  // las monedas que aparta
+  // la moneda en su mano: en MONEDA11 la deja caer en la pila (tintinea); en «listened» aparta las monedas
+  if (t < escucha) { const c = ss(t, MONEDA11, MONEDA11 + 0.25), mx = z.mano[0], my = z.mano[1];
+    const yy = Math.round(lerp(my, 155, c)) - (c > 0 && c < 1 ? 0 : 0); R.disco(mx + Math.round(c * 4), yy, 1, NEG); R.pset(mx + Math.round(c * 4), yy, K('#e8ecf4'));
+    if (t > MONEDA11 + 0.25 && t < MONEDA11 + 0.6) for (let k = 0; k < 3; k++) R.pset(mx + 4 + (k - 1) * 3, 152 - k % 2, K('#fff0b0')); }
   if (t > escucha) { const g = ss(t, escucha, escucha + 0.4); R.pset(Math.round(lerp(222, 232, g)), 157, K('#d8dce8')); }
   T.AT.luciernaga(R, lerp(56, 120, ss(t, navega, navega + 0.8)) + Math.sin(t * 1.8) * 3, lerp(60, 130, ss(t, navega, navega + 0.8)) + Math.sin(t * 2.4) * 2, t, { cara: t > escucha ? 'sonrisa' : 'normal', dir: 1 });
 };
 
 const efectos = [
-  [en('canton', 0.1661) + 0.1, 'pop'],
-  [en('canton', 0.3314), 'burbujas'], [en('canton', 0.471), 'golpecito'], [en('canton', 0.524), 'golpecito'],
-  [en('canton', 0.6316) + 0.35, 'toc'],
-  [en('canton', 0.7493) + 0.4, 'pasos'], [en('canton', 0.9739), 'brillo'],
-  [en('vietnam', 0.0757) - 0.1, 'papel'], [en('vietnam', 0.2295), 'golpecito'],
-  [en('vietnam', 0.488) + 0.2, 'palmada'],
-  [en('vietnam', 0.5288) + 0.3, 'papel'], [en('vietnam', 0.6086), 'toc'], [en('vietnam', 0.7657), 'viento'],
-  [en('vietnam', 0.9536), 'pop'],
-  [en('costa', 0.1438), 'brillo'],
-  [en('costa', 0.4261) + 0.5, 'pop'], [en('costa', 0.4261) + 1.3, 'pop'], [en('costa', 0.5981), 'brillo'],
-  [en('costa', 0.7288), 'papel'],
+  [1.6, 'pasos', { n: 6 }], [en('canton', 0.1661) + 0.1, 'pop'], [GAV1, 'pajaros', { n: 4 }],
+  [en('canton', 0.271) + 0.15, 'pasos', { n: 4 }], [en('canton', 0.3314), 'burbujas', { dur: 1.6 }], [en('canton', 0.4) + 0.6, 'aldea', { k: 2 }], [en('canton', 0.471), 'golpecito'], [en('canton', 0.524), 'golpecito'],
+  [en('canton', 0.5957), 'tic'], [en('canton', 0.6316) + 0.35, 'toc'], [en('canton', 0.6823), 'aldea', { k: 0 }], [en('canton', 0.6823) + 1, 'aldea', { k: 3 }],
+  [en('canton', 0.7493) + 0.4, 'pasos'], [en('canton', 0.8242), 'tic'], [en('canton', 0.8749) + 0.45, 'aldea', { k: 1 }], [en('canton', 0.8749) + 1.45, 'aldea', { k: 4 }], [en('canton', 0.9739), 'brillo'],
+  [en('vietnam', 0.0757) - 0.1, 'papel'], [en('vietnam', 0.1472), 'pasos', { n: 5 }], [en('vietnam', 0.2295), 'golpecito'],
+  [en('vietnam', 0.2731) + 0.15, 'pasos', { n: 4 }], [en('vietnam', 0.4024), 'palmada'], [en('vietnam', 0.488) + 0.2, 'publico', { dur: 1.2 }],
+  [en('vietnam', 0.5288) + 0.3, 'papel'], [en('vietnam', 0.6086), 'toc'], [GAV7, 'pajaros', { n: 4 }], [en('vietnam', 0.7657) - 0.4, 'viento', { dur: 2 }],
+  [en('vietnam', 0.8011) + 0.3, 'pasos', { n: 6 }], [en('vietnam', 0.8506) + 0.6, 'golpecito'], [en('vietnam', 0.9536), 'pop'],
+  [GAV9, 'pajaros', { n: 5 }], [en('costa', 0.1438), 'brillo'], [en('costa', 0.2003) + 0.4, 'aldea', { k: 0 }], [en('costa', 0.2497) + 0.4, 'aldea', { k: 2 }],
+  [en('costa', 0.3573) + 0.25, 'tic'], [en('costa', 0.4261) + 0.5, 'pop'], [en('costa', 0.4261) + 1.3, 'pop'], [en('costa', 0.4261) + 2.3, 'pop'], [en('costa', 0.5981), 'brillo'],
+  [MONEDA11 + 0.25, 'tic'], [en('costa', 0.7288), 'papel'], [en('costa', 0.8062), 'lapiz'], [en('costa', 0.9454), 'tic'],
 ];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10], [P11, p11]], { cartela: '1801', efectos, año });
 </script>

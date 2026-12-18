@@ -13,14 +13,16 @@
 // 1. «And yet, a few weeks later, the Confederation began to crack.» — el salón de un barco de flores de día, sin la mesa
 //    de delante: Zhang Bao y el capitán de la Bandera Negra discuten de pie ante la mesa del fondo (se turnan la palabra,
 //    el negro le apunta con el dedo); el músico toca la pipa junto al biombo; en «crack» la taza de porcelana de la mesa
-//    se raja en dos y se derrama el té; todos se sobresaltan, el músico deja de tocar y el negro se da la vuelta y se va.
+//    se raja en dos y se derrama el té; todos se sobresaltan, el músico deja de tocar y el negro se da la vuelta y se va;
+//    por la ventana redonda cruza el río un sampán de vela parda con su barquero, que rema.
 // 2. «The leader of the Black Flag fleet, Zhang Bao's rival, went over to the government and accepted a pardon.» — la
 //    carta general con las seis flotas y el cerco imperial: Atom (escala chibi, de pie en el mar) señala la ficha negra
 //    en «Black Flag»; en «went over» la ficha negra da un saltito y se va en arco junto a las imperiales; Atom la sigue
 //    andando, sorprendido, y en «pardon» se queda pensativo, la mano en la barbilla.
 // 3. «Qingxi understood that the moment had come to stop fighting and start negotiating,» — INSERTO: primero, a través de
 //    su catalejo (el círculo de la lente), el junco negro arría su bandera junto a un barco imperial; en «stop fighting»
-//    el círculo se abre y se ve la borda de su popa con su mano (manga roja oscura) que cierra el catalejo y lo guarda.
+//    el círculo se abre y se ve la borda de su popa con su mano (manga roja oscura) que cierra el catalejo y lo guarda;
+//    una gaviota baja planeando, se posa en la barandilla y picotea.
 // 4. «while she was still strong. So, in April 1810 she did something no one expected.» — INSERTO: un sampán se aleja de
 //    la flota de velas rojas (los juncos grandes detrás); ella va de pie delante del toldo con dos mujeres y un niño y
 //    mira atrás a su flota; el niño dice adiós con la mano; en «something no one expected» ella se vuelve hacia delante y
@@ -147,8 +149,26 @@ const pipa = (hx, hy, t) => { // el laúd del músico, con la mano en las cuerda
   const m = hex('#8a4a22'), mL = hex('#c07a3a'); R.disco(hx + 3, hy + 2, 4, K); R.disco(hx + 3, hy + 2, 3, m); R.pset(hx + 2, hy + 1, mL); R.pset(hx + 4, hy + 3, hex('#5a2a12'));
   R.linea(hx + 1, hy - 1, hx - 5, hy - 11, K); R.linea(hx + 2, hy - 1, hx - 4, hy - 11, hex('#6a3a1a')); R.pset(hx - 6, hy - 12, K); R.pset(hx - 4, hy - 12, K); R.pset(hx - 5, hy - 13, hex('#c8a040'));
 };
+// un sampán de vela parda que cruza el río visto por la ventana redonda (centro 160, 72; radio 28 del decorado
+// canton 'rio' 'cerca'): todo con pset recortado al círculo, para no pisar el aro dorado
+const velaVentana = (t) => {
+  const ps = (x, y, c) => { x = Math.round(x); y = Math.round(y); if ((x + 0.5 - 160) ** 2 + (y + 0.5 - 72) ** 2 < 26.5 * 26.5) R.pset(x, y, c); };
+  const bx = 196 - (t - 1.2) * 9, wy = 92 + Math.round(Math.sin(t * 2.2) * 0.6);
+  // la estela: rizos claros detrás de la popa que se quedan atrás
+  for (let k = 0; k < 6; k++) { const ex = bx + 8 + k * 3, fl = (Math.floor(t * 4) + k) & 1; ps(ex, wy + 1 + (k & 1), hex(fl ? '#e8f4f0' : '#9ac8c4')); }
+  // el casco: borda clara, costado oscuro con su sombra en el agua
+  for (let x = -7; x <= 7; x++) { ps(bx + x, wy - 2, hex('#a8784a')); ps(bx + x, wy - 1, hex('#5a3820')); if (Math.abs(x) < 6) ps(bx + x, wy, hex('#3a2414')); if (Math.abs(x) < 5) ps(bx + x, wy + 1, hex('#5a8a8a')); }
+  ps(bx - 8, wy - 3, hex('#a8784a')); ps(bx + 8, wy - 3, hex('#5a3820'));
+  // el toldo de bambú y el barquero con su pértiga, que rema con un vaivén
+  for (let x = -3; x <= 2; x++) { ps(bx + x, wy - 5, hex('#c8a060')); ps(bx + x, wy - 4, hex('#8a6a3a')); ps(bx + x, wy - 3, hex('#4a3420')); }
+  const rm = Math.sin(t * 3.4) * 2; ps(bx + 5, wy - 6, hex('#d8b070')); ps(bx + 5, wy - 5, hex('#3a4a6a')); ps(bx + 5, wy - 4, hex('#3a4a6a'));
+  for (let k = 0; k < 7; k++) ps(bx + 6 + k * 0.5 + rm * k / 7, wy - 7 + k * 1.3, hex('#6a4a2a'));
+  // la vela de listones, parda, con su mástil
+  for (let y = wy - 17; y < wy - 6; y++) { ps(bx - 1, y, hex('#2a1a10')); const w = Math.round((y - (wy - 17)) * 0.55); for (let x = 0; x <= w; x++) ps(bx + x, y, (y - wy) % 3 === 0 ? hex('#6a3a22') : x === w ? hex('#7a4228') : hex('#b0603a')); }
+};
 const p1 = (t) => {
   T.canton(R, t, { encuadre: 'rio', camara: 'cerca', hora: 'dia', mesa: false });
+  velaVentana(t);
   const cr = en('negra', 0.1795), toca = t < cr + 0.1, susto = t > cr && t < cr + 0.9;
   // el músico junto al biombo
   { const x = 44, s = 158, sy = toca ? Math.round(Math.sin(t * 11) * 0.8) : 0, r = actor(EL.musicoCS, x, s, t, { dir: 1, sostiene: [x + 17, 146 + sy], sorpresa: susto, sonrisa: toca && t > 2 });
@@ -214,6 +234,12 @@ const p3 = (t) => {
   T.c_barcoImperial(R, 228, 109, t, { escala: 0.2, dir: -1, luz: 'dia', lejos: 0.5, velas: 'medias', gente: false });
   T.c_junco(R, 206, 109, t, { escala: 0.2, dir: 1, bandera: 'negra', arria: 1, velas: 'medias', luz: 'dia', lejos: 0.5, gente: false });
   borda(t);
+  // una gaviota baja planeando y se posa en la barandilla cuando ella guarda el catalejo; luego picotea y mira
+  { const g0 = cierra + 0.5, u = ease((t - g0) / 1.3), gx = lerp(312, 196, u), gy = lerp(52, 127, u) - Math.sin(u * Math.PI) * 10;
+    if (t > g0) { const posa = u >= 1, x = Math.round(gx), y = Math.round(gy), bl = hex('#f4f4ee'), gr = hex('#9aa4a8'), ng = hex('#2a2a30');
+      if (!posa) { const al = Math.sin(t * 16) > 0 ? -3 : 1; R.linea(x - 6, y + al, x, y, gr); R.linea(x, y, x + 6, y + al, gr); R.pset(x - 6, y + al, ng); R.pset(x + 6, y + al, ng); R.rect(x - 2, y, x + 2, y + 1, bl); R.pset(x - 3, y, hex('#e8a030')); }
+      else { const pico = (t - g0 - 1.3) % 1.6 < 0.25 ? 1 : 0; osc(x - 2, 128, 0.35); osc(x + 2, 128, 0.35); R.rect(x - 3, y - 4, x + 3, y - 1, bl); R.rect(x - 1, y - 4, x + 4, y - 3, gr); R.pset(x + 4, y - 2, ng);
+        R.rect(x - 4, y - 7 + pico, x - 2, y - 5 + pico, bl); R.pset(x - 3, y - 6 + pico, ng); R.pset(x - 5, y - 5 + pico, hex('#e8a030')); R.pset(x - 1, y, hex('#e8a030')); R.pset(x + 1, y, hex('#e8a030')); } } }
   // el catalejo y la mano: se cierra en «stop fighting» y la mano lo baja y lo guarda
   const ex = 1 - ease((t - cierra - 0.25) / 0.7), baja = ease((t - cierra - 1.2) / 1.1), ang = -0.32 + baja * 0.9;
   const hx = 262 + baja * 40, hy = 142 + baja * 46, L = 24 * 4 * (0.55 + 0.45 * ex);
@@ -382,9 +408,18 @@ const p10 = (t) => {
 
 T.rodar(E, R, [[0, p1], [en('negra', 0.2419), p2], [en('negra', 0.6207), p3], [en('negra', 0.8966), p4], [en('residencia', 0.2205), p5], [en('residencia', 0.4350), p6], [en('residencia', 0.7133), p7], [en('perdon', -0.0001), p8], [en('perdon', 0.3743), p9], [en('perdon', 0.7539), p10]], {
   cartela: '1810', año: 1810,
-  efectos: [[en('negra', 0.1806), 'golpecito'], [en('negra', 0.4433), 'whoosh'], [en('negra', 0.5282), 'pop'], [en('negra', 0.7635), 'whoosh'], [en('negra', 0.7909), 'tic'], [en('negra', 0.9360), 'ola'], [en('residencia', 0.0995), 'pasos'],
-    [en('residencia', 0.2856), 'pasos'], [en('residencia', 0.4399), 'puerta'], [en('residencia', 0.5453), 'pasos'], [en('residencia', 0.8049), 'masca'], [en('residencia', 0.8882), 'pasos'], [en('perdon', 0.3077), 'golpecito'],
-    [en('perdon', 0.4447), 'sello'], [en('perdon', 0.5086), 'sello'], [en('perdon', 0.6182), 'sello'], [en('perdon', 0.6887), 'sello'], [en('perdon', 0.7839), 'rafaga'], [en('perdon', 0.8752), 'campana']],
+  // 1: dos notas de la pipa, la taza que se raja y el té que se derrama;  2: el salto de la ficha, Atom que la sigue;
+  // 3: el mar del catalejo, la lente, el catalejo que se cierra y la gaviota;  4: la ola y los golpes del remo;
+  // 5: el vapor de los fideos y sus pasos;  6: la puerta roja, sus pasos en el patio, las lanzas que bajan, las mujeres;
+  // 7: la silueta que se acerca, el trago, el umbral y los pájaros del patio;  8: el pincel del escribiente y el criado;
+  // 9: el rollo y los cuatro sellos;  10: la ráfaga en las velas, la campana y la ola
+  efectos: [[en('negra', 0.0274), 'aldea', { k: 2 }], [en('negra', 0.1040), 'aldea', { k: 4 }], [en('negra', 0.1806), 'golpecito'], [en('negra', 0.2079), 'burbujas'],
+    [en('negra', 0.4433), 'whoosh'], [en('negra', 0.5282), 'pop'], [en('negra', 0.6349), 'ola'], [en('negra', 0.7635), 'whoosh'], [en('negra', 0.7909), 'tic'], [en('negra', 0.8265), 'pajaros'],
+    [en('negra', 0.9360), 'ola'], [en('negra', 0.9744), 'chof'], [en('residencia', 0.1533), 'chof'], [en('residencia', 0.2562), 'vapor'],
+    [en('residencia', 0.2856), 'pasos'], [en('residencia', 0.4399), 'puerta'], [en('residencia', 0.5060), 'pasos'], [en('residencia', 0.5501), 'toc'], [en('residencia', 0.6408), 'pasos'],
+    [en('residencia', 0.8049), 'masca'], [en('residencia', 0.8882), 'pasos'], [en('residencia', 0.9568), 'pajaros'],
+    [en('perdon', 0.0404), 'lapiz'], [en('perdon', 0.1122), 'pasos'], [en('perdon', 0.3077), 'golpecito'], [en('perdon', 0.3925), 'papel'],
+    [en('perdon', 0.4447), 'sello'], [en('perdon', 0.5086), 'sello'], [en('perdon', 0.6182), 'sello'], [en('perdon', 0.6887), 'sello'], [en('perdon', 0.7839), 'rafaga'], [en('perdon', 0.8752), 'campana'], [en('perdon', 0.9360), 'ola']],
 });
 </script>
 </body>
