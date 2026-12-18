@@ -21,7 +21,7 @@
 //    se mece;  6. la mesa del estudio: el retrato con el nombre borrado; el borrón cambia en cada nombre y Atom se rasca
 //    la cabeza;  7. la playa cerrada: cruzan tres gaviotas; los soldados miran pasar las velas rojas lejos; en «empire» uno deja caer la lanza;
 // 8. el patio del virrey: la puerta se abre en «walked» y ella entra sola, los guardias se cuadran, y en «negotiated»
-//    inclina la cabeza;  9. la popa de noche: Atom con la moneda que gira como un electrón; el cofre se abre en
+//    inclina la cabeza; la tablilla de la puerta, repintada desde la escena con cadena de rombos y perla (sin letras);  9. la popa de noche: Atom con la moneda que gira como un electrón; el cofre se abre en
 //    «fortune»; en «keep this question» se la guarda en su órbita; «?» en «How».
 import * as T from '/atomo/plato/escenas/cs-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
@@ -246,6 +246,23 @@ const p7 = (t) => {
 const p8 = (t) => {
   const o = { encuadre: 'patio', camara: 'general', abre: ease(tramo(t, walked - 0.3, walked + 1.2)) };
   T.residencia(R, t, o);
+  // la tablilla sobre la puerta, repintada encima del decorado: los dos anillos con punto se leían como letras; ahora
+  // campo azul con su veta, una cadena de rombos en espejo a cada lado y una perla de oro en el centro, y un brillo que
+  // recorre el oro despacio (nada parecido a una letra)
+  { const az = hex('#1e2a5a'), azL = hex('#2a3a72'), azS = hex('#141c40'), oro = hex('#d8a840'), oroL = hex('#ffe08a'), oroS = hex('#8a6420');
+    for (let yy = 66; yy <= 76; yy++) for (let xx = 143; xx <= 177; xx++) R.pset(xx, yy, yy === 66 ? azS : ((xx * 3 + yy * 5) % 11 === 0 ? azL : az));
+    R.rect(144, 67, 176, 67, oroS); R.rect(144, 75, 176, 75, oroS); R.rect(144, 67, 144, 75, oroS); R.rect(176, 67, 176, 75, oroS);
+    // la cadena de rombos: un cordón de oro a media altura que enlaza rombos pequeños, en espejo desde el centro
+    R.rect(146, 71, 174, 71, oroS);
+    for (const dx of [7, 13]) for (const s of [-1, 1]) { const cx = 160 + s * dx;
+      R.poligono([[cx, 69], [cx + 2, 71], [cx, 73], [cx - 2, 71]], oro); R.pset(cx, 69, oroL); R.pset(cx - 1, 70, oroL); R.pset(cx, 71, azS); }
+    for (const s of [-1, 1]) for (const dx of [4, 10, 16]) { R.pset(160 + s * dx, 69, oroS); R.pset(160 + s * dx, 73, oroS); }
+    // la perla del centro: un rombo de oro con su engaste oscuro y su brillo
+    R.poligono([[160, 67], [164, 71], [160, 75], [156, 71]], hex('#0a0608')); R.poligono([[160, 68], [163, 71], [160, 74], [157, 71]], oro);
+    R.pset(160, 69, oroL); R.pset(159, 70, oroL); R.pset(161, 73, oroS); R.pset(162, 72, oroS);
+    // el brillo del sol que pasa por el marco de oro cada pocos segundos
+    const bx = 136 + ((t * 9) % 60);
+    for (let yy = 67; yy <= 75; yy++) { const xx = Math.round(bx + (75 - yy) * 0.5); if (xx >= 144 && xx <= 176 && (yy === 67 || yy === 75 || xx === 144 || xx === 176 || yy === 71)) R.pset(xx, yy, oroL); } }
   const u = tramo(t, walked + 0.6, negotiated - 0.3);
   const y = Math.round(lerp(128, 152, ease(u)));
   if (t > walked + 0.4) R.actor(EL.chingCS, 153, y, t, { dir: 1, anda: u > 0 && u < 1, sostiene: t > negotiated ? true : false });

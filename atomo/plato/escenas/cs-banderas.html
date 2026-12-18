@@ -11,7 +11,8 @@
 <script type="module">
 // CS-BANDERAS (frases 8–9), 1805, cartela «1805». Ocho planos (cortes en la palabra que abre cada uno):
 // 1. [0–«They»] la mesa del estudio: las seis fichas de colores amontonadas chocan y dan saltitos; Atom (escala 2) llega,
-//    abre los brazos en «something» y las separa en fila; en «pirate» la negra le salta a la cabeza y se queda ahí;
+//    abre los brazos en «something» y las separa en fila; en «pirate» la negra le salta a la cabeza y se posa en la coronilla
+//    (sin hueco), meciéndose con el balanceo de Atom hasta el corte;
 // 2. [«They»–«and the coast»] la cala al atardecer: cinco juncos de colores abarloados en la boca; en «brought…together»
 //    llegan los dos últimos capitanes con sus banderas; en «July» ella desenrolla el rollo en la mesa baja y en «signed»
 //    estampa tres sellos rojos; en «agreement» todos alzan sus banderas (Zheng Yi, la roja, en la cabecera);
@@ -78,9 +79,15 @@ const p1 = (t) => {
   const pose = llega > 0 && llega < 1 ? 'camina' : abre > 0 && t < pirate + 0.2 ? 'brazos' : cabeza ? 'piensa' : 'quieto';
   const ra = AT.atom(R, ax, 150, t, { s: 2, dir: -1, pose, cara: sube > 0.6 && t < managed + 0.3 ? 'sorpresa' : cabeza ? 'sonrisa' : 'normal' });
   // la negra salta de la fila a la cabeza de Atom y se queda ahí, meciéndose
-  if (sube > 0) { const [cx, cy] = ra.centro, tx = cx, ty = cy - 13, u = ease(sube), sx = 176, sy = 140;
-    const x = lerp(sx, tx, u), y = lerp(sy, ty, u) - Math.sin(u * Math.PI) * 26, mece = cabeza ? Math.sin((t - pirate) * 5) * 0.12 * Math.max(0, 1 - (t - pirate - 0.6) / 1.5) : 0;
-    T.c_ficha(R, x + mece * 10, y, t, { color: 'negra', escala: 2, dir: -1, salto: 0 }); }
+  // (ty: la base del casco en la coronilla, sin hueco; cy ya lleva el balanceo de Atom, así que la ficha sube y baja con
+  // él; al posarse se mece un poco de lado y sigue con un vaivén suave hasta el corte. La sombra de la ficha «en el
+  // papel» se recorta bajo el casco para que no quede una mancha en el aire a los lados de la cabeza)
+  if (sube > 0) { const [cx, cy] = ra.centro, tx = cx, ty = cy - 8, u = ease(sube), sx = 176, sy = 140;
+    const dt = t - pirate - 0.5, mece = cabeza ? Math.sin(dt * 5) * 2.2 * Math.max(0, 1 - dt / 1.2) + Math.sin(dt * 2.2) * 0.8 : 0;
+    const x = lerp(sx, tx, u), y = lerp(sy, ty, u) - Math.sin(u * Math.PI) * 26;
+    if (u > 0.8) R.recorte([0, 0, 319, Math.round(y) - 2]);
+    T.c_ficha(R, Math.round(x + mece), y, t, { color: 'negra', escala: 2, dir: -1, salto: 0 });
+    R.recorte(null); }
   T.estudioDelante(R, t, { camara: 'mesa' });
 };
 

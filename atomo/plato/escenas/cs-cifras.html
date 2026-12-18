@@ -17,8 +17,9 @@
 //    «colored fleet» las fichas de todos los colores se apilan detrás; en «Not just» Atom entra y barre los botes y
 //    las fichas de colores se van: queda la fila roja, que brilla en «red flag».
 // 3. «but every source agrees it was the largest pirate force of its time, and that she was running it»: la mesa del
-//    estudio de cerca; la fila roja, corta, sigue siendo la mayor de la mesa al lado de dos filitas de otras bandas;
-//    Atom (a escala 2) abre los brazos en «largest», trae la ficha capitana y la pone en el centro en «running it»,
+//    estudio de cerca; la fila roja, corta, sigue siendo la mayor de la mesa al lado de dos filitas de otras bandas
+//    (detrás y más arriba: dos fichas negras a la izquierda y tres azules a la derecha, que se mecen); en «largest» la
+//    fila roja salta en ola y brilla mientras las filitas encogen y se apagan; Atom (a escala 2) abre los brazos en «largest», trae la ficha capitana y la pone en el centro en «running it»,
 //    donde se ilumina bajo la lámpara.
 import * as T from '/atomo/plato/escenas/cs-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
@@ -80,9 +81,16 @@ const p2 = (t) => {
 const p3 = (t) => {
   const g = T.estudio(R, t, { encuadre: 'estudio', camara: 'mesa' });
   const m = g.mesa ?? [60, 60, 260, 150], y0 = m[3] ?? 150, cxm = Math.round((m[0] + m[2]) / 2);
-  // la fila roja delante
+  // detrás, más arriba en la mesa, dos filitas cortas de otras bandas: dos fichas negras a la izquierda y tres azules a la
+  // derecha, asomando entre los huecos de la fila roja; se mecen un poco y en «largest» encogen y se apagan (escala en
+  // pasos de 0,05 para no llenar la caché de lienzos de ficha)
+  const encoge = tramo(t, mayor, mayor + 0.5), sc = Math.round(lerp(1.15, 0.95, encoge) * 20) / 20, luzB = lerp(0.95, 0.6, encoge);
+  [[-92, -22, 'negra'], [-77, -23, 'negra'], [28, -22, 'azul'], [42, -24, 'azul'], [56, -22, 'azul']].forEach(([dx, dy, col], i) =>
+    T.c_ficha(R, cxm + dx, y0 + dy, t, { color: col, escala: sc, dir: dx < 0 ? 1 : -1, luz: luzB, salto: t < mayor ? Math.max(0, Math.sin(t * 2.1 + i * 1.7) - 0.9) * 2 : 0 }));
+  // la fila roja delante: en «largest» da un saltito en ola, de un extremo al otro, y brilla ficha a ficha
   const xs = [-72, -48, -24, 24, 48, 72];
-  xs.forEach((dx, i) => T.c_ficha(R, cxm + dx, y0, t, { color: 'roja', escala: 1.6, brillo: t > mayor && t < mayor + 0.6 ? 1 : 0 }));
+  xs.forEach((dx, i) => { const k = tramo(t, mayor + i * 0.08, mayor + i * 0.08 + 0.45);
+    T.c_ficha(R, cxm + dx, y0, t, { color: 'roja', escala: 1.6, salto: k > 0 && k < 1 ? k : 0, brillo: k > 0 && t < mayor + 1.4 ? 1 - 0.4 * tramo(t, mayor + 0.9, mayor + 1.4) : 0 }); });
   // la ficha capitana: Atom la trae desde la izquierda y la pone en el centro en «running it»
   const trae = tramo(t, fuerza + 0.4, lleva), puesta = t >= lleva;
   const ax = Math.round(lerp(m[0] + 18, cxm - 22, trae));

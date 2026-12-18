@@ -16,7 +16,8 @@
 // 2. «the red flag…» INSERTO de lejos, a la tarde: entre el humo, las tres naves imperiales arrían la bandera y pliegan
 //    las velas una tras otra desde «wiped out»; entre el humo asoman velas rojas;
 // 3. «so the new viceroy…» la playa cerrada: Bai Ling llega por el camino con su quitasol y en «else» señala; un soldado
-//    clava la empalizada nueva estaca a estaca hasta «coast», otro trae las estacas;
+//    clava la empalizada nueva estaca a estaca hasta «coast», otro trae las estacas; arriba, cielo tramado con cirros,
+//    bruma y tres capas de cúmulos de tres tonos a tres velocidades, una bandada lejana y dos gaviotas que planean;
 // 4. «so that no rice…» la oficina de los pases, gris: un pirata llega con el saco vacío, el escribiente abre los brazos
 //    en «no rice» y el pirata se va en «from land»;
 // 5. «And in late 1809…» INSERTO en Macao: el bergantín portugués suelta las velas en «help» y sale; el oficial señala en
@@ -148,10 +149,90 @@ const p2 = (t) => {
   olas(t, 4, 'tarde');
 };
 
+// ── el cielo del plano 3: el decorado de la playa deja un degradado con el sol y dos nubecillas; encima, solo sobre lo
+//    que sigue siendo cielo (se reconoce comparándolo con el cielo del decorado), un cielo tramado: cirros en jirones,
+//    bruma baja, tres capas de cúmulos de tres tonos a tres velocidades y gaviotas. Las zonas de Atom y del año, limpias.
+const C3 = { hor: 62, sol: [110, 24], cielo: ['#3f86cc', '#69ade0', '#a4d2ea', '#d8ecef'], nube: ['#9ab6d2', '#d8e6f0', '#ffffff'] };
+// la misma mezcla que el decorado (para reproducir su cielo al píxel)
+const dmz = (c1, c2, a) => { const r1 = c1 & 255, g1 = (c1 >>> 8) & 255, b1 = (c1 >>> 16) & 255;
+  return (0xff000000 | (Math.round(b1 + (((c2 >>> 16) & 255) - b1) * a) << 16) | (Math.round(g1 + (((c2 >>> 8) & 255) - g1) * a) << 8) | Math.round(r1 + ((c2 & 255) - r1) * a)) >>> 0; };
+// cuánto se ve una nube o un cirro en (x, y): arriba (la franja del año) se adelgazan poco a poco, en todo el ancho, y
+// junto a la zona de Atom se deshacen en una rampa ancha (sin cortes verticales)
+const vis3 = (x, y) => Math.min(cl((y - 13) / 9), y > 50 ? 1 : cl((270 - x) / 34));
+// lo mismo para una nube entera: se va deshaciendo, toda a la vez, cuanto más se acerca a la zona de Atom
+const alfa3 = (x, w, yb) => yb >= 50 ? 1 : cl((272 - (x + w * 0.5)) / 40);
+let EXP3 = null, SKY3 = null, MK3 = null, NUB3 = null;
+const prepCielo3 = () => {
+  const { hor } = C3, N = hor * 320, cs = C3.cielo.map(hex), pasos = [];
+  EXP3 = new Uint32Array(N); SKY3 = new Uint32Array(N); MK3 = new Uint8Array(N); NUB3 = new Set(C3.nube.map(hex));
+  for (let i = 0; i < 12; i++) { const u = i / 11 * 3, j = Math.min(2, Math.floor(u)); pasos.push(dmz(cs[j], cs[j + 1], u - j)); }
+  const [sx, sy] = C3.sol;
+  for (let y = 0; y < hor; y++) { const u = Math.pow(y / (hor - 1), 0.85) * 11, j = Math.min(10, Math.floor(u)), f = u - j;
+    for (let x = 0; x < 320; x++) { const i = y * 320 + x; let c = f * 16 > B4[(y & 3) * 4 + (x & 3)] ? pasos[j + 1] : pasos[j];
+      EXP3[i] = c;
+      // el cielo nuevo: el mismo degradado con grano (motas del paso de al lado), más claro hacia el sol
+      const n = hh(x >> 1, y, 61); if (n > 0.94) c = pasos[Math.min(11, j + 2)]; else if (n < 0.04) c = pasos[Math.max(0, j - 1)];
+      SKY3[i] = c; } }
+  const halo = (A, r, c, a) => { for (let y = Math.max(0, sy - r); y <= Math.min(hor - 1, sy + r); y++) for (let x = Math.max(0, sx - r); x <= Math.min(319, sx + r); x++) { const d = Math.hypot(x - sx, y - sy); if (d < r) A[y * 320 + x] = dmz(A[y * 320 + x], c, a * (1 - d / r) ** 1.5); } };
+  halo(EXP3, 22, hex('#fff6d8'), 0.55);
+  // cirros: jirones finos y tramados, inclinados por el viento de altura
+  const cir = hex('#eef6f8'), cirS = hex('#b8d4ea');
+  for (let s = 0; s < 9; s++) { const x0 = rd(hh(s, 1, 62) * 300) - 30, L = 50 + rd(hh(s, 2, 62) * 70), y0 = 18 + rd(hh(s, 3, 62) * 26), sl = -0.06 - hh(s, 4, 62) * 0.06, g = 1 + (s % 2);
+    for (let x = Math.max(0, x0); x < Math.min(320, x0 + L); x++) { const u = (x - x0) / L, pr = Math.sin(u * Math.PI) ** 0.7, yc = y0 + (x - x0) * sl + Math.sin(x * 0.09 + s) * 1.2;
+      for (let dy = -g; dy <= g + 1; dy++) { const y = rd(yc + dy); if (y < 0 || y >= hor - 8) continue; const i = y * 320 + x, v = vis3(x, y);
+        const a = pr * (1 - Math.abs(dy - 0.5) / (g + 1.5)) * (0.55 + 0.45 * hh(x >> 2, s, 63)) * v;
+        if (dy === g + 1) { if (a * 0.5 > dith(x, y)) SKY3[i] = dmz(SKY3[i], cirS, 0.35); }
+        else if (a > dith(x, y)) SKY3[i] = dmz(SKY3[i], cir, 0.5 + 0.3 * a); } } }
+  // la bruma de la mar, tramada, que aclara los últimos píxeles hasta el horizonte
+  const br = hex('#e4f0f0'); for (let y = 46; y < hor; y++) for (let x = 0; x < 320; x++) { const a = ((y - 46) / (hor - 46)) ** 1.4 * (0.6 + 0.4 * Math.sin(x * 0.05 + y * 0.4)); if (a * 0.7 > dith(x, y)) SKY3[y * 320 + x] = dmz(SKY3[y * 320 + x], br, 0.45); }
+  // el sol con su halo más ancho y una corona tenue
+  halo(SKY3, 30, hex('#fff6d8'), 0.6);
+  for (let y = sy - 8; y <= sy + 8; y++) for (let x = sx - 8; x <= sx + 8; x++) { const d = Math.hypot(x - sx + 0.5, y - sy + 0.5), i = y * 320 + x;
+    if (d < 5.2) SKY3[i] = d < 2.2 && x <= sx && y <= sy ? hex('#ffffff') : hex('#fffbe6'); else if (d < 6.4) SKY3[i] = hex('#fff2c0'); else if (d < 7.6 && (x + y) % 2) SKY3[i] = hex('#fff4d0'); }
+};
+// un disco de nube solo sobre el cielo; tr: la mitad de abajo, tramada (pasa del tono al de debajo); a: bruma
+const disco3 = (cx, cy, r, c, tr = false, a = 0, al = 1) => { const B = R.buf, r2 = r * r;
+  for (let y = Math.max(0, Math.floor(cy - r)); y <= Math.min(C3.hor - 1, Math.ceil(cy + r)); y++) { const dy = y + 0.5 - cy;
+    for (let x = Math.max(0, Math.floor(cx - r)); x <= Math.min(319, Math.ceil(cx + r)); x++) { const dx = x + 0.5 - cx, i = y * 320 + x;
+      if (dx * dx + dy * dy > r2 || !MK3[i]) continue; const d = dith(x, y); if (vis3(x, y) * al <= d) continue;
+      if (tr && dy > r * 0.25 && d > 0.5) continue;
+      B[i] = a ? dmz(c, SKY3[i], a) : c; } } };
+// cúmulo de tres tonos (sombra, cuerpo, luz por arriba a la izquierda, del sol) con la base plana; ap < 1 lo aplasta
+const nube3 = (cx, cy, w, sem, ap, a) => { const C = C3.nube.map(hex), n = 3 + rd(w / 11), bolas = [], al = alfa3(cx, w, cy + w * 0.08 * ap);
+  for (let i = 0; i < n; i++) { const u = (i + 0.5) / n - 0.5, r = w * (0.14 + 0.16 * Math.cos(u * Math.PI) + 0.07 * hh(i, sem, 64)) * ap; bolas.push([cx + u * w * 0.86, cy - r * 0.45 + (hh(i, sem, 65) - 0.5) * w * 0.07, r]); }
+  for (const [x, y, r] of bolas) disco3(x + 1, y + 1.5, r, C[0], false, a, al);
+  for (const [x, y, r] of bolas) disco3(x, y, r, C[1], true, a, al);
+  for (const [x, y, r] of bolas) disco3(x - 1.2, y - 1.8, r * 0.6, C[2], true, a, al);
+  const yb = rd(cy + w * 0.08 * ap); for (let x = rd(cx - w * 0.44); x <= rd(cx + w * 0.44); x++) if (x >= 0 && x < 320 && yb < C3.hor && MK3[yb * 320 + x] && vis3(x, yb) * al > dith(x, yb)) R.buf[yb * 320 + x] = a ? dmz(C[0], SKY3[yb * 320 + x], a) : C[0]; };
+// las tres capas: [x de salida, y, ancho, velocidad (px/s), aplastado, bruma]; las bajas, pequeñas, lentas y veladas
+const NUB3C = [
+  [20, 52, 18, 1.2, 0.5, 0.45], [96, 55, 14, 1.2, 0.45, 0.5], [176, 51, 22, 1.2, 0.5, 0.45], [250, 54, 16, 1.2, 0.45, 0.5], [330, 52, 20, 1.2, 0.5, 0.45],
+  [40, 38, 32, 2.6, 0.7, 0.2], [150, 41, 28, 2.6, 0.65, 0.2], [230, 36, 34, 2.6, 0.7, 0.2], [330, 40, 30, 2.6, 0.7, 0.2],
+  [0, 32, 46, 4.4, 0.8, 0], [196, 30, 52, 4.4, 0.85, 0], [300, 33, 42, 4.4, 0.8, 0]];
+// una gaviota: alas en V que baten (s: tamaño 1 lejos, 2 cerca)
+const gav3 = (x, y, t, k, s, c, cS) => { x = rd(x); y = rd(y); const b = Math.sin(t * (s > 1 ? 6 : 9) + k * 1.9), up = b > 0.3 ? -1 : b < -0.3 ? 1 : 0;
+  R.pset(x, y, c); if (s > 1) R.pset(x, y + 1, cS);
+  for (let j = 1; j <= s + 1; j++) { const dy = j === 1 ? 0 : up * (j - 1) - (j === s + 1 && up === 0 ? 1 : 0); R.pset(x - j, y + dy, j === s + 1 ? cS : c); R.pset(x + j, y + dy, j === s + 1 ? cS : c); } };
+const cielo3 = (t) => {
+  if (!EXP3) prepCielo3();
+  const B = R.buf, { hor } = C3, [sx, sy] = C3.sol;
+  // lo que sigue siendo cielo del decorado (o sus nubecillas, o el sol) se cambia por el cielo nuevo
+  for (let y = 0; y < hor; y++) for (let x = 0; x < 320; x++) { const i = y * 320 + x, p = B[i];
+    const m = p === EXP3[i] || NUB3.has(p) || (Math.abs(x - sx) < 8 && Math.abs(y - sy) < 8);
+    MK3[i] = m ? 1 : 0; if (m) B[i] = SKY3[i]; }
+  // las nubes, de la capa de lejos a la de cerca
+  NUB3C.forEach(([x0, y, w, v, ap, a], j) => { const x = ((x0 + t * v) % 460 + 460) % 460 - 70; nube3(x, y + Math.sin(t * 0.3 + j) * 0.4, w, j * 7 + 3, ap, a); });
+  // una bandada lejana que cruza hacia la izquierda en V, y dos gaviotas cerca que planean en círculo sobre la bahía
+  const d = t - P3, gc = hex('#4a5a6e'), gS = hex('#2a3446');
+  for (let k = 0; k < 6; k++) { const fila = (k + 1) >> 1, lado = k % 2 ? 1 : -1; gav3(248 - d * 8 + fila * 5, 44 - d * 1.2 + fila * lado * 2.5, t, k, 1, gc, gS); }
+  for (let k = 0; k < 2; k++) { const w = t * 0.55 + k * Math.PI; gav3(70 + k * 40 + Math.cos(w) * 18, 36 + k * 4 + Math.sin(w) * 5, t, k + 7, 2, hex('#f6f6f2'), hex('#5a6878')); }
+};
+
 // ── 3 · La playa cerrada: el virrey Bai Ling llega y señala; dos soldados clavan la empalizada nueva en «sealing off» ─
 const p3 = (t) => {
   const o = { encuadre: 'playa', hora: 'dia' };
   T.costa(R, t, o);
+  cielo3(t);
   // la empalizada nueva, estaca a estaca (la última, en «coast»)
   const n = 7, hecho = (k) => tramo(t, P3 + 0.8 + k * ((COAST - P3 - 0.8) / n), P3 + 1.1 + k * ((COAST - P3 - 0.8) / n));
   for (let k = 0; k < n; k++) { const x = 100 + k * 13, u = hecho(k); if (u <= 0) continue; const h = rd(4 + 10 * ease(u)), y = 147;

@@ -15,6 +15,9 @@
 //    Atom, luciérnaga, baja de la ventana a la lupa y mira.
 // 2. «told her story in The Widow Ching, Pirate»: el cuento, como en sueños, en tinta sepia: el mar en la niebla y los
 //    tres juncos que salen uno tras otro en «told», «Widow» y «Pirate»; Atom, luciérnaga, se asusta con cada uno.
+//    La niebla va en bancos de tres tonos (luz arriba, cuerpo, panza en sombra) que se arrastran a tres velocidades y
+//    se desgarran en jirones donde sale cada junco; el primero se adivina desde el principio como una silueta sepia
+//    oscura a la derecha; delante, crestas de ola con espuma y salpicaduras, y gaviotas grandes en primer término.
 // 3. «and with the legend the numbers were repeated and grew»: Lantau de noche; la fila de siluetas sale y se alarga
 //    deprisa; Atom, en las rocas, las va señalando y en «grew» se marea.
 // 4. «Some say she commanded 1,800 ships and 80,000 pirates»: la biblioteca entera; del cuaderno sale el humo rojo y los
@@ -41,9 +44,100 @@ const p1 = (t) => {
   const a = tramo(t, crece, borges - 0.3);
   T.AT.luciernaga(R, Math.round(lerp(238, 214, a)), Math.round(lerp(58, 128, a) + Math.sin(t * 3) * 2), t, { dir: -1, cara: t > borges ? 'sorpresa' : 'normal', brillo: 0.6 });
 };
+// ── plano 2: la niebla del cuento ─────────────────────────────────────────────────────────────────────────────────
+const mez = (c1, c2, a) => { const r1 = c1 & 255, g1 = (c1 >>> 8) & 255, b1 = (c1 >>> 16) & 255;
+  return (0xff000000 | (Math.round(b1 + (((c2 >>> 16) & 255) - b1) * a) << 16) | (Math.round(g1 + (((c2 >>> 8) & 255) - g1) * a) << 8) | Math.round(r1 + ((c2 & 255) - r1) * a)) >>> 0; };
+const BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], bay = (x, y) => (BAY[(y & 3) * 4 + (x & 3)] + 0.5) / 16;
+const NB = { luz: hex('#eeeee4'), cuerpo: hex('#c8ccc2'), panza: hex('#8e9892'), filo: hex('#fbfaf2'), sepia: hex('#4a3a2c'), sepiaS: hex('#33281e'),
+  ola: hex('#5e6c68'), olaS: hex('#46524e'), espuma: hex('#f4f4ec'), espumaS: hex('#c4cac2'), gav: hex('#f2f2ea'), gavS: hex('#8a928c'), gavK: hex('#2e3430'), pico: hex('#d8a040') };
+// un pixel de niebla mezclado (con su trama) si cae dentro del lienzo
+const nPix = (x, y, col, a) => { if (x < 0 || x > 319 || y < 0 || y > 179 || a <= 0) return; const q = Math.floor(a * 4 + bay(x, y)) / 4; if (q > 0) R.pset(x, y, mez(R.pget(x, y), col, Math.min(0.92, q))); };
+// los huecos que se abren en la niebla alrededor de cada junco que sale (1: niebla entera; 0: hueco)
+const hueco = (x, y, jn) => { let f = 1; for (const j of jn) { if (j.e <= 0.02) continue; const cx = j.x, cy = j.y - 40 * j.s, rx = 62 * j.s * (0.3 + 0.7 * j.e), ry = 50 * j.s * (0.3 + 0.7 * j.e);
+  const d = Math.hypot((x - cx) / rx, (y - cy) / ry); f = Math.min(f, Math.max(0, Math.min(1, (d - 0.75) / 0.45))); } return f; };
+// los bancos: [centro y, alto, velocidad px/s, largo, fuerza, semilla]; de lejos (lentos, finos) a cerca (rápidos, gruesos)
+const BANCOS = [[38, 7, 1.2, 170, 0.42, 8], [54, 10, 1.6, 220, 0.5, 1], [68, 12, 2.4, 200, 0.58, 2], [82, 13, 1.9, 180, 0.6, 3],
+  [95, 14, 4.2, 230, 0.66, 4], [107, 16, 3.6, 190, 0.7, 5], [119, 16, 6.8, 240, 0.68, 6], [131, 12, 6.0, 160, 0.58, 7]];
+function nieblaBancos(t, jn) {
+  for (const [yc, hb, v, len, A, sm] of BANCOS) {
+    const W = 320 + len, x0 = ((sm * 137 + t * v) % W + W) % W - len;
+    for (let k = 0; k < 2; k++) {   // cada banco vuelve a entrar por la izquierda cuando sale por la derecha
+      const xs = x0 - k * W; if (xs > 320 || xs + len < 0) continue;
+      for (let x = Math.max(0, Math.ceil(xs)); x < Math.min(320, xs + len); x++) {
+        // el lomo, en bollos redondos de dos tamaños (como cúmulos tumbados) que se hinchan despacio
+        const uu = x - xs, ta = Math.pow(Math.sin(Math.PI * uu / len), 0.5), L1 = 26 + sm * 3, L2 = 11 + sm,
+          bump = 0.3 + 0.5 * Math.abs(Math.sin(Math.PI * uu / L1 + sm)) ** 0.6 + 0.2 * Math.abs(Math.sin(Math.PI * uu / L2 + sm * 2 + t * 0.15)) ** 0.7;
+        const yT = Math.round(yc - hb * bump * ta), yB = Math.round(yc + 1 + hb * 0.22 * ta * (0.6 + 0.4 * Math.sin(uu * 0.06 + sm + t * 0.3)));
+        if (yB <= yT) continue;
+        for (let y = yT; y <= yB; y++) { if (x > 268 && y < 48) continue;   // la esquina de Atom, tranquila
+          const rel = (y - yT) / (yB - yT + 0.01), h = hueco(x, y, jn); if (h <= 0) continue;
+          const col = y === yT ? NB.filo : rel < 0.3 ? NB.luz : rel < 0.74 ? NB.cuerpo : NB.panza;
+          nPix(x, y, col, A * Math.min(1, ta * 1.4) * h * (y === yT ? 0.8 : 1)); } } } }
+  // los jirones que se desgarran en el borde de cada hueco y se van hacia fuera, enroscándose
+  for (const [i, j] of jn.entries()) { if (j.e <= 0.02 || j.e >= 0.98) continue; const cx = j.x, cy = j.y - 40 * j.s, rx = 62 * j.s * (0.3 + 0.7 * j.e), ry = 50 * j.s * (0.3 + 0.7 * j.e);
+    for (let k = 0; k < 7; k++) { const a0 = k * 0.9 + i * 1.3 + t * 0.25, r = 0.85 + j.e * 0.35, n = 7 + (k % 3) * 3;
+      for (let m = 0; m < n; m++) { const a = a0 + m * 0.045 * (k % 2 ? 1 : -1), rr = r + m * 0.02;
+        const X = Math.round(cx + Math.cos(a) * rx * rr), Y = Math.round(cy + Math.sin(a) * ry * rr * 0.8);
+        nPix(X, Y, m < 2 ? NB.filo : NB.luz, (1 - j.e) * 0.9 * (1 - m / n)); } } }
+}
+// el primer junco se adivina desde el principio: una silueta sepia oscura (casco, tres velas de listones, palos) que
+// se va borrando cuando el junco de verdad sale de la niebla
+function siluetaJunco(t, j) {
+  const a = 0.52 * (1 - Math.min(1, j.e / 0.45)); if (a <= 0.02) return;
+  const s = j.s, x = j.x, yw = j.y + Math.sin(t * 1.1 + 12) * 0.9, d = -1, rol = Math.sin(t * 0.8 + 24) * 0.025;
+  const P = (U, V) => [x + U * d * s - V * rol * s * d, yw + V * s];
+  const velas = [[-20, 16, -18, -86, -80], [20, 44, -16, -64, -58], [-50, -28, -16, -54, -50]];   // U0, U1, V abajo, V arriba (popa), V arriba (proa)
+  const x0 = Math.floor(x - 60 * s), x1 = Math.ceil(x + 60 * s), y0 = Math.floor(yw - 90 * s), y1 = Math.ceil(yw + 2);
+  for (let y = y0; y <= y1; y++) for (let X = x0; X <= x1; X++) {
+    const U = (X - x) / (s * d), V = (y - yw) / s; let c = null;
+    if (V >= -12 && V <= 0) { const lim = 52 - (V + 12) * 0.6; if (Math.abs(U) <= lim + (U > 0 ? (-V - 6) * 0.9 : 0)) c = V < -9 ? NB.sepiaS : NB.sepia; }
+    for (const [u0, u1, vb, vt0, vt1] of velas) { if (U < u0 || U > u1) continue; const f = (U - u0) / (u1 - u0), vt = vt0 + (vt1 - vt0) * f;
+      if (V <= vb && V >= vt + Math.sin(f * 3.1) * 2) c = (Math.round(V) % 9 === 0 || Math.abs(U - u1) < 1.2) ? NB.sepiaS : NB.sepia; }
+    for (const [u, ht] of [[0, 92], [32, 68], [-40, 58]]) if (Math.abs(U - u) < 0.9 / s && V <= -10 && V >= -ht) c = NB.sepiaS;
+    if (c !== null) nPix(X, y, c, a * (0.7 + 0.3 * Math.min(1, -V / 30)) * (0.75 + 0.25 * Math.sin(y * 0.7 + X * 0.05 - t * 2))); }   // la niebla que pasa por delante a hilos
+}
+// las crestas del oleaje delante: más anchas y más rápidas cuanto más cerca, con su seno oscuro, la espuma blanca en el
+// filo, la espuma que se queda detrás y, de vez en cuando, una salpicadura
+function crestas(t) {
+  const libre = (x, y) => !(x >= 230 && x <= 258 && y >= 150 && y <= 168) && !(x >= 8 && x <= 32 && y >= 134 && y <= 166) && !(x >= 146 && x <= 176 && y >= 108 && y <= 140);
+  for (let f = 0; f < 6; f++) {
+    const yb = 138 + f * 7 + f * f * 0.4, w = 9 + f * 3, hh = 1.2 + f * 0.55, v = 6 + f * 3.2, sep = 58 + f * 10, n = Math.ceil(340 / sep) + 1;
+    for (let m = 0; m < n; m++) {
+      const cx = (((m * sep + f * 23 + t * v) % (n * sep)) + n * sep) % (n * sep) - 20 + Math.sin(m * 2.3 + f) * 8, vive = 0.75 + 0.25 * Math.sin(t * 1.7 + m * 1.9 + f);
+      for (let dx = -w; dx <= w; dx++) { const X = Math.round(cx + dx), q = 1 - (dx / w) ** 2, Y = Math.round(yb - hh * q * vive + (dx > 0 ? dx * 0.08 : 0));
+        if (X < 0 || X > 319 || Y > 179 || !libre(X, Y)) continue;
+        nPix(X, Y + 1, NB.olaS, 0.5 * q); nPix(X, Y + 2, NB.ola, 0.35 * q);
+        if (q > 0.25) nPix(X, Y, NB.espuma, 0.95 * Math.min(1, q * 1.6)); else nPix(X, Y, NB.espumaS, 0.6);
+        if (q > 0.55 && dx < 0) nPix(X, Y - 1, NB.espuma, (q - 0.5) * 1.4);
+        // la espuma que queda detrás, a puntos
+        if (dx < -w * 0.3 && bay(X + m, Y) < 0.22) nPix(X - 4, Y + 3, NB.espumaS, 0.7); }
+      // la salpicadura: unas gotas que suben y caen cuando la cresta rompe
+      const ph = (t * 0.9 + m * 0.37 + f * 0.21) % 1.6;
+      if (f >= 2 && ph < 0.6) for (let g = 0; g < 4; g++) { const gx = Math.round(cx - w * 0.3 + g * 2.5 - ph * 4), gy = Math.round(yb - hh - ph * 10 * (1 - ph) * 2.2 - g % 2);
+        if (gx >= 0 && gx < 320 && libre(gx, gy)) nPix(gx, gy, NB.espuma, 0.9 - ph); } } }
+}
+// dos gaviotas grandes en primer término que cruzan por delante de la niebla aleteando, y una que planea
+function gaviotasCerca(t) {
+  [[0, 66, 17, 0.9, 0], [1, 84, 13, 1.0, 1.7], [2, 100, 10, 0.8, 3.1]].forEach(([k, y0, ab, vv, fz]) => {
+    const W = 380, x = 340 - (((t * 16 * vv + k * 150) % W) + W) % W, y = Math.round(y0 + Math.sin(t * 0.8 + k) * 3);
+    if (x < -14 || x > 334) return; const X = Math.round(x), planea = k === 2, al = planea ? 0.15 : Math.sin(t * 7 + fz), m = Math.round(ab / 2);
+    for (let i = 1; i <= m; i++) { const lv = Math.round(-al * i * 0.55 + (i > m * 0.6 ? al * (i - m * 0.6) * 0.5 : 0));
+      for (const sg of [-1, 1]) { const px = X + sg * i, c = i >= m - 1 ? NB.gavK : NB.gav; R.pset(px, y + lv, c); if (i < m - 1) R.pset(px, y + lv + 1, NB.gavS); } }
+    R.pset(X, y, NB.gav); R.pset(X + 1, y, NB.gav); R.pset(X - 1, y, NB.gav); R.pset(X, y + 1, NB.gavS); R.pset(X - 2, y, NB.gav); R.pset(X - 3, y, NB.pico); R.pset(X + 2, y + 1, NB.gavS); R.pset(X + 3, y + 1, NB.gavS);
+    // su sombra pálida que corre por el agua
+    const sy = 150 + k * 8; for (let i = -3; i <= 3; i++) nPix(X + i + 6, sy, NB.olaS, 0.25); });
+}
 const p2 = (t) => {
   const u = t < viuda ? lerp(0, 0.36, tramo(t, P2, viuda)) : t < pirata ? lerp(0.36, 0.7, tramo(t, viuda, pirata)) : lerp(0.7, 1, tramo(t, pirata, P3 - 0.4));
   T.barcoIngles(R, t, { encuadre: 'niebla', juncos: u, sombra: 0 });
+  // dónde va cada junco (lo mismo que calcula el decorado): x, agua, escala y cuánto ha salido (0–1)
+  const J = [[[160, 106, 0.3], [176, 113, 0.5]], [[300, 112, 0.42], [262, 124, 0.72]], [[30, 114, 0.48], [62, 127, 0.78]]];
+  const jn = J.map(([a, b], i) => { const e = Math.max(0, Math.min(1, u * 1.7 - [0.55, 0, 0.25][i])), v = e * e * (3 - 2 * e);
+    return { e, x: lerp(a[0], b[0], v), y: lerp(a[1], b[1], v), s: lerp(a[2], b[2], v) }; });
+  nieblaBancos(t, jn);
+  siluetaJunco(t, jn[1]);
+  crestas(t);
+  gaviotasCerca(t);
   T.barcoInglesDelante(R, t, { encuadre: 'niebla' });
   T.tinte(R, 22, 179, [170, 120, 70], 0.22);   // la tinta sepia del cuento
   // Atom luciérnaga en medio de la niebla: se vuelve hacia cada junco que sale, con un «!»

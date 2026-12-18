@@ -13,9 +13,10 @@
 // 1. [0–«so»] el estudio: Atom entra, señala el junco de tiza de la pizarra en «junk»; va a la ventana y tira del cordón
 //    de la persiana de bambú: sube en «sails», baja en «stiffened» y en «battens» GAG 2: de un tirón la persiana sube
 //    de golpe, rebota y se convierte en una vela roja de listones con su palo; Atom se queda boquiabierto;
-// 2. [«so»–«And its hull»] el junco grande en la mar gris con viento: en «fold up» las velas se pliegan listón a listón
-//    como la persiana (dos marineros tiran de las drizas); en «wind turns rough» rachas y rociones; en «keep their shape»
-//    se vuelven a desplegar y en «torn» una vela rota sigue tensa;
+// 2. [«so»–«And its hull»] la mar gris abierta: nuestro junco grande de costado, muy a la izquierda y cerca (escala 1,32),
+//    y a la derecha otro junco de la flota que se acerca y cierra el cuadro; en medio, la flota lejana. En «fold up» las
+//    velas de los dos se pliegan listón a listón como la persiana (dos marineros tiran de las drizas); en «wind turns
+//    rough» rachas y rociones que saltan de la proa; en «keep their shape» se despliegan y en «torn» una vela rota sigue tensa;
 // 3. [«And its hull»–«the others»] la maqueta en corte: en «divided» brillan los tabiques uno a uno; en «solid walls»
 //    Atom golpea con los nudillos un tabique; en «floods» entra agua en la bodega de proa y el barco sigue a flote;
 // 4. [«the others»–fin] la cubierta del mercante europeo: un carpintero mira pasar un junco por la borda; en «centuries»
@@ -85,30 +86,34 @@ const p1 = (t) => {
   T.estudioDelante(R, t, o);
 };
 
-// 2 · el junco grande en la mar gris: las velas se pliegan como la persiana y aguantan rotas
+// 2 · el junco grande de costado, muy a la izquierda y cerca, en la mar gris abierta; la flota cierra a la derecha
 const p2 = (t) => {
-  const o = { encuadre: 'flota', camara: 'cerca', hora: 'gris', x: -400 };
+  const o = { encuadre: 'flota', camara: 'general', hora: 'gris', n: 0.55 };
   T.costa(R, t, o);
   const racha = Math.max(0, Math.min(1, tramo(t, wind - 0.4, wind) - tramo(t, keep, keep + 0.6)));
   let pl = ease(tramo(t, fold, blind + 0.3)) * 0.82;
   if (t > keep) pl = 0.82 * (1 - ease(tramo(t, keep, shape + 0.4)));
-  const x = 160, agua = 136 + Math.round(Math.sin(t * 0.9) * 1);
-  const r = T.c_junco(R, x, agua, t, { escala: 1, dir: 1, luz: 'gris', estela: 1, pliega: pl, inclina: -0.04 * racha + Math.sin(t * 3) * 0.01 * racha, k: 7 });
+  // a la derecha, un junco de la flota que se acerca y cierra el cuadro (por delante de los lejanos, detrás del nuestro)
+  const xb = Math.round(lerp(318, 280, tramo(t, P2, P3))), ab = 160 + Math.round(Math.sin(t * 1.1 + 1) * 1);
+  T.c_junco(R, xb, ab, t, { escala: 0.8, dir: -1, luz: 'gris', estela: 0.8, pliega: pl * 0.8, inclina: -0.03 * racha, k: 19, gente: true });
+  // el nuestro, grande y de costado: proa a la derecha, cortado casi en el borde izquierdo
+  const x = 98, agua = 168 + Math.round(Math.sin(t * 0.9) * 1), S = 1.32;
+  const r = T.c_junco(R, x, agua, t, { escala: S, dir: 1, luz: 'gris', estela: 1, pliega: pl, inclina: -0.04 * racha + Math.sin(t * 3) * 0.01 * racha, k: 7 });
   // la vela rota de «torn»: un desgarrón en la mayor que aletea, y la vela sigue tensa
-  if (t > torn - 0.15) { const g = ease(tramo(t, torn - 0.15, torn + 0.2)), tx = x - 26, ty = agua - 70, n = Math.round(g * 16);
-    for (let i = 0; i < n; i++) { const yy = ty + i, xx = tx + Math.round(i * 0.6 + ((i * 7) % 3) - 1), w = 1 + Math.round(Math.sin(i / 16 * Math.PI) * 2); for (let q = 0; q <= w; q++) R.pset(xx + q, yy, q % 2 ? K('#9aa4ac') : K('#7a848c')); R.pset(xx - 1, yy, K('#3a1410')); R.pset(xx + w + 1, yy, K('#3a1410')); }
-    if (g >= 1) { const fl = Math.round(Math.sin(t * 16) * 3); R.poligono([[tx + 4, ty + 4], [tx + 12 + fl, ty + 7], [tx + 5, ty + 12]], K('#a8301c')); R.linea(tx + 4, ty + 4, tx + 12 + fl, ty + 7, K('#e06040')); R.pset(tx + 12 + fl, ty + 7, K('#3a1410')); } }
-  // dos marineros tiran de las drizas mientras pliegan
-  const sx = [146, 170];
-  sx.forEach((px, i) => { const su = r.sueloEn ? r.sueloEn(px + 7) : r.cubierta, tirando = (t > fold - 0.1 && t < blind + 0.4) || (t > keep - 0.1 && t < shape + 0.5), h = tirando && Math.sin(t * 7 + i * 2) > 0 ? 3 : 0;
+  if (t > torn - 0.15) { const g = ease(tramo(t, torn - 0.15, torn + 0.2)), tx = x - 34, ty = agua - 92, n = Math.round(g * 20);
+    for (let i = 0; i < n; i++) { const yy = ty + i, xx = tx + Math.round(i * 0.6 + ((i * 7) % 3) - 1), w = 1 + Math.round(Math.sin(i / 20 * Math.PI) * 3); for (let q = 0; q <= w; q++) R.pset(xx + q, yy, q % 2 ? K('#9aa4ac') : K('#7a848c')); R.pset(xx - 1, yy, K('#3a1410')); R.pset(xx + w + 1, yy, K('#3a1410')); }
+    if (g >= 1) { const fl = Math.round(Math.sin(t * 16) * 3); R.poligono([[tx + 5, ty + 5], [tx + 15 + fl, ty + 9], [tx + 6, ty + 15]], K('#a8301c')); R.linea(tx + 5, ty + 5, tx + 15 + fl, ty + 9, K('#e06040')); R.pset(tx + 15 + fl, ty + 9, K('#3a1410')); } }
+  // dos marineros en el combés tiran de las drizas mientras pliegan
+  const tope = r.tope ?? [x - 4, agua - 130];
+  [[88, 0], [112, 1]].forEach(([px, i]) => { const su = r.sueloEn ? r.sueloEn(px + 7) : r.cubierta, tirando = (t > fold - 0.1 && t < blind + 0.4) || (t > keep - 0.1 && t < shape + 0.5), h = tirando && Math.sin(t * 7 + i * 2) > 0 ? 3 : 0;
     const hx = px + (i ? -2 : 14), hy = su - 16 + h;
-    R.linea(hx, hy, x - 2, agua - 88, K('#4a3a2a'));
+    R.linea(hx, hy, tope[0], tope[1] + 6, K('#4a3a2a'));
     R.actor(i ? EL.pirataMujerCS : EL.pirataCS, px, su, t, { dir: i ? -1 : 1, sostiene: [hx, hy], sorpresa: racha > 0.5 && i === 0, enfado: racha > 0.5 && i === 1, sonrisa: t > torn + 0.4 }); });
-  // las rachas: rayas de viento y rociones que cruzan
+  // las rachas: rayas de viento y rociones que saltan de la proa
   if (racha > 0) { for (let k = 0; k < 16; k++) { const f = (t * 1.8 + k * 0.137) % 1, yy = 30 + (k * 37) % 120, xx = Math.round(330 - f * 360);
-      if (h01(k) < racha && !(xx > 270 && yy < 46)) R.linea(xx, yy, xx + 10 + (k % 3) * 4, yy, (xx + yy) % 2 ? K('#e8eef0') : K('#c0c8cc')); }
-    for (let k = 0; k < 6; k++) { const f = (t * 1.3 + k / 6) % 1; R.disco(Math.round(x + 50 - f * 80), Math.round(agua - 4 - Math.sin(f * Math.PI) * 14), 1 + (k % 2), K('#f0f6f8')); } }
-  T.costaDelante(R, t, { ...o, x: 160 });
+      if (h01(k) < racha && !(xx > 270 && yy < 46) && !(xx < 175 && yy < 22)) R.linea(xx, yy, xx + 10 + (k % 3) * 4, yy, (xx + yy) % 2 ? K('#e8eef0') : K('#c0c8cc')); }
+    const pr = r.proa ?? [x + 63, agua - 10];
+    for (let k = 0; k < 7; k++) { const f = (t * 1.3 + k / 7) % 1; R.disco(Math.round(pr[0] + 4 - f * 60), Math.round(agua - 6 - Math.sin(f * Math.PI) * 18), 1 + (k % 2), K('#f0f6f8')); } }
 };
 const h01 = (k) => { const s = Math.sin(k * 127.1) * 43758.5453; return s - Math.floor(s); };
 

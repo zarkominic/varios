@@ -20,8 +20,9 @@
 //    sampán vacío a la deriva con la red recogida; en «fisherman» otro sampán entra por la derecha con un pescador sin
 //    trabajo; en «took his place» salta al sampán vacío y coge la pértiga. Nada de horca.
 // 4. «so it was cheaper to buy peace and turn the strongest pirate into the hunter of the rest.» — la carta de cerca: la
-//    balanza baja del cielo, se asienta y en «peace» se inclina hacia el rollo sellado; Atom la mira; en «hunter» la
-//    ficha roja se da la vuelta hacia las otras fichas, da un saltito y brilla.
+//    balanza baja del cielo en diagonal desde la izquierda, meciéndose (sus platillos nunca entran en la zona de Atom),
+//    se asienta y en «peace» se inclina hacia el rollo sellado; Atom la mira; en «hunter» la ficha roja se da la vuelta
+//    hacia las otras fichas, da un saltito y brilla.
 // 5. «And that wasn't weakness, it was arithmetic.» — INSERTO sobre el tablero de nogal: llueven las cuentas una a una
 //    en su varilla del ábaco grande; Atom, de pie en la mesa, coloca la última en «arithmetic»: clic y destello.
 
@@ -179,7 +180,18 @@ const p3 = (t) => {
 const p4 = (t) => {
   const t0 = en('fijate', 0.6372), paz = en('fijate', 0.6935), cazador = en('fijate', 0.8052);
   const bal = t < paz ? 0.45 * ease((t - t0 - 0.05) / 1.1) : 0.45 + 0.55 * ease((t - paz) / 0.9);
-  const g = T.carta(R, t, { camara: 'cerca', balanza: bal });
+  // la carta sin su balanza: la balanza la bajo yo, en diagonal desde arriba a la izquierda, para que sus platillos no
+  // pasen nunca por la zona de Atom (x ≥ 278, y < 46): cuanto más alta va, más a la izquierda (36 px arriba del todo)
+  const g = T.carta(R, t, { camara: 'cerca' });
+  if (bal > 0) {
+    const [bx, by] = g.balanza, d = ease(bal / 0.35), bo = bal > 0.35 && bal < 0.45 ? Math.sin((bal - 0.35) / 0.1 * Math.PI) * 2 : 0;
+    const sb = 1.25 * g.escala(by), x = Math.round(bx - 36 * (1 - d) * (1 - d * 0.4));
+    // mientras baja se mece colgada (el balanceo se apaga al posarse); después se inclina hacia el rollo
+    const inc = 0.85 * ease((bal - 0.45) / 0.55) + 0.22 * (1 - d) * Math.sin(t * 4.2);
+    // la sombra en el papel crece y se oscurece según se acerca
+    if (d < 1) for (let i = -20; i <= 20; i++) osc(x + i * d, by, 0.25 * d, hex('#1a0f08'));
+    T.c_balanzaCS(R, x, Math.round(by - (1 - d) * 120 - bo), t, { inclina: inc, escala: sb });
+  }
   // las otras fichas sueltas, a la izquierda, y la roja que se vuelve hacia ellas
   const otras = [['verde', 62, 124], ['azul', 92, 116], ['blanca', 44, 138], ['amarilla', 112, 132]];
   for (const [c, x, y] of otras) T.c_ficha(R, x, y, t, { color: c, escala: 1.6 * g.escala(y), dir: 1, salto: t > cazador + 0.6 ? cl(Math.sin((t - cazador - 0.6 + x * 0.01) * 9) * 0.3) : 0 });
@@ -191,7 +203,7 @@ const p4 = (t) => {
   const ax = 206, ps = t > paz && t < paz + 1.6 ? 'senala' : t > cazador ? 'piensa' : 'quieto';
   sombra(ax - 7, 151, 11, 0.35);
   T.AT.atom(R, ax, 150, t, { pose: ps, dir: t > cazador - 0.3 ? -1 : 1, cara: t > paz ? 'sonrisa' : 'sorpresa', habla: 0 });
-  T.cartaDelante(R, t, { camara: 'cerca', balanza: bal });
+  T.cartaDelante(R, t, { camara: 'cerca' });
 };
 
 // ── 5 · INSERTO: las cuentas que vuelven al ábaco ───────────────────────────────────────────

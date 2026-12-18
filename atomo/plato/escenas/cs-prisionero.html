@@ -14,10 +14,14 @@
 //    cubierta, baja por la escala del portalón y salta a la lancha de siete marineros en «Glasspoole»;
 // 2. «took a small boat…» INSERTO: la lancha boga hacia Macao sobre el mar de día; en «Marquis of Ely» él se vuelve y
 //    señala el barco en el horizonte;
-// 3. «to fetch a pilot…» en la niebla: el práctico chino señala el rumbo en «pilot»; la silueta del Marquis se borra y
-//    Glasspoole mira a un lado y a otro con la mano de visera en «couldn't find»;
-// 4. «The pirates caught them.» INSERTO: la proa de un junco de velas rojas sale de la niebla; en «caught» un pirata les
-//    echa un cabo, la sombra de la vela los cubre y él levanta las manos (sin violencia);
+// 3. «to fetch a pilot…» PLANO GENERAL en la niebla: a la izquierda el Marquis GRANDE de costado, fondeado (velas,
+//    jarcia, farol de popa, reflejo), y abajo a la derecha la lancha que vuelve hacia él; el práctico chino señala el
+//    rumbo en «pilot»; desde ahí la niebla se traga el barco a jirones (bancos con relieve que pasan) y en «couldn't
+//    find» Glasspoole hace visera y mira a un lado y a otro; en «ship» ya no queda nada y sale el «?»;
+// 4. «The pirates caught them.» INSERTO: la proa de un junco de velas rojas sale de la niebla (bruma alta en tres capas
+//    con relieve, rayos del sol tapado, gaviotas pálidas, jirones delante de los juncos lejanos y sus reflejos; el mar
+//    gris con mar de fondo, reguero de brillos y crestas que rompen); en «caught» un pirata les echa un cabo, la sombra
+//    de la vela los cubre y él levanta las manos (sin violencia);
 // 5. «sleeping among families…» de noche en la cubierta: duerme en su estera junto a la familia; GAG 4: la gallina sale
 //    de la jaula y se le sube a la cabeza en «chickens»; en «demanded» un pirata lo despierta y en «ransom» le enseña la
 //    carta del rescate (sin letras), con la gallina aún en la cabeza;
@@ -26,8 +30,10 @@
 // 7. «But it gives you an idea…» la carta: Atom abre los brazos ante la costa llena de fichas en «what he saw»; en
 //    «ransom arrived» un sampán con el cofre sale de Macao hacia la flota roja;
 // 8. «partly in silver…» el puerto de Cantón: la plata en la balanza en «silver», los fardos en «goods»; GAG 5: el
-//    catalejo pasa de mano en mano y Atom, al mirar, solo ve una ceja enorme (el pirata mira por el otro lado);
-// 9. «and Glasspoole went home…» de vuelta en la cubierta del Marquis: salta la borda, los marineros lo celebran y en
+//    catalejo pasa de mano en mano; Atom mira y el pirata, con un pasito, se pone en la otra punta mirando por la lente;
+//    en «telescope» Atom da un respingo y en el círculo del catalejo sale la cabeza chibi del pirata, sonriendo;
+// 9. «and Glasspoole went home…» de vuelta en la cubierta del Marquis (cielo con nubes de tres tonos a tres velocidades,
+//    cirros tramados y gaviotas que cruzan por detrás de la jarcia): salta la borda, los marineros lo celebran y en
 //    «tell the world» escribe en su cuaderno; en «really like» les enseña el dibujo de un junco de vela roja.
 import * as T from '/atomo/plato/escenas/cs-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
@@ -93,15 +99,90 @@ const olas = (t, v, N) => {
     y += Math.max(2, rd(2 + p * 6)); }
 };
 const brillos = (t, cx) => { for (let k = 0; k < 26; k++) { const y = HZ + 2 + ((k * 13) % 70), x = rd(cx + Math.sin(k * 2.3 + t * 0.8) * (4 + (y - HZ) * 0.45)); if (Math.sin(t * 5 + k * 1.9) > 0.3) { R.pset(x, y, hex('#ffffff')); R.pset(x + 1, y, hex('#e4f6f8')); } } };
-// la niebla: bandas tramadas que se arrastran (densidad 0–1)
-const niebla = (t, y0, y1, d, v, col = '#dfe4e2') => { const c = hex(col);
-  for (let y = y0; y <= y1; y++) for (let x = 0; x < 320; x++) { const n = d * (0.55 + 0.45 * Math.sin((x + t * v) * 0.035 + y * 0.21) * Math.sin((x - t * v * 0.6) * 0.013 + y * 0.07)) * Math.sin(Math.PI * (y - y0) / (y1 - y0 + 1));
-    if (n > dith(x, y)) R.pset(x, y, mez(R.pget(x, y), c, 0.55)); } };
 // el Marquis pequeño en el horizonte (tres palos, vergas y la enseña)
 const marquisLejos = (x, y, t) => { const c = hex('#2e3440'), v = hex('#e8e4d8');
   R.poligono([[x - 13, y - 4], [x + 12, y - 5], [x + 10, y], [x - 11, y]], c); R.linea(x - 11, y - 3, x + 10, y - 3, hex('#b08a3a'));
   for (const [mx, h] of [[-6, 15], [1, 19], [7, 13]]) { R.linea(x + mx, y - 4, x + mx, y - 4 - h, c); for (const f of [0.45, 0.75]) R.linea(x + mx - 3, rd(y - 4 - h * f), x + mx + 3, rd(y - 4 - h * f), v); }
   R.linea(x - 12, y - 5, x - 18, y - 12, c); R.rect(x + 12, y - 9, x + 14, y - 8, hex('#c83a2a')); };
+
+// ── la niebla con relieve (planos 3 y 4): un ruido suave de 640 × 180 (tres octavas, repetible en x), y bancos tramados
+// que se arrastran con t: luz en el filo de arriba de cada banco, sombra en el de abajo ─────────────────────────────────
+const hh = (x, y, s) => { let n = (x * 374761393 + y * 668265263 + s * 1442695041) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
+let RUIDO = null;
+const ruido = () => { if (RUIDO) return RUIDO; const W = 640, H = 180, N = new Float32Array(W * H), sv = (u) => u * u * (3 - 2 * u);
+  for (const [cw, ch, wg, sem] of [[64, 20, 0.55, 71], [32, 9, 0.3, 72], [10, 4, 0.15, 73]]) { const nx = W / cw;
+    for (let y = 0; y < H; y++) { const fy = y / ch, iy = Math.floor(fy), vy = sv(fy - iy);
+      for (let x = 0; x < W; x++) { const fx = x / cw, ix = Math.floor(fx), vx = sv(fx - ix), i0 = ix % nx, i1 = (ix + 1) % nx;
+        const a = hh(i0, iy, sem), b = hh(i1, iy, sem), c = hh(i0, iy + 1, sem), d = hh(i1, iy + 1, sem);
+        N[y * W + x] += wg * ((a + (b - a) * vx) * (1 - vy) + (c + (d - c) * vx) * vy); } } }
+  return (RUIDO = N); };
+// un banco de niebla entre y0 e y1 que se arrastra a v px/s; perfil(y) dice cuánto tapa en cada fila (0–1); calma: la
+// zona de Atom y la barra del año, más ralas
+const bruma = (t, y0, y1, dens, v, perfil, col, colL, colS, sem = 0) => { const N = ruido(), ox = Math.floor((((t * v + sem * 97) % 640) + 640) % 640);
+  const C = hex(col), CL = hex(colL), CS2 = hex(colS);
+  for (let y = Math.max(0, y0); y < Math.min(180, y1); y++) { const pf = perfil(y), r = y * 640, ru = Math.max(0, y - 3) * 640, rb = Math.min(179, y + 3) * 640;
+    for (let x = 0; x < 320; x++) { const xx = (x + ox) % 640, n = N[r + xx]; let al = (pf + (n - 0.5) * 1.7) * dens;
+      if (x > 270 && y < 48) al *= 0.45; if (al < 0.06) continue; if (al > 0.92) al = 0.92;
+      const q = Math.floor(al * 4 + dith(x, y)) / 4; if (q <= 0) continue;
+      const c = N[rb + xx] - n > 0.035 ? CL : n - N[ru + xx] < -0.035 ? CS2 : C;
+      R.pset(x, y, mez(R.pget(x, y), c, q)); } } };
+// gaviotas pálidas que cruzan la niebla (aletean; fuera de la zona de Atom)
+const gaviotasNiebla = (t, n, y0, y1, col) => { const c = hex(col), cs = mez(c, K, 0.45);
+  for (let k = 0; k < n; k++) { const v = 7 + k * 2.3, x = rd(((30 + k * 113 + t * v) % 380) - 30), y = rd(y0 + ((k * 37) % (y1 - y0)) + Math.sin(t * 0.8 + k) * 3), b = Math.sin(t * 6.5 + k * 2.1) > 0 ? 1 : 0;
+    if (x > 266 && y < 50) continue; for (const s of [-1, 1]) { R.pset(x + s, y - b, cs); R.pset(x + 2 * s, y - 1, cs); R.pset(x + 3 * s, y - 1 + b, c); } R.pset(x, y, c); } };
+
+// ── el Marquis of Ely GRANDE, de costado, borrándose en la niebla (plano 3): casco negro con la faja ocre y las portas,
+// el castillo de popa con sus ventanas y el farol, tres palos con gavias y juanetes largados, las mayores aferradas,
+// el bauprés con sus foques, obenques y estays, la enseña; se pinta en un búfer y se funde con lo que hay detrás según
+// a (0: nítido, 1: ya no está), con un ruido que se arrastra para que se borre a jirones; y su reflejo en el agua ─────
+const MQB = R.nuevo();
+const marquisGrande = (x0, yw, a, t) => {
+  const prev = R.usar(MQB); MQB.fill(0);
+  const CA = hex('#262a34'), CAL = hex('#3a404c'), FA = hex('#a8905a'), PO = hex('#15171c'), PA = hex('#3a3028'), JA = hex('#4c4a4c'), VE = hex('#e6e0d0'), VES = hex('#b8b2a2'), VEL = hex('#f6f2e6');
+  // el casco: el arrufo, la popa alta a la derecha, la roda a la izquierda
+  const borda = (x) => { const u = (x - x0) / 140; return rd(yw - 14 - 4 * Math.max(0, (u - 0.72) / 0.28) - 2 * Math.max(0, (0.12 - u) / 0.12)); };
+  for (let x = x0; x <= x0 + 142; x++) { const u = (x - x0) / 142, yb = rd(yw + 1 - Math.max(0, (0.08 - u) / 0.08) * 6 - Math.max(0, (u - 0.94) / 0.06) * 9), yt = borda(x) - (u > 0.78 ? 5 : 0);
+    for (let y = yt; y <= yb; y++) R.pset(x, y, y === yt ? CAL : CA);
+    const yf = borda(x) + 4; R.pset(x, yf, FA); R.pset(x, yf + 1, FA); if (u > 0.1 && u < 0.95 && (x - x0) % 9 < 3) { R.pset(x, yf + 4, PO); R.pset(x, yf + 5, PO); } }
+  // las ventanas del castillo de popa y la galería
+  for (let i = 0; i < 4; i++) { const wx = x0 + 120 + i * 5; R.rect(wx, yw - 21, wx + 2, yw - 19, hex('#8a8a7a')); }
+  R.linea(x0 + 118, yw - 17, x0 + 142, yw - 17, FA);
+  // el farol de popa, que parpadea en la niebla
+  { const fl = 0.7 + 0.3 * Math.sin(t * 7) * Math.sin(t * 2.3); R.linea(x0 + 142, yw - 23, x0 + 142, yw - 27, PA); R.rect(x0 + 141, yw - 30, x0 + 143, yw - 28, fl > 0.55 ? hex('#ffd890') : hex('#e8b060')); }
+  // el bauprés y el cable del ancla
+  const bx = x0 - 22, by = yw - 30; R.linea(x0 + 2, yw - 16, bx, by, PA); R.linea(x0 + 2, yw - 15, bx, by + 1, PA);
+  R.linea(x0 + 4, yw - 8, x0 - 8, yw + 1, JA);
+  // los tres palos: [x, alto]; las vergas con su vela (gavia y juanete largados, la mayor aferrada)
+  const PALOS = [[x0 + 36, 84], [x0 + 72, 92], [x0 + 108, 70]];
+  for (const [px, hgt] of PALOS) { const top = yw - 14 - hgt, sw = Math.sin(t * 0.9 + px) * 0.6;
+    // los obenques, de la cofa a la borda
+    for (const dx of [-9, -6, 6, 9]) R.linea(px, rd(top + hgt * 0.42), px + dx, borda(px + dx), JA);
+    R.linea(px, yw - 14, px, top, PA); R.linea(px + 1, yw - 14, px + 1, top + 6, PA);
+    const Y = [0.62, 0.38, 0.17].map((f) => rd(top + hgt * f)), W = [17, 14, 10].map((w) => rd(w * hgt / 92));
+    // la mayor aferrada: un rollo claro sobre la verga
+    R.linea(px - W[0], Y[0], px + W[0], Y[0], PA); R.linea(px - W[0] + 1, Y[0] - 1, px + W[0] - 1, Y[0] - 1, VES);
+    // la gavia y el juanete, hinchados por el poco viento
+    for (let k = 1; k < 3; k++) { const ya = Y[k], yb = Y[k - 1] - 1, wa = W[k], wb = W[k - 1] - 1;
+      R.linea(px - wa, ya, px + wa, ya, PA);
+      for (let y = ya + 1; y <= yb; y++) { const f = (y - ya) / (yb - ya), w = rd(wa + (wb - wa) * f), bo = rd(Math.sin(f * Math.PI) * (1.5 + sw));
+        for (let x = px - w; x <= px + w; x++) { const fx = (x - px + w) / (2 * w + 1); R.pset(x + bo, y, fx < 0.22 ? VES : fx > 0.8 ? VEL : (x + y) % 7 === 0 ? VES : VE); } } }
+    R.pset(px, top - 1, PA); }
+  // los estays y los foques del bauprés
+  R.linea(PALOS[0][0], yw - 14 - PALOS[0][1], bx, by, JA); R.linea(PALOS[0][0], rd(yw - 14 - PALOS[0][1] * 0.6), bx + 8, by + 3, JA);
+  R.poligono([[PALOS[0][0] - 3, rd(yw - 14 - PALOS[0][1] * 0.55)], [bx + 6, by + 1], [x0 + 6, yw - 17]], VES);
+  R.linea(PALOS[0][0], yw - 14 - PALOS[0][1], PALOS[1][0], yw - 14 - PALOS[1][1], JA); R.linea(PALOS[1][0], yw - 14 - PALOS[1][1], PALOS[2][0], yw - 14 - PALOS[2][1], JA);
+  // la enseña en el asta de popa, que ondea
+  { const ax = x0 + 144, ay = yw - 22; R.linea(ax, ay, ax + 3, ay - 12, PA); for (let i = 1; i <= 9; i++) { const oy = rd(Math.sin(i * 0.7 - t * 4) * i * 0.15); for (let j = 0; j < 6; j++) R.pset(ax + 3 + i, ay - 12 + j + oy, i < 4 && j < 3 ? hex('#3a4a8a') : hex('#b83a2a')); } }
+  R.usar(prev);
+  // se funde con lo de detrás: a jirones, con el ruido que se arrastra
+  const N = ruido(), ox = Math.floor((t * 9) % 640), x1 = Math.max(0, x0 - 26), x2 = Math.min(319, x0 + 158);
+  for (let y = Math.max(0, yw - 112); y <= yw + 1; y++) for (let x = x1; x <= x2; x++) { const c = MQB[y * 320 + x]; if (!c) continue;
+    const al = a + (N[y * 640 + ((x + ox) % 640)] - 0.5) * 0.9 + (yw - y) * 0.002; if (al >= 0.98) continue;
+    const q = Math.max(0, Math.floor(al * 5 + dith(x, y)) / 5); R.pset(x, y, mez(c, R.pget(x, y), Math.min(0.95, q))); }
+  // el reflejo en el agua: el casco del revés, roto por las olas
+  for (let y = yw + 2; y < yw + 18; y++) { const sy = 2 * yw - y + 1, f = (y - yw) / 18, wob = rd(Math.sin(y * 1.3 + t * 2.4) * (1 + f * 2));
+    for (let x = x1; x <= x2; x++) { const c = MQB[sy * 320 + x - wob]; if (!c || dith(x, y) < 0.35 + f * 0.4 || (y & 1)) continue; R.pset(x, y, mez(R.pget(x, y), c, (1 - a) * 0.45 * (1 - f))); } }
+};
 
 // ── 1 · el Marquis fondeado frente a Macao: Glasspoole cruza la cubierta, baja por la escala y salta a la lancha ─────
 const p1 = (t) => {
@@ -140,20 +221,27 @@ const p2 = (t) => {
   for (let k = 0; k < 10; k++) { const x = rd(LX + 58 + k * 6 + ((t * 16) % 6)), y = LA + 2 + (k % 3); if (x < 320) R.pset(x, y, hex('#e8f8fa')); }
 };
 
-// ── 3 · la niebla: el práctico señala el rumbo, el Marquis se borra, Glasspoole lo busca con la mano de visera ──────
+// ── 3 · la niebla: el práctico señala el rumbo, el Marquis grande se borra, Glasspoole lo busca con la visera ───────
+// PLANO GENERAL, otra cámara que el 2: a la izquierda el Marquis GRANDE de costado (x 10–170), fondeado, que se borra a
+// jirones; abajo a la derecha la lancha (x 190–290), que vuelve hacia él con el práctico a proa
 const p3 = (t) => {
-  const sombraM = 1 - tramo(t, COULDNT - 1.2, SHIP);
-  T.barcoIngles(R, t, { encuadre: 'niebla', juncos: 0, sombra: sombraM });
-  const LX = rd(144 + (t - P3) * 3), LA = 140, rema = 1 - tramo(t, COULDNT - 0.4, COULDNT + 0.2);
-  const lf = T.c_lancha(R, LX, LA, t, { dir: 1, remos: rema, farol: true, capa: 'fondo' });
-  // el práctico de Macao en la proa
-  const [qx, qy] = [LX + 36, lf.regala + 2];
-  R.actor(CS.pescadorCS, qx - 7, qy, t, { dir: 1, dedo: t > PILOT - 0.2 && t < COULDNT - 0.3, habla: t > PILOT && t < PILOT + 0.8 && Math.sin(t * 9) > 0, brazos: t > SHIP + 0.1, triste: t > SHIP + 0.1 });
-  // Glasspoole en la popa: mira adelante; en «couldn't find» hace visera y mira a un lado y a otro
-  const busca = t > COULDNT - 0.15, lado = busca ? (Math.floor((t - COULDNT) / 0.45) % 2 ? 1 : -1) : 1;
+  T.barcoIngles(R, t, { encuadre: 'niebla', juncos: 0, sombra: 0 });
+  // el Marquis: se ve al principio entre la bruma; desde «pilot» la niebla lo va tragando y en «ship» ya no está
+  const borra = ease(tramo(t, PILOT + 0.2, SHIP + 0.1));
+  marquisGrande(30, rd(122 + Math.sin(t * 0.7) * 0.8), 0.28 + borra * 0.8, t);
+  // los bancos de niebla que pasan por delante del barco, cada vez más espesos
+  bruma(t, 20, 132, 0.55 + borra * 0.55, 7, (y) => 0.38 - Math.abs(y - 84) / 120, '#d2dad8', '#e8ecea', '#aab6b6', 1);
+  gaviotasNiebla(t, 3, 52, 92, '#e4e8e6');
+  const LX = rd(244 - ease(tramo(t, P3, COULDNT)) * 12), LA = 162, rema = 1 - tramo(t, COULDNT - 0.4, COULDNT + 0.2);
+  const lf = T.c_lancha(R, LX, LA, t, { dir: -1, escala: 0.9, remos: rema, farol: true, capa: 'fondo' });
+  // el práctico de Macao en la proa: señala el rumbo hacia el barco en «pilot»; se encoge de hombros en «ship»
+  const [qx, qy] = [LX - 32, lf.regala + 2];
+  R.actor(CS.pescadorCS, qx - 7, qy, t, { dir: -1, dedo: t > PILOT - 0.2 && t < COULDNT - 0.3, habla: t > PILOT && t < PILOT + 0.8 && Math.sin(t * 9) > 0, brazos: t > SHIP + 0.1, triste: t > SHIP + 0.1 });
+  // Glasspoole en la popa: mira al barco; en «couldn't find» hace visera y mira a un lado y a otro
+  const busca = t > COULDNT - 0.15, lado = busca ? (Math.floor((t - COULDNT) / 0.45) % 2 ? 1 : -1) : -1;
   const [gx, gy] = lf.popa;
-  const r = R.actor(CS.glasspooleCS, rd(gx - 7), rd(gy), t, { dir: lado, sostiene: busca ? [rd(gx + 1 * lado), rd(gy - 23)] : undefined, sorpresa: t > SHIP - 0.1, habla: t > P3 + 0.3 && t < PILOT - 0.3 && Math.sin(t * 8) > 0 });
-  T.c_lancha(R, LX, LA, t, { dir: 1, remos: rema, farol: true, capa: 'frente' });
+  R.actor(CS.glasspooleCS, rd(gx - 7), rd(gy), t, { dir: lado, sostiene: busca ? [rd(gx + 1 * lado), rd(gy - 23)] : undefined, sorpresa: t > SHIP - 0.1, habla: t > P3 + 0.3 && t < PILOT - 0.3 && Math.sin(t * 8) > 0 });
+  T.c_lancha(R, LX, LA, t, { dir: -1, escala: 0.9, remos: rema, farol: true, capa: 'frente' });
   if (t > SHIP + 0.15) R.icono('?', rd(gx - 3), rd(gy - 40), hex('#fff4d0'), K);
   T.barcoInglesDelante(R, t, { encuadre: 'niebla' });
 };
@@ -161,13 +249,29 @@ const p3 = (t) => {
 // ── 4 · INSERTO: la proa del junco sale de la niebla; en «caught» les echan un cabo y él levanta las manos ──────────
 const p4 = (t) => {
   R.copiar(fondoMar('niebla'));
-  R.disco(200, 46, 9, hex('#e4e6e0')); R.disco(200, 46, 7, hex('#eeefe8'));
-  niebla(t, 50, 96, 0.8, 6, '#e2e6e2');
+  // el sol tapado: halo tramado y rayos pálidos que atraviesan la niebla y se mueven despacio
+  R.disco(200, 46, 20, (X, Y) => (dith(X, Y) < 0.3 ? mez(R.pget(X, Y), hex('#eef0ea'), 0.35) : R.pget(X, Y)));
+  R.disco(200, 46, 9, hex('#e4e6e0')); R.disco(200, 46, 7, hex('#eeefe8')); R.disco(198, 44, 3, hex('#fafaf4'));
+  for (let k = 0; k < 5; k++) { const an = 1.75 + (k - 2) * 0.22 + Math.sin(t * 0.3 + k) * 0.03;
+    for (let r = 14; r < 70; r++) { const x = rd(200 + Math.cos(an) * r), y = rd(46 + Math.sin(an) * r); for (let w = -1; w <= 1; w++) if (dith(x + w, y) < 0.32 * (1 - r / 70)) R.pset(x + w, y, mez(R.pget(x + w, y), hex('#f4f4ee'), 0.5)); } }
+  // la bruma alta en tres capas a tres velocidades: bancos con luz arriba y sombra abajo
+  bruma(t, 14, 70, 0.75, 3, (y) => 0.3 - Math.abs(y - 40) / 90, '#c6cecc', '#dfe4e2', '#9aa6a8', 2);
+  bruma(t, 40, 98, 0.85, 7, (y) => 0.42 - Math.abs(y - 76) / 60, '#d4dad8', '#eaeeec', '#a6b0b0', 3);
+  // el mar gris: mar de fondo (senos oscuros y lomos claros que avanzan), el reguero pálido del sol y las crestas
+  for (let y = HZ + 2; y < 180; y++) { const p = (y - HZ) / 88; for (let x = 0; x < 320; x++) { const s = Math.sin(x * (0.05 - p * 0.025) + y * (0.5 - p * 0.3) - t * 1.4 + Math.sin(x * 0.013 + y * 0.1) * 2);
+    if (s > 0.8 && dith(x, y) < (s - 0.8) * 3) R.pset(x, y, mez(R.pget(x, y), hex('#c4ccca'), 0.45)); else if (s < -0.75 && dith(x, y) < (-0.75 - s) * 3) R.pset(x, y, mez(R.pget(x, y), hex('#3e4c56'), 0.4)); } }
+  for (let k = 0; k < 34; k++) { const y = HZ + 2 + ((k * 13) % 72), x = rd(200 + Math.sin(k * 2.3 + t * 0.7) * (5 + (y - HZ) * 0.5)); if (Math.sin(t * 4 + k * 1.9) > 0.2) { R.pset(x, y, hex('#f4f6f0')); R.pset(x + 1, y, hex('#d8dedc')); } }
   olas(t, -6, true);
-  // dos juncos más, fantasmas en la niebla
+  // las crestas cercanas que rompen, con su brillo arriba y la sombra del seno debajo
+  for (let k = 0; k < 9; k++) { const y = 126 + (k * 11) % 50, w = 6 + (k % 3) * 3, x = rd(((k * 71 + t * (10 + k)) % 360) - 20), f = Math.sin(t * 2 + k) > 0;
+    R.linea(x, y + 1, x + w, y + 1, hex('#4a5862')); R.linea(x + 1, y, x + w - 1, y, hex('#dce2e0')); if (f) { R.pset(x + 2, y - 1, hex('#ffffff')); R.pset(x + w - 2, y - 1, hex('#eef2f0')); } }
+  // dos juncos más, fantasmas en la niebla, con su reflejo roto en el agua
+  for (const [jx, jy, w] of [[290, HZ + 6, 26], [22, HZ + 4, 18]]) for (let y = jy + 1; y < jy + 9; y++) for (let x = jx - w; x < jx + w; x += 2) if ((x + y + rd(t * 3)) % 5 === 0) R.pset(x + rd(Math.sin(y + t * 2)), y, mez(R.pget(x, y), hex('#7a5450'), 0.35));
   T.c_junco(R, 290, HZ + 6, t, { escala: 0.42, dir: -1, luz: 'niebla', lejos: 0.7, k: 5 });
   T.c_junco(R, 22, HZ + 4, t, { escala: 0.3, dir: 1, luz: 'niebla', lejos: 0.8, k: 9 });
-  niebla(t, 88, 120, 0.6, -9, '#d8dcd8');
+  gaviotasNiebla(t, 4, 30, 80, '#eef0ec');
+  // los jirones que pasan por delante de los juncos lejanos, más rápidos
+  bruma(t, 76, 128, 0.8, -11, (y) => 0.36 - Math.abs(y - 100) / 50, '#d8dedc', '#eef0ee', '#a2acac', 4);
   // el junco grande: llega despacio y se para junto a la lancha
   const llega = ease(tramo(t, P4 - 0.1, CAUGHT + 0.25)), JX = rd(lerp(268, 236, llega)), JA = 176;
   const rj = T.c_junco(R, JX, JA, t, { escala: 1.3, dir: -1, luz: 'niebla', lejos: 0.6 * (1 - llega), estela: 0.5 * (1 - llega), faroles: true, k: 1 });
@@ -190,7 +294,7 @@ const p4 = (t) => {
     R.pset(ex, ey, hex('#8a6a3a')); }
   // la sombra de la vela que los cubre
   const so = tramo(t, CAUGHT - 0.2, CAUGHT + 0.6) * 0.38; if (so > 0) for (let y = 100; y < 180; y++) for (let x = 0; x < 200 - (y - 100) * 0.5; x++) if (dith(x, y) < so * 1.6) R.pset(x, y, mez(R.pget(x, y), hex('#2a3038'), 0.32));
-  niebla(t, 150, 182, 0.7, 14, '#dde2de');
+  bruma(t, 148, 180, 0.8, 15, (y) => (y - 148) / 32 * 0.5 - 0.05, '#dde2de', '#f0f2ee', '#aab4b4', 5);
 };
 
 // ── 5 · de noche en la cubierta: duerme junto a la familia; GAG 4, la gallina en la cabeza; el rescate ──────────────
@@ -299,7 +403,7 @@ const p7 = (t) => {
   T.cartaDelante(R, t, { camara: 'general', flotas: 1 });
 };
 
-// ── 8 · el puerto de Cantón: la plata en la balanza, los fardos; GAG 5: el catalejo y la ceja enorme ─────────────────
+// ── 8 · el puerto de Cantón: la plata en la balanza, los fardos; GAG 5: el catalejo y el pirata en la otra punta ─────
 const fardo = (x, y, c) => { const A = hex(c), AS = mez(A, K, 0.35), AL = mez(A, hex('#ffffff'), 0.3); R.rect(x - 7, y - 9, x + 7, y, K); R.rect(x - 6, y - 8, x + 6, y - 1, A); R.rect(x - 6, y - 8, x + 6, y - 7, AL); R.rect(x - 6, y - 2, x + 6, y - 1, AS);
   for (let i = -5; i <= 5; i += 3) R.pset(x + i, y - 5, AL); R.linea(x - 2, y - 9, x - 2, y, hex('#c8a46a')); R.linea(x + 3, y - 9, x + 3, y, hex('#c8a46a')); };
 const p8 = (t) => {
@@ -318,38 +422,68 @@ const p8 = (t) => {
   const rc = chibi(CS.mercaderCantonCS, 179, 160, t, { dir: conCat ? -1 : 1, sostiene: lv < 1 || (conCat && pasa1 < 1) ? true : undefined, sonrisa: t > SILVER + 0.4, habla: t > P8 + 0.2 && t < SILVER - 0.4 && Math.sin(t * 9) > 0 });
   if (lv < 1) { const [mx, my] = rc.mano, ex = rd(lerp(mx + 1, 222, lv)), ey = rd(lerp(my, 124, lv) - Math.sin(lv * Math.PI) * 8);
     R.rect(ex - 3, ey - 2, ex + 3, ey + 1, K); R.rect(ex - 2, ey - 1, ex + 2, ey, hex('#d8dce4')); R.pset(ex - 1, ey - 1, hex('#ffffff')); }
-  // el pirata, que recibe el catalejo y luego se agacha a mirar por la punta
-  const mira = t > TELESCOPE + 0.7;
-  const rpi = chibi(CS.pirataCS, 152, 160, t, { dir: pasa2 < 1 ? 1 : -1, sostiene: pasa1 > 0 && pasa2 < 1 ? true : undefined, sonrisa: mira, habla: t > SILVER && t < GOODS && Math.sin(t * 8) > 0 });
-  // Atom, que lo recibe y se lo lleva al ojo
-  const ra = atom(132, 160, t, { dir: 1, pose: pasa2 > 0 ? 'sostiene' : t > SILVER && t < GOODS ? 'senala' : 'quieto', cara: t > TELESCOPE + 0.85 ? 'sorpresa' : 'normal' });
-  // el catalejo de mano en mano
+  // Atom, que recibe el catalejo y se lo lleva al ojo; en «telescope» da un respingo (un saltito, la sombra en el suelo)
+  const RS = TELESCOPE + 0.85, hop = rd(Math.sin(tramo(t, RS, RS + 0.4) * Math.PI) * 5);
+  sombra(132, 160, 6, 0.4);
+  const ra = T.AT.atom(R, 132, 160 - hop, t, { dir: 1, pose: pasa2 > 0 ? 'sostiene' : t > SILVER && t < GOODS ? 'senala' : 'quieto', cara: t > RS ? 'sorpresa' : 'normal' });
+  // el pirata: recibe el catalejo, se lo pasa a Atom y, con un pasito, se pone en la otra punta a mirar por la lente
+  const mira = tramo(t, TELESCOPE + 0.6, TELESCOPE + 0.8), PXm = rd(ra.mano[0] + 15), pxi = rd(lerp(152, PXm, ease(mira)));
+  const rpi = chibi(CS.pirataCS, pxi, 160, t, { dir: pasa2 < 1 ? 1 : -1, anda: mira > 0 && mira < 1, sostiene: pasa1 > 0 && pasa2 < 1 ? true : undefined, sonrisa: mira >= 1, habla: t > SILVER && t < GOODS && Math.sin(t * 8) > 0 });
+  // el catalejo de mano en mano; en el ojo de Atom, la otra punta pegada al ojo del pirata
   let cx, cy, an = 0;
   if (!conCat) cx = null;
   else if (pasa1 <= 0) { [cx, cy] = rc.mano; an = -0.3; }
   else if (pasa1 < 1) { cx = lerp(rc.mano[0], rpi.mano[0], pasa1); cy = lerp(rc.mano[1], rpi.mano[1], pasa1) - Math.sin(pasa1 * Math.PI) * 5; }
   else if (pasa2 <= 0) { [cx, cy] = rpi.mano; an = 0.2; }
   else if (pasa2 < 1) { cx = lerp(rpi.mano[0], ra.mano[0] + 12, pasa2); cy = lerp(rpi.mano[1], ra.mano[1], pasa2); }
-  else { cx = ra.mano[0] + 9; cy = ra.mano[1] - 3; an = 0.12; }
+  else { // del ojo de Atom (el ocular, junto a su mano) al ojo del pirata (el objetivo): 24 px de catalejo
+    const ox = ra.mano[0] - 5, oy = ra.mano[1] - 3, ex = rpi.cabeza[0] - 3, ey = rpi.cabeza[1] + 8; cx = (ox + ex) / 2; cy = (oy + ey) / 2; an = Math.atan2(ey - oy, ex - ox); }
   if (cx != null) T.c_gagCS(R, rd(cx), rd(cy), t, { tipo: 'catalejo', angulo: an, extiende: pasa2 >= 1 ? 1 : 0.4 });
   T.cantonDelante(R, t, { encuadre: 'puerto', camara: 'cerca', hora: 'dia' });
-  // lo que ve Atom: el círculo del catalejo con la ceja enorme del pirata, que sube y baja
-  const ve = tramo(t, TELESCOPE + 0.8, TELESCOPE + 0.95);
-  if (ve > 0) { const CX = 196, CY = 76, RR = rd(30 * ease(ve)), PI = hex('#e8b48a'), PS = hex('#c88a64'), CE = hex('#1c1424');
-    R.disco(CX, CY, RR + 3, K); R.disco(CX, CY, RR + 2, hex('#c8a040')); R.disco(CX, CY, RR, PI);
-    R.recorte([CX - RR, CY - RR, CX + RR, CY + RR]);
-    const sube = Math.sin(t * 9) > 0.2 ? 3 : 0, parp = (t * 1.7) % 1 < 0.12;
-    for (let x = -RR; x <= RR; x++) for (let y = -RR; y <= RR; y++) { if (x * x + y * y > RR * RR) continue; const X = CX + x, Y = CY + y;
-      const ceja = Math.abs(y + 12 + sube + x * x * 0.006) < 5 - Math.abs(x) * 0.08 && x > -26 && x < 24; const ojo = (x * x) / 260 + ((y - 6) * (y - 6)) / (parp ? 4 : 40) < 1;
-      if (ceja) R.pset(X, Y, (x + y * 3) % 4 === 0 ? hex('#3a2a3a') : CE); else if (ojo) { const d = Math.hypot(x - 2, y - 6); R.pset(X, Y, parp ? PS : d < 5 ? K : d < 9 ? hex('#5a3a22') : hex('#f4f0e8')); if (!parp && x === 0 && y === 3) R.pset(X, Y, hex('#ffffff')); }
-      else if (y > 14 || (x + y) % 7 === 0 && dith(X, Y) < 0.3) R.pset(X, Y, PS); }
-    R.recorte(null);
-    for (let k = 0; k < 360; k += 6) { const a = k * Math.PI / 180; R.pset(rd(CX + Math.cos(a) * (RR + 1)), rd(CY + Math.sin(a) * (RR + 1)), hex('#f0d070')); } }
+  // GAG 5, lo que ve Atom: en el círculo del catalejo, la cabeza chibi entera del pirata, que le mira de vuelta y sonríe
+  // (a su tamaño de siempre, sin ampliar); tres puntitos van del ocular al círculo
+  const ve = tramo(t, RS - 0.05, RS + 0.1);
+  if (ve > 0) { const CX = 176, CY = 92, RR = rd(15 * ease(ve));
+    TB.fill(0); const prev = R.usar(TB); const rh = R.actor(CS.pirataCS, 100, 60, t, { dir: -1, sonrisa: true, parpadea: true }); R.usar(prev);
+    const hx = rh.cabeza[0], hy = rh.cabeza[1] + 9;
+    R.disco(CX, CY, RR + 3, K); R.disco(CX, CY, RR + 2, hex('#c8a040')); R.disco(CX, CY, RR + 1, hex('#8a6420'));
+    for (let y = -RR; y <= RR; y++) for (let x = -RR; x <= RR; x++) { const d2 = x * x + y * y; if (d2 > RR * RR) continue; const X = CX + x, Y = CY + y;
+      // el fondo desenfocado: el cielo y el río de Cantón, con el borde que se oscurece
+      let c = rampa([hex('#bcdcf0'), hex('#9ccae4'), hex('#6aa8b8'), hex('#4a8a98')], (y + RR) / (2 * RR + 1), X, Y);
+      if (d2 > (RR - 3) * (RR - 3) && dith(X, Y) < 0.5) c = mez(c, K, 0.35);
+      const s = TB[(hy + y) * 320 + hx + x]; if (hy + y >= 0 && hy + y < 180 && s) c = s;
+      R.pset(X, Y, c); }
+    if (ve >= 1) { R.pset(CX - 9, CY - 9, hex('#ffffff')); R.pset(CX - 8, CY - 10, hex('#ffffff')); R.pset(CX - 10, CY - 7, hex('#e8f4ff')); }
+    for (let k = 0; k < 3; k++) { const u = (k + 1) / 4, px = rd(lerp(rd(cx) - 6, CX - RR, u)), py = rd(lerp(rd(cy) - 4, CY + RR * 0.6, u)); R.disco(px, py, 1, k === 1 ? hex('#f0d070') : hex('#fff4d0')); }
+  }
 };
 
 // ── 9 · de vuelta en la cubierta del Marquis: salta la borda, lo celebran y escribe en su cuaderno ───────────────────
+// el cielo del plano 9: nubes de tres tonos a tres velocidades, cirros tramados y gaviotas que cruzan; se pintan en un
+// búfer y solo entran donde se ve cielo (detrás de los palos, la jarcia y las vergas), nunca en la barra del año ni en
+// la zona de Atom
+const CB = R.nuevo();
+const NUBES9 = [[10, 38, 38, 1.1, 4], [150, 40, 36, 1.1, 4], [250, 36, 32, 1.1, 3], [80, 54, 30, 2.6, 3], [210, 58, 28, 2.6, 3], [40, 66, 22, 5, 2], [170, 70, 20, 5, 2], [290, 66, 18, 5, 2]];
+const cielo9 = (t) => {
+  const prev = R.usar(CB); CB.fill(0);
+  const C3 = [hex('#a8c4dc'), hex('#e4eef4'), hex('#ffffff')];
+  for (const [x0, y, w, v, n] of NUBES9) { const x = ((x0 + t * v) % 400 + 400) % 400 - 40;
+    for (let c = 0; c < 3; c++) for (let i = 0; i < n; i++) { const cx = x + (i / (n - 1 || 1) - 0.5) * w, rr = w / n * (1 - Math.abs(i / (n - 1 || 1) - 0.5) * 0.6) + 2;
+      R.disco(rd(cx + (c === 0 ? 1 : 0)), rd(y + (c === 0 ? 2 : c === 2 ? -1 : 0) - rr * 0.3), rd(c === 2 ? rr * 0.6 : rr), C3[c]); }
+    for (let i = -w / 2 - 2; i <= w / 2 + 2; i++) R.pset(rd(x + i), y + 1, C3[0]); }
+  // las gaviotas: cuatro que cruzan a distintas alturas y velocidades, aleteando
+  for (let k = 0; k < 4; k++) { const dir = k % 2 ? -1 : 1, v = (8 + k * 3) * dir, x = rd((((60 + k * 83 + t * v) % 380) + 380) % 380 - 30), y = rd(30 + k * 10 + Math.sin(t * 0.9 + k) * 3), b = Math.sin(t * 7 + k * 2) > 0 ? 1 : 0;
+    for (const s of [-1, 1]) { R.pset(x + s, y - b, hex('#3a4450')); R.pset(x + 2 * s, y - 1, hex('#3a4450')); R.pset(x + 3 * s, y - 1 + b, hex('#5a6470')); } R.pset(x, y, hex('#f4f4f0')); R.pset(x, y + 1, hex('#c8ccd0')); }
+  R.usar(prev);
+  for (let y = 16; y < 74; y++) for (let x = 0; x < 320; x++) { if (x > 270 && y < 50) continue; if (y < 22 && x < 176) continue;
+    const c = R.pget(x, y), r = c & 255, g = (c >> 8) & 255, b = (c >> 16) & 255; if (!(b > 150 && b > r + 40 && b >= g)) continue;
+    const n = CB[y * 320 + x]; if (n && !(y < 52 && x > 256 && dith(x, y) < (x - 256) / 14)) { R.pset(x, y, n); continue; }
+    // los cirros altos, tramados, que se arrastran despacio
+    const s = Math.sin(y * 0.55 + Math.sin(x * 0.03 + t * 0.06 + y * 0.1) * 2.2); if (y < 50 && s > 0.82 && dith(x, y) < (s - 0.82) * 2.4) R.pset(x, y, mez(c, hex('#ffffff'), 0.4)); }
+};
 const p9 = (t) => {
   T.barcoIngles(R, t, { encuadre: 'fondeado', camara: 'cerca' });
+  cielo9(t);
   const sube = tramo(t, P9 + 0.05, HOME - 0.35), salta = ease(tramo(t, HOME - 0.35, HOME + 0.05)), GX = 120;
   // los dos marineros que lo esperan y lo celebran en «home»
   const fiesta = t > HOME && t < HOME + 1.1, mira = t > TELL;

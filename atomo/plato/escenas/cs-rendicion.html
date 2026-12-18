@@ -28,7 +28,8 @@
 //    mira atrás a su flota; el niño dice adiós con la mano; en «something no one expected» ella se vuelve hacia delante y
 //    señala adelante; el remero rema.
 // 5. «She went in person to the residence of the viceroy, Bai Ling,» — la calle de Cantón de noche, con los faroles: ella
-//    cruza a buen paso seguida de una mujer y dos niñas; los dos del puesto de fideos se vuelven a mirarla al pasar.
+//    cruza a buen paso seguida de una mujer y dos niñas, escalonadas (la mujer detrás, las niñas delante y más abajo,
+//    cada una con su hueco); los dos del puesto de fideos se vuelven a mirarla al pasar.
 // 6. «in Canton, without her fleet accompanied only by women and children.» — el patio del virrey: las hojas de la
 //    puerta se abren; en «without her fleet» ella cruza el umbral alto y baja los escalones; en «women and children»
 //    entran detrás una mujer y un niño; los dos guardias bajan las lanzas y se miran («?»).
@@ -39,12 +40,17 @@
 // 8. «And she got almost everything she wanted, because the pirates who surrendered were pardoned,» — el salón de
 //    audiencias: Bai Ling tras su mesa se inclina hacia delante para escucharla; ella habla de pie en la alfombra; el
 //    escribiente toma nota en el estrado; en «pardoned» Bai Ling asiente despacio dos veces y ella hace una reverencia.
-// 9. «many of them kept their money, and Zhang Bao was given a post in the Imperial Navy,» — la mesa de la firma: Bai
-//    Ling, tras la mesa, estampa el sello de jade sobre el documento en «money», «Zhang Bao», «post» y «Navy», yendo de
-//    un sitio a otro; ella mira desde la derecha y sonríe; el escribiente, a la izquierda, sostiene el rollo.
+// 9. «many of them kept their money, and Zhang Bao was given a post in the Imperial Navy,» — INSERTO de la mesa de la
+//    firma desde arriba (los personajes fuera del cuadro, solo sus manos canónicas): la mano de Bai Ling (manga azul)
+//    moja el sello de jade en la caja de bermellón y lo estampa (cuadro rojo macizo con una flor de ciruelo en
+//    reserva, sin caracteres) en «money», «Zhang Bao», «post» y «Navy», de derecha a
+//    izquierda, con su sombra que se separa al levantarlo; el escribiente sujeta y tensa el rollo a la izquierda; la mano
+//    de ella, junto a su taza humeante, se adelanta tras el último sello y se apoya en el documento; la luz de la celosía
+//    se desliza por la mesa, con motas, y tiembla la llama del candil.
 // 10. «with a fleet of his own, to hunt down the ones who were left.» — INSERTO: un junco de guerra imperial con Zhang
 //    Bao de oficial (gorro con botón) en la popa alta; la tripulación iza las velas listón a listón; dos juncos imperiales
-//    lo siguen; en «hunt» señala el horizonte, donde asoma una vela roja que huye.
+//    lo siguen; en «hunt» señala el horizonte, donde, sola en el hueco entre el junco y el escolta de la derecha, huye
+//    un junco pequeño de velas rojas con su estela, que un destello de sol marca.
 
 import * as T from '/atomo/plato/escenas/cs-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
@@ -287,11 +293,13 @@ const p5 = (t) => {
   const vuelve1 = xc > 170, vuelve2 = xc > 196;
   actor(EL.campesinoCS, 247, 140, t, { dir: vuelve1 ? -1 : 1, sorpresa: vuelve1 && xc < 230, habla: !vuelve1 && Math.sin(t * 3) > 0 });
   actor(EL.mercader2CS, 290, 140, t, { dir: vuelve2 ? -1 : 1, sorpresa: vuelve2, sostiene: vuelve2 ? undefined : true });
-  // el grupo: ella delante, la mujer y las dos niñas detrás (las niñas, más cerca)
-  actor(EL.mujerFlotaCS, xc - 34, 150, t, { dir: 1, anda: true });
-  actor(EL.ninaPirataCS, xc - 20, 158, t, { dir: 1, anda: true });
-  actor(EL.nina2CS, xc - 46, 160, t, { dir: 1, anda: true, sonrisa: true });
-  actor(EL.chingCS, xc, 153, t, { dir: 1, anda: true });
+  // el grupo, escalonado para que de cada uno se vea cabeza y cuerpo: la mujer detrás (pies más arriba), ella delante y
+  // las dos niñas más cerca y más abajo, cada una en su hueco (≥ 18 px en x entre cuerpos de la misma fila); de atrás
+  // adelante
+  actor(EL.mujerFlotaCS, xc - 38, 146, t, { dir: 1, anda: true });
+  actor(EL.chingCS, xc, 151, t, { dir: 1, anda: true });
+  actor(EL.ninaPirataCS, xc - 19, 160, t, { dir: 1, anda: true });
+  actor(EL.nina2CS, xc - 57, 161, t, { dir: 1, anda: true, sonrisa: true });
   T.despuesDelante(R, t, { encuadre: 'calle' });
 };
 
@@ -360,42 +368,147 @@ const p8 = (t) => {
   for (const [x, d, k] of [[66, 1, 0], [242, -1, 1]]) { const r = actor(EL.guardiaCS, x, 156, t, { dir: d, sostiene: [x + (d > 0 ? 17 : -2), 140] }); lanza(r.mano[0], r.mano[1], 0, t, k); }
 };
 
-// ── 9 · la mesa de la firma: los cuatro sellos ──────────────────────────────────────────────
+// ── 9 · INSERTO: la mesa de la firma desde arriba; la mano de Bai Ling estampa los cuatro sellos ──────────────
+// (desde la revisión: antes era la cámara cerca del salón, con los personajes diminutos ante el biombo y la mano que no
+// se leía). Todo el cuadro es el tablero de palo rosa; los personajes quedan fuera y solo entran sus manos canónicas.
 const sellosT = [en('perdon', 0.4447), en('perdon', 0.5086), en('perdon', 0.6182), en('perdon', 0.6887)];
-const SITIOS = [[176, 140, 1], [188, 143, 1], [132, 145, -1], [160, 146, 1]];
-const selloJade = (x, y) => { R.rect(x - 3, y - 6, x + 3, y, K); R.rect(x - 2, y - 5, x + 2, y - 1, hex('#4aa07a')); R.rect(x - 2, y - 5, x - 2, y - 1, hex('#8ad0a8')); R.rect(x - 2, y - 1, x + 2, y - 1, hex('#c02a2a')); R.disco(x, y - 8, 2, K); R.pset(x, y - 8, hex('#6ac08a')); R.pset(x - 1, y - 9, hex('#8ad0a8')); };
+// dónde cae cada sello, de derecha a izquierda como se lee el documento: «money», «Zhang Bao», «post», «Navy»
+const SITIOS = [[218, 140], [180, 136], [138, 141], [98, 138]];
+const CAJA = [270, 150];   // la caja de bermellón donde moja el sello
+const P9 = { rosa: hex('#6a2c1c'), rosaL: hex('#8c4632'), rosaS: hex('#4a1c12'), rosaSS: hex('#2a100a'), papel: hex('#f2e8cc'), papelS: hex('#d8c8a2'),
+  papelL: hex('#fbf6e6'), tinta: hex('#221c22'), tintaG: hex('#6a5e62'), sello: hex('#c4281f'), selloL: hex('#e8503c'), selloS: hex('#8a1a14'),
+  jade: hex('#4aa07a'), jadeL: hex('#8ad0a8'), jadeS: hex('#2a6a4a'), bronce: hex('#a8783a'), bronceL: hex('#e0b060'), bronceS: hex('#5e3e18'),
+  porcel: hex('#eef0f0'), porcelS: hex('#c0c6d0'), azul: hex('#2e4e96'), luz: hex('#fff0c8'), llama: hex('#ffd860'), alf: hex('#5a1214'), oro: hex('#c89a3a'),
+  te: hex('#a8742a'), teL: hex('#d8a850'), azulL: hex('#5a7ac0'), seda: hex('#b8302a') };
+const MESA9 = R.nuevo(); let mesa9 = false;
+// lo fijo, una vez en su búfer: el tablero con tablas, vetas, nudos y la luz del candil; el canto y el faldón tallado; la
+// alfombra en sombra; la piedra de tinta, el pincel en su apoyo de jade, los libros cosidos, el candil, los rollos atados,
+// la taza de ella en su platillo, la caja de bermellón con su tapa y el documento con sus columnas de trazos (sin letras)
+const hornoMesa9 = () => {
+  const prev = R.usar(MESA9), P = P9, { rect, pset, linea, disco, anillo, poligono } = R;
+  for (let y = 0; y < 164; y++) { const p = Math.floor((y + 6) / 30), yb = (y + 6) % 30;
+    for (let x = 0; x < 320; x++) {
+      const g = Math.sin((y + Math.sin(x * 0.021 + p * 3) * 3.2 + Math.sin(x * 0.07 + p) * 0.8) * 1.25 + p * 5), n = hh(x >> 1, y, p + 31);
+      const nx = x - (60 + p * 97) % 300, ny = yb - 15, nudo = nx * nx / 30 + ny * ny < 5;
+      let c = yb === 0 ? P.rosaSS : yb === 1 ? P.rosaL : nudo ? P.rosaSS : g > 0.82 + (tr(x, y) - 0.5) * 0.2 ? P.rosaL : g < -0.84 ? P.rosaS : n > 0.93 ? P.rosaS : P.rosa;
+      if (nudo && nx * nx / 30 + ny * ny < 2) c = P.rosaS;
+      const d = Math.hypot((x - 214) * 0.8, y - 24) / 250; if (d * 0.6 > tr(x, y) * 0.9 + 0.08) c = mez(c, P.rosaSS, 0.45);
+      R.pset(x, y, c); } }
+  // el canto redondeado, el faldón tallado con sus clavos de bronce y la alfombra en sombra
+  rect(0, 164, 319, 164, P.rosaL); rect(0, 165, 319, 165, P.rosa); rect(0, 166, 319, 172, P.rosaS); rect(0, 173, 319, 173, K);
+  for (let x = 6; x < 320; x += 14) { disco(x, 169, 1.6, P.rosaSS); pset(x, 168, P.bronce); pset(x - 1, 168, P.bronceL); }
+  for (let y = 174; y < 180; y++) for (let x = 0; x < 320; x++) pset(x, y, (x + y * 3) % 10 < 2 && tr(x, y) < 0.5 ? mez(P.oro, K, 0.55) : mez(P.alf, K, 0.25 + (y - 174) * 0.04));
+  // la piedra de tinta con su pozo y la barra apoyada; el pincel en su apoyo de jade (montañitas)
+  rect(20, 26, 60, 50, K); rect(21, 26, 59, 49, hex('#3e3e46')); rect(21, 26, 59, 26, hex('#62626c')); rect(21, 49, 59, 49, hex('#26262c'));
+  for (let k = 0; k < 30; k++) pset(22 + Math.floor(hh(k, 1, 40) * 36), 27 + Math.floor(hh(k, 2, 40) * 22), hex('#4a4a54'));
+  rect(25, 30, 55, 45, hex('#2a2a30')); rect(28, 36, 52, 44, P.tinta); rect(28, 36, 52, 36, hex('#3a3440'));
+  poligono([[26, 31], [30, 28], [44, 34], [40, 37]], hex('#16161a')); linea(30, 29, 43, 34, hex('#3a3a44')); pset(29, 29, P.oro);
+  poligono([[8, 66], [11, 60], [14, 63], [18, 58], [22, 63], [26, 60], [30, 66]], P.jade); pset(11, 61, P.jadeL); pset(18, 59, P.jadeL); pset(26, 61, P.jadeL); linea(8, 66, 30, 66, P.jadeS);
+  linea(4, 59, 36, 58, hex('#c8a868')); linea(4, 60, 36, 59, hex('#8a7040')); rect(37, 57, 41, 60, P.tinta); pset(42, 58, P.tinta); pset(43, 59, P.tintaG); rect(2, 58, 4, 60, P.seda);
+  // los libros cosidos (tapas azules, hilo blanco, la etiqueta en blanco) y el candil de bronce (la llama, aparte)
+  for (const [x, y, w] of [[96, 20, 50], [99, 16, 44]]) { rect(x, y, x + w, y + 12, K); rect(x + 1, y + 1, x + w - 1, y + 11, hex('#2a3a62')); rect(x + 1, y + 1, x + w - 1, y + 1, hex('#4a5a8a'));
+    for (let k = 0; k < 4; k++) { rect(x + 3, y + 2 + k * 3, x + 4, y + 2 + k * 3, P.porcel); } rect(x + 12, y + 3, x + 17, y + 9, P.papel); rect(x + w - 2, y + 2, x + w - 1, y + 10, P.papelS); }
+  rect(204, 24, 224, 31, K); rect(205, 24, 223, 30, P.bronce); rect(205, 24, 223, 24, P.bronceL); rect(205, 30, 223, 30, P.bronceS); disco(214, 25, 3, P.bronceS); rect(212, 22, 216, 24, hex('#8a6a3a'));
+  // los rollos atados con cinta roja, abajo a la izquierda
+  for (const [x, y] of [[4, 138], [10, 148], [6, 128]]) { rect(x, y, x + 34, y + 7, K); rect(x + 1, y + 1, x + 33, y + 6, P.papel); rect(x + 1, y + 1, x + 33, y + 1, P.papelL); rect(x + 1, y + 6, x + 33, y + 6, P.papelS);
+    rect(x - 1, y + 1, x + 1, y + 6, P.jadeS); rect(x + 33, y + 1, x + 35, y + 6, P.jadeS); rect(x + 14, y, x + 16, y + 7, P.seda); pset(x + 15, y + 8, P.seda); pset(x + 17, y + 9, P.seda); }
+  // la taza de ella en su platillo (el té y el vapor, aparte)
+  disco(290, 78, 11, K); disco(290, 78, 10, P.porcelS); disco(290, 77, 9, P.porcel); anillo(290, 77, 8, P.azulL);
+  disco(290, 76, 7, K); disco(290, 76, 6, P.porcel); disco(290, 76, 5, P.te); pset(288, 74, P.teL); pset(289, 74, P.teL); pset(287, 75, P.teL);
+  disco(306, 90, 6, K); disco(306, 90, 5, P.porcel); anillo(306, 90, 3, P.azul); disco(306, 90, 1.5, P.azul);   // la tapa, a un lado
+  // la caja de bermellón: porcelana azul y blanca, la pasta roja con su textura; la tapa al lado
+  disco(CAJA[0], CAJA[1], 11, K); disco(CAJA[0], CAJA[1], 10, P.porcel); anillo(CAJA[0], CAJA[1], 9, P.azul); for (let a = 0; a < 12; a++) pset(Math.round(CAJA[0] + Math.cos(a * 0.52) * 9), Math.round(CAJA[1] + Math.sin(a * 0.52) * 9), P.azulL);
+  disco(CAJA[0], CAJA[1], 7, P.selloS); disco(CAJA[0], CAJA[1] - 0.5, 6, (x, y) => (hh(x, y, 42) > 0.8 ? P.selloS : hh(x, y, 43) > 0.85 ? P.selloL : P.sello));
+  disco(296, 166 - 6, 7, K); disco(296, 160, 6, P.porcel); anillo(296, 160, 4, P.azul); disco(296, 160, 2, P.azulL); pset(294, 158, P.papelL);
+  // el documento: su sombra, el papel de arroz con fibras, el marco ocre de doble filete y las columnas de trazos de pincel
+  for (let y = 37; y < 160; y++) for (let x = 59; x < 252; x++) osc(x, y, 0.35);
+  rect(56, 34, 248, 156, P.papel);
+  for (let k = 0; k < 700; k++) { const x = 57 + Math.floor(hh(k, 3, 44) * 190), y = 35 + Math.floor(hh(k, 4, 44) * 120); pset(x, y, hh(k, 5, 44) < 0.5 ? P.papelS : P.papelL); }
+  rect(56, 34, 248, 34, P.papelL); rect(56, 156, 248, 156, P.papelS);
+  for (const i of [4, 6]) { linea(56 + i, 34 + i, 248 - i, 34 + i, P.oro); linea(56 + i, 156 - i, 248 - i, 156 - i, P.oro); linea(56 + i, 34 + i, 56 + i, 156 - i, P.oro); linea(248 - i, 34 + i, 248 - i, 156 - i, P.oro); }
+  for (let c = 0; c < 17; c++) { const xc = 230 - c * 10, fin = c === 0 ? 112 : 132 - Math.floor(hh(c, 1, 45) * (c % 5 === 4 ? 50 : 14));
+    for (let y = 46; y < fin; y += 7) { if (hh(c, y, 46) < 0.08) continue; const col = hh(c, y, 47) < 0.25 ? P.tintaG : P.tinta, a = hh(c, y, 48);
+      if (a < 0.4) { linea(xc - 2, y, xc + 2, y, col); pset(xc, y + 2, col); pset(xc + 1, y + 3, col); }
+      else if (a < 0.7) { linea(xc, y, xc, y + 3, col); pset(xc - 2, y + 1, col); pset(xc + 2, y + 2, col); }
+      else { linea(xc - 2, y + 1, xc + 1, y + 1, col); linea(xc - 1, y + 3, xc + 2, y + 3, col); } } }
+  // la pesa de bronce sobre el borde derecho, con su sombra y sus estrías
+  for (let y = 42; y < 152; y++) { osc(245, y, 0.3); osc(246, y, 0.2); }
+  rect(236, 40, 243, 150, K); rect(237, 40, 242, 149, P.bronce); rect(237, 40, 237, 149, P.bronceL); rect(242, 40, 242, 149, P.bronceS); for (let y = 48; y < 146; y += 9) linea(238, y, 241, y, P.bronceS);
+  R.usar(prev); mesa9 = true;
+};
+// el sello estampado: un cuadro de bermellón macizo de bordes comidos, sin filetes por dentro (nada de cuadro dentro de
+// cuadro, que se leería como un carácter), y en el campo rojo una flor de ciruelo de cinco pétalos en reserva, con su
+// botón (un pictograma, no un carácter); los sellos impares, con la flor del revés; la tinta, desigual
+const FLOR9 = ['............', '.....##.....', '....####....', '.##..##..##.', '####....####', '.##..##..##.', '.....##.....', '...##..##...', '..###..###..', '..###..###..', '...#....#...', '............'];
+const sello9 = (x, y, k, P = P9) => {
+  for (let j = -7; j <= 6; j++) for (let i = -7; i <= 6; i++) {
+    if ((i === -7 || i === 6 || j === -7 || j === 6) && hh(i + k * 9, j, 50) < 0.25) continue;
+    const fila = FLOR9[k % 2 ? 5 - j : j + 6], flor = fila && fila[i + 6] === '#';
+    R.pset(x + i, y + j, flor ? (hh(i, j + k * 5, 53) < 0.15 ? mez(P.papel, P.sello, 0.25) : P.papel) : hh(i, j + k * 7, 51) < 0.1 ? P.selloS : hh(i, j + k * 3, 54) < 0.06 ? P.selloL : P.sello); }
+};
+// la mano de Bai Ling: dónde está el sello (x, y en el papel) y a qué altura (alto, en px) en cada instante
+const KF9 = (() => { const s = sellosT, t0 = en('perdon', 0.3743), [cx, cy] = CAJA, k = [[t0 - 1, cx, cy, 0], [t0 + 0.12, cx, cy, 0], [t0 + 0.4, cx, cy, 8]];
+  s.forEach((ts, i) => { const [x, y] = SITIOS[i]; k.push([ts - 0.2, x, y, 8], [ts, x, y, 0], [ts + 0.1, x, y, 0], [ts + 0.28, x, y, 8]); });
+  k.push([s[3] + 1.0, cx - 24, cy + 6, 8], [s[3] + 1.3, cx - 24, cy + 6, 0], [s[3] + 9, cx - 24, cy + 6, 0]); return k; })();
+const mano9 = (t) => { let i = 0; while (i < KF9.length - 2 && t > KF9[i + 1][0]) i++;
+  const a = KF9[i], b = KF9[i + 1], u = cl((t - a[0]) / (b[0] - a[0])), e = ease(u), viaja = a[1] !== b[1] || a[2] !== b[2];
+  return { x: lerp(a[1], b[1], e), y: lerp(a[2], b[2], e), alto: viaja ? 8 + Math.sin(u * Math.PI) * 5 : lerp(a[3], b[3], b[3] < a[3] ? u * u : e) }; };
 const p9 = (t) => {
-  const sl = sellosT.reduce((a, tk) => a + cl((t - tk) / 0.5), 0) / 4;
-  T.residencia(R, t, { encuadre: 'salon', camara: 'cerca', sellos: sl, selloEnMesa: false });
-  // a qué sello va: el siguiente que toca (y entre uno y otro, se desplaza)
-  let k = 0; while (k < 3 && t > sellosT[k] + 0.35) k++;
-  const prevK = Math.max(0, k - 1), dest = SITIOS[k], orig = SITIOS[prevK], mv = k === 0 ? 1 : ease((t - sellosT[prevK] - 0.35) / 0.45);
-  const xb = (s) => s[2] > 0 ? s[0] - 16 : s[0] - 4;
-  const x = Math.round(lerp(xb(orig), xb(dest), mv)), d = mv < 0.5 ? orig[2] : dest[2];
-  const dt = t - sellosT[k], alto = dt > -0.25 && dt < 0.12 ? (dt < 0 ? Math.round(-dt * 24) : 0) : 6;
-  const hand = [dest[0], dest[1] - alto];
-  const o = { dir: d, sinSombra: true, sostiene: hand, sonrisa: t > sellosT[3] + 0.3, anda: mv > 0 && mv < 1 };
-  actor(EL.bailingCS, x, 142, t, o);
-  // ella a la derecha, el escribiente a la izquierda con el rollo
-  actor(EL.chingCS, 278, 164, t, { dir: -1, sonrisa: t > sellosT[0] + 0.2, habla: false });
-  { const r = actor(EL.escribienteCS, 30, 164, t, { dir: 1, sostiene: [50, 150] }); R.rect(r.mano[0] - 1, r.mano[1] - 6, r.mano[0] + 1, r.mano[1] + 4, hex('#f0e8d0')); R.rect(r.mano[0] - 1, r.mano[1] - 7, r.mano[0] + 1, r.mano[1] - 7, hex('#8a5a30')); R.rect(r.mano[0] - 1, r.mano[1] + 5, r.mano[0] + 1, r.mano[1] + 5, hex('#8a5a30')); }
-  T.residenciaDelante(R, t, { encuadre: 'salon', camara: 'cerca', sellos: sl, selloEnMesa: false });
-  // por delante de la mesa, solo su brazo con el sello (lo demás del cuerpo queda tras el tablero)
-  const bx0 = d > 0 ? x + 15 : x - 14, bx1 = d > 0 ? x + 30 : x - 1;
-  const ga = globalThis.__actores; globalThis.__actores = null;
-  R.recorte([bx0, 128, bx1, 156]); actor(EL.bailingCS, x, 142, t, { ...o, sinSombra: true }); R.recorte(null); globalThis.__actores = ga;
-  const hm = R.actor ? hand : hand; selloJade(Math.round(hm[0]), Math.round(hm[1] + 3));
+  const P = P9, t0 = en('perdon', 0.3743), s = sellosT;
+  if (!mesa9) hornoMesa9();
+  R.copiar(MESA9);
+  // la luz de la celosía cae sobre la mesa y el documento y se desliza despacio; motas de polvo en el haz
+  { const ox = 66 + (t - t0) * 2.2;
+    for (let y = 36; y < 132; y++) { const sx = ox + (y - 36) * 0.55; for (let x = Math.max(0, Math.floor(sx)); x < Math.min(320, sx + 118); x++) { const cx = (x - sx) % 15, cy = (y - 36) % 13; if (cx < 12 && cy < 10) osc(x, y, 0.2 + (cx < 1 || cy < 1 ? 0.07 : 0), P.luz); } }
+    for (let k = 0; k < 9; k++) { const u = (hh(k, 1, 52) + t * 0.035) % 1, x = ox + 10 + hh(k, 2, 52) * 110 + u * 30, y = 40 + u * 88 + Math.sin(t * 1.1 + k) * 3; if (Math.sin(t * 1.7 + k * 2) > -0.2) osc(x, y, 0.75, P.papelL); } }
+  // la llama del candil, que tiembla, con su halo; el brillo de la tinta en la piedra
+  { const f = Math.round(Math.sin(t * 9) * 0.7 + Math.sin(t * 14) * 0.4);
+    for (let y = 6; y < 40; y++) for (let x = 196; x < 233; x++) { const d = Math.hypot(x - 214, (y - 18) * 1.2) / 19; if (d < 1 && (x + y) % 2 === 0) osc(x, y, (1 - d) * 0.32, P.llama); }
+    R.pset(214 + f, 15, P.llama); R.rect(213, 16, 215, 19, P.llama); R.rect(214, 17, 214, 20, P.papelL); R.pset(214, 21, hex('#e07a20'));
+    const gx = 31 + Math.round((Math.sin(t * 0.8) + 1) * 9); R.pset(gx, 38, hex('#8a8a98')); R.pset(gx + 1, 38, hex('#5a5a66')); R.pset(gx + 1, 39, hex('#4a4a56')); }
+  // el vapor del té de ella (no sube a la esquina de Atom)
+  for (let k = 0; k < 10; k++) { const u = (t * 0.45 + k / 10) % 1, y = 70 - u * 20, x = 290 + Math.sin(u * 6 + t * 1.6 + k) * (1 + u * 4); osc(x, y, 0.55 * (1 - u), P.papelL); }
+  // los sellos ya estampados, con el cerco que se abre y se apaga al caer
+  SITIOS.forEach(([x, y], k) => { if (t < s[k] + 0.04) return; sello9(x, y, k); const u = (t - s[k]) / 0.55;
+    if (u < 1) for (let a = 0; a < 28; a++) { const an = a / 28 * Math.PI * 2, r = 9 + u * 12; if (a % 2) osc(x + Math.cos(an) * r, y + Math.sin(an) * r * 0.7, 0.7 * (1 - u), P.selloL); } });
+  // el rollo de la izquierda, que el escribiente sujeta y tensa: el papel enrollado gira (sus franjas corren)
+  { const rx = 50 - Math.round(ease((t - t0 - 0.2) / 3) * 2), gira = (t - t0) * 3;
+    R.rect(rx - 1, 34, rx + 6, 156, K); for (let y = 35; y < 156; y++) for (let i = 0; i < 6; i++) R.pset(rx + i, y, i === 0 ? P.papelS : i === 5 ? P.papelS : (Math.floor(y * 0.5 + gira * (i < 3 ? 1 : 1)) % 7 === 0 ? P.papelS : i < 3 ? P.papelL : P.papel));
+    R.rect(rx + 1, 28, rx + 4, 33, K); R.rect(rx + 2, 29, rx + 3, 32, P.jade); R.pset(rx + 2, 29, P.jadeL); R.rect(rx + 1, 157, rx + 4, 162, K); R.rect(rx + 2, 157, rx + 3, 161, P.jade); R.pset(rx + 2, 158, P.jadeL);
+    for (let y = 36; y < 155; y++) osc(rx + 7, y, 0.3);
+    // su mano (manga gris parda) entra por la izquierda y agarra el rollo
+    T.brazo(R, -10, 128, rx - 6, 98 + Math.round(Math.sin(t * 1.3) * 0.6), '#5a5048', 1); }
+  // la mano de ella (manga roja oscura) entra por la derecha, quieta junto a su taza; tras el último sello, se adelanta y
+  // la apoya en el borde del documento
+  { const u = ease((t - s[3] - 0.5) / 0.9), wx = Math.round(lerp(300, 266, u)), wy = Math.round(lerp(104, 112, u) + Math.sin(t * 1.1) * 0.5);
+    T.brazo(R, 340, wy + 14, wx, wy, '#6a1a22', -1); }
+  // la mano de Bai Ling con el sello de jade: moja en el bermellón, estampa los cuatro sellos de derecha a izquierda y lo deja
+  { const m = mano9(t), sx = Math.round(m.x), sy = Math.round(m.y), al = Math.round(m.alto), pie = sy + 6 - al, top = pie - 13, rojo = t > t0 + 0.05;
+    // la sombra del sello en el papel: pegada al apoyar, más suave y desplazada cuanto más alto
+    for (let i = -8; i <= 8; i++) for (let j = -1; j <= 1; j++) if (i * i / 64 + j * j < 1) osc(sx + i + Math.round(al * 0.5), sy + 7 + j + Math.round(al * 0.3), Math.max(0.12, 0.5 - al * 0.04));
+    R.rect(sx - 7, top, sx + 6, pie, K); R.rect(sx - 6, top, sx + 5, pie - 1, P.jade); R.rect(sx - 6, top, sx - 5, pie - 1, P.jadeL); R.rect(sx + 4, top, sx + 5, pie - 1, P.jadeS);
+    R.rect(sx - 6, top + 5, sx + 5, top + 5, P.jadeS); R.pset(sx - 3, top + 8, P.jadeL); R.pset(sx + 1, top + 9, P.jadeL); if (rojo) R.rect(sx - 6, pie - 1, sx + 5, pie - 1, P.sello);
+    const wx = sx + 9, wy = top - 1;
+    T.brazo(R, wx + 40, 206, wx, wy, '#2e3e78', -1, { codo: [wx + 22, 184] });
+  }
 };
 
 // ── 10 · Zhang Bao, oficial de la armada imperial ───────────────────────────────────────────
 const p10 = (t) => {
   const t0 = en('perdon', 0.7539), hunt = en('perdon', 0.8739);
   cieloMar(t, { hor: 108, luz: 'dia', sol: [40, 34], islasFuera: [200, 330] });
-  // al fondo, la vela roja que huye por el horizonte
-  T.c_junco(R, 276 + (t - t0) * 3, 110, t, { escala: 0.22, dir: 1, luz: 'dia', lejos: 0.4, gente: false });
-  // los dos juncos imperiales que lo siguen
+  // al fondo, sola en el trozo de horizonte despejado entre el junco grande y el escolta de la derecha, la vela roja que
+  // huye: un junco pirata pequeño de velas rojas, con su estela, que se aleja a la derecha; en «hunt» un destello
+  // de sol (una estrella de cuatro puntas) sobre sus velas la marca cuando Zhang Bao la señala
+  { const hx = 224 + (t - t0) * 2.4, ha = 109 + Math.sin(t * 1.4) * 0.4;
+    T.c_junco(R, hx, ha, t, { escala: 0.2, dir: 1, luz: 'dia', lejos: 0.12, estela: 0.8, reflejo: true, gente: false, k: 7 });
+    const f = cl((t - hunt) / 0.3) * (1 - cl((t - hunt - 1.4) / 1.2));
+    if (f > 0) { const sx = Math.round(hx + 1), sy = Math.round(ha - 17), L = Math.round(2 + f * 3 + Math.sin(t * 9) * 1);
+      for (let d = 1; d <= L; d++) { const c = d < L ? hex('#fff6d8') : hex('#ffd860'); R.pset(sx + d, sy, c); R.pset(sx - d, sy, c); R.pset(sx, sy + d, c); R.pset(sx, sy - d, c); }
+      R.pset(sx, sy, hex('#ffffff')); R.pset(sx + 1, sy + 1, hex('#ffe9a0')); R.pset(sx - 1, sy - 1, hex('#ffe9a0')); R.pset(sx + 1, sy - 1, hex('#ffe9a0')); R.pset(sx - 1, sy + 1, hex('#ffe9a0')); } }
+  // los dos juncos imperiales que lo siguen (el de la derecha, abierto hacia el canto para dejar el hueco a la vela roja)
   T.c_barcoImperial(R, 44, 118, t, { escala: 0.42, dir: 1, luz: 'dia', lejos: 0.2, k: 2 });
-  T.c_barcoImperial(R, 260, 122, t, { escala: 0.5, dir: 1, luz: 'dia', lejos: 0.15, k: 3 });
+  T.c_barcoImperial(R, 290, 122, t, { escala: 0.5, dir: 1, luz: 'dia', lejos: 0.15, k: 3 });
   const pliega = 1 - ease((t - t0 - 0.2) / 2.0);
   const b = T.c_barcoImperial(R, 150, 160, t, { escala: 1.2, dir: 1, luz: 'dia', pliega, estela: 0.5, k: 1 });
   const [px, py] = b.popaAlta, sen = t > hunt;
