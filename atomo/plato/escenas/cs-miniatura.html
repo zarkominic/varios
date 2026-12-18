@@ -25,7 +25,7 @@ const dibujar = (t) => {
   T.junco(R, t, { encuadre: 'popa', camara: 'general', hora: 'atardecer' });
   // el sol del atardecer detrás de ella, para recortarla
   halo(R, X + 14, SUELO - 40, 70, 46, '#ffb060', 0.28);
-  figura(R, EL.chingCS, X, SUELO, t, { dir: 1, dedo: true }, 2);
+  figura(R, EL.chingCS, X, SUELO, t, { dir: 1, sostiene: [81, 75] }, 2);   // el brazo extendido hacia la flota: señala, no saluda
   T.juncoDelante(R, t, { encuadre: 'popa', camara: 'general', hora: 'atardecer' });
   grado(R, { cx: 160, cy: 96, rx: 190, ry: 110, tinte: '#1a0a0a', f: 0.06, desde: 0.6, max: 0.5 });
   cifra(R, '1809', 258, 22, 14);
