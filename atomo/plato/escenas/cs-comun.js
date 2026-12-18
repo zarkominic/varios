@@ -41,7 +41,18 @@ const { conChibi, ELENCO_CHIBI, tela } = CHIBI;
 export const CS = CHIBI.ELENCO_CS ?? {};
 export { primerT, cielo, arbol, bandada, viento, gato, mano, brazo, silla, visto, tinte, motas, fugaz, halcon, tela, ELENCO_CHIBI, AT };
 // I · el estudio de las pausas (del 43)
-export { estudio, estudioDelante, c_relojArena, c_lupa } from '/atomo/plato/escenas/hm-comun.js';
+export { estudioDelante, c_relojArena, c_lupa } from '/atomo/plato/escenas/hm-comun.js';
+import { estudio as estudioHM } from '/atomo/plato/escenas/hm-comun.js';
+// el estudio del 43, sin el «palote olvidado» de tiza de la pizarra (cuatro rayas y una cruzada, x 117–130, y 34–39):
+// en el 55 se leía como una cuenta, y la regla del usuario (17/12/2026) es que no haya números en pantalla salvo el año.
+// Se borra con el verde de la pizarra antes de lo que la escena dibuje en ella (o.pizarra); el resto, igual.
+export function estudio(R, t, o = {}) {
+  const pizarra = o.pizarra;
+  return estudioHM(R, t, { ...o, pizarra: (R2, t2, r) => {
+    if ((o.camara ?? 'general') === 'general') for (let y = 33; y <= 40; y++) for (let x = 116; x <= 131; x++) R2.pset(x, y, ((x * 7 + y * 13) % 11) < 1 ? hex('#223a2e') : hex('#2c4a3a'));
+    if (pizarra) pizarra(R2, t2, r);
+  } });
+}
 
 const pal = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, hex(v)]));
 export const C = {
