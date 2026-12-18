@@ -13076,3 +13076,308 @@ export const ELENCO_SJ = {
     pal: MORENA({ H: '#4a2a18', h: '#6a4228', C: '#f2f2ee', c: '#d0d0ca', W: '#8ab4d8', o: '#8ab4d8', F: '#3a4a6a', n: '#2a2430', u: '#4a8ad8' }) },
 };
 Object.assign(ELENCO_CHIBI, ELENCO_SJ);
+
+// ── Episodio 55 · Ching Shih, la pirata china (pref. cs): la costa de Cantón y el delta del río de las Perlas (1801–
+// 1810), Macao, la rendición de 1810, la vejez de Ching (1840) y Borges (1935). Los chinos con la ropa de los Qing: los
+// hombres con la frente afeitada y la trenza larga por detrás (la coleta manchú), la chaqueta de cuello alto con el
+// cierre de lado, el fajín y el pantalón ancho; los marineros y los piratas descalzos, con pañuelo atado o el sombrero
+// cónico de bambú; los funcionarios con la túnica larga, el cuadro bordado en el pecho y el gorro con su botón; las
+// mujeres con el pelo recogido en moño con horquilla. Personas reales (Ching, Zheng Yi, Zhang Bao, Glasspoole, Bailing,
+// Borges), solo por lo que se sabe de ellas; nada de caricaturas. Los ojos son los del kit, como los de todos.
+
+// ── cabezas ──
+// la frente afeitada (S) y el pelo de atrás (H/h): los hombres de los Qing; la trenza la pone coletaCS
+const CAB_COLETA_CS = parche(CAB_CORTO, [[7, 1, 'SSSS'], [7, 2, 'SSSSS'], [6, 3, 'sSSSSSS']]);
+// la trenza larga (H/h trenzada) que cuelga por la espalda hasta la cintura, con la borla de seda (D)
+const TRENZA_LARGA_CS = ['kHk', 'khk', 'kHk', 'khk', 'kHk', 'khk', 'kHk', 'khk', 'kHk', 'khk', 'kDk', 'kDk', '.k.'];
+const TRENZA_CORTA_CS = ['kHk', 'khk', 'kHk', 'khk', 'kHk', 'kDk', '.k.'];
+const coletaCS = (c) => c.cab.rej(TRENZA_LARGA_CS, -1, 7, { ...c.pal, D: c.pal.D ?? hex('#c8303a') });
+const coletaCortaCS = (c) => c.cab.rej(TRENZA_CORTA_CS, -1, 7, { ...c.pal, D: c.pal.D ?? hex('#c8303a') });
+// bigote fino que cae por la punta de atrás (Zheng Yi)
+const bigoteFinoCS = (c) => { for (const [i, j] of [[9, 9], [9, 8], [10, 8], [11, 8], [12, 8]]) c.cab.px(i, j, c.pal.H); };
+// la barbita de chivo bajo la boca (Bailing): del color del pelo (H) con su contorno
+const barbitaCS = (c) => {
+  for (const [i, j] of [[9, 10], [10, 10], [9, 11], [10, 11], [9, 12], [10, 12]]) c.cab.px(i, j, c.pal.H);
+  for (const [i, j] of [[11, 11], [11, 12], [9, 13], [10, 13], [8, 12]]) c.cab.px(i, j, P.k);
+};
+// el laúd chino (pipa) en la mano de delante, de pie contra el pecho (B/b, PAL_MANO)
+const conPipaCS = enMano(['..kk..', '..kbk.', '..kBk.', '.kBBBk', 'kBBbBk', 'kBbBBk', 'kBBBBk', '.kkkk.'], 10, 0, PAL_MANO);
+// el pincel de escribir (mango b, punta de tinta J)
+const conPincelCS = enMano(['.k.', 'kbk', 'kbk', 'kbk', 'kJk', '.k.'], 13, 0, PAL_MANO);
+
+// ── cuerpos ──
+// la chaqueta de cuello alto con el cierre de lado (C/c) y su ribete (O: el cuello, el cierre, los puños y el bajo),
+// el fajín (G), el pantalón ancho (F/f) y las zapatillas de tela (L): Ching, Zheng Yi, los capitanes, las mujeres
+const CUERPO_CHAQUETA_CS = [
+  '....kkOOOkk....',
+  '..kkCCCCOCCkk..',
+  '.kCkCCCCCOCkCk.',
+  '.kCkCCCCCCOkCk.',
+  '.kOkGGGGGGGkOk.',
+  '.kSkCCCCCCCkSk.',
+  '..kkCCCCCCCkk..',
+  '..kOOOOOOOOOk..',
+  '..kFFFFkFFFFk..',
+  '..kFFFFkFFFFk..',
+  '..kfFFkkkFFfk..',
+  '...kLLk.kLLk...',
+  '...kkkk.kkkk...',
+];
+// la misma, descalza (las piratas, la pescadora)
+const CUERPO_CHAQUETA_DESCALZA_CS = parche(CUERPO_CHAQUETA_CS, [[3, 11, ' kSk.kSk ']]);
+// con el chal (V/v) por los hombros: Ching anciana
+const CUERPO_CHAL_CS = parche(CUERPO_CHAQUETA_CS, [[2, 1, 'kVVVVVVVVVk'], [1, 2, 'kVkVVVVVVVkVk'], [1, 3, 'kCkvVVVVVvkCk'], [6, 4, 'vVv']]);
+// con el delantal (W) atado: la cocinera de la flota
+const CUERPO_DELANTAL_CS = parche(CUERPO_CHAQUETA_DESCALZA_CS, [[4, 5, 'WWWWWWW'], [4, 6, 'WWWWWWW'], [3, 7, 'kWWWWWWWk']]);
+// la camisa suelta de pescador (C/c) abierta al pecho, el fajín (G), el pantalón ancho (F/f) y descalzo: Zhang Bao, los
+// piratas, los pescadores
+const CUERPO_CAMISA_CS = tapa(CUERPO_GALERA_PR, { W: 'C' });
+// la misma con el pantalón remangado hasta la pantorrilla (el muchacho, el campesino)
+const CUERPO_REMANGADO_CS = parche(CUERPO_CAMISA_CS, [[2, 9, 'kkkkkkkkkkk']]);
+// el soldado de los Qing: la chaqueta (C/c) con el círculo claro en el pecho (W, sin letras), el cinturón (G), el
+// pantalón (F/f) y las botas de tela (L)
+const CUERPO_SOLDADO_CS = [
+  '....kkCCCkk....',
+  '..kkCCCCCCCkk..',
+  '.kCkCCWWWCCkCk.',
+  '.kCkCWWWWWCkCk.',
+  '.kCkCCWWWCCkCk.',
+  '.kSkGGGGGGGkSk.',
+  '..kkCCCCCCCkk..',
+  '..kcCCCCCCCck..',
+  '..kFFFFkFFFFk..',
+  '..kFFFFkFFFFk..',
+  '..kfFFkkkFFfk..',
+  '...kLLk.kLLk...',
+  '...kkkk.kkkk...',
+];
+// la túnica larga de funcionario (C/c, ribete o) con el cuadro bordado en el pecho (O el marco, X el fondo, D el
+// bordado): Bailing y Zhang Bao de oficial
+const CUERPO_CUADRO_CS = parche(CUERPO_TUNICA_LARGA, [[5, 2, 'OOOOO'], [5, 3, 'OXDXO'], [5, 4, 'OOOOO']]);
+// la chaqueta corta de montar (V/v, botones o) sobre la túnica larga (C/c): el mercader
+const CUERPO_MAGUA_CS = [
+  '...kkVVVVVkk...',
+  '..kVVVVoVVVVk..',
+  '.kVkVVVoVVVkVk.',
+  '.kVkVVVoVVVkVk.',
+  '.kVkVVVoVVVkVk.',
+  '.kSkVVVVVVVkSk.',
+  '..kkvvvvvvvkk..',
+  ...CUERPO_TUNICA_LARGA.slice(7),
+];
+// la casaca negra con el galón (O) en el cuello y en las bocamangas: el oficial portugués
+const CUERPO_CASACA_GALON_CS = parche(CUERPO_CASACA_TR, [[2, 4, 'O'], [12, 4, 'O'], [5, 0, 'O'], [9, 0, 'O']]);
+
+// ── tocados ──
+Object.assign(TOCADOS, {
+  // el sombrero cónico de bambú trenzado (T/t), ancho y bajo, sobre la frente; la cara entera
+  conicoCS: [[
+    '......kkk......',
+    '....kkTTtkk....',
+    '..kkTTTTTTtkk..',
+    'kkTTtTTTTTTTtkk',
+    'ktttttttttttttk',
+    'kkkkkkkkkkkkkkk',
+  ], -2],
+  // el gorro de funcionario: el ala vuelta (J/j), los flecos de seda roja de la copa (Q/q) y el botón de arriba (D)
+  gorroOficialCS: [[
+    '.......kk......',
+    '......kDDk.....',
+    '.......kk......',
+    '....kkQQQkk....',
+    '...kQQqQQqQk...',
+    '..kQqQQQqQQQk..',
+    '.kJJJJJJJJJJJk.',
+    'kjjjjjjjjjjjjk.',
+    'kkkkkkkkkkkkkk.',
+  ], -5],
+  // el gorrito redondo de gajos (J/j) con el nudo de arriba (D): los mercaderes de Cantón
+  casqueteCS: [[
+    '......kk.......',
+    '.....kDDk......',
+    '...kkkkkkkk....',
+    '..kJJJJjJJJk...',
+    '.kJJJJJjJJJJk..',
+    'kJJJJJJjJJJJJk.',
+    'kkkkkkkkkkkkkk.',
+  ], -3],
+  // el pañuelo atado a la cabeza (J/j) con las puntas del nudo por detrás: los piratas, Zheng Yi, Zhang Bao
+  panueloAtadoCS: [[
+    '...kkkkkkkk....',
+    '..kJJJJJJJJk...',
+    '.kJJjJJJJJJJk..',
+    'kJJJJJJJJJJJJk.',
+    'kjjjjjjjjjjjjk.',
+    'kJjk...........',
+    'kJJk...........',
+    '.kjJk..........',
+    '..kk...........',
+  ], -1],
+  // el moño alto (H/h) atravesado por la horquilla de oro (o) con su cuenta roja (D)
+  monoCS: [[
+    'D..............',
+    '.okkkk.........',
+    '.koHhHk........',
+    'kHHoHHHk.......',
+    '.kHHoHk........',
+    '..kHHHkk.......',
+  ], -5],
+  // el moño con la horquilla sobre el pañuelo rojo oscuro (J/j) atado: Ching, la jefa
+  monoPanueloCS: [[
+    'D..............',
+    '.okkkk.........',
+    '.koHhHk........',
+    'kHHoHHHk.......',
+    '.kHHoHkkkkk....',
+    '..kJJJJJJJJk...',
+    '.kJJjJJJJJJJk..',
+    'kJJJJJJJJJJJJk.',
+    'kjjjjjjjjjjjjk.',
+    'kJjk...........',
+    'kJJk...........',
+    '.kjJk..........',
+    '..kk...........',
+  ], -5],
+  // el moño con flores (Q/q) prendidas delante: Ching joven
+  monoFloresCS: [[
+    '..kkkk.........',
+    '.kHHhHk.Q......',
+    'kHhHHHkQqQ.....',
+    '.kHHHHk.Q......',
+    '..kHHHkk.......',
+  ], -4],
+  // los dos moñitos de niña (H/h) con su cinta (Q)
+  monitosCS: [[
+    '..kkk...kkk....',
+    '.kHhHk.kHhHk...',
+    '.kHHHk.kHHHk...',
+    '..kQkkkkkQk....',
+  ], -3],
+  // el turbante oscuro liso del oficial vietnamita (J/j), en vueltas sobre la frente
+  khanCS: [[
+    '...kkkkkkkk....',
+    '..kJjJjJjJjk...',
+    '.kJjJjJjJjJJk..',
+    'kJJJJJJJJJJJJk.',
+    'kjjjjjjjjjjjjk.',
+    'kkkkkkkkkkkkkk.',
+  ], -2],
+});
+
+export const ELENCO_CS = {
+  // ── la flota de la Bandera Roja (1801–1810) ──
+  // Ching Shih, la jefa (1807–1810, unos 30): moño alto con la horquilla de oro y el pañuelo rojo oscuro, chaqueta roja
+  // oscura con el ribete dorado y el fajín dorado oscuro, pantalón ancho negro y zapatillas negras; firme
+  chingCS: { ...B20, cuerpo: CUERPO_CHAQUETA_CS, tocado: 'monoPanueloCS', ceja: hex('#1c1424'), mejillas: [[6, 8]],
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', J: '#7a1e26', j: '#5a141c', C: '#8a1e2a', c: '#64141e', O: '#e0b040', G: '#c8962a', F: '#1e1c24', f: '#141218', L: '#1e1c24' }) },
+  // Ching joven (1801, unos 26): el pelo recogido con flores rosas, chaqueta de seda rosa pálido con el ribete blanco y
+  // falda-pantalón crema
+  chingJovenCS: { ...B20, cuerpo: CUERPO_CHAQUETA_CS, tocado: 'monoFloresCS', ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]],
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', Q: '#f08aa8', q: '#c8587a', C: '#f2c4cc', c: '#d8a0aa', O: '#fbf2ee', G: '#c8587a', F: '#e8dcc4', f: '#c8bca0', L: '#8a2a3a' }) },
+  // Ching anciana (1840, unos 65): pelo gris en moño con la horquilla, arrugas, chaqueta marrón y chal gris oscuro
+  chingMayorCS: { ...B20, cuerpo: CUERPO_CHAL_CS, tocado: 'monoCS', ceja: hex('#8a8a90'), delante: arrugasDC,
+    pal: OLIVA({ H: '#a8a8b0', h: '#c8c8d0', C: '#6a4a30', c: '#4e3622', O: '#8a6a48', V: '#4a4650', v: '#36323c', G: '#4e3622', F: '#2a2630', f: '#1c1a22', L: '#2a2630' }) },
+  // Zheng Yi, el capitán (unos 40): la coleta, el bigote fino, el pañuelo rojo atado, chaqueta negra y fajín rojo
+  zhengyiCS: { ...B20, cab: CAB_COLETA_CS, cuerpo: CUERPO_CHAQUETA_CS, tocado: 'panueloAtadoCS', ceja: hex('#1c1424'), detras: coletaCS, delante: bigoteFinoCS,
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', J: '#b8282e', j: '#8a1c22', C: '#24222a', c: '#16141a', O: '#3a3844', G: '#b8282e', F: '#2a2830', f: '#1c1a22', L: '#1c1a22' }) },
+  // Zhang Bao (unos 25): el pañuelo azul atado, la coleta, la camisa de pescador azul abierta y el fajín rojo
+  zhangbaoCS: { ...B20, cab: CAB_COLETA_CS, cuerpo: CUERPO_CAMISA_CS, tocado: 'panueloAtadoCS', ceja: hex('#1c1424'), detras: coletaCS,
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', J: '#2a5aa8', j: '#1e4280', C: '#3a6ab8', c: '#2a5090', G: '#c8303a', F: '#2a2a3a', f: '#1c1c2a' }) },
+  // Zhang Bao de oficial imperial (1810): la túnica azul con el cuadro bordado (fondo oscuro, bordado dorado) y el gorro
+  // de funcionario con el botón rojo
+  zhangbaoImperialCS: { ...B20, cab: CAB_COLETA_CS, cuerpo: CUERPO_CUADRO_CS, tocado: 'gorroOficialCS', ceja: hex('#1c1424'), detras: coletaCS,
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', J: '#24222a', j: '#16141a', Q: '#c8303a', q: '#9a2028', D: '#c8303a', C: '#2a4a8a', c: '#1e386a', o: '#1e386a', O: '#e0b040', X: '#1e2a4a', G: '#1e386a', L: '#1c1a22' }) },
+  // Zhang Bao muchacho (unos 15), el hijo del pescador: la coleta sin pañuelo, camisa azul clara y el pantalón remangado
+  zhangbaoNinoCS: { ...B20, cab: CAB_COLETA_CS, cuerpo: CUERPO_REMANGADO_CS, ceja: hex('#1c1424'), detras: coletaCS, mejillas: [[6, 8]],
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#7aa0c8', c: '#5a80a8', G: '#6a5a44', F: '#4a4a5a', f: '#36364a' }) },
+  // los capitanes de las otras flotas (Bandera Negra, Blanca y Verde): coleta y un pañuelo de su color; el negro con
+  // bigote y chaqueta gris; el blanco con barba corta y chaqueta parda; el verde con camisa abierta ocre
+  capitanNegroCS: { ...B20, cab: CAB_COLETA_CS, cuerpo: CUERPO_CHAQUETA_CS, tocado: 'panueloAtadoCS', ceja: hex('#1c1424'), detras: coletaCS, delante: bigoteTR,
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', J: '#24222a', j: '#121016', C: '#5a5a64', c: '#44444c', O: '#24222a', G: '#24222a', F: '#2a2830', f: '#1c1a22', L: '#1c1a22' }) },
+  capitanBlancoCS: { ...B20, cab: parche(CAB_BARBA_CORTA_DC, [[7, 1, 'SSSS'], [7, 2, 'SSSSS'], [6, 3, 'sSSSSSS']]), cuerpo: CUERPO_CHAQUETA_CS, tocado: 'panueloAtadoCS', ceja: hex('#2a1c14'), detras: coletaCS,
+    pal: MORENA({ H: '#2a1c14', h: '#4a3424', J: '#f2eee2', j: '#c8c4b8', C: '#7a5a3a', c: '#5a4228', O: '#e8e0cc', G: '#e8e0cc', F: '#3a3a44', f: '#2a2a32', L: '#2a2430' }) },
+  capitanVerdeCS: { ...B20, cab: CAB_COLETA_CS, cuerpo: CUERPO_CAMISA_CS, tocado: 'panueloAtadoCS', ceja: hex('#1c1424'), detras: coletaCS,
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', J: '#2a8a4a', j: '#1e6a38', C: '#c8a050', c: '#a8823a', G: '#2a8a4a', F: '#4a3a2a', f: '#36281c' }) },
+  // los piratas: coleta y camisa blanca suelta con el fajín rojo; pañuelo amarillo y camisa gris; y el del sombrero
+  // cónico con la camisa parda abierta; todos con el pantalón ancho y descalzos
+  pirataCS: { ...B20, cab: CAB_COLETA_CS, cuerpo: CUERPO_CAMISA_CS, ceja: hex('#1c1424'), detras: coletaCS,
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#e8e0cc', c: '#c8c0aa', G: '#c8303a', F: '#3a4a6a', f: '#2a3654' }) },
+  pirata2CS: { ...B20, cab: CAB_COLETA_CS, cuerpo: CUERPO_CAMISA_CS, tocado: 'panueloAtadoCS', ceja: hex('#1c1424'), detras: coletaCS,
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', J: '#e0b030', j: '#b8881e', C: '#7a7a84', c: '#5a5a64', G: '#2a2430', F: '#5a4a3a', f: '#40342a' }) },
+  pirata3CS: { ...B20, cab: CAB_COLETA_CS, cuerpo: CUERPO_CAMISA_CS, tocado: 'conicoCS', ceja: hex('#1c1424'), detras: coletaCS, delante: bigoteTR,
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', T: '#c8a868', t: '#a0844a', C: '#8a6a44', c: '#6a4e30', G: '#2a5a8a', F: '#2a2a34', f: '#1c1c24' }) },
+  // la mujer pirata: el pañuelo granate atado y la chaqueta de algodón índigo, descalza
+  pirataMujerCS: { ...B20, cuerpo: CUERPO_CHAQUETA_DESCALZA_CS, tocado: 'panueloAtadoCS', ceja: hex('#1c1424'), mejillas: [[6, 8]],
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', J: '#8a2a3a', j: '#6a1e2a', C: '#2a3a6a', c: '#1e2a50', O: '#4a5a8a', G: '#8a2a3a', F: '#2a2a34', f: '#1c1c24' }) },
+  // la mujer de la flota que acompaña a Ching a la rendición: moño con la horquilla, chaqueta verde jade y pantalón negro
+  mujerFlotaCS: { ...B20, cuerpo: CUERPO_CHAQUETA_CS, tocado: 'monoCS', ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]],
+    pal: CLARA({ H: '#1c1424', h: '#3a3046', C: '#3a8a7a', c: '#2a6a5e', O: '#e8e0cc', G: '#e8e0cc', F: '#1e1c24', f: '#141218', L: '#1e1c24' }) },
+  // la cocinera del junco: el pañuelo azul liso a la cabeza, chaqueta parda, delantal blanco, descalza
+  cocineraCS: { ...B20, cuerpo: CUERPO_DELANTAL_CS, tocado: 'panuelo', ceja: hex('#2a1c14'), mejillas: [[6, 8], [12, 8]],
+    pal: OSCURA({ H: '#2a1c14', h: '#4a3424', J: '#3a5a8a', y: '#3a5a8a', C: '#8a6a48', c: '#6a4e34', O: '#6a4e34', W: '#f2eee2', G: '#6a4e34', F: '#3a3a44', f: '#2a2a32' }) },
+  // los niños de la flota (nacían y crecían en los juncos): él con la coleta corta y la camisa roja; ella con el pañuelo
+  // atado amarillo y la chaqueta verde; los dos descalzos
+  ninoPirataCS: { ...B20N, cab: CAB_COLETA_CS, cuerpo: CUERPO_NINO, ceja: hex('#1c1424'), detras: coletaCortaCS, mejillas: [[6, 8]],
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#c8403a', c: '#a0302a', F: '#3a3a4a', n: '#c8946a' }) },
+  ninaPirataCS: { ...B20N, cuerpo: CUERPO_NINO, tocado: 'panueloAtadoCS', ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]],
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', J: '#e0b030', j: '#b8881e', C: '#4a8a4a', c: '#3a6a3a', F: '#3a3a4a', n: '#dcae84' }) },
+  // la niña de los dos moñitos con la cinta roja: chaqueta rosa y pantalón azul, zapatillas
+  nina2CS: { ...B20N, cuerpo: CUERPO_NINO, tocado: 'monitosCS', ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]],
+    pal: CLARA({ H: '#1c1424', h: '#3a3046', Q: '#c8303a', C: '#e8889a', c: '#c86a7c', F: '#3a5a8a', n: '#2a2430' }) },
+  // ── la costa: pescadores, campesinos, el puerto de Cantón ──
+  // el pescador y la pescadora con el sombrero cónico; él, camisa azul desvaída remangada; ella, chaqueta parda, descalza
+  pescadorCS: { ...B20, cab: CAB_COLETA_CS, cuerpo: CUERPO_REMANGADO_CS, tocado: 'conicoCS', ceja: hex('#1c1424'), detras: coletaCS,
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', T: '#d8bc7a', t: '#b09450', C: '#5a7a9a', c: '#44607c', G: '#3a3a44', F: '#3a3a44', f: '#2a2a32' }) },
+  pescadoraCS: { ...B20, cuerpo: CUERPO_CHAQUETA_DESCALZA_CS, tocado: 'conicoCS', ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]],
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', T: '#d8bc7a', t: '#b09450', C: '#8a7050', c: '#6a5438', O: '#6a5438', G: '#3a5a7a', F: '#2a2a34', f: '#1c1c24' }) },
+  // el campesino del arrozal: sombrero cónico, camisa crema, pantalón remangado
+  campesinoCS: { ...B20, cab: CAB_COLETA_CS, cuerpo: CUERPO_REMANGADO_CS, tocado: 'conicoCS', ceja: hex('#2a1c14'), detras: coletaCS,
+    pal: OSCURA({ H: '#2a1c14', h: '#4a3424', T: '#c8a868', t: '#a8884a', C: '#e0d4b0', c: '#c0b48e', G: '#6a5a44', F: '#5a5a4a', f: '#44443a' }) },
+  // los mercaderes de Cantón: túnica larga de seda (azul pavo real; el otro, granate con la chaqueta corta negra) y el
+  // gorrito redondo con su nudo rojo
+  mercaderCantonCS: { ...B20, cab: CAB_COLETA_CS, cuerpo: CUERPO_TUNICA_LARGA, tocado: 'casqueteCS', ceja: hex('#1c1424'), detras: coletaCS,
+    pal: CLARA({ H: '#1c1424', h: '#3a3046', J: '#24222a', j: '#3a3844', D: '#c8303a', C: '#2a7a8a', c: '#1e5a68', o: '#e0b040', G: '#1e5a68', L: '#1c1a22' }) },
+  mercader2CS: { ...B20, cab: CAB_COLETA_CS, cuerpo: CUERPO_MAGUA_CS, tocado: 'casqueteCS', ceja: hex('#4a4450'), detras: coletaCS, delante: varios(bigoteTR, arrugasDC),
+    pal: OLIVA({ H: '#3a3440', h: '#5a5460', J: '#24222a', j: '#3a3844', D: '#c8303a', V: '#24222a', v: '#16141a', o: '#e0b040', C: '#7a2a3a', c: '#5a1e2a', G: '#5a1e2a', L: '#1c1a22' }) },
+  // el músico del laúd (pipa) de las fiestas de la flota: túnica larga ocre, coleta
+  musicoCS: { ...B20, cab: CAB_COLETA_CS, cuerpo: CUERPO_TUNICA_LARGA, ceja: hex('#1c1424'), detras: coletaCS, delante: conPipaCS,
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', C: '#c8963a', c: '#a07428', o: '#7a5420', G: '#7a5420', L: '#2a2430' }) },
+  // ── el imperio (Cantón, 1809–1810) ──
+  // el virrey Bailing (unos 60): coleta gris, barbita gris, túnica azul de funcionario con el cuadro bordado (la grulla
+  // blanca sobre el fondo azul oscuro) y el gorro con el botón rojo
+  bailingCS: { ...B20, cab: CAB_COLETA_CS, cuerpo: CUERPO_CUADRO_CS, tocado: 'gorroOficialCS', ceja: hex('#8a8a90'), detras: coletaCS, delante: varios(barbitaCS, arrugasDC),
+    pal: CLARA({ H: '#8a8a94', h: '#aaaab4', J: '#24222a', j: '#16141a', Q: '#c8303a', q: '#9a2028', D: '#c8303a', C: '#2a3a7a', c: '#1e2a5a', o: '#1e2a5a', O: '#e0b040', X: '#1a2244', G: '#1e2a5a', L: '#1c1a22' }) },
+  // los soldados imperiales: chaqueta roja con el círculo blanco y sombrero cónico; el otro, chaqueta azul
+  guardiaCS: { ...B20, cab: CAB_COLETA_CS, cuerpo: CUERPO_SOLDADO_CS, tocado: 'conicoCS', ceja: hex('#1c1424'), detras: coletaCS,
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', T: '#c8a868', t: '#a0844a', C: '#b8302e', c: '#8a2222', W: '#f2eee2', G: '#2a2430', F: '#2a2a34', f: '#1c1c24', L: '#1c1a22' }) },
+  soldadoQingCS: { ...B20, cab: CAB_COLETA_CS, cuerpo: CUERPO_SOLDADO_CS, tocado: 'conicoCS', ceja: hex('#1c1424'), detras: coletaCS,
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', T: '#c8a868', t: '#a0844a', C: '#2a4a8a', c: '#1e386a', W: '#f2eee2', G: '#c8303a', F: '#2a2a34', f: '#1c1c24', L: '#1c1a22' }) },
+  // el escribiente: gafas redondas, coleta, túnica gris y el pincel
+  escribienteCS: { ...B20, cab: CAB_COLETA_CS, cuerpo: CUERPO_TUNICA_LARGA, ceja: hex('#2a1c14'), detras: coletaCS, delante: varios(gafasRedondasDC, conPincelCS),
+    pal: CLARA({ H: '#2a1c14', h: '#4a3424', C: '#8a8a94', c: '#6a6a74', o: '#5a5a64', G: '#4a4a54', L: '#1c1a22' }) },
+  // el oficial de los Tây Sơn (Vietnam, hasta 1802): turbante oscuro y túnica larga verde con el ribete dorado
+  oficialTaySonCS: { ...B20, cuerpo: CUERPO_TUNICA_LARGA, tocado: 'khanCS', ceja: hex('#1c1424'), delante: bigoteTR,
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', J: '#24222a', j: '#3a3844', C: '#2a6a3a', c: '#1e4e2a', o: '#d8a838', G: '#d8a838', L: '#1c1a22' }) },
+  // ── los europeos ──
+  // Richard Glasspoole (1809, joven oficial de la Compañía de las Indias): pelo castaño corto, casaca azul con los
+  // botones dorados, chaleco y calzones blancos, bicornio negro
+  glasspooleCS: { ...B20, cuerpo: CUERPO_CASACA_TR, tocado: 'bicornio', ceja: hex('#5a3a20'),
+    pal: CLARA({ H: '#6a4428', h: '#8a6040', N: '#1e1c26', W: '#f2eee2', D: '#1e1c26', C: '#1e2a5a', c: '#141c40', o: '#e0b040', O: '#e0b040', F: '#e8e4da', w: '#e8e4da' }) },
+  // los marineros ingleses del bote: chaqueta corta azul, camisa de cuadros, sombrero bajo negro; el otro, patillas,
+  // chaqueta gris y camisa de cuadros rojos, sin sombrero
+  marineroBritCS: { ...B20, cuerpo: CUERPO_CHAQUETA_MAR_SJ, tocado: 'boina', ceja: hex('#8a5a28'),
+    pal: CLARA({ H: '#9a6434', h: '#c08448', J: '#1e1c26', j: '#3a3844', C: '#2a3a6a', c: '#1e2a50', W: '#e8eef6', w: '#6a8ac0', G: '#2a2430', F: '#e8e4da', f: '#c8c4b8' }) },
+  marineroBrit2CS: { ...B20, cab: CAB_PATILLAS_NV, cuerpo: CUERPO_CHAQUETA_MAR_SJ, ceja: hex('#2a1c14'),
+    pal: CLARA({ H: '#2a1c14', h: '#4a3424', C: '#6a6a72', c: '#50505a', W: '#f2eee2', w: '#c8303a', G: '#2a2430', F: '#8a7a5a', f: '#6a5c42' }) },
+  // los portugueses de Macao (1809): el marinero con el gorro rojo, camisa blanca y chaleco azul; el oficial con la
+  // casaca negra de galón dorado y el bicornio
+  marineroPortugCS: { ...B20, cuerpo: CUERPO_ALMILLA_SJ, tocado: 'pileo', ceja: hex('#1c1424'), delante: bigoteTR,
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', J: '#c8303a', j: '#9a2028', V: '#2a4a7a', W: '#f2eee2', G: '#c8303a', F: '#6a6a72', f: '#50505a' }) },
+  oficialPortugCS: { ...B20, cab: CAB_PATILLAS_NV, cuerpo: CUERPO_CASACA_GALON_CS, tocado: 'bicornio', ceja: hex('#2a1c14'),
+    pal: OLIVA({ H: '#2a1c14', h: '#4a3424', N: '#1e1c26', W: '#f2eee2', D: '#c8303a', C: '#24222a', c: '#16141a', o: '#e0b040', O: '#e0b040', F: '#e8e4da', w: '#e8e4da' }) },
+  // ── 1935 ──
+  // Jorge Luis Borges (hacia 1935, unos 36): pelo oscuro peinado hacia atrás, traje gris con corbata azul y el bastón
+  borgesCS: { ...B20, cab: CAB_ENGOMINADO, cuerpo: CUERPO_TRAJE_DC, ceja: hex('#2a1c14'), delante: bastonNV('alguacil'),
+    pal: CLARA({ H: '#2a1c14', h: '#4a3424', C: '#6a6a74', c: '#50505a', W: '#f2f2ee', o: '#2a3a6a', F: '#50505a' }) },
+};
+Object.assign(ELENCO_CHIBI, ELENCO_CS);
