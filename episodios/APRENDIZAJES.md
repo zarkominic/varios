@@ -1301,3 +1301,29 @@ del 44.
   parezcan a letras latinas (o rombos y motivos), para no repetir los 11 fallos de letras; (2) el usuario no eligió las
   grafías de los nombres: escuchar «Ching Shi» y «Chéng Yi» (0:31, 1:23); (3) cs-junco quedó con el 65 % de efectos y
   lo recorta `efectos.cjs`: mirar en el borrador que ninguna escena pase del 60 %.
+
+## Episodio 56 · Los archivos ovni del Pentágono: lo que todavía no sabe explicar (19/12/2026)
+
+- **Control final [Seguro]:** 9:12; −14,0 LUFS las dos pistas, pico −2,7 (EN) y −3,2 (ES) dBTP; efectos el 50 % del
+  tiempo, voz − efectos mediana 15,5 dB (p10 10,5 EN / 9,0 ES); peor caída de la música en una cartela 5,2 dB; subtítulos
+  128 EN y 145 ES, 0 fuera de norma. 15 escenas, 99 planos.
+- **Horas:** unas 4,8 h de reloj desde la aprobación del guion (11:45) hasta la entrega (16:35), con la voz, el reparto y
+  los decorados a la vez y las pasadas de movimiento y decorados en paralelo (tocan archivos distintos). El más rápido
+  hasta ahora.
+- **Tokens de subagentes:** escépticos 0,38 M; reparto 0,19 M; decorados del borrador 2,16 M; escenas 2,43 M; movimiento
+  0,64 M; decorados 0,75 M; calidad 5,6 M (32 agentes, 111 min). Total ≈ 12,2 M.
+- **Calidad:** la revisión completa suspendió 46 de 99 planos; segunda ronda 4; tercera 0: aprobada sin parada. Fallos por
+  tipo (`aprendizaje.py`): liso o poco detalle 13, orden de dibujo 12, brazo o mano 10, quieto 9, composición repetida 9,
+  algo no se lee 8, zona de Atom 4. **Letras en pantalla: 0** (en el 55 fueron 11): la regla en la cabecera de
+  `uf-comun.js` desde los esqueletos funcionó.
+- **Dos cosas que deshizo el pulido y hubo que volver a arreglar a mano:** los prismáticos (las fuentes no los mencionan;
+  se quitaron en la pasada de movimiento del cierre y el pulidor del gancho los volvió a poner) y el raccord de la caja
+  volcada en el cierre (p4 la vuelca, p5 la enseñaba de pie). Lo que corrigen los escépticos (un dato que no se dibuja)
+  tiene que ir también al guion visual de `plan.py`, porque los agentes lo leen de ahí.
+- **La banda sin celesta** (el usuario, 19/12/2026: «no me gustan los tin tin tin, lo hace menos instrumental»):
+  `tramo_sf.py` acepta `paleta.color` (aquí 'arpa', una octava más grave); sin ella, sigue la celesta.
+- **Un solo Short** (el gancho, 43,7 s, dos tramos: se salta la lista de agencias para no pasar de 58 s), cortado donde
+  callan las dos pistas.
+- **Pendiente para el próximo:** (1) preguntado al usuario: ¿la banda sin celesta para todos los episodios? (2) en
+  `plan.py`, quitar del guion visual todo lo que los escépticos tumben, antes de lanzar las escenas; (3) Atom no tiene
+  pose de sentado ni de rascarse la cabeza (lo echaron en falta tres agentes): proponer añadirlas a atom-personaje.js.

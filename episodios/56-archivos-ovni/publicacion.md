@@ -1,6 +1,6 @@
 # Episodio 56 · Material para publicar
 
-**Duración:** {DURACION}.
+**Duración:** 9:12.
 - Un solo vídeo: audio principal en inglés (Supertonic 3, voz `M1`, a 0,95) y pista de audio en español (ZONOS3-Mini,
   voz `Rodrigo`, pausada y retiempada: la G, canon desde el 54).
 - Subtítulos en inglés y en español.
@@ -58,7 +58,14 @@ document and its date.
 Out of all the cases in those boxes, which one would you want them to investigate first? Tell me in the comments.
 
 Chapters:
-{CAPITULOS_EN}
+0:00 What the Pentagon still can't explain
+1:02 The boxes open
+2:12 The summer of 1952
+3:46 The astronauts
+4:51 The desert
+6:09 What sensors see today
+7:14 What the Pentagon says
+8:29 The answer
 
 Sources: U.S. Department of War, PURSUE releases on war.gov/UFO (May 8 and 22, June 12, July 10, Aug 7, Sept 18, Oct
 23, Nov 20 and Dec 11, 2026) · AP (May 8, 2026) · DefenseScoop (Feb 25, 2026) · AARO, declassification information
@@ -103,7 +110,14 @@ y su fecha.
 De todos los casos de las cajas, ¿cuál te gustaría que investigaran primero? Cuéntamelo en los comentarios.
 
 Capítulos:
-{CAPITULOS_ES}
+0:00 Lo que el Pentágono no sabe explicar
+1:02 Las cajas que se abren
+2:12 El verano de 1952
+3:46 Los astronautas
+4:51 El desierto
+6:09 Lo que ven hoy los sensores
+7:14 Lo que dice el Pentágono
+8:29 La respuesta
 
 Fuentes: las mismas que en la descripción en inglés. La cifra de unos 770 km/h de las esferas de 2025 la estimó quien
 lo reportó; no es una medición.
@@ -134,8 +148,30 @@ sintéticas (IA).
 
 ## Shorts
 
-{SHORTS}
+### Short 1 · El gancho (0:00–0:25.75 y 0:44.96–1:02.95 del vídeo, 43,7 s)
+
+Archivos: `ep56-short1.mp4`, `ep56-short1-es.m4a`, `ep56-short1-miniatura.jpg`, `ep56-short1-en.srt`, `ep56-short1-es.srt`.
+Cuenta la promesa, los agentes que ven la luz naranja soltar otras rojas en 2023, y la pregunta: si el gobierno publica
+todo esto, ¿por qué no dice qué son? (se salta la lista de agencias para no pasar de 58 s).
+
+- **Título EN:** The Pentagon's UFO Files Have Cases It Can't Explain #Shorts
+- **Título ES:** Los archivos ovni que el Pentágono no sabe explicar #Shorts
+- **Descripción EN:** In 2023, federal agents watched an orange light in the desert release smaller red ones, and it's all in the Pentagon's new UFO files. If the government is publishing this, why doesn't it tell us what they are? The answer is in the full episode (linked as Related video).
+- **Descripción ES:** En 2023, unos agentes federales vieron en el desierto una luz naranja que soltaba otras rojas, y está en los nuevos archivos ovni del Pentágono. Si el gobierno lo publica, ¿por qué no dice qué son? La respuesta, en el episodio completo (enlazado como vídeo relacionado).
+- **Hashtags:** #UFO #UAP #Pentagon #Mystery #AskAtom
 
 ## Avisos
 
-{AVISOS}
+**Para escuchar** (las frases que marcó el control automático de la voz, copiadas de `informe.json`; el minuto es el del
+subtítulo; no se relocutan sin tu oído):
+- **0:35 (EN), frase 3:** «falta dot»: Whisper escribe «war.gov» y no oye la palabra «dot» [Probable: se dice entera].
+- **0:35 (ES), frase 3:** «guór punto gov» suena «war» [Probable: es el nombre en inglés bien dicho]. Escúchalo.
+- **2:21 (ES), frase 8:** «Niújaus» se oye «Newhouse», que es justo el nombre: está bien.
+- **7:56 (ES), frase 23:** «despacio» suena «de espacio» («un dron despacio»): escúchalo, puede sonar raro.
+- **9:07 (EN), frase 28:** hueco de 0,18 s antes de «first?».
+
+**Los nombres extranjeros, con la grafía por defecto** (no elegiste en la muestra; van con las que Whisper entendió
+mejor): «Pete Hegseth» tal cual, «Délbert Niújaus», «Trémonton», «Yúta», «Járrison Shmit», «Persú», «Áro», «efebeí» y
+«guór punto gov barra ufo».
+
+Si alguno molesta, dímelo: se vuelve a locutar solo esa frase y se monta de nuevo la pista, sin tocar la imagen.
