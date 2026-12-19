@@ -1,355 +1,355 @@
 {
  "uf-gancho": {
-  "duracion": 60.374,
+  "duracion": 62.556,
   "marcas": {
-   "promesa": 0.5,
-   "promesa_fin": 6.242,
-   "desierto": 7.042,
-   "desierto_fin": 25.106,
-   "web": 25.906,
-   "web_fin": 43.261,
-   "pregunta": 44.061,
-   "pregunta_fin": 59.674
+   "promesa": 0.2,
+   "promesa_fin": 6.083,
+   "desierto": 6.706,
+   "desierto_fin": 25.401,
+   "web": 25.801,
+   "web_fin": 44.681,
+   "pregunta": 45.081,
+   "pregunta_fin": 62.306
   },
   "voz": [
-   0.5,
-   59.674
+   0.2,
+   62.306
   ],
   "fps": 30,
   "frases": [
    [
-    0.5,
-    6.242
+    0.2,
+    6.306
    ],
    [
-    7.042,
-    25.106
+    6.706,
+    25.401
    ],
    [
-    25.906,
-    43.261
+    25.801,
+    44.681
    ],
    [
-    44.061,
-    59.674
+    45.081,
+    62.306
    ]
   ]
  },
  "uf-cajas": {
-  "duracion": 39.774,
+  "duracion": 44.776,
   "marcas": {
    "promesa": 1.5,
-   "promesa_fin": 21.177,
-   "tandas": 21.977,
-   "tandas_fin": 39.074
+   "promesa_fin": 25.818,
+   "tandas": 26.218,
+   "tandas_fin": 44.526
   },
   "voz": [
    1.5,
-   39.074
+   44.526
   ],
   "fps": 30,
   "frases": [
    [
     1.5,
-    21.177
+    25.818
    ],
    [
-    21.977,
-    39.074
+    26.218,
+    44.526
    ]
   ],
   "cartela": "2026"
  },
  "uf-tinta": {
-  "duracion": 23.91,
+  "duracion": 24.933,
   "marcas": {
-   "fijate": 0.5,
-   "fijate_fin": 23.21
+   "fijate": 0.2,
+   "fijate_fin": 24.683
   },
   "voz": [
-   0.5,
-   23.21
+   0.2,
+   24.683
   ],
   "fps": 30,
   "frases": [
    [
-    0.5,
-    23.21
+    0.2,
+    24.683
    ]
   ]
  },
  "uf-tremonton": {
-  "duracion": 66.897,
+  "duracion": 71.314,
   "marcas": {
    "tremonton": 1.5,
-   "tremonton_fin": 19.952,
-   "gaviotas": 20.752,
-   "gaviotas_fin": 41.074,
-   "cia": 41.874,
-   "cia_fin": 66.197
+   "tremonton_fin": 20.56,
+   "gaviotas": 21.718,
+   "gaviotas_fin": 43.314,
+   "cia": 43.714,
+   "cia_fin": 71.064
   },
   "voz": [
    1.5,
-   66.197
+   71.064
   ],
   "fps": 30,
   "frases": [
    [
     1.5,
-    19.952
+    21.318
    ],
    [
-    20.752,
-    41.074
+    21.718,
+    43.314
    ],
    [
-    41.874,
-    66.197
+    43.714,
+    71.064
    ]
   ],
   "cartela": "1952"
  },
  "uf-guerra": {
-  "duracion": 21.265,
+  "duracion": 23.307,
   "marcas": {
-   "fijate": 0.5,
-   "fijate_fin": 20.565
+   "fijate": 0.2,
+   "fijate_fin": 23.057
   },
   "voz": [
-   0.5,
-   20.565
+   0.2,
+   23.057
   ],
   "fps": 30,
   "frases": [
    [
-    0.5,
-    20.565
+    0.2,
+    23.057
    ]
   ]
  },
  "uf-apolo": {
-  "duracion": 38.355,
+  "duracion": 38.967,
   "marcas": {
    "apolo": 1.5,
-   "apolo_fin": 19.887,
-   "flotar": 20.687,
-   "flotar_fin": 37.655
+   "apolo_fin": 20.619,
+   "flotar": 21.019,
+   "flotar_fin": 38.717
   },
   "voz": [
    1.5,
-   37.655
+   38.717
   ],
   "fps": 30,
   "frases": [
    [
     1.5,
-    19.887
+    20.619
    ],
    [
-    20.687,
-    37.655
+    21.019,
+    38.717
    ]
   ],
   "cartela": "1972"
  },
  "uf-chispas": {
-  "duracion": 24.748,
+  "duracion": 25.759,
   "marcas": {
-   "fijate": 0.5,
-   "fijate_fin": 24.048
+   "fijate": 0.2,
+   "fijate_fin": 25.509
   },
   "voz": [
-   0.5,
-   24.048
+   0.2,
+   25.509
   ],
   "fps": 30,
   "frases": [
    [
-    0.5,
-    24.048
+    0.2,
+    25.509
    ]
   ]
  },
  "uf-desierto": {
-  "duracion": 55.477,
+  "duracion": 56.945,
   "marcas": {
    "agentes": 1.5,
-   "agentes_fin": 17.694,
-   "aaro": 18.494,
-   "aaro_fin": 35.268,
-   "colorado": 36.068,
-   "colorado_fin": 54.777
+   "agentes_fin": 18.181,
+   "aaro": 18.581,
+   "aaro_fin": 36.726,
+   "colorado": 37.126,
+   "colorado_fin": 56.695
   },
   "voz": [
    1.5,
-   54.777
+   56.695
   ],
   "fps": 30,
   "frases": [
    [
     1.5,
-    17.694
+    18.181
    ],
    [
-    18.494,
-    35.268
+    18.581,
+    36.726
    ],
    [
-    36.068,
-    54.777
+    37.126,
+    56.695
    ]
   ],
   "cartela": "2023"
  },
  "uf-movil": {
-  "duracion": 20.619,
+  "duracion": 21.101,
   "marcas": {
-   "fijate": 0.5,
-   "fijate_fin": 19.919
+   "fijate": 0.2,
+   "fijate_fin": 20.851
   },
   "voz": [
-   0.5,
-   19.919
+   0.2,
+   20.851
   ],
   "fps": 30,
   "frases": [
    [
-    0.5,
-    19.919
+    0.2,
+    20.851
    ]
   ]
  },
  "uf-sensores": {
-  "duracion": 39.516,
+  "duracion": 40.063,
   "marcas": {
    "esferas": 1.5,
-   "esferas_fin": 23.306,
-   "infrarrojo": 24.106,
-   "infrarrojo_fin": 38.816
+   "esferas_fin": 24.54,
+   "infrarrojo": 24.94,
+   "infrarrojo_fin": 39.813
   },
   "voz": [
    1.5,
-   38.816
+   39.813
   ],
   "fps": 30,
   "frases": [
    [
     1.5,
-    23.306
+    24.54
    ],
    [
-    24.106,
-    38.816
+    24.94,
+    39.813
    ]
   ],
   "cartela": "2025"
  },
  "uf-humo": {
-  "duracion": 23.039,
+  "duracion": 24.998,
   "marcas": {
    "humo": 1.5,
-   "humo_fin": 22.339
+   "humo_fin": 24.748
   },
   "voz": [
    1.5,
-   22.339
+   24.748
   ],
   "fps": 30,
   "frases": [
    [
     1.5,
-    22.339
+    24.748
    ]
   ],
   "cartela": "2005"
  },
  "uf-aaro": {
-  "duracion": 22.939,
+  "duracion": 21.86,
   "marcas": {
-   "aaro": 1.4,
-   "aaro_fin": 22.239
+   "aaro": 0.5,
+   "aaro_fin": 21.61
   },
   "voz": [
-   1.4,
-   22.239
+   0.5,
+   21.61
   ],
   "fps": 30,
   "frases": [
    [
-    1.4,
-    22.239
+    0.5,
+    21.61
    ]
   ]
  },
  "uf-distancia": {
-  "duracion": 24.168,
+  "duracion": 24.684,
   "marcas": {
-   "fijate": 0.5,
-   "fijate_fin": 23.468
+   "fijate": 0.2,
+   "fijate_fin": 24.434
   },
   "voz": [
-   0.5,
-   23.468
+   0.2,
+   24.434
   ],
   "fps": 30,
   "frases": [
    [
-    0.5,
-    23.468
+    0.2,
+    24.434
    ]
   ]
  },
  "uf-datos": {
-  "duracion": 29.161,
+  "duracion": 27.843,
   "marcas": {
-   "dos": 0.5,
-   "dos_fin": 18.629,
-   "conclusiones": 19.429,
-   "conclusiones_fin": 28.461
+   "dos": 0.2,
+   "dos_fin": 18.448,
+   "conclusiones": 18.848,
+   "conclusiones_fin": 27.593
+  },
+  "voz": [
+   0.2,
+   27.593
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    18.448
+   ],
+   [
+    18.848,
+    27.593
+   ]
+  ]
+ },
+ "uf-cierre": {
+  "duracion": 43.696,
+  "marcas": {
+   "acuerdas": 0.5,
+   "acuerdas_fin": 14.593,
+   "respuesta": 14.993,
+   "respuesta_fin": 33.711,
+   "pregunta": 34.111,
+   "pregunta_fin": 43.446
   },
   "voz": [
    0.5,
-   28.461
+   43.446
   ],
   "fps": 30,
   "frases": [
    [
     0.5,
-    18.629
+    14.593
    ],
    [
-    19.429,
-    28.461
-   ]
-  ]
- },
- "uf-cierre": {
-  "duracion": 44.732,
-  "marcas": {
-   "acuerdas": 1.4,
-   "acuerdas_fin": 14.561,
-   "respuesta": 15.361,
-   "respuesta_fin": 34.006,
-   "pregunta": 34.806,
-   "pregunta_fin": 44.032
-  },
-  "voz": [
-   1.4,
-   44.032
-  ],
-  "fps": 30,
-  "frases": [
-   [
-    1.4,
-    14.561
+    14.993,
+    33.711
    ],
    [
-    15.361,
-    34.006
-   ],
-   [
-    34.806,
-    44.032
+    34.111,
+    43.446
    ]
   ]
  }
