@@ -15,8 +15,11 @@
 //    el orbe late fuerte y Atom se sorprende (golpe);
 // 2. el desierto al anochecer (E1): los tres agentes bajan de la camioneta y caminan al camino levantando polvo; una
 //    se hace visera;
-// 3. delante de la roca (E2): miran al cielo; con «Up there» aparece la luz naranja y uno la señala;
-// 4. INSERTO del cielo del ocaso: la luz naranja suelta tres luces rojas («releases») que se alejan cada una por su
+// 3. al pie de la roca (E2, contrapicado): los tres llegan andando uno tras otro levantando polvo y se paran mirando
+//    atrás; uno saca el móvil y lo levanta para grabar, otra barre el cielo con prismáticos y la tercera señala; con
+//    «Up there» aparece la luz naranja, que sale también en la pantallita del móvil;
+// 4. INSERTO del cielo del ocaso (arriba, tres bancos de cirros tramados a tres velocidades, estelas de avión, una
+//    bandada que vuelve al nido): la luz naranja suelta tres luces rojas («releases») que se alejan cada una por su
 //    lado («drift away»); los agentes a contraluz respiran, dan un respingo y giran la cabeza tras cada luz; un coyote
 //    en su roca levanta la cabeza y un coche lejano cruza con los faros por la carretera del fondo;
 // 5. la cámara oficial (E5): el operador mira la pantallita, saca la tarjeta y la guarda en el maletín oficial, que
@@ -242,17 +245,27 @@ const p2 = (t) => {
   T.desiertoDelante(R, t, o);
 };
 
-// ── 3 · E2: delante de la roca miran al cielo; aparece la luz naranja y uno la señala ──────────────────────────────
-const ARRIBA = en('desierto', 0.5929), NARANJA = en('desierto', 0.6218);
+// ── 3 · E2: se acercan al pie de la roca; uno saca el móvil y graba, otra se hace visera; aparece la luz ──────
+const ARRIBA = en('desierto', 0.5929), NARANJA = en('desierto', 0.6218), MIRAN = en('desierto', 0.4581);
+// unos prismáticos en la mano de un chibi (mx, my la mano; dir hacia donde mira), con el destello de la lente
+const prismaticos = (mx, my, dir, t) => { const x = mx + (dir > 0 ? 1 : -4); R.rect(x, my - 4, x + 3, my - 1, K); R.rect(x + 1, my - 3, x + 2, my - 2, hex('#3a3e48')); R.rect(x, my - 7, x + 3, my - 5, K); R.rect(x + 1, my - 6, x + 2, my - 6, hex('#5a5e6a')); const lx = dir > 0 ? x + 3 : x; if (Math.sin(t * 2.3) > 0.6) R.pset(lx, my - 6, hex('#ffd890')); };
 const p3 = (t) => {
   const o = { encuadre: 'colinas', camara: 'cerca', hora: 'anochecer', orbe: tw(t, ARRIBA - 0.3, ARRIBA + 0.7) };
   T.desierto(R, t, o);
-  const mira = t > en('desierto', 0.4581);
-  // la tercera llega con prisa desde la izquierda
-  const u = tw(t, P3 + 0.2, P3 + 1.8), x3 = Math.round(lerp(96, 132, u));
-  R.actor(EL.agente3UF, x3, 160, t, { dir: 1, anda: u > 0 && u < 1, dedo: mira && t < ARRIBA - 0.4, sorpresa: t > NARANJA + 0.3 });
-  R.actor(EL.agente1UF, 162, 160, t, { dir: -1, dedo: t > NARANJA && t < P4, sorpresa: t > ARRIBA && t < NARANJA, habla: t > NARANJA + 0.2 && Math.sin(t * 9) > 0.2 });
-  R.actor(EL.agente2UF, 194, 160, t, { dir: -1, sorpresa: t > ARRIBA + 0.2, habla: !mira && Math.sin(t * 8) > 0.3 });
+  // los tres llegan andando por el camino, uno tras otro, levantando polvo, y se paran mirando atrás, hacia el cielo
+  const GR = [[EL.agente3UF, 58, 132, 0.2], [EL.agente1UF, 84, 162, 0.55], [EL.agente2UF, 104, 196, 0.9]];
+  const pos = GR.map(([d, x0, x1, r0]) => { const u = tw(t, P3 + r0, P3 + r0 + 2.1); return [d, Math.round(lerp(x0, x1, u)), u]; });
+  pos.forEach(([, x, u], k) => { if (u > 0 && u < 1) for (let i = 0; i < 5; i++) { const v = ((t * 2.4 + i * 0.2 + k * 0.33) % 1), px = x - 4 - Math.round(v * 6) + i, py = 159 - Math.round(v * 3); if (tr(px, py, 1 - v)) P(px, py, hex('#d8a878')); } });
+  // la tercera (izquierda) señala el cielo cuando la voz dice que miran arriba, y otra vez cuando sale la luz
+  { const [d, x, u] = pos[0]; R.actor(d, x, 160, t, { dir: u < 1 ? 1 : -1, anda: u > 0 && u < 1, dedo: (t > MIRAN && t < ARRIBA - 0.4) || t > NARANJA + 0.2, sorpresa: t > ARRIBA + 0.1 && t < NARANJA + 0.2 }); }
+  // el del medio saca el móvil del bolsillo y lo levanta para grabar; en la pantallita aparece la luz
+  { const [d, x, u] = pos[1], saca = tw(t, MIRAN - 0.6, MIRAN + 0.2), alza = tw(t, ARRIBA - 0.2, ARRIBA + 0.4);
+    const r = R.actor(d, x, 160, t, { dir: u < 1 ? 1 : -1, anda: u > 0 && u < 1, sostiene: u >= 1 && saca > 0 ? [x - 6 - Math.round(4 * saca), 152 - Math.round(10 * saca) - Math.round(4 * alza)] : undefined, sorpresa: t > ARRIBA && t < NARANJA, habla: t > NARANJA + 0.2 && Math.sin(t * 9) > 0.2 });
+    if (r.mano && u >= 1 && saca > 0) { const [mx, my] = r.mano; T.c_movil(R, mx, my + 1, t, { escala: 0.55, graba: saca > 0.9 }); if (t > ARRIBA) { R.pset(mx - 1, my - 4, hex('#ff8a2a')); if (Math.sin(t * 7) > 0) R.pset(mx, my - 4, hex('#ffd890')); } } }
+  // la de la derecha se hace visera con la mano y barre el cielo; al salir la luz la baja un momento, sorprendida
+  { const [d, x, u] = pos[2], alza = u >= 1 && t > MIRAN + 0.3 && !(t > NARANJA - 0.1 && t < NARANJA + 0.5), barre = Math.round(Math.sin(t * 1.3) * 1.5);
+    const r = R.actor(d, x, 160, t, { dir: u < 1 ? 1 : -1, anda: u > 0 && u < 1, sostiene: alza ? [x + 1 + barre, 146] : undefined, sorpresa: t > ARRIBA + 0.2, habla: u >= 1 && t < MIRAN && Math.sin(t * 8) > 0.3 });
+    }   // sin prismáticos: las fuentes no los mencionan (al anochecer y a simple vista); la mano hace de visera
   T.desiertoDelante(R, t, o);
 };
 
@@ -285,6 +298,25 @@ const p4 = (t) => {
   });
   // estrellas que titilan arriba (fuera de la barra del año y de la zona de Atom)
   for (let k = 0; k < 46; k++) { const x = Math.round(hh(k, 1) * 318), y = 22 + Math.round(hh(k, 2) * 50); if (x > 272 && y < 48) continue; const b = Math.sin(t * (1.5 + hh(k, 3) * 3) + k); if (b > -0.2) R.pset(x, y, b > 0.7 ? hex('#ffffff') : hex('#a8a0d0')); }
+  // EL CIELO ALTO: tres bancos de cirros tramados a tres velocidades (lejos, medio y cerca), cada uno con su sombra
+  // arriba, su cuerpo y el vientre encendido por el ocaso; dejan libre el orbe, la barra del año y la zona de Atom
+  { const CAP = [[0.5, 27, 6, 0.045, 11, [hex('#2a2056'), hex('#41306e'), hex('#6a4c8c')]], [1.1, 39, 7, 0.06, 12, [hex('#33215a'), hex('#653a74'), hex('#b0607e')]], [2.0, 53, 8, 0.075, 13, [hex('#3e2458'), hex('#93486c'), hex('#f09080')]]];
+    for (let y = 16; y < 66; y++) for (let x = 0; x < 320; x++) {
+      if (x > 272 && y < 48) continue; if (x > 14 && x < 176 && y < 22) continue;
+      const dO = Math.hypot(x - OX, (y - OY) * 1.2); if (dO < 40 || (dO < 46 && !tr(x, y, (dO - 40) / 6))) continue;
+      for (let L = 2; L >= 0; L--) { const [v, yc, hy, fx, sd, C] = CAP[L], dy = (y - yc) / hy; if (Math.abs(dy) > 1.3) continue;
+        const xs = x - t * v, banco = vn(xs * 0.014, L * 3.1, sd), d = vn(xs * fx, y * 0.42, sd + 1) * (1 - dy * dy * 0.55) * (0.35 + banco);
+        if (d < 0.44) continue;
+        R.pset(x, y, dy > 0.25 && tr(x, y, Math.min(1, (dy - 0.1) * 1.6)) ? C[2] : d > 0.6 || tr(x, y, (d - 0.44) / 0.16) ? C[1] : C[0]); break; } } }
+  // estelas tenues de aviones lejanos: una vieja que se deshace y otra que se va dibujando detrás de su avión
+  for (const [x0, y0, x1, y1, a] of [[10, 62, 74, 36, 0.4], [186, 46, 262, 24, 1]]) {
+    const u = a < 1 ? 1 : tramo(t, P4 - 0.5, P5 + 0.5), n = Math.round(Math.hypot(x1 - x0, y1 - y0) * u);
+    for (let i = 0; i <= n; i++) { const f = i / Math.max(1, Math.hypot(x1 - x0, y1 - y0)), x = Math.round(x0 + (x1 - x0) * f), y = Math.round(y0 + (y1 - y0) * f), viejo = a < 1 ? 1 : 1 - i / Math.max(1, n), ancho = 1 + Math.round(viejo * 2);
+      for (let w = 0; w < ancho; w++) if (tr(x, y + w, (a < 1 ? 0.35 : 0.6 - viejo * 0.3) * (1 - w / (ancho + 1)))) R.pset(x, y + w, w ? hex('#4a3a72') : hex('#6e5a92')); }
+    if (a === 1 && u > 0 && u < 1) { const x = Math.round(x0 + (x1 - x0) * u), y = Math.round(y0 + (y1 - y0) * u); R.pset(x, y, hex('#e8e0ff')); R.pset(x - 1, y, hex('#a8a0d0')); } }
+  // una bandada de pájaros que vuelve al nido cruza por debajo de los cirros, batiendo las alas
+  for (let k = 0; k < 6; k++) { const x = Math.round(((t * 11 + 40) % 400) - 40 - (k % 3) * 7 - Math.floor(k / 3) * 4), y = Math.round(50 + (k % 3) * 3 + Math.floor(k / 3) * 5 + Math.sin(t * 1.4 + k) * 1.5), a = Math.floor(t * 6 + k * 0.7) % 2;
+    if (x < 1 || x > 318 || Math.hypot(x - OX, y - OY) < 16) continue; R.pset(x, y, K); R.pset(x - 1, y - a, K); R.pset(x + 1, y - a, K); if (!a) { R.pset(x - 2, y - 1, K); R.pset(x + 2, y - 1, K); } }
   // tres capas de nubes a tres velocidades
   for (const [x0, y, w, h, v, c] of [[30, 50, 30, 9, 0.9, 0], [200, 56, 40, 10, 0.9, 0], [110, 100, 44, 10, 1.8, 1], [280, 108, 36, 9, 1.8, 1], [10, 124, 52, 7, 3.0, 2], [190, 120, 40, 7, 3.0, 2]]) {
     const x = ((x0 + t * v) % 400) - 40, P_ = [[hex('#4a2a5e'), hex('#c06a6a'), hex('#f0a080')], [hex('#5a2c58'), hex('#e0805a'), hex('#ffc080')], [hex('#6a3050'), hex('#f09a58'), hex('#ffd890')]][c];

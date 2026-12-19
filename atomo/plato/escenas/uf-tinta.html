@@ -19,8 +19,11 @@
 //    «see» una franja negra cruza la pantalla y el avión se vuelve una mancha borrosa; su compañera habla con él;
 // 4. [«If»–«you're»] G2, la pantalla de cerca: el avión es un punto; en «detail», «camera» y «picks» la cámara se acerca a
 //    saltos y se le ven las ventanillas, los motores y la cola; en «from so many miles» vuelve a alejarse; la mano en el mando;
-// 5. [«you're»–fin] inserto: el mapa del mundo sobre la mesa; la lente cae sobre EE. UU.; en «every army» se abren
-//    ojos por todos los continentes y en «see of them» salen las líneas de mira de la lente a cada ojo.
+// 5. [«you're»–fin] inserto: el mapa del mundo sobre la mesa de nogal; papel viejo doblado en cuatro (pliegues, esquina
+//    levantada, óxido y cerco de café), relieve sombreado de las cordilleras, ríos, sombra de costa y mar con profundidad y
+//    olitas de grabado; a la derecha, el libro con su lápiz, la taza, la regla y la lupa, y la sombra de la lámpara en la
+//    esquina de Atom; la lente cae sobre EE. UU.; en «every army» se abren ojos por todos los continentes y en «see of
+//    them» salen las líneas de mira de la lente a cada ojo.
 import * as T from '/atomo/plato/escenas/uf-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 import { mapaPapel, pintar, equirect, PAPEL } from '/atomo/plato/escenas/ov-mapas.js';
@@ -180,14 +183,134 @@ const p4 = (t) => {
 // 5 · el mapa del mundo en la mesa: la lente de EE. UU. y los ojos de todos los ejércitos
 const P = equirect([14, 22, 266, 166], [-168, 192, -56, 82]);
 const ojos = [[10, 50], [37, 55], [100, 58], [110, 32], [78, 22], [-50, -10], [22, 4], [45, 28], [138, 37], [134, -25], [-64, -36], [25, -28], [-100, 22], [70, 45]];
+// el papel envejecido: máscara de tierra, profundidad del mar, relieve con luz del noroeste, pliegues y manchas; se calcula
+// una vez (no depende de t) y cada fotograma se pinta con una sola pasada sobre el papel
+const h5 = (x, y, k = 0) => { const s = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return s - Math.floor(s); };
+const vn5 = (x, y, s, k) => { const gx = Math.floor(x / s), gy = Math.floor(y / s), fx = x / s - gx, fy = y / s - gy, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+  return lerp(lerp(h5(gx, gy, k), h5(gx + 1, gy, k), u), lerp(h5(gx, gy + 1, k), h5(gx + 1, gy + 1, k), u), v); };
+// los grandes ríos del mundo (lon, lat)
+const RIOS5 = [
+  [[-95.2, 47.2], [-91.2, 43.5], [-91, 40.5], [-90.2, 38.6], [-89.2, 37], [-91, 33], [-90.2, 30], [-89.4, 29.2]],
+  [[-111.5, 47.5], [-104, 48], [-100.5, 45.5], [-96.5, 42.5], [-94.6, 39.1], [-90.2, 38.8]],
+  [[-117, 61], [-122, 63], [-126, 65.5], [-133, 68]], [[-79, 43.5], [-73.5, 45.5], [-71, 47], [-68, 49]],
+  [[-73, -4.5], [-70, -3.8], [-65, -3.5], [-60, -3.2], [-55, -2.3], [-51, -1]], [[-47, -17], [-51, -21], [-54, -25], [-58, -28], [-59, -32], [-58.4, -34]],
+  [[33, -2], [32.5, 3], [31.5, 9], [32.5, 15.6], [33, 19], [31, 22], [32.9, 24], [31, 30], [31, 31.3]], [[27, -8], [25.5, 0.5], [22, 1.5], [18, -1], [16, -4], [12.5, -6]],
+  [[-10, 10], [-4, 14.5], [0, 16], [4, 12], [6.5, 7.5], [6, 4.8]], [[23, -13], [25, -17.8], [30, -16], [35.5, -18.5]],
+  [[36, 57], [40, 57.5], [46, 56], [48.5, 54], [46, 49], [47.5, 46.5]], [[9, 48], [16, 48], [19, 47.5], [21, 44.7], [27, 44], [29.5, 45.2]],
+  [[86, 52], [82, 56], [76, 61], [70, 61], [67, 65], [69, 67]], [[92, 52], [92, 56], [89, 60], [87, 65], [86, 70]], [[106, 54], [111, 58], [121, 60], [128, 63], [127, 68], [126, 72]],
+  [[39, 38], [40, 35], [44, 33], [47.5, 30.5]], [[79, 30], [81, 26], [85, 25.5], [88, 24], [90, 22.3]], [[79, 33], [75, 35], [72, 33], [71, 30], [68, 26], [67.5, 24.2]],
+  [[91, 33], [98, 30], [103, 28.5], [107, 30], [112, 30.5], [117, 31], [121.2, 31.6]], [[96, 35], [103, 36], [106, 39], [110, 40.5], [111, 36], [114, 35], [118.5, 37.6]],
+  [[98, 31], [100, 22], [102, 18], [105, 15], [106, 10]], [[148, -36], [144, -36], [141, -34], [139.5, -35.4]],
+];
+// las cordilleras (las crestas que levantan el relieve)
+const SIERRAS5 = [
+  [[-150, 62], [-135, 60], [-125, 53], [-117, 49], [-112, 45], [-108, 41], [-106, 37], [-106, 33]], [[-106, 30], [-103, 23], [-98, 18]],
+  [[-84.6, 34.6], [-80, 38], [-75, 42], [-70, 45]], [[-78, 8], [-77, 2], [-79, -4], [-76, -12], [-70, -18], [-68, -25], [-70, -33], [-71, -40], [-73, -48]],
+  [[6, 45], [10, 46.5], [14, 47]], [[-8, 31], [0, 34], [8, 36]], [[40, 43.5], [46, 42]], [[6, 59], [10, 63], [16, 68], [20, 70]],
+  [[70, 37], [75, 35], [80, 31], [86, 28], [92, 28], [96, 29]], [[78, 36], [90, 36], [98, 35]], [[70, 42], [80, 42], [90, 43]],
+  [[59, 50], [60, 56], [60, 62], [63, 67]], [[45, 36], [50, 31], [56, 27]], [[38, 12], [38, 7], [36, 0], [35, -8]], [[27, -32], [30, -28]],
+  [[127, 62], [135, 67], [140, 70]], [[146, -17], [148, -24], [151, -30], [148, -36]],
+];
+const MX0 = 12, MX1 = 268, MY0 = 20, MY1 = 168;
+let PAPEL5 = null;
+const prepara5 = () => {
+  const W = 320, tierra = new Uint8Array(W * 180), cod = new Uint8Array(W * 180);
+  // la tierra, rellenada a mano (sin el recorte del lienzo) con las mismas costas que pinta «pintar»
+  for (const pol of TIERRA) {
+    const m = pol.reduce((a, [x]) => a + x, 0) / pol.length, d = Math.round((P.centro - m) / 360) * 360;
+    const pts = pol.map(([lo, la]) => P([lo + d, la]).map(Math.round));
+    let y0 = 999, y1 = -999; for (const [, y] of pts) { y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    for (let y = Math.max(0, y0); y <= Math.min(179, y1); y++) { const xs = [];
+      for (let i = 0; i < pts.length; i++) { const [ax, ay] = pts[i], [bx, by] = pts[(i + 1) % pts.length];
+        if ((ay <= y + 0.5 && by > y + 0.5) || (by <= y + 0.5 && ay > y + 0.5)) xs.push(ax + (y + 0.5 - ay) / (by - ay) * (bx - ax)); }
+      xs.sort((a, b) => a - b);
+      for (let k = 0; k + 1 < xs.length; k += 2) for (let x = Math.max(0, Math.round(xs[k])); x < Math.min(W, Math.round(xs[k + 1])); x++) tierra[y * W + x] = 1; }
+  }
+  const T5 = (x, y) => (x < 0 || y < 0 || x >= W || y >= 180 ? 0 : tierra[y * W + x]);
+  // distancia a la costa por el mar (para los tonos de profundidad)
+  const dist = new Uint8Array(W * 180).fill(255), cola = [];
+  for (let y = MY0; y <= MY1; y++) for (let x = MX0; x <= MX1; x++) if (tierra[y * W + x]) { dist[y * W + x] = 0; cola.push(y * W + x); }
+  for (let q = 0; q < cola.length; q++) { const i = cola[q], x = i % W, y = (i / W) | 0;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + dx, Y = y + dy; if (X < MX0 || X > MX1 || Y < MY0 || Y > MY1) continue;
+      const j = Y * W + X; if (dist[j] > dist[i] + 1 && dist[i] < 60) { dist[j] = dist[i] + 1; cola.push(j); } } }
+  // la altura: crestas de las cordilleras más una ondulación suave; sombreado con la luz del noroeste
+  const segs = []; for (const s of SIERRAS5) for (let i = 1; i < s.length; i++) segs.push([...P(s[i - 1]), ...P(s[i])]);
+  const alt = new Float32Array(W * 180);
+  for (let y = MY0; y <= MY1; y++) for (let x = MX0; x <= MX1; x++) { if (!tierra[y * W + x] && !T5(x + 1, y + 1) && !T5(x - 1, y - 1)) continue;
+    let d2 = 1e9; for (const [ax, ay, bx, by] of segs) { const vx = bx - ax, vy = by - ay, f = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy))), ex = ax + vx * f - x, ey = ay + vy * f - y; d2 = Math.min(d2, ex * ex + ey * ey); }
+    alt[y * W + x] = 1.3 * Math.exp(-d2 / 7) + 0.35 * vn5(x, y, 9, 3) + 0.2 * vn5(x, y, 4, 4); }
+  const A = (x, y) => alt[y * W + x];
+  for (let y = MY0 + 1; y < MY1; y++) for (let x = MX0 + 1; x < MX1; x++) { const i = y * W + x, b = h5(x, y, 9);
+    if (tierra[i]) {
+      if (!T5(x - 1, y) || !T5(x + 1, y) || !T5(x, y - 1) || !T5(x, y + 1)) continue;   // la costa, con su contorno de tinta
+      const s = A(x - 1, y - 1) - A(x + 1, y + 1);
+      if (s < -0.34) cod[i] = 4; else if (s < -0.16 && b < 0.75) cod[i] = 3; else if (s < -0.07 && b < 0.4) cod[i] = 3;
+      else if (s > 0.2) cod[i] = 2; else if (s > 0.09 && b < 0.5) cod[i] = 2;
+      else if (vn5(x, y, 14, 5) > 0.62 && b < 0.35) cod[i] = 1;                       // la mancha del papel viejo
+    } else {
+      const d = dist[i];
+      if (d >= 1 && d <= 3 && (T5(x - 2, y - 2) || T5(x - 1, y - 2) || T5(x - 2, y - 1))) cod[i] = 13;   // sombra de la costa (luz del noroeste)
+      else if (d <= 3 && (T5(x - 2, y - 2) || T5(x - 3, y - 2) || T5(x - 2, y - 3)) && b < 0.6) cod[i] = 13;
+      else if (d > 22 && b < 0.55) cod[i] = 12; else if (d > 12 && b < 0.45) cod[i] = 11; else if (d > 6 && b < 0.18) cod[i] = 11;
+      // la trama del mar abierto: olitas de grabado en hileras al tresbolillo
+      const fy = (y - MY0) % 9, fx = (x - MX0 + (((y - MY0) / 9 | 0) % 2) * 7) % 14;
+      if (d > 7 && ((fy === 4 && (fx === 1 || fx === 4 || fx === 7)) || (fy === 3 && (fx === 2 || fx === 3 || fx === 5 || fx === 6)))) cod[i] = 14;
+      else if (d > 7 && fy === 2 && (fx === 3 || fx === 5)) cod[i] = 15;
+    }
+    // las manchas de óxido del papel y el cerco de café junto a la taza
+    if (h5(x >> 1, y >> 1, 12) < 0.012 && h5(x, y, 13) < 0.7) cod[i] = 30;
+    const rc = Math.hypot(x - 241, y - 136); if ((Math.abs(rc - 9) < 1 && Math.sin(Math.atan2(y - 136, x - 241) * 3) > -0.6) || (Math.abs(rc - 7.6) < 0.5 && Math.cos(Math.atan2(y - 136, x - 241)) > 0.3)) cod[i] = 30;
+    // los pliegues: el papel doblado en cuatro (cresta oscura y su lado claro)
+    if (x === 140 || y === 94) cod[i] = 20; else if (x === 141 || y === 95) cod[i] = 21;
+  }
+  return { tierra, cod };
+};
+const COL5 = { 1: K('#dcceaa'), 2: K('#f6eed6'), 3: K('#cdb990'), 4: K('#b09a72'), 11: K('#7a9ab2'), 12: K('#6e8ea8'), 13: K('#68849c'), 14: K('#52728c'), 15: K('#a6bfce') };
 const p5 = (t) => {
+  if (!PAPEL5) PAPEL5 = prepara5();
+  const { tierra, cod } = PAPEL5;
   mapaPapel(R, t, P, { reticula: 20 });
   pintar(R, P, TIERRA, (x, y) => ((x * 7 + y * 13) % 17 === 0 ? PAPEL.tierraS : PAPEL.tierra), { somera: PAPEL.somera });
-  // la mesa de nogal a la derecha y abajo, con vetas (la esquina de Atom, madera oscura y tranquila)
-  for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) if (x < 12 || x > 268 || y < 20 || y > 168) {
-    const v = Math.sin(y * 0.55 + Math.sin(x * 0.04) * 3), atomZ = y < 50 && x > 268;
-    R.pset(x, y, atomZ ? K('#3a2212') : v > 0.85 ? K('#7a4a2a') : v < -0.8 ? K('#4a2a16') : K('#5a3620')); }
+  // el papel envejecido: relieve, profundidad, trama del mar, pliegues y manchas (una pasada sobre el papel)
+  const ret = PAPEL.reticula;
+  for (let y = MY0 + 1; y < MY1; y++) for (let x = MX0 + 1; x < MX1; x++) { const i = y * 320 + x, c = cod[i]; if (!c) continue; const ti = tierra[i];
+    if (c < 20) { if (c > 10 && c !== 13 && R.pget(x, y) === ret) continue; R.pset(x, y, COL5[c]); }
+    else if (c === 20) R.pset(x, y, ti ? K('#c2ae88') : K('#68869e'));
+    else if (c === 21) R.pset(x, y, ti ? K('#fbf4e2') : K('#a2bccc'));
+    else if (c === 30) R.pset(x, y, ti ? K('#b8946a') : K('#80887e'));
+  }
+  // los ríos, en tinta azul sobre la tierra
+  for (const r of RIOS5) for (let k = 1; k < r.length; k++) { const [ax, ay] = P(r[k - 1]), [bx, by] = P(r[k]), n = Math.max(1, Math.round(Math.hypot(bx - ax, by - ay) * 2));
+    for (let j = 0; j <= n; j++) { const x = Math.round(lerp(ax, bx, j / n)), y = Math.round(lerp(ay, by, j / n)); if (tierra[y * 320 + x]) R.pset(x, y, K('#4a7aa8')); } }
+  // la mesa de nogal alrededor: vetas con nudos y poros; arriba a la derecha, la sombra de la lámpara (la esquina de Atom,
+  // la misma veta en tono apagado, tranquila)
+  const nudos = [[296, 122, 5], [5, 64, 4], [232, 9, 4], [118, 175, 4], [6, 150, 3]];
+  for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) if (x < MX0 || x > MX1 || y < MY0 || y > MY1) {
+    let fase = y * 0.55 + Math.sin(x * 0.04) * 3 + Math.sin(x * 0.013 + y * 0.02) * 2;
+    for (const [nx, ny, nr] of nudos) { const d2 = (x - nx) ** 2 + (y - ny) ** 2; if (d2 < 400) fase += 9 * Math.exp(-d2 / (nr * nr * 3)); }
+    const v = Math.sin(fase), poro = h5(x >> 1, y, 21) < 0.05, sombra = ((x - 312) / 50) ** 2 + ((y - 8) / 40) ** 2 < 1 - h5(x, y, 22) * 0.12;
+    const ps = sombra ? [K('#2e1a0e'), K('#3a2212'), K('#46291a')] : [K('#4a2a16'), K('#5a3620'), K('#7a4a2a')];
+    let c = v > 0.85 ? ps[2] : v < -0.8 ? ps[0] : ps[1]; if (poro && !sombra) c = ps[0];
+    // la sombra del papel en la mesa (luz del noroeste)
+    if (!sombra && ((x > MX1 && x <= MX1 + 3 && y > MY0 + 2 && y <= MY1 + 3) || (y > MY1 && y <= MY1 + 3 && x > MX0 + 2 && x <= MX1 + 3)) && (x + y) % 4 !== 0) c = K('#2e1a0e');
+    R.pset(x, y, c); }
+  for (const [nx, ny] of nudos) { R.disco(nx, ny, 1, K('#2e1a0e')); R.pset(nx - 1, ny - 1, K('#6a3e22')); }
   R.rect(12, 20, 268, 20, K('#2a1a10')); R.rect(268, 20, 268, 168, K('#2a1a10')); R.rect(12, 168, 268, 168, K('#2a1a10')); R.rect(11, 20, 11, 168, K('#2a1a10'));
+  // la esquina de abajo a la izquierda, doblada: se ve la mesa en sombra y el dorso del papel
+  R.poligono([[12, 157], [12, 168], [23, 168]], K('#2e1a0e')); R.poligono([[13, 158], [24, 169], [24, 158]], K('#5a6e80'));
+  R.poligono([[12, 157], [23, 168], [23, 157]], K('#efe4c6')); R.linea(12, 157, 23, 168, K('#b8a47c')); for (let k = 0; k < 6; k++) R.pset(20 + (k % 3), 159 + k, K('#ddd0ae'));
+  // el libro cerrado bajo la esquina de Atom: tapa de piel con su veta, lomo con nervios dorados, el canto de las hojas y la cinta
+  R.rect(274, 48, 318, 60, K('#26140a'));
+  R.rect(272, 46, 316, 58, K('#e6dabe')); for (let x = 274; x < 316; x += 2) R.pset(x, 58, K('#b4a484')); for (let y = 47; y < 58; y += 2) R.pset(316, y, K('#b4a484'));
+  R.rect(272, 46, 314, 56, K('#7a2a24'));
+  for (let y = 47; y < 56; y++) for (let x = 276; x < 314; x++) if (h5(x >> 1, y, 31) < 0.12) R.pset(x, y, K('#6a2220'));
+  R.rect(273, 46, 314, 46, K('#9a3e32')); R.rect(272, 46, 275, 56, K('#5a1a18')); R.rect(272, 49, 275, 49, K('#c8a040')); R.rect(272, 53, 275, 53, K('#c8a040'));
+  R.rect(281, 48, 307, 48, K('#9a3a30')); R.rect(281, 54, 307, 54, K('#5e1e1c')); R.rect(281, 48, 281, 54, K('#9a3a30')); R.rect(307, 48, 307, 54, K('#5e1e1c'));
+  R.pset(302, 59, K('#c8303a')); R.pset(303, 60, K('#c8303a')); R.pset(302, 61, K('#a02028')); R.pset(303, 62, K('#a02028'));
+  // el lápiz de grafito sobre el libro, con su sombra
+  R.linea(281, 54, 307, 50, K('#3a1410')); R.linea(280, 52, 306, 48, K('#e8c040')); R.linea(280, 53, 306, 49, K('#b08a20'));
+  R.pset(278, 53, K('#e8c890')); R.pset(279, 53, K('#e8c890')); R.pset(279, 52, K('#e8c890')); R.pset(277, 53, K('#2a2a2a'));
+  R.rect(307, 48, 308, 49, K('#a8a8a8')); R.rect(309, 47, 310, 48, K('#e88a8a'));
   // la taza en su plato, con el café y el vapor; el lápiz rojo, la regla y la lupa
   R.disco(293, 80, 12, K('#2a1a10')); R.disco(292, 78, 12, K('#d8d0c0')); R.disco(292, 78, 8, K('#2a1a10')); R.disco(292, 77, 8, K('#f0ece0')); R.disco(292, 77, 6, K('#5a3018')); R.disco(291, 76, 3, K('#7a4a28')); R.pset(289, 74, K('#c89a6a'));
   R.rect(300, 74, 305, 79, K('#2a1a10')); R.rect(301, 75, 304, 78, K('#f0ece0')); R.rect(302, 76, 303, 77, K('#5a3620'));

@@ -13,7 +13,9 @@
 // 1. [0–«It»] J1, el estudio de noche: Atom entra y señala la pizarra; en «CIA up at night» la tiza dibuja la luna y un
 //    ojo desvelado que mira a todos lados; en «because it wasn't» un platillo, y en «Martians» una X roja lo tacha; Atom
 //    niega con la cabeza y en el último segundo el viejo teléfono negro de la mesa empieza a sonar;
-// 2. [«It»–«and»] fondo local: la centralita de la defensa aérea de 1952: tres operadores con cascos enchufan clavijas;
+// 2. [«It»–«and»] fondo local: la centralita de la defensa aérea de 1952 (desde la pasada de calidad, a escala: el panel
+//    de luces baja hasta la mesa de clavijas, que llega a la cintura de los operadores; ellos, de pie delante, cogen las
+//    clavijas de la mesa con la mano y los cordones suben de la mesa a las luces): tres operadores con cascos enchufan clavijas;
 //    las lucecitas de llamadas se encienden en «so many calls» y se llenan de cordones; en «jammed» están todas
 //    encendidas, los operadores levantan los brazos y vuelan los papeles; por la ventana barren los reflectores;
 // 3. [«and»–«That's»] inserto: el panel de la centralita de cerca; la mano enchufa clavijas fila a fila; en «enemy» se
@@ -97,7 +99,9 @@ const p1 = (t) => {
 };
 
 // ── 2 · la centralita de la defensa aérea (1952): fondo propio
-const SEC = [[16, 92], [96, 172], [176, 252]], FILAS = [56, 65, 74, 83, 92, 101];
+const SEC = [[16, 92], [96, 172], [176, 252]], FILAS = [56, 65, 74, 83, 92, 101, 110, 119, 128, 137];
+// la mesa de clavijas (a la cintura de los operadores, que están de pie delante): el canto de arriba en MESA
+const MESA = 157, PIE_OP = 172;
 const LAMP = []; for (const [a, b] of SEC) for (let j = 0; j < FILAS.length; j++) for (let x = a + 6; x <= b - 6; x += 6) LAMP.push([x, FILAS[j]]);
 const fraccion = (t) => 0.06 + 0.22 * ease(tramo(t, P2 + 0.2, many)) + 0.34 * ease(tramo(t, many, saucers + 0.5)) + 0.4 * ease(tramo(t, air - 0.2, jammed + 0.1));
 const fondoSala = () => {
@@ -117,16 +121,10 @@ const fondoSala = () => {
   // la centralita: corona de madera, tres puestos de panel negro, el estante de las clavijas y el frente con cuarterones
   R.rect(10, 44, 258, 50, K('#5a3018')); R.rect(10, 44, 258, 45, K('#8a5432')); R.rect(10, 50, 258, 50, K('#3a1e0e'));
   for (const [a, b] of SEC) {
-    for (let y = 51; y < 110; y++) for (let x = a; x <= b; x++) R.pset(x, y, R.vnoise(x * 0.3, y * 0.05) > 0.62 ? K('#2a2420') : K('#221d19'));
+    for (let y = 51; y < MESA - 7; y++) for (let x = a; x <= b; x++) R.pset(x, y, R.vnoise(x * 0.3, y * 0.05) > 0.62 ? K('#2a2420') : K('#221d19'));
     for (const fy of FILAS) { R.linea(a + 2, fy + 6, b - 2, fy + 6, K('#8a7a50')); for (let x = a + 4; x < b - 2; x += 3) R.pset(x, fy + 6, K('#c8b888')); }
   }
-  for (const x of [10, 92, 172, 252]) { R.rect(x, 50, x + 5, 146, K('#6a3a1c')); R.rect(x, 50, x, 146, K('#8a5432')); R.rect(x + 5, 50, x + 5, 146, K('#3a1e0e')); }
-  for (let y = 110; y <= 120; y++) R.rect(10, y, 258, y, y < 112 ? K('#9a6440') : y > 118 ? K('#4a2812') : K('#7a4a2a'));
-  for (let x = 18; x < 252; x += 4) { if ((x >> 2) % 9 === 4) continue; R.rect(x, 111, x + 1, 113, K('#1a1410')); R.pset(x, 110, K('#c8a050')); }
-  for (let x = 22; x < 252; x += 9) { R.rect(x, 116, x + 1, 117, K('#e8e0c8')); R.pset(x, 118, K('#1a1410')); }
-  for (const [a, b] of SEC) { R.rect(a + 4, 123, b - 4, 142, K('#5a3018')); R.rect(a + 6, 125, b - 6, 140, K('#4a2612')); R.rect(a + 6, 125, b - 6, 125, K('#2e160a')); R.rect(a + 6, 140, b - 6, 140, K('#7a4a2a'));
-    R.rect(((a + b) >> 1) - 4, 131, ((a + b) >> 1) + 4, 132, K('#c8a050')); }
-  R.rect(10, 121, 258, 122, K('#3a1e0e'));
+  for (const x of [10, 92, 172, 252]) { R.rect(x, 50, x + 5, MESA - 1, K('#6a3a1c')); R.rect(x, 50, x, MESA - 1, K('#8a5432')); R.rect(x + 5, 50, x + 5, MESA - 1, K('#3a1e0e')); }
   // la ventana de la derecha (el cielo lo pinta la escena) con la persiana medio subida, y el radiador
   R.rect(260, 46, 314, 98, K('#e8e4d8')); R.rect(262, 48, 312, 96, K('#c8c4b4'));
   R.rect(259, 97, 315, 99, K('#d8d4c4'));
@@ -135,6 +133,25 @@ const fondoSala = () => {
   // el suelo de linóleo a cuadros, con cera y rozaduras
   R.rect(0, 146, 319, 147, K('#3a3428'));
   for (let y = 148; y < 180; y++) for (let x = 0; x < 320; x++) { const c = ((x + (y - 148) * 0.6) / 14 | 0) + ((y - 148) / 8 | 0); let col = c & 1 ? K('#6e6a5e') : K('#5e5a50'); if (hh(x >> 1, y) > 0.97) col = K('#4a463c'); if (((x + y * 3) % 61) < 2 && y > 160) col = K('#8a867a'); R.pset(x, y, col); }
+  // el travesaño bajo el panel y la sombra que la mesa echa sobre él
+  R.rect(10, MESA - 7, 258, MESA - 1, K('#5a3018')); R.rect(10, MESA - 7, 258, MESA - 7, K('#8a5432')); R.rect(10, MESA - 1, 258, MESA - 1, K('#2e160a'));
+  for (let x = 14; x < 256; x += 6) { R.rect(x, MESA - 5, x + 2, MESA - 3, K('#3a1e0e')); R.pset(x + 1, MESA - 4, K('#1a0e06')); R.pset(x, MESA - 5, K('#8a5432')); }
+  // la mesa de clavijas, a la cintura: canto de madera, tablero de linóleo con la fila de clavijas de pie y las llaves,
+  // el frente con su moldura y tiradores, y las patas; está más cerca que la pared, así que tapa el arranque del suelo
+  R.rect(6, MESA, 262, MESA + 1, K('#9a6440')); R.rect(6, MESA, 262, MESA, K('#c08a5a'));
+  for (let y = MESA + 2; y <= MESA + 5; y++) for (let x = 6; x <= 262; x++) R.pset(x, y, hh(x, y) > 0.86 ? K('#3a4a40') : y < MESA + 4 ? K('#2e3a32') : K('#26302a'));
+  for (const [a, b] of SEC) {
+    for (let x = a + 3; x < b - 2; x += 3) { R.rect(x, MESA - 2, x + 1, MESA + 1, K('#1a1410')); R.pset(x, MESA - 3, K('#c8a050')); R.pset(x + 1, MESA - 2, K('#3a2a1e')); }
+    for (let x = a + 4; x < b - 3; x += 5) { R.pset(x, MESA + 3, K('#f4ecd8')); R.pset(x + 1, MESA + 3, K('#d8d0b8')); R.pset(x, MESA + 4, K('#0e1410')); }
+  }
+  R.rect(6, MESA + 6, 262, MESA + 6, K('#d09a68'));
+  for (let y = MESA + 7; y <= MESA + 10; y++) R.rect(6, y, 262, y, y === MESA + 7 ? K('#7a4a2a') : K('#5a3018'));
+  for (const [a, b] of SEC) { R.rect(a + 2, MESA + 8, b - 2, MESA + 9, K('#4a2612')); for (let x = a + 3; x < b - 2; x++) if (hh(x, 77) > 0.7) R.pset(x, MESA + 8 + (x & 1), K('#552c16'));
+    R.rect(((a + b) >> 1) - 3, MESA + 8, ((a + b) >> 1) + 3, MESA + 8, K('#c8a050')); R.pset(((a + b) >> 1) - 3, MESA + 8, K('#f0d080')); }
+  for (const x of [8, 92, 172, 256]) { R.rect(x, MESA + 6, x + 3, MESA + 11, K('#6a3a1c')); R.rect(x, MESA + 6, x, MESA + 11, K('#8a5432')); }
+  R.rect(6, MESA + 11, 262, MESA + 11, K('#2a1408'));
+  // la sombra de la mesa sobre el linóleo
+  for (let x = 6; x <= 264; x++) for (let y = MESA + 12; y <= MESA + 13; y++) if (((x + y) & 1) || y === MESA + 12) R.pset(x, y, mez(R.pget(x, y), K('#2a261e'), 0.5));
   // el cubo de incendios colgado a la izquierda
   R.rect(2, 74, 8, 84, K('#c8303a')); R.rect(2, 74, 8, 75, K('#e85a5a')); R.linea(1, 72, 9, 72, K('#3a3a3a'));
 };
@@ -166,23 +183,25 @@ const p2 = (t) => {
     if (!on) { R.rect(x, y, x + 1, y + 1, K('#4a3a2a')); R.pset(x, y, K('#6a5a44')); return; }
     const vivo = ph < 0.62; R.rect(x, y, x + 1, y + 1, vivo ? K('#ffc040') : K('#b87818')); if (vivo) { R.pset(x, y, K('#fff4c0')); luz(x - 1, y, K('#ffc040'), 0.35); luz(x + 2, y + 1, K('#ffc040'), 0.35); luz(x, y - 1, K('#ffc040'), 0.25); }
   });
-  // los cordones enchufados: del estante a cada luz que atienden, colgando en curva
+  // los cordones enchufados: de la fila de clavijas de la mesa a cada luz que atienden, en curva floja
   const nC = Math.floor(f * 34);
   for (let c = 0; c < nC; c++) {
     const s = SEC[c % 3], sx = s[0] + 6 + Math.round(hh(c, 6) * (s[1] - s[0] - 12)), j = Math.floor(hh(c, 7) * LAMP.length), [jx, jy] = LAMP[j];
-    const sag = 10 + hh(c, 8) * 8 + Math.sin(t * 2 + c) * 1, mx = (sx + jx) / 2, my = 112 + sag, col = c % 5 === 0 ? K('#7a2a20') : K('#1e1410');
-    let px = sx, py = 112;
-    for (let k = 1; k <= 14; k++) { const u = k / 14, x = (1 - u) * (1 - u) * sx + 2 * (1 - u) * u * mx + u * u * jx, y = (1 - u) * (1 - u) * 112 + 2 * (1 - u) * u * my + u * u * (jy + 3); R.linea(Math.round(px), Math.round(py), Math.round(x), Math.round(y), col); px = x; py = y; }
+    const y0 = MESA - 3, sag = 6 + hh(c, 8) * 8 + Math.sin(t * 2 + c) * 1, mx = (sx + jx) / 2 + (hh(c, 9) - 0.5) * 16, my = Math.min(MESA - 4, (y0 + jy) / 2 + 12 + sag), col = c % 5 === 0 ? K('#7a2a20') : K('#1e1410');
+    let px = sx, py = y0;
+    for (let k = 1; k <= 14; k++) { const u = k / 14, x = (1 - u) * (1 - u) * sx + 2 * (1 - u) * u * mx + u * u * jx, y = (1 - u) * (1 - u) * y0 + 2 * (1 - u) * u * my + u * u * (jy + 3); R.linea(Math.round(px), Math.round(py), Math.round(x), Math.round(y), col); px = x; py = y; }
     R.pset(jx, jy + 3, K('#c8a050'));
   }
-  // los tres operadores con su casco de auriculares: atienden, hablan, y en «jammed» levantan los brazos
+  // los tres operadores con su casco de auriculares, de pie delante de la mesa (que les llega a la cintura): cogen las
+  // clavijas de la fila de la mesa, hablan, y en «jammed» levantan los brazos
   const ops = [[EL.secretariaCiaUF, 46, 1, 0], [EL.oficinistaCiaUF, 126, -1, 1], [EL.oficinistaCia2UF, 206, -1, 2]];
   for (const [def, x, d0, k] of ops) {
     const atasco = t > jammed - 0.05 && t < jammed + 0.75;
-    const obj = [x + 7 + Math.round(Math.sin(t * (2.2 + k * 0.4) + k * 2) * 7 + (t > many ? Math.sin(t * 5 + k) * 3 : 0)), 112];
     const dir = t > calls && t < saucers + 0.3 && k === 1 ? 1 : d0;
+    // la mano va siempre hacia delante, a la fila de clavijas de la mesa, y recorre la fila (más deprisa desde «many»)
+    const obj = [x + 7 + dir * (11 + Math.round(Math.sin(t * (2.2 + k * 0.4) + k * 2) * 4 + (t > many ? Math.sin(t * 5 + k) * 2 : 0))), MESA - 1];
     const o = atasco ? { dir, brazos: true, sorpresa: true } : { dir, sostiene: obj, habla: Math.sin(t * 9 + k * 3) > 0 && t > P2 + 0.3 + k * 0.4 ? 1 : 0, sorpresa: t > jammed + 0.75 && k === 2 };
-    const r = R.actor(def, x, 162, t, o), cx = r.cabeza[0], yH = r.cabeza[1];
+    for (let dx = -7; dx <= 7; dx++) for (let dy = 0; dy <= 1; dy++) if (Math.abs(dx) < 7 - dy * 2) luz(x + 7 + dx, PIE_OP + dy, K('#1e1a14'), 0.45); const r = R.actor(def, x, PIE_OP, t, o), cx = r.cabeza[0], yH = r.cabeza[1];
     // el casco: diadema, el auricular y el micrófono
     R.linea(cx - 7, yH + 3, cx - 5, yH - 1, K('#1a1a1e')); R.linea(cx - 5, yH - 1, cx + 5, yH - 1, K('#1a1a1e')); R.linea(cx + 5, yH - 1, cx + 7, yH + 3, K('#1a1a1e'));
     R.rect(cx - 9, yH + 3, cx - 7, yH + 7, K('#1a1a1e')); R.pset(cx - 8, yH + 4, K('#5a5a64')); R.linea(cx - 7, yH + 7, cx - 3, yH + 10, K('#3a3a40')); R.pset(cx - 3, yH + 10, K('#1a1a1e'));

@@ -16,16 +16,19 @@
 //    tras otro y él señala a una;
 // 3. INSERTO de la caja (pared de archivadores): una mano corta la cinta con el cúter, la tapa se abre con «opened» y
 //    la luz del flexo cae sobre las carpetas; con «documents» asoma una;
-// 4. INSERTO de la carpeta (pared de corcho): en la etiqueta crece una tira larguísima de garabatos («a long name»), se
-//    encoge hasta nada («boils down») y una mano estampa el sello rojo en «Pursue»;
+// 4. INSERTO de la carpeta (pared de corcho con su sombra, yeso con manchas, termostato, calendario sin cifras, enchufe y
+//    la luz del flexo; en la mesa carpetas, grapadora, sobres, taza humeante y gafas; la cinta de la rejilla ondea): en
+//    la etiqueta crece una tira larguísima de garabatos («a long name»), se encoge hasta nada («boils down») y una mano
+//    estampa el sello rojo en «Pursue»;
 // 5. el archivo con la luz encendida (A1): las cajas caen una tras otra sobre la mesa («nine batches»); un compañero
 //    trae el carrito con más cajas; Atom entra y señala la última («the latest»); la archivera sale del pasillo junto al
 //    canto de la mesa, se sorprende con las cajas, comenta y señala la caja que se abre («anyone who opens them»);
-// 6. INSERTO dentro de la caja, desde arriba: la mano rebusca entre carpetas un platillo y saca otra cosa: el parte de
-//    un piloto, con su avioncito («pilot reports»);
+// 6. INSERTO desde arriba: la caja abierta sobre la mesa de roble (su sombra, la tapa quitada a la derecha, la cinta
+//    cortada, el cúter, las etiquetas, los guantes, la taza humeante; la luz del flexo entra en diagonal): la mano
+//    rebusca en la mitad de abajo de la caja (brazo corto, casi vertical) entre carpetas un platillo y saca otra cosa: el parte de un piloto, con su avioncito («pilot reports»);
 // 7. INSERTO de la carpeta abierta bajo el flexo: pasan las hojas («FBI case files», «NASA transcripts»), las franjas
-//    negras tapan renglones enteros y, GAG 1, el rotulador tacha una línea y sigue solo: la carpeta, la mesa y la
-//    lámpara.
+//    negras tapan renglones enteros y, GAG 1, el rotulador tacha una línea y sigue solo: la carpeta, la mesa y el pie de
+//    la lámpara (sin subir a la zona de Atom).
 import * as T from '/atomo/plato/escenas/uf-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 const { E, R, M } = await T.preparar('uf-cajas');
@@ -257,11 +260,47 @@ const c3 = (t) => {
 
 // ── 4 · INSERTO: la etiqueta con un nombre larguísimo que se queda en una palabra, y el sello ─────────────────────
 const LARGO = en('promesa', 0.8224), ENCOGE = en('promesa', 0.8636), SELLA = en('promesa', 0.9285);
-const VCARP = { k: 'carpeta', pared: 'corcho', H: 108, madera: 'roble', luz: [150, 160], fijo: () => { bote(292, 150); clips(22, 170); } };
+// un sobre de papel kraft visto de frente, con la solapa en V y su sombra
+const sobre = (x, y, w, h, col = '#e2d2ac') => { const c = hex(col); R.rect(x + 1, y + h + 1, x + w + 1, y + h + 1, hex('#3a2414')); R.rect(x, y, x + w, y + h, K); R.rect(x + 1, y + 1, x + w - 1, y + h - 1, c); R.rect(x + 1, y + 1, x + w - 1, y + 1, mez(c, BLANCO, 0.3)); R.linea(x + 1, y + 1, x + (w >> 1), y + (h >> 1) + 1, osc(c, 0.75)); R.linea(x + w - 1, y + 1, x + (w >> 1), y + (h >> 1) + 1, osc(c, 0.75)); R.rect(x + 1, y + h - 1, x + w - 1, y + h - 1, osc(c, 0.85)); };
+// unas gafas de leer plegadas sobre la mesa: dos lentes con su brillo, el puente y las patillas
+const gafas = (x, y) => { for (const dx of [0, 9]) { R.rect(x + dx, y, x + dx + 6, y + 4, K); R.rect(x + dx + 1, y + 1, x + dx + 5, y + 3, hex('#9ab4c4')); R.pset(x + dx + 1, y + 1, BLANCO); R.pset(x + dx + 2, y + 1, hex('#d8e8f0')); R.rect(x + dx + 1, y + 3, x + dx + 5, y + 3, hex('#6a8494')); } R.rect(x + 6, y + 1, x + 9, y + 1, K); R.linea(x, y + 1, x - 5, y + 3, K); R.linea(x + 15, y + 1, x + 20, y + 3, K); R.rect(x - 2, y + 5, x + 17, y + 5, hex('#3a2414')); };
+// el plano 4: la pared de corcho con su sombra, el yeso con manchas, el termostato, un calendario sin cifras, el
+// enchufe con el cable del flexo y la luz del flexo en la pared; en la mesa, los objetos del archivo
+const VCARP = { k: 'carpeta', pared: 'corcho', H: 108, madera: 'roble', luz: [150, 160], fijo: () => {
+  const am = hex('#ffe0a0');
+  // el yeso: manchas de humedad tenues, desconchones y una grieta fina (la zona de Atom, apenas tocada)
+  for (let y = 0; y < 101; y++) for (let x = 0; x < 320; x++) { if (x > 10 && x < 207 && y > 20 && y < 99) continue; const m = vn(x * 0.07, y * 0.09, 9), atomZ = x > 274 && y < 48; if (m > 0.68 && tr(x, y, (m - 0.68) * (atomZ ? 1.2 : 3.4))) R.pset(x, y, osc(R.pget(x, y), atomZ ? 0.92 : 0.84)); else if (m < 0.16 && !atomZ && tr(x, y, 0.5)) R.pset(x, y, mez(R.pget(x, y), BLANCO, 0.06)); }
+  R.linea(266, 52, 271, 60, hex('#6e6658')); R.linea(271, 60, 269, 68, hex('#6e6658')); R.pset(270, 61, hex('#a49a88'));
+  for (const [dx, dy] of [[242, 94], [6, 60], [258, 12]]) { R.rect(dx, dy, dx + 3, dy + 1, hex('#a89e8c')); R.pset(dx + 1, dy + 2, hex('#6a6254')); }
+  // la sombra del tablón de corcho sobre el yeso (abajo y a la derecha, tramada)
+  for (let y = 26; y <= 99; y++) for (let x = 204; x <= 208; x++) if (tr(x, y, 0.75 - (x - 204) * 0.15)) R.pset(x, y, osc(R.pget(x, y), 0.78));
+  for (let y = 96; y <= 99; y++) for (let x = 14; x <= 208; x++) if (tr(x, y, 0.7 - (y - 96) * 0.17)) R.pset(x, y, osc(R.pget(x, y), 0.8));
+  // la luz del flexo sube por la pared y el corcho (un abanico cálido tramado sobre la cabeza de la lámpara)
+  for (let y = 30; y < 102; y++) for (let x = 0; x < 160; x++) { const g = 1 - Math.hypot((x - 60) / 96, (y - 106) / 70); if (g > 0 && tr(x, y, Math.min(1, g * 1.3))) R.pset(x, y, mez(R.pget(x, y), am, 0.26)); }
+  // el termostato redondo (sin cifras): la caja beige, la rueda y su marca roja
+  R.rect(209, 54, 221, 70, K); R.rect(210, 55, 220, 69, hex('#e4dccc')); R.rect(210, 55, 220, 55, hex('#f4eee0')); R.rect(220, 56, 220, 69, hex('#a89e8a')); R.disco(215, 61, 4, hex('#8a8478')); R.disco(215, 61, 3, hex('#d8d2c4')); R.pset(213, 59, BLANCO); R.pset(217, 59, hex('#c8302a')); R.rect(212, 66, 218, 67, hex('#5a5a62')); R.rect(222, 56, 222, 70, hex('#6e6658'));
+  // un calendario de pared: la foto de un desierto y la cuadrícula de días en blanco, con un día marcado en rojo
+  R.rect(270, 52, 306, 90, K); R.rect(271, 53, 305, 89, hex('#f2eee2')); R.rect(273, 55, 303, 67, hex('#e8a860')); R.rect(273, 62, 303, 67, hex('#b05a3a')); R.disco(296, 59, 2, hex('#ffe8b0')); R.rect(273, 66, 303, 67, hex('#7a3a3a'));
+  for (let f = 0; f < 4; f++) for (let c = 0; c < 6; c++) { const x = 274 + c * 5, y = 70 + f * 5; R.rect(x, y, x + 3, y + 3, hex('#d4d0c4')); R.pset(x, y, hex('#e8e4d8')); }
+  R.rect(288, 74, 292, 78, hex('#c8302a')); R.rect(289, 75, 291, 77, hex('#d4d0c4')); R.pset(288, 52, hex('#c8c0b0')); R.rect(272, 90, 306, 91, hex('#6a6050'));
+  // el enchufe de la pared y el cable del flexo que baja por detrás del zócalo hasta la mesa
+  R.rect(296, 92, 304, 100, K); R.rect(297, 93, 303, 99, hex('#ece6d8')); R.rect(298, 95, 298, 96, K); R.rect(302, 95, 302, 96, K); R.rect(299, 93, 301, 93, BLANCO);
+  R.rect(299, 97, 301, 99, hex('#2a2a30')); R.linea(300, 100, 296, 107, hex('#2a2a30'));
+  // en la mesa: la pila de carpetas, la grapadora, los sobres, la taza, las gafas, los clips, el taco de notas y el bote
+  pila(8, 178, 4); grapadora(44, 146); sobre(56, 150, 24, 14); sobre(64, 156, 24, 14, '#ece2c8'); taza(120, 170, '#3a6ab8');
+  gafas(92, 124); clips(104, 176); notas(250, 118, '#e8d050'); notas(254, 121, '#8ad0e8'); sobre(222, 114, 22, 12, '#d8c8a0'); sobre(224, 119, 22, 12);
+  bote(292, 150);
+} };
 const sellador = (x, y) => { R.rect(x - 7, y - 3, x + 7, y, K); R.rect(x - 6, y - 2, x + 6, y - 1, hex('#8a2a22')); R.rect(x - 4, y - 7, x + 4, y - 3, K); R.rect(x - 3, y - 6, x + 3, y - 4, hex('#6a4a2a')); R.rect(x - 2, y - 16, x + 2, y - 7, K); R.rect(x - 1, y - 15, x + 1, y - 8, hex('#8a5a32')); R.disco(x, y - 18, 4, K); R.disco(x, y - 18, 3, hex('#a06a3a')); R.pset(x - 1, y - 19, hex('#c88a5a')); };
 const c4 = (t) => {
   fondoMesa(t, VCARP);
   cono(60, 112, 176, 150, 40, t, 0.25);
+  // el flexo a la izquierda, con la boca hacia la carpeta; las motas de polvo en su luz y el vapor de la taza
+  flexo(24, 129, 60, 110, t);
+  motas(t, 100, 128, 40, 14, 10, hex('#fff0c0'));
+  vapor(119, 161, t, 14);
+  // la cinta de papel atada a la rejilla del aire, que ondea
+  for (let k = 0; k < 4; k++) { const ax = 230 + k * 9; for (let j = 0; j < 7; j++) { const ox = Math.round(Math.sin(t * 6 + k * 1.7 + j * 0.8) * j * 0.45 + j * 0.25); P(ax + ox, 41 + j, j < 1 ? hex('#5a5248') : hex(k % 2 ? '#e8e2d0' : '#d8cfb8')); } }
   const sellada = t > SELLA;
   T.c_carpeta(R, 176, 176, t, { escala: 6.4, sello: sellada });
   // el tampón con su tinta roja, a la derecha
@@ -301,23 +340,58 @@ const c5 = (t) => {
 
 // ── 6 · INSERTO dentro de la caja: la mano busca un platillo y saca el parte de un piloto ─────────────────────────
 const PLATILLO = en('tandas', 0.4174), OTRA = en('tandas', 0.4928), PILOTO = en('tandas', 0.5791);
+const FX0 = 94; // el lomo de la primera carpeta de dentro de la caja
 const c6 = (t) => {
-  horno('dentro', () => {
+  horno('dentro2', () => {
+    // la mesa del archivo vista desde arriba (roble, con vetas, juntas y marcas)
+    tablero(0, 'roble', 120, 70);
     const cS = hex('#8a6a42'), cM = hex('#a8824e'), cL = hex('#c49a62'), cD = hex('#5a4026');
-    // las solapas de la caja abierta (marco) y las paredes de dentro en escorzo
-    for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const n = hh(x >> 1, y, 4); R.pset(x, y, (x * 3 + y) % 7 === 0 ? osc(cM, 0.94) : n > 0.9 ? cL : cM); }
-    R.poligono([[34, 26], [286, 26], [250, 58], [70, 58]], cS); R.poligono([[34, 26], [70, 58], [70, 150], [34, 170]], osc(cM, 0.86)); R.poligono([[286, 26], [286, 170], [250, 150], [250, 58]], osc(cM, 0.7)); R.poligono([[34, 170], [70, 150], [250, 150], [286, 170]], osc(cM, 0.6));
-    R.rect(70, 58, 250, 150, cD);
-    R.linea(34, 26, 286, 26, K); R.linea(34, 26, 34, 170, K); R.linea(286, 26, 286, 170, K); R.linea(34, 170, 286, 170, K); R.linea(70, 58, 250, 58, K); R.linea(70, 58, 70, 150, K); R.linea(250, 58, 250, 150, K); R.linea(70, 150, 250, 150, K);
-    R.linea(34, 26, 70, 58, K); R.linea(286, 26, 250, 58, K); R.linea(34, 170, 70, 150, K); R.linea(286, 170, 250, 150, K);
-    R.rect(206, 0, 212, 25, hex('#b8322a')); R.rect(206, 171, 212, 179, hex('#b8322a'));
+    const carton = (c) => (x, y) => { const n = hh(x >> 1, y, 4); return (x * 3 + y) % 7 === 0 ? osc(c, 0.94) : n > 0.9 ? mez(c, cL, 0.5) : c; };
+    // la sombra de la caja sobre la mesa (la luz viene de arriba a la izquierda)
+    for (let y = 34; y <= 170; y++) for (let x = 60; x <= 266; x++) if (x > 256 || y > 162) { if (tr(x, y, 0.8 - Math.max(x - 256, y - 162) * 0.07)) R.pset(x, y, osc(R.pget(x, y), 0.55)); }
+    // la caja abierta: el canto de arriba y las paredes de dentro en escorzo, y el fondo
+    const o0 = [56, 30], o1 = [256, 162], i0 = [90, 60], i1 = [222, 140];
+    R.poligono([[o0[0], o0[1]], [o1[0], o0[1]], [i1[0], i0[1]], [i0[0], i0[1]]], carton(cS));
+    R.poligono([[o0[0], o0[1]], [i0[0], i0[1]], [i0[0], i1[1]], [o0[0], o1[1]]], carton(osc(cM, 0.86)));
+    R.poligono([[o1[0], o0[1]], [o1[0], o1[1]], [i1[0], i1[1]], [i1[0], i0[1]]], carton(osc(cM, 0.7)));
+    R.poligono([[o0[0], o1[1]], [i0[0], i1[1]], [i1[0], i1[1]], [o1[0], o1[1]]], carton(osc(cM, 0.6)));
+    R.rect(i0[0], i0[1], i1[0], i1[1], cD);
+    for (const [p, q] of [[[56, 30], [256, 30]], [[56, 30], [56, 162]], [[256, 30], [256, 162]], [[56, 162], [256, 162]], [[90, 60], [222, 60]], [[90, 60], [90, 140]], [[222, 60], [222, 140]], [[90, 140], [222, 140]], [[56, 30], [90, 60]], [[256, 30], [222, 60]], [[56, 162], [90, 140]], [[256, 162], [222, 140]]]) R.linea(p[0], p[1], q[0], q[1], K);
+    R.rect(57, 31, 255, 32, mez(cM, BLANCO, 0.25)); R.rect(57, 31, 58, 161, mez(cM, BLANCO, 0.18));
+    // el asa troquelada de los lados y la cinta roja cortada que queda en los cantos, con el corte deshilachado
+    R.rect(64, 88, 70, 112, osc(cM, 0.5)); R.rect(65, 89, 69, 111, hex('#2a1c10')); R.rect(242, 88, 248, 112, osc(cM, 0.45)); R.rect(243, 89, 247, 111, hex('#2a1c10'));
+    for (const [y0, y1, d] of [[30, 41, 1], [151, 162, -1]]) { R.rect(196, y0, 202, y1, hex('#b8322a')); R.rect(196, y0, 196, y1, hex('#d85a4a')); const ye = d > 0 ? y1 : y0; for (let x = 196; x <= 202; x++) R.pset(x, ye + d * (x % 2), hex('#8a2018')); }
     // las carpetas de pie, vistas desde arriba: lomos con pestañas de colores
     const tabs = ['#c84a3a', '#3a6ab8', '#d8b030', '#4a9a5a', '#e0e0e0'].map(hex);
-    for (let k = 0; k < 22; k++) { const x = 76 + k * 8 + (k % 3); if (x > 244) break; R.rect(x, 62, x + 5, 146, K); R.rect(x + 1, 63, x + 4, 145, k % 4 === 2 ? hex('#f0ece0') : hex(['#d8b878', '#c8a868', '#e0c890'][k % 3])); R.rect(x + 1, 63, x + 1, 145, hex('#ecd8a8')); R.rect(x + 1, 66 + (k * 13) % 50, x + 4, 72 + (k * 13) % 50, tabs[k % 5]); }
+    for (let k = 0; k < 16; k++) { const x = FX0 + k * 8 + (k % 3); if (x > 216) break; R.rect(x, 64, x + 5, 136, K); R.rect(x + 1, 65, x + 4, 135, k % 4 === 2 ? hex('#f0ece0') : hex(['#d8b878', '#c8a868', '#e0c890'][k % 3])); R.rect(x + 1, 65, x + 1, 135, hex('#ecd8a8')); R.rect(x + 1, 68 + (k * 13) % 44, x + 4, 74 + (k * 13) % 44, tabs[k % 5]); }
+    // la tapa, quitada y apoyada en la mesa a la derecha (con su sombra, su etiqueta sin letras y la cinta cortada)
+    R.poligono([[272, 62], [330, 58], [336, 174], [278, 178]], (x, y) => osc(R.pget(x, y), 0.55));
+    R.poligono([[266, 56], [324, 52], [330, 168], [272, 172]], K); R.poligono([[267, 57], [324, 53], [329, 167], [273, 171]], carton(cM));
+    R.linea(268, 58, 323, 54, mez(cM, BLANCO, 0.3)); R.linea(270, 62, 276, 166, osc(cM, 0.8));
+    R.poligono([[282, 92], [312, 90], [313, 112], [283, 114]], K); R.poligono([[283, 93], [311, 91], [312, 111], [284, 113]], hex('#f2eee2'));
+    for (let j = 0; j < 4; j++) R.linea(286, 97 + j * 4, 300 + (j % 2) * 8, 96 + j * 4, j === 1 ? hex('#16161c') : hex('#9a9aa2'));
+    R.poligono([[294, 54], [300, 54], [305, 169], [299, 170]], hex('#b8322a')); R.linea(294, 54, 299, 170, hex('#d85a4a')); R.linea(297, 120, 303, 121, hex('#e8e0c8'));
+    // a la izquierda: el cúter abierto, un trozo de cinta cortada rizado, una hoja de etiquetas y los guantes de algodón
+    R.linea(20, 128, 40, 112, K); R.linea(21, 128, 41, 112, K); R.linea(20, 127, 39, 112, hex('#e8c030')); R.linea(22, 127, 40, 113, hex('#c89a20')); R.linea(40, 112, 46, 107, hex('#d8dce8')); R.pset(46, 106, BLANCO); R.rect(28, 120, 31, 121, hex('#3a3a40')); R.linea(23, 131, 42, 115, hex('#3a2414'));
+    for (let k = 0; k < 18; k++) { const a = k * 0.62, r = 2 + k * 0.32; P(26 + k * 0.9 + Math.cos(a) * r, 74 + Math.sin(a) * r * 0.7, hex(k % 3 ? '#b8322a' : '#d85a4a')); }
+    R.rect(6, 92, 30, 106, K); R.rect(7, 93, 29, 105, hex('#f4f2ea')); for (let f = 0; f < 2; f++) for (let c = 0; c < 3; c++) { R.rect(9 + c * 7, 95 + f * 5, 13 + c * 7, 98 + f * 5, c === 2 && f === 1 ? hex('#ece6d8') : hex('#e8d050')); R.rect(9 + c * 7, 98 + f * 5, 13 + c * 7, 98 + f * 5, hex('#b8a040')); }
+    R.rect(8, 107, 30, 107, hex('#3a2414'));
+    R.poligono([[16, 160], [46, 156], [52, 168], [44, 176], [14, 176]], K); R.poligono([[17, 161], [45, 157], [50, 168], [43, 175], [15, 175]], hex('#eceae2'));
+    for (const [x0, y0, x1, y1] of [[20, 165, 40, 162], [22, 170, 44, 168], [30, 160, 34, 174]]) R.linea(x0, y0, x1, y1, hex('#c4c0b4'));
+    R.rect(14, 172, 22, 176, hex('#8ab0d8')); R.rect(14, 172, 22, 172, hex('#b8d0e8')); R.rect(14, 177, 52, 177, hex('#3a2414'));
+    // abajo: un rollo de cinta en su portarrollos y un bolígrafo
+    R.rect(66, 166, 92, 176, K); R.rect(67, 167, 91, 175, hex('#4a4e58')); R.rect(67, 167, 91, 167, hex('#6a6e7a')); R.disco(78, 171, 4, hex('#b8322a')); R.disco(78, 171, 2, hex('#4a4e58')); R.rect(88, 168, 92, 170, hex('#c8ccd8'));
+    R.linea(232, 172, 262, 166, K); R.linea(232, 171, 261, 165, hex('#3a5aa8')); R.rect(230, 172, 232, 173, hex('#c8ccd8'));
+    // la lámpara desde arriba, en la esquina de arriba a la izquierda: la pantalla verde y su sombra
+    R.disco(10, 48, 15, (x, y) => osc(R.pget(x, y), 0.6)); R.disco(4, 44, 14, K); R.disco(4, 44, 13, hex('#2a6a4a')); R.disco(1, 41, 8, hex('#4a9a6a')); R.disco(4, 44, 4, hex('#1a4a32')); R.pset(0, 38, hex('#8ac8a0'));
   });
-  // la mano rebusca: aparta las carpetas (una se levanta) y saca la hoja del piloto
-  const busca = tramo(t, C6 + 0.2, OTRA - 0.2), bx = 130 + Math.sin(busca * 9) * 34 + busca * 30, by = 128 + Math.cos(busca * 7) * 10;
-  const k0 = Math.floor((bx - 76) / 8); if (busca > 0 && busca < 1 && k0 >= 0) { R.rect(76 + k0 * 8 - 1, 58, 76 + k0 * 8 + 6, 140, K); R.rect(76 + k0 * 8, 59, 76 + k0 * 8 + 5, 139, hex('#e0c890')); R.rect(76 + k0 * 8, 59, 76 + k0 * 8 + 5, 64, hex('#c84a3a')); }
+  // la luz del flexo entra en diagonal desde la esquina, cae sobre la caja; las motas de polvo y el vapor de la taza
+  cono(12, 52, 170, 112, 70, t, 0.62);
+  motas(t, 90, 84, 46, 24, 18, hex('#fff0c0'));
+  R.disco(28, 146, 9, K); R.disco(28, 146, 8, hex('#e8e4dc')); R.disco(28, 146, 6, hex('#3a2014')); R.disco(26, 144, 2, hex('#6a4028')); R.rect(37, 144, 42, 148, K); R.rect(38, 145, 41, 147, hex('#e8e4dc')); vapor(28, 141, t, 14);
+  // la mano rebusca: tira del pie de una carpeta (la saca un poco hacia abajo) y saca la hoja del piloto
+  const busca = tramo(t, C6 + 0.2, OTRA - 0.2), bx = 130 + Math.sin(busca * 9) * 34 + busca * 30, by = 145 + Math.cos(busca * 7) * 5;
+  const k0 = Math.floor((bx - FX0) / 8); if (busca > 0 && busca < 1 && k0 >= 0 && k0 < 16) { const fx = FX0 + k0 * 8 + (k0 % 3); const fb = Math.max(132, Math.round(by) - 3); R.rect(fx - 1, 60, fx + 6, fb, K); R.rect(fx, 61, fx + 5, fb - 1, hex('#e0c890')); R.rect(fx, 61, fx + 5, 66, hex('#c84a3a')); R.rect(fx + 1, 133, fx + 4, fb - 1, hex('#d0b880')); }
   if (t > PLATILLO && t < OTRA) { const g = tramo(t, PLATILLO, PLATILLO + 0.3); R.bocadillo(212, 48, { icono: '?' }); }
   const saca = tw(t, OTRA, PILOTO - 0.1), hx = Math.round(lerp(bx, 176, saca)), hy = Math.round(lerp(by, 158, saca));
   // la hoja del parte del piloto: crece al acercarse (renglones grises, franjas negras y el avioncito)
@@ -329,7 +403,8 @@ const c6 = (t) => {
     R.rect(x0 + w - 9, y0 + 3, x0 + w - 3, y0 + 7, hex('#c8302a'));
   }
   const wx = saca > 0 ? hx + 16 : Math.round(bx) + 12, wy = saca > 0 ? hy - 4 : Math.round(by);
-  T.brazo(R, wx + 34, 198, wx, wy, '#3a4a6a', -1, { codo: [wx + 26, Math.min(186, wy + 22)] });
+  // el antebrazo entra casi vertical bajo la mano (hombro fuera de cuadro, justo debajo): nunca más de ~42 px de manga
+  T.brazo(R, wx + 14, 198, wx, wy, '#3a4a6a', -1, { codo: [wx + 8, Math.min(186, wy + 20)] });
 };
 
 // ── 7 · INSERTO: la carpeta abierta bajo el flexo; las franjas negras; el rotulador que sigue solo (gag 1) ─────────
@@ -344,15 +419,16 @@ const VCEN = { k: 'cenital', pared: 'ninguna', H: 0, madera: 'nogal', luz: [160,
   // hojas sueltas con renglones
   for (const [x, y] of [[176, 40], [30, 120]]) { R.rect(x, y, x + 26, y + 32, K); R.rect(x + 1, y + 1, x + 25, y + 31, hex('#eeeae0')); for (let yy = y + 4, j = 0; yy < y + 29; yy += 3, j++) R.rect(x + 3, yy, x + 3 + Math.round(18 * (0.5 + 0.5 * hh(j, x))), yy, j % 4 === 1 ? hex('#16161c') : hex('#a4a4ac')); }
 } };
-// el camino del rotulador: con la mano por un renglón; solo, fuera de la carpeta, por la mesa y sube por la lámpara
-const CAMINO = [[166, 142, 0], [214, 142, 0.3], [236, 140, 0.44], [258, 112, 0.62], [262, 84, 0.78], [270, 62, 1]];
+// el camino del rotulador: con la mano por un renglón; solo, fuera de la carpeta, por la mesa, sube hasta la lámpara y
+// tacha su pie de latón de derecha a izquierda (la punta no sube de y 84: el cuerpo no llega a la zona de Atom)
+const CAMINO = [[166, 142, 0], [214, 142, 0.3], [236, 140, 0.44], [262, 112, 0.6], [284, 90, 0.74], [240, 85, 1]];
 const enCamino = (u) => { for (let i = 1; i < CAMINO.length; i++) { const [x0, y0, u0] = CAMINO[i - 1], [x1, y1, u1] = CAMINO[i]; if (u <= u1) { const f = (u - u0) / (u1 - u0); return [x0 + (x1 - x0) * f, y0 + (y1 - y0) * f]; } } return [CAMINO[5][0], CAMINO[5][1]]; };
 const c7 = (t) => {
   fondoMesa(t, VCEN);
   // el flexo desde arriba: el pie y el brazo; su luz sobre la carpeta
   // la lámpara de banquero desde arriba: la pantalla verde, la bombilla y la cadenita
-  R.rect(232, 54, 300, 72, K); R.rect(233, 55, 299, 71, hex('#2a6a4a')); R.rect(233, 55, 299, 58, hex('#4a9a6a')); R.rect(233, 68, 299, 71, hex('#1a4a32')); R.rect(244, 72, 288, 76, hex('#c8a040')); R.rect(244, 76, 288, 77, K); R.linea(292, 72, 294, 86, hex('#c8a040')); R.disco(294, 87, 1.5, hex('#e8c860'));
-  R.halo(266, 82, 16, [hex('#a88050'), hex('#ffe8a0')], 0.6 + 0.05 * Math.sin(t * 13));
+  R.rect(232, 62, 300, 80, K); R.rect(233, 63, 299, 79, hex('#2a6a4a')); R.rect(233, 63, 299, 66, hex('#4a9a6a')); R.rect(233, 76, 299, 79, hex('#1a4a32')); R.rect(244, 80, 288, 84, hex('#c8a040')); R.rect(244, 84, 288, 85, K); R.linea(292, 80, 294, 94, hex('#c8a040')); R.disco(294, 95, 1.5, hex('#e8c860'));
+  R.halo(266, 90, 16, [hex('#a88050'), hex('#ffe8a0')], 0.6 + 0.05 * Math.sin(t * 13));
   R.halo(160, 136, 96, [hex('#7a5a3a'), hex('#a88050')], 0.35);
   const hoja = t < NASA ? 0 : 1, tach = t < NASA ? 0.35 : t < PAGINAS ? 0.55 : 0.55 + 0.4 * tramo(t, PAGINAS, TACHA);
   T.c_carpeta(R, 156, 160, t, { abierta: true, escala: 6, tachado: tach, semilla: 4 + hoja, sello: true });

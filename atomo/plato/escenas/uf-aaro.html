@@ -14,7 +14,8 @@
 //    Atom lo empuja con las dos manos, rebota, empuja con todo el cuerpo y en «cases» revienta: salen disparadas las
 //    carpetas (GAG 7); la analista que entra con su pila se para en seco y el analista de la mesa se vuelve.
 // 2. «in its July report it said that the ones it manages to solve…»: INSERTO del escritorio: la mano deja el informe de
-//    julio (la pestaña con un sol), lo abre y en «solve» va marcando con el bolígrafo visto a visto los renglones con su icono.
+//    julio (la pestaña con un sol), lo abre y en «solve» va marcando con el bolígrafo visto a visto los renglones con su icono
+//    (brazo corto desde abajo, casi vertical, el bolígrafo con la punta hacia arriba: ≤ 45 px de manga a la vista).
 // 3. «balloons, satellites, drones, birds or aircraft … none has shown any technology»: INSERTO de la mesa ante el corcho:
 //    la mano reparte carpetas en cinco montones y la tarjeta de cada uno salta cuando la voz lo nombra; en «none», un visto
 //    verde sobre cada tarjeta.
@@ -166,7 +167,7 @@ const p2 = (t) => {
   // el humo de la taza
   for (let k = 0; k < 6; k++) { const u = ((t * 0.5 + k / 6) % 1), x = rd(286 + Math.sin(u * 6 + k) * 3), y = rd(80 - u * 26); aclara(x, y, hex('#e8e8f0'), 0.5 * (1 - u)); aclara(x + 1, y, hex('#e8e8f0'), 0.35 * (1 - u)); }
   // el informe: entra cerrado, empujado por la mano; se abre en «said»
-  const en1 = ease(tramo(t, P2 + 0.05, REPORT)), fx = rd(lerp(360, 150, en1)), base = 160, abre = tramo(t, SAID - 0.25, SAID + 0.25);
+  const en1 = ease(tramo(t, P2 + 0.05, REPORT)), fx = rd(lerp(360, 150, en1)), base = 166, abre = tramo(t, SAID - 0.25, SAID + 0.25);
   // dos hojas sueltas y una foto debajo del informe
   R.rect(70, 78, 112, 132, K); R.rect(71, 79, 111, 131, hex('#f0ead8')); for (let y = 84; y < 128; y += 5) R.linea(75, y, 106, y, hex('#b8b0a0'));
   R.rect(84, 120, 118, 150, K); R.rect(85, 121, 117, 149, BL); R.rect(87, 123, 115, 143, hex('#141a30')); R.disco(104, 131, 2.2, hex('#ff8a2a')); for (const [dx, dy] of [[-3, 0], [3, 0], [0, -3], [0, 3]]) aclara(104 + dx, 131 + dy, hex('#ff8a2a'), 0.5);
@@ -190,11 +191,14 @@ const p2 = (t) => {
   if (t < REPORT + 0.1) { wx = fx + 92; wy = base - 14; }
   else { const k = VT.findIndex((v) => t < v); const kk = k < 0 ? 4 : k; const v0 = kk === 0 ? REPORT + 0.6 : VT[kk - 1], v1 = VT[kk];
     const u = k < 0 ? 1 : ease(tramo(t, v0, v1)), y0 = base - 48 + Math.max(0, kk - 1) * 9, y1 = base - 48 + kk * 9;
-    wx = fx + 75 + (u > 0.8 ? -Math.sin((u - 0.8) * 15) * 2 : 0); wy = lerp(kk === 0 ? base - 14 : y0, y1, u) + 9;
+    wx = fx + 75 + (u > 0.8 ? -Math.sin((u - 0.8) * 15) * 2 : 0); wy = lerp(kk === 0 ? base - 14 : y0, y1, u) + 20;
     if (t > VT[4] + 0.4) { const sal = ease(tramo(t, VT[4] + 0.4, P3)); wx += sal * 20; wy += sal * 26; } }
-  if (t >= REPORT + 0.1) { // el bolígrafo entre los dedos (la punta, a la izquierda de la mano)
-    R.linea(rd(wx - 13), rd(wy - 5), rd(wx - 3), rd(wy - 13), K); R.linea(rd(wx - 12), rd(wy - 5), rd(wx - 2), rd(wy - 13), hex('#2a4aa8')); R.linea(rd(wx - 12), rd(wy - 6), rd(wx - 3), rd(wy - 14), hex('#5a7ad8')); R.pset(rd(wx - 14), rd(wy - 4), K); }
-  T.brazo(R, rd(wx + 52), 214, rd(wx), rd(wy), MANGA, -1, { codo: [rd(wx + 30), rd(wy + 26)] });
+  if (t >= REPORT + 0.1) { // el bolígrafo entre los dedos: la punta arriba a la izquierda, el capuchón bajo la mano
+    const bx = rd(wx), by = rd(wy);
+    R.linea(bx - 14, by - 13, bx - 3, by - 2, K); R.linea(bx - 13, by - 13, bx - 2, by - 2, hex('#2a4aa8')); R.linea(bx - 14, by - 14, bx - 3, by - 3, hex('#5a7ad8'));
+    R.pset(bx - 15, by - 15, K); R.pset(bx - 14, by - 15, hex('#8a8a96')); }
+  // brazo corto y casi vertical desde abajo: no se ven más de ~42 px de manga ni cuando marca el renglón de arriba
+  T.brazo(R, rd(wx + 12), 214, rd(wx), rd(wy), MANGA, -1, { codo: [rd(wx + 8), rd(wy + 22)] });
   // el ventilador de mesa que gira (y su brisa levanta la esquina de las hojas)
   const ang = t * 18; R.rect(12, 76, 22, 79, K); R.rect(16, 64, 18, 76, hex('#4a4a58')); R.disco(17, 60, 8, K); R.disco(17, 60, 7, hex('#5a6070'));
   for (let b = 0; b < 3; b++) { const a = ang + b * 2.09; R.linea(17, 60, rd(17 + Math.cos(a) * 6), rd(60 + Math.sin(a) * 6), hex('#c8d0dc')); } R.disco(17, 60, 1.6, hex('#2a2a32'));

@@ -18,7 +18,9 @@
 //    «huge and far away» tapa la Luna entera; el gato se despierta; en «without the distance» la moneda se inclina y la Luna asoma.
 // 4. «its size or its speed… a slow drone or something incredibly fast»: INSERTO de la línea de mira: desde la ventana de
 //    la casa, Atom mira; en su línea, un dron pequeño y cerca y una luz enorme y lejos se ven como una sola; la línea gira:
-//    el dron avanza un palmo despacio y la luz lejana recorre el cielo a toda velocidad.
+//    el dron (17 px, contorno claro, hélices, luces de posición roja y verde que parpadean) avanza despacio por la línea,
+//    de junto al poste hacia el campo, y la luz lejana recorre el cielo a toda velocidad; arriba, tres bancos de nubes de
+//    tres tonos a tres velocidades (fuera de la zona de Atom y de la barra del año) y estrellas que titilan.
 import * as T from '/atomo/plato/escenas/uf-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 const { E, R, M } = await T.preparar('uf-distancia');
@@ -227,8 +229,28 @@ const fondoMira = () => horno('mira', () => {
   for (let x = 98; x < 320; x++) R.pset(x, rd(101 + Math.sin((x - 98) / 222 * Math.PI) * 9), hex('#0c0a14'));
   for (let y = 152; y < 180; y++) { const a = rd(150 + (y - 152) * 1.4), b = rd(176 + (y - 152) * 2.2); R.linea(a, y, b, y, hex('#2a2a44')); }
 });
+// un banco de nubes de tres tonos (sombra, cuerpo, borde iluminado por la Luna) hecho de varios lóbulos; no pisa la zona
+// de Atom ni la barra del año
+const libre = (x, y) => dentro(x, y) && !(x >= 274 && y <= 48) && !(x <= 174 && y <= 16);
+const banco = (cx, cy, w, c, sem) => { const n = 3 + (sem % 2), lob = [];
+  for (let i = 0; i < n; i++) lob.push([cx + (i - (n - 1) / 2) * w * 0.62 + (hh(i, sem, 41) - 0.5) * 4, cy - (i % 2 ? w * 0.22 : 0) - hh(i, sem, 42) * 2, w * (0.5 + hh(i, sem, 43) * 0.25)]);
+  const W = w * (n * 0.62 + 0.8), H = w * 0.6;
+  for (let y = rd(cy - H); y <= rd(cy + w * 0.2); y++) for (let x = rd(cx - W / 2); x <= rd(cx + W / 2); x++) { if (!libre(x, y)) continue;
+    let d = 9; for (const [lx, ly, r] of lob) { const e = ((x - lx) / r) ** 2 + ((y - ly) / (r * 0.55)) ** 2; if (e < d) d = e; }
+    if (d > 1 || y > cy + w * 0.18) continue;
+    const arriba = !lob.some(([lx, ly, r]) => (((x - lx) / r) ** 2 + ((y - 2 - ly) / (r * 0.55)) ** 2) < 1);
+    const abajo = y > cy + w * 0.02 - trama(x, y) * 3;
+    R.pset(x, y, arriba ? c[3] : abajo ? c[0] : (d < 0.45 + trama(x, y) * 0.3 && y < cy - w * 0.12) ? c[2] : c[1]); } };
+const bancos = (t) => { const capas = [
+    // [y, ancho, velocidad, desfase, colores]  (lejos: pequeños, lentos y oscuros; cerca: grandes, rápidos y claros)
+    [30, 16, 1.1, 40, [hex('#151838'), hex('#1e2248'), hex('#2a2e5a'), hex('#4a4e7e')]],
+    [44, 22, 2.4, 210, [hex('#181a3e'), hex('#24284e'), hex('#343864'), hex('#5c6090')]],
+    [70, 28, 4.2, 120, [hex('#1a1c3c'), hex('#282a54'), hex('#3a3c6a'), hex('#6e70a0')]]];
+  capas.forEach(([y, w, v, d0, c], k) => { const W = 420, span = W / 2; for (let j = 0; j < 2; j++) { const x = ((d0 + j * span + t * v) % W) - 50; banco(x, y + j * 3, w, c, k * 7 + j); } }); };
 const p4 = (t) => {
   R.copiar(fondoMira());
+  estrellas(t, 0, 16, 320, 110, 26, 56);
+  bancos(t);
   nubes(t, [hex('#1c1e40'), hex('#2a2c5a'), hex('#40426e')], 52, 11, 5);
   // dentro de la ventana: las cortinas y Atom, que mira con un ojo
   R.recorte([30, 94, 64, 124]);
@@ -240,7 +262,8 @@ const p4 = (t) => {
   const OX = 52, OY = 112;
   const gira = ease(tramo(t, SPEED - 0.1, SPEED + 1.0)) * 0.5 + ease(tramo(t, INCRED - 0.2, FAST + 0.3)) * 0.7 - ease(tramo(t, SLOW - 0.3, DRONE + 0.3)) * 0.12;
   const ang = -0.30 + gira * 0.16, ux = Math.cos(ang), uy = Math.sin(ang);
-  const dD = 70, dL = 200, Dx = OX + ux * dD, Dy = OY + uy * dD, Lx = OX + ux * dL, Ly = OY + uy * dL;
+  // el dron avanza solo, despacio y sin parar, por la línea: de junto al poste hacia el campo
+  const dD = lerp(66, 104, tramo(t, P4, FAST + 0.8)), dL = 200, Dx = OX + ux * dD, Dy = OY + uy * dD, Lx = OX + ux * dL, Ly = OY + uy * dL;
   // la línea punteada (no entra en la zona de Atom ni en la barra del año)
   for (let d = 10; d < 300; d += 1) { const x = rd(OX + ux * d), y = rd(OY + uy * d); if (!dentro(x, y) || (x >= 272 && y <= 48) || (y <= 22 && x <= 175)) continue; if (Math.floor(d / 3 - t * 6) % 2 === 0) R.pset(x, y, hex('#ffe08a')); }
   // la luz enorme y lejana: un disco naranja con su halo (deja estela al correr)
@@ -248,16 +271,26 @@ const p4 = (t) => {
   if (vel > 0) for (let k = 1; k < 10; k++) { const a2 = ang + k * 0.02, x = OX + Math.cos(a2) * dL, y = OY + Math.sin(a2) * dL; for (let r = 0; r < 6 - k * 0.5; r++) aclara(rd(x), rd(y + r - 3), hex('#ff8a2a'), 0.5 - k * 0.05); }
   for (let r = 22; r > 12; r--) for (let a = 0; a < 120; a++) { const p = a / 120 * 6.283, x = rd(Lx + Math.cos(p) * r), y = rd(Ly + Math.sin(p) * r); if (trama(x, y) < 0.45 * (1 - (r - 12) / 10) && !(x >= 276 && y <= 46)) aclara(x, y, hex('#ff8a2a'), 0.55); }
   R.disco(rd(Lx), rd(Ly), 12, hex('#c8501a')); R.disco(rd(Lx), rd(Ly), 10, hex('#ff8a2a')); R.disco(rd(Lx) - 2, rd(Ly) - 2, 5, hex('#ffd27a'));
-  // el dron pequeño y cerca: cuerpo, cuatro brazos, hélices que giran, su luz que parpadea
-  const dx = rd(Dx), dy = rd(Dy), hel = Math.floor(t * 20) % 2;
-  R.rect(dx - 3, dy - 1, dx + 3, dy + 1, K); R.rect(dx - 2, dy - 1, dx + 2, dy, hex('#5a6070'));
-  for (const s of [-1, 1]) { R.linea(dx, dy, dx + s * 6, dy - 2, K); R.linea(dx + s * 6 - (hel ? 2 : 1), dy - 3, dx + s * 6 + (hel ? 2 : 1), dy - 3, hex('#9aa0b0')); }
-  R.pset(dx, dy + 2, Math.sin(t * 8) > 0 ? hex('#ff8a2a') : hex('#ffd27a')); aclara(dx - 1, dy + 2, hex('#ff8a2a'), 0.5); aclara(dx + 1, dy + 2, hex('#ff8a2a'), 0.5);
+  // el dron pequeño y cerca (17 px): contorno claro, cuerpo con cámara, cuatro brazos, hélices que giran (borrosas),
+  // patas, luz roja a babor y verde a estribor que parpadean, y un destello blanco arriba
+  const dx = rd(Dx), dy = rd(Dy), hel = Math.floor(t * 24) % 3, CL = hex('#c8d2ea');
+  for (const s of [-1, 1]) { R.linea(dx + s * 2, dy, dx + s * 7, dy - 2, CL); R.linea(dx + s * 2, dy + 1, dx + s * 7, dy - 1, K); R.rect(dx + s * 7, dy - 3, dx + s * 7, dy - 1, K);
+    const hx = dx + s * 7, hy = dy - 4; R.linea(hx - 3, hy, hx + 3, hy, hex('#8a92b0')); aclara(hx - 4, hy, CL, 0.4); aclara(hx + 4, hy, CL, 0.4);
+    R.pset(hx + (hel - 1) * 2, hy, BL); R.pset(hx - (hel - 1) * 2, hy, hex('#5a6080')); R.pset(hx, hy, K);
+    R.linea(dx + s * 2, dy + 3, dx + s * 3, dy + 5, K); }
+  R.rect(dx - 3, dy - 2, dx + 3, dy + 2, CL); R.rect(dx - 2, dy - 1, dx + 2, dy + 2, hex('#3a4054')); R.rect(dx - 2, dy - 1, dx + 2, dy - 1, hex('#7a84a0'));
+  R.pset(dx, dy + 2, K); R.pset(dx, dy + 3, hex('#1a1c2a')); aclara(dx, dy + 3, hex('#6ad0ff'), 0.5);
+  const parp = Math.floor(t * 3) % 2, bl = (Math.floor(t * 4) % 4) === 0;
+  R.pset(dx - 8, dy - 1, parp ? hex('#ff3a3a') : hex('#7a1a1a')); R.pset(dx + 8, dy - 1, parp ? hex('#7aff7a') : hex('#1a6a2a'));
+  if (parp) { for (const [ox, oy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) { aclara(dx - 8 + ox, dy - 1 + oy, hex('#ff3a3a'), 0.45); aclara(dx + 8 + ox, dy - 1 + oy, hex('#7aff7a'), 0.45); } }
+  if (bl) { R.pset(dx, dy - 3, BL); aclara(dx - 1, dy - 3, BL, 0.5); aclara(dx + 1, dy - 3, BL, 0.5); aclara(dx, dy - 4, BL, 0.5); }
+  // su rastro: tres puntos tenues detrás, para que se lea el avance lento
+  for (let k = 1; k <= 3; k++) { const tx = rd(dx - ux * (4 + k * 4)), ty = rd(dy - uy * (4 + k * 4) + 6); aclara(tx, ty, CL, 0.3 - k * 0.07); }
   // «size»: dos corchetes que miden el dron (pequeño) y la luz (enorme); «slow drone»: un anillo sobre el dron
   const ts = tramo(t, SIZE - 0.1, SIZE + 0.3) * (1 - tramo(t, SPEED + 0.6, SPEED + 1.0));
-  if (ts > 0) { const c = hex('#9af0d0'); R.linea(dx - 8, dy + 6, dx + 8, dy + 6, c); R.linea(dx - 8, dy + 4, dx - 8, dy + 7, c); R.linea(dx + 8, dy + 4, dx + 8, dy + 7, c);
+  if (ts > 0) { const c = hex('#9af0d0'); R.linea(dx - 9, dy + 8, dx + 9, dy + 8, c); R.linea(dx - 9, dy + 6, dx - 9, dy + 9, c); R.linea(dx + 9, dy + 6, dx + 9, dy + 9, c);
     const lx = rd(Lx), ly = rd(Ly); R.linea(lx - 22, ly + 18, lx + 22, ly + 18, c); R.linea(lx - 22, ly + 15, lx - 22, ly + 19, c); R.linea(lx + 22, ly + 15, lx + 22, ly + 19, c); }
-  if (t > SLOW - 0.1 && t < DRONE + 0.8) { const r = 9 + Math.sin(t * 10) * 1.5; for (let a = 0; a < 40; a++) { const p = a / 40 * 6.283; R.pset(rd(dx + Math.cos(p) * r), rd(dy + Math.sin(p) * r), hex('#9af0d0')); } }
+  if (t > SLOW - 0.1 && t < DRONE + 0.8) { const r = 12 + Math.sin(t * 10) * 1.5; for (let a = 0; a < 48; a++) { const p = a / 48 * 6.283; R.pset(rd(dx + Math.cos(p) * r), rd(dy + Math.sin(p) * r), hex('#9af0d0')); } }
   // la valla del camino, los matorrales y un coche que pasa con los faros (delante de todo)
   for (let x = 108; x < 320; x += 14) { R.rect(x, 156, x + 1, 166, hex('#0c0a14')); } R.linea(108, 159, 319, 157, hex('#2a2a3a')); R.linea(108, 163, 319, 161, hex('#2a2a3a'));
   for (let k = 0; k < 7; k++) { const x = 92 + k * 33 + rd(hh(k, 5, 102) * 10), y = 168 + rd(hh(k, 6, 102) * 8), m = Math.sin(t * 1.7 + k) * 1; R.disco(rd(x + m), y - 2, 3.5, hex('#1a2a2a')); R.disco(rd(x + 2 + m), y - 4, 2.4, hex('#2a3a3a')); }

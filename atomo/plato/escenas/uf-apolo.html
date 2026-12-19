@@ -17,16 +17,21 @@
 //    del cuadro en «the moon»;
 // 3. [«In»–«and Harrison»] D6, la nave de cerca: en «bright particles» se desprenden copos del casco que giran y
 //    destellan; en «tumbling» un copo grande pasa dando vueltas por delante;
-// 4. [«and»–«Imagine»] D4, la ventanilla con la Tierra: Schmitt llega flotando, habla en «says» y en «4th of July» abre
-//    los brazos mientras los copos estallan como fuegos artificiales; Cernan sonríe con la lista en la mano;
+// 4. [«and»–«Imagine»] D4, la ventanilla con la Tierra, DENTRO de la cabina: el techo acolchado con su pasamanos tapa
+//    el marco de arriba (el marco empieza en y 28, por debajo del año) y la repisa de metal sube el borde de abajo (el
+//    cristal acaba en y 134); Schmitt entra flotando con los pies por encima de la repisa y se posa en los estribos en
+//    «says» (sombra pegada, suelo y 155); en «4th of July» abre los brazos mientras los copos estallan como fuegos
+//    artificiales (recortados al cristal); Cernan, en su estribo, sonríe con la lista en la mano;
 // 5. [«Imagine»–«with»] D5, la nave entre la Tierra y la Luna: Atom sube volando desde la Tierra y entra en la cápsula
 //    en «capsule»; en «on its way to the moon» se dibuja la trayectoria hasta la Luna, que late en «moon»;
 // 6. [«with»–«outside»] D3, la cabina: Evans teclea en el panel (tres pulsaciones con clic y piloto); Atom flota entre
 //    los astronautas; señala la ventanilla de la Tierra en «Earth» y
 //    la negra en «black»; en «swarm of sparks» se llenan de copos y Evans los señala;
-// 7. [«outside»–fin] fondo local, fuera de la nave (gag 4): Atom flota junto al costado de la nave con la Tierra y el
-//    sol; los copos brillan en «shining»; intenta coger uno y se le escapa; en «travels right along with you» todos se
-//    ponen a girar a su alrededor.
+// 7. [«outside»–fin] otro rincón de la cápsula (gag 4, decorado propio de la escena): la ventanilla redonda con la
+//    Tierra por un lado y el negro con estrellas por el otro, la pared acolchada, el panel, las taquillas y los
+//    respaldos. Atom entra flotando desde la derecha con su enjambre de copos (le siguen con retraso); en «shining»
+//    brillan; en «sun» se lanza a por el copo dorado, que el soplo de la rejilla del aire se lleva justo en «doesn't»;
+//    en «travels right along with you» todos los copos se ponen a girar a su alrededor y Atom da vueltas con los brazos.
 import * as T from '/atomo/plato/escenas/uf-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 const { E, R, M } = await T.preparar('uf-apolo');
@@ -117,22 +122,81 @@ const p3 = (t) => {
 };
 
 // ── 4 · la ventanilla con la Tierra: Schmitt abre los brazos y los copos estallan como fuegos artificiales
+// los colores de la cabina (los del decorado apolo)
+const A = { tela: K('#d6d0be'), telaL: K('#e8e3d4'), telaS: K('#b4ac98'), telaSS: K('#8a826e'), pan: K('#7c8590'), panL: K('#a2abb6'), panLL: K('#c6ced6'), panS: K('#59626c'), panSS: K('#363c44'),
+  cara: K('#16181c'), caraL: K('#2c3036'), verde: K('#6af09a'), ambar: K('#ffb83a'), rojo: K('#e03a2a'), pla2: K('#b2b8c4'), pla3: K('#dfe3ec'), pla4: K('#ffffff'),
+  asiento: K('#56627a'), asientoL: K('#7a86a0'), asientoS: K('#353d50'), mang: K('#4a6a9c'), mangL: K('#7a9ac8'), mangS: K('#2a4068'), negro: K('#04040a'), sombra: K('#000000') };
+// el techo de la cabina por delante del marco (y 0–23): tela acolchada tranquila bajo el año y en la esquina de Atom, el
+// remate de metal con su pasamanos (y 23–27, por debajo de las cifras del año), un foco de cabina y la sombra que deja
+// sobre el marco (el marco y el cristal empiezan en y 28)
+const techo4 = (t) => {
+  for (let y = 0; y < 28; y++) for (let x = 0; x < 320; x++) {
+    let c;
+    if (y < 22) { c = R.b4(x, y) < 0.22 + y / 50 ? A.telaS : A.tela; const q = x > 262 || x < 176; if (!q && ((x + y) % 16 === 0 || (x - y + 1600) % 16 === 0) && (x + y) % 2 === 0) c = A.telaSS; if (y === 21) c = A.telaSS; }
+    else if (y < 24) c = y === 22 ? A.panLL : A.panL;
+    else if (y < 27) c = R.b4(x, y) < 0.35 + (y - 24) * 0.2 ? A.panS : A.pan;
+    else c = A.panSS;
+    R.pset(x, y, c);
+  }
+  // una bolsa de tela con velcro sujeta al techo (lejos del año y de Atom)
+  R.poligono([[196, 5], [236, 5], [238, 17], [194, 17]], (x, y) => { const v = (x - 194) / 44 + (R.b4(x, y) - 0.5) * 0.3; return v < 0.25 ? A.telaL : v < 0.8 ? A.tela : A.telaS; });
+  R.linea(196, 5, 236, 5, A.telaSS); R.linea(194, 17, 238, 17, A.telaSS); R.rect(212, 8, 218, 11, A.telaSS); R.rect(213, 9, 217, 10, A.telaL);
+  for (let x = 198; x < 236; x += 6) R.pset(x, 15, A.telaSS);
+  // el pasamanos (y 25–27) con sus dos soportes
+  R.rect(70, 25, 250, 26, A.pla2); R.rect(70, 25, 250, 25, A.pla4); R.rect(70, 27, 250, 27, A.panSS);
+  for (const x of [78, 242]) { R.rect(x - 2, 23, x + 2, 27, A.panS); R.pset(x, 24, A.panLL); }
+  // el foco de cabina, que parpadea apenas
+  R.rect(186, 23, 206, 27, A.caraL); R.rect(188, 24, 204, 26, Math.sin(t * 9) > 0.9 ? A.telaL : A.pla3);
+  // la sombra del techo sobre el marco
+  for (let y = 28; y < 32; y++) for (let x = 0; x < 320; x++) luz(x, y, A.sombra, 0.32 * (1 - (y - 28) / 4));
+};
+// la repisa de la ventanilla: el marco de abajo subido (y 134–151, el cristal acaba en y 134) y el suelo de la cabina
+// donde se apoyan (cara de arriba y 152–157 con los estribos de los pies; frente y 158–172 con interruptores y luces)
+const PIE4 = 155;
+const repisa4 = (t) => {
+  for (let y = 132; y < 173; y++) for (let x = 0; x < 320; x++) {
+    let c;
+    if (y < 152) {
+      if (x < 46 || x > 274) continue;
+      if (y < 134) c = A.cara; else if (y === 134) c = A.caraL; else if (y === 135) c = A.panLL;
+      else { const v = 0.6 - (y - 136) / 22 + (R.b4(x, y) - 0.5) * 0.35 - Math.abs(x - 160) / 600; c = y > 149 ? A.panSS : v > 0.45 ? A.panL : v > 0.05 ? A.pan : A.panS; }
+    } else if (y < 158) { const v = 0.8 - (y - 152) / 10 + (R.b4(x, y) - 0.5) * 0.3; c = y === 152 ? A.panLL : v > 0.55 ? A.panL : A.pan; if ((x + (y & 1) * 2) % 4 === 0 && y > 153) c = A.panS; }
+    else { const v = 0.4 - (y - 158) / 30 + (R.b4(x, y) - 0.5) * 0.3; c = y === 158 ? A.panSS : y === 172 ? A.panSS : v > 0.3 ? A.pan : A.panS; }
+    R.pset(x, y, c);
+  }
+  // los pernos del marco
+  for (let x = 58; x <= 262; x += 12) { R.pset(x, 142, A.panSS); R.pset(x + 1, 142, A.panSS); R.pset(x, 141, A.pla4); }
+  // el frente: filas de interruptores con guardas, luces que se encienden y placas de barras
+  for (let k = 0; k < 24; k++) { const x = 10 + k * 13; R.rect(x - 1, 162, x + 1, 164, A.panSS); R.pset(x, (k * 7) % 3 ? 161 : 165, A.pla3);
+    if (k % 6 === 2) { R.linea(x - 2, 160, x - 2, 165, A.rojo); R.linea(x + 2, 160, x + 2, 165, A.rojo); R.linea(x - 2, 160, x + 2, 160, A.rojo); }
+    if (Math.sin(t * (1.1 + k * 0.13) + k * 2.3) > 0.55) R.pset(x + 5, 168, k % 3 ? A.verde : A.ambar); else R.pset(x + 5, 168, A.caraL); }
+  for (const x0 of [40, 136, 232]) { R.rect(x0, 167, x0 + 34, 170, A.caraL); for (let i = 0; i < 4; i++) R.rect(x0 + 2 + i * 8, 168, x0 + 6 + i * 8, 169, i === 1 ? A.panL : A.pan); }
+  // los estribos de tela para los pies, sobre la repisa
+  for (const x0 of [104, 196]) { R.rect(x0, 152, x0 + 22, 154, A.telaS); R.rect(x0, 152, x0 + 22, 152, A.telaL); R.rect(x0 + 1, 155, x0 + 21, 155, A.telaSS); R.rect(x0 - 1, 153, x0, 154, A.pla2); R.rect(x0 + 22, 153, x0 + 23, 154, A.pla2); }
+};
+// la sombra pegada bajo los pies (más tenue y pequeña cuanto más alto flota)
+const sombraPies = (cx, alto) => { const w = Math.max(2, 7 - alto * 0.3), a = Math.max(0.12, 0.5 - alto * 0.03); for (let i = -Math.round(w); i <= Math.round(w); i++) { luz(cx + i, PIE4, A.sombra, a); if (Math.abs(i) < w - 2) luz(cx + i, PIE4 + 1, A.sombra, a * 0.6); } };
 const p4 = (t) => {
   const o = { encuadre: 'cabina', camara: 'cerca', chispas: 0.6 };
   T.apolo(R, t, o);
-  R.recorte([62, 22, 258, 158]);
-  for (const [cx, cy, tb, k0] of [[104, 58, july4, 0], [196, 46, july4 + 0.3, 1], [150, 82, july - 0.05, 2]]) {
+  R.recorte([62, 32, 258, 133]);
+  for (const [cx, cy, tb, k0] of [[104, 60, july4, 0], [196, 52, july4 + 0.3, 1], [150, 84, july - 0.05, 2]]) {
     const u = tramo(t, tb, tb + 1.4); if (u <= 0 || u >= 1) continue;
     const col = k0 === 1 ? K('#ffe8a0') : K('#f4f8ff');
-    for (let k = 0; k < 16; k++) { const a = k / 16 * TAU + k0, r = 4 + 40 * ease(u), x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * 0.8 + u * u * 8;
+    for (let k = 0; k < 16; k++) { const a = k / 16 * TAU + k0, r = 4 + 36 * ease(u), x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * 0.8 + u * u * 8;
       if (u < 0.7) { const r0 = Math.max(0, r - 10); R.linea(Math.round(cx + Math.cos(a) * r0), Math.round(cy + Math.sin(a) * r0 * 0.8 + u * u * 8), Math.round(x), Math.round(y), (k & 1) ? col : K('#c8a050')); }
       T.d_copo(R, x, y, t + k, { fase: hh(k, k0), tam: 3, dorado: (k + k0) % 2 === 0, vel: 2 }); }
     if (u < 0.2) { R.disco(cx, cy, 4, K('#fff8e0')); for (let a = 0; a < 20; a++) luz(cx + Math.cos(a * 0.314) * 7, cy + Math.sin(a * 0.314) * 7, K('#fff8e0'), 0.7); }
   }
   R.recorte(null);
-  const va = ease(tramo(t, P4, says)), sx = Math.round(lerp(44, 118, va)), sy = Math.round(160 + Math.sin(t * 1.4) * 2);
+  techo4(t); repisa4(t);
+  // Schmitt entra flotando desde la izquierda, con los pies por encima de la repisa, y se posa en los estribos en «says»
+  const va = ease(tramo(t, P4, says)), sx = Math.round(lerp(30, 110, va)), alto = Math.round((1 - va) * (12 + Math.sin(t * 1.4) * 2)), sy = PIE4 - alto;
+  sombraPies(sx + 7, alto);
   R.actor(EL.schmittUF, sx, sy, t, t > july4 - 0.05 ? { dir: 1, brazos: true, sonrisa: true, habla: t < july + 0.3 ? 1 : 0 } : { dir: 1, quieto: va > 0 && va < 1, habla: t > says - 0.05 ? 1 : 0 });
-  const cy2 = Math.round(152 + Math.sin(t * 1.2 + 1) * 2), r2 = R.actor(EL.cernanUF, 200, cy2, t, { dir: -1, sostiene: true, sonrisa: t > july, sorpresa: t > july4 && t < july });
+  // Cernan, con los pies en su estribo y la lista en la mano
+  sombraPies(207, 0);
+  const r2 = R.actor(EL.cernanUF, 200, PIE4, t, { dir: -1, sostiene: true, sonrisa: t > july, sorpresa: t > july4 && t < july });
   if (r2.mano) { const [hx, hy] = r2.mano; R.rect(hx - 4, hy - 6, hx + 2, hy + 2, K('#3a3a44')); R.rect(hx - 3, hy - 5, hx + 1, hy + 1, K('#f0ead8')); R.pset(hx - 2, hy - 3, K('#8a8678')); R.pset(hx - 2, hy - 1, K('#8a8678')); R.pset(hx, hy - 3, K('#8a8678')); }
   T.apoloDelante(R, t, o);
 };
@@ -178,69 +242,131 @@ const p6 = (t) => {
   T.apoloDelante(R, t, o);
 };
 
-// ── 7 · fuera de la nave (gag 4): Atom y los copos que viajan con él
-const fondoFuera = () => {
-  for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) R.pset(x, y, ((x + y) & 1) && y > 120 ? K('#0a0e20') : K('#05070f'));
-  // la Vía Láctea tenue, en diagonal
-  for (let k = 0; k < 2600; k++) { const u = hh(k, 1), x = u * 200, yb = 104 - u * 80, y = yb + (hh(k, 2) - 0.5) * 26 * (0.5 + hh(k, 3)); if (hh(k, 4) > 0.45) R.pset(Math.round(x), Math.round(y), hh(k, 5) > 0.8 ? K('#3a3e5a') : K('#1e2238')); }
-  for (let k = 0; k < 900; k++) { const u = hh(k, 11), x = u * 260, y = 112 - u * 92 + (hh(k, 12) - 0.5) * 18; const d = R.vnoise(x * 0.05, y * 0.05); if (d > 0.5) R.pset(Math.round(x), Math.round(y), d > 0.68 ? K('#5a4a6a') : K('#2e2a48')); }
-  for (let k = 0; k < 220; k++) { const x = Math.round(hh(k, 7) * 319), y = Math.round(hh(k, 8) * 179); if (x > 276 && y < 46) continue; const b = hh(k, 9); R.pset(x, y, b > 0.9 ? K('#ffffff') : b > 0.7 ? K('#c8c8f0') : b > 0.4 ? K('#7a7aa8') : K('#4a4a6a')); if (b > 0.96) { R.pset(x + 1, y, K('#6a6a9a')); R.pset(x - 1, y, K('#6a6a9a')); R.pset(x, y + 1, K('#6a6a9a')); R.pset(x, y - 1, K('#6a6a9a')); } }
-  // la Luna, pequeña y lejos, con sus mares
-  R.disco(236, 40, 7, K('#c8c4b8')); R.disco(238, 39, 6, K('#e8e4d8')); R.disco(234, 42, 2, K('#a8a498')); R.disco(239, 37, 1, K('#b8b4a8')); R.pset(233, 37, K('#b8b4a8'));
-  // la Tierra creciente, abajo a la derecha, iluminada desde la izquierda
-  const cx = 336, cy = 296, r = 196;
-  for (let y = 96; y < 180; y++) for (let x = 120; x < 320; x++) {
-    const dx = (x - cx) / r, dy = (y - cy) / r, d2 = dx * dx + dy * dy; if (d2 > 1) continue;
-    const nz = Math.sqrt(1 - d2), l = -dx * 0.82 - dy * 0.38 + nz * 0.42, lit = l + (hh(x, y) - 0.5) * 0.12;
-    const nube = R.vnoise(x * 0.07, y * 0.18) * 0.7 + R.vnoise(x * 0.2, y * 0.4) * 0.3 > 0.58, tierra = R.vnoise(x * 0.025 + 5, y * 0.05) > 0.62;
-    let c = nube ? K('#f0f4f8') : tierra ? K('#b89a6a') : K('#2a62b8');
-    if (lit < 0.05) c = ((x + y) & 1) && lit > -0.05 ? K('#0e1a3a') : K('#070c1c');
-    else if (lit < 0.22) c = nube ? K('#7a8aa8') : tierra ? K('#5a4a3a') : K('#163a7a');
+// ── 7 · dentro de la cápsula, otro rincón (gag 4): Atom y los copos que viajan con él
+// el decorado propio del plano: la pared de tela acolchada iluminada por la ventanilla redonda de la izquierda (hueco
+// centro 84, 86, radio 44; el bisel de metal con pernos llega hasta y 30), el panel de mandos de la derecha (x 216–274,
+// y 58–146; entre los dos, x 140–216, la pared libre por donde se mueve Atom) con las taquillas encima, la rejilla del aire, el asidero, la bolsa colgada y los respaldos de los asientos
+// abajo (y 150–180). Lo de fuera (la Tierra, las estrellas, los copos) se pinta cada fotograma recortado al hueco.
+const VC = [84, 86], VR = 44, MASC7 = new Uint8Array(57600);
+const fondoCabina7 = () => {
+  for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) {
+    const d = Math.hypot(x - VC[0], y - VC[1]);
+    let c;
+    if (d <= VR) { MASC7[y * 320 + x] = 1; c = A.negro; }
+    else if (d <= VR + 2) c = d <= VR + 1 ? A.cara : A.caraL;
+    else if (d <= VR + 12) { const nx = (x - VC[0]) / d, ny = (y - VC[1]) / d, dentro = d < VR + 6, v = (-nx * 0.6 - ny * 0.8) * (dentro ? -1 : 1) + (R.b4(x, y) - 0.5) * 0.35;
+      c = v > 0.45 ? A.panLL : v > 0 ? A.panL : v > -0.45 ? A.pan : A.panS; }
+    else if (d <= VR + 13) c = A.panSS;
+    else {
+      const ilum = Math.max(0, 1 - (d - VR) / 110), v = 0.62 - y / 500 + ilum * 0.32 + (R.b4(x, y) - 0.5) * 0.25 - Math.max(0, x - 250) / 260 * Math.min(1, Math.max(0, (y - 50) / 50)) - Math.max(0, y - 120) / 260;
+      c = v > 0.86 ? A.telaL : v > 0.5 ? A.tela : v > 0.3 ? A.telaS : A.telaSS;
+      const q = (x > 262 && y < 50) || (x < 176 && y < 24);
+      if (x > 262 && y < 50) c = R.b4(x, y) < 0.16 + y / 400 ? A.telaS : A.tela;   // la esquina de Atom: la tela tranquila, con poca trama
+      if (!q && ((x + y) % 18 === 0 || (x - y + 1800) % 18 === 0) && (x + y) % 2 === 0) c = A.telaSS;
+      if (d < VR + 16 && (x - VC[0]) + (y - VC[1]) > 20) c = A.telaSS;   // la sombra del bisel sobre la tela
+    }
     R.pset(x, y, c);
-    if (d2 > 0.985 && lit > 0) R.pset(x, y, K('#8ac8ff'));
   }
-  for (let a = 0; a < 900; a++) { const ang = Math.PI + a / 900 * 1.0, x = Math.round(cx + Math.cos(ang) * (r + 2)), y = Math.round(cy + Math.sin(ang) * (r + 2)); if (y < 180 && y > 90) R.pset(x, y, K('#3a6ab8')); }
-  // el costado de la nave: el módulo de servicio plateado con radiadores y el grupo de toberas
-  R.poligono([[0, 124], [70, 138], [100, 180], [0, 180]], K('#9aa0a8'));
-  for (let y = 124; y < 180; y++) for (let x = 0; x < 100; x++) { const dentro = y > 124 + x * 0.2 && x < 70 + (y - 138) * 0.75; if (!dentro) continue; const f = (x + (y - 124) * 0.4) % 7;
-    R.pset(x, y, f < 1 ? K('#5a6068') : f < 2.5 ? K('#d8dce2') : (hh(x, y) > 0.9 ? K('#7a8088') : K('#aab0b8'))); }
-  R.linea(0, 124, 70, 138, K('#f4f6fa')); R.linea(70, 138, 100, 180, K('#3a3e44'));
-  for (let k = 0; k < 6; k++) R.pset(8 + k * 10, 127 + k * 2, K('#4a4e54'));
-  R.rect(44, 146, 60, 158, K('#c8ccd2')); R.rect(44, 146, 60, 147, K('#f0f2f6')); R.rect(59, 147, 60, 158, K('#6a7078'));
-  for (const [nx, ny, dx, dy] of [[52, 144, 0, -1], [62, 152, 1, 0], [52, 160, 0, 1], [42, 152, -1, 0]]) { R.disco(nx + dx * 2, ny + dy * 2, 2, K('#4a4e54')); R.pset(nx + dx * 3, ny + dy * 3, K('#1a1c20')); }
-  // el sol, fuera del cuadro por la izquierda, con su halo
-  for (let y = 30; y < 90; y++) for (let x = 0; x < 40; x++) { const d = Math.hypot(x + 6, y - 58); if (d < 9) R.pset(x, y, K('#ffffff')); else if (d < 13) R.pset(x, y, K('#fff6d0')); else if (d < 30 && ((x + y) & 1) && hh(x, y) < (30 - d) / 20) R.pset(x, y, K('#5a5a50')); }
+  for (let k = 0; k < 12; k++) { const a = k / 12 * TAU + 0.26, x = Math.round(VC[0] + Math.cos(a) * (VR + 7)), y = Math.round(VC[1] + Math.sin(a) * (VR + 7)); R.disco(x, y, 1, A.panSS); R.pset(x - 1, y - 1, A.pla4); }
+  // las taquillas encima del panel, con sus pestillos y el velcro
+  for (const [x0, x1] of [[216, 243], [247, 274]]) { R.rect(x0, 26, x1, 52, A.panS); R.rect(x0 + 1, 27, x1 - 1, 51, A.pan); R.rect(x0 + 1, 27, x1 - 1, 27, A.panLL); R.rect(x1 - 1, 28, x1 - 1, 51, A.panSS);
+    for (let y = 31; y < 50; y += 4) R.linea(x0 + 3, y, x1 - 3, y, (y & 4) ? A.panL : A.pan);
+    R.rect(x0 + 13, 36, x0 + 21, 40, A.caraL); R.rect(x0 + 14, 37, x0 + 20, 38, A.pla3); R.rect(x0 + 4, 44, x0 + 10, 48, A.telaS); }
+  // el panel de mandos: chapa con su textura, tres relojes, filas de interruptores con guardas, la pantalla del ordenador
+  R.poligono([[216, 58], [274, 58], [274, 146], [216, 146]], (x, y) => { const v = 0.6 - (y - 58) / 200 + (R.b4(x, y) - 0.5) * 0.3 - (x - 216) / 300; return y % 30 === 0 ? A.panS : v > 0.5 ? A.panL : v > 0.3 ? A.pan : A.panS; });
+  R.rect(216, 58, 274, 58, A.panLL); R.rect(216, 146, 274, 146, A.panSS); R.rect(274, 58, 275, 146, A.panSS); R.rect(215, 58, 215, 146, A.panLL);
+  for (const [cx, cy, r] of [[228, 72, 7], [246, 72, 7], [264, 72, 6]]) { R.disco(cx, cy, r + 1, A.panSS); R.disco(cx, cy, r, A.cara); R.anillo(cx, cy, r + 0.5, A.panLL);
+    for (let k = 0; k < 12; k++) { const a = k / 12 * TAU; R.pset(Math.round(cx + Math.cos(a) * (r - 1.5)), Math.round(cy + Math.sin(a) * (r - 1.5)), k % 3 ? A.panL : A.pla4); } }
+  for (let j = 0; j < 3; j++) for (let k = 0; k < 6; k++) { const x = 223 + k * 9, y = 94 + j * 10; R.rect(x - 1, y - 1, x + 1, y + 1, A.panSS); R.pset(x, y, A.caraL); R.pset(x, (k + j) % 3 ? y - 2 : y + 2, A.pla3);
+    if ((k + j * 2) % 5 === 1) { R.linea(x - 2, y - 3, x - 2, y + 2, A.rojo); R.linea(x + 2, y - 3, x + 2, y + 2, A.rojo); R.linea(x - 2, y - 3, x + 2, y - 3, A.rojo); } }
+  R.rect(242, 122, 271, 142, A.panSS); R.rect(243, 123, 270, 141, A.cara);
+  for (let k = 0; k < 3; k++) R.rect(220 + k * 7, 126, 224 + k * 7, 140, A.caraL);
+  // la rejilla del aire, entre la ventanilla y el panel
+  R.rect(150, 116, 176, 130, A.panS); R.rect(151, 117, 175, 129, A.caraL); for (let y = 118; y < 129; y += 2) R.linea(152, y, 174, y, A.pan); R.rect(150, 116, 176, 116, A.panLL);
+  // el asidero en U y un parche de velcro
+  R.rect(158, 44, 184, 45, A.pla2); R.rect(158, 44, 184, 44, A.pla4); R.rect(157, 44, 158, 52, A.panS); R.rect(184, 44, 185, 52, A.panS);
+  R.rect(162, 62, 176, 70, A.telaSS); for (let y = 63; y < 70; y++) for (let x = 163; x < 176; x++) if ((x + y) % 2) R.pset(x, y, A.telaS);
+  // la bolsa colgada de la derecha (por debajo de la esquina de Atom)
+  R.poligono([[284, 74], [310, 74], [313, 108], [281, 108]], (x, y) => { const v = (x - 281) / 32 + (y - 74) / 90 + (R.b4(x, y) - 0.5) * 0.3; return v < 0.35 ? A.telaL : v < 0.8 ? A.tela : v < 1.05 ? A.telaS : A.telaSS; });
+  R.linea(284, 74, 310, 74, A.telaSS); R.linea(281, 108, 313, 108, A.telaSS); R.linea(290, 74, 297, 66, A.telaSS); R.linea(304, 74, 297, 66, A.telaSS); R.rect(292, 84, 302, 90, A.telaS); R.rect(293, 85, 301, 89, A.telaL);
+  // los respaldos de los tres asientos, abajo, con su costura y su sombra
+  for (const [x0, x1] of [[6, 104], [114, 210], [220, 316]]) {
+    R.poligono([[x0 + 6, 150], [x1 - 6, 150], [x1, 158], [x1, 180], [x0, 180], [x0, 158]], (x, y) => { const v = 0.7 - (y - 150) / 40 + (R.b4(x, y) - 0.5) * 0.3 - Math.abs(x - (x0 + x1) / 2) / 160; return v > 0.55 ? A.asientoL : v > 0.15 ? A.asiento : A.asientoS; });
+    R.linea(x0 + 6, 150, x1 - 6, 150, A.asientoL); for (let x = x0 + 8; x < x1 - 6; x += 3) R.pset(x, 156, A.asientoS); R.rect(x0 + 30, 164, x1 - 30, 166, A.asientoS);
+    R.rect((x0 + x1) / 2 - 10, 143, (x0 + x1) / 2 + 10, 150, A.asientoS); R.rect((x0 + x1) / 2 - 9, 144, (x0 + x1) / 2 + 9, 149, A.asiento); R.rect((x0 + x1) / 2 - 9, 144, (x0 + x1) / 2 + 9, 144, A.asientoL);
+  }
 };
-const COPOS = []; for (let k = 0; k < 14; k++) { const a = hh(k, 41) * TAU, r = 30 + hh(k, 42) * 44; COPOS.push([Math.cos(a) * r, Math.sin(a) * r * 0.65, hh(k, 43)]); }
+// la Tierra por la ventanilla: el limbo enorme entra por la izquierda y el abajo (centro -14, 128; radio 112), con las
+// nubes que giran despacio, el halo azul, el negro con estrellas que titilan a la derecha y el reflejo que se desliza
+const vistaVentanilla7 = (t) => {
+  const EX = -14, EY = 128, ER = 112;
+  for (let y = VC[1] - VR; y <= VC[1] + VR; y++) for (let x = VC[0] - VR; x <= VC[0] + VR; x++) {
+    if (!MASC7[y * 320 + x]) continue;
+    const dx = (x - EX) / ER, dy = (y - EY) / ER, d2 = dx * dx + dy * dy;
+    let c;
+    if (d2 <= 1) {
+      const nz = Math.sqrt(1 - d2), l = -dx * 0.3 - dy * 0.7 + nz * 0.6, u = x + t * 1.6;
+      const nube = R.vnoise(u * 0.08, y * 0.2) * 0.7 + R.vnoise(u * 0.22, y * 0.45) * 0.3 > 0.56, tierra = R.vnoise(u * 0.03 + 5, y * 0.06) > 0.6;
+      c = nube ? K('#f6f8fc') : tierra ? K('#c8a468') : (R.vnoise(u * 0.1, y * 0.1) > 0.5 ? K('#2864ba') : K('#183f96'));
+      if (l < 0.25) c = nube ? K('#c0cadc') : tierra ? K('#8c8a4c') : K('#0c2560');
+      if (d2 > 0.975) c = K('#7ab8ff');
+    } else if (d2 < 1.04) c = ((x + y) & 1) ? K('#2a5aa8') : K('#0c1a3a');
+    else { const s = hh(x, y); c = s > 0.992 ? (Math.sin(t * 3 + x) > 0 ? K('#eef0ff') : K('#7c84a8')) : s > 0.982 ? K('#4a5070') : K('#04040a'); }
+    const ref = (x + y * 0.6 - (t - P7) * 22) % 90; if (ref > 0 && ref < 5) c = mez(c, K('#ffffff'), 0.16);
+    R.pset(x, y, c);
+  }
+  // los copos de fuera que viajan con la nave, recortados al hueco
+  const ps = (x, y, c) => { if (x >= 0 && x < 320 && y >= 0 && y < 180 && MASC7[y * 320 + x]) R.pset(x, y, c); };
+  for (let k = 0; k < 9; k++) T.d_copo(R, VC[0] - 36 + hh(k, 71) * 72 + Math.sin(t * 0.3 + k) * 4, VC[1] - 34 + hh(k, 72) * 68 + Math.cos(t * 0.4 + k) * 3, t, { fase: hh(k, 73), tam: 2, dorado: k % 3 === 0, vel: 0.7, ps });
+};
+// Atom: entra flotando desde la derecha, se lanza a por el copo dorado (sun–doesn't), el soplo de la rejilla se lo
+// lleva justo antes de cogerlo, y en «travels» todos los copos se ponen a girar a su alrededor
+const posAtom7 = (t) => {
+  const e = ease(tramo(t, P7, shining)), l = ease(tramo(t, sun - 0.2, doesnt - 0.15)), b = ease(tramo(t, doesnt + 0.1, travels - 0.2));
+  const x = lerp(250, 204, e) + lerp(0, -26, l) + lerp(0, 4, b), y = 104 + Math.sin(t * 1.3) * 3 - 14 * l + 8 * b;
+  return [x, y];
+};
+const COPOS = []; for (let k = 0; k < 14; k++) { const a = hh(k, 41) * TAU, r = 24 + hh(k, 42) * 30; COPOS.push([Math.cos(a) * r, Math.sin(a) * r * 0.6, hh(k, 43)]); }
+const DORADO = [152, 66];   // el copo dorado que intenta atrapar
 const p7 = (t) => {
-  fijo('fuera', fondoFuera);
-  // las estrellas cercanas pasan despacio hacia atrás: la nave viaja, los copos no se quedan
-  for (let k = 0; k < 40; k++) { const x = Math.round(((hh(k, 51) * 340 - (t - P7) * (6 + hh(k, 52) * 6)) % 340 + 340) % 340) - 10, y = Math.round(hh(k, 53) * 120); if (x >= 0 && x < 320 && !(x > 276 && y < 46)) { R.pset(x, y, K('#c8c8e8')); R.pset(x + 1, y, K('#4a4a6a')); } }
-  // el sol parpadea; la tobera suelta un soplo en «doesn't fall behind»
-  for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + 0.3, l = 16 + Math.sin(t * 3 + k) * 3; R.linea(0, 58, Math.round(Math.cos(a) * l), Math.round(58 + Math.sin(a) * l), K('#fff8e0')); }
-  if (t > doesnt - 0.2 && t < doesnt + 0.6) { const v = tramo(t, doesnt - 0.2, doesnt + 0.6); for (let k = 0; k < 14; k++) luz(66 + v * 20 + hh(k, 61) * v * 10, 152 + (hh(k, 62) - 0.5) * v * 10, K('#e8eef8'), 0.6 * (1 - v)); }
-  // Atom flota en el centro
-  const ax = 152, ay = Math.round(110 + Math.sin(t * 1.3) * 3), acx = ax, acy = ay - 20;
+  fijo('cabina7', fondoCabina7);
+  vistaVentanilla7(t);
+  // la luz de la Tierra que entra por la ventanilla y aclara la tela de enfrente
+  for (let k = 0; k < 60; k++) { const a = hh(k, 81) * 0.9 - 0.2, r = 50 + hh(k, 82) * 50; luz(VC[0] + Math.cos(a) * r, VC[1] + Math.sin(a) * r * 0.8, K('#a8c8ff'), 0.12 + 0.05 * Math.sin(t * 2 + k)); }
+  // las agujas de los relojes, la pantalla del ordenador con sus barras verdes y los pilotos del panel
+  for (const [cx, cy, r, k] of [[228, 72, 7, 0], [246, 72, 7, 1], [264, 72, 6, 2]]) { const a = 0.8 + k * 1.1 + Math.sin(t * (0.6 + k * 0.2) + k) * 0.2; R.linea(cx, cy, Math.round(cx + Math.cos(a) * (r - 2)), Math.round(cy + Math.sin(a) * (r - 2)), A.pla4); R.pset(cx, cy, A.ambar); }
+  for (let j = 0; j < 4; j++) { const L = 4 + Math.floor(hh(j, Math.floor(t / 0.6)) * 20); R.rect(246, 126 + j * 4, 246 + L, 127 + j * 4, A.verde); }
+  for (let k = 0; k < 3; k++) R.rect(221 + k * 7, 127, 223 + k * 7, 139, Math.sin(t * (0.9 + k * 0.4) + k * 1.7) > 0.3 ? (k % 2 ? A.ambar : A.verde) : A.caraL);
+  // la manguera azul que cuelga junto al panel y se mece
+  { let px = 278, py = 112; for (let s = 1; s <= 18; s++) { const x = Math.round(278 + Math.sin(s * 0.25 + t * 0.6) * s * 0.35), y = 112 + s * 2.2; R.linea(px, py, x, y, A.mang); R.pset(x + 1, y, A.mangS); R.pset(x - 1, y, A.mangL); px = x; py = y; } }
+  // el lápiz que flota dando vueltas despacio
+  { const lx = 136 + Math.sin(t * 0.4) * 6, ly = 140 + Math.cos(t * 0.5) * 3, a = t * 0.7; R.linea(Math.round(lx - Math.cos(a) * 5), Math.round(ly - Math.sin(a) * 5), Math.round(lx + Math.cos(a) * 5), Math.round(ly + Math.sin(a) * 5), A.ambar); R.pset(Math.round(lx + Math.cos(a) * 5), Math.round(ly + Math.sin(a) * 5), A.caraL); }
+  // el soplo de la rejilla en «doesn't fall behind», que sube y se lleva el copo dorado
+  if (t > doesnt - 0.2 && t < doesnt + 0.7) { const v = tramo(t, doesnt - 0.2, doesnt + 0.7); for (let k = 0; k < 26; k++) { const y = 114 - v * 60 * (0.4 + hh(k, 91)), x = 152 + hh(k, 92) * 22 + Math.sin(v * 6 + k) * 3; luz(x, y, K('#6a7a98'), 0.6 * (1 - v)); luz(x + 1, y, K('#ffffff'), 0.5 * (1 - v)); if (k % 3 === 0) luz(x, y - 1, K('#6a7a98'), 0.4 * (1 - v)); } }
+  const [ax, ay] = posAtom7(t), [cx0, cy0] = posAtom7(t - 0.4), acx = cx0, acy = cy0 - 20;
   const gira = tramo(t, travels - 0.2, travels + 0.8), anillo = ease(gira);
   const pos = COPOS.map(([dx, dy, f], k) => {
     let x = acx + dx + Math.sin(t * 0.7 + k) * 3, y = acy + dy + Math.cos(t * 0.6 + k * 1.7) * 2;
-    if (k === 3) { const huye = ease(tramo(t, sun - 0.2, doesnt)); x += huye * 16; y -= huye * 10; }
-    const a = k / COPOS.length * TAU + (t - travels) * 2.4, rx = acx + Math.cos(a) * 34, ry = acy + Math.sin(a) * 13;
+    if (k === 3) { const huye = ease(tramo(t, doesnt - 0.2, doesnt + 0.3)), vuelve = ease(tramo(t, doesnt + 0.6, travels));
+      x = lerp(lerp(DORADO[0] + Math.sin(t * 2) * 2, 142, huye), x, vuelve); y = lerp(lerp(DORADO[1] + Math.cos(t * 2.3) * 2, 34, huye), y, vuelve); }
+    const a = k / COPOS.length * TAU + (t - travels) * 2.4, rx = ax + Math.cos(a) * 32, ry = ay - 20 + Math.sin(a) * 12;
     return [lerp(x, rx, anillo), lerp(y, ry, anillo), Math.sin(a) * anillo, f];
   });
-  const copo = ([x, y, z, f], k) => { const br = t > shining ? 0.55 : 0.3; for (let a = 0; a < 10; a++) luz(x + Math.cos(a * 0.63) * 3, y + Math.sin(a * 0.63) * 3, k % 3 === 0 ? K('#e8c060') : K('#c8d8ff'), br * (0.6 + 0.4 * Math.sin(t * 5 + k)));
-    T.d_copo(R, x, y, t, { fase: f, tam: t > shining ? 5 : 4, dorado: k % 3 === 0, vel: 0.8 + f * 0.6 }); };
-  // la tercera etapa, lejos, con su luz que parpadea y sus soplos
-  { const sx = Math.round(70 - (t - P7) * 1.5), sy = 38; R.rect(sx, sy, sx + 10, sy + 3, K('#c8ccd2')); R.rect(sx, sy + 3, sx + 10, sy + 3, K('#6a7078')); R.rect(sx + 10, sy, sx + 12, sy + 3, K('#5a5e64')); if (Math.sin(t * 4) > 0.6) R.pset(sx + 5, sy - 1, K('#ff5a4a')); if ((t * 0.7) % 1 < 0.15) for (let k = 1; k < 5; k++) R.pset(sx - k, sy + 1 + (k & 1), K('#e8eef8')); }
+  const copo = ([x, y, z, f], k) => { const br = (t > shining ? 0.5 : 0.28) + (k === 3 && t < travels ? 0.25 : 0); for (let a = 0; a < 16; a++) for (const rr of [3, 5]) luz(x + Math.cos(a * 0.39) * rr, y + Math.sin(a * 0.39) * rr, k % 3 === 0 ? K('#c06a10') : K('#4a6ac8'), (br + 0.2) * (rr === 3 ? 1 : 0.5) * (0.6 + 0.4 * Math.sin(t * 5 + k)));
+    if (k === 3 && t < travels) { const pl = 0.5 + 0.5 * Math.sin(t * 6); for (let a = 0; a < 20; a++) luz(x + Math.cos(a * 0.314) * (6 + pl), y + Math.sin(a * 0.314) * (6 + pl), K('#e08a10'), 0.55); R.disco(Math.round(x), Math.round(y), 1, K('#ffd468')); }
+    T.d_copo(R, x, y, t, { fase: f, tam: k === 3 || t > shining ? 5 : 4, dorado: k % 3 === 0, vel: 0.8 + f * 0.6 }); };
   pos.forEach((p, k) => { if (p[2] < 0) copo(p, k); });
-  let pose = 'quieto', dir = 1, cara = 'sonrisa';
-  if (t < shining) { dir = Math.floor((t - P7) * 0.9) % 2 ? -1 : 1; cara = 'normal'; }
-  else if (t < sun - 0.2) { pose = 'quieto'; cara = 'sorpresa'; }
-  else if (t < doesnt) { pose = 'senala'; dir = 1; cara = 'normal'; }
-  else if (t < travels - 0.2) { pose = 'quieto'; dir = -1; cara = 'sorpresa'; }
+  let pose = 'quieto', dir = -1, cara = 'normal';
+  if (t < shining) { cara = 'sonrisa'; }
+  else if (t < sun - 0.2) { cara = 'sorpresa'; }
+  else if (t < doesnt + 0.1) { pose = 'senala'; cara = 'sonrisa'; }
+  else if (t < travels - 0.2) { cara = 'sorpresa'; dir = Math.floor((t - doesnt) * 2) % 2 ? 1 : -1; }
   else { pose = 'brazos'; dir = Math.floor((t - travels) * 1.6) % 2 ? -1 : 1; cara = 'sonrisa'; }
-  AT.atom(R, ax, ay, t, { s: 2, dir, pose, cara, habla: t > travels ? 0.6 : 0 });
+  AT.atom(R, Math.round(ax), Math.round(ay), t, { s: 2, dir, pose, cara, habla: t > travels ? 0.6 : 0 });
   pos.forEach((p, k) => { if (p[2] >= 0) copo(p, k); });
+  // la lista de comprobación que flota atada por su cordón al asiento (por delante)
+  { const lx = Math.round(258 + Math.sin(t * 0.8) * 4), ly = Math.round(138 + Math.cos(t * 0.6) * 2); R.linea(262, 150, lx + 3, ly + 8, A.telaSS);
+    R.rect(lx - 1, ly - 1, lx + 9, ly + 9, A.caraL); R.rect(lx, ly, lx + 8, ly + 8, K('#f0ead8')); for (let i = 0; i < 3; i++) R.rect(lx + 2, ly + 2 + i * 2, lx + 6 - (i & 1) * 2, ly + 2 + i * 2, K('#8a8678')); }
 };
 
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7]], {
@@ -258,7 +384,7 @@ T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p
     [floating, 'whoosh'], [capsule, 'brillo'], [capsule + 0.25, 'lapiz'], [moon2, 'pop'],
     // 6 · la cabina: los tres clics del panel de Evans, el pitido y el enjambre
     [PULSA6[0], 'interruptor'], [PULSA6[1], 'interruptor'], [PULSA6[2], 'bip'], [swarm, 'brillo'], [sparks + 0.2, 'zumbido'],
-    // 7 · fuera: los copos brillan, el que se escapa, el soplo de la tobera y el corro que gira
+    // 7 · la cabina: los copos brillan, Atom se lanza a por el dorado, el soplo de la rejilla se lo lleva y el corro gira
     [shining, 'brillo'], [sun, 'whoosh'], [doesnt - 0.2, 'vapor'], [travels, 'brillo'], [travels + 0.4, 'whoosh']],
 });
 </script>
