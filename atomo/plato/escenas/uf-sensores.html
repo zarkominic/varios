@@ -11,18 +11,24 @@
 <script type="module">
 // UF-SENSORES (frases 19–20), 2025, cartela «2025». Ocho planos:
 // 1. INSERTO: la panza del dron militar de cerca, sobre el desierto que corre allá abajo; la bola del sensor gira hacia
-//    nosotros y destella en «sensors»;  2. el desierto de Oriente Medio al atardecer (fondo local): el dron cruza el
-//    cielo, una camioneta levanta polvo, una caravana de camellos, el pueblo y el palmeral; corta en «in»;
-// 3. G2: la pantalla infrarroja llena el cuadro; la mano del operador en el mando; en «six» entran las seis esferas
-//    blancas y la caja de la mira se engancha al grupo; corta en «a» (U.S.);
+//    nosotros y destella en «sensors»; muy alto cruza un avión de línea con su estela y una bandada pasa bajo el dron;
+// 2. el desierto de Oriente Medio al atardecer (fondo local): el dron cruza el cielo con la bola girando para seguir el
+//    pueblo, una camioneta levanta polvo, la caravana de camellos, dos aldeanos vuelven al pueblo por el palmeral (uno con
+//    un fardo); corta en «in»;
+// 3. G2: la pantalla infrarroja llena el cuadro; la mano del operador en el mando aprieta en «six» y sigue al grupo;
+//    entran las seis esferas y la caja de la mira se engancha; en el cristal, el reflejo del operador (casco y
+//    auriculares) se acerca a la pantalla en «spheres»; corta en «a» (U.S.);
 // 4. INSERTO: el informe en su tablilla sobre la consola; la mano con el lápiz dibuja el zigzag («again and again»), las
 //    seis bolitas («reported») y una flecha larga con rayas de velocidad («estimated … moving»); corta en «direction»;
-// 5. G1: la estación de tierra; en la pantalla las esferas salen disparadas; el operador se inclina y la piloto señala;
-//    corta en «at»;  6. la duna al anochecer (fondo local): Atom se pone las gafas térmicas en «infrared» y en «heat» todo
-//    pasa a grises: el camello brilla tibio y la nariz de Atom, blanca; Atom se toca la nariz;
+// 5. G1: la estación de tierra; en la pantalla las esferas salen disparadas; el agente entra, el operador se inclina y la
+//    piloto señala; en primer término un técnico cruza con su taza, se para a mirar en «480» y se va; corta en «at»;
+// 6. la duna al anochecer (fondo local): Atom se pone las gafas térmicas en «infrared»; un todoterreno cruza el horizonte
+//    levantando polvo; en «heat» todo pasa a grises: el camello brilla tibio, el motor del todoterreno y la nariz de Atom,
+//    blancos; Atom se toca la nariz;
 // 7. INSERTO: lo que ven las gafas (dos círculos): un reactor cruza y su motor brilla como una brasa en «glows»; un globo
-//    sube y en «vanish» casi desaparece contra el cielo gris;  8. H2: la sala del AARO, el vídeo gris con las seis manchas
-//    en la pantalla grande; el analista se acerca; Atom, sobre la mesa con las gafas en la mano, se encoge de hombros y
+//    sube y en «vanish» casi desaparece contra el cielo gris; abajo, dos coches tibios por la carretera y una bandada;
+// 8. H2: la sala del AARO, el vídeo gris con las seis manchas en la pantalla grande; el analista se acerca; la analista
+//    entra con su taza y señala el vídeo en «gray»; Atom, sobre la mesa con las gafas en la mano, se encoge de hombros y
 //    sale un «?» en «hard to read».
 import * as T from '/atomo/plato/escenas/uf-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
@@ -443,6 +449,10 @@ const p1 = (t) => {   // INSERTO: la panza del dron y la bola del sensor, sobre 
       if (Math.abs(((X * 0.35 + Y * 1.3) % 60) - 30) < 0.6 + prof) c = hex('#6a5452');
       R.pset(x, y, mez(c, hex('#b07c84'), (1 - prof) * 0.45)); } }
   nubes(t * 6, 118, -1);
+  // muy alto, un avión de línea con su estela que cruza hacia la izquierda; abajo, una bandada que pasa bajo el dron
+  { const ax = Math.round(250 - (t - 1.3) * 11), ay = 84; for (let k = 0; k < 60; k++) { const px = ax + 6 + k, py = ay + (k > 40 ? 1 : 0); if (px > 0 && px < 320 && !vedado(px, py) && bay(px, py) < 0.9 - k / 70) R.pset(px, py, hex('#f4d8c8')); }
+    if (ax > -8 && ax < 316) { R.linea(ax, ay, ax + 6, ay, hex('#e8e4ec')); R.pset(ax + 3, ay - 1, hex('#c8c4d4')); R.pset(ax + 6, ay - 1, hex('#c8c4d4')); R.pset(ax + 2, ay + 1, hex('#8a8494')); } }
+  pajaros(t, 5, 100, -26, 260);
   // jirones de nube baja que pasan rápido por delante y por detrás
   for (let k = 0; k < 5; k++) { const w = 50 + k * 12, x = Math.round(((360 - (t * (60 + k * 14) + k * 90)) % 440 + 440) % 440 - 60), y = 104 + k * 13;
     for (let yy = y - 2; yy <= y + 2; yy++) for (let xx = x; xx < x + w; xx++) { const e = Math.abs(yy - y) / 2.5 + Math.abs((xx - x) / w - 0.5) * 1.6; if (e < 1 && bay(xx, yy) > e && !vedado(xx, yy)) R.pset(xx, yy, yy < y ? hex('#e8b0a0') : hex('#b87a8a')); } }
@@ -455,13 +465,24 @@ const p2 = (t) => {   // el desierto de Oriente Medio al atardecer: el dron cruz
   capa('lejos', lejosFijo);
   lejosVivo(t, { camion0: P2 - 0.5 });
   const u = tramo(t, P2 - 0.3, P3 + 0.2);
-  dron(lerp(52, 214, u), 54 + Math.round(Math.sin(t * 1.1) * 1.5) - Math.round(u * 6), t, 1.5, { giro: -0.6, rt: 4 });
+  // dos aldeanos que vuelven al pueblo por el borde del palmeral (uno con un fardo a la cabeza)
+  const ua = tramo(t, P2 - 0.2, P3);
+  persona(lerp(92, 150, ua), 131, t, '#e8e0d0'); persona(lerp(80, 136, ua), 132, t, '#5a6aa8'); { const fx = Math.round(lerp(80, 136, ua)); R.rect(fx, 121, fx + 2, 122, hex('#c8a070')); }
+  // el dron: la bola del sensor gira para seguir el pueblo mientras pasa por encima
+  dron(lerp(52, 214, u), 54 + Math.round(Math.sin(t * 1.1) * 1.5) - Math.round(u * 6), t, 1.5, { giro: lerp(-1.2, 0.9, u), rt: 4 });
 };
 const p3 = (t) => {   // G2: la pantalla infrarroja; en «six» entran las seis esferas y la mira se engancha
   const r = T.sensor(R, t, { camara: 'cerca', esferas: esf(t) });
+  // en el cristal, el reflejo tenue del operador (casco y auriculares) que se acerca a la pantalla en «spheres»
+  { const k = tramo(t, SIX - 0.2, SPHERES + 0.4), cx = Math.round(lerp(236, 214, k)), cy = Math.round(lerp(118, 108, k)), rc = lerp(15, 21, k);
+    for (let y = Math.max(21, Math.round(cy - rc * 1.1)); y < 159; y++) for (let x = Math.round(cx - rc * 2.2); x <= Math.round(cx + rc * 2.2); x++) {
+      const dc = Math.hypot(x - cx, (y - cy) * 1.05) / rc, hom = y > cy + rc * 0.75 && Math.abs(x - cx) < rc * (1.1 + (y - cy - rc * 0.75) * 0.06);
+      if (dc > 1.06 && !hom) continue; const aur = Math.abs(Math.abs(x - cx) - rc * 0.95) < 2.5 && Math.abs(y - cy) < 5;
+      const filo = !hom && dc > 0.9 && x < cx && y < cy;   // el filo del casco, con la luz de la pantalla
+      R.pset(x, y, mez(R.pget(x, y), aur || filo ? hex('#d8dce0') : hex('#000000'), aur ? 0.3 : filo ? 0.28 : dc > 0.96 ? 0.2 : 0.4 * (0.4 + 0.6 * k))); } }
   T.sensorDelante(R, t, { camara: 'cerca' });
   // la mano del operador en el mando: lo empuja para seguir al grupo
-  const sigue = r.mira ? (r.mira[0] - 160) / 150 : 0, dx = Math.round(t > SIX ? sigue * 3 : Math.sin(t * 1.7) * 1), dy = Math.round(t > SIX ? 1 : 0);
+  const sigue = r.mira ? (r.mira[0] - 160) / 150 : 0, dx = Math.round(t > SIX ? sigue * 6 : Math.sin(t * 1.7) * 1), dy = Math.round((t > SIX ? 1 : 0) + (t > SIX - 0.15 && t < SIX + 0.25 ? 2 : 0));
   T.brazo(R, -8, 196, 22 + dx, 150 + dy, '#6e7a52', 1, { codo: [4, 176] });
   if (t > SIX - 0.1 && t < SIX + 0.9 && r.mira) { const [mx, my] = r.mira, k = Math.round(14 - tramo(t, SIX - 0.1, SIX + 0.4) * 8);
     for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { R.linea(mx + sx * k, my + sy * k, mx + sx * (k - 4), my + sy * k, hex('#ffffff')); R.linea(mx + sx * k, my + sy * k, mx + sx * k, my + sy * (k - 4), hex('#ffffff')); } }
@@ -493,9 +514,14 @@ const p5 = (t) => {   // G1: la estación; las esferas salen disparadas, el oper
   const se = t > N480 - 0.2, pi = t > N480 + 0.4, ue = tramo(t, P5 - 0.2, N480 + 0.4);
   R.actor(EL.agente1UF, Math.round(lerp(-18, 30, ue)), 156, t, { dir: 1, anda: ue > 0 && ue < 1, sorpresa: ue >= 1 && t < N480 + 1.8, sostiene: ue < 1 ? true : false });
   R.actor(EL.agente3UF, r.puestos.piloto, 156, t, { dir: 1, dedo: pi && t < HOUR, sorpresa: pi && t < N480 + 1.6, habla: t > N480 + 1.6 && Math.sin(t * 8) > 0 });
-  R.actor(EL.operadorUF, r.puestos.sensor + (se ? 2 : 0), 156 - (se ? 0 : 0), t, { dir: 1, sorpresa: se && t < N480 + 1.4, sostiene: !se ? [150, 128] : false, habla: t > N480 + 1.5 && t < HOUR && Math.sin(t * 9) > 0 });
+  R.actor(EL.operadorUF, r.puestos.sensor + Math.round(tramo(t, N480 - 0.4, N480 + 0.1) * 5), 156, t, { dir: 1, sorpresa: se && t < N480 + 1.4, sostiene: !se ? [150, 128] : false, habla: t > N480 + 1.5 && t < HOUR && Math.sin(t * 9) > 0 });
   // la luz de la pantalla que parpadea en sus caras cuando pasan las esferas
   if (se && t < N480 + 1.2 && Math.floor(t * 10) % 2) for (let y = 128; y < 156; y++) for (let x = 150; x < 200; x++) if (((x + y) & 3) === 0) R.pset(x, y, mez(R.pget(x, y), hex('#e8eef4'), 0.25));
+  // en primer término, un técnico cruza con su taza hacia la puerta (se para un instante a mirar la pantalla en «480»)
+  { const ut = tramo(t, P5 + 0.2, N480 - 0.3), ut2 = tramo(t, N480 + 0.9, P6 + 0.4), tx = Math.round(lerp(lerp(252, 196, ut), -24, ut2)), parado = ut >= 1 && ut2 <= 0;
+    const rt = R.actor(EL.agente2UF, tx, 176, t, { dir: parado ? 1 : -1, anda: !parado, sostiene: true, sorpresa: parado && t > N480 });
+    const [mx, my] = rt.mano; R.rect(mx - 1, my - 3, mx + 2, my, hex('#e8e4dc')); R.pset(mx + 3, my - 2, hex('#e8e4dc')); R.pset(mx, my - 3, hex('#4a2a1a'));
+    if (Math.floor(t * 3) % 2) R.pset(mx + 1, my - 5, hex('#a8b4bc')); }
   T.sensorDelante(R, t, {});
 };
 const atomP6 = (t) => {
@@ -510,6 +536,9 @@ const p6 = (t) => {   // la duna: Atom se pone las gafas; en «heat», todo a gr
   capa('duna', dunaFijo);
   dunaVivo(t);
   camello(238, 158, t, { sentado: true, dir: -1 });
+  const uj = tramo(t, P6 - 0.4, P7 + 0.4), jx = Math.round(lerp(330, 196, uj)), jy = 117;
+  for (let k = 0; k < 14; k++) { const px = Math.round(jx + 16 + k * 2.4 + Math.sin(t * 3 + k) * 1), py = Math.round(jy + 4 - k * 0.3 - h(k, 2, 33) * 2); if (bay(px, py) < 0.75 - k / 20 && px < 320) R.disco(px, py, 1 + (k > 7 ? 1 : 0), hex('#e8c8a0')); }
+  camioneta(jx, jy, t);
   const r = atomP6(t);
   const k = tramo(t, HEAT - 0.3, HEAT + 0.1);
   if (k > 0) {
@@ -522,6 +551,8 @@ const p6 = (t) => {   // la duna: Atom se pone las gafas; en «heat», todo a gr
       const [cx, cy] = r.centro, nx = cx, ny = cy + 6, late = 0.5 + 0.5 * Math.sin(t * 6);
       for (let rr = 6; rr >= 0; rr--) for (let a2 = 0; a2 < 6.28; a2 += 0.3) { const px = Math.round(nx + Math.cos(a2) * rr), py = Math.round(ny + Math.sin(a2) * rr * 0.8); if (rr < 2 || bay(px, py) < (1 - rr / 7) * (0.7 + 0.3 * late)) R.pset(px, py, gris(rr < 2 ? 255 : 220)); }
       R.rect(nx - 1, ny - 1, nx + 1, ny + 1, gris(255));
+      // el motor del todoterreno, blanco como una brasa
+      R.rect(jx, jy + 2, jx + 3, jy + 4, gris(255)); R.pset(jx - 1, jy + 3, gris(210)); R.pset(jx + 2, jy + 1, gris(200));
     }
   }
 };
@@ -534,6 +565,11 @@ const p7 = (t) => {   // INSERTO: lo que ven las gafas: el motor brilla como una
   // lo que no cae dentro de los dos círculos de las gafas, fuera
   reactor(rx, ry, t, tramo(t, GLOWS - 0.1, GLOWS + 0.3) * (1 - 0.4 * tramo(t, BALLOON, BALLOON + 1)) + 0.4 * tramo(t, EMBER - 0.2, EMBER + 0.2) * (1 - tramo(t, BALLOON, BALLOON + 0.8)));
   if (t > BALLOON - 0.4) globoTermico(gx, gy, t, tramo(t, VANISH - 0.4, VANISH + 0.5));
+  // abajo, por la carretera del pueblo, dos coches con el motor caliente (uno va y otro viene)
+  for (const [x0, v, k] of [[20, 14, 0], [300, -11, 1]]) { const cx = Math.round(x0 + (t - P7) * v), cy = 163 + k;
+    R.rect(cx - 4, cy - 2, cx + 4, cy, gris(150)); R.rect(cx - 2, cy - 3, cx + 2, cy - 3, gris(130)); const m = v > 0 ? cx + 3 : cx - 4; R.rect(m, cy - 2, m + 1, cy - 1, gris(250)); R.pset(m + (v > 0 ? 2 : -1), cy - 1, gris(200)); }
+  for (let k = 0; k < 4; k++) { const bx = Math.round(60 + (t - P7) * 18 + k * 9), by = Math.round(118 + Math.sin(k * 2.3) * 4 + Math.sin(t * 2 + k)), f = Math.floor(t * 6 + k) % 2;
+    R.pset(bx, by, gris(170)); R.pset(bx - 1, by - f, gris(160)); R.pset(bx + 1, by - f, gris(160)); }
   // la caja de la mira: persigue al reactor y luego busca el globo, sin encontrarlo
   const mira = t < BALLOON ? [rx - 6, ry + 2] : [lerp(rx - 6, gx, tramo(t, BALLOON, BALLOON + 0.8)) + (t > VANISH ? Math.sin(t * 5) * 6 : 0), lerp(ry + 2, gy, tramo(t, BALLOON, BALLOON + 0.8))];
   const [mx, my] = mira.map(Math.round), kk = t < BALLOON ? 14 : 18;
@@ -549,6 +585,9 @@ const p8 = (t) => {   // H2: la sala del AARO: el vídeo gris; Atom, con las gaf
   videoGris(t, [60, 20, 260, 120]);
   const se = t > GRAY - 0.2;
   R.actor(EL.analistaAaroUF, 146 + Math.round(tramo(t, GRAY - 0.4, GRAY + 0.2) * 6), 176, t, { dir: 1, dedo: t > P8 + 0.6 && t < GRAY - 0.5, habla: t > P8 + 0.6 && t < GRAY - 0.5 && Math.sin(t * 8) > 0, enfado: se && t < HARD });
+  { const u2 = tramo(t, P8 + 0.2, P8 + 2.4);
+    const r2 = R.actor(EL.analistaAaro2UF, Math.round(lerp(-18, 72, u2)), 172, t, { dir: 1, anda: u2 > 0 && u2 < 1, sostiene: u2 < 1 || t < GRAY - 0.3, dedo: u2 >= 1 && t > GRAY - 0.3 && t < HARD, habla: u2 >= 1 && t > GRAY && t < HARD - 0.2 && Math.sin(t * 8) > 0 });
+    if (u2 < 1 || t < GRAY - 0.3) { const [mx, my] = r2.mano; R.rect(mx - 1, my - 3, mx + 2, my, hex('#c84a3a')); R.pset(mx + 3, my - 2, hex('#c84a3a')); if (Math.floor(t * 3) % 2) R.pset(mx, my - 5, hex('#a8b4bc')); } }
   const encoge = t > HARD - 0.1;
   const a2 = T.AT.atom(R, 204, 137, t, { s: 2, dir: -1, pose: encoge ? 'brazos' : t > P8 + 0.4 ? 'senala' : 'sostiene', cara: encoge ? 'triste' : 'normal', habla: t > P8 + 0.4 && t < GRAY && Math.sin(t * 7) > 0 });
   if (!encoge) T.c_gagUF(R, Math.round(a2.mano1[0]), Math.round(a2.mano1[1]) - 1, t, { tipo: 'gafas', escala: 0.7, encendidas: false });
@@ -556,8 +595,9 @@ const p8 = (t) => {   // H2: la sala del AARO: el vídeo gris; Atom, con las gaf
   T.analisisDelante(R, t, { camara: 'cerca' });
   const q = tramo(t, HARD, HARD + 0.25); if (q > 0) R.icono('?', 154, Math.round(60 - q * 8), hex('#ffffff'), hex('#1a1a22'), 4);
 };
-const efectos = [[1.4, 'motor'], [SENSORS - 0.3, 'zumbido'], [P2 + 0.8, 'motor'], [SIX, 'bip'], [CHANGING, 'bip'], [P4 + 0.4, 'lapiz'], [REPORTED - 0.8, 'lapiz'], [ESTIMATED, 'lapiz'],
-  [N480, 'aviso'], [INFRARED + 0.8, 'interruptor'], [HEAT, 'zumbido'], [SCREEN, 'toc'], [GLOWS, 'jet'], [P8 + 0.6, 'tecleo'], [HARD, 'pop']];
+// densidad (control-sonido): sin el motor del principio, el segundo bip, el zumbido del calor ni el tecleo
+const efectos = [[SENSORS - 0.3, 'zumbido'], [P2 + 0.8, 'motor'], [SIX, 'bip'], [P4 + 0.4, 'lapiz'], [REPORTED - 0.8, 'lapiz'], [ESTIMATED, 'lapiz'],
+  [N480, 'aviso'], [INFRARED + 0.8, 'interruptor'], [SCREEN, 'toc'], [GLOWS, 'jet'], [HARD, 'pop']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8]], { cartela: '2025', efectos, año: 2025 });
 </script>
 </body>

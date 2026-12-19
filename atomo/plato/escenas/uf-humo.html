@@ -10,12 +10,14 @@
 <canvas id="lienzo"></canvas>
 <script type="module">
 // UF-HUMO (frase 21), cartela «2005». Cuatro planos:
-// 1. A2 (el archivo de cerca, luz encendida, 2026): la caja de la última tanda en la mesa; Atom llega por detrás del
-//    canto, levanta la tapa en «holds» y de la caja sale un hilo de humo gris; se sorprende en «closed»; corta en «In»;
-// 2. I1 (el lugar sensible al atardecer, 2005): los focos se encienden; los dos empleados cruzan el aparcamiento, se
-//    paran en «saw» y miran arriba; la forma de humo se condensa en «smoke» sobre los tejados; corta en «hanging»;
-// 3. I2 (contrapicado): el humo grande, quieto y en silencio sobre la cúpula; él lo señala, ella da un paso atrás;
-//    nada suena; corta en «Their»;  4. INSERTO: la carpeta del informe abierta sobre la mesa con la foto del humo; en
+// 1. A2 (el archivo de cerca, luz encendida, 2026): la caja de la última tanda en la mesa, motas de polvo en la luz del
+//    flexo; Atom llega por detrás del canto (pasos), da dos golpecitos a la caja, levanta la tapa en «holds» (sube polvo)
+//    y de la caja sale un hilo de humo gris; se sorprende en «closed»; corta en «In»;
+// 2. I1 (el lugar sensible al atardecer, 2005): los focos se encienden; una berlina sale del aparcamiento por delante con
+//    los faros encendidos; los dos empleados cruzan el aparcamiento (pasos), se paran en «saw» y miran arriba; la forma
+//    de humo se condensa en «smoke» sobre los tejados; corta en «hanging»;
+// 3. I2 (contrapicado): el humo grande, quieto y en silencio sobre la cúpula; él lo señala, ella da un paso atrás y
+//    levanta el móvil de tapa hacia el humo, y lo baja en «site»; él habla; nada suena; corta en «Their»;  4. INSERTO: la carpeta del informe abierta sobre la mesa con la foto del humo; en
 //    «blacked out» aparecen las franjas negras; en «investigation» la mano baja el sello rojo de greca: golpe.
 import * as T from '/atomo/plato/escenas/uf-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
@@ -36,6 +38,10 @@ const capa = (k, f) => { if (!fijo[k]) { const buf = R.nuevo(); const prev = R.u
 const p1 = (t) => {   // A2: la caja de la última tanda; Atom levanta la tapa y sale un hilo de humo
   const abre = tramo(t, HOLDS - 0.3, HOLDS + 0.6);
   const r = T.archivo(R, t, { camara: 'cerca', luz: 'encendida', caja: abre });
+  // las motas de polvo que flotan despacio en el cono de luz del flexo (y las que levanta la tapa al abrirse)
+  for (let k = 0; k < 26; k++) { const u = (t * 0.05 + h(k, 1, 7)) % 1, x = Math.round(34 + h(k, 2, 7) * 70 + Math.sin(t * 0.6 + k) * 4 + u * 10), y = Math.round(118 - u * 70 + Math.sin(t * 0.9 + k * 2) * 2);
+    if (bay(x, y) < 0.6 && Math.sin(t * 1.3 + k) > -0.6) R.pset(x, y, hex('#f4e4b8')); }
+  { const up = tramo(t, HOLDS - 0.1, HOLDS + 1.6); if (up > 0 && up < 1) for (let k = 0; k < 14; k++) { const x = Math.round(130 + h(k, 3, 8) * 60 + Math.sin(t * 2 + k) * 3), y = Math.round(70 - up * (14 + h(k, 4, 8) * 20)); if (bay(x, y) < 1 - up) R.pset(x, y, hex('#e8dcc0')); } }
   // el hilo de humo gris que sale de la caja abierta (sin luces, despacio)
   const sube = tramo(t, HOLDS + 0.5, CLOSED + 0.6);
   if (sube > 0) for (let k = 0; k < 48; k++) { const u = (k / 48) * sube, x = Math.round(160 + Math.sin(u * 8 + t * 0.7) * (3 + u * 10) + u * 8), y = Math.round(80 - u * 52), rr = 2 + Math.round(u * 4);
@@ -46,8 +52,27 @@ const p1 = (t) => {   // A2: la caja de la última tanda; Atom levanta la tapa y
   const llega = tramo(t, LATEST + 0.4, HOLDS - 0.5), ax = Math.round(lerp(262, 206, llega));
   const sorpresa = t > CLOSED - 0.1;
   R.rect(ax - 12, 146, ax + 12, 147, hex('#4a2e1a')); R.rect(ax - 8, 148, ax + 8, 148, hex('#4a2e1a'));
-  T.AT.atom(R, ax, 146, t, { s: 2, dir: -1, pose: llega < 1 ? 'camina' : sorpresa ? 'brazos' : t > HOLDS - 0.4 && t < HOLDS + 0.7 ? 'sostiene' : 'senala', cara: sorpresa ? 'sorpresa' : 'sonrisa' });
+  const toca = t > HOLDS - 0.45 && t < HOLDS - 0.15 && Math.floor(t * 12) % 2;   // dos golpecitos en la caja antes de abrirla
+  T.AT.atom(R, ax, 146 + (toca ? 1 : 0), t, { s: 2, dir: -1, pose: llega < 1 ? 'camina' : sorpresa ? 'brazos' : t > HOLDS - 0.4 && t < HOLDS + 0.7 ? 'sostiene' : 'senala', cara: sorpresa ? 'sorpresa' : 'sonrisa' });
   T.archivoDelante(R, t, { camara: 'cerca', luz: 'encendida' });
+};
+// una berlina de 2005 de lado (el morro a la izquierda), x el morro, y el suelo; 54 × 20 px: chapa con brillo y sombra,
+// las lunas con el cielo del atardecer reflejado, los tiradores, los faros encendidos y las luces de atrás, las ruedas
+// con el tapacubos que gira y la sombra pegada debajo
+const berlina = (x, y, t) => {
+  x = Math.round(x); const X1 = x + 54, ch = hex('#3a5a7a'), chL = hex('#6a8aaa'), chS = hex('#22364a'), k = hex('#14141a');
+  R.rect(x + 2, y, X1 - 2, y + 1, hex('#1a1418'));   // la sombra pegada
+  for (let i = x; i <= X1; i++) { const u = (i - x) / 54, techo = u > 0.24 && u < 0.76 ? y - 19 + Math.round(Math.max(0, Math.abs(u - 0.5) - 0.14) * 22) : y - 11 + Math.round(Math.abs(u - 0.5) > 0.44 ? (Math.abs(u - 0.5) - 0.44) * 30 : 0);
+    for (let j = techo; j <= y - 3; j++) { let c = j === techo ? k : j < y - 11 ? (j === techo + 1 ? chL : (u > 0.3 && u < 0.72 && j > techo + 1) ? (u > 0.5 && u < 0.53 ? chS : tramado(i, j, (j - techo) / 3 + (h(i >> 2, 0, 4) > 0.7 ? 1 : 0), [hex('#f0b07a'), hex('#c8789a'), hex('#5a4a7a'), hex('#2a2a4a')])) : ch) : j === y - 11 ? chL : j > y - 6 ? chS : ch;
+      if (j === y - 8 && i > x + 4 && i < X1 - 4) c = hex('#8aa0b8');   // la moldura
+      if (i === x + 22 || i === x + 38) if (j > y - 11 && j < y - 4) c = chS;   // las juntas de las puertas
+      R.pset(i, j, c); } }
+  R.rect(x + 26, y - 9, x + 28, y - 9, hex('#c8d0d8')); R.rect(x + 41, y - 9, x + 43, y - 9, hex('#c8d0d8'));   // los tiradores
+  // el faro (encendido, con su cono tramado hacia delante) y la luz de atrás
+  R.rect(x, y - 9, x + 2, y - 7, hex('#fff4c0')); for (let d = 1; d < 22; d++) for (let j = -Math.floor(d / 5); j <= Math.floor(d / 5); j++) if (bay(x - d, y - 8 + j) < 0.35 - d / 70) R.pset(x - d, y - 8 + j, hex('#fff0b0'));
+  R.rect(X1 - 1, y - 10, X1, y - 7, hex('#e83a2a'));
+  // las ruedas con su tapacubos que gira
+  for (const cx of [x + 11, X1 - 11]) { R.disco(cx, y - 3, 4, k); R.disco(cx, y - 3, 2, hex('#8a8c94')); const a = -t * 14; R.pset(Math.round(cx + Math.cos(a) * 2), Math.round(y - 3 + Math.sin(a) * 2), hex('#2a2a30')); R.pset(cx, y - 3, hex('#c8ccd4')); }
 };
 const p2 = (t) => {   // I1: el aparcamiento al atardecer; los empleados se paran en «saw»; el humo se condensa en «smoke»
   const r = T.lugar(R, t, { focos: tramo(t, P2 + 0.3, P2 + 1.4), humo: tramo(t, SMOKE - 0.4, P3 - 0.2) });
@@ -56,13 +81,18 @@ const p2 = (t) => {   // I1: el aparcamiento al atardecer; los empleados se para
   const mira = t > SAW;
   R.actor(EL.empleada2005UF, x2, 156, t, { dir: 1, anda: u2 > 0 && u2 < 1, sostiene: true, sorpresa: t > SMOKE + 0.2 });
   const c = R.actor(EL.empleado2005UF, x1, 156, t, { dir: 1, anda: u1 > 0 && u1 < 1, dedo: mira && t > SAW + 0.3, sorpresa: mira && t < SAW + 0.3 });
+  // una berlina sale del aparcamiento por delante de ellos, de derecha a izquierda, con los faros ya encendidos
+  const uc = tramo(t, P2 + 1.2, P2 + 4.6); if (uc > 0 && uc < 1) berlina(lerp(300, -70, uc), 176, t);
   T.lugarDelante(R, t, {});
 };
 const p3 = (t) => {   // I2: el humo grande y quieto sobre la cúpula; él lo señala, ella retrocede; silencio
   T.lugar(R, t, { camara: 'cerca', humo: 1 });
   const atras = tramo(t, SILENCE, SILENCE + 0.8);
   R.actor(EL.empleado2005UF, 130, 172, t, { dir: 1, dedo: t < SITE + 0.4, habla: t > SITE + 0.6 && Math.sin(t * 7) > 0.3 });
-  R.actor(EL.empleada2005UF, 176 + Math.round(atras * 14), 172, t, { dir: -1, anda: atras > 0 && atras < 1, sorpresa: t > SILENCE - 0.4, sostiene: true });
+  const fx = 176 + Math.round(atras * 14), alza = tramo(t, SILENCE + 0.9, SILENCE + 1.4) * (1 - tramo(t, SITE + 0.6, SITE + 1.1));
+  const ra = R.actor(EL.empleada2005UF, fx, 172, t, { dir: -1, anda: atras > 0 && atras < 1, sorpresa: t > SILENCE - 0.4, sostiene: alza > 0 ? [fx - 3, Math.round(lerp(158, 146, alza))] : true });
+  if (alza > 0) { const [mx, my] = ra.mano;   // el móvil de tapa de 2005, abierto, con la pantallita encendida
+    R.rect(mx - 2, my - 8, mx + 1, my - 1, hex('#3a3e48')); R.rect(mx - 1, my - 7, mx, my - 5, hex('#8ad0f0')); R.pset(mx - 1, my - 3, hex('#8a8e98')); R.pset(mx, my - 2, hex('#8a8e98')); }
   T.lugarDelante(R, t, { camara: 'cerca' });
 };
 const mesaFijo = () => {
@@ -124,7 +154,9 @@ const p4 = (t) => {   // INSERTO: el informe abierto; las franjas negras en «bl
   if (t >= INVESTIGATION && t < INVESTIGATION + 0.5) { const u = tramo(t, INVESTIGATION, INVESTIGATION + 0.5); for (let k = 0; k < 10; k++) { const a2 = k * 0.63, r = 10 + u * 12; const px = Math.round(268 + Math.cos(a2) * r), py = Math.round(104 + Math.sin(a2) * r * 0.5); if (bay(px, py) > u) R.pset(px, py, hex('#f0e8d8')); } }
 };
 const año = (t) => t < P2 || t >= P4 ? 2026 : 2005;
-const efectos = [[HOLDS, 'papel'], [P2 + 0.4, 'interruptor'], [SAW, 'pasos'], [NAMES, 'lapiz'], [LOCATION, 'lapiz'], [INVESTIGATION, 'sello']];
+// el plano del humo (p3) va sin efectos, a propósito: el objeto es silencioso
+const efectos = [[LATEST + 0.5, 'pasos'], [HOLDS - 0.45, 'golpecito'], [HOLDS, 'papel'], [P2 + 0.2, 'pasos'], [P2 + 0.4, 'interruptor'], [P2 + 1.4, 'coche'], [SAW - 1.2, 'pasos'],
+  [NAMES, 'lapiz'], [LOCATION, 'lapiz'], [INVESTIGATION, 'sello']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4]], { cartela: '2005', efectos, año });
 </script>
 </body>

@@ -11,11 +11,14 @@
 <script type="module">
 // UF-GANCHO (frases 1–4), sin cartela. Diez planos (año: 2026; 2023 en el desierto):
 // 1. LA MINIATURA (A2, luz apagada): la tapa de la caja se levanta, sube despacio el orbe naranja y Atom, al doble, se
-//    asoma por el canto de la mesa teñido de naranja; en «explain» el orbe late fuerte y Atom se sorprende (golpe);
-// 2. el desierto al anochecer (E1): los tres agentes bajan de la camioneta y caminan al camino; una se hace visera;
+//    asoma por el canto de la mesa teñido de naranja; la corriente del orbe levanta papelitos y chispas; en «explain»
+//    el orbe late fuerte y Atom se sorprende (golpe);
+// 2. el desierto al anochecer (E1): los tres agentes bajan de la camioneta y caminan al camino levantando polvo; una
+//    se hace visera;
 // 3. delante de la roca (E2): miran al cielo; con «Up there» aparece la luz naranja y uno la señala;
 // 4. INSERTO del cielo del ocaso: la luz naranja suelta tres luces rojas («releases») que se alejan cada una por su
-//    lado («drift away»); un coyote en su roca levanta la cabeza;
+//    lado («drift away»); los agentes a contraluz respiran, dan un respingo y giran la cabeza tras cada luz; un coyote
+//    en su roca levanta la cabeza y un coche lejano cruza con los faros por la carretera del fondo;
 // 5. la cámara oficial (E5): el operador mira la pantallita, saca la tarjeta y la guarda en el maletín oficial, que
 //    se cierra con un sello rojo; una agente llega con la carpeta («official file»);
 // 6. INSERTO de la web: en el monitor del archivo, la página (sin letras) se llena de miniaturas por tandas
@@ -214,6 +217,11 @@ const p1 = (t) => {
   // el orbe, más grande que el del decorado: crece mientras sube y late fuerte en «explain»
   const golpe = Math.max(0, 1 - Math.abs(t - EXPLAIN - 0.15) / 0.5);
   if (r.orbe) T.c_orbe(R, r.orbe[0], r.orbe[1], t, { r: 4 + 5 * o.orbe + 2 * golpe, halo: 1.1 + 0.6 * golpe });
+  // la corriente del orbe levanta papelitos y chispas de la caja, que suben haciendo eses y se apagan
+  if (r.orbe && o.orbe > 0.15) for (let k = 0; k < 7; k++) {
+    const v = (t * (0.32 + hh(k, 41) * 0.2) + hh(k, 42)) % 1, px = r.orbe[0] - 14 + hh(k, 43) * 28 + Math.sin(t * 2.2 + k * 1.7) * (2 + v * 4), py = r.orbe[1] + 22 - v * 40;
+    if (py > 24 && tr(Math.round(px), Math.round(py), (1 - v) * o.orbe)) { if (k % 3) P(px, py, hex('#ffd890')); else { R.rect(Math.round(px), Math.round(py), Math.round(px) + 2, Math.round(py), hex('#f6e8c8')); P(px + 1, py + 1, hex('#e8904a')); } }
+  }
   // Atom, al doble, sube desde detrás del canto y se asoma; en «explain» se echa atrás sorprendido
   const sube = tw(t, 1.9, 3.0), ax = r.atom[0] + Math.round(golpe * 3), ay = r.atom[1] + 6 + Math.round((1 - sube) * 50);
   atom(ax, ay, t, { s: 3, dir: -1, cara: t > EXPLAIN - 0.1 ? 'sorpresa' : sube > 0.9 ? 'normal' : 'sorpresa', pose: t > EXPLAIN - 0.1 && t < EXPLAIN + 0.9 ? 'brazos' : sube > 0.9 && t > 3.6 ? 'senala' : 'quieto' });
@@ -228,6 +236,7 @@ const p2 = (t) => {
   AG.forEach(([d, x0, x1], k) => {
     const u = tw(t, P2 + 0.5, P2 + 3.2), x = Math.round(lerp(x0, x1, u));
     const visera = k === 2 && t > en('desierto', 0.1842) && t < en('desierto', 0.2832);
+    if (u > 0 && u < 1) for (let i = 0; i < 5; i++) { const v = ((t * 2.4 + i * 0.2 + k * 0.33) % 1); if (tr(x - 4 - Math.round(v * 6) + i, 153 - Math.round(v * 3), 1 - v)) P(x - 4 - v * 6 + i, 153 - v * 3, hex('#d8a878')); }
     R.actor(d, x, 154, t, { dir: u < 1 ? 1 : k === 0 ? 1 : -1, anda: u > 0 && u < 1, dedo: visera || (k === 0 && t > en('desierto', 0.1371) && t < en('desierto', 0.1976)), habla: k === 1 && u >= 1 && t < en('desierto', 0.1708) && Math.sin(t * 9) > 0 });
   });
   T.desiertoDelante(R, t, o);
@@ -295,8 +304,16 @@ const p4 = (t) => {
     T.c_orbe(R, x, y, t, { color: 'roja', r: 2.8 + 0.8 * e, halo: 1.1 });
   });
   coyote(258, 150, t, tw(t, SUELTA + 0.3, SUELTA + 0.8));
+  // un coche lejano cruza por la carretera del fondo con los faros encendidos; se pierde detrás de la roca del coyote
+  { const cx = Math.round(-20 + (t - P4) * 30), cy = 153;
+    for (let i = 0; i < 9; i++) { const x = cx + 4 + i; if (x < 232 || x > 286) if (tr(x, cy, 0.7 - i * 0.07)) R.pset(x, cy, hex('#f6d890')); }
+    for (let x = cx - 5; x <= cx + 3; x++) if (x < 232 || x > 286) { R.pset(x, cy, hex('#120c1a')); R.pset(x, cy - 1, hex('#120c1a')); }
+    if (cx + 3 < 232 || cx + 3 > 286) R.pset(cx + 3, cy, hex('#fff0b0'));
+    if (cx - 5 < 232 || cx - 5 > 286) R.pset(cx - 5, cy, hex('#ff3a2a')); }
   // los tres agentes, de espaldas y a contraluz, en primer término: giran la cabeza tras las luces rojas
-  [[96, 0], [124, 1], [150, 2]].forEach(([x, k]) => { const c = hex('#0c0812'), rim = hex('#c06a5a'), gira = t > ALEJAN + k * 0.3 ? Math.round(DIRS[k][0] * 2) : 0, y = 168 + (k % 2) * 2;
+  // respiran (un píxel), dan un respingo cuando la luz suelta las rojas y alzan la cabeza tras cada una
+  [[96, 0], [124, 1], [150, 2]].forEach(([x, k]) => { const c = hex('#0c0812'), rim = hex('#c06a5a'), gira = t > ALEJAN + k * 0.3 ? Math.round(DIRS[k][0] * 2) : 0;
+    const resp = Math.sin(t * 1.7 + k * 2.1) > 0.4 ? 1 : 0, respingo = Math.round(Math.max(0, Math.sin(tramo(t, SUELTA + 0.05 + k * 0.12, SUELTA + 0.45 + k * 0.12) * Math.PI)) * 3), y = 168 + (k % 2) * 2 - resp - respingo;
     R.rect(x - 9, y + 4, x + 9, 180, c); R.rect(x - 7, y + 2, x + 7, y + 4, c); R.disco(x + gira, y - 3, 6, c); R.rect(x - 2 + gira, y + 2, x + 2 + gira, y + 3, c);
     for (let i = -4; i <= 4; i++) R.pset(x + i + gira, y - 9 + Math.round(Math.abs(i) * Math.abs(i) / 8), rim); R.pset(x - 9, y + 4, rim); R.pset(x + 9, y + 4, rim);
     if (k === 1) { R.rect(x - 6 + gira, y - 9, x + 6 + gira, y - 7, c); R.rect(x + gira, y - 7, x + 8 + gira, y - 6, c); } });
@@ -474,16 +491,16 @@ const p10 = (t) => {
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10]], {
   año: (t) => (t >= P2 && t < P6 ? 2023 : 2026),
   efectos: [
-    [0.5, 'papel'], [1.6, 'zumbido'], [EXPLAIN, 'brillo'],
-    [P2 + 0.6, 'pasos'], [en('desierto', 0.1842), 'viento'],
-    [ARRIBA, 'zumbido'], [NARANJA + 0.1, 'aviso'],
-    [SUELTA, 'brillo'], [SUELTA + 0.84, 'pop'], [ALEJAN, 'whoosh'],
+    [0.4, 'cerrojo'], [1.0, 'papel'], [1.6, 'zumbido'], [EXPLAIN, 'brillo'],
+    [P2 + 0.15, 'puerta'], [P2 + 1.1, 'pasos'], [en('desierto', 0.1842), 'viento'],
+    [P3 + 0.2, 'pasos'], [ARRIBA, 'zumbido'], [NARANJA + 0.1, 'aviso'],
+    [P4 + 0.3, 'coche', { dur: 2.2 }], [SUELTA, 'brillo'], [SUELTA + 0.84, 'pop'], [ALEJAN, 'whoosh'],
     [P5 + 0.7, 'bip'], [SACA + 0.2, 'cerrojo'], [OFICIAL + 0.4, 'cerrojo'], [OFICIAL + 1.2, 'sello'],
-    [TANDA1, 'pop'], [TANDA2, 'pop'], [TANDA3, 'pop'], [CLIC, 'tic'],
-    [DOCS, 'papel'], [FOTOS, 'papel'], ...CAJAS.map(([t0]) => [t0, 'golpecito']),
-    [DIEZ, 'papel'],
-    [ABRE, 'papel'], [FINAL + 0.3, 'toc'],
-    [POR - 0.1, 'boing'], [QUE + 0.2, 'pop'],
+    [TANDA1, 'pop'], [TANDA2, 'pop'], [WEB, 'brillo'], [TANDA3, 'pop'], [CLIC, 'tic'],
+    [DOCS, 'papel'], [FOTOS, 'papel'], [VIDEOS, 'whoosh'], ...CAJAS.map(([t0]) => [t0, 'golpecito']),
+    [P8 + 0.2, 'pasos'], [ROSWELL, 'pop'], [TICTAC, 'pop'], [DIEZ, 'papel'],
+    [ABRE, 'papel'], [FINAL + 0.3, 'toc'], [FINAL + 0.7, 'brillo'],
+    [MISMO, 'lapiz'], [PUBLICA, 'lapiz'], [POR - 0.1, 'boing'], [QUE, 'lapiz'], [QUE + 0.6, 'pop'],
   ],
 });
 </script>

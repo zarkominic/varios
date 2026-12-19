@@ -18,8 +18,9 @@
 //    la luz del flexo cae sobre las carpetas; con «documents» asoma una;
 // 4. INSERTO de la carpeta (pared de corcho): en la etiqueta crece una tira larguísima de garabatos («a long name»), se
 //    encoge hasta nada («boils down») y una mano estampa el sello rojo en «Pursue»;
-// 5. el archivo con la luz encendida (A1): las cajas caen una tras otra sobre la mesa («nine batches»); Atom entra y
-//    señala la última («the latest»); la archivera levanta la tapa de la caja («anyone who opens them»);
+// 5. el archivo con la luz encendida (A1): las cajas caen una tras otra sobre la mesa («nine batches»); un compañero
+//    trae el carrito con más cajas; Atom entra y señala la última («the latest»); la archivera sale del pasillo junto al
+//    canto de la mesa, se sorprende con las cajas, comenta y señala la caja que se abre («anyone who opens them»);
 // 6. INSERTO dentro de la caja, desde arriba: la mano rebusca entre carpetas un platillo y saca otra cosa: el parte de
 //    un piloto, con su avioncito («pilot reports»);
 // 7. INSERTO de la carpeta abierta bajo el flexo: pasan las hojas («FBI case files», «NASA transcripts»), las franjas
@@ -284,8 +285,10 @@ const TANDAS = [en('tandas', 0.0154), en('tandas', 0.283)], ULTIMA = en('tandas'
 const c5 = (t) => {
   const o = { encuadre: 'sala', camara: 'general', luz: 'encendida', cajas: tramo(t, TANDAS[0], TANDAS[1]), caja: tw(t, ABREN - 0.5, ABREN + 0.4) };
   const r = T.archivo(R, t, o);
-  // detrás de la mesa, la archivera mira caer las cajas y levanta la tapa
-  R.actor(EL.analistaAaroUF, 140, r.detras ?? 136, t, { dir: t > ABREN - 0.8 ? 1 : -1, sorpresa: t > TANDAS[0] + 0.6 && t < TANDAS[0] + 1.6, dedo: t > ABREN - 0.6 && t < ABREN + 0.6, sonrisa: t > ABREN + 0.6 });
+  // la archivera sale del pasillo de la derecha, junto al canto de la mesa (detrás de la caja grande no se la veía),
+  // mira caer las cajas y señala la caja que se abre
+  const ua0 = tw(t, C5 + 0.2, C5 + 1.6), arx = Math.round(lerp(252, 236, ua0));
+  R.actor(EL.analistaAaroUF, arx, r.detras ?? 136, t, { dir: -1, anda: ua0 > 0 && ua0 < 1, sorpresa: t > TANDAS[0] + 0.9 && t < TANDAS[0] + 1.9, habla: t > ULTIMA + 0.3 && t < ABREN - 0.8 && Math.sin(t * 8) > 0.2, dedo: t > ABREN - 0.6 && t < ABREN + 0.6, sonrisa: t > ABREN + 0.6 });
   T.archivoDelante(R, t, { ...o, mesa: true });
   // delante: un compañero empuja el carrito con más cajas; Atom entra y señala la última
   const cu = tw(t, C5 + 0.4, C5 + 4.2), cx = Math.round(lerp(330, 252, cu));
@@ -371,13 +374,13 @@ const c7 = (t) => {
 T.rodar(E, R, [[0, c1], [C2, c2], [C3, c3], [C4, c4], [C5, c5], [C6, c6], [C7, c7]], {
   cartela: '2026', año: 2026,
   efectos: [
-    [1.8, 'pasos'], [PROMESA, 'papel'], [SECRETARIO + 0.2, 'flash'],
-    [PROMETIO, 'flash'], [OVNIS, 'flash'],
-    [CORTA + 0.1, 'papel'], [ABIERTA, 'whoosh'], [DOCUMENTOS, 'brillo'],
-    [LARGO, 'lapiz'], [ENCOGE + 0.3, 'whoosh'], [SELLA, 'sello'],
-    ...[0, 1, 2, 3, 4, 5].map((i) => [TANDAS[0] + (TANDAS[1] - TANDAS[0]) * (i + 0.7) / 6, 'golpecito']), [ABREN, 'papel'],
-    [C6 + 0.4, 'papel'], [PLATILLO + 0.1, 'pop'], [OTRA + 0.2, 'papel'],
-    [FBI + 0.1, 'papel'], [NASA, 'papel'], [TACHA, 'lapiz'], [SOLO, 'boing'], [en('tandas', 0.9494), 'lapiz'],
+    [1.8, 'pasos'], [PROMESA, 'papel'], [SECRETARIO + 0.2, 'flash'], [SECRETARIO + 1.6, 'flash'],
+    [C2 + 0.2, 'publico', { dur: 2.2 }], [PROMETIO, 'flash'], [OVNIS, 'flash'], [OVNIS + 1.2, 'publico', { dur: 1.6 }],
+    [C3 + 0.4, 'tic'], [CORTA + 0.1, 'papel'], [ABIERTA, 'whoosh'], [DOCUMENTOS, 'brillo'],
+    [C4 + 0.5, 'papel'], [LARGO, 'lapiz'], [ENCOGE - 0.3, 'golpecito'], [ENCOGE + 0.4, 'whoosh'], [SELLA, 'sello'],
+    [C5 + 0.4, 'carro', { largo: 3.4 }], ...[0, 1, 2, 3, 4, 5].map((i) => [TANDAS[0] + (TANDAS[1] - TANDAS[0]) * (i + 0.7) / 6, 'golpecito']), [ABREN, 'papel'],
+    [C6 + 0.4, 'papel'], [C6 + 1.5, 'papel'], [PLATILLO + 0.1, 'pop'], [OTRA + 0.2, 'papel'], [PILOTO, 'brillo'],
+    [FBI + 0.1, 'papel'], [NASA, 'papel'], [PAGINAS, 'papel'], [TACHA, 'lapiz'], [SOLO, 'boing'], [en('tandas', 0.9494), 'lapiz'],
   ],
 });
 </script>

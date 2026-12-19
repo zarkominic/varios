@@ -11,7 +11,8 @@
 <script type="module">
 // UF-APOLO (frases 12–13), cartela «1972». Siete planos, cortados en la palabra:
 // 1. [cartela–«December»] D1, el despegue de noche: los periodistas esperan (la fotógrafa apunta, uno señala el cohete
-//    en «NASA»); en «aboard Apollo» la ignición lo enciende todo de naranja: sorpresa, flashes, y en «17» vítores;
+//    en «NASA»; el cámara de la tele graba a la reportera); en «aboard Apollo» la ignición lo enciende todo de naranja:
+//    sorpresa, flashes, el cámara se adelanta unos pasos hacia el cohete, y en «17» vítores;
 // 2. [«December»–«In»] D2, la base del cohete: las garzas del charco salen volando en «1972»; el cohete sube y sale
 //    del cuadro en «the moon»;
 // 3. [«In»–«and Harrison»] D6, la nave de cerca: en «bright particles» se desprenden copos del casco que giran y
@@ -20,7 +21,8 @@
 //    los brazos mientras los copos estallan como fuegos artificiales; Cernan sonríe con la lista en la mano;
 // 5. [«Imagine»–«with»] D5, la nave entre la Tierra y la Luna: Atom sube volando desde la Tierra y entra en la cápsula
 //    en «capsule»; en «on its way to the moon» se dibuja la trayectoria hasta la Luna, que late en «moon»;
-// 6. [«with»–«outside»] D3, la cabina: Atom flota entre los astronautas; señala la ventanilla de la Tierra en «Earth» y
+// 6. [«with»–«outside»] D3, la cabina: Evans teclea en el panel (tres pulsaciones con clic y piloto); Atom flota entre
+//    los astronautas; señala la ventanilla de la Tierra en «Earth» y
 //    la negra en «black»; en «swarm of sparks» se llenan de copos y Evans los señala;
 // 7. [«outside»–fin] fondo local, fuera de la nave (gag 4): Atom flota junto al costado de la nave con la Tierra y el
 //    sol; los copos brillan en «shining»; intenta coger uno y se le escapa; en «travels right along with you» todos se
@@ -72,6 +74,9 @@ const p1 = (t) => {
   R.actor(EL.periodista2UF, 124, 164, t, vitorea ? { dir: 1, brazos: true, sonrisa: true, salto: Math.abs(Math.sin(t * 9)) > 0.7 ? 1 : 0 } : t > nasa && t < aboard ? { dir: 1, dedo: true, habla: 1 } : { dir: 1, sorpresa: ign });
   // la reportera del micrófono: habla a cámara y luego señala arriba
   R.actor(EL.periodistaUF, 236, 168, t, { dir: -1, habla: !ign && Math.sin(t * 8) > -0.2 ? 1 : 0, dedo: t > n17 + 0.3, sorpresa: ign && t < n17 + 0.3 });
+  // el cámara de la tele: graba a la reportera y, tras la ignición, se adelanta unos pasos para sacar el cohete
+  const avanza = ease(tramo(t, aboard + 0.3, n17 + 0.4));
+  R.actor(EL.camarografo, Math.round(lerp(276, 262, avanza)), 168, t, { dir: -1, anda: avanza > 0 && avanza < 1, sorpresa: ign && t < aboard + 0.6 });
   T.apoloDelante(R, t, o);
 };
 
@@ -154,12 +159,16 @@ const p5 = (t) => {
 };
 
 // ── 6 · la cabina: Atom entre los astronautas señala la Tierra y el negro; llega el enjambre de copos
+const PULSA6 = [P6 + 0.35, P6 + 0.85, P6 + 1.35];
 const p6 = (t) => {
   const ch = 0.12 + 0.88 * ease(tramo(t, swarm - 0.3, sparks + 0.4)), o = { encuadre: 'cabina', chispas: ch };
   T.apolo(R, t, o);
   const ce = R.actor(EL.cernanUF, 58, Math.round(146 + Math.sin(t * 1.1) * 2), t, { dir: t > swarm + 0.3 ? 1 : 1, sostiene: true, sorpresa: t > swarm + 0.3 && t < sparks + 0.6, habla: t > earth && t < earth + 1.2 ? 1 : 0 });
   if (ce.mano) { const [hx, hy] = ce.mano; R.rect(hx - 1, hy - 6, hx + 5, hy + 2, K('#3a3a44')); R.rect(hx, hy - 5, hx + 4, hy + 1, K('#f0ead8')); R.pset(hx + 1, hy - 3, K('#8a8678')); R.pset(hx + 2, hy - 1, K('#8a8678')); }
-  R.actor(EL.evansUF, 244, Math.round(144 + Math.sin(t * 1.3 + 2) * 2), t, t > swarm ? { dir: -1, dedo: true, sorpresa: t < sparks + 0.4, sonrisa: t > sparks + 0.4 } : { dir: -1 });
+  // Evans teclea en el panel (tres pulsaciones con su clic y su piloto) y en «swarm» señala los copos
+  const ey = Math.round(144 + Math.sin(t * 1.3 + 2) * 2), pulsa = t > P6 + 0.15 && t < earth + 0.7;
+  const ev = R.actor(EL.evansUF, 244, ey, t, t > swarm ? { dir: -1, dedo: true, sorpresa: t < sparks + 0.4, sonrisa: t > sparks + 0.4 } : pulsa ? { dir: -1, sostiene: [233, ey - 15 + (PULSA6.some((tp) => t > tp && t < tp + 0.18) ? 1 : 0)] } : { dir: -1, habla: t > black && Math.sin(t * 8) > 0 ? 1 : 0 });
+  if (pulsa && ev.mano) { const [hx, hy] = ev.mano; PULSA6.forEach((tp, k) => { const v = tramo(t, tp, tp + 0.5); if (v > 0 && v < 1) for (let a = 0; a < 10; a++) luz(hx - 3 + Math.cos(a * 0.63) * 3, hy - 3 + Math.sin(a * 0.63) * 3, k === 2 ? K('#7aff8a') : K('#ffd860'), 0.8 * (1 - v)); }); }
   const va = ease(tramo(t, P6, earth)), ax = Math.round(lerp(150, 182, va)), ay = Math.round(124 + Math.sin(t * 1.5) * 2);
   let pose = 'quieto', dir = -1, cara = 'normal';
   if (t > earth - 0.1 && t < black - 0.3) { pose = 'senala'; dir = -1; }
@@ -236,10 +245,21 @@ const p7 = (t) => {
 
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7]], {
   cartela: '1972', año: 1972,
-  efectos: [[aboard, 'boom'], [aboard + 0.4, 'flash'], [n17 + 0.1, 'publico'], [december, 'trueno'], [y1972 + 0.1, 'pajaros'],
-    [particles, 'brillo'], [tumbling, 'whoosh'], [july4, 'brillo'], [july, 'pop'],
-    [floating, 'whoosh'], [capsule, 'brillo'], [moon2, 'pop'], [swarm, 'brillo'],
-    [shining, 'brillo'], [sun + 0.3, 'whoosh'], [travels, 'brillo']],
+  efectos: [
+    // 1 · el despegue: el rugido que crece, los flashes de la fotógrafa y los vítores
+    [nasa - 0.3, 'viento', { dur: 3 }], [aboard, 'boom'], [aboard + 0.15, 'jet', { dur: 3.2 }], [aboard + 0.4, 'flash'], [n17 + 0.1, 'publico', { dur: 2.6 }], [n17 + 0.55, 'flash'],
+    // 2 · la base: el trueno de los motores, las garzas que salen volando y el cohete que se va
+    [december, 'trueno'], [y1972 + 0.1, 'pajaros'], [y1972 + 0.4, 'jet', { dur: 2.6 }], [moon1 - 0.3, 'whoosh'],
+    // 3 · los copos que se desprenden y el grande que pasa girando
+    [bright - 0.1, 'brillo'], [particles + 0.2, 'zumbido'], [tumbling, 'whoosh'],
+    // 4 · Schmitt llega flotando y los fuegos artificiales de copos (un estallido por cada uno)
+    [P4 + 0.2, 'whoosh'], [july4, 'pop'], [july4 + 0.3, 'pop'], [july - 0.05, 'pop'], [july4 + 0.15, 'brillo'],
+    // 5 · Atom sube a la cápsula y la trayectoria se traza hasta la Luna
+    [floating, 'whoosh'], [capsule, 'brillo'], [capsule + 0.25, 'lapiz'], [moon2, 'pop'],
+    // 6 · la cabina: los tres clics del panel de Evans, el pitido y el enjambre
+    [PULSA6[0], 'interruptor'], [PULSA6[1], 'interruptor'], [PULSA6[2], 'bip'], [swarm, 'brillo'], [sparks + 0.2, 'zumbido'],
+    // 7 · fuera: los copos brillan, el que se escapa, el soplo de la tobera y el corro que gira
+    [shining, 'brillo'], [sun, 'whoosh'], [doesnt - 0.2, 'vapor'], [travels, 'brillo'], [travels + 0.4, 'whoosh']],
 });
 </script>
 </body>
