@@ -38,7 +38,13 @@ PAL.update(A.get('paleta') or {})
 # Los arpegios agudos («color», en misterio y cierre) son el «tin tin tin»: el 20/11/2026 el usuario pidió quitar ese
 # sonido y el 21/11/2026 precisó que, cuando lo haya, sea una CELESTA. Así que «color» es siempre la celesta, y el resto
 # de campanitas sigue prohibido: ni glockenspiel, ni caja de música, ni campanas, ni vibráfono, ni kalimba, ni marimba
-PAL['color'] = 'celesta'
+# El 19/12/2026 (ep56), con la muestra en Fa# lidio, el usuario: «no me gustan los tin tin tin de la banda, lo hace menos
+# instrumental». Desde entonces un episodio puede pedir otro instrumento para «color» en su paleta (p. ej. 'arpa'): sin él,
+# sigue la celesta (los episodios anteriores suenan igual). Con otro instrumento, los arpegios bajan una octava, al
+# registro medio, para que no suenen a campanita.
+COLOR_PEDIDO = (A.get('paleta') or {}).get('color')
+PAL['color'] = COLOR_PEDIDO if COLOR_PEDIDO and COLOR_PEDIDO != 'celesta' else 'celesta'
+COLOR_OCT = 0 if PAL['color'] == 'celesta' else -12
 PROHIBIDOS = {'glock', 'caja_musica', 'campanas', 'vibrafono', 'kalimba', 'marimba', 'dulcimer'}
 assert not PROHIBIDOS & set(PAL.values()), f'paleta con campanitas: {PROHIBIDOS & set(PAL.values())}'
 
@@ -128,7 +134,7 @@ def arreglo(animo):
             for n in acorde(g, 0): cor.nota(t, d, n, 50)
             cb.nota(t, d, grado(g, -2), 58)
             if v % 2 == 1 or nv == 1:
-                for k in range(6): ar.nota(t + k * d / 6, d / 3, acorde(g, 1)[k % 3] + (12 if k > 2 else 0), 38 + 6 * (k % 3))
+                for k in range(6): ar.nota(t + k * d / 6, d / 3, acorde(g, 1)[k % 3] + (12 if k > 2 else 0) + COLOR_OCT, 38 + 6 * (k % 3))
         for t, d, g, v in cic[::4]:
             motivo(P('solista', 75, 80, 100) if v % 2 == 0 else P('madera', 65, 90, 100), t + d * 0.5, 1 if v % 2 == 0 else 0, 64)
     elif animo == 'aventura':
@@ -202,7 +208,7 @@ def arreglo(animo):
         for t, d, g, v in cic:
             for n in acorde(g, 0) + [grado(g, 1)]: cu.nota(t, d, n, 58)
             cb.nota(t, d, grado(g, -2), 62)
-            for k in range(8): ar.nota(t + k * d / 8, d / 2, acorde(g, 0)[k % 3] + 12 * (k // 3 % 2), 44)
+            for k in range(8): ar.nota(t + k * d / 8, d / 2, acorde(g, 0)[k % 3] + 12 * (k // 3 % 2) + COLOR_OCT, 44)
         for t, d, g, v in cic[::4]:
             motivo(P('solista', 85, 75, 85), t + 0.5, 0, 68, FIGURAS[1])
     elif animo in ('curiosidad', 'asombro', 'pastoral'):

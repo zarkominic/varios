@@ -20,7 +20,8 @@
    "punteo": "arpa",
    "metal": "trompa",
    "madera": "clarinete",
-   "aire": "flauta"
+   "aire": "flauta",
+   "color": "arpa"
   }
  },
  "escenas": [

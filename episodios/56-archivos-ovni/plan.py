@@ -12,14 +12,14 @@
 - SIN NÚMEROS EN PANTALLA SALVO EL AÑO (regla del usuario, 17/12/2026): ni la velocidad, ni los porcentajes, ni el número
   de casos o de tandas en un cartel; para enseñar cuántos son, que se vean (muchas carpetas, muchas cajas).
 - Fallo 9 (apoyo, profundidad y escala): pies en su suelo con su sombra, más cerca = más abajo.
-- BANDA: Fa# lidio, 86, instrumentos grabados (violín solista y arpa en el punteo), la celesta en los arpegios.
+- BANDA: Fa# lidio, 86, instrumentos grabados (violín solista y arpa en el punteo y en los arpegios, sin celesta: el usuario, 19/12/2026).
 """
 import json, os
 
 D = os.path.dirname(os.path.abspath(__file__))
 BANDA = {'tono': 'fa#', 'modo': 'lidio', 'tempo': 86, 'motivo': [0, 6, 7, 11, 12, 11, 7, 6], 'sampleado': True,
          'biblioteca': 'real', 'paleta': {'solista': 'violin', 'punteo': 'arpa', 'metal': 'trompa', 'madera': 'clarinete',
-                                          'aire': 'flauta'}}
+                                          'aire': 'flauta', 'color': 'arpa'}}   # sin celesta: el usuario, 19/12/2026
 E = [
  ('uf-gancho', None, 1, 4, ['promesa', 'desierto', 'web', 'pregunta'],
   ['A: PRIMER PLANO = la miniatura: en la sala de archivo a oscuras, una caja de archivo abierta sobre la mesa, con carpetas tachadas de negro; de dentro sube despacio la luz naranja de un orbe que flota sobre los papeles e ilumina la cara de Atom, que se asoma por el borde; golpe en «explain».',

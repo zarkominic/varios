@@ -68,7 +68,7 @@ luz sale como un platillo en el móvil y por qué sin la distancia no se sabe ni
 ## La banda del episodio
 
 **Fa# lidio, 86 pulsaciones, instrumentos grabados (el violín de solista; el arpa en el punteo; trompa, clarinete y
-flauta; la celesta en los arpegios agudos y el piano en los tramos de calma)**, motivo [0, 6, 7, 11, 12, 11, 7, 6]: sube
+flauta; sin celesta: los arpegios, con el arpa en el registro medio, y el piano en los tramos de calma)**, motivo [0, 6, 7, 11, 12, 11, 7, 6]: sube
 por la cuarta aumentada del modo lidio, que suena a cielo y a pregunta, y vuelve sin cerrar. Distinta del 54 (Re menor,
 guitarra) y del 55 (Sol mixolidio, flauta).
 
