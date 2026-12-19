@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cifras · ep55</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// CS-CIFRAS (frase 27), la pausa de las cifras: se cuentan viendo barcos y botes, sin números. Tres planos:
+// 1. «And notice this, because those numbers come from the English prisoner»: el estudio; Atom entra con el catalejo,
+//    mira la carta de la mesa y en «English prisoner» se vuelve a la pizarra, donde aparece a tiza un bicornio.
+// 2. «who counted rowboats as ships and added up every colored fleet. Not just the red flag»: la carta; Glasspoole,
+//    de pie en el mar, cuenta con el dedo una fila de juncos rojos; en «rowboats» se suman botecitos a la fila, en
+//    «colored fleet» las fichas de todos los colores se apilan detrás; en «Not just» Atom entra y barre los botes y
+//    las fichas de colores se van: queda la fila roja, que brilla en «red flag».
+// 3. «but every source agrees it was the largest pirate force of its time, and that she was running it»: la mesa del
+//    estudio de cerca; la fila roja, corta, sigue siendo la mayor de la mesa al lado de dos filitas de otras bandas
+//    (detrás y más arriba: dos fichas negras a la izquierda y tres azules a la derecha, que se mecen); en «largest» la
+//    fila roja salta en ola y brilla mientras las filitas encogen y se apagan; Atom (a escala 2) abre los brazos en «largest», trae la ficha capitana y la pone en el centro en «running it»,
+//    donde se ilumina bajo la lámpara.
+import * as T from '/atomo/plato/escenas/cs-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+const { E, R, M } = await T.preparar('cs-cifras');
+const { tramo, lerp, hex } = R;
+const en = (k, f) => T.momento(M, k, f);
+const K = (f) => en('fijate', f);
+const P2 = K(0.2392), P3 = K(0.6441);
+const cifras = K(0.1039), ingles = K(0.1669);
+const botes = K(0.2696), barcos = K(0.3186), colores = K(0.4294), flota = K(0.4493), noSolo = K(0.5321), roja = K(0.5823);
+const mayor = K(0.7597), fuerza = K(0.8075), ella = K(0.9359), lleva = K(0.9592);
+// el bicornio a tiza en la pizarra (se dibuja con u 0–1)
+const bicornio = (cx, cy, u, col) => {
+  const pts = []; for (let i = 0; i <= 50; i++) { const a = Math.PI * i / 50; pts.push([cx - Math.cos(a) * 26, cy - Math.sin(a) * 14]); }
+  const n = Math.floor(pts.length * Math.min(1, u * 1.4));
+  for (let i = 1; i < n; i++) for (const d of [0, 1]) R.linea(Math.round(pts[i - 1][0]), Math.round(pts[i - 1][1]) + d, Math.round(pts[i][0]), Math.round(pts[i][1]) + d, col);
+  if (u > 0.7) { const v = (u - 0.7) / 0.3; for (const d of [0, 1]) R.linea(cx - 26, cy + d, Math.round(cx - 26 + 52 * v), cy + d, col); }
+  if (u > 0.95) { R.disco(cx + 9, cy - 6, 3, col); for (const d of [0, 1]) { R.linea(cx - 26, cy + d, cx - 31, cy - 5 + d, col); R.linea(cx + 26, cy + d, cx + 31, cy - 5 + d, col); } }
+};
+const p1 = (t) => {
+  const tiza = tramo(t, ingles - 0.1, ingles + 0.9);
+  const g = T.estudio(R, t, { encuadre: 'estudio', camara: 'general', pizarra: (R2, t2, r) => { if (tiza > 0) bicornio(Math.round((r[0] + r[2]) / 2), Math.round((r[1] + r[3]) / 2) + 4, tiza, T.C.blanco); } });
+  // Atom entra con el catalejo, lo levanta en «numbers» y en «English prisoner» se vuelve a la pizarra y la señala
+  const e = tramo(t, 0.1, 1.5), ax = Math.round(lerp(-14, 150, e)), pizarra = t > ingles - 0.4;
+  const a = T.AT.atom(R, ax, g.suelo ?? 160, t, { pose: e < 1 ? 'camina' : pizarra ? 'senala' : 'sostiene', dir: pizarra ? -1 : 1, cara: pizarra ? 'sorpresa' : 'normal' });
+  if (!pizarra) { const ext = tramo(t, cifras - 0.5, cifras); T.c_gagCS(R, a.mano[0] + 4, a.mano[1] - 2, t, { tipo: 'catalejo', angulo: -0.25, dir: 1, extiende: 0.3 + 0.7 * ext }); }
+  T.estudioDelante(R, t, { encuadre: 'estudio', camara: 'general' });
+};
+// la fila del mar de la carta: juncos rojos grandes, los botes y las fichas de colores
+const FILA = [130, 152, 174, 196];
+const BOTES = [220, 238, 256, 274];
+const COLS = [['negra', 168], ['blanca', 188], ['verde', 208], ['azul', 228], ['amarilla', 248]];
+const p2 = (t) => {
+  const r = T.carta(R, t, { camara: 'general' });
+  const barre = tramo(t, noSolo, noSolo + 0.9), vanse = tramo(t, noSolo + 0.3, roja);
+  // las fichas de colores, detrás: llegan en «colored fleet» y se van en «Not just» hacia su costa
+  COLS.forEach(([c, x], i) => {
+    const llega = tramo(t, colores - 0.4 + i * 0.12, colores + 0.1 + i * 0.12);
+    if (llega <= 0 || vanse >= 1) return;
+    const y = Math.round(lerp(96, 138, llega) - vanse * 46), xx = Math.round(lerp(x - 20 + i * 6, x, llega));
+    T.c_ficha(R, xx, y, t, { color: c, escala: 0.9, salto: llega < 1 ? 1 - llega : 0 });
+  });
+  // la fila de juncos rojos grandes
+  FILA.forEach((x, i) => T.c_ficha(R, x, 152, t, { color: 'roja', escala: 1.25, brillo: t > roja && t < roja + 0.9 ? 1 - (t - roja) / 0.9 : 0 }));
+  // los botes que se suman a la fila en «rowboats» y que Atom barre hacia abajo en «Not just»
+  BOTES.forEach((x, i) => {
+    const sube = tramo(t, botes - 0.2 + i * 0.22, botes + 0.2 + i * 0.22); if (sube <= 0) return;
+    const fuera = tramo(t, noSolo + 0.1 + i * 0.08, noSolo + 0.7 + i * 0.08); if (fuera >= 1) return;
+    T.c_sampan(R, Math.round(x + fuera * 10), Math.round(lerp(176, 152, sube) + fuera * 30), t, { escala: 0.45, dir: -1, farol: false });
+  });
+  // Glasspoole, de pie en el mar de la carta, cuenta con el dedo
+  const gx = 96;
+  R.actor(EL.glasspooleCS, gx, 158, t, { dir: 1, dedo: t < noSolo && Math.floor(t * 3) % 2 === 0, habla: t < noSolo && Math.sin(t * 7) > 0, sorpresa: t > noSolo + 0.2 && t < roja + 0.6 });
+  // Atom entra por la derecha y barre los botes con el brazo
+  const a = tramo(t, noSolo - 0.9, noSolo), ax = Math.round(lerp(330, 286 - barre * 8, a));
+  T.AT.atom(R, ax, 166, t, { pose: a < 1 ? 'camina' : barre > 0 && barre < 1 ? 'brazos' : 'senala', dir: -1, cara: t > roja ? 'sonrisa' : 'normal' });
+  T.cartaDelante(R, t, { camara: 'general' });
+};
+const p3 = (t) => {
+  const g = T.estudio(R, t, { encuadre: 'estudio', camara: 'mesa' });
+  const m = g.mesa ?? [60, 60, 260, 150], y0 = m[3] ?? 150, cxm = Math.round((m[0] + m[2]) / 2);
+  // detrás, más arriba en la mesa, dos filitas cortas de otras bandas: dos fichas negras a la izquierda y tres azules a la
+  // derecha, asomando entre los huecos de la fila roja; se mecen un poco y en «largest» encogen y se apagan (escala en
+  // pasos de 0,05 para no llenar la caché de lienzos de ficha)
+  const encoge = tramo(t, mayor, mayor + 0.5), sc = Math.round(lerp(1.15, 0.95, encoge) * 20) / 20, luzB = lerp(0.95, 0.6, encoge);
+  [[-92, -22, 'negra'], [-77, -23, 'negra'], [28, -22, 'azul'], [42, -24, 'azul'], [56, -22, 'azul']].forEach(([dx, dy, col], i) =>
+    T.c_ficha(R, cxm + dx, y0 + dy, t, { color: col, escala: sc, dir: dx < 0 ? 1 : -1, luz: luzB, salto: t < mayor ? Math.max(0, Math.sin(t * 2.1 + i * 1.7) - 0.9) * 2 : 0 }));
+  // la fila roja delante: en «largest» da un saltito en ola, de un extremo al otro, y brilla ficha a ficha
+  const xs = [-72, -48, -24, 24, 48, 72];
+  xs.forEach((dx, i) => { const k = tramo(t, mayor + i * 0.08, mayor + i * 0.08 + 0.45);
+    T.c_ficha(R, cxm + dx, y0, t, { color: 'roja', escala: 1.6, salto: k > 0 && k < 1 ? k : 0, brillo: k > 0 && t < mayor + 1.4 ? 1 - 0.4 * tramo(t, mayor + 0.9, mayor + 1.4) : 0 }); });
+  // la ficha capitana: Atom la trae desde la izquierda y la pone en el centro en «running it»
+  const trae = tramo(t, fuerza + 0.4, lleva), puesta = t >= lleva;
+  const ax = Math.round(lerp(m[0] + 18, cxm - 22, trae));
+  const a = T.AT.atom(R, ax, y0 + 8, t, { s: 2, pose: t > mayor - 0.2 && t < mayor + 1.2 ? 'brazos' : puesta ? 'saluda' : 'sostiene', dir: 1, cara: t > mayor - 0.2 ? 'sonrisa' : 'normal', habla: t < fuerza ? 0.5 : 0 });
+  const luz = tramo(t, lleva, lleva + 0.6);
+  if (puesta) { R.halo?.(cxm, y0 - 14, 22, [T.C.farolL, T.C.dorado], 0.6 * luz); T.c_ficha(R, cxm, y0, t, { color: 'roja', escala: 2.2, brillo: luz < 1 ? luz : 0.4 + 0.3 * Math.sin(t * 4) }); }
+  else if (!(t > mayor - 0.2 && t < mayor + 1.2)) T.c_ficha(R, Math.round(a.mano[0] + 4), Math.round(a.mano[1] + 10), t, { color: 'roja', escala: 2.2, salto: 0 });
+};
+const efectos = [[0.4, 'pasos'], [cifras - 0.3, 'whoosh'], [ingles, 'lapiz'], [botes, 'pop'], [colores, 'golpecito'], [noSolo + 0.1, 'whoosh'], [roja, 'brillo'], [mayor, 'pop'], [lleva, 'toc'], [lleva + 0.2, 'brillo']];
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3]], { efectos, año: 1809 });
+</script>
+</body>
+</html>

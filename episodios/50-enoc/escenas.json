@@ -1,0 +1,376 @@
+{
+ "banda": {
+  "tono": "fa",
+  "modo": "menor",
+  "tempo": 70,
+  "motivo": [
+   0,
+   1,
+   3,
+   7,
+   8,
+   7,
+   3,
+   0
+  ],
+  "sampleado": true,
+  "biblioteca": "real",
+  "paleta": {
+   "solista": "oboe",
+   "metal": "trompa",
+   "madera": "clarinete",
+   "aire": "flauta"
+  }
+ },
+ "escenas": [
+  {
+   "id": "en-gancho",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 1,
+   "frase_fin": 3,
+   "marcas": [
+    "promesa",
+    "importa",
+    "bruce"
+   ],
+   "guion_visual": [
+    "D: un códice etíope de pergamino se abre solo sobre un atril, a la luz de una vela, en lo alto de una montaña; a su lado, una Biblia abierta con una línea que brilla; un mapa con Etiopía encendida mientras el resto se apaga.",
+    "C y B: en la página brillan siluetas de ángeles con alas que bajan y gigantes lejanos; una carta antigua con la misma línea; luego Europa de noche con un pentagrama al que le faltan todas las notas menos las últimas («la última frase de una canción»).",
+    "A y móvil: Gondar en 1770: Bruce (chibi muy alto, sombrero, cuaderno), entre escribas que copian para él, recibe por fin el códice; golpe en el hallazgo: el libro brilla y el pentagrama se llena de notas; Bruce embarca con sus libros; luego un móvil con vídeos que se deslizan (un ángel en silueta, un gigante, un candado)."
+   ],
+   "animo": "asombro",
+   "golpes": [
+    "bruce+18.0"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "en-aviso",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 4,
+   "frase_fin": 4,
+   "marcas": [
+    "pregunta"
+   ],
+   "guion_visual": [
+    "F: Atom en su estudio pone en la pizarra tres siluetas (un cálamo, un monje, unas pinzas) y una gran interrogación con una tiza («guárdate esta pregunta»)."
+   ],
+   "animo": "asombro",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "en-genesis",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 5,
+   "frase_fin": 5,
+   "marcas": [
+    "genesis"
+   ],
+   "guion_visual": [
+    "B: un rollo con una larga fila de siluetas de antepasados que nacen, tienen hijos y se apagan; la fila llega a Enoc, que camina hacia la luz y desaparece; un niño que lee el rollo levanta la vista al cielo."
+   ],
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "en-escriba",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 6,
+   "frase_fin": 6,
+   "marcas": [
+    "escriba"
+   ],
+   "guion_visual": [
+    "B: Judea hace 2.300 años, de noche: el escriba escribe en arameo (trazos) a la luz de la lámpara; soldados griegos pasan por la calle; en su libro, el viaje de Enoc por los cielos: las puertas del sol, los almacenes de los vientos, los caminos de la luna."
+   ],
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "en-calendario",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 7,
+   "frase_fin": 7,
+   "marcas": [
+    "fijate1"
+   ],
+   "guion_visual": [
+    "PAUSA: el cielo de Enoc congelado; Atom (al doble) saca un calendario redondo de 52 semanas que gira como un reloj; gag: pone su tarta de cumpleaños en él y, año tras año, la tarta resbala por las estaciones hasta acabar en la que no le toca, con la lluvia de otra estación encima."
+   ],
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "en-hermon",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 8,
+   "frase_fin": 9,
+   "marcas": [
+    "vigilantes",
+    "asael"
+   ],
+   "guion_visual": [
+    "C: doscientas luces aladas (siluetas) miran la tierra desde lo alto y bajan a la cima nevada del Hermón; se juntan en corro y juran (manos de luz unidas); gag: Atom se mete en la fila para jurar y, al verlo, retrocede de puntillas.",
+    "C: la aldea antigua; Asael (silueta alada) enseña a sacar metal en una forja: salen una espada y, a la vez, pulseras y un tarrito de pintura de ojos; una persona sostiene la primera espada y se queda quieta mirándola."
+   ],
+   "animo": "misterio",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "en-gigantes",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 10,
+   "frase_fin": 11,
+   "marcas": [
+    "gigantes",
+    "sueno"
+   ],
+   "guion_visual": [
+    "C: gigantes, siempre de lejos y de espaldas, recogen y se comen los campos enteros hasta dejarlos pelados; la tierra se agrieta y sube un rumor hacia el cielo; los Vigilantes, asustados, le dan a Enoc un rollo (la petición).",
+    "C: Enoc sentado junto al río, al pie del Hermón, lee el rollo y se duerme; sueña que sube a un palacio de cristal y fuego; la respuesta llega como una puerta que se cierra; a lo lejos, nubes de lluvia."
+   ],
+   "animo": "misterio",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "en-mal",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 12,
+   "frase_fin": 12,
+   "marcas": [
+    "fijate2"
+   ],
+   "guion_visual": [
+    "PAUSA: el sueño congelado; Atom (al doble) saca un pergamino con cuatro líneas (cuatro trazos) que se convierten en un libro gordo; luego una nube negra que viene «de fuera» y Atom que señala a lo lejos y se encoge de hombros."
+   ],
+   "animo": "misterio",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "en-judas",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 13,
+   "frase_fin": 14,
+   "marcas": [
+    "judas",
+    "agustin"
+   ],
+   "guion_visual": [
+    "B: una casa de los primeros cristianos: alguien lee una carta en voz alta y los demás asienten; Tertuliano (chibi, Cartago) escribe y en un globo Noé mete un libro en el arca.",
+    "B: Agustín (chibi, obispo) escribe en su mesa y aparta el libro; en un mapa del Occidente, las copias se apagan una a una; un cronista bizantino copia unas pocas páginas y luego, oscuridad."
+   ],
+   "animo": "calma",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "en-aksum",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 15,
+   "frase_fin": 15,
+   "marcas": [
+    "monje"
+   ],
+   "guion_visual": [
+    "D: Aksum con sus estelas; monjes traducen; luego Debre Damo: la meseta, la cuerda de cuero, el monje copia letra a letra en piel de cabra con sus tintas mientras llueve fuera; gag: Atom intenta subir por la cuerda y se queda colgado dando vueltas."
+   ],
+   "animo": "calma",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "en-canon",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 16,
+   "frase_fin": 16,
+   "marcas": [
+    "fijate3"
+   ],
+   "guion_visual": [
+    "PAUSA: el taller del monje congelado; Atom (al doble) pone en fila varias Biblias de distinto grosor y una más gruesa; gag: dos libros de recetas de dos ramas de la familia: en uno, la receta de la abuela; en el otro, una mancha."
+   ],
+   "animo": "calma",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "en-bruce",
+   "estilo": "pixel",
+   "cartela": "1773",
+   "frase_ini": 17,
+   "frase_fin": 18,
+   "marcas": [
+    "vuelta",
+    "ajmim"
+   ],
+   "guion_visual": [
+    "A y E: Bruce en el barco con sus libros; regala uno al rey de Francia y al año siguiente lleva los demás a Gran Bretaña; el libro en una estantería que acumula polvo, con las estaciones que pasan por la ventana; en 1821, Laurence lo baja y empieza a traducir.",
+    "E: Ajmim junto al Nilo: arqueólogos franceses sacan un pequeño códice; se pone al lado del etíope y los trazos coinciden; en la montaña, un monje sonríe (un sello de «aprobado»: una marca de verificación)."
+   ],
+   "animo": "aventura",
+   "golpes": [],
+   "empieza_con": "cartela 1773",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "en-qumran",
+   "estilo": "pixel",
+   "cartela": "1952",
+   "frase_ini": 19,
+   "frase_fin": 21,
+   "marcas": [
+    "cueva",
+    "milik",
+    "fechas"
+   ],
+   "guion_visual": [
+    "E: los acantilados de Qumrán; un beduino se descuelga hasta la cueva y la linterna barre un suelo cubierto de pedacitos de pergamino.",
+    "E: la sala larga del museo de Jerusalén: Milik (chibi, sacerdote, gafas) mueve fragmentos con pinzas sobre mesas de cristal; golpe en la revelación: los trozos encajan y brillan; gag: Atom ayuda y acaba con un fragmento pegado en la frente.",
+    "E: una línea del tiempo con los fragmentos del viaje por los cielos muy a la izquierda («−200»); los cinco libros como cinco piezas: uno, el de las Parábolas, se queda vacío con una interrogación."
+   ],
+   "animo": "asombro",
+   "golpes": [
+    "milik+21.0"
+   ],
+   "empieza_con": "cartela 1952",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "en-fechar",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 22,
+   "frase_fin": 22,
+   "marcas": [
+    "fijate4"
+   ],
+   "guion_visual": [
+    "PAUSA: la sala del museo congelada; Atom (al doble) pone en fila letras que cambian de forma como trajes de moda; gag: fecha una foto por sus colores y es una foto suya de pequeño con hombreras; luego una pantalla con una red de puntos que compara letras."
+   ],
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "en-redes",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 23,
+   "frase_fin": 24,
+   "marcas": [
+    "redes",
+    "hermon"
+   ],
+   "guion_visual": [
+    "F y móvil: el móvil con vídeos de gigantes y esqueletos; la foto del esqueleto gigante se desmonta en capas como un retoque («2002»).",
+    "C: la cima del Hermón en 1869: Warren (chibi, uniforme) entre las ruinas de un templo romano encuentra la piedra con su inscripción (trazos griegos que no se leen); en un globo, el corro de los Vigilantes que se borra."
+   ],
+   "animo": "intriga",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "en-prohibido",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 25,
+   "frase_fin": 25,
+   "marcas": [
+    "fijate5"
+   ],
+   "guion_visual": [
+    "PAUSA: el Hermón congelado; Atom (al doble) pone una pegatina de «prohibido» (círculo tachado) en un libro cualquiera y se forma una cola para comprarlo; luego le da la vuelta a la pegatina y la cola se va."
+   ],
+   "animo": "intriga",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "en-etiopia",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 26,
+   "frase_fin": 26,
+   "marcas": [
+    "henok"
+   ],
+   "guion_visual": [
+    "D: hoy, una iglesia de montaña en Etiopía: un joven alumno de la escuela de la Iglesia lee un pergamino; un equipo etiope sube con cámaras y fotografía las páginas una a una; las fotos vuelan a muchas pantallas pequeñas."
+   ],
+   "animo": "ternura",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "en-cierre",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 27,
+   "frase_fin": 28,
+   "marcas": [
+    "pregunta",
+    "comentarios"
+   ],
+   "guion_visual": [
+    "D y A: vuelta al principio: el códice en lo alto de la montaña; el mapa con Etiopía encendida durante mil años mientras Europa se apaga; Bruce que se lo lleva.",
+    "F: Atom en su estudio pone el códice junto a un cálamo, mira a cámara y señala los comentarios."
+   ],
+   "animo": "cierre",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  }
+ ],
+ "lotes": []
+}

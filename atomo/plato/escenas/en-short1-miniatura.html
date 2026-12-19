@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ep50 · short 1 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// EN-SHORT1-MINIATURA · ep50, vertical: lo que cuenta en la columna central (x 110–210). Con chibis, sin palabras, sin Atom.
+// El gancho: en la sala de Gondar, el códice etíope abierto que brilla y James Bruce al doble que lo mira asombrado.
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi } from '/atomo/plato/kits/pixel-chibi.js';
+import * as T from '/atomo/plato/escenas/en-comun.js';
+import { figura, grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const dibujar = (t) => {
+  const o = { encuadre: 'corte', camara: 'sala', brilla: 0, escriba: false };
+  T.gondar(R, t, o);
+  T.gondarDelante(R, t, o);
+  halo(R, 138, 140, 56, 40, '#ffe0a0', 0.7);
+  T.d_codice(R, 136, 172, { escala: 2, abierto: 1, brillo: 1, t });
+  figura(R, T.EN.bruceEN, 178, 180, t, { dir: -1, sorpresa: true }, 2);
+  grado(R, { cx: 160, cy: 120, rx: 80, ry: 120, tinte: '#060a14', f: 0.12, desde: 0.55, max: 0.75 });
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>

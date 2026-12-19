@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lo que sigue brillando · ep54</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// SJ-ORO (frases 21–22), 2020 → 2022, cartela «2020». Ocho planos y la cartela; del 5 al 8, LA PAUSA «fíjate»:
+// 1. «For Colombia, the answer is clear: in 2020» — la sala de la Corte en Bogotá, de día, sin magistrados: la abogada de
+//    Colombia entra por la alfombra roja con la declaración y en «clear» la levanta (el pliego con su lacre); el
+//    fotógrafo dispara el flash; el alguacil, junto al público, se cuadra.
+// 2. «it declares the whole wreck cultural heritage that can never be sold» — la carta general: el SELLO de lacre con el
+//    escudo y el cóndor cae sobre la ficha del galeón junto a Cartagena («declares»), se aplasta en «wreck» y se queda;
+//    en «never be sold» la etiqueta del precio ($) que colgaba de la ficha recibe su X roja y se cae.
+// 3. «And in 2022 it shows videos of gold coins,» — el laboratorio de Cartagena (el tanque, todavía VACÍO, con o.canon
+//    false: el agua limpia y los calzos sin el cañón, que no subió hasta 2025): el oficial de la Armada entra, se pone
+//    bajo la pantalla y en «shows videos» la señala; el vídeo del ROV pasa las monedas de oro; en «gold coins» flash del fotógrafo y la reportera tiende el micrófono.
+// 4. «cannons and Chinese cups that look almost new.» — el pecio a 600 m con el ROV y su cable: sus dos focos (los del
+//    decorado, apuntados con o.blanco) alumbran el cañón («cannons») y lo recorren, y se pasan a la taza china
+//    («cups»), que destella en «almost new»; al final, el mundo se congela en gris azulado con el ⏸ (empieza la pausa).
+// 5. «And notice this, because after three centuries the gold still shines, and the silver doesn't.» — el estudio, la
+//    mesa: Atom al doble con la moneda de oro y el terrón de plata negra; en «three centuries» la tiza escribe «300» en la
+//    pizarra; en «shines» la de oro destella sola; GAG DE LA MONEDA NEGRA: frota el terrón con el trapo y en «doesn't» el
+//    que acaba negro es él (el terrón sigue igual y el oro brilla).
+// 6. «Gold is a noble metal that barely reacts with anything,» — ⏸ el vade de la Corte (gris): Atom echa gotas de agua de
+//    mar de su frasco sobre la moneda de oro (a color); en «noble» le sale una coronita; las gotas resbalan y no pasa
+//    nada; en «anything» Atom se encoge de hombros.
+// 7. «while silver reacts with the salt and sulfur in seawater and turns black,» — ⏸ bajo el agua, junto a la proa del
+//    San José (gris): una moneda de plata y una de oro (a color) caen al fondo; la sal (cristalitos blancos) y el azufre
+//    (motas amarillas) rodean a la de plata, que en «turns black» se ennegrece y rueda a pegarse al terrón; el oro sigue
+//    igual. Atom, en la arena, lo señala.
+// 8. «and porcelain, fired until it's almost glass, gives the sea no way in.» — ⏸ la casa de Cádiz (gris): Atom pasa la
+//    taza china por las ascuas del brasero, que se encienden a color en «fired»; en «almost glass» la levanta al trasluz
+//    del balcón y en «gives the sea no way in» las gotas le resbalan sin entrar.
+import * as T from '/atomo/plato/escenas/sj-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+const { E, R, M } = await T.preparar('sj-oro');
+const { tramo, lerp, hex } = R;
+const en = (k, f) => T.momento(M, k, f);
+const voz = (t) => Math.min(1, (E.energia ? E.energia(t) : 0) * 1.4);
+const ease = (u) => u * u * (3 - 2 * u);
+const hh = (a, b, c) => { const s = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return s - Math.floor(s); };
+const CACHE = new Map();
+const horno = (k, f) => { if (!CACHE.has(k)) { const b = R.nuevo(), prev = R.usar(b); f(); R.usar(prev); CACHE.set(k, b); } return CACHE.get(k); };
+// LA PAUSA: el decorado congelado en un instante y pasado a gris azulado con el ⏸, en búfer
+const gris = (k, f) => horno(k, () => { f(); T.AT.pausa(R, 1, true); });
+// lo que el decorado pone delante de los actores, ya en gris: los píxeles en que «full» se distingue de «base»
+const delanteDe = (base, full) => { const B = R.buf; for (let i = 0; i < 57600; i++) if (full[i] !== base[i]) B[i] = full[i]; };
+// las motas doradas de la pausa: el mundo está quieto, pero el polvo de Atom flota y parpadea (fuera de su zona y del año)
+const motas = (t, k0, n = 16, zona = [24, 270, 28, 168]) => { const [ax, bx, ay, by] = zona;
+  for (let k = 0; k < n; k++) { const v = 2.5 + hh(k, k0, 9) * 4, x = Math.round(ax + hh(k, k0, 3) * (bx - ax) + Math.sin(t * 0.8 + k * 1.3) * 5),
+    y = Math.round(ay + ((hh(k, k0, 5) * (by - ay) - t * v) % (by - ay) + (by - ay)) % (by - ay)), tw = Math.sin(t * 2.6 + k * 1.9);
+    if (tw > -0.2) { R.pset(x, y, tw > 0.7 ? hex('#fff8d0') : hex('#e0c070')); if (tw > 0.92) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) R.pset(x + dx, y + dy, hex('#e0c070')); } } };
+// Atom tiznado (el gag de la moneda negra): se pinta Atom y lo que ha cambiado se ennegrece con hollín a manchas, salvo
+// lo casi blanco (los ojos y los guantes), en la proporción u
+const atomHollin = (x, s, t, o, u) => {
+  if (u <= 0) return T.AT.atom(R, x, s, t, o);
+  const B = R.buf, sc = o.s ?? 1, x0 = Math.max(0, Math.round(x - 28 * sc)), x1 = Math.min(319, Math.round(x + 28 * sc)), y0 = Math.max(0, Math.round(s - 46 * sc)), y1 = Math.min(179, Math.round(s + 3 * sc)), w = x1 - x0 + 1;
+  const antes = new Uint32Array(w * (y1 - y0 + 1));
+  for (let y = y0; y <= y1; y++) for (let xx = x0; xx <= x1; xx++) antes[(y - y0) * w + xx - x0] = B[y * 320 + xx];
+  const r = T.AT.atom(R, x, s, t, o), [cx, cy] = r.centro;
+  for (let y = y0; y <= y1; y++) for (let xx = x0; xx <= x1; xx++) { const i = y * 320 + xx, c = B[i]; if (c === antes[(y - y0) * w + xx - x0]) continue;
+    if (Math.hypot(xx - cx, (y - cy) * 1.1) > 9.5 * sc && !(y > cy + 3 * sc && Math.abs(xx - cx) < 6 * sc)) continue;
+    const rr = c & 255, g = (c >> 8) & 255, b = (c >> 16) & 255, l = 0.3 * rr + 0.59 * g + 0.11 * b; if (l > 228) continue;
+    const n = hh(xx >> 1, y >> 1, 7), m = Math.min(1, u * (1.25 - n * 0.5)), d = l * 0.16 + 16 + n * 20;
+    B[i] = (0xff000000 | (Math.round(b + (d + 6 - b) * m) << 16) | (Math.round(g + (d - g) * m) << 8) | Math.round(rr + (d - rr) * m)) >>> 0; }
+  return r;
+};
+// dos dibujos en el mismo sitio: se ve fB en la fracción u, en trama ordenada (de la plata limpia a la negra)
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const funde = (x0, y0, x1, y1, u, fA, fB) => {
+  if (u <= 0) return fA(); if (u >= 1) return fB();
+  const B = R.buf, w = x1 - x0 + 1, n = w * (y1 - y0 + 1), base = new Uint32Array(n), a = new Uint32Array(n);
+  const lee = (dst) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) dst[(y - y0) * w + x - x0] = B[y * 320 + x]; };
+  lee(base); fA(); lee(a); for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) B[y * 320 + x] = base[(y - y0) * w + x - x0];
+  const r = fB(); for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if ((BAYER[((y & 3) << 2) | (x & 3)] + 0.5) / 16 > u) B[y * 320 + x] = a[(y - y0) * w + x - x0];
+  return r;
+};
+
+const c = (f) => en('colombia', f), F = (f) => en('fijate', f);
+const P2 = c(0.22), P3 = c(0.506), P4 = c(0.765), P5 = F(-0.012), P6 = F(0.299), P7 = F(0.489), P8 = F(0.732);
+
+// 1 · la sala de la Corte, de día y sin magistrados: la declaración
+const p1 = (t) => {
+  const o = { encuadre: 'corte', camara: 'general', luz: 'dia' };
+  T.tribunal(R, t, o);
+  const alza = c(0.122) - 0.15, flash = c(0.13);
+  // el alguacil, junto al público, se cuadra cuando entra
+  R.actor(EL.alguacil, 50, 160, t, { dir: 1, sonrisa: t > alza + 0.6 });
+  // la abogada de Colombia entra por la alfombra con la declaración y la levanta en «clear»
+  const u = tramo(t, 1.45, alza - 0.15), x = Math.round(lerp(86, 144, ease(u)));
+  const sube = tramo(t, alza, alza + 0.35);
+  const ra = R.actor(EL.abogadaSJ, x, 160, t, { dir: 1, anda: u > 0 && u < 1, sostiene: [x + 15, Math.round(lerp(147, 127, ease(sube)))], sonrisa: t > flash + 0.3, habla: t > alza && t < alza + 1.2 && voz(t) > 0.3 });
+  if (ra?.mano) { const [mx, my] = ra.mano.map(Math.round);
+    // el pliego de la declaración: papel con renglones y el lacre rojo con el escudo (más grande cuando lo enseña)
+    const W = sube > 0.5 ? 13 : 9, H = sube > 0.5 ? 16 : 11, X0 = mx - 2, Y0 = my - H + 2;
+    R.rect(X0 - 1, Y0 - 1, X0 + W + 1, Y0 + H + 1, T.C.k); R.rect(X0, Y0, X0 + W, Y0 + H, hex('#f8f4e8')); R.rect(X0 + W - 1, Y0, X0 + W, Y0 + H, hex('#d8d0bc'));
+    for (let k = 0; k < Math.floor(H / 2) - 3; k++) R.linea(X0 + 2, Y0 + 2 + k * 2, X0 + W - 3 - (k % 2) * 2, Y0 + 2 + k * 2, hex('#8a8478'));
+    const sx = X0 + Math.round(W / 2), sy = Y0 + H - 4; R.disco(sx, sy, sube > 0.5 ? 3 : 2, hex('#b0201c')); R.pset(sx - 1, sy - 1, hex('#e0483a')); R.pset(sx, sy, hex('#f4c81a')); R.pset(sx, sy - 1, hex('#1a3a8a'));
+    if (sube > 0.5 && t < alza + 1.0) { const k = Math.sin(t * 9) > 0; R.pset(X0 - 3, Y0 - 2, k ? hex('#fff8c0') : hex('#e0c070')); R.pset(X0 + W + 3, Y0 + 1, k ? hex('#e0c070') : hex('#fff8c0')); } }
+  // el fotógrafo, a la derecha, dispara el flash en «clear»
+  R.actor(EL.fotografoSJ, 214, 160, t, { dir: -1, sostiene: [205, 140], sorpresa: false, sonrisa: t > flash + 0.5 });
+  if (t > flash && t < flash + 0.22) { const k = (t - flash) / 0.22; R.disco(204, 139, Math.round(6 - k * 4), hex('#ffffff')); for (let a = 0; a < 8; a++) { const p = a * 0.785, d = 8 + k * 6; R.pset(Math.round(204 + Math.cos(p) * d), Math.round(139 + Math.sin(p) * d), hex('#fff8c0')); } }
+  T.tribunalDelante(R, t, o);
+};
+
+// 2 · la carta general: el sello de Colombia cae sobre la ficha del galeón y la etiqueta del precio se queda con su X
+const p2 = (t) => {
+  const se = tramo(t, c(0.254), c(0.359));
+  const o = { encuadre: 'carta', camara: 'general', sello: se };
+  const g = T.carta(R, t, o);
+  const [px, py] = g.lugares?.pecio ?? [78, 115];
+  // la ficha del galeón, en el pecio, hasta que el sello la cubre
+  if (se < 0.56) T.c_ficha(R, px, py + 1, t, { tipo: 'galeon', escala: 0.7 });
+  // la etiqueta del precio, atada con su hilo: en «never» le cae la X roja; en «sold» se desprende y se va al suelo
+  const nunca = c(0.416), cae = tramo(t, c(0.446), c(0.446) + 0.7);
+  const ex = px + 14 + Math.round(cae * 6), ey = py + 6 + Math.round(cae * cae * 30), sw = Math.round(Math.sin(t * 3) * 1);
+  if (cae < 1) { if (cae <= 0) R.linea(px + 3, py - 2, ex, ey - 1 + sw, hex('#6a5a40'));
+    R.rect(ex - 1, ey - 1 + sw, ex + 11, ey + 8 + sw, T.C.k); R.rect(ex, ey + sw, ex + 10, ey + 7 + sw, hex('#f4ead0')); R.pset(ex + 1, ey + 1 + sw, hex('#6a5a40'));
+    R.numero('$', ex + 6, ey + 7 + sw, { centro: true });
+    if (t > nunca) { const k = Math.min(1, (t - nunca) / 0.12); R.icono('X', ex + 2, ey + sw, hex('#d8202a'), T.C.k, 1); } }
+  T.cartaDelante(R, t, o);
+};
+
+// 3 · el laboratorio de Cartagena (2022): el vídeo del ROV en la pantalla; el tanque todavía vacío (o.canon false: el
+// decorado pinta el agua limpia y los dos calzos sin el cañón, que no subió hasta 2025)
+const mez = (a, b, k) => { const r0 = a & 255, g0 = (a >> 8) & 255, b0 = (a >> 16) & 255, r1 = b & 255, g1 = (b >> 8) & 255, b1 = (b >> 16) & 255;
+  return (0xff000000 | (Math.round(b0 + (b1 - b0) * k) << 16) | (Math.round(g0 + (g1 - g0) * k) << 8) | Math.round(r0 + (r1 - r0) * k)) >>> 0; };
+// el oro que aparece en el vídeo del ROV en «gold coins» (recortado a la pantalla)
+const oroEnPantalla = (t, u) => {
+  if (u <= 0) return; R.recorte([172, 48, 260, 98]);
+  const M = [[200, 88], [205, 90], [210, 87], [215, 90], [208, 92], [220, 88], [197, 91], [213, 93], [224, 91], [203, 93]];
+  for (let k = 0; k < M.length; k++) { if (k / M.length > u) break; const [x, y] = M[k]; R.disco(x, y, 2, hex('#a8822a')); R.disco(x, y - 1, 1, hex('#e0b440')); R.pset(x - 1, y - 2, hex('#f8e08a')); }
+  for (let k = 0; k < 4; k++) { const a = (t * 1.3 + k * 0.25) % 1, x = 198 + k * 8, y = 86 + (k % 2) * 4; if (a < 0.3) { const d = a < 0.15 ? 2 : 1; R.linea(x - d, y, x + d, y, hex('#fff8d0')); R.linea(x, y - d, x, y + d, hex('#fff8d0')); } }
+  // el foco del ROV que las alumbra
+  for (let y = 60; y < 98; y++) for (let x = 180; x < 240; x++) { const d = Math.hypot((x - 210) / 28, (y - 89) / 10); if (d < 1 && (x + y) % 2 === 0) { const i = y * 320 + x; R.buf[i] = mez(R.buf[i], hex('#cfe6ff'), 0.25 * (1 - d) * u); } }
+  R.recorte(null);
+};
+const p3 = (t) => {
+  const o = { encuadre: 'lab', camara: 'general', mesa: false, pantalla: 'pecio', canon: false };
+  T.cartagenaHoy(R, t, o);
+  const senala = c(0.618), oro = c(0.683);
+  oroEnPantalla(t, tramo(t, oro - 0.3, oro + 0.3));
+  // la reportera, a la izquierda, mira la pantalla y tiende el micrófono en «gold coins»
+  R.actor(EL.reporteraSJ, 153, 158, t, { dir: 1, sorpresa: t > oro && t < oro + 0.8, sostiene: t > oro ? [172, 140] : undefined });
+  // el oficial de la Armada entra y se pone bajo la pantalla; en «shows videos» la señala
+  const u = tramo(t, P3 + 0.15, senala - 0.25), xo = Math.round(lerp(250, 200, ease(u)));
+  R.actor(EL.oficialArmadaSJ, xo, 158, t, { dir: u < 1 ? -1 : 1, anda: u > 0 && u < 1, dedo: t > senala, habla: t > senala && voz(t) > 0.3 });
+  // la arqueóloga se vuelve con sorpresa al ver el oro
+  R.actor(EL.arqueologaSJ, 232, 158, t, { dir: t > oro ? 1 : -1, sorpresa: t > oro && t < oro + 1, sonrisa: t > oro + 1 });
+  // el fotógrafo, a la derecha, dispara en «gold coins»
+  R.actor(EL.fotografoSJ, 274, 158, t, { dir: -1, sostiene: [266, 139] });
+  if (t > oro && t < oro + 0.22) { const k = (t - oro) / 0.22; R.disco(265, 138, Math.round(6 - k * 4), hex('#ffffff')); }
+  T.cartagenaHoyDelante(R, t, o);
+};
+
+// 4 · el pecio a 600 m: el ROV y sus dos focos (los del decorado, apuntados con o.blanco): en «cannons» alumbran el
+// cañón y lo recorren de los extremos al centro, en «cups» se pasan a la taza y se quedan en ella; al final, la pausa
+const p4 = (t) => {
+  const fin = P5 - 0.34, tt = Math.min(t, fin);
+  const taza = c(0.856), nueva = c(0.94);
+  // «cannons» llega 0,2 s después del corte: los focos ya están en el cañón (sin moverse durante el fundido)
+  const lc = 1 - tramo(tt, taza - 0.4, taza), lt = tramo(tt, taza - 0.3, taza + 0.2);
+  // los charcos de luz que dejan los focos al pararse (en el cañón y en la taza)
+  const luces = []; if (lc > 0) luces.push([94, 155, 30, 1.8 * lc]); if (lt > 0) luces.push([160, 171, 22, 2 * lt]);
+  // adónde apuntan los dos focos: en el cañón, uno a la boca y otro al delfín, que recorren hacia el centro del tubo; en
+  // «cups» los dos se pasan a la taza y en «almost new» se estrechan sobre ella
+  const ju = ease(tramo(tt, P4 + 0.65, taza - 0.6)), ta = ease(tramo(tt, taza - 0.6, taza)), ce = ease(tramo(tt, nueva - 0.4, nueva));
+  const A = [lerp(lerp(70, 84, ju), lerp(156, 160, ce), ta), lerp(lerp(155, 156, ju), lerp(168, 172, ce), ta)];
+  const B2 = [lerp(lerp(116, 104, ju), lerp(166, 161, ce), ta), lerp(lerp(158, 158, ju), lerp(176, 174, ce), ta)];
+  const o = { encuadre: 'pecio', camara: 'general', luz: 'focos', robot: 'rov', luces, blanco: [A, B2] };
+  const gp = T.pecio(R, tt, o);
+  // el limo que levanta el ROV (FALLO DECORADO: pecio general oscurece sus nubecillas al deshacerse y, bajo los focos,
+  // se leen como bolas negras sobre el cañón): se repintan con el agua de alrededor (la media de un anillo fuera de
+  // todas ellas) y un velo de limo en trama que brilla más cuanta más luz le llega y se deshace al subir
+  { const [rx] = gp?.robot ?? [66, 58], Bf = R.buf, N = [];
+    for (let k = 0; k < 5; k++) { const u = (tt * 0.4 + k * 0.2) % 1; N.push([Math.round(rx - 20 + k * 7 + u * 10), Math.round(150 - u * 12), 2 + u * 4, u]); }
+    const fuera = (x, y) => N.every(([a, b, r]) => Math.hypot(x - a, y - b) > r + 0.8);
+    const tintes = N.map(([px, py, r]) => { let sr = 0, sg = 0, sb = 0, n = 0;
+      for (let a = 0; a < 16; a++) for (const d of [2, 4]) { const x = Math.round(px + Math.cos(a * 0.3927) * (r + d)), y = Math.round(py + Math.sin(a * 0.3927) * (r + d));
+        if (x < 0 || x > 319 || y < 0 || y > 179 || !fuera(x, y)) continue; const q = Bf[y * 320 + x]; sr += q & 255; sg += (q >> 8) & 255; sb += (q >> 16) & 255; n++; }
+      return n ? (0xff000000 | (Math.round(sb / n) << 16) | (Math.round(sg / n) << 8) | Math.round(sr / n)) >>> 0 : null; });
+    N.forEach(([px, py, r], k) => { if (tintes[k] !== null) R.disco(px, py, r + 0.5, tintes[k]); });
+    N.forEach(([px, py, r, u], k) => { const b0 = tintes[k]; if (b0 === null) return;
+      const l = (b0 & 255) * 0.3 + ((b0 >> 8) & 255) * 0.59 + ((b0 >> 16) & 255) * 0.11, vel = mez(b0, hex('#b4c2d2'), 0.12 + 0.4 * Math.min(1, l / 110)), den = (1 - u) * 0.7;
+      for (let y = Math.max(0, Math.floor(py - r)); y <= Math.min(179, py + r); y++) for (let x = Math.max(0, Math.floor(px - r)); x <= Math.min(319, px + r); x++) {
+        const d = Math.hypot(x - px, y - py) / r; if (d > 1) continue; if (BAYER[((y & 3) << 2) | (x & 3)] / 16 < den * (1 - d * 0.6)) Bf[y * 320 + x] = vel; } }); }
+  T.pecioDelante(R, tt, o);
+  // la taza «casi nueva»: destella
+  if (tt > nueva && tt < nueva + 0.6) { const k = Math.sin(Math.PI * (tt - nueva) / 0.6), d = Math.round(2 + k * 4), x = 160, y = 168;
+    for (let i = -d; i <= d; i++) { R.pset(x + i, y, hex('#ffffff')); R.pset(x, y + i, hex('#ffffff')); } R.pset(x - 1, y - 1, hex('#fff8d0')); R.pset(x + 1, y + 1, hex('#fff8d0')); }
+  if (t > fin) T.AT.pausa(R, tramo(t, fin, fin + 0.25), true);
+};
+
+// 5 · el estudio, la mesa: la moneda de oro y el terrón; el gag de la moneda negra
+const p5 = (t) => {
+  const tres = F(0.075), oro = F(0.149), frota = F(0.205), negro = F(0.262);
+  const pizarra = (R, t, [x0, y0, x1, y1]) => {
+    const n = Math.floor(tramo(t, tres, tres + 0.6) * 3 + 0.001);
+    if (n > 0) R.numero('300', Math.round((x0 + x1) / 2) - 2, y1 - 6, { n: n * 8, centro: true });
+  };
+  const o = { camara: 'mesa', pizarra };
+  const g = T.estudio(R, t, o);
+  const gx = 118, gy = 147, tx = 214, ty = 148;
+  // la moneda de oro, tumbada, brilla sola
+  T.c_moneda(R, gx, gy, t, { tipo: 'oro', escala: 3.8, inclina: 0.55, sombra: true, brillo: tramo(t, oro, oro + 0.7) });
+  // el terrón de plata negra
+  T.c_moneda(R, tx, ty, t, { tipo: 'terron', escala: 1.7, sombra: true });
+  // Atom: habla, señala la pizarra en «three centuries», el oro en «shines», y frota el terrón
+  const enTrapo = t > frota - 0.3, sucio = tramo(t, negro, negro + 0.25);
+  const pose = enTrapo ? 'sostiene' : (t > oro - 0.1 && t < oro + 0.9) ? 'senala' : (t > tres - 0.1 && t < tres + 0.9) ? 'senala' : 'quieto';
+  const dir = enTrapo ? 1 : -1;
+  const va = tramo(t, frota - 0.75, frota - 0.3), ax = Math.round(lerp(168, 180, ease(va)));
+  const r = atomHollin(ax, 150, t, { s: 2, dir, pose: va > 0 && va < 1 ? 'camina' : pose, cara: sucio > 0 ? 'sorpresa' : t > oro && t < frota ? 'sonrisa' : 'normal', habla: sucio > 0 ? 0 : voz(t) }, sucio);
+  if (enTrapo && r?.mano) { const [mx, my] = r.mano.map(Math.round), fr = t > frota && t < negro;
+    T.c_gag(R, mx + (fr ? Math.round(Math.sin(t * 22) * 3) : 0), my + 2, t, { que: 'trapo', escala: 2, dir: 1, frota: fr, negro: tramo(t, frota, negro) }); }
+  // la nube de hollín en «doesn't»
+  if (t > negro && t < negro + 0.6) { const k = (t - negro) / 0.6; for (let i = 0; i < 14; i++) { const a = i * 0.45, d = 6 + k * 18 + (i % 3) * 3; R.pset(Math.round(ax + Math.cos(a) * d), Math.round(128 + Math.sin(a) * d * 0.7), i % 2 ? hex('#2a2a30') : hex('#4a4a52')); } }
+};
+
+// 6 · ⏸ el vade de la Corte, en gris: agua de mar sobre el oro, y no pasa nada
+const p6 = (t) => {
+  const o = { encuadre: 'corte', camara: 'cerca', mano: false };
+  R.copiar(gris('p6', () => T.tribunal(R, 3, o)));
+  const noble = F(0.344), echa = F(0.36), nada = F(0.444);
+  const cx = 160, cy = 122;
+  T.c_moneda(R, cx, cy, t, { tipo: 'oro', escala: 3.4, inclina: 0.6, sombra: true, brillo: tramo(t, nada, nada + 0.6) });
+  // la coronita de «noble»
+  const cr = tramo(t, noble, noble + 0.3) * (1 - tramo(t, noble + 1.4, noble + 1.7));
+  if (cr > 0) { const y = Math.round(cy - 22 - cr * 6); R.icono('corona', cx - 7, y, hex('#f4c81a'), T.C.k, 2); if (Math.sin(t * 8) > 0.3) R.pset(cx + 8, y + 1, hex('#fff8d0')); }
+  // los charquitos de agua de mar que dejan las gotas al resbalar (el oro sigue igual)
+  for (let k = 0; k < 6; k++) { const t0 = echa + 0.15 + k * 0.3 + 0.9; if (t < t0) continue; const px = cx + 6 - k * 3 - 18 * (k % 2 ? 1 : -1), py = cy + 7 + (k % 3);
+    R.rect(px - 2, py, px + 2, py, hex('#3aa0b0')); R.pset(px - 1, py - 1, hex('#8ad8e0')); R.pset(px + 1, py - 1, hex('#bfeaf2')); }
+  // Atom entra con el frasco de agua de mar; al final lo deja en el vade y se encoge de hombros
+  const pour = t > echa && t < nada + 0.2, encoge = t > nada + 0.2, entra = tramo(t, P6 + 0.1, P6 + 0.8);
+  if (encoge) { const bx = 230, by = 126; R.rect(bx - 4, by - 14, bx + 4, by, T.C.k); R.rect(bx - 3, by - 13, bx + 3, by - 1, hex('#d8eef4')); R.rect(bx - 3, by - 5, bx + 3, by - 1, hex('#3aa0b0')); R.rect(bx - 2, by - 17, bx + 2, by - 14, T.C.k); R.rect(bx - 1, by - 16, bx + 1, by - 14, hex('#a87a40')); R.linea(bx + 5, by + 1, bx - 3, by + 1, hex('#2a3038')); }
+  const r = T.AT.atom(R, Math.round(lerp(250, 206, ease(entra))), 126, t, { s: 2, dir: -1, pose: entra < 1 ? 'camina' : encoge ? 'brazos' : 'sostiene', cara: encoge ? 'sonrisa' : pour ? 'normal' : 'sonrisa', habla: voz(t) });
+  if (!encoge && r?.mano) { const [mx, my] = r.mano.map(Math.round), inc = pour ? 1 : 0;
+    // el frasco de cristal con el agua de mar (tumbado al verter)
+    const bx = mx - 2, by = my - 4;
+    if (inc) { R.rect(bx - 13, by - 4, bx + 1, by + 5, T.C.k); R.rect(bx - 12, by - 3, bx, by + 4, hex('#d8eef4')); R.rect(bx - 11, by, bx, by + 4, hex('#3aa0b0')); R.rect(bx - 11, by, bx - 1, by, hex('#8ad8e0')); R.linea(bx - 11, by - 2, bx - 3, by - 2, hex('#ffffff'));
+      R.rect(bx - 16, by - 2, bx - 14, by + 2, T.C.k); R.rect(bx - 15, by - 1, bx - 14, by + 1, hex('#3aa0b0')); }
+    else { R.rect(bx - 3, by - 14, bx + 5, by + 1, T.C.k); R.rect(bx - 2, by - 13, bx + 4, by, hex('#d8eef4')); R.rect(bx - 2, by - 7, bx + 4, by, hex('#3aa0b0')); R.rect(bx - 2, by - 7, bx + 4, by - 7, hex('#8ad8e0')); R.linea(bx - 1, by - 12, bx - 1, by - 2, hex('#ffffff'));
+      R.rect(bx - 1, by - 17, bx + 3, by - 14, T.C.k); R.rect(bx, by - 16, bx + 2, by - 14, hex('#a87a40')); }
+    // las gotas: caen, tocan el oro, ruedan por el canto y se van
+    if (pour) for (let k = 0; k < 6; k++) { const t0 = echa + 0.15 + k * 0.3, u = (t - t0) / 0.9; if (u < 0 || u > 1) continue;
+      const fx = bx - 16, fy = by + 1, gxk = cx + 6 - k * 3, gy = cy - 4;
+      let x, y; if (u < 0.45) { const v = u / 0.45; x = lerp(fx, gxk, v); y = lerp(fy, gy, v * v); } else { const v = (u - 0.45) / 0.55; x = gxk - v * 18 * (k % 2 ? 1 : -1); y = gy + v * v * 10; }
+      const X = Math.round(x), Y = Math.round(y); R.rect(X - 1, Y - 1, X + 1, Y + 1, hex('#3aa0b0')); R.pset(X, Y - 2, hex('#3aa0b0')); R.pset(X - 1, Y - 1, hex('#ffffff')); R.pset(X + 1, Y + 1, hex('#1a6a8a')); } }
+  motas(t, 6);
+};
+
+// 7 · ⏸ bajo el agua, junto a la proa del San José: la plata se ennegrece y se pega al terrón; el oro sigue igual
+const p7 = (t) => {
+  const o = { encuadre: 'bahia', camara: 'cerca' };
+  R.copiar(gris('p7', () => { T.cartagena(R, 2, o); T.cartagenaDelante(R, 2, o); }));
+  const cae = F(0.505), sal = F(0.569), azufre = F(0.597), negra = F(0.676), pega = F(0.72);
+  const suelo = 148, xp = 158, xo = 192;
+  // la plata y el oro caen desde la superficie
+  const u1 = tramo(t, cae - 0.1, cae + 0.9), u2 = tramo(t, cae + 0.1, cae + 1.1);
+  const yp = Math.round(lerp(94, suelo, ease(u1))), yo = Math.round(lerp(94, suelo, ease(u2)));
+  // el terrón de las otras monedas, en la arena
+  T.c_moneda(R, 116, suelo, t, { tipo: 'terron', escala: 1.6, sombra: true });
+  const rueda = tramo(t, pega - 0.2, pega + 0.4), xpp = Math.round(lerp(xp, 137, ease(rueda)));
+  funde(xpp - 18, yp - 16, xpp + 18, yp + 16, tramo(t, negra - 0.9, negra + 0.2),
+    () => T.c_moneda(R, xpp, yp, t, { tipo: 'plata', escala: 3, inclina: u1 >= 1 ? 0.5 : 0.1, sombra: u1 >= 1 }),
+    () => T.c_moneda(R, xpp, yp, t, { tipo: 'negra', escala: 3, inclina: u1 >= 1 ? 0.5 : 0.1, sombra: u1 >= 1 }));
+  T.c_moneda(R, xo, yo, t, { tipo: 'oro', escala: 3, inclina: u2 >= 1 ? 0.5 : 0.1, sombra: u2 >= 1 });
+  // la sal (cristalitos blancos) y el azufre (motas amarillas) rodean a la plata
+  const ss = tramo(t, sal, sal + 0.5) * (1 - tramo(t, negra, negra + 0.6)), sa = tramo(t, azufre, azufre + 0.5) * (1 - tramo(t, negra, negra + 0.6));
+  for (let k = 0; k < 10; k++) { const a = k * 0.63 + t * 1.6, d = 16 - Math.sin(t * 3 + k) * 3;
+    if (ss > hh(k, 1, 7)) { const x = Math.round(xp + Math.cos(a) * d), y = Math.round(suelo - 4 + Math.sin(a) * d * 0.6); R.rect(x, y, x + 1, y + 1, hex('#ffffff')); R.pset(x + 1, y + 1, hex('#a8c8d0')); }
+    if (sa > hh(k, 2, 7)) { const x = Math.round(xp + Math.cos(-a * 1.2 + 1) * (d - 5)), y = Math.round(suelo - 4 + Math.sin(-a * 1.2 + 1) * (d - 5) * 0.6); R.pset(x, y, hex('#f4e040')); R.pset(x + 1, y, hex('#c8b020')); } }
+  // los anillos en la superficie al caer
+  for (const t0 of [cae - 0.1, cae + 0.1]) { const k = tramo(t, t0, t0 + 0.8); if (k > 0 && k < 1) for (let i = -Math.round(4 + k * 10); i <= 4 + k * 10; i += 2) R.pset((t0 < cae ? xp : xo) + i, 92, hex('#e8f8ff')); }
+  // Atom en la arena, a la derecha, lo señala
+  T.AT.atom(R, 224, 153, t, { s: 2, dir: -1, pose: t > sal && t < pega ? 'senala' : 'quieto', cara: t > negra ? 'sorpresa' : 'normal', habla: voz(t) });
+  motas(t, 7);
+};
+
+// 8 · ⏸ la casa de Cádiz, en gris: la porcelana al trasluz, y el agua resbala
+const p8 = (t) => {
+  const o = { encuadre: 'casa', camara: 'general' };
+  const base = gris('p8', () => T.cadiz(R, 2, o)), full = gris('p8d', () => { T.cadiz(R, 2, o); T.cadizDelante(R, 2, o); });
+  R.copiar(base);
+  const fuego = F(0.8), alza = F(0.85), gotas = F(0.92);
+  // las ascuas del brasero se encienden a color en «fired»
+  const fu = tramo(t, fuego - 0.1, fuego + 0.3) * (1 - tramo(t, alza + 0.4, alza + 1.2));
+  if (fu > 0) for (let k = 0; k < 18; k++) { const x = 238 + Math.round(hh(k, 3, 8) * 16), y = 150 - Math.round(hh(k, 4, 8) * 6 * fu) - Math.round(((t * 9 + k * 3) % 6) * fu);
+    R.pset(x, y, Math.sin(t * 11 + k) > 0 ? hex('#ffd070') : hex('#ff8a2a')); if (k % 3 === 0) R.pset(x, y + 1, hex('#e0402a')); }
+  const alto = tramo(t, alza, alza + 0.6);
+  const ax = 214, r = T.AT.atom(R, ax, 156, t, { s: 2, dir: 1, pose: alto > 0 ? 'brazos' : 'sostiene', cara: t > gotas ? 'sonrisa' : 'normal', habla: voz(t) });
+  if (r?.mano) { const [mx, my] = r.mano.map(Math.round), x = mx + 2, y = Math.round(my - 1 - alto * 4);
+    const tz = T.c_taza(R, x, y, t, { escala: 2.6, trasluz: tramo(t, alza, alza + 0.5), gotas: t > gotas, sombra: false });
+    // el frasco de agua de mar (el del vade) en la otra mano: vierte sobre la taza, y el agua resbala por fuera y gotea por el pie
+    if (t > gotas - 0.3 && r.mano1) { const [bx, by0] = r.mano1.map(Math.round), by = by0 - 6, vierte = t > gotas;
+      if (vierte) { R.rect(bx - 2, by - 4, bx + 12, by + 5, T.C.k); R.rect(bx - 1, by - 3, bx + 11, by + 4, hex('#d8eef4')); R.rect(bx - 1, by, bx + 10, by + 4, hex('#3aa0b0')); R.linea(bx, by - 2, bx + 8, by - 2, hex('#ffffff')); R.rect(bx + 13, by - 2, bx + 15, by + 2, T.C.k); R.rect(bx + 13, by - 1, bx + 14, by + 1, hex('#3aa0b0')); }
+      else { R.rect(bx - 3, by - 14, bx + 5, by + 1, T.C.k); R.rect(bx - 2, by - 13, bx + 4, by, hex('#d8eef4')); R.rect(bx - 2, by - 7, bx + 4, by, hex('#3aa0b0')); R.rect(bx - 1, by - 17, bx + 3, by - 14, T.C.k); R.rect(bx, by - 16, bx + 2, by - 14, hex('#a87a40')); }
+      const bw = (tz?.ancho ?? 13), by2 = tz?.borde ?? y - 18;
+      if (vierte) for (let k = 0; k < 7; k++) { const t0 = gotas + 0.1 + k * 0.2, u = (t - t0) / 1.0; if (u < 0 || u > 1) continue;
+        const sx = bx + 15, sy = by + 1, ex = x + bw + 1, ey = by2 + 2; let gx, gy;
+        if (u < 0.35) { const v = u / 0.35; gx = lerp(sx, ex, v); gy = sy + (ey - sy) * v * v; } else if (u < 0.75) { const v = (u - 0.35) / 0.4; gx = ex + Math.sin(v * 3) * 1; gy = lerp(ey, y + 1, v); } else { const v = (u - 0.75) / 0.25; gx = ex - 1; gy = y + 2 + v * v * 40; }
+        const X = Math.round(gx), Y = Math.round(gy); R.rect(X - 1, Y - 1, X + 1, Y + 1, hex('#3aa0b0')); R.pset(X - 1, Y - 1, hex('#ffffff')); R.pset(X + 1, Y + 1, hex('#1a6a8a')); } } }
+  delanteDe(base, full);
+  motas(t, 8);
+};
+
+const año = (t) => (t < P3 ? 2020 : 2022);
+const efectos = [[c(0.122), 'papel'], [c(0.13), 'flash'], [c(0.254) + 0.89, 'sello'], [c(0.416), 'pop'], [c(0.618) - 0.1, 'pasos'], [c(0.683), 'flash'], [c(0.778), 'zumbido'], [c(0.94), 'brillo'],
+  [P5 - 0.32, 'tapestop'], [F(0.075), 'lapiz'], [F(0.149), 'brillo'], [F(0.205), 'papel'], [F(0.262), 'chof'],
+  [F(0.344), 'pop'], [F(0.38), 'burbujas'], [F(0.444) + 0.2, 'golpecito'], [F(0.505), 'chof'], [F(0.569), 'burbujas'], [F(0.72) + 0.2, 'toc'],
+  [F(0.8), 'vapor'], [F(0.85) + 0.2, 'brillo'], [F(0.92), 'burbujas']];
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8]], { cartela: '2020', efectos, año });
+</script>
+</body>
+</html>

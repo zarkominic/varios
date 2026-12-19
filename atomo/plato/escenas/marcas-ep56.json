@@ -1,0 +1,356 @@
+{
+ "uf-gancho": {
+  "duracion": 62.556,
+  "marcas": {
+   "promesa": 0.2,
+   "promesa_fin": 6.083,
+   "desierto": 6.706,
+   "desierto_fin": 25.401,
+   "web": 25.801,
+   "web_fin": 44.681,
+   "pregunta": 45.081,
+   "pregunta_fin": 62.306
+  },
+  "voz": [
+   0.2,
+   62.306
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    6.306
+   ],
+   [
+    6.706,
+    25.401
+   ],
+   [
+    25.801,
+    44.681
+   ],
+   [
+    45.081,
+    62.306
+   ]
+  ]
+ },
+ "uf-cajas": {
+  "duracion": 44.776,
+  "marcas": {
+   "promesa": 1.5,
+   "promesa_fin": 25.818,
+   "tandas": 26.218,
+   "tandas_fin": 44.526
+  },
+  "voz": [
+   1.5,
+   44.526
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    25.818
+   ],
+   [
+    26.218,
+    44.526
+   ]
+  ],
+  "cartela": "2026"
+ },
+ "uf-tinta": {
+  "duracion": 24.933,
+  "marcas": {
+   "fijate": 0.2,
+   "fijate_fin": 24.683
+  },
+  "voz": [
+   0.2,
+   24.683
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    24.683
+   ]
+  ]
+ },
+ "uf-tremonton": {
+  "duracion": 71.314,
+  "marcas": {
+   "tremonton": 1.5,
+   "tremonton_fin": 20.56,
+   "gaviotas": 21.718,
+   "gaviotas_fin": 43.314,
+   "cia": 43.714,
+   "cia_fin": 71.064
+  },
+  "voz": [
+   1.5,
+   71.064
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    21.318
+   ],
+   [
+    21.718,
+    43.314
+   ],
+   [
+    43.714,
+    71.064
+   ]
+  ],
+  "cartela": "1952"
+ },
+ "uf-guerra": {
+  "duracion": 23.307,
+  "marcas": {
+   "fijate": 0.2,
+   "fijate_fin": 23.057
+  },
+  "voz": [
+   0.2,
+   23.057
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    23.057
+   ]
+  ]
+ },
+ "uf-apolo": {
+  "duracion": 38.967,
+  "marcas": {
+   "apolo": 1.5,
+   "apolo_fin": 20.619,
+   "flotar": 21.019,
+   "flotar_fin": 38.717
+  },
+  "voz": [
+   1.5,
+   38.717
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    20.619
+   ],
+   [
+    21.019,
+    38.717
+   ]
+  ],
+  "cartela": "1972"
+ },
+ "uf-chispas": {
+  "duracion": 25.759,
+  "marcas": {
+   "fijate": 0.2,
+   "fijate_fin": 25.509
+  },
+  "voz": [
+   0.2,
+   25.509
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    25.509
+   ]
+  ]
+ },
+ "uf-desierto": {
+  "duracion": 56.945,
+  "marcas": {
+   "agentes": 1.5,
+   "agentes_fin": 18.181,
+   "aaro": 18.581,
+   "aaro_fin": 36.726,
+   "colorado": 37.126,
+   "colorado_fin": 56.695
+  },
+  "voz": [
+   1.5,
+   56.695
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    18.181
+   ],
+   [
+    18.581,
+    36.726
+   ],
+   [
+    37.126,
+    56.695
+   ]
+  ],
+  "cartela": "2023"
+ },
+ "uf-movil": {
+  "duracion": 21.101,
+  "marcas": {
+   "fijate": 0.2,
+   "fijate_fin": 20.851
+  },
+  "voz": [
+   0.2,
+   20.851
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    20.851
+   ]
+  ]
+ },
+ "uf-sensores": {
+  "duracion": 40.063,
+  "marcas": {
+   "esferas": 1.5,
+   "esferas_fin": 24.54,
+   "infrarrojo": 24.94,
+   "infrarrojo_fin": 39.813
+  },
+  "voz": [
+   1.5,
+   39.813
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    24.54
+   ],
+   [
+    24.94,
+    39.813
+   ]
+  ],
+  "cartela": "2025"
+ },
+ "uf-humo": {
+  "duracion": 24.998,
+  "marcas": {
+   "humo": 1.5,
+   "humo_fin": 24.748
+  },
+  "voz": [
+   1.5,
+   24.748
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    24.748
+   ]
+  ],
+  "cartela": "2005"
+ },
+ "uf-aaro": {
+  "duracion": 21.86,
+  "marcas": {
+   "aaro": 0.5,
+   "aaro_fin": 21.61
+  },
+  "voz": [
+   0.5,
+   21.61
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    21.61
+   ]
+  ]
+ },
+ "uf-distancia": {
+  "duracion": 24.684,
+  "marcas": {
+   "fijate": 0.2,
+   "fijate_fin": 24.434
+  },
+  "voz": [
+   0.2,
+   24.434
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    24.434
+   ]
+  ]
+ },
+ "uf-datos": {
+  "duracion": 27.843,
+  "marcas": {
+   "dos": 0.2,
+   "dos_fin": 18.448,
+   "conclusiones": 18.848,
+   "conclusiones_fin": 27.593
+  },
+  "voz": [
+   0.2,
+   27.593
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    18.448
+   ],
+   [
+    18.848,
+    27.593
+   ]
+  ]
+ },
+ "uf-cierre": {
+  "duracion": 43.696,
+  "marcas": {
+   "acuerdas": 0.5,
+   "acuerdas_fin": 14.593,
+   "respuesta": 14.993,
+   "respuesta_fin": 33.711,
+   "pregunta": 34.111,
+   "pregunta_fin": 43.446
+  },
+  "voz": [
+   0.5,
+   43.446
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    14.593
+   ],
+   [
+    14.993,
+    33.711
+   ],
+   [
+    34.111,
+    43.446
+   ]
+  ]
+ }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ep50 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// EN-MINIATURA · ep50, la composición de siempre (escena a la izquierda, corte en diagonal, texto en blanco hueso y un
+// chibi al doble), SIN ATOM, con el nombre del tema en grande (el usuario, 27/11/2026: «en estos temas la gente va a eso»).
+// Una sola idea: en la sala del castillo de Gondar (1770), el códice etíope abierto, grande, que brilla, y James Bruce,
+// chibi al doble, que lo mira asombrado (sin corte en diagonal: así el códice se lee a 320 × 180). «BOOK OF ENOCH» en hueso y «ONLY ETHIOPIA» en oro. Lo cumple el vídeo: el gancho cuenta exactamente esto.
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi } from '/atomo/plato/kits/pixel-chibi.js';
+import { hex } from '/atomo/plato/kits/pixel-retro.js';
+import * as T from '/atomo/plato/escenas/en-comun.js';
+import { figura, grado, halo, desplazar } from '/atomo/plato/escenas/mini-chibi.js';
+import { palabra, ancho } from '/atomo/plato/escenas/gb-mini-letras.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const mez = (a, b, f) => { let r = 0; for (const sh of [0, 8, 16]) r |= (Math.round(((a >>> sh) & 255) * (1 - f) + ((b >>> sh) & 255) * f) & 255) << sh; return (0xff000000 | r) >>> 0; };
+const HUESO = hex('#f4f0e4'), SOMBRA = hex('#2a1a30');
+const dibujar = (t) => {
+  // la sala de Gondar a la luz de la tarde, sin el escriba del fondo
+  const o = { encuadre: 'corte', camara: 'sala', brilla: 0, escriba: false };
+  T.gondar(R, t, o);
+  T.gondarDelante(R, t, o);
+  // el códice etíope abierto, grande, que brilla en primer término, y Bruce al doble que lo mira asombrado
+  halo(R, 130, 132, 84, 56, '#ffe0a0', 0.7);
+  T.d_codice(R, 130, 168, { escala: 3, abierto: 1, brillo: 1, t });
+  figura(R, T.EN.bruceEN, 238, 178, t, { dir: -1, sorpresa: true }, 2);
+  grado(R, { cx: 150, cy: 120, tinte: '#060a14', f: 0.16, desde: 0.55, max: 0.7 });
+  // la franja de arriba, oscurecida hacia el borde, para que el nombre se lea de lejos sobre la sala tan cargada
+  const NOCHE = hex('#0a0810');
+  for (let y = 0; y < 86; y++) { const f = 0.72 * Math.min(1, (86 - y) / 50); for (let x = 0; x < 320; x++) R.pset(x, y, mez(R.pget(x, y), NOCHE, f)); }
+  palabra(R, 'BOOK OF ENOCH', 160 - (ancho('BOOK OF ENOCH', 4) >> 1), 12, 4, HUESO, SOMBRA);
+  palabra(R, 'ONLY ETHIOPIA', 160 - (ancho('ONLY ETHIOPIA', 3) >> 1), 48, 3, hex('#f0c860'), SOMBRA);
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>

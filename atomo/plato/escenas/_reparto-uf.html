@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reparto · ep56</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// _REPARTO-UF · hoja estática del reparto del episodio 56 (los archivos ovni), a escala 1, sobre fondo neutro: una fila por
+// grupo (1952; el Apolo 17, el sensor, 2005 y el Pentágono; la prensa y el AARO; el desierto y Colorado).
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_UF as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { hex } from '/atomo/plato/kits/pixel-retro.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const FILAS = [
+  ['newhouseUF', 'senoraNewhouseUF', 'analistaMarinaUF', 'analistaMarina2UF', 'oficinistaCiaUF', 'oficinistaCia2UF', 'secretariaCiaUF'],
+  ['schmittUF', 'cernanUF', 'evansUF', 'operadorUF', 'empleado2005UF', 'empleada2005UF', 'portavozUF'],
+  ['periodistaUF', 'periodista2UF', 'periodista3UF', 'analistaAaroUF', 'analistaAaro2UF'],
+  ['agente1UF', 'agente2UF', 'agente3UF', 'policiaUF', 'policia2UF'],
+];
+const SUELOS = [40, 85, 130, 175];
+window.__frame = async (t) => {
+  R.rect(0, 0, 319, 179, hex('#e8e4dc'));
+  FILAS.forEach((fila, f) => fila.forEach((k, i) => R.actor(EL[k], 18 + i * 42, SUELOS[f], 0, { quieto: true, parpadea: false })));
+  for (const y of SUELOS.slice(0, 3)) R.rect(0, y + 1, 319, y + 1, hex('#c8c0b0'));
+  R.presentar();
+};
+window.__listo = true;
+</script>
+</body>
+</html>

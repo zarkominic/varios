@@ -40,6 +40,7 @@ lista.
 
 ## Imagen
 
+- **Sin números en pantalla, salvo el año** (regla del usuario, 17/12/2026: «no pongas más números en los vídeos, solo el de los años, o algo importante»): la barra y las cartelas del año sí; nada de numerar personas u objetos («2 3 4 5» sobre los marineros del 54), ni repetir en pantalla la cifra que dice la voz (los «600» del medidor de profundidad, el «50 %» de un gráfico). Una cifra solo si es EL dato del episodio, una vez y sin repetirla. Para enseñar cuántos son, que se vean: tantos chibis, tantos barcos.
 - **Un plano nuevo cada 4–7 s,** con su propia composición: otro decorado, otro encuadre o un inserto de objeto.
   `medir-planos.mjs` avisa por debajo de 3,5 s y por encima de 7,2 s; un plano de 3,5–4 s solo vale como transición
   rápida (el 11 tiene alguno).
@@ -90,8 +91,43 @@ lista.
 
 ## Sonido
 
-- **Voces:** inglés `am_puck` 0,85 y español `em_santa` 0,92, igualadas a −19 dB RMS.
+- **Voces** (desde el 37): inglés Supertonic 3 `M1` a 1,05 y español ZONOS3-Mini `Rodrigo` con emoción (valence y
+  arousal a 1), igualadas a −19 dB RMS. Hasta el 36: Kokoro `am_puck` y `em_santa`.
+  El español, desde el 16, con cada frase entera de una vez y sin estirar (la «B» que eligió el usuario de oído el
+  30/10/2026: partida en las comas y estirada sonaba entrecortada). `locutar_frases.py` lo hace solo; para un episodio
+  ya montado, `revocear-otro.py` la rehace sin mover la línea de tiempo. Desde el 54, entera y sin estirar, pero pedida
+  más despacio a ZONOS3 cuando se queda corta frente al inglés (la G, abajo). En un 54 o posterior no sirven
+  `revocear-otro.py`, `revocear-zonos.py` ni `empalmar-voz.py` (no conocen la G y se paran si `linea.json` dice
+  `"sonido": "G"`): se vuelve a locutar con `locutar_frases.py`, que con la caché deja igual lo que no cambia.
 - **Música con emoción en cada escena** (`herramientas/banda.cjs`): suspense, misterio, intriga o cierre, con golpes en los momentos clave. Tiene que oírse, también en el altavoz de un móvil.
+- **Todas las melodías al mismo volumen percibido** (desde el 29/10/2026, el usuario: «hay melodías que suenan más fuertes
+  que otras»): cada ánimo se iguala en LUFS (`ANIMO` en `banda.cjs`) y un nivelador frena los picos dentro de un tramo.
+  Medido en el 15: los ánimos quedan dentro de 2 dB (antes, 4,2), la música en las pausas a unos −22 LUFS (antes −18,3,
+  casi como la voz), los golpes unos 4 dB por encima y, bajo la voz, la mediana 13,9 dB por debajo (antes 7,1). No se
+  baja más: a −26/−30 dB RMS el usuario dijo que «casi no se escucha».
+- **La mezcla que eligió el usuario de oído (la «B», 30/10/2026),** después de dos quejas con el 16 («la música aún
+  molesta y los sfx están muy fuertes»): en el montaje (`montar-largo.sh`) la música baja 9 dB sobre su nivel de
+  `banda.cjs`, deja hueco a la voz (−5 dB en 2,5 kHz) y casi desaparece cuando habla el narrador (umbral 0,02, razón
+  10); los efectos bajan 6 dB y la voz también los aparta (umbral 0,05, razón 3). No se toca sin preguntar: es canon.
+  Las cifras de efectos de abajo se miden sobre `efectos.wav` antes del montaje; lo que se oye queda 6 dB más bajo y
+  más bajo aún bajo la voz.
+- **La G (canon desde el 54; el usuario, 13/12/2026, de oído entre siete muestras del 53, A–G: «Déjala para
+  siguientes»).** Llegó tras su queja con la pista española del 53: «para, arranca», «parece que se acerca al micro, como
+  que se acopla por volumen». El 53 y los anteriores se quedan como están; las herramientas la ponen solas desde el 54
+  (por el `numero` de `guion.json`, `atomo/herramientas/sonido_g.py`). Tres cambios sobre lo de arriba:
+  - **la voz española pausada:** cada párrafo que dura menos que su inglés se pide a ZONOS3 más despacio
+    (`--speaking-rate`, calibrado párrafo a párrafo, sin pasar nunca de la duración inglesa ni ir más rápido que su
+    ritmo natural, ni por debajo de 14,4 bytes/s), y luego el **retiempo** reparte el silencio que sobra entre sus
+    pausas de oración (`retiempo.py`). En el 53: huecos de 3,25 / 1,86 / 2,65 s en vez de 7,8 / 3,4 / 5,1 / 8,4, y el
+    español a 0,93 s de media del dibujo;
+  - **la música** a −7,7 dB sobre su nivel de `banda.cjs` (antes −9) y su compresor con release 2000 ms (antes 700):
+    vuelve despacio en las pausas. Lo demás de la mezcla, igual (hueco a 2,5 kHz, umbral 0,02, razón 2,5, attack 15; los
+    efectos, igual; el limitador a −6 dBFS);
+  - **el final lineal:** loudnorm en dos pasadas sobre la pista entera, una ganancia constante (`sonido_g.py final`),
+    en vez del de una pasada, que subía y bajaba la mezcla sola. En el 53, +2,86/+2,87 dB, −14,0 LUFS, −3,1 dBTP el mp3 y
+    −2,5 el AAC, LRA 6,3/2,6 [Seguro].
+  Lo que no arregla: la música sigue cayendo ~13 dB en 100 ms cuando vuelve la voz, y la música sola (huecos y
+  pasajes sin voz) queda 3–4 dB por debajo de la de hoy.
 - **Música continua:** nunca se corta ni vuelve a empezar en un cambio de escena ni en una cartela de año. Las escenas
   seguidas con el mismo ánimo suenan como un tramo, hay un lecho grave de principio a fin y cada cartela tiene su
   transición. Se mide: en los cambios de año la música baja como mucho 7,5 dB (el 11: 2,0–6,7), nunca al silencio.
@@ -104,7 +140,9 @@ lista.
   por debajo una mediana de 15,6 dB en inglés y 14,9 en español, con un p10 de 8,3 y 8,5 (vale entre 13,5 y 19, con un
   p10 de 6 o más). Todo se mide en las dos
   pistas, porque el usuario oyó efectos altos solo en el español del 10.
-- **Nivel final de las dos pistas:** −14 LUFS (±0,5), con el pico por debajo de −0,5 dBFS.
+- **Nivel final de las dos pistas:** −14 LUFS (±0,5), con el pico por debajo de −0,5 dBFS. Desde el 54 (la G), con una
+  ganancia constante en toda la pista (el final lineal); `montar-largo.sh` deja lo que hizo en `<ep>/final-en.json` y
+  `final-es.json` (`normalizacion` tiene que ser `linear`; si sale el respaldo, lo avisa).
 - **Todo se mide con una orden,** que sale con 1 si algo no cumple:
   `$VOZ/venv/bin/python atomo/herramientas/medir-sonido.py atomo/build/largo/<ep> episodios/<carpeta>/escenas.json --video … --pista …`.
   `producir.sh` la ejecuta al final.
@@ -115,6 +153,9 @@ lista.
   - en un signo, o delante de «que», «y», «that», «until»…;
   - nunca detrás de «de», «la», «the»….
 - **Sin solapes;** cada subtítulo dura al menos 1 s y se lee a 20 caracteres por segundo como mucho.
+- **Con la G (desde el 54),** cada subtítulo español empieza en su primera palabra ya retiempada (`locutar_frases.py`
+  lo coloca por las palabras; repartido por letras, tras una pausa alargada salía hasta 1,25 s antes de la voz). Si un
+  trozo se dice a más de 20 car/s, se adelanta él o se retrasa el siguiente lo justo; si pasa de 0,12 s, lo avisa.
 
 ## Narración
 

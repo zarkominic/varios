@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ep53 · Short 2 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// AM-SHORT2-MINIATURA · ep53, vertical (Bucéfalo: el caballo que tenía miedo de su sombra): lo que cuenta va en la
+// columna central (x 110–210, lo que queda en 9:16). La llanura de Pela de tarde (pela 'llanura' cerca), el sol bajo
+// arriba a la izquierda de la columna; Alejandro niño, al doble, montado en el caballo negro, al doble, de cara al sol,
+// y la SOMBRA larga de los dos que cae detrás, hacia abajo a la derecha. Sin palabras, sin Atom.
+import * as T from '/atomo/plato/escenas/am-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { b_caballo } from '/atomo/plato/escenas/te-comun.js';
+import { grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+const { R } = await T.preparar('am-pela');
+const TM = 1.2;
+const VACIO = 0x01020304;
+let tmp = null;
+// el caballo negro con el niño encima, dibujado a 1:1 en un búfer aparte y copiado al doble con su sombra larga
+const jinete = (x, ySuelo, t, s = 2) => {
+  if (!tmp) tmp = R.nuevo();
+  const prev = R.usar(tmp); tmp.fill(VACIO);
+  const FX = 160, FY = 120, dir = -1;
+  b_caballo(R, FX, FY, t, { dir, color: '#1c1a22', crin: '#0a0a10', quieto: true });
+  R.actor(EL.alejandroNinoAM, FX + 1 - 7, FY - 19 + 7, t, { dir, quieto: true, sonrisa: true });
+  R.usar(prev);
+  const B = R.buf, ox = x - FX * s, oy = ySuelo - FY * s, SOMBRA = (c) => { let r = 0; for (const sh of [0, 8, 16]) r |= (Math.round(((c >>> sh) & 255) * 0.42) & 255) << sh; return (0xff000000 | r) >>> 0; };
+  // la sombra: cada píxel del jinete se proyecta hacia la derecha y abajo, según su altura (el sol está a la izquierda)
+  const hecho = new Set();
+  for (let y = 0; y < 180; y++) for (let xx = 0; xx < 320; xx++) { if (tmp[y * 320 + xx] === VACIO) continue;
+    const hg = (FY - y) * s, X0 = ox + xx * s, xs = Math.round(X0 + hg * 1.4), ys = Math.round(ySuelo + 1 + hg * 0.16);
+    for (let i = 0; i < s; i++) for (let j = 0; j < 2; j++) { const X = xs + i, Y = ys + j, k = Y * 320 + X; if (X < 0 || X > 319 || Y < 0 || Y > 179 || hecho.has(k)) continue; hecho.add(k); B[k] = SOMBRA(B[k]); } }
+  for (let y = 0; y < 180; y++) for (let xx = 0; xx < 320; xx++) { const c = tmp[y * 320 + xx]; if (c === VACIO) continue;
+    for (let j = 0; j < s; j++) for (let i = 0; i < s; i++) { const X = ox + xx * s + i, Y = oy + y * s + j; if (X >= 0 && X < 320 && Y >= 0 && Y < 180) B[Y * 320 + X] = c; } }
+};
+const dibujar = (t) => {
+  const o = { encuadre: 'llanura', camara: 'cerca', luz: 'tarde', sol: [130, 58] };
+  T.pela(R, t, o);
+  halo(R, 130, 58, 60, 50, '#ffd890', 0.25);
+  jinete(166, 148, t, 2);
+  T.pelaDelante(R, t, o);
+  grado(R, { cx: 160, cy: 100, rx: 120, ry: 120, tinte: '#1a0c04', f: 0.10, desde: 0.6, max: 0.55 });
+};
+window.__frame = async () => { dibujar(TM); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>
