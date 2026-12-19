@@ -99,6 +99,9 @@ lista.
   más despacio a ZONOS3 cuando se queda corta frente al inglés (la G, abajo). En un 54 o posterior no sirven
   `revocear-otro.py`, `revocear-zonos.py` ni `empalmar-voz.py` (no conocen la G y se paran si `linea.json` dice
   `"sonido": "G"`): se vuelve a locutar con `locutar_frases.py`, que con la caché deja igual lo que no cambia.
+- **Sin «tin tin tin» ni celesta (canon desde el 56, el usuario, 19/12/2026: «no me gustan los tin tin tin de la banda, lo
+  hace menos instrumental», para todos los episodios):** en `plan.py`, la `paleta` de `BANDA` lleva siempre
+  `'color': 'arpa'` (los arpegios, con el arpa grabada y una octava más grave).
 - **Música con emoción en cada escena** (`herramientas/banda.cjs`): suspense, misterio, intriga o cierre, con golpes en los momentos clave. Tiene que oírse, también en el altavoz de un móvil.
 - **Todas las melodías al mismo volumen percibido** (desde el 29/10/2026, el usuario: «hay melodías que suenan más fuertes
   que otras»): cada ánimo se iguala en LUFS (`ANIMO` en `banda.cjs`) y un nivelador frena los picos dentro de un tramo.

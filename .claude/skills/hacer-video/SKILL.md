@@ -75,9 +75,11 @@ ahorrar tiempo bajarlo por ninguna circunstancia».
 - **La música con instrumentos sampleados (canon desde el 44, elegido de oído por el usuario el 20/11/2026):** en
   `plan.py`, `BANDA` lleva `'sampleado': True` y una `'paleta'` propia del episodio (qué instrumento hace de solista, de
   color, de metal, de aire…; los nombres, en `atomo/herramientas/sonido/tramo_sf.py`). Dos episodios seguidos no
-  repiten solista. **El «tin tin tin» es siempre una celesta** (el usuario, 20/11/2026: «no uses el sonidito ese que
-  suena como un tin tin tin», y 21/11/2026: «cuando tengas sonidos con tin tin tin, usa celesta como instrumento»): los
-  arpegios agudos (el papel «color») los toca la celesta, fijo en `tramo_sf.py`; el resto de campanitas sigue prohibido
+  repiten solista. **Sin «tin tin tin»: desde el 56, ni celesta** (el usuario, 19/12/2026, con la muestra del 56: «no me
+  gustan los tin tin tin de la banda, lo hace menos instrumental», y para todos los episodios: «Todos»). La `paleta` de
+  `plan.py` lleva SIEMPRE `'color': 'arpa'`: los arpegios (el papel «color») los toca el arpa grabada, una octava más
+  grave, en el registro medio. Sin esa clave, `tramo_sf.py` sigue con la celesta (así suenan igual los episodios hasta
+  el 55, de cuando el usuario pidió que el «tin tin tin» fuera una celesta, 20–21/11/2026). El resto de campanitas sigue prohibido
   (glockenspiel, caja de música, campanas, vibráfono, kalimba, marimba: `tramo_sf.py` lo rechaza). Hace falta `fluidsynth` y `fluid-soundfont-gm` (`comprobar-entorno.sh` lo mira). Con los instrumentos
   sintetizados «siempre es casi igual» (el usuario).
 - **Los instrumentos, grabados de verdad (canon desde el 46, elegido de oído por el usuario el 22/11/2026: «me gusta la

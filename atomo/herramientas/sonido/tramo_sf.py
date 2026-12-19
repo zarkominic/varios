@@ -39,8 +39,8 @@ PAL.update(A.get('paleta') or {})
 # sonido y el 21/11/2026 precisó que, cuando lo haya, sea una CELESTA. Así que «color» es siempre la celesta, y el resto
 # de campanitas sigue prohibido: ni glockenspiel, ni caja de música, ni campanas, ni vibráfono, ni kalimba, ni marimba
 # El 19/12/2026 (ep56), con la muestra en Fa# lidio, el usuario: «no me gustan los tin tin tin de la banda, lo hace menos
-# instrumental». Desde entonces un episodio puede pedir otro instrumento para «color» en su paleta (p. ej. 'arpa'): sin él,
-# sigue la celesta (los episodios anteriores suenan igual). Con otro instrumento, los arpegios bajan una octava, al
+# instrumental», y lo hizo canon para todos los episodios: «Todos»). Desde el 56, la paleta de cada episodio lleva
+# 'color': 'arpa'; sin esa clave sigue la celesta, para que los episodios hasta el 55 suenen igual. Con otro instrumento, los arpegios bajan una octava, al
 # registro medio, para que no suenen a campanita.
 COLOR_PEDIDO = (A.get('paleta') or {}).get('color')
 PAL['color'] = COLOR_PEDIDO if COLOR_PEDIDO and COLOR_PEDIDO != 'celesta' else 'celesta'
