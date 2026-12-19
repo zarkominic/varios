@@ -51,10 +51,30 @@ import { estudio as estudioHM } from '/atomo/plato/escenas/hm-comun.js';
 // Se borra con el verde de la pizarra antes de lo que la escena dibuje en ella (o.pizarra); el resto, igual.
 export function estudio(R, t, o = {}) {
   const pizarra = o.pizarra;
-  return estudioHM(R, t, { ...o, pizarra: (R2, t2, r) => {
+  const r = estudioHM(R, t, { ...o, pizarra: (R2, t2, r) => {
     if ((o.camara ?? 'general') === 'general') for (let y = 33; y <= 40; y++) for (let x = 116; x <= 131; x++) R2.pset(x, y, ((x * 7 + y * 13) % 11) < 1 ? hex('#223a2e') : hex('#2c4a3a'));
     if (pizarra) pizarra(R2, t2, r);
   } });
+  if (o.encuadre === 'consulta' && o.camara === 'escritorio') u_paredCalma(R);
+  return r;
+}
+// el despacho de la máquina de escribir (consulta/escritorio): arriba a la derecha (la zona de Atom, x ≥ 270, y ≤ 47,
+// sobre la moldura de y 48) el papel pintado de rombos se apaga hasta quedar como una pared lisa de yeso entelado: el
+// dibujo, al 15 % de su contraste; una textura suave de grano y la luz cálida del plafón del techo que baja desde
+// arriba. La transición es radial desde el techo (centro x 302; plena hasta ≈ 44 px, nula a ≈ 86 px), como el lavado de
+// luz de una lámpara sobre la pared, sin borde, para que no se lea como un parche.
+const u_mezcla = (a, b, u) => { const r = (a & 255) + ((b & 255) - (a & 255)) * u, g = ((a >> 8) & 255) + (((b >> 8) & 255) - ((a >> 8) & 255)) * u, bl = ((a >> 16) & 255) + (((b >> 16) & 255) - ((a >> 16) & 255)) * u; return (0xff000000 | (Math.round(bl) << 16) | (Math.round(g) << 8) | Math.round(r)) >>> 0; };
+const U_PARED = [hex('#9a8c52'), hex('#a89a5a'), hex('#b4a666'), hex('#c4b878'), hex('#d4c88c')];
+function u_paredCalma(R) {
+  const B = R.buf;
+  for (let y = 0; y <= 47; y++) for (let x = 219; x < 320; x++) {
+    const d = Math.max(0, Math.min(1, (Math.hypot((x - 302) / 1.2, y) - 44) / 42)), w = (1 - d * d * (3 - 2 * d)) * (y > 45 ? 0.7 : 1); if (w <= 0.01) continue;
+    // la luz del plafón: más clara arriba y hacia x 296, con su caída tramada; y el grano del yeso
+    const luz = Math.max(0, 1 - Math.hypot((x - 296) / 46, (y + 6) / 40)), g = (h(x >> 1, y >> 1, 931) - 0.5) * 0.5 + (h(x, y, 932) - 0.5) * 0.4;
+    const f = 1.2 + luz * 2.2 + g + ((x * 3 + y * 5) % 4 === 0 ? 0.25 : 0);
+    const base = U_PARED[Math.max(0, Math.min(4, Math.floor(f)))], i = y * 320 + x;
+    B[i] = u_mezcla(B[i], base, 0.85 * w);
+  }
 }
 
 const pal = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, hex(v)]));
@@ -574,7 +594,8 @@ export function c_telefono52(R, x, y, t, o = {}) {
 //     Cámara 'cerca': LA BASE DEL COHETE, a escala grande: la primera etapa (x 176–256) con su dibujo blanco y negro,
 //     los costillares, la escarcha del oxígeno líquido (y copos de hielo que caen), las aletas, los cinco motores; la
 //     plataforma de lanzamiento (cubierta y 122–138, frente y 138–156, el hueco de la llama), los mástiles de servicio
-//     de la cola, la torre roja a la izquierda (x 30–96) con sus brazos (y 40 y 80) que se retiran, y el suelo de
+//     de la cola, la torre roja a la izquierda (x 30–96, con su cima en y 36 y la grúa de martillo encima, en y 29–34:
+//     nada de la torre en la barra del año) con sus brazos (y 40 y 80) que se retiran, y el suelo de
 //     hormigón con charcos y la tubería del diluvio. Con o.despega: el chorro de agua, la llamarada que revienta por los
 //     lados y el humo que llena el cuadro mientras el cohete sube. Suelo y 176 (x 14–70 libre; el resto, la rampa).
 //   'cabina' (por omisión): DENTRO DEL MÓDULO DE MANDO: el panel de mandos gris en tres caras, lleno de relojes
@@ -664,11 +685,17 @@ export function apoloDelante(R, t, o = {}) {
 //       tierra baja hasta los pies de los agentes; a la derecha, una valla de alambre que se aleja y un árbol de Josué; al
 //       fondo, una carretera con coches que pasan con los faros encendidos, postes de la luz detrás de la camioneta, una
 //       planta rodadora que cruza de vez en cuando. Suelo y 154 para los agentes, libres x 100–268.
-//     Cámara 'cerca': OTRA COLINA Y OTRO EQUIPO: la cresta de una loma (y ≈ 146) y UNA ROCA GRANDE de arenisca a la
-//       derecha (x 180–320, pie en y 154) con facetas de luz y sombra, juntas de estrato, una grieta, liquen y una lagartija que hace flexiones;
-//       un enebro retorcido a la izquierda; el cielo grande a la izquierda con la luz (r.luz [100, 60]); al fondo, en
-//       otra loma, EL SEGUNDO EQUIPO en pequeño (su camioneta con los faros y dos figuras, una levanta el brazo) y la
-//       linterna del tercero que parpadea en el valle. Los agentes, delante de la roca: suelo y 160, x 104–262.
+//     Cámara 'cerca': OTRA COMPOSICIÓN, OTRA HORA: CONTRAPICADO DESDE EL SUELO, diez minutos más tarde. El horizonte bajo
+//       (y 150) y el cielo grande y más hondo, con el sol ya escondido tras la roca y sus RAYOS CREPUSCULARES en abanico;
+//       las nubes en otras bandas. A la derecha, LA ROCA de arenisca alta (x 214–320, cima y ≈ 64, pie en y 156) A
+//       CONTRALUZ, oscura con el filo encendido, y la lagartija que hace flexiones en su lomo; a la izquierda, EL POSTE DE
+//       LA LUZ de madera, de cerca y enorme (x 60–64, de y 52 al suelo), con la cruceta, los aisladores de vidrio que
+//       brillan y el transformador; su cable baja hasta el poste lejano junto a la roca, con CUATRO PÁJAROS POSADOS que se
+//       atusan y, cada tanto, salen volando y vuelven; el enebro en silueta abajo a la izquierda; en el horizonte, EL
+//       SEGUNDO EQUIPO en pequeño (la camioneta con los faros, dos figuras) y la linterna del tercero; la cresta de tierra
+//       con el canto encendido, piedras, matas y huellas de botas. La luz, en r.luz [100, 60]. Los agentes, en la cresta:
+//       suelo y 160, x 104–262 (la roca empieza en x 214). De noche (el cierre), el mismo encuadre con el cielo de noche
+//       y la Vía Láctea, sin los rayos.
 //   'sensores': DOS SENSORES EN DOS LOMAS que apuntan a la misma luz (r.luz [170, 50]): a la izquierda, LA CÁMARA en su
 //     trípode con su piloto rojo de grabación, una mesa plegable con un portátil encendido y el cable por el suelo (loma
 //     izquierda, cima plana y 132, x 20–92); a la derecha, EL RADAR en su remolque (un plato que mira a la luz, la barra
@@ -676,7 +703,11 @@ export function apoloDelante(R, t, o = {}) {
 //     MIRA (la de la cámara, amarilla; la del radar, turquesa; con guiones que avanzan) se dibujan desde cada sensor
 //     hasta la luz (hasta 0,85) y SE CRUZAN EN ELLA: un punto blanco con una onda (de 0,85 a 1). o.uno true: SOLO LA
 //     CÁMARA (la loma derecha, vacía) y su línea pasa por la luz y SIGUE Y SIGUE hasta el borde del cielo sin cruzarse
-//     con nada. En el valle, una liebre que cruza a saltos de vez en cuando.
+//     con nada. En el valle, una liebre que cruza a saltos de vez en cuando. De noche, en la cámara 'general', además: LA
+//     LUNA CRECIENTE (238, 28) con su halo, nubes de tres tonos más densas con el lomo plateado, cuatro murciélagos; en el
+//     suelo, manchas de arena y matorral, rodadas y huellas de botas, el cable del generador hasta su caja de empalmes,
+//     sacos terreros, la silla y la nevera del operador, BALIZAS ámbar a los dos lados del camino que parpadean en cadena
+//     y DOS FOCOS en su mástil (x 24 y 306) con su charco de luz en el suelo y las polillas.
 //     Cámara 'general': la de arriba. Cámara 'cerca': LA CÁMARA DE LA LOMA IZQUIERDA DE CERCA (otra composición): la
 //       cámara grande en su trípode (x 40–92, pie en y 167) con el objetivo hacia arriba a la derecha, su pantallita que
 //       muestra la luz, el piloto rojo y el cable hasta su maleta; la cresta de la loma (y ≈ 150) cae a la derecha y deja
@@ -738,7 +769,8 @@ export function desiertoDelante(R, t, o = {}) {
 // asfalto con parches, la línea amarilla doble, un charco que refleja las luces, la alcantarilla que echa vapor y hojas
 // que arrastra el viento; una camioneta aparcada a la derecha. EL COCHE PATRULLA (un todoterreno blanco y negro, con la
 // estrella sin letras en la puerta) aparcado a la izquierda (x 40–110), con los faros encendidos sobre el asfalto y el
-// puente de luces: rojo y azul a destellos que TIÑEN las paredes, la acera y el suelo. o.luces 0–1: las LUCES en el cielo
+// puente de luces: rojo y azul a destellos que TIÑEN las paredes, la acera y el suelo con una caída radial y tramada desde
+// cada lámpara del puente (la roja a la izquierda, la azul a la derecha), sin bordes rectos. o.luces 0–1: las LUCES en el cielo
 // (tres puntos ámbar con su halo que se mueven despacio sobre los tejados, a la derecha del centro: x 190–255, y 24–44);
 // con ellas, un vecino se asoma a una ventana de la librería. o.sirena false: el puente de luces apagado (sin tinte).
 // Los policías van en la calzada, suelo y 154 (libre x 112–236; la camioneta empieza en x 246).
@@ -774,10 +806,11 @@ export function calle(R, t, o = {}) {
   // el coche patrulla y el tinte rojo y azul de sus luces en todo lo que tiene cerca
   f_patrulla(R, 40, 152, t, ir, ib);
   if (ir + ib > 0) {
-    const P = F.p, RO = hex('#ff3048'), AZ = hex('#3060ff');
-    for (let y = 40; y < 180; y++) for (let x = 0; x < 262; x++) {
-      const i = y * 320 + x, w = P[i]; if (w < 0.03) continue;
-      const q = f_um(x, y), ar = Math.floor(w * ir * (x < 76 ? 0.66 : 0.48) * 6 + q) / 6, ab = Math.floor(w * ib * (x > 76 ? 0.66 : 0.48) * 6 + q) / 6;
+    // la caída es radial y tramada (ocho niveles con la trama de Bayer), así que el tinte se deshace con la distancia
+    const P = F.p, PR = F.pr, PB = F.pb, RO = hex('#ff3048'), AZ = hex('#3060ff');
+    for (let y = 40; y < 180; y++) for (let x = 0; x < 240; x++) {
+      const i = y * 320 + x; if (P[i] < 0.02) continue;
+      const q = f_um(x, y), ar = Math.floor(PR[i] * ir * 0.6 * 8 + q) / 8, ab = Math.floor(PB[i] * ib * 0.6 * 8 + q) / 8;
       let c = B[i]; if (ar > 0) c = f_mez(c, RO, ar); if (ab > 0) c = f_mez(c, AZ, ab); B[i] = c;
     }
   }
@@ -796,7 +829,8 @@ const V_CALLE = { calle: { general: { col: ['#141830', '#5a3a2a'], geo: { suelo:
 export function calleDelante(R, t, o = {}) {
   const [ir, ib] = o.sirena === false ? [0, 0] : f_destellos(t);
   if (o.camara === 'cerca') { for (let k = 0; k < 2; k++) { const u = (t * 0.09 + k * 0.5) % 1, x = Math.round(h(k, 4, 571) * 80 + (k ? 224 : 8) + Math.sin(t + k) * 6), y = Math.round(-10 + u * 200); f_bokeh(R, x, y, 5, k ? FC.hojaN : FC.hojaR, 0.5); } return; }
-  if (ir + ib > 0) for (let y = 126; y <= 156; y++) for (let x = 100; x <= 236; x++) { const w = Math.max(0, 1 - Math.hypot(x - 76, (y - 123) * 1.25) / 178) ** 1.6 * 0.5, q = f_um(x, y);
+  // (la misma caída radial que el tinte del decorado, y que se apaga en rampa hacia los bordes de la franja: sin cantos)
+  if (ir + ib > 0) for (let y = 126; y <= 156; y++) for (let x = 100; x <= 236; x++) { const bx = Math.min(1, (x - 100) / 26, (236 - x) / 26, (y - 126) / 10, (156 - y) / 6), w = Math.max(0, 1 - Math.hypot(x - 76, (y - 121) * 1.3) / 150) ** 2.2 * 0.5 * bx * bx, q = f_um(x, y);
     if (q < w * ir * 0.9) R.pset(x, y, f_mez(R.pget(x, y), hex('#ff3048'), 0.22)); else if (q < w * ib) R.pset(x, y, f_mez(R.pget(x, y), hex('#3060ff'), 0.22)); }
   // el parquímetro de primer plano
   const { rect, pset } = R, sil = hex('#0a0b10'), filo = ir > ib ? hex('#7a2a3a') : hex('#2a3a7a');
@@ -5055,16 +5089,28 @@ function d_fondoDespegueCerca(R) {
   }
   const soloCielo = n.slice();
   // los haces de dos focos que cruzan el cielo
-  for (const [x0, xa, xb] of [[0, 120, 150], [320, 250, 284]]) poligono([[x0, 124], [xa, 0], [xb, 0]], (x, y) => { const p = R.pget(x, y); return b4(x, y) < 0.22 * (y / 124 + 0.3) * (1 - r_calmaEsquina(x, y)) ? d_mix(p, AP.foco, 0.22) : p; });
+  // (el haz se apaga antes de llegar arriba: la barra del año queda limpia)
+  for (const [x0, xa, xb] of [[0, 120, 150], [320, 250, 284]]) poligono([[x0, 124], [xa, 0], [xb, 0]], (x, y) => { const p = R.pget(x, y); return b4(x, y) < 0.22 * (y / 124 + 0.3) * (1 - r_calmaEsquina(x, y)) * Math.max(0, Math.min(1, (y - 22) / 24)) ? d_mix(p, AP.foco, 0.22) : p; });
   // la torre de servicio: dos pilares, vigas cada 16 px y cruces en aspa; el ascensor con su cabina iluminada; roja,
   // alumbrada desde abajo y oscura arriba
-  const tono = (x, y) => { const g = y / 124 + (b4(x, y) - 0.5) * 0.3; return g > 0.72 ? AP.torreL : g > 0.45 ? AP.torre : g > 0.2 ? AP.torreS : AP.torreSS; };
-  for (let y = 0; y < 124; y++) { for (const x0 of [30, 92]) for (let x = x0; x < x0 + 4; x++) pset(x, y, x === x0 + 1 ? tono(x, y + 20) : tono(x, y)); }
-  for (let y = 4; y < 124; y += 16) { rect(30, y, 95, y + 2, AP.torreSS); linea(30, y, 95, y, tono(60, y + 10)); linea(34, y + 3, 92, y + 15, tono(60, y)); linea(92, y + 3, 34, y + 15, tono(61, y)); }
-  rect(56, 0, 70, 123, AP.torreSS); for (let y = 2; y < 124; y += 4) { linea(56, y, 70, y, AP.torreS); pset(56, y + 1, tono(56, y)); pset(70, y + 1, tono(70, y)); }
+  // LA CIMA DE LA TORRE SE VE (y 36): la grúa de martillo encima (pluma en y 30–34), con su contrapeso, la cabina y el gancho; por encima,
+  // solo cielo, para que nada de la torre entre en la barra del año (x 20–170, y 0–20)
+  const TT = 36, tono = (x, y) => { const g = y / 124 + (b4(x, y) - 0.5) * 0.3; return g > 0.72 ? AP.torreL : g > 0.45 ? AP.torre : g > 0.2 ? AP.torreS : AP.torreSS; };
+  for (let y = TT; y < 124; y++) { for (const x0 of [30, 92]) for (let x = x0; x < x0 + 4; x++) pset(x, y, x === x0 + 1 ? tono(x, y + 20) : tono(x, y)); }
+  for (let y = TT + 6; y < 124; y += 16) { rect(30, y, 95, y + 2, AP.torreSS); linea(30, y, 95, y, tono(60, y + 10)); linea(34, y + 3, 92, y + 15, tono(60, y)); linea(92, y + 3, 34, y + 15, tono(61, y)); }
+  rect(56, TT, 70, 123, AP.torreSS); for (let y = TT + 2; y < 124; y += 4) { linea(56, y, 70, y, AP.torreS); pset(56, y + 1, tono(56, y)); pset(70, y + 1, tono(70, y)); }
   rect(58, 60, 68, 72, hex('#3a3a46')); rect(59, 62, 67, 66, AP.ventanaN); rect(58, 60, 68, 60, AP.cohS);
-  for (let y = 10; y < 124; y += 22) { rect(96, y, 98, y + 6, AP.cohSS); linea(98, y, 98, y + 6, AP.cohM); }   // las tuberías y válvulas
-  linea(100, 0, 100, 123, AP.cohSS); linea(103, 0, 103, 123, hex('#4a4a6a'));
+  for (let y = TT + 10; y < 124; y += 22) { rect(96, y, 98, y + 6, AP.cohSS); linea(98, y, 98, y + 6, AP.cohM); }   // las tuberías y válvulas
+  linea(100, TT, 100, 123, AP.cohSS); linea(103, TT, 103, 123, hex('#4a4a6a'));
+  // la azotea: la barandilla y el remate de la celosía; la grúa de martillo (pluma de celosía de x 24 a 122, y 24–28),
+  // el contrapeso a la izquierda, la cabina con su ventanilla encendida y el cable con el gancho que cuelga
+  rect(28, TT - 1, 105, TT + 1, AP.torreSS); linea(28, TT - 1, 105, TT - 1, AP.torreS); for (let x = 30; x < 105; x += 5) pset(x, TT - 2, AP.torreS); linea(28, TT - 3, 105, TT - 3, AP.torreSS);
+  rect(60, TT - 6, 66, TT - 2, AP.torreSS); linea(60, TT - 6, 66, TT - 6, AP.torreS);
+  const JY = TT - 6;   // la pluma de la grúa (y 30–34)
+  rect(24, JY, 122, JY, AP.torreS); rect(24, JY + 4, 122, JY + 4, AP.torreSS); for (let x = 24; x < 122; x += 4) { linea(x, JY + 4, x + 2, JY, AP.torreSS); linea(x + 2, JY, x + 4, JY + 4, AP.torreSS); }
+  rect(24, JY - 1, 36, JY + 3, hex('#3a3a46')); rect(24, JY - 1, 36, JY - 1, AP.cohS); for (let x = 26; x < 36; x += 3) pset(x, JY + 1, AP.cohSS);
+  rect(66, JY - 2, 72, JY + 3, AP.torreSS); rect(67, JY - 1, 71, JY + 1, hex('#5a4a3a')); pset(70, JY, AP.ventanaN); linea(66, JY - 2, 72, JY - 2, AP.torreS);
+  linea(114, JY + 5, 114, JY + 22, AP.cohSS); rect(112, JY + 22, 116, JY + 24, AP.cohS); pset(116, JY + 25, AP.cohSS); pset(116, JY + 26, AP.cohS);
   // la plataforma móvil: la cubierta de chapa con su junta, el hueco de la llama, el frente con costillas y remaches
   for (let y = 122; y < 138; y++) for (let x = 0; x < 320; x++) { const g = (y - 122) / 16; let c = b4(x, y) < 0.4 + g * 0.4 ? AP.horm : AP.hormL; if (x % 24 === 0 || y === 129) c = AP.hormS; if (y === 122) c = AP.hormL; pset(x, y, c); }
   poligono([[180, 123], [252, 123], [258, 131], [174, 131]], AP.hormSS); linea(174, 131, 258, 131, AP.hormS);
@@ -5128,7 +5174,7 @@ function d_despegueCerca(R, t, o) {
   if (luz <= 0.001) P.set(F.n); else for (let y = 0, i = 0; y < 180; y++) for (let x = 0; x < 320; x++, i++) P[i] = b4(x, y) < luz ? F.l[i] : F.n[i];
   for (let k = 0; k < 40; k++) { const x = Math.floor(h(k, 1, 90) * 320), y = Math.floor(h(k, 2, 90) * 110), i = y * 320 + x; if (F.cielo[i] && r_calmaEsquina(x, y) < 0.2) P[i] = Math.sin(t * 2 + k) > 0.2 ? AP.estrella : AP.estrellaS; }
   d_nubesNoche(R, t, F.cieloQ, luz, [[22, 1.2, 3, 80, 10, 91], [64, 2.6, 2, 70, 12, 92]]);
-  if (t % 1.4 < 0.5) { R.pset(30, 30, AP.rojo); R.pset(95, 30, AP.rojo); } if ((t + 0.7) % 1.4 < 0.5) { R.pset(30, 90, AP.rojo); R.pset(95, 90, AP.rojo); }
+  if (t % 1.4 < 0.5) { R.pset(24, 32, AP.rojo); R.pset(122, 32, AP.rojo); R.pset(30, 44, AP.rojo); R.pset(95, 44, AP.rojo); } if ((t + 0.7) % 1.4 < 0.5) { R.pset(30, 90, AP.rojo); R.pset(95, 90, AP.rojo); }
   // los brazos de servicio: celosía con pasarela y la manguera, que se retiran hacia la torre
   const ret = 1 - d_tramo(u, 0.02, 0.11);
   for (const y of [40, 80]) { if (ret <= 0) break; const x1 = Math.round(104 + 72 * ret);
@@ -5153,7 +5199,7 @@ function d_despegueCerca(R, t, o) {
   }
   // los brillos de los charcos y la luz de los focos sobre el hormigón
   for (const [x, y, w] of [[90, 169, 22], [210, 175, 30], [300, 166, 14]]) { const k = Math.floor(t * 3 + x) % w; R.pset(x - w / 2 + k, y, luz > 0.2 ? AP.llama1 : AP.pla2); R.pset(x - w / 2 + ((k + 7) % w), y - 1, AP.cohS); }
-  return { suelo: 176, libre: [14, 70], cohete: [176, Math.round(-dy), 256, Math.round(127 - dy)], torre: [30, 0, 96, 123], cubierta: 122, frente: [138, 156], brazos: [40, 80] };
+  return { suelo: 176, libre: [14, 70], cohete: [176, Math.round(-dy), 256, Math.round(127 - dy)], torre: [30, 36, 96, 123], cubierta: 122, frente: [138, 156], brazos: [40, 80] };
 }
 // la tubería del diluvio (delante, abajo a la derecha): gruesa, con sus abrazaderas y una válvula; con la ignición, vapor
 function d_tuberiaDiluvio(R, t, u) {
@@ -5553,18 +5599,21 @@ const e_GEO = {
     nubes: [[22, 40, 0.6, 0], [44, 74, 1.4, 1], [78, 102, 2.4, 2]],
     camioneta: [22, 121, 84, 150], torre: [14, 74], arbol: [300, 140], carretera: 111,
     delante: [['mata', 18, 180, 7], ['matojo', 44, 179, 5], ['yuca', 300, 180, 1.3], ['matojo', 270, 180, 4]] },
-  'colinas|cerca': { horizonte: 126, sol: 56, gajo: true, suelo: 160, libre: [104, 262], luz: [100, 60],
-    lejos: [{ x0: -20, x1: 36, top: 112 }, { x0: 118, x1: 186, top: 109 }, { x0: 236, x1: 330, top: 114 }],
-    medio: [{ x0: 72, x1: 78, top: 100, t: 'aguja' }, { x0: 150, x1: 164, top: 112 }],
-    nubes: [[22, 42, 0.6, 0], [46, 80, 1.4, 1], [84, 118, 2.4, 2]],
-    roca: [180, 92, 320, 154], cresta: 146, equipos: [[54, 116], [150, 130]], lagartija: [228, 121],
-    delante: [['mata', 14, 180, 8], ['matojo', 66, 180, 5], ['matojo', 96, 180, 3]] },
+  'colinas|cerca': { horizonte: 150, sol: 262, gajo: false, contraluz: true, suelo: 160, libre: [104, 262], luz: [100, 60],
+    lejos: [{ x0: 112, x1: 176, top: 141 }, { x0: -30, x1: 6, top: 144 }], medio: [],
+    nubes: [[24, 40, 0.5, 0], [54, 76, 1.1, 1], [114, 138, 1.9, 2]],
+    roca: [214, 64, 320, 156], cresta: 152, equipos: [[80, 151], [180, 150]], lagartija: [236, 100],
+    poste: [62, 158, 52], posteLejos: [206, 151, 30], cable: [[0, 62, 62, 55, 6], [62, 55, 206, 123, 9]],
+    posados: [[18, 0.22], [34, 0.5], [118, 0.38], [142, 0.55]],
+    delante: [['mata', 12, 180, 8], ['matojo', 64, 180, 5], ['matojo', 304, 180, 4]] },
   'sensores|general': { horizonte: 116, sol: 86, gajo: true, suelo: 156, libre: [112, 206], luz: [170, 50],
     lejos: [{ x0: -30, x1: 56, top: 102 }, { x0: 110, x1: 134, top: 100 }, { x0: 200, x1: 248, top: 104 }, { x0: 292, x1: 340, top: 100 }],
     medio: [{ x0: 148, x1: 152, top: 98, t: 'aguja' }],
     nubes: [[22, 40, 0.6, 0], [44, 78, 1.4, 1], [82, 110, 2.4, 2]],
     lomaIzq: { x: [20, 92], suelo: 132 }, lomaDer: { x: [226, 306], suelo: 126 },
     tripode: [64, 132], ojoCam: [71, 111], mesa: [86, 132], radar: [264, 126], ojoRad: [258, 101], generador: [298, 126],
+    luna: [238, 28, 6], densas: 0.07, focos: [[24, 132, 1], [306, 126, -1]],
+    balizas: [[150, 124], [186, 124], [140, 136], [198, 136], [126, 152], [214, 152], [104, 172], [236, 172]],
     delante: [['mata', 10, 180, 7], ['matojo', 40, 180, 4], ['matojo', 300, 180, 5], ['mata', 318, 181, 6]] },
   'sensores|cerca': { horizonte: 120, sol: 60, gajo: true, suelo: 166, libre: [96, 250], luz: [222, 52],
     lejos: [{ x0: -30, x1: 36, top: 104 }, { x0: 92, x1: 150, top: 106 }, { x0: 252, x1: 330, top: 108 }],
@@ -5591,6 +5640,13 @@ function e_desiertoFijo(R, enc, cam, P, N, uno, G) {
     const v = Math.min(1, y / HOR), dx = (x - SOL) / (N ? 130 : 85);
     let l = Math.pow(v, 1.25) + (N ? 0.1 * Math.exp(-dx * dx) * Math.pow(v, 7) : 0.2 * Math.exp(-dx * dx) * Math.pow(v, 3.5) + 0.05 * Math.exp(-dx * dx * 0.2) * v)
       + (e_ruido(x / 70 + y * 0.01, y / 4, 3) - 0.5) * 0.05 * v;
+    if (G.contraluz && !N && y <= HOR) { // CONTRALUZ (diez minutos más tarde; de noche, el cielo de siempre): el cielo más hondo, el sol escondido tras la roca y
+      // sus RAYOS CREPUSCULARES en abanico (franjas claras y sombras de las nubes que salen del sol); fuera de la zona de Atom
+      const ex = (x - SOL) / 120, ang = Math.atan2(HOR + 12 - y, x - SOL), ray = e_ruido(ang * 16, 0.5, 9) * 0.7 + e_ruido(ang * 41, 2.5, 10) * 0.3;
+      l = Math.pow(v, 1.55) * 0.82 + 0.3 * Math.exp(-ex * ex) * Math.pow(v, 2.6) + (e_ruido(x / 60 + y * 0.02, y / 5, 3) - 0.5) * 0.05 * v;
+      const fr = Math.pow(v, 1.3) * (1 - r_calmaEsquina(x, y));
+      l += ray > 0.58 ? 0.09 * fr : ray < 0.36 ? -0.05 * fr : 0;
+    }
     if (N && y < HOR) { // la Vía Láctea: una banda de bruma clara y polvo de estrellas, en diagonal, lejos de Atom
       const ax = 10, ay = HOR, bx = 236, by = 0, L = Math.hypot(bx - ax, by - ay), d = Math.abs((by - ay) * x - (bx - ax) * y + bx * ay - by * ax) / L;
       const w = 16 + e_ruido(x / 30, y / 30, 5) * 10, f = e_lim(1 - d / w) * (0.6 + e_ruido(x / 9, y / 9, 6) * 0.7) * (y < 22 && x < 178 ? 0.3 : 1);
@@ -5601,6 +5657,12 @@ function e_desiertoFijo(R, enc, cam, P, N, uno, G) {
   if (N) for (let k = 0; k < 420; k++) { // el polvo de estrellas de la Vía Láctea, muy tenue
     const s = h(k, 1, 88), x = Math.round(10 + s * 226 + (h(k, 2, 88) - 0.5) * 34), y = Math.round(HOR - s * HOR + (h(k, 3, 88) - 0.5) * 30);
     if (y < 0 || y >= HOR || e_vedado(x, y)) continue; B[y * 320 + x] = e_mez(B[y * 320 + x], P.estrella[h(k, 4, 88) < 0.2 ? 1 : 0], 0.55);
+  }
+  if (N && G.luna) { // LA LUNA CRECIENTE (no se confunde con una luz: el gajo con sus mares y el resto en ceniza), con su halo tramado
+    const [mx, my, mr] = G.luna;
+    for (let j = -mr * 3; j <= mr * 3; j++) for (let i = -mr * 3; i <= mr * 3; i++) { const x = mx + i, y = my + j, d = Math.hypot(i, j); if (x < 0 || x > 319 || y < 0 || e_vedado(x, y)) continue; const k = y * 320 + x;
+      if (d <= mr) { const lit = Math.hypot(i + mr * 0.55, j + mr * 0.2) > mr * 0.92; B[k] = lit ? (e_ruido(x / 2, y / 2, 33) < 0.38 ? hex('#b8bccc') : hex('#e8ecf4')) : hex('#2a3048'); }
+      else if (d < mr * 3 && e_um(x, y) < Math.pow(1 - d / (mr * 3), 2) * 0.7) B[k] = e_mez(B[k], hex('#5a6488'), 0.45); }
   }
   if (!N && G.gajo) { // el gajo del sol que se acaba de poner y su halo
     for (let j = -26; j <= 4; j++) for (let i = -30; i <= 30; i++) { const x = SOL + i, y = HOR + j, d = Math.hypot(i, j * 1.3); if (x < 0 || x > 319 || y < 0) continue;
@@ -5834,20 +5896,40 @@ function e_camioneta(R, x0, base, P, N) {
 // la vista 'colinas' cerca: el valle con el segundo equipo en su loma, la cresta propia, el enebro y la roca grande
 function e_vistaRoca(R, P, N, G) {
   const B = R.buf, HOR = G.horizonte, SOL = G.sol, CR = G.cresta;
-  // la loma lejana del segundo equipo, más clara arriba, y su camioneta pequeña
-  for (let x = 0; x < 120; x++) { const u = (x - 52) / 62; if (Math.abs(u) >= 1) continue; const top = Math.round(HOR + 8 - 13 * Math.pow(1 - u * u, 0.7));
-    for (let y = top; y <= HOR + 10; y++) B[y * 320 + x] = e_tono(P.suelo, 0.58 - (y - top) * 0.02 + (y === top ? 0.2 : 0) + (u < 0 ? 0.05 : -0.05) + (h(x, y, 70) - 0.5) * 0.14, x, y); }
+  // CONTRAPICADO DESDE EL SUELO: la cámara, a ras de la cresta; el horizonte bajo (y 150) y el cielo grande. En el
+  // horizonte, el segundo equipo en pequeño (su camioneta y la linterna); el poste de la luz de madera de cerca, enorme, a
+  // la izquierda (sube hasta y 52) y su cable que baja hasta el poste lejano junto a la roca; la roca de arenisca, alta,
+  // a contraluz a la derecha; el enebro en silueta a la izquierda; la cresta de tierra con piedras y matas encendidas
+  // por el filo.
   const [ex, ey] = G.equipos[0]; R.rect(ex - 6, ey - 4, ex + 4, ey - 1, P.coche[1]); R.rect(ex - 4, ey - 6, ex + 1, ey - 5, P.coche[2]); R.pset(ex - 3, ey - 5, P.reflejo[2]); R.pset(ex - 5, ey, P.coche[0]); R.pset(ex + 2, ey, P.coche[0]);
-  // un camino en el valle
-  for (let x = 0; x < 320; x++) { const y = Math.round(HOR + 13 + Math.sin(x * 0.03) * 2 + x * 0.02); if (y < 180) B[y * 320 + x] = e_tono(P.suelo, 0.72, x, y); }
-  // la cresta propia: tierra más gruesa, con el canto encendido por el cielo
-  for (let x = 0; x < 320; x++) { const top = Math.round(CR + Math.sin(x * 0.05) * 1.5 + e_ruido(x / 6, 0, 71) * 2 - (x > 150 ? (x - 150) * 0.03 : 0));
-    for (let y = top; y < 180; y++) { if (y === top) { B[y * 320 + x] = e_tono(P.suelo, 0.85, x, y); continue; } B[y * 320 + x] = e_arena(x, y, 96, P, 72); } }
-  // piedras y matas de la cresta (nada delante de los pies de los agentes)
-  for (let i = 0; i < 26; i++) { const x = Math.round(h(i, 1, 73) * 320), y = Math.round(CR + 4 + h(i, 2, 73) * 30), s = Math.round(1 + h(i, 3, 73) * 2); if ((x > 96 && x < 270 && y > 156) || x > 176) continue; e_piedra(R, x, y, s, P, 73 + i, SOL < x); }
-  [[84, 150, 4], [8, 152, 5], [118, 149, 3], [160, 152, 4], [60, 166, 6]].forEach(([x, y, s], i) => e_mata(R, x, y, s, P, 74 + i, SOL < x));
-  e_enebro(R, 34, 150, P, 75, true);
-  e_roca(R, G.roca, P, SOL, N);
+  // el poste lejano (junto a la roca) y la roca alta a contraluz
+  e_poste(R, G.posteLejos[0], G.posteLejos[1], G.posteLejos[2], P);
+  e_roca(R, G.roca, P, SOL, N, true);
+  // la cresta propia: tierra gruesa, con el canto encendido por el cielo y su sombra de contraluz
+  for (let x = 0; x < 320; x++) { const top = Math.round(CR + Math.sin(x * 0.06) * 1.5 + e_ruido(x / 6, 0, 71) * 2 - (x > 200 ? (x - 200) * 0.02 : 0));
+    for (let y = top; y < 180; y++) { if (y === top) { B[y * 320 + x] = e_tono(P.suelo, 0.9, x, y); continue; } if (y === top + 1) { B[y * 320 + x] = e_tono(P.suelo, 0.62, x, y); continue; }
+      B[y * 320 + x] = e_tono(P.suelo, 0.34 - (y - top) * 0.006 + (e_ruido(x / 5, y / 2.5, 72) - 0.5) * 0.28 + (h(x, y, 76) - 0.5) * 0.14, x, y); } }
+  // piedras con su filo de luz y huellas de botas por la cresta (nada delante de los pies de los agentes)
+  for (let i = 0; i < 30; i++) { const x = Math.round(h(i, 1, 73) * 320), y = Math.round(CR + 4 + h(i, 2, 73) * 24), s = Math.round(1 + h(i, 3, 73) * 2); if (x > 92 && x < 214 && y > 154) continue; e_piedra(R, x, y, s, P, 73 + i, false); }
+  for (let k = 0; k < 9; k++) { const x = 40 + k * 7 + (k & 1) * 2, y = 170 - k + (k & 1) * 2; B[y * 320 + x] = e_tono(P.suelo, 0.12, x, y); B[y * 320 + x + 1] = e_tono(P.suelo, 0.18, x + 1, y); }
+  [[84, 154, 4], [6, 156, 5], [226, 160, 3], [258, 162, 5], [52, 166, 6]].forEach(([x, y, s], i) => e_mata(R, x, y, s, P, 74 + i, false));
+  e_enebro(R, 24, 156, P, 75, false);
+  // el poste grande: madera con vetas y grietas, la cruceta, los aisladores de vidrio con su brillo y la riostra
+  e_posteGrande(R, G.poste[0], G.poste[1], G.poste[2], P);
+  for (const [x0, y0, x1, y1, cb] of G.cable) { e_cable(R, x0, y0, x1, y1, cb, P.coche[0]); e_cable(R, x0, y0 + 3, x1, y1 + 2, cb, P.coche[1]); }
+}
+
+// el poste de la luz de cerca, en contrapicado: tronco de madera de 4 px con vetas, la cruceta con sus dos aisladores de
+// vidrio verdoso que brillan con el ocaso, el transformador y la riostra; (x, y) el pie, y0 la cima
+function e_posteGrande(R, x, y, y0, P) {
+  const T = P.tronco;
+  for (let j = y0; j <= y; j++) for (let i = -2; i <= 1; i++) { const veta = h(x + i, j >> 2, 141) < 0.25 ? -1 : 0; R.pset(x + i, j, T[Math.max(0, (i === 1 ? 3 : i === -2 ? 0 : 1 + (j % 9 === 0 ? 0 : 1)) + veta)]); }
+  R.rect(x - 16, y0 + 3, x + 15, y0 + 5, T[1]); R.linea(x - 16, y0 + 3, x + 15, y0 + 3, T[3]);
+  for (const ax of [x - 14, x - 6, x + 6, x + 13]) { R.rect(ax - 1, y0, ax + 1, y0 + 2, hex('#3a5a52')); R.pset(ax, y0, hex('#9ad8c0')); R.pset(ax - 1, y0 + 1, hex('#5a8a7a')); }
+  R.linea(x - 12, y0 + 6, x - 2, y0 + 14, T[1]); R.linea(x + 11, y0 + 6, x + 1, y0 + 14, T[1]);
+  R.rect(x + 2, y0 + 18, x + 7, y0 + 28, P.metal[1]); R.rect(x + 2, y0 + 18, x + 2, y0 + 28, P.metal[3]); R.linea(x + 2, y0 + 20, x + 7, y0 + 20, P.metal[2]); R.pset(x + 4, y0 + 17, P.metal[4]);
+  for (let j = y - 22; j < y; j += 3) R.pset(x - 1, j, T[0]);   // los peldaños de los clavos
+  for (let i = -6; i <= 8; i++) e_tine(R, x + i, y + 1, P.sombra, 0.45);
 }
 
 // un enebro retorcido: el tronco gris que se tuerce, las ramas y las matas de hoja oscura con la luz del ocaso en el borde
@@ -5863,7 +5945,7 @@ function e_enebro(R, x, y, P, k, luzIzq) {
 }
 
 // la roca grande de arenisca: lomo redondeado, cara del ocaso encendida, facetas, juntas de estrato, grieta, barniz y liquen
-function e_roca(R, [x0, y0, x1, y1], P, sol, N) {
+function e_roca(R, [x0, y0, x1, y1], P, sol, N, contra = false) {
   const B = R.buf, cx = (x0 + x1) / 2 + 14, rx = (x1 - x0) / 2 + 10, alto = y1 - y0;
   const top = new Int16Array(320).fill(999);
   for (let x = x0; x <= 319; x++) { const u = (x - cx) / rx; if (Math.abs(u) >= 1) continue; top[x] = Math.round(y1 - alto * Math.pow(1 - u * u, 0.45) * (0.88 + e_ruido(x / 30, 0, 78) * 0.24) + e_ruido(x / 7, 0, 80) * 4 + (x > 249 && x < 256 ? 5 : 0) + (x > 203 && x < 208 ? 3 : 0)); }
@@ -5877,8 +5959,9 @@ function e_roca(R, [x0, y0, x1, y1], P, sol, N) {
       if (grieta && y > top[x] + 3) l = 0.05;                             // la grieta grande
       if (h(x, y, 84) < 0.03) l -= 0.2; if (h(x, y, 85) > 0.985) l += 0.2;
       if (y >= y1) l = 0.08;                                               // el pie en sombra
+      if (contra) l = y <= top[x] + 1 ? 0.78 - (y - top[x]) * 0.2 : y === top[x] + 2 && h(x, 1, 79) < 0.5 ? 0.42 : l * 0.42 + 0.02;   // a contraluz: oscura, con el filo encendido
       B[y * 320 + x] = e_tono(P.roca, l, x, y);
-      if (!N && h(x >> 1, y >> 1, 86) < 0.012 && ny < 0.5 && ny > 0.1) B[y * 320 + x] = h(x, y, 87) < 0.7 ? hex('#8a9068') : hex('#a8a478');   // liquen
+      if (!N && !contra && h(x >> 1, y >> 1, 86) < 0.012 && ny < 0.5 && ny > 0.1) B[y * 320 + x] = h(x, y, 87) < 0.7 ? hex('#8a9068') : hex('#a8a478');   // liquen
     } }
   // una laja caída al pie y la sombra de la roca sobre la cresta
   for (let x = x0 - 6; x < x0 + 20; x++) e_tine(R, x, y1 + 2, P.sombra, 0.3);
@@ -5903,6 +5986,39 @@ function e_vistaSensores(R, P, N, G, uno) {
   e_mesita(R, G.mesa[0], G.mesa[1], P);
   if (!uno) { e_radar(R, G.radar[0], G.radar[1], G.ojoRad, P); e_generador(R, G.generador[0], G.generador[1], P); e_cable(R, G.generador[0] - 6, G.generador[1], G.radar[0] + 12, G.radar[1] - 1, 1, P.metal[1]); }
   else [[262, 124, 3], [284, 125, 4], [244, 125, 2]].forEach(([x, y, s], i) => e_mata(R, x, y, s, P, 120 + i, SOL < x));
+  if (G.balizas) e_campamento(R, P, N, G, uno);
+}
+
+// lo que el equipo ha dejado por el valle (sensores general): manchas de arena más clara y de matorral (el suelo no es
+// liso), huellas de botas y de ruedas, el cable largo del generador que baja de la loma, las estacas de las BALIZAS a los
+// dos lados del camino (su luz la enciende e_vida), sacos terreros junto al radar, la silla plegable y la nevera del
+// operador, y dos FOCOS en su mástil (uno en cada loma) con el charco de luz que dejan en el suelo
+function e_campamento(R, P, N, G, uno) {
+  const B = R.buf, HOR = G.horizonte;
+  for (let y = HOR + 4; y < 180; y++) for (let x = 0; x < 320; x++) { const v = (y - HOR) / (180 - HOR), n = e_ruido(x / (26 + v * 30), y / (5 + v * 8), 161), k = y * 320 + x;
+    if (n > 0.66) B[k] = e_mez(B[k], P.suelo[7], 0.28 * Math.min(1, (n - 0.66) * 8));
+    else if (n < 0.3 && h(x, y, 162) < 0.18) B[k] = e_mez(B[k], P.salvia[2], 0.6); }
+  // las rodadas que salen del camino hacia la loma del radar, y las huellas de botas
+  for (let i = 0; i < 90; i++) { const u = i / 90, x = Math.round(176 + u * 60), y = Math.round(160 - u * 32 + Math.sin(u * 5) * 2); for (const o of [0, 5]) { const yy = y + Math.round(o * (1 - u * 0.5)); if (yy < 180) B[yy * 320 + x] = e_tono(P.suelo, 0.12, x, yy); } }
+  for (let k = 0; k < 12; k++) { const x = 96 + k * 5, y = 136 + k * 2 + (k & 1); B[y * 320 + x] = e_tono(P.suelo, 0.1, x, y); B[y * 320 + x + 1] = e_tono(P.suelo, 0.16, x + 1, y); }
+  // el cable del generador, que baja la loma y cruza el valle hasta la caja de empalmes
+  if (!uno) { e_cable(R, 296, 127, 272, 150, 2, P.metal[1]); e_cable(R, 272, 150, 232, 166, 1.5, P.metal[1]); R.rect(226, 163, 233, 168, P.metal[2]); R.rect(226, 163, 233, 163, P.metal[4]); R.pset(229, 165, P.metal[0]); e_tine(R, 234, 169, P.sombra, 0.5);
+    for (let i = 0; i < 4; i++) { const x = 276 + i * 5; R.rect(x, 122, x + 4, 125, P.hierba[1]); R.linea(x, 122, x + 4, 122, P.hierba[2]); R.pset(x + 2, 124, P.hierba[0]); } }
+  // la silla plegable y la nevera del operador, en la loma izquierda
+  R.linea(26, 132, 30, 126, P.metal[3]); R.linea(30, 132, 26, 126, P.metal[2]); R.rect(25, 125, 31, 126, hex('#3a5a7a')); R.linea(30, 125, 31, 120, P.metal[3]); R.rect(29, 119, 31, 124, hex('#2e4a68'));
+  R.rect(34, 127, 41, 132, hex('#b83a2a')); R.rect(34, 127, 41, 128, hex('#e8e0d8')); R.pset(37, 126, P.metal[4]);
+  // las estacas de las balizas
+  for (const [x, y] of G.balizas) { R.linea(x, y, x, y - 4, P.metal[2]); R.pset(x, y - 5, hex('#5a3a1a')); e_tine(R, x + 1, y + 1, P.sombra, 0.5); }
+  // los focos: el mástil, la cabeza con su rejilla y el charco de luz en el suelo
+  for (const [fx, fy, dir] of G.focos) {
+    R.linea(fx, fy, fx, fy - 18, P.metal[2]); R.linea(fx - 3, fy, fx, fy - 8, P.metal[1]); R.linea(fx + 3, fy, fx, fy - 8, P.metal[1]);
+    R.rect(fx - 2, fy - 22, fx + 2, fy - 18, P.metal[1]); R.pset(fx + dir * 2, fy - 20, hex('#fff4d0')); R.pset(fx + dir * 2, fy - 21, hex('#ffe8a8'));
+    const cx = fx + dir * 54, cy = fy + 22, hx = fx + dir * 2, hy = fy - 20;
+    // el haz tenue, tramado, de la cabeza del foco al suelo
+    R.poligono([[hx, hy], [cx - 30, cy], [cx + 30, cy]], (x, y) => { const p = R.pget(x, y), f = (y - hy) / (cy - hy); return e_um(x, y) < 0.16 * (1 - f * 0.5) && h(x, y, 163) < 0.6 ? e_mez(p, hex('#c8c0a0'), 0.2) : p; });
+    for (let j = -12; j <= 12; j++) for (let i = -48; i <= 48; i++) { const x = cx + i, y = cy + j, d = (i / 48) ** 2 + (j / 12) ** 2; if (x < 0 || x > 319 || y > 179 || y <= HOR || d >= 1) continue;
+      if (e_um(x, y) < (1 - d) * 0.8) B[y * 320 + x] = e_mez(B[y * 320 + x], hex('#c8c0a0'), 0.18 + (1 - d) * 0.14); }
+  }
 }
 
 // una loma de cima plana (x0 … x3 su pie, x1 … x2 la cima en y top; el pie delante en y pie), de tierra con piedras
@@ -6011,7 +6127,7 @@ function e_camaraGrande(R, x, y, ojo, P) {
 function e_nubes(B, M, t, G, P, N) {
   const NU = P.nube;
   for (const [y0, y1, vel, k] of G.nubes) {
-    const sx = [44, 22, 17][k], sy = [3, 7, 6][k], thr = N ? [0.64, 0.58, 0.6][k] : [0.58, 0.52, 0.54][k];
+    const sx = [44, 22, 17][k], sy = [3, 7, 6][k], thr = (N ? [0.64, 0.58, 0.6][k] : [0.58, 0.52, 0.54][k]) - (G.densas ?? 0), luna = N && G.densas;
     // la densidad: bolas (ruido grueso) con grumos finos, en la banda de la capa y con grandes claros entre grupos
     const D = (u, y) => { const e = Math.sin(Math.PI * e_lim((y - y0) / (y1 - y0))), g = e_ruido(u / (sx * 3.2), k * 7, 60 + k);
       return (e_ruido(u / sx, y / sy, 40 + k) * 0.6 + e_ruido(u / (sx * 0.35), y / (sy * 0.45), 50 + k) * 0.4) * (0.35 + 0.65 * e) * (0.75 + g * 0.5); };
@@ -6021,6 +6137,8 @@ function e_nubes(B, M, t, G, P, N) {
       if (d < thr + (e_um(x, y) - 0.5) * 0.05) continue;
       const db = D(u, y + 1.5), da = D(u, y - 1.5);
       if (k === 0) { B[i] = e_mez(B[i], db < thr ? NU[2] : NU[1], N ? 0.5 : 0.55); continue; }   // los cirros, tenues
+      // de noche con luna (o.densas): tres tonos con el lomo plateado arriba, el cuerpo y la panza oscura
+      if (luna) { B[i] = da < thr ? NU[k === 2 ? 4 : 3] : db < thr ? NU[0] : d > thr + 0.12 ? NU[2] : (e_um(x, y) < 0.5 ? NU[2] : NU[1]); continue; }
       B[i] = db < thr ? NU[k === 2 ? 4 : 3] : da < thr ? NU[0] : d > thr + 0.1 ? NU[k === 2 ? 2 : 1] : (e_um(x, y) < 0.5 ? NU[1] : NU[0]);
     }
   }
@@ -6031,7 +6149,7 @@ function e_estrellas(B, M, t, G, P, N) {
   const ES = P.estrella, n = N ? 150 : 36, alto = G.horizonte * (N ? 0.95 : 0.5);
   for (let k = 0; k < n; k++) {
     const x = Math.floor(h(k, 1, 77) * 320), y = Math.floor(Math.pow(h(k, 2, 77), N ? 1.1 : 1.6) * alto); if (e_vedado(x, y)) continue;
-    const i = y * 320 + x; if (!M[i]) continue;
+    const i = y * 320 + x; if (!M[i] || (G.luna && Math.hypot(x - G.luna[0], y - G.luna[1]) < G.luna[2] + 3)) continue;
     const b = 0.5 + 0.5 * Math.sin(t * (1.3 + h(k, 3, 77) * 4) + k * 2.1), m = h(k, 4, 77);
     if (!N && b < 0.25) continue;
     B[i] = m > 0.9 ? ES[2] : b > 0.6 ? ES[1] : ES[0];
@@ -6041,7 +6159,7 @@ function e_estrellas(B, M, t, G, P, N) {
 
 // los pájaros que cruzan al anochecer (de noche, dos murciélagos que revolotean bajos)
 function e_pajaros(R, t, G, P, N) {
-  if (N) { for (let k = 0; k < 2; k++) { const x = Math.round(((t * 9 + k * 140) % 360) - 20 + Math.sin(t * 3 + k) * 10), y = Math.round(G.horizonte - 18 - k * 8 + Math.sin(t * 5.3 + k * 2) * 5); if (e_vedado(x, y)) continue; const a = Math.floor(t * 12 + k) & 1;
+  if (N) { for (let k = 0; k < (G.densas ? 4 : 2); k++) { const x = Math.round(((t * 9 + k * 140) % 360) - 20 + Math.sin(t * 3 + k) * 10), y = Math.round(G.horizonte - 18 - k * 8 + Math.sin(t * 5.3 + k * 2) * 5); if (e_vedado(x, y)) continue; const a = Math.floor(t * 12 + k) & 1;
     R.pset(x, y, P.pajaro); R.pset(x - 1, y - a, P.pajaro); R.pset(x + 1, y - a, P.pajaro); R.pset(x - 2, y - 1 + a, P.pajaro); R.pset(x + 2, y - 1 + a, P.pajaro); } return; }
   const ciclo = 26, u = (t % ciclo) / ciclo, x0 = -20 + u * 360, y0 = G.horizonte * 0.62 + Math.sin(u * 6) * 4;
   for (let k = 0; k < 5; k++) { const x = Math.round(x0 - k * 6 - (k & 1) * 3), y = Math.round(y0 + Math.abs(k - 2) * 3 + Math.sin(t * 2 + k) * 0.8); if (e_vedado(x, y)) continue; const a = Math.floor(t * 6 + k * 1.7) & 1;
@@ -6078,7 +6196,14 @@ function e_vida(R, t, enc, cam, G, P, N, uno) {
     const [zx, zy] = G.lagartija, up = (t % 2.6) < 1.2 ? (Math.floor(t * 4) & 1) : 0;
     R.linea(zx - 4, zy + 1, zx - 8, zy + 3, P.tronco[1]); R.rect(zx - 4, zy - up, zx + 1, zy + 1 - up, P.tronco[2]); R.pset(zx + 2, zy - up, P.tronco[3]); R.pset(zx + 2, zy - up - ((t % 5) < 1 ? 1 : 0), P.tronco[2]);
     R.pset(zx - 3, zy + 2, P.tronco[1]); R.pset(zx, zy + 2, P.tronco[1]); R.pset(zx + 1, zy - up, hex('#e8d8a0'));
-    [[150, 150, 3], [96, 152, 4], [6, 156, 4], [166, 154, 3]].forEach(([x, y, s], k) => e_matojo(R, t, x, y, s, P, k + 6));
+    [[100, 156, 3], [232, 162, 4], [40, 158, 4], [276, 164, 3], [200, 157, 3]].forEach(([x, y, s], k) => e_matojo(R, t, x, y, s, P, k + 6));
+    // los pájaros posados en el cable: se atusan, cambian de pata y, cada tanto, uno sale volando y vuelve a posarse
+    const [c0x, c0y, c1x, c1y, cb] = G.cable[1], cab = (x) => { const u = (x - c0x) / (c1x - c0x); return c0y + (c1y - c0y) * u + cb * 4 * u * (1 - u); };
+    G.posados.forEach(([x0, f], k) => { const x = Math.round(c0x + (c1x - c0x) * f), y = Math.round(cab(x)) - 1, ciclo = (t + k * 2.7) % 9, vuela = ciclo > 6.4 && ciclo < 8.2;
+      if (vuela) { const v = (ciclo - 6.4) / 1.8, a = Math.sin(v * Math.PI), bx = Math.round(x + Math.sin(v * 6.28) * 10), by = Math.round(y - a * 14), al = Math.floor(t * 10 + k) & 1; if (e_vedado(bx, by)) return;
+        R.pset(bx, by, P.pajaro); R.pset(bx - 1, by - al, P.pajaro); R.pset(bx + 1, by - al, P.pajaro); R.pset(bx - 2, by - 1 + al, P.pajaro); R.pset(bx + 2, by - 1 + al, P.pajaro); return; }
+      const mira = Math.floor(t * 0.7 + k * 1.3) & 1;
+      R.rect(x - 1, y - 2, x + 1, y, P.pajaro); R.pset(x + (mira ? 1 : -1), y - 3, P.pajaro); R.pset(x + (mira ? 2 : -2), y - 3, hex('#6a4a3a')); R.pset(x + (mira ? -2 : 2), y - 1, P.pajaro); R.pset(x, y - 2, hex('#4a3040')); });
   } else if (cam === 'general') {
     // el piloto de grabación, el portátil que cambia de imagen y el radar con su barra que gira y su humo
     const [tx, ty] = G.tripode; if (parpa(1)) R.pset(tx - 4, ty - 17, hex('#ff3030'));
@@ -6088,6 +6213,9 @@ function e_vida(R, t, enc, cam, G, P, N, uno) {
       if (parpa(0.7, 0.3)) R.pset(G.radar[0] + 12, G.radar[1] - 9, hex('#40ff70'));
       const [gx, gy] = G.generador; for (let k = 0; k < 5; k++) { const u = ((t * 0.6 + k / 5) % 1), x = gx + 5 - u * 9 + Math.sin(u * 6 + k) * 1.5, y = gy - 11 - u * 18, r = 0.6 + u * 2.2;
         for (let j = -2; j <= 2; j++) for (let i = -3; i <= 3; i++) if (i * i + j * j <= r * r && !e_vedado(x + i, y + j)) e_tine(R, x + i, y + j, P.nube[2], 0.3 * (1 - u)); } }
+    // las balizas que parpadean en cadena camino arriba (ámbar), y las polillas en los focos
+    if (G.balizas) { G.balizas.forEach(([x, y], k) => { const on = ((t * 1.2 - (k >> 1) * 0.18) % 1 + 1) % 1 < 0.3; R.pset(x, y - 5, on ? hex('#ffb030') : hex('#5a3a1a')); if (on) { e_tine(R, x - 1, y - 5, hex('#ffb030'), 0.45); e_tine(R, x + 1, y - 5, hex('#ffb030'), 0.45); e_tine(R, x, y - 6, hex('#ffb030'), 0.45); e_tine(R, x, y - 4, hex('#ffb030'), 0.3); } });
+      for (const [fx, fy, dir] of G.focos) for (let k = 0; k < 3; k++) { const a = t * (2.4 + k) + k * 2, x = Math.round(fx + dir * 4 + Math.cos(a) * (3 + k)), y = Math.round(fy - 21 + Math.sin(a * 1.3) * 3); if (!e_vedado(x, y)) R.pset(x, y, hex('#e8e0c8')); } }
     // la liebre que cruza el valle a saltos
     const ul = (t % 11) / 11; if (ul < 0.5) { const x = Math.round(214 - ul * 2 * 100), salto = Math.abs(Math.sin(ul * 2 * Math.PI * 6)), y = Math.round(146 - salto * 4);
       e_tine(R, x, 147, P.sombra, 0.4); e_tine(R, x + 2, 147, P.sombra, 0.4); R.rect(x, y - 2, x + 3, y, P.roca[4]); R.pset(x - 1, y - 3, P.roca[4]); R.pset(x - 1, y - 4, P.roca[5]); R.pset(x - 1, y - 5, P.roca[5]); R.pset(x + 4, y - 1, hex('#e8e0d0')); R.pset(x, y - 2, P.roca[6]); R.pset(x - 1, y - 2, P.roca[3]); }
@@ -6226,12 +6354,18 @@ function f_fijoCalle(R) {
   f_calleMobiliario(R);
   R.usar(prev);
   // la máscara del cielo y el peso del tinte del puente de luces (fuente en x 76, y 123)
-  const m = new Uint8Array(57600), p = new Float32Array(57600);
+  // Sin bordes rectos: cada color cae en radial y suave desde SU lámpara del puente (la roja en x 66, la azul en x 86,
+  // y 121), y todo lo que lo atenúa (la bocacalle del fondo, el suelo, la chapa del propio coche) entra con rampas, no
+  // con rectángulos. pr y pb: el peso de cada color (0–1); p, el de los dos juntos (por compatibilidad).
+  const m = new Uint8Array(57600), p = new Float32Array(57600), pr = new Float32Array(57600), pb = new Float32Array(57600);
+  const rampa = (v, a, b) => { const u = Math.max(0, Math.min(1, (v - a) / (b - a))); return u * u * (3 - 2 * u); };
   for (let i = 0; i < 57600; i++) m[i] = b[i] === cieloB[i] ? 1 : 0;
-  for (let y = 40; y < 180; y++) for (let x = 0; x < 262; x++) { const i = y * 320 + x; if (m[i]) continue;
-    const d = Math.hypot(x - 76, (y - 123) * 1.25), f = Math.max(0, 1 - d / 178) ** 1.6, lejos = x > 188 && x < 234 && y < 132 ? 0.35 : 1, suelo = y > 147 ? 0.5 : 1, coche = x >= 38 && x <= 113 && y >= 118 && y <= 153 ? 0.25 : 1;
-    p[i] = f * lejos * suelo * coche; }
-  f_calleCache = { b, m, p };
+  for (let y = 40; y < 180; y++) for (let x = 0; x < 320; x++) { const i = y * 320 + x; if (m[i]) continue;
+    const cae = (lx) => { const d = Math.hypot(x - lx, (y - 121) * 1.3); return Math.max(0, 1 - d / 150) ** 2.2; };
+    const lejos = 1 - 0.65 * rampa(x, 180, 196) * (1 - rampa(x, 228, 244)) * (1 - rampa(y, 126, 140));
+    const suelo = 1 - 0.5 * rampa(y, 142, 156), coche = 1 - 0.7 * rampa(x, 34, 46) * (1 - rampa(x, 106, 118)) * rampa(y, 114, 124) * (1 - rampa(y, 150, 156));
+    const k = lejos * suelo * coche; pr[i] = cae(66) * k; pb[i] = cae(86) * k; p[i] = Math.max(pr[i], pb[i]); }
+  f_calleCache = { b, m, p, pr, pb };
   return f_calleCache;
 }
 
