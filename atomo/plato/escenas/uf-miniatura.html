@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ep56 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// UF-MINIATURA · ep56 (primer borrador, con los decorados de la primera versión): lo mismo que enseña el PRIMER PLANO del
+// vídeo (regla del 01/12/2026): la mesa del archivo del Pentágono con la luz apagada (archivo 'sala' cerca), la caja de
+// archivo abierta y, saliendo de ella, LA LUZ NARANJA de un orbe que ilumina los papeles tachados; al lado, al doble, un
+// analista que se asoma con la cara teñida de naranja. Una sola idea: los archivos que se abren y algo que no se explica
+// (la promesa del título). Sin palabras; solo «2026» en blanco hueso. Nada de alienígenas: la luz es una luz.
+import * as T from '/atomo/plato/escenas/uf-comun.js';
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { figura, grado, halo, cifra } from '/atomo/plato/escenas/mini-chibi.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const O = { encuadre: 'sala', camara: 'cerca', luz: 'apagada', caja: 1, orbe: 1 };
+const dibujar = (t) => {
+  const r = T.archivo(R, t, O);
+  if (r.orbe) T.c_orbe(R, r.orbe[0], r.orbe[1], t, { r: 11, halo: 1 });   // el orbe, más grande: la idea que se lee a 320×180
+  T.archivoDelante(R, t, O);
+  // el analista, al doble y delante del canto, asomado a la caja con la cara teñida de naranja
+  halo(R, 232, 120, 34, 30, '#ff9a3a', 0.22);
+  figura(R, EL.analistaAaroUF, 236, 186, t, { dir: -1, sorpresa: true }, 2);
+  grado(R, { cx: 160, cy: 80, rx: 190, ry: 110, tinte: '#0a0a1a', f: 0.06, desde: 0.55, max: 0.55 });
+  cifra(R, '2026', 30, 22, 14);
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>
