@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Las chispas · ep56</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// UF-CHISPAS (frase 14, pausa «fíjate»), sin cartela; barra del año 1972. Cinco planos, cortados en la palabra:
+// 1. [0–«The bits»] J1, el estudio: Atom, junto a la ventana, señala la pizarra: arriba, entre nubes de tiza, una bola
+//    que frena y se para en «slow»; abajo, entre estrellas, una nube tachada en «no air» y una bola que sigue y sigue y
+//    se sale de la pizarra en «down» (sorpresa);
+// 2. [«The bits»–«And when»] J2, la mesa: una maqueta del Apolo en su peana; Atom la señala («ice, paint, insulation»)
+//    y en «flake off» le sopla: se desprenden escamas que se quedan flotando a su lado; en «for hours» el reloj de
+//    arena corre deprisa y Atom sonríe;
+// 3. [«And when»–«And the flashes»] fondo local, la maqueta de cerca de noche: Atom empuja la cabeza del flexo hacia la
+//    maqueta en «sunlight»; el haz barre y en «hits them» las escamas se encienden; en «sparklers» echan chispitas;
+// 4. [«And the flashes»–«were»] fondo local, la cabina de noche: dos astronautas duermen en sus sacos colgados; en
+//    «flashes» un destello cruza los ojos de Cernan, que se despierta y mira alrededor; en «eyes closed» los vuelve a
+//    cerrar y le cruza otro;
+// 5. [«were»–fin] fondo local: los párpados se cierran sobre la cabina y queda la oscuridad roja de dentro de los ojos,
+//    que se mueve; en «Particles», «passing» y «through» la cruzan tres destellos finos como agujas.
+import * as T from '/atomo/plato/escenas/uf-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+const { E, R, M } = await T.preparar('uf-chispas');
+const { tramo, lerp, hex } = R;
+const en = (k, f) => T.momento(M, k, f);
+const ease = (u) => u * u * (3 - 2 * u), K = hex, AT = T.AT, TAU = Math.PI * 2;
+const hh = (a, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
+const mez = (c1, c2, a) => { const r1 = c1 & 255, g1 = (c1 >>> 8) & 255, b1 = (c1 >>> 16) & 255;
+  return (0xff000000 | (Math.round(b1 + (((c2 >>> 16) & 255) - b1) * a) << 16) | (Math.round(g1 + (((c2 >>> 8) & 255) - g1) * a) << 8) | Math.round(r1 + ((c2 & 255) - r1) * a)) >>> 0; };
+const rectP = (x0, y0, x1, y1, c) => R.poligono([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], c);
+const BUFS = {};
+const fijo = (k, pinta) => { let b = BUFS[k]; if (!b) { b = R.nuevo(); const prev = R.usar(b); pinta(); R.usar(prev); BUFS[k] = b; } R.copiar(b); };
+const luz = (x, y, c, a) => { x = Math.round(x); y = Math.round(y); if (x < 0 || x > 319 || y < 0 || y > 179) return; R.pset(x, y, mez(R.pget(x, y), c, a)); };
+// un trazo de tiza que se dibuja hasta u (0–1) por una polilínea, con huecos de tiza
+const tiza = (pts, u, c, sem = 0) => {
+  let L = 0; const seg = []; for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(l); L += l; }
+  let quedan = L * Math.max(0, Math.min(1, u)), k = 0;
+  for (let i = 1; i < pts.length && quedan > 0; i++) { const l = seg[i - 1], f = Math.min(1, quedan / l);
+    for (let s = 0; s <= l * f; s += 0.5) { const x = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * s / l, y = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * s / l; if (hh(Math.round(x) + sem, Math.round(y)) > 0.12) R.pset(Math.round(x), Math.round(y), c); k++; }
+    quedan -= l; }
+};
+const arco = (cx, cy, rx, ry, a0, a1, n = 24) => { const p = []; for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; p.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]); } return p; };
+
+const P2 = en('fijate', 0.1837), P3 = en('fijate', 0.4445), P4 = en('fijate', 0.6282), P5 = en('fijate', 0.7883);
+const notice = en('fijate', 0.0047), because = en('fijate', 0.0435), space = en('fijate', 0.0608), noair = en('fijate', 0.0925), slow = en('fijate', 0.1201), down = en('fijate', 0.1486);
+const bits = en('fijate', 0.1897), flake = en('fijate', 0.3011), spacecraft = en('fijate', 0.3303), stay = en('fijate', 0.3706), hours = en('fijate', 0.4062);
+const sunlight = en('fijate', 0.4654), hits = en('fijate', 0.4805), glow = en('fijate', 0.5271), sparklers = en('fijate', 0.5492);
+const flashes = en('fijate', 0.6512), saw = en('fijate', 0.6994), withE = en('fijate', 0.7365), closed = en('fijate', 0.7594);
+const stranger = en('fijate', 0.8234), particles = en('fijate', 0.8708), passing = en('fijate', 0.9214), through = en('fijate', 0.9578), eyes2 = en('fijate', 0.9783);
+
+// la maqueta del Apolo (módulo lunar dorado acoplado, cápsula cónica, módulo de servicio y tobera), de lado; s escala
+const maqueta = (cx, cy, s) => {
+  const X = (u) => Math.round(cx + u * s), Y = (v) => Math.round(cy + v * s), P = (pts, c) => R.poligono(pts.map(([u, v]) => [X(u), Y(v)]), c);
+  // el módulo lunar: caja dorada arrugada
+  P([[-35, -8], [-22, -8], [-22, 8], [-35, 8]], K('#5a4210'));
+  for (let y = Y(-7); y <= Y(7); y++) for (let x = X(-34); x <= X(-23); x++) { const n = hh(x >> 1, y >> 1); R.pset(x, y, n > 0.7 ? K('#fff0a0') : n > 0.35 ? K('#e8b830') : K('#a87a18')); }
+  P([[-37, 6], [-35, 6], [-35, 9], [-37, 9]], K('#3a3a3a'));
+  P([[-22, -2], [-19, -2], [-19, 2], [-22, 2]], K('#8a8e94'));
+  // la cápsula: cono plateado con su ventanilla
+  P([[-19, -2], [-6, -9], [-6, 9], [-19, 2]], K('#c8ccd2'));
+  P([[-19, -2], [-6, -9], [-6, -5], [-19, -1]], K('#eef0f4'));
+  P([[-19, 1], [-6, 5], [-6, 9], [-19, 2]], K('#8a8e96'));
+  R.rect(X(-12), Y(-4), X(-11), Y(-3), K('#2a3a5a'));
+  // el módulo de servicio: radiadores a rayas y su cuadrante oscuro
+  P([[-6, -9], [20, -9], [20, 9], [-6, 9]], K('#d8dce2'));
+  for (let x = X(-6); x <= X(20); x++) if ((x - X(-6)) % Math.max(2, s * 2) === 0) R.linea(x, Y(-9), x, Y(9), K('#b8bcc4'));
+  P([[-6, 5], [20, 5], [20, 9], [-6, 9]], K('#8a8e96')); P([[-6, -9], [20, -9], [20, -7], [-6, -7]], K('#f4f6fa'));
+  P([[4, -4], [12, -4], [12, 1], [4, 1]], K('#2a2a30')); P([[12, -4], [16, -4], [16, 1], [12, 1]], K('#f0f0f0'));
+  R.linea(X(-6), Y(-9), X(-6), Y(9), K('#6a3a1c'));
+  // la tobera
+  P([[20, -4], [28, -7], [28, 7], [20, 4]], K('#4a4e54')); P([[20, -4], [28, -7], [28, -5], [20, -2]], K('#8a8e94'));
+  // la antena de platos
+  R.linea(X(14), Y(9), X(14), Y(13), K('#8a8e94')); R.disco(X(14), Y(13), Math.max(1, s), K('#e8eaee'));
+};
+// la peana: varilla de latón y base de madera, con su sombra
+const peana = (cx, y0, y1, w) => { R.rect(cx - w - 1, y1 + 4, cx + w + 3, y1 + 5, K('#2a160a')); R.rect(cx - 1, y0, cx + 1, y1, K('#c8a050')); R.rect(cx - 1, y0, cx - 1, y1, K('#f0d080'));
+  R.rect(cx - w, y1, cx + w, y1 + 4, K('#5a3018')); R.rect(cx - w, y1, cx + w, y1, K('#9a6440')); R.rect(cx - w + 2, y1 + 2, cx + w - 2, y1 + 2, K('#c8a050')); };
+
+// ── 1 · el estudio: la bola que frena con aire y la que no frena nunca en el espacio
+const p1 = (t) => {
+  const piz = (R2, t2, r) => {
+    const [x0, y0, x1, y1] = r, cT = K('#e8eee0'), cS = K('#a8c0b0'), cR = K('#f07a7a');
+    // arriba: las nubes de tiza (el aire) y el suelo
+    for (const [cx, cy, k] of [[x0 + 22, y0 + 11, 0], [x0 + 50, y0 + 9, 1], [x0 + 74, y0 + 12, 2]]) { const dx = Math.round(Math.sin(t2 * 0.8 + k) * 2); tiza(arco(cx + dx, cy, 7, 5, Math.PI, TAU, 12), 1, cT, cx); tiza(arco(cx + dx + 8, cy + 1, 6, 4, Math.PI * 1.1, TAU, 12), 1, cT, cx + 1); tiza([[cx + dx - 7, cy + 1], [cx + dx + 14, cy + 1]], 1, cS, cx + 2); }
+    tiza([[x0 + 6, y0 + 25], [x1 - 6, y0 + 25]], 1, cT, 3);
+    const ua = 1 - Math.pow(1 - tramo(t2, because, slow + 0.3), 2.2), bx = Math.round(x0 + 12 + ua * 36);
+    R.disco(bx, y0 + 20, 4, cT); R.pset(bx - 1, y0 + 19, K('#ffffff'));
+    if (ua > 0 && ua < 0.98) for (let k = 1; k <= 3; k++) tiza(arco(bx - 6 - k * 5, y0 + 20, 2, 2, 0, Math.PI * 1.5, 6), 1, cS, k + bx);
+    // la raya que separa
+    for (let x = x0 + 4; x < x1 - 4; x += 3) R.pset(x, y0 + 31, cS);
+    // abajo: el espacio con sus estrellas; una nube tachada en «no air»; la bola que no frena
+    for (let k = 0; k < 9; k++) { const sx = x0 + 8 + Math.round(hh(k, 71) * 76), sy = y0 + 36 + Math.round(hh(k, 72) * 16), on = Math.sin(t2 * 3 + k) > -0.4; R.pset(sx, sy, cT); if (on) { R.pset(sx - 1, sy, cS); R.pset(sx + 1, sy, cS); R.pset(sx, sy - 1, cS); R.pset(sx, sy + 1, cS); } }
+    if (t2 > noair - 0.2) { const cx = x0 + 70, cy = y0 + 40; tiza(arco(cx, cy, 6, 3, Math.PI, TAU, 10), 1, cS, 9); tiza([[cx - 6, cy], [cx + 6, cy]], 1, cS, 10);
+      const ux = tramo(t2, noair, noair + 0.35); tiza([[cx - 9, cy - 6], [cx + 9, cy + 3]], ux, cR, 11); tiza([[cx + 9, cy - 6], [cx - 9, cy + 3]], tramo(t2, noair + 0.2, noair + 0.5), cR, 12); }
+    tiza([[x0 + 6, y0 + 58], [x1 - 6, y0 + 58]], 1, cT, 13);
+    const ub = tramo(t2, space, down + 0.15), bx2 = Math.round(x0 + 12 + ub * 84);
+    R.disco(bx2, y0 + 53, 4, cT); R.pset(bx2 - 1, y0 + 52, K('#ffffff'));
+    if (ub > 0) for (let k = 0; k < 3; k++) R.linea(bx2 - 18, y0 + 51 + k * 2, bx2 - 7, y0 + 51 + k * 2, cS);
+  };
+  T.estudio(R, t, { pizarra: piz });
+  let pose = 'senala', cara = 'normal', habla = 0.6, ax = 214;
+  if (t < notice) { pose = 'quieto'; habla = 0; }
+  else if (t > slow && t < down - 0.1) { pose = 'piensa'; }
+  else if (t >= down - 0.1) { pose = 'senala'; cara = 'sorpresa'; habla = 0; ax = Math.round(lerp(214, 206, ease(tramo(t, down - 0.1, down + 0.4)))); }
+  AT.atom(R, ax, 162, t, { s: 2, dir: -1, pose, cara, habla });
+  T.estudioDelante(R, t, {});
+};
+
+// ── 2 · la mesa: Atom sopla la maqueta y las escamas se quedan flotando a su lado; el reloj de arena corre
+const ESC = []; for (let k = 0; k < 16; k++) { const u = hh(k, 81), arriba = k % 2 === 0; ESC.push([-6 + u * 30 - (k % 5 === 0 ? 26 : 0), arriba ? -9 : 9, (hh(k, 82) - 0.6) * 18, (arriba ? -1 : 1) * (8 + hh(k, 83) * 14), k % 5 === 0 ? 2 : k % 3 === 0 ? 1 : 0]); }
+const escama = (x, y, tipo, t, k, luzOn) => {
+  x = Math.round(x); y = Math.round(y);
+  if (luzOn && Math.sin(t * 3.1 + k * 1.7) > 0.7) { T.d_copo(R, x, y, t + k, { fase: hh(k, 9), tam: 2, dorado: tipo === 2, vel: 1.4 }); return; }
+  if (tipo === 0) { R.rect(x, y, x + 2, y, K('#f4f6fa')); R.rect(x, y + 1, x + 1, y + 1, K('#c8ccd2')); R.pset(x + 2, y + 1, K('#7a8088')); }
+  else if (tipo === 1) { R.rect(x, y, x + 1, y + 1, K('#d8f0ff')); R.pset(x + 1, y + 1, K('#8ac8f0')); R.pset(x - 1, y, K('#a8d8f8')); }
+  else { R.rect(x, y, x + 1, y + 1, K('#e8b830')); R.pset(x + 1, y, K('#fff0a0')); R.pset(x + 2, y + 1, K('#a87a18')); }
+};
+const p2 = (t) => {
+  const arena = 0.08 + 0.9 * ease(tramo(t, stay - 0.1, hours + 0.6));
+  const g = T.estudio(R, t, { camara: 'mesa', arena });
+  const mx = 150, my = 104;
+  peana(mx, my + 9, 140, 14);
+  maqueta(mx, my, 1);
+  for (let k = 0; k < ESC.length; k++) {
+    const [ox, oy, vx, vy, tipo] = ESC[k], tf = flake + k * 0.04;
+    if (t < tf) { if (tipo === 1 && Math.sin(t * 2 + k) > 0.9) R.pset(mx + Math.round(ox), my + oy, K('#d8f0ff')); continue; }
+    const v = 1 - Math.exp(-(t - tf) * 1.8), x = mx + ox + vx * v + Math.sin(t * 0.9 + k) * 1.5, y = my + oy + vy * v + Math.cos(t * 0.8 + k * 2) * 1.5;
+    escama(x, y, tipo, t, k, true);
+  }
+  // Atom: señala la maqueta, sopla en «flake off» (con el soplo que va hacia ella) y sonríe en «for hours»
+  const sopla = t > flake - 0.35 && t < spacecraft + 0.2;
+  let pose = 'senala', cara = 'normal', habla = 0.6;
+  if (t < bits) { pose = 'quieto'; habla = 0; }
+  else if (sopla) { pose = 'quieto'; cara = 'sorpresa'; habla = 0; }
+  else if (t > stay - 0.1) { pose = t > hours ? 'brazos' : 'senala'; cara = 'sonrisa'; }
+  const r = AT.atom(R, 210, 146, t, { s: 2, dir: -1, pose, cara, habla });
+  if (sopla) for (let k = 0; k < 3; k++) { const u = ((t - flake + 0.35) * 1.6 + k / 3) % 1, x = Math.round(lerp(194, 172, u)), y = 116 + (k - 1) * 4; R.linea(x, y, x + 5, y, K('#e8f4ff')); R.pset(x - 1, y + (k - 1), K('#b8d8f0')); }
+  T.estudioDelante(R, t, { camara: 'mesa' });
+};
+
+// ── 3 · la maqueta de cerca: Atom gira el flexo y las escamas se encienden como bengalas
+const fondoNoche = () => {
+  for (let y = 0; y < 100; y++) for (let x = 0; x < 320; x++) {
+    const fila = Math.floor(y / 7), off = fila % 2 ? 8 : 0, junta = y % 7 === 6 || (x + off) % 16 === 15;
+    const osc = Math.min(1, Math.hypot((x - 300) / 150, (y - 10) / 100)), base = junta ? K('#160e0a') : (hh((x + off) >> 4, fila) > 0.5 ? K('#3a2416') : K('#33200f'));
+    const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5][((y & 3) << 2) | (x & 3)] / 16;
+    R.pset(x, y, (1 - osc) * 1.6 > B4 + 0.2 ? (junta ? K('#0e0806') : K('#1a100a')) : base);
+  }
+  // la estantería al fondo a la izquierda, en penumbra
+  R.rect(0, 20, 52, 96, K('#2a160a')); for (const yy of [44, 70, 96]) R.rect(0, yy - 2, 52, yy, K('#4a2a14'));
+  for (let k = 0; k < 16; k++) { const xx = 2 + (k % 8) * 6, yy = k < 8 ? 26 : 52, hgt = 14 + (k % 3) * 3; R.rect(xx, yy + 16 - hgt, xx + 4, yy + 16, [K('#4a2a3a'), K('#2a3a4a'), K('#3a4a2a'), K('#5a3a1a')][k % 4]); R.pset(xx + 1, yy + 18 - hgt, K('#8a7a3a')); }
+  // el tablero de nogal con sus vetas
+  for (let y = 100; y < 180; y++) for (let x = 0; x < 320; x++) { const v = R.vnoise(x * 0.02, y * 0.45) + 0.2 * hh(x, y); R.pset(x, y, y === 100 ? K('#7a4a26') : v > 0.72 ? K('#4a2810') : v < 0.3 ? K('#6a3e1e') : K('#5a3418')); }
+  for (const yy of [126, 158]) R.linea(0, yy, 319, yy, K('#341a0a'));
+  // los libros apilados, el lápiz, la taza con su plato
+  for (const [y, w, c] of [[92, 58, '#7a2a2a'], [85, 54, '#2a4a6a'], [79, 50, '#4a5a2a']]) { R.rect(246, y, 246 + w, y + 6, K(c)); R.rect(246, y, 246 + w, y, K('#e8e0c8')); R.rect(246 + w, y + 1, 246 + w, y + 6, K('#d8d0b8')); }
+  R.linea(120, 170, 150, 164, K('#e8b830')); R.linea(120, 171, 150, 165, K('#a87a18')); R.pset(150, 164, K('#3a3a3a'));
+  R.disco(292, 156, 10, K('#c8c4b8')); R.rect(282, 156, 302, 158, K('#a8a498')); R.rect(284, 140, 300, 154, K('#e8e4d8')); R.rect(284, 140, 300, 141, K('#ffffff')); R.rect(300, 144, 304, 150, K('#e8e4d8')); R.rect(285, 142, 299, 143, K('#5a3418'));
+};
+const ESC3 = []; for (let k = 0; k < 22; k++) { const a = hh(k, 91) * TAU, r = 0.55 + hh(k, 92) * 0.5; ESC3.push([196 + Math.cos(a) * 80 * r, 84 + Math.sin(a) * 44 * r, k % 5 === 0 ? 2 : k % 3 === 0 ? 1 : 0]); }
+const p3 = (t) => {
+  fijo('noche', fondoNoche);
+  // el vapor de la taza
+  for (let k = 0; k < 6; k++) { const u = ((t * 0.5 + k / 6) % 1); R.pset(292 + Math.round(Math.sin(u * 8 + k) * 2), 138 - Math.round(u * 18), u < 0.6 ? K('#8a8478') : K('#5a5448')); }
+  // el flexo: la cabeza apunta a la izquierda y Atom la gira hacia la maqueta en «sunlight»
+  const giro = ease(tramo(t, sunlight - 0.1, hits)), ang = lerp(2.55, -0.32, giro), H = [66, 126], d = [Math.cos(ang), Math.sin(ang)], M = [H[0] + d[0] * 7, H[1] + d[1] * 7];
+  // el haz de luz: cálido, tramado en los bordes
+  const ta = Math.tan(0.36);
+  for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const vx = x - M[0], vy = y - M[1], al = vx * d[0] + vy * d[1]; if (al <= 0) continue; const pe = Math.abs(vx * d[1] - vy * d[0]), w = al * ta; if (pe > w) continue;
+    const borde = pe > w * 0.8; if (borde && ((x + y) & 1)) continue; luz(x, y, K('#fff0c0'), 0.3 * Math.max(0, 1 - al / 300)); }
+  // la maqueta grande en su peana
+  peana(196, 102, 150, 22); maqueta(196, 84, 2);
+  // las escamas: apagadas hasta «hits»; encendidas con su destello; en «sparklers» echan chispitas
+  ESC3.forEach(([x0, y0, tipo], k) => {
+    const x = x0 + Math.sin(t * 0.7 + k) * 2, y = y0 + Math.cos(t * 0.6 + k * 1.3) * 2, enc = t > hits + k * 0.02;
+    if (!enc) { R.pset(Math.round(x), Math.round(y), K('#4a4a5a')); R.pset(Math.round(x) + 1, Math.round(y), K('#2a2a3a')); return; }
+    for (let a = 0; a < 8; a++) luz(x + Math.cos(a * 0.785) * 3, y + Math.sin(a * 0.785) * 3, tipo === 2 ? K('#ffd070') : K('#d8e8ff'), 0.45);
+    T.d_copo(R, x, y, t, { fase: hh(k, 93), tam: 3, dorado: tipo === 2, vel: 1.2 + hh(k, 94) });
+    if (t > glow - 0.1) for (let s = 0; s < 4; s++) { const fase = (t * 2.2 + hh(k, s + 95)) % 1, a = hh(k * 7 + s, Math.floor(t * 2.2 + hh(k, s + 95))) * TAU, l = 2 + fase * 9;
+      if (fase < 0.85) R.pset(Math.round(x + Math.cos(a) * l), Math.round(y + Math.sin(a) * l), fase < 0.4 ? K('#ffffff') : K('#ffc040')); }
+  });
+  // el flexo de latón: base, cuello de cisne y la cabeza con la bombilla
+  R.poligono([[18, 162], [50, 162], [46, 168], [22, 168]], K('#8a6420')); R.linea(20, 162, 48, 162, K('#f0d080'));
+  let px = 34, py = 162; for (let k = 1; k <= 12; k++) { const u = k / 12, x = lerp(34, H[0], u) - Math.sin(u * Math.PI) * 10, y = lerp(162, H[1], u); R.linea(Math.round(px), Math.round(py), Math.round(x), Math.round(y), K('#a87a28')); R.linea(Math.round(px) + 1, Math.round(py), Math.round(x) + 1, Math.round(y), K('#e8c060')); px = x; py = y; }
+  const n = [-d[1], d[0]], B0 = [H[0] - d[0] * 5, H[1] - d[1] * 5];
+  R.poligono([[B0[0] + n[0] * 3, B0[1] + n[1] * 3], [M[0] + n[0] * 8, M[1] + n[1] * 8], [M[0] - n[0] * 8, M[1] - n[1] * 8], [B0[0] - n[0] * 3, B0[1] - n[1] * 3]], K('#6a8a3a'));
+  R.linea(Math.round(B0[0] + n[0] * 3), Math.round(B0[1] + n[1] * 3), Math.round(M[0] + n[0] * 8), Math.round(M[1] + n[1] * 8), K('#a8c870'));
+  R.disco(Math.round(M[0] - d[0]), Math.round(M[1] - d[1]), 3, K('#fff8d8'));
+  // Atom llega, empuja la cabeza del flexo y luego disfruta de las chispas
+  const va = ease(tramo(t, P3, sunlight - 0.15)), ax = Math.round(lerp(140, 96, va));
+  let pose = 'camina', cara = 'normal', dir = -1;
+  if (va >= 1 && t < hits + 0.2) pose = 'sostiene';
+  else if (t >= hits + 0.2 && t < glow - 0.2) { pose = 'quieto'; cara = 'sorpresa'; dir = 1; }
+  else if (t >= glow - 0.2) { pose = t > sparklers ? 'senala' : 'brazos'; cara = 'sonrisa'; dir = 1; }
+  AT.atom(R, ax, 166, t, { s: 2, dir, pose, cara, habla: t > glow - 0.2 ? 0.5 : 0 });
+};
+
+// ── 4 · la cabina de noche: los sacos de dormir y el destello que cruza los ojos cerrados
+const fondoCabina = () => {
+  for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const a = (x + y) % 16, b = (x - y + 320) % 16, linea = a === 0 || b === 0, cen = Math.abs(a - 8) + Math.abs(b - 8) < 4;
+    R.pset(x, y, linea ? K('#262c38') : cen ? K('#3e4656') : K('#343b49')); }
+  // los parches de velcro y una taquilla
+  for (const [x, y] of [[24, 34], [120, 110], [282, 120], [196, 140]]) { R.rect(x, y, x + 8, y + 5, K('#1e222a')); R.rect(x, y, x + 8, y, K('#3a3e48')); }
+  R.rect(14, 96, 50, 140, K('#4a5262')); R.rect(14, 96, 50, 97, K('#6a7282')); R.rect(30, 116, 34, 118, K('#a8acb4')); R.linea(32, 96, 32, 140, K('#2e3440'));
+  // la ventanilla redonda de la derecha con su marco de pernos (el negro y las estrellas)
+  R.disco(238, 76, 26, K('#5a6070')); R.disco(238, 76, 24, K('#3a404c')); R.disco(238, 76, 21, K('#020308'));
+  for (let k = 0; k < 12; k++) R.pset(238 + Math.round(Math.cos(k * TAU / 12) * 23), 76 + Math.round(Math.sin(k * TAU / 12) * 23), K('#8a90a0'));
+  for (let k = 0; k < 18; k++) { const a = hh(k, 101) * TAU, r = hh(k, 102) * 19; R.pset(238 + Math.round(Math.cos(a) * r), 76 + Math.round(Math.sin(a) * r), hh(k, 103) > 0.7 ? K('#ffffff') : K('#8a8ab0')); }
+  for (let a = 0; a < 60; a++) { const ang = 2.1 + a / 60 * 1.2, x = 238 + Math.round(Math.cos(ang) * 20), y = 76 + Math.round(Math.sin(ang) * 20); R.pset(x, y, K('#3a6ab8')); R.pset(x + 1, y - 1, K('#1a3a7a')); }
+  // el panel de abajo con sus pilotos
+  R.rect(0, 160, 319, 179, K('#2a2e38')); R.rect(0, 160, 319, 161, K('#4a5060')); for (let x = 8; x < 320; x += 24) { R.rect(x, 166, x + 14, 174, K('#1a1e26')); R.rect(x + 2, 168, x + 12, 168, K('#3a4050')); }
+};
+const saco = (cx, ytop, t, k) => {
+  const y1 = ytop + 44, sw = Math.sin(t * 0.9 + k) * 2;
+  // las correas que lo sujetan a la pared, con sus hebillas
+  R.linea(cx - 12, ytop - 24, cx - 9, ytop + 1, K('#9a8a5a')); R.linea(cx + 12, ytop - 24, cx + 9, ytop + 1, K('#9a8a5a')); R.rect(cx - 13, ytop - 26, cx - 11, ytop - 24, K('#c8ccd2')); R.rect(cx + 11, ytop - 26, cx + 13, ytop - 24, K('#c8ccd2'));
+  // el saco acolchado: abultado, con sus costuras, luz por la izquierda y sombra por la derecha
+  for (let y = ytop; y <= y1; y++) { const u = (y - ytop) / 44, w = Math.round(9 + Math.sin(u * Math.PI) * 4 - (u > 0.85 ? (u - 0.85) * 30 : 0)), dx = Math.round(sw * u);
+    for (let x = -w; x <= w; x++) { const cos = (y - ytop) % 8 === 0, c = cos ? K('#7a8cae') : x < -w + 3 ? K('#c8d4ec') : x > w - 3 ? K('#6a7a9a') : x > w - 6 ? K('#8a9abc') : K('#a8b8d8'); R.pset(cx + x + dx, y, c); }
+    R.pset(cx - w - 1 + dx, y, K('#2a3040')); R.pset(cx + w + 1 + dx, y, K('#2a3040')); }
+  R.linea(cx - 9, y1 + 1, cx + 9 + Math.round(sw), y1 + 1, K('#2a3040'));
+  R.rect(cx - 10, ytop - 1, cx + 10, ytop + 1, K('#d8e0f0')); R.rect(cx - 10, ytop + 2, cx + 10, ytop + 2, K('#6a7a9a'));
+  R.linea(cx + 4, ytop + 3, cx + 4 + Math.round(sw * 0.5), ytop + 30, K('#c8ccd2')); R.rect(cx - 3, ytop + 8, cx + 1, ytop + 10, K('#2a4a9a')); R.pset(cx - 1, ytop + 9, K('#e0b040'));
+};
+const destello = (cx, cy, u) => { if (u <= 0 || u >= 1) return; const l = Math.round(80 * Math.min(1, u * 5)), f = 1 - u;
+  for (let k = -l; k <= l; k++) { luz(cx + k, cy + k * 0.35, K('#ffffff'), 0.95 * f); luz(cx + k, cy + k * 0.35 + 1, K('#a8c8ff'), 0.5 * f); luz(cx + k, cy + k * 0.35 - 1, K('#a8c8ff'), 0.5 * f); }
+  R.pset(cx, cy, K('#ffffff')); R.pset(cx + 1, cy, K('#ffffff')); R.pset(cx, cy - 1, K('#ffffff')); for (let a = 0; a < 12; a++) luz(cx + Math.cos(a * 0.52) * 4, cy + Math.sin(a * 0.52) * 4, K('#c8e0ff'), 0.7 * f); };
+const p4 = (t) => {
+  fijo('cabina', fondoCabina);
+  // la manguera azul que se mece, la lista que flota y el lápiz que da vueltas
+  let hx = 300, hy = 0; for (let k = 1; k <= 14; k++) { const u = k / 14, x = 300 - u * 40 + Math.sin(t * 0.8 + u * 3) * 6, y = u * 70; R.linea(Math.round(hx), Math.round(hy), Math.round(x), Math.round(y), K('#2a5aa8')); R.linea(Math.round(hx) + 1, Math.round(hy), Math.round(x) + 1, Math.round(y), K('#4a7ac8')); hx = x; hy = y; }
+  const lx = 120 + Math.sin(t * 0.3) * 8, ly = 40 + Math.cos(t * 0.4) * 5; R.poligono([[lx - 6, ly - 4], [lx + 6, ly - 5], [lx + 7, ly + 5], [lx - 5, ly + 6]], K('#e8e4d4')); for (let k = 0; k < 3; k++) R.linea(Math.round(lx - 3), Math.round(ly - 1 + k * 2), Math.round(lx + 4), Math.round(ly - 2 + k * 2), K('#8a8678'));
+  const pa = t * 0.9, pxx = 170 + Math.sin(t * 0.25) * 10, pyy = 128 + Math.cos(t * 0.3) * 4; R.linea(Math.round(pxx - Math.cos(pa) * 5), Math.round(pyy - Math.sin(pa) * 5), Math.round(pxx + Math.cos(pa) * 5), Math.round(pyy + Math.sin(pa) * 5), K('#e8b830'));
+  // la cámara de fotos que flota despacio dando vueltas, con su correa, y la bolsa de comida
+  { const cx = 210 + Math.sin(t * 0.35) * 10, cy = 132 + Math.cos(t * 0.3) * 4, a = Math.sin(t * 0.5) * 0.3, c = Math.cos(a), sn = Math.sin(a), q = (u, v) => [cx + u * c - v * sn, cy + u * sn + v * c];
+    R.poligono([q(-7, -5), q(7, -5), q(7, 5), q(-7, 5)], K('#2a2a30')); R.poligono([q(-6, -4), q(6, -4), q(6, -2), q(-6, -2)], K('#a8acb4'));
+    const [lx2, ly2] = q(0, 1); R.disco(Math.round(lx2), Math.round(ly2), 3, K('#4a4e58')); R.disco(Math.round(lx2), Math.round(ly2), 1, K('#7a9ad0'));
+    let [ax2, ay2] = q(7, -4); for (let k = 1; k <= 8; k++) { const x = ax2 + k * 2, y = ay2 + Math.sin(k * 0.8 + t) * 3; R.pset(Math.round(x), Math.round(y), K('#1a1a1e')); } }
+  { const bx = 40 + Math.sin(t * 0.4 + 1) * 5, by = 62 + Math.cos(t * 0.35) * 4; R.poligono([[bx - 5, by - 6], [bx + 5, by - 7], [bx + 6, by + 6], [bx - 4, by + 7]], K('#c8c4b4')); R.linea(Math.round(bx - 5), Math.round(by - 6), Math.round(bx + 5), Math.round(by - 7), K('#e8b830')); R.rect(Math.round(bx - 2), Math.round(by - 1), Math.round(bx + 2), Math.round(by + 2), K('#c86a3a')); }
+  // los pilotos del panel parpadean
+  for (let x = 8, k = 0; x < 320; x += 24, k++) { const on = Math.sin(t * (0.8 + k * 0.3) + k) > 0.3; R.pset(x + 4, 171, on ? K('#ff4a3a') : K('#5a1a14')); R.pset(x + 9, 171, (k % 2) ? K('#3ac85a') : K('#1a4a2a')); }
+  // Cernan y Evans en sus sacos colgados
+  const despierto = t > flashes + 0.1 && t < withE + 0.2, bob1 = Math.round(Math.sin(t * 0.8) * 1.5);
+  const r1 = R.actor(EL.cernanUF, 77, 92 + bob1 - (t > closed + 0.1 && t < closed + 0.35 ? 1 : 0), t, { dir: despierto && t > saw - 0.2 ? -1 : 1, parpadea: !despierto, sorpresa: despierto && t < saw + 0.4, quieto: true });
+  saco(84, r1.cabeza[1] + 12, t, 0);
+  const r2 = R.actor(EL.evansUF, 155, 98 + Math.round(Math.sin(t * 0.7 + 2) * 1.5), t, { dir: -1, parpadea: true, quieto: true });
+  saco(162, r2.cabeza[1] + 12, t, 2);
+  // los destellos: en «flashes» y otra vez con los ojos ya cerrados
+  const ojo = [r1.cabeza[0], r1.cabeza[1] + 6];
+  if (despierto && t > flashes + 0.2 && t < saw + 0.4 && Math.sin(t * 10) > -0.5) R.icono('!', r1.cabeza[0] + 8, r1.cabeza[1] - 12, K('#fff8d0'), K('#1a1a1a'));
+  destello(ojo[0], ojo[1], tramo(t, flashes - 0.05, flashes + 0.45));
+  destello(ojo[0], ojo[1], tramo(t, closed + 0.05, closed + 0.5));
+};
+
+// ── 5 · dentro de los ojos cerrados: la oscuridad roja y los destellos como agujas
+const VENAS = []; for (let k = 0; k < 7; k++) { let x = hh(k, 111) * 320, y = hh(k, 112) * 180, a = hh(k, 113) * TAU; const pts = [[x, y]]; for (let s = 0; s < 9; s++) { a += (hh(k, s + 114) - 0.5) * 1.2; x += Math.cos(a) * 12; y += Math.sin(a) * 12; pts.push([x, y]); } VENAS.push(pts); }
+const AGUJAS = [[particles, [-10, 30], [330, 130]], [passing, [262, -10], [70, 190]], [through, [-10, 156], [330, 24]]];
+const p5 = (t) => {
+  // la oscuridad que se mueve: rojo muy oscuro con nubes moradas y verdosas que derivan
+  for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) {
+    const n = R.vnoise(x * 0.025 + t * 0.12, y * 0.03) + 0.5 * R.vnoise(x * 0.06 - t * 0.2, y * 0.06 + 5), v = Math.hypot((x - 160) / 170, (y - 90) / 100);
+    const m = n - v * 0.55 + ((x + y) & 1) * 0.04;
+    R.pset(x, y, m > 0.78 ? K('#3a1a30') : m > 0.6 ? K('#2a1220') : m > 0.38 ? K('#1c0c14') : m > 0.15 ? K('#12070c') : K('#0a0407'));
+  }
+  // la mancha que deja la luz al cerrar los ojos (verde azulada, que se apaga)
+  const res = 1 - tramo(t, stranger, particles + 1.5);
+  if (res > 0) for (let y = 40; y < 140; y++) for (let x = 100; x < 230; x++) { const d = Math.hypot((x - 166) / 60, (y - 88) / 44); if (d < 1 && ((x + y + Math.floor(t * 6)) % 3 === 0)) luz(x, y, K('#2a6a6a'), 0.35 * res * (1 - d)); }
+  // las venitas y las motas que flotan
+  for (const pts of VENAS) for (let i = 1; i < pts.length; i++) R.linea(Math.round(pts[i - 1][0]), Math.round(pts[i - 1][1]), Math.round(pts[i][0]), Math.round(pts[i][1]), K('#2e0c10'));
+  for (let k = 0; k < 5; k++) { const x = (hh(k, 121) * 320 + t * (3 + k)) % 320, y = 30 + hh(k, 122) * 120 + Math.sin(t * 0.5 + k) * 6; for (let s = 0; s < 8; s++) luz(x + s * 1.5, y + Math.sin(s + k) * 2, K('#6a4a6a'), 0.3); }
+  // las agujas: un destello fino que cruza, deja su estela y un chispazo donde pasa
+  for (const [tt, A, B] of AGUJAS) {
+    const u = tramo(t, tt - 0.05, tt + 0.12), f = 1 - tramo(t, tt + 0.12, tt + 0.9); if (t < tt - 0.05 || f <= 0) continue;
+    const xe = lerp(A[0], B[0], u), ye = lerp(A[1], B[1], u), n = Math.ceil(Math.hypot(xe - A[0], ye - A[1]));
+    for (let s = 0; s <= n; s += 1) { const x = lerp(A[0], xe, s / n), y = lerp(A[1], ye, s / n), cola = 0.35 + 0.65 * (s / n); luz(x, y, K('#ffffff'), Math.min(1, 1.1 * f * cola + 0.2 * f)); luz(x + 1, y, K('#ffffff'), 0.7 * f * cola); luz(x, y - 1, K('#8ab8ff'), 0.6 * f); luz(x, y + 1, K('#8ab8ff'), 0.6 * f); luz(x, y - 2, K('#4a6ab8'), 0.35 * f); luz(x, y + 2, K('#4a6ab8'), 0.35 * f); }
+    if (u < 1) { R.disco(Math.round(xe), Math.round(ye), 2, K('#ffffff')); for (let a = 0; a < 16; a++) luz(xe + Math.cos(a * 0.39) * 5, ye + Math.sin(a * 0.39) * 5, K('#c8e0ff'), 0.6); }
+    else { const cx = (A[0] + B[0]) / 2, cy = (A[1] + B[1]) / 2, r = 3 + (1 - f) * 14; for (let a = 0; a < 40; a++) luz(cx + Math.cos(a * 0.157) * r, cy + Math.sin(a * 0.157) * r, K('#c8e0ff'), 0.5 * f); }
+  }
+  // las motitas de luz que quedan en «eyes»
+  if (t > eyes2) for (let k = 0; k < 14; k++) { const on = Math.sin(t * 9 + k * 3) > 0.3; if (on) luz(60 + hh(k, 131) * 200, 40 + hh(k, 132) * 100, K('#e8e8ff'), 0.7 * (1 - tramo(t, eyes2, eyes2 + 0.8))); }
+  // los párpados se cierran sobre la cabina (al empezar el plano)
+  const cierra = ease(tramo(t, P5, stranger));
+  if (cierra < 1) {
+    const prev = R.buf.slice(); fijo('cabina', fondoCabina);
+    for (let i = 0; i < 320 * 180; i++) R.buf[i] = mez(R.buf[i], K('#000000'), 0.45);
+    const lid = Math.round(cierra * 92);
+    for (let y = 0; y < 180; y++) { const borde = Math.min(y, 179 - y); if (borde < lid) { for (let x = 0; x < 320; x++) { const curva = lid - Math.round(((x - 160) / 160) ** 2 * 18 * (1 - cierra)); if (borde < curva) R.buf[y * 320 + x] = prev[y * 320 + x]; } } }
+    for (let x = 0; x < 320; x++) { const curva = lid - Math.round(((x - 160) / 160) ** 2 * 18 * (1 - cierra)); if (curva > 0 && curva < 90) { R.pset(x, curva, K('#4a1a20')); R.pset(x, 179 - curva, K('#4a1a20')); if (x % 5 === 0) { R.pset(x, curva + 1, K('#1a0a0c')); R.pset(x, curva + 2, K('#1a0a0c')); R.pset(x, 178 - curva, K('#1a0a0c')); } } }
+  }
+};
+
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5]], {
+  año: 1972,
+  efectos: [[because, 'lapiz'], [noair, 'lapiz'], [down, 'whoosh'],
+    [flake, 'whoosh'], [stay, 'brillo'], [hours, 'tic'],
+    [sunlight, 'golpecito'], [hits, 'brillo'], [glow, 'brillo'],
+    [flashes, 'flash'], [closed + 0.05, 'flash'],
+    [particles, 'brillo'], [passing, 'brillo'], [through, 'flash']],
+});
+</script>
+</body>
+</html>
