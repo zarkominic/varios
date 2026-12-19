@@ -13381,3 +13381,139 @@ export const ELENCO_CS = {
     pal: CLARA({ H: '#2a1c14', h: '#4a3424', C: '#6a6a74', c: '#50505a', W: '#f2f2ee', o: '#2a3a6a', F: '#50505a' }) },
 };
 Object.assign(ELENCO_CHIBI, ELENCO_CS);
+
+// ── Episodio 56 · Los archivos ovni del Pentágono (pref. uf): Tremonton (Utah, 1952) y los analistas de la Marina, la
+// CIA de 1952, el Apolo 17 (1972), la oficina federal de 2005 y el Pentágono, el AARO, el desierto y Colorado de hoy.
+// Personas reales (Newhouse y su mujer, Schmitt, Cernan, Evans) solo por lo que se sabe de ellas y sin caricatura; los
+// demás son genéricos. Nada de alienígenas. Las acreditaciones, las placas y los parches no llevan letras.
+
+// ── cuerpos ──
+// la camisa blanca remangada (C, los puños c) con la corbata estrecha (o) y los tirantes (G): la CIA de 1952
+const CUERPO_TIRANTES_UF = parche(CUERPO_REMANGADA_AT, [1, 2, 3, 4, 5, 6].map((j) => [5, j, 'G...G']));
+// el vestido camisero de los cincuenta (C/c) con los lunares (X), el cuello blanco (W) y el cinturón (I): la señora
+// Newhouse
+const CUERPO_LUNARES_UF = parche(CUERPO_CAMISERO_QE, [[5, 2, 'X'], [9, 3, 'X'], [2, 3, 'X'], [6, 5, 'X'], [10, 5, 'X'], [8, 6, 'X'], [4, 6, 'X'], [6, 7, 'X'], [10, 7, 'X'], [3, 8, 'X'], [7, 8, 'X'], [11, 8, 'X']]);
+// la blusa de manga larga (C) con el cuello (W) metida en la falda de tubo (F, f) por debajo de la rodilla, las medias
+// (S) y los zapatos (L): la secretaria de 1952
+const CUERPO_TUBO_UF = parche(CUERPO_MANGA, [[5, 0, 'WWSWW'], [7, 1, 'W'], [4, 6, 'FFFFFFF'], [3, 7, 'kFFFFFFFk'], [3, 8, 'kFFFFFFFk'], [3, 9, 'kFFFfFFFk'], [3, 10, 'kfFFFFFfk'], [3, 11, ' kSk kSk '], [2, 12, ' kLLk kLLk ']]);
+// el mono de vuelo de una pieza (C/c, cremallera o, bolsillos u, cinturón G) con el parche redondo de la misión o de
+// la unidad en el pecho (D el fondo, O el borde), sin letras: el Apolo 17 (blanco) y el operador del sensor (oliva)
+const CUERPO_MONO_PARCHE_UF = parche(CUERPO_MONO_AT, [[9, 1, 'OO'], [9, 2, 'DO'], [9, 3, 'OD'], [4, 2, 'u']]);
+// la chaqueta de abrigo de policía (C, cremallera c) con el cuello (X), la placa dorada (O, el brillo g), el parche del
+// hombro (Y) y el cinturón (G) con la hebilla (Z)
+const CUERPO_POLICIA_UF = parche(CUERPO_MANGA, [[5, 0, 'XXSXX'], [4, 1, 'X'], [10, 1, 'X'], [7, 1, 'c'], [7, 2, 'c'], [7, 3, 'c'], [7, 4, 'c'], [7, 5, 'c'], [9, 2, 'O'], [9, 3, 'g'], [2, 2, 'Y'], [4, 6, 'GGGZGGG']]);
+// la acreditación colgada del cuello: la cinta (r), la pinza (x) y la tarjeta blanca de 3×2 (X, sin letras), que tapa
+// la camisa y se lee sobre la chaqueta, el polo, la rebeca y el abrigo
+const ACRED_UF = (j) => [[6, j, 'r.r'], [6, j + 1, 'r.r'], [6, j + 2, 'rxr'], [6, j + 3, 'XXX'], [6, j + 4, 'XXX']];
+const CUERPO_POLO_ACRED_UF = parche(CUERPO_POLO_DC, ACRED_UF(1));
+const CUERPO_TRAJE_ACRED_UF = parche(CUERPO_TRAJE_DC, ACRED_UF(1));
+const CUERPO_REBECA_ACRED_UF = parche(CUERPO_REBECA, ACRED_UF(1));
+const CUERPO_ABRIGO_ACRED_UF = parche(CUERPO_ABRIGO_NV, ACRED_UF(2));
+
+// ── detalles ──
+// el bolso de asa (V/v) colgando de la mano de delante
+const bolsoUF = enMano(['.k.k.', 'kkkkk', 'kVVVk', 'kVvVk', 'kkkkk'], 10, 5);
+// la cámara de cine de 16 mm de Newhouse en la mano (la de fotos del kit: caja negra y objetivo)
+const camaraUF = conCamaraNC;
+
+// ── tocados ──
+Object.assign(TOCADOS, {
+  // el casco de vuelo (X/x) con la visera oscura (J) levantada sobre la frente y el auricular (M) sobre la oreja; la
+  // cara entera a la vista
+  cascoSensorUF: [[
+    '....kkkkkkk....',
+    '..kkXXXXXXXkk..',
+    '.kXXxXXXXXXXXk.',
+    '.kXXXXXXXJJJJk.',
+    '.kXXXXXXXkkkkk.',
+    '.kXkkkkkkk.....',
+    '.kMMk..........',
+    'kMMMk..........',
+    '.kMMk..........',
+    '..kk...........',
+  ], -2],
+});
+
+export const ELENCO_UF = {
+  // ── Tremonton, Utah (2 de julio de 1952) ──
+  // Delbert C. Newhouse (unos 40), suboficial fotógrafo de la Marina: uniforme azul marino con los botones y los galones
+  // de oro, la gorra de plato blanca, pelo corto oscuro y la cámara de cine en la mano
+  newhouseUF: { ...B20, cuerpo: CUERPO_NAVAL_DC, tocado: 'gorraNavalDC', ceja: hex('#2a1c14'), delante: camaraUF,
+    pal: CLARA({ H: '#2a1c14', h: '#4a3424', C: '#1e2848', c: '#141c34', F: '#1e2848', W: '#f2eee2', J: '#1c1c24', o: '#e8b830', O: '#e8b830', X: '#f6f6f6', x: '#5a5a66', x: '#c8ccd8' }) },
+  // su mujer (unos 35): el pañuelo rojo al pelo, el vestido azul marino de lunares blancos con el cuello blanco y el
+  // cinturón rojo, y el bolso
+  senoraNewhouseUF: { ...B20, cab: CAB_CORTA_VM, cuerpo: CUERPO_LUNARES_UF, tocado: 'panuelo', ceja: hex('#5a3418'), mejillas: [[6, 8], [12, 8]], delante: bolsoUF,
+    pal: CLARA({ H: '#5a3418', h: '#7a4a24', J: '#c8303a', y: '#e87078', C: '#24346e', c: '#1a2654', X: '#f2eee2', W: '#f6f6f6', o: '#f2eee2', I: '#c8303a', O: '#e0b040', L: '#2a2430', V: '#c8a070', v: '#9a7848' }) },
+  // los analistas de fotografía de la Marina (1952): bata blanca sobre la camisa y la corbata; el segundo con entradas y
+  // gafas de pasta
+  analistaMarinaUF: { ...B20, cuerpo: CUERPO_BATA_DC, ceja: hex('#6a4428'),
+    pal: CLARA({ H: '#6a4428', h: '#8a6040', C: '#f4f4f8', c: '#c8ccd8', W: '#a8c0e0', o: '#1e2848', F: '#3a3a4a', n: '#2a2430' }) },
+  analistaMarina2UF: { ...B20, cab: CAB_ENTRADAS, cuerpo: CUERPO_BATA_DC, ceja: hex('#3a2a20'), delante: gafasPastaDC,
+    pal: CLARA({ H: '#3a2a20', h: '#5a4232', C: '#f4f4f8', c: '#c8ccd8', W: '#f2eee2', o: '#6a2a2a', F: '#5a5046', n: '#2a2430' }) },
+  // ── la CIA (1952) ──
+  // los de la oficina: camisa blanca remangada, corbata estrecha, tirantes y el pelo engominado; el mayor, canoso, con
+  // entradas, gafas y los tirantes granates
+  oficinistaCiaUF: { ...B20, cab: CAB_ENGOMINADO, cuerpo: CUERPO_TIRANTES_UF, ceja: hex('#1c1424'),
+    pal: CLARA({ H: '#1c1424', h: '#3a3046', C: '#f4f4f8', c: '#c8ccd8', W: '#f4f4f8', o: '#1c1c24', G: '#3a2a20', F: '#4a4a5a', n: '#1c1c24' }) },
+  oficinistaCia2UF: { ...B20, cab: parche(CAB_ENGOMINADO, [[6, 3, 'SSSSSS'], [5, 4, 'S']]), cuerpo: CUERPO_TIRANTES_UF, ceja: hex('#8a8a94'), delante: varios(gafasPastaDC, arrugasDC),
+    pal: CLARA({ H: '#9a9aa4', h: '#babac4', C: '#f4f4f8', c: '#c8ccd8', W: '#f4f4f8', o: '#2a3a6a', G: '#7a2a34', F: '#5a5046', n: '#1c1c24' }) },
+  // la secretaria: el pelo castaño rojizo en ondas, la blusa rosa pálido con el cuello blanco y la falda de tubo gris
+  secretariaCiaUF: { ...B20, cab: CAB_ONDAS_LF, cuerpo: CUERPO_TUBO_UF, ceja: hex('#6a2a14'), mejillas: [[6, 8], [12, 8]],
+    pal: CLARA({ H: '#8a3a1a', h: '#b0582a', C: '#f0c8d0', c: '#d0a0ac', W: '#ffffff', F: '#4a4a56', f: '#36363f', L: '#2a2430' }) },
+  // ── el Apolo 17 (diciembre de 1972) ──
+  // el mono de vuelo blanco de a bordo con el parche de la misión (azul y oro, sin letras), sin casco: Schmitt (castaño,
+  // raya al lado), Cernan (moreno) y Evans (moreno, con bigote)
+  schmittUF: { ...B20, cab: CAB_LADO_DC, cuerpo: CUERPO_MONO_PARCHE_UF, ceja: hex('#5a3a20'),
+    pal: CLARA({ H: '#6a4428', h: '#8a6040', C: '#eceae2', c: '#c4c2b8', o: '#9a9aa4', u: '#d4d2c8', G: '#b8b6ac', n: '#d4d2c8', D: '#2a4a9a', O: '#e0b040' }) },
+  cernanUF: { ...B20, cuerpo: CUERPO_MONO_PARCHE_UF, ceja: hex('#1c1424'),
+    pal: CLARA({ H: '#241a1c', h: '#443438', C: '#eceae2', c: '#c4c2b8', o: '#9a9aa4', u: '#d4d2c8', G: '#b8b6ac', n: '#d4d2c8', D: '#2a4a9a', O: '#e0b040' }) },
+  evansUF: { ...B20, cab: CAB_ENGOMINADO, cuerpo: CUERPO_MONO_PARCHE_UF, ceja: hex('#2a1c14'), delante: bigoteTR,
+    pal: CLARA({ H: '#3a2418', h: '#5a3a24', C: '#eceae2', c: '#c4c2b8', o: '#9a9aa4', u: '#d4d2c8', G: '#b8b6ac', n: '#d4d2c8', D: '#2a4a9a', O: '#e0b040' }) },
+  // ── hoy: el Pentágono y la prensa ──
+  // el portavoz (genérico): pelo corto canoso, traje oscuro, camisa blanca y corbata azul
+  portavozUF: { ...B20, cab: CAB_SIENES, cuerpo: CUERPO_TRAJE_DC, ceja: hex('#8a8a94'),
+    pal: CLARA({ H: '#a8a8b4', h: '#c8c8d4', w: '#e8e8ee', C: '#24283a', c: '#181c2a', F: '#24283a', W: '#f2eee2', o: '#2a5ab8' }) },
+  // los periodistas: ella con la chaqueta roja y el micrófono; él con barba, americana gris azulada y la libreta; la
+  // joven con la coleta rubia, la cazadora verde y la cámara
+  periodistaUF: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_CHAQUETA_DC, ceja: hex('#2a1c14'), mejillas: [[6, 8], [12, 8]], delante: conMicro,
+    pal: CLARA({ H: '#2a1c14', h: '#4a3424', C: '#c8303a', c: '#9a2028', W: '#1e1c26', F: '#24242e', o: '#c8303a' }) },
+  periodista2UF: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_CHAQUETA_DC, ceja: hex('#4a3020'), delante: conLibreta,
+    pal: OLIVA({ H: '#4a3020', h: '#6a4a30', C: '#4e5a70', c: '#3a4456', W: '#a8c8e8', F: '#3a3a4a', o: '#4e5a70' }) },
+  periodista3UF: { ...B20, cab: CAB_CORTA_VM, cuerpo: CUERPO_CAZADORA_DD, ceja: hex('#9a7038'), mejillas: [[6, 8], [12, 8]], detras: coleta, delante: conCamaraNC,
+    pal: CLARA({ H: '#c8a058', h: '#e0bc78', C: '#3a6a52', c: '#2a5040', W: '#2a2430', o: '#24402e', F: '#3e5a8a', n: '#2a2430' }) },
+  // ── hoy: el desierto ──
+  // los agentes federales: chaqueta táctica oscura con la gorra negra y guantes; el del cortavientos azul marino; ella,
+  // con el pelo recogido y el chaleco azul marino; todos con pantalón caqui y botas pardas
+  agente1UF: { ...B20, cuerpo: CUERPO_TACTICO, tocado: 'beisbol', ceja: hex('#5a3a20'),
+    pal: OLIVA({ H: '#6a4428', h: '#8a6040', J: '#1e2230', j: '#3a4052', C: '#2a2c34', W: '#34363f', o: '#1c1e24', G: '#1c1c24', I: '#3a2a20', F: '#b8a478', n: '#5a4230' }) },
+  agente2UF: { ...B20, cuerpo: CUERPO_CAZADORA_DD, ceja: hex('#1c1424'), delante: bigoteTR,
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#1e2848', c: '#141c34', W: '#e8e8ee', o: '#141c34', F: '#b8a478', n: '#5a4230' }) },
+  agente3UF: { ...B20, cab: CAB_CORTA_VM, cuerpo: CUERPO_TACTICO, ceja: hex('#4a2a1a'), mejillas: [[6, 8], [12, 8]], detras: coleta,
+    pal: CLARA({ H: '#4a2a1a', h: '#6a4028', C: '#1e2848', W: '#2a3456', o: '#141c34', G: '#1c1c24', I: '#3a2a20', F: '#b8a478', n: '#5a4230' }) },
+  // ── hoy: el AARO ──
+  // los analistas: él con el polo azul marino y la acreditación; ella con la rebeca ciruela, la acreditación y gafas
+  analistaAaroUF: { ...B20, cuerpo: CUERPO_POLO_ACRED_UF, ceja: hex('#1c1424'),
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', C: '#2a4a7a', c: '#1e365c', W: '#3e5e90', o: '#1e365c', r: '#c8303a', X: '#f6f6f6', x: '#5a5a66', F: '#8a7a5a', n: '#2a2430' }) },
+  analistaAaro2UF: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_REBECA_ACRED_UF, ceja: hex('#5a3418'), mejillas: [[6, 8], [12, 8]], delante: gafasPastaDC,
+    pal: OLIVA({ H: '#5a3418', h: '#7a4a24', C: '#7a3a5a', c: '#5a2a44', W: '#f2eee2', r: '#2a4a9a', X: '#f6f6f6', x: '#5a5a66', F: '#3a3a4a', n: '#2a2430' }) },
+  // ── hoy: Colorado, de noche ──
+  // los policías locales: la chaqueta de abrigo azul oscuro con el cuello negro, la placa dorada y el parche del
+  // hombro; el primero con la gorra de plato y bigote, el segundo sin gorra
+  policiaUF: { ...B20, cuerpo: CUERPO_POLICIA_UF, tocado: 'gorra', ceja: hex('#5a3a20'), delante: bigoteTR,
+    pal: CLARA({ H: '#5a3a20', h: '#7a5232', C: '#1c2238', c: '#121628', X: '#0e1018', O: '#f0c040', g: '#a87a18', o: '#f0c040', Y: '#6a7aa0', G: '#141418', Z: '#c8ccd8', F: '#1c2238', n: '#141418' }) },
+  policia2UF: { ...B20, cuerpo: CUERPO_POLICIA_UF, ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#1c2238', c: '#121628', X: '#0e1018', O: '#f0c040', g: '#a87a18', Y: '#6a7aa0', G: '#141418', Z: '#c8ccd8', F: '#1c2238', n: '#141418' }) },
+  // ── el sensor ──
+  // el operador del sensor militar: mono de vuelo verde oliva con el parche de la unidad y el casco con la visera
+  // levantada y el auricular
+  operadorUF: { ...B20, cuerpo: CUERPO_MONO_PARCHE_UF, tocado: 'cascoSensorUF', ceja: hex('#4a3020'),
+    pal: CLARA({ H: '#4a3020', h: '#6a4a30', X: '#7a8458', x: '#5e6644', J: '#22262e', M: '#2a2430', C: '#6e7a52', c: '#525c3c', o: '#3a3e2a', u: '#5e6a44', G: '#3a3e2a', n: '#2a2430', D: '#2a3a6a', O: '#c8b040' }) },
+  // ── la oficina federal (2005) ──
+  // los dos empleados: él con el traje gris, corbata azul y la acreditación; ella con el abrigo gris oscuro, la bufanda
+  // granate y la acreditación
+  empleado2005UF: { ...B20, cuerpo: CUERPO_TRAJE_ACRED_UF, ceja: hex('#5a3a20'),
+    pal: CLARA({ H: '#6a4428', h: '#8a6040', C: '#6a6e78', c: '#50545e', F: '#5a5e68', W: '#f2eee2', o: '#2a3a6a', r: '#1e2848', X: '#f6f6f6', x: '#5a5a66' }) },
+  empleada2005UF: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_ABRIGO_ACRED_UF, ceja: hex('#2a1c14'), mejillas: [[6, 8], [12, 8]],
+    pal: CLARA({ H: '#2a1c14', h: '#4a3424', C: '#4a4e58', c: '#383c44', u: '#8a2a3a', o: '#2a2e36', F: '#3a3a44', n: '#2a2430', r: '#1e2848', X: '#f6f6f6', x: '#5a5a66' }) },
+};
+Object.assign(ELENCO_CHIBI, ELENCO_UF);
