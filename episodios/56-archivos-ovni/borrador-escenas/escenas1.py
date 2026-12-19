@@ -243,7 +243,7 @@ const p2 = (t) => {
   const o = { encuadre: 'colinas', camara: 'general', hora: 'anochecer' };
   T.desierto(R, t, o);
   AG.forEach(([d, x0, x1], k) => {
-    const u = tw(t, P2 + 0.4 + k * 0.55, P2 + 2.6 + k * 0.6), x = Math.round(lerp(x0, x1, u));
+    const u = tw(t, P2 + 0.5, P2 + 3.2), x = Math.round(lerp(x0, x1, u));
     const visera = k === 2 && t > ⟨10.15⟩ && t < ⟨12.0⟩;
     R.actor(d, x, 154, t, { dir: u < 1 ? 1 : k === 0 ? 1 : -1, anda: u > 0 && u < 1, dedo: visera || (k === 0 && t > ⟨9.27⟩ && t < ⟨10.4⟩), habla: k === 1 && u >= 1 && t < ⟨9.9⟩ && Math.sin(t * 9) > 0 });
   });

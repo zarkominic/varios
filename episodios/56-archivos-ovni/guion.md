@@ -22,7 +22,7 @@ pantalla salvo el año** (regla del 17/12/2026).
 **Títulos (60 caracteres como mucho; comprobados contra el guion):**
 - EN: The Pentagon's UFO Files: What It Still Can't Explain (53) · ES: Los archivos ovni del Pentágono: lo que no sabe
   explicar (56). Lo dicen las filas 1, 16, 21 y 23–27: hay casos que el propio Pentágono deja sin resolver.
-- A/B: The Pentagon Opened Its UFO Files in 2026. Here's What's Inside · Los archivos ovni que el Pentágono abrió en
+- A/B: The Pentagon Opened Its UFO Files in 2026: What's Inside · Los archivos ovni que el Pentágono abrió en
   2026.
 
 ## Cómo se cuenta
