@@ -13517,3 +13517,166 @@ export const ELENCO_UF = {
     pal: CLARA({ H: '#2a1c14', h: '#4a3424', C: '#4a4e58', c: '#383c44', u: '#8a2a3a', o: '#2a2e36', F: '#3a3a44', n: '#2a2430', r: '#1e2848', X: '#f6f6f6', x: '#5a5a66' }) },
 };
 Object.assign(ELENCO_CHIBI, ELENCO_UF);
+
+// ── Episodio 57 · La Atlántida (pref. af): el Timeo y el Critias de Platón (hacia el 360 a. C.), Solón y los sacerdotes
+// de Sais, los reyes de la leyenda, Kircher (1665), Rudbeck (1679), Cayce (los cuarenta), Bimini (1968), Santorini
+// (Marinatos, 1967), Berlitz (1974) y los buzos de Gela (2015). Las personas reales, solo por lo que se sabe de ellas
+// y sin caricatura; los atlantes son de la leyenda y los demás, genéricos. Ninguna pieza lleva letras.
+
+// ── cabezas ──
+// la cara alargada (Kircher): la barbilla baja una fila más (14 filas; con altoCab 13 encaja igual en los hombros)
+const CAB_ALARGADA_AF = [...CAB_CORTO.slice(0, 11), '...kSSSSSSSsk..', '....kksSSSSkk..', '......kkkkk....'];
+
+// ── cuerpos ──
+// el himatión de Platón: el de Heródoto (M/m sobre el quitón T) con la cenefa azul (A) en el borde que cruza desde el
+// hombro y en el bajo
+const CUERPO_HIMATION_BORDE_AF = parche(CUERPO_HIMATION_GZ, [[6, 0, 'A'], [7, 1, 'A'], [8, 2, 'A'], [9, 3, 'A'], [10, 4, 'A'], [4, 8, 'AAAAAAA']]);
+// el sacerdote egipcio de Sais: el collar ancho (Y turquesa, O oro), el manto de lino fino (X/x) sobre los hombros y los
+// brazos, el faldellín de lino (T/t) hasta media pierna y descalzo
+const CUERPO_SACERDOTE_AF = [
+  '...kkYOYOYkk...',
+  '..kOYOYOYOYOk..',
+  '.kXkXXXXXXXkXk.',
+  '.kXkXxXXXxXkXk.',
+  '.kSkXXXXXXXkSk.',
+  '.kskTTTTTTTksk.',
+  '..kkTTTTTTtkk..',
+  '...kTTTTTTtk...',
+  '...kTTtTTTtk...',
+  '...ktttttttk...',
+  '....kSk.kSk....',
+  '....kSk.kSk....',
+  '...kSSk.kSSk...',
+];
+// el otro, con la piel de leopardo (M ocre, las manchas m) cruzada desde el hombro de atrás
+const CUERPO_SACERDOTE_PIEL_AF = parche(CUERPO_SACERDOTE_AF, [[4, 2, 'MmM'], [5, 3, 'MMmM'], [6, 4, 'mMMMm'], [7, 5, 'MmMM'], [9, 6, 'Mm'], [4, 3, 'M'], [4, 4, 'm'], [4, 5, 'M'], [4, 6, 'Mm'], [4, 7, 'm']]);
+// el rey de la leyenda: la túnica larga clara (C, el ribete de oro o, el cinturón G) con el manto azul oscuro (Q/q) que
+// cae de los hombros y tapa los brazos, sujeto con el broche de oro (O)
+const CUERPO_REY_AF = parche(CUERPO_TUNICA_LARGA, [[4, 0, 'Q'], [10, 0, 'Q'], [3, 1, 'QO'], [10, 1, 'QQ'], [2, 2, 'Q'], [12, 2, 'Q'], [2, 3, 'Q'], [12, 3, 'Q'], [2, 4, 'q'], [12, 4, 'q']]);
+// la casaca de Rudbeck (C, los botones o) con la chorrera de encaje (W/w) al cuello y los puños de encaje (W)
+const CUERPO_CHORRERA_AF = parche(CUERPO_CASACA_TR, [[6, 1, 'WwW'], [6, 2, 'wWw'], [7, 3, 'W'], [7, 4, 'o'], [7, 5, 'o'], [7, 6, 'o'], [2, 4, 'W'], [12, 4, 'W']]);
+// el traje de neopreno de una pieza (C/c, la costura o) con el cinturón de plomos (G, la hebilla Z) y las aletas (N)
+// en los pies, planas en el suelo y hacia delante
+const CUERPO_NEOPRENO_AF = parche(CUERPO_MONO_AT, [[5, 2, 'C'], [9, 2, 'C'], [5, 8, 'C'], [9, 8, 'C'], [4, 5, 'GGGZGGG'], [3, 11, 'knnnknnnkkkk'], [2, 12, 'kNNNNkNNNNNNk']]);
+// el de 2015: azul (C/c) con las bandas claras (B) en el pecho, los brazos y las piernas
+const CUERPO_NEOPRENO_BANDAS_AF = parche(CUERPO_NEOPRENO_AF, [[4, 2, 'BBBBBBB'], [2, 2, 'B'], [12, 2, 'B'], [4, 9, 'BBB'], [8, 9, 'BBB']]);
+// la chaqueta de pana (C, los canales c) sobre el jersey de cuello alto (J)
+const CUERPO_PANA_CUELLO_AF = parche(CUERPO_PANA_DC, [[5, 0, 'JJJJJ'], [6, 1, 'JJJ'], [7, 2, 'J'], [7, 3, 'J'], [7, 4, 'J'], [7, 5, 'J']]);
+// la blusa de manga larga (C) con la falda larga (F, pliegue f) de las excavadoras de 1967
+const CUERPO_FALDA_AF = parche(CUERPO_MANGA, [[3, 7, 'kFFFFFFFk'], [3, 8, 'kFFfFFFFk'], [3, 9, 'kFFFFFfFk'], [2, 10, 'kFFFFFFFFFk'], [2, 11, 'kkkkkkkkkkk'], [3, 12, ' kSk kSk '], [2, 12, ' . kLLk kLLk']]);
+
+// ── tocados ──
+Object.assign(TOCADOS, {
+  // la diadema de oro (O) de los reyes de la leyenda, con la piedra roja (D) delante; en la frente, por encima de las
+  // cejas
+  diademaAF: [[
+    '.........kk....',
+    '........kOOk...',
+    'kkkkkkkkkkkkkk.',
+    'kOOOOOOOODOOOk.',
+    '.kkkkkkkkkkkk..',
+  ], 0],
+  // la máscara de buceo subida a la frente: el cristal (Y, el brillo y) con el marco de goma (J) y la tira (j) que da la
+  // vuelta a la cabeza; los ojos y las cejas, libres
+  mascaraAF: [[
+    '......kkkkkkk..',
+    '.....kJYYYYYJk.',
+    'kkkkkkJYyYYYJk.',
+    'kjjjjjkJJJJJJk.',
+    '.kkkkk.kkkkkk..',
+  ], 0],
+});
+
+// ── detalles ──
+// el moño bajo (H/h) por detrás de la nuca: el pelo recogido de la taquígrafa
+const monoAF = (c) => c.cab.rej(['.kk.', 'kHhk', 'kHHk', '.kk.'], -2, 4);
+// la botella de aire amarilla (O, la sombra g) a la espalda, con la grifería (Z)
+const botellaAF = (c) => c.cuerpo.rej(['.kk.', 'kZZk', 'kOOk', 'kOgk', 'kOOk', 'kOgk', 'kOOk', 'kOgk', 'kOOk', '.kk.'], -2, -1, { ...c.pal, ...PAL_MANO, O: hex('#f0c828'), g: hex('#b88a10') });
+// la pala de mango corto (b, la hoja Z/z) en la mano de delante
+const PALA_AF = ['.kkk.', '.kbk.', '.kbk.', '.kbk.', '.kbk.', '.kbk.', '.kbk.', 'kZZZk', 'kZZZk', 'kzZzk', '.kzk.', '..k..'];
+const palaAF = (c) => { if (!manoLibre(c)) return; c.cuerpo.rej(PALA_AF, 12, -1, { ...c.pal, ...PAL_MANO }); c.cuerpo.rej(['.kkk.', 'kSSSk', 'kSSsk', '.kkk.'], 11, 3); };
+// el capazo de esparto (B/b) de la tierra, colgando de la mano
+const capazoAF = enMano(['.k.k.', 'kkkkk', 'kBbBk', 'kbBbk', '.kkk.'], 11, 5, PAL_MANO);
+
+// la capa corta de viaje (Q/q) por detrás, hasta encima de las rodillas
+const capaCortaAF = (c) => c.cuerpo.rej([...CAPA_VM.slice(0, 7), 'kqqqqqqqqqqqqk.', 'kkkkkkkkkkkkkk.'], 0, 1);
+
+// ── el reparto del 57 ──
+export const ELENCO_AF = {
+  // ── Atenas, hacia el 360 a. C. ──
+  // Platón (unos 67): barba blanca larga y poblada, pelo blanco corto, el himatión blanco crudo con la cenefa azul que
+  // cruza desde el hombro, sandalias
+  platonAF: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_HIMATION_BORDE_AF, ceja: hex('#c8c4bc'), delante: varios(barbaLargaVM, arrugasDC),
+    pal: OLIVA({ H: '#eeeae2', h: '#c8c4bc', T: '#f2ecda', t: '#cfc4a6', M: '#ece4cc', m: '#c8bc9c', A: '#2a5aa8', L: '#6a4020' }) },
+  // Solón (unos 60): barba gris, la túnica beis y el manto marrón
+  solonAF: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_HIMATION_GZ, ceja: hex('#7a7a80'), delante: arrugasDC,
+    pal: OLIVA({ H: '#8e8e94', h: '#aeaeb4', T: '#dccca4', t: '#b8a67e', M: '#7a5232', m: '#5a3a22', L: '#5a3a1a' }) },
+  // ── Sais, en Egipto ──
+  // los sacerdotes: la cabeza rapada, el collar ancho, el manto de lino blanco y el faldellín; el segundo, mayor, con
+  // la piel de leopardo al hombro
+  sacerdoteEgipcioAF: { ...B20, cab: CAB_CALVO, cuerpo: CUERPO_SACERDOTE_AF, ceja: hex('#1c1424'),
+    pal: MORENA({ X: '#f6f2e8', x: '#d8d0bc', T: '#f6f2e8', t: '#d4ccb8', Y: '#2aa8a0', O: '#e8b830' }) },
+  sacerdoteEgipcio2AF: { ...B20, cab: CAB_CALVO, cuerpo: CUERPO_SACERDOTE_PIEL_AF, ceja: hex('#3a2a20'), delante: arrugasDC,
+    pal: MORENA({ X: '#f6f2e8', x: '#d8d0bc', T: '#f6f2e8', t: '#d4ccb8', Y: '#2a5aa8', O: '#e8b830', M: '#d8a040', m: '#5a3418' }) },
+  // ── la Atlántida de la leyenda ──
+  // los reyes: la diadema de oro, el manto azul oscuro sobre la túnica clara; el mayor con barba negra, el joven sin
+  // barba
+  reyAtlanteAF: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_REY_AF, tocado: 'diademaAF', ceja: hex('#14101a'), detras: capaVM,
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', C: '#eee6d0', c: '#c8bc9c', o: '#e0b440', G: '#e0b440', O: '#e8c040', D: '#c8303a', Q: '#1e2a5a', q: '#141c40', L: '#6a4020' }) },
+  reyAtlante2AF: { ...B20, cab: CAB_RIZOS, cuerpo: CUERPO_REY_AF, tocado: 'diademaAF', ceja: hex('#3a2418'), detras: capaVM,
+    pal: OLIVA({ H: '#3a2418', h: '#5a3a24', C: '#eee6d0', c: '#c8bc9c', o: '#e0b440', G: '#e0b440', O: '#e8c040', D: '#2a8ac8', Q: '#1e2a5a', q: '#141c40', L: '#6a4020' }) },
+  // ── los griegos ──
+  // los ciudadanos de Atenas: el quitón ocre (rizos castaños) y el verde (barba corta negra)
+  atenienseAF: { ...B20, cab: CAB_RIZOS, cuerpo: CUERPO_QUITON, ceja: hex('#4a2a18'),
+    pal: OLIVA({ H: '#5a3418', h: '#7a4a24', T: '#c8902e', t: '#a06e20', G: '#5a3a1a', L: '#5a3a1a' }) },
+  ateniense2AF: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_QUITON, ceja: hex('#1c1424'),
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', T: '#5a8a4a', t: '#3e6a32', G: '#4a3424', L: '#4a3424' }) },
+  // el viajero: el pétaso de ala ancha, la capa de viaje parda por detrás, el quitón corto y el bastón
+  viajeroAF: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_QUITON, tocado: 'petasoGZ', ceja: hex('#3a2418'), detras: capaCortaAF, delante: bastonNV('pertiga'),
+    pal: OLIVA({ H: '#3a2418', h: '#5a3a28', J: '#b89a62', j: '#d4b884', T: '#d8c8a0', t: '#b4a47c', Q: '#7a5a3a', q: '#5a4028', G: '#4a3424', L: '#4a3424' }) },
+  // ── Roma, 1665 ──
+  // Athanasius Kircher (unos 63): la sotana negra de jesuita y el bonete, el pelo gris y la cara alargada
+  kircherAF: { ...B20, cab: CAB_ALARGADA_AF, altoCab: 13, cuerpo: CUERPO_SOTANA, tocado: 'boneteVM', ceja: hex('#7a7a84'), delante: arrugasDC,
+    pal: CLARA({ H: '#9a9aa4', h: '#babac4', C: '#1e1a24', c: '#141018', W: '#e8e4da', o: '#3a3446', J: '#1e1a24', j: '#3a3446', L: '#1e1a24' }) },
+  // ── Upsala, 1679 ──
+  // Olof Rudbeck (unos 49): la peluca larga de rizos oscura, la casaca marrón de botones y la chorrera blanca
+  rudbeckAF: { ...B20, cab: CAB_ALONGA_TR, cuerpo: CUERPO_CHORRERA_AF, ceja: hex('#2a1c14'),
+    pal: CLARA({ H: '#3a2418', h: '#5a3a26', C: '#7a5232', c: '#5a3a22', W: '#f6f4ee', w: '#c8c4bc', o: '#e0b440', F: '#5a3a22', O: '#c8ccd8' }) },
+  // su ayudante: la casaca gris, el sombrero de tres picos y las medias blancas
+  ayudanteRudbeckAF: { ...B20, cuerpo: CUERPO_CASACA_TR, tocado: 'tricornio', ceja: hex('#6a4020'),
+    pal: CLARA({ H: '#7a5030', h: '#9a6c44', C: '#7a7c84', c: '#5e6068', W: '#f2eee2', o: '#c8ccd8', F: '#4a4c54', w: '#ece8de', O: '#c8ccd8', J: '#24202c', j: '#4a4458' }) },
+  // ── Virginia Beach, hacia 1940 ──
+  // Edgar Cayce (unos 63): el pelo canoso peinado hacia atrás, las gafas redondas, el traje gris oscuro y la corbata
+  cayceAF: { ...B20, cab: CAB_ENGOMINADO, cuerpo: CUERPO_TRAJE_DC, ceja: hex('#8a8a94'), delante: varios(gafasRedondasGZ, arrugasDC),
+    pal: CLARA({ H: '#a8a8b2', h: '#c8c8d0', C: '#3a3c46', c: '#2a2c34', W: '#f2eee2', o: '#7a2a32', F: '#3a3c46', n: '#1c1c24' }) },
+  // su taquígrafa: el pelo castaño en ondas recogido en un moño bajo, el vestido azul con el cuello blanco y la libreta
+  taquigrafaAF: { ...B20, cab: CAB_ONDAS_LF, cuerpo: CUERPO_CAMISERO_QE, ceja: hex('#4a2a18'), mejillas: [[6, 8], [12, 8]], detras: monoAF, delante: conLibreta,
+    pal: CLARA({ H: '#5a3418', h: '#7a4a24', C: '#3a5a9a', c: '#2a447a', W: '#f6f6f6', o: '#f2eee2', I: '#24346e', O: '#c8ccd8', L: '#2a2430' }) },
+  // ── Bimini, 1968 ──
+  // los buceadores: el neopreno negro, la máscara subida a la frente, el cinturón de plomos y las aletas; el segundo
+  // con barba
+  buzo68AF: { ...B20, cuerpo: CUERPO_NEOPRENO_AF, tocado: 'mascaraAF', ceja: hex('#3a2418'),
+    pal: CLARA({ H: '#3a2418', h: '#5a3a26', C: '#24242c', c: '#16161c', o: '#3a3a46', G: '#4a4a52', Z: '#c8ccd8', n: '#24242c', N: '#3a5276', J: '#4a4e5a', j: '#3a3e48', Y: '#a8d4ec', y: '#f6fbff' }) },
+  buzo68bAF: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_NEOPRENO_AF, tocado: 'mascaraAF', ceja: hex('#6a4020'),
+    pal: CLARA({ H: '#7a4a24', h: '#9a6434', C: '#24242c', c: '#16161c', o: '#3a3a46', G: '#4a4a52', Z: '#c8ccd8', n: '#24242c', N: '#3a5276', J: '#4a4e5a', j: '#3a3e48', Y: '#a8d4ec', y: '#f6fbff' }) },
+  // ── Gela, 2015 ──
+  // el buzo arqueólogo: el neopreno azul con las bandas claras, la máscara y la botella amarilla a la espalda
+  buzoGelaAF: { ...B20, cuerpo: CUERPO_NEOPRENO_BANDAS_AF, tocado: 'mascaraAF', ceja: hex('#1c1424'), detras: botellaAF,
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', C: '#2a5ab0', c: '#1e4488', B: '#9ad0f0', o: '#1e4488', G: '#2a2a32', Z: '#c8ccd8', n: '#1e2a48', N: '#1e2a48', J: '#4a4e5a', j: '#3a3e48', Y: '#a8d4ec', y: '#f6fbff' }) },
+  // ── Akrotiri (Santorini), 1967 ──
+  // Spyridon Marinatos (unos 66): el sombrero de ala ancha, la camisa de trabajo clara remangada, el pantalón caqui y el
+  // pelo gris
+  marinatosAF: { ...B20, cab: CAB_SIENES, cuerpo: CUERPO_REMANGADA_CF, tocado: 'alaAT', ceja: hex('#8a8a94'), delante: arrugasDC,
+    pal: OLIVA({ H: '#9a9aa4', h: '#babac4', w: '#d0d0d8', J: '#e0d0a8', j: '#c4b088', D: '#5a4a32', C: '#eee8d8', c: '#cfc6b0', o: '#a89a80', F: '#b8a478', n: '#5a4230' }) },
+  // los excavadores: él con la gorra, la camisa azul remangada y la pala; ella con el pañuelo en la cabeza, la blusa,
+  // la falda larga oscura y el capazo
+  excavadorAF: { ...B20, cuerpo: CUERPO_REMANGADA_CF, tocado: 'gorraPlana', ceja: hex('#1c1424'), delante: varios(bigoteTR, palaAF),
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', J: '#4a4a56', j: '#6a6a78', C: '#6a8ab0', c: '#4e6a8e', o: '#e8e8ee', F: '#5a5046', n: '#3a2a1a' }) },
+  excavadoraAF: { ...B20, cab: CAB_CORTA_VM, cuerpo: CUERPO_FALDA_AF, tocado: 'panueloAtadoCS', ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]], delante: capazoAF,
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', J: '#f2ece0', j: '#cfc6b4', C: '#c8a878', c: '#b4a484', F: '#3a3440', f: '#2a2430', L: '#3a2a1a' }) },
+  // ── 1974 ──
+  // Charles Berlitz: la chaqueta de pana marrón sobre el jersey de cuello alto, las gafas y el pelo gris peinado
+  berlitzAF: { ...B20, cab: CAB_LADO_DC, cuerpo: CUERPO_PANA_CUELLO_AF, ceja: hex('#7a7a84'), delante: varios(gafasGrandesDC, arrugasDC),
+    pal: CLARA({ H: '#9a9aa4', h: '#babac4', C: '#7a5232', c: '#5a3a22', J: '#24222a', F: '#4a4038', W: '#24222a', o: '#5a3a22' }) },
+};
+Object.assign(ELENCO_CHIBI, ELENCO_AF);
