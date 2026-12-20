@@ -208,7 +208,8 @@ export function ciudadDelante(R, t, o = {}) {
 //       268 y 296, y dentro, en la sombra, una pared roja y ocre con un banco y dos alumnos pequeños (uno pasea, otro lee)
 //       que quedan detrás de las columnas. En el patio: un OLIVO grande a la izquierda (tronco retorcido en x 22–48, copa
 //       plateada que se mece, aceitunas, dos cigarras en el tronco y su sombra moteada con manchas de sol que se mueven),
-//       una herma con busto barbado (x 96–110), el BANCO DE PIEDRA con patas de león (x 120–200; asiento arriba en y 143),
+//       una herma con busto barbado (x 96–110), el BANCO DE PIEDRA bajo con patas de león (x 122–198; asiento en y 139, garras
+//       en y 148: quien se pone detrás con el suelo en 144 queda sentado; ver atenasDelante),
 //       la MESA BAJA con rollos, tablilla de cera, tintero y cálamo (x 206–240; tablero en y 141) y una cesta de rollos;
 //       un camino de losas de mármol que baja del pórtico; matas, piedras, una tortuga que cruza despacio y gorriones que
 //       picotean. o.tortuga false: sin tortuga.
@@ -218,13 +219,16 @@ export function ciudadDelante(R, t, o = {}) {
 //       una rama del olivo que cuelga desde la izquierda; manchas de sol de las hojas que se mueven sobre la mesa.
 //       Lo que hay en el rollo lo dicen o.rollo y o.trazo (abajo).
 //   o.encuadre 'egipto': EL TEMPLO DE NEIT EN SAIS, una sala hipóstila.
-//     Cámara 'general' (suelo 156): techo azul de estrellas; dos grandes COLUMNAS PAPIRIFORMES pintadas delante (x 30–52 y
-//       x 236–258) y otras dos más atrás (x 90–102 y 196–208); la pared del fondo con dos registros de RELIEVES DE FIGURAS
-//       DE PERFIL pintadas (ofrendas, sin jeroglíficos: figuras, ondas de agua y grecas), un friso de jequer, la puerta del
-//       santuario con su gola y una estatuilla dorada dentro; la LUZ que entra por la celosía alta y baja en diagonal con
-//       motas de polvo; dos braseros con fuego y humo de incienso (x 70 y 276); la MESA con el rollo extendido (x 140–184;
-//       tablero en y 140); un ESTANQUE delante (x 96–224, y 163–178) con lotos, ondas y un ibis que pesca; un sacerdote
-//       pequeño que pasa al fondo entre las columnas y un gato sentado.
+//     Cámara 'general' (suelo 156), todo A LA ESCALA DE LOS ACTORES: techo azul de estrellas; dos grandes COLUMNAS
+//       PAPIRIFORMES pintadas delante (x 30–52 y x 236–258) y otras dos más atrás (x 90–102 y 196–208); la pared del fondo
+//       con un friso de jequer y dos registros de RELIEVES DE FIGURAS DE PERFIL de 28 px (como un actor) que van en
+//       procesión hacia el centro (ofrendas, sin jeroglíficos), con la diosa Neit sentada arriba en medio, bandas de ondas
+//       y grecas y un zócalo bajo (y 124–140); la puerta del santuario de 33 px (1,3 actores: hueco x 153–175, y 111–140)
+//       con su gola, el disco alado, el naos y la estatuilla dorada, y dos lamparitas que tiemblan en el umbral; la LUZ
+//       que entra por la celosía alta y baja en diagonal con motas de polvo; dos braseros bajos con fuego y humo de
+//       incienso (x 70 y 276); la MESA baja con el rollo extendido (x 136–186; tablero en y 143, patas hasta el suelo
+//       156); la mesa de ofrendas (x 214–230, y 146); un ESTANQUE delante (x 96–224, y 163–178) con lotos, ondas y un
+//       ibis que pesca; un sacerdote pequeño que pasa al fondo entre las columnas y un gato sentado.
 //     Cámara 'cerca' (suelo 170): LA MESA DEL ROLLO: una mesa de madera de cedro (x 40–280) con el rollo grande abierto,
 //       la paleta de escriba con sus dos pocillos y el cálamo, una lámpara y una copa de loto; detrás, la pared con
 //       relieves grandes de figuras y una columna papiriforme a la izquierda. Para las manos (T.mano) que señalan el rollo.
@@ -245,13 +249,15 @@ export function atenas(R, t, o = {}) {
 }
 const V_ATENAS = { academia: { general: { suelo: 156, libre: [56, 280] }, cerca: { suelo: 176, libre: [4, 40] } }, egipto: { general: { suelo: 156, libre: [60, 230] }, cerca: { suelo: 170, libre: [4, 36] } } };
 // Lo que va por delante de los actores en atenas() (se pinta después de ellos), con las mismas o.encuadre y o.camara:
-// Academia general: dos matas de acanto que se mecen en las esquinas de abajo y un pithos de barro con una mata a la
-// derecha (todo por debajo de y 158: no tapa los pies en el suelo 156). Academia cerca: la rama de olivo que cuelga por
+// Academia general: el BANCO de piedra bajo (x 122–198, asiento en y 139, garras en y 148; o.banco false: no se
+// repinta), que tapa las piernas de quien está de pie justo detrás con el suelo en 144 (x 132–188): así Platón queda
+// sentado; dos matas de acanto que se mecen en las esquinas de abajo y un pithos de barro con una mata a la derecha
+// (por debajo de y 158: no tapan los pies en el suelo 156). Academia cerca: la rama de olivo que cuelga por
 // delante, arriba a la izquierda. Egipto general: el canto de piedra del estanque y dos macetas de papiros en las
 // esquinas de abajo (por debajo de y 160). Egipto cerca: nada.
 export function atenasDelante(R, t, o = {}) {
   const enc = o.encuadre === 'egipto' ? 'egipto' : 'academia', cam = o.camara === 'cerca' ? 'cerca' : 'general';
-  if (enc === 'academia' && cam === 'general') { b_acanto(R, 14, 180, t, 1); b_acanto(R, 132, 182, t, 0.8); b_pithos(R, 300, 180, t); }
+  if (enc === 'academia' && cam === 'general') { if (o.banco !== false) r_bancoBajo(R, 124, 196, 139, 148); b_acanto(R, 14, 180, t, 1); b_acanto(R, 132, 182, t, 0.8); b_pithos(R, 300, 180, t); }
   else if (enc === 'academia') b_ramaOlivo(R, t, true);
   else if (cam === 'general') { b_papiros(R, 10, 180, t); b_papiros(R, 306, 180, t); }
 }
@@ -546,13 +552,17 @@ export function uppsalaDelante(R, t, o = {}) {
 //   'cuarto': EL CUARTO DE CAYCE, hacia 1940, al atardecer: papel pintado verde salvia con rosetas (desde y 48; arriba,
 //     yeso liso con la luz de la lámpara, tranquilo para Atom), la ventana de guillotina con el atardecer sobre el mar
 //     (nubes que pasan, pájaros, el sol que se pone) y las cortinas de terciopelo que se mecen, el radiador, la lámpara
-//     de pie encendida con su halo y motas de polvo, el diván tapizado con su almohada, un cuadro de un velero, un reloj
+//     de pie encendida con su halo y motas de polvo, el diván tapizado A LA MEDIDA DE UN CHIBI TUMBADO (brazo alto con la
+//     almohada en la cabecera, brazo bajo en los pies), el velador con la taza de té que humea, un cuadro de un velero, un reloj
 //     de péndulo que oscila, la mesita con la máquina de escribir y papeles, la librería, la alfombra trenzada, un gato
 //     dormido junto al radiador que mueve la cola. o.sueno 0–1: sobre el diván, una NUBE DE SUEÑO (crece con o.sueno) con
 //     un mapa del Caribe (Florida, Cuba, las Bahamas) en el que, desde 0,6, LA ISLA DE BIMINI SE ENCIENDE con anillos;
 //     tres burbujitas suben desde la cabeza (o.cabeza [x, y], por omisión la almohada). Cámara 'general': el cuarto entero
-//     (suelo 156); Cayce tumbado en el diván (asiento y 128, cabeza en la almohada x ≈ 132, y 120) y la taquígrafa de pie
-//     junto a la mesita (x ≈ 266, entre la mesa y la librería). Cámara 'cerca': el diván grande (asiento y 124, almohada x ≈ 76, y 114) con la nube
+//     (suelo 156); el diván en x 112–166 (almohada x 126–144), Cayce tumbado en él (asiento y 128, cabeza en la almohada
+//     x ≈ 132, y 120), el velador (x 177), la butaca orejera granate con su cojín (x 188–214) y la taquígrafa de pie junto
+//     a la mesita (x ≈ 266, entre la mesa y la librería). Cámara 'cerca': el diván en x 49–112 (asiento y 124, almohada
+//     x 66–88, cabeza x ≈ 76, y 114), el velador con el té (x 127), otra ventana del atardecer con sus cortinas
+//     (x 150–206, y 58–118) y el radiador, el gato, un retrato pequeño y la silla de enea con la rebeca (x 236–254); la nube
 //     grande encima; suelo 166.
 // Devuelve { encuadre, camara, suelo, libre, …geo } con la geometría de cada vista (F_GEO).
 export function bimini(R, t, o = {}) {
@@ -566,8 +576,8 @@ const V_BIMINI = { mar: { general: { col: ['#8ad0f0', '#3ac8c8'], geo: { suelo: 
 // biminiDelante(R, t, o): lo que va POR DELANTE de los personajes; la escena la llama después de los actores con las
 // mismas o.encuadre y o.camara. 'mar' general: el costado de la barca (de la borda a la flotación, x 96–210), la escalerilla
 // colgada y la espuma que lame el casco; 'mar' cerca: la borda de este lado (y 173–180). 'fondo': hierbas marinas que
-// se mecen en las esquinas de abajo y una gorgonia a la derecha. 'cuarto': la manta de cuadros sobre el diván (tapa las
-// piernas de Cayce tumbado; o.manta false la quita).
+// se mecen en las esquinas de abajo y una gorgonia a la derecha. 'cuarto': la manta de cuadros sobre las PIERNAS de Cayce
+// tumbado (general x 148–163, cerca x 86–102; el pecho y la cabeza quedan fuera; o.manta false la quita).
 export function biminiDelante(R, t, o = {}) {
   const enc = F_GEO[o.encuadre] ? o.encuadre : 'mar', cam = o.camara === 'cerca' ? 'cerca' : 'general';
   if (enc === 'mar') { if (cam === 'general') f_casco(R, t); else f_bordaCerca(R, t); }
@@ -3591,12 +3601,12 @@ function b_academia(R, t, o) {
     { const ax = 166, ay = 128; rect(ax - 9, ay - 12, ax + 9, ay, BA.marmol); rect(ax + 5, ay - 12, ax + 9, ay, BA.marmolS); rect(ax - 11, ay - 14, ax + 11, ay - 12, BA.marmolL); rect(ax - 11, ay - 12, ax + 11, ay - 12, BA.marmolS); rect(ax - 11, ay, ax + 11, ay + 1, BA.marmolS);
       for (let i = -8; i <= 8; i++) pset(ax + i, ay - 9 + Math.round(Math.abs(Math.sin(i * 0.4)) * 3), (i & 1) ? BA.hoja : BA.hojaS); pset(ax - 4, ay - 6, BA.florR); pset(ax + 4, ay - 6, BA.florR);
       rect(ax - 12, ay + 2, ax - 2, ay + 2, BA.sombraT); R.disco(ax - 4, ay - 16, 2, BA.barroK); pset(ax + 3, ay - 15, BA.flor); pset(ax + 5, ay - 15, BA.florR); }
-    for (const [mx, my] of [[184, 146], [262, 150], [276, 150]]) { rect(mx - 3, my - 5, mx + 3, my, BA.barro); rect(mx + 1, my - 5, mx + 3, my, BA.barroS); rect(mx - 4, my - 6, mx + 4, my - 6, BA.barroL); R.disco(mx, my - 9, 3.5, (x2, y2) => (h(x2, y2, 513) < 0.3 ? BA.hierbaS : x2 > mx ? BA.hierbaL : BA.hierba)); }
+    for (const [mx, my] of [[114, 150], [264, 150], [278, 150]]) { rect(mx - 3, my - 5, mx + 3, my, BA.barro); rect(mx + 1, my - 5, mx + 3, my, BA.barroS); rect(mx - 4, my - 6, mx + 4, my - 6, BA.barroL); R.disco(mx, my - 9, 3.5, (x2, y2) => (h(x2, y2, 513) < 0.3 ? BA.hierbaS : x2 > mx ? BA.hierbaL : BA.hierba)); }
     { const px = 132, py = 120; R.disco(px, py, 6, BA.muroS); rect(px - 7, py - 6, px + 7, py, BA.muro); rect(px - 7, py - 6, px + 7, py - 5, BA.muroL); rect(px + 4, py - 4, px + 7, py, BA.muroS); for (let x = px - 6; x < px + 7; x += 4) pset(x, py - 3, BA.muroJ);
       rect(px - 6, py - 17, px - 5, py - 6, BA.cedroS); rect(px + 5, py - 17, px + 6, py - 6, BA.cedroS); rect(px - 7, py - 18, px + 7, py - 17, BA.cedro); R.disco(px, py - 16, 1.5, BA.cedroL); R.linea(px, py - 15, px, py - 9, hex('#8a7a5a')); rect(px - 1, py - 9, px + 1, py - 7, BA.barro);
       rect(px - 9, py + 1, px + 2, py + 2, BA.sombraT); }
     b_herma(R, 103, suelo);
-    b_banco(R, 120, 200, 143, suelo);
+    r_bancoBajo(R, 124, 196, 139, 148);
     b_mesaBaja(R, 206, 240, 141, suelo);
   });
   b_pegar(R, fijo);
@@ -3619,9 +3629,8 @@ function b_academia(R, t, o) {
   // los gorriones que picotean junto al camino y la tortuga que cruza
   b_gorrion(R, 256, 164, t, 1, -1); b_gorrion(R, 270, 168, t, 2, 1); b_gorrion(R, 72, 168, t, 3, 1);
   if (o.tortuga !== false) { const u = (t * 2.2) % 420; b_tortuga(R, -16 + u, 172, t, 1); }
-  return { ...V_ATENAS.academia.general, horizonte: hor, sol: [226, 26], banco: [120, 200, 143], mesa: [206, 240, 141], herma: [96, 110], olivo: [22, 48], portico: [200, 320, 138], columnas: [212, 240, 268, 296], acropolis: [152, 36], camino: [192, 252] };
+  return { ...V_ATENAS.academia.general, horizonte: hor, sol: [226, 26], banco: [124, 196, 139], mesa: [206, 240, 141], herma: [96, 110], olivo: [22, 48], portico: [200, 320, 138], columnas: [212, 240, 268, 296], acropolis: [152, 36], camino: [192, 252] };
 }
-
 function b_academiaCerca(R, t, o) {
   const hor = 76;
   b_cielo(R, t, { hor, sol: [212, 30, 9], cumulos: 4 });
@@ -3795,15 +3804,15 @@ function b_ondas(R, x0, x1, y, c) { for (let x = x0; x <= x1; x++) { const m = x
 function b_greca(R, x0, x1, y, c) { for (let x = x0; x <= x1; x++) { const m = x % 8; R.pset(x, y + 4, c); if (m === 0) R.rect(x, y, x, y + 4, c); if (m < 5) R.pset(x, y, c); if (m === 4) R.rect(x, y, x, y + 2, c); if (m >= 2 && m <= 4) R.pset(x, y + 2, c); } }
 
 // un brasero de bronce en su pie con el fuego vivo y el humo del incienso
-function b_brasero(R, x, suelo, t, k) {
-  const { rect, pset } = R;
-  rect(x - 1, suelo - 18, x + 1, suelo, hex('#8a5a2a')); rect(x + 1, suelo - 18, x + 1, suelo, hex('#5a3a1a')); rect(x - 5, suelo - 1, x + 5, suelo, hex('#6a4220')); rect(x - 6, suelo + 1, x + 2, suelo + 1, BA.areniscaK);
-  for (let j = 0; j < 4; j++) rect(x - 6 + j, suelo - 22 + j, x + 6 - j, suelo - 22 + j, j === 0 ? hex('#d09a4a') : j < 2 ? hex('#a8702a') : hex('#7a4a1a'));
-  for (let i = -5; i <= 5; i++) { const f = Math.sin(t * 11 + i * 1.7 + k) * 1.5 + Math.sin(t * 7 + i) * 1, al = Math.max(0, Math.round(4 - Math.abs(i) * 0.6 + f)); for (let j = 0; j < al; j++) pset(x + i, suelo - 23 - j, j > al - 2 ? BA.fuegoL : j > 0 ? BA.fuego : BA.brasa); }
-  pset(x - 2, suelo - 23, BA.fuegoL); pset(x + 2, suelo - 23, BA.brasa);
-  for (let i = 0; i < 9; i++) { const u = ((t * 0.12 + i / 9 + k * 0.3) % 1), xx = Math.round(x + Math.sin(u * 7 + k + t * 0.5) * (2 + u * 5)), yy = Math.round(suelo - 28 - u * 60); if ((xx + yy + i) % 3 === 0 && u > 0.6) continue; R.disco(xx, yy, u < 0.25 ? 1 : 2, u > 0.55 ? b_mezcla(BA.humo, BA.arenisca, 0.6) : BA.humo); }
+function b_brasero(R, x, suelo, t, k, alto = 18) {
+  const { rect, pset } = R, yb = suelo - alto;   // yb: arriba del pie (alto: lo que mide el pie, 18 por omisión)
+  rect(x - 1, yb, x + 1, suelo, hex('#8a5a2a')); rect(x + 1, yb, x + 1, suelo, hex('#5a3a1a')); rect(x - 5, suelo - 1, x + 5, suelo, hex('#6a4220')); rect(x - 6, suelo + 1, x + 2, suelo + 1, BA.areniscaK);
+  if (alto < 14) { rect(x - 3, yb + 3, x + 3, yb + 3, hex('#a8702a')); pset(x - 3, yb + 4, hex('#7a4a1a')); pset(x + 3, yb + 4, hex('#7a4a1a')); }
+  for (let j = 0; j < 4; j++) rect(x - 6 + j, yb - 4 + j, x + 6 - j, yb - 4 + j, j === 0 ? hex('#d09a4a') : j < 2 ? hex('#a8702a') : hex('#7a4a1a'));
+  for (let i = -5; i <= 5; i++) { const f = Math.sin(t * 11 + i * 1.7 + k) * 1.5 + Math.sin(t * 7 + i) * 1, al = Math.max(0, Math.round(4 - Math.abs(i) * 0.6 + f)); for (let j = 0; j < al; j++) pset(x + i, yb - 5 - j, j > al - 2 ? BA.fuegoL : j > 0 ? BA.fuego : BA.brasa); }
+  pset(x - 2, yb - 5, BA.fuegoL); pset(x + 2, yb - 5, BA.brasa);
+  for (let i = 0; i < 9; i++) { const u = ((t * 0.12 + i / 9 + k * 0.3) % 1), xx = Math.round(x + Math.sin(u * 7 + k + t * 0.5) * (2 + u * 5)), yy = Math.round(yb - 10 - u * 60); if ((xx + yy + i) % 3 === 0 && u > 0.6) continue; R.disco(xx, yy, u < 0.25 ? 1 : 2, u > 0.55 ? b_mezcla(BA.humo, BA.arenisca, 0.6) : BA.humo); }
 }
-
 // el estanque: agua con reflejos que se mueven y ondas, el borde de piedra, lotos y hojas que flotan
 function b_estanque(R, t, x0, x1, y0, y1) {
   const { rect, pset } = R;
@@ -3850,20 +3859,40 @@ function b_egipto(R, t, o) {
     for (let y = 0; y <= 18; y++) for (let x = 0; x < 320; x++) pset(x, y, (x % 40 === 0 || y === 18) ? BA.techoS : BA.techo);
     for (let k = 0; k < 40; k++) { const x = 4 + (k * 37) % 312, y = 3 + (k * 13) % 12; if ((x > 270 && y < 44) || (x > 16 && x < 174)) { if (k % 3) continue; } const c = (x > 270 || (x > 16 && x < 174)) ? b_mezcla(BA.techoE, BA.techo, 0.55) : BA.techoE; pset(x, y, c); pset(x - 1, y, c); pset(x + 1, y, c); pset(x, y - 1, c); pset(x, y + 1, c); }
     rect(0, 19, 319, 25, BA.areniscaS); rect(0, 19, 319, 19, BA.arenisca); rect(0, 25, 319, 25, BA.areniscaSS); for (let x = 0; x < 320; x += 24) rect(x, 20, x, 24, BA.areniscaSS);
-    // la pared del fondo con sus registros de relieves, las bandas de ondas y grecas y el zócalo
-    b_paredEg(R, 0, 319, 26, 140, [[62, 14, 1, 1], [98, 14, 1, -1]], 0);
-    for (let y = 26; y <= 44; y++) for (let x = 270; x < 320; x++) pset(x, y, b_mezcla(R.pget(x, y), BA.arenisca, 0.65));   // la esquina de Atom, tranquila
-    b_ondas(R, 0, 319, 104, BA.azulEg); b_greca(R, 0, 319, 108, BA.rojoEg);
-    for (let y = 116; y <= 140; y++) for (let x = 0; x < 320; x++) { const m = x % 20; pset(x, y, y === 116 ? BA.areniscaK : m < 2 ? BA.areniscaS : y > 136 ? BA.areniscaSS : (m > 9 && m < 12) ? BA.rojoEg : h(x >> 1, y >> 1, 581) < 0.2 ? BA.areniscaS : BA.arenisca); }
-    // la gran diosa sentada en el relieve de la izquierda (Neit, una silueta con su arco, sin letras)
-    { const gx = 70, gy = 98; rect(gx, gy - 6, gx + 10, gy, BA.ocreEg); rect(gx + 2, gy - 22, gx + 8, gy - 7, BA.verdeEg); rect(gx + 7, gy - 16, gx + 13, gy - 14, BA.pielEg); R.disco(gx + 5, gy - 26, 3, BA.pielEg); rect(gx + 2, gy - 32, gx + 8, gy - 28, BA.rojoEg); rect(gx + 4, gy - 34, gx + 6, gy - 33, BA.rojoEg);
-      R.linea(gx + 14, gy - 22, gx + 16, gy - 10, BA.negroEg); R.linea(gx + 14, gy - 22, gx + 14, gy - 10, BA.ocreEg); }
-    // la puerta del santuario: la gola, las jambas, el interior oscuro y la estatuilla dorada con su lámpara
-    rect(146, 58, 182, 140, BA.areniscaSS); rect(150, 66, 178, 140, hex('#2a1e16')); rect(144, 56, 184, 58, BA.azulEg); rect(143, 52, 185, 55, BA.arenisca); rect(143, 52, 185, 52, BA.areniscaL);
-    for (let x = 144; x < 185; x += 3) { pset(x, 53, BA.verdeEg); pset(x + 1, 54, BA.rojoEg); }
-    R.disco(164, 62, 3, BA.oroEg); rect(158, 62, 170, 62, BA.oroEg);   // el disco alado, sin letras
-    rect(160, 112, 168, 132, hex('#3a2a1a')); rect(161, 100, 167, 112, BA.oroEg); R.disco(164, 97, 3, BA.oroEg); rect(162, 92, 166, 94, BA.rojoEg); rect(166, 101, 167, 112, hex('#b88a20')); pset(163, 97, BA.oroEgL);
-    rect(150, 132, 178, 140, hex('#3a2a1e'));
+    // la pared del fondo, A LA ESCALA DE LOS ACTORES: sillares con juntas y grano, el friso de jequer, dos registros de
+    // relieves de figuras de 28 px (como los actores) que van en procesión hacia la puerta, las bandas de ondas y grecas
+    // y un zócalo bajo (y 126–140, a la cintura de quien pasa al fondo)
+    b_paredEg(R, 0, 319, 26, 140, [], 0);
+    r_registroEg(R, 0, 145, 68, 1, 0); r_registroEg(R, 183, 319, 68, -1, 3);
+    r_registroEg(R, 0, 141, 112, 1, 5); r_registroEg(R, 187, 319, 112, -1, 8);
+    b_ondas(R, 0, 319, 73, BA.azulEg); b_greca(R, 0, 319, 77, BA.rojoEg);
+    for (let x = 0; x < 320; x++) { pset(x, 115, BA.azulEg); pset(x, 116, BA.oroEg); pset(x, 117, BA.rojoEg); }
+    b_ondas(R, 0, 319, 119, b_mezcla(BA.azulEg, BA.arenisca, 0.35));
+    for (let y = 124; y <= 140; y++) for (let x = 0; x < 320; x++) { const m = x % 20; pset(x, y, y === 124 ? BA.areniscaK : y === 125 ? BA.oroEg : m < 2 ? BA.areniscaS : y > 137 ? BA.areniscaSS : (m > 8 && m < 11) || (m === 5 && y > 128 && y < 135) || (m === 15 && y > 128 && y < 135) ? BA.rojoEg : h(x >> 1, y >> 1, 581) < 0.2 ? BA.areniscaS : BA.arenisca); }
+    // en el centro del registro de arriba, la gran diosa sentada a la que van las procesiones (Neit con su arco y la
+    // corona roja; una silueta pintada, sin letras), en su trono con el respaldo bajo
+    { const gx = 157, gy = 68; rect(gx - 1, gy - 9, gx + 11, gy, BA.ocreEg); rect(gx - 1, gy - 9, gx + 11, gy - 9, BA.oroEgL); rect(gx - 1, gy - 15, gx + 1, gy - 9, BA.ocreEg); pset(gx + 1, gy - 15, BA.oroEgL); for (let x = gx; x < gx + 11; x += 3) rect(x, gy - 7, x + 1, gy - 2, BA.azulEg);
+      rect(gx + 3, gy - 22, gx + 9, gy - 10, BA.verdeEg); rect(gx + 8, gy - 22, gx + 9, gy - 10, BA.verdeEgL); rect(gx + 3, gy - 10, gx + 13, gy - 8, BA.verdeEg); rect(gx + 3, gy - 10, gx + 13, gy - 10, BA.verdeEgL);
+      rect(gx + 11, gy - 7, gx + 13, gy - 1, BA.pielEg); rect(gx + 11, gy, gx + 15, gy, BA.pielEg);
+      rect(gx + 4, gy - 21, gx + 9, gy - 20, BA.azulEgL); rect(gx + 5, gy - 19, gx + 8, gy - 19, BA.oroEg);
+      rect(gx + 8, gy - 17, gx + 16, gy - 16, BA.pielEg); R.disco(gx + 7, gy - 25, 3, BA.pielEg); rect(gx + 3, gy - 27, gx + 5, gy - 22, BA.negroEg); pset(gx + 9, gy - 26, BA.negroEg);
+      rect(gx + 4, gy - 31, gx + 10, gy - 28, BA.rojoEg); rect(gx + 4, gy - 31, gx + 5, gy - 28, BA.rojoEgL); rect(gx + 4, gy - 34, gx + 5, gy - 31, BA.rojoEg); R.linea(gx + 5, gy - 32, gx + 8, gy - 35, BA.oroEg);
+      R.linea(gx + 18, gy - 27, gx + 20, gy - 17, BA.negroEg); R.linea(gx + 20, gy - 17, gx + 18, gy - 7, BA.negroEg); R.linea(gx + 18, gy - 27, gx + 18, gy - 7, BA.ocreEg);
+      rect(gx - 3, gy + 1, gx + 19, gy + 1, BA.areniscaK); }
+    // la puerta del santuario, a la escala de los actores (33 px, 1,3 veces un actor): la gola con sus hojas pintadas,
+    // el toro, el dintel con el disco alado, las jambas y el interior oscuro con el naos y la estatuilla dorada
+    { const x0 = 152, x1 = 176, yH = 107;
+      rect(x0 - 6, yH - 9, x1 + 6, yH - 2, BA.arenisca); for (let x = x0 - 6; x <= x1 + 6; x++) { const m = (x - x0) % 3; for (let y = yH - 8; y <= yH - 4; y++) pset(x, y, m === 0 ? BA.areniscaS : y < yH - 6 ? (m === 1 ? BA.verdeEg : BA.azulEg) : BA.rojoEg); }
+      rect(x0 - 6, yH - 9, x1 + 6, yH - 9, BA.areniscaL); rect(x0 - 5, yH - 3, x1 + 5, yH - 2, BA.azulEg); rect(x0 - 5, yH - 2, x1 + 5, yH - 2, BA.azulEgL);
+      rect(x0 - 3, yH - 1, x1 + 3, yH + 3, BA.areniscaL); rect(x0 - 3, yH + 3, x1 + 3, yH + 3, BA.areniscaS);
+      R.disco(164, yH + 1, 1.6, BA.oroEg); pset(164, yH + 1, BA.rojoEg); for (let i = 3; i < 11; i++) { pset(164 - i, yH + 1 - (i < 6 ? 1 : 0), BA.azulEg); pset(164 + i, yH + 1 - (i < 6 ? 1 : 0), BA.azulEg); pset(164 - i, yH + 2, BA.oroEg); pset(164 + i, yH + 2, BA.oroEg); }
+      rect(x0 - 3, yH + 4, x0, 140, BA.areniscaL); rect(x0 - 3, yH + 4, x0 - 3, 140, BA.areniscaS); rect(x1, yH + 4, x1 + 3, 140, BA.areniscaS); rect(x1 + 3, yH + 4, x1 + 3, 140, BA.areniscaSS);
+      for (let y = yH + 7; y < 138; y += 6) { rect(x0 - 2, y, x0 - 1, y + 2, BA.azulEg); rect(x1 + 1, y, x1 + 2, y + 2, BA.azulEg); }
+      rect(x0 + 1, yH + 4, x1 - 1, 140, hex('#2a1e16')); rect(x0 + 1, yH + 4, x1 - 1, yH + 5, hex('#1a120c')); rect(x0 + 1, yH + 4, x0 + 2, 140, hex('#1e150f'));
+      // el naos de piedra oscura y la estatuilla dorada de la diosa (12 px) con su brillo
+      rect(158, 121, 170, 140, hex('#3a2a1e')); rect(158, 121, 170, 121, hex('#5a4230')); rect(159, 122, 169, 139, hex('#22180f'));
+      rect(162, 128, 166, 136, BA.oroEg); rect(165, 128, 166, 136, hex('#b88a20')); R.disco(164, 126, 2, BA.oroEg); pset(163, 125, BA.oroEgL); rect(162, 122, 166, 123, BA.rojoEg); rect(161, 136, 167, 138, hex('#b88a20')); pset(162, 130, BA.oroEgL);
+      rect(x0 + 1, 139, x1 - 1, 140, hex('#3a2a1e')); }
     // el suelo de losas en perspectiva (fuga en x 160)
     for (let y = 141; y < 180; y++) for (let x = 0; x < 320; x++) { const z = (y - 120), fila = Math.floor(Math.log(z / 21) * 9), u = (x - 160) / z * 22, col = Math.floor(u / 8);
       const jun = Math.floor(Math.log((y - 119) / 21) * 9) !== fila || Math.floor(((x + 1) - 160) / z * 22 / 8) !== col, q = h(x >> 1, y >> 1, 582);
@@ -3872,15 +3901,17 @@ function b_egipto(R, t, o) {
     // las columnas de atrás y las de delante
     b_columnaPapiro(R, 96, 26, 141, 11); b_columnaPapiro(R, 202, 26, 141, 11);
     // la mesa del rollo, con su sombra, y el rollo extendido encima
-    rect(136, suelo, 186, suelo + 2, b_mezcla(BA.arenisca, C.k, 0.3));
-    for (const px of [140, 180]) { rect(px, 143, px + 2, suelo, BA.cedroS); rect(px + 2, 143, px + 2, suelo, BA.cedroSS); pset(px, 146, BA.cedroL); }
-    rect(136, 138, 186, 140, BA.cedroL); rect(136, 141, 186, 142, BA.cedro); rect(136, 142, 186, 142, BA.cedroS);
-    rect(142, 134, 180, 137, BA.papiro); rect(142, 134, 180, 134, BA.papiroL); rect(142, 137, 180, 137, BA.papiroS);
-    for (let x = 146; x < 176; x += 1) if (h(x, 1, 583) > 0.35) pset(x, 135 + (x % 2), x < 158 ? BA.tinta : x < 162 ? BA.tintaR : BA.aguaTS);
-    R.anillo(168, 136, 1.5, BA.tinta); rect(140, 133, 142, 138, BA.papiroS); rect(180, 133, 182, 138, BA.papiroS); pset(141, 132, BA.cedro); pset(181, 132, BA.cedro);
+    // (a la escala de los actores: el tablero a media altura de un actor, y 143–147, con las patas de felino)
+    rect(134, suelo, 186, suelo + 1, b_mezcla(BA.arenisca, C.k, 0.3)); rect(132, suelo - 1, 136, suelo, b_mezcla(BA.arenisca, C.k, 0.2));
+    for (const px of [139, 181]) { rect(px, 148, px + 2, suelo - 2, BA.cedroS); rect(px + 2, 148, px + 2, suelo - 2, BA.cedroSS); pset(px, 150, BA.cedroL); rect(px - 1, suelo - 2, px + 3, suelo, BA.cedroS); pset(px - 1, suelo, BA.cedroSS); pset(px + 1, suelo - 2, BA.cedroL); }
+    rect(141, 151, 181, 151, BA.cedroS);
+    rect(136, 143, 186, 144, BA.cedroL); for (let x = 137; x < 186; x += 7) pset(x, 144, BA.cedro); rect(136, 145, 186, 147, BA.cedro); rect(136, 147, 186, 147, BA.cedroS); for (let x = 140; x < 184; x += 9) rect(x, 146, x + 4, 146, BA.cedroS);
+    rect(142, 139, 180, 142, BA.papiro); rect(142, 139, 180, 139, BA.papiroL); rect(142, 142, 180, 142, BA.papiroS);
+    for (let x = 146; x < 176; x += 1) if (h(x, 1, 583) > 0.35) pset(x, 140 + (x % 2), x < 158 ? BA.tinta : x < 162 ? BA.tintaR : BA.aguaTS);
+    R.anillo(168, 141, 1.5, BA.tinta); rect(140, 138, 142, 143, BA.papiroS); rect(180, 138, 182, 143, BA.papiroS); pset(141, 137, BA.cedro); pset(181, 137, BA.cedro);
     // la mesa de ofrendas a la derecha: panes, un pato, lotos y jarras
-    rect(214, 142, 230, 156, BA.arenisca); rect(214, 142, 230, 143, BA.areniscaL); rect(228, 144, 230, 156, BA.areniscaS);
-    R.disco(218, 139, 2.5, BA.ocreEg); R.disco(224, 139, 2, hex('#c08a3a')); rect(220, 134, 222, 141, BA.rojoEg); rect(220, 133, 222, 133, BA.rojoEgL); rect(226, 136, 228, 141, BA.loto); pset(227, 134, BA.lotoR); rect(225, 135, 229, 135, BA.loto);
+    rect(214, 146, 230, 156, BA.arenisca); rect(214, 146, 230, 147, BA.areniscaL); rect(214, 148, 215, 156, BA.areniscaS); rect(228, 148, 230, 156, BA.areniscaL); rect(214, 151, 230, 151, BA.areniscaS); rect(212, 156, 230, 157, b_mezcla(BA.arenisca, C.k, 0.3));
+    R.disco(218, 143, 2.5, BA.ocreEg); pset(217, 142, BA.areniscaL); R.disco(224, 143, 2, hex('#c08a3a')); rect(220, 138, 222, 145, BA.rojoEg); rect(220, 137, 222, 137, BA.rojoEgL); rect(226, 140, 228, 145, BA.loto); pset(227, 138, BA.lotoR); rect(225, 139, 229, 139, BA.loto);
     // el gran rayo de luz entra por la celosía alta (los barrotes)
     rect(118, 26, 144, 34, hex('#3a2a1e')); for (let x = 118; x <= 144; x += 4) rect(x, 26, x + 1, 34, BA.areniscaS); rect(116, 25, 146, 25, BA.areniscaL);
     // las columnas grandes de delante
@@ -3889,19 +3920,21 @@ function b_egipto(R, t, o) {
   R.copiar(fijo);
   // el rayo de luz y sus motas
   b_rayo(R, t, [[118, 35], [146, 35], [214, 156], [176, 156]], 0.34);
+  // las dos lamparitas del umbral del santuario, que tiemblan, y el brillo que mueven en la estatuilla dorada
+  for (const [lx, k] of [[155, 0], [173, 1]]) { const f = Math.sin(t * 13 + k * 2) + Math.sin(t * 7.3 + k); R.rect(lx - 1, 138, lx + 1, 139, BA.barroS); R.pset(lx, 137, BA.fuego); if (f > -0.8) R.pset(lx, 136, BA.fuegoL); if (f > 0.9) R.pset(lx + (k ? -1 : 1), 135, BA.fuegoL); }
+  R.pset(Math.sin(t * 3.1) > 0.3 ? 163 : 165, Math.sin(t * 3.1) > 0.3 ? 132 : 129, BA.oroEgL);
   // el sacerdote que pasa al fondo (detrás de las columnas grandes; las de atrás se repintan encima de él)
   { const u = (t * 0.05) % 2, f = u < 1 ? u : 2 - u, x = 60 + f * 200; b_sacerdoteFondo(R, x, 140, t, u < 1 ? 1 : -1);
     if (Math.abs(x - 96) < 9) b_columnaPapiro(R, 96, 26, 141, 11); if (Math.abs(x - 202) < 9) b_columnaPapiro(R, 202, 26, 141, 11); if (Math.abs(x - 41) < 14) b_columnaPapiro(R, 41, 26, 158, 18); if (Math.abs(x - 247) < 14) b_columnaPapiro(R, 247, 26, 158, 18); }
-  b_brasero(R, 70, 156, t, 0); b_brasero(R, 276, 156, t, 1);
+  b_brasero(R, 70, 156, t, 0, 9); b_brasero(R, 276, 156, t, 1, 9);
   // el estanque con el ibis y el gato sentado junto a la columna
   b_estanque(R, t, 96, 224, 163, 178);
   { const ix = 202 + Math.round(Math.sin(t * 0.15) * 6); b_ibis(R, ix, 172, t, Math.cos(t * 0.15) > 0 ? -1 : 1); }
   gato(R, 286, 162, t, { dir: -1 });
   // el borde del estanque
   R.rect(92, 161, 228, 162, BA.areniscaL); R.rect(92, 163, 95, 179, BA.arenisca); R.rect(225, 163, 228, 179, BA.areniscaS);
-  return { ...V_ATENAS.egipto.general, mesa: [136, 186, 138], rollo: [142, 133, 180, 137], columnas: [[32, 50], [238, 256], [90, 102], [196, 208]], puerta: [150, 182, 66, 140], estanque: [92, 228, 161, 179], braseros: [70, 276], luz: [[118, 35], [214, 156]] };
+  return { ...V_ATENAS.egipto.general, mesa: [136, 186, 143], rollo: [142, 138, 180, 142], columnas: [[32, 50], [238, 256], [90, 102], [196, 208]], puerta: [153, 175, 111, 140], estanque: [92, 228, 161, 179], braseros: [70, 276], luz: [[118, 35], [214, 156]] };
 }
-
 function b_egiptoCerca(R, t, o) {
   const fijo = b_fijo(R, 'egipto-cerca', () => {
     const { rect, pset, poligono } = R;
@@ -4161,10 +4194,9 @@ const F_GEO = {
     cerca: { suelo: 170, libre: [60, 240], horizonte: 92, borda: 126, asientoBorda: 128, popa: 12, chapuzon: 226, bandera: [24, 62] } },
   fondo: { general: { suelo: 160, libre: [150, 300], horizonte: 66, nado: [150, 60, 300, 150], hilera: [[40, 172], [156, 66]] },
     cerca: { suelo: 172, libre: [20, 300], horizonte: 60, losa: { arriba: [104, 139], delante: [139, 166] }, grieta: [205, 184] } },
-  cuarto: { general: { suelo: 156, libre: [20, 300], divan: [112, 214], asiento: 128, cabeza: [132, 120], ventana: [18, 52, 76, 118], lampara: [96, 76], mesa: [220, 128, 262], maquina: [237, 122], taquigrafa: 266, nube: [166, 66] },
-    cerca: { suelo: 166, libre: [20, 300], divan: [40, 270], asiento: 124, cabeza: [76, 114], lampara: [24, 44], nube: [172, 58] } },
+  cuarto: { general: { suelo: 156, libre: [20, 300], divan: [112, 166], velador: 177, butaca: [188, 214], asiento: 128, cabeza: [132, 120], ventana: [18, 52, 76, 118], lampara: [96, 76], mesa: [220, 128, 262], maquina: [237, 122], taquigrafa: 266, nube: [166, 66] },
+    cerca: { suelo: 166, libre: [20, 300], divan: [49, 112], velador: 127, ventana: [150, 58, 206, 118], silla: 252, asiento: 124, cabeza: [76, 114], lampara: [24, 44], nube: [172, 58] } },
 };
-
 // los colores de Bimini
 const FB = (() => {
   const P = pal({
@@ -4928,31 +4960,48 @@ function f_halo(R, x, y, r) {
   for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const d = Math.hypot(i * 0.8, j) / r; if (d >= 1) continue; const xx = x + i, yy = y + j; if (f_atom(xx, yy)) continue; if (f_bay(xx, yy) < (1 - d) * 0.6) R.pset(xx, yy, f_mez(R.pget(xx, yy), FB.pantallaL, 0.22 * (1 - d))); }
 }
 
-// el diván tapizado: x0–x1, el asiento en ya (arriba del cojín), el respaldo desde yr, el suelo de las patas; el brazo
-// enrollado a la izquierda (donde va la cabeza) y la almohada
+// el diván tapizado, a la medida de un chibi tumbado: x0–x1, el asiento en ya (arriba del cojín), el respaldo capitoné
+// desde yr, el suelo de las patas; el brazo enrollado alto a la izquierda (la cabecera) con la almohada (de x0 + 14·s a
+// x0 + 32·s), el brazo bajo de los pies a la derecha, el cordón dorado, el faldón tallado con flecos y la sombra
 function f_divan(R, x0, x1, yr, ya, suelo, s = 1) {
-  const yc = ya + Math.round(10 * s), yb = yc + Math.round(8 * s);
-  // el respaldo acolchado con sus botones (capitoné)
-  for (let x = x0 + Math.round(10 * s); x <= x1; x++) { const u = (x - x0) / (x1 - x0), top = yr + Math.round(Math.sin(u * Math.PI) * -3 * s) + Math.round(3 * s);
-    for (let y = top; y < ya; y++) { const rx = ((x - x0) % Math.round(14 * s)), ry = (y - top) % Math.round(10 * s), f = 1.4 + (y === top ? 1.4 : 0) - (y - top) / (ya - top) * 0.6 + (Math.abs(rx - 7 * s) + Math.abs(ry - 5 * s) < 2.5 * s ? -0.6 : 0); R.pset(x, y, f_tono([FB.tapizS, FB.tapiz, FB.tapizL], f, x, y)); }
-    R.pset(x, top, FB.tapizS); }
-  for (let x = x0 + Math.round(17 * s); x < x1; x += Math.round(14 * s)) for (let y = yr + Math.round(8 * s); y < ya - 2; y += Math.round(10 * s)) { R.pset(x, y, FB.boton); R.pset(x + 1, y + 1, FB.tapizS); }
-  // el cojín del asiento y el faldón de madera con su moldura
-  for (let x = x0 + Math.round(8 * s); x <= x1; x++) for (let y = ya; y < yc; y++) R.pset(x, y, f_tono([FB.tapizS, FB.tapiz, FB.tapizL], y === ya ? 2.6 : 1.8 - (y - ya) / (yc - ya) * 1.2 + (x % Math.round(24 * s) === 0 ? -0.8 : 0), x, y));
-  for (let x = x0 + Math.round(4 * s); x <= x1 + 2; x++) for (let y = yc; y < yb; y++) R.pset(x, y, y === yc ? FB.mad4 : y === yb - 1 ? FB.mad0 : y === yc + 2 ? FB.mad1 : f_tono(FB.MAD, 2.4 + (h(x >> 2, y, 211) - 0.5) * 0.6, x, y));
-  // las patas torneadas y su sombra
-  for (const lx of [x0 + Math.round(8 * s), x1 - 2]) { for (let y = yb; y < suelo; y++) { const w = (y - yb) % 5 < 2 ? 2 : 1; for (let i = -w; i <= w; i++) R.pset(lx + i, y, i < 0 ? FB.mad3 : FB.mad1); } R.linea(lx - 3, suelo, lx + 4, suelo, FB.suelo0); }
-  for (let x = x0 + Math.round(6 * s); x <= x1 + 4; x++) R.pset(x, suelo, f_mez(R.pget(x, suelo), FB.k, 0.25));
-  // el brazo enrollado
-  const ax = x0, aw = Math.round(14 * s);
-  for (let y = yr + Math.round(6 * s); y < yb; y++) for (let x = ax; x < ax + aw; x++) { const top = y < yr + Math.round(14 * s); const d = Math.hypot(x - ax - aw / 2, (y - yr - 12 * s) * 1.1);
-    if (top && d > aw / 2 + 1) continue; R.pset(x, y, f_tono([FB.tapizS, FB.tapiz, FB.tapizL], 1.8 - (x - ax) / aw * 0.8 + (top ? (1 - d / aw) * 1.2 : 0) - (y > yc ? 0.7 : 0), x, y)); }
-  R.disco(ax + Math.round(aw / 2), yr + Math.round(12 * s), Math.round(2 * s), FB.tapizS); R.pset(ax + Math.round(aw / 2), yr + Math.round(12 * s), FB.boton);
-  // la almohada blanca
-  const px = x0 + aw, pw = Math.round(18 * s), ph = Math.round(8 * s);
-  for (let y = ya - ph; y < ya + 1; y++) for (let x = px; x < px + pw; x++) { const e = ((x - px - pw / 2) / (pw / 2)) ** 2 + ((y - ya + ph / 2) / (ph / 2 + 1)) ** 2; if (e > 1) continue; R.pset(x, y, e > 0.7 ? FB.almohadaS : (x - px) < pw * 0.4 && y < ya - ph / 2 ? FB.blanco : FB.almohada); }
+  const S = (v) => Math.round(v * s), yc = ya + S(10), yb = yc + S(8), fw = S(11), xf = x1 - fw;
+  const TZ = [FB.tapizS, FB.tapiz, FB.tapizL];
+  // la sombra en el suelo, difusa, bajo todo el diván
+  for (let x = x0 + S(2); x <= x1 + S(5); x++) for (let j = 0; j < 3; j++) { const y = suelo - 1 + j; if (f_bay(x, y) < 0.6 - j * 0.18) R.pset(x, y, f_mez(R.pget(x, y), FB.k, 0.3 - j * 0.08)); }
+  // el respaldo acolchado con sus botones (capitoné), más alto junto a la cabecera, que baja hacia los pies
+  const bx0 = x0 + S(10), bx1 = xf + S(3);
+  for (let x = bx0; x <= bx1; x++) { const u = (x - bx0) / Math.max(1, bx1 - bx0), top = yr + S(2) + Math.round(u * u * S(5) - Math.sin(u * Math.PI) * S(2));
+    for (let y = top; y < ya; y++) { const rx = (x - bx0) % S(12), ry = (y - top) % S(8), hueco = Math.abs(rx - S(6)) + Math.abs(ry - S(4)) < S(2.2), plieg = Math.abs(rx - S(6)) === Math.abs(ry - S(4)) && h(x, y, 212) > 0.4;
+      const f = 1.5 + (y <= top + 1 ? 1.2 : 0) - (y - top) / Math.max(1, ya - top) * 0.7 + (hueco ? -0.6 : 0) + (plieg ? -0.4 : 0) + (x === bx1 ? -0.8 : 0); R.pset(x, y, f_tono(TZ, f, x, y)); }
+    R.pset(x, top, FB.tapizS); if (x % 3 === 0) R.pset(x, top + 1, FB.tapizL); }
+  for (let x = bx0 + S(6); x < bx1 - 2; x += S(12)) for (let y = yr + S(6); y < ya - 2; y += S(8)) { R.pset(x, y, FB.boton); R.pset(x + 1, y + 1, FB.tapizS); }
+  // el cojín del asiento con el cordón dorado en el canto y una arruga donde se apoya el cuerpo
+  for (let x = x0 + S(8); x <= x1 - 2; x++) for (let y = ya; y < yc; y++) { let f = y === ya ? 2.6 : 1.8 - (y - ya) / (yc - ya) * 1.2; if (Math.abs(x - (x0 + x1) / 2) < S(3) && y < ya + 3) f -= 0.5; R.pset(x, y, f_tono(TZ, f, x, y)); }
+  for (let x = x0 + S(8); x <= x1 - 2; x++) R.pset(x, yc - 1, (x % 3) ? FB.laton : FB.latonL);
+  // el faldón de madera con su moldura, la talla del centro y los flecos
+  for (let x = x0 + S(4); x <= x1 + 1; x++) for (let y = yc; y < yb; y++) R.pset(x, y, y === yc ? FB.mad4 : y === yb - 1 ? FB.mad0 : y === yc + 2 ? FB.mad1 : f_tono(FB.MAD, 2.3 + (h(x >> 2, y, 211) - 0.5) * 0.7 + Math.sin(x * 0.5 + y) * 0.15, x, y));
+  { const mx = Math.round((x0 + x1) / 2), my = yc + Math.round((yb - yc) / 2); R.pset(mx, my, FB.mad4); R.pset(mx - 1, my, FB.mad1); R.pset(mx + 1, my, FB.mad1); R.pset(mx - 2, my + 1, FB.mad3); R.pset(mx + 2, my + 1, FB.mad3); }
+  for (let x = x0 + S(5); x <= x1; x += 2) R.pset(x, yb, f_mez(FB.boton, FB.mad0, (x % 4) ? 0 : 0.35));
+  // las patas torneadas (bola, cuello y cuenco) con su brillo
+  for (const lx of [x0 + S(7), x1 - S(2)]) { for (let y = yb + 1; y < suelo; y++) { const q = (y - yb) % 5, w = q < 2 ? 2 : q === 4 ? 1 : 1; for (let i = -w; i <= w; i++) R.pset(lx + i, y, i < 0 ? FB.mad3 : i === 0 ? FB.mad2 : FB.mad1); }
+    R.pset(lx - 1, yb + 1, FB.mad4); R.rect(lx - 2, suelo - 1, lx + 2, suelo - 1, FB.mad0); R.pset(lx - 1, suelo - 1, FB.laton); }
+  // el brazo de los pies, más bajo y enrollado
+  for (let y = ya - S(7); y < yb; y++) for (let x = xf; x <= x1 + 1; x++) { const top = y < ya + S(1); const d = Math.hypot(x - xf - fw / 2, (y - ya + S(2)) * 1.1);
+    if (top && d > fw / 2 + 1) continue; R.pset(x, y, f_tono(TZ, 1.7 - (x - xf) / fw * 0.9 + (top ? (1 - d / fw) * 1.2 : 0) - (y > yc ? 0.7 : 0), x, y)); }
+  R.disco(xf + Math.round(fw / 2), ya - S(2), Math.max(1, S(1.6)), FB.tapizS); R.pset(xf + Math.round(fw / 2), ya - S(2), FB.boton);
+  R.linea(xf, ya - S(2), xf, yc, FB.tapizS);
+  // el brazo enrollado de la cabecera
+  const ax = x0, aw = S(14);
+  for (let y = yr + S(6); y < yb; y++) for (let x = ax; x < ax + aw; x++) { const top = y < yr + S(14); const d = Math.hypot(x - ax - aw / 2, (y - yr - 12 * s) * 1.1);
+    if (top && d > aw / 2 + 1) continue; R.pset(x, y, f_tono(TZ, 1.8 - (x - ax) / aw * 0.8 + (top ? (1 - d / aw) * 1.2 : 0) - (y > yc ? 0.7 : 0), x, y)); }
+  R.disco(ax + Math.round(aw / 2), yr + S(12), S(2), FB.tapizS); R.pset(ax + Math.round(aw / 2), yr + S(12), FB.boton);
+  for (let y = yr + S(14); y < yc; y += 2) R.pset(ax + aw - 1, y, FB.tapizS);
+  // la almohada blanca con su funda de puntilla y el hundido de la cabeza
+  const px = x0 + aw, pw = S(18), ph = S(8);
+  for (let y = ya - ph; y < ya + 1; y++) for (let x = px; x < px + pw; x++) { const e = ((x - px - pw / 2) / (pw / 2)) ** 2 + ((y - ya + ph / 2) / (ph / 2 + 1)) ** 2; if (e > 1) continue;
+    const hund = Math.hypot((x - px - pw * 0.55) / (pw * 0.3), (y - ya + ph * 0.6) / (ph * 0.35)) < 1;
+    R.pset(x, y, e > 0.72 ? ((x + y) % 2 ? FB.almohadaS : FB.almohada) : hund ? FB.almohadaS : (x - px) < pw * 0.4 && y < ya - ph / 2 ? FB.blanco : FB.almohada); }
 }
-
 // el reloj de pared con su péndulo (esfera con rayitas, sin números): x, y la esquina de arriba
 function f_reloj(R, t, x, y, s = 1) {
   const w = 16 * s, hh = 40 * s;
@@ -5044,21 +5093,25 @@ function f_cuartoFijo(R, cam) {
     // los alambres de los cuadros y del reloj, colgados de la moldura
     R.linea(167, 47, 148, 62, FB.yesoS); R.linea(167, 47, 186, 62, FB.yesoS); R.rect(166, 46, 168, 47, FB.laton); R.linea(240, 47, 240, 49, FB.yesoS); R.rect(239, 46, 241, 47, FB.laton);
     // el enchufe de baquelita junto al zócalo
-    R.rect(204, 134, 208, 139, FB.almohada); R.pset(205, 136, FB.negro); R.pset(207, 136, FB.negro); R.linea(204, 139, 208, 139, FB.almohadaS);
+    R.rect(276, 134, 280, 139, FB.almohada); R.pset(277, 136, FB.negro); R.pset(279, 136, FB.negro); R.linea(276, 139, 280, 139, FB.almohadaS);
     f_libreria(R, 284, 318, 60, 156);
-    f_divan(R, 112, 214, 104, 128, 156, 1);
+    // el diván a la medida de Cayce tumbado (almohada x 126–144, asiento y 128), el velador con el té y la butaca
+    f_divan(R, 112, 166, 110, 128, 156, 1);
+    q_velador(R, 177, 126, 156);
+    q_butaca(R, 188, 214, 132, 156);
   } else {
     f_paredSuelo(R, 44, 150, [24, 48]);
     f_halo(R, 26, 50, 56);
     f_alfombra(R, 160, 174, 110, 8);
-    f_cuadro(R, 200, 54, 252, 84);
-    R.linea(226, 47, 202, 54, FB.yesoS); R.linea(226, 47, 250, 54, FB.yesoS); R.rect(225, 46, 227, 47, FB.laton);
-
-    f_divan(R, 40, 270, 86, 124, 164, 1.6);
-    // la esquina de la mesita con la máquina, a la derecha
+    // un retrato pequeño sobre la silla, el radiador bajo la ventana, el diván (almohada x 66–88, asiento y 124), el
+    // velador con el té y la silla con la rebeca
+    f_cuadro(R, 234, 70, 256, 88); R.linea(245, 47, 236, 70, FB.yesoS); R.linea(245, 47, 254, 70, FB.yesoS); R.rect(244, 46, 246, 47, FB.laton);
+    f_radiador(R, 158, 198, 126, 146);
+    f_divan(R, 49, 112, 98, 124, 164, 1.2);
+    q_velador(R, 127, 124, 164, 1.2);
+    q_silla(R, 252, 164);
   }
 }
-
 function f_cuarto(R, t, o, cam) {
   R.copiar(f_capa(R, 'cuarto-' + cam, () => f_cuartoFijo(R, cam)).b);
   const sueno = Math.max(0, Math.min(1, o.sueno ?? 0));
@@ -5072,11 +5125,20 @@ function f_cuarto(R, t, o, cam) {
     f_reloj(R, t, 232, 54, 1);
     f_mesaMaquina(R, t, 218, 262, 128, 156);
     f_gato(R, 54, 154, t);
+    q_vapor(R, t, 180, 121);
     // la luz de la lámpara que tiembla un poco y las motas de polvo en su luz
     if (Math.sin(t * 13) > 0.92) for (let x = 86; x <= 108; x++) R.pset(x, 84, FB.pantallaL);
     for (let k = 0; k < 10; k++) { const x = Math.round(96 + (h(k, 1, 241) - 0.5) * 40 + Math.sin(t * 0.4 + k) * 4), y = Math.round(90 + ((h(k, 2, 241) * 50 + t * 2) % 50)); if (Math.sin(t + k * 2) > -0.3) R.pset(x, y, FB.pantallaL); }
     if (sueno > 0) f_nubeSueno(R, t, 166, 64, 108, 52, sueno, o.cabeza ?? [134, 118]);
   } else {
+    // la ventana del atardecer con sus cortinas y la galería, el gato junto al radiador y el vapor del té
+    f_ventana(R, t, 150, 58, 206, 118);
+    f_cortina(R, t, 138, 154, 54, 140, 104, 1); f_cortina(R, t, 202, 218, 54, 140, 104, -1);
+    for (let x = 136; x <= 220; x++) { const v = 54 + (Math.sin((x - 136) / 84 * Math.PI * 5) > 0 ? 6 : 4); for (let y = 52; y <= v; y++) R.pset(x, y, y === 52 ? FB.cortinaL : y === v ? FB.cortinaS : FB.cortina); }
+    R.linea(134, 51, 222, 51, FB.laton);
+    f_maceta(R, 192, 121, t);
+    f_gato(R, 212, 164, t);
+    q_vapor(R, t, 130, 118);
     f_lampara(R, 24, 166, 34, 1.3);
     f_mesaMaquina(R, t, 284, 330, 130, 166);
     for (let k = 0; k < 10; k++) { const x = Math.round(26 + (h(k, 1, 242) - 0.5) * 44 + Math.sin(t * 0.4 + k) * 4), y = Math.round(58 + ((h(k, 2, 242) * 60 + t * 2) % 60)); if (Math.sin(t + k * 2) > -0.3) R.pset(x, y, FB.pantallaL); }
@@ -5084,7 +5146,6 @@ function f_cuarto(R, t, o, cam) {
     if (sueno > 0) f_nubeSueno(R, t, 172, 58, 150, 70, sueno, o.cabeza ?? [82, 110]);
   }
 }
-
 // LA NUBE DE SUEÑO: una nube lila con el borde dorado que crece con u (0–1), con el mapa del Caribe dentro (Florida,
 // Cuba, las Bahamas) y Bimini que se enciende desde u 0,6; las burbujitas suben desde la cabeza
 const F_FLORIDA = [[0, 0.06], [0.3, 0.05], [0.36, 0.1], [0.41, 0.16], [0.45, 0.3], [0.47, 0.46], [0.44, 0.58], [0.39, 0.62], [0.34, 0.52], [0.31, 0.38], [0.25, 0.25], [0.16, 0.18], [0, 0.2]];
@@ -5129,15 +5190,26 @@ function f_nubeSueno(R, t, cx, cy, w, hh, u, cabeza) {
   else R.pset(bx, by, f_mez(R.pget(bx, by), FB.mapaTierra, a));
 }
 
-// la manta de cuadros escoceses sobre el diván (por delante de Cayce tumbado), con los flecos que cuelgan
+// la manta de cuadros escoceses sobre LAS PIERNAS de Cayce tumbado (por delante de él): de las caderas a los pies, cae
+// por el canto del asiento con sus pliegues y los flecos que se mecen; sube y baja con la respiración; el pecho y la
+// cabeza quedan fuera. 'general': x 148–163 (arriba en y ≈ 118, abajo en y 139); 'cerca': x 86–102 (y 114–134)
 function f_manta(R, t, cam) {
-  const g = cam === 'general', x0 = g ? 158 : 150, x1 = g ? 212 : 266, y0 = g ? 121 : 112, ya = g ? 128 : 124, yc = g ? 141 : 146;
-  for (let x = x0; x <= x1; x++) { const u = (x - x0) / (x1 - x0), top = Math.round(y0 + (ya - y0) * (0.4 + 0.6 * Math.abs(u - 0.4)) + Math.sin(u * 9) * 0.8), bot = yc + Math.round(Math.sin(u * 7) * 1.5);
-    for (let y = top; y <= bot; y++) { const cx = (x * 2 + (y > ya ? 0 : 1)) % 12, cy = (y - top) % 12; let c = hex('#9a2a2a'); if (cx < 3 || cy < 3) c = hex('#2a4a3a'); if (cx < 3 && cy < 3) c = hex('#1e2a24'); if (cx === 6 || cy === 6) c = hex('#e8c860');
-      if (y === top) c = f_mez(c, FB.blanco, 0.3); else if (y > ya + 1) c = f_mez(c, FB.k, 0.25); if (x === x0 || x === x1) c = f_mez(c, FB.k, 0.35); R.pset(x, y, c); }
-    if (x % 2 === 0) R.linea(x, bot + 1, x + (Math.sin(t * 0.8 + x) > 0.7 ? 1 : 0), bot + 3, hex('#c8b070')); }
+  const g = cam === 'general', x0 = g ? 148 : 86, x1 = g ? 163 : 102, y0 = g ? 118 : 114, ya = g ? 128 : 124, bot0 = g ? 139 : 134, pies = g ? 156 : 94;
+  const up = Math.sin(t * 1.6) > 0.3 ? 1 : 0, ROJO = [hex('#6a1a1e'), hex('#9a2a2a'), hex('#b8403a')], VERDE = [hex('#1e2a24'), hex('#2a4a3a'), hex('#3a6a4a')];
+  for (let x = x0; x <= x1; x++) { const u = (x - x0) / (x1 - x0);
+    // el borde de arriba: sobre las piernas (con la rodilla) y, pasados los pies, cae hacia el brazo del diván
+    const top = Math.round(y0 - (x < pies ? up : 0) + Math.sin(u * Math.PI * 1.6) * -1.2 + (x > pies ? (x - pies) * 0.9 : 0)), bot = bot0 + Math.round(Math.sin(u * 6 + 1) * 1.2);
+    for (let y = top; y <= bot; y++) {
+      // los cuadros: rojo con bandas verdes, cruces más oscuras y el hilo amarillo; los pliegues de la caída, en sombra
+      const cx = ((x - x0) + (y > ya ? 0 : 1) + 24) % 8, cy = (y - top + 24) % 8, pl = y > ya ? Math.sin((x - x0) * 0.9) : 0;
+      let k = 1 + (y === top ? 1 : 0) - (y > ya + 1 ? 0.6 : 0) + pl * 0.5 - (x === x0 || x === x1 ? 0.7 : 0) + (y > top && y < ya && x < pies && (x - x0) % 6 === 3 ? -0.5 : 0);
+      let c = f_tono(ROJO, k, x, y); if (cx < 2 || cy < 2) c = f_tono(VERDE, k, x, y); if (cx < 2 && cy < 2) c = VERDE[0]; if (cx === 4 || cy === 4) c = (cx === 4 && cy === 4) ? hex('#f4e090') : hex('#d8b850');
+      R.pset(x, y, c); }
+    // el canto de arriba con la luz de la lámpara y la sombra que deja en el diván
+    R.pset(x, top, f_mez(R.pget(x, top), FB.blanco, 0.3)); R.pset(x, bot + 1, f_mez(R.pget(x, bot + 1), FB.k, 0.3));
+    // los flecos que cuelgan y se mecen un poco
+    if ((x - x0) % 2 === 0) { const a = Math.sin(t * 0.8 + x) > 0.6 ? 1 : 0; R.linea(x, bot + 1, x + a, bot + 3, hex('#c8b070')); R.pset(x + a, bot + 3, hex('#a89050')); } }
 }
-
 // las piezas comunes del Triángulo: tramado de Bayer 4×4, capas fijas en búfer, mezcla de un píxel hacia un color
 const G_BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
@@ -6961,14 +7033,14 @@ function i_pintaFresco(R, x0, y0, x1, y1, s) {
   for (let j = 0; j < 7; j++) { const bx = X(0.02 + (j % 4) * 0.035), by = Y(0.52 - Math.floor(j / 4) * 0.1 - (j % 2) * 0.03), bw = Math.round(8 * s), bh = Math.round(7 * s);
     for (let y = by - bh; y <= by; y++) for (let x = bx; x <= bx + bw; x++) ps(x, y, y === by - bh || x === bx || x === bx + bw ? F.negro : [F.ocre, F.cal[3], F.rojo, F.cal[3]][j % 4]);
     for (let y = by - bh + 2; y <= by - 2; y += 3) for (let x = bx + 2; x <= bx + bw - 2; x += 3) ps(x, y, F.negro); }
-  // las golondrinas en parejas
-  // las golondrinas, vistas desde abajo: las alas en media luna (alzadas o abiertas), el cuello rojo, el pecho blanco
-  // y la cola en horquilla
-  const GOL = [['kk.........kk', '.kbb.....bbk.', '..kbbb.bbbk..', '....kkkkk....', '.....krk.....', '.....kwk.....', '.....kkk.....', '....kk.kk....', '...kk...kk...'],
-    ['.kk....k....kk.', '..kbb.krk.bbk..', '....kbkwkbk....', '......kkk......', '......kkk......', '.....kk.kk.....', '....kk...kk....']];
-  const golondrina = (cx, cy, pose) => { const S = GOL[pose], bl = Math.max(1, Math.round(s)), cl = { k: F.negro, b: F.azulD, r: F.rojo, w: F.cal[3] };
-    S.forEach((fila, j) => { for (let i = 0; i < fila.length; i++) { const c = cl[fila[i]]; if (!c) continue; const x = Math.round(cx + (i - fila.length / 2) * s), y = Math.round(cy + (j - S.length / 2) * s); for (let a = 0; a < bl; a++) for (let b = 0; b < bl; b++) ps(x + a, y + b, c); } }); };
-  for (const [u, v, d] of [[0.41, 0.16, 0], [0.48, 0.2, 1], [0.55, 0.11, 1], [0.61, 0.16, 0], [0.2, 0.1, 1], [0.82, 0.09, 0]]) golondrina(X(u), Y(v), d);
+  // las golondrinas del fresco, en vuelo y de perfil como en Akrotiri: el cuerpo, la cabeza con la garganta roja, las
+  // alas en «V» abierta (alzadas) o barridas hacia atrás, la cola en horquilla; de distintos tamaños, una pareja que se
+  // encuentra pico con pico y las demás cruzando en varias direcciones (nunca en «X»)
+  // (en el fresco pequeño de la vista general van solo tres, más grandes que la escala, para que se lean)
+  const kg = Math.max(s * 0.6, 0.44), GL = s >= 1 ? [[0.2, 0.15, 0.95, -1, 0, 0.12], [0.41, 0.2, 0.82, 1, 1, -0.12], [0.49, 0.18, 0.74, -1, 0, 0.1], [0.545, 0.06, 0.6, -1, 0, 0.28], [0.63, 0.17, 0.86, 1, 1, 0.16], [0.735, 0.1, 0.66, -1, 1, -0.22]]
+    : [[0.2, 0.12, 1, -1, 0, 0.12], [0.47, 0.3, 0.85, 1, 1, -0.12], [0.66, 0.08, 0.9, -1, 0, 0.2]];
+  for (const [u, v, m, d, pose, ang] of GL)
+    p_golondrina(ps, X(u), Y(v), kg * m, d, pose, ang, { k: F.negro, ala: F.azulD, luz: F.azulR, pecho: F.cal[3], rojo: F.rojo });
   // los barcos: el casco en media luna con la popa en voluta, la banda, el toldo, los remos y la vela
   const barco = (u0, u1, v, d, vela) => { const xa = X(u0), xb = X(u1), yb = Y(v), L = xb - xa;
     for (let x = xa; x <= xb; x++) { const u = (x - xa) / L, uu = d > 0 ? u : 1 - u, cur = Math.pow(Math.abs(uu - 0.5) * 2, 3) * 7 * s; const top = Math.round(yb - 3 * s - cur * (uu < 0.5 ? 1.4 : 0.6)), bot = Math.round(yb + 2 * s - cur * 0.2);
@@ -6984,7 +7056,6 @@ function i_pintaFresco(R, x0, y0, x1, y1, s) {
     for (const [dx, dy] of [[-8, -1], [-9, -2], [-9, 1], [-10, 2], [0, -5], [1, -5], [1, -6]]) ps(Math.round(cx + dx * d * s), Math.round(cy + dy * s), F.negro); ps(Math.round(cx + 5 * d * s), Math.round(cy - 2 * s), F.negro); };
   for (const [u, v, d] of [[0.5, 0.66, 1], [0.55, 0.74, 1], [0.08, 0.84, -1], [0.95, 0.72, -1]]) delfin(X(u), Y(v), d, 1);
 }
-
 const I_FR = { cal: i_pal('#c8bca4', '#dcd2bc', '#ece4d0', '#f6f0e2'), azul: hex('#5a92c4'), azulO: hex('#3a6ea4'), azulR: hex('#4a6a8a'), azulD: hex('#2a3e5a'), rojo: hex('#c0442c'), rojoO: hex('#8a2a1c'), ocre: hex('#d89a40'), negro: hex('#2a2224'), negroS: hex('#4a3a34') };
 
 // la ceniza que todavía tapa parte del fresco: de x > el borde (en diagonal) hacia la derecha
@@ -7203,4 +7274,144 @@ function i_fresco(R, t, o) {
     brazo(R, hx + 40, 214, hx, hy, '#b8a274', -1, { codo: [hx + 20, 192] });
   }
   return { suelo: 172, libre: o.mano !== false ? [24, 150] : [24, 180], zocalo: [134, 150], fresco: [18, 20, 302, 134], limpio, pincel, bandeja: [228, 270, 172], quinque: [296, 172] };
+}
+
+// p_golondrina(ps, x, y, k, d, pose, ang, C): una golondrina del fresco en vuelo, vista de perfil, con el cuerpo en (x, y),
+// la escala k (1 ≈ 25 px de punta de la cola al pico), d = 1 mira a la derecha y -1 a la izquierda, pose 0 con las alas
+// alzadas en «V» abierta y pose 1 con las alas barridas hacia atrás (una arriba y otra abajo), ang la inclinación del
+// vuelo en radianes; C los colores { k, ala, luz, pecho, rojo }. Pinta con ps (que ya recorta a su hueco). De cerca lleva
+// contorno oscuro, ala con el filo claro, pecho blanco y garganta roja; muy pequeña, solo la silueta y un punto rojo.
+function p_golondrina(ps, x, y, k, d, pose, ang, C) {
+  // piezas en coordenadas propias (el pico hacia +x, abajo +y): trazos [x0, y0, cx, cy, x1, y1, r0, r1, parte]
+  const alas = pose === 0 ? [[0.4, -1.4, -1.8, -7.4, -9.4, -11.6, 3, 0.4, 'ala'], [1.8, -1.4, 5.6, -7, 11.6, -9.8, 2.9, 0.4, 'ala']]
+    : [[0.4, -1.4, -1.4, -6.8, -9, -10.4, 3, 0.4, 'ala'], [0.6, 1, -2.2, 5, -9.6, 7.8, 2.6, 0.4, 'ala']];
+  const P = [...alas, [-4.2, -0.3, -9, -1.8, -14, -4.6, 1, 0.3, 'cola'], [-4.2, 0.6, -9, 1.9, -13.6, 4.4, 1, 0.3, 'cola'],
+    [-5, 0.3, 0, 0.3, 4.2, 0, 1.2, 2, 'cuerpo'], [4.4, -0.2, 5.4, -0.2, 6.2, -0.2, 2.1, 2.1, 'cabeza'], [7.6, -0.2, 8.2, 0, 9, 0.2, 0.7, 0.25, 'pico']];
+  // cada trazo, en una polilínea de 8 tramos con su radio
+  const T = P.map(([x0, y0, cx, cy, x1, y1, r0, r1, parte]) => { const q = []; for (let i = 0; i <= 8; i++) { const u = i / 8, a = (1 - u) * (1 - u), b = 2 * u * (1 - u), c = u * u; q.push([a * x0 + b * cx + c * x1, a * y0 + b * cy + c * y1, r1 + (r0 - r1) * Math.pow(1 - u, 0.75)]); } return { q, parte }; });
+  const co = Math.cos(d * ang), si = Math.sin(d * ang), rmin = 0.55 / k, borde = k > 0.5 ? 0.9 / k : 0, R2 = Math.ceil(15 * k + 2);
+  for (let py = -R2; py <= R2; py++) for (let px = -R2; px <= R2; px++) {
+    // del píxel a las coordenadas propias: se deshace la inclinación, la escala y el sentido
+    const lx = d * (px * co + py * si) / k, ly = (-px * si + py * co) / k;
+    let mejor = 1e9, parte = null, du = 0;
+    for (const { q, parte: pt } of T) for (let i = 0; i < 8; i++) { const [ax, ay, ar] = q[i], [bx, by, br] = q[i + 1], vx = bx - ax, vy = by - ay, l2 = vx * vx + vy * vy;
+      const w = Math.max(0, Math.min(1, ((lx - ax) * vx + (ly - ay) * vy) / l2)), dx = lx - ax - vx * w, dy = ly - ay - vy * w, r = Math.max(rmin, ar + (br - ar) * w), dd = Math.hypot(dx, dy) - r;
+      if (dd < mejor) { mejor = dd; parte = pt; du = (i + w) / 8; } }
+    if (mejor > borde) continue;
+    let c = C.k;
+    if (mejor <= 0 && borde > 0) {
+      if (parte === 'ala') c = du < 0.55 && (pose === 0 ? lx > 1.1 + (ly + 1) * -0.1 : ly < 0) && mejor > -0.9 ? C.luz : C.ala;
+      else if (parte === 'cuerpo') c = ly > 0.5 ? C.pecho : C.k;
+      else if (parte === 'cabeza') c = ly > 0.2 && lx > 4.6 ? C.rojo : C.k;
+      else c = C.k;
+    } else if (borde === 0) c = parte === 'cabeza' && ly > 0.3 && lx > 5 ? C.rojo : parte === 'ala' && du < 0.4 ? C.ala : C.k;
+    ps(Math.round(x + px), Math.round(y + py), c);
+  }
+}
+
+// el velador redondo de caoba junto al diván: el tablero (elipse) en y, el fuste torneado y las tres patas; encima, la
+// taza de té con su plato, un libro cerrado con la cinta y el vaso de agua (el vapor lo pinta q_vapor); x el centro
+function q_velador(R, x, y, suelo, s = 1) {
+  const S = (v) => Math.round(v * s), w = S(9);
+  // la sombra en el suelo y las tres patas curvas
+  for (let i = -S(8); i <= S(8); i++) if (f_bay(x + i, suelo) < 0.6) R.pset(x + i, suelo, f_mez(R.pget(x + i, suelo), FB.k, 0.3));
+  R.linea(x, suelo - S(5), x - S(6), suelo - 1, FB.mad1); R.linea(x, suelo - S(5), x + S(6), suelo - 1, FB.mad0); R.linea(x, suelo - S(5), x + 1, suelo - 1, FB.mad2);
+  R.pset(x - S(6), suelo - 1, FB.mad3); R.pset(x + S(6), suelo - 1, FB.mad1);
+  // el fuste torneado
+  for (let yy = y + 3; yy < suelo - S(4); yy++) { const q = (yy - y) % 6, ww = q < 2 ? 2 : 1; for (let i = -ww; i <= ww; i++) R.pset(x + i, yy, i < 0 ? FB.mad3 : i === 0 ? FB.mad2 : FB.mad0); }
+  // el tablero, con su canto y el brillo de la lámpara
+  for (let j = -1; j <= 3; j++) for (let i = -w; i <= w; i++) { const e = (i / w) ** 2 + ((j - 0.5) / 2.2) ** 2; if (e > 1 && j < 2) continue; if (j >= 2 && Math.abs(i) > w - 1) continue;
+    R.pset(x + i, y + j, j >= 2 ? (j === 3 ? FB.mad0 : FB.mad1) : f_tono(FB.MAD, 2.6 - e * 0.8 + (i < -w / 2 && j < 1 ? 0.9 : 0), x + i, y + j)); }
+  // el libro cerrado (tapas granate, cantos de papel y la cinta), el plato y la taza, el vaso de agua
+  R.rect(x - S(8), y - 2, x - S(2), y - 1, FB.cortina); R.linea(x - S(8), y - 2, x - S(2), y - 2, FB.cortinaL); R.linea(x - S(7), y - 1, x - S(3), y - 1, FB.papelB); R.pset(x - S(4), y, FB.amarillo);
+  R.linea(x, y - 1, x + S(5), y - 1, FB.papelB); R.linea(x + 1, y, x + S(4), y, FB.almohadaS);
+  R.rect(x + 1, y - 4, x + S(4), y - 2, FB.papelB); R.linea(x + 1, y - 4, x + S(4), y - 4, FB.almohadaS); R.pset(x + 2, y - 3, FB.franja); R.pset(x + S(4) + 1, y - 3, FB.papelB);
+  R.rect(x + S(6), y - 5, x + S(7), y - 1, f_mez(FB.celeste, FB.blanco, 0.4)); R.pset(x + S(6), y - 5, FB.blanco); R.pset(x + S(7), y - 2, FB.mapaMarS);
+}
+
+// el vapor de la taza de té (sobre el velador en x, y): dos hilos que suben, se ondulan y se deshacen
+function q_vapor(R, t, x, y) {
+  for (let k = 0; k < 2; k++) for (let i = 0; i < 9; i++) { const u = ((t * 0.9 + k * 0.5 + i / 9) % 1), yy = Math.round(y - u * 11), xx = Math.round(x + k + Math.sin(u * 7 + t * 2 + k * 2) * (1 + u * 1.5));
+    if (u < 0.85 && f_bay(xx, yy) < 0.75 - u * 0.5) R.pset(xx, yy, f_mez(R.pget(xx, yy), FB.blanco, 0.55 - u * 0.4)); }
+}
+
+// la butaca orejera de terciopelo granate (de frente, un poco girada): x0–x1, el asiento en ya, el suelo; el pañito de
+// ganchillo en el respaldo, el cordón, un cojín mostaza con su borla en el asiento y las patas de bola
+function q_butaca(R, x0, x1, ya, suelo) {
+  const w = x1 - x0, CZ = [FB.cortinaS, FB.cortina, FB.cortinaL], top = ya - 26;
+  for (let i = -1; i <= w + 2; i++) if (f_bay(x0 + i, suelo) < 0.6) R.pset(x0 + i, suelo, f_mez(R.pget(x0 + i, suelo), FB.k, 0.3));
+  // el respaldo con las orejas, abombado arriba, con la costura de capitoné
+  for (let x = x0 + 3; x <= x1 - 3; x++) { const u = (x - x0 - 3) / (w - 6), tp = top + Math.round((1 - Math.sin(u * Math.PI)) * 3);
+    for (let y = tp; y < ya; y++) { const f = 1.6 + (y < tp + 2 ? 0.9 : 0) - Math.abs(u - 0.4) * 1.2 + (f_ruido(x / 2, y / 2, 213) - 0.5) * 0.5 - (y - tp) / (ya - tp) * 0.5; R.pset(x, y, f_tono(CZ, f, x, y)); }
+    R.pset(x, tp, FB.cortinaS); }
+  for (const [ox, oy] of [[0.35, 9], [0.65, 9], [0.5, 15]]) R.pset(Math.round(x0 + w * ox), top + oy, FB.boton);
+  // el pañito de ganchillo blanco, con su puntilla
+  for (let x = x0 + 9; x <= x1 - 9; x++) for (let y = top + 2; y < top + 8; y++) { const pico = y === top + 7 && x % 2; if (y === top + 7 && !pico) continue; R.pset(x, y, (x + y) % 3 === 0 ? FB.almohadaS : FB.papelB); }
+  // las orejas (los lados del respaldo) y los brazos enrollados
+  for (const [xa, xb, sh] of [[x0, x0 + 5, 0.6], [x1 - 5, x1, -0.3]]) for (let x = xa; x <= xb; x++) for (let y = top + 4; y < ya + 9; y++) {
+    const enBrazo = y >= ya - 4; if (!enBrazo && y < top + 4 + Math.abs(x - (xa + xb) / 2)) continue; R.pset(x, y, f_tono(CZ, 1.3 + sh + (enBrazo && y < ya - 1 ? 0.8 : 0) - (x === xa || x === xb ? 0.6 : 0), x, y)); }
+  for (const xa of [x0, x1 - 5]) { R.disco(xa + 2, ya - 2, 2, FB.cortinaL); R.pset(xa + 2, ya - 2, FB.cortinaS); }
+  // el cojín del asiento, el faldón y el cordón
+  for (let x = x0 + 6; x <= x1 - 6; x++) for (let y = ya - 2; y < ya + 9; y++) R.pset(x, y, f_tono(CZ, y < ya ? 2.4 : 1.7 - (y - ya) * 0.12, x, y));
+  for (let x = x0; x <= x1; x++) { R.pset(x, ya + 3, (x % 3) ? FB.laton : FB.latonL); R.pset(x, ya + 9, FB.cortinaS); }
+  // el cojín mostaza con su borla, apoyado de pico contra el respaldo
+  for (let j = -5; j <= 5; j++) for (let i = -5; i <= 5; i++) { if (Math.abs(i) + Math.abs(j) > 5) continue; const xx = x0 + 13 + i, yy = ya - 6 + j; R.pset(xx, yy, f_tono([FB.botellaS, FB.botella, FB.botellaL], 1.5 - (i + j) * 0.12 + (i === 0 || j === 0 ? -0.5 : 0), xx, yy)); }
+  R.pset(x0 + 13, ya - 6, FB.botellaS); R.linea(x0 + 18, ya - 6, x0 + 19, ya - 4, FB.laton); R.pset(x0 + 19, ya - 3, FB.latonL);
+  // las patas de bola
+  for (const lx of [x0 + 2, x1 - 2]) { R.rect(lx - 1, ya + 10, lx + 1, suelo - 2, FB.mad1); R.pset(lx - 1, ya + 10, FB.mad3); R.disco(lx, suelo - 1, 1, FB.mad2); R.pset(lx - 1, suelo - 2, FB.mad4); }
+}
+
+// la silla de madera de respaldo de barrotes y asiento de enea (de lado, mirando a la izquierda): x el respaldo, suelo;
+// con una rebeca de punto azul doblada sobre el respaldo
+function q_silla(R, x, suelo) {
+  const ya = suelo - 17;
+  for (let i = -16; i <= 2; i++) if (f_bay(x + i, suelo) < 0.6) R.pset(x + i, suelo, f_mez(R.pget(x + i, suelo), FB.k, 0.3));
+  // las patas y el travesaño
+  for (const lx of [x - 15, x - 1]) { R.rect(lx, ya + 2, lx + 1, suelo - 1, FB.mad1); R.pset(lx, ya + 2, FB.mad3); }
+  R.linea(x - 14, suelo - 6, x - 1, suelo - 6, FB.mad1);
+  // el asiento de enea trenzada
+  for (let xx = x - 16; xx <= x + 1; xx++) for (let y = ya - 1; y <= ya + 1; y++) R.pset(xx, y, y === ya + 1 ? FB.mad0 : ((xx + y * 2) % 4 < 2 ? FB.amarillo : FB.botellaS));
+  // el respaldo: los dos largueros y los barrotes torneados
+  R.rect(x - 1, ya - 22, x + 1, ya, FB.mad2); R.linea(x - 1, ya - 22, x - 1, ya, FB.mad3); R.linea(x + 1, ya - 22, x + 1, ya, FB.mad0);
+  for (let k = 0; k < 4; k++) { const yy = ya - 19 + k * 5; R.rect(x - 2, yy, x + 2, yy + 1, FB.mad2); R.pset(x - 2, yy, FB.mad4); }
+  R.rect(x - 2, ya - 24, x + 2, ya - 22, FB.mad3); R.pset(x - 2, ya - 24, FB.mad4);
+  // la rebeca de punto azul marino doblada sobre el respaldo: cae por detrás y por delante, con una manga suelta
+  const RB = [hex('#1e2a4a'), hex('#2a3a64'), hex('#4a5a8a')];
+  for (let y = ya - 25; y < ya - 9; y++) for (let xx = x - 3; xx <= x + 3; xx++) { if (y < ya - 23 && Math.abs(xx - x) > 1) continue; R.pset(xx, y, f_tono(RB, 1.4 + (xx < x ? 0.5 : -0.4) + ((y + xx) % 3 === 0 ? -0.4 : 0), xx, y)); }
+  for (let xx = x - 3; xx <= x + 3; xx++) R.pset(xx, ya - 9, RB[0]);
+  R.linea(x - 4, ya - 14, x - 5, ya - 5, RB[1]); R.linea(x - 3, ya - 13, x - 4, ya - 5, RB[2]); R.pset(x - 5, ya - 4, RB[0]);
+  for (let y = ya - 21; y < ya - 10; y += 3) R.pset(x + 2, y, FB.laton);
+}
+
+// el banco de piedra BAJO de la Academia, visto de frente (luz de la derecha): el asiento en yA (cara de arriba con
+// vetas y canto con moldura), un frente macizo con su panel rehundido y una greca tallada, dos patas de león con la
+// voluta y la garra en el suelo (suelo) y su sombra. Quien está de pie justo detrás (pies en yA + 5) parece sentado:
+// el frente le tapa las piernas (por eso atenasDelante() lo vuelve a pintar por delante de los actores).
+function r_bancoBajo(R, x0, x1, yA, suelo) {
+  const { rect, pset } = R;
+  rect(x0 - 7, suelo, x1 - 4, suelo + 1, BA.sombraT); rect(x0 - 5, suelo + 2, x1 - 9, suelo + 2, BA.sombraTS);
+  // el frente macizo entre las patas: el panel rehundido en sombra, con su filo de luz a la derecha y un friso de
+  // ovas tallado
+  rect(x0 + 8, yA + 4, x1 - 8, suelo - 1, BA.marmolS); rect(x0 + 8, suelo - 1, x1 - 8, suelo - 1, BA.marmolSS);
+  rect(x0 + 11, yA + 5, x1 - 11, suelo - 2, BA.marmolSS); rect(x0 + 11, yA + 5, x1 - 11, yA + 5, BA.marmolK); rect(x1 - 11, yA + 5, x1 - 11, suelo - 2, BA.marmol); rect(x0 + 11, suelo - 2, x1 - 11, suelo - 2, BA.marmolS);
+  for (let x = x0 + 13; x < x1 - 12; x += 4) { pset(x, yA + 7, BA.marmolS); pset(x + 1, yA + 7, BA.marmolS); pset(x, yA + 6, BA.marmolK); }
+  // las patas de león: el muslo con su voluta y la garra de cuatro dedos en el suelo
+  for (const px of [x0, x1 - 9]) {
+    rect(px, yA + 4, px + 9, suelo - 3, BA.marmol); rect(px, yA + 4, px + 1, suelo - 3, BA.marmolS); rect(px + 8, yA + 4, px + 9, suelo - 3, BA.marmolL);
+    R.disco(px + 4, yA + 6, 1.6, BA.marmolS); pset(px + 4, yA + 6, BA.marmolL); pset(px + 5, yA + 5, BA.marmolK);
+    rect(px - 1, suelo - 3, px + 10, suelo, BA.marmol); rect(px - 1, suelo - 3, px + 10, suelo - 3, BA.marmolL); rect(px - 1, suelo, px + 10, suelo, BA.marmolSS); rect(px - 1, suelo - 2, px - 1, suelo, BA.marmolS);
+    for (let i = 0; i < 4; i++) pset(px + 1 + i * 3, suelo - 1, BA.marmolSS); }
+  // el asiento: la cara de arriba con vetas, el canto con su moldura y la sombra que echa sobre el frente
+  rect(x0 - 2, yA, x1 + 2, yA + 1, BA.marmol); rect(x0 - 2, yA, x1 + 2, yA, BA.marmolL);
+  for (let x = x0; x < x1; x++) { const v = Math.sin(x * 0.31) + Math.sin(x * 0.07 + 1.3); if (v > 1.4) pset(x, yA + 1, BA.marmolS); }
+  rect(x0 - 2, yA + 2, x1 + 2, yA + 3, BA.marmolS); rect(x0 - 2, yA + 2, x1 + 2, yA + 2, BA.marmol); pset(x1 + 2, yA + 2, BA.marmolL);
+  rect(x0 + 8, yA + 4, x1 - 8, yA + 4, BA.marmolSS);
+}
+
+// un registro de relieves de la pared de Sais: la banda azul de arriba y la de abajo (con su sombra) y una procesión
+// de figuras de perfil de 28 px (b_figuraEg con s 2) que miran hacia dir; las de dir -1 empiezan por la derecha (x1)
+function r_registroEg(R, x0, x1, ry, dir, sem) {
+  R.rect(x0, ry - 30, x1, ry - 30, BA.azulEg); R.rect(x0, ry + 1, x1, ry + 1, BA.azulEg); R.rect(x0, ry + 2, x1, ry + 2, BA.areniscaS);
+  if (dir > 0) for (let x = x0 + 4, k = sem; x + 14 <= x1; x += 28 + (k % 3) * 2, k++) b_figuraEg(R, x, ry, 1, k, 2);
+  else for (let x = x1 - 4, k = sem; x - 14 >= x0; x -= 28 + (k % 3) * 2, k++) b_figuraEg(R, x, ry, -1, k, 2);
 }
