@@ -13,7 +13,8 @@
 // 1. (−1600) un barco minoico navega con jarras; en «catastrophe» la isla del horizonte echa el primer penacho y los
 //    dos marineros se vuelven (uno lo señala): se van a tiempo.  Corta en «Santorini».
 // 2. el Mediterráneo en un mapa antiguo: cae la chincheta en Santorini; una mano trae una lupa y dentro se ve la isla
-//    en anillo con su mar interior («ring-shaped island around an inner sea»).  Corta en «and about».
+//    en anillo con su mar interior («ring-shaped island around an inner sea»).  Brazo corto (hombro
+//    justo bajo el borde, mango largo): se ven unos 40 px.  Corta en «and about».
 // 3. la isla en anillo entera; una barca con tres minoicos rema hacia fuera; en «exploded» sube la columna y todos los
 //    barcos huyen.  Corta en «eruptions».
 // 4. desde lo alto de otra isla, lejos: un pastor y sus cabras miran la columna con su paraguas y sus rayos; en
@@ -22,15 +23,17 @@
 //    con algo.  Corta en «under».
 // 6. INSERTO, la ladera cortada: arriba los excavadores; abajo, en las capas de pómez, el pozo baja hasta un tejado en
 //    «ash» y se descubre una ciudad entera; los cuernos minoicos brillan en «Minoan Crete»; destellan la casa de dos
-//    pisos en «two» y la de tres en «three».  Corta en «walls».
-// 7. el fresco de cerca: el pincel quita la ceniza; brillan los barcos, los delfines y las golondrinas (en «V») cuando
-//    la voz los nombra.  Corta en «And the most».
+//    pisos en «two» y la de tres en «three»; en el piso alto, un trozo de fresco con una golondrina de perfil.
+//    Corta en «walls».
+// 7. el fresco de cerca: el pincel quita la ceniza; brillan los barcos, los delfines y las golondrinas (las de perfil del
+//    decorado, sin parche) cuando la voz los nombra.  Corta en «And the most».
 // 8. INSERTO, el almacén con las tinajas en hilera, vacío: Marinatos entra con el quinqué, mira en una tinaja («?») en
 //    «no bodies» y en «left in time» las huellas en la ceniza brillan hasta la puerta.  Corta en «Some».
 // 9. (−590) el templo de Sais: un viajero trae un rollo a los sacerdotes; encima, un sueño con «?» (algunos
 //    arqueólogos lo creen) de la isla en anillo que el mar se traga en «swallowed».  Corta en «may have».
 // 10. el rollo en la mesa del templo: una mano egipcia lo señala en «Egypt», una griega en «Plato» y la isla se vuelve
-//    la ciudad de los anillos en «greatly changed».  Corta en «Although».
+//    la ciudad de los anillos en «greatly changed».  Brazos cortos (hombros bajo el
+//    borde, manos en el borde del rollo, ≤ 42 px a la vista).  Corta en «Although».
 // 11. (−360) la Academia: un viajero le cuenta a Platón, se encoge de hombros con «?» en «prove it»; Platón sonríe,
 //    escribe y en «made it up» le sale la ciudad de los anillos en una nube de idea.
 import * as T from '/atomo/plato/escenas/af-comun.js';
@@ -81,10 +84,15 @@ const jarra = (x, y) => { x = Math.round(x); y = Math.round(y); for (let j = 0; 
 // una lamparilla de aceite encendida en (x, y)
 const jarraFija = (x, y, k) => { for (let j = 0; j < 8; j++) { const w = j < 2 ? 1 : j < 6 ? 3 : 2; for (let i = -w - 1; i <= w + 1; i++) R.pset(x + i, y - j, Math.abs(i) === w + 1 ? K : i < 0 ? hex(k % 2 ? '#e0b088' : '#e08a52') : hex(k % 2 ? '#b08a60' : '#b05a30')); } R.rect(x - 2, y - 9, x + 2, y - 8, K); };
 const quinque = (x, y, t) => { x = Math.round(x); y = Math.round(y); R.rect(x - 4, y - 1, x + 3, y + 1, K); R.rect(x - 3, y - 1, x + 2, y, hex('#c87a3a')); const f = Math.sin(t * 17) > 0 ? 1 : 0; ps(x + 3, y - 2, AMS); ps(x + 3, y - 3, AM); ps(x + 3 + f, y - 4, BL); ps(x + 3, y - 5 - f, AM, 0.7); for (let a = 0; a < 6.28; a += 0.35) ps(x + 3 + Math.cos(a) * 7, y - 3 + Math.sin(a) * 5, AM, 0.18); };
-// las golondrinas del fresco en «V» (las alas abiertas hacia arriba, sin cola cruzada)
-const golondrinaV = (cx, cy, s, c1, c2) => {
-  for (let i = 1; i <= 6 * s; i++) { const y = cy - Math.round(i * 0.7); for (const d of [-1, 1]) { ps(cx + d * i, y, c1); ps(cx + d * i, y + 1, i > 4 * s ? c2 : c1); } }
-  R.rect(cx - 1, cy - 1, cx + 1, cy + 2, c1); ps(cx, cy + 1, hex('#c8442c')); ps(cx, cy + 3, c1);
+// una golondrina del fresco, pequeña y de perfil como las del decorado (p_golondrina): mira a la derecha, el ala de
+// arriba alzada hacia atrás, la de abajo barrida, la cola en horquilla, el pecho claro y la garganta roja
+const golondrinaPerfil = (cx, cy) => {
+  const k = hex('#1e2a4a'), ala = hex('#3a5a8a'), luz = hex('#6a8ac0');
+  R.linea(cx - 4, cy - 1, cx - 9, cy - 3, k); R.linea(cx - 4, cy, cx - 9, cy + 2, k);
+  R.linea(cx - 1, cy - 2, cx - 4, cy - 5, k); R.linea(cx, cy - 2, cx - 3, cy - 5, ala); R.pset(cx + 1, cy - 2, luz); R.pset(cx - 2, cy - 5, luz); R.pset(cx - 5, cy - 5, k);
+  R.rect(cx - 4, cy - 1, cx + 2, cy - 1, k); R.linea(cx - 3, cy, cx + 1, cy, hex('#fffaf0')); R.pset(cx - 4, cy, k); R.pset(cx + 2, cy, k);
+  R.linea(cx - 1, cy + 1, cx - 3, cy + 3, ala); R.pset(cx, cy + 1, k);
+  R.rect(cx + 3, cy - 2, cx + 4, cy - 1, k); R.pset(cx + 3, cy, hex('#c8442c')); R.pset(cx + 4, cy, hex('#c8442c')); R.pset(cx + 5, cy - 1, k);
 };
 
 // ── 1. el barco que navega y el primer penacho ──────────────────────────────────────────────────────────────
@@ -114,7 +122,7 @@ const p2 = (t) => {
   // la lupa entra desde abajo a la derecha y se para encima de la isla
   const v = tramo(t, anillo - 1.1, anillo - 0.05), e = v * v * (3 - 2 * v);
   if (v <= 0) return;
-  const cx = Math.round(lerp(300, 194, e)), cy = Math.round(lerp(200, 88, e)), r = 27;
+  const cx = Math.round(lerp(300, 194, e)), cy = Math.round(lerp(200, 92, e)), r = 27;
   // dentro del cristal, la isla aumentada vista desde arriba: el anillo de tierra (bancales, pueblos blancos y el
   // acantilado rojo y negro de dentro) alrededor del mar interior, el islote del volcán y el canal abierto al suroeste
   const brillo = tramo(t, interior - 0.2, interior + 0.6);
@@ -138,9 +146,10 @@ const p2 = (t) => {
   ps(cx - 6 + Math.round(Math.sin(t) * 2), cy + 5, BL); ps(cx + 7, cy - 4 + Math.round(Math.cos(t * 0.8)), BL);
   // el aro de latón y el mango de madera
   for (let a = 0; a < 6.283; a += 0.02) for (let w = 0; w < 3; w++) ps(cx + Math.cos(a) * (r + 1 + w), cy + Math.sin(a) * (r + 1 + w), w === 2 ? K : (Math.cos(a + 2.3) > 0.4 ? hex('#f4d890') : w ? hex('#a87a2a') : hex('#d8a848')));
-  const h0 = [cx + 21, cy + 21], h1 = [cx + 44, cy + 44];
-  for (let i = 0; i <= 26; i++) { const x = lerp(h0[0], h1[0], i / 26), y = lerp(h0[1], h1[1], i / 26); for (let s = -3; s <= 3; s++) ps(x + s * 0.7, y - s * 0.7, Math.abs(s) === 3 ? K : s < 0 ? hex('#a86a3a') : hex('#6a3a1a')); }
-  T.brazo(R, cx + 84, cy + 98, cx + 48, cy + 46, '#4a6a8a', -1, { codo: [cx + 74, cy + 64] });
+  const h0 = [cx + 21, cy + 21], h1 = [cx + 48, cy + 48];
+  for (let i = 0; i <= 32; i++) { const x = lerp(h0[0], h1[0], i / 32), y = lerp(h0[1], h1[1], i / 32); for (let s = -3; s <= 3; s++) ps(x + s * 0.7, y - s * 0.7, Math.abs(s) === 3 ? K : s < 0 ? hex('#a86a3a') : hex('#6a3a1a')); }
+  // brazo corto: el hombro justo bajo el borde y el codo cerca de la mano (se ven unos 40 px)
+  T.brazo(R, cx + 62, cy + 96, cx + 52, cy + 50, '#4a6a8a', -1, { codo: [cx + 60, cy + 74] });
   if (v > 0.98) destello(cx - 14, cy - 15, 4, tramo(t, anillo, anillo + 0.5));
 };
 
@@ -317,7 +326,7 @@ const pintaCasas = () => {
   for (let i = 0; i < 12; i++) { R.rect(190 - i * 2, 171 - i * 4, 195 - i * 2, 172 - i * 4, hex('#e8dcc4')); R.rect(190 - i * 2, 173 - i * 4, 195 - i * 2, 173 - i * 4, hex('#9a8a70')); }
   for (const cx of [146, 170]) { R.rect(cx - 4, 92, cx - 2, 99, BL); R.rect(cx + 2, 92, cx + 4, 99, BL); R.rect(cx - 4, 98, cx + 4, 99, BL); R.rect(cx - 5, 100, cx + 5, 101, hex('#9a8a70')); R.pset(cx - 4, 92, K); R.pset(cx + 4, 92, K); }
   // un trozo de fresco con golondrinas en el piso alto de la derecha
-  R.rect(276, 124, 300, 136, hex('#f0e8d6')); for (let i = 0; i < 24; i += 2) R.pset(276 + i, 133 + Math.round(Math.sin(i * 0.5) * 1.5), hex('#3a7ac8')); golondrinaV(284, 129, 0.6, hex('#1e2a4a'), hex('#3a5a8a')); golondrinaV(293, 128, 0.6, hex('#1e2a4a'), hex('#3a5a8a'));
+  R.rect(276, 124, 300, 136, hex('#f0e8d6')); R.linea(276, 124, 300, 124, hex('#c8442c')); for (let i = 0; i < 24; i += 2) R.pset(277 + i, 135 + Math.round(Math.sin(i * 0.5) * 0.6), hex('#3a7ac8')); golondrinaPerfil(291, 131);
 };
 const contorno = (k, c) => { const [x0, x1, top] = CASAS[k]; for (let x = x0 - 2; x <= x1 + 2; x++) { ps(x, top - 5, c); ps(x, 173, c); } for (let y = top - 5; y <= 173; y++) { ps(x0 - 2, y, c); ps(x1 + 2, y, c); } };
 const p6 = (t) => {
@@ -352,19 +361,14 @@ const barcos = en('akrotiri', .6338), delfines = en('akrotiri', .6694), golondri
 const p7 = (t) => {
   const o = { encuadre: 'akrotiri', camara: 'cerca', limpio: 0.32 + 0.66 * tramo(t, P7 + 0.1, barcos - 0.1) };
   T.santorini(R, t, o);
-  // las golondrinas del fresco, rehechas en «V» (el decorado las pinta en «X»), solo donde la ceniza ya se ha quitado
-  for (const [cx, cy] of SW) {
-    const crema = (x, y) => { const [r, g, b] = RGB(R.pget(x, y)); return r > 196 && g > 186 && b > 160; };
-    if (!crema(cx + 12, cy - 6) || !crema(cx + 12, cy + 7) || !crema(cx - 12, cy)) continue;
-    for (let j = -8; j <= 8; j++) { const ref = R.pget(cx - 12, cy + j), refD = R.pget(cx + 12, cy + j); for (let i = -11; i <= 11; i++) { const [r, g, b] = RGB(R.pget(cx + i, cy + j)); if (!(r > 196 && g > 186 && b > 160)) R.pset(cx + i, cy + j, i < 0 ? ref : refD); } }
-    golondrinaV(cx, cy + 2, 1.3, hex('#1e2a4a'), hex('#3a5a8a'));
-  }
+  // las golondrinas son las del decorado (de perfil, alas alzadas o barridas y cola en horquilla); aquí solo destellan
   T.santoriniDelante(R, t, o);
   for (const [x, y, k] of BARCOS) destello(x, y, 5, tramo(t, barcos + k * 0.12, barcos + 0.6 + k * 0.12));
   for (const [x, y, k] of DELFINES) destello(x, y, 4, tramo(t, delfines + k * 0.1, delfines + 0.55 + k * 0.1));
   for (const [x, y] of SW) destello(x + 1, y - 5, 4, tramo(t, golondrinas + (x % 3) * 0.08, golondrinas + 0.55 + (x % 3) * 0.08));
 };
-const SW = [[75, 38], [134, 44], [154, 45], [172, 38], [192, 44]];
+// dónde pinta el decorado las seis golondrinas del fresco de cerca (i_pintaFresco a 18..302 × 28..125)
+const SW = [[75, 43], [134, 47], [157, 45], [173, 34], [197, 44], [227, 38]];
 const BARCOS = [[100, 90, 0], [225, 86, 1]], DELFINES = [[38, 101, 0], [158, 89, 1], [287, 95, 2]];
 
 // ── 8. el almacén vacío con las tinajas ─────────────────────────────────────────────────────────────────────
@@ -473,8 +477,13 @@ const p10 = (t) => {
   T.atenasDelante(R, t, { encuadre: 'egipto', camara: 'cerca' });
   // la mano del sacerdote (lino blanco) señala la isla en «Egypt»; la del griego (manto azul) llega en «Plato»
   const a = tramo(t, egipto - 0.5, egipto), b = tramo(t, platon - 0.5, platon), ret = tramo(t, cambia + 0.9, cambia + 1.6);
-  if (a > 0) T.brazo(R, 252, 188, Math.round(lerp(256, 214, a - ret * 0.35)), Math.round(lerp(196, 136, a - ret * 0.3)), '#ece4d0', -1, { codo: [246, 166] });
-  if (b > 0) T.brazo(R, 124, 188, Math.round(lerp(118, 158, b - ret * 0.35)), Math.round(lerp(196, 138, b - ret * 0.3)), '#4a6aa8', 1, { codo: [130, 166] });
+  // brazos cortos: hombro justo bajo el borde, codo a media altura (se ven ≤ 42 px); la mano llega al borde del rollo
+  const corto = (k, sx, hx0, hx1, hy1, lado, manga, dir) => {
+    const hx = Math.round(lerp(hx0, hx1, k)), hy = Math.round(lerp(198, hy1, k)), sy = 198;
+    T.brazo(R, sx, sy, hx, hy, manga, dir, { codo: [Math.round((sx + hx) / 2 + lado * 6), Math.round((sy + hy) / 2 + 2)] });
+  };
+  if (a > 0) corto(a - ret * 0.35, 232, 240, 212, 142, 1, '#ece4d0', -1);
+  if (b > 0) corto(b - ret * 0.35, 148, 140, 162, 144, -1, '#4a6aa8', 1);
   destello(186, 124, 6, tramo(t, cambia, cambia + 0.7));
 };
 

@@ -550,7 +550,10 @@ export function uppsalaDelante(R, t, o = {}) {
 //     cara de arriba (y 104–139) con la grieta entre los dos (x ≈ 205 delante, hacia x ≈ 184 al fondo), la cara de delante
 //     (y 139–166) y la arena delante (suelo 172); más hileras pequeñas al fondo, en la bruma.
 //   'cuarto': EL CUARTO DE CAYCE, hacia 1940, al atardecer: papel pintado verde salvia con rosetas (desde y 48; arriba,
-//     yeso liso con la luz de la lámpara, tranquilo para Atom), la ventana de guillotina con el atardecer sobre el mar
+//     la franja de yeso: la cornisa de escayola con dentellones, ovas y perlas, el friso estarcido verde con la
+//     guirnalda y sus rositas, una grieta, una mancha de humedad, el cono de luz de la lámpara de pie, el reflejo del mar
+//     que riela y sube despacio, la lámpara de techo de alabastro que se mece en su cadena con su sombra y una polilla en
+//     la lámpara de pie; todo se funde con una rampa antes de la zona de Atom, que queda en yeso tranquilo), la ventana de guillotina con el atardecer sobre el mar
 //     (nubes que pasan, pájaros, el sol que se pone) y las cortinas de terciopelo que se mecen, el radiador, la lámpara
 //     de pie encendida con su halo y motas de polvo, el diván tapizado A LA MEDIDA DE UN CHIBI TUMBADO (brazo alto con la
 //     almohada en la cabecera, brazo bajo en los pies), el velador con la taza de té que humea, un cuadro de un velero, un reloj
@@ -4314,21 +4317,59 @@ function f_gaviotas(R, t, n, y0, y1, c) {
     f_gaviota(R, x, y, t, k, c); }
 }
 
-// el hidroavión de los años sesenta (casco de barca, ala alta, dos motores, flotadores) que baja hacia la isla cada 26 s
+// el hidroavión de los años sesenta, visto de tres cuartos (casco de barca, ALA ALTA más larga que el casco sobre su
+// pilón y sus montantes, dos motores con las hélices que giran, flotadores en las puntas, luces de navegación y la
+// baliza blanca de la cola), de proa a la izquierda y con el morro algo bajo: baja hacia la isla. Vuela de x0 a x1
+// bajando de y0 a y1 y sigue a nivel hasta salir del cuadro por la izquierda (ciclo de 40 s; con s = 2 cruza el plano
+// del chapuzón a la altura del sol, con s = 1 cruza el cielo del plano general). Nada se pinta en la zona de Atom.
 function f_hidroavion(R, t, x0, y0, x1, y1, s = 1) {
-  const u = ((t + 6) % 26) / 15; if (u > 1) return;
-  const x = Math.round(x0 + (x1 - x0) * u), y = Math.round(y0 + (y1 - y0) * u), c = FB.casco, cS = FB.cascoS, a = FB.franja, k = FB.k;
-  if (f_atom(x, y) || f_atom(x + 10, y)) return;
-  // el casco (de proa a la izquierda: va hacia la isla), con la franja y las ventanillas
-  for (let i = 0; i <= 14 * s; i++) { const top = y - Math.round(2 * s) + (i < 3 * s ? 1 : 0), bot = y + Math.round(1.5 * s) - (i > 10 * s ? Math.round((i - 10 * s) / 2) : 0);
-    for (let j = top; j <= bot; j++) R.pset(x + i, j, j === bot ? cS : j === top ? FB.blanco : c); R.pset(x + i, y, a); }
-  for (let i = 3; i < 10 * s; i += 2) R.pset(x + i, y - 1, FB.metal);
-  // la cola, el ala alta, los dos motores con las hélices que giran y los flotadores
-  for (let j = 0; j < 4 * s; j++) R.pset(x + 13 * s, y - 2 * s - j, j > 2 * s ? a : c);
-  R.linea(x + 11 * s, y - 2 * s, x + 15 * s, y - 2 * s, cS);
-  R.linea(x + 2 * s, y - 3 * s, x + 10 * s, y - 3 * s, FB.blanco); R.linea(x + 2 * s, y - 2 * s - 2, x + 10 * s, y - 2 * s - 2, cS);
-  for (const mx of [4 * s, 8 * s]) { R.pset(x + mx, y - 3 * s + 1, k); R.pset(x + mx - 1, y - 3 * s + 1, cS); if (Math.floor(t * 20) % 2) { R.pset(x + mx - 2, y - 3 * s, FB.metalL); R.pset(x + mx - 2, y - 3 * s + 2, FB.metalL); } else R.pset(x + mx - 2, y - 3 * s + 1, FB.metalL); }
-  R.pset(x + 2 * s, y - 2 * s + 1, cS); R.pset(x + 10 * s, y - 2 * s + 1, cS);
+  const xFin = -24 * s, uMax = (x0 - xFin) / (x0 - x1), u = ((t + (s > 1 ? 15.2 : 3.3)) % 40) / 15; if (u > uMax) return;
+  const x = Math.round(x0 + (x1 - x0) * u), y = Math.round(y0 + (y1 - y0) * Math.min(1, u)), k = FB.k;
+  // pinta en coordenadas del avión (i a lo largo, desde la proa; j hacia abajo) con el cabeceo: la cola, más alta
+  const ps = (i, j, c) => { const xx = x + i, yy = y + j - Math.round(i * 0.07); if (xx < 0 || xx > 319 || yy < 0 || yy > 179 || f_atom(xx, yy)) return; R.pset(xx, yy, c); };
+  const L = 16 * s, wj = -3 * s - 1, gr = Math.max(1, s);
+  // la cola: la deriva (con la franja del timón) y el estabilizador
+  for (let i = 12 * s; i <= L; i++) { const alto = Math.round(2 * s + (i - 12 * s) / (4 * s) * 4 * s);
+    for (let j = -2 * s - alto; j < -2 * s + 1; j++) ps(i, j, i === L ? FB.cascoS : j < -2 * s - alto + gr + 1 ? FB.franja : j === -2 * s - alto ? FB.blanco : FB.casco); }
+  for (let i = 11 * s; i <= L + s; i++) { ps(i, -2 * s - 1, FB.cascoM); if (s > 1) ps(i, -2 * s, FB.cascoS); }
+  // el ala lejana asoma por detrás del pilón (más corta y en sombra): profundidad
+  for (let i = 7 * s; i <= 17 * s; i++) ps(i, wj - s, i > 16 * s ? FB.cascoSS : FB.cascoS);
+  // el casco de barca: lomo claro, franja azul en la flotación, fondo en sombra con la quilla, el redán y la cola que sube
+  for (let i = 0; i <= L; i++) {
+    const top = -2 * s + (i < s ? 1 : 0) + (i > 12 * s ? Math.round((i - 12 * s) * 0.3) : 0);
+    const bot = 2 * s - (i < s ? 1 : 0) - (i > 8 * s ? Math.round((i - 8 * s) * 0.42) + 1 : 0);
+    for (let j = top; j <= bot; j++) ps(i, j, j === top ? FB.blanco : j === bot ? FB.cascoSS : j > 0 && j >= bot - gr ? FB.cascoS : j === 0 ? FB.franja : FB.casco);
+  }
+  ps(8 * s, 2 * s - 1, k);
+  // la cabina (el parabrisas con su brillo) y las ventanillas
+  for (let i = Math.round(s * 0.8); i <= 3 * s; i++) ps(i, -2 * s + 1, i === 2 * s ? FB.celeste : FB.metal);
+  if (s > 1) ps(2 * s, -2 * s + 2, FB.metal);
+  for (let i = 5 * s; i <= 10 * s; i += s + 1) ps(i, -1, FB.metal);
+  // el pilón y los montantes que sujetan el ala
+  for (let j = wj + 1; j < -2 * s; j++) for (let i = 5 * s; i <= 7 * s; i++) ps(i, j, i === 7 * s ? FB.cascoS : FB.cascoM);
+  for (let q = 0; q <= 2 * s; q++) { ps(2 * s + q, wj + 1 + Math.round(q * (2 * s - 1) / (2 * s)), FB.metalL); ps(10 * s - q, wj + 1 + Math.round(q * (2 * s - 1) / (2 * s)), FB.metalL); }
+  // EL ALA ALTA, más larga que el casco: borde de ataque claro, extradós, intradós en sombra y las puntas redondeadas
+  for (let i = -6 * s; i <= 18 * s; i++) { const punta = i < -5 * s || i > 17 * s;
+    for (let r = 0; r <= gr; r++) { if (punta && r === 0) continue; ps(i, wj + r, r === 0 ? FB.blanco : r === gr ? FB.cascoS : FB.casco); } }
+  for (let i = -6 * s; i <= 18 * s; i += 3 * s) ps(i, wj + 1, FB.cascoM);
+  // los dos motores colgados del ala, con su capó negro, el escape que humea y las hélices que giran (disco y pala)
+  for (const e of [s, 11 * s]) {
+    for (let i = e - s; i <= e + 2 * s; i++) for (let j = wj + gr; j <= wj + gr + s + 1; j++) ps(i, j, i === e - s ? k : j === wj + gr + s + 1 ? FB.cascoS : i < e ? FB.metalL : FB.casco);
+    const hc = wj + gr + Math.round(s / 2) + 1, rad = 2 * s + 1, a = t * 37 + e;
+    for (let j = -rad; j <= rad; j++) if (f_bay(x + e - s - 1, y + hc + j) < 0.45) ps(e - s - 1, hc + j, FB.metalL);
+    const lp = Math.round(Math.cos(a) * rad); for (let j = Math.min(0, lp); j <= Math.max(0, lp); j++) ps(e - s - 1, hc + j, FB.metal);
+    ps(e - s - 2, hc, k);
+    for (let q = 1; q <= 3; q++) if (Math.sin(t * 6 + q * 2 + e) > -0.2) ps(e + 2 * s + q * 2, hc - Math.round(q * 0.4), f_mez(FB.nube2, FB.nube1, q / 4));
+  }
+  // los flotadores de las puntas, colgados de su montante, con la quilla roja
+  for (const f of [-4 * s, 16 * s]) {
+    for (let j = wj + gr + 1; j <= wj + gr + 2 * s; j++) ps(f + s, j, FB.metal);
+    const fy = wj + gr + 2 * s + 1; for (let i = f; i <= f + 3 * s; i++) { ps(i, fy, i === f ? FB.cascoS : FB.casco); if (s > 1) ps(i, fy + 1, i === f ? FB.flota : FB.cascoS); }
+    ps(f - 1, fy + (s > 1 ? 1 : 0), FB.flota);
+  }
+  // las luces de navegación (roja a babor, verde a estribor) y la baliza blanca de la cola, que destella
+  ps(-6 * s - 1, wj + 1, FB.rojo); ps(18 * s + 1, wj + 1, hex('#3ad86a'));
+  if ((t * 1.3) % 1 < 0.14) { ps(L, -2 * s - Math.round(6 * s) - 1, FB.blanco); ps(L + 1, -2 * s - Math.round(6 * s), FB.blanco); ps(L - 1, -2 * s - Math.round(6 * s), FB.blanco); }
 }
 
 // una palmera: el tronco curvo y anillado y el penacho de hojas que ondean con el viento (de alto a)
@@ -5111,10 +5152,71 @@ function f_cuartoFijo(R, cam) {
     q_velador(R, 127, 124, 164, 1.2);
     q_silla(R, 252, 164);
   }
+  // ── la franja de yeso de arriba (y 0–43), en las dos cámaras: la cornisa de escayola con dentellones y ovas, el friso
+  // estarcido de una guirnalda, el rosetón del plafón, una grieta y una mancha de humedad, y el cono de luz que la
+  // lámpara de pie echa hacia arriba. La zona de Atom (f_atom) se queda en yeso liso con su luz.
+  const G = cam === 'general', lamp = G ? [96, 68, 8] : [25, 34, 10], pend = G ? 222 : 238;
+  for (let y = 0; y < 17; y++) for (let x = 0; x < 320; x++) {
+    const calma = f_atom(x, y), l = Math.max(0, 1 - Math.abs(x - lamp[0]) / 90) * 0.5;
+    let c;
+    if (y < 2) c = f_tono([FB.mad1, FB.yesoS, FB.yeso], 0.9 + l + (y ? 0.6 : 0), x, y);                       // el techo que asoma
+    else if (y === 2) c = FB.yesoL;
+    else if (y === 3) c = FB.yesoS;
+    else if (y < 8) { const g = x % 6; c = calma ? FB.yeso : g < 4 ? (g === 3 || y === 7 ? FB.yeso : FB.yesoL) : (y === 4 ? FB.yeso : f_mez(FB.yesoS, FB.mad1, 0.25)); }   // dentellones
+    else if (y === 8) c = FB.yesoL;
+    else if (y < 13) { const g = (x + 3) % 7, oy = y - 10.5, d = Math.hypot((g - 3) / 2.6, oy / 2.2);                  // ovas y dardos
+      c = calma ? f_tono([FB.yesoS, FB.yeso, FB.yesoL], 1.2 + (12 - y) * 0.2, x, y) : g === 6 ? (y === 9 ? FB.yeso : f_mez(FB.yesoS, FB.mad1, 0.3)) : d < 1 ? (oy < -0.5 && g < 4 ? FB.yesoL : oy > 0.8 ? FB.yesoS : FB.yeso) : FB.yesoS; }
+    else if (y === 13) c = calma ? FB.yeso : x % 3 === 0 ? FB.yesoS : FB.yesoL;                                         // el junquillo de perlas
+    else if (y === 14) c = FB.yesoS;
+    else c = f_mez(R.pget(x, y), FB.yesoS, y === 15 ? 0.55 : 0.25);                                                     // su sombra en la pared
+    if (y >= 2 && y < 15 && l > 0) c = f_mez(c, FB.pantallaL, l * 0.25 * (f_bay(x, y) < 0.6 ? 1 : 0.5));
+    R.pset(x, y, c);
+  }
+  // el rosetón de escayola del plafón, en el techo
+  for (let i = -6; i <= 6; i++) for (let j = 0; j < 4; j++) if (Math.abs(i) <= 6 - j) R.pset(pend + i, j, j === 3 ? FB.yesoS : Math.abs(i) % 3 === 0 ? FB.yeso : FB.yesoL);
+  // el friso estarcido (y 29–42): dos filetes y una guirnalda de tallos, hojas y rositas, desvaído por los años
+  // (todo se desvanece con una rampa al llegar a la zona de Atom: sin cortes rectos)
+  const rampa = (x) => Math.max(0, Math.min(1, (270 - x) / 22));
+  for (let y = 16; y < 29; y++) for (let x = 0; x < 300; x++) { const w = rampa(x); if (w <= 0) continue; const n = f_ruido(x / 16, y / 1.6, 255) + (h(x, y, 256) - 0.5) * 0.12;
+    if (n > 0.66 && f_bay(x, y) < w) R.pset(x, y, f_mez(R.pget(x, y), FB.yesoL, 0.6)); else if (n < 0.32 && f_bay(x, y) < w * 0.8) R.pset(x, y, f_mez(R.pget(x, y), FB.yesoS, 0.35)); }
+  const pm = (x, y, c, a) => { const w = rampa(x); if (w > 0) R.pset(x, y, f_mez(R.pget(x, y), c, a * w)); };
+  for (let x = 0; x < 300; x++) { if (rampa(x) <= 0) continue;
+    // la banda pintada en verde salvia oscuro, con filetes dorados, y la guirnalda en crema con hojas y rositas
+    pm(x, 29, FB.pantallaS, 0.75); pm(x, 30, FB.yesoL, 0.5); pm(x, 42, FB.pantallaS, 0.75); pm(x, 43, FB.yesoS, 0.4);
+    for (let y = 31; y < 42; y++) pm(x, y, f_tono([FB.papelS, FB.papel, FB.papelL], 0.9 + (y < 33 ? 0.6 : 0) + (f_ruido(x / 6, y / 4, 257) - 0.5) * 0.8, x, y), 0.85);
+    const ty = Math.round(36 + 2.5 * Math.sin(x * Math.PI / 12)); if (h(x, 3, 251) > 0.1) pm(x, ty, FB.roseta, 0.85);
+    if (x % 12 === 6) { const up = (x / 12 | 0) % 2 ? -1 : 1; for (let q = 1; q <= 3; q++) { pm(x + q - 1, ty + up * q, FB.papelL, 0.9); if (q < 3) pm(x + q, ty + up * q, FB.yesoL, 0.7); } }
+    if (x % 24 === 0) for (const [i, j] of [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1]]) pm(x + i, ty + j, i || j ? FB.rosetaR : FB.roseta, 1);
+  }
+  // una grieta fina en el yeso, con su labio claro, y una mancha de humedad con su cerco
+  { let gx = G ? 198 : 118, gy = 17; while (gy < 28) { const nx = gx + (h(gx, gy, 252) > 0.55 ? 1 : 0) - (h(gy, gx, 253) > 0.8 ? 1 : 0); R.pset(nx, gy, f_mez(FB.yesoS, FB.mad1, 0.45)); R.pset(nx + 1, gy, FB.yesoL); if (gy === 22) { R.pset(nx - 1, gy + 1, FB.yesoS); R.pset(nx - 2, gy + 2, FB.yesoS); } gx = nx; gy++; } }
+  { const [mx, my] = G ? [44, 23] : [206, 22]; for (let j = -5; j <= 5; j++) for (let i = -9; i <= 9; i++) { const d = Math.hypot(i / 9, j / 5) + (f_ruido(i / 3, j / 3, 254) - 0.5) * 0.35; if (d < 1 && f_bay(mx + i, my + j) < (d > 0.8 ? 0.7 : 0.3)) R.pset(mx + i, my + j, f_mez(R.pget(mx + i, my + j), hex('#b89a6a'), d > 0.8 ? 0.45 : 0.2)); } }
+  // el cono de luz de la lámpara de pie hacia arriba (por la boca de la pantalla), tramado
+  for (let y = 17; y < lamp[1]; y++) { const u = (lamp[1] - y) / (lamp[1] - 17), w = lamp[2] + u * (G ? 20 : 12);
+    for (let x = Math.round(lamp[0] - w); x <= Math.round(lamp[0] + w); x++) { const e = 1 - Math.abs(x - lamp[0]) / w; if (x >= 0 && f_bay(x, y) < e * (1 - u * 0.5) * 0.7) R.pset(x, y, f_mez(R.pget(x, y), FB.pantallaL, 0.3)); } }
 }
 function f_cuarto(R, t, o, cam) {
   R.copiar(f_capa(R, 'cuarto-' + cam, () => f_cuartoFijo(R, cam)).b);
   const sueno = Math.max(0, Math.min(1, o.sueno ?? 0));
+  // arriba, en el yeso: el reflejo del mar al atardecer que entra por la ventana y riela (los seis cristales, torcidos,
+  // que suben despacio con el sol que se pone), la lámpara de techo de alabastro que se mece en su cadena con su sombra,
+  // y una polilla que da vueltas a la lámpara de pie
+  { const G = cam === 'general', [X0, X1, Y0, Y1] = G ? [108, 186, 23, 43] : [54, 128, 23, 43], sube = Math.round(Math.min(3, t * 0.05) + Math.sin(t * 0.3)), cal = FB.ATARDECER[4];
+    for (let y = Y0; y <= Y1; y++) { const yy = y - sube, sk = Math.round((y - Y0) * 0.6);
+      for (let x = X0 + sk; x <= X1 + sk; x++) { const px = x - X0 - sk, py = y - Y0; if (px % 26 === 0 || py === 10 || py === 11) continue;
+        const ondas = 0.55 + 0.45 * Math.sin(x * 0.33 + t * 2.1 + Math.sin(y * 0.55 + t * 1.4) * 1.6), bor = Math.min(1, px / 6, (X1 - X0 - px) / 6, py / 3, (Y1 - Y0 - py) / 3);
+        if (yy >= 21 && yy < 44 && !f_atom(x, yy) && f_bay(x, yy) < ondas * bor) R.pset(x, yy, f_mez(R.pget(x, yy), ondas > 0.8 ? hex('#fff0c8') : cal, ondas > 0.8 ? 0.6 : 0.42)); } } }
+  { const G = cam === 'general', cx = G ? 222 : 238, yb = G ? 25 : 26, sw = Math.sin(t * 0.7) * 1.4, bx = Math.round(cx + sw);
+    // su sombra en la pared, echada por la lámpara de pie (de abajo a la izquierda): sube a la derecha y se mece al revés
+    for (let j = -3; j <= 3; j++) for (let i = -10; i <= 10; i++) { const sx = Math.round(cx + 12 - sw * 2) + i, sy = yb - 4 + j; if (Math.hypot(i / 10, j / 3.5) < 1 && !f_atom(sx, sy) && f_bay(sx, sy) < 0.6) R.pset(sx, sy, f_mez(R.pget(sx, sy), FB.yesoS, 0.5)); }
+    for (let y = 4; y < yb - 3; y++) { const xx = Math.round(cx + sw * (y - 4) / (yb - 7)); R.pset(xx, y, y % 2 ? FB.laton : FB.mad1); if (y % 2) R.pset(xx + 1, y, FB.latonL); }
+    R.rect(bx - 1, yb - 4, bx + 1, yb - 3, FB.latonL); for (const d of [-9, 0, 9]) R.linea(bx, yb - 3, bx + d, yb, FB.laton);
+    const W = [9, 10, 10, 10, 9, 8, 6, 3];
+    for (let j = 0; j < W.length; j++) for (let i = -W[j]; i <= W[j]; i++) R.pset(bx + i, yb + j, j === 0 ? FB.laton : f_tono([FB.pantallaS, FB.yesoL, FB.pantallaL], 1.6 - i / W[j] * 0.9 - j * 0.15, bx + i, yb + j));
+    for (let i = -9; i <= 9; i += 3) R.pset(bx + i, yb + 2, f_mez(FB.pantallaS, FB.laton, 0.5));
+    R.pset(bx, yb + 8, FB.laton); R.pset(bx, yb + 9, FB.latonL); R.linea(bx - 5, yb + 2, bx - 6, yb + 4, hex('#fff8e8')); R.pset(bx - 4, yb + 2, hex('#fff8e8')); }
+  { const G = cam === 'general', [lx, ly] = G ? [97, 62] : [26, 27], a = t * 3.1, mx = Math.round(lx + Math.cos(a) * 9 + Math.sin(t * 7) * 1.2), my = Math.round(ly + Math.sin(a * 1.3) * 3.5), ab = Math.floor(t * 18) % 2;
+    R.pset(mx, my, hex('#8a7a5a')); R.pset(mx - 1, my - ab, hex('#d8ccb0')); R.pset(mx + 1, my - ab, hex('#d8ccb0')); }
   if (cam === 'general') {
     f_ventana(R, t, 18, 52, 76, 118);
     f_cortina(R, t, 6, 22, 48, 134, 98, 1); f_cortina(R, t, 72, 88, 48, 134, 98, -1);
