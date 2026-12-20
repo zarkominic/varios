@@ -1,284 +1,284 @@
 {
  "af-gancho": {
-  "duracion": 49.406,
+  "duracion": 49.572,
   "marcas": {
-   "promesa": 0.5,
-   "promesa_fin": 5.081,
-   "atenas": 5.881,
-   "atenas_fin": 26.01,
-   "encontrada": 26.81,
-   "encontrada_fin": 38.487,
-   "pregunta": 39.287,
-   "pregunta_fin": 48.706
+   "promesa": 0.2,
+   "promesa_fin": 4.427,
+   "atenas": 4.827,
+   "atenas_fin": 26.902,
+   "encontrada": 27.302,
+   "encontrada_fin": 39.409,
+   "pregunta": 39.809,
+   "pregunta_fin": 49.322
   },
   "voz": [
-   0.5,
-   48.706
+   0.2,
+   49.322
   ],
   "fps": 30,
   "frases": [
    [
-    0.5,
-    5.081
+    0.2,
+    4.427
    ],
    [
-    5.881,
-    26.01
+    4.827,
+    26.902
    ],
    [
-    26.81,
-    38.487
+    27.302,
+    39.409
    ],
    [
-    39.287,
-    48.706
+    39.809,
+    49.322
    ]
   ]
  },
  "af-ciudad": {
-  "duracion": 93.955,
+  "duracion": 95.473,
   "marcas": {
    "solon": 1.5,
-   "solon_fin": 19.629,
-   "anillos": 20.429,
-   "anillos_fin": 43.719,
-   "reyes": 44.519,
-   "reyes_fin": 64.455,
-   "fijate": 65.255,
-   "fijate_fin": 93.255
+   "solon_fin": 19.957,
+   "anillos": 20.357,
+   "anillos_fin": 44.906,
+   "reyes": 45.306,
+   "reyes_fin": 66.035,
+   "fijate": 66.435,
+   "fijate_fin": 95.223
   },
   "voz": [
    1.5,
-   93.255
+   95.223
   ],
   "fps": 30,
   "frases": [
    [
     1.5,
-    19.629
+    19.957
    ],
    [
-    20.429,
-    43.719
+    20.357,
+    44.906
    ],
    [
-    44.519,
-    64.455
+    45.306,
+    66.035
    ],
    [
-    65.255,
-    93.255
+    66.435,
+    95.223
    ]
   ],
   "cartela": "360"
  },
  "af-oricalco": {
-  "duracion": 59.929,
+  "duracion": 62.397,
   "marcas": {
    "gela": 1.5,
-   "gela_fin": 20.21,
-   "imagina": 21.01,
-   "imagina_fin": 30.235,
-   "fijate": 31.035,
-   "fijate_fin": 59.229
+   "gela_fin": 21.878,
+   "imagina": 22.278,
+   "imagina_fin": 31.252,
+   "fijate": 31.652,
+   "fijate_fin": 62.147
   },
   "voz": [
    1.5,
-   59.229
+   62.147
   ],
   "fps": 30,
   "frases": [
    [
     1.5,
-    20.21
+    21.878
    ],
    [
-    21.01,
-    30.235
+    22.278,
+    31.252
    ],
    [
-    31.035,
-    59.229
+    31.652,
+    62.147
    ]
   ],
   "cartela": "2015"
  },
  "af-mapa": {
-  "duracion": 63.735,
+  "duracion": 65.436,
   "marcas": {
    "kircher": 1.5,
-   "kircher_fin": 20.726,
-   "reves": 21.526,
-   "reves_fin": 40.752,
-   "rudbeck": 41.552,
-   "rudbeck_fin": 63.035
+   "kircher_fin": 21.988,
+   "reves": 22.388,
+   "reves_fin": 41.16,
+   "rudbeck": 41.56,
+   "rudbeck_fin": 65.186
   },
   "voz": [
    1.5,
-   63.035
+   65.186
   ],
   "fps": 30,
   "frases": [
    [
     1.5,
-    20.726
+    21.988
    ],
    [
-    21.526,
-    40.752
+    22.388,
+    41.16
    ],
    [
-    41.552,
-    63.035
+    41.56,
+    65.186
    ]
   ],
   "cartela": "1665"
  },
  "af-cayce": {
-  "duracion": 86.406,
+  "duracion": 86.758,
   "marcas": {
    "cayce": 1.5,
-   "cayce_fin": 30.339,
-   "bimini": 31.139,
-   "bimini_fin": 48.429,
-   "imagina": 49.229,
-   "imagina_fin": 59.487,
-   "fijate": 60.287,
-   "fijate_fin": 85.706
+   "cayce_fin": 30.348,
+   "bimini": 30.748,
+   "bimini_fin": 48.64,
+   "imagina": 49.652,
+   "imagina_fin": 59.377,
+   "fijate": 59.777,
+   "fijate_fin": 86.508
   },
   "voz": [
    1.5,
-   85.706
+   86.508
   ],
   "fps": 30,
   "frases": [
    [
     1.5,
-    30.339
+    30.348
    ],
    [
-    31.139,
-    48.429
+    30.748,
+    49.252
    ],
    [
-    49.229,
-    59.487
+    49.652,
+    59.377
    ],
    [
-    60.287,
-    85.706
+    59.777,
+    86.508
    ]
   ],
   "cartela": "1968"
  },
  "af-cristales": {
-  "duracion": 35.065,
+  "duracion": 35.629,
   "marcas": {
    "cristales": 1.5,
-   "cristales_fin": 11.629,
-   "triangulo": 12.429,
-   "triangulo_fin": 34.365
+   "cristales_fin": 11.985,
+   "triangulo": 12.385,
+   "triangulo_fin": 35.379
   },
   "voz": [
    1.5,
-   34.365
+   35.379
   ],
   "fps": 30,
   "frases": [
    [
     1.5,
-    11.629
+    11.985
    ],
    [
-    12.429,
-    34.365
+    12.385,
+    35.379
    ]
   ],
   "cartela": "1974"
  },
  "af-sahara": {
-  "duracion": 45.968,
+  "duracion": 46.04,
   "marcas": {
    "richat": 1.5,
-   "richat_fin": 23.242,
-   "fijate": 24.042,
-   "fijate_fin": 45.268
+   "richat_fin": 23.158,
+   "fijate": 23.558,
+   "fijate_fin": 45.79
   },
   "voz": [
    1.5,
-   45.268
+   45.79
   ],
   "fps": 30,
   "frases": [
    [
     1.5,
-    23.242
+    23.158
    ],
    [
-    24.042,
-    45.268
+    23.558,
+    45.79
    ]
   ],
   "cartela": "2026"
  },
  "af-santorini": {
-  "duracion": 62.961,
+  "duracion": 66.654,
   "marcas": {
    "santorini": 1.5,
-   "santorini_fin": 23.629,
-   "akrotiri": 24.429,
-   "akrotiri_fin": 46.687,
-   "historiadores": 47.487,
-   "historiadores_fin": 62.261
+   "santorini_fin": 25.615,
+   "akrotiri": 26.015,
+   "akrotiri_fin": 49.61,
+   "historiadores": 50.01,
+   "historiadores_fin": 66.404
   },
   "voz": [
    1.5,
-   62.261
+   66.404
   ],
   "fps": 30,
   "frases": [
    [
     1.5,
-    23.629
+    25.615
    ],
    [
-    24.429,
-    46.687
+    26.015,
+    49.61
    ],
    [
-    47.487,
-    62.261
+    50.01,
+    66.404
    ]
   ],
   "cartela": "1967"
  },
  "af-cierre": {
-  "duracion": 47.765,
+  "duracion": 47.743,
   "marcas": {
-   "acuerdas": 1.4,
-   "acuerdas_fin": 18.561,
-   "respuesta": 19.361,
-   "respuesta_fin": 38.781,
-   "pregunta": 39.581,
-   "pregunta_fin": 47.065
+   "acuerdas": 0.5,
+   "acuerdas_fin": 18.913,
+   "respuesta": 19.313,
+   "respuesta_fin": 39.771,
+   "pregunta": 40.171,
+   "pregunta_fin": 47.493
   },
   "voz": [
-   1.4,
-   47.065
+   0.5,
+   47.493
   ],
   "fps": 30,
   "frases": [
    [
-    1.4,
-    18.561
+    0.5,
+    18.913
    ],
    [
-    19.361,
-    38.781
+    19.313,
+    39.771
    ],
    [
-    39.581,
-    47.065
+    40.171,
+    47.493
    ]
   ]
  }
