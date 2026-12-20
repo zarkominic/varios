@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ep57 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// AF-MINIATURA · ep57 (primer borrador, con los decorados de la primera versión): lo mismo que enseña el PRIMER PLANO del
+// vídeo (regla del 01/12/2026): la ciudad de los anillos desde lo alto al atardecer (ciudad 'anillos' general), con el
+// templo de plata y oro brillando en el centro y la ola enorme que se levanta en el horizonte; en el mirador, al doble,
+// Platón que la mira. Una sola idea: la isla de los anillos a punto de hundirse (la promesa: los misterios de la ciudad
+// perdida). Sin palabras y sin año (es una leyenda: no tiene fecha).
+import * as T from '/atomo/plato/escenas/af-comun.js';
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { figura, grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const O = { encuadre: 'anillos', camara: 'general', hora: 'atardecer', ola: 0.22 };
+const dibujar = (t) => {
+  const r = T.ciudad(R, t, O);
+  halo(R, 160, 88, 46, 34, '#fff0a0', 0.3);   // el templo, la idea que se lee a 320×180
+  figura(R, EL.platonAF, 58, 174, t, { dir: 1, dedo: false, sostiene: [74, 150] }, 2);
+  T.ciudadDelante(R, t, O);
+  grado(R, { cx: 160, cy: 92, rx: 190, ry: 110, tinte: '#1a0a14', f: 0.05, desde: 0.6, max: 0.5 });
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>
