@@ -503,7 +503,11 @@ const año = (t) => t < P5 ? -1600 : t < P9 ? 1967 : t < P11 ? -590 : -360;
 const efectos = [[catastrofe, 'trueno'], [P2 + 0.45, 'pop'], [anillo - 0.6, 'whoosh'], [explota, 'boom'], [en('santorini', .78), 'trueno'], [hunde, 'avalancha'], [hunde + 0.8, 'ola'],
   [P5 + 0.5, 'pasos'], [cavar + 0.1, 'golpecito'], [encuentra, 'golpecito'], [P6 + 0.4, 'golpecito'], [ceniza, 'chof'], [ciudad + 0.2, 'brillo'], [dos, 'pop'], [tres, 'pop'],
   [P7 + 0.3, 'papel'], [golondrinas, 'pajaros'], [P8 + 0.3, 'pasos'], [atiempo, 'brillo'], [P9 + 0.3, 'pasos'], [memoria + 0.7, 'papel'], [tragada + 0.1, 'ola'],
-  [cambia, 'brillo'], [historiadores + 0.2, 'lapiz'], [invento, 'pop']];
+  [cambia, 'brillo'], [historiadores + 0.2, 'lapiz'], [invento, 'pop'],
+  // desde la pasada de movimiento: las olas, la erupción de lejos, la pala, el pincel en el fresco
+  [0.4, 'ola'], [4.7, 'toc'], [P2 + 1.2, 'papel'], [P3 + 0.4, 'ola'], [explota + 1.3, 'rafaga'], [P4 + 0.3, 'viento'], [hunde + 0.4, 'vapor'],
+  [cavar + 0.9, 'golpecito'], [P6 + 1.3, 'golpecito'], [P7 + 1.0, 'papel'], [P7 + 1.8, 'papel'], [delfines, 'ola'], [nadie, 'toc'], 
+  [tragada + 1.2, 'ola'], [P11 + 0.4, 'pajaros'], [probar, 'pop']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10], [P11, p11]], { cartela: '1600', efectos, año });
 </script>
 </body>

@@ -20,7 +20,10 @@
 // 6. la cubierta de la barca (fondo pintado): el lingote mojado sobre la nevera; a todos les sale un «?»;
 // 7. J2 estudio 'mesa' (fíjate): GAG 2: Atom acerca el imán al lingote y nada; se lo acerca a la cabeza y se le pega;
 //    la pecera, o.hunde 0,4;
-// 8. J1 estudio general: en la pizarra, cobre y cinc se funden en el crisol en un lingote dorado («…similar to brass»);
+// 8. J1 estudio general, otra composición (Atom CERCA, a escala doble en el centro, con un crisol en su trípode, y el
+//    cajón de chatarra de cobre y cinc en primer plano abajo a la derecha): Atom llega, echa al crisol un recorte de
+//    cobre («copper») y uno de cinc («zinc»), el metal se funde mientras la pizarra lo dibuja y en «similar to brass» lo
+//    vierte en el molde de la losa: sale un lingote dorado que brilla y Atom sonríe;
 // 9. el ágora (fondo pintado, hacia el 500 a. C.): un comprador paga un montón de monedas por un lingote dorado
 //    («golden and expensive»);
 // 10. la mesa de Platón (fondo pintado, 360 a. C.): el rollo se desenrolla, la mano escribe y el dibujo del lingote se
@@ -412,14 +415,72 @@ const pizarraAleacion = (t) => {
   if (ul > 0) { trazo([[158, 80, 158, 82]], ul, TIZA); trazo([[146, 86, 150, 82], [150, 82, 172, 82], [172, 82, 170, 88], [170, 88, 146, 88], [146, 88, 146, 86]], ul, TIZAo);
     if (ul >= 1) { for (let x = 149; x < 170; x++) for (let y = 84; y < 88; y++) if ((x + y) % 2 === 0) R.pset(x, y, TIZAo); const s = Math.sin(t * 6) > 0 ? 3 : 2; R.linea(176 - s, 82, 176 + s, 82, TIZAo); R.linea(176, 82 - s, 176, 82 + s, TIZAo); } }
 };
+// el crisol de barro en su trípode de hierro, con el hornillo de alcohol debajo, de pie en el suelo (patas en x, y):
+// calor 0–1 (el metal se funde: brasa, chispas y humo), inclina 0–1 (se vuelca hacia la izquierda para verter).
+// Devuelve el pico del crisol y la boca (para el arco de los recortes)
+const crisol8 = (x, y, t, calor, inclina) => {
+  // el trípode: tres patas de hierro con su luz y el aro arriba
+  for (const [dx, c] of [[-11, '#2a2a30'], [11, '#2a2a30'], [3, '#3a3a42']]) { R.linea(x + dx, y, x + ri(dx * 0.45), y - 24, K); R.linea(x + dx + 1, y, x + ri(dx * 0.45) + 1, y - 24, hex(c)); }
+  R.linea(x - 11, y - 24, x + 11, y - 24, K); R.linea(x - 10, y - 25, x + 10, y - 25, hex('#5a5a66')); sombraSuelo(x, y, 13);
+  // el hornillo en el suelo y su llama azul, que crece con el calor
+  R.rect(x - 6, y - 6, x + 6, y, K); R.rect(x - 5, y - 5, x + 5, y - 1, hex('#b08a3a')); R.linea(x - 5, y - 5, x - 5, y - 1, hex('#e8c870')); R.linea(x + 4, y - 5, x + 4, y - 1, hex('#7a5a22'));
+  const fl = 4 + ri(calor * 8 + Math.sin(t * 14) * 1.2); for (let i = -3; i <= 3; i++) { const h = Math.max(1, fl - Math.abs(i) * 2); R.linea(x + i, y - 7, x + i, y - 7 - h, Math.abs(i) < 2 ? hex('#c8e8ff') : hex('#4a8ae8')); }
+  // el crisol (un cuenco cónico de barro sobre el aro), que se vuelca al verter
+  const a = -inclina * 0.95, ca = Math.cos(a), sa = Math.sin(a), cx = x, cy = y - 32;
+  const P = (u, v) => [ri(cx + u * ca - v * sa), ri(cy + u * sa + v * ca)];
+  R.poligono([P(-11, -7), P(11, -7), P(7, 8), P(-7, 8)], K); R.poligono([P(-10, -6), P(10, -6), P(6, 7), P(-6, 7)], hex('#8a5a3a'));
+  R.poligono([P(-10, -6), P(-4, -6), P(-3, 7), P(-6, 7)], hex('#6a4028')); R.linea(...P(5, -5), ...P(4, 5), hex('#b07a52')); R.linea(...P(-10, -6), ...P(10, -6), hex('#c89a72'));
+  // el metal dentro: rojo al principio, dorado y brillante fundido; el resplandor, el humo y las chispas
+  if (calor > 0) { const c = calor < 0.5 ? hex('#c85a2a') : hex('#ffc040'); R.linea(...P(-8, -5), ...P(8, -5), c); R.linea(...P(-7, -4), ...P(7, -4), calor < 0.5 ? hex('#8a3a1a') : hex('#e89a2a'));
+    if (calor > 0.5) { R.pset(...P(ri(Math.sin(t * 7) * 5), -5), hex('#fff4b0')); R.pset(...P(ri(Math.sin(t * 5 + 2) * 5), -5), hex('#fff4b0')); }
+    for (let j = -16; j <= 16; j++) for (let i = -16; i <= 16; i++) if (Math.hypot(i, j) < 16 && bay(cx + i, cy + j) < 0.3 * calor * (1 - Math.hypot(i, j) / 16)) ac(cx + i, cy - 4 + j, hex('#ffb050'), 0.4);
+    for (let k = 0; k < 5; k++) { const v = (t * 0.8 + k / 5) % 1; ac(cx - 4 + k * 2 + Math.sin(t * 3 + k) * 3, cy - 10 - v * 26, hex('#d8d4cc'), 0.5 * (1 - v) * calor); }
+    if (calor > 0.4 && inclina === 0) for (let k = 0; k < 4; k++) { const v = (t * 2.1 + k / 4) % 1; R.pset(ri(cx + Math.sin(k * 2.7 + t * 3) * 9 * v), ri(cy - 8 - v * 12), v < 0.5 ? hex('#fff0a0') : hex('#ff8a2a')); } }
+  return { pico: P(-11, -7), boca: [cx, cy - 7] };
+};
+const sombraSuelo = (cx, y, w) => { for (let i = -w; i <= w; i++) { ac(cx + i, y + 1, K, 0.35); if (Math.abs(i) < w - 2) ac(cx + i, y + 2, K, 0.25); } };
+// el primer plano: un cajón de madera con chatarra de cobre y planchas de cinc, abajo a la derecha
+const cajon8 = (t) => {
+  const x0 = 264, x1 = 319, y0 = 158;
+  // lo que asoma: planchas de cinc grises y recortes de cobre, con un destello que recorre el borde
+  for (const [px, ph, c1, c2] of [[270, 12, '#8a9aac', '#c4d0dc'], [280, 17, '#b8603a', '#e8945a'], [292, 10, '#9aa8b8', '#d4dee8'], [302, 15, '#c8703a', '#f0a868'], [312, 9, '#7a8a9c', '#b8c4d0']]) {
+    R.poligono([[px - 4, y0 + 2], [px - 2, y0 - ph], [px + 5, y0 - ph + 2], [px + 6, y0 + 2]], K); R.poligono([[px - 3, y0 + 2], [px - 1, y0 - ph + 1], [px + 4, y0 - ph + 3], [px + 5, y0 + 2]], hex(c1)); R.linea(px - 1, y0 - ph + 1, px + 4, y0 - ph + 3, hex(c2)); R.linea(px - 1, y0 - ph + 2, px - 2, y0, hex(c2)); }
+  const g = (t * 0.45) % 2.4; if (g < 1) { const gx = ri(270 + g * 40); R.pset(gx, y0 - 10, BL); R.pset(gx - 1, y0 - 10, hex('#fff4c0')); R.pset(gx, y0 - 11, hex('#fff4c0')); }
+  // el cajón: tablas con vetas, cantoneras de hierro con remaches
+  for (let y = y0; y < 180; y++) for (let x = x0; x <= x1; x++) { const tb = Math.floor((y - y0) / 7), ly = (y - y0) % 7, v = Math.sin(x * 0.21 + tb * 1.7 + Math.sin(x * 0.05 + tb) * 2) + (hh(x >> 1, y, tb) - 0.5) * 0.5;
+    R.pset(x, y, x === x0 ? K : ly === 0 ? hex('#3a2414') : ly === 1 ? hex('#a87a4a') : v > 0.9 ? hex('#9a6c40') : v < -0.8 ? hex('#5a3a20') : hex('#7a5430')); }
+  for (const cx of [x0 + 1, x1 - 4]) { R.rect(cx, y0, cx + 3, 179, hex('#3a3a42')); R.linea(cx, y0, cx, 179, hex('#5a5a66')); for (let y = y0 + 3; y < 180; y += 7) R.pset(cx + 2, y, hex('#9a9aa8')); }
+  R.linea(x0, y0, x1, y0, hex('#c89a62'));
+};
 const p8 = (t) => {
-  T.estudio(R, t, { sin: ['cerebro', 'cesta'], pizarra: (R2, t2) => pizarraAleacion(t2) });
-  T.c_pecera(R, 245, 134, t, { escala: 0.8, hunde: 0.4 });
-  // Atom entra y señala en la pizarra lo que se va dibujando
-  const llega = ease(tramo(t, en('fijate', 0.1262), en('fijate', 0.1623))), ax = ri(lerp(300, 206, llega));
-  const ve = t > en('fijate', 0.2541);
-  T.AT.atom(R, ax, 160, t, { dir: -1, pose: llega < 1 ? 'camina' : (Math.floor(t * 1.2) % 3 === 2 && !ve ? 'quieto' : 'senala'), cara: ve ? 'sonrisa' : 'normal', habla: llega >= 1 ? 0.6 : 0 });
-  T.estudioDelante(R, t, {});
+  // J1 con otra composición (gancho 9 y ciudad 14 son Atom pequeño en el suelo, a la derecha, delante de la pizarra):
+  // aquí Atom está CERCA, a escala doble y en el centro, haciendo la aleación de verdad en un crisol sobre su trípode
+  // mientras la pizarra la dibuja, y delante, abajo a la derecha, va el cajón de chatarra de cobre y cinc
+  const o8 = { sin: ['cerebro', 'cesta'], pizarra: (R2, t2) => pizarraAleacion(t2) };
+  T.estudio(R, t, o8);
+  const SU = 174, KX = 150, MX = 116;
+  const tC = [en('fijate', 0.1721), en('fijate', 0.1885)], tZ = [en('fijate', 0.1983), en('fijate', 0.2147)], tF = [en('fijate', 0.2164), en('fijate', 0.2377)], tL = [en('fijate', 0.2442), en('fijate', 0.2606)];
+  const calor = tramo(t, tF[0], tF[1]), vierte = tramo(t, tL[0], tL[1]), inc = vierte > 0 && vierte < 1 ? Math.sin(vierte * Math.PI) : 0, ve = t > en('fijate', 0.2541);
+  // la losa de piedra con el molde, a la izquierda del trípode
+  sombraSuelo(MX, SU, 12); R.rect(MX - 12, SU - 4, MX + 12, SU, K); R.rect(MX - 11, SU - 3, MX + 11, SU - 1, hex('#8a8478')); R.linea(MX - 11, SU - 3, MX + 11, SU - 3, hex('#b0a898'));
+  R.rect(MX - 8, SU - 4, MX + 8, SU - 3, hex('#3a3632'));
+  const k8 = crisol8(KX, SU, t, Math.max(calor, t > tC[1] ? 0.15 : 0), inc);
+  // el chorro dorado al molde, que se llena; luego, el lingote que brilla
+  if (inc > 0.4) for (let y = k8.pico[1]; y < SU - 4; y++) { const x = ri(lerp(k8.pico[0], MX + 4, (y - k8.pico[1]) / Math.max(1, SU - 4 - k8.pico[1])) + Math.sin(t * 20 + y) * 0.5); R.pset(x, y, hex('#ffe080')); R.pset(x + 1, y, hex('#ff9a2a')); }
+  const lleno = tramo(t, tL[0] + 0.12, tL[1]); if (lleno > 0 && t <= tL[1]) { const w = ri(7 * lleno); R.linea(MX - w, SU - 4, MX + w, SU - 4, hex('#ffc040')); R.linea(MX - w, SU - 3, MX + w, SU - 3, hex('#e89a2a')); }
+  if (t > tL[1]) T.c_lingote(R, MX, SU - 3, t, { escala: 1.2, brillo: Math.max(0.15, 0.9 - (t - tL[1]) * 0.5), fase: 0.2 });
+  // Atom entra por la derecha (por detrás del cajón), echa al crisol un recorte de cobre y uno de cinc y vierte el metal
+  const llega = ease(tramo(t, en('fijate', 0.1262), en('fijate', 0.1623))), ax = ri(lerp(300, 180, llega));
+  const lleva = (t > tC[0] - 0.4 && t < tC[1]) || (t > tZ[0] - 0.4 && t < tZ[1]) || (vierte > 0 && vierte < 1);
+  const pose = llega < 1 ? 'camina' : lleva ? 'sostiene' : ve ? 'brazos' : t > tF[0] ? 'senala' : 'quieto';
+  sombraSuelo(ax, SU, 12);
+  const rA = T.AT.atom(R, ax, SU, t, { s: 2, dir: -1, pose, cara: ve ? 'sonrisa' : t > tF[0] + 0.2 ? 'sorpresa' : 'normal', habla: ve ? 0.6 : 0 });
+  // el recorte que coge del cajón y lleva en la mano, y su arco hasta el crisol
+  for (const [t0, t1, c1, c2] of [[tC[0], tC[1], '#b8603a', '#e8945a'], [tZ[0], tZ[1], '#8a9aac', '#c4d0dc']]) {
+    if (t < t0 - 0.4 || t > t1) continue; const u = ease(tramo(t, t0 + 0.05, t1)), [hx, hy] = rA.mano;
+    const x = ri(lerp(hx - 2, k8.boca[0], u)), y = ri(lerp(hy - 3, k8.boca[1], u) - Math.sin(u * Math.PI) * 12);
+    R.rect(x - 3, y - 2, x + 3, y + 2, K); R.rect(x - 2, y - 1, x + 2, y + 1, hex(c1)); R.linea(x - 2, y - 1, x + 1, y - 1, hex(c2)); }
+  cajon8(t);
 };
 
 // ═══ 9 · el ágora, hacia el 500 a. C.: un lingote dorado se paga con un montón de monedas ═══
@@ -648,7 +709,7 @@ const p12 = (t) => {
 const P2 = en('gela', 0.1742), P3 = en('gela', 0.4588), P4 = en('gela', 0.7778), P5 = en('imagina', -0.0087), P6 = en('imagina', 0.6042), P7 = en('fijate', -0.0017), P8 = en('fijate', 0.1245), P9 = en('fijate', 0.2819), P10 = en('fijate', 0.5131), P11 = en('fijate', 0.7312), P12 = en('fijate', 0.8902);
 const efectos = [[en('gela', 0.0883), 'chof'], [en('gela', 0.1570), 'chof'], [en('gela', 0.2012), 'burbujas'], [en('gela', 0.3985), 'pop'], [en('gela', 0.8293), 'flash'], [en('gela', 0.8735), 'flash'], [en('gela', 0.9103), 'pop'],
   [en('imagina', 0.0359), 'burbujas'], [en('imagina', 0.3702), 'brillo'], [en('imagina', 0.5318), 'chof'], [en('imagina', 0.7212), 'pop'], [en('imagina', 0.8605), 'flash'], [en('fijate', 0.0311), 'golpecito'], [en('fijate', 0.0704), 'boing'],
-  [en('fijate', 0.1721), 'lapiz'], [en('fijate', 0.2459), 'lapiz'], [en('fijate', 0.3065), 'pasos'], [en('fijate', 0.4508), 'golpecito'], [en('fijate', 0.5197), 'papel'], [en('fijate', 0.5787), 'lapiz'], [en('fijate', 0.7509), 'brillo'], [en('fijate', 0.8640), 'sello'], [en('fijate', 0.9066), 'vapor']];
+  [en('fijate', 0.1721), 'lapiz'], [en('fijate', 0.1885), 'tic'], [en('fijate', 0.2147), 'tic'], [en('fijate', 0.2470), 'vapor'], [en('fijate', 0.3065), 'pasos'], [en('fijate', 0.4508), 'golpecito'], [en('fijate', 0.5197), 'papel'], [en('fijate', 0.5787), 'lapiz'], [en('fijate', 0.7509), 'brillo'], [en('fijate', 0.8640), 'sello'], [en('fijate', 0.9066), 'vapor']];
 const año = (t) => (t < P7 ? 2015 : t < P9 ? 2015 : t < P10 ? -500 : t < P11 ? -360 : -600);
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10], [P11, p11], [P12, p12]], { cartela: '2015', efectos, año });
 </script>

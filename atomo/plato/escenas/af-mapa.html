@@ -595,12 +595,20 @@ const p11 = (t) => {
 };
 
 const año = (t) => t < P2 ? 2026 : t < P8 ? 1665 : t < P11 ? 1679 : 1702;
-const efectos = [[tVuela1 + 0.05, 'whoosh'], [tLlega1, 'bip'], [tLlega2, 'bip'],
-  [P2 + 0.4, 'pasos'], [tFosil, 'golpecito'], [tIman, 'tic'], [tMaq, 'maquina'],
-  [P4 + 0.2, 'papel'], [tIsla, 'brillo'], [tNorte - 0.7, 'lapiz'], [tNorte + 0.05, 'tic'], [tPorque, 'pop'],
-  [tEgip, 'brillo'], [tSo + 0.1, 'pajaros'],
-  [tGira, 'whoosh'], [tGira + 1.06, 'chof'], [tGira + 1.24, 'golpecito'], [tGira + 1.42, 'toc'],
-  [P8 + 0.3, 'pasos'], [tTomos, 'golpecito'], [tAtl, 'brillo'], [tCap, 'brillo'], [tMide, 'carro'], [tCol, 'boing'],
+// efectos de nivel, cada uno con lo que se ve (como mucho uno por segundo): el mapa que vuela entre móviles y sus
+// corazones; los pasos, el reloj de pie y la pluma de Kircher; la amonita, la piedra imán y los engranajes; el mapa que se
+// desenrolla y la isla; la brújula que gira y la pluma; los jeroglíficos, la paloma de Platón y la hoja; el gag del
+// tintero; los pájaros de Uppsala; el viento de las estaciones, los tomos y el saltito; la cinta de medir; el incendio
+const efectos = [[tVuela1 + 0.05, 'whoosh'], [tLlega1, 'bip'], [tLlega2, 'bip'], [tLlega2 + 0.95, 'pop'],
+  [P2 + 0.4, 'pasos'], [P2 + 1.6, 'tic'], [llegaK + 0.3, 'lapiz'],
+  [tFosil, 'golpecito'], [tIman, 'tic'], [tMaq, 'maquina'],
+  [P4 + 0.2, 'papel'], [tAme, 'publico'], [tIsla, 'brillo'],
+  [P5 + 0.6, 'tic'], [tNorte - 0.7, 'lapiz'], [tNorte + 0.05, 'tic'], [tPorque, 'pop'],
+  [tTit, 'lapiz'], [tEgip, 'brillo'], [tPlat, 'pajaros'], [tSo + 0.1, 'papel'],
+  [tGira, 'whoosh'], [tGira + 1.06, 'chof'], [tGira + 1.24, 'golpecito'], [tGira + 1.42, 'toc'], [tSecreto, 'brillo'], [tNadie + 0.3, 'pop'],
+  [P8 + 0.3, 'pasos'], [tMas, 'golpecito'],
+  [tTomos, 'golpecito'], [tAtl, 'brillo'], [tPais, 'boing'],
+  [P10 + 0.4, 'pajaros'], [tCap, 'brillo'], [tMide, 'carro'], [tCol, 'boing'],
   [tFuego, 'rafaga'], [tArde, 'campana'], [tTomo, 'viento']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10], [P11, p11]], { cartela: '1665', efectos, año });
 </script>

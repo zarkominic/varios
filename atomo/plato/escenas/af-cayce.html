@@ -12,8 +12,8 @@
 // AF-CAYCE (frases 15–18), cartela «1968». Quince planos (la voz inglesa manda; cada corte, en su palabra):
 // 1. INSERTO: el mapa de papel de EE. UU. sobre la mesa; una mano clava la chincheta en Kentucky («Kentucky»);
 // 2. el cuarto de Cayce al atardecer (F5): Cayce entra, llega al diván y se tumba en «sleeping prophet»; la taquígrafa
-//    espera junto a la mesita («never studied…»);  3. el diván de cerca (F6): Cayce con los ojos cerrados, la taquígrafa
-//    apunta; en «eyes closed» crece la nube de sueño con el Caribe («gave readings…»);  4. INSERTO del sueño: el mar
+//    habla, señala el diván y, en cuanto él se tumba, saca la libreta y apunta;  3. el diván de cerca (F6): Cayce con los
+//    ojos cerrados, la taquígrafa apunta y pasa la hoja; en «eyes closed» crece la nube de sueño con el Caribe («gave readings…»);  4. INSERTO del sueño: el mar
 //    entre Florida y el Atlántico; aparece la isla de la leyenda («Atlantis»), se enciende un trozo («Poseidia») y se va
 //    hacia las Bahamas hasta Bimini, que se enciende («Bimini»);  5. INSERTO de la profecía: un mar de atardecer con borde
 //    de sueño; una isla con su templo sale del agua («rise»); en «expected» pasan volando hojas de calendario de colores
@@ -43,6 +43,7 @@ const P2 = a(0.1636), P3 = a(0.3605), P4 = a(0.5435), P5 = a(0.7751), P6 = b(0),
 const Q1 = c(1), Q2 = d(0.1759), Q3 = d(0.3937), Q4 = d(0.5418), Q5 = d(0.7528);
 const kentucky = a(0.131), edgar = a(0.2558), profeta = a(0.3314), cierra = a(0.4687), atl = a(0.5851), posei = a(0.6205), bimi = a(0.7197), rise = a(0.7931), expect = a(0.8916);
 const sept = b(0.16), cae = b(0.1834), spotted = b(0.3846), linea = b(0.4841), blocks = b(0.6406), road = b(0.7277), word = b(0.815), come = b(0.9569);
+const hojaP3 = a(0.43);
 const turq = c(0.1787), blq = c(0.335), right = c(0.8142), atl2 = c(0.9253);
 const notice = d(0.0046), studied = d(0.0921), slab = d(0.247), cracks = d(0.3398), beaches = d(0.4947), washed = d(0.571), settled = d(0.6705), date = d(0.7775), ancient = d(0.8995), tiled = d(0.9684);
 
@@ -123,7 +124,12 @@ const p2 = (t) => {
   const g = T.bimini(R, t, { encuadre: 'cuarto' });
   const u = tramo(t, P2 + 0.2, edgar + 0.6), echado = t > profeta - 0.5;
   const cx = Math.round(lerp(-16, 112, ease(u)));
-  R.actor(EL.taquigrafaAF, 266, 156, t, { dir: -1, sonrisa: t > edgar, habla: t > P2 + 0.4 && t < edgar - 0.4 && Math.sin(t * 7) > 0, dedo: t > edgar + 0.2 && t < profeta - 0.6 });
+  // la taquígrafa: habla, señala el diván y, en cuanto él se tumba, saca la libreta y apunta (el lápiz corre)
+  const apunta = t > profeta + 0.2;
+  const rt = R.actor(EL.taquigrafaAF, 266, 156, t, { dir: -1, sonrisa: t > edgar, habla: t > P2 + 0.4 && t < edgar - 0.4 && Math.sin(t * 7) > 0, dedo: t > edgar + 0.2 && t < profeta - 0.6, sostiene: apunta });
+  if (apunta && rt.mano) { const [mx, my] = rt.mano, wx = Math.round(Math.sin(t * 9) * 1.5), wy = Math.round(Math.cos(t * 5));
+    R.rect(mx - 4, my - 2, mx + 1, my + 3, K('#2a2430')); R.rect(mx - 3, my - 1, mx, my + 2, K('#f6f2e4'));
+    R.linea(mx - 2 + wx, my - 5 + wy, mx + wx, my + wy, K('#e8b830')); ps(mx - 2 + wx, my - 5 + wy, K('#f4a0a0')); }
   if (!echado) R.actor(EL.cayceAF, cx, 156, t, { dir: 1, anda: u > 0 && u < 1, salto: t > profeta - 1 ? Math.round(Math.sin(tramo(t, profeta - 1, profeta - 0.5) * Math.PI) * 4) : 0, sonrisa: u >= 1 });
   else { girado(EL.cayceAF, 128, 127, t, { parpadea: t > profeta + 0.3 }, 'boca'); manta(144, 113, t); }
   T.biminiDelante(R, t, { encuadre: 'cuarto', manta: false });
@@ -138,6 +144,9 @@ const p3 = (t) => {
   // el lápiz que corre por la libreta
   const [mx, my] = r.mano, wx = Math.round(Math.sin(t * 9) * 1.5), wy = Math.round(Math.cos(t * 5) * 1);
   R.linea(mx - 3 + wx, my - 4 + wy, mx + wx, my + 1 + wy, K('#e8b830')); ps(mx - 3 + wx, my - 4 + wy, K('#f4a0a0')); ps(mx + wx, my + 1 + wy, K('#2a2430'));
+  // pasa la hoja de la libreta (la hoja llena se levanta y cae del otro lado)
+  const hoja = tramo(t, hojaP3, hojaP3 + 0.35);
+  if (hoja > 0 && hoja < 1) { const ang = Math.PI * hoja, hx = mx - 2, hy = my + 2; R.linea(hx, hy, Math.round(hx + Math.cos(ang) * 5), Math.round(hy - Math.sin(ang) * 5), K('#f6f2e4')); ps(Math.round(hx + Math.cos(ang) * 5), Math.round(hy - Math.sin(ang) * 5), K('#a8c0d8')); }
   T.biminiDelante(R, t, { encuadre: 'cuarto', camara: 'cerca', manta: false });
 };
 
@@ -494,9 +503,25 @@ const q5 = (t) => {
 };
 
 const año = (t) => t < expect - 0.2 ? 1940 : t < P6 ? Math.round(lerp(1940, 1968, ease(tramo(t, expect - 0.2, P6 - 0.3)))) : t < Q1 ? 1968 : 2026;
-const efectos = [[kentucky, 'toc'], [P2 + 0.6, 'pasos'], [profeta - 0.4, 'golpecito'], [P3 + 0.4, 'lapiz'], [atl, 'brillo'], [bimi, 'pop'], [rise, 'ola'], [expect, 'papel'],
-  [cae, 'chof'], [P7 + 0.5, 'burbujas'], [blocks, 'brillo'], [road, 'chof'], [come, 'palmada'], [P9 + 0.3, 'chof'], [atl2, 'brillo'],
-  [notice, 'ring'], [notice + 0.5, 'papel'], [studied, 'papel'], [cracks, 'toc'], [beaches, 'ola'], [settled, 'golpecito'], [ancient, 'whoosh'], [tiled, 'brillo']];
+// efectos de nivel, cada uno con lo que se ve (como mucho uno por segundo): el tren del mapa resopla, traquetea y pita;
+// el reloj de péndulo, el lápiz y la hoja de la taquígrafa; el mar del sueño, las hojas del calendario y las gaviotas;
+// la cubierta, el chapuzón y las burbujas de los buzos; la pecera y el despertador; la losa que brilla y se parte; la
+// niña que salta de bloque en bloque; la tiza de la pizarra; el motor de la barca y el ave que corre por la playa antigua
+const efectos = [[1.7, 'vapor'], [3.9, 'silbato'], [kentucky, 'toc'],
+  [P2 + 0.6, 'pasos'], [P2 + 1.7, 'tic'], [profeta - 0.4, 'golpecito'], [profeta + 0.5, 'lapiz'],
+  [P3 + 0.9, 'lapiz'], [hojaP3, 'papel'], [cierra, 'brillo'],
+  [P4 + 0.3, 'ola'], [atl, 'brillo'], [posei + 0.7, 'whoosh'], [bimi, 'pop'],
+  [rise, 'ola'], [expect, 'papel'], [expect + 1.2, 'papel'], [P6 - 0.6, 'pajaros'],
+  [P6 + 0.3, 'ola'], [P6 + 2.1, 'golpecito'], [cae, 'chof'],
+  [P7 + 0.5, 'burbujas'], [linea, 'brillo'], [blocks, 'brillo'],
+  [P8 + 0.3, 'ola'], [road, 'chof'], [come, 'palmada'], [come + 1.0, 'pajaros'],
+  [P9 + 0.3, 'chof'], [turq, 'ola'], [P10 - 1.5, 'pajaros'],
+  [P10 + 0.3, 'ola'], [right, 'pop'], [atl2, 'brillo'],
+  [notice, 'ring'], [notice + 0.5, 'papel'], [studied, 'papel'], [studied + 1.2, 'golpecito'],
+  [Q2 + 0.4, 'burbujas'], [slab, 'brillo'], [cracks, 'toc'],
+  [Q3 + 0.3, 'pajaros'], [Q3 + 1.14, 'golpecito'], [Q3 + 1.98, 'golpecito'], [beaches, 'ola'],
+  [Q4 + 0.4, 'lapiz'], [washed, 'ola'], [settled, 'golpecito'],
+  [Q5 + 0.5, 'ola'], [ancient, 'ola'], [tiled, 'brillo']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10], [Q1, q1], [Q2, q2], [Q3, q3], [Q4, q4], [Q5, q5]], { cartela: '1968', efectos, año });
 </script>
 </body>

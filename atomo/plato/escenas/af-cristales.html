@@ -380,9 +380,11 @@ const p8 = (t) => {
   T.brazo(R, 330, 200, rd(lx) + 10, rd(ly) - 6, '#3a4a6a', -1, { codo: [rd(lx) + 46, rd(ly) + 30] });
 };
 
-const efectos = [[0.6, 'burbujas'], [LEGEND, 'brillo'], [POWER - 0.3, 'zumbido'], [SUN, 'brillo'], [SANK + 0.5, 'chof'], [BERMUDA, 'brillo'], [CRAZE, 'flash'], [CRAZE + 0.7, 'flash'],
-  [TOGETHER + 0.25, 'toc'], [BORN, 'brillo'], [THOSE, 'zumbido'], [SHIPS + 0.1, 'whoosh'], [PLANES + 0.1, 'whoosh'], [P7 + 0.4, 'tic'], [INSURERS - 0.25, 'boing'], [INSURERS + 0.7, 'chof'],
-  [COAST, 'motor'], [AREA - 0.3, 'lapiz'], [OTHER - 0.3, 'lapiz']];
+// control del sonido: la escena estaba en el 65 % (el tope); fuera el brillo de los faros y el segundo zumbido (sin acción
+// clara), y las burbujas y el motor de la patrullera, cortos (3 y 4 s), para quedar hacia el 50–55 %
+const efectos = [[0.6, 'burbujas', { dur: 3 }], [LEGEND, 'brillo'], [POWER - 0.3, 'zumbido'], [SUN, 'brillo'], [SANK + 0.5, 'chof'], [CRAZE, 'flash'], [CRAZE + 0.7, 'flash'],
+  [TOGETHER + 0.25, 'toc'], [BORN, 'brillo'], [SHIPS + 0.1, 'whoosh'], [PLANES + 0.1, 'whoosh'], [P7 + 0.4, 'tic'], [INSURERS - 0.25, 'boing'], [INSURERS + 0.7, 'chof'],
+  [COAST, 'motor', { dur: 4 }], [AREA - 0.3, 'lapiz'], [OTHER - 0.3, 'lapiz']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8]], { cartela: '1974', efectos, año: 1974 });
 </script>
 </body>

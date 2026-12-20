@@ -23,7 +23,9 @@
 // 11. INSERTO: la flota zarpa hacia Atenas; el rey de la proa, soberbio, señala la costa de Atenas («Athens»);
 // 12. INSERTO: la tormenta de los dioses: rayos («punish») y el rayo dorado que se alza en la nube («Zeus»), y todo se queda en vilo;
 // 13. INSERTO, GAG 1: la mesa de Platón: moja el cálamo, escribe y se le rompe la punta en «breaks off»; el renglón queda a medias;
-// 14. PAUSA, el estudio: Atom traza en la pizarra la línea del tiempo hacia muy atrás, desde el rollo de Platón;
+// 14. PAUSA, el estudio desde otro lado: Atom, subido a la escalera de biblioteca, clava el rollo de Platón en la pizarra,
+//     marca su año en rojo y rueda con la escalera hacia atrás pintando la raya («nine thousand years before»); al final,
+//     una cruz roja: ni una sola ciudad («single city»), y la duda;
 // 15. INSERTO, la pizarra de cerca: Atom dibuja una ciudad y la tacha («world»), una aldea que sí («villages»), una canoa y una balsa;
 // 16. INSERTO: una aldea de cazadores a la orilla de un lago: canoa, balsa y el hacha de piedra («bronze»: aún no hay bronce);
 // 17. INSERTO: el globo: Atom intenta meter una isla de papel enorme en el Atlántico y no cabe («can't fit»);
@@ -544,21 +546,61 @@ const TIZA = hex('#e8f0e0'), TIZA2 = hex('#b8c8b0'), TIZAR = hex('#ff7a6a'), TIZ
 const tiza = (pts, u, c = TIZA, g = 2) => { const n = pts.length - 1, m = u * n; for (let i = 0; i < n; i++) { if (m <= i) break; const f = Math.min(1, m - i), [x0, y0] = pts[i], [x1, y1] = pts[i + 1], xe = x0 + (x1 - x0) * f, ye = y0 + (y1 - y0) * f;
   for (let a = 0; a < g; a++) R.linea(rd(x0 + a * 0.5), rd(y0 + a), rd(xe + a * 0.5), rd(ye + a), a ? TIZA2 : c); } };
 const rolloTiza = (x, y, u) => { tiza([[x - 6, y - 3], [x + 6, y - 3], [x + 6, y + 4], [x - 6, y + 4], [x - 6, y - 3]], u); tiza([[x - 8, y - 4], [x - 8, y + 5]], cl(u * 2 - 1)); tiza([[x + 8, y - 4], [x + 8, y + 5]], cl(u * 2 - 1)); if (u > 0.8) for (let i = -4; i <= 3; i += 2) R.linea(x + i, y - 1, x + i, y + 2, TIZA2); };
+// La composición es otra que la del estudio general del gancho (plano 9) y del oricalco (plano 8): Atom trabaja arriba,
+// subido a la escalera de biblioteca que rueda por su riel de latón delante de la pizarra, y el rollo de Platón de verdad
+// (papiro con renglones y la ciudad de los anillos) queda clavado en la pizarra; la raya sale de él hacia muy atrás.
+const ESC14 = { clava: en('fijate', 0.0228) + 0.3, rueda0: en('fijate', 0.1197), rueda1: en('fijate', 0.1450) + 0.5, nada: en('fijate', 0.1718) };
+const LAD = { x0: 162, x1: 134, pie: 92, riel: 24 };
+const MAD = [hex('#3a2414'), hex('#7a4a26'), hex('#a8703c'), hex('#d09a5a')], LAT = [hex('#5a4416'), hex('#b8902c'), hex('#f0d070')];
+// la escalera de biblioteca vista de frente: ganchos en el riel, largueros con veta, peldaños con luz arriba y ruedas en el suelo
+const escalera = (x, t, mov) => {
+  x = rd(x); const y0 = LAD.riel + 2, y1 = 158;
+  for (const lx of [x - 8, x + 6]) { for (let y = y0; y <= y1; y++) { R.pset(lx, y, K); R.pset(lx + 1, y, hh(lx, y >> 2, 3) < 0.25 ? MAD[1] : MAD[2]); R.pset(lx + 2, y, hh(lx, y >> 3, 5) < 0.3 ? MAD[2] : MAD[3]); R.pset(lx + 3, y, K); } }
+  for (let y = LAD.pie - 63; y < y1 - 4; y += 9) { R.linea(x - 5, y, x + 5, y, MAD[3]); R.linea(x - 5, y + 1, x + 5, y + 1, MAD[1]); R.linea(x - 5, y + 2, x + 5, y + 2, K); }
+  // los ganchos sobre el riel
+  for (const gx of [x - 7, x + 7]) { R.pset(gx, y0 - 1, LAT[1]); R.pset(gx, y0 - 2, LAT[2]); R.pset(gx + (gx < x ? 1 : -1), y0 - 3, LAT[1]); }
+  // las ruedas (giran al rodar) con su sombra pegada al suelo
+  sombra(x - 1, 161, 13, 0.4);
+  for (const wx of [x - 7, x + 7]) { R.disco(wx, 158, 2.5, K); R.disco(wx, 158, 1.6, LAT[1]); const a = mov * 9; R.pset(wx + rd(Math.cos(a) * 1.3), 158 + rd(Math.sin(a) * 1.3), LAT[2]); }
+};
+// el rollo de Platón clavado: se desenrolla hacia abajo (u 0–1); renglones y la ciudad de los anillos; se mece un poco
+const rolloPlaton = (t, u) => {
+  if (u <= 0) return; const x0 = 168, x1 = 188, y0 = 32, yb = rd(lerp(y0 + 6, 80, u)), cimbra = Math.sin(t * 1.4) * 0.6;
+  for (let y = y0; y <= yb; y++) { const dx = rd(cimbra * (y - y0) / 48); for (let x = x0; x <= x1; x++) { const borde = x === x0 || x === x1; R.pset(x + dx, y, borde ? hex('#8a6a3a') : (hh(x, y, 7) < 0.12 ? hex('#d8c08a') : hex('#eadcb0'))); } }
+  for (let y = y0 + 6; y < yb - 4; y += 4) { const dx = rd(cimbra * (y - y0) / 48); if (y > 50 && y < 66) continue; for (let x = x0 + 3; x <= x1 - 3; x++) if (Math.sin(x * 1.7 + y) > -0.4) R.pset(x + dx, y, hex('#6a4a2a')); }
+  if (yb > 66) { const dx = rd(cimbra * 0.3); for (const [r, c] of [[6, hex('#3a6a9a')], [4, hex('#c89a3a')], [2, hex('#3a6a9a')]]) for (let k = 0; k < 24; k++) { const a = k / 24 * 6.283; R.pset(rd(178 + dx + Math.cos(a) * r), rd(58 + Math.sin(a) * r * 0.7), c); } R.pset(178 + dx, 58, hex('#e8c040')); }
+  // el rodillo de abajo y la chincheta de arriba
+  R.rect(x0 - 2, yb, x1 + 2, yb + 3, K); R.rect(x0 - 1, yb + 1, x1 + 1, yb + 2, hex('#a87a44')); R.pset(x0 + 2, yb + 1, hex('#e0b070'));
+  R.rect(x0 - 2, y0 - 2, x1 + 2, y0, K); R.rect(x0 - 1, y0 - 1, x1 + 1, y0 - 1, hex('#a87a44')); R.disco(178, y0 - 1, 1.6, hex('#c83a3a')); R.pset(177, y0 - 2, hex('#ff9a8a'));
+};
 const p14 = (t) => {
+  const { clava, rueda0, rueda1, nada } = ESC14;
+  const ur = tramo(t, rueda0, rueda1), lx = lerp(LAD.x0, LAD.x1, ur * ur * (3 - 2 * ur)), mov = lx;
+  const hx = (d) => rd(lx + d * 7);   // la tiza en la mano de Atom
   T.estudio(R, t, { sin: ['cerebro', 'cesta'], pizarra: () => {
-    rolloTiza(186, 62, tramo(t, en('fijate', 0.0228) + 0.3, en('fijate', 0.0908)));
-    const u = tramo(t, en('fijate', 0.1197), en('fijate', 0.1450) + 0.5), xe = lerp(178, 122, u);
-    if (u > 0) { tiza([[178, 76], [xe, 76]], 1); for (let x = 174; x > xe; x -= 7) R.linea(rd(x), 77, rd(x), 80, TIZA2); }
-    if (u >= 1) { tiza([[128, 72], [121, 76], [128, 80]], 1); }
-    const q = tramo(t, en('fijate', 0.1450) + 0.5, en('fijate', 0.1718) + 0.1); if (q > 0) tiza([[186, 70], [186, 84]], q, TIZAR);
-    if (t > en('fijate', 0.1718) + 0.3) R.icono('?', 122, 54, TIZA, hex('#2c4a3a'), 2);
+    // la marca roja de Platón bajo el rollo, y la raya que va hacia atrás con sus muescas, hasta donde llega la tiza
+    if (t > clava + 0.7) tiza([[178, 80], [178, 88]], tramo(t, clava + 0.7, clava + 1.1), TIZAR);
+    if (ur > 0) { const xe = Math.min(176, hx(-1)); tiza([[176, 84], [xe, 84]], 1); for (let x = 171; x > xe; x -= 7) R.linea(rd(x), 85, rd(x), 87, TIZA2); }
+    if (t > rueda1) tiza([[hx(-1) + 6, 80], [hx(-1), 84], [hx(-1) + 6, 88]], tramo(t, rueda1, rueda1 + 0.3));
+    // «ni una sola ciudad»: una cruz roja al final de la raya, y la duda
+    const q = tramo(t, nada - 0.1, nada + 0.4); if (q > 0) { const x = hx(-1) - 6; tiza([[x - 3, 63], [x + 3, 71]], cl(q * 2), TIZAR); tiza([[x + 3, 63], [x - 3, 71]], cl(q * 2 - 1), TIZAR); }
+    if (t > nada + 0.45) R.icono('?', hx(-1) - 6, 46, TIZA, hex('#2c4a3a'), 2);
   } });
+  // el riel de latón sobre la pizarra, con sus soportes y su brillo
+  R.rect(104, LAD.riel - 1, 212, LAD.riel + 1, K); R.linea(105, LAD.riel, 211, LAD.riel, LAT[1]); for (let x = 108; x < 210; x += 3) if (Math.sin(x * 0.3 - t * 0.8) > 0.6) R.pset(x, LAD.riel, LAT[2]);
+  for (const sx of [106, 158, 210]) { R.rect(sx - 1, LAD.riel - 3, sx + 1, LAD.riel + 3, K); R.pset(sx, LAD.riel - 2, LAT[2]); }
+  rolloPlaton(t, tramo(t, clava, clava + 0.5));
   T.c_pecera(R, 245, 134, t, { escala: 0.8, hunde: 0.1 });
+  escalera(lx, t, mov);
   const pz = tramo(t, P14, P14 + 0.18) * (1 - tramo(t, P14 + 0.75, P14 + 1.15)); if (pz > 0) T.AT.pausa(R, pz, pz > 0.5);
-  const a = tramo(t, P14 + 0.2, en('fijate', 0.0228) + 0.1), b = tramo(t, en('fijate', 0.1197), en('fijate', 0.1450) + 0.5), ax = b > 0 ? lerp(204, 142, b) : lerp(300, 204, a);
-  const pose = (a > 0 && a < 1) || (b > 0 && b < 1) ? 'camina' : t > en('fijate', 0.1718) - 0.2 ? 'senala' : t > en('fijate', 0.0228) && t < en('fijate', 0.0908) + 0.2 ? 'senala' : 'sostiene';
-  const dir = t > en('fijate', 0.1718) - 0.2 ? 1 : -1, ra = T.AT.atom(R, ax, 160, t, { dir, pose, cara: t > en('fijate', 0.1718) + 0.4 ? 'sonrisa' : t > en('fijate', 0.0908) - 0.2 && t < en('fijate', 0.0908) + 0.6 ? 'guino' : 'normal' });
-  if (pose === 'sostiene' || pose === 'camina') { const [mx, my] = ra.mano; R.rect(mx - 1, my - 2, mx + 1, my, K); R.pset(mx, my - 1, TIZA); }
+  // Atom, en lo alto de la escalera: clava el rollo (mira a la derecha), guiña, y rueda hacia atrás pintando la raya
+  const dir = t < rueda0 - 0.2 ? 1 : -1, empuja = t > rueda0 - 0.2 && t < rueda0 + 0.3;
+  const pose = t < clava - 0.4 ? 'sostiene' : t < clava + 0.4 ? 'senala' : empuja ? 'brazos' : ur > 0 && ur < 1 ? 'senala' : t > nada - 0.1 ? 'senala' : 'sostiene';
+  const ra = T.AT.atom(R, rd(lx), LAD.pie, t, { dir, pose, cara: t > nada + 0.5 ? 'sorpresa' : t > en('fijate', 0.0908) - 0.2 && t < en('fijate', 0.0908) + 0.6 ? 'guino' : ur > 0 && ur < 1 ? 'sonrisa' : 'normal' });
+  if (t < clava - 0.4) { const [mx, my] = ra.mano; R.rect(mx - 1, my - 4, mx + 2, my + 1, K); R.rect(mx, my - 3, mx + 1, my, hex('#eadcb0')); }   // el rollo enrollado en la mano
+  else { const [mx, my] = ra.mano; R.pset(mx, my - 1, TIZA); R.pset(mx + (dir > 0 ? 1 : -1), my - 1, TIZA2); }
+  // el polvo de tiza que cae mientras pinta
+  if (ur > 0 && ur < 1) for (let k = 0; k < 4; k++) { const ph = (t * 2 + k / 4) % 1; R.pset(hx(-1) + k - 2, 86 + rd(ph * 14), mez(TIZA, hex('#2c4a3a'), ph)); }
   T.estudioDelante(R, t, {});
 };
 
@@ -748,7 +790,13 @@ const efectos = [[1.5, 'pasos'], [en('solon', 0.1214) + 0.2, 'papel'], [en('solo
   [en('anillos', 0.1150) + 0.1, 'brillo'], [en('anillos', 0.3993) - 0.1, 'brillo'], [en('anillos', 0.6323), 'flash'], [en('anillos', 0.8303), 'brillo'], [P9 - 0.5, 'puerta'], [en('reyes', 0.0002), 'pasos'], [P10 + 0.2, 'pasos'], [en('reyes', 0.1584) - 0.5, 'vapor'], [en('reyes', 0.2781), 'whoosh'],
   [P11 + 0.2, 'ola'], [en('reyes', 0.6071), 'trueno'], [en('reyes', 0.6862), 'rafaga'], [P13 + 0.15, 'burbujas'], [en('reyes', 0.7981), 'pop'], [en('reyes', 0.8512), 'pajaros'],
   [P14, 'tapestop'], [en('fijate', 0.0228) + 0.3, 'lapiz'], [en('fijate', 0.1197), 'lapiz'], [P15 + 0.1, 'lapiz'], [en('fijate', 0.2531) - 0.2, 'lapiz'], [en('fijate', 0.2878) - 0.4, 'lapiz'], [P16 + 0.3, 'chof'], [en('fijate', 0.4035), 'golpecito'],
-  [en('fijate', 0.5796), 'boing'], [P18 + 0.3, 'bip'], [en('fijate', 0.6800), 'pop'], [P19 + 0.4, 'burbujas'], [en('fijate', 0.8707), 'pop']];
+  [en('fijate', 0.5796), 'boing'], [P18 + 0.3, 'bip'], [en('fijate', 0.6800), 'pop'], [P19 + 0.4, 'burbujas'], [en('fijate', 0.8707), 'pop'],
+  // desde la pasada de movimiento: el sonido de lo que se ve (el rollo, los anillos que se encienden, el templo, la flota, el rayo, la pizarra)
+  [en('anillos', 0.1150), 'aldea', { k: 0 }], [en('anillos', 0.1150) + 0.25, 'aldea', { k: 1 }], [en('anillos', 0.1394), 'aldea', { k: 2 }],
+  [en('anillos', 0.1753), 'aldea', { k: 3 }], [en('anillos', 0.1908), 'aldea', { k: 4 }], [P6 + 0.3, 'ola'], [en('anillos', 0.6584), 'rafaga'], [P8 + 0.4, 'pasos'], [en('anillos', 0.8547), 'campana'],
+  [P10 + 0.6, 'publico'], [en('reyes', 0.2462), 'golpecito'], [P12 + 0.1, 'lluvia'], [en('reyes', 0.6071) + 0.8, 'trueno'],
+  [P13 + 0.6, 'lapiz'], [ESC14.clava, 'pop'], [ESC14.clava + 0.15, 'papel'], [en('fijate', 0.1197), 'carro'], [ESC14.nada, 'lapiz'], [P16 + 1.6, 'ola'], [P17 + 0.3, 'papel'], [en('fijate', 0.5796) + 0.15, 'chof'],
+  [P18 + 1.8, 'bip'], [P18 + 3.3, 'bip']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10], [P11, p11], [P12, p12], [P13, p13], [P14, p14], [P15, p15], [P16, p16], [P17, p17], [P18, p18], [P19, p19]],
   { cartela: '360', efectos, año: -360 });
 </script>
