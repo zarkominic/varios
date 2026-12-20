@@ -1,6 +1,6 @@
 # Episodio 57 · Material para publicar
 
-**Duración:** {DURACION}.
+**Duración:** 9:15.
 - Un solo vídeo: audio principal en inglés (Supertonic 3, voz `M1`, a 0,95) y pista de audio en español (ZONOS3-Mini,
   voz `Rodrigo`, pausada y retiempada: la G, canon desde el 54).
 - Subtítulos en inglés y en español.
@@ -56,7 +56,15 @@ up as a parable; some archaeologists think the memory of Santorini may lie behin
 Out of all these mysteries, which one surprised you the most? Tell me in the comments.
 
 Chapters:
-{CAPITULOS_EN}
+0:00 The mysteries of Atlantis
+0:49 Plato's ring city
+2:25 The orichalcum
+3:27 The upside-down map
+4:32 The sleeping prophet
+5:59 The crystals and the Triangle
+6:35 The Eye of the Sahara
+7:21 Santorini
+8:27 The answer
 
 Sources: Plato, Timaeus (20d–25d) and Critias (108e–121c) · Caponetti et al. (2017) on the Gela ingots, and Sebastiano
 Tusa, Sicilian Sea Superintendency (2015) · Athanasius Kircher, Mundus Subterraneus (Amsterdam, 1665; Library of
@@ -100,7 +108,15 @@ Santorini.
 De todos estos misterios, ¿cuál te ha sorprendido más? Cuéntamelo en los comentarios.
 
 Capítulos:
-{CAPITULOS_ES}
+0:00 Los misterios de la Atlántida
+0:49 La ciudad de Platón
+2:25 El oricalco
+3:27 El mapa al revés
+4:32 El profeta dormido
+5:59 Los cristales y el Triángulo
+6:35 El Ojo del Sahara
+7:21 Santorini
+8:27 La respuesta
 
 Fuentes: las mismas que en la descripción en inglés.
 
@@ -130,8 +146,33 @@ sintéticas (IA).
 
 ## Shorts
 
-{SHORTS}
+### Short 1 · El gancho (0:00–0:49.95 del vídeo, 50 s)
+
+Archivos: `ep57-short1.mp4`, `ep57-short1-es.m4a`, `ep57-short1-miniatura.jpg`, `ep57-short1-en.srt`, `ep57-short1-es.srt`.
+Cuenta la promesa (una profecía que se cumplió y un mapa al revés), a Platón escribiendo la historia de la ciudad de los
+anillos, los cuatro sitios donde la «encontraron» y la pregunta.
+
+- **Título EN:** Atlantis Left Us a Prophecy That Came True #Shorts
+- **Título ES:** La Atlántida nos dejó una profecía que se cumplió #Shorts
+- **Descripción EN:** Plato wrote about a ring-shaped city that sank in a single day and night. Since then, Atlantis has been "found" in Sweden, the Bahamas, the Sahara and Greece. How can an island that may never have existed leave so many clues? The answer is in the full episode (linked as Related video).
+- **Descripción ES:** Platón escribió sobre una ciudad de anillos que se hundió en un día y una noche. Desde entonces, a la Atlántida la han «encontrado» en Suecia, las Bahamas, el Sahara y Grecia. ¿Cómo deja tantas pistas una isla que quizá nunca existió? La respuesta, en el episodio completo (enlazado como vídeo relacionado).
+- **Hashtags:** #Atlantis #Mystery #History #Plato #AskAtom
 
 ## Avisos
 
-{AVISOS}
+**Para escuchar** (las frases que marcó el control automático de la voz, copiadas de `informe.json`; el minuto es el del
+subtítulo; no se relocutan sin tu oído):
+- **0:28 (ES), frase 3:** «a la Atlántida» suena «al Atlántida».
+- **5:37 (ES), frase 18:** «cementa» suena «se menta».
+- **6:45 (EN), frase 21:** hueco de 0,17 s antes de «perfect».
+- Ya bien, para que no te extrañen: «Quéisi» (4:42 y 6:02, ES) se oye «Casey», que es como se pronuncia el nombre; y en
+  inglés el control oye «Kircher» donde se escribió «Keer-ker» (3:30), que es lo que se busca.
+
+**Los nombres extranjeros, con la grafía por defecto** (no elegiste en la muestra; van con las que Whisper entendió
+mejor): «Atanasio Kírjer», «Édgar Quéisi», «Úpsala», «Kentóki», «Bímini», «Poséidia», «Chárls Bérlits»; Olof Rudbeck y
+Spyridon Marinatos, tal cual.
+
+**El año antes de Cristo:** la barra y las cartelas enseñan «360», «600» y «1600» sin el «a. C.» (como en el 53). La voz sí
+lo dice.
+
+Si alguno molesta, dímelo: se vuelve a locutar solo esa frase y se monta de nuevo la pista, sin tocar la imagen.

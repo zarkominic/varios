@@ -1327,3 +1327,23 @@ del 44.
 - **Pendiente para el próximo:** (1) preguntado al usuario: ¿la banda sin celesta para todos los episodios? (2) en
   `plan.py`, quitar del guion visual todo lo que los escépticos tumben, antes de lanzar las escenas; (3) Atom no tiene
   pose de sentado ni de rascarse la cabeza (lo echaron en falta tres agentes): proponer añadirlas a atom-personaje.js.
+
+## Episodio 57 · La Atlántida: los misterios de la isla que se hundió en una noche (20/12/2026)
+
+- **Control final [Seguro]:** 9:15; −14,0 LUFS las dos pistas, pico −2,6 (EN) y −3,1 (ES) dBTP; efectos el 50 % del
+  tiempo, voz − efectos mediana 15,8 dB (p10 10,8 EN / 11,2 ES); peor caída de la música en una cartela 7,1 dB;
+  subtítulos 144 y 144, 0 fuera de norma. 9 escenas LARGAS (36–95 s), 105 planos.
+- **Horas:** unas 5,5 h desde la aprobación (14:35) hasta la entrega (20:05), con el mismo método del 56 (voz, reparto y
+  decorados a la vez; movimiento y decorados en paralelo).
+- **Tokens de subagentes:** escépticos 0,34 M; reparto 0,21 M; decorados del borrador 2,51 M; escenas 2,78 M; movimiento
+  0,64 M; decorados 0,57 M; calidad 4,68 M (24 agentes, 70 min). Total ≈ 11,7 M.
+- **Calidad:** 50 de 102 suspendidos, luego 5 y luego 1 (el rayo de Zeus y su nube, en af-ciudad 12), que arreglé yo
+  con una captura. Fallos por tipo: brazo o mano 17, liso 11, composición repetida 11, orden de dibujo 9, algo no se
+  lee 8. **Letras en pantalla: 1** (las golondrinas en «X» del fresco, ya arregladas en el decorado).
+- **Escenas largas = muchos insertos:** con escenas de 60–95 s y 4–8 vistas propias, los agentes pintan fondos locales
+  en el 40–60 % de los planos (af-ciudad, 11 de 19). Aguanta la calidad, pero el reparto debería dar más vistas a las
+  escenas largas (o partirlas en el plan) desde el principio.
+- **Los años antes de Cristo** se ven sin «a. C.» (360, 600, 1600), como en el 53. La voz sí lo dice.
+- **Pendiente para el próximo:** (1) partir en `plan.py` las escenas de más de 60 s, o darles una vista más por cada 20 s
+  de voz; (2) el kit no tiene posturas de tumbado ni de sentado (lo echaron en falta tres agentes): proponer añadirlas a
+  pixel-chibi.js; (3) la barra del año con «a. C.» para los años negativos: proponerlo al usuario.
