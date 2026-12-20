@@ -1,0 +1,374 @@
+{
+ "serie": "ASK Atom",
+ "numero": 57,
+ "estado": "v2",
+ "formato": "16:9",
+ "rotulos": false,
+ "titulo": {
+  "en": "Atlantis: The Strangest Mysteries of the Lost City",
+  "es": "La Atlántida: los misterios de la isla perdida"
+ },
+ "principal": "en",
+ "narracion": "cuento",
+ "parrafo_entero": true,
+ "pausas": {
+  "respiro": 0.15,
+  "parrafo": 0.4,
+  "acto": 0.5,
+  "entrada": 0.2,
+  "salida": 0.25
+ },
+ "voces": {
+  "en": {
+   "motor": "supertonic",
+   "voz": "M1",
+   "lang": "en",
+   "velocidad": 0.95
+  },
+  "es": {
+   "motor": "zonos3",
+   "voz": "Rodrigo_es_M_1",
+   "lang": "es",
+   "controles": {
+    "mood.valence": 0.4,
+    "mood.arousal": 0.3
+   },
+   "headroom": 3
+  }
+ },
+ "lotes": [],
+ "escenas": [
+  {
+   "id": "af-gancho",
+   "estilo": "pixel",
+   "animo": "misterio",
+   "golpes": [
+    "promesa+1"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 1,
+     "marca": "promesa",
+     "es": "La Atlántida nos dejó una profecía que se cumplió y un mapa dibujado al revés.",
+     "en": "Atlantis left us a prophecy that came true and a map drawn upside down.",
+     "visual": "A: PRIMER PLANO = la miniatura: la ciudad de los anillos de agua y tierra al atardecer, vista desde lo alto: puentes, barcos en los canales, el templo de Poseidón en el centro con su brillo rojizo; en el horizonte se levanta la primera ola enorme; golpe en «upside down»."
+    },
+    {
+     "n": 2,
+     "marca": "atenas",
+     "es": "Imagina que estás en Atenas, hacia el año 360 antes de Cristo, en un patio con olivos, mirando por encima del hombro de un filósofo que escribe. El filósofo es Platón, y lo que cuenta es la historia de una isla enorme, con una ciudad hecha de anillos de agua y tierra, que en un solo día y una noche se hundió en el mar.",
+     "en": "Picture yourself in Athens, around 360 BC, in a courtyard full of olive trees, looking over the shoulder of a philosopher as he writes. The philosopher is Plato, and he's telling the story of a huge island with a city built in rings of water and land, which in a single day and night sank into the sea.",
+     "visual": "B: un patio de la Academia en Atenas con olivos y columnas; Platón (chibi mayor, barba blanca, túnica clara) escribe en un rollo sentado en un banco de piedra; Atom se asoma por encima de su hombro; en el rollo, trazos y el dibujo de unos anillos.",
+     "es_voz": "Imagina que estás en Atenas, hacia el año trescientos sesenta antes de Cristo, en un patio con olivos, mirando por encima del hombro de un filósofo que escribe. El filósofo es Platón, y lo que cuenta es la historia de una isla enorme, con una ciudad hecha de anillos de agua y tierra, que en un solo día y una noche se hundió en el mar.",
+     "en_voz": "Picture yourself in Athens, around three sixty B.C., in a courtyard full of olive trees, looking over the shoulder of a philosopher as he writes. The philosopher is Plato, and he's telling the story of a huge island with a city built in rings of water and land, which in a single day and night sank into the sea."
+    },
+    {
+     "n": 3,
+     "marca": "encontrada",
+     "es": "Desde entonces, a la Atlántida la han encontrado en Suecia, en las Bahamas, en medio del Sahara y en una isla griega, y cada vez que alguien la busca aparece un misterio nuevo.",
+     "en": "Since then, Atlantis has been found in Sweden, in the Bahamas, in the middle of the Sahara and on a Greek island, and every time someone goes looking for it, a new mystery turns up.",
+     "visual": "J: en el estudio de Atom, un globo terráqueo gira y en él se encienden cuatro puntos (Suecia, las Bahamas, el Sahara, una isla griega); en la mesa, la maqueta de la ciudad de los anillos dentro de una pecera; GAG 7: la maqueta baja un poco en el agua."
+    },
+    {
+     "n": 4,
+     "marca": "pregunta",
+     "es": "Así que vamos a recorrerlos uno a uno, y guárdate esta pregunta para el final: ¿cómo puede dejar tantas pistas una isla que quizá nunca existió?",
+     "en": "So let's go through them one by one, and keep this question for the end: how can an island that may never have existed leave so many clues behind?",
+     "visual": "A y J: la ciudad de los anillos de noche, con una luz en el templo; corte a Atom junto a la pecera, mirando a cámara con la pregunta en la cara."
+    }
+   ]
+  },
+  {
+   "id": "af-ciudad",
+   "estilo": "pixel",
+   "animo": "asombro",
+   "golpes": [],
+   "empieza_con": "cartela 360",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 5,
+     "marca": "solon",
+     "es": "Según Platón, la historia se la contaron unos sacerdotes egipcios al sabio Solón, y venía de nueve mil años atrás, de cuando la Atlántida era un imperio más grande que Libia y Asia juntas, más allá de las columnas de Hércules, que es como los griegos llamaban al estrecho de Gibraltar.",
+     "en": "According to Plato, the story was told by Egyptian priests to the wise Solon, and it came from nine thousand years earlier, when Atlantis was an empire larger than Libya and Asia put together, beyond the Pillars of Hercules, which is what the Greeks called the Strait of Gibraltar.",
+     "visual": "B y A: un templo egipcio con sacerdotes de cabeza rapada que le enseñan a Solón (chibi, barba gris) un rollo con un mapa de anillos; corte a un mapa antiguo con las columnas de Hércules a ambos lados de un estrecho y una isla enorme más allá.",
+     "acto": true
+    },
+    {
+     "n": 6,
+     "marca": "anillos",
+     "es": "Y la ciudad que describe parece de leyenda: tres anillos de agua y dos de tierra alrededor de una colina, puentes y túneles para los barcos, y murallas forradas de bronce, de estaño y la última de oricalco, un metal que, dice, brillaba con una luz roja como el fuego, y en el centro el templo de Poseidón, de plata y oro por fuera y forrado de oricalco por dentro.",
+     "en": "And the city he describes sounds like legend: three rings of water and two of land around a hill, bridges and tunnels for the ships, and walls covered in bronze, in tin, and the last one in orichalcum, a metal that, he says, flashed with a red light like fire, and at the center the temple of Poseidon, silver and gold outside and coated with orichalcum within.",
+     "visual": "A: la ciudad de cerca: los tres anillos de agua y dos de tierra, un barco que pasa por un túnel bajo un puente, tres murallas que brillan de bronce, de estaño y la última de oricalco, con una luz roja que destella como el fuego, y en el centro el templo de Poseidón, de plata y oro."
+    },
+    {
+     "n": 7,
+     "marca": "reyes",
+     "es": "Allí gobernaban diez reyes, que cazaban toros en el templo sin armas de hierro, solo con palos y lazos. Pero se volvieron soberbios, quisieron conquistar Atenas y los dioses decidieron castigarlos, y justo cuando Zeus va a hablar, el relato se corta a mitad de frase y Platón nunca lo terminó.",
+     "en": "Ten kings ruled there, and they hunted bulls in the temple with no iron weapons, only clubs and nooses. But they grew arrogant, they tried to conquer Athens, and the gods decided to punish them, and just as Zeus is about to speak, the story breaks off in the middle of a sentence, and Plato never finished it.",
+     "visual": "A y B: en el templo, los reyes (diez figuras con mantos azules) rodean un toro con palos y lazos, sin armas de hierro; corte a la flota de la ciudad que zarpa hacia Atenas; corte a Platón: GAG 1, moja la pluma, va a escribir y se le rompe la punta."
+    },
+    {
+     "n": 8,
+     "marca": "fijate",
+     "es": "Y fíjate en las cifras, porque son las de un cuento: nueve mil años antes de Platón no había ni una ciudad en el mundo, solo aldeas, los barcos eran canoas y balsas y faltaban miles de años para el bronce, y una isla más grande que Libia y Asia no cabe en el Atlántico sin dejar rastro en el fondo del mar. Pero eso no frenó a nadie, porque un misterio sin terminar es justo el que más ganas da de seguir.",
+     "en": "And notice the numbers, because they belong to a tale: nine thousand years before Plato there wasn't a single city in the world, only villages, boats were canoes and rafts, and bronze was thousands of years away, and an island larger than Libya and Asia can't fit in the Atlantic without leaving a trace on the seafloor. But that didn't stop anyone, because an unfinished mystery is exactly the kind that makes you want to keep going.",
+     "visual": "J: Atom en su estudio pone en la pizarra una fila de dibujos (una ciudad, un barco, un hacha de bronce) y los tacha antes de una raya que marca «muy, muy atrás»; luego pone una isla enorme en el océano de un globo y no cabe; la maqueta de la pecera baja un poco más."
+    }
+   ],
+   "cartela": "360"
+  },
+  {
+   "id": "af-oricalco",
+   "estilo": "pixel",
+   "animo": "intriga",
+   "golpes": [],
+   "empieza_con": "cartela 2015",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 9,
+     "marca": "gela",
+     "es": "El primer misterio que salió del mar fue el del metal. En 2015, unos buzos encontraron frente a Gela, en Sicilia, los restos de un barco de hace unos dos mil seiscientos años, y en la arena, decenas de lingotes de un metal rojizo que la prensa enseguida llamó el oricalco de la Atlántida.",
+     "en": "The first mystery to come up out of the sea was the metal. In 2015, divers off Gela, in Sicily, found the remains of a ship about two thousand six hundred years old, and in the sand, dozens of ingots of a reddish metal that the press immediately called the orichalcum of Atlantis.",
+     "visual": "C: el fondo arenoso del mar frente a Gela, en Sicilia: los restos de madera de un barco antiguo y, en la arena, lingotes alargados de un metal rojizo; dos buzos chibi con linternas los descubren entre burbujas.",
+     "acto": true,
+     "es_voz": "El primer misterio que salió del mar fue el del metal. En dos mil quince, unos buzos encontraron frente a Gela, en Sicilia, los restos de un barco de hace unos dos mil seiscientos años, y en la arena, decenas de lingotes de un metal rojizo que la prensa enseguida llamó el oricalco de la Atlántida.",
+     "en_voz": "The first mystery to come up out of the sea was the metal. In twenty fifteen, divers off Gela, in Sicily, found the remains of a ship about two thousand six hundred years old, and in the sand, dozens of ingots of a reddish metal that the press immediately called the orichalcum of Atlantis."
+    },
+    {
+     "n": 10,
+     "marca": "imagina",
+     "es": "Imagina sacar a la luz esos lingotes, brillantes después de tantos siglos, y que todo el mundo se pregunte si el metal de Platón era real.",
+     "en": "Imagine bringing those ingots up into the light, still gleaming after so many centuries, while everyone wonders whether Plato's metal was real.",
+     "visual": "C: un buzo sube un lingote hacia la superficie y el sol lo hace brillar; arriba, en la barca, la gente se asoma; un pez curioso sigue el lingote."
+    },
+    {
+     "n": 11,
+     "marca": "fijate",
+     "es": "Y fíjate en lo que eran, porque el giro es mejor que la leyenda: los análisis dijeron que era una mezcla de cobre y cinc, parecida al latón, y oricalco fue uno de los nombres que los antiguos dieron a aleaciones así, doradas y caras. Lo curioso es que el propio Platón escribió que en su época el oricalco ya era solo un nombre, así que un metal así existía de verdad, solo que no venía de una isla hundida, sino de un taller del Mediterráneo.",
+     "en": "And notice what they were, because the twist beats the legend: the tests showed a mix of copper and zinc, similar to brass, and orichalcum was one of the names the ancients gave to alloys like that, golden and expensive. The funny part is that Plato himself wrote that in his day orichalcum was only a name, so a metal like that really existed, it just didn't come from a sunken island but from a workshop somewhere in the Mediterranean.",
+     "visual": "J: Atom en su estudio con un lingote rojizo: GAG 2, le acerca un imán y no pasa nada; se lo acerca a su propia cabeza y se le pega; en la pizarra, un trozo de cobre y uno de cinc se funden en un crisol en un lingote dorado."
+    }
+   ],
+   "cartela": "2015"
+  },
+  {
+   "id": "af-mapa",
+   "estilo": "pixel",
+   "animo": "aventura",
+   "golpes": [],
+   "empieza_con": "cartela 1665",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 12,
+     "marca": "kircher",
+     "es": "El segundo misterio es un mapa que todavía hoy da vueltas por internet, porque en 1665 el jesuita Athanasius Kircher, que vivía en Roma y coleccionaba fósiles, imanes y máquinas raras, publicó un mapa de la Atlántida en medio del océano, entre África y América, como una isla enorme.",
+     "en": "The second mystery is a map that still makes the rounds online, because in 1665 the Jesuit Athanasius Kircher, who lived in Rome and collected fossils, magnets and strange machines, published a map of Atlantis in the middle of the ocean, between Africa and America, as a huge island.",
+     "visual": "D: el gabinete de Kircher en Roma: estanterías con fósiles, imanes, globos, astrolabios y una máquina de engranajes; Kircher (chibi, sotana negra de jesuita, gorro) dibuja en la mesa un gran mapa con una isla enorme entre dos continentes.",
+     "acto": true,
+     "es_voz": "El segundo misterio es un mapa que todavía hoy da vueltas por internet, porque en mil seiscientos sesenta y cinco el jesuita Atanasio Kírjer, que vivía en Roma y coleccionaba fósiles, imanes y máquinas raras, publicó un mapa de la Atlántida en medio del océano, entre África y América, como una isla enorme.",
+     "en_voz": "The second mystery is a map that still makes the rounds online, because in sixteen sixty-five the Jesuit Athanasius Keer-ker, who lived in Rome and collected fossils, magnets and strange machines, published a map of Atlantis in the middle of the ocean, between Africa and America, as a huge island."
+    },
+    {
+     "n": 13,
+     "marca": "reves",
+     "es": "Y lo más raro es que lo dibujó con el norte abajo, sin explicar nunca por qué, y en el título escribió que seguía lo que contaban los egipcios y Platón, así que para leerlo hay que darle la vuelta, y muchos lo comparten como si fuera un mapa secreto que nadie supo leer.",
+     "en": "And the strangest part is that he drew it with north at the bottom, without ever saying why, and in the title he wrote that it followed what the Egyptians and Plato had told, so to read it you have to turn it around, and many people share it as if it were a secret map that nobody knew how to read.",
+     "visual": "D: el mapa en la mesa con el norte abajo (la isla y las costas sin letras); GAG 3: Atom gira el mapa para leerlo y, al girarlo, se le caen al suelo un tintero, un compás y un fósil."
+    },
+    {
+     "n": 14,
+     "marca": "rudbeck",
+     "es": "Unos años después, en Suecia, el profesor Olof Rudbeck fue más lejos: dedicó media vida y cuatro tomos a demostrar que la Atlántida era su propio país, con Uppsala como capital, y midió túmulos y colinas para probarlo, hasta que en 1702 un incendio quemó la ciudad y con ella casi todo el último tomo.",
+     "en": "A few years later, in Sweden, professor Olof Rudbeck went further: he spent half his life and four volumes trying to prove that Atlantis was his own country, with Uppsala as its capital, and he measured burial mounds and hills to prove it, until in 1702 a fire burned the city and, with it, almost all of the last volume.",
+     "visual": "E: Uppsala en 1679: la catedral de ladrillo con sus agujas, una colina con túmulos de hierba; Rudbeck (chibi, peluca larga y casaca) mide con sus ayudantes; GAG 4: la cinta de medir no se acaba nunca; al fondo, el resplandor de un incendio lejano en el cielo de la ciudad (de lejos, sin gente).",
+     "es_voz": "Unos años después, en Suecia, el profesor Olof Rudbeck fue más lejos: dedicó media vida y cuatro tomos a demostrar que la Atlántida era su propio país, con Úpsala como capital, y midió túmulos y colinas para probarlo, hasta que en mil setecientos dos un incendio quemó la ciudad y con ella casi todo el último tomo.",
+     "en_voz": "A few years later, in Sweden, professor Olof Rudbeck went further: he spent half his life and four volumes trying to prove that Atlantis was his own country, with Uppsala as its capital, and he measured burial mounds and hills to prove it, until in seventeen oh-two a fire burned the city and, with it, almost all of the last volume."
+    }
+   ],
+   "cartela": "1665"
+  },
+  {
+   "id": "af-cayce",
+   "estilo": "pixel",
+   "animo": "suspense",
+   "golpes": [
+    "bimini+0.6"
+   ],
+   "empieza_con": "cartela 1968",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 15,
+     "marca": "cayce",
+     "es": "El misterio más famoso viene de Estados Unidos, de un hombre de Kentucky que no había estudiado medicina ni historia: Edgar Cayce, al que llamaban el profeta dormido, daba consejos en trance, tumbado con los ojos cerrados, y en 1940 dijo que una parte de la Atlántida, a la que llamaba Poseidia y que en otras lecturas situaba en Bimini, en las Bahamas, volvería a salir del mar, y que había que esperarlo en el 68 y en el 69.",
+     "en": "The most famous mystery comes from the United States, from a man from Kentucky who had never studied medicine or history: Edgar Cayce, known as the sleeping prophet, gave readings in a trance, lying down with his eyes closed, and in 1940 he said that a part of Atlantis he called Poseidia, which other readings placed at Bimini, in the Bahamas, would rise from the sea again, and that it should be expected in '68 and '69.",
+     "visual": "J y F: una habitación de los años cuarenta: Edgar Cayce (chibi, traje y gafas redondas) tumbado en un diván con los ojos cerrados y una taquígrafa que apunta; sobre él, como un sueño, un mapa del Caribe con una isla que se enciende cerca de Florida.",
+     "acto": true,
+     "es_voz": "El misterio más famoso viene de Estados Unidos, de un hombre de Kentóki que no había estudiado medicina ni historia: Édgar Quéisi, al que llamaban el profeta dormido, daba consejos en trance, tumbado con los ojos cerrados, y en mil novecientos cuarenta dijo que una parte de la Atlántida, a la que llamaba Poséidia y que en otras lecturas situaba en Bímini, en las Bahamas, volvería a salir del mar, y que había que esperarlo en el sesenta y ocho y en el sesenta y nueve.",
+     "en_voz": "The most famous mystery comes from the United States, from a man from Kentucky who had never studied medicine or history: Edgar Casey, known as the sleeping prophet, gave readings in a trance, lying down with his eyes closed, and in nineteen forty he said that a part of Atlantis he called Poseidia, which other readings placed at Bimini, in the Bahamas, would rise from the sea again, and that it should be expected in sixty-eight and sixty-nine."
+    },
+    {
+     "n": 16,
+     "marca": "bimini",
+     "es": "Cayce murió en 1945, y en septiembre de 1968, unos buceadores que nadaban frente a Bimini vieron bajo el agua una hilera de grandes bloques de piedra, casi rectangulares, que parecían una carretera o una muralla, y enseguida corrió la voz de que la profecía se había cumplido.",
+     "en": "Cayce died in 1945, and in September 1968, divers swimming off Bimini spotted under the water a long line of big, almost rectangular stone blocks that looked like a road or a wall, and word quickly spread that the prophecy had come true.",
+     "visual": "F: el mar turquesa de Bimini en 1968: una barca, buzos que se lanzan; bajo el agua, la hilera de bloques de piedra casi rectangulares que parece una carretera; golpe en «come true».",
+     "es_voz": "Quéisi murió en mil novecientos cuarenta y cinco, y en septiembre de mil novecientos sesenta y ocho, unos buceadores que nadaban frente a Bímini vieron bajo el agua una hilera de grandes bloques de piedra, casi rectangulares, que parecían una carretera o una muralla, y enseguida corrió la voz de que la profecía se había cumplido.",
+     "en_voz": "Casey died in nineteen forty-five, and in September nineteen sixty-eight, divers swimming off Bimini spotted under the water a long line of big, almost rectangular stone blocks that looked like a road or a wall, and word quickly spread that the prophecy had come true."
+    },
+    {
+     "n": 17,
+     "marca": "imagina",
+     "es": "Imagina nadar sobre ellos, en esa agua turquesa, con los bloques alineados uno tras otro durante cientos de metros, y pensar que estás encima de la Atlántida.",
+     "en": "Imagine swimming over them in that turquoise water, the blocks lined up one after another for hundreds of meters, and thinking you're right on top of Atlantis.",
+     "visual": "F: bajo el agua, Atom nada sobre la hilera de bloques que se pierde a lo lejos, con peces, rayos de sol y arena."
+    },
+    {
+     "n": 18,
+     "marca": "fijate",
+     "es": "Y fíjate en lo que dijeron los geólogos cuando la estudiaron: es roca de playa, arena que el agua cementa en una losa, y con el tiempo esa losa se agrieta en bloques casi rectangulares, como pasa hoy en muchas playas, y el mar, al llevarse la arena de debajo, los dejó asentados en hilera. Así que la fecha de la profecía acertó, pero lo que apareció fue una playa antigua, partida como un suelo de baldosas.",
+     "en": "And notice what the geologists said once they studied it: it's beachrock, sand that the water cements into a slab, and over time that slab cracks into almost rectangular blocks, as it does on many beaches today, and when the sea washed away the sand beneath, the blocks settled in a line. So the date of the prophecy was right, but what turned up was an ancient beach, split like a tiled floor.",
+     "visual": "J: Atom en su estudio: GAG 5, dormido sobre la mesa, un despertador suena y se despierta con un papel pegado a la cara; en la pizarra, una losa de arena que se cementa y con el tiempo se agrieta en bloques casi rectangulares; el mar se lleva la arena de debajo y los bloques se asientan en hilera, como baldosas."
+    }
+   ],
+   "cartela": "1968"
+  },
+  {
+   "id": "af-cristales",
+   "estilo": "pixel",
+   "animo": "misterio",
+   "golpes": [],
+   "empieza_con": "cartela 1974",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 19,
+     "marca": "cristales",
+     "es": "De las lecturas de Cayce salió otra leyenda: la de unos cristales enormes con los que los atlantes sacaban energía del sol, y que se habrían hundido con la isla.",
+     "en": "Out of Cayce's readings came another legend: giant crystals that the Atlanteans used to draw power from the sun, which supposedly sank along with the island.",
+     "visual": "G: bajo el mar, un cristal enorme y facetado que brilla en el fondo junto a unas columnas caídas (la leyenda, con un borde de sueño); un rayo de sol baja hasta él.",
+     "acto": true,
+     "es_voz": "De las lecturas de Quéisi salió otra leyenda: la de unos cristales enormes con los que los atlantes sacaban energía del sol, y que se habrían hundido con la isla.",
+     "en_voz": "Out of Casey's readings came another legend: giant crystals that the Atlanteans used to draw power from the sun, which supposedly sank along with the island."
+    },
+    {
+     "n": 20,
+     "marca": "triangulo",
+     "es": "Y en 1974, cuando el Triángulo de las Bermudas se puso de moda, el escritor Charles Berlitz unió las dos cosas, y nació la idea de que esos cristales, todavía encendidos en el fondo del mar, hacían que barcos y aviones se perdieran. Pero ni las aseguradoras ni la Guardia Costera han visto en esa zona más accidentes que en otros mares igual de transitados.",
+     "en": "And in 1974, when the Bermuda Triangle became a craze, the writer Charles Berlitz put the two together, and the idea was born that those crystals, still glowing on the seafloor, made ships and planes disappear. But neither insurers nor the Coast Guard have found more accidents in that area than in other seas just as busy.",
+     "visual": "G: el mar de noche entre Florida, Bermudas y Puerto Rico (un triángulo de luces de faro, sin letras); un barco pasa tranquilo; GAG 6: la brújula de Atom gira sin parar hasta que sale volando de su mano; corte a un mapa con muchos barcos en otros mares igual de transitados.",
+     "es_voz": "Y en mil novecientos setenta y cuatro, cuando el Triángulo de las Bermudas se puso de moda, el escritor Chárls Bérlits unió las dos cosas, y nació la idea de que esos cristales, todavía encendidos en el fondo del mar, hacían que barcos y aviones se perdieran. Pero ni las aseguradoras ni la Guardia Costera han visto en esa zona más accidentes que en otros mares igual de transitados.",
+     "en_voz": "And in nineteen seventy-four, when the Bermuda Triangle became a craze, the writer Charles Berlitz put the two together, and the idea was born that those crystals, still glowing on the seafloor, made ships and planes disappear. But neither insurers nor the Coast Guard have found more accidents in that area than in other seas just as busy."
+    }
+   ],
+   "cartela": "1974"
+  },
+  {
+   "id": "af-sahara",
+   "estilo": "pixel",
+   "animo": "asombro",
+   "golpes": [],
+   "empieza_con": "cartela 2026",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 21,
+     "marca": "richat",
+     "es": "El misterio más nuevo lo trajo internet, y está tan lejos del mar como se puede estar: en Mauritania, en medio del Sahara, hay unos anillos de roca casi perfectos, de unos cuarenta kilómetros de ancho, que solo se aprecian bien desde el espacio, y desde hace unos años, en vídeos con millones de visitas, se repite que es la ciudad de anillos de Platón.",
+     "en": "The newest mystery came from the internet, and it's about as far from the sea as you can get: in Mauritania, in the middle of the Sahara, there's a set of almost perfect rock rings about forty kilometers across that you can only really see from space, and for years now, videos with millions of views have claimed it's Plato's ring city.",
+     "visual": "H: el desierto de Mauritania visto desde el espacio: los anillos de roca casi perfectos; un satélite pasa; corte a una pantalla de móvil con un vídeo del Ojo (sin texto) que suma corazones.",
+     "acto": true
+    },
+    {
+     "n": 22,
+     "marca": "fijate",
+     "es": "Y fíjate cómo se forman esos anillos, porque no hace falta ninguna ciudad: es una cúpula de roca que el suelo empujó hacia arriba, y durante millones de años el agua y el viento fueron gastando sus capas, unas más duras y otras más blandas, hasta dejar los anillos, como cuando cortas una cebolla por la mitad. Por eso no hay ni un muro, ni una herramienta, ni un resto de nadie.",
+     "en": "And notice how those rings form, because no city is needed: it's a dome of rock that the ground pushed upward, and over millions of years water and wind wore down its layers, some harder and some softer, until only the rings were left, like slicing an onion in half. That's why there isn't a single wall, tool or trace of anyone.",
+     "visual": "J y H: Atom en su estudio corta una cebolla por la mitad y enseña sus anillos; corte al desierto: una cúpula de roca sube del suelo y el viento y el agua la van gastando capa a capa hasta dejar los anillos."
+    }
+   ],
+   "cartela": "2026"
+  },
+  {
+   "id": "af-santorini",
+   "estilo": "pixel",
+   "animo": "epico",
+   "golpes": [],
+   "empieza_con": "cartela 1967",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 23,
+     "marca": "santorini",
+     "es": "Y luego está la candidata que más se parece, y esta vez sí hubo una catástrofe de verdad: Santorini, en el mar Egeo, es una isla en forma de anillo alrededor de un mar interior, y hace unos tres mil seiscientos años su volcán estalló en una de las mayores erupciones que ha visto la humanidad, y el centro de la isla se hundió en el mar.",
+     "en": "And then there's the candidate that fits best, and this time there really was a catastrophe: Santorini, in the Aegean Sea, is a ring-shaped island around an inner sea, and about three thousand six hundred years ago its volcano exploded in one of the biggest eruptions humanity has ever seen, and the heart of the island collapsed into the sea.",
+     "visual": "I: Santorini hace unos tres mil seiscientos años: la isla en anillo alrededor de su mar interior, y el volcán del centro que estalla y se hunde en el mar con una columna enorme de ceniza (de lejos); barcos que se alejan a tiempo.",
+     "acto": true
+    },
+    {
+     "n": 24,
+     "marca": "akrotiri",
+     "es": "En 1967, el arqueólogo Spyridon Marinatos empezó a excavar en Akrotiri y encontró bajo la ceniza una ciudad entera de la Edad del Bronce, hermana de los minoicos de Creta, con casas de dos y tres pisos, paredes pintadas con barcos, delfines y golondrinas, y lo más sorprendente: casi no había cuerpos, porque sus habitantes se habían ido a tiempo.",
+     "en": "In 1967, archaeologist Spyridon Marinatos began digging at Akrotiri and found under the ash an entire Bronze Age city, a sister of Minoan Crete, with houses two and three stories high, walls painted with ships, dolphins and swallows, and the most surprising part: there were almost no bodies, because its people had left in time.",
+     "visual": "I: Akrotiri en 1967: Marinatos (chibi, sombrero y camisa de trabajo) y sus excavadores sacan a la luz casas de dos y tres pisos bajo la ceniza; un fresco de barcos, delfines y golondrinas aparece en una pared; las calles, vacías.",
+     "es_voz": "En mil novecientos sesenta y siete, el arqueólogo Spyridon Marinatos empezó a excavar en Akrotíri y encontró bajo la ceniza una ciudad entera de la Edad del Bronce, hermana de los minoicos de Creta, con casas de dos y tres pisos, paredes pintadas con barcos, delfines y golondrinas, y lo más sorprendente: casi no había cuerpos, porque sus habitantes se habían ido a tiempo.",
+     "en_voz": "In nineteen sixty-seven, archaeologist Spyridon Marinatos began digging at Akrotiri and found under the ash an entire Bronze Age city, a sister of Minoan Crete, with houses two and three stories high, walls painted with ships, dolphins and swallows, and the most surprising part: there were almost no bodies, because its people had left in time."
+    },
+    {
+     "n": 25,
+     "marca": "historiadores",
+     "es": "Algunos arqueólogos creen que el recuerdo de esa isla en anillo que el mar se tragó pudo llegar, muy cambiado, hasta Egipto y hasta Platón, aunque nadie ha podido demostrarlo, y la mayoría de los historiadores piensa que Platón se la inventó.",
+     "en": "Some archaeologists think the memory of that ring-shaped island swallowed by the sea may have reached Egypt and Plato, greatly changed, although no one has been able to prove it, and most historians think Plato simply made it up.",
+     "visual": "I y B: un barco egipcio que llega a un puerto con un rollo; corte a la Academia: Platón escuchando a un viajero; en el rollo, la isla en anillo se transforma en la ciudad de los anillos."
+    }
+   ],
+   "cartela": "1967"
+  },
+  {
+   "id": "af-cierre",
+   "estilo": "pixel",
+   "animo": "cierre",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 26,
+     "marca": "acuerdas",
+     "es": "¿Te acuerdas de Platón, escribiendo en su patio de Atenas? Él usó la Atlántida para contar algo: un imperio rico y soberbio que quiso conquistarlo todo y fue vencido por una Atenas antigua, pequeña y justa, la ciudad ideal con la que soñaba, y después el mar se las tragó a las dos.",
+     "en": "Remember Plato, writing in his courtyard in Athens? He used Atlantis to say something: a rich, arrogant empire that tried to conquer everything and was defeated by an ancient Athens, small and just, the ideal city he dreamed of, and then the sea swallowed them both.",
+     "visual": "B y A: otra vez Platón en su patio de Atenas, escribiendo; en el rollo, una Atenas antigua y pequeña vence a un imperio enorme y soberbio; corte a la ciudad de los anillos de lejos, cubierta por la ola en la noche (el mar se traga a las dos).",
+     "acto": true
+    },
+    {
+     "n": 27,
+     "marca": "respuesta",
+     "es": "Así que, si me preguntas cómo puede dejar tantas pistas una isla que quizá nunca existió, la respuesta es que las pistas las pusimos nosotros: cada época buscó su Atlántida donde quería encontrarla, y en el camino encontró un metal antiguo, una playa partida, unos anillos de roca y una ciudad de verdad bajo la ceniza.",
+     "en": "So if you ask me how an island that may never have existed can leave so many clues, the answer is that we're the ones who left them: every age looked for its Atlantis where it wanted to find it, and along the way it found an ancient metal, a cracked beach, rings of rock and a real city under the ash.",
+     "visual": "J: en el estudio, sobre la mesa, Atom coloca en fila un lingote, un trozo de roca de playa, una piedra del desierto y una vasija de Akrotiri, junto a la pecera; la maqueta de la ciudad ya está entera bajo el agua."
+    },
+    {
+     "n": 28,
+     "marca": "pregunta",
+     "es": "Y ahora te pregunto yo: de todos estos misterios, ¿cuál te ha sorprendido más? Te leo en los comentarios.",
+     "en": "And now let me ask you: out of all these mysteries, which one surprised you the most? I'll read you in the comments.",
+     "visual": "J: GAG 7: un pececito nada por el templo de la maqueta en la pecera; Atom, apoyado en la pecera, mira a cámara."
+    }
+   ]
+  }
+ ]
+}
