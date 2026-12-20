@@ -53,9 +53,11 @@ const burbuja = (x, y, r = 1) => { x = Math.round(x); y = Math.round(y); if (r <
 // EL BORDE DE SUEÑO (lo que es leyenda o profecía): las esquinas se doran en una trama fina, con motas de oro que flotan
 // por el borde; la zona de Atom y la barra del año quedan en el oro oscuro y tranquilo
 let SM = null;
-const sueno = (t, oro = K('#d8a840')) => {
+const sueno = (t, oro = K('#c89838')) => {
   if (!SM) { SM = []; for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const ex = Math.min(x, 319 - x), ey = Math.min(y, 179 - y), dd = Math.min(ex / 44, ey / 28, Math.hypot(ex / 70, ey / 44)); const w = 1 - Math.min(1, dd); if (w > 0.03) SM.push(y * 320 + x, w); } }
-  const B = R.buf; for (let i = 0; i < SM.length; i += 2) { const p = SM[i], w = SM[i + 1], x = p % 320, y = (p / 320) | 0; B[p] = mez(B[p], w > 0.7 && bay(x, y) < 0.5 ? K('#5a3a1a') : oro, Math.min(0.82, w * w * 1.3 + (w * 0.4 > bay(x, y) ? 0.08 : 0))); }
+  const B = R.buf; for (let i = 0; i < SM.length; i += 2) { const p = SM[i], w = SM[i + 1], x = p % 320, y = (p / 320) | 0;
+    const calma = (x >= 272 && y <= 48) || (x >= 14 && x <= 176 && y <= 22);
+    B[p] = mez(B[p], calma ? K('#b08838') : w > 0.6 && bay(x, y) < 0.5 ? K('#a87a30') : w > 0.3 && bay(x, y) < 0.25 ? K('#e8c060') : oro, Math.min(0.85, w * w * 1.35)); }
   for (let k = 0; k < 30; k++) { const ang = hh(k, 1, 7) * TAU + t * 0.12 * (k % 2 ? 1 : -1), rr = 0.93 + hh(k, 2, 7) * 0.08, x = 160 + Math.cos(ang) * 158 * rr, y = 90 + Math.sin(ang) * 88 * rr;
     if ((x > 270 && y < 48) || (x < 176 && y < 22)) continue; const on = Math.sin(t * 3 + k * 1.3) > 0.2; ps(x, y, on ? K('#fff4b0') : K('#e8c060')); if (on && k % 3 === 0) { ps(x - 1, y, K('#f0d070')); ps(x + 1, y, K('#f0d070')); ps(x, y - 1, K('#f0d070')); ps(x, y + 1, K('#f0d070')); } } };
 // un actor girado: el reparto se pinta de pie en un búfer aparte y se copia girado. modo 'boca' (tumbado boca arriba,
@@ -195,7 +197,7 @@ const p5 = (t) => {
   }
   // las hojas del calendario que pasan volando (de colores, sin números) mientras la barra corre hasta 1968
   const hu = tramo(t, expect - 0.2, P6 - 0.1);
-  if (hu > 0 && hu < 1) for (let k = 0; k < 16; k++) { const f = hu * 2.4 - k * 0.09; if (f < 0 || f > 1.3) continue; const x = Math.round(340 - f * 400 + (k % 3) * 11), y = Math.round(50 + (k * 23) % 40 + Math.sin(t * 5 + k) * 6 - f * 14), w = Math.sin(t * 9 + k) > 0;
+  if (hu > 0 && hu < 1) for (let k = 0; k < 16; k++) { const f = hu * 1.5 - k * 0.04; if (f < 0 || f > 1.15) continue; const x = Math.round(340 - f * 400 + (k % 3) * 11), y = Math.round(50 + (k * 23) % 40 + Math.sin(t * 5 + k) * 6 - f * 14), w = Math.sin(t * 9 + k) > 0;
     const col = [K('#f4f0e4'), K('#f8d8d0'), K('#d8e8f8'), K('#f4ecc0')][k % 4]; R.poligono([[x, y], [x + 11, y + (w ? -3 : 1)], [x + 12, y + 10], [x + 1, y + 11]], K('#3a2a3a')); R.poligono([[x + 1, y + 1], [x + 10, y + (w ? -2 : 2)], [x + 11, y + 9], [x + 2, y + 10]], col);
     R.linea(x + 1, y + 1, x + 10, y + (w ? -2 : 2), K('#c83a2a')); R.linea(x + 1, y + 2, x + 10, y + (w ? -1 : 3), K('#c83a2a')); for (let q = 0; q < 3; q++) ps(x + 3 + q * 3, y + 5 + (w ? -1 : 1) + q % 2, K('#a8a090')); }
   for (let k = 0; k < 3; k++) gaviota(((k * 110 + t * 14) % 360) - 20, 40 + k * 12 + Math.sin(t + k) * 3, t, k);
@@ -395,8 +397,8 @@ const q3 = (t) => {
   for (let x = 0; x < 320; x++) { const yy = ya + Math.round(Math.sin(x * 0.15 + t * 3) * 2); for (let y = ORI; y <= yy; y++) if (bay(x, y) < 0.55 && (y < 143 || y > 160 || ((x + 2) % 46 < 44))) R.pset(x, y, mez(R.pget(x, y), K('#7ad8e0'), 0.45)); ps(x, yy, K('#ffffff')); if ((x + Math.floor(t * 8)) % 3 === 0) ps(x, yy - 1, K('#e8fbff')); }
   for (const [x0, y0, w] of losas) if (sube > 0.6) for (let x = x0 + 1; x < x0 + w; x += 3) ps(x, y0 - 4, K('#ffffff'));
   // la niña que salta de bloque en bloque
-  const hu = tramo(t, Q3 + 0.3, Q4 - 0.3), kk = Math.min(4, Math.floor(hu * 5)), fr = (hu * 5) % 1;
-  const [xa, ya0, wa] = losas[1 + kk], [xb, , wb] = losas[Math.min(6, 2 + kk)], nx = Math.round(lerp(xa + wa / 2 - 7, xb + wb / 2 - 7, hu >= 1 ? 0 : ease(fr)));
+  const hu = tramo(t, Q3 + 0.3, Q4 - 0.3), kk = Math.min(3, Math.floor(hu * 4)), fr = hu >= 1 ? 1 : (hu * 4) % 1;
+  const [xa, ya0, wa] = losas[1 + kk], [xb, , wb] = losas[Math.min(6, 2 + kk)], nx = Math.round(lerp(xa + wa / 2 - 7, xb + wb / 2 - 7, ease(fr)));
   R.actor(EL.ninaParqueAM, nx, ya0 - 1, t, { dir: 1, salto: hu > 0 && hu < 1 ? Math.round(Math.sin(fr * Math.PI) * 9) : 0, sonrisa: true, brazos: hu > 0 && hu < 1 && fr > 0.2 && fr < 0.8 });
   // un cangrejo que corre de lado por la arena
   { const cx = Math.round(lerp(300, 150, tramo(t, Q3, Q4))), cy = 166 + (Math.floor(t * 8) % 2); R.rect(cx, cy, cx + 5, cy + 2, K('#d84a2a')); ps(cx + 1, cy - 1, K('#1a1a1a')); ps(cx + 4, cy - 1, K('#1a1a1a')); for (let l = 0; l < 3; l++) { ps(cx - 1, cy + 1 + (l % 2), K('#a83a1a')); ps(cx + 6, cy + 1 + (l % 2), K('#a83a1a')); } }
@@ -445,16 +447,16 @@ const q5 = (t) => {
     for (let k = 0; k < 16; k++) { const x = Math.round(hh(k, 4, 113) * 320), y = Math.round(hh(k, 5, 113) * 180), r = 2 + (k % 3); R.disco(x + 1, y + 1, r, K('#a08a62')); R.disco(x, y, r, k % 2 ? K('#9a6a5a') : K('#8a7a9a')); ps(x - 1, y - 1, K('#d8b8a8')); ps(x + 1, y, K('#6a4a4a')); }
     // las palmas de un cayo abajo a la izquierda, vistas desde arriba
     for (const [px, py] of [[16, 168], [40, 176], [6, 150]]) { for (let k = 0; k < 7; k++) { const a2 = k / 7 * TAU + px; R.linea(px, py, Math.round(px + Math.cos(a2) * 9), Math.round(py + Math.sin(a2) * 7), K('#2a6a2a')); R.linea(px + 1, py, Math.round(px + 1 + Math.cos(a2) * 7), Math.round(py + Math.sin(a2) * 5), K('#4a8a3a')); } R.disco(px, py, 1, K('#6a4a2a')); }
-    for (const [x, y, w, hgt, ang] of HILERA) bloqueArriba(x, y, w, hgt, ang, K('#bcae8c'), K('#5e5442'), K('#4a4234'), K('#d8ccaa'));
+    for (const [x, y, w, hgt, ang] of HILERA) bloqueArriba(x, y, w, hgt, ang, K('#b4a684'), K('#4a4234'), K('#2e2a22'), K('#e0d4b2'));
     for (const [x, y, w, hgt, ang] of HILERA) for (let q = 0; q < 7; q++) { const u = hh(x, q, 114) * (w - 2) + 1, v = hh(q, y, 114) * (hgt - 2) + 1; ps(x + u * Math.cos(ang) - v * Math.sin(ang), y + u * Math.sin(ang) + v * Math.cos(ang), q % 2 ? K('#8a7e64') : K('#6a8a4a')); }
   });
   // EL AGUA por encima (se retira hacia arriba a la derecha en «ancient beach»): turquesa que se ahonda, cáusticas
   // en red que se mueven y destellos de olas
   const B = R.buf;
   for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const fondo = x * 0.4 + (180 - y) * 0.6; if (fondo < lim) continue; const pr = prof(x, y), borde = Math.min(1, (fondo - lim) / 30), p = y * 320 + x;
-    const net = Math.abs(Math.sin(x * 0.21 + t * 1.3 + Math.sin(y * 0.17)) + Math.sin(y * 0.24 - t * 1.1 + Math.sin(x * 0.13))) < 0.16;
+    const net = Math.abs(Math.sin(x * 0.21 + t * 1.3 + Math.sin(y * 0.17)) + Math.sin(y * 0.24 - t * 1.1 + Math.sin(x * 0.13))) < 0.09;
     const agua = pr > 0.66 ? K('#1e7aa8') : pr > 0.33 ? (bay(x, y) < (pr - 0.33) * 3 ? K('#1e7aa8') : K('#2aa4bc')) : (bay(x, y) < pr * 3 ? K('#2aa4bc') : K('#48ccc8'));
-    B[p] = mez(B[p], agua, (0.35 + pr * 0.5) * borde); if (net && pr < 0.8) B[p] = mez(B[p], K('#e8fcff'), 0.45 * borde); }
+    B[p] = mez(B[p], agua, (0.22 + pr * 0.42) * borde); if (net && pr < 0.75) B[p] = mez(B[p], K('#e8fcff'), 0.28 * borde); }
   for (let k = 0; k < 40; k++) { const x = Math.round((hh(k, 1, 119) * 340 + t * 5) % 340) - 10, y = Math.round(hh(k, 2, 119) * 180); if (x * 0.4 + (180 - y) * 0.6 > lim + 20 && Math.sin(t * 4 + k) > 0) { ps(x, y, K('#ffffff')); ps(x + 1, y, K('#c8f4f8')); } }
   // la orilla de la playa antigua: la espuma que avanza y retrocede, y la arena mojada detrás
   if (seco > 0) for (let y = 0; y < 180; y++) { const xx = Math.round((lim - (180 - y) * 0.6) / 0.4) + Math.round(Math.sin(y * 0.3 + t * 3) * 2); for (let k = -10; k < 0; k++) if (bay(xx + k, y) < 0.5 + k / 20) R.pset(xx + k, y, mez(R.pget(xx + k, y), K('#8a7a58'), 0.3)); for (let k = 0; k < 4; k++) ps(xx + k, y, k === 1 || k === 2 ? K('#ffffff') : K('#d8f4f8')); }
@@ -468,7 +470,9 @@ const q5 = (t) => {
     R.poligono([[bx - 1, by + 7], [bx + 8, by - 1], [bx + 35, by - 1], [bx + 35, by + 15], [bx + 8, by + 15]], K('#2a2a32')); R.poligono([[bx, by + 7], [bx + 8, by], [bx + 34, by], [bx + 34, by + 14], [bx + 8, by + 14]], K('#f4f0e4'));
     R.rect(bx + 9, by + 2, bx + 32, by + 12, K('#c8a878')); for (let x = bx + 11; x < bx + 31; x += 3) R.linea(x, by + 2, x, by + 12, K('#a8885a')); R.rect(bx + 14, by + 3, bx + 24, by + 11, K('#3a6ab0')); for (let x = bx + 14; x < bx + 24; x += 4) R.rect(x, by + 3, x + 1, by + 11, K('#f4f0e4'));
     R.rect(bx + 26, by + 4, bx + 29, by + 10, K('#e8b830')); R.rect(bx + 35, by + 5, bx + 38, by + 9, K('#3a3a3a'));
-    for (const [dx, dy] of [[-30, 60], [-10, 82]]) { const hx = Math.round(bx + dx + 60 + Math.sin(t * 1.5 + dx) * 3), hy = by + dy; R.disco(hx, hy, 3, K('#1a1a22')); R.disco(hx - 1, hy - 1, 1, K('#3a3a46')); R.rect(hx - 1, hy + 3, hx + 1, hy + 9, K('#1a1a22')); for (let k = 0; k < 3; k++) { const q = (t * 1.2 + k * 0.33) % 1, r = Math.round(1 + q * 5); for (let a2 = 0; a2 < TAU; a2 += 0.6) ps(hx + 2 + Math.cos(a2) * r, hy - 3 + Math.sin(a2) * r, K('#e8fbff')); } } }
+    for (const [dx, dy] of [[-30, 60], [-10, 82]]) { const hx = Math.round(bx + dx + 60 + Math.sin(t * 1.5 + dx) * 3), hy = by + dy; R.rect(hx - 2, hy + 2, hx + 2, hy + 10, K('#1a1a22')); R.linea(hx - 2, hy + 3, hx - 6, hy - 1 + Math.round(Math.sin(t * 4 + dx)), K('#1a1a22')); R.linea(hx + 2, hy + 3, hx + 6, hy - 1 - Math.round(Math.sin(t * 4 + dx)), K('#1a1a22'));
+      const pat = Math.sin(t * 6 + dx) > 0 ? 1 : -1; R.rect(hx - 2, hy + 11, hx - 1, hy + 14 + pat, K('#e8c020')); R.rect(hx + 1, hy + 11, hx + 2, hy + 14 - pat, K('#e8c020')); R.rect(hx - 1, hy + 4, hx + 1, hy + 7, K('#e8b830'));
+      R.disco(hx, hy, 3, K('#1a1a22')); R.disco(hx, hy, 2, K('#3a2418')); ps(hx - 1, hy - 2, K('#a8d4ec')); ps(hx + 1, hy - 2, K('#a8d4ec')); for (let k = 0; k < 3; k++) { const q = (t * 1.2 + k * 0.33) % 1, r = Math.round(1 + q * 5); for (let a2 = 0; a2 < TAU; a2 += 0.6) ps(hx + 2 + Math.cos(a2) * r, hy - 3 + Math.sin(a2) * r, K('#e8fbff')); } } }
   // en la playa antigua: las huellas de un ave que corre por la orilla
   if (seco > 0.6) { const f = tramo(t, ancient + 0.6, Q5 + 6.8); for (let k = 0; k < Math.round(f * 14); k++) { const x = 70 + k * 7, y = 118 - k * 4 + (k % 2) * 3; ps(x, y, K('#8a7a58')); ps(x - 1, y + 1, K('#8a7a58')); ps(x + 1, y + 1, K('#8a7a58')); }
     const k2 = Math.round(f * 14), x = 70 + k2 * 7, y = 112 - k2 * 4; R.disco(x, y, 2, K('#f4f4f0')); ps(x + 2, y - 1, K('#e8a030')); ps(x - 1, y - 1, K('#5a6470')); }

@@ -199,7 +199,7 @@ const sombraArena = (x, y, w, u) => { for (let i = -w; i <= w; i++) for (let j =
 const p2 = (t) => {
   T.gela(R, t, { lingotes: 0.12 });
   const uA = ease(tramo(t, @5.3@, @8.5@)), uB = ease(tramo(t, @5.7@, @9.0@)), flo = (k) => ri(Math.sin(t * 1.8 + k) * 1.2);
-  const xA = ri(lerp(176, 96, uA)), yA = ri(lerp(34, 156, uA)) + flo(0), xB = ri(lerp(240, 224, uB)), yB = ri(lerp(40, 158, uB)) + flo(2);
+  const xA = ri(lerp(200, 96, uA)), yA = ri(lerp(52, 156, uA)) + flo(0), xB = ri(lerp(244, 224, uB)), yB = ri(lerp(56, 158, uB)) + flo(2);
   const hallan = t > @9.55@;
   sombraArena(xA + 7, 161, 6, Math.max(0, 1 - (156 - yA) / 50) * 0.8); sombraArena(xB + 7, 162, 6, Math.max(0, 1 - (158 - yB) / 50) * 0.8);
   const rA = R.actor(EL.buzoGelaAF, xA, yA, t, { dir: 1, dedo: hallan && t < @10.7@, sorpresa: hallan, sostiene: hallan ? undefined : [xA + 19, yA - 15] });
@@ -358,7 +358,7 @@ const p6 = (t) => {
   R.rect(222, 48, 223, 100, hex('#9aa0aa')); for (let i = 0; i < 18; i++) { const w = ri(Math.sin(t * 6 - i * 0.5) * 1.3); for (let j = 0; j <= 11; j++) { if (i > 13 && Math.abs(j - 5.5) < (i - 13) * 1.3) continue; R.pset(224 + i, 50 + j + w, j === 0 || j === 11 ? K : i >= 9 ? hex('#2a5ab0') : hex('#f4f4f0')); } }
   // la fotógrafa, detrás de la nevera; el patrón y el buzo a los lados
   const sube = t > @29.5@ && t < @30.5@, fz = t > @30.0@ && t < @30.12@, real = t > @30.65@;
-  const rf = R.actor(EL.fotografaEN, 152, 154, t, { dir: -1, sostiene: sube ? [148, 128] : undefined, sorpresa: real });
+  const rf = R.actor(EL.fotografaEN, 170, 150, t, { dir: -1, sostiene: sube ? [166, 124] : undefined, sorpresa: real });
   if (sube) { const [cx, cy] = rf.mano; R.rect(cx - 5, cy - 4, cx + 1, cy + 1, K); R.rect(cx - 4, cy - 3, cx, cy, hex('#3a3a44')); R.disco(cx - 6, cy - 1, 2, K); if (fz) { R.disco(cx - 3, cy - 6, 3, BL); for (let r = 3; r < 9; r++) { ac(cx - 3 + r, cy - 6, BL, 0.8); ac(cx - 3 - r, cy - 6, BL, 0.8); ac(cx - 3, cy - 6 - r, BL, 0.8); } } }
   // la nevera azul con la toalla mojada encima
   for (let i = -24; i <= 24; i++) ac(160 + i, 172, K, 0.35);
@@ -367,14 +367,14 @@ const p6 = (t) => {
   for (let x = 142; x < 178; x += 4) R.pset(x, 146, hex('#c8c0b0'));
   // el lingote se posa en la toalla (lo deja el buzo) y brilla en «real»
   const pon = ease(tramo(t, @27.8@, @28.4@));
-  const rb = R.actor(EL.buzoGelaAF, 108, 174, t, { dir: 1, sostiene: pon < 1 ? [ri(lerp(132, 150, pon)), ri(lerp(150, 146, pon))] : undefined, sorpresa: real });
-  const lx = pon < 1 ? rb.mano[0] + 6 : 160, ly = pon < 1 ? rb.mano[1] + 1 : 145;
+  const rb = R.actor(EL.buzoGelaAF, 108, 174, t, { dir: 1, sostiene: pon < 1 ? [ri(lerp(132, 146, pon)), ri(lerp(150, 146, pon))] : undefined, sorpresa: real });
+  const lx = pon < 1 ? rb.mano[0] + 6 : 154, ly = pon < 1 ? rb.mano[1] + 1 : 145;
   T.c_lingote(R, lx, ly, t, { escala: 2.2, ang: 0, sinSombra: pon < 1, brillo: real ? Math.min(1, (t - @30.65@) * 3) * 0.9 : 0 });
   // gotas que caen del lingote y de la toalla
   for (let k = 0; k < 5; k++) { const u = (t * 1.2 + k * 0.23) % 1, x = 142 + k * 9; R.pset(x, ri(154 + u * 16), hex('#bfe6f6')); }
   R.actor(EL.buzo68bAF, 198, 176, t, { dir: -1, habla: t < @28.6@ && Math.sin(t * 7) > 0, sorpresa: real });
   // «everyone wonders»: un «?» para cada uno, uno detrás de otro
-  for (const [qx, qy, t0] of [[202, 136, @28.75@], [156, 116, @29.05@], [112, 134, @29.35@]]) { const p = tramo(t, t0, t0 + 0.2); if (p > 0 && !real) R.icono('?', qx, ri(qy - p * 3 + Math.sin(t * 4 + qx) * 0.8), BL, K, 2); }
+  for (const [qx, qy, t0] of [[202, 136, @28.75@], [176, 112, @29.05@], [112, 134, @29.35@]]) { const p = tramo(t, t0, t0 + 0.2); if (p > 0 && !real) R.icono('?', qx, ri(qy - p * 3 + Math.sin(t * 4 + qx) * 0.8), BL, K, 2); }
 };
 
 // ═══ 7 · J2, la mesa del estudio: GAG 2, el imán ═══
@@ -502,11 +502,11 @@ const fondo10 = (k) => fijo('f10' + k, () => {
   const tinta = hex('#2a1e18'), roja = hex('#a8402a');
   for (let i = 0; i < 4; i++) for (let a = 0; a < 6.28; a += 0.05) R.pset(ri(78 + Math.cos(a) * (24 - i * 6)), ri(88 + Math.sin(a) * (24 - i * 6) * 0.75), i % 2 ? roja : tinta);
   R.rect(76, 85, 80, 88, tinta); R.linea(78, 112, 78, 106, tinta);
-  for (let r = 0; r < 4; r++) for (let x = 112; x < 128; x++) R.pset(x, ri(60 + r * 20 + Math.sin(x * 0.8) * 1.5), tinta);
+  for (let r = 0; r < 4; r++) for (let x = 110; x < 130; x++) if ((x % 7) !== 0 && hh(ri(x / 5), r, 68) > 0.2) { R.pset(x, 62 + r * 18, tinta); if (x % 3 === 0) R.pset(x, 61 + r * 18, tinta); }
 });
 const p10 = (t) => {
   // el rollo se desenrolla hacia la derecha al empezar el plano
-  const ab = ease(tramo(t, @47.45@, @48.3@)), rx = ri(lerp(118, 288, ab));
+  const ab = ease(tramo(t, @47.35@, @48.2@)), rx = ri(lerp(118, 288, ab));
   fondo10('rollo');
   if (rx < 288) { const M = CACHE['f10mesa'] || (fondo10('mesa'), CACHE['f10mesa']); fondo10('rollo'); for (let y = 44; y < 140; y++) for (let x = rx; x < 320; x++) R.pset(x, y, M[y * 320 + x]); }
   const tinta = hex('#2a1e18'), roja = hex('#a8402a');
@@ -515,16 +515,16 @@ const p10 = (t) => {
   rodillo(28); rodillo(rx);
   // el dibujo del lingote, en tinta roja, con sus rayos de brillo; se borra en «only a name» y queda un contorno de puntos
   const borra = tramo(t, @51.5@, @53.3@);
-  for (let x = 146; x <= 196; x++) for (let y = 78; y <= 102; y++) { if (x > rx - 4) continue; const top = y < 86, borde = x === 146 || x === 196 || y === 102 || (y === 78 && x > 150 && x < 192) || (top && Math.abs(x - 146 - (86 - y) * 0.5) < 0.6) || (top && Math.abs(x - 196 + (86 - y) * 0.5) < 0.6) || y === 86;
+  if (rx > 204) for (let x = 146; x <= 196; x++) for (let y = 78; y <= 102; y++) { const top = y < 86, borde = x === 146 || x === 196 || y === 102 || (y === 78 && x > 150 && x < 192) || (top && Math.abs(x - 146 - (86 - y) * 0.5) < 0.6) || (top && Math.abs(x - 196 + (86 - y) * 0.5) < 0.6) || y === 86;
     if (top && (x < 146 + (86 - y) * 0.5 || x > 196 - (86 - y) * 0.5)) continue;
     const dentro = !borde && ((x + y * 2) % 4 === 0); if (!borde && !dentro) continue;
     const se = hh(x, y, 65) < borra * 1.15; if (se && !(borde && (x + y) % 3 === 0)) continue; R.pset(x, y, se ? mez(roja, hex('#e8d4a6'), 0.45) : roja); }
   if (borra < 0.6 && rx > 210) for (const [a, b, c2, d] of [[172, 74, 176, 66], [182, 76, 190, 70], [160, 74, 156, 67]]) R.linea(a, b, c2, d, mez(roja, hex('#e8d4a6'), borra * 1.4));
   // la mano de Platón escribe (olas de tinta, sin letras) y luego se aparta
   const esc = tramo(t, @49.2@, @51.1@), va = ease(tramo(t, @51.1@, @51.9@));
-  for (let r = 0; r < 3; r++) { const f = Math.min(1, Math.max(0, esc * 3 - r)); const xe = ri(220 + 48 * f); for (let x = 220; x < xe; x++) if (x < rx - 4) R.pset(x, ri(72 + r * 16 + Math.sin(x * 0.9) * 1.6), tinta); }
+  for (let r = 0; r < 3; r++) { const f = Math.min(1, Math.max(0, esc * 3 - r)); const xe = ri(220 + 48 * f); for (let x = 220; x < xe; x++) if (x < rx - 4 && hh(ri(x / 6) + r * 9, 1, 66) > 0.22 && (x % 7) !== 0) { const y = ri(72 + r * 16 + (hh(ri(x / 6), r, 67) - 0.5) * 1.5); R.pset(x, y, tinta); if (x % 3 === 0) R.pset(x, y - 1, tinta); } }
   if (rx > 280 && va < 1) { const r = Math.min(2, Math.floor(esc * 3)), f = Math.min(1, Math.max(0, esc * 3 - r)), px = ri(220 + 48 * f + va * 60), py = ri(72 + r * 16 + Math.sin(t * 9) * 1.2 - va * 20);
-    T.brazo(R, px + 44, py + 34, px + 14, py + 4, '#f2ecda', -1, { puno: '#2a5aa8' });
+    T.brazo(R, px + 38, py + 28, px + 14, py + 4, '#f2ecda', -1, { puno: '#2a5aa8' });
     T.c_gagAF(R, px, py, t, { tipo: 'pluma', suelta: true, dir: -1, escala: 1.4, moja: 0.6 }); }
   // la lámpara de aceite (llama, halo y humo), el tintero, la tablilla de cera, la rama de olivo y la copa
   const fl = Math.sin(t * 11) + Math.sin(t * 7.3) * 0.5;
@@ -650,7 +650,7 @@ const p12 = (t) => {
   T.c_lingote(R, rm.mano[0] + 2, rm.mano[1] + 1, t, { escala: 1.2, sinSombra: true, fase: 0.2 });
 };
 
-const P2 = @5.05@, P3 = @10.85@, P4 = @17.35@, P5 = @22.2@, P6 = @27.7@, P7 = @31.6@, P8 = @35.45@, P9 = @40.25@, P10 = @47.4@, P11 = @53.95@, P12 = @58.8@;
+const P2 = @5.05@, P3 = @10.85@, P4 = @17.35@, P5 = @22.2@, P6 = @27.7@, P7 = @31.6@, P8 = @35.45@, P9 = @40.25@, P10 = @47.3@, P11 = @53.95@, P12 = @58.8@;
 const efectos = [[@3.3@, 'chof'], [@4.7@, 'chof'], [@5.6@, 'burbujas'], [@9.62@, 'pop'], [@18.4@, 'flash'], [@19.3@, 'flash'], [@20.05@, 'pop'],
   [@22.6@, 'burbujas'], [@25.6@, 'brillo'], [@27.05@, 'chof'], [@28.75@, 'pop'], [@30.0@, 'flash'], [@32.6@, 'golpecito'], [@33.8@, 'boing'],
   [@36.9@, 'lapiz'], [@39.15@, 'lapiz'], [@41.0@, 'pasos'], [@45.4@, 'golpecito'], [@47.5@, 'papel'], [@49.3@, 'lapiz'], [@54.55@, 'brillo'], [@58.0@, 'sello'], [@59.3@, 'vapor']];

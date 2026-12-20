@@ -159,8 +159,9 @@ const fondoArmario = () => {
   // las baldas, con su canto claro y la sombra que dejan debajo
   for (const y of [62, 118, 172]) { R.rect(16, y, 303, y + 5, H('#6a4428')); R.rect(16, y, 303, y, H('#a07048')); R.rect(16, y + 5, 303, y + 5, K); for (let x = 16; x < 304; x++) if (bay(x, y) < 0.6) { tiñe(x, y + 6, K, 0.4); tiñe(x, y + 7, K, 0.25); } }
   // balda de arriba: libros, la losa con el pez fósil, el coral rojo y un tarro alto
-  for (let i = 0; i < 6; i++) libroLomo(22 + i * 7, 30 + (i % 3) * 3, 61, 7, [H('#7a2a1a'), H('#2a4a6a'), H('#5a6a2a'), H('#6a3a5a'), H('#8a5a2a'), H('#3a3a5a')][i]);
-  R.poligono([[66, 61], [68, 48], [80, 46], [82, 61]], H('#5a3a20')); libroLomo(68, 52, 61, 14, H('#4a2a3a'));
+  for (let i = 0; i < 6; i++) libroLomo(66 + i * 7, 30 + (i % 3) * 3, 61, 7, [H('#7a2a1a'), H('#2a4a6a'), H('#5a6a2a'), H('#6a3a5a'), H('#8a5a2a'), H('#3a3a5a')][i]);
+  R.rect(112, 52, 132, 61, K); R.rect(113, 53, 131, 61, H('#7a4a2a')); R.rect(113, 53, 131, 54, H('#a07048')); R.rect(121, 56, 123, 58, H('#c8a040'));
+  R.poligono([[56, 61], [57, 56], [62, 56], [63, 61]], H('#5a3a20'));
   R.rect(150, 34, 204, 61, K); R.rect(151, 35, 203, 61, H('#c8b898')); for (let i = 0; i < 40; i++) R.pset(152 + ri(hs(i, 1) * 50), 36 + ri(hs(i, 2) * 24), H('#a89878'));
   { const cx = 176, cy = 48; R.linea(cx - 18, cy, cx + 14, cy, H('#6a5a48')); for (let i = -14; i <= 10; i += 3) { R.linea(cx + i, cy - 6 + Math.abs(i) * 0.15, cx + i, cy + 6 - Math.abs(i) * 0.15, H('#7a6a54')); } R.poligono([[cx + 14, cy], [cx + 20, cy - 6], [cx + 20, cy + 6]], H('#7a6a54')); R.disco(cx - 15, cy - 1, 2, H('#4a3a2a')); }
   for (let i = 0; i < 7; i++) { const a = -1.9 + i * 0.32; R.linea(230, 61, ri(230 + Math.cos(a) * 16), ri(61 + Math.sin(a) * 18), H('#c83a2a')); R.pset(ri(230 + Math.cos(a) * 16), ri(61 + Math.sin(a) * 18), H('#f87a5a')); }
@@ -191,12 +192,12 @@ const p3 = (t) => {
   { const f = 0.5 + 0.5 * Math.sin(t * 11) * Math.sin(t * 4.3); R.halo(18, 84, 22, [H('#4a2e18'), H('#6a4428'), H('#8a5a30')], 0.6 + f * 0.15); R.rect(15, 92, 21, 94, H('#c8a040')); R.rect(17, 86, 19, 91, H('#f0ece0')); R.disco(18, 83, 2, H('#ffd070')); R.pset(18, 81 - ri(f), H('#fff0c0')); }
   // la amonita: llega en la mano y se queda en la balda; luego se mece un poco
   const v = tramo(t, P3 + 0.25, tFosil - 0.1), w = tramo(t, tFosil + 0.15, tFosil + 0.95), puesta = t > tFosil;
-  const ax = puesta ? 116 : lerp(60, 116, v), ay = puesta ? 50 : lerp(210, 50, v * (2 - v));
+  const ax = puesta ? 42 : lerp(-20, 42, v * (2 - v)), ay = puesta ? 50 : lerp(80, 50, v);
   if (v > 0) { const bal = puesta ? Math.sin((t - tFosil) * 9) * Math.exp(-(t - tFosil) * 3) : 0;
     R.disco(ri(ax), ri(ay), 12, K); R.disco(ri(ax), ri(ay), 11, H('#b89a6a')); for (let a = 0; a < 18; a += 0.2) { const rr = 10 * Math.exp(-a * 0.13); R.pset(ri(ax + Math.cos(a + bal) * rr), ri(ay + Math.sin(a + bal) * rr), H('#7a5a3a')); if (a % 1 < 0.2) R.pset(ri(ax + Math.cos(a + bal) * rr * 0.9), ri(ay + Math.sin(a + bal) * rr * 0.9), H('#e8d0a0')); }
     if (puesta) for (let x = ri(ax) - 10; x <= ri(ax) + 12; x++) tiñe(x, 62, K, 0.3);
     if (t > tFosil && t < tFosil + 0.5) for (const [dx, dy] of [[-15, -10], [15, -12], [-14, 8], [16, 6]]) R.pset(ri(ax) + dx, ri(ay) + dy, H('#fff0a0')); }
-  if (v > 0 && w < 1) { const s = puesta ? 1 - w : 1, wx = lerp(-40, ax - 16, s), wy = lerp(220, ay + 14, s); T.brazo(R, wx - 50, wy + 90, wx, wy, '#1c1c24', 1, { codo: [wx - 34, wy + 40] }); }
+  if (v > 0 && w < 1) { const s = puesta ? 1 - w : 1, wx = lerp(-34, ax - 15, s), wy = lerp(70, ay + 5, s); T.brazo(R, wx - 40, wy + 18, wx, wy, '#1c1c24', 1); }
   // los clavos sueltos que saltan a la piedra imán, y la cadena que cuelga y oscila
   const im = tramo(t, tIman - 0.1, tIman + 0.35);
   for (let i = 0; i < 5; i++) { const x0 = 112 + i * 5, y0 = 115, x1 = 92 + (i - 2) * 4, y1 = 103 + (i % 2), e = Math.max(0, Math.min(1, im * 1.3 - i * 0.07)), x = lerp(x0, x1, e), y = lerp(y0, y1, e) - Math.sin(e * Math.PI) * 8;
@@ -399,7 +400,7 @@ const p6 = (t) => {
 };
 
 // ═══ 7 · GAG 3: ATOM GIRA EL MAPA ═══
-const tGira = r(0.6500) + 0.05, tGiraF = tGira + 2.0, tSecreto = r(0.8365), tNadie = r(0.9079);
+const tGira = r(0.6500) + 0.3, tGiraF = tGira + 2.0, tSecreto = r(0.8365), tNadie = r(0.9079);
 const p7 = (t) => {
   const g = tramo(t, tGira, tGiraF), gg = g * g * (3 - 2 * g);
   T.kircher(R, t, { camara: 'cerca', gira: gg });
@@ -583,8 +584,8 @@ const año = (t) => t < P2 ? 2026 : t < P8 ? 1665 : t < P11 ? 1679 : 1702;
 const efectos = [[tVuela1 + 0.05, 'whoosh'], [tLlega1, 'bip'], [tLlega2, 'bip'],
   [P2 + 0.4, 'pasos'], [tFosil, 'golpecito'], [tIman, 'tic'], [tMaq, 'maquina'],
   [P4 + 0.2, 'papel'], [tIsla, 'brillo'], [tNorte - 0.7, 'lapiz'], [tNorte + 0.05, 'tic'], [tPorque, 'pop'],
-  [tEgip, 'brillo'], [tPlat, 'pajaros'], [tSo + 0.1, 'oca'],
-  [tGira, 'whoosh'], [tGira + 1.1, 'chof'], [tGira + 1.4, 'golpecito'], [tGira + 1.7, 'toc'], [tSecreto, 'pop'],
+  [tEgip, 'brillo'], [tSo + 0.1, 'pajaros'],
+  [tGira, 'whoosh'], [tGira + 1.06, 'chof'], [tGira + 1.24, 'golpecito'], [tGira + 1.42, 'toc'],
   [P8 + 0.3, 'pasos'], [tTomos, 'golpecito'], [tAtl, 'brillo'], [tCap, 'brillo'], [tMide, 'carro'], [tCol, 'boing'],
   [tFuego, 'rafaga'], [tArde, 'campana'], [tTomo, 'viento']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10], [P11, p11]], { cartela: '1665', efectos, año });
