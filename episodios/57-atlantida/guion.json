@@ -306,7 +306,7 @@
    "estilo": "pixel",
    "animo": "epico",
    "golpes": [],
-   "empieza_con": "cartela 1967",
+   "empieza_con": "cartela 1600",
    "termina_con": "",
    "produccion": "",
    "frases": [
@@ -335,7 +335,7 @@
      "visual": "I y B: un barco egipcio que llega a un puerto con un rollo; corte a la Academia: Platón escuchando a un viajero; en el rollo, la isla en anillo se transforma en la ciudad de los anillos."
     }
    ],
-   "cartela": "1967"
+   "cartela": "1600"
   },
   {
    "id": "af-cierre",

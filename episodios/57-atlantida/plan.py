@@ -55,7 +55,7 @@ E = [
   ['H: el desierto de Mauritania visto desde el espacio: los anillos de roca casi perfectos; un satélite pasa; corte a una pantalla de móvil con un vídeo del Ojo (sin texto) que suma corazones.',
    'J y H: Atom en su estudio corta una cebolla por la mitad y enseña sus anillos; corte al desierto: una cúpula de roca sube del suelo y el viento y el agua la van gastando capa a capa hasta dejar los anillos.'],
   'asombro', []),
- ('af-santorini', '1967', 23, 25, ['santorini', 'akrotiri', 'historiadores'],
+ ('af-santorini', '1600', 23, 25, ['santorini', 'akrotiri', 'historiadores'],
   ['I: Santorini hace unos tres mil seiscientos años: la isla en anillo alrededor de su mar interior, y el volcán del centro que estalla y se hunde en el mar con una columna enorme de ceniza (de lejos); barcos que se alejan a tiempo.',
    'I: Akrotiri en 1967: Marinatos (chibi, sombrero y camisa de trabajo) y sus excavadores sacan a la luz casas de dos y tres pisos bajo la ceniza; un fresco de barcos, delfines y golondrinas aparece en una pared; las calles, vacías.',
    'I y B: un barco egipcio que llega a un puerto con un rollo; corte a la Academia: Platón escuchando a un viajero; en el rollo, la isla en anillo se transforma en la ciudad de los anillos.'],

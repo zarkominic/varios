@@ -75,7 +75,7 @@ const fijo = (k, f) => { if (!BUF[k]) { const b = R.nuevo(), prev = R.usar(b); f
 const capa = (k, f) => { if (!BUF[k]) { const b = R.nuevo(), prev = R.usar(b); f(); R.usar(prev); BUF[k] = b; } const c = BUF[k], B = R.buf; for (let i = 0; i < 57600; i++) if (c[i]) B[i] = c[i]; };
 const enAtom = (x, y) => x >= 270 && y <= 48;   // la esquina de Atom: ahí no pasa nada
 // degradado tramado de cols (arriba → abajo) entre y0 e y1
-const degradado = (y0, y1, cols, x0 = 0, x1 = 319) => { const n = cols.length - 1; for (let y = y0; y <= y1; y++) { const u = (y - y0) / Math.max(1, y1 - y0) * n, i = Math.min(n - 1, Math.floor(u)), f = u - i; for (let x = x0; x <= x1; x++) R.pset(x, y, f > (enAtom(x, y) ? 0.5 : bay(x, y)) ? cols[i + 1] : cols[i]); } };
+const degradado = (y0, y1, cols, x0 = 0, x1 = 319) => { const n = cols.length - 1; for (let y = y0; y <= y1; y++) { const u = (y - y0) / Math.max(1, y1 - y0) * n, i = Math.min(n - 1, Math.floor(u)), f = u - i; for (let x = x0; x <= x1; x++) { let c = f > bay(x, y) ? cols[i + 1] : cols[i]; const w = Math.min(1, Math.max(0, Math.min((x - 250) / 22, (62 - y) / 22))); if (w > 0) c = mez(c, mez(cols[i], cols[i + 1], f), w); R.pset(x, y, c); } } };
 // una nube de tres tonos (sombra, cuerpo, luz) con la base plana; la recorta la esquina de Atom
 const nube = (x, y, w, N, k) => { const hgt = w * 0.26, pts = [];
   for (let i = 0; i < 6; i++) pts.push([x + w * (0.1 + i * 0.16), y + hgt * (0.15 - 0.55 * Math.sin((i + 0.5) / 6 * Math.PI)) , hgt * (0.45 + hh(k, i, 9) * 0.45)]);
@@ -323,7 +323,7 @@ const murallasCapa = () => {
 };
 const p7 = (t) => {
   fijo('murCielo', () => degradado(0, 110, [hex('#4a3a7a'), hex('#8a5a8a'), hex('#d88a7a'), hex('#f8b878'), hex('#fff0c0')]));
-  nubes(t - P7, N_TARDE, [[11, 20, 10, 60, 2], [12, 150, 30, 46, 4], [13, 250, 18, 52, 3], [14, 60, 44, 36, 6]]);
+  nubes(t - P7, N_TARDE, [[11, 20, 30, 60, 2], [12, 150, 30, 46, 4], [13, 250, 18, 52, 3], [14, 60, 44, 36, 6]]);
   bandada(t, 20, 30, 9, 4, hex('#2a1e2e'));
   mar(t, 160, 179, [hex('#5a6a9a'), hex('#3a4a7a'), hex('#24305a')], hex('#f8e0b0'));
   capa('muros', murallasCapa);
@@ -380,7 +380,7 @@ const temploCapa = () => {
 };
 const p8 = (t) => {
   fijo('tCielo', () => { degradado(0, 124, [hex('#3e3a7a'), hex('#7a5a9a'), hex('#c87a8a'), hex('#f0a878'), hex('#ffe0a8')]); R.disco(40, 100, 9, hex('#fff0c0')); R.disco(40, 100, 7, hex('#fffce8')); });
-  nubes(t - P8, N_TARDE, [[21, 0, 14, 58, 2.5], [22, 200, 8, 44, 4], [23, 120, 50, 40, 6], [24, 300, 70, 50, 3]]);
+  nubes(t - P8, N_TARDE, [[21, 0, 14, 58, 2.5], [22, 230, 30, 44, 4], [23, 120, 50, 40, 6], [24, 300, 70, 50, 3]]);
   bandada(t, 260, 40, -7, 3, hex('#2a1e2e'));
   capa('templo', temploCapa);
   // la puerta de oricalco se entreabre al final («coated…»): sale la luz roja de dentro
@@ -469,7 +469,7 @@ const p11 = (t) => {
     R.rect(262, 50, 290, 58, K); R.rect(263, 51, 289, 57, hex('#d8dce4')); R.poligono([[260, 50], [276, 42], [292, 50]], K); R.poligono([[262, 49], [276, 44], [290, 49]], hex('#f0c040'));
     // a la izquierda, en el horizonte, la costa de Atenas con su roca
     R.poligono([[0, 84], [0, 78], [14, 76], [26, 72], [34, 70], [44, 72], [56, 78], [72, 84]], hex('#8a7a9a')); R.rect(28, 66, 40, 70, hex('#a898b0')); R.rect(30, 64, 38, 66, hex('#b8a8c0')); });
-  nubes(t - P11, [hex('#fff4e0'), hex('#e8c8c0'), hex('#a898b0')], [[31, 30, 12, 62, 2], [32, 170, 28, 48, 4], [33, 90, 46, 36, 6]]);
+  nubes(t - P11, [hex('#fff4e0'), hex('#e8c8c0'), hex('#a898b0')], [[31, 30, 30, 62, 2], [32, 170, 28, 48, 4], [33, 90, 46, 36, 6]]);
   // el resplandor rojo de la muralla de oricalco tras la ciudad
   for (let a = 0; a < 60; a++) aclara(220 + hh(a, 1, 111) * 100, 56 + hh(a, 2, 111) * 8, hex('#ff6a3a'), 0.3 + 0.15 * Math.sin(t * 6 + a));
   const at = tramo(t, @athens@ - 0.2, @athens@ + 0.4) * (1 - tramo(t, @athens@ + 1.4, P12)); if (at > 0) destellos(34, 72, 16, t, at, hex('#fff6d0'));
@@ -492,7 +492,7 @@ const p12 = (t) => {
   const tf = Math.min(t, @speak@ + 0.1);   // en «speak» todo se queda en vilo
   fijo('tormenta', () => degradado(0, 130, [hex('#141228'), hex('#24203e'), hex('#3a3456'), hex('#5a5470')]));
   const jun = tramo(tf, P12, @zeus@);
-  for (const [k, xa, xb, y, w] of [[41, -90, 30, 18, 110], [42, 330, 200, 68, 100], [43, -60, 70, 58, 90], [44, 360, 220, 64, 96], [45, 100, 110, 86, 120]]) nube(lerp(xa, xb, jun) + Math.sin(tf * 0.7 + k) * 4, y, w, N_TORM, k);
+  for (const [k, xa, xb, y, w] of [[41, -90, 30, 34, 110], [42, 330, 200, 76, 100], [43, -60, 70, 58, 90], [44, 360, 220, 82, 96], [45, 100, 110, 86, 120]]) nube(lerp(xa, xb, jun) + Math.sin(tf * 0.7 + k) * 4, y, w, N_TORM, k);
   // la nube del trono crece en el centro
   const tr = tramo(tf, @zeus@ - 0.8, @speak@); nube(160 - (70 + tr * 50) / 2, 70 - tr * 8, 70 + tr * 50, [hex('#b8b0d0'), hex('#7a7498'), hex('#4a4668')], 46);
   mar(tf, 130, 179, [hex('#3a3a5a'), hex('#2a2a48'), hex('#1a1a34'), hex('#101024')], hex('#c8d0e8'));
@@ -651,7 +651,7 @@ const aldeaFija = () => {
 };
 const p16 = (t) => {
   fijo('aldea', aldeaFija);
-  nubes(t - P16, [hex('#ffffff'), hex('#e0e8f0'), hex('#b0c0d0')], [[51, 20, 10, 54, 3], [52, 180, 26, 40, 5], [53, 240, 16, 46, 2]]);
+  nubes(t - P16, [hex('#ffffff'), hex('#e0e8f0'), hex('#b0c0d0')], [[51, 20, 30, 54, 3], [52, 180, 26, 40, 5], [53, 240, 16, 46, 2]]);
   for (let k = 0; k < 50; k++) { const y = 82 + rd(hh(k, 1, 211) * 50), x = rd((hh(k, 2, 211) * 340 + t * (3 + hh(k, 3, 211) * 4)) % 340) - 10, w = 3 + rd(hh(k, 4, 211) * 6); for (let i = 0; i < w; i++) R.pset(x + i, y, Math.sin(t * 2 + k) > 0 ? hex('#d8ecf8') : hex('#8ab0c8')); }
   bandada(t, 80, 24, 7, 3, hex('#2a3a4a'));
   // el humo de la hoguera y de las chozas
@@ -679,8 +679,8 @@ const p16 = (t) => {
 // pared de ladrillo con juntas que se calman en la esquina de Atom (sin parches)
 const ladrillo = (x, y, k) => { const fila = y >> 3, of = (fila % 2) * 8, junta = (y & 7) === 7 || ((x + of) & 15) === 15, calma = Math.max(0, Math.min(1, (Math.hypot(Math.max(0, 296 - x), Math.max(0, y - 22)) - 10) / 40));
   const base = bay(x, y) < 0.25 + hh(x >> 4, fila, k) * 0.3 ? hex('#7a4030') : hex('#8a4e38'); return junta ? mez(base, hex('#4a2a20'), 0.2 + 0.8 * calma) : (calma < 1 && bay(x, y) < 0.5 ? hex('#824634') : base); };
-const AMER = [[60, 58], [74, 54], [92, 56], [104, 60], [100, 68], [92, 72], [88, 78], [86, 84], [94, 88], [104, 94], [102, 104], [94, 112], [88, 118], [85, 108], [83, 96], [80, 88], [74, 82], [66, 74], [58, 66]];
-const AFRI = [[186, 50], [200, 46], [214, 48], [220, 56], [212, 62], [204, 66], [214, 72], [224, 80], [228, 92], [222, 102], [214, 112], [208, 118], [202, 110], [196, 98], [186, 90], [180, 82], [180, 72], [188, 66], [184, 58]];
+const AMER = [[[58, 60], [76, 54], [98, 56], [104, 64], [94, 74], [86, 82], [80, 80], [70, 74], [60, 68]], [[83, 79], [88, 79], [93, 89], [87, 91]], [[88, 88], [100, 90], [106, 98], [100, 108], [92, 118], [88, 118], [86, 104], [84, 94]]];
+const AFRI = [[[186, 50], [200, 46], [214, 48], [218, 56], [208, 62], [196, 64], [188, 60]], [[184, 68], [204, 66], [220, 72], [228, 86], [222, 100], [212, 114], [204, 118], [198, 104], [190, 92], [182, 82]]];
 const tinaFija = () => {
   for (let y = 0; y < 98; y++) for (let x = 0; x < 320; x++) R.pset(x, y, ladrillo(x, y, 221));
   // el radiador, el zócalo y el suelo de tablas con la alfombra
@@ -709,7 +709,7 @@ const p17 = (t) => {
   // un cuadro de un barco y una lámpara de pared, que tiemblan un poco
   R.rect(200, 22, 250, 60, K); R.rect(202, 24, 248, 58, hex('#c89a50')); degradado(26, 56, [hex('#7ab0e0'), hex('#c8e0f0'), hex('#3a6aa0')], 204, 246); barco(226, 50, 0.3, t, { dir: 1, reflejo: false });
   tina(t, false);
-  carton(AMER, hex('#7aa84a'), hex('#5a8a3a')); carton(AFRI, hex('#d8b060'), hex('#b8903a'));
+  for (const q of AMER) carton(q, hex('#7aa84a'), hex('#5a8a3a')); for (const q of AFRI) carton(q, hex('#d8a860'), hex('#b8883a'));
   for (const [x, y] of [[86, 118], [205, 118]]) { R.rect(x - 1, y - 6, x + 1, y + 2, K); R.pset(x, y - 3, hex('#a8784a')); }
   // las ondas alrededor de los cartones
   for (const x0 of [86, 205]) for (let k = 0; k < 2; k++) { const r = 6 + ((t * 8 + k * 6) % 12); for (let a = 0; a < 20; a++) { const p = a / 20 * 6.283; const y = rd(120 + Math.sin(p) * r * 0.18); if (y > 118) R.pset(rd(x0 + Math.cos(p) * r), y, hex('#d8f0ff')); } }

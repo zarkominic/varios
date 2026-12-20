@@ -188,7 +188,7 @@
   {
    "id": "af-santorini",
    "estilo": "pixel",
-   "cartela": "1967",
+   "cartela": "1600",
    "frase_ini": 23,
    "frase_fin": 25,
    "marcas": [
@@ -203,7 +203,7 @@
    ],
    "animo": "epico",
    "golpes": [],
-   "empieza_con": "cartela 1967",
+   "empieza_con": "cartela 1600",
    "termina_con": "",
    "produccion": ""
   },

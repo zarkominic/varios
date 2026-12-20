@@ -1,5 +1,5 @@
 E = {}
-E['af-santorini'] = ('Santorini', '''// AF-SANTORINI (frases 23–25), cartela «1967». Once planos:
+E['af-santorini'] = ('Santorini', '''// AF-SANTORINI (frases 23–25), cartela «1600» (la erupción; antes de Cristo, como el 360 de Platón). Once planos:
 // 1. (−1600) un barco minoico navega con jarras; en «catastrophe» la isla del horizonte echa el primer penacho y los
 //    dos marineros se vuelven (uno lo señala): se van a tiempo.  Corta en «Santorini».
 // 2. el Mediterráneo en un mapa antiguo: cae la chincheta en Santorini; una mano trae una lupa y dentro se ve la isla
@@ -489,5 +489,5 @@ const efectos = [[catastrofe, 'trueno'], [P2 + 0.45, 'pop'], [anillo - 0.6, 'who
   [P5 + 0.5, 'pasos'], [cavar + 0.1, 'golpecito'], [encuentra, 'golpecito'], [P6 + 0.4, 'golpecito'], [ceniza, 'chof'], [ciudad + 0.2, 'brillo'], [dos, 'pop'], [tres, 'pop'],
   [P7 + 0.3, 'papel'], [golondrinas, 'pajaros'], [P8 + 0.3, 'pasos'], [atiempo, 'brillo'], [P9 + 0.3, 'pasos'], [memoria + 0.7, 'papel'], [tragada + 0.1, 'ola'],
   [cambia, 'brillo'], [historiadores + 0.2, 'lapiz'], [invento, 'pop']];
-T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10], [P11, p11]], { cartela: '1967', efectos, año });
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10], [P11, p11]], { cartela: '1600', efectos, año });
 ''')
