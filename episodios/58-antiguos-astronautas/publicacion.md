@@ -1,6 +1,6 @@
 # Episodio 58 · Material para publicar
 
-**Duración:** {DURACION}.
+**Duración:** 9:57.
 - Un solo vídeo: audio principal en inglés (Supertonic 3, voz `M1`, a 0,95) y pista de audio en español (ZONOS3-Mini,
   voz `Rodrigo`, pausada y retiempada: la G, canon desde el 54).
 - Subtítulos en inglés y en español.
@@ -56,7 +56,15 @@ at Palenque and drew the lines at Nazca with their own hands.
 Out of all this evidence, which piece had ever convinced you? Tell me in the comments.
 
 Chapters:
-{CAPITULOS_EN}
+0:00 A 1968 book that turned gods into aliens
+0:49 The hotel manager and his book
+2:03 Ezekiel's wheel
+3:11 The king of Palenque
+4:22 The Nazca lines
+5:25 A battle in the sky (1561)
+6:31 The Texas airship (1897)
+7:34 The foo fighters of WWII
+8:50 Why we keep seeing them
 
 Sources: Erich von Däniken, Erinnerungen an die Zukunft (Econ, 1968); press coverage of his 1968 arrest and 1970
 conviction (NBC News, SRF, Swissinfo) and of his death on 10 January 2026 · Ezekiel 1; Josef F. Blumrich, The Spaceships of
@@ -100,7 +108,15 @@ de Palenque y las líneas de Nazca las hicieron personas con sus manos.
 De todas estas pruebas, ¿cuál te había convencido alguna vez? Cuéntamelo en los comentarios.
 
 Capítulos:
-{CAPITULOS_ES}
+0:00 El libro de 1968 que hizo de los dioses aliens
+0:49 El gerente de hotel y su libro
+2:03 La rueda de Ezequiel
+3:11 El rey de Palenque
+4:22 Las líneas de Nazca
+5:25 Una batalla en el cielo (1561)
+6:31 El dirigible de Texas (1897)
+7:34 Las luces de la Segunda Guerra
+8:50 Por qué los seguimos viendo
 
 Fuentes: las mismas que en la descripción en inglés.
 
@@ -144,4 +160,20 @@ y la pregunta que se resuelve al final.
 
 ## Avisos
 
-{AVISOS}
+**Para escuchar** (las frases que marcó el control automático de la voz, copiadas de `informe.json`; el minuto es el del
+subtítulo; no se relocutan sin tu oído):
+- **1:04 (EN):** hueco de 0,16 s antes de «didn't».
+- **6:54 (EN):** hueco de 0,16 s antes de «printed».
+- **7:35 (EN):** el control oye «ii» donde se dice «Two» («World War Two»).
+- **7:56 (EN):** hueco de 0,18 s antes de «streaking».
+- Ya bien, para que no te extrañen: en inglés el control oye «Rosenhugel» (0:51), «Ruz Lui ye» (3:16) y «Palenque»
+  (3:16 y final) donde se escribió la grafía de pronunciación, que es lo que se busca; en español oye «Dallas Morning
+  News» (6:55) y «foo fighters» (7:48), que es como se dicen.
+
+**Las grafías de los nombres en español** son las de la columna «a» de la muestra que te mandé (Érij fon Déniken,
+Rósenjiuguel, Yósef Blúmrij, Alberto Rus Luiyier, María Ráije, Jans Gláser…). Si eliges otra letra, se relocutan solo
+esas frases.
+
+**El año antes de Cristo:** la barra y la cartela enseñan «593» sin el «a. C.» (como en el 53 y el 57). La voz sí lo dice.
+
+Si alguno molesta, dímelo: se vuelve a locutar solo esa frase y se monta de nuevo la pista, sin tocar la imagen.

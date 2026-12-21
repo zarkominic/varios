@@ -1347,3 +1347,28 @@ del 44.
 - **Pendiente para el próximo:** (1) partir en `plan.py` las escenas de más de 60 s, o darles una vista más por cada 20 s
   de voz; (2) el kit no tiene posturas de tumbado ni de sentado (lo echaron en falta tres agentes): proponer añadirlas a
   pixel-chibi.js; (3) la barra del año con «a. C.» para los años negativos: proponerlo al usuario.
+
+## Episodio 58 · Antiguos astronautas: el libro que hizo de los dioses aliens (21/12/2026)
+
+- **Control final [Seguro]:** 9:57; −14,0 LUFS las dos pistas, pico −2,8 (EN) y −3,1 (ES) dBTP; efectos el 50 % del
+  tiempo, voz − efectos mediana 16,9 dB (p10 11,3 EN / 11,5 ES); peor caída de la música en una cartela 6,9 dB (1561);
+  subtítulos 150 y 154, 0 fuera de norma. 9 escenas, 107 planos. Render 6 min. Un Short (el gancho, 50 s, −14,1/−14,0).
+- **Horas [Probable]:** unas 8 h desde la aprobación, con la instalación del entorno (fluidsynth, Lemo-Opuscar y la voz,
+  ~1 h) en un contenedor nuevo.
+- **Tokens de subagentes [Probable]:** ≈ 11,5 M hasta la pasada de decorados (escépticos, reparto, borrador de
+  decorados, AMPLIACIÓN de 16 vistas, escenas, movimiento y decorados) + calidad 4,68 M (25 agentes, 64 min) ≈ 16 M.
+  Más que el 57 (11,7 M): la ronda AMPLIACIÓN y una escena más de planos (107 frente a 105).
+- **Calidad:** 50 de 107 suspendidos, luego 4 y luego 0 (aprobada sin nada mío). Fallos por tipo: algo no se lee 18,
+  orden de dibujo 18, quieto 14, brazo o mano 13, composición repetida 8 (el 57: 11), liso 6 (el 57: 11).
+- **Lo que funcionó:** encargar vistas nuevas (AMPLIACIÓN) antes de las escenas: los «fondo local» bajaron a 3 (el 57:
+  el 40–60 % de los planos de las escenas largas), y la composición repetida y lo liso bajaron.
+- **Lo que se rompió o se repitió:** (1) «algo no se lee» subió a primer fallo: visiones y objetos dentro de los
+  decorados demasiado pequeños a 640 px (la visión de Ezequiel a 0,42–0,5); hicieron falta opciones de escala
+  (o.escalaVision) que deberían venir del borrador; (2) e_figura (Núremberg) pinta con R.rect, que no respeta R.recorte
+  (lo tapó la escena); (3) titulos.py no miraba los títulos de los Shorts escritos «- **Título EN:**» (arreglado:
+  las fichas del 50 al 58 siguen cumpliendo); (4) la voz salió a 9:57, por encima de las 1.300–1.400 palabras (1.515).
+- **Pendiente para el próximo:** (1) en el borrador de decorados, todo objeto o visión que cuente la historia, con su
+  opción de escala y probado a 640 px; (2) R.rect que respete R.recorte (herramienta del kit, comprobar que los
+  episodios anteriores salen idénticos); (3) el guion en 1.400 palabras como mucho; (4) siguen propuestas al usuario:
+  posturas de tumbado y sentado en el kit (en el 58, Ezequiel «rostro en tierra» se hizo girando la figura) y «a. C.» en
+  la barra del año.
