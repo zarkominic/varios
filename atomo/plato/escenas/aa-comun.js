@@ -5561,7 +5561,7 @@ function a_extGeneral(R, t, o) {
   // de día, esquiadores pequeños que bajan por la ladera del pico grande, con su estela
   if (dia) for (let k = 0; k < 3; k++) { const u = ((t * 0.07 + k * 0.33) % 1), x = Math.round(46 + u * 50 + Math.sin(u * 18 + k) * 5), y = Math.round(58 + u * 44); for (let s = 1; s < 6; s++) pset(x - Math.round(Math.sin((u - s * 0.006) * 18 + k) * 5) + 0, y - s * 0.9, P.nieveS);
     rect(x, y - 3, x, y - 1, [hex('#c83a3a'), hex('#2a4ac8'), hex('#e8a83a')][k]); pset(x, y - 4, hex('#2a2a2a')); rect(x - 1, y, x + 2, y, P.hierro); }
-  if (o.sueno > 0) a_sueno(R, t, Math.min(1, o.sueno), cielo);
+  if (o.sueno > 0) a_sueno(R, t, Math.min(1, o.sueno), cielo, o.suenoGeo);
   return { suelo: 168, libre: [140, 300], ventana: A_H.ofi.slice(), piesVentana: 143, xEscribe: 210, puerta: A_H.puerta.slice(), horizonte: 116, luna: dia ? null : [250, 24], sol: dia ? [246, 26] : null };
 }
 
@@ -5575,8 +5575,11 @@ function a_luzCopo(P) { return (x, y) => (Math.hypot(x - 141, y - 122) < 16 || M
 // eléctrica que ondula y motas que flotan; dentro, tres dibujos de luz azul que se trazan uno tras otro: la rueda de fuego
 // del profeta (dos ruedas, una dentro de otra, con ojos en el borde y llamas), la losa maya con forma de cohete (el
 // marco de glifos, la figura recostada, las llamas abajo) y las líneas del desierto (el colibrí de Nazca y dos pistas)
-function a_sueno(R, t, u, dentro) {
-  const cx = 80, cy = 48, rx = 76 * Math.min(1, u * 1.6), ry = 25 * Math.min(1, u * 1.6), AZ = hex('#3a7aff'), AZL = hex('#9ad0ff'), AZB = hex('#e8f6ff'), AZO = hex('#14286a'), AZM = hex('#2050c0');
+function a_sueno(R, t, u, dentro, G = null) {
+  // G (opcional, para la miniatura): { cx, cy, s } recoloca y agranda la bolsa y sus dibujos (s = escala; trazos de 1 px)
+  const S = G?.s ?? 1, GX = G?.cx ?? 80, GY = G?.cy ?? 48, tx = (x) => GX + (x - 80) * S, ty = (y) => GY + (y - 48) * S;
+  const LN = (x0, y0, x1, y1, c) => R.linea(tx(x0), ty(y0), tx(x1), ty(y1), c), D = (x, y, r, c) => a_disco(R, tx(x), ty(y), r * S, c), PS = (x, y, c) => { const X = Math.round(tx(x)), Y = Math.round(ty(y)); R.pset(X, Y, c); if (S >= 1.5) R.pset(X + 1, Y, c); };
+  const cx = GX, cy = GY, rx = 76 * S * Math.min(1, u * 1.6), ry = 25 * S * Math.min(1, u * 1.6), AZ = hex('#3a7aff'), AZL = hex('#9ad0ff'), AZB = hex('#e8f6ff'), AZO = hex('#14286a'), AZM = hex('#2050c0');
   const borde = (an) => 1 + Math.sin(an * 7 + t * 1.6) * 0.05 + Math.sin(an * 3 - t * 1.1) * 0.06;
   // el velo de dentro (el cielo se vuelve azul de sueño) y el borde tramado que brilla
   for (let y = Math.floor(cy - ry - 4); y <= cy + ry + 4; y++) for (let x = Math.floor(cx - rx - 4); x <= cx + rx + 4; x++) {
@@ -5591,31 +5594,31 @@ function a_sueno(R, t, u, dentro) {
   // los trazos: cada dibujo se va trazando (f 0–1) con su halo
   const trazo = (pts, f, cerrado) => { const n = pts.length - (cerrado ? 0 : 1); let L = 0; const seg = []; for (let i = 0; i < n; i++) { const a = pts[i], b = pts[(i + 1) % pts.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); seg.push([a, b, l]); L += l; }
     let q = L * f; for (const [a, b, l] of seg) { if (q <= 0) break; const k = Math.min(1, q / l); const x1 = a[0] + (b[0] - a[0]) * k, y1 = a[1] + (b[1] - a[1]) * k;
-      R.linea(a[0], a[1] + 1, x1, y1 + 1, (x, y) => (dentro(x, y) ? AZM : null)); R.linea(a[0], a[1], x1, y1, (x, y) => (dentro(x, y) ? AZL : null)); q -= l; } };
+      LN(a[0], a[1] + 1, x1, y1 + 1, (x, y) => (dentro(x, y) ? AZM : null)); LN(a[0], a[1], x1, y1, (x, y) => (dentro(x, y) ? AZL : null)); q -= l; } };
   const fase = (a) => Math.max(0, Math.min(1, (u - a) / 0.3)), brillo = 0.5 + Math.sin(t * 2.2) * 0.5;
   // 1 · la rueda de fuego (40, 46): llamas que giran alrededor, dos ruedas cruzadas y ojos que destellan
   { const f = fase(0.15), X = 30, Y = 46; if (f > 0) {
     const circ = (r, ry2, n = 28) => Array.from({ length: n }, (_, i) => [X + Math.cos(i / n * 6.283) * r, Y + Math.sin(i / n * 6.283) * ry2]);
     trazo(circ(13, 13), f, true); trazo(circ(13, 5), f, true); trazo(circ(5, 13), f, true);
-    if (f > 0.6) { for (let k = 0; k < 10; k++) { const an = k / 10 * 6.283 + t * 0.8, r1 = 15, r2 = 18 + Math.sin(t * 6 + k) * 1.5; R.linea(X + Math.cos(an) * r1, Y + Math.sin(an) * r1, X + Math.cos(an + 0.15) * r2, Y + Math.sin(an + 0.15) * r2, (x, y) => (dentro(x, y) ? (k & 1 ? AZ : AZL) : null)); }
-      for (let k = 0; k < 8; k++) { const an = k / 8 * 6.283, x = Math.round(X + Math.cos(an) * 13), y = Math.round(Y + Math.sin(an) * 13); if (dentro(x, y)) { R.pset(x, y, Math.sin(t * 5 + k * 1.3) > 0.2 ? AZB : AZ); } }
-      a_disco(R, X, Y, 1.6, (x, y) => (dentro(x, y) ? AZB : null)); } } }
+    if (f > 0.6) { for (let k = 0; k < 10; k++) { const an = k / 10 * 6.283 + t * 0.8, r1 = 15, r2 = 18 + Math.sin(t * 6 + k) * 1.5; LN(X + Math.cos(an) * r1, Y + Math.sin(an) * r1, X + Math.cos(an + 0.15) * r2, Y + Math.sin(an + 0.15) * r2, (x, y) => (dentro(x, y) ? (k & 1 ? AZ : AZL) : null)); }
+      for (let k = 0; k < 8; k++) { const an = k / 8 * 6.283, x = Math.round(X + Math.cos(an) * 13), y = Math.round(Y + Math.sin(an) * 13); if (dentro(x, y)) { PS(x, y, Math.sin(t * 5 + k * 1.3) > 0.2 ? AZB : AZ); } }
+      D(X, Y, 1.6, (x, y) => (dentro(x, y) ? AZB : null)); } } }
   // 2 · la losa con forma de cohete (96, 44): el marco con cartuchos de puntos, la figura recostada y las llamas abajo
   { const f = fase(0.4), X = 78, Y = 46; if (f > 0) {
     trazo([[X - 11, Y - 17], [X + 11, Y - 17], [X + 11, Y + 17], [X - 11, Y + 17]], f, true);
     trazo([[X, Y - 14], [X + 5, Y - 7], [X + 5, Y + 8], [X + 8, Y + 12], [X - 8, Y + 12], [X - 5, Y + 8], [X - 5, Y - 7]], f, true);
-    if (f > 0.5) { a_disco(R, X - 1, Y - 2, 2.2, (x, y) => (dentro(x, y) ? AZL : null)); R.linea(X - 1, Y, X + 3, Y + 6, (x, y) => (dentro(x, y) ? AZL : null)); R.linea(X - 3, Y + 2, X + 2, Y + 2, (x, y) => (dentro(x, y) ? AZ : null));
-      for (let k = 0; k < 5; k++) { const yy = Y - 13 + k * 6; for (const xx of [X - 9, X + 9]) { R.pset(xx, yy, AZ); R.pset(xx, yy + 2, AZL); R.pset(xx + (xx < X ? 1 : -1), yy + 1, AZ); } }
-      for (let k = 0; k < 4; k++) { const fl = 2 + Math.round((Math.sin(t * 9 + k * 2) + 1) * 1.5); R.linea(X - 5 + k * 3.3, Y + 13, X - 5 + k * 3.3, Y + 13 + fl, (x, y) => (dentro(x, y) ? (k & 1 ? AZB : AZL) : null)); } } } }
+    if (f > 0.5) { D(X - 1, Y - 2, 2.2, (x, y) => (dentro(x, y) ? AZL : null)); LN(X - 1, Y, X + 3, Y + 6, (x, y) => (dentro(x, y) ? AZL : null)); LN(X - 3, Y + 2, X + 2, Y + 2, (x, y) => (dentro(x, y) ? AZ : null));
+      for (let k = 0; k < 5; k++) { const yy = Y - 13 + k * 6; for (const xx of [X - 9, X + 9]) { PS(xx, yy, AZ); PS(xx, yy + 2, AZL); PS(xx + (xx < X ? 1 : -1), yy + 1, AZ); } }
+      for (let k = 0; k < 4; k++) { const fl = 2 + Math.round((Math.sin(t * 9 + k * 2) + 1) * 1.5); LN(X - 5 + k * 3.3, Y + 13, X - 5 + k * 3.3, Y + 13 + fl, (x, y) => (dentro(x, y) ? (k & 1 ? AZB : AZL) : null)); } } } }
   // 3 · las líneas del desierto (124, 46): el colibrí de Nazca (pico largo hacia arriba, alas abiertas con sus plumas,
   // la cola en abanico) y dos pistas rectas que lo cruzan por debajo
   { const f = fase(0.65), X = 124, Y = 48; if (f > 0) {
     trazo([[X - 30, Y + 20], [X + 22, Y + 8]], f, false); trazo([[X - 26, Y + 14], [X - 4, Y + 24]], f, false);
     trazo([[X, Y - 21], [X, Y - 11]], f, false);
     trazo([[X - 1, Y - 11], [X - 3, Y - 8], [X - 2, Y - 5], [X - 13, Y - 9], [X - 16, Y - 6], [X - 12, Y - 5], [X - 16, Y - 2], [X - 11, Y - 2], [X - 13, Y + 1], [X - 2, Y], [X - 3, Y + 8], [X - 6, Y + 13], [X - 2, Y + 11], [X, Y + 14], [X + 2, Y + 11], [X + 6, Y + 13], [X + 3, Y + 8], [X + 2, Y], [X + 13, Y + 1], [X + 11, Y - 2], [X + 16, Y - 2], [X + 12, Y - 5], [X + 16, Y - 6], [X + 13, Y - 9], [X + 2, Y - 5], [X + 3, Y - 8], [X + 1, Y - 11]], f, true);
-    if (f > 0.8) { R.pset(X - 1, Y - 9, AZB); R.pset(X + 1, Y - 9, AZB); } } }
+    if (f > 0.8) { PS(X - 1, Y - 9, AZB); PS(X + 1, Y - 9, AZB); } } }
   // el pulso de luz que recorre los tres
-  if (u > 0.9) for (let k = 0; k < 3; k++) { const x = [30, 78, 124][k], y = [46, 46, 48][k]; const p = Math.sin(t * 2 - k * 1.2); if (p > 0.8) a_disco(R, x, y, 17, (xx, yy) => (dentro(xx, yy) && a_b4(xx, yy) < (p - 0.8) * 2.5 * (1 - Math.hypot(xx - x, yy - y) / 17) ? a_mez(R.pget(xx, yy), AZL, 0.4) : null)); }
+  if (u > 0.9) for (let k = 0; k < 3; k++) { const x = [30, 78, 124][k], y = [46, 46, 48][k]; const p = Math.sin(t * 2 - k * 1.2); if (p > 0.8) D(x, y, 17, (xx, yy) => (dentro(xx, yy) && a_b4(xx, yy) < (p - 0.8) * 2.5 * (1 - Math.hypot(xx - tx(x), yy - ty(y)) / (17 * S)) ? a_mez(R.pget(xx, yy), AZL, 0.4) : null)); }
 }
 
 // papel pintado: fondo con su grano, rayas verticales finas cada `paso` y un rombo pequeño alterno entre ellas
@@ -6729,8 +6732,8 @@ function a_extGeneralDelante(R, t, o) {
   rect(a, b + 7, c, b + 7, P.maderaFS); rect(a + 8, b, a + 8, d, P.maderaFS); rect(c - 8, b, c - 8, d, P.maderaFS);
   for (let k = 0; k < 7; k++) { pset(a + 2 + k, d - 8 - k * 2, a_mez(R.pget(a + 2 + k, d - 8 - k * 2), 0xffffffff, 0.35)); pset(c - 12 + k, b + 14 - k, a_mez(R.pget(c - 12 + k, b + 14 - k), 0xffffffff, 0.3)); }
   rect(a - 3, d + 1, c + 3, d + 1, P.tejaNL);
-  // el coche de los sesenta, aparcado con nieve encima
-  a_coche(R, 98, 178, { k: hex('#0a0a14'), techo: dia ? hex('#e8e0cc') : hex('#8a8aa0'), carro: dia ? hex('#a83a32') : hex('#5a2a3a'), carroS: dia ? hex('#7a2a24') : hex('#3e1e2c'), cromo: dia ? hex('#e8ecf4') : hex('#9aa4c4'), cristal: dia ? hex('#7aa0d0') : hex('#2a3456'), cristalL: dia ? hex('#d8ecff') : hex('#5a6a9a'), faro: hex('#fff0c0'), piloto: hex('#c83a3a'), rueda: hex('#2a2a34'), nieve: P.pNieve, nieveL: P.pNieveL }, -1);
+  // el coche de los sesenta, aparcado con nieve encima (o.aparcado false lo quita: la miniatura)
+  if (o.aparcado !== false) a_coche(R, 98, 178, { k: hex('#0a0a14'), techo: dia ? hex('#e8e0cc') : hex('#8a8aa0'), carro: dia ? hex('#a83a32') : hex('#5a2a3a'), carroS: dia ? hex('#7a2a24') : hex('#3e1e2c'), cromo: dia ? hex('#e8ecf4') : hex('#9aa4c4'), cristal: dia ? hex('#7aa0d0') : hex('#2a3456'), cristalL: dia ? hex('#d8ecff') : hex('#5a6a9a'), faro: hex('#fff0c0'), piloto: hex('#c83a3a'), rueda: hex('#2a2a34'), nieve: P.pNieve, nieveL: P.pNieveL }, -1);
   // los copos de cerca, grandes, por delante de todo
   if (!dia) a_nieve(R, t, 120, [0, 0, 319, 179], [2], P, a_luzCopo(P));
 }

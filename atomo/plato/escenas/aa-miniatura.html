@@ -13,21 +13,22 @@
 // vídeo (regla del 01/12/2026): el hotel de Davos de noche bajo los Alpes nevados (hotel 'exterior' general) y, sobre las
 // montañas, con su borde de sueño, el cielo de su libro (la rueda de fuego, la losa-cohete y el colibrí con sus pistas).
 // En la nieve, al doble, von Däniken con su libro, mirando ese cielo. Una sola idea: el hombre que vio astronautas donde
-// otros veían dioses (la promesa del título). Sin palabras. PARA LA VERSIÓN FINAL (paso 10): el sueño más grande y
-// más luminoso (a 320×180 se queda pequeño), el año 1968 en blanco hueso y el coche fuera.
+// otros veían dioses (la promesa del título). Sin palabras. Versión final (paso 10): el sueño agrandado con o.suenoGeo,
+// más luminoso, von Däniken con su libro abierto contra el pecho, el año 1968 en blanco hueso y sin el coche aparcado.
 import * as T from '/atomo/plato/escenas/aa-comun.js';
 import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
 import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
-import { figura, grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+import { figura, grado, halo, cifra } from '/atomo/plato/escenas/mini-chibi.js';
 const R = conChibi(await crearRoma(document.getElementById('lienzo')));
-const O = { encuadre: 'exterior', camara: 'general', hora: 'noche', sueno: 1 };
+const O = { encuadre: 'exterior', camara: 'general', hora: 'noche', sueno: 1, suenoGeo: { cx: 80, cy: 50, s: 1.3 }, aparcado: false, coche: false };
 const dibujar = (t) => {
   T.hotel(R, t, O);
-  halo(R, 80, 48, 80, 34, '#9ac8ff', 0.25);
-  // el coche aparcado de hotelDelante va DETRÁS de él (en el primer borrador lo tapaba)
+  halo(R, 80, 50, 108, 44, '#9ac8ff', 0.32);
   T.hotelDelante(R, t, O);
-  figura(R, EL.danikenAA, 132, 172, t, { dir: -1, dedo: true }, 2);
-  grado(R, { cx: 160, cy: 92, rx: 190, ry: 110, tinte: '#0a0a1e', f: 0.05, desde: 0.6, max: 0.5 });
+  halo(R, 120, 140, 34, 44, '#ffd8a0', 0.22);
+  figura(R, EL.danikenAA, 120, 174, t, { dir: -1, sostiene: true, cosa: (R2, m) => T.c_libro(R2, m[0] - 3, m[1] + 1, 1.5, { escala: 0.42 }) }, 2);
+  grado(R, { cx: 140, cy: 92, rx: 190, ry: 110, tinte: '#0a0a1e', f: 0.05, desde: 0.6, max: 0.5 });
+  cifra(R, '1968', 226, 22, 16);
 };
 window.__frame = async (t) => { dibujar(t); R.presentar(); };
 window.__listo = true;
