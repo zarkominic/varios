@@ -1,0 +1,284 @@
+{
+ "aa-gancho": {
+  "duracion": 49.703,
+  "marcas": {
+   "promesa": 0.5,
+   "promesa_fin": 7.403,
+   "daniken": 8.203,
+   "daniken_fin": 25.171,
+   "pregunta": 25.971,
+   "pregunta_fin": 49.003
+  },
+  "voz": [
+   0.5,
+   49.003
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    7.403
+   ],
+   [
+    8.203,
+    25.171
+   ],
+   [
+    25.971,
+    49.003
+   ]
+  ]
+ },
+ "aa-libro": {
+  "duracion": 71.413,
+  "marcas": {
+   "rosenhugel": 1.5,
+   "rosenhugel_fin": 22.726,
+   "idea": 23.526,
+   "idea_fin": 47.655,
+   "detenido": 48.455,
+   "detenido_fin": 70.713
+  },
+  "voz": [
+   1.5,
+   70.713
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    22.726
+   ],
+   [
+    23.526,
+    47.655
+   ],
+   [
+    48.455,
+    70.713
+   ]
+  ],
+  "cartela": "1968"
+ },
+ "aa-ezequiel": {
+  "duracion": 63.929,
+  "marcas": {
+   "quebar": 1.5,
+   "quebar_fin": 22.532,
+   "blumrich": 23.332,
+   "blumrich_fin": 38.235,
+   "trono": 39.035,
+   "trono_fin": 63.229
+  },
+  "voz": [
+   1.5,
+   63.229
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    22.532
+   ],
+   [
+    23.332,
+    38.235
+   ],
+   [
+    39.035,
+    63.229
+   ]
+  ],
+  "cartela": "593"
+ },
+ "aa-palenque": {
+  "duracion": 70.445,
+  "marcas": {
+   "ruz": 1.5,
+   "ruz_fin": 21.113,
+   "cohete": 21.913,
+   "cohete_fin": 40.623,
+   "fijate": 41.423,
+   "fijate_fin": 69.745
+  },
+  "voz": [
+   1.5,
+   69.745
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    21.113
+   ],
+   [
+    21.913,
+    40.623
+   ],
+   [
+    41.423,
+    69.745
+   ]
+  ],
+  "cartela": "1952"
+ },
+ "aa-nazca": {
+  "duracion": 63.635,
+  "marcas": {
+   "nazca": 1.4,
+   "nazca_fin": 18.69,
+   "reiche": 19.49,
+   "reiche_fin": 35.619,
+   "fijate": 36.419,
+   "fijate_fin": 62.935
+  },
+  "voz": [
+   1.4,
+   62.935
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    18.69
+   ],
+   [
+    19.49,
+    35.619
+   ],
+   [
+    36.419,
+    62.935
+   ]
+  ]
+ },
+ "aa-nuremberg": {
+  "duracion": 63.09,
+  "marcas": {
+   "nuremberg": 1.5,
+   "nuremberg_fin": 21.823,
+   "glaser": 22.623,
+   "glaser_fin": 37.332,
+   "fijate": 38.132,
+   "fijate_fin": 62.39
+  },
+  "voz": [
+   1.5,
+   62.39
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    21.823
+   ],
+   [
+    22.623,
+    37.332
+   ],
+   [
+    38.132,
+    62.39
+   ]
+  ],
+  "cartela": "1561"
+ },
+ "aa-aurora": {
+  "duracion": 60.445,
+  "marcas": {
+   "dirigible": 1.5,
+   "dirigible_fin": 22.403,
+   "aurora": 23.203,
+   "aurora_fin": 40.429,
+   "desayuno": 41.229,
+   "desayuno_fin": 59.745
+  },
+  "voz": [
+   1.5,
+   59.745
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    22.403
+   ],
+   [
+    23.203,
+    40.429
+   ],
+   [
+    41.229,
+    59.745
+   ]
+  ],
+  "cartela": "1897"
+ },
+ "aa-guerra": {
+  "duracion": 73.348,
+  "marcas": {
+   "foo": 1.5,
+   "foo_fin": 19.306,
+   "suecia": 20.106,
+   "suecia_fin": 34.816,
+   "fijate": 35.616,
+   "fijate_fin": 72.648
+  },
+  "voz": [
+   1.5,
+   72.648
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    19.306
+   ],
+   [
+    20.106,
+    34.816
+   ],
+   [
+    35.616,
+    72.648
+   ]
+  ],
+  "cartela": "1944"
+ },
+ "aa-cierre": {
+  "duracion": 66.048,
+  "marcas": {
+   "acuerdas": 1.4,
+   "acuerdas_fin": 16.626,
+   "respuesta": 17.426,
+   "respuesta_fin": 38.135,
+   "merito": 38.935,
+   "merito_fin": 57.065,
+   "pregunta": 57.865,
+   "pregunta_fin": 65.348
+  },
+  "voz": [
+   1.4,
+   65.348
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    16.626
+   ],
+   [
+    17.426,
+    38.135
+   ],
+   [
+    38.935,
+    57.065
+   ],
+   [
+    57.865,
+    65.348
+   ]
+  ]
+ }
+}

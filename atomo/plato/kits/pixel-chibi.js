@@ -13680,3 +13680,134 @@ export const ELENCO_AF = {
     pal: CLARA({ H: '#9a9aa4', h: '#babac4', C: '#7a5232', c: '#5a3a22', J: '#24222a', F: '#4a4038', W: '#24222a', o: '#5a3a22' }) },
 };
 Object.assign(ELENCO_CHIBI, ELENCO_AF);
+
+// ── Episodio 58 · Antiguos astronautas (pref. aa): Erich von Däniken (Davos, mediados de los sesenta, y Nazca), la
+// visión de Ezequiel en Babilonia (hacia el 593 a. C.), Blumrich en la NASA (1974), Ruz en Palenque (1952), Maria
+// Reiche y los nazcas, Núremberg (1561), Aurora en Texas (1897), los «foo fighters» (1944) y los cohetes fantasma de
+// Suecia (1946). Las personas reales, solo por lo que se sabe de ellas y sin caricatura; los demás, genéricos.
+// Ninguna pieza lleva letras.
+
+// ── tocados ──
+Object.assign(TOCADOS, {
+  // el casco de vuelo de cuero (B/b) con las orejeras y las gafas de aviador subidas a la frente: la correa (G) y los
+  // dos cristales (Y, el brillo y) por delante, encima de los ojos
+  cascoVueloAA: [[
+    '...kkkkkkkk....',
+    '..kBBbBBbBBk...',
+    '.kBBBbBBbBBBk..',
+    'kGGGGGGkkkkkkk.',
+    'kbkkkkkkYykYyk.',
+    'kBk....kkkkkkk.',
+    'kBk........kBk.',
+    'kbk........kbk.',
+    '.k..........k..',
+  ], -2],
+});
+
+// ── cuerpos ──
+// la camisa blanca de manga corta (C) con la corbata fina oscura (o): Blumrich en la NASA
+const CUERPO_CORTA_CORBATA_AA = parche(CUERPO_CALLE, [[7, 0, 'o'], [7, 1, 'o'], [7, 2, 'o'], [7, 3, 'o'], [7, 4, 'o']]);
+// la camisa remangada (C) con el pañuelo anudado al cuello (u): el ayudante de Ruz
+const CUERPO_REMANGADA_PANUELO_AA = parche(CUERPO_REMANGADA_CF, [[5, 0, 'uuuuu'], [6, 1, 'uuu'], [7, 2, 'u']]);
+// la chaqueta de cuero de aviador (C/c) con el cuello vuelto de borrego (X/x) sobre la camisa (W): los pilotos de 1944
+const CUERPO_AVIADOR_AA = parche(CUERPO_CAZADORA, [[2, 0, 'kXXX'], [9, 0, 'XXXk'], [3, 1, 'XxX'], [9, 1, 'XxX'], [9, 2, 'C']]);
+
+// ── detalles ──
+// el collar (col) que cuelga al cuello sobre el pecho: las perlas de la huésped y el jade del escultor
+const collarAA = (col) => (c) => { const v = hex(col); for (const [i, j] of [[5, 1], [6, 2], [7, 2], [8, 2], [9, 1]]) c.cuerpo.px(i, j, v); };
+
+// ── el reparto del 58 ──
+export const ELENCO_AA = {
+  // ── Davos, mediados de los sesenta ──
+  // Erich von Däniken (unos 33): el pelo oscuro peinado hacia atrás, la americana gris oscura, la camisa blanca y la
+  // corbata
+  danikenAA: { ...B20, cab: CAB_ENGOMINADO, cuerpo: CUERPO_TRAJE_DC, ceja: hex('#2a1c14'),
+    pal: CLARA({ H: '#2a1c14', h: '#4a3424', C: '#4a4c56', c: '#36383f', F: '#3a3c44', W: '#f4f2ec', o: '#2a3a6a', n: '#1c1c24' }) },
+  // el mismo a los 50, en Nazca: el pelo oscuro con canas en las sienes y la chaqueta de safari beis de bolsillos
+  daniken70AA: { ...B20, cab: CAB_SIENES, cuerpo: CUERPO_EXPLORADOR_CF, ceja: hex('#3a2a20'), delante: arrugasDC,
+    pal: CLARA({ H: '#3a2a20', h: '#5a4232', w: '#a8a8b0', C: '#d8c49a', c: '#b8a478', V: '#c4ae82', o: '#8a7450', u: '#f2eee2', G: '#a08a5e', F: '#8a7a5a', f: '#6a5a44', L: '#5a4230' }) },
+  // el camarero del hotel: la chaqueta blanca, la camisa y la pajarita negra, el pantalón negro
+  camareroAA: { ...B20, cab: CAB_LADO_DC, cuerpo: CUERPO_FRAC, ceja: hex('#5a3418'),
+    pal: CLARA({ H: '#6a4428', h: '#8a6040', C: '#f4f2ea', c: '#d0ccc0', W: '#ffffff', o: '#1c1c24', F: '#1c1c24' }) },
+  // los huéspedes ricos: él con el traje azul marino y la corbata granate; ella con el vestido de cóctel granate, el
+  // collar de perlas y el pelo rubio en ondas
+  huespedAA: { ...B20, cab: CAB_ENTRADAS, cuerpo: CUERPO_TRAJE_DC, ceja: hex('#7a7a84'), delante: arrugasDC,
+    pal: CLARA({ H: '#8a8a94', h: '#aaaab4', C: '#1e2848', c: '#141c34', F: '#1e2848', W: '#f4f2ec', o: '#7a2a34', n: '#1c1c24' }) },
+  huesped2AA: { ...B20, cab: CAB_ONDAS_LF, cuerpo: CUERPO_SESENTA_QE, ceja: hex('#9a7a3a'), mejillas: [[6, 8], [12, 8]], delante: collarAA('#f6f2ea'),
+    pal: CLARA({ H: '#d8b860', h: '#b8903a', C: '#8a2a3a', c: '#6a1e2c', W: '#8a2a3a', I: '#1c1c24', L: '#1c1c24' }) },
+  // los policías suizos de los sesenta: la guerrera azul oscura con la camisa y la corbata, la gorra de plato; el
+  // segundo con bigote
+  policiaSuizoAA: { ...B20, cuerpo: CUERPO_AF_DC, tocado: 'gorra', ceja: hex('#5a3a20'),
+    pal: CLARA({ H: '#5a3a20', h: '#7a5232', C: '#1e2640', c: '#141a30', F: '#1e2640', W: '#a8b8d0', J: '#141a30', O: '#c8ccd8', D: '#1e2640', A: '#1e2640', Y: '#1e2640', o: '#c8ccd8' }) },
+  policiaSuizo2AA: { ...B20, cuerpo: CUERPO_AF_DC, tocado: 'gorra', ceja: hex('#2a1c14'), delante: bigoteTR,
+    pal: CLARA({ H: '#2a1c14', h: '#4a3424', C: '#1e2640', c: '#141a30', F: '#1e2640', W: '#a8b8d0', J: '#141a30', O: '#c8ccd8', D: '#1e2640', A: '#1e2640', Y: '#1e2640', o: '#c8ccd8' }) },
+  // ── Babilonia, hacia el 593 a. C. ──
+  // Ezequiel: la barba negra, el pañuelo a la cabeza, el manto pardo con la franja azul sobre la túnica clara
+  ezequielAA: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_HIMATION_BORDE_AF, tocado: 'panuelo', ceja: hex('#14101a'),
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', J: '#e8dcc0', y: '#e8dcc0', T: '#ece4cc', t: '#c8bc9c', M: '#7a5a3a', m: '#5a4028', A: '#2a5aa8', L: '#5a3a1a' }) },
+  // los desterrados de Judá: las túnicas sencillas de lino; ella con el velo
+  desterradoAA: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_GALABIYA_GZ, ceja: hex('#3a2418'),
+    pal: OLIVA({ H: '#3a2418', h: '#5a3a28', C: '#dccca4', c: '#b8a67e', L: '#5a3a1a' }) },
+  desterrada2AA: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_GALABIYA_GZ, tocado: 'manto', ceja: hex('#2a1c14'), mejillas: [[6, 8], [12, 8]],
+    pal: OLIVA({ H: '#2a1c14', h: '#4a3424', A: '#c8b48a', a: '#a8946a', C: '#e8dcc0', c: '#c4b494', L: '#5a3a1a' }) },
+  // ── la NASA, 1974 ──
+  // Josef Blumrich (unos 60): el pelo canoso corto, las gafas, la camisa blanca de manga corta y la corbata fina oscura
+  blumrichAA: { ...B20, cuerpo: CUERPO_CORTA_CORBATA_AA, ceja: hex('#8a8a94'), delante: varios(gafasPastaDC, arrugasDC),
+    pal: CLARA({ H: '#b4b4bc', h: '#d0d0d8', C: '#f4f4f0', c: '#d0d0cc', o: '#1e2440', F: '#4a4a56', n: '#1c1c24' }) },
+  // ── Palenque, 1952 ──
+  // Alberto Ruz Lhuillier (unos 46): el sombrero de ala ancha, la camisa caqui remangada y el bigote fino
+  ruzAA: { ...B20, cuerpo: CUERPO_REMANGADA_CF, tocado: 'alaAT', ceja: hex('#1c1424'), delante: bigoteFinoCS,
+    pal: CLARA({ H: '#1c1424', h: '#3a3046', J: '#b8a07a', j: '#d4bc94', D: '#4a3a28', C: '#b8a678', c: '#988a60', o: '#8a7a50', F: '#6a5e48', n: '#4a3420' }) },
+  // su ayudante: la camisa blanca remangada, el pañuelo rojo al cuello y el pantalón de trabajo
+  ayudanteRuzAA: { ...B20, cuerpo: CUERPO_REMANGADA_PANUELO_AA, ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#f2eee2', c: '#cfc6b0', o: '#cfc6b0', u: '#b8303a', F: '#4a4a56', n: '#3a2a1a' }) },
+  // el escultor maya del siglo VII: el pelo negro recogido, el manto blanco corto con el bordado y el collar de jade
+  escultorMayaAA: { ...B20, cuerpo: CUERPO_NATIVO, ceja: hex('#14101a'), detras: monoBajoTR, delante: collarAA('#3ab07a'),
+    pal: OSCURA({ H: '#14101a', h: '#2a2430', B: '#f2eee2', b: '#cfc6b0', Y: '#3ab07a', W: '#c8303a', G: '#c8303a', L: '#6a4020' }) },
+  // ── Nazca ──
+  // Maria Reiche (unos 70): el pelo gris corto, el vestido sencillo de algodón claro y el sombrero de tela
+  reicheAA: { ...B20, cab: CAB_CORTA_VM, cuerpo: VESTIDO_LISO, tocado: 'sombreroSolTU', ceja: hex('#8a8a94'), delante: arrugasDC,
+    pal: CLARA({ H: '#a8a8b0', h: '#c8c8d0', J: '#d8c8a4', j: '#ece0c0', D: '#8a7a5a', C: '#c8d4dc', c: '#a4b2bc', W: '#c8d4dc', L: '#6a5a44' }) },
+  // la gente nazca de hace 2.000 años: las túnicas de lana con las franjas de colores y la cinta en la frente
+  nazcaAA: { ...B20, cuerpo: CUERPO_PONCHO_SJ, tocado: 'cinta', ceja: hex('#14101a'),
+    pal: OSCURA({ H: '#14101a', h: '#2a2430', J: '#c8303a', j: '#e05a4a', C: '#d8c49a', c: '#b8a478', u: '#c8303a', y: '#2a6ab0', L: '#6a4020' }) },
+  nazca2AA: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_PONCHO_SJ, tocado: 'cinta', ceja: hex('#14101a'), mejillas: [[6, 8], [12, 8]],
+    pal: OSCURA({ H: '#14101a', h: '#2a2430', J: '#e0a030', j: '#f0c050', C: '#8a3a2a', c: '#6a2a1e', u: '#e0a030', y: '#f2eee2', L: '#6a4020' }) },
+  // ── Núremberg, 1561 ──
+  // el vecino: el jubón pardo verdoso y la gorra plana negra del siglo XVI
+  vecinoNurembergAA: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_JUBON_TR, tocado: 'boina', ceja: hex('#5a3418'),
+    pal: CLARA({ H: '#6a4428', h: '#8a6040', J: '#24202c', j: '#4a4458', C: '#4e5a3a', c: '#3a4428', o: '#4e5a3a', G: '#3a2a20', F: '#6a5a4a', n: '#2a2430' }) },
+  // la vecina: el vestido largo azul con el delantal y la cofia blancos
+  vecinaNurembergAA: { ...B20M, cab: CAB_EGIPCIA, tocado: 'cofia', ceja: hex('#7a4a24'), mejillas: [[6, 8], [12, 8]],
+    pal: CLARA({ H: '#8a5a2a', h: '#a8743c', C: '#3a4a7a', c: '#2a365c', W: '#f2eee2', L: '#2a2430' }) },
+  // Hans Glaser, el impresor: el gorro de imprentero, el delantal de cuero sobre la camisa y las mangas remangadas
+  glaserAA: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_TALLER_NV, tocado: 'gorroPapel', ceja: hex('#3a2418'),
+    pal: CLARA({ H: '#3a2418', h: '#5a3a28', X: '#ece4cc', x: '#c8bc9c', W: '#ece4cc', B: '#7a4a24', b: '#5a3418', G: '#3a2a20', F: '#4a4a56', n: '#2a2430' }) },
+  // ── Aurora (Texas), 1897 ──
+  // el granjero: el sombrero de ala, la camisa clara y los tirantes
+  granjeroAA: { ...B20, cuerpo: CUERPO_TIRANTES, tocado: 'vaquero', ceja: hex('#6a4a2a'),
+    pal: CLARA({ H: '#8a5a2a', h: '#a8743c', V: '#c8a46a', v: '#a0804a', C: '#e8dcc0', c: '#c8bc9a', W: '#e8dcc0', G: '#5a3a20', F: '#5a5a6a', n: '#3a2a1a' }) },
+  // el vecino del pueblo: el chaleco, el sombrero hongo y el bigote
+  vecinoAuroraAA: { ...B20, cuerpo: CUERPO_CHALECO_NV, tocado: 'bombin', ceja: hex('#3a2418'), delante: bigoteTR,
+    pal: CLARA({ H: '#3a2418', h: '#5a3a24', J: '#2a2430', j: '#4a4458', C: '#6a4a3a', c: '#4e3428', W: '#f2eee2', o: '#c8a040', F: '#4a4a56', n: '#1c1c24' }) },
+  // el herrero (T. J. Weems): el delantal de cuero de herrero, la barba y las mangas remangadas
+  herreroAA: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TALLER_NV, ceja: hex('#3a2418'),
+    pal: CLARA({ H: '#4a3020', h: '#6a4a30', W: '#c8b89a', B: '#4a3424', b: '#2e2018', G: '#2a2018', F: '#3a3a46', n: '#1c1c24' }) },
+  // la vecina: el vestido largo de 1897 con las mangas abullonadas y el pelo recogido
+  vecinaAuroraAA: { ...B20, cab: CAB_CORTA_VM, cuerpo: CUERPO_1893_TR, ceja: hex('#5a3418'), mejillas: [[6, 8], [12, 8]], detras: monoBajoTR,
+    pal: CLARA({ H: '#5a3418', h: '#7a4a24', W: '#f2eee2', o: '#c8a040', I: '#2a2430', C: '#5a7a5a', c: '#44604a', L: '#2a2430' }) },
+  // ── 1944 ──
+  // los pilotos de caza nocturna: el casco de vuelo de cuero con las gafas subidas y la chaqueta de aviador con el
+  // cuello de borrego; el radarista, rubio
+  pilotoAA: { ...B20, cuerpo: CUERPO_AVIADOR_AA, tocado: 'cascoVueloAA', ceja: hex('#4a3020'),
+    pal: CLARA({ H: '#4a3020', h: '#6a4a30', B: '#7a4a24', b: '#5a3418', G: '#3a2a20', Y: '#a8d4ec', y: '#f6fbff', C: '#9a5a30', c: '#7a4422', X: '#efe6d0', x: '#c8bc9c', W: '#b8a888', O: '#9a5a30', F: '#8a7a5a', n: '#2a2018' }) },
+  radaristaAA: { ...B20, cuerpo: CUERPO_AVIADOR_AA, tocado: 'cascoVueloAA', ceja: hex('#9a7038'),
+    pal: CLARA({ H: '#c8a058', h: '#e0bc78', B: '#5a3a24', b: '#3e2618', G: '#2a1c14', Y: '#a8d4ec', y: '#f6fbff', C: '#4a2c1a', c: '#341e12', X: '#d8ccb0', x: '#b0a488', W: '#6e7a52', O: '#4a2c1a', F: '#5e6a44', n: '#2a2018' }) },
+  // ── Suecia, 1946 ──
+  // los militares suecos: el uniforme gris verdoso de los cuarenta y la gorra de visera; el segundo, mayor y con bigote
+  militarSuecoAA: { ...B20, cuerpo: CUERPO_AF_DC, tocado: 'general', ceja: hex('#9a7038'),
+    pal: CLARA({ H: '#b08a50', h: '#c8a468', C: '#6a6e5a', c: '#52564a', F: '#6a6e5a', W: '#d8d4c4', J: '#3a3c34', O: '#6a6e5a', D: '#c8a040', A: '#2a5aa8', Y: '#e8c040', o: '#c8a040' }) },
+  militarSueco2AA: { ...B20, cab: CAB_SIENES, cuerpo: CUERPO_AF_DC, tocado: 'general', ceja: hex('#5a4a3a'), delante: varios(bigoteTR, arrugasDC),
+    pal: CLARA({ H: '#5a4a3a', h: '#7a6a5a', w: '#a8a8b0', C: '#6a6e5a', c: '#52564a', F: '#6a6e5a', W: '#d8d4c4', J: '#3a3c34', O: '#c8a040', D: '#c8a040', A: '#2a5aa8', Y: '#e8c040', o: '#c8a040' }) },
+};
+Object.assign(ELENCO_CHIBI, ELENCO_AA);
