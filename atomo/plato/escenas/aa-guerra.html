@@ -12,19 +12,29 @@
 // AA-GUERRA (frases 22–24), 1944–1947, cartela «1944». Catorce planos (la frase 24, de 40 s, pide ocho):
 // 1. base/general: de noche y con llovizna, el piloto y el radarista salen hacia su P-61 negro (cartela 1944);
 // 2. cabina/general: sobre el Rin, el radarista mira el radar; en «balls» salen las tres bolas naranjas y los dos se vuelven;
-// 3. briefing/general: el piloto pega tres bolas naranjas en el mapa; en «comic strip» un aviador enseña su tebeo y ríen;
-// 4. cuartel/general: Suecia, 1946: suena el teléfono, el mayor lo coge y el otro llena el mapa de fichas («thousands»);
-// 5. lago/general: la estela del cohete fantasma cruza el cielo («ghost rockets»); los militares la siguen con prismáticos;
-// 6. lago/cerca: otra estela se deshace en chispas en «meteors»; uno apunta en la libreta, el otro se encoge («?»);
-// 7. estudio/general: GAG 7: una lucecita naranja persigue a Atom: es el reflejo de su reloj; los cinco dibujos vuelan a la
-//    cuerda de la pizarra y la maqueta pasa de cohete a platillo;
+// 3. briefing/general: el piloto, subido a una escalera de tijera al pie del mapa, pega desde su mano tres bolas naranjas
+//    al borde de abajo del mapa; luego explica a la sala; en «comic strip» un aviador enseña su tebeo y ríen;
+// 4. cuartel/general: Suecia, 1946: suena el teléfono, el mayor lo coge y el otro recorre el borde de la mesa dejando
+//    desde su mano las fichas en el mapa, cada vez más deprisa («thousands»);
+// 5. lago/general: la estela del cohete fantasma (la del decorado, sola) cruza el cielo («ghost rockets») y se deshace
+//    en chispas con el «brillo»; los militares la siguen con prismáticos;
+// 6. inserto (dibujado en la escena): la baranda ancha del muelle de cerca con la libreta, el farol, la taza y los
+//    prismáticos, y detrás el lago con la luna y la casita; una mano alza los prismáticos y los devuelve; la otra
+//    dibuja a lápiz la estela mientras cruza, el meteoro que se deshace en «meteors» y un «?» en «never explained»;
+// 7. estudio/general: GAG 7: una lucecita naranja persigue a Atom: es el reflejo de su reloj; Atom sube por la escalerilla
+//    a la repisa de la pizarra y cuelga con la mano los cinco dibujos en la cuerda; la maqueta pasa de cohete a platillo;
 // 8. inserto de la fila de dibujos: Atom, en la repisa, señala la hoja de 1561 («battle») y el dirigible («airship»);
 // 9. base/cerca: «flying machine»: el piloto sube por la escalerilla y el motor arranca con su humo;
-// 10. briefing/cerca: el oficial de inteligencia clava el dibujo de las bolas entre las siluetas de aviones enemigos;
-// 11. cuartel/cerca: en el mapa de Escandinavia, la ficha-cohete cruza el Báltico («rockets»), y el misil sale del sur;
-// 12. montanas/general: 1947: la avioneta de Arnold sobre el Rainier; en «shining» aparecen los nueve destellos;
-// 13. montanas/cerca: Arnold los ve por la ventanilla y en «saucers» se imagina un platillo (bocadillo sin letras);
-// 14. cabina/cerca: el P-61 sigue volando con sus tres bolas detrás, y una cuarta lo adelanta hacia la luna.
+// 10. inserto briefing/cerca (sin chibi): una mano clava el dibujo de las bolas entre las siluetas de aviones enemigos;
+//     en «war» la otra mano pone el tampón rojo en el informe;
+// 11. cuartel/cerca (sin chibi): una mano empuja con el rastrillo de mesa la ficha-cohete por el Báltico («rockets») y
+//     otra trae el misil desde el sur («missiles»);
+// 12. montanas/general: 1947: la avioneta de Arnold sale de un cúmulo y cruza el cuadro alabeando delante del Rainier;
+//     en «shining» aparecen los nueve destellos;
+// 13. montanas/cerca: Arnold, sentado a los mandos (respaldo y mano en la palanca), los ve y en «saucers» se imagina un
+//     platillo (bocadillo sin letras sobre él);
+// 14. cabina/cerca: el P-61 sigue volando con sus tres bolas detrás (el decorado corre al doble: nubes, jirones y valle);
+//     una cuarta bola lo adelanta por delante, sube y se pierde junto a la luna antes del final.
 import * as T from '/atomo/plato/escenas/aa-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 const { E, R, M } = await T.preparar('aa-guerra');
@@ -111,16 +121,10 @@ function tarjetaColgada(kind, cx, ytop, w, h, t, viva) {
   const pw = Math.max(2, Math.round(w / 12)), ph = Math.max(3, Math.round(w / 8));
   caja(cx - pw, y0 - 2, cx + pw, y0 - 2 + ph, K('#3a2414')); caja(cx - pw + 1, y0 - 1, cx + pw - 1, y0 - 3 + ph, K('#c8945a')); R.linea(cx - pw + 1, y0 - 1, cx - pw + 1, y0 - 3 + ph, K('#e8b878'));
 }
-// la estela reforzada del cohete fantasma: el trazo doble que se apaga hacia atrás, la cabeza blanca con su halo y, al
-// deshacerse (cohete > 0,8), un abanico de chispas que caen
-function estela(x0, y0, cab, u, t, t0, fin) {
-  if (u <= 0 || (!cab && u < 0.82)) return; const [hx, hy] = u < 0.82 ? cab : fin, n = Math.ceil(Math.hypot(hx - x0, hy - y0));
-  if (u < 0.82) { for (let i = 0; i <= n; i++) { const q = i / n, X = Math.round(lerp(x0, hx, q)), Y = Math.round(lerp(y0, hy, q)); if (q < 0.25 && (i % 3)) continue; if (q < 0.6 && (X + Y) & 1) continue;
-      R.pset(X, Y, q > 0.85 ? K('#fff6d0') : K('#a8c8f0')); if (q > 0.5) R.pset(X, Y + 1, q > 0.8 ? K('#ffe8a0') : K('#6a8ac8')); }
-    for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) { const d = Math.hypot(i, j); if (d < 1.6) R.pset(hx + i, hy + j, K('#ffffff')); else if (d < 2.6) R.pset(hx + i, hy + j, K('#ffe8a0')); else if (d < 4.4 && ((hx + i + hy + j) & 1)) R.pset(hx + i, hy + j, K('#c89a5a')); } }
-  else { const dt = Math.max(0, t - t0); for (let k = 0; k < 16; k++) { const a = hh(k, 1, 77) * 6.28, v = 14 + hh(k, 2, 77) * 22, x = Math.round(hx + Math.cos(a) * v * dt), y = Math.round(hy + Math.sin(a) * v * dt * 0.7 + 18 * dt * dt); if (dt > 1.2 || hh(k, 3, Math.floor(t * 10)) < 0.25) continue;
-      R.pset(x, y, dt < 0.4 ? K('#fff6d0') : dt < 0.8 ? K('#ffc860') : K('#c86a3a')); if (dt < 0.5) R.pset(x + 1, y, K('#ffe8a0')); } }
-}
+// el avance del cohete fantasma que pinta el decorado (T.guerra, o.cohete 0–1: cruza hasta 0,8 y luego se deshace):
+// cruza a velocidad constante de a a b (es un cohete, no frena) y se deshace de b a b + dura, para que el fogonazo y las
+// chispas caigan justo en la marca de la voz y en su efecto. La estela la pinta solo el decorado (con su reflejo)
+const vuelo = (t, a, b, dura) => t <= a ? 0 : t < b ? 0.8 * (t - a) / (b - a) : Math.min(1, 0.8 + 0.2 * (t - b) / dura);
 const KINDS = ['hoja', 'dirigible', 'bola', 'cohete', 'platillo'];
 
 // ── PLANO 1 · base/general: la tripulación sale hacia el P-61 ──
@@ -147,9 +151,22 @@ const p2 = (t) => {
 const comic = 17.4;
 const p3 = (t) => {
   T.guerra(R, t, { encuadre: 'briefing' });
-  // las tres bolas de papel naranja en el mapa, una a una
-  [[150, 52], [164, 64], [146, 74]].forEach(([x, y], k) => { const a = tramo(t, P3 + 0.4 + k * 0.35, P3 + 0.55 + k * 0.35); if (a > 0) { R.disco(x, y, Math.round(1 + 2 * a), K('#3a1a0a')); R.disco(x, y, Math.round(2 * a), T.C.naranja); R.pset(x - 1, y - 1, K('#ffe0a0')); } });
-  R.actor(EL.pilotoAA, 89, 138, t, { dir: 1, dedo: t < 15.6, habla: t > 14 && t < 16.4 && Math.sin(t * 7) > 0, sonrisa: t > comic + 0.4 });
+  // la escalera de tijera de madera al pie del mapa (patas en el suelo de y 138, la plataforma en y 108): el piloto,
+  // subido arriba, pega las tres bolas de papel naranja al borde de abajo del mapa, una a una, desde su mano
+  const PI3 = [[139, 88], [146, 92], [153, 95]];
+  { const M1 = K('#4a2a14'), M2 = K('#8a5a2a'), M3 = K('#c08a4a');
+    for (let i = -8; i <= 16; i++) if (hh(i, 1, 33) < 0.6) R.pset(132 + i, 139, K('#3a2414'));   // la sombra en las tablas
+    for (const [xa, xb, c] of [[144, 138, M1], [122, 129, M2]]) for (let y = 108; y <= 138; y++) { const x = Math.round(lerp(xb, xa, (y - 108) / 30)); R.pset(x, y, K('#24140a')); R.pset(x + 1, y, c); R.pset(x + 2, y, K('#24140a')); if (c === M2) R.pset(x + 1, y, (y & 3) ? M2 : M3); }
+    for (let y = 115; y < 138; y += 7) { const xa = Math.round(lerp(129, 122, (y - 108) / 30)), xb = Math.round(lerp(138, 144, (y - 108) / 30)); R.linea(xa + 2, y, xb, y, K('#24140a')); R.linea(xa + 2, y - 1, xb, y - 1, M3); }
+    caja(126, 106, 142, 109, K('#24140a')); caja(127, 106, 141, 107, M3); R.linea(127, 108, 141, 108, M2); R.pset(130, 107, M1); R.pset(138, 107, M1); }
+  const pega = PI3.map((_, k) => P3 + 0.5 + k * 0.8);
+  // ya pegadas: la bola de papel con su sombra en el mapa
+  PI3.forEach(([x, y], k) => { if (t >= pega[k]) { R.disco(x + 1, y + 1, 3, K('#8a7a50')); R.disco(x, y, 3, K('#3a1a0a')); R.disco(x, y, 2.2, T.C.naranja); R.pset(x - 1, y - 1, K('#ffe0a0')); R.pset(x, y - 1, K('#fff6d8')); } });
+  // la mano: va a la bolsa del pecho, coge una bola, la lleva a su sitio y la aprieta; luego se vuelve a la sala
+  const k3 = pega.findIndex((p) => t < p + 0.25), ida = k3 >= 0 ? tramo(t, pega[k3] - 0.45, pega[k3]) : 0;
+  const objetivo = k3 >= 0 ? [Math.round(lerp(148, PI3[k3][0], ida)), Math.round(lerp(103, PI3[k3][1], ida))] : false;
+  const pil = R.actor(EL.pilotoAA, 129, 108, t, { dir: k3 >= 0 ? 1 : -1, sostiene: objetivo, dedo: k3 < 0 && t < comic - 0.2, habla: t > 14 && t < 16.8 && Math.sin(t * 7) > 0, sonrisa: t > comic + 0.4 });
+  if (k3 >= 0 && t < pega[k3]) { const [bx, by] = pil.mano; R.disco(bx, by - 2, 3, K('#3a1a0a')); R.disco(bx, by - 2, 2.2, T.C.naranja); R.pset(bx - 1, by - 2, K('#ffe0a0')); }
   // el oficial en el pasillo: anota y se vuelve hacia el del tebeo
   R.actor(EL.oficialAliado, 150, 172, t, { dir: t > comic ? 1 : -1, habla: t > 14.2 && t < 15.8 && Math.sin(t * 6) > 0, sonrisa: t > comic + 0.6 });
   R.actor(EL.radaristaAA, 52, 170, t, { dir: 1, sonrisa: t > comic + 0.3 });
@@ -168,18 +185,25 @@ const p3 = (t) => {
 const coge = 20.9, miles = 23.33;
 const p4 = (t) => {
   T.guerra(R, t, { encuadre: 'cuartel', suena: t < coge });
-  // las fichas rojas de los avisos, cada vez más deprisa
-  const n = Math.floor(lerp(0, 8, tramo(t, 21.4, miles)) + lerp(0, 34, tramo(t, miles, 24.7)));
-  for (let k = 0; k < n; k++) { const v = hh(k, 1, 51), u = 0.35 + hh(k, 2, 51) * 0.3, y = Math.round(lerp(119, 137, v)), x = Math.round(lerp(lerp(102, 90, v), lerp(222, 234, v), u));
-    R.pset(x, y, K('#e83a2a')); R.pset(x + 1, y, K('#a8201a')); R.pset(x, y + 1, K('#7a1a14')); R.pset(x + 1, y + 1, K('#7a1a14')); }
-  R.actor(EL.militarSuecoAA, 62, 164, t, { dir: 1, dedo: t > 21.3, sorpresa: t > miles + 0.3 && t < miles + 1.3 });
+  // el militar de la izquierda recorre el borde de la mesa (delante de ella, suelo 168) y va dejando desde su mano las
+  // fichas rojas de los avisos en el mapa, cada vez más deprisa («thousands»): cada ficha sale de la mano en un arco corto
+  const A4 = 21.3, B4 = 24.6, xm = (tt) => Math.round(lerp(62, 196, tramo(tt, A4, B4)));
+  const N4 = 46, tk4 = (k) => 21.55 + 3.0 * Math.sqrt(k / N4);
+  const sitio4 = (k) => [Math.max(94, Math.min(232, Math.round(xm(tk4(k)) + 13 + (hh(k, 2, 51) - 0.4) * 24))), Math.round(124 + hh(k, 1, 51) * 15)];
+  const ficha = (x, y) => { R.pset(x, y, K('#e83a2a')); R.pset(x + 1, y, K('#a8201a')); R.pset(x, y + 1, K('#7a1a14')); R.pset(x + 1, y + 1, K('#7a1a14')); R.pset(x + 2, y + 1, K('#5a4a3a')); };
+  for (let k = 0; k < N4; k++) if (t >= tk4(k)) ficha(...sitio4(k));
+  const xa = xm(t), anda4 = t > A4 && t < B4;
+  const mf = R.actor(EL.militarSuecoAA, xa, 168, t, { dir: 1, anda: anda4, sostiene: t > A4 - 0.3 && t < B4 + 0.3 ? [xa + 18, 138] : false, dedo: t > B4 + 0.3, sorpresa: t > B4 + 0.3 && t < B4 + 1.2 });
+  // la ficha que vuela de la mano a su sitio, y la siguiente ya en la mano
+  for (let k = 0; k < N4; k++) { const v = tramo(t, tk4(k) - 0.16, tk4(k)); if (v > 0 && v < 1) { const [sx, sy] = sitio4(k); ficha(Math.round(lerp(mf.mano[0], sx, v)), Math.round(lerp(mf.mano[1] - 1, sy, v) - Math.sin(v * Math.PI) * 5)); } }
+  if (t > A4 - 0.3 && t < B4) ficha(mf.mano[0] - 1, mf.mano[1] - 2);
   const m = R.actor(EL.militarSueco2AA, 256, 164, t, { dir: 1, sostiene: t > coge ? [264 + 9, 142] : false, habla: t > coge + 0.3 && Math.sin(t * 8) > 0 });
   if (t > coge) { const [hx, hy] = m.mano; caja(hx - 1, hy - 5, hx + 1, hy + 1, K('#14100e')); R.pset(hx, hy - 6, K('#3a3430')); R.pset(hx, hy + 2, K('#3a3430')); }
 };
 // ── PLANO 5 · lago/general: el cohete fantasma («ghost rockets streaking across the sky») ──
-const fantasma = 25.15, temen = 28.85;
+const fantasma = 25.15, rompe5 = 27.9, temen = 28.85;
 const p5 = (t) => {
-  const cu = tramo(t, fantasma, 28.6), g = T.guerra(R, t, { encuadre: 'lago', cohete: cu }); estela(20, 50, g.cohete, cu, t, fantasma + 0.82 * 3.45, [196, 82]);
+  T.guerra(R, t, { encuadre: 'lago', cohete: vuelo(t, fantasma, rompe5, 0.7) });
   const huye = tramo(t, 29.6, 31.1);
   R.actor(EL.senor30, Math.round(lerp(46, -16, huye)), 162, t, { dir: huye > 0 ? -1 : 1, anda: huye > 0 && huye < 1, sorpresa: t > fantasma + 0.4 && huye === 0 });
   const pr = R.actor(EL.militarSuecoAA, 92, 162, t, { dir: 1, sostiene: [92 + 13, 162 - 26] });
@@ -187,42 +211,188 @@ const p5 = (t) => {
   R.actor(EL.militarSueco2AA, 124, 162, t, { dir: t > temen ? -1 : 1, dedo: t > fantasma + 0.3 && t < temen, enfado: t > temen, habla: t > temen + 0.3 && Math.sin(t * 7) > 0 });
   T.guerraDelante(R, t, { encuadre: 'lago' });
 };
-// ── PLANO 6 · lago/cerca: la estela se deshace en chispas («meteors»); «never explained» ──
+// ── PLANO 6 · inserto: la libreta sobre la baranda del muelle; el meteoro se deshace («meteors»); «never explained» ──
+// Otro encuadre que el lago del plano 5: la baranda ancha del muelle de cerca, con la libreta abierta, el farol, la taza
+// que humea y los prismáticos; detrás, el lago y la otra orilla con pinos y la casita roja. Una mano canónica (el otro
+// militar, fuera de cuadro) alza los prismáticos y los vuelve a dejar; la mano del que apunta dibuja a lápiz la estela
+// mientras cruza, el estallido del meteoro cuando se deshace y, en «never explained», un «?».
 const meteoro = 32.39, nunca = 34.25;
-const p6 = (t) => {
-  const cu = tramo(t, 31.25, meteoro + 0.55), g = T.guerra(R, t, { encuadre: 'lago', camara: 'cerca', cohete: cu }); estela(24, 34, g.cohete, cu, t, 31.25 + 0.82 * (meteoro + 0.55 - 31.25), [236, 72]);
-  const l = R.actor(EL.militarSuecoAA, 104, 172, t, { dir: 1, sostiene: true, sorpresa: t > meteoro && t < meteoro + 0.9 });
-  const [lx, ly] = l.mano; caja(lx - 1, ly - 4, lx + 7, ly + 2, K('#2a2018')); caja(lx, ly - 3, lx + 6, ly + 1, K('#f2ead4'));
-  for (let k = 0; k < 2; k++) R.linea(lx + 1, ly - 2 + k * 2, lx + 1 + Math.round(5 * tramo(t, 33 + k * 0.5, 33.4 + k * 0.5)), ly - 2 + k * 2, K('#4a4a5a'));
-  const ba = t > nunca, p = R.actor(EL.militarSueco2AA, 196, 172, t, { dir: -1, sostiene: ba ? false : [196 - 1, 172 - 26], brazos: ba && t < nunca + 1.2, triste: ba });
-  if (!ba) { caja(p.mano[0] - 3, p.mano[1] - 3, p.mano[0] + 2, p.mano[1], K('#14100e')); R.pset(p.mano[0] - 3, p.mano[1] - 2, K('#a8c8e8')); }
-  if (ba) ico('?', 204, 132 - Math.round(tramo(t, nunca, nunca + 0.3) * 4));
-  T.guerraDelante(R, t, { encuadre: 'lago', camara: 'cerca' });
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], b4 = (x, y) => (BAYER[((y & 3) << 2) | (x & 3)] + 0.5) / 16;
+const CIELO6 = ['#0a1030', '#121a40', '#1c2450', '#2a3060', '#3e3a6c', '#5a4874', '#7a5a7a'].map((c) => hex(c));
+const MADERA6 = ['#2a180c', '#4a2e18', '#6a4426', '#8a5a32', '#a8743e', '#c89050'].map((c) => hex(c));
+const orilla6 = (x) => 68 + Math.round(Math.sin(x * 0.027) * 4 + Math.sin(x * 0.11 + 1) * 1.5);
+const FAROL6 = [229, 134];
+let F6 = null;
+function pinta6() {
+  // el cielo claro del norte, tramado: añil arriba y rosado junto a la otra orilla
+  for (let y = 0; y < 84; y++) { const f = Math.min(1, y / 72) * (CIELO6.length - 1), i = Math.floor(f), u = f - i;
+    for (let x = 0; x < 320; x++) R.pset(x, y, CIELO6[Math.min(CIELO6.length - 1, i + (u > b4(x, y) ? 1 : 0))]); }
+  // estrellas fijas (ninguna en la barra del año ni en la esquina de Atom)
+  for (let k = 0; k < 80; k++) { const x = Math.floor(hh(k, 1, 61) * 320), y = Math.floor(hh(k, 2, 61) * 58); if ((x > 272 && y < 48) || (x < 176 && y < 22)) continue; R.pset(x, y, hh(k, 3, 61) < 0.3 ? K('#e8ecff') : K('#7a80b0')); }
+  // la luna menguante con su halo tramado, alta a la derecha (fuera de la esquina de Atom)
+  for (let j = -16; j <= 16; j++) for (let i = -16; i <= 16; i++) { const d = Math.hypot(i, j); if (d > 6 && d < 16 && (1 - d / 16) * 0.7 > b4(236 + i, 34 + j)) R.pset(236 + i, 34 + j, K('#4a4a7a')); }
+  R.disco(236, 34, 6, K('#f4ecd0')); R.disco(239, 32, 5, CIELO6[2]); R.pset(232, 36, K('#c8c0a8')); R.pset(233, 31, K('#c8c0a8'));
+  // la otra orilla: colinas oscuras con su filo de luz y pinos
+  for (let x = 0; x < 320; x++) { const yo = orilla6(x); for (let y = yo; y < 86; y++) R.pset(x, y, y === yo ? K('#2a3048') : y > 82 ? K('#141a2a') : K('#0e1220')); }
+  for (let k = 0; k < 70; k++) { const x = Math.floor(hh(k, 4, 61) * 320), hg = 5 + Math.floor(hh(k, 5, 61) * 10), yb = orilla6(x) + 2;
+    for (let j = 0; j < hg; j++) { const w = Math.floor(j / 2.2); R.linea(x - w, yb - hg + j, x + w, yb - hg + j, j === 0 ? K('#2e3450') : (j & 1) && w > 1 ? K('#121828') : K('#0a0e1a')); } }
+  // la casita roja de esquinas blancas en la otra orilla, con su tejado y la chimenea
+  { const yb = orilla6(244) + 1; caja(238, yb - 7, 250, yb, K('#8a2a22')); R.linea(238, yb - 7, 238, yb, K('#e8e0d0')); R.linea(250, yb - 7, 250, yb, K('#e8e0d0'));
+    for (let j = 0; j < 4; j++) R.linea(237 + j, yb - 8 - j, 251 - j, yb - 8 - j, K('#2a1a1a')); caja(246, yb - 14, 247, yb - 10, K('#3a2a2a')); }
+  // el lago: el reflejo rosado junto a la orilla, el agua que se oscurece hacia aquí, las ondas tramadas
+  const AGUA = ['#4a3e64', '#30345a', '#222a4a', '#18203c', '#121a32'].map((c) => hex(c));
+  for (let y = 86; y < 138; y++) { const f = (y - 86) / 52 * (AGUA.length - 1), i = Math.floor(f), u = f - i;
+    for (let x = 0; x < 320; x++) { let c = AGUA[Math.min(AGUA.length - 1, i + (u > b4(x, y) ? 1 : 0))];
+      if (y < 96 && x % 61 < 50 && hh(x >> 2, y, 63) < 0.5 - (y - 86) * 0.05) c = K('#0e1220');   // el reflejo de los pinos
+      if (hh(x >> 3, y, 64) < 0.1 && (x + y * 3) % 5 < 3) c = K('#3e4670');   // las ondas
+      R.pset(x, y, c); } }
+  // el pasamanos ancho de la baranda, de cerca: tablas a lo largo con vetas, nudos y clavos; la luz del farol
+  for (let y = 138; y <= 163; y++) for (let x = 0; x < 320; x++) {
+    const lum = Math.max(0, 1 - Math.hypot((x - FAROL6[0]) / 110, (y - 142) / 34)), veta = Math.sin(x * 0.05 + Math.sin(y * 0.9 + x * 0.004) * 1.4 + y * 0.45);
+    let n = 2 + (lum * 2.2 > b4(x, y) * 2 ? Math.floor(lum * 2.2 + 0.5) : 0) + (y < 141 ? 1 : 0); if (veta > 0.86) n--; if (veta < -0.9 && hh(x >> 2, y, 65) < 0.5) n++;
+    if (y === 150 || y === 151 && hh(x >> 3, 1, 66) < 0.5) n = 1;   // la junta entre las dos tablas
+    R.pset(x, y, MADERA6[Math.max(0, Math.min(5, n))]); }
+  for (const [x, y] of [[40, 146], [120, 156], [252, 144], [300, 158]]) { R.disco(x, y, 2, MADERA6[1]); R.pset(x, y, MADERA6[0]); R.pset(x - 1, y - 1, MADERA6[3]); }
+  for (const x of [6, 98, 206, 312]) { R.linea(x, 138, x - 2, 163, MADERA6[0]); for (const y of [143, 157]) { R.pset(x + 2, y, K('#8a8a92')); R.pset(x + 3, y, K('#3a3a40')); } }
+  // el canto de delante y, debajo, el muelle en penumbra con los postes
+  R.linea(0, 164, 319, 164, MADERA6[5]); caja(0, 165, 319, 170, MADERA6[1]); R.linea(0, 171, 319, 171, MADERA6[0]);
+  for (let x = 0; x < 320; x += 7) if (hh(x, 2, 67) < 0.6) R.pset(x, 167 + (x % 3), MADERA6[2]);
+  for (let y = 172; y < 180; y++) for (let x = 0; x < 320; x++) R.pset(x, y, (y - 172) % 6 === 0 ? K('#120a06') : hh(x >> 2, y, 68) < 0.08 ? K('#2e1e12') : (y - 172) % 6 === 1 ? K('#3a2818') : K('#24180e'));
+  for (const x0 of [16, 292]) { caja(x0, 171, x0 + 10, 179, K('#2a1a0e')); caja(x0 + 1, 171, x0 + 8, 179, MADERA6[2]); R.linea(x0 + 1, 171, x0 + 1, 179, MADERA6[3]); R.linea(x0 + 8, 171, x0 + 8, 179, MADERA6[1]); }
+  // el poste de la izquierda que sube por encima del pasamanos, con su remate y el cabo atado
+  caja(6, 114, 20, 139, K('#2a1a0e')); caja(7, 114, 19, 139, MADERA6[3]); R.linea(7, 114, 7, 139, MADERA6[4]); R.linea(18, 114, 18, 139, MADERA6[1]); caja(4, 110, 22, 114, MADERA6[1]); R.linea(5, 110, 21, 110, MADERA6[4]);
+  for (let y = 122; y < 132; y += 3) R.linea(7, y, 19, y + 1, K('#c8b48a'));
+  // la taza de esmalte azul con su asa (x 70–84) y el farol de queroseno (x 221–237): la sombra en la madera
+  for (let i = 0; i < 18; i++) R.pset(222 + i, 147 + (i & 1), MADERA6[1]);
+  caja(70, 138, 80, 149, K('#14142a')); caja(71, 139, 79, 148, K('#3a5aa8')); R.linea(71, 139, 79, 139, K('#e8ecf4')); R.linea(72, 140, 72, 147, K('#7a9ae0')); R.pset(77, 145, K('#e8ecf4')); R.pset(76, 146, K('#14142a'));
+  for (let y = 141; y <= 146; y++) { R.pset(81 + (y > 142 && y < 145 ? 1 : 0), y, K('#14142a')); } R.pset(80, 141, K('#14142a')); R.pset(80, 146, K('#14142a'));
+  caja(220, 143, 238, 147, K('#1a1410')); caja(221, 143, 237, 145, K('#6a5a3a')); R.linea(221, 143, 237, 143, K('#b8a06a'));
+  caja(223, 126, 235, 142, K('#1a1410')); caja(220, 122, 238, 126, K('#1a1410')); caja(221, 122, 237, 124, K('#6a5a3a')); R.linea(221, 122, 237, 122, K('#b8a06a'));
+  for (let a = 0; a < 3.15; a += 0.12) R.pset(Math.round(229 + Math.cos(a) * 6), Math.round(120 - Math.sin(a) * 4), K('#3a3226'));
+  // la libreta abierta: tapas de hule verde, las dos hojas con renglones, la sombra del lomo y un dibujo de la orilla
+  R.poligono([[107, 142], [201, 142], [205, 163], [103, 163]], K('#1a2a1c')); R.poligono([[108, 143], [200, 143], [203, 161], [105, 161]], K('#2a4a32'));
+  for (let y = 144; y <= 160; y++) { const xl = Math.round(lerp(110, 107, (y - 144) / 16)), xr = Math.round(lerp(198, 201, (y - 144) / 16));
+    for (let x = xl; x <= xr; x++) { const d = Math.abs(x - 154); let c = d < 2 ? PAPELS : d < 5 && b4(x, y) < 0.5 ? PAPELS : PAPEL; if ((y - 144) % 4 === 3 && d > 2) c = K('#b8c4d4'); R.pset(x, y, c); } }
+  R.linea(154, 144, 154, 160, K('#8a7a5a'));
+  for (let x = 114; x < 150; x++) { const y = 153 + Math.round(Math.sin(x * 0.4) * 1.5 + (x % 7 === 0 ? -2 : 0)); R.pset(x, y, K('#6a6a7a')); }
+  R.linea(114, 157, 148, 157, K('#8a8a9a')); for (const x of [120, 131, 142]) { R.linea(x, 149, x - 2, 152, K('#6a6a7a')); R.linea(x, 149, x + 2, 152, K('#6a6a7a')); }
+}
+// lo que dibuja la mano en la hoja de la derecha: trazos con su ventana de tiempo
+const S6 = [];
+{ const tr = (pts, a, b) => S6.push({ pts, a, b });
+  tr(Array.from({ length: 41 }, (_, i) => { const u = i / 40; return [Math.round(158 + 34 * u), Math.round(149 + 5 * u - 3 * Math.sin(u * Math.PI))]; }), 31.45, meteoro);
+  for (let r = 0; r < 6; r++) { const a = -Math.PI / 2 + r * Math.PI / 3; tr([0, 1, 2, 3, 4].map((s) => [Math.round(192 + Math.cos(a) * s), Math.round(154 + Math.sin(a) * s * 0.8)]), 32.5 + r * 0.1, 32.58 + r * 0.1); }
+  [[189, 157, 188, 160], [192, 158, 192, 160], [195, 157, 196, 160]].forEach(([x0, y0, x1, y1], k) => tr([[x0, y0], [Math.round((x0 + x1) / 2), Math.round((y0 + y1) / 2)], [x1, y1]], 33.2 + k * 0.16, 33.3 + k * 0.16));
+  tr([[170, 154], [170, 153], [171, 152], [172, 152], [173, 152], [174, 153], [174, 154], [173, 155], [172, 156], [172, 157]], nunca + 0.05, nunca + 0.55);
+  tr([[172, 159], [172, 159]], nunca + 0.65, nunca + 0.7); }
+const punta6 = (t) => {   // dónde está la punta del lápiz y si apoya
+  if (t < S6[0].a) return [156 + Math.round(Math.sin(t * 3) * 1), 151, false];
+  for (let i = 0; i < S6.length; i++) { const s = S6[i];
+    if (t <= s.b) { if (t >= s.a) { const p = s.pts[Math.min(s.pts.length - 1, Math.floor(tramo(t, s.a, s.b) * (s.pts.length - 1)))]; return [p[0], p[1], true]; }
+      const q = S6[i - 1].pts[S6[i - 1].pts.length - 1], u = tramo(t, S6[i - 1].b, s.a); return [Math.round(lerp(q[0], s.pts[0][0], u)), Math.round(lerp(q[1], s.pts[0][1], u) - Math.sin(u * Math.PI) * 3), false]; } }
+  const q = S6[S6.length - 1].pts[0]; return [q[0] + 6, q[1] + 1 - Math.round(Math.abs(Math.sin(t * 5)) * 2), false];
 };
-// ── PLANO 7 · estudio/general: GAG 7 (la lucecita es el reflejo del reloj); los dibujos a la cuerda; la maqueta ──
-const para = 37.2, alza = 37.85, rie = 38.35, vuela0 = 38.6, cambio = 40.0, quinientos = 40.5;
+// los prismáticos: tumbados en la baranda (x 262–290) o en la mano que los alza
+const prismaticos6 = (bx, by) => {
+  for (const [dx, dy, l] of [[0, 0, 24], [3, 5, 24]]) { caja(bx + dx, by + dy, bx + dx + l, by + dy + 4, K('#0a0a0c')); R.linea(bx + dx + 1, by + dy + 1, bx + dx + l - 1, by + dy + 1, K('#4a4a52')); R.linea(bx + dx + 1, by + dy + 2, bx + dx + l - 1, by + dy + 2, K('#22222a'));
+    caja(bx + dx, by + dy, bx + dx + 2, by + dy + 4, K('#2a3a5a')); R.pset(bx + dx + 1, by + dy + 1, K('#a8c8f0')); caja(bx + dx + l - 3, by + dy, bx + dx + l, by + dy + 4, K('#1a1a14')); }
+  caja(bx + 10, by + 3, bx + 15, by + 6, K('#3a3a40')); R.pset(bx + 12, by + 4, K('#8a8a92'));
+};
+const p6 = (t) => {
+  if (!F6) { F6 = R.nuevo(); const pr = R.usar(F6); R.recorte(null); pinta6(); R.usar(pr); }
+  R.copiar(F6);
+  // las estrellas que titilan y los cirros de tres tonos a tres velocidades (fuera de la esquina de Atom y del año)
+  for (let k = 0; k < 24; k++) { const x = Math.floor(hh(k, 7, 61) * 260), y = 24 + Math.floor(hh(k, 8, 61) * 34); if (Math.sin(t * (2 + hh(k, 9, 61) * 3) + k) > 0.3) { R.pset(x, y, K('#ffffff')); if (k % 4 === 0) { R.pset(x - 1, y, K('#8a90c0')); R.pset(x + 1, y, K('#8a90c0')); } } }
+  [[30, 74, 5, 3, '#34386a'], [44, 60, 9, 3, '#54508a'], [58, 48, 15, 3, '#8a7092']].forEach(([y, w, v, n, col], j) => { const L = 320 + w * 2;
+    for (let i = 0; i < n; i++) { const xc = ((hh(i, j, 69) * L + i * L / n - t * v) % L + L) % L - w;
+      for (let dy = -2; dy <= 2; dy++) { const yy = y + dy + Math.round((hh(i, j + 3, 69) - 0.5) * 8), ww = w * (1 - dy * dy / 7);
+        for (let x = Math.max(0, Math.round(xc - ww)); x <= Math.min(319, Math.round(xc + ww)); x++) { if ((x > 272 && yy < 48) || (x < 176 && yy < 22)) continue; const g = 1 - Math.abs(x - xc) / ww; if (g * 0.8 > b4(x, yy)) R.pset(x, yy, dy < 0 && j === 2 ? K('#b08aa0') : K(col)); } } } });
+  // el murciélago
+  { const x = Math.round(((t * 38) % 420) - 50), y = Math.round(52 + Math.sin(t * 3) * 4), a = Math.floor(t * 12) % 2; if (x > 0 && x < 270) { R.pset(x, y, K('#0a0a10')); R.pset(x - 1, y - a, K('#0a0a10')); R.pset(x + 1, y - a, K('#0a0a10')); R.pset(x - 2, y - 1 + 2 * a, K('#0a0a10')); R.pset(x + 2, y - 1 + 2 * a, K('#0a0a10')); } }
+  // la casita: la ventana encendida que parpadea un poco y el humo de la chimenea; su reflejo en el agua
+  { const yb = orilla6(244) + 1, on = Math.sin(t * 5) > -0.8; caja(242, yb - 5, 245, yb - 3, on ? K('#ffd870') : K('#c89a40'));
+    for (let k = 0; k < 5; k++) { const q = ((t * 0.5 + k / 5) % 1); R.pset(Math.round(247 + q * 8 + Math.sin(t * 2 + k) * 1.5), Math.round(yb - 15 - q * 12), q < 0.5 ? K('#6a6a80') : K('#4a4a62')); }
+    for (let j = 0; j < 6; j++) if (Math.sin(t * 6 + j) > 0) R.pset(243 + Math.round(Math.sin(t * 3 + j) * 1.5), 88 + j * 2, K('#c8a050')); }
+  // el reflejo de la luna en el agua lejana: rayitas horizontales que tiemblan bajo ella, junto a la otra orilla
+  for (let y = 88; y < 108; y += 2) { const w = 1 + Math.round((y - 88) / 6 + Math.sin(t * 3 + y) * 1.2), o = Math.round(Math.sin(t * 2.3 + y * 0.7) * 2); if (Math.sin(t * 4 + y * 1.7) > -0.4) R.linea(236 - w + o, y, 236 + w + o, y, y < 98 ? K('#e8e0c8') : K('#a8a0b8')); }
+  // destellos del agua que se mueven y un pez que hace anillos
+  for (let k = 0; k < 26; k++) { const y = 90 + Math.floor(hh(k, 1, 70) * 36), x = Math.round(((hh(k, 2, 70) * 340 + t * (6 + (y - 90) * 0.4)) % 340) - 10); if (Math.sin(t * 3 + k * 1.7) > 0.2) { R.pset(x, y, K('#8a90c0')); R.pset(x + 1, y, K('#5a6090')); } }
+  { const q = (t % 2.4) / 2.4, r = 1 + q * 10; for (let a = 0; a < 6.28; a += 0.25) if (q < 0.85 && b4(Math.round(a * 10), 3) < 1 - q) R.pset(Math.round(54 + Math.cos(a) * r), Math.round(112 + Math.sin(a) * r * 0.3), K('#5a6090')); }
+  // EL METEORO: la cabeza blanca con su estela cruza el cielo y en «meteors» se deshace en chispas; su reflejo en el lago
+  const fm = tramo(t, 31.2, meteoro), mx = lerp(16, 196, fm), my = lerp(28, 52, fm) - Math.sin(fm * Math.PI) * 4;
+  const cola = t < meteoro ? 46 : Math.max(0, 46 * (1 - (t - meteoro) / 0.6));
+  if (t > 31.2 && cola > 0) { const dx = (196 - 16) / 188, dy = (52 - 28) / 188;
+    for (let s = 0; s < cola; s++) { const x = Math.round(mx - s * dx * 1.0), y = Math.round(my - s * dy * 1.0), g = 1 - s / 46; if (g > b4(x, y) * 1.1 || s < 3) R.pset(x, y, g > 0.7 ? K('#ffffff') : g > 0.4 ? K('#c8d8ff') : K('#6a7ab8')); if (s % 3 === 0 && g > 0.5) R.pset(x, y + 1, K('#8a9ad8')); }
+    if (t < meteoro) { R.halo(Math.round(mx), Math.round(my), 6, [K('#2a3060'), K('#5a6aa8'), K('#a8b8f0')], 1); R.disco(Math.round(mx), Math.round(my), 1.5, K('#ffffff')); for (let i = -3; i <= 3; i++) { R.pset(Math.round(mx) + i, Math.round(my), K('#e8f0ff')); R.pset(Math.round(mx), Math.round(my) + i, K('#e8f0ff')); }
+      const ry = Math.round(86 + (86 - my) * 0.45); for (let j = 0; j < 4; j++) R.pset(Math.round(mx + Math.sin(t * 9 + j) * 1.5), ry + j, j < 2 ? K('#c8d8ff') : K('#6a7ab8')); } }
+  if (t > meteoro && t < meteoro + 1.3) { const dt = t - meteoro;   // los tres trozos que siguen, se apagan y caen
+    for (let k = 0; k < 3; k++) { const vx = 22 + k * 9, vy = 6 + k * 7; for (let s = 0; s < 6; s++) { const q = Math.max(0, dt - s * 0.03), x = Math.round(196 + vx * q), y = Math.round(52 + vy * q + 14 * q * q); if (dt < 1.2 - s * 0.1 && (x > 272 ? y > 48 : true)) R.pset(x, y, s < 2 ? K('#ffe0a0') : K('#c86a3a')); } } }
+  T.f_chispasAA(R, 196, 52, t, meteoro, 16);
+  // el farol: la llama que tiembla, su halo y las polillas
+  { const [fx, fy] = FAROL6, fl = Math.sin(t * 17) * 0.5 + Math.sin(t * 7.3) * 0.5; R.halo(fx, fy, 15 + fl, [K('#3a2a1a'), K('#6a4a2a'), K('#a87a3a'), K('#e8c060')], 0.9);
+    caja(224, 127, 234, 141, K('#e8b860')); caja(225, 128, 233, 140, K('#f8d888')); R.linea(228, 127, 228, 141, K('#1a1410')); R.linea(224, 134, 234, 134, K('#1a1410'));
+    R.disco(fx, fy + 2, 2, K('#ff9a3a')); R.pset(fx, fy + Math.round(fl) - 1, K('#ffffff')); R.pset(fx, fy, K('#ffe0a0'));
+    for (let k = 0; k < 3; k++) { const a = t * (4 + k) + k * 2; R.pset(Math.round(fx + Math.cos(a) * (9 + k * 3)), Math.round(fy - 6 + Math.sin(a * 1.3) * 5), K('#d8c8a0')); } }
+  // el vaho de la taza
+  for (let k = 0; k < 6; k++) { const q = ((t * 0.6 + k / 6) % 1); if (b4(k, Math.floor(q * 8)) < 1 - q) R.pset(Math.round(75 + Math.sin(t * 2 + q * 5) * 2 + q * 3), Math.round(136 - q * 18), K('#8a90a8')); }
+  // LOS PRISMÁTICOS: la mano del otro militar entra por la derecha, los alza y sale; en «never explained» los devuelve
+  const coge = tramo(t, 31.15, 31.45), alza = tramo(t, 31.55, 32.05), baja = tramo(t, 33.75, 34.25), suelta = tramo(t, 34.4, 34.85);
+  let bx = 262, by = 148, mano = null;
+  if (t < 31.55) mano = [Math.round(lerp(346, 292, coge)), Math.round(lerp(160, 147, coge))];
+  else if (t < 32.05) { mano = [Math.round(lerp(292, 338, alza)), Math.round(lerp(147, 104, alza))]; bx = mano[0] - 30; by = mano[1] + 1; }
+  else if (t < 33.75) { mano = null; bx = null; }
+  else if (t < 34.4) { mano = [Math.round(lerp(338, 292, baja)), Math.round(lerp(104, 147, baja))]; bx = mano[0] - 30; by = mano[1] + 1; }
+  else if (suelta < 1) mano = [Math.round(lerp(292, 346, suelta)), Math.round(lerp(147, 160, suelta))];
+  if (bx !== null) prismaticos6(bx, by);
+  if (mano && mano[0] < 334) T.brazo(R, mano[0] + 60, mano[1] + 40, mano[0], mano[1], '#5a6248', -1);
+  // LA MANO QUE APUNTA: el lápiz dibuja lo que ya va hecho de cada trazo
+  for (const s of S6) { if (t < s.a) break; const n = Math.min(s.pts.length, 1 + Math.floor(tramo(t, s.a, s.b) * (s.pts.length - 1)));
+    for (let i = 0; i < n; i++) R.pset(s.pts[i][0], s.pts[i][1], K('#3a3a4a')); }
+  const [px, py, apoya] = punta6(t), wx = px - 12, wy = py - 6 - (apoya ? 0 : 1);
+  R.linea(wx + 3, wy - 7, px, py - (apoya ? 0 : 1), K('#c8a030')); R.linea(wx + 4, wy - 7, px + 1, py - (apoya ? 1 : 2), K('#f0c848')); R.pset(wx + 3, wy - 8, K('#e88a9a')); R.pset(wx + 4, wy - 8, K('#e88a9a'));
+  T.brazo(R, wx - 18, wy + 70, wx, wy, '#5a6248', 1);
+  R.linea(wx + 10, wy + 3, px, py - (apoya ? 0 : 1), K('#c8a030')); R.pset(px, py - (apoya ? 0 : 1), K('#2a2430'));
+};
+// ── PLANO 7 · estudio/general: GAG 7 (la lucecita es el reflejo del reloj); Atom sube a la repisa y cuelga los dibujos ──
+// La cuerda va baja en la pizarra (y ≈ 69–71) para que Atom, de pie en la repisa (suelo 97), llegue con la mano: sube
+// por la escalerilla de biblioteca apoyada en la repisa (x 121–140) y cuelga cada dibujo desde su mano, uno a uno.
+const para = 37.2, alza = 37.85, rie = 38.35, sube0 = 38.55, sube1 = 39.3, vuela0 = 39.55, cambio = 40.0, quinientos = 40.5;
 const CARDS_P = [118, 135, 152, 169, 186];
+const cuerda7 = (x) => 69 + Math.round(Math.sin((x - 116) / 84 * Math.PI) * 2);
+const cuelga7 = (k) => vuela0 + 0.42 * k;
+const escalera7 = (y) => Math.round(lerp(133, 127, (160 - y) / 62));   // el centro de la escalerilla a la altura y
 const p7 = (t) => {
   T.estudio(R, t, { pizarra: (R2, t2, rr) => {
-    // la cuerda de tender de lado a lado de la pizarra y las tarjetas que ya llegaron
-    for (let x = 116; x <= 200; x++) R2.pset(x, 41 + Math.round(Math.sin((x - 116) / 84 * Math.PI) * 2), K('#e8dcc0'));
-    CARDS_P.forEach((x, k) => { if (t2 >= vuela0 + 0.3 * k + 0.28) { tarjetaColgada(KINDS[k], x + 7, 43 + Math.round(Math.sin((x + 7 - 116) / 84 * Math.PI) * 2), 14, 11, t2, 0);
-      if (k === 0 && t2 > quinientos && t2 < quinientos + 1.2 && Math.floor(t2 * 8) % 2) { for (let x2 = x - 1; x2 <= x + 15; x2++) { R2.pset(x2, 42, K('#ffe070')); R2.pset(x2, 56, K('#ffe070')); } for (let y2 = 42; y2 <= 56; y2++) { R2.pset(x - 1, y2, K('#ffe070')); R2.pset(x + 15, y2, K('#ffe070')); } } } });
+    // la cuerda de tender de lado a lado de la pizarra y los dibujos que ya cuelgan
+    for (let x = 116; x <= 200; x++) R2.pset(x, cuerda7(x), K('#e8dcc0'));
+    CARDS_P.forEach((x, k) => { if (t2 >= cuelga7(k)) { tarjetaColgada(KINDS[k], x + 7, cuerda7(x + 7) + 2, 14, 11, t2, 0);
+      if (k === 0 && t2 > quinientos && t2 < quinientos + 1.2 && Math.floor(t2 * 8) % 2) { const yt = cuerda7(x + 7) + 1; for (let x2 = x - 1; x2 <= x + 15; x2++) { R2.pset(x2, yt, K('#ffe070')); R2.pset(x2, yt + 14, K('#ffe070')); } for (let y2 = yt; y2 <= yt + 14; y2++) { R2.pset(x - 1, y2, K('#ffe070')); R2.pset(x + 15, y2, K('#ffe070')); } } } });
   } });
   T.c_maqueta(R, 245, 10, t, { escala: 1.5, largo: 72, sombra: 134, forma: 'cohete', forma2: 'platillo', cambio: tramo(t, cambio, cambio + 0.8) });
-  // Atom cruza, se para, la lucecita también; levanta la muñeca: es el reloj
-  const anda = tramo(t, P7 + 0.1, para), x = Math.round(lerp(78, 140, anda)) + Math.round(tramo(t, 39.6, 40.2) * 14);
-  const pose = t > vuela0 ? 'senala' : t > alza ? 'saluda' : anda > 0 && anda < 1 ? 'camina' : 'quieto';
-  const dir = t > vuela0 ? -1 : t > para + 0.1 && t < alza ? -1 : 1;
-  const a = T.AT.atom(R, x, 160, t, { dir, pose, cara: t > para && t < alza + 0.2 ? 'sorpresa' : t > rie ? 'sonrisa' : undefined });
+  // la escalerilla de roble apoyada en la repisa, con sus ganchos de latón y su sombra en la alfombra
+  { const L1 = K('#5a3a1c'), L2 = K('#9a6a3a'), L3 = K('#c8945a');
+    for (let i = -6; i <= 8; i++) if (hh(i, 3, 34) < 0.7) R.pset(133 + i, 161, K('#3a2414'));
+    for (const d of [-6, 6]) for (let y = 98; y <= 160; y++) { const x = escalera7(y) + d; R.pset(x - 1, y, K('#24140a')); R.pset(x, y, d < 0 ? L3 : L2); R.pset(x + 1, y, K('#24140a')); }
+    for (let y = 106; y < 160; y += 8) { const c = escalera7(y); R.linea(c - 5, y, c + 5, y, L1); R.linea(c - 5, y - 1, c + 5, y - 1, L3); }
+    for (const d of [-6, 6]) { const x = escalera7(98) + d; R.pset(x, 96, K('#e8c060')); R.pset(x + 1, 96, K('#a8802a')); R.pset(x + 1, 97, K('#a8802a')); } }
+  // Atom cruza, se para, la lucecita también; levanta la muñeca: es el reloj; se ríe, sube y cuelga los cinco dibujos
+  const anda = tramo(t, P7 + 0.1, para), sube = tramo(t, sube0, sube1);
+  let x, suelo = 160, pose, dir;
+  const kSig = CARDS_P.findIndex((_, k) => t < cuelga7(k) + 0.06);
+  if (t < sube0) { x = Math.round(lerp(78, 124, anda)); pose = t > alza ? 'saluda' : anda > 0 && anda < 1 ? 'camina' : 'quieto'; dir = t > para + 0.1 && t < alza ? -1 : 1; }
+  else if (t < sube1) { suelo = Math.round(lerp(160, 97, sube)); x = escalera7(suelo + 4); pose = 'brazos'; dir = 1; }
+  else if (kSig >= 0) { const tk = cuelga7(kSig), x0 = kSig ? CARDS_P[kSig - 1] : escalera7(101), x1 = CARDS_P[kSig];
+    suelo = 97; x = Math.round(lerp(x0, x1, tramo(t, kSig ? cuelga7(kSig - 1) + 0.08 : sube1, tk - 0.2))); pose = t > tk - 0.2 ? 'saluda' : 'camina'; dir = pose === 'camina' && x1 < x0 ? -1 : 1; }
+  else { suelo = 97; x = CARDS_P[4]; dir = -1; pose = 'senala'; }
+  const a = T.AT.atom(R, x, suelo, t, { dir, pose, cara: t > para && t < alza + 0.2 ? 'sorpresa' : t > rie ? 'sonrisa' : undefined });
   const [mx, my] = a.mano;
-  const gag = t < vuela0 + 0.1, refl = t < alza ? [Math.round(x - 22 - 6 * Math.sin(t * 5)), 158 - Math.round(Math.abs(Math.sin(t * 6)) * 3)] : [Math.round(mx - 24 + 4 * Math.sin(t * 11)), Math.round(my + 10 + 3 * Math.sin(t * 7))];
-  if (gag) bola(refl[0], refl[1], 3, t, 1);
-  if (t > alza || gag) T.c_gagAA(R, mx, my, t, { tipo: 'reloj', escala: 0.5, reflejo: gag ? refl : undefined });
-  // las tarjetas vuelan de la mano a su sitio en la cuerda
-  for (let k = 0; k < 5; k++) { const v = tramo(t, vuela0 + 0.3 * k, vuela0 + 0.3 * k + 0.28); if (v > 0 && v < 1) { const tx = CARDS_P[k] + 7, ty = 49, cx = Math.round(lerp(mx, tx, v)), cy = Math.round(lerp(my, ty, v) - Math.sin(v * Math.PI) * 12);
-    for (let s = 1; s < 4; s++) R.pset(Math.round(lerp(mx, tx, Math.max(0, v - s * 0.08))), Math.round(lerp(my, ty, Math.max(0, v - s * 0.08)) - Math.sin(Math.max(0, v - s * 0.08) * Math.PI) * 12), K('#f8f4d8'));
-    tarjeta(KINDS[k] === 'hoja' ? 'bola' : KINDS[k], cx - 5, cy - 4, 10, 8, t, 0); } }
+  const gag = t < sube0, refl = t < alza ? [Math.round(x - 22 - 6 * Math.sin(t * 5)), 158 - Math.round(Math.abs(Math.sin(t * 6)) * 3)] : [Math.round(mx - 24 + 4 * Math.sin(t * 11)), Math.round(my + 10 + 3 * Math.sin(t * 7))];
+  if (gag) { bola(refl[0], refl[1], 3, t, 1); if (t > alza) T.c_gagAA(R, mx, my, t, { tipo: 'reloj', escala: 0.5, reflejo: refl }); }
+  // el montoncito de dibujos bajo el otro brazo y el que va en la mano, que sube hasta la cuerda al colgarlo
+  const [m1x, m1y] = a.mano1; const quedan = kSig < 0 ? 0 : 5 - kSig;
+  if (t < sube1 && quedan) for (let i = 0; i < Math.min(3, quedan); i++) { caja(m1x - 3, m1y - 2 - i, m1x + 3, m1y + 1 - i, K('#2a2430')); R.linea(m1x - 2, m1y - 1 - i, m1x + 2, m1y - 1 - i, PAPEL); }
+  if (t >= sube1 && kSig >= 0) { const k = kSig, cx = CARDS_P[k] + 7, tk = cuelga7(k), v = tramo(t, tk - 0.2, tk);
+    const yy = Math.round(lerp(my - 10, cuerda7(cx) + 2, v)); tarjeta(KINDS[k] === 'hoja' ? 'bola' : KINDS[k], Math.round(lerp(mx - 5, cx - 7, v)), yy, Math.round(lerp(10, 14, v)), Math.round(lerp(8, 11, v)), t, 0); }
   if (t > para && t < alza) ico('!', x + 1, 132);
   T.estudioDelante(R, t, {});
 };
@@ -282,76 +452,131 @@ const p9 = (t) => {
     for (let k = 0; k < 5; k++) { const q = ((t - maquina) * 1.2 + k * 0.2) % 1, x = Math.round(246 - q * 40), y = Math.round(118 - q * 14 + Math.sin(k * 3 + t * 4) * 2), r = Math.round(2 + q * 5); R.disco(x, y, r, (X, Y) => ((X + Y) & 1 ? K('#8a8c94') : K('#b8bcc4'))); } }
   T.guerraDelante(R, t, { encuadre: 'base', camara: 'cerca' });
 };
-// ── PLANO 10 · briefing/cerca: «enemy weapons»: el dibujo de las bolas entre las siluetas de aviones enemigos ──
+// ── PLANO 10 · inserto briefing/cerca: «enemy weapons»: una mano clava el dibujo de las bolas entre las siluetas ──
+// Sin chibi (no cabía a escala sobre la mesa): la mano canónica entra por la derecha con la tarjeta, la clava en el
+// corcho con su chincheta roja y se va; salen los cordeles rojos a dos siluetas; en «war», la otra mano baja el tampón
+// al informe de la mesa y deja el sello.
 const enemigo = 53.52, guerraT = 55.48;
+const MANGA_US = '#6a6044';
 const p10 = (t) => {
   T.guerra(R, t, { encuadre: 'briefing', camara: 'cerca' });
-  const clava = tramo(t, enemigo - 0.5, enemigo);
-  const o = R.actor(EL.oficialAliado, 280, 172, t, { dir: -1, sostiene: clava < 1 ? [Math.round(lerp(276, 262, clava)), Math.round(lerp(150, 116, clava))] : false, dedo: clava >= 1 && t < guerraT, enfado: t > guerraT, habla: t < enemigo - 0.6 && Math.sin(t * 6) > 0 });
-  // la tarjeta del dibujo: en la mano y luego clavada en el tablón con su chincheta roja
-  const [tx, ty] = clava < 1 ? [o.mano[0] - 11, o.mano[1] - 16] : [246, 96];
-  for (let y = ty + 2; y < ty + 20; y++) R.linea(tx + 2, y, tx + 25, y, (X, Y) => ((X + Y) & 1 ? K('#3a2414') : null));
-  tarjeta('bola', tx, ty, 24, 18, t, 1);
-  if (clava >= 1) { R.disco(tx + 12, ty + 1, 1.6, K('#e83a2a')); R.pset(tx + 11, ty, K('#ffb0a0'));
-    const r = tramo(t, enemigo + 0.2, enemigo + 0.9); if (r > 0) { for (const [ax, ay] of [[236, 64], [276, 66]]) R.linea(tx + 12, ty + 1, Math.round(lerp(tx + 12, ax, r)), Math.round(lerp(ty + 1, ay, r)), K('#c83a3a')); } }
-  if (t > enemigo + 0.1 && t < enemigo + 1.4) ico('!', 288, 136);
-  if (t > guerraT) { // el sello rojo del informe: el oficial lo marca como arma enemiga
-    const s = tramo(t, guerraT, guerraT + 0.2), r = 3 + s * 3; for (let a = 0; a < 6.28; a += 0.12) { R.pset(Math.round(96 + Math.cos(a) * r), Math.round(166 + Math.sin(a) * r * 0.8), K('#c83a3a')); R.pset(Math.round(96 + Math.cos(a) * (r - 1)), Math.round(166 + Math.sin(a) * (r - 1) * 0.8), K('#a82a2a')); }
+  // el sello rojo en el informe, debajo del tampón que lo pone
+  if (t > guerraT + 0.05) { const s = tramo(t, guerraT, guerraT + 0.15), r = 3 + s * 3; for (let a = 0; a < 6.28; a += 0.12) { R.pset(Math.round(96 + Math.cos(a) * r), Math.round(166 + Math.sin(a) * r * 0.8), K('#c83a3a')); R.pset(Math.round(96 + Math.cos(a) * (r - 1)), Math.round(166 + Math.sin(a) * (r - 1) * 0.8), K('#a82a2a')); }
     R.linea(92, 166, 100, 166, K('#c83a3a')); R.linea(96, 163, 96, 169, K('#c83a3a')); }
+  // la tarjeta del dibujo: en la mano mientras entra, y clavada en el tablón con su chincheta roja
+  const entra = tramo(t, P10 + 0.25, enemigo - 0.05), sale = tramo(t, enemigo + 0.3, enemigo + 0.9), e = 1 - (1 - entra) * (1 - entra);
+  const w1 = t < enemigo + 0.3 ? [Math.round(lerp(352, 283, e)) - (t > enemigo - 0.1 && t < enemigo + 0.1 ? 1 : 0), Math.round(lerp(112, 98, e))] : [Math.round(lerp(283, 352, sale)), Math.round(lerp(98, 120, sale))];
+  const clavada = t >= enemigo, [tx, ty] = clavada ? [258, 96] : [w1[0] - 25, w1[1] - 2];
+  if (tx < 320) { for (let y = ty + 2; y < ty + 20; y++) R.linea(tx + 2, y, tx + 25, y, (X, Y) => ((X + Y) & 1 ? K('#3a2414') : null));
+    tarjeta('bola', tx, ty, 24, 18, t, 1); }
+  if (clavada) { R.disco(tx + 12, ty + 1, 1.6, K('#e83a2a')); R.pset(tx + 11, ty, K('#ffb0a0'));
+    const r = tramo(t, enemigo + 0.5, enemigo + 1.2); if (r > 0) { for (const [ax, ay] of [[236, 64], [276, 66]]) R.linea(tx + 12, ty + 1, Math.round(lerp(tx + 12, ax, r)), Math.round(lerp(ty + 1, ay, r)), K('#c83a3a')); } }
+  if (sale < 1 && w1[0] < 336) T.brazo(R, w1[0] + 52, w1[1] + 28, w1[0], w1[1], MANGA_US, -1);
+  // el tampón: la otra mano lo baja al informe en «war», aprieta y se lo lleva
+  const baja = tramo(t, guerraT - 0.6, guerraT - 0.2), golpe = tramo(t, guerraT - 0.2, guerraT), sube = tramo(t, guerraT + 0.2, guerraT + 0.45), va = tramo(t, guerraT + 0.5, guerraT + 0.85);
+  if (baja > 0 && va < 1) { const x1 = Math.round(lerp(90, 66, va)), y1 = Math.round(va > 0 ? lerp(146, 206, va) : lerp(lerp(206, 146, baja), 156, golpe) - sube * 10);
+    caja(x1 + 3, y1 + 2, x1 + 9, y1 + 7, K('#2a1a10')); caja(x1 + 4, y1 + 2, x1 + 8, y1 + 6, K('#7a4a24')); R.linea(x1 + 4, y1 + 3, x1 + 4, y1 + 6, K('#a8743c'));
+    caja(x1 + 1, y1 + 8, x1 + 11, y1 + 9, K('#1a1410')); R.linea(x1 + 2, y1 + 10, x1 + 10, y1 + 10, K('#c83a3a'));
+    T.brazo(R, x1 - 26, y1 + 56, x1, y1, MANGA_US, 1); }
 };
 // ── PLANO 11 · cuartel/cerca: «rockets right after the first missiles» ──
+// Sin chibi (era tan pequeño como el teléfono): las manos canónicas del oficial de la sala, desde abajo a la derecha,
+// empujan la ficha-cohete por el Báltico con el rastrillo de la sala de operaciones y luego traen el misil desde el sur.
 const cohetes = 57.38, misiles = 59.42;
 const p11 = (t) => {
-  const g = T.guerra(R, t, { encuadre: 'cuartel', camara: 'cerca', suena: t < 57.0 });
-  const M = g.mapa;
-  // la ficha-cohete que cruza el mapa de este a oeste con su flecha a trazos
+  T.guerra(R, t, { encuadre: 'cuartel', camara: 'cerca', suena: t < 57.0 });
+  // la ficha-cohete que cruza el mapa de este a oeste con su flecha a trazos (está en su sitio desde el corte)
   const v = tramo(t, cohetes - 0.3, cohetes + 1.3), x0 = 214, y0 = 150, x1 = 120, y1 = 112, cx = Math.round(lerp(x0, x1, v)), cy = Math.round(lerp(y0, y1, v));
   for (let k = 0; k <= 40 * v; k++) { const u = k / 40; if (k % 4 < 2) R.pset(Math.round(lerp(x0, x1, u)), Math.round(lerp(y0, y1, u)), K('#f8f4e8')); }
-  if (v > 0) { for (let j = -6; j <= 6; j++) for (let i = -10; i <= 10; i++) if (Math.hypot(i / 1.6, j) < 6 && ((cx + i + cy + j) & 1) && Math.hypot(i / 1.6, j) > 3.5) R.pset(cx + i, cy + j, K('#fff6c0'));
+  { if (v > 0 && v < 1) for (let j = -6; j <= 6; j++) for (let i = -10; i <= 10; i++) if (Math.hypot(i / 1.6, j) < 6 && ((cx + i + cy + j) & 1) && Math.hypot(i / 1.6, j) > 3.5) R.pset(cx + i, cy + j, K('#fff6c0'));
     caja(cx - 7, cy - 3, cx + 6, cy + 2, K('#1a1418')); caja(cx - 6, cy - 2, cx + 4, cy + 1, K('#f4f4ec')); R.linea(cx - 5, cy - 2, cx + 3, cy - 2, K('#ffffff')); R.linea(cx - 5, cy + 1, cx + 3, cy + 1, K('#b8bcc4'));
     caja(cx - 9, cy - 2, cx - 7, cy + 1, K('#e83a2a')); R.pset(cx - 10, cy - 1, K('#e83a2a')); R.pset(cx - 10, cy, K('#e83a2a')); R.pset(cx + 1, cy - 1, K('#3a7ac8'));
     for (const d of [-1, 1]) { R.linea(cx + 4, cy + d * 3, cx + 8, cy + d * 5, K('#1a1418')); R.linea(cx + 4, cy + d * 2, cx + 7, cy + d * 4, K('#8a8c94')); }
-    if (Math.floor(t * 12) % 2) { R.pset(cx + 8, cy - 1, K('#ffc860')); R.pset(cx + 9, cy, K('#ff8a3a')); R.pset(cx + 8, cy + 1, K('#ffc860')); } }
-  // el misil de rayas que se pone en el borde de abajo (el sur)
-  const mi = tramo(t, misiles - 0.4, misiles);
+    if (v > 0 && v < 1 && Math.floor(t * 12) % 2) { R.pset(cx + 8, cy - 1, K('#ffc860')); R.pset(cx + 9, cy, K('#ff8a3a')); R.pset(cx + 8, cy + 1, K('#ffc860')); } }
+  // el rastrillo de mesa: entra por la esquina, apoya la paleta en la cola de la ficha, la arrastra y se retira
+  const D = [0.927, 0.375], N = [-0.375, 0.927], S = 108, entraR = tramo(t, cohetes - 0.95, cohetes - 0.35), vaR = tramo(t, cohetes + 1.4, cohetes + 2.0);
+  if (entraR > 0 && vaR < 1) { const off = (1 - entraR) * 70 + vaR * 130, hx = cx + 11 + D[0] * off, hy = cy + D[1] * off, gx = hx + D[0] * S, gy = hy + D[1] * S;
+    R.linea(Math.round(hx), Math.round(hy), Math.round(gx + D[0] * 8), Math.round(gy + D[1] * 8), K('#5a3a1c')); R.linea(Math.round(hx), Math.round(hy) - 1, Math.round(gx + D[0] * 8), Math.round(gy + D[1] * 8) - 1, K('#c8945a'));
+    for (const w of [0, 1]) R.linea(Math.round(hx + N[0] * 5 + w), Math.round(hy + N[1] * 5), Math.round(hx - N[0] * 5 + w), Math.round(hy - N[1] * 5), w ? K('#8a5a2a') : K('#3a2414'));
+    if (gx < 330 && gy < 186) T.brazo(R, Math.round(gx + 6 + 22), Math.round(gy + 60), Math.round(gx + 6), Math.round(gy), MANGA_SUE, -1); }
+  // el misil de rayas: la otra mano lo trae desde el borde de abajo (el sur), lo deja y se va; la flecha crece al norte
+  const mi = tramo(t, misiles - 0.4, misiles), suelta = tramo(t, misiles + 0.25, misiles + 0.8);
   if (mi > 0) { const mx = 166, my = Math.round(lerp(196, 164, mi));
     for (let y = my - 18; y <= my + 6; y++) { const w = y < my - 12 ? Math.round((y - my + 19) / 2) : 4; R.linea(mx - w - 1, y, mx + w + 1, y, K('#14100e')); if (y > my - 18) R.linea(mx - w, y, mx + w, y, (X, Y) => (((X > mx) !== (((Y - my + 30) % 8) < 4)) ? K('#f4f4ec') : K('#2a2a30'))); }
     for (const d of [-1, 1]) for (let k = 0; k < 4; k++) R.linea(mx + d * 5, my + 2 + k, mx + d * (8 - k), my + 6, K('#14100e'));
-    for (let k = 0; k <= 30 * mi; k++) if (k % 4 < 2) R.pset(mx, my - 22 - k, K('#f8f4e8')); }
-  R.actor(EL.militarSueco2AA, 268, 172, t, { dir: -1, dedo: t > cohetes && t < misiles + 0.4, habla: t > misiles + 0.5 && Math.sin(t * 7) > 0, sorpresa: t > misiles && t < misiles + 0.5 });
+    const fl = tramo(t, misiles, misiles + 1.2); for (let k = 0; k <= 30 * fl; k++) if (k % 4 < 2) R.pset(mx, my - 22 - k, K('#f8f4e8'));
+    if (suelta < 1) { const hx = Math.round(lerp(184, 210, suelta)), hy = Math.round(lerp(my - 6, 200, suelta)); if (hy < 186) T.brazo(R, hx + 20, hy + 60, hx, hy, MANGA_SUE, -1); } }
 };
+const MANGA_SUE = '#5a6248';
 // ── PLANO 12 · montanas/general: 1947, los nueve destellos («shining objects over the mountains») ──
+// La avioneta de Arnold sale del gran cúmulo de la izquierda y cruza el cuadro hacia la derecha alabeando, por debajo
+// de los nueve destellos; el cúmulo, que se hincha despacio, tapa la avioneta lenta que pinta el decorado.
 const brillan = 65.56;
-const p12 = (t) => { T.guerra(R, t, { encuadre: 'montanas', objetos: tramo(t, brillan - 0.3, P13 + 0.3) }); };
-// ── PLANO 13 · montanas/cerca: Arnold los ve; en «saucers», el platillo que tiene en la cabeza ──
+const avioneta12 = (x, y, t, s, a) => { const ca = Math.cos(a), sa = Math.sin(a), q = (u, v) => [Math.round(x + (u * ca - v * sa) * s), Math.round(y + (u * sa + v * ca) * s)];
+  const P = K('#d8dce4'), Ps = K('#8a90a0'), Pl = K('#ffffff'), Rj = K('#c8302a'), ala = 1 + Math.round(Math.max(0, -a) * 12);
+  R.poligono([q(-17, -1), q(-9, -1), q(-9, 0.6), q(-17, 0.6)], Ps);
+  R.poligono([q(-14, -1), q(-10, -3), q(6, -3), q(10, -2), q(11, 1), q(6, 2), q(-10, 1), q(-14, 0)], P); R.linea(...q(-10, -3), ...q(6, -3), Pl); R.linea(...q(-10, 1), ...q(6, 2), Ps);
+  R.linea(...q(-12, -1), ...q(9, -1), Rj);
+  R.poligono([q(-14, -1), q(-16, -7), q(-13, -7), q(-10, -2)], P); R.linea(...q(-16, -7), ...q(-13, -7), Pl);
+  R.poligono([q(-4, 1), q(5, 1), q(4, 2 + ala), q(-3, 2 + ala)], Ps); R.linea(...q(-4, 1), ...q(5, 1), P); if (ala > 1) R.linea(...q(-3, 2 + ala), ...q(4, 2 + ala), Rj);
+  R.poligono([q(-2, -3), q(0, -6), q(5, -6), q(7, -3)], K('#3a5a8a')); R.linea(...q(0, -6), ...q(5, -6), Ps); R.pset(...q(2, -5), K('#3a2a1a')); R.pset(...q(4, -5), K('#a8c8f0'));
+  R.linea(...q(1.5, 2), ...q(1.5, 5), Ps); R.disco(...q(1.5, 5.6), 1 * s, K('#1a1a1e'));
+  R.poligono([q(10, -2), q(11.4, -2), q(11.4, 1), q(10, 1)], K('#4a4e58'));
+  const p = Math.sin(t * 50) * 5; R.linea(...q(12.2, -0.5 + p), ...q(12.2, -0.5 - p), K('#6a707a')); R.pset(...q(12.2, -0.4), K('#c8a040'));
+  if (Math.sin(t * 6) > 0.6) R.pset(...q(-15, -7), K('#ff3a2a')); };
+const nube12 = (t) => {   // el cúmulo: tres tonos tramados, el borde que hierve despacio y la panza en sombra
+  const cx = 56, cy = 90, rx = 50, ry = 24;
+  for (let y = cy - ry - 5; y <= cy + ry + 2; y++) for (let x = Math.max(0, cx - rx - 6); x <= cx + rx + 6; x++) {
+    const dx = (x - cx) / rx, dy = (y - cy) / ry, an = Math.atan2(dy, dx), bor = 1 + 0.16 * Math.sin(an * 5 + t * 0.5) + 0.08 * Math.sin(an * 11 - t * 0.8), d = dx * dx + dy * dy;
+    if (d > bor * bor && !(dy > 0.35 && d < 1)) continue;
+    const luz = -dy * 0.9 - dx * 0.25 + 0.25 * Math.sin(x * 0.21 + y * 0.13 + t * 0.4) + (d > bor * bor * 0.8 ? 0.2 : 0);
+    R.pset(x, y, dy > 0.62 ? (b4(x, y) < 0.5 ? K('#a8bcd8') : K('#bccae0')) : luz > 0.35 + b4(x, y) * 0.3 ? K('#ffffff') : luz > -0.2 + b4(x, y) * 0.3 ? K('#e8eef8') : K('#c4d2e8')); }
+};
+const p12 = (t) => {
+  T.guerra(R, t, { encuadre: 'montanas', objetos: tramo(t, brillan - 0.3, P13 + 0.3) });
+  const u = tramo(t, P12, P13), ax = lerp(96, 248, u), ay = 99 - u * 12 + Math.sin(t * 1.4) * 2, al = Math.sin(t * 1.1 + 0.6) * 0.11 - 0.03;
+  avioneta12(ax, ay, t, 1.6, al);
+  nube12(t);
+};
+// ── PLANO 13 · montanas/cerca: Arnold, sentado a los mandos, los ve; en «saucers», el platillo que tiene en la cabeza ──
 const platillos = 69.42;
 const p13 = (t) => {
   T.guerra(R, t, { encuadre: 'montanas', camara: 'cerca', objetos: lerp(0.35, 1, tramo(t, P13, 70.5)) });
-  R.actor(EL.arnold, 160, 147, t, { dir: -1, sorpresa: t < 68.3, dedo: t > 68.3 && t < platillos, sonrisa: t > platillos + 0.6 });
+  // el asiento del piloto: el respaldo de cuero capitoneado, detrás de Arnold (que mira al morro, a la izquierda)
+  { caja(140, 122, 156, 146, K('#2a1a10')); caja(141, 123, 155, 146, K('#7a4a2a')); R.linea(141, 123, 155, 123, K('#b07a48')); R.linea(141, 124, 141, 146, K('#a06a3e')); R.linea(155, 124, 155, 146, K('#4a2a18'));
+    for (const y of [130, 138]) for (const x of [145, 151]) { R.pset(x, y, K('#3a2214')); R.pset(x - 1, y - 1, K('#a06a3e')); }
+    R.linea(148, 124, 148, 145, K('#5a3420')); R.pset(140, 122, K('#14100e')); R.pset(156, 122, K('#14100e')); }
+  // Arnold, sentado (la puerta de delante le tapa de los hombros abajo), con la mano en la palanca de mando
+  R.actor(EL.arnold, 127, 155, t, { dir: -1, sostiene: [123, 139], sorpresa: t > 67.6 && t < 68.9, sonrisa: t > platillos + 0.6 });
   T.guerraDelante(R, t, { encuadre: 'montanas', camara: 'cerca' });
+  if (t > 67.6 && t < 68.7) ico('!', 134, 116 - Math.round(tramo(t, 67.6, 67.85) * 3));
   const b = tramo(t, platillos, platillos + 0.35);
-  if (b > 0) { // el bocadillo de pensamiento con el platillo, sin letras
-    R.pset(180, 126, K('#1a1418')); R.disco(184, 120, 2, K('#1a1418')); R.pset(184, 120, K('#f8f8f4'));
-    const rx = Math.round(18 * b), ry = Math.round(11 * b), bx = 200, by = 100;
+  if (b > 0) { // el bocadillo de pensamiento con el platillo, sin letras, sobre su cabeza
+    R.pset(138, 124, K('#1a1418')); R.disco(142, 118, 2, K('#1a1418')); R.pset(142, 118, K('#f8f8f4'));
+    const rx = Math.round(18 * b), ry = Math.round(11 * b), bx = 158, by = 100;
     for (let j = -ry - 1; j <= ry + 1; j++) for (let i = -rx - 1; i <= rx + 1; i++) { const d = (i * i) / ((rx + 0.5) ** 2) + (j * j) / ((ry + 0.5) ** 2), ond = 1 + 0.08 * Math.sin(Math.atan2(j, i) * 7);
       if (d < ond * 0.82) R.pset(bx + i, by + j, K('#f8f8f4')); else if (d < ond * 1.05) R.pset(bx + i, by + j, K('#1a1418')); }
     if (b >= 1) { const sy = by + 1 + Math.round(Math.sin(t * 4)); for (let i = -9; i <= 9; i++) for (let j = -3; j <= 3; j++) if ((i * i) / 90 + (j * j) / 9 < 1) R.pset(bx + i, sy + j, j < 0 ? K('#d8dce4') : K('#8a909c'));
       R.disco(bx, sy - 3, 3, K('#a8e0f0')); R.pset(bx - 1, sy - 4, K('#f8ffff')); for (let k = -6; k <= 6; k += 4) R.pset(bx + k + (Math.floor(t * 6) % 2), sy + 1, K('#ffd870')); }
   }
 };
-// ── PLANO 14 · cabina/cerca: el P-61 sigue con sus tres bolas; una cuarta lo adelanta hacia la luna ──
+// ── PLANO 14 · cabina/cerca: el P-61 sigue con sus tres bolas; una cuarta lo adelanta y se pierde hacia la luna ──
+// El decorado corre al doble de velocidad desde el corte (nubes, jirones y el valle pasan el doble de deprisa y el
+// avión cabecea al doble de ritmo): el avión avanza. La cuarta bola sale de la fila, cruza por delante del avión, sube y
+// se aleja, cada vez más pequeña, hasta perderse junto a la luna antes del final.
 const p14 = (t) => {
-  const g = T.guerra(R, t, { camara: 'cerca', luces: 1 });
-  const u = tramo(t, 72.6, 75.9);
-  if (u > 0 && u < 1) { const x = lerp(30, 250, u), y = lerp(150, 60, u) - Math.sin(u * 3.14) * 18;
-    for (let s = 1; s < 6; s++) { const q = Math.max(0, u - s * 0.015), xx = Math.round(lerp(30, 250, q)), yy = Math.round(lerp(150, 60, q) - Math.sin(q * 3.14) * 18); if ((xx + yy + s) & 1) R.pset(xx, yy, K('#c8602a')); }
-    bola(x, y, 3, t, 4); }
+  const g = T.guerra(R, P14 + (t - P14) * 2.2, { camara: 'cerca', luces: 1 });
+  const bez = (a, c, b, u) => [(1 - u) * (1 - u) * a[0] + 2 * u * (1 - u) * c[0] + u * u * b[0], (1 - u) * (1 - u) * a[1] + 2 * u * (1 - u) * c[1] + u * u * b[1]];
+  const pos = (tt) => { const u1 = tramo(tt, 72.4, 73.9), u2 = tramo(tt, 73.9, 75.6); return tt < 73.9 ? [...bez([40, 92], [170, 128], [292, 98], u1), 3] : [...bez([292, 98], [230, 22], [66, 46], u2), 3 - 2.2 * u2]; };
+  if (t > 72.4 && t < 75.6) { for (let s = 1; s < 7; s++) { const [xx, yy] = pos(t - s * 0.035); if ((Math.round(xx) + Math.round(yy) + s) & 1) R.pset(Math.round(xx), Math.round(yy), K('#c8602a')); }
+    const [x, y, r] = pos(t); bola(x, y, Math.max(0.8, r), t, 4); }
+  if (t > 75.55 && t < 75.95) { const f = Math.round(3 * (1 - Math.abs(t - 75.75) / 0.2)); for (let i = -f; i <= f; i++) { R.pset(66 + i, 46, K('#ffe0a0')); R.pset(66, 46 + i, K('#ffe0a0')); } }
   for (const [k, [x0, y0, x1]] of (g.cabinas ?? []).entries()) if (t > 72.2 + k * 0.4 && t < 73.6 + k * 0.4) ico(k ? '?' : '!', Math.round((x0 + x1) / 2), y0 - 12);
 };
 const año = (t) => t < P4 ? 1944 : t < P8 ? 1946 : t < ochocientos ? 1561 : t < P9 ? 1897 : t < P11 ? 1944 : t < P12 ? 1946 : t < P14 ? 1947 : 1944;
-const efectos = [[0.3, 'lluvia'], [1.6, 'pasos'], [8.0, 'bip'], [bolasT, 'brillo'], [11.4, 'aviso'], [P3 + 0.4, 'toc'], [comic - 0.2, 'papel'], [comic + 0.6, 'palmada'],
-  [P4 + 0.2, 'ring'], [coge, 'cuelga'], [miles, 'toc'], [fantasma + 0.1, 'whoosh'], [27.9, 'brillo'], [29.7, 'pasos'], [meteoro, 'brillo'], [33.0, 'lapiz'], [nunca, 'boing'],
-  [P7 + 0.2, 'pasos'], [para + 0.05, 'boing'], [alza, 'tic'], [vuela0, 'papel'], [cambio + 0.3, 'brillo'],
+const efectos = [[0.3, 'lluvia'], [1.6, 'pasos'], [8.0, 'bip'], [bolasT, 'brillo'], [11.4, 'aviso'], [P3 + 0.5, 'toc'], [P3 + 1.3, 'toc'], [P3 + 2.1, 'toc'], [comic - 0.2, 'papel'], [comic + 0.6, 'palmada'],
+  [P4 + 0.2, 'ring'], [coge, 'cuelga'], [miles, 'toc'], [fantasma + 0.1, 'whoosh'], [rompe5, 'brillo'], [29.7, 'pasos'], [meteoro, 'brillo'], [31.5, 'lapiz'], [nunca, 'boing'],
+  [P7 + 0.2, 'pasos'], [para + 0.05, 'boing'], [alza, 'tic'], [sube0, 'pasos'], [vuela0, 'papel'], [cambio + 0.3, 'brillo'],
   [batalla, 'golpecito'], [ochocientos + 0.1, 'pasos'], [dirigible, 'golpecito'], [P9 + 0.5, 'toc'], [maquina, 'arranque'], [P10 + 0.3, 'papel'], [enemigo, 'toc'], [guerraT, 'sello'],
   [P11 + 0.2, 'ring'], [cohetes, 'whoosh'], [misiles, 'toc'], [P12 + 0.3, 'motor'], [brillan, 'brillo'], [platillos, 'pop'], [72.7, 'whoosh']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10], [P11, p11], [P12, p12], [P13, p13], [P14, p14]], { cartela: '1944', efectos, año });

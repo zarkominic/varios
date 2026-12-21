@@ -12,7 +12,8 @@
 // AA-AURORA (frases 19–21), 1897, cartela «1897». Diez planos:
 // 1. la pradera de noche: el granjero sale al patio con su farol y, cuando «the sky changed shape», levanta el farol al
 //    dirigible que cruza con su foco; el perro y el búho, el tren lejano;
-// 2. el mapa de papel de EE. UU.: las chinchetas de los avistamientos caen de California («from California») hacia el
+// 2. el mapa de papel de EE. UU. (algo más pequeño y bajo, bajo un listón de marco de madera ancho que lleva la barra
+//    del año; la esquina de Atom cae en el mar): las chinchetas de los avistamientos caen de California («from California») hacia el
 //    centro («the middle of the United States») detrás de un dirigible diminuto;
 // 3. el porche: el granjero con el farol en alto; su mujer sale por la puerta; el dirigible pasa («airship») y el foco
 //    los baña («light»);
@@ -20,14 +21,14 @@
 //    redactor arranca la tira y se la lleva a la prensa («printed»);
 // 5. Aurora de día, el molino de cerca: Atom lee el periódico junto al abrevadero; pasa el vecino; GAG 6: una ráfaga
 //    («small town in Texas»), el molino gira y le arranca el periódico de las manos;
-// 6. la leyenda (borde sepia): el dirigible baja con su foco, choca contra el molino del juez («windmill») y estalla
+// 6. la leyenda (borde sepia): el dirigible, que arranca ya dentro del marco, baja con su foco, choca contra el molino del juez («windmill») y estalla
 //    («exploded»), de lejos y sin nadie a la vista;
 // 7. la herrería: Weems martillea la herradura; entra el vecino; «blacksmith»: se vuelve, deja el martillo y, en
 //    «Mars», señala arriba (el bocadillo con el planeta rojo);
-// 8. la mesa del desayuno de cerca: la mano de la madre deja el periódico («breakfast»), que humea («still warm»); la
-//    niña salta para verlo y señala el grabado del dirigible;
-// 9. el escritorio: la mano del autor escribe la crónica y dibuja el dirigible; la niña lo mira y en «made it all up»
-//    se ríe; la hoja va al montón de cartas;
+// 8. la mesa del desayuno de cerca (inserto sin personajes): la mano canónica de la madre trae el periódico por el canto
+//    y lo deja en «breakfast», que humea («still warm»); en la silla del rincón el gato se despierta y lo mira;
+// 9. el escritorio (inserto sin personajes, la papelera de borradores en el rincón): la mano del autor escribe la
+//    crónica y dibuja el dirigible; en «made it all up» deja la pluma en el tablero y lleva la hoja al montón de cartas;
 // 10. la cocina: la niña va a la ventana y por ella pasa el tren sin parar («railroad had passed by»); la madre deja el
 //    periódico y se queda triste mirando el pueblo medio vacío («emptying out»).
 import * as T from '/atomo/plato/escenas/aa-comun.js';
@@ -99,11 +100,30 @@ const p1 = (t) => {
   farol(r.mano[0], r.mano[1], t);
   T.auroraDelante(R, t, { encuadre: 'pradera', camara: 'general' });
 };
+// el listón de arriba del marco del mapa (22 px, como el borde de la mesa pero más ancho): vetas, un bisel con luz,
+// la sombra que echa sobre el papel y dos clavos de latón; la luz de la ventana le resbala despacio
+const marcoArriba = (t) => {
+  const { pset, rect } = R, M0 = hex('#5a3a22'), MV = hex('#4a2e1a'), ML = hex('#7a5232'), MB = hex('#8e6440'), MS = hex('#2e1c10');
+  for (let y = 0; y <= 21; y++) for (let x = 0; x < 320; x++) {
+    const v = (y * 3 + Math.round(Math.sin(x * 0.045 + y * 0.6) * 2.4 + Math.sin(x * 0.011) * 3)) % 9;
+    pset(x, y, v < 2 ? MV : v === 5 && ((x >> 3) + y) % 5 === 0 ? ML : M0);
+  }
+  for (const [nx, ny] of [[58, 9], [118, 6], [232, 12]]) { pset(nx, ny, MV); pset(nx + 1, ny, MS); pset(nx, ny + 1, MS); pset(nx - 1, ny, ML); }   // nudos
+  rect(0, 18, 319, 18, MB); rect(0, 19, 319, 20, ML); rect(0, 21, 319, 21, MS);   // el bisel del canto
+  for (let x = 0; x < 320; x++) { pset(x, 22, MS); if ((x + 1) % 2) pset(x, 23, hex('#8a7a5a')); }   // la sombra sobre el papel
+  for (const cx of [12, 172, 306]) { rect(cx - 1, 19, cx + 1, 21, hex('#8a6a2a')); pset(cx, 19, hex('#f0d890')); pset(cx + 1, 21, MS); }   // los clavos
+  // el brillo de la ventana que resbala por el canto
+  const bx = Math.round(40 + ((t * 9) % 300));
+  for (let i = 0; i < 22; i++) { const x = bx + i; if (x < 320 && i % 2 === 0) pset(x, 19, hex('#b08a5a')); }
+};
 // 2 · el mapa: las chinchetas de las cartas, de California al centro del país
 const SITIOS = [[-121.5, 38.6, 0], [-122.3, 37.8, 0.15], [-119.8, 36.7, 0.3], [-118.2, 34.1, 0.42], [-116.5, 43.6, 0.62], [-111.9, 40.8, 0.78], [-105.0, 39.7, 1.0],
   [-97.3, 37.7, 1.18], [-96.0, 41.3, 1.3], [-94.6, 39.1, 1.42], [-93.6, 41.6, 1.55], [-97.5, 35.5, 1.66], [-90.2, 38.6, 1.78], [-87.6, 41.9, 1.9], [-96.8, 32.8, 2.0]];
 const p2 = (t) => {
-  const P = mapaHU(R, t, { zona: 'eeuu' });
+  // el mapa algo más pequeño y bajo, para que el marco de madera de arriba (más ancho) lleve la barra del año y la
+  // esquina de Atom quede en el mar del Atlántico; la rosa, abajo a la derecha en mar libre
+  const P = mapaHU(R, t, { zoom: 0.86, centro: [-92.8, 39.4], rosa: [284, 124] });
+  marcoArriba(t);
   const t0 = california - 0.6, paso = (medio - california + 1.2) / 1.2;
   for (const [lon, lat, d] of SITIOS) { const [x, y] = P([lon, lat]).map(Math.round), tb = t0 + d * paso; chincheta(R, x, y, t, d < 0.5 ? hex('#d83a2a') : d < 1.2 ? hex('#e8a030') : hex('#3a6ac8'), { baja: tramo(t, tb, tb + 0.35), pulso: t > tb + 0.35 && t < tb + 1.4 }); }
   // el dirigible diminuto va delante de la ola de chinchetas
@@ -154,7 +174,10 @@ const p5 = (t) => {
 };
 // 6 · la leyenda: el dirigible baja, choca contra el molino y estalla (de lejos, sin nadie)
 const p6 = (t) => {
-  const ch = Math.min(1, Math.max(0, (t - (P6 + 0.05)) / ((molino + 0.15 - (P6 + 0.05)) / 0.55)));
+  // el choque arranca en 0,15 (el dirigible ya dentro del marco sepia, con la cola en x ≈ 22, y el marco ya tramado):
+  // así no entra pisando el borde; el golpe sigue cayendo en 0,55 justo en «windmill» (molino + 0,15)
+  const t0 = P6 + 0.05, tg = molino + 0.15, dur = tg - t0;
+  const ch = t < tg ? 0.15 + Math.max(0, t - t0) * 0.4 / dur : Math.min(1, 0.55 + (t - tg) * 0.55 / dur);
   T.aurora(R, t, { encuadre: 'pueblo', camara: 'general', choque: ch });
   T.auroraDelante(R, t, { encuadre: 'pueblo', camara: 'general', choque: ch });
 };
@@ -173,20 +196,65 @@ const p7 = (t) => {
   bocadillo(152, 108, tramo(t, marte - 0.1, marte + 0.4));
   T.auroraDelante(R, t, { encuadre: 'herreria', camara: 'general' });
 };
-// 8 · la mesa del desayuno: la mano de la madre deja el periódico, que humea; la niña salta y señala
+// la silla de la cocina (respaldo de travesaños, a escala de la mesa de cerca) en el rincón de la izquierda, con el gato
+// enroscado en el asiento: mueve la cola, y cuando llega el periódico (despierta en tw) levanta la cabeza y lo mira
+const sillaGato = (t, tw) => {
+  const { rect, pset, linea, disco } = R, W = hex('#8a5a30'), WL = hex('#b07a44'), WS = hex('#5a3a1e');
+  // las patas de atrás (cortas, detrás del asiento) y su sombra en las tablas del suelo
+  for (let x = 6; x < 62; x++) if ((x + 1) % 2) pset(x, 172 + ((x >> 3) & 1), hex('#5a3a1e'));
+  rect(13, 156, 15, 168, K); rect(14, 156, 14, 167, WS); rect(49, 156, 51, 168, K); rect(50, 156, 50, 167, WS);
+  // el respaldo: dos postes torneados y tres travesaños curvos
+  for (const px of [12, 50]) { rect(px - 1, 96, px + 3, 146, K); rect(px, 97, px + 2, 145, W); rect(px, 97, px, 145, WL); for (const y of [104, 122, 138]) rect(px - 1, y, px + 3, y + 1, WS); rect(px - 1, 94, px + 3, 96, K); pset(px + 1, 95, WL); }
+  for (const [y, c] of [[100, 2], [113, 1], [126, 1]]) for (let x = 15; x <= 49; x++) { const yy = y + Math.round(Math.sin((x - 15) / 34 * Math.PI) * c); pset(x, yy - 1, K); pset(x, yy, WL); pset(x, yy + 1, W); pset(x, yy + 2, W); pset(x, yy + 3, K); if (x % 9 === 0) pset(x, yy + 1, WS); }
+  // el asiento de enea (trenzado en diagonal) y su canto
+  poli([[12, 144], [52, 144], [58, 154], [6, 154]], K);
+  for (let y = 145; y <= 153; y++) { const a = Math.round(12 - (y - 144) * 0.6), b = Math.round(52 + (y - 144) * 0.6); for (let x = a; x <= b; x++) pset(x, y, ((x + y) % 4 < 2) !== ((x - y + 40) % 6 < 3) ? hex('#c8a060') : hex('#a8803e')); }
+  rect(5, 154, 59, 157, K); rect(6, 155, 58, 156, W); rect(6, 155, 58, 155, WL);
+  // las patas de delante, hasta fuera de cuadro
+  for (const px of [7, 54]) { rect(px - 1, 157, px + 3, 180, K); rect(px, 157, px + 2, 180, W); rect(px, 157, px, 180, WL); rect(px - 1, 170, px + 3, 171, WS); }
+  // el gato atigrado enroscado
+  const G = hex('#c8843a'), GL = hex('#e8a85a'), GS = hex('#8a5424'), alza = Math.max(0, Math.min(1, (t - tw) / 0.5)) - Math.max(0, Math.min(1, (t - tw - 4.2) / 0.6));
+  for (let j = -5; j <= 5; j++) for (let i = -13; i <= 13; i++) { if ((i / 13.5) ** 2 + (j / 5.5) ** 2 > 1) continue; const x = 32 + i, y = 145 + j; pset(x, y, ((i / 13.5) ** 2 + (j / 5.5) ** 2 > 0.8) ? K : (i + 20) % 5 === 0 ? GS : j < -2 ? GL : G); }
+  // la cola que se mueve sola, por delante del cuerpo
+  const cola = Math.sin(t * 1.7) * 2.5; for (let k = 0; k <= 12; k++) { const x = Math.round(20 + k), y = Math.round(149 + Math.sin(k / 12 * Math.PI) * 1.5 + (k > 8 ? cola * (k - 8) / 4 : 0)); pset(x, y, K); pset(x, y - 1, k % 4 === 0 ? GS : G); }
+  // la cabeza: dormida, apoyada a la derecha; despierta, se levanta y mira hacia la mesa
+  const hx = 42, hy = Math.round(143 - alza * 7);
+  disco(hx, hy, 5, K); disco(hx, hy, 4, G); rect(hx - 3, hy - 3, hx + 2, hy - 3, GL); pset(hx - 1, hy - 1, GS); pset(hx + 1, hy - 2, GS);
+  for (const [ex, sg] of [[hx - 3, -1], [hx + 3, 1]]) { pset(ex, hy - 5, K); pset(ex + sg, hy - 6, K); pset(ex, hy - 6, K); pset(ex, hy - 4, hex('#e8a0a0')); }
+  if (Math.sin(t * 5) > 0.92 && alza > 0) pset(hx + 3, hy - 7, K);   // la oreja que se mueve
+  if (alza > 0.3) { pset(hx, hy, hex('#3a8a3a')); pset(hx + 3, hy, hex('#3a8a3a')); pset(hx + 2, hy + 2, hex('#e88a8a')); }
+  else { linea(hx - 1, hy + 1, hx + 1, hy + 1, K); linea(hx + 2, hy + 1, hx + 4, hy + 1, K); }
+  if (alza > 0) rect(hx - 3, hy + 5, hx + 2, 144, G);   // el cuello cuando se incorpora
+};
+const poli = (pts, c) => R.poligono(pts, c);
+// 8 · la mesa del desayuno de cerca (sin personajes: un inserto de objetos): la mano de la madre trae el periódico, lo
+// deja en «breakfast» y se va; el papel humea («still warm»); el gato de la silla se despierta y mira
 const p8 = (t) => {
   T.aurora(R, t, { encuadre: 'cocina', camara: 'cerca', periodico: false });
-  // el periódico llega deslizándose por el mantel desde la derecha (se lo pasan desde fuera de cuadro) y se para en «breakfast»
-  const cae = tramo(t, P8 + 0.2, desayuno + 0.1), e = 1 - (1 - cae) * (1 - cae);
-  T.c_periodico(R, Math.round(lerp(372, 178, e)), 158, t, { escala: 2.8, plano: 0.35, giro: (1 - e) * 0.18 });
+  sillaGato(t, desayuno + 0.2);
+  // la mano canónica de la madre lo trae desde la derecha cogido por el canto y lo suelta en «breakfast»
+  const cae = tramo(t, P8 + 0.2, desayuno + 0.1), e = 1 - (1 - cae) * (1 - cae), px = Math.round(lerp(372, 178, e));
+  T.c_periodico(R, px, 158, t, { escala: 2.8, plano: 0.35, giro: (1 - e) * 0.18 });
   vaho(150, 206, 132, t, tramo(t, caliente - 0.4, caliente + 0.6));
-  const salta = t > desayuno + 0.5 && t < desayuno + 1.4 ? Math.round(Math.abs(Math.sin((t - desayuno - 0.5) * 7)) * 5) : 0;
-  R.actor(EL.ninaDelantal, 30, 176, t, { dir: 1, salto: salta, sonrisa: t > desayuno + 0.5, dedo: t > prensa - 0.2, sorpresa: t > caliente && t < prensa - 0.2 });
+  const va = tramo(t, desayuno + 0.4, desayuno + 1.3), hx = Math.round(px + 44 + va * va * 110), hy = Math.round(140 + va * 30);
+  if (va < 1) T.brazo(R, hx + 26, hy + 52, hx, hy, '#5a7a5a', -1, { codo: [hx + 15, hy + 27] });
 };
-// 9 · el escritorio: la mano del autor escribe y dibuja el dirigible; la niña mira y se ríe
+// 9 · el escritorio (inserto de objetos, sin personajes): la mano del autor escribe la crónica y dibuja el dirigible; en
+// «made it all up» deja la pluma junto al tintero y lleva la hoja al montón de cartas
+const papelera = (t) => {
+  const { rect, pset, disco, linea } = R, Mb = hex('#b08850'), Ms = hex('#7a5a30'), Ml = hex('#d0a868');
+  for (let x = 4; x < 60; x++) if (x % 2) pset(x, 177, hex('#3a2a1a'));
+  // la papelera de mimbre (trenzado que alterna) un poco ensanchada arriba
+  for (let y = 142; y <= 178; y++) { const w = Math.round(20 - (y - 142) * 0.12); for (let x = 32 - w; x <= 32 + w; x++) { const bd = x === 32 - w || x === 32 + w; pset(x, y, bd ? K : ((x >> 1) + (y >> 2)) % 2 ? Mb : Ms); if (!bd && x > 32 + w - 4) pset(x, y, Ms); if (!bd && x < 32 - w + 3 && y % 2) pset(x, y, Ml); } }
+  rect(11, 140, 53, 143, K); rect(12, 141, 52, 142, Ml); rect(11, 160, 53, 160, Ms);
+  // los borradores arrugados que asoman; el de arriba se va abriendo poco a poco, como si respirara
+  for (const [x, y, r] of [[22, 138, 5], [33, 136, 6], [44, 139, 5], [28, 131, 4]]) { disco(x, y, r + 1, K); disco(x, y, r, hex('#efe6cc')); pset(x - 1, y - 1, hex('#ffffff')); linea(x - r + 2, y, x + 1, y - 2, hex('#c8bc9c')); linea(x, y + 1, x + r - 2, y + 2, hex('#c8bc9c')); }
+  const ab = Math.round(Math.sin(t * 0.8) * 1); linea(36, 128 - ab, 41, 126 - ab, hex('#c8bc9c')); pset(41, 125 - ab, hex('#efe6cc')); pset(42, 125 - ab, K);
+};
 const p9 = (t) => {
   T.aurora(R, t, { encuadre: 'redaccion', camara: 'cerca', cartas: 0.55 });
-  const lleva = tramo(t, invento + 0.5, P10 - 0.5), hx0 = 118, hy0 = 150;
+  papelera(t);
+  const lleva = tramo(t, invento + 0.9, P10 - 0.5), suelta = t > invento + 0.5;
   const ox = Math.round(lerp(0, 54, lleva)), oy = Math.round(lerp(0, 4, lleva));
   // la hoja: renglones que crecen (no son letras: rayas onduladas) y, en «made it all up», el dirigible
   const X0 = 90 + ox, Y0 = 136 + oy, esc = tramo(t, P9 + 0.2, invento - 0.4);
@@ -197,14 +265,17 @@ const p9 = (t) => {
   if (dib > 0) { const cx = X0 + 30, cy = Y0 + 12; for (let i = -6; i <= 6; i++) if ((i + 6) / 12 < dib) { R.pset(cx + i, cy - 2, hex('#2a2a4a')); R.pset(cx + i, cy + 2, hex('#2a2a4a')); }
     if (dib > 0.6) { R.pset(cx - 7, cy - 1, hex('#2a2a4a')); R.pset(cx - 7, cy + 1, hex('#2a2a4a')); R.pset(cx - 8, cy, hex('#2a2a4a')); R.pset(cx + 7, cy, hex('#2a2a4a')); R.pset(cx, cy + 4, hex('#2a2a4a')); R.pset(cx - 1, cy + 4, hex('#2a2a4a')); R.pset(cx + 1, cy + 4, hex('#2a2a4a')); }
     if (dib >= 1) for (let j = 0; j < 4; j++) { R.pset(cx - j, cy + 5 + j, hex('#d8a040')); R.pset(cx + j, cy + 5 + j, hex('#d8a040')); } }
-  // la mano con la pluma: escribe renglón a renglón y luego se lleva la hoja al montón
+  // la pluma: en la mano mientras escribe y dibuja; luego, tumbada en el tablero junto a la hoja (con su gota de tinta)
+  const pluma = (hx, hy) => { R.linea(hx - 9, hy + 4, hx - 2, hy - 3, hex('#3a2a20')); R.pset(hx - 9, hy + 4, hex('#101018')); for (let j = 0; j < 5; j++) R.pset(hx - 1 + j, hy - 4 - j, j % 2 ? hex('#e8e4dc') : hex('#ffffff')); };
+  if (suelta) { R.linea(68, 168, 84, 163, hex('#3a2a20')); R.linea(68, 169, 84, 164, hex('#1a1210')); R.pset(67, 169, hex('#101018')); for (let j = 0; j < 6; j++) R.pset(85 + j, 163 - (j >> 1), j % 2 ? hex('#e8e4dc') : hex('#ffffff')); R.pset(65, 170, hex('#2a2a4a')); }
+  // la mano: escribe renglón a renglón, deja la pluma y luego se lleva la hoja al montón
   const k = Math.min(6, Math.floor(n)), fr = n - Math.floor(n), wx = esc < 1 ? X0 + 6 + Math.round(fr * 30) : dib < 1 ? X0 + 26 + Math.round(dib * 10) : X0 + 20, wy = esc < 1 ? Y0 + 4 + k * 2 : Y0 + 12;
-  const hx = lleva > 0 ? X0 + 24 : wx + 9, hy = lleva > 0 ? Y0 + 12 : wy - 4 + Math.round(Math.sin(t * 22) * (esc < 1 || dib < 1 ? 1 : 0));
-  if (lleva <= 0 || lleva < 1) { R.linea(hx - 9, hy + 4, hx - 2, hy - 3, hex('#3a2a20')); R.pset(hx - 9, hy + 4, hex('#101018')); for (let j = 0; j < 5; j++) R.pset(hx - 1 + j, hy - 4 - j, j % 2 ? hex('#e8e4dc') : hex('#ffffff')); }
+  const dej = tramo(t, invento + 0.4, invento + 0.5), vuelve = tramo(t, invento + 0.55, invento + 0.9);
+  let hx = wx + 9, hy = wy - 4 + Math.round(Math.sin(t * 22) * (esc < 1 || dib < 1 ? 1 : 0));
+  if (dej > 0 && !suelta) { hx = Math.round(lerp(hx, 92, dej)); hy = Math.round(lerp(hy, 166, dej)); }
+  if (suelta) { hx = lleva > 0 ? X0 + 24 : Math.round(lerp(92, X0 + 24, vuelve)); hy = lleva > 0 ? Y0 + 12 : Math.round(lerp(166, Y0 + 12, vuelve)); }
+  if (!suelta) pluma(hx, hy);
   if (lleva < 1) T.brazo(R, Math.min(176, hx + 40), 192, hx, hy, '#6a4a3a', -1);
-  const dx = 22;
-  R.actor(EL.ninaDelantal, dx, 176, t, { dir: 1, salto: t > nina && t < nina + 0.5 ? 2 : 0, sorpresa: t > dijo - 0.3 && t < invento, sonrisa: t > invento, dedo: t > invento + 0.2 && t < invento + 1.6 });
-  if (t > dijo - 0.2 && t < invento) R.icono('?', dx + 4, 132, hex('#fff6d8'));
 };
 // 10 · la cocina: la niña a la ventana, el tren que pasa sin parar; la madre se queda triste
 const p10 = (t) => {

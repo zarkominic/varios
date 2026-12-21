@@ -19,17 +19,24 @@
 // 5. corte en «tape»: a ras de suelo; Reiche con la cinta, en «sweeping» coge la escoba y barre la línea; Atom entra con
 //    su escobita a ayudar y su raya acaba en una espiral alrededor de sus pies (GAG 4); ella se ríe;
 // 6. corte en «The ground»: la mesa de Reiche desde arriba, con el libro de von Däniken al lado: su mano dibuja a lápiz
-//    la respuesta: el suelo blando y una nave hundida y torcida, atascada en «stuck»;
-// 7. corte en «And notice»: el estudio (pausa); la maqueta pasa del arbolito a la esfera; Atom, tras una bandeja de arena
-//    clara con piedras oscuras, aletea en «fly» (no hace falta volar) y con un rastrillo aparta las piedras: raya pálida;
-// 8. corte en «with lighter ground»: las piedras de cerca al atardecer; Atom levanta una piedra (debajo, tierra clara),
-//    la echa al caballón y en «move the stones aside» rastrilla: la franja pálida avanza hasta sus pies;
+//    en una tarjeta grande la respuesta: el suelo blando y un platillo con su cúpula, antena y portillas, sombreado, que
+//    en «landed» se tuerce y se hunde hasta la mitad (lo enterrado, a trazos), con rodetes de barro, grietas y pegotes
+//    que saltan; atascado en «stuck»;
+// 7. corte en «And notice»: la mesa del estudio de cerca (cámara 'mesa'): la maqueta pasa del arbolito a la esfera; en
+//    la pizarra se dibuja a tiza una avioneta que se tacha en «fly» (no hace falta volar), luego una flecha y la bandeja
+//    a tiza con sus piedras; Atom, de pie tras una bandeja grande de arena clara con piedras oscuras, aletea en «fly»,
+//    coge el rastrillo y aparta las piedras de izquierda a derecha: la raya pálida se abre en la bandeja y en la tiza;
+// 8. corte en «with lighter ground»: el suelo de la pampa de muy cerca, mirado desde arriba por la mañana (sin cielo,
+//    calima al fondo): piedras oscuras grandes con su sombra sobre la tierra clara; Atom (grande) levanta una piedra
+//    (debajo, la tierra clara), la echa por encima de la raya al caballón y en «move the stones aside» rastrilla: la
+//    raya pálida avanza hacia la cámara; pasa la sombra de una nube, un escarabajo, el polvo, una mata que se mece;
 // 9. corte en «and with stakes»: cenital: la gente nazca con estacas y cuerda traza el mono; en «seeing it whole» la
 //    cámara sube hasta que se ve el mono entero;
 // 10. corte en «The Nazca people»: la aldea, hace unos dos mil años: una hila con el huso que gira; vuelven dos con las
 //    estacas y la cuerda; ella se sorprende, sale de la ramada y en «did it» los saluda con el huso en alto;
 // 11. corte en «where it almost never rains»: bajo la ramada del telar, la tejedora teje y mira el cielo seco; en «the
-//    lines are still there» brilla la raya del cerro y el colibrí de la vasija.
+//    lines are still there» brilla la raya del cerro y el colibrí de la vasija. Las nubes quedan dentro del hueco de la
+//    ramada: el techo, el horcón, la pared y el manto se devuelven limpios encima (paredLimpia11).
 import * as T from '/atomo/plato/escenas/aa-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 const { E, R, M } = await T.preparar('aa-nazca');
@@ -117,73 +124,197 @@ const p5 = (t) => {
 };
 // ── 6 · la mesa de Reiche: la nave atascada, a lápiz ──
 const suelo6 = b(0.6885), nave6 = b(0.8045), hunde = b(0.8885), atasca = b(0.9642);
+// la nave del boceto en sus coordenadas propias (centro en 0, 0): el platillo con su banda de portillas, la cúpula con
+// la antena y dos patas; dentro(): 0 fuera, 1 casco, 2 cúpula, 3 portilla (el cristal), 4 aro de la portilla, 5 antena
+const NV = { rx: 30, ry: 8 };
+const naveEn = (lx, ly) => {
+  for (const px of [-18, -6, 6, 18]) { const d = Math.hypot(lx - px, (ly - 1) * 1.2); if (d < 2.2) return 3; if (d < 3.4) return 4; }
+  if ((lx / NV.rx) ** 2 + (ly / NV.ry) ** 2 < 1) return 1;
+  if (ly < -3 && (lx / 13) ** 2 + ((ly + 3) / 11) ** 2 < 1) return 2;
+  if (Math.abs(lx) < 1 && ly < -13 && ly > -19) return 5;
+  if (Math.hypot(lx, ly + 20) < 1.8) return 5;
+  if (ly > 5 && ly < 13 && (Math.abs(lx - 16 - (ly - 5) * 0.6) < 1 || Math.abs(lx + 16 + (ly - 5) * 0.6) < 1)) return 1;   // las patas
+  return 0;
+};
 const p6 = (t) => {
   const o = { encuadre: 'casa', camara: 'cerca', lapiz: 'mesa' }; T.nazca(R, t, o);
   T.c_libro(R, 38, 98, t, { vista: 'tapa', escala: 2.4 });
-  // la tarjeta encima de la hoja
-  const cx0 = 166, cy0 = 100, cx1 = 252, cy1 = 168;
-  R.rect(cx0 + 2, cy0 + 2, cx1 + 2, cy1 + 2, hex('#5a3a22')); R.rect(cx0, cy0, cx1, cy1, hex('#f4ecd8')); R.rect(cx0, cy0, cx1, cy0, hex('#fffaf0'));
-  for (let y = cy0 + 6; y < cy1; y += 6) for (let x = cx0 + 2; x < cx1 - 1; x += 2) R.pset(x, y, hex('#d8d0e0'));
-  const GR = hex('#4a4a56'), GL = hex('#8a8a96');
-  // el suelo blando: una línea ondulada con granos
-  const us = tramo(t, P6 + 0.3, suelo6 + 0.9), sx1 = Math.round(lerp(172, 246, us)); let tip = [sx1, 150];
-  for (let x = 172; x <= sx1; x++) { const y = Math.round(150 + Math.sin(x * 0.35) * 1.2); R.pset(x, y, GR); if ((x * 7) % 5 === 0) R.pset(x, y + 3 + (x % 3), GL); if ((x * 3) % 7 === 0) R.pset(x + 1, y + 6, GL); }
-  // la nave: se dibuja (nave6) y se hunde torcida (hunde → atasca)
-  const un = tramo(t, nave6, hunde - 0.1), hz = ease(tramo(t, hunde, atasca)), tilt = 0.28 * hz, cxn = 214, cyn = Math.round(lerp(130, 148, hz));
+  // la tarjeta encima de la hoja (más grande, para que la nave se lea): papel con renglones, sombra y una esquina doblada
+  const cx0 = 146, cy0 = 88, cx1 = 262, cy1 = 170;
+  R.rect(cx0 + 3, cy0 + 3, cx1 + 3, cy1 + 3, hex('#5a3a22')); R.rect(cx0, cy0, cx1, cy1, hex('#f4ecd8')); R.rect(cx0, cy0, cx1, cy0, hex('#fffaf0')); R.rect(cx1, cy0, cx1, cy1, hex('#d8ccb0'));
+  for (let y = cy0 + 7; y < cy1; y += 7) for (let x = cx0 + 2; x < cx1 - 1; x += 2) R.pset(x, y, hex('#d8d0e0'));
+  for (let y = cy0 + 2; y < cy1; y++) R.pset(cx0 + 10, y, hex('#ecc0c0'));
+  R.poligono([[cx1 - 9, cy1], [cx1, cy1 - 9], [cx1, cy1]], hex('#c8b898')); R.linea(cx1 - 9, cy1, cx1, cy1 - 9, hex('#a89878'));
+  const GR = hex('#3e3e4a'), GM = hex('#6a6a78'), GL = hex('#9a9aa6'), BA = hex('#7a5a3a'), BAL = hex('#a8865e');
+  // el hundimiento: hz 0–1 baja la nave hasta la mitad, la tuerce y abre el cráter de barro
+  const hz = ease(tramo(t, hunde, atasca)), tilt = 0.3 * hz, cxn = 204, cyn = Math.round(lerp(126, 150, hz));
+  const gy = (x) => 150 + Math.sin(x * 0.35) * 1.2 + 3.5 * hz * Math.exp(-(((x - cxn) / 30) ** 2));   // el suelo, que cede
+  // el suelo blando: la raya ondulada con granos, y debajo el barro a rayitas
+  const us = tramo(t, P6 + 0.3, suelo6 + 0.9), sx1 = Math.round(lerp(152, 256, us)); let tip = [sx1, 150];
+  for (let x = 152; x <= sx1; x++) { const y = Math.round(gy(x)); R.pset(x, y, GR); R.pset(x, y + 1, GM);
+    if ((x * 7) % 5 === 0) R.pset(x, y + 4 + (x % 3), GL); if ((x * 3) % 7 === 0) R.pset(x + 1, y + 8, GL); if (x % 4 === 0) R.linea(x, y + 11, x + 2, y + 13, GL); }
+  // la nave: primero el contorno de izquierda a derecha, luego el sombreado; al hundirse, lo de bajo tierra a trazos
+  const un = tramo(t, nave6, hunde - 0.1);
   if (un > 0) {
-    const pts = []; for (let k = 0; k <= 40; k++) { const an = k / 40 * Math.PI * 2; pts.push([cxn + Math.cos(an) * 22, cyn + Math.sin(an) * 5]); }
-    for (let k = 0; k <= 20; k++) { const an = Math.PI + k / 20 * Math.PI; pts.push([cxn + Math.cos(an) * 10, cyn - 4 + Math.sin(an) * 9]); }
-    const nmax = Math.floor(pts.length * un);
-    for (let k = 1; k < nmax; k++) { const r0 = (p) => { const dx = p[0] - cxn, dy = p[1] - cyn; return [Math.round(cxn + dx * Math.cos(tilt) - dy * Math.sin(tilt)), Math.round(cyn + dx * Math.sin(tilt) + dy * Math.cos(tilt))]; };
-      const [x0, y0] = r0(pts[k - 1]), [x1, y1] = r0(pts[k]); if (y0 < 150 && y1 < 150) R.linea(x0, y0, x1, y1, GR); if (k === nmax - 1) tip = [x1, y1]; }
-    if (hz > 0) { for (let k = 0; k < 9; k++) { const x = 182 + k * 7, y = 147 - (k % 2); R.pset(x, y, GL); R.pset(x + 1, y - 1, GL); } tip = [Math.round(lerp(214, 236, hz)), 138]; }
+    const fr = lerp(-34, 34, Math.min(1, un / 0.6)), fs = un > 0.6 ? lerp(-34, 34, (un - 0.6) / 0.4) : -99;
+    const co = Math.cos(tilt), si = Math.sin(tilt), loc = (x, y) => { const dx = x - cxn, dy = y - cyn; return [dx * co + dy * si, -dx * si + dy * co]; };
+    for (let y = cyn - 24; y <= cyn + 16; y++) for (let x = cxn - 36; x <= cxn + 36; x++) {
+      const [lx, ly] = loc(x, y), k = naveEn(lx, ly); if (!k || lx > fr) continue;
+      const bajo = y > gy(x);
+      const borde = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([i, j]) => { const [a2, b2] = loc(x + i, y + j); return naveEn(a2, b2) === 0; });
+      if (bajo) { if (borde && ((x + y) & 1)) R.pset(x, y, GL); continue; }   // la mitad enterrada, a trazos claros
+      if (borde || k === 5) { R.pset(x, y, GR); continue; }
+      if (k === 4) { R.pset(x, y, GR); continue; }
+      if (k === 3) { R.pset(x, y, (lx - Math.round(lx / 6) * 6) < -0.5 && ly < 1 ? hex('#ffffff') : hex('#d8e4f0')); continue; }
+      if (lx > fs) continue;
+      if (k === 2) { if (lx < -4 && ly < -8) continue; if (((x + y) % 4) === 0) R.pset(x, y, GL); continue; }   // la cúpula, con su brillo
+      if (Math.abs(ly - 4) < 0.6 || Math.abs(ly + 2.5) < 0.6) R.pset(x, y, GM);   // las juntas del casco
+      else if (ly > 1 ? ((x + y) % 2) === 0 : ((x + y) % 3) === 0) R.pset(x, y, ly > 1 ? GM : GL);   // sombreado: más oscuro abajo
+    }
+    if (un < 1) { const yy = cyn - 2; tip = [Math.round(Math.min(fr, 34) + cxn), un > 0.6 ? yy + 4 : Math.round(cyn - 6 + Math.sin(un * 20) * 5)]; }
+    else tip = [Math.round(lerp(236, 240, hz)), Math.round(lerp(cyn + 4, 142, hz))];
   }
-  if (t > atasca) { const q = tramo(t, atasca, atasca + 0.3); for (const [dx, dy] of [[-28, -6], [-24, -13], [26, -8], [30, -15]]) R.linea(214 + dx, 148 + dy, Math.round(214 + dx * (1 + q * 0.3)), Math.round(148 + dy * (1 + q * 0.4)), GR); R.icono('!', 240, 108, hex('#c83a3a'), K); }
+  // el barro: rodetes a los dos lados del casco, grietas en el suelo y pegotes que saltan al hundirse
+  if (hz > 0) {
+    for (const s of [-1, 1]) { const bx = cxn + s * 31, by = Math.round(gy(bx)); for (let i = -6; i <= 6; i++) { const hgt = Math.round((1 - (i / 6) ** 2) * 4 * hz); for (let j = 0; j <= hgt; j++) R.pset(bx + i, by - j, j === hgt ? GR : (((bx + i + j) % 2) ? BA : BAL)); } }
+    for (let k = 0; k < 6; k++) { const s = k % 2 ? 1 : -1, x0 = cxn + s * (38 + (k >> 1) * 6); R.linea(x0, Math.round(gy(x0)) + 1, x0 + s * 4, Math.round(gy(x0)) + 4 + (k >> 1), GR); }
+    const q = tramo(t, hunde, atasca + 0.4);
+    if (q < 1) for (let k = 0; k < 8; k++) { const s = k % 2 ? 1 : -1, vx = s * (10 + k * 3), px = Math.round(cxn + s * 28 + vx * q), py = Math.round(148 - Math.sin(q * Math.PI) * (14 + k * 2)); R.disco(px, py, 1.2, BA); R.pset(px, py - 1, BAL); }
+  }
+  if (t > atasca) { const q = tramo(t, atasca, atasca + 0.3); for (const [dx, dy] of [[-40, -10], [-36, -18], [40, -12], [44, -20]]) R.linea(cxn + dx, 150 + dy, Math.round(cxn + dx * (1 + q * 0.15)), Math.round(150 + dy * (1 + q * 0.35)), GR); R.icono('!', 246, 98, hex('#c83a3a'), K); }
   // la mano de Reiche con el lápiz (el brazo entra en diagonal desde abajo a la derecha)
   const [px, py] = tip, wx = px + 15, wy = py + 9 + Math.round(Math.sin(t * 14) * 0.6);
   R.linea(px, py, wx - 6, wy - 3, hex('#e8b830')); R.linea(px + 1, py, wx - 5, wy - 3, hex('#b88a20')); R.pset(px, py, hex('#2a2a2a'));
   T.brazo(R, wx + 40, wy + 34, wx, wy, '#c8d4dc', -1, { codo: [wx + 28, wy + 12] });
 };
-// ── 7 · el estudio: la bandeja de arena ──
+// ── 7 · la mesa del estudio, de cerca: la bandeja de arena y la pizarra que lo cuenta ──
 const fijate = c(0.0053), vuela = c(0.1068), oscuras = c(0.1922), rastrilla = c(0.1250);
-const BX0 = 92, BX1 = 214, BY0 = 148, BY1 = 166, LY = 157;
+// la bandeja en perspectiva sobre la mesa: borde de atrás y 112 (x 116–222), de delante y 146 (x 104–234); la raya en LY
+const BY0 = 112, BY1 = 146, LY = 129, bxL = (y) => lerp(116, 104, (y - BY0) / (BY1 - BY0)), bxR = (y) => lerp(222, 234, (y - BY0) / (BY1 - BY0));
+const hs7 = (k, s2) => { const n = Math.sin(k * 91.3 + s2 * 47.9) * 43758.5453; return n - Math.floor(n); };
+const PIEDRAS7 = []; for (let k = 0; k < 170; k++) { const v = hs7(k, 1), y = Math.round(BY0 + 4 + v * (BY1 - BY0 - 9)), u = hs7(k, 2), x = Math.round(lerp(bxL(y) + 4, bxR(y) - 5, u)); PIEDRAS7.push([x, y, 1 + (k % 3 === 0 ? 1 : 0) + (y > 136 ? 1 : 0)]); }
 const bandeja = (t, cl) => {
-  // la caja de madera en el suelo, con la arena clara y las piedras oscuras; la raya despejada hasta cl
-  R.rect(BX0 - 4, BY1 + 1, BX1 + 4, BY1 + 3, hex('#2a1a10'));
-  R.poligono([[BX0, BY0], [BX1, BY0], [BX1 + 4, BY1], [BX0 - 4, BY1]], hex('#6a4022'));
-  R.poligono([[BX0 + 2, BY0 + 2], [BX1 - 2, BY0 + 2], [BX1 + 1, BY1 - 3], [BX0 - 1, BY1 - 3]], hex('#e8d4a8'));
-  for (let y = BY0 + 2; y < BY1 - 3; y++) for (let x = BX0; x < BX1; x++) if (((x * 13 + y * 7) % 11) === 0) R.pset(x, y, hex('#d4bc8a'));
-  for (let k = 0; k < 520; k++) { const sx = BX0 + 1 + ((k * 73) % 119), sy0 = BY0 + 3 + ((k * 37 + (k >> 4)) % 11); let sy = sy0;
-    if (Math.abs(sy0 - LY) < 3 && sx < cl) sy = sy0 < LY ? LY - 4 : LY + 4;
-    R.rect(sx, sy, sx + 1, sy, hex('#5a3428')); R.pset(sx, sy - 1, hex('#8a5a44')); }
-  if (cl > BX0) for (let x = BX0 + 2; x < cl; x++) { R.pset(x, LY - 1, hex('#f8ead0')); R.pset(x, LY, hex('#fff4e0')); R.pset(x, LY + 1, hex('#f8ead0')); }
-  R.rect(BX0 - 4, BY1 - 2, BX1 + 4, BY1, hex('#8a5a30')); R.rect(BX0 - 4, BY1 - 2, BX1 + 4, BY1 - 2, hex('#b07a40'));
+  // la caja de madera: la sombra en la mesa, el canto de atrás, la arena clara con su grano, las piedras oscuras
+  R.poligono([[bxL(BY0) - 2, BY0 + 2], [bxR(BY0) + 4, BY0 + 2], [bxR(BY1) + 5, BY1 + 4], [bxL(BY1) - 1, BY1 + 4]], hex('#3a2418'));
+  R.poligono([[bxL(BY0) - 3, BY0 - 3], [bxR(BY0) + 3, BY0 - 3], [bxR(BY1) + 3, BY1], [bxL(BY1) - 3, BY1]], hex('#6a4022'));
+  R.rect(bxL(BY0) - 3, BY0 - 3, bxR(BY0) + 3, BY0 - 3, hex('#b07a40'));
+  R.poligono([[bxL(BY0), BY0], [bxR(BY0), BY0], [bxR(BY1 - 3), BY1 - 3], [bxL(BY1 - 3), BY1 - 3]], hex('#e8d4a8'));
+  for (let y = BY0; y < BY1 - 3; y++) for (let x = Math.ceil(bxL(y)); x < bxR(y); x++) { const n = (x * 13 + y * 7) % 11; if (n === 0) R.pset(x, y, hex('#d4bc8a')); else if (n === 5 && y > BY0 + 2) R.pset(x, y, hex('#f4e4c0')); }
+  for (let x = Math.ceil(bxL(BY0)); x < bxR(BY0); x++) R.pset(x, BY0, hex('#b89870'));   // la sombra del canto de atrás
+  const hw = 4;
+  if (cl > 100) for (let x = Math.ceil(bxL(LY)) + 1; x < Math.min(cl, bxR(LY) - 1); x++) for (let j = -hw + 1; j < hw; j++) R.pset(x, LY + j, Math.abs(j) === hw - 1 ? hex('#f0e0bc') : ((x + j) % 7 === 0 ? hex('#f8ecd0') : hex('#fff6e4')));
+  for (const [x0, y0, r] of PIEDRAS7) { let x = x0, y = y0;
+    if (Math.abs(y0 - LY) < hw + r && x0 < cl) y = y0 < LY ? LY - hw - r - 1 : LY + hw + r;   // apartadas a los dos lados: el caballón
+    R.disco(x + 1, y + 1, r, hex('#c8ac80')); R.disco(x, y, r, hex('#4a2a22')); R.pset(x - (r > 1 ? 1 : 0), y - (r > 1 ? 1 : 0), hex('#8a5a44')); if (r > 2) R.pset(x - 1, y - 2, hex('#a8705a')); }
+  // el canto de delante, con su veta y los clavos
+  R.poligono([[bxL(BY1 - 3) - 3, BY1 - 3], [bxR(BY1 - 3) + 3, BY1 - 3], [bxR(BY1) + 3, BY1 + 3], [bxL(BY1) - 3, BY1 + 3]], hex('#8a5a30'));
+  R.linea(bxL(BY1 - 3) - 3, BY1 - 3, bxR(BY1 - 3) + 3, BY1 - 3, hex('#c08a4a'));
+  for (let x = 104; x < 236; x += 3) if ((x * 7) % 5 < 2) R.pset(x, BY1 + 1, hex('#6a4022'));
+  for (const x of [106, 168, 232]) R.pset(x, BY1, hex('#d8d8e0'));
+};
+// la pizarra (0–100 × 24–50): la avioneta a tiza que se tacha en «fly»; luego la bandeja a tiza: puntos oscuros y la
+// raya clara que se abre a la vez que la de verdad
+const TZ = hex('#e8eee0'), TZs = hex('#9aaa9a'), TZr = hex('#e87a6a'), TZa = hex('#f0d860');
+const pizarra7 = (t, cl) => {
+  const ua = tramo(t, fijate + 0.2, fijate + 1.4), nseg = Math.floor(ua * 7);
+  const av = [[8, 38, 34, 38], [34, 38, 40, 35], [20, 36, 26, 30], [26, 30, 28, 36], [20, 40, 26, 45], [10, 38, 8, 34], [32, 36, 35, 36]];
+  for (let k = 0; k < nseg; k++) R.linea(...av[k], TZ);
+  if (nseg >= 7) { R.pset(30, 37, TZs); R.pset(27, 37, TZs); R.linea(6, 41, 4, 41, TZs); R.linea(5, 38, 2, 38, TZs); }
+  const ux = tramo(t, vuela, vuela + 0.4);
+  if (ux > 0) { R.linea(4, 28, Math.round(lerp(4, 42, ux)), Math.round(lerp(28, 48, ux)), TZr); if (ux > 0.5) R.linea(42, 28, Math.round(lerp(42, 4, (ux - 0.5) * 2)), Math.round(lerp(28, 48, (ux - 0.5) * 2)), TZr); }
+  // la flecha y la bandeja a tiza
+  const ub = tramo(t, vuela + 0.6, oscuras);
+  if (ub > 0) { R.linea(46, 38, 46 + Math.round(6 * ub), 38, TZ); if (ub > 0.6) { R.pset(51, 37, TZ); R.pset(51, 39, TZ); }
+    R.linea(56, 28, 56 + Math.round(40 * ub), 28, TZs); R.linea(56, 48, 56 + Math.round(40 * ub), 48, TZs); if (ub >= 1) { R.linea(56, 28, 56, 48, TZs); R.linea(96, 28, 96, 48, TZs); } }
+  const up = tramo(t, oscuras - 0.6, oscuras + 0.2);
+  for (let k = 0; k < 34; k++) { if (k / 34 > up) break; const x = 59 + ((k * 23) % 35), y0 = 31 + ((k * 11) % 15); let y = y0;
+    const cleared = 59 + (cl - 104) / (234 - 104) * 35; if (Math.abs(y0 - 38) < 3 && x < cleared) y = y0 < 38 ? 34 : 43;
+    R.disco(x, y, 1, TZs); R.pset(x, y, hex('#5a6a60')); }
+  if (cl > 104) { const xe = Math.round(59 + (cl - 104) / (234 - 104) * 35); R.linea(59, 37, xe, 37, TZa); R.linea(59, 38, xe, 38, TZa); R.linea(59, 39, xe, 39, hex('#c8b860')); }
 };
 const p7 = (t) => {
-  const o = { mesaDelante: false }; T.estudio(R, t, o);
-  T.c_maqueta(R, 245, 10, t, { escala: 1.5, largo: 72, sombra: 134, forma: 'arbol', forma2: 'esfera', cambio: tramo(t, fijate + 0.4, fijate + 1.4) });
-  const ur = ease(tramo(t, rastrilla + 0.4, P8 - 0.4)), ax = Math.round(lerp(98, 196, ur)), cl = ax - 10;
-  const pose = t < vuela - 0.5 ? 'senala' : t < vuela + 0.6 ? 'brazos' : 'sostiene';
-  const at = T.AT.atom(R, ax, 151, t, { pose, dir: 1, cara: t < vuela + 0.6 ? 'sonrisa' : 'normal', habla: t < oscuras + 0.4 && Math.sin(t * 9) > 0 ? 0.7 : 0 });
-  bandeja(t, t > rastrilla + 0.4 ? cl : 0);
-  if (pose === 'sostiene') { const [mx, my] = at.mano; const hx = cl + 2, hy = LY; R.linea(mx, my, hx, hy, hex('#8a5a30')); R.linea(hx, hy - 3, hx, hy + 3, hex('#3a3a44')); for (let k = -3; k <= 3; k += 2) R.pset(hx - 1, hy + k, hex('#3a3a44')); }
-  T.estudioDelante(R, t, o);
+  const ur = ease(tramo(t, rastrilla + 0.5, P8 - 0.3)), ax = Math.round(lerp(132, 214, ur)), cl = t > rastrilla + 0.5 ? ax - 16 : 0;
+  T.estudio(R, t, { camara: 'mesa', sin: ['lupa'], pizarra: (R2, t2) => pizarra7(t2, cl) });
+  T.c_maqueta(R, 252, 14, t, { escala: 1.6, largo: 12, sombra: 112, forma: 'arbol', forma2: 'esfera', cambio: tramo(t, fijate + 0.4, fijate + 1.4) });
+  // Atom, de pie en la mesa por detrás de la bandeja (el canto le tapa los pies): señala la pizarra, aletea en «fly»
+  // (no hace falta volar), coge el rastrillo y lo pasa de izquierda a derecha
+  const coge = vuela + 0.7, pose = t < vuela - 0.4 ? 'senala' : t < coge ? 'brazos' : 'sostiene';
+  const at = T.AT.atom(R, ax, BY0 + 4, t, { s: 2, pose, dir: t < coge ? -1 : 1, cara: t < coge ? 'sonrisa' : 'normal', habla: t < oscuras + 0.4 && Math.sin(t * 9) > 0 ? 0.7 : 0 });
+  if (pose === 'brazos') for (let k = 0; k < 3; k++) { const an = t * 12 + k * 2; R.pset(ax + Math.round(Math.cos(an) * 16), BY0 - 34 + Math.round(Math.sin(an) * 4), hex('#f8f4e0')); }   // aletea: el aire que mueve
+  bandeja(t, cl);
+  // el rastrillo: apoyado en la bandeja hasta que lo coge; luego, del puño al filo de la raya
+  const RM = hex('#9a6a38'), RMs = hex('#5a3a1e'), RD = hex('#4a4a54');
+  if (t < coge) { R.linea(98, 76, 106, 140, RM); R.linea(99, 76, 107, 140, RMs); R.linea(102, 140, 112, 140, RD); for (let k = 102; k <= 112; k += 2) R.pset(k, 141, RD); }
+  else { const [mx, my] = at.mano, hx = Math.max(cl + 4, bxL(LY) + 6), hy = LY; R.linea(mx, my, hx, hy - 1, RM); R.linea(mx + 1, my, hx + 1, hy - 1, RMs);
+    R.linea(hx, hy - 4, hx, hy + 4, RD); R.linea(hx + 1, hy - 4, hx + 1, hy + 4, hex('#7a7a84')); for (let k = -4; k <= 4; k += 2) R.pset(hx - 1, hy + k, RD);
+    if (ur > 0 && ur < 1) for (let k = 0; k < 3; k++) { const q = (t * 3 + k / 3) % 1; R.pset(Math.round(hx - 2 - q * 6), Math.round(hy - 5 - q * 4 + k * 3), hex('#e8d4a8')); } }   // la arena que salta
+  T.estudioDelante(R, t, { camara: 'mesa' });
 };
-// ── 8 · las piedras de cerca ──
+// ── 8 · las piedras de cerca: el suelo mirado desde arriba, por la mañana (sin cielo) ──
 const levanta = c(0.2290), echa = c(0.2700), mueve = c(0.3508), palida = c(0.4225);
+const hs = (a, b2, s) => { const n = Math.sin(a * 127.1 + b2 * 311.7 + s * 74.7) * 43758.5453; return n - Math.floor(n); };
+// la raya en perspectiva: centro y media anchura según la fila (arriba, lejos y estrecha; abajo, cerca y ancha)
+const Lx = (y) => lerp(112, 150, y / 180), Lw = (y) => 2 + 24 * (y / 180) ** 1.3;
+const PI8 = [170, 164, 9];   // la piedra que levanta Atom: x, y, radio
+const pinta8 = (lleno) => {
+  // la tierra clara con su grano (más fino al fondo), y las piedras oscuras de la costra, más grandes cuanto más cerca
+  const B = R.buf, T0 = hex('#d8b88a'), T1 = hex('#c8a474'), T2 = hex('#e8cca0'), T3 = hex('#b8946a'), PL = hex('#f2e0bc'), PL2 = hex('#fff0d4');
+  for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const n = hs(x, y, 1), m = hs(x >> 2, y >> 2, 2), f = y / 180; let c2 = m < 0.3 ? T1 : m > 0.8 ? T2 : T0; if (n > 0.96 - f * 0.04) c2 = T3; else if (n < 0.03) c2 = T2;
+    if (!lleno && Math.abs(x - Lx(y)) < Lw(y)) c2 = n > 0.9 ? PL : n < 0.05 ? T2 : PL2; B[y * 320 + x] = c2; }
+  const P0 = hex('#3a2220'), P1 = hex('#5a3428'), P2 = hex('#7a4a3a'), P3 = hex('#a8705a'), SO = hex('#9a7850');
+  const piedra = (x, y, r) => { const ry = r * 0.72;
+    for (let j = -Math.ceil(ry); j <= Math.ceil(ry) + 1; j++) for (let i = -Math.ceil(r); i <= Math.ceil(r) + 2; i++) if (((i - 2) / r) ** 2 + ((j - 1) / ry) ** 2 < 1 && (i / r) ** 2 + (j / ry) ** 2 >= 1) R.pset(x + i, y + j, SO);   // la sombra, abajo a la derecha
+    for (let j = -Math.ceil(ry); j <= Math.ceil(ry); j++) for (let i = -Math.ceil(r); i <= Math.ceil(r); i++) { const q = (i / r) ** 2 + (j / ry) ** 2; if (q >= 1) continue;
+      const l = -(i / r) * 0.5 - (j / ry) * 0.7 + (hs(x + i, y + j, 9) - 0.5) * 0.5; R.pset(x + i, y + j, q > 0.8 ? P0 : l > 0.55 ? P3 : l > 0.05 ? P2 : l > -0.5 ? P1 : P0); } };
+  for (let y = 2, f = 0; y < 196; f++) { const r = 0.8 + 7.5 * (y / 180) ** 1.6, dy = Math.max(2, r * 1.5);
+    for (let x = -6 + (f % 2) * r; x < 330; x += r * 2.3 + 1) { const jx = (hs(x, f, 3) - 0.5) * r * 1.4, jy = (hs(x, f, 4) - 0.5) * dy * 0.6, px = Math.round(x + jx), py = Math.round(y + jy);
+      if (hs(x, f, 5) < 0.22) continue; const rr = r * (0.7 + hs(x, f, 6) * 0.6), dentro = Math.abs(px - Lx(py)) < Lw(py) + rr * 0.5;
+      if (Math.hypot(px - PI8[0], (py - PI8[1]) * 1.4) < 12) continue;
+      if (dentro && !lleno) continue; piedra(px, py, rr); }
+    y += dy; }
+  if (!lleno) for (const s of [-1, 1]) for (let y = 2; y < 184; y += 0) { const r = 0.9 + 6 * (y / 180) ** 1.6, x = Math.round(Lx(y) + s * (Lw(y) + r * 0.9)); piedra(x + Math.round((hs(y, s, 7) - 0.5) * r), Math.round(y), r * 0.9); piedra(x + s * Math.round(r * 1.4), Math.round(y + r * 0.6), r * 0.75); y += Math.max(1.6, r * 1.1); }   // el caballón: las piedras apartadas
+  // al fondo, la calima de la mañana: las piedras lejanas se apagan en la tierra (arriba queda tranquilo para el año y Atom)
+  const HZ = hex('#e4cca4'), hr = HZ & 255, hg = (HZ >> 8) & 255, hb = (HZ >> 16) & 255;
+  for (let y = 0; y < 70; y++) { const a2 = (1 - y / 70) ** 1.2 * 0.82; for (let x = 0; x < 320; x++) { const i = y * 320 + x, v = B[i];
+    B[i] = (v & 0xff000000) | (Math.round(lerp((v >> 16) & 255, hb, a2)) << 16) | (Math.round(lerp((v >> 8) & 255, hg, a2)) << 8) | Math.round(lerp(v & 255, hr, a2)); } }
+  return { piedra };
+};
+let C8 = null;
+const capas8 = () => { if (C8) return C8; const A = R.nuevo(), Bf = R.nuevo(); let pr = R.usar(A); const g = pinta8(true); R.usar(Bf); pinta8(false); R.usar(pr); C8 = { A, B: Bf, piedra: g.piedra }; return C8; };
 const p8 = (t) => {
-  const ur = ease(tramo(t, mueve, palida)); const o = { encuadre: 'suelo', camara: 'cerca', raya: lerp(0.5, 1, ur) }; const g = T.nazca(R, t, o);
-  // la piedra que levanta: debajo, la tierra clara
-  const sx = 186, sy = 170, cogida = t > levanta, tirada = tramo(t, echa, echa + 0.6);
-  if (cogida) { for (let i = -4; i <= 4; i++) for (let j = -1; j <= 1; j++) if (i * i / 20 + j * j / 2 < 1) R.pset(sx + i, sy + j, j < 0 ? hex('#d8bc90') : hex('#f2e0bc')); R.linea(sx - 4, sy + 2, sx + 4, sy + 2, hex('#5a3428')); }
-  const ax = Math.round(lerp(178, 160, ease(tramo(t, echa + 0.6, mueve)))), rastrillo = t > mueve - 0.5;
-  const at = T.AT.atom(R, ax, 172, t, { pose: cogida && tirada < 1 ? 'sostiene' : rastrillo ? 'sostiene' : 'senala', dir: -1, cara: t > palida ? 'sonrisa' : 'normal', habla: 0 });
-  const piedra = (x, y) => { R.disco(x, y, 3, hex('#5a3428')); R.disco(x - 1, y - 1, 2, hex('#7a4a3a')); R.pset(x - 1, y - 2, hex('#a8705a')); };
-  if (!cogida) piedra(sx, sy - 2);
-  else if (tirada < 1) { const [mx, my] = at.mano; if (tirada <= 0) piedra(mx, my); else piedra(Math.round(lerp(mx, 138, tirada)), Math.round(lerp(my, 164, tirada) - Math.sin(tirada * Math.PI) * 18)); }
-  else piedra(138, 164);
-  if (rastrillo && g.raya) { const [mx, my] = at.mano, [fx, fy] = g.raya, hx = Math.max(fx, 112), hy = Math.min(fy, 176); R.linea(mx, my, hx + 6, hy, hex('#8a5a30')); R.linea(mx, my + 1, hx + 6, hy + 1, hex('#5a3a1e')); R.linea(hx, hy - 1, hx + 10, hy + 1, hex('#3a3a44')); for (let k = 0; k <= 10; k += 2) R.pset(hx + k, hy + 2, hex('#3a3a44')); }
-  T.nazcaDelante(R, t, o);
+  const { A, B: Bc, piedra } = capas8(), D = R.buf;
+  // la raya ya despejada hasta yf (del fondo hacia la cámara): de yf 100 al principio hasta abajo en «pale line»
+  const ur = ease(tramo(t, mueve, palida)), yf = Math.round(lerp(128, 184, ur));
+  for (let y = 0; y < 180; y++) { const S = y < yf ? Bc : A, x0 = Math.max(0, Math.floor(Lx(y) - Lw(y) - 14)), x1 = Math.min(319, Math.ceil(Lx(y) + Lw(y) + 14)), i0 = y * 320;
+    D.set(A.subarray(i0, i0 + 320), i0); if (S === Bc) D.set(Bc.subarray(i0 + x0, i0 + x1 + 1), i0 + x0); }
+  // el filo de la raya: polvo y tierra removida donde va el rastrillo
+  if (yf < 180) for (let x = Math.round(Lx(yf) - Lw(yf)); x <= Math.round(Lx(yf) + Lw(yf)); x++) if (hs(x, yf, 11) > 0.4) R.pset(x, yf + (x % 2), hex('#c8a474'));
+  // la sombra de una nube que pasa despacio por la pampa
+  { const cx = ((t * 9) % 520) - 100, cy = 60 + Math.sin(t * 0.2) * 10; for (let y = Math.max(0, Math.round(cy - 26)); y < Math.min(180, cy + 26); y++) for (let x = Math.max(0, Math.round(cx - 80)); x < Math.min(320, cx + 80); x++) { const q = ((x - cx) / 80) ** 2 + ((y - cy) / 26) ** 2 + Math.sin(x * 0.15 + y * 0.2) * 0.08; if (q < 1 && ((x + y) & 1) === 0 || q < 0.6) { const i = y * 320 + x, v = D[i]; D[i] = (v & 0xff000000) | ((((v >> 16) & 255) * 0.86) << 16) | ((((v >> 8) & 255) * 0.86) << 8) | ((v & 255) * 0.9); } } }
+  // vida: un escarabajo que cruza entre las piedras, la mata seca que se mece, el polvo que levanta el viento
+  { const u = (t * 0.05) % 1, bx2 = Math.round(250 + u * 60), by2 = Math.round(120 + Math.sin(u * 9) * 4), f = Math.floor(t * 10) % 2; R.rect(bx2 - 2, by2 - 1, bx2 + 1, by2, hex('#1a1418')); R.pset(bx2 + 2, by2 - 1, hex('#2a2428')); R.pset(bx2 - 1, by2 - 1, hex('#4a5a6a')); R.pset(bx2 - 2 + f, by2 + 1, hex('#1a1418')); R.pset(bx2 + f, by2 + 1, hex('#1a1418')); }
+  for (let k = 0; k < 7; k++) { const s = Math.sin(t * 2.2 + k * 0.6) * (1 + k * 0.4); R.linea(28 + k, 150, Math.round(22 + k * 3 + s), 132 + (k % 3) * 3, k % 2 ? hex('#a89058') : hex('#c8b070')); }
+  R.rect(24, 150, 38, 151, hex('#8a6a48'));
+  for (let k = 0; k < 14; k++) { const q = (t * 0.5 + k / 14) % 1, x = Math.round(-10 + q * 340), y = Math.round(40 + ((k * 37) % 120) + Math.sin(q * 12 + k) * 4); if (y > 46 || x < 270) R.pset(x, y, hex('#f4e4c4')); }
+  // la piedra grande que levanta: debajo, la tierra clara con su huella
+  const [sx, sy, sr] = PI8, cogida = t > levanta, tirada = tramo(t, echa, echa + 0.6), destino = [Math.round(Lx(150) - Lw(150) - 12), 150];
+  if (cogida) { for (let j = -5; j <= 5; j++) for (let i = -8; i <= 8; i++) { const q = (i / 8) ** 2 + (j / 5) ** 2; if (q < 1) R.pset(sx + i, sy + j, q > 0.75 ? hex('#a8845a') : hs(i, j, 12) > 0.85 ? hex('#e8cca0') : hex('#f6e6c4')); } }
+  // Atom (a escala 2, de pie junto a la raya): coge la piedra, la echa al caballón y rastrilla hacia la cámara
+  const ax = Math.round(lerp(204, 198, ease(tramo(t, echa + 0.6, mueve)))), rastrillo = t > mueve - 0.4;
+  const at = T.AT.atom(R, ax, 172, t, { s: 3, pose: cogida && tirada < 1 ? 'sostiene' : rastrillo ? 'sostiene' : 'senala', dir: -1, cara: t > palida ? 'sonrisa' : 'normal', habla: 0 });
+  R.rect(ax - 14, 172, ax + 14, 173, hex('#9a7850'));   // su sombra pegada a los pies
+  // la piedra que coge, más grande que las demás y con su filo oscuro, para que se siga en el aire
+  const piedraG = (x, y) => { R.disco(x + 2, y + 2, sr, hex('#8a6a48')); R.disco(x, y, sr + 1, hex('#1a1010')); piedra(x, y, sr); R.disco(x - 3, y - 3, 2, hex('#a8705a')); R.pset(x - 4, y - 4, hex('#d8a080')); };
+  if (!cogida) piedraG(sx, sy);
+  else if (tirada < 1) { const [mx, my] = at.mano; if (tirada <= 0) { const sube = ease(tramo(t, levanta, levanta + 0.4)), py = Math.round(lerp(sy, my - 4, sube)), px = Math.round(lerp(sx, mx, sube)); piedraG(px, py);
+    for (let k = 0; k < 5; k++) { const q = (t * 2.5 + k / 5) % 1; R.pset(px - 5 + k * 2 + (k % 2), Math.round(py + 6 + q * (sy - py + 2)), hex('#f0dcb4')); } }   // la tierra clara que cae de debajo
+    else { const fx = (u) => [Math.round(lerp(mx, destino[0], u)), Math.round(lerp(my - 4, destino[1], u) - Math.sin(u * Math.PI) * 30)];
+      for (let k = 1; k <= 6; k++) { const [qx, qy] = fx(Math.max(0, tirada - k * 0.04)); R.pset(qx + (k % 2), qy + 2, hex('#f0dcb4')); }   // la estela de tierra
+      piedraG(...fx(tirada)); } }
+  else { piedraG(destino[0], destino[1]); const q = tramo(t, echa + 0.6, echa + 1.2); if (q < 1) for (let k = 0; k < 8; k++) { const an = Math.PI + k / 7 * Math.PI; R.pset(Math.round(destino[0] + Math.cos(an) * (6 + q * 10)), Math.round(destino[1] + 4 + Math.sin(an) * (2 + q * 6)), hex('#f0dcb4')); } }   // el polvo al caer
+  if (rastrillo) { const [mx, my] = at.mano, hy = Math.min(Math.max(yf, 128), 176), hx = Math.round(Lx(hy) + Lw(hy) * 0.3);
+    R.linea(mx, my, hx + 2, hy - 1, hex('#9a6a38')); R.linea(mx, my + 1, hx + 2, hy, hex('#5a3a1e'));
+    R.linea(hx - 9, hy, hx + 9, hy, hex('#4a4a54')); R.linea(hx - 9, hy - 1, hx + 9, hy - 1, hex('#7a7a84')); for (let k = -9; k <= 9; k += 3) R.linea(hx + k, hy + 1, hx + k, hy + 3, hex('#4a4a54')); }
 };
 // ── 9 · cenital: la gente nazca traza el mono ──
 const estacas = c(0.4759), entera = c(0.6298);
@@ -226,8 +357,25 @@ const p10 = (t) => {
 };
 // ── 11 · bajo la ramada del telar: no llueve, las rayas siguen ahí ──
 const llueve = c(0.9153), siguen = c(0.9542);
+// la pared, el techo y el manto sin nubes: el decorado pintado a cinco horas distintas y, píxel a píxel, el color que
+// más se repite (las nubes, que se mueven, nunca están en el mismo sitio en la mayoría); se calcula una vez
+let L11 = null;
+const paredLimpia11 = (o) => {
+  if (L11) return L11;
+  const bs = []; for (const tt of [3, 47, 101, 163, 229]) { const b2 = R.nuevo(), p0 = R.usar(b2); T.nazca(R, tt, o); R.usar(p0); bs.push(b2); }
+  L11 = bs[0].slice();
+  for (let y = 0; y < 78; y++) for (let x = 0; x < 320; x++) { const i = y * 320 + x; let mejor = bs[0][i], n0 = 0;
+    for (let a2 = 0; a2 < 5; a2++) { let n = 0; for (let b2 = 0; b2 < 5; b2++) if (bs[b2][i] === bs[a2][i]) n++; if (n > n0) { n0 = n; mejor = bs[a2][i]; } } L11[i] = mejor; }
+  return L11;
+};
 const p11 = (t) => {
   const o = { encuadre: 'aldea', camara: 'cerca', tejido: lerp(0.5, 0.62, tramo(t, P11, E.duracion)) }; T.nazca(R, t, o);
+  // el decorado deja pasar las nubes y el pájaro por encima del techo, de la pared y del manto: se devuelve lo fijo
+  // (el hueco abierto de la ramada va de x 13 a 167, entre el horcón y la pared; el techo y la viga acaban en y 25; los
+  // flecos empiezan en y 78)
+  { const L = paredLimpia11(o), D = R.buf; for (let y = 0; y < 78; y++) { const x0 = y <= 25 ? 0 : 167, i0 = y * 320; D.set(L.subarray(i0 + x0, i0 + 320), i0 + x0); if (y > 25) D.set(L.subarray(i0, i0 + 13), i0); }
+    // y lo blanco que asoma sobre el horcón de la izquierda (x 0–12): se tapa con el tronco de unas filas más abajo
+    for (let y = 64; y >= 26; y--) for (let x = 0; x <= 12; x++) { const i = y * 320 + x, v = D[i]; if ((v & 255) + ((v >> 8) & 255) + ((v >> 16) & 255) > 600) D[i] = D[i + 14 * 320]; } }
   // en el cerro de la izquierda, una raya pálida que sube la ladera; brilla en «still there»
   const br = tramo(t, siguen, siguen + 0.5) * (1 - tramo(t, siguen + 1.4, siguen + 2));
   const nube = (x, y) => { const v = R.pget(x, y), s3 = (v & 255) + ((v >> 8) & 255) + ((v >> 16) & 255); return s3 > 560; };   // las nubes pasan por delante

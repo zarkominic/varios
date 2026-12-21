@@ -15,8 +15,8 @@
 //    entreabierta de la oficina, el gerente teclea;
 // 2. «snow»: la mesa puesta de cerca; una huésped brinda en «wealthy guests»; en «office at the back», el gerente cruza
 //    la puerta del fondo con sus cuadernos; al fondo, el maître cruza con la tarta y la deja en la otra mesa;
-// 3. «The manager»: la estantería de los mitos: una huésped saca un libro, lo hojea y se va; él llega, saca un libro
-//    en «Bible», lo hojea en «myths»; Atom se asoma;
+// 3. «The manager»: la estantería de los mitos (sin el lomo dorado: su libro aún no existe): una huésped saca un libro,
+//    lo hojea y se va; él llega, saca un libro en «Bible», lo hojea en «myths»; Atom se asoma;
 // 4. «looking for whatever didn't fit»: la máquina de escribir de cerca: las manos teclean, la hoja se llena, y en «won't
 //    leave him alone» suena la campanilla y el carro sale disparado (GAG 1); Atom se agacha;
 // 5. «The idea was this»: la oficina de noche: tiende el hilo rojo entre los dibujos del corcho (en «astronauts») y le
@@ -25,7 +25,7 @@
 //    «gods», pasa la hoja en «stone» y da un toque en «holy books»; la luz de la lámpara respira y una polilla la ronda;
 // 7. «The book came out»: la librería al atardecer con nieve: la cola; en «1968» sale uno con su libro; pasa un coche;
 //    por delante, una niña tira de su trineo por la acera;
-// 8. «dozens of languages»: el escaparate de cerca: junto a la pirámide aparecen las traducciones de colores; un chico se
+// 8. «dozens of languages»: el escaparate de cerca (bajado 12 px bajo un friso oscuro, lejos del año): junto a la pirámide aparecen las traducciones de colores; un chico se
 //    para a mirar y otro pasa con dos libros en «sold»; antes, un señor con paraguas y un regalo pasa deprisa;
 // 9. «But in November 1968»: el vestíbulo de noche: dos policías entran por la puerta giratoria y esperan; él baja la
 //    escalera y se para en «arrested him»; tras el mostrador, el conserje de noche escribe y levanta la vista;
@@ -34,8 +34,9 @@
 //    se vuelve y se sorprende;
 // 11. «And while awaiting trial»: la habitación de la ventana enrejada (sobria, sin barrotes delante de la cara): deja la
 //    ventana, se sienta a la mesa y escribe en «wrote»; el guardia abre la mirilla, echa un vistazo y la cierra;
-// 12. «until in 1970»: la mesa de cerca: la mano escribe; en «court» un guardia deja el sobre sellado; en «embezzlement»,
-//    «fraud» y «forgery», tres sellos rojos; fuera, una paloma se posa en el alféizar y se va al entrar el guardia.
+// 12. «until in 1970»: la mesa de cerca: la mano escribe; la sombra del guardia se alarga por las losas y su brazo de
+//    uniforme deja el sobre sellado en «court» (el guardia no entra: a la escala del inserto sería un gigante); en
+//    «embezzlement», «fraud» y «forgery», tres sellos rojos; fuera, una paloma se posa en el alféizar y se va al llegar él.
 import * as T from '/atomo/plato/escenas/aa-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 const { E, R, M } = await T.preparar('aa-libro');
@@ -97,7 +98,7 @@ const p2 = (t) => {
 // 3 · la estantería de los mitos: saca un libro en «Bible», lo hojea en «myths»
 const biblia = a(0.61), mitos = a(0.663);
 const p3 = (t) => {
-  const o = { encuadre: 'parque', camara: 'cerca' };
+  const o = { encuadre: 'parque', camara: 'cerca', lomo: false };   // mediados de los sesenta: su libro aún no existe
   T.hotel(R, t, o);
   // la pared de la derecha: el aplique encendido y un grabado de las pirámides (bajo la zona de Atom)
   R.rect(292, 56, 300, 60, K); R.rect(293, 57, 299, 59, hex('#c8a040')); R.rect(290, 50, 302, 56, K); R.rect(291, 51, 301, 55, hex('#f4e6b8')); R.rect(291, 51, 301, 51, hex('#fff6d8'));
@@ -247,10 +248,16 @@ const COLORES = ['#c83a3a', '#3a9a5a', '#e8b830', '#8a4ac8', '#3ab8c8', '#e87a3a
 const p8 = (t) => {
   const o = { encuadre: 'libreria', camara: 'cerca' };
   T.hotel(R, t, o);
-  R.recorte([8, 16, 302, 150]);
+  // el escaparate baja 12 px (una sola copia del búfer): la acera pierde filas repetidas y la nave dorada queda bajo
+  // y≈37, lejos del año; arriba, el friso oscuro de la fachada (fondo tranquilo para la barra del año)
+  { const B = R.buf, D = 12; B.copyWithin((152 + D) * 320, 152 * 320, (180 - D) * 320); B.copyWithin(D * 320, 0, 152 * 320);
+    for (let y = 0; y < D; y++) for (let x = 0; x < 320; x++) { const j = x % 40 === 0, v = ((x * 7 + y * 13) % 23 === 0);
+      B[y * 320 + x] = y === D - 2 ? hex('#a8803a') : y === D - 1 ? hex('#3a2e1a') : j ? hex('#0c2014') : v ? hex('#1a3e2c') : hex('#12301e'); }
+    for (let k = 0; k < 7; k++) { const x = Math.round((k * 47 + t * (6 + k % 3 * 3)) % 320), y = Math.round((k * 5 + t * (10 + k % 2 * 4)) % D); R.pset(x, y, hex('#c8b8d8')); } }
+  R.recorte([8, 28, 302, 162]);
   COLORES.forEach((col, k) => {
     const ap = tramo(t, docenas + k * 0.18, docenas + k * 0.18 + 0.2); if (ap <= 0) return;
-    const lado = k % 2 ? 1 : -1, fila = Math.floor(k / 2), x = 155 + lado * (52 + fila * 20), y = 140 - fila * 2 - Math.round((1 - ap) * 6);
+    const lado = k % 2 ? 1 : -1, fila = Math.floor(k / 2), x = 155 + lado * (52 + fila * 20), y = 152 - fila * 2 - Math.round((1 - ap) * 6);
     R.rect(x - 7, y - 18, x + 7, y, K); R.rect(x - 6, y - 17, x + 6, y - 1, hex(col)); R.rect(x - 6, y - 17, x - 5, y - 1, hex('#1a1424')); R.rect(x - 3, y - 10, x + 5, y - 9, hex('#ffd34a')); R.rect(x - 1, y - 12, x + 3, y - 11, hex('#ffd34a')); R.pset(x, y - 12, hex('#fff6c8')); for (let k = 0; k < 3; k++) R.pset(x - 1 + k * 2, y - 7 + (k % 2), hex('#ffe9a0')); R.rect(x - 4, y - 4, x + 6, y - 3, hex('#e8c060'));
     if (ap < 1) R.anillo(x, y - 9, Math.round(12 * ap), hex('#fff6c8'), 2);
   });
@@ -264,7 +271,7 @@ const p8 = (t) => {
   R.actor(EL.turista ?? EL.chica, xc, 176, t, { dir: 1, anda: u > 0 && u < 1, sorpresa: t > docenas + 0.3, dedo: t > docenas + 0.9 && t < vende });
   const v = tramo(t, vende - 0.6, Q9 + 0.4), xp = Math.round(lerp(330, 150, v));
   if (v > 0 && v < 1) { const s = R.actor(EL.huesped2AA, xp, 178, t, { dir: -1, anda: true, sostiene: true, sonrisa: true }); const [mx, my] = s.mano; T.c_libro(R, mx - 1, my + 5, t, { escala: 0.6, sombra: false }); T.c_libro(R, mx - 3, my + 3, t, { escala: 0.6, sombra: false }); }
-  if (t > millones && t < millones + 0.6) for (let k = 0; k < 6; k++) { const an = k * Math.PI / 3 + t; R.pset(155 + Math.round(Math.cos(an) * 20), 36 + Math.round(Math.sin(an) * 14), hex('#fff6c8')); }
+  if (t > millones && t < millones + 0.6) for (let k = 0; k < 6; k++) { const an = k * Math.PI / 3 + t; R.pset(155 + Math.round(Math.cos(an) * 20), 48 + Math.round(Math.sin(an) * 14), hex('#fff6c8')); }
 };
 
 // 9 · el vestíbulo de noche: entran dos policías; él baja la escalera y se para en «arrested him»
@@ -350,15 +357,26 @@ const p12 = (t) => {
   const wx = 100 + Math.round(((t * 16) % 36)), wy = 134 + Math.floor((t * 0.6) % 3) * 4;
   if (escr) { T.brazo(R, 124, 194, wx, wy + (Math.floor(t * 8) % 2), TRAJE, 1, {}); R.linea(wx + 6, wy - 6, wx + 9, wy - 1, K); R.pset(wx + 7, wy - 5, hex('#e8b830')); }
   else T.brazo(R, 124, 194, 104, 158, TRAJE, 1, {});
-  // el guardia trae el sobre y lo deja sobre la mesa
-  const u = tramo(t, corte - 1.0, corte), v = tramo(t, condena + 0.3, condena + 1.6);
-  const xg = Math.round(lerp(330, 250, ease(u)) + v * 80);
-  const gd = R.actor(EL.policiaSuizo2AA, xg, 172, t, { dir: -1, anda: (u > 0 && u < 1) || (v > 0 && v < 1), sostiene: t < corte + 0.3 ? true : false });
-  const deja = tramo(t, corte, corte + 0.4);
-  if (u > 0) {
-    const [mx, my] = gd.mano, ex = Math.round(lerp(mx - 4, 196, deja)), ey = Math.round(lerp(my + 2, 142, deja));
-    if (t < corte + 0.3 || deja >= 1) { R.rect(ex - 14, ey - 9, ex + 14, ey + 9, K); R.rect(ex - 13, ey - 8, ex + 13, ey + 8, hex('#f0e8d4')); R.linea(ex - 13, ey - 8, ex, ey, hex('#c8bca0')); R.linea(ex + 13, ey - 8, ex, ey, hex('#c8bca0')); R.disco(ex, ey + 1, 3, hex('#a82a2a')); R.pset(ex - 1, ey, hex('#e85a4a'));
-      sellos.forEach((s, k) => { const q = tramo(t, s, s + 0.15); if (q <= 0) return; const sx = ex - 9 + k * 9, sy = ey + 5; R.linea(sx - 3, sy - 3, sx + 3, sy + 3, hex('#c82a2a')); R.linea(sx + 3, sy - 3, sx - 3, sy + 3, hex('#c82a2a')); R.linea(sx - 2, sy - 3, sx + 4, sy + 3, hex('#c82a2a')); if (q < 1) R.anillo(sx, sy, 5, hex('#ff8a7a'), 2); }); }
+  // el guardia no entra en el cuadro (a esta escala sería un gigante): su sombra se alarga por las losas y la pared y su
+  // brazo de uniforme entra por abajo a la derecha, deja el sobre sellado en «court», suelta y se retira
+  const u = tramo(t, corte - 1.4, corte - 0.5), r = tramo(t, corte - 0.7, corte), deja = tramo(t, corte, corte + 0.3), vuelve = tramo(t, corte + 0.5, corte + 1.3), v = tramo(t, condena + 0.3, condena + 1.6);
+  { const sx = Math.round(lerp(372, 300, ease(u)) + ease(v) * 90), B = R.buf;
+    if (sx < 372) for (let y = 110; y < 180; y++) { const k = (180 - y) / 70, cx = sx - k * 44, an = y > 158 ? 7 : y > 132 ? 8 + (y > 140 ? 1 : 0) : 0, cab = y <= 132 && y > 118 ? Math.round(Math.sqrt(Math.max(0, 49 - (y - 125) ** 2))) : 0, w = an || cab;
+      if (!w) continue; const sep = y > 158 ? Math.round((y - 158) * 0.25) : 0;
+      for (let x = Math.max(230, Math.round(cx - w)); x <= Math.min(319, Math.round(cx + w)); x++) { if (sep && Math.abs(x - cx) < sep) continue; const i = y * 320 + x, p = B[i]; B[i] = (0xff000000 | ((((p >> 16) & 255) * 0.7) << 16) | ((((p >> 8) & 255) * 0.7) << 8) | ((p & 255) * 0.74)) >>> 0; } } }
+  const ex = 212, ey = 146, ida = Math.max(0, r - vuelve);
+  if (ida > 0 || deja > 0) {
+    // el sobre: viaja en la mano y queda en la mesa (con su sombra) cuando la mano se va
+    const sx0 = Math.round(lerp(300, ex, ease(r))), sy0 = Math.round(lerp(190, ey, ease(r)) - Math.sin(r * Math.PI) * 6 + (deja > 0 && deja < 1 ? 1 : 0));
+    const sx1 = deja > 0 ? ex : sx0, sy1 = deja > 0 ? ey : sy0;
+    if (deja > 0) R.rect(sx1 - 13, sy1 + 9, sx1 + 15, sy1 + 10, hex('#4a3420'));
+    R.rect(sx1 - 14, sy1 - 9, sx1 + 14, sy1 + 9, K); R.rect(sx1 - 13, sy1 - 8, sx1 + 13, sy1 + 8, hex('#f0e8d4')); R.rect(sx1 - 13, sy1 + 6, sx1 + 13, sy1 + 8, hex('#d8ccb0'));
+    R.linea(sx1 - 13, sy1 - 8, sx1, sy1, hex('#c8bca0')); R.linea(sx1 + 13, sy1 - 8, sx1, sy1, hex('#c8bca0')); R.disco(sx1, sy1 + 1, 3, hex('#a82a2a')); R.pset(sx1 - 1, sy1, hex('#e85a4a'));
+    sellos.forEach((s, k) => { const q = tramo(t, s, s + 0.15); if (q <= 0) return; const px = sx1 - 9 + k * 9, py = sy1 + 5; R.linea(px - 3, py - 3, px + 3, py + 3, hex('#c82a2a')); R.linea(px + 3, py - 3, px - 3, py + 3, hex('#c82a2a')); R.linea(px - 2, py - 3, px + 4, py + 3, hex('#c82a2a')); if (q < 1) R.anillo(px, py, 5, hex('#ff8a7a'), 2); });
+    // el brazo canónico del uniforme (azul de la policía, con el botón de latón en el puño): la mano sujeta el sobre por
+    // su filo derecho; al soltar, se abre y se aparta
+    if (ida > 0) { const wx = Math.round(lerp(330, ex + 22, ease(ida)) + (deja > 0 ? Math.round(deja * 4) : 0)), wy = Math.round(lerp(200, ey + 2, ease(ida)) + (deja > 0 ? Math.round(deja * 3) : 0));
+      T.brazo(R, wx + 46, 214, wx, wy, '#2a3a5a', -1, { codo: [wx + 30, wy + 30] }); }
   }
 };
 

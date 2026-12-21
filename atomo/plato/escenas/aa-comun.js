@@ -175,7 +175,8 @@ function esqueleto(R, t, V, o, encDef) {
 //       recorte de mapa; o.hilo 0–1: el hilo rojo que los une; el archivador de las cuentas con el cajón entreabierto y el
 //       globo encima; la estantería, el escritorio (x 204–302, tablero y 116) con la máquina (o.tecleo), cuadernos, libro
 //       abierto, cenicero que humea y la lámpara verde que baña la pared; la alfombra y la luz fría de la ventana en el
-//       suelo. o.tapada: la oficina vacía (máquina enfundada, lámpara apagada, dibujos desvaídos, polvo en la luz).
+//       suelo. o.tapada: la oficina vacía (máquina enfundada, lámpara apagada, dibujos desvaídos, polvo en la luz). En la
+//       esquina de Atom el papel se apaga en un enlucido verde liso lavado por una luz de techo suave (a_lavado).
 //       Devuelve suelo 158, libre [16, 200], corcho, dibujos, chinchetas, mesa, maquina, ventana.
 //       cerca: EL ESCRITORIO A LA ALTURA DE LOS OJOS (tablero x 0–262, y 112–166): la máquina de escribir grande con el
 //       teclado, la cesta de varillas, el carro y la hoja con renglones de trazos (o.lineas, cuántos); o.carro 0–1 (dónde
@@ -183,11 +184,14 @@ function esqueleto(R, t, V, o, encDef) {
 //       o.campanilla 0–1 (el destello de la campanilla); cuadernos con dibujos, el libro abierto, la taza, el cenicero, la
 //       lámpara grande; detrás, el corcho (o.hilo) y la ventana nevada. o.tapada, como arriba. Devuelve suelo 176, libre
 //       [268, 312], maquina, teclado (para T.mano), corcho, ventana, mesa.
-//   'vestibulo' (de noche): general: pared con pilastras, la ventana del rellano nevada, un cuadro de glaciar, apliques,
+//   'vestibulo' (de noche): general: pared con pilastras (entre las dos de x 142 y 280, tras la recepción, el mismo papel
+//       rojo con motivos dorados de la vista de cerca), la ventana del rellano nevada, un cuadro de glaciar, apliques,
 //       la escalera de madera con alfombra roja que baja de la izquierda (o.escalera.peldaño(x): la y de los pies; de [34,
 //       88] a [124, 160]), el reloj de pie con su péndulo, el casillero de llaves y el reloj, EL MOSTRADOR (x 184–276,
 //       tablero y 126) con la campanilla (o.campanilla 0–1), el libro de registro, el teléfono y la lámpara, la puerta
 //       giratoria que gira con la nieve detrás, la araña, las maletas con el gato dormido, el damero y la alfombra.
+//       El damero se pinta antes que el mostrador, la escalera, el reloj de pie y las maletas (todo apoya en él); el
+//       teléfono, en la punta izquierda del tablero (x 186–196), para que el conserje (x 244–260) no lo tape.
 //       hotelDelante: la baranda del lado de acá de la escalera. Devuelve suelo 160, libre [126, 280], escalera, mostrador,
 //       campanilla, casillero, puerta. cerca: el mostrador (x 186–319, tablero y 124) con la campanilla grande, el
 //       registro, el tintero y el gato; el casillero con las llaves que se mecen; el pie de la escalera con su poste y el
@@ -310,6 +314,9 @@ export function hotelDelante(R, t, o = {}) {
 //     en la barca, los pies en barca: [x, y] (x 152–200). quebarDelante: cañas grandes abajo a la izquierda.
 //     Cámara 'cerca': A RAS DEL AGUA: la otra orilla baja y lejana (y 56–67, zigurat x 40), el cielo con nubes y el sol
 //     (250, 46); EL AGUA (y 68–180) que refleja estirado el cielo y las nubes, con ondas, crestas, el reguero del sol,
+//     once nubes en tres capas, golondrinas y garcetas; en el agua (b_rioCercaVida), ondas de luz que derivan, juncos
+//     diminutos contra la otra orilla, patos, lenteja de agua, un tronco con una tortuga, zapateros y una mata de juncos
+//     en el agua de cerca (x 132, y 172) con su reflejo y un nenúfar en flor (160, 174);
 //     dos matas de juncos con su reflejo (x 200 y 300), cinco nenúfares (uno con loto blanco y otro con UNA RANA que hincha
 //     el buche, x 112, y 148), anillos que se abren, sombras de peces y uno que salta (x 170, y 132), dos libélulas; LA
 //     RIBERA de abajo a la derecha (filo de x ≈ 196 en y 150 a x ≈ 154 en y 180) con guijarros, conchas, huellas y matas.
@@ -562,6 +569,10 @@ export function palenqueDelante(R, t, o = {}) {
 //     omisión): la cámara sube; con 0, de cerca sobre o.foco ([u, v] de la figura, por omisión la mano de cuatro dedos
 //     del mono o el centro de las otras) y las piedras se ven una a una; con 1, la figura entera. Vida: la sombra de una
 //     nube, la sombra de un cóndor que cruza, granos de arena que corren con el viento. Suelo 180 (sin chibis).
+//   'suelo': A RAS DE SUELO, AL ATARDECER. En las dos cámaras, la llanura lleva piedras grandes de barniz con el filo
+//     encendido y la sombra larga, caballones de arena barrida a los lados de la línea, un mojón de piedras y matas que se
+//     mecen en tres términos (d_nzRasoObjetos, d_nzPiedrasObjetos); en la general, además, el jalón con su trapo rojo
+//     (176, 103) y tres estacas con cuerda a la derecha de la línea (x 180–198, y 114–146).
 //   'suelo': A RAS DE SUELO, AL ATARDECER. Cámara 'general': el cielo naranja y violeta tramado con nubes de tres tonos
 //     a tres velocidades, el sol bajo (x 236, y 88) entre colinas rosadas con su filo de luz, la casita de adobe con su
 //     ventana encendida al fondo a la izquierda, huarangos, la carretera con un coche de faros que pasa y su polvo, un
@@ -3029,6 +3040,39 @@ function d_nzSueloRaso(R, x, y, lleno) {
   return niebla > 0 ? d_nzMezcla(c, d_NZ.brumaT, niebla * 0.55) : c;
 }
 
+// lo que hay en la llanura a ras de suelo (se pinta una vez en la capa fija): las piedras oscuras de barniz, grandes y
+// con su filo encendido por el sol bajo de la derecha y la sombra larga hacia la izquierda, más grandes cuanto más
+// cerca; los montoncitos de arena barrida a los dos lados de la línea (los caballones); un mojón de piedras apiladas
+// (86, 124) y el jalón de madera del topógrafo (176, 104–118), en el término medio; y a la derecha de la línea, tres
+// estacas con la cuerda que se combá entre ellas (180, 118) → (190, 132) → (198, 146). Fuera de la línea, de la
+// escalera y la cantimplora (x 205–300, y 138–176: también la espiral del gag del 58-nazca) y del borde de abajo.
+function d_nzPiedraG(R, x, yb, r) {
+  const ry = Math.max(1, r * 0.62), L = Math.round(r * 3.2);
+  for (let i = 1; i <= L; i++) for (let j = 0; j <= Math.max(0, Math.round(ry * 0.5)); j++) { const xx = Math.round(x - r - i + 1), yy = yb - j; if (xx < 0 || yy > 179) continue; if (j && i > L * 0.7) continue; R.pset(xx, yy, d_nzMezcla(R.pget(xx, yy), d_NZ.sombra, 0.55 * (1 - i / (L + 2)))); }
+  for (let j = -Math.ceil(ry * 1.6); j <= 0; j++) for (let i = -Math.ceil(r); i <= Math.ceil(r); i++) { const dx = i / r, dz = (j + ry * 0.8) / (ry * 0.9); if (dx * dx + dz * dz > 1 || yb + j > 179) continue;
+    const l = 0.1 + dx * 0.22 - dz * 0.12 + (dx > 0.35 && dz < 0.3 ? 0.42 : 0) + (dz < -0.55 ? 0.12 : 0) + (h(x + i, yb + j, 701) - 0.5) * 0.1; R.pset(x + i, yb + j, d_nzRampa(d_NZPT, l, x + i, yb + j)); }
+  for (let i = -Math.ceil(r); i <= Math.ceil(r); i++) R.pset(x + i, yb + 1, d_nzMezcla(R.pget(x + i, yb + 1), d_NZ.sombra, 0.6));
+}
+function d_nzRasoObjetos(R) {
+  const fueraLinea = (x, y) => Math.abs(x - d_nzLx(y)) > d_nzLw(y) + 6, zonaLibre = (x, y) => !(x > 200 && x < 304 && y > 136 && y < 178) && !(x > 206 && x < 240 && y > 108);
+  // las piedras grandes (de lejos, pequeñas; de cerca, grandes)
+  for (let k = 0; k < 70; k++) { const v = h(k, 1, 702), y = Math.round(106 + Math.pow(v, 0.8) * 70), x = Math.round(h(k, 2, 702) * 320), r = 0.8 + (y - 100) / 80 * 5.5 * (0.6 + h(k, 3, 702) * 0.6);
+    if (!fueraLinea(x, y) || !zonaLibre(x, y) || y > 176) continue; d_nzPiedraG(R, x, y, r); }
+  // los caballones: montoncitos de arena clara barrida a los dos lados de la línea, con su lado de sombra
+  for (let y = 108; y < 178; y += 3) { const lx = d_nzLx(y), lw = d_nzLw(y), s = 0.6 + (y - 100) / 80 * 2.2;
+    for (const lado of [-1, 1]) { if (h(y, lado + 2, 703) < 0.3) continue; const cx = Math.round(lx + lado * (lw + 1.5 + s)), w = Math.max(1, Math.round(s * 1.6));
+      for (let i = -w; i <= w; i++) { const al = Math.round((1 - (i / (w + 0.5)) ** 2) * s * 0.9); for (let j = 0; j <= al; j++) R.pset(cx + i, y - j, d_nzRampa(d_NZTT, 0.35 + (i > 0 ? 0.25 : 0) + (j === al ? 0.2 : 0), cx + i, y - j)); }
+      R.pset(cx - w - 1, y, d_nzMezcla(R.pget(cx - w - 1, y), d_NZ.sombra, 0.4)); } }
+  // el mojón: piedras apiladas en pirámide, con la sombra larga
+  for (const [dx, dy, r] of [[-5, 0, 2.6], [0, 0, 2.8], [5, 0, 2.4], [-2.5, -3, 2.4], [2.5, -3, 2.3], [0, -6, 2]]) d_nzPiedraG(R, Math.round(86 + dx), Math.round(124 + dy), r);
+  // el jalón de madera del topógrafo, clavado y con su sombra (el trapo rojo ondea en cada fotograma)
+  R.rect(176, 103, 176, 118, d_NZ.estaca); R.pset(177, 104, d_NZ.estacaL); R.pset(176, 102, d_NZ.estacaL); for (let i = 1; i < 12; i++) R.pset(176 - i, 118, d_nzMezcla(R.pget(176 - i, 118), d_NZ.sombra, 0.5 * (1 - i / 12)));
+  // las tres estacas de la derecha con la cuerda que se combá entre ellas
+  const E3 = [[180, 118, 3], [190, 132, 4], [198, 146, 5]];
+  for (let k = 0; k < 2; k++) { const [x0, y0, a0] = E3[k], [x1, y1, a1] = E3[k + 1]; for (let i = 0; i <= 20; i++) { const u = i / 20; R.pset(Math.round(x0 + (x1 - x0) * u), Math.round(y0 - a0 + 1 + (y1 - a1 + 1 - (y0 - a0 + 1)) * u + Math.sin(u * Math.PI) * 1.5), d_NZ.cuerda); } }
+  for (const [x, y, a] of E3) { R.rect(x, y - a, x, y, d_NZ.estaca); R.pset(x, y - a, d_NZ.estacaL); for (let i = 1; i <= a + 2; i++) R.pset(x - i, y, d_nzMezcla(R.pget(x - i, y), d_NZ.sombra, 0.45)); }
+}
+
 function d_nzRaso(R, t, o) {
   let M = d_nzCapas.get('~mRaso');
   const lleno = d_nzCapa(R, 'raso|lleno', () => { const B = R.buf; for (let y = d_NZR_H; y < 180; y++) for (let x = 0; x < 320; x++) B[y * 320 + x] = d_nzSueloRaso(R, x, y, true); });
@@ -3059,6 +3103,7 @@ function d_nzRaso(R, t, o) {
     for (const y of [116, 128, 145]) { const x = Math.round(d_nzLx(y) - d_nzLw(y) - 2), a = Math.round(2 + (y - 100) * 0.08); R.rect(x, y - a, x, y, d_NZ.estaca); R.pset(x, y - a, d_NZ.estacaL); R.pset(x - 1, y, d_NZPT[1]); R.pset(x - 2, y, d_NZPT[1]); }
     // la cantimplora junto a la escalera, con su correa y su sombra
     { const cx = 241, cy = 153; R.rect(cx - 8, cy + 3, cx + 1, cy + 4, d_NZPT[1]); R.disco(cx, cy, 3.5, d_NZ.lona); R.disco(cx + 1, cy - 1, 2, d_NZ.lonaL); R.rect(cx - 1, cy - 5, cx + 1, cy - 4, d_NZ.alu); R.linea(cx - 3, cy - 2, cx - 6, cy + 3, d_NZ.cuero); }
+    d_nzRasoObjetos(R);
     // la escalera de mano de aluminio, de tijera, vista de lado (las dos patas abiertas, los peldaños, el filo de luz)
     { const yb = 157, yt = 112, xa = 214, xb = 234, xt = 222;
       R.rect(xa - 4, yb + 1, xb + 2, yb + 1, d_NZPT[1]); for (let i = 0; i < 18; i++) R.pset(xa - 6 - i, yb + 1 - (i % 3 === 0 ? 0 : 0), d_NZPT[2]);
@@ -3084,6 +3129,9 @@ function d_nzRaso(R, t, o) {
     R.rect(x, y, x + 4, y + 1, hex('#3a3a4a')); R.rect(x + 1, y - 1, x + 3, y - 1, hex('#5a5a6a')); R.pset(x + 5, y + 1, hex('#fff4c0')); R.pset(x + 6, y + 1, d_nzMezcla(R.pget(x + 6, y + 1), hex('#fff4c0'), 0.5)); }
   // un remolino de polvo lejano a la derecha
   d_nzRemolino(R, 262 + Math.sin(t * 0.2) * 12, 110, 14, t, d_NZ.polvo, d_NZTT[3]);
+  // las matas secas en tres términos (se mecen con el viento) y el trapo rojo del jalón que ondea
+  for (const [mx, my, ms] of [[300, 106, 0.35], [196, 109, 0.4], [16, 124, 0.6], [286, 132, 0.7], [62, 173, 1.1], [180, 176, 1.2]]) d_nzMata(R, mx, my, t, ms);
+  { const fx = 176, fy = 103; for (let i = 0; i < 6; i++) { const ond = Math.round(Math.sin(t * 6 - i * 0.9) * (i / 5) * 1.5); R.pset(fx + 1 + i, fy + ond, i % 2 ? d_NZ.poncho : d_NZ.ponchoL); R.pset(fx + 1 + i, fy + 1 + ond, d_NZ.poncho); if (i < 4) R.pset(fx + 1 + i, fy + 2 + ond, d_NZ.poncho); } }
   // la escoba apoyada en la escalera (si o.escoba no es false): el palo, la atadura y la paja
   if (o.escoba !== false) { R.linea(229, 124, 244, 152, d_NZ.escoba); R.linea(230, 124, 245, 152, d_NZ.cuero); for (let i = -3; i <= 3; i++) R.linea(244, 152, 244 + i * 1.3 + 2, 158, i % 2 ? d_NZ.paja : d_NZ.pajaS); R.rect(243, 151, 246, 152, d_NZ.cuero); R.rect(238, 158, 250, 158, d_NZPT[1]); }
   // o.espiral [x, y, u]: la raya en espiral del gag (acaba en (x, y)), despejada hasta u
@@ -3115,6 +3163,20 @@ function d_nzSueloCerca(x, y, modo) {
   return niebla > 0 ? d_nzMezcla(c, d_NZ.brumaT, niebla * 0.5) : c;
 }
 
+// lo de la llanura a ras de suelo de cerca (en la capa fija), lo mismo que en la vista general: piedras grandes de barniz
+// con su sombra larga a la izquierda a los dos lados de la franja (lejos de ella y de quien trabaja en x 140–260), los
+// caballones de arena barrida en sus bordes (donde la franja aún está llena, los tapa la capa llena) y un mojón (60, 104)
+function d_nzPiedrasObjetos(R) {
+  const franja = (y) => { const Z = 100 / (y - d_NZC_H); return [160 + d_nzCx(Z) * 100 / Z, d_NZC_W * 100 / Z]; };
+  for (let k = 0; k < 30; k++) { const v = h(k, 1, 704), y = Math.round(72 + v * v * 104), x = Math.round(h(k, 2, 704) * 320), [xc, w] = franja(y), r = 1 + (y - 66) / 114 * 5.5 * (0.6 + h(k, 3, 704) * 0.6);
+    if (Math.abs(x - xc) < w + 16 + r || (x > 136 && x < 262 && y > 120) || y > 174) continue; d_nzPiedraG(R, x, y, r); }
+  for (let y = 70; y < 179; y += 3) { const [xc, w] = franja(y), s = 0.5 + (y - 66) / 114 * 3;
+    for (const lado of [-1, 1]) { if (h(y, lado + 2, 705) < 0.25) continue; const cx = Math.round(xc + lado * (w + 1 + s)), ww = Math.max(1, Math.round(s * 1.7));
+      for (let i = -ww; i <= ww; i++) { const al = Math.round((1 - (i / (ww + 0.5)) ** 2) * s); for (let j = 0; j <= al; j++) R.pset(cx + i, y - j, d_nzRampa(d_NZTT, 0.35 + (i > 0 ? 0.25 : 0) + (j === al ? 0.2 : 0), cx + i, y - j)); }
+      R.pset(cx - ww - 1, y, d_nzMezcla(R.pget(cx - ww - 1, y), d_NZ.sombra, 0.4)); } }
+  for (const [dx, dy, r] of [[-6, 0, 3.2], [0, 0, 3.4], [6, 0, 3], [-3, -4, 3], [3, -4, 2.8], [0, -8, 2.4]]) d_nzPiedraG(R, 60 + dx, 104 + dy, r);
+}
+
 function d_nzPiedras(R, t, o) {
   let M = d_nzCapas.get('~mCerca');
   const llena = d_nzCapa(R, 'cerca|llena', () => { const B = R.buf; for (let y = d_NZC_H + 1; y < 180; y++) for (let x = 0; x < 320; x++) B[y * 320 + x] = d_nzSueloCerca(x, y, 1); });
@@ -3128,6 +3190,7 @@ function d_nzPiedras(R, t, o) {
     d_nzMonte(R, M, 58, 14, 67, ['#7a4a78', '#8a5684', '#9a6290', '#ae729a', '#c286a2'].map(hex), hex('#d88a88'), 3.4);
     d_nzMonte(R, M, 65, 6, 67, ['#5a3044', '#6e3a4c', '#844654', '#9c545a', '#c06a62', '#e89070'].map(hex), hex('#c87a70'), 0.7);
     for (let y = d_NZC_H + 1; y < 180; y++) for (let x = 0; x < 320; x++) B[y * 320 + x] = d_nzSueloCerca(x, y, 0);
+    d_nzPiedrasObjetos(R);
   });
   R.copiar(capa);
   const B = R.buf;
@@ -3149,6 +3212,7 @@ function d_nzPiedras(R, t, o) {
   { const c = Math.floor(t / 9), u = (t % 9) / 9, p = u < 0.35 ? u / 0.35 : u < 0.55 ? 1 : u < 0.9 ? 1 + (u - 0.55) / 0.35 : 2, Z = 1.25 + h(c, 1, 693) * 0.5;
     const X = d_nzCx(Z) - 0.5 + p * 0.5, x = Math.round(160 + X * 100 / Z), y = Math.round(d_NZC_H + 100 / Z), m = Math.floor(t * 12) % 2;
     if (u < 0.95) { R.rect(x - 4, y + 1, x + 3, y + 1, d_nzMezcla(R.pget(x, y + 1), d_NZ.sombra, 0.5)); R.rect(x - 2, y, x + 2, y, d_NZ.lagarto); R.pset(x + 3, y, d_NZ.lagartoS); R.linea(x - 3, y, x - 7, y + (m ? 1 : 0), d_NZ.lagartoS); R.pset(x - 1, y + 1 - m * 2, d_NZ.lagartoS); R.pset(x + 1, y - 1 + m * 2, d_NZ.lagartoS); R.pset(x + 1, y - 1, d_NZ.lagartoS); R.pset(x - 1, y - 1, d_NZ.lagarto); } }
+  for (const [mx, my, ms] of [[292, 84, 0.4], [40, 96, 0.5], [300, 122, 0.8], [26, 150, 1.2]]) d_nzMata(R, mx, my, t, ms);
   d_nzArena(R, t, 30, 90, 180, d_NZTT[5], 87);
   const Zs = 100 / (172 - d_NZC_H), xc = 160 + d_nzCx(Zs) * 100 / Zs, w = d_NZC_W * 100 / Zs;
   return { encuadre: 'suelo', camara: 'cerca', suelo: 172, libre: [Math.round(xc + w + 8), 300], horizonte: d_NZC_H, sol: [250, 56], franja: [Math.round(xc - w), Math.round(xc + w)], fuga: [210, 66], raya: [Math.round(160 + d_nzCx(Zf) * 100 / Zf), Math.round(Math.min(179, yf))] };
@@ -5947,7 +6011,9 @@ function a_hilo(R, pts, f) {
 function a_oficinaFijo(R, tapada) {
   const { rect, pset, poligono, linea, disco } = R;
   a_papel(R, 0, 0, 319, 119, AO.papel, AO.papelS, AO.papelL, 8, 11);
-  for (let y = 0; y < 46; y++) for (let x = 266; x < 320; x++) if (a_b4(x, y) < 0.6) pset(x, y, a_mez(R.pget(x, y), AO.papel, 0.7));
+  // en la esquina de Atom (x 278–318, y 4–44) el papel se apaga en un enlucido verde liso, lavado por una luz de techo
+  // suave, sin borde (como en la oficina de cerca y en el vestíbulo): ni rombos ni motivos dorados ahí
+  a_lavado(R, [hex('#2a4232'), hex('#34503c'), hex('#3e5a44'), hex('#4c6a50'), hex('#5c7a5c')], 210, 5, 56, 302, 46, 44, 2);
   rect(0, 0, 319, 3, AO.frisoS); rect(0, 4, 319, 4, AO.frisoL);
   a_paneles(R, 0, 121, 319, 148, 12, AO.friso, AO.frisoS, AO.frisoL, AO.frisoD); rect(0, 119, 319, 120, AO.frisoL);
   // la ventana nevada de la izquierda (el paisaje va en cada fotograma), sus cortinas y el radiador de debajo
@@ -6097,8 +6163,19 @@ function a_vestFijo(R) {
   // la pared: yeso cálido con pilastras, el friso de madera y el techo de vigas
   for (let y = 0; y < 124; y++) for (let x = 0; x < 320; x++) { const g = h(x >> 1, y >> 1, 860); pset(x, y, g < 0.05 ? AV.paredS : g > 0.97 ? AV.paredL : (((x >> 4) + (y >> 3)) % 2 === 0 && a_b4(x, y) < 0.12 ? AV.paredS : AV.pared)); }
   rect(0, 0, 319, 5, AV.frisoS); for (let x = 4; x < 320; x += 30) rect(x, 0, x + 6, 5, AV.friso); rect(0, 6, 319, 7, AV.frisoL);
+  // entre las dos pilastras, detrás de la recepción, el papel rojo con motivos dorados de la vista de cerca (la misma pared
+  // en los dos planos); a la derecha acaba en la pilastra de x 280, fuera de la zona de Atom
+  a_papel(R, 150, 8, 279, 95, hex('#8a2a2a'), hex('#6a1a1e'), hex('#c8a048'), 12, 31);
+  for (let y = 8; y < 96; y++) { pset(150, y, hex('#5a1a1e')); pset(279, y, hex('#5a1a1e')); }
   for (const x of [142, 280]) { rect(x, 8, x + 7, 96, AV.paredL); rect(x + 6, 8, x + 7, 96, AV.paredS); rect(x - 1, 8, x + 8, 10, AV.paredS); }
   a_paneles(R, 0, 96, 319, 124, 12, AV.friso, AV.frisoS, AV.frisoL, AV.frisoD); rect(0, 95, 319, 95, AV.frisoL);
+  // el suelo de mármol en damero con el reflejo de la araña y la alfombra larga de la puerta al mostrador: SE PINTA
+  // ANTES que el mostrador, la escalera, el reloj de pie y las maletas, que apoyan en él (antes iba al final y los borraba)
+  a_damero(R, 0, 124, 319, 179, AV.marA, AV.marB, AV.marJ, 200, 1, [212, 10]); rect(0, 123, 319, 123, AV.frisoD);
+  poligono([[120, 176], [300, 176], [290, 162], [134, 162]], AV.alf); poligono([[124, 175], [296, 175], [288, 164], [136, 164]], (x, y) => (y === 164 || y === 175 ? AV.alfL : ((x + y) % 9 === 0 ? AV.alfL : AV.alf))); rect(120, 176, 300, 176, hex('#5a1a1e'));
+  for (let x = 120; x < 300; x += 2) pset(x, 177, AV.alfL);
+  // la sombra del mostrador sobre el damero (la luz viene de la araña, a la izquierda)
+  for (let y = 159; y < 164; y++) for (let x = 186 + (y - 159) * 2; x < 282; x++) if (((x + y) & 1) === 0 || y < 161) pset(x, y, a_mez(R.pget(x, y), 0xff000000, 0.35));
   // la ventana del rellano (el paisaje nocturno en cada fotograma) y un cuadro grande de un glaciar
   { const a = 82, b = 26, c = 134, d = 60; rect(a - 3, b - 3, c + 3, d + 3, AV.laton); rect(a - 2, b - 2, c + 2, d + 2, AV.latonS); rect(a - 3, b - 3, c + 3, b - 3, AV.latonL); a_grad(R, a, b, c, d, [hex('#6a8ab8'), hex('#9ab8d8'), hex('#c8d8e8')]);
     poligono([[a, d], [a + 14, b + 10], [a + 22, b + 18], [a + 32, b + 6], [c, d]], hex('#eef2f8')); poligono([[a + 14, b + 10], [a + 22, b + 18], [a + 18, d], [a, d]], hex('#b8c8e0')); poligono([[a + 32, b + 6], [c, d], [a + 36, d]], hex('#c8d4e8'));
@@ -6113,7 +6190,8 @@ function a_vestFijo(R) {
   a_paneles(R, 186, 132, 274, 156, 4, AV.friso, AV.frisoS, AV.frisoL, AV.frisoD); rect(186, 132, 274, 132, AV.laton); rect(184, 156, 276, 158, AV.frisoD);
   // encima: el libro de registro abierto, el teléfono negro de los sesenta y la lámpara de latón con pantalla
   rect(222, 123, 244, 125, AV.marmol); poligono([[222, 125], [244, 125], [242, 121], [224, 121]], hex('#f4ecd8')); rect(233, 121, 233, 125, hex('#c8bca0')); for (let j = 0; j < 2; j++) { rect(225, 122 + j * 2, 231, 122 + j * 2, hex('#8a8a9a')); rect(235, 122 + j * 2, 241, 122 + j * 2, hex('#8a8a9a')); }
-  rect(250, 120, 260, 125, hex('#1a1a1e')); rect(249, 118, 261, 119, hex('#2a2a30')); R.disco(255, 122, 2, hex('#e8e4dc')); pset(251, 118, hex('#5a5a6a'));
+  // el teléfono, en la punta izquierda del tablero (el conserje, de pie entre x 244 y 260, no lo tapa)
+  rect(186, 120, 196, 125, hex('#1a1a1e')); rect(185, 118, 197, 119, hex('#2a2a30')); R.disco(191, 122, 2, hex('#e8e4dc')); pset(187, 118, hex('#5a5a6a')); R.linea(196, 124, 200, 125, hex('#2a2a30'));
   rect(268, 110, 269, 125, AV.laton); poligono([[262, 110], [275, 110], [272, 102], [265, 102]], hex('#f0dca8')); rect(266, 125, 271, 125, AV.latonS); R.halo(268, 108, 10, [hex('#e0c088'), hex('#f0d8a8')], 0.5);
   // la escalera: el cuerpo bajo los peldaños (paneles), los peldaños con su alfombra roja y las varillas de latón,
   // el pasamanos de la pared y el poste de arranque con su bola
@@ -6133,10 +6211,6 @@ function a_vestFijo(R) {
   rect(282, 66, 284, 158, AV.laton); rect(316, 66, 318, 158, AV.laton); rect(284, 156, 319, 158, AV.latonS);
   // las maletas apiladas y el carrito de latón bajo la escalera, a la izquierda
   for (const [x, y, w, hh, c] of [[34, 150, 26, 10, hex('#7a4a2a')], [38, 140, 20, 10, hex('#3a5a7a')], [42, 133, 13, 7, hex('#c8a060')]]) { rect(x, y, x + w, y + hh, c); rect(x, y, x + w, y, a_mez(c, 0xffffffff, 0.3)); rect(x + w, y, x + w, y + hh, a_mez(c, 0xff000000, 0.3)); rect(x + w / 2 - 2, y - 2, x + w / 2 + 2, y - 1, hex('#2a1a10')); rect(x + 2, y + 2, x + 3, y + hh - 1, hex('#c8a040')); }
-  // el suelo de mármol en damero con el reflejo de la araña y la alfombra larga de la puerta al mostrador
-  a_damero(R, 0, 124, 319, 179, AV.marA, AV.marB, AV.marJ, 200, 1, [212, 10]); rect(0, 123, 319, 123, AV.frisoD);
-  poligono([[120, 176], [300, 176], [290, 162], [134, 162]], AV.alf); poligono([[124, 175], [296, 175], [288, 164], [136, 164]], (x, y) => (y === 164 || y === 175 ? AV.alfL : ((x + y) % 9 === 0 ? AV.alfL : AV.alf))); rect(120, 176, 300, 176, hex('#5a1a1e'));
-  for (let x = 120; x < 300; x += 2) pset(x, 177, AV.alfL);
   a_planta(R, 162, 126, 26, 0, hex('#3a5a7a'));
 }
 
@@ -8184,8 +8258,12 @@ function b_rio(R, t, o, cam) {
   b_cieloQ(R, hor, ['#5a96cc', '#6aa6d4', '#86b8dc', '#a8cce0', '#c8dce0', '#e4e4d4', '#f0e2c4'].map(hex), vis);
   const solX = 250; if (!vis || vis.k < 0.6) b_sol(R, solX, 46, 5, t);
   const T3 = vis ? [b_mez(hex('#fffaf0'), hex('#ffd890'), vis.k * 0.6), b_mez(hex('#e4e8ec'), hex('#e8b070'), vis.k * 0.6), b_mez(hex('#b0bccc'), hex('#8a6a6a'), vis.k * 0.6)] : ['#fffaf0', '#e4e8ec', '#b0bccc'].map(hex);
-  b_nubesQ(R, t, [[20, 30, 40, 1.5, 41], [230, 26, 34, 1.5, 42], [120, 48, 44, 3, 43], [330, 52, 36, 3, 44], [60, 60, 26, 5, 45]], T3);
-  if (!vis) b_golondrinas(R, t, 50, 64, 3);
+  // tres capas de nubes de tres tonos a 1,5 / 3 / 5 px/s (las altas, finas y lentas; las bajas, sobre el horizonte, deprisa)
+  b_nubesQ(R, t, [[20, 30, 40, 1.5, 41], [230, 26, 34, 1.5, 42], [150, 20, 26, 1.5, 46], [380, 34, 30, 1.5, 47],
+    [120, 48, 44, 3, 43], [330, 52, 36, 3, 44], [210, 44, 28, 3, 48], [30, 50, 32, 3, 49],
+    [60, 60, 26, 5, 45], [270, 62, 30, 5, 50], [170, 63, 20, 5, 51]], T3);
+  // pájaros: las golondrinas que bajan a beber y una fila de garcetas que cruza alto (bajo la zona de Atom)
+  b_golondrinas(R, t, 48, 64, vis ? 2 : 4); b_garcetas(R, t, 46, 4, 14, 22);
   const vi = (v > 0 || tr > 0) ? b_vision(R, t, v, tr, cx, cy, s) : { trono: null, ruedas: [] };
   const tin = vis ? { k: vis.k * 0.3, x: cx, y: cy, r: 260, c: hex('#ffa040') } : null;
   b_volcar(R, b_capa(R, 'quebar-rio-cerca', () => b_rioCercaFija(R)), 50, 179, tin);
@@ -8197,9 +8275,41 @@ function b_rio(R, t, o, cam) {
     if (!sal) { for (let i = -3; i <= 3; i++) pset(x + i, y, hex('#4a7a2a')); for (let i = -2; i <= 2; i++) pset(x + i, y - 1, hex('#6a9a3a')); pset(x - 2, y - 2, hex('#e8d840')); pset(x + 2, y - 2, hex('#e8d840')); pset(x - 2, y - 3, hex('#1a1a1a')); pset(x + 2, y - 3, hex('#1a1a1a')); pset(x, y + 1, g ? hex('#e8e0a0') : hex('#6a9a3a')); if (g) { pset(x - 1, y + 1, hex('#d8d090')); pset(x + 1, y + 1, hex('#d8d090')); } pset(x - 4, y + 1, hex('#4a7a2a')); pset(x + 4, y + 1, hex('#4a7a2a')); } }
   b_anillos(R, t, [[100, 120, 3.3, 0], [210, 138, 4.1, 1.3], [44, 104, 3.9, 2.2], [180, 158, 5.1, 0.7]]);
   b_peces(R, t);
+  b_rioCercaVida(R, t, w);
   b_libelula(R, t, 150, 92, 2); b_libelula(R, t + 5, 230, 100, 3);
   return { encuadre: 'rio', camara: cam, suelo: 172, libre: [214, 304], orilla: [190, 150, 320, 180], agua: [68, 180], horizonte: hor, vision: [cx, cy, s], trono: vi.trono, ruedas: vi.ruedas, reflejoVision: [cx, 2 * hor - cy] };
 }
+// la vida del agua de cerca, en tres términos: al fondo, matas de juncos diminutas contra la otra orilla y una pareja de
+// patos; en medio, un tronco a la deriva con una tortuga que se asoma y manchas de lenteja de agua; cerca, una mata de
+// juncos y eneas en el agua (x 130, y 172) con su reflejo, un nenúfar grande y zapateros que patinan; y por todo el
+// río, las ondas: rayitas de luz con su sombra que crecen hacia abajo (perspectiva) y derivan con la corriente
+function b_rioCercaVida(R, t, w) {
+  const { pset } = R, agua = (x, y) => x >= 0 && x < 320 && y >= 68 && y < 180 && !(y >= 150 && b_rioCercaBorde(x, y) >= -0.3);
+  for (const [x, n, al, sem] of [[64, 4, 7, 601], [178, 3, 6, 602], [262, 4, 8, 603]]) b_juncos(R, x, 72, n, al, t, w, sem, 0.6);
+  b_patos(R, t * 0.6, 78, 90);
+  // las ondas: una rayita clara y, debajo, su sombra; más largas y separadas cuanto más cerca
+  for (let k = 0; k < 90; k++) { const u = Math.pow(h(k, 1, 611), 0.8), y = Math.round(70 + u * 108), L = Math.round(2 + u * 11), v = 1.5 + u * 5,
+    x0 = Math.round(((h(k, 2, 611) * 360 + t * v) % 360) - 20), vivo = Math.sin(t * (1.2 + h(k, 3, 611)) + k * 1.7);
+    if (vivo < -0.2) continue; const a = Math.min(1, (vivo + 0.2) * 1.5) * (0.35 + u * 0.35);
+    for (let i = 0; i < L; i++) { const x = x0 + i, ys = y + Math.round(Math.sin(i / L * Math.PI) * -0.6); if (!agua(x, ys) || !agua(x, ys + 1)) continue;
+      pset(x, ys, b_mez(R.pget(x, ys), hex('#e4f4f4'), a * (i === 0 || i === L - 1 ? 0.5 : 1))); if (u > 0.3) pset(x, ys + 1, b_mez(R.pget(x, ys + 1), hex('#1e3e4c'), a * 0.6)); } }
+  // las manchas de lenteja de agua que derivan despacio
+  for (let k = 0; k < 6; k++) { const cy = 84 + k * 13 + (k % 2) * 4, cx = Math.round(((h(k, 4, 612) * 340 + t * (0.8 + k * 0.3)) % 340) - 10), rr = 2 + (k % 3) + k * 0.5;
+    for (let j = -2; j <= 2; j++) for (let i = -Math.round(rr * 2); i <= Math.round(rr * 2); i++) { const x = cx + i, y = cy + j; if (Math.hypot(i / 2, j) > rr * 0.7 || !agua(x, y) || h(x, y, 613) > 0.55) continue; pset(x, y, (x + y) % 3 ? hex('#7aa83a') : hex('#a8c85a')); } }
+  // el tronco a la deriva con la tortuga que asoma la cabeza (va y vuelve despacio)
+  { const x = Math.round(36 + Math.sin(t * 0.12) * 18), y = 112 + Math.round(Math.sin(t * 1.1) * 0.6);
+    for (let i = 0; i < 26; i++) { const yy = y + Math.round(i * 0.12); if (!agua(x + i, yy)) continue; pset(x + i, yy - 2, hex('#8a6a4a')); pset(x + i, yy - 1, i % 5 ? hex('#6a4a30') : hex('#4a3220')); pset(x + i, yy, hex('#3a2818')); pset(x + i, yy + 1, b_mez(R.pget(x + i, yy + 1), hex('#1e3e4c'), 0.5)); }
+    pset(x + 26, y + 2, hex('#6a4a30')); pset(x + 27, y + 1, hex('#5a3a24'));
+    const cab = Math.sin(t * 0.5) > -0.2 ? 1 : 0, tx = x + 12; for (let i = -3; i <= 3; i++) { pset(tx + i, y - 3, hex('#4a5a2a')); if (Math.abs(i) < 3) pset(tx + i, y - 4, i % 2 ? hex('#6a7a3a') : hex('#5a6a30')); }
+    pset(tx - 1, y - 5, hex('#8a9a4a')); if (cab) { pset(tx + 4, y - 4, hex('#6a7a3a')); pset(tx + 5, y - 5, hex('#6a7a3a')); pset(tx + 6, y - 5, hex('#1a1a1a')); } }
+  // la mata de juncos y eneas de cerca, en el agua, con su reflejo; a su pie, un nenúfar grande con flor
+  b_juncos(b_reflejo(R, 172, t, hex('#2e5866'), 0.5), 132, 172, 8, 46, t, w, 604, 1.3); b_juncos(R, 132, 172, 8, 46, t, w, 604, 1.3);
+  b_nenufar(R, 160, 174, 6, t, true, 6); b_nenufar(R, 92, 140, 5, t, false, 7);
+  // los zapateros que patinan, con los cuatro anillitos de sus patas
+  for (let k = 0; k < 3; k++) { const x = Math.round(176 + Math.sin(t * 0.7 + k * 2.1) * 26 + k * 8), y = Math.round(128 + k * 12 + Math.cos(t * 0.9 + k) * 4); if (!agua(x, y)) continue;
+    pset(x, y, hex('#1a1a1a')); pset(x + 1, y, hex('#2a2a2a')); for (const [i, j] of [[-2, -1], [3, -1], [-2, 1], [3, 1]]) if (agua(x + i, y + j)) pset(x + i, y + j, b_mez(R.pget(x + i, y + j), hex('#e4f4f4'), 0.7)); }
+}
+
 // el borde de la ribera de cerca (abajo a la derecha): a la izquierda de esta x, agua
 const b_rioCercaBorde = (x, y) => (x - (196 - (y - 150) * 1.4 + Math.sin(y * 0.45) * 3 + Math.sin(y * 0.17 + 2) * 4)) / 10;
 
