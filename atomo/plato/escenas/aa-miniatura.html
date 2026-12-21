@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ep58 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// AA-MINIATURA · ep58 (primer borrador, con los decorados de la primera versión): lo mismo que enseña el PRIMER PLANO del
+// vídeo (regla del 01/12/2026): el hotel de Davos de noche bajo los Alpes nevados (hotel 'exterior' general) y, sobre las
+// montañas, con su borde de sueño, el cielo de su libro (la rueda de fuego, la losa-cohete y el colibrí con sus pistas).
+// En la nieve, al doble, von Däniken con su libro, mirando ese cielo. Una sola idea: el hombre que vio astronautas donde
+// otros veían dioses (la promesa del título). Sin palabras. PARA LA VERSIÓN FINAL (paso 10): el sueño más grande y
+// más luminoso (a 320×180 se queda pequeño), el año 1968 en blanco hueso y el coche fuera.
+import * as T from '/atomo/plato/escenas/aa-comun.js';
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { figura, grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const O = { encuadre: 'exterior', camara: 'general', hora: 'noche', sueno: 1 };
+const dibujar = (t) => {
+  T.hotel(R, t, O);
+  halo(R, 80, 48, 80, 34, '#9ac8ff', 0.25);
+  // el coche aparcado de hotelDelante va DETRÁS de él (en el primer borrador lo tapaba)
+  T.hotelDelante(R, t, O);
+  figura(R, EL.danikenAA, 132, 172, t, { dir: -1, dedo: true }, 2);
+  grado(R, { cx: 160, cy: 92, rx: 190, ry: 110, tinte: '#0a0a1e', f: 0.05, desde: 0.6, max: 0.5 });
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>
