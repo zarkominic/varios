@@ -19,12 +19,13 @@
 // 4. (orilla cerca) Ezequiel de espaldas ante las ruedas, una dentro de otra; se hace sombra con la mano; en «eyes»
 //    destellan (brillo) y recula; en «every direction» la cabeza sigue a las ruedas (zumbido);  corta en «And in 1974».
 // 5. (salón, 1974) Blumrich entra con su taza, se sienta en el sofá, deja la taza (toc) y en «Blumrich» señala el libro
-//    de la mesa con desdén («?»);  corta en «who had».
+//    de la mesa con desdén («?»); su mujer, junto a la ventana, le habla al entrar y se va;  corta en «who had».
 // 6. (salón cerca) lee el libro de von Däniken de pie junto a la lámpara, frunce el ceño, niega en «refute», pasa la hoja
 //    (papel) y en «ended up» se le escapa un «!»;  corta en «drawing».
 // 7. (NASA) dibuja la nave en el tablero (lápiz): las hélices en «rotors», las patas en «landing legs»; GAG 2: Atom
 //    suelta el juguete de rueda dentro de rueda, que va a todas partes sin girar y choca con el zócalo (boing);
-//    Blumrich se vuelve un instante;  corta en «and he published».
+//    Blumrich se vuelve un instante; un compañero entra con un rollo de planos, le habla, se sobresalta con el golpe y
+//    se va;  corta en «and he published».
 // 8. (inserto del tablero) el brazo acaba el último trazo y se va; en «book» llega su libro publicado (papel); en «read
 //    the whole chapter» se abre;  corta en «the vision».
 // 9. (aldea cerca) sobre el muro, encima de las ruedas, aparece el trono de zafiro (brillo); la tejedora deja el telar y
@@ -33,10 +34,10 @@
 //    tierra en la ribera (golpecito);  corta en «It was».
 // 11. (inserto: el rollo a la luz del candil) el rollo se desenrolla (papel) y la mano dibuja con el cálamo las ruedas
 //    («images», lápiz), los seres alados y el trono, que se tiñe de zafiro con su arco iris en «God» (brillo);
-//    corta en «centuries later».
+//    una salamanquesa cruza la mesa por arriba;  corta en «centuries later».
 // 12. (siglos después, h. 200) una sala de estudio de noche: el maestro señala el rollo colgado con la rueda y el trono,
 //    que se enciende (brillo); llega un discípulo con su copia; los rollos de las hornacinas se van encendiendo uno a uno
-//    («grew out»).
+//    («grew out»); un tercer discípulo lee meciéndose tras la mesa y una polilla ronda la lámpara.
 import * as T from '/atomo/plato/escenas/aa-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 const { E, R, M } = await T.preparar('aa-ezequiel');
@@ -182,6 +183,9 @@ const p5 = (t) => {
   const tA = P5 + 0.1, tB = en('blumrich', 0.1324), tC = en('blumrich', 0.1708);
   let x, s;
   if (t < tB) { x = mueve(t, tA, tB, 300, 152); s = 166; } else { const u = tramo(t, tB, tC); x = Math.round(lerp(152, 98, u)); s = Math.round(lerp(166, 150, u)); }
+  // su mujer, junto a la ventana, se vuelve a hablarle cuando él entra y, cuando se sienta, se va hacia la cocina
+  { const va = tramo(t, tC + 0.4, tC + 2.4), xm = Math.round(lerp(230, 334, va));
+    R.actor(A_('dama'), xm, 160, t, { dir: va > 0 ? 1 : t > tA + 0.6 ? -1 : 1, anda: va > 0 && va < 1, sonrisa: t > tA + 0.6, habla: entre(t, tA + 0.8, tC + 0.4) && Math.sin(t * 8) > 0.2 }); }
   const b = R.actor(BL, x, s, t, { dir: -1, anda: entre(t, tA, tC), sostiene: t < deja ? true : undefined, dedo: t > senalaB, enfado: t > senalaB, habla: t > senalaB && Math.sin(t * 9) > 0 });
   if (t < deja) taza(b.mano[0] - 2, b.mano[1] + 2, t);
   if (t > senalaB + 0.3) R.bocadillo(x + 7, b.cabeza[1] - 4, { icono: '?' });
@@ -219,6 +223,10 @@ const p7 = (t) => {
   const at = T.AT.atom(R, 100, 158, t, { dir: -1, pose: t < g0 ? 'sostiene' : t < g1 ? 'senala' : 'brazos', cara: t > g1 ? 'sorpresa' : 'sonrisa' });
   if (t < g0 && at && at.mano) T.c_gagAA(R, Math.round(at.mano[0]) - 2, Math.round(at.mano[1]) + 6, t, { tipo: 'ruedas' });
   // Blumrich, en su puesto, con el lápiz en el trazo; se vuelve al oír el golpe
+  // un compañero entra por la derecha con un rollo de planos, se lo enseña, se sobresalta con el golpe y se va
+  { const ent = tramo(t, P7 + 0.1, P7 + 1.3), sal = tramo(t, g1 + 0.4, g1 + 1.4), xc = Math.round(lerp(334, 262, lisa(ent)) + sal * 76);
+    if (sal < 1) { const c = R.actor(A_('ingeniero'), xc, 168, t, { dir: sal > 0 ? 1 : -1, anda: (ent > 0 && ent < 1) || sal > 0, sostiene: sal > 0 ? true : [xc - 10, 146], habla: entre(t, P7 + 1.4, g1) && Math.sin(t * 7) > 0.2, sorpresa: entre(t, g1, g1 + 0.5), sonrisa: t < P7 + 1.8 });
+      const [mx, my] = c.mano; R.rect(mx - 1, my - 7, mx + 2, my + 3, K('#2a3a5a')); R.rect(mx, my - 6, mx + 1, my + 2, K('#8ab0e0')); R.pset(mx, my - 7, K('#d8e8ff')); } }
   const [px, py] = r.puesto, vuelve = entre(t, g1 + 0.1, g1 + 0.9);
   R.actor(BL, px, py, t, { dir: -1, sostiene: vuelve || !r.lapiz ? undefined : r.lapiz, sorpresa: vuelve, habla: false });
   T.quebarDelante(R, t, o);
@@ -353,6 +361,11 @@ const p11 = (t) => {
   candil(22, 168, t); tintero(78, 166);
   R.linea(92, 170, 120, 164, K('#c8a868')); R.linea(92, 171, 120, 165, K('#8a6a3a'));
   R.disco(250, 168, 10, K('#1e1008')); R.disco(250, 167, 9, K('#9a5a34')); for (let k = 0; k < 7; k++) { const a = k * 0.9; R.disco(250 + Math.cos(a) * 4, 165 + Math.sin(a) * 2, 2, K('#5a2210')); ps(249 + Math.cos(a) * 4, 164 + Math.sin(a) * 2, K('#9a4a28')); }
+  // una salamanquesa cruza la mesa por arriba, se para y sigue
+  { const u = tramo(t, P11 + 0.3, P11 + 2.2) * 0.5 + tramo(t, P11 + 3.0, P11 + 5.0) * 0.5, gx = Math.round(lerp(178, 262, u)), gy = 22 + Math.round(Math.sin(u * 9) * 1), pa = Math.floor(t * 8) % 2;
+    R.rect(gx - 5, gy, gx + 3, gy + 1, K('#4a3a22')); R.rect(gx - 4, gy, gx + 2, gy, K('#8a7a4a')); R.rect(gx + 3, gy - 1, gx + 5, gy + 1, K('#6a5a32')); ps(gx + 5, gy - 1, K('#1a1008'));
+    R.linea(gx - 5, gy + 1, gx - 11, gy + 2 + Math.round(Math.sin(t * 4)), K('#4a3a22'));
+    for (const [dx, s0] of [[-3, 1], [2, -1]]) { ps(gx + dx + (pa ? s0 : 0), gy - 1, K('#5a4a2a')); ps(gx + dx - (pa ? s0 : 0), gy + 2, K('#5a4a2a')); } }
   // una polilla que ronda la llama
   ps(34 + Math.cos(t * 3.1) * 12, 150 + Math.sin(t * 4.3) * 7, Math.sin(t * 30) > 0 ? K('#e8d8b0') : K('#a89878'));
   // la tinta: renglones que ya estaban y los dibujos que hace ahora la mano
@@ -455,6 +468,8 @@ const p12 = (t) => {
   // los discípulos tras la mesa, el maestro que señala y el que llega con su copia
   R.actor(DE, 112, 138, t, { dir: 1, sorpresa: t > enciende + 0.2, habla: t < enciende && Math.sin(t * 7) > 0 });
   R.actor(ES2, 160, 138, t, { dir: 1, sonrisa: t > enciende + 0.4, sorpresa: entre(t, enciende, enciende + 0.4) });
+  R.actor(DA, 206 + (Math.sin(t * 3.2) > 0 ? 1 : 0), 138, t, { dir: -1, habla: t < enciende && Math.sin(t * 6 + 1) > 0.2, sonrisa: t > enciende + 0.6, sorpresa: entre(t, enciende + 0.1, enciende + 0.6) });
+  { const mx = lx + Math.round(Math.cos(t * 3.7) * 10), my = ly + 6 + Math.round(Math.sin(t * 5.3) * 5); ps(mx, my, Math.sin(t * 30) > 0 ? K('#e8d8b0') : K('#a89878')); }
   R.actor(ES1, 256, 168, t, { dir: -1, dedo: t > enciende - 0.2, habla: Math.sin(t * 6) > 0.1 && t < crece + 1 });
   const jx = mueve(t, P12 + 0.2, llega, -18, 40);
   const j = R.actor(DE, jx, 170, t, { dir: 1, anda: entre(t, P12 + 0.2, llega), sostiene: t > copia ? [jx + 10, 142] : true, sonrisa: t > copia });
@@ -468,6 +483,11 @@ const efectos = [[1.7, 'pasos'], [cae, 'chof'], [en('quebar', 0.4729), 'trueno']
   [deja, 'toc'], [hoja, 'papel'], [en('blumrich', 0.6133), 'lapiz'], [g0, 'carro'], [g1, 'boing'], [libroB, 'papel'],
   [dejaC, 'toc'], [en('trono', 0.2506), 'brillo'], [en('trono', 0.3727), 'campana'], [toca, 'golpecito'],
   [desenrolla, 'papel'], [img + 0.1, 'lapiz'], [dios + 0.2, 'brillo'], [enciende + 0.1, 'brillo'], [crece + 0.5, 'campana']];
+// el ambiente: la aldea y el río, el viento y el trueno de la visión, el salón, el tablero y la sala de estudio
+efectos.push([1.4, 'aldea'], [P2 + 0.2, 'ola'], [huye + 0.4, 'pasos'], [P4 + 3.6, 'trueno'],
+  [P5 + 0.3, 'pasos'], [P5 + 1.6, 'tic'], [P6 + 0.4, 'tic'], [P7 + 0.3, 'pasos'], [rotores + 0.1, 'lapiz'], [patas + 0.1, 'lapiz'], [P8 + 0.3, 'lapiz'], [abre + 0.1, 'papel'],
+  [P9 + 0.2, 'aldea'], [P10 + 0.2, 'ola'], [P10 + 1.4, 'viento'], [P10 + 3.0, 'trueno'], [alas + 0.1, 'lapiz'], [tronoI + 0.1, 'lapiz'], [P12 + 0.3, 'pasos'], [copia + 0.1, 'papel']);
+efectos.sort((x, y) => x[0] - y[0]);
 const año = (t) => t < P5 ? -593 : t < P9 ? 1974 : t < P12 ? -593 : Math.round(lerp(-593, 200, tramo(t, P12 + 0.3, crece + 0.6)));
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10], [P11, p11], [P12, p12]], { cartela: '593', efectos, año });
 </script>

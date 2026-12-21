@@ -26,8 +26,8 @@
 //    la echa al caballón y en «move the stones aside» rastrilla: la franja pálida avanza hasta sus pies;
 // 9. corte en «and with stakes»: cenital: la gente nazca con estacas y cuerda traza el mono; en «seeing it whole» la
 //    cámara sube hasta que se ve el mono entero;
-// 10. corte en «The Nazca people»: la aldea, hace unos dos mil años: vuelven dos con las estacas y la cuerda; una sale
-//    de la ramada a saludarlos;
+// 10. corte en «The Nazca people»: la aldea, hace unos dos mil años: una hila con el huso que gira; vuelven dos con las
+//    estacas y la cuerda; ella se sorprende, sale de la ramada y en «did it» los saluda con el huso en alto;
 // 11. corte en «where it almost never rains»: bajo la ramada del telar, la tejedora teje y mira el cielo seco; en «the
 //    lines are still there» brilla la raya del cerro y el colibrí de la vasija.
 import * as T from '/atomo/plato/escenas/aa-comun.js';
@@ -206,7 +206,16 @@ const p10 = (t) => {
   const o = { encuadre: 'aldea' }; T.nazca(R, t, o);
   const u = tramo(t, P10, hicieron + 1.6), x1 = Math.round(lerp(-30, 118, u)), x2 = x1 - 22;
   const sale = ease(tramo(t, hicieron - 0.6, hicieron + 0.6)), xm = Math.round(lerp(176, 152, sale));
-  R.actor(EL.nazca2AA, xm, 158, t, { dir: -1, anda: sale > 0 && sale < 1, brazos: t > hicieron + 0.6 && t < hicieron + 1.6, sonrisa: t > hicieron });
+  // ella hila con el huso bajo la ramada (el huso gira colgado del hilo); al verlos llegar se vuelve, sale y los saluda
+  // con el huso en alto; al acabar el saludo el huso vuelve a girar
+  const ve = t > hicieron - 1.2, saluda = t > hicieron + 0.6 && t < hicieron + 1.6;
+  const rm = R.actor(EL.nazca2AA, xm, 158, t, { dir: -1, anda: sale > 0 && sale < 1, sostiene: saluda ? [xm - 10, 128] : [xm - 11, 140], sorpresa: ve && t < hicieron, sonrisa: t > hicieron, habla: saluda && Math.sin(t * 7) > 0 });
+  { const [hx, hy] = rm.mano, gira = !(sale > 0 && sale < 1) && !saluda, L = saluda ? 4 : 7, sw = sale > 0 && sale < 1 ? Math.round(Math.sin(t * 9) * 1.5) : 0;
+    R.disco(hx, hy - 2, 2, hex('#f4ecdc')); R.pset(hx + 1, hy - 3, hex('#ffffff')); R.pset(hx - 1, hy - 1, hex('#d8ccb4'));   // el copo de algodón en la mano
+    const sx = hx + sw, sy = hy + L; R.linea(hx, hy, sx, sy, hex('#efe6d2'));   // el hilo
+    R.linea(sx, sy, sx, sy + 7, hex('#8a5a30')); R.pset(sx, sy + 1, hex('#e8dcc0')); R.pset(sx, sy + 2, hex('#e8dcc0'));   // el palo con el hilo enrollado
+    R.rect(sx - 2, sy + 5, sx + 2, sy + 6, hex('#6a4022')); R.pset(sx - 2, sy + 5, hex('#a8784a'));   // el tortero
+    const f = gira ? Math.floor(t * 12) % 3 : 1; R.pset(sx - 1 + f, sy + 5, hex('#e8b860')); }
   for (const [def, x, d] of [[EL.nazcaAA, x1, 0], [EL.nazcaAA, x2, 1]]) {
     const r = R.actor(def, x, 164, t, { dir: 1, anda: u > 0 && u < 1, sostiene: [x + 16, 148], sonrisa: u >= 1, habla: u >= 1 && d === 0 && Math.sin(t * 7) > 0 });
     const [mx, my] = r.mano;
@@ -235,7 +244,7 @@ const efectos = [[0.6, 'motor'], [foto1, 'flash'], [foto2, 'flash'], [colibri, '
   [mide, 'papel'], [barre, 'viento'], [gira0 + 0.2, 'whoosh'], [gira1, 'boing'], [P6 + 0.4, 'lapiz'], [hunde, 'chof'],
   [fijate + 0.9, 'brillo'], [rastrilla + 0.5, 'papel'], [echa + 0.4, 'toc'], [mueve, 'viento'], [estacas, 'golpecito'], [hicieron, 'pasos'], [siguen, 'brillo']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10], [P11, p11]], {
-  efectos, año: (t) => t < P4 ? 1968 : t < P7 ? 1970 : t < P9 ? 2026 : 1 });
+  efectos, año: (t) => t < P7 ? 1968 : t < P9 ? 2026 : 100 });
 </script>
 </body>
 </html>
