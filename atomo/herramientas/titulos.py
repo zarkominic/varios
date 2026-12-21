@@ -26,7 +26,7 @@ def titulos(md):
         if linea.startswith('#'):
             seccion = linea.strip('# ').strip()
             continue
-        m = re.match(r'^- (?:\*\*)?(EN|ES):(?:\*\*)? (.+)$', linea)
+        m = re.match(r'^- (?:\*\*)?(?:Título )?(EN|ES):(?:\*\*)? (.+)$', linea)
         if not m:
             continue
         texto = m.group(2).strip()

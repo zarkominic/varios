@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ep58 · short 1 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// AA-SHORT1-MINIATURA · ep58, vertical: todo lo que cuenta en la columna central (x 110–210), que es lo que queda en 9:16.
+// El gancho del Short (el del vídeo): el hotel de Davos de noche con el cielo de su libro; la imagen corrida 80 px a la
+// derecha (desplazar) para que la losa-cohete de Palenque, agrandada con o.suenoGeo, quede en el centro, y von Däniken
+// al doble debajo con su libro. El año 1968 en blanco hueso arriba. Sin palabras.
+import * as T from '/atomo/plato/escenas/aa-comun.js';
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { figura, grado, halo, cifra, desplazar } from '/atomo/plato/escenas/mini-chibi.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const O = { encuadre: 'exterior', camara: 'general', hora: 'noche', sueno: 1, suenoGeo: { cx: 83, cy: 56, s: 1.6 }, aparcado: false, coche: false };
+const dibujar = (t) => {
+  T.hotel(R, t, O);
+  T.hotelDelante(R, t, O);
+  desplazar(R, 80);
+  halo(R, 160, 56, 60, 44, '#9ac8ff', 0.34);
+  halo(R, 160, 146, 34, 40, '#ffd8a0', 0.22);
+  figura(R, EL.danikenAA, 152, 176, t, { dir: -1, sostiene: true, cosa: (R2, m) => T.c_libro(R2, m[0] - 3, m[1] + 1, 1.5, { escala: 0.42 }) }, 2);
+  grado(R, { cx: 160, cy: 92, rx: 150, ry: 110, tinte: '#0a0a1e', f: 0.06, desde: 0.55, max: 0.55 });
+  cifra(R, '1968', 160, 14, 14);
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>

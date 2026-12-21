@@ -129,7 +129,18 @@ sintéticas (IA).
 
 ## Shorts
 
-{SHORTS}
+### Short 1 · El gancho (0:00–0:50.15 del vídeo, 50 s)
+
+Archivos: `ep58-short1.mp4`, `ep58-short1-es.m4a`, `ep58-short1-miniatura.jpg`, `ep58-short1-en.srt`, `ep58-short1-es.srt`.
+Cuenta la promesa (el libro de 1968 que convirtió a los dioses en astronautas), las tres «pruebas» de von Däniken (la
+rueda del profeta, la losa del rey maya y las líneas de Nazca), la batalla en el cielo de Núremberg, el marciano de Texas
+y la pregunta que se resuelve al final.
+
+- **Título EN:** In 1968, a Hotel Manager Turned the Gods Into Aliens #Shorts
+- **Título ES:** En 1968, un hotelero convirtió a los dioses en aliens #Shorts
+- **Descripción EN:** In 1968, Erich von Däniken, a hotel manager in the Swiss Alps, published a book claiming that a prophet's wheel, a Maya king's tomb lid and the Nazca lines were traces of visitors from space. Millions believed him. We check his evidence, piece by piece, in the full episode (linked as Related video).
+- **Descripción ES:** En 1968, Erich von Däniken, gerente de un hotel en los Alpes suizos, publicó un libro que decía que la rueda de un profeta, la losa de la tumba de un rey maya y las líneas de Nazca eran huellas de visitantes del espacio. Millones le creyeron. Revisamos sus pruebas, una a una, en el episodio completo (enlazado como vídeo relacionado).
+- **Hashtags:** #AncientAliens #UFO #History #VonDaniken #AskAtom
 
 ## Avisos
 
