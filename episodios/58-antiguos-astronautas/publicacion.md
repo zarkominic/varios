@@ -29,7 +29,7 @@ la serie de History Channel.
 
 **Miniatura** (`ep58-miniatura.jpg`, de `atomo/plato/escenas/aa-miniatura.html`): lo mismo que el primer plano. El hotel
 de Davos de noche bajo los Alpes nevados y, sobre las montañas, con su borde de sueño, el cielo de su libro (la rueda de
-fuego, la losa-cohete y el colibrí con sus pistas); en la nieve, al doble, von Däniken mirándolo.
+fuego, la losa-cohete y el colibrí con sus pistas), agrandado; en la nieve, al doble, von Däniken con su libro. El año 1968 en blanco hueso.
 
 ## Descripción (EN)
 
