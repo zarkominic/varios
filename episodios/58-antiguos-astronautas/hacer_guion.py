@@ -107,7 +107,7 @@ PREVIO = {
 # 16/11/2026): la muestra se manda al usuario; mientras no elija, las grafías que Whisper oiga mejor. Kircher y Cayce,
 # como se corrigieron en el 25 y el 30.
 PRONUNCIA = {
-    'en': [('Erich von Däniken', 'Erich von Dennicken'), ('von Däniken', 'von Dennicken'), ('Rosenhügel', 'Rosen-hoogel'),
+    'en': [('Palenque', 'Pah-lenn-keh'), ('Erich von Däniken', 'Erich von Dennicken'), ('von Däniken', 'von Dennicken'), ('Rosenhügel', 'Rosen-hoogel'),
            ('Lhuillier', 'Loo-ee-yay'), ('Blumrich', 'Bloom-rick')],
     'es': [('Erich von Däniken', 'Érij fon Déniken'), ('von Däniken', 'fon Déniken'), ('Rosenhügel', 'Rósenjiuguel'),
            ('Josef Blumrich', 'Yósef Blúmrij'), ('Alberto Ruz Lhuillier', 'Alberto Rus Luiyier'), ('Maria Reiche', 'María Ráije'),
