@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gancho · ep58</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// AA-GANCHO (frases 1–3), sin cartela. Diez planos (cortes en la palabra):
+// 1. LA MINIATURA: el hotel de Davos de noche bajo los Alpes; sobre las montañas, con su borde de sueño, el cielo de su
+//    libro (la rueda, la losa-cohete y el colibrí) que se enciende; von Däniken vuelve por la acera, se para a mirarlo y
+//    en «astronauts» (golpe) levanta los brazos; un huésped con los esquís pasa por delante sin ver nada;
+// 2. «His name was»: la ventana de la oficina de cerca: él teclea; Atom llega por la nieve y le señala; en «Denneken» él le
+//    saluda con la mano y sonríe, y en «he ran a hotel» vuelve a teclear;
+// 3. «and his book»: el río Quebar con la visión de fuego; Ezequiel camina por la senda y en «wheel» las ruedas destellan
+//    y él retrocede asombrado;
+// 4. «the stone lid»: la losa de Pakal de lado en la penumbra; Atom la barre con la linterna y en «tomb» se lee el cohete
+//    (sueño) y Atom se asombra;
+// 5. «lines»: la pampa de Nazca desde el aire con el colibrí y la avioneta; en «visitors from space», en su burbuja de sueño,
+//    un platillo baja sobre una recta y un astronauta sale a la pista;
+// 6. «But he wasn't the first»: una calle de Núremberg al alba; el tendero abre los postigos en «look up» y la vecina del
+//    cesto se para y mira arriba en «see something»: en el cielo empiezan las esferas;
+// 7. «a German city»: la plaza de Núremberg; dos vecinos llegan corriendo y en «battle» señalan la batalla del cielo;
+// 8. «Texas»: la cocina de Aurora: el periódico cae sobre la mesa del desayuno en «paper» con el grabado del dirigible; el
+//    granjero se asombra en «crashed» y lo señala en «Martian»;
+// 9. «So let's check»: el estudio: Atom entra, y en «one piece at a time» dibuja en la pizarra la rueda, la losa y el
+//    colibrí, y en «question» les pone la interrogación; la maqueta (la esfera) cuelga del techo;
+// 10. «If they weren't aliens»: la mesa del estudio: Atom piensa bajo la esfera, la empuja en «seeing them» y en «history»
+//    salta la interrogación.
+import * as T from '/atomo/plato/escenas/aa-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+const { E, R, M } = await T.preparar('aa-gancho');
+const { tramo, lerp, hex } = R;
+const en = (k, f) => T.momento(M, k, f);
+const ease = (u) => u * u * (3 - 2 * u), voz = (t) => E.energia(t);
+const a = (f) => en('promesa', f), b = (f) => en('daniken', f), c = (f) => en('pregunta', f);
+const P2 = a(1.07), P3 = b(0.267), P4 = b(0.533), P5 = b(0.75), P6 = b(1.01), P7 = c(0.166), P8 = c(0.329), P9 = c(0.577), P10 = c(0.812);
+const K = hex('#1a1424'), TIZA = hex('#e8eee0'), TIZAS = hex('#9aaa9a');
+const pulso = (cx, cy, r0, u, col) => { if (u > 0 && u < 1) R.anillo(cx, cy, Math.round(r0 + u * 12), col, u > 0.5 ? 2 : 0); };
+
+// 1 · la miniatura: el hotel nevado de noche y el cielo de su libro; golpe en «astronauts»
+const dioses = a(0.79), golpe = a(0.878);
+const p1 = (t) => {
+  const s = Math.min(1, 0.3 + 0.5 * ease(tramo(t, 0.4, dioses)) + 0.2 * ease(tramo(t, golpe - 0.15, golpe + 0.15)));
+  const o = { encuadre: 'exterior', camara: 'general', hora: 'noche', sueno: s };
+  T.hotel(R, t, o);
+  const d = tramo(t, golpe, golpe + 0.7); for (const [cx, cy] of [[30, 46], [78, 46], [124, 48]]) pulso(cx, cy, 8, d, hex('#cfe6ff'));
+  // él vuelve por la acera, se para y mira su cielo; en «astronauts», los brazos arriba
+  const u = tramo(t, 0.2, 3.2), x = Math.round(lerp(292, 150, ease(u)));
+  R.actor(EL.danikenAA, x, 168, t, { dir: -1, anda: u > 0 && u < 1, sorpresa: t > dioses - 0.4 && t < golpe, brazos: t > golpe && t < golpe + 0.9, dedo: t >= golpe + 0.9, sonrisa: t > golpe });
+  // un huésped con los esquís al hombro pasa por delante sin mirar arriba
+  const v = tramo(t, 0.6, 6.9), xh = Math.round(lerp(334, 40, v));
+  // un huésped con su maleta pasa por delante sin mirar arriba
+  const mal = R.actor(EL.huespedAA, xh, 177, t, { dir: -1, anda: v > 0 && v < 1, sostiene: true });
+  { const [mx, my] = mal.mano, by = my + 2 + (Math.floor(t * 5) % 2); R.rect(mx - 6, by, mx + 3, by + 7, K); R.rect(mx - 5, by + 1, mx + 2, by + 6, hex('#8a4a2a')); R.rect(mx - 5, by + 1, mx + 2, by + 1, hex('#b8743a')); R.rect(mx - 2, by - 1, mx, by, K); R.pset(mx - 4, by + 3, hex('#e8c060')); R.pset(mx + 1, by + 3, hex('#e8c060')); }
+  T.hotelDelante(R, t, o);
+};
+
+// 2 · la ventana de la oficina: teclea; Atom llega por la nieve; en «Denneken» le saluda
+const nombre = b(0.075), corre = b(0.144);
+const p2 = (t) => {
+  const escribe = t < nombre - 0.5 || t > corre;
+  const o = { encuadre: 'exterior', camara: 'cerca', tecleo: escribe };
+  const g = T.hotel(R, t, o);
+  R.recorte(g.ventana ?? [92, 48, 228, 140]);
+  R.actor(EL.danikenAA, 156, 138, t, { dir: 1, sonrisa: !escribe, dedo: t > nombre - 0.3 && t < corre - 0.2, habla: !escribe && t > nombre && Math.sin(t * 9) > 0 });
+  R.recorte(null);
+  T.hotelDelante(R, t, o);
+  const ua = tramo(t, P2 + 0.1, P2 + 1.6), xa = Math.round(lerp(338, 262, ease(ua)));
+  T.AT.atom(R, xa, 176, t, { s: 1.3, dir: -1, pose: ua < 1 ? 'camina' : t > b(0.02) && t < corre ? (t > nombre ? 'saluda' : 'senala') : 'quieto', cara: t > nombre ? 'sonrisa' : 'normal', habla: voz(t) * 0.3 });
+};
+
+// 3 · el río Quebar con la visión; en «wheel» las ruedas destellan y Ezequiel retrocede
+const rueda = b(0.472);
+const p3 = (t) => {
+  const o = { encuadre: 'orilla', camara: 'general', vision: 1, viento: 0.4 + 0.6 * tramo(t, rueda, rueda + 0.5) };
+  const g = T.quebar(R, t, o);
+  const u = tramo(t, P3 + 0.1, rueda - 0.5), x = Math.round(lerp(84, 146, ease(u))), atras = ease(tramo(t, rueda, rueda + 0.5));
+  R.actor(EL.ezequielAA, x - Math.round(atras * 10), 160, t, { dir: 1, anda: (u > 0 && u < 1) || (atras > 0 && atras < 1), sorpresa: t > rueda - 0.1, brazos: t > rueda + 0.5 });
+  const d = tramo(t, rueda, rueda + 0.8);
+  for (const r of g.ruedas ?? []) { const [rx, ry] = Array.isArray(r) ? r : [r.x, r.y]; pulso(Math.round(rx), Math.round(ry), 10, d, hex('#ffe9a0')); }
+  T.quebarDelante(R, t, o);
+};
+
+// 4 · la losa de Pakal de lado; Atom la barre con la linterna y en «tomb» se lee el cohete
+const tapa = b(0.59), tumba = b(0.668);
+const p4 = (t) => {
+  const sue = ease(tramo(t, tapa, tumba)), w = ease(tramo(t, P4 + 0.3, tumba - 0.2));
+  const lx = Math.round(lerp(232, 70, w) + Math.sin(t * 3) * 4), ly = Math.round(lerp(120, 84, w) + Math.cos(t * 2.3) * 3);
+  T.palenque(R, t, { encuadre: 'cripta', camara: 'cerca', lado: true, sueno: sue, linterna: [lx, ly] });
+  const at = T.AT.atom(R, 290, 178, t, { s: 1.4, dir: -1, pose: 'sostiene', cara: t > tumba ? 'sorpresa' : 'normal', habla: voz(t) * 0.3 });
+  const [mx, my] = at.mano;
+  T.c_gagAA(R, mx - 4, my, t, { tipo: 'linterna', dir: Math.atan2(ly - my, lx - mx), largo: 1.6, encendida: true });
+};
+
+// 5 · Nazca desde el aire; en «visitors from space», en su sueño, baja un platillo a la pista
+const visit = b(0.913);
+const p5 = (t) => {
+  T.nazca(R, t, { encuadre: 'aire', camara: 'general', figura: 'colibri' });
+  const u = tramo(t, b(0.85), visit + 0.1), sal = tramo(t, visit + 0.45, P6 - 0.15);
+  if (u <= 0) return;
+  const cx = 250, cy = 112, rad = Math.round(4 + 30 * ease(Math.min(1, u * 2.4)));
+  const aclara = (p, k) => (0xff000000 | (Math.min(255, ((p >> 16) & 255) + 80 * k) << 16) | (Math.min(255, ((p >> 8) & 255) + 46 * k) << 8) | Math.min(255, (p & 255) + 14 * k)) >>> 0;
+  // la burbuja de sueño (como el cielo de su libro): luz azul tramada, borde ondulado de luz y motas que flotan
+  for (let y = cy - rad - 3; y <= cy + rad + 3; y++) for (let x = cx - Math.round(rad * 1.3) - 4; x <= cx + Math.round(rad * 1.3) + 4; x++) {
+    const an = Math.atan2(y - cy, (x - cx) / 1.3), rb = rad + Math.sin(an * 7 + t * 2) * 1.6, dd = Math.hypot((x - cx) / 1.3, y - cy);
+    if (dd > rb + 1.5 || y < 48 || x > 318) continue;
+    if (dd > rb - 0.5) R.pset(x, y, (x + y + Math.floor(t * 8)) % 3 ? hex('#8ab8ff') : hex('#e8f4ff'));
+    else if (dd > rb - 3) R.pset(x, y, aclara(R.pget(x, y), 0.9));
+    else if ((x + y) % 2 === 0) R.pset(x, y, aclara(R.pget(x, y), 0.45));
+  }
+  for (let k = 0; k < 12; k++) { const ang = k * 0.52 + t * (0.4 + (k % 3) * 0.2), r2 = rad * (0.35 + 0.55 * ((k * 0.37) % 1)); R.pset(Math.round(cx + Math.cos(ang) * r2 * 1.3), Math.round(cy + Math.sin(ang) * r2), k % 2 ? hex('#e8f4ff') : hex('#8ab8ff')); }
+  // el platillo baja con su haz sobre la recta
+  const baja = ease(tramo(t, b(0.87), visit + 0.15)), py = Math.round(lerp(cy - 26, cy - 4, baja));
+  if (baja > 0.3) for (let y = py + 3; y <= cy + 12; y++) { const w = Math.round(3 + (y - py) * 0.45); for (let x = cx - w; x <= cx + w; x++) if ((x + y + Math.floor(t * 10)) % 3 === 0) R.pset(x, y, hex('#fff6c8')); }
+  R.rect(cx - 13, py, cx + 13, py + 3, K); R.rect(cx - 12, py, cx + 12, py + 2, hex('#c8d0e0')); R.rect(cx - 12, py + 2, cx + 12, py + 2, hex('#7a8498')); R.rect(cx - 12, py, cx + 12, py, hex('#eef2fa'));
+  R.disco(cx, py - 2, 5, K); R.disco(cx, py - 2, 4, hex('#9ae8ff')); R.pset(cx - 2, py - 4, hex('#ffffff')); R.pset(cx - 1, py - 5, hex('#ffffff'));
+  for (let k = 0; k < 6; k++) R.pset(cx - 10 + k * 4, py + 1, (Math.floor(t * 6) + k) % 2 ? hex('#ffd34a') : hex('#ff7a3a'));
+  // el astronauta sale a la pista y saluda
+  if (sal > 0) {
+    const ax = Math.round(cx + 2 + sal * 16), ay = cy + 12, pie = Math.floor(t * 6) % 2;
+    R.rect(ax - 3, ay - 12, ax + 3, ay - 6, K); R.rect(ax - 2, ay - 11, ax + 2, ay - 7, hex('#f4f4f8')); R.rect(ax - 1, ay - 10, ax + 1, ay - 8, hex('#3a6ab8')); R.pset(ax - 1, ay - 10, hex('#9ae8ff'));
+    R.rect(ax - 2, ay - 6, ax + 2, ay - 1, K); R.rect(ax - 1, ay - 5, ax + 1, ay - 2, hex('#e8e8f0')); R.pset(ax + 2, ay - 5, hex('#c83a3a'));
+    R.pset(ax - 1 - pie, ay, K); R.pset(ax + 1 + (1 - pie), ay, K); R.pset(ax + 3, ay - 7 - (Math.floor(t * 4) % 2), K);
+  }
+};
+
+// 6 · una calle de Núremberg al alba: «look up and see something»
+const arriba = c(0.046), algo = c(0.077);
+const p6 = (t) => {
+  const o = { encuadre: 'calle', camara: 'general', abre: ease(tramo(t, arriba - 0.5, arriba + 0.3)), batalla: 0.3 * ease(tramo(t, algo - 0.2, P7 + 0.3)) };
+  const g = T.nuremberg(R, t, o);
+  const hueco = g.tienda?.hueco ?? [237, 119, 297, 159];
+  R.recorte(hueco); R.actor(EL.vecinoNurembergAA, 262, 160, t, { dir: -1, sorpresa: t > algo + 0.3, dedo: t > algo + 0.8 }); R.recorte(null);
+  const u = tramo(t, P6 + 0.1, algo - 0.3), x = Math.round(lerp(98, 150, ease(u)));
+  const cesto = R.actor(EL.vecinaNurembergAA, x, 166, t, { dir: 1, anda: u > 0 && u < 1, sorpresa: t > algo, sostiene: true });
+  const [mx, my] = cesto.mano; R.rect(mx - 3, my - 1, mx + 4, my + 4, K); R.rect(mx - 2, my, mx + 3, my + 3, hex('#b88a4a')); R.rect(mx - 2, my, mx + 3, my, hex('#e8c070')); R.pset(mx - 1, my - 1, hex('#c8a048')); R.pset(mx + 1, my - 2, hex('#d8b058'));
+  T.nurembergDelante(R, t, { ...o, mostrador: true });
+};
+
+// 7 · la plaza de Núremberg: llegan corriendo y en «battle» señalan la batalla del cielo
+const batalla = c(0.245);
+const p7 = (t) => {
+  const o = { encuadre: 'tejados', camara: 'general', batalla: lerp(0.4, 0.78, ease(tramo(t, P7, batalla + 0.8))) };
+  T.nuremberg(R, t, o);
+  const u = tramo(t, P7 + 0.1, batalla - 0.4);
+  R.actor(EL.vecinoNurembergAA, Math.round(lerp(30, 132, ease(u))), 162, t, { dir: 1, anda: u > 0 && u < 1, sorpresa: t > batalla - 0.3, dedo: t > batalla });
+  R.actor(EL.vecinaNurembergAA, Math.round(lerp(300, 188, ease(u))), 162, t, { dir: -1, anda: u > 0 && u < 1, sorpresa: t > batalla, brazos: t > batalla + 0.5 });
+  T.nurembergDelante(R, t, o);
+};
+
+// 8 · la cocina de Aurora: el periódico cae sobre el desayuno en «paper»
+const papel = c(0.374), estrella = c(0.434), marciano = c(0.486);
+const p8 = (t) => {
+  const o = { encuadre: 'cocina', camara: 'cerca', periodico: false };
+  T.aurora(R, t, o);
+  // la pared de la cocina: la repisa con los tarros y el molinillo (izquierda) y el colgador con el cazo y la sartén (derecha)
+  R.rect(58, 70, 140, 73, K); R.rect(59, 70, 139, 71, hex('#a8845a')); R.rect(59, 72, 139, 72, hex('#6e5236')); for (const x of [64, 132]) { R.linea(x, 74, x + 4, 80, K); R.linea(x + 1, 74, x + 4, 79, hex('#6e5236')); }
+  [[66, 12, '#c8a060'], [80, 9, '#8ab0c8'], [92, 14, '#c86a3a'], [108, 10, '#e8e0c8']].forEach(([x, h, col]) => { R.rect(x - 4, 69 - h, x + 4, 69, K); R.rect(x - 3, 70 - h, x + 3, 69, hex(col)); R.rect(x - 4, 68 - h, x + 4, 69 - h, hex('#6e5236')); R.pset(x - 2, 72 - h, hex('#ffffff')); });
+  R.rect(120, 56, 132, 69, K); R.rect(121, 57, 131, 69, hex('#8a5a32')); R.rect(123, 52, 129, 56, K); R.rect(124, 53, 128, 56, hex('#a8a8b0')); R.linea(126, 52, 126 + Math.round(Math.cos(t * 2) * 4), 49 + Math.round(Math.sin(t * 2) * 2), K);
+  R.rect(248, 52, 304, 55, K); R.rect(249, 52, 303, 54, hex('#6e5236'));
+  const bal = Math.round(Math.sin(t * 1.6) * 1.2);
+  R.linea(258, 55, 258 + bal, 66, K); R.disco(258 + bal, 74, 7, K); R.disco(258 + bal, 74, 6, hex('#3a3a42')); R.disco(256 + bal, 72, 2, hex('#5a5a64'));
+  R.linea(276, 55, 276 - bal, 84, K); R.linea(277, 55, 277 - bal, 84, hex('#a8a8b0')); R.disco(276 - bal, 88, 4, K); R.disco(276 - bal, 88, 3, hex('#c8c8d0'));
+  R.linea(292, 55, 292, 80, K); R.rect(289, 80, 295, 92, K); R.rect(290, 81, 294, 91, hex('#c8a060'));
+  // el periódico entra volando y cae sobre la mesa del desayuno en «paper»
+  const u = tramo(t, papel - 0.55, papel), x = Math.round(lerp(30, 178, ease(u))), y = Math.round(lerp(118, 160, u) - Math.sin(u * Math.PI) * 22);
+  T.c_periodico(R, x, y, t, { escala: 3.1, plano: 0.45 * ease(tramo(t, papel - 0.25, papel + 0.1)), giro: (1 - u) * 0.7 });
+  const ojo = t > estrella;
+  R.actor(EL.granjeroAA, 24, 176, t, { dir: 1, sorpresa: ojo, dedo: t > marciano, salto: t > estrella && t < estrella + 0.25 ? 2 : 0, habla: t < papel && Math.sin(t * 6) > 0.4 });
+  T.auroraDelante(R, t, o);
+};
+
+// 9 · el estudio: Atom dibuja las tres piezas en la pizarra, y la pregunta
+const piezas = [c(0.647), c(0.662), c(0.687)], pregunta = c(0.74);
+const p9 = (t) => {
+  const o = { encuadre: 'estudio', camara: 'general', pizarra: (R2, t2, r) => {
+    const [x0, y0] = r;
+    const d = (k) => tramo(t2, piezas[k] - 0.15, piezas[k] + 0.25);
+    if (d(0) > 0) { const cx = x0 + 18, cy = y0 + 20; R2.anillo(cx, cy, 9, TIZA); R2.anillo(cx, cy, 4, TIZAS); for (let k = 0; k < 8 * d(0); k++) { const an = k * Math.PI / 4; R2.linea(cx + Math.round(Math.cos(an) * 4), cy + Math.round(Math.sin(an) * 4), cx + Math.round(Math.cos(an) * 9), cy + Math.round(Math.sin(an) * 9), TIZA); } }
+    if (d(1) > 0) { const cx = x0 + 44, cy = y0 + 20; R2.linea(cx - 7, cy - 10, cx + 7, cy - 10, TIZA); R2.linea(cx - 7, cy + 10, cx + 7, cy + 10, TIZA); R2.linea(cx - 7, cy - 10, cx - 7, cy + 10, TIZA); R2.linea(cx + 7, cy - 10, cx + 7, cy + 10, TIZA); if (d(1) > 0.5) { R2.linea(cx, cy - 7, cx, cy + 5, TIZAS); R2.linea(cx - 4, cy + 1, cx, cy - 7, TIZAS); R2.linea(cx + 4, cy + 1, cx, cy - 7, TIZAS); R2.linea(cx - 3, cy + 7, cx + 3, cy + 7, TIZAS); } }
+    if (d(2) > 0) { const cx = x0 + 70, cy = y0 + 20; R2.linea(cx - 8, cy, cx + 6, cy - 2, TIZA); R2.linea(cx + 6, cy - 2, cx + 12, cy - 6, TIZA); R2.linea(cx - 2, cy - 1, cx - 6, cy - 9, TIZA); R2.linea(cx - 2, cy - 1, cx + 2, cy + 8, TIZA); R2.linea(cx - 8, cy, cx - 11, cy + 4, TIZA); if (d(2) > 0.6) R2.pset(cx + 4, cy - 3, TIZAS); }
+    if (t2 > pregunta) R2.icono('?', x0 + 38, y0 + 38, TIZA, TIZAS, 3);
+  } };
+  T.estudio(R, t, o);
+  T.c_maqueta(R, 245, 10, t, { forma: 'esfera', escala: 1.5, largo: 72, sombra: 134 });
+  const u = tramo(t, P9 + 0.1, piezas[0] - 0.4), x = Math.round(lerp(40, 150, ease(u)));
+  const pose = u < 1 ? 'camina' : t < pregunta + 0.6 ? (Math.floor(t * 3) % 2 ? 'senala' : 'sostiene') : 'brazos';
+  T.AT.atom(R, x, 162, t, { s: 2, dir: u < 1 ? 1 : -1, pose, cara: t > pregunta ? 'guino' : 'normal', habla: voz(t) });
+  T.estudioDelante(R, t, o);
+};
+
+// 10 · la mesa del estudio: Atom bajo la esfera; en «history», la interrogación
+const porque = c(0.891), empuja = c(0.923), historia = c(0.974);
+const p10 = (t) => {
+  const o = { encuadre: 'estudio', camara: 'mesa' };
+  T.estudio(R, t, o);
+  const tirón = t > empuja ? 1 + 5 * Math.exp(-(t - empuja) * 1.2) : 1;
+  T.c_maqueta(R, 190, 16, t, { forma: 'esfera', escala: 2, largo: 14, sombra: 120, balanceo: tirón });
+  T.AT.atom(R, 130, 150, t, { s: 2, dir: 1, pose: t < porque ? 'piensa' : t < empuja ? 'brazos' : 'senala', cara: t > historia ? 'sorpresa' : t > porque ? 'normal' : 'normal', habla: voz(t) });
+  const q = tramo(t, historia, historia + 0.3);
+  if (q > 0) R.icono('?', 118, Math.round(lerp(88, 74, q)), hex('#ffd34a'), K, 3);
+  T.estudioDelante(R, t, o);
+};
+
+const año = (t) => t < P3 ? 1968 : t < P4 ? -593 : t < P5 ? 683 : t < P6 ? 500 : t < P8 ? 1561 : t < P9 ? 1897 : 2026;
+const efectos = [[a(0.43), 'pasos'], [golpe, 'brillo'], [P2 + 0.2, 'tecleo'], [nombre, 'pop'], [P3 + 0.2, 'trueno'], [rueda, 'brillo'], [tumba, 'whoosh'], [P5 + 0.5, 'motor'], [visit, 'brillo'], [arriba, 'puerta'], [batalla, 'boom'], [papel, 'papel'], [marciano, 'boing'], [piezas[0], 'lapiz'], [piezas[2], 'lapiz'], [pregunta, 'pop'], [empuja, 'toc'], [historia, 'pop']];
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10]], { efectos, año });
+</script>
+</body>
+</html>
