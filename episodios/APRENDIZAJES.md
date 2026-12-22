@@ -1393,3 +1393,14 @@ Empezar por las que tienen muchas impresiones y pocos clics (Doomsday 2, Oak Isl
    automáticas antes de la calidad.
 7. **La skill se contradice** (celesta obligatoria frente a prohibida; velocidad inglesa 0,92 / 0,95 / 1,05) y no hay
    pruebas automáticas de las herramientas.
+
+**Muestras del 22/12/2026 (gancho del 58, A = como hoy, B = mejorada; enviadas, a la espera del oído y el ojo del
+usuario):**
+- Voz con `SR_VOZ=44100`: en inglés, la misma interpretación y los mismos tiempos que a 24 kHz (correlación 0,98–0,99,
+  desfase 0,1 ms), así que las escenas no se tocan; de 12 a 16 kHz, +15 dB en inglés y +9 dB en español. El español de un
+  párrafo salió con otra toma.
+- Cámara y 1440p: prototipo en `atomo/herramientas/camara/` (rutas de prueba escritas a mano): `cap.mjs` saca el dibujo de
+  320×180 y la barra del año por separado; `comp.py` mueve la cámara por plano, deja la barra quieta y escribe en BT.709
+  (error medio de color 1,4 sobre 255). 5 min para 50 s con la voz a la vez: hay que acelerarlo antes de un episodio entero.
+- El platillo de la miniatura cruza el primer plano de la B, para cumplir la regla de que el primer plano enseñe la
+  miniatura. En el vídeo entregado aparece por primera vez hacia 0:22.
