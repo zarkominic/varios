@@ -525,6 +525,11 @@ palabras = {l: [] for l in IDIOMAS}
 subtitulos = {l: [] for l in IDIOMAS}
 lineas, informe, t_global = [], [], 0.0
 v0 = {l: VOCES[l].get('velocidad', 1.0) for l in IDIOMAS}
+COMO = {}
+if os.environ.get('COMO'):
+    _v = {i['frase']: i['velocidad'] for i in json.load(open(os.environ['COMO'] + '/informe.json')) if i['idioma'] == PRINCIPAL}
+    _m = {e_['id']: e_['marcas'] for e_ in json.load(open(os.environ['COMO'] + '/linea.json'))['escenas']}
+    COMO = {f_['n']: (_v[f_['n']], _m[e_['id']][f_['marca'] + '_fin'] - _m[e_['id']][f_['marca']]) for e_ in g['escenas'] for f_ in e_['frases']}
 escenas_col = []   # (colocados, muestras) de cada escena: las pistas se montan al final (la G cambia clips del otro idioma)
 par_g = []         # con la G: cada párrafo, con dónde está su clip del otro idioma en colocados, palabras, subtítulos e informe
 for e in escenas:
@@ -538,7 +543,16 @@ for e in escenas:
             t += ENTRADA_ACTO - pausa_tras(e['frases'][k - 1])
         texto = {l: f.get(f'{l}_voz', f[l]) for l in IDIOMAS}
         intentos_p = [0, 1, 2, 3] if VOCES[PRINCIPAL].get('motor') in TOMAS else [v0[PRINCIPAL], v0[PRINCIPAL] - 0.03, v0[PRINCIPAL] + 0.03, v0[PRINCIPAL] + 0.05]
+        # COMO=<carpeta de una locución anterior>: la misma toma del idioma principal y su misma duración, para rehacer la
+        # voz (p. ej. con SR_VOZ=44100) de un episodio con las escenas ya hechas sin mover ni un fotograma
+        if COMO:
+            intentos_p = [COMO[f['n']][0]]
         a_p, oid_p, vel_p, prob_p, av_p = frase_voz(texto[PRINCIPAL], PRINCIPAL, intentos_p)
+        if COMO:
+            n_p = int(round(COMO[f['n']][1] * SR)); sobra = (len(a_p) - n_p) / SR
+            if sobra > 0.12:
+                sys.exit(f"COMO: la frase {f['n']} dura {sobra:.2f} s más que en la locución anterior")
+            a_p = a_p[:n_p] if sobra > 0 else np.concatenate([a_p, np.zeros(n_p - len(a_p), a_p.dtype)])
         d_p = len(a_p) / SR
         if VOCES[OTRO].get('motor') in TOMAS:
             # ZONOS3 (el español desde el 37) no tiene una velocidad fiable: va a su ritmo, con otra toma si falla, y si
