@@ -1372,3 +1372,24 @@ del 44.
   episodios anteriores salen idénticos); (3) el guion en 1.400 palabras como mucho; (4) siguen propuestas al usuario:
   posturas de tumbado y sentado en el kit (en el 58, Ezequiel «rostro en tierra» se hizo girando la figura) y «a. C.» en
   la barra del año.
+
+## Evaluación técnica del 22/12/2026 (medida sobre el ep58; nada aplicado todavía)
+
+**Pendiente pedido por el usuario:** revisar TODAS las miniaturas publicadas (los 58 episodios), no solo la de Navidad.
+Empezar por las que tienen muchas impresiones y pocos clics (Doomsday 2, Oak Island, Paul Atreides, Navidad).
+
+**Propuesto, a la espera de su sí:**
+1. **Voz a 44,1 kHz:** Supertonic y ZONOS3 generan a 44,1 kHz y `locutar_frases.py` (SR = 24000) lo baja a 24 kHz: se
+   pierde todo lo que hay por encima de 12 kHz. En crudo hay señal ahí (12–16 kHz a −31,8 dB del total en una frase de
+   prueba). Enviar muestra A/B antes; comprobar que la caché de clips y la G siguen bien.
+2. **Subir en 1440p (8×) en vez de 1080p (6×), con BT.709 etiquetado:** el mp4 sale con matriz bt470bg y sin primarias.
+   La prueba rápida de 120 fotogramas a 1440p no tardó más ni pesó más, pero los colores se desviaron de la foto:
+   hay que ajustar la conversión y comprobarla antes de usarla.
+3. **Cámara:** 0 paneos detectados en 597 s (medidor de desplazamientos enteros de hasta 8 px por segundo; no ve zooms).
+   Entre dibujos cambia una mediana del 0,9 % de los píxeles. Probar paneo y acercamiento en el gancho.
+4. **Pantalla final:** la voz llega hasta el último segundo; YouTube pide de 5 a 20 s para los enlaces finales.
+5. **Dinámica del sonido:** LRA 2,1 (EN) y 3,0 (ES). Toca el canon de la mezcla: solo con muestras.
+6. **Borrador:** 50 de 102 planos suspendidos en el 57 y 50 de 107 en el 58. Pasar los fallos repetidos a comprobaciones
+   automáticas antes de la calidad.
+7. **La skill se contradice** (celesta obligatoria frente a prohibida; velocidad inglesa 0,92 / 0,95 / 1,05) y no hay
+   pruebas automáticas de las herramientas.
