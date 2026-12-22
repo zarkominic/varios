@@ -1,33 +1,74 @@
-import numpy as np, subprocess, sys
-from PIL import Image
+"""Mueve la cámara sobre los dibujos de cap.mjs: cada plano con la suya, la barra del año quieta, a 1440p y en BT.709.
+  python3 comp.py <capas> <camara.py> <salida.mp4>                      el vídeo mudo a 2560×1440
+  python3 comp.py <capas> <camara.py> <carpeta> --fotos aa-gancho      esas escenas en JPG de 1920×1080 (para short.py)
+  python3 comp.py <capas> <camara.py> <carpeta> --hoja                 principio, medio y final de cada plano, para mirarlos
+El píxel se amplía con bordes nítidos (solo se mezcla el píxel de salida que cae sobre un borde): se mueve sin temblar."""
+import json, os, runpy, subprocess, sys, tempfile
+import numpy as np
 from concurrent.futures import ProcessPoolExecutor
-S='/tmp/claude-0/s/781917167846/scratchpad/camara'
-W,H=2560,1440; N=1493
-P=[0,6.99878,13.207286,17.745513,21.44775,25.88361,29.995574,33.807981,39.608453,45.104868,49.76]
-# (zoom, cx, cy) al empezar y al acabar cada plano
-C=[((1,160,90),(1.13,142,96)),((1,160,90),(1.2,146,102)),((1.14,142,98),(1.14,178,84)),((1.15,140,90),(1.15,180,94)),
-   ((1,160,90),(1.3,212,106)),((1.16,160,102),(1.16,164,78)),((1.0,160,90),(1.2,176,88)),((1,160,90),(1.28,190,108)),
-   ((1.15,142,100),(1.0,160,90)),((1.2,134,104),(1,160,90))]
-mundo=np.memmap(S+'/mundo.raw',np.uint8,'r').reshape(-1,180,320,4); todo=np.memmap(S+'/todo.raw',np.uint8,'r').reshape(-1,180,320,4)
-def cam(t):
-    i=max(k for k in range(10) if t>=P[k]); u=(t-P[i])/(P[i+1]-P[i]); u=u*u*(3-2*u)
-    a,b=C[i]; z,cx,cy=[p+(q-p)*u for p,q in zip(a,b)]; w,h=320/z,180/z
-    return min(max(0,cx-w/2),320-w),min(max(0,cy-h/2),180-h),w,h
+S, plan, SAL = sys.argv[1:4]; MODO = sys.argv[4] if len(sys.argv) > 4 else ''
+C = runpy.run_path(plan)['CAMARA']; P = json.load(open(S + '/planos.json')); ORDEN = sorted(P, key=lambda k: P[k]['f0'])
+W, H = (1920, 1080) if MODO == '--fotos' else (640, 360) if MODO == '--hoja' else (2560, 1440); F = W // 320
+for e in ORDEN: assert len(C[e]) == len(P[e]['t']), f"{e}: {len(C[e])} cámaras y {len(P[e]['t'])} planos"
+
+def fija(c):
+    z, x, y = c; w, h = 160 / z, 90 / z
+    return z, min(max(w, x), 320 - w), min(max(h, y), 180 - h)
+def cam(e, i, t):
+    T = P[e]['t'] + [P[e]['n'] / 30]; u = min(1, max(0, (t - T[i]) / (T[i + 1] - T[i]))); u = u * u * (3 - 2 * u)
+    a, b = map(fija, C[e][i]); return [p + (q - p) * u for p, q in zip(a, b)]
+def eje(c, z, n, m):
+    esc = n / m * z; s = c - m / 2 / z + (np.arange(n) + .5) / esc
+    r = np.floor(s + .5).astype(int); al = np.clip((s - r) * esc + .5, 0, 1).astype(np.float32)
+    return np.clip(r - 1, 0, m - 1), np.clip(r, 0, m - 1), al
+def pinta(tex, c):
+    z, x, y = c; a, b, al = eje(x, z, W, 320); al = al[None, :, None]
+    fila = (tex[:, a] * (1 - al) + tex[:, b] * al + .5).astype(np.uint8)
+    a, b, al = eje(y, z, H, 180); im = fila[np.where(al >= .5, b, a)]; k = np.nonzero((al > 0) & (al < 1))[0]
+    g = al[k][:, None, None]; im[k] = (fila[a[k]] * (1 - g) + fila[b[k]] * g + .5).astype(np.uint8); return im
+def amplia(x): return x.repeat(F, 0).repeat(F, 1)
+
+class Escena:
+    def __init__(s, e):
+        ab = lambda n, c: np.memmap(f'{S}/{e}-{n}.raw', np.uint8, 'r').reshape(-1, *c, 180, 320, 4)
+        s.e = e; s.m = ab('mundo', ()); s.t = ab('todo', ()); s.fu = {k: (j, i) for j, (k, i) in enumerate(P[e]['fundidos'])}
+        s.f = ab('fundidos', (3,)) if s.fu else None; s.k = -1
+    def cuadro(s, n):
+        e = s.e; k = min(n // 2, len(s.m) - 1); t = n / 30
+        if k != s.k:
+            s.k = k; s.tex = np.array(s.m[k, :, :, :3]); td = np.array(s.t[k, :, :, :3]); d = (td != s.tex).any(2); s.hud = None
+            if d.any():
+                y, x = np.nonzero(d); s.b = (y.min(), y.max() + 1, x.min(), x.max() + 1); q = np.s_[s.b[0]:s.b[1], s.b[2]:s.b[3]]
+                s.hud = amplia(td[q]); s.mas = amplia(d[q])
+        if k in s.fu:
+            j, i = s.fu[k]; A = pinta(s.f[j, 0, :, :, :3], cam(e, i - 1, t)); im = pinta(s.f[j, 1, :, :, :3], cam(e, i, t))
+            q = amplia(s.f[j, 2, :, :, 0] == 0); im[q] = A[q]
+        else:
+            i = max(q for q, x in enumerate(P[e]['t']) if (k * 2 // 2) / 15 + 1e-6 >= x or q == 0); im = pinta(s.tex, cam(e, i, t))
+        if s.hud is not None:
+            y0, y1, x0, x1 = (v * F for v in s.b); r = im[y0:y1, x0:x1]; r[s.mas] = s.hud[s.mas]
+        return im
+
 def tramo(a):
-    f0,f1,out=a
-    ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-threads','2','-preset','medium','-crf','17','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv',out],stdin=subprocess.PIPE)
-    ant=-1
-    for n in range(f0,f1):
-        k=min(n//2,len(mundo)-1)
-        if k!=ant:
-            m=np.array(mundo[k,:,:,:3]); g=Image.fromarray(m).resize((3200,1800),0); td=np.array(todo[k,:,:,:3]); hud=(td!=m).any(2); ant=k
-            hm=Image.fromarray((hud*255).astype(np.uint8)).resize((W,H),0); hi=Image.fromarray(td).resize((W,H),0)
-        x,y,w,h=cam(n/30)
-        im=g.resize((W,H),Image.BILINEAR,box=(x*10,y*10,(x+w)*10,(y+h)*10)); im.paste(hi,mask=hm)
-        ff.stdin.write(im.tobytes())
-    ff.stdin.close(); ff.wait()
-if __name__=='__main__':
-    c=[0,360,750,1140,N]; js=[(c[i],c[i+1],f"{S}/t{i}.mp4") for i in (0,3)]
-    with ProcessPoolExecutor(4) as ex: list(ex.map(tramo,js))
-    open(S+'/l.txt','w').write(''.join(f"file 't{i}.mp4'\n" for i in range(4)))
-    subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-i',S+'/l.txt','-c','copy',S+'/camara.mp4'],check=True)
+    e, n0, n1, out = a; X = Escena(e); ent = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '30', '-i', '-']
+    sal = ['-start_number', str(P[e]['f0'] + n0), '-q:v', '1', '-qmin', '1', out + '/%05d.jpg'] if MODO == '--fotos' else ['-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-threads', '1', '-preset', 'medium', '-crf', '17', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', out]
+    ff = subprocess.Popen(ent + sal, stdin=subprocess.PIPE)
+    for n in range(n0, n1): ff.stdin.write(X.cuadro(n).tobytes())
+    ff.stdin.close(); assert ff.wait() == 0, out; return n1 - n0
+def hoja(e):
+    from PIL import Image, ImageDraw
+    X = Escena(e); T = P[e]['t'] + [P[e]['n'] / 30]; L = [i for i in range(len(T) - 1) if not (P[e]['cartela'] and i == 0)]
+    im = Image.new('RGB', (6 * 324, (len(L) + 1) // 2 * 182)); d = ImageDraw.Draw(im)
+    for q, i in enumerate(L):
+        for c, t in enumerate((T[i] + .45, (T[i] + T[i + 1]) / 2, T[i + 1] - .1)):
+            x, y = ((q % 2) * 3 + c) * 324, q // 2 * 182; im.paste(Image.fromarray(X.cuadro(int(t * 30))).resize((320, 180), 1), (x, y)); d.text((x + 4, y + 166), f'{e[3:]} {i}', fill='white', stroke_width=2, stroke_fill='black')
+    im.save(f'{SAL}/{e}.png')
+if __name__ == '__main__':
+    with ProcessPoolExecutor(4) as ex:
+        if MODO == '--hoja': list(ex.map(hoja, ORDEN)); sys.exit()
+        if MODO == '--fotos': print(sum(ex.map(tramo, [(e, a, min(a + 390, P[e]['n']), SAL) for e in sys.argv[5].split(',') for a in range(0, P[e]['n'], 390)]))); sys.exit()
+        d = tempfile.mkdtemp(dir=S); J = [(e, a, min(a + 450, P[e]['n']), f"{d}/{P[e]['f0'] + a:05d}.mp4") for e in ORDEN for a in range(0, P[e]['n'], 450)]
+        hechos = 0
+        for n in ex.map(tramo, J): hechos += n; print(hechos, flush=True)
+    open(d + '/l.txt', 'w').write(''.join(f"file '{j[3]}'\n" for j in J))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', d + '/l.txt', '-c', 'copy', SAL], check=True)

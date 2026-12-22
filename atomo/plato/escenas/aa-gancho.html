@@ -10,7 +10,7 @@
 <canvas id="lienzo"></canvas>
 <script type="module">
 // AA-GANCHO (frases 1–3), sin cartela. Diez planos (cortes en la palabra):
-// 1. LA MINIATURA: el hotel de Davos de noche bajo los Alpes; sobre las montañas, con su borde de sueño, el cielo de su
+// 1. LA MINIATURA (desde el 22/12/2026, con su platillo): el hotel de Davos de noche bajo los Alpes; sobre las montañas, con su borde de sueño, el cielo de su
 //    libro (la rueda, la losa-cohete y el colibrí) que se enciende; von Däniken vuelve por la acera, se para a mirarlo y
 //    en «astronauts» (golpe) levanta los brazos; un huésped con los esquís pasa por delante sin ver nada;
 // 2. «His name was»: la ventana de la oficina de cerca: él, en su silla alta (se le ve de hombros arriba), teclea; Atom
@@ -37,6 +37,7 @@
 //    cohetes y ruedas de luz por los estantes; en «history» salta la interrogación.
 import * as T from '/atomo/plato/escenas/aa-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { platillo, haz, dia } from '/atomo/plato/escenas/aa-mini-ovni.js';
 const { E, R, M } = await T.preparar('aa-gancho');
 const { tramo, lerp, hex } = R;
 const en = (k, f) => T.momento(M, k, f);
@@ -53,6 +54,9 @@ const p1 = (t) => {
   const o = { encuadre: 'exterior', camara: 'general', hora: 'noche', sueno: s };
   T.hotel(R, t, o);
   const d = tramo(t, golpe, golpe + 0.7); for (const [cx, cy] of [[30, 46], [78, 46], [124, 48]]) pulso(cx, cy, 8, d, hex('#cfe6ff'));
+  // el platillo de la miniatura (el visitante que él imaginó, con su borde de sueño) cruza su cielo desde el primer segundo
+  const vu = ease(tramo(t, -0.4, 1.5)), ox = Math.round(lerp(36, 122, vu)), oy = Math.round(lerp(60, 55, vu) + Math.sin(t * 1.7) * 2), hz = ease(tramo(t, 1.3, 2.4));
+  dia(R); if (hz > 0) haz(R, ox, oy + 8, 11, 160, 42, { f: hz * 0.6, elipse: 6 });
   // él vuelve por la acera, se para y mira su cielo; en «astronauts», los brazos arriba
   const u = tramo(t, 0.2, 3.2), x = Math.round(lerp(292, 150, ease(u)));
   R.actor(EL.danikenAA, x, 168, t, { dir: -1, anda: u > 0 && u < 1, sorpresa: t > dioses - 0.4 && t < golpe, brazos: t > golpe && t < golpe + 0.9, dedo: t >= golpe + 0.9, sonrisa: t > golpe });
@@ -62,6 +66,7 @@ const p1 = (t) => {
   const mal = R.actor(EL.huespedAA, xh, 177, t, { dir: -1, anda: v > 0 && v < 1, sostiene: true });
   { const [mx, my] = mal.mano, by = my + 2 + (Math.floor(t * 5) % 2); R.rect(mx - 6, by, mx + 3, by + 7, K); R.rect(mx - 5, by + 1, mx + 2, by + 6, hex('#8a4a2a')); R.rect(mx - 5, by + 1, mx + 2, by + 1, hex('#b8743a')); R.rect(mx - 2, by - 1, mx, by, K); R.pset(mx - 4, by + 3, hex('#e8c060')); R.pset(mx + 1, by + 3, hex('#e8c060')); }
   T.hotelDelante(R, t, o);
+  platillo(R, ox, oy, 34);
 };
 
 // 2 · la ventana de la oficina: teclea; Atom llega por la nieve; en «Denneken» le saluda
