@@ -1404,3 +1404,16 @@ usuario):**
   (error medio de color 1,4 sobre 255). 5 min para 50 s con la voz a la vez: hay que acelerarlo antes de un episodio entero.
 - El platillo de la miniatura cruza el primer plano de la B, para cumplir la regla de que el primer plano enseñe la
   miniatura. En el vídeo entregado aparece por primera vez hacia 0:22.
+
+**La B aprobada y aplicada al 58 entero (22/12/2026):**
+- **Cámara:** 107 planos decididos a mano en `episodios/58-antiguos-astronautas/camara.py`, revisados en hojas de principio,
+  medio y final (`comp.py --hoja`, 6 s). La captura (`cap.mjs`) tarda unos 3 min y el vídeo a 1440p, 50 min con la voz a la
+  vez. Los fundidos se componen con la cámara de cada plano. El mp4 pesa 800 MB (el de 1080p, 244).
+- **Voz:** a 44,1 kHz el control de Whisper elige a veces otra velocidad inglesa (3 párrafos: el total se movía 1,3 s).
+  `COMO=<locución anterior>` fuerza la misma toma y duración: marcas idénticas, ningún fotograma movido. La locución entera
+  pasa de 2 h si comparte la máquina con otro trabajo; los clips quedan en caché y se reanuda.
+- **Short:** el recorte automático busca movimiento y la cámara lo despista: con cámara, fijar todos los planos con `--x`.
+- **Fallo nuevo cazado:** negro puro sin pintar en `aa-palenque` 3 y `aa-libro` 10; había pasado las tres pasadas. Contar
+  píxeles (0,0,0) por plano en las capas lo encuentra en segundos: añadirlo a `--comprobar`.
+- **Pendiente para el próximo (59):** si el usuario confirma el resultado, la cámara y los 44,1 kHz pasan a `producir.sh` y al
+  canon; decidir la cámara al hacer las escenas, no después.

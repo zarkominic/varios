@@ -1,13 +1,14 @@
 # Episodio 58 · Material para publicar
 
-**Duración:** 9:57.
+**Duración:** 9:57. 2560×1440, BT.709 (segunda versión, 22/12/2026: voz a 44,1 kHz, cámara en cada plano y el platillo de
+la miniatura en el primer plano).
 - Un solo vídeo: audio principal en inglés (Supertonic 3, voz `M1`, a 0,95) y pista de audio en español (ZONOS3-Mini,
   voz `Rodrigo`, pausada y retiempada: la G, canon desde el 54).
 - Subtítulos en inglés y en español.
 - **Estilo:** relato hablado, humanizado; las pruebas del libro de von Däniken una a una, cada una con su «¿y qué hay de
   verdad?», y la gente que vio cosas en el cielo antes de 1947; Atom en escena y cuatro pausas «fíjate» en el estudio, con
   una maqueta colgada que cambia de forma (esfera, cohete, platillo, arbolito maya) como hilo visual; pixel chibi con el
-  detalle de siempre. El primer plano es el hotel de Davos nevado de noche y el cielo de su libro. **Música:** instrumentos grabados de verdad, en Mi menor a 84, con el clarinete de solista (el arpa en el punteo y
+  detalle de siempre. El primer plano enseña el platillo de la miniatura, que cruza el cielo nevado de Davos sobre von Däniken. **Música:** instrumentos grabados de verdad, en Mi menor a 84, con el clarinete de solista (el arpa en el punteo y
   en los arpegios, sin celesta; trompa, corno inglés y flauta; el piano en los tramos de calma).
 - **Tono:** las ideas de von Däniken, con borde de sueño; lo comprobado, sin él. Las personas reales, solo con hechos.
 
@@ -28,7 +29,7 @@ la serie de History Channel.
 
 **Miniatura** (`ep58-miniatura.jpg`, de `atomo/plato/escenas/aa-miniatura.html`; segunda versión, 22/12/2026): el visitante
 que von Däniken imaginó en Nazca, con su borde de sueño: un platillo enorme cuyo haz enciende el colibrí del desierto, y él
-en primer término, asombrado. El año 1968 en blanco hueso. Esa idea sale en el gancho («visitors from space», 0:22). La del
+en primer término, asombrado. El año 1968 en blanco hueso. El mismo platillo sale en el primer plano del vídeo. La del
 Short: el mismo platillo sobre una persona nazca de hace 2.000 años con los brazos en alto, sin año.
 
 ## Descripción (EN)
@@ -163,7 +164,7 @@ y la pregunta que se resuelve al final.
 **Para escuchar** (las frases que marcó el control automático de la voz, copiadas de `informe.json`; el minuto es el del
 subtítulo; no se relocutan sin tu oído):
 - **1:04 (EN):** hueco de 0,16 s antes de «didn't».
-- **6:54 (EN):** hueco de 0,16 s antes de «printed».
+- **3:21 (EN):** hueco de 0,27 s junto a «inside».
 - **7:35 (EN):** el control oye «ii» donde se dice «Two» («World War Two»).
 - **7:56 (EN):** hueco de 0,18 s antes de «streaking».
 - Ya bien, para que no te extrañen: en inglés el control oye «Rosenhugel» (0:51), «Ruz Lui ye» (3:16) y «Palenque»
