@@ -9,25 +9,22 @@
 <body>
 <canvas id="lienzo"></canvas>
 <script type="module">
-// AA-SHORT1-MINIATURA · ep58, vertical: todo lo que cuenta en la columna central (x 110–210), que es lo que queda en 9:16.
-// El gancho del Short (el del vídeo): el hotel de Davos de noche con el cielo de su libro; la imagen corrida 80 px a la
-// derecha (desplazar) para que la losa-cohete de Palenque, agrandada con o.suenoGeo, quede en el centro, y von Däniken
-// al doble debajo con su libro. El año 1968 en blanco hueso arriba. Sin palabras.
+// AA-SHORT1-MINIATURA · ep58, segunda versión (22/12/2026), vertical: todo lo que cuenta en la columna central (x 110–210).
+// La misma idea que la principal con otro protagonista: el platillo con su borde de sueño sobre el colibrí de Nazca y, bajo
+// el haz, una persona nazca de hace 2.000 años con los brazos en alto. Sin año: 1968 sería falso junto a ella.
 import * as T from '/atomo/plato/escenas/aa-comun.js';
 import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
 import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
-import { figura, grado, halo, cifra, desplazar } from '/atomo/plato/escenas/mini-chibi.js';
+import { figura, grado, halo, cifra } from '/atomo/plato/escenas/mini-chibi.js';
+import { platillo, haz, noche, estrellas } from '/atomo/plato/escenas/aa-mini-ovni.js';
 const R = conChibi(await crearRoma(document.getElementById('lienzo')));
-const O = { encuadre: 'exterior', camara: 'general', hora: 'noche', sueno: 1, suenoGeo: { cx: 83, cy: 56, s: 1.6 }, aparcado: false, coche: false };
 const dibujar = (t) => {
-  T.hotel(R, t, O);
-  T.hotelDelante(R, t, O);
-  desplazar(R, 80);
-  halo(R, 160, 56, 60, 44, '#9ac8ff', 0.34);
-  halo(R, 160, 146, 34, 40, '#ffd8a0', 0.22);
-  figura(R, EL.danikenAA, 152, 176, t, { dir: -1, sostiene: true, cosa: (R2, m) => T.c_libro(R2, m[0] - 3, m[1] + 1, 1.5, { escala: 0.42 }) }, 2);
-  grado(R, { cx: 160, cy: 92, rx: 150, ry: 110, tinte: '#0a0a1e', f: 0.06, desde: 0.55, max: 0.55 });
-  cifra(R, '1968', 160, 14, 14);
+  T.nazca(R, t, { encuadre: 'aire', camara: 'general', figura: 'colibri' });
+  noche(R); estrellas(R);
+  haz(R, 160, 46, 18, 158, 47);
+  halo(R, 160, 38, 70, 56, '#8ab8ff', 0.45);
+  platillo(R, 160, 40, 45);
+  figura(R, EL.nazcaAA, 153, 181, t, { dir: 1, brazos: true, sorpresa: true }, 3);
 };
 window.__frame = async (t) => { dibujar(t); R.presentar(); };
 window.__listo = true;

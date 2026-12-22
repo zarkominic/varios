@@ -7,8 +7,7 @@
 - **Estilo:** relato hablado, humanizado; las pruebas del libro de von Däniken una a una, cada una con su «¿y qué hay de
   verdad?», y la gente que vio cosas en el cielo antes de 1947; Atom en escena y cuatro pausas «fíjate» en el estudio, con
   una maqueta colgada que cambia de forma (esfera, cohete, platillo, arbolito maya) como hilo visual; pixel chibi con el
-  detalle de siempre. El primer plano enseña lo mismo que la miniatura: el hotel de Davos nevado de noche y el cielo de su
-  libro. **Música:** instrumentos grabados de verdad, en Mi menor a 84, con el clarinete de solista (el arpa en el punteo y
+  detalle de siempre. El primer plano es el hotel de Davos nevado de noche y el cielo de su libro. **Música:** instrumentos grabados de verdad, en Mi menor a 84, con el clarinete de solista (el arpa en el punteo y
   en los arpegios, sin celesta; trompa, corno inglés y flauta; el piano en los tramos de calma).
 - **Tono:** las ideas de von Däniken, con borde de sueño; lo comprobado, sin él. Las personas reales, solo con hechos.
 
@@ -27,9 +26,10 @@ Comprobados contra el guion v2: el libro de 1968 y su éxito (filas 1–5), la b
 (fila 16) y la losa de Palenque leída como un cohete (filas 10–12). «Ancient Aliens» no va en el título EN: es la marca de
 la serie de History Channel.
 
-**Miniatura** (`ep58-miniatura.jpg`, de `atomo/plato/escenas/aa-miniatura.html`): lo mismo que el primer plano. El hotel
-de Davos de noche bajo los Alpes nevados y, sobre las montañas, con su borde de sueño, el cielo de su libro (la rueda de
-fuego, la losa-cohete y el colibrí con sus pistas), agrandado; en la nieve, al doble, von Däniken con su libro. El año 1968 en blanco hueso.
+**Miniatura** (`ep58-miniatura.jpg`, de `atomo/plato/escenas/aa-miniatura.html`; segunda versión, 22/12/2026): el visitante
+que von Däniken imaginó en Nazca, con su borde de sueño: un platillo enorme cuyo haz enciende el colibrí del desierto, y él
+en primer término, asombrado. El año 1968 en blanco hueso. Esa idea sale en el gancho («visitors from space», 0:22). La del
+Short: el mismo platillo sobre una persona nazca de hace 2.000 años con los brazos en alto, sin año.
 
 ## Descripción (EN)
 

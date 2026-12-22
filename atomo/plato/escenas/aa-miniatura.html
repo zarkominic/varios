@@ -9,26 +9,24 @@
 <body>
 <canvas id="lienzo"></canvas>
 <script type="module">
-// AA-MINIATURA · ep58 (primer borrador, con los decorados de la primera versión): lo mismo que enseña el PRIMER PLANO del
-// vídeo (regla del 01/12/2026): el hotel de Davos de noche bajo los Alpes nevados (hotel 'exterior' general) y, sobre las
-// montañas, con su borde de sueño, el cielo de su libro (la rueda de fuego, la losa-cohete y el colibrí con sus pistas).
-// En la nieve, al doble, von Däniken con su libro, mirando ese cielo. Una sola idea: el hombre que vio astronautas donde
-// otros veían dioses (la promesa del título). Sin palabras. Versión final (paso 10): el sueño agrandado con o.suenoGeo,
-// más luminoso, von Däniken con su libro abierto contra el pecho, el año 1968 en blanco hueso y sin el coche aparcado.
+// AA-MINIATURA · ep58, segunda versión (22/12/2026, el usuario pidió cambiarla: en la primera el sueño azul era tenue y
+// ganaba el hotel). Una sola idea: el visitante que von Däniken imaginó en Nazca (gancho, plano 5, «visitors from
+// space»), con su borde de sueño: el platillo enorme, el haz que enciende el colibrí y él al cuádruple, asombrado.
 import * as T from '/atomo/plato/escenas/aa-comun.js';
 import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
 import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 import { figura, grado, halo, cifra } from '/atomo/plato/escenas/mini-chibi.js';
+import { platillo, haz, noche, estrellas } from '/atomo/plato/escenas/aa-mini-ovni.js';
 const R = conChibi(await crearRoma(document.getElementById('lienzo')));
-const O = { encuadre: 'exterior', camara: 'general', hora: 'noche', sueno: 1, suenoGeo: { cx: 80, cy: 50, s: 1.3 }, aparcado: false, coche: false };
 const dibujar = (t) => {
-  T.hotel(R, t, O);
-  halo(R, 80, 50, 108, 44, '#9ac8ff', 0.32);
-  T.hotelDelante(R, t, O);
-  halo(R, 120, 140, 34, 44, '#ffd8a0', 0.22);
-  figura(R, EL.danikenAA, 120, 174, t, { dir: -1, sostiene: true, cosa: (R2, m) => T.c_libro(R2, m[0] - 3, m[1] + 1, 1.5, { escala: 0.42 }) }, 2);
-  grado(R, { cx: 140, cy: 92, rx: 190, ry: 110, tinte: '#0a0a1e', f: 0.05, desde: 0.6, max: 0.5 });
-  cifra(R, '1968', 226, 22, 16);
+  T.nazca(R, t, { encuadre: 'aire', camara: 'general', figura: 'colibri' });
+  noche(R); estrellas(R);
+  haz(R, 156, 52, 28, 130, 92);
+  halo(R, 156, 42, 130, 62, '#8ab8ff', 0.45);
+  platillo(R, 156, 46, 70);
+  halo(R, 262, 120, 56, 70, '#ffd8a0', 0.35);
+  figura(R, EL.danikenAA, 254, 202, t, { dir: -1, sorpresa: true }, 4);
+  cifra(R, '1968', 42, 148, 16);
 };
 window.__frame = async (t) => { dibujar(t); R.presentar(); };
 window.__listo = true;
