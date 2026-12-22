@@ -59,7 +59,10 @@ ruta_marcas = opcion('--marcas')
 args = [a for a in args if a not in ('--solo', '--marcas')]
 guion_path, salida, modelos = args[:3]
 
-FPS, SR = 30, 24000
+# SR_VOZ=44100 conserva la frecuencia a la que generan Supertonic y ZONOS3; sin ella, 24 kHz, como hasta el 58 (que
+# corta todo lo que pasa de 12 kHz). Los clips de cada frecuencia se guardan con su propia clave
+FPS, SR = 30, int(os.environ.get('SR_VOZ') or 24000)
+CLAVE_SR = '' if SR == 24000 else f'|sr{SR}'
 ENTRADA, ENTRADA_CARTELA, SALIDA = 0.5, 1.5, 0.7    # s de escena antes de hablar (con cartela, más) y después
 ENTRADA_ACTO = 1.4                                  # s de silencio antes de la primera frase de un acto (un «título»)
 PAUSA = {'.': 0.8, '?': 0.9, '!': 0.85, ':': 0.6}   # silencio tras la frase (un punto y aparte) según su último signo
@@ -146,7 +149,7 @@ def recortar(a):
     """Quita el silencio de los bordes del clip, dejando 10 ms antes y 20 ms después."""
     e = np.abs(a)
     i = np.where(e > 0.01 * e.max())[0]
-    return a[max(0, i[0] - 240):i[-1] + 480] if len(i) else a
+    return a[max(0, i[0] - int(0.01 * SR)):i[-1] + int(0.02 * SR)] if len(i) else a
 
 def limpiar(a):
     """Bordes de un clip de Chatterbox: un afftdn ligero contra el siseo, recorte por la envolvente (a 32 dB del pico; los
@@ -197,7 +200,7 @@ def sintetizar(texto, l, vel, ritmo=None):
         # La G pasa el ritmo de cada toma aquí: la clave es la misma que con v['ritmo'] (|r<valor>)
         r_ = ritmo if ritmo is not None else v.get('ritmo')
         ritmo = f"|r{r_}" if r_ else ''
-        clave = hashlib.sha1(f"z3m|{v['voz']}|{ctl}|{v.get('headroom', 3)}{ritmo}|{vel}|{texto}".encode()).hexdigest()[:16]   # z3m: con --max 1500 (desde el 45)
+        clave = hashlib.sha1(f"z3m|{v['voz']}|{ctl}|{v.get('headroom', 3)}{ritmo}|{vel}|{texto}{CLAVE_SR}".encode()).hexdigest()[:16]   # z3m: con --max 1500 (desde el 45)
         f = f'{CLIPS}/{l}-{clave}.wav'
         if not os.path.exists(f):
             with tempfile.TemporaryDirectory() as d:
@@ -222,7 +225,7 @@ def sintetizar(texto, l, vel, ritmo=None):
     if v.get('motor') == 'supertonic':
         # «vel» es la velocidad de Supertonic (1,05 por omisión); la semilla del ruido inicial se fija para que el mismo
         # texto a la misma velocidad dé siempre el mismo clip
-        clave = hashlib.sha1(f"st3b|{v['voz']}|{v.get('pasos', 8)}|{vel:.3f}|{texto}".encode()).hexdigest()[:16]
+        clave = hashlib.sha1(f"st3b|{v['voz']}|{v.get('pasos', 8)}|{vel:.3f}|{texto}{CLAVE_SR}".encode()).hexdigest()[:16]
         f = f'{CLIPS}/{l}-{clave}.wav'
         if not os.path.exists(f):
             m = supertonic()
@@ -462,7 +465,7 @@ def balance_voz(a, sents):
     """Balance graves (60–250 Hz) − medios (1–4 kHz) en dB, del clip entero y de cada oración [(i, f)], en los marcos con
     voz (a menos de 25 dB del p95). Medido así en el diagnóstico del 53 («parece que se acerca al micro»)."""
     from scipy.signal import stft
-    fr, t, Z = stft(a, SR, nperseg=1024, noverlap=512)
+    fr, t, Z = stft(a, SR, nperseg=round(1024 * SR / 24000), noverlap=round(512 * SR / 24000))
     P = np.abs(Z) ** 2
     lo = P[(fr >= 60) & (fr < 250)].sum(0); mid = P[(fr >= 1000) & (fr < 4000)].sum(0); lvl = 10 * np.log10(P[fr >= 60].sum(0) + 1e-20)
     db10 = lambda x: 10 * np.log10(x + 1e-20)
