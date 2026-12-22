@@ -1417,3 +1417,5 @@ usuario):**
   píxeles (0,0,0) por plano en las capas lo encuentra en segundos: añadirlo a `--comprobar`.
 - **Pendiente para el próximo (59):** si el usuario confirma el resultado, la cámara y los 44,1 kHz pasan a `producir.sh` y al
   canon; decidir la cámara al hacer las escenas, no después.
+- **Entrega a 1440p:** el chat admite 500 MiB. El vídeo se entrega en dos pasadas a 6250k (`-preset slow`, unos 460 MB para
+  10 min, SSIM 0,99 frente al original); con CRF 16 salía de 796 MB. Hacerlo directamente así en el próximo.

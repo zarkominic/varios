@@ -136,7 +136,7 @@ sintéticas (IA).
 
 ## Pasos para subirlo
 
-1. Sube `ep58.mp4` con el título, la descripción y las etiquetas en inglés.
+1. Sube `ep58-subir.mp4` con el título, la descripción y las etiquetas en inglés.
 2. En Idiomas, añade el español: `ep58-es.mp3` como pista de audio, y el título y la descripción en español.
 3. En Subtítulos, elige «Subir archivo → Con tiempos» y sube `ep58-en.srt` y `ep58-es.srt`.
 4. La miniatura, `ep58-miniatura.jpg`; si usas «Probar y comparar», los títulos de la alternativa A/B.
