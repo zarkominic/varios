@@ -6275,6 +6275,7 @@ function a_vestCercaFijo(R) {
   // el mostrador: tablero de madera con filo de latón y la cara tallada
   rect(186, 124, 319, 131, AV.marmol); rect(186, 124, 319, 124, 0xffffffff); for (let x = 188; x < 320; x++) if (h(x, 3, 871) < 0.15) pset(x, 126 + Math.round(h(x, 4, 871) * 3), AV.marmolS); rect(186, 131, 319, 132, AV.latonS);
   a_damero(R, 186, 131, 319, 179, AV.marA, AV.marB, AV.marJ, 140, 2, null);   // el suelo al pie del mostrador (quedaba negro sin pintar)
+  rect(186, 131, 319, 132, AV.latonS);
   a_paneles(R, 188, 133, 319, 170, 4, AV.friso, AV.frisoS, AV.frisoL, AV.frisoD); rect(186, 170, 319, 173, AV.frisoD);
   for (let x = 186; x < 320; x++) for (const [y, k] of [[174, 0.55], [175, 0.35], [176, 0.2]]) pset(x, y, a_mez(R.pget(x, y), 0xff000000, k));
   // el libro de registro abierto con su pluma y el tintero
