@@ -2218,6 +2218,8 @@ function c_pqTemploFijo(R) {
     for (let y = top; y < 124; y++) pset(x, y, c_pqTono(L, 2.4 - (y - top) * 0.05 + (h(x >> 1, y >> 1, 723) - 0.5) * 0.6, x, y)); }
   for (let x = 0; x < 320; x++) { const top = Math.round(100 + 6 * Math.sin(x * 0.031 + 2) + 3 * Math.sin(x * 0.11) - Math.abs(Math.sin(x * 0.23)) * 3);
     for (let y = top; y < 132; y++) pset(x, y, c_pqTono(M, 2.5 - (y - top) * 0.08 + (h(x >> 1, y, 724) - 0.5) * 0.8 + (Math.sin(x * 0.23) > 0.6 ? 0.5 : 0), x, y)); }
+  // la umbría bajo las copas (sin ella quedaba negro sin pintar entre los troncos y los arbustos)
+  for (let y = 124; y < 160; y++) for (let x = 0; x < 320; x++) pset(x, y, h(x >> 1, y >> 1, 7225) < 0.22 ? P.s1 : P.s0);
   // la selva de copas redondas, en dos hileras
   for (let i = 0; i < 64; i++) { const x = i * 5.2 + (h(i, 1, 725) - 0.5) * 4, y = 118 + (h(i, 2, 725) - 0.5) * 8, r = 6 + h(i, 3, 725) * 5; c_pqCopa(R, x, y, r, [P.s1, P.s2, P.s3], i); }
   for (let i = 0; i < 46; i++) { const x = i * 7.3 + (h(i, 1, 726) - 0.5) * 5, y = 132 + (h(i, 2, 726) - 0.5) * 8, r = 7 + h(i, 3, 726) * 6; c_pqCopa(R, x, y, r, [P.s1, P.s3, P.s4], i + 70); }
@@ -6272,7 +6274,9 @@ function a_vestCercaFijo(R) {
   rect(99, 86, 101, 94, AV.laton);
   // el mostrador: tablero de madera con filo de latón y la cara tallada
   rect(186, 124, 319, 131, AV.marmol); rect(186, 124, 319, 124, 0xffffffff); for (let x = 188; x < 320; x++) if (h(x, 3, 871) < 0.15) pset(x, 126 + Math.round(h(x, 4, 871) * 3), AV.marmolS); rect(186, 131, 319, 132, AV.latonS);
+  a_damero(R, 186, 131, 319, 179, AV.marA, AV.marB, AV.marJ, 140, 2, null);   // el suelo al pie del mostrador (quedaba negro sin pintar)
   a_paneles(R, 188, 133, 319, 170, 4, AV.friso, AV.frisoS, AV.frisoL, AV.frisoD); rect(186, 170, 319, 173, AV.frisoD);
+  for (let x = 186; x < 320; x++) for (const [y, k] of [[174, 0.55], [175, 0.35], [176, 0.2]]) pset(x, y, a_mez(R.pget(x, y), 0xff000000, k));
   // el libro de registro abierto con su pluma y el tintero
   poligono([[226, 124], [266, 124], [262, 116], [230, 116]], hex('#f4ecd8')); rect(246, 116, 246, 124, hex('#c8bca0')); for (let j = 0; j < 3; j++) { rect(233, 118 + j * 2, 243 - (j & 1) * 3, 118 + j * 2, hex('#8a8a9a')); rect(249, 118 + j * 2, 259 - (j & 1) * 4, 118 + j * 2, hex('#8a8a9a')); }
   rect(272, 118, 280, 124, hex('#2a2a3a')); rect(272, 118, 280, 118, hex('#5a5a6a')); linea(276, 117, 284, 106, hex('#e8e4dc')); linea(277, 117, 285, 107, hex('#b8b4ac'));
