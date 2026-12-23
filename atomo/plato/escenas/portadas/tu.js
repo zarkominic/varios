@@ -15,8 +15,7 @@ export default (R, t) => {
   }, { canto: '#ffe9b0' });
   // la losa que se corre hacia la izquierda, con sus sellos
   for (let y = 34; y < 180; y++) for (let x = 166; x <= 222; x++) { const b = x === 222 || x === 166 || y === 34 || (y - 34) % 36 === 0; R.pset(x, y, b ? k : x > 218 ? hx('#ffe0a0') : (x * 7 + y * 3) % 17 < 2 ? P[3] : P[(y - 34) % 36 < 3 ? 1 : 2]); }
-  for (const y of [52, 88, 124, 160]) { R.disco(194, y, 13, k); R.disco(194, y, 11, P[1]); R.disco(194, y, 8, P[3]); R.rect(191, y - 5, 197, y + 5, P[0]); R.rect(188, y - 1, 200, y + 1, P[0]); }
-  R.poligono([[236, 180], [236, 120], [242, 96], [246, 78], [256, 78], [260, 96], [266, 118], [266, 180]], hx('#7a4a10')); R.poligono([[240, 180], [240, 122], [246, 100], [249, 84], [254, 84], [257, 100], [262, 122], [262, 180]], hx('#a86a18'));
+  for (const y of [52, 88, 124, 160]) { R.disco(194, y, 13, k); R.disco(194, y, 11, P[1]); R.disco(194, y, 8, P[3]); R.disco(194, y + 2, 5, hx('#1c4a9a')); R.disco(194, y - 4, 3, hx('#2a8a9a')); R.rect(194, y - 1, 194, y + 6, k); for (const d of [-1, 1]) for (const j of [-2, 2, 5]) R.rect(194 + d * 7 - (d > 0 ? 1 : 0), y + j, 194 + d * 7 + (d > 0 ? 0 : 1), y + j, k); }
   halo(R, 236, 100, 40, 90, '#fff4b0', 0.45); chispas(R, 246, 100, 20, 60, '#fff0a0', 16, 6);
   grande(R, EL.carterTU, 20, 208, t, { dir: 1, sorpresa: true }, 7, { canto: '#ffe6a8', luz: '#ffc850', dirLuz: 1, f: 0.5 });
   grado(R, { cx: 190, cy: 92, rx: 210, ry: 132, desde: 0.62, max: 0.65 });

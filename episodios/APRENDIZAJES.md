@@ -1447,3 +1447,17 @@ usuario):**
   de cámara y 38 de copia para el chat [Probable].
 - **Entrega a 1440p:** el límite del chat cambió el mismo día de 500 a 400 MiB. El vídeo se entrega en dos pasadas a 5000k
   (`-preset slow`, unos 370 MB para 10 min, SSIM 0,99 frente al original); con CRF 16 salía de 796 MB. Hacerlo directamente así.
+
+## Portadas nuevas de todo el catálogo (23/12/2026; pedidas por el usuario, pendientes de su visto bueno)
+
+- **Qué:** 50 portadas rehechas (ep4 y del 9 al 57), una por episodio; la 58 y la 59 se quedan, son el modelo.
+- **Por qué:** en las viejas el personaje medía un 15–20 % del alto, el fondo competía con él y había dos ideas partidas
+  en diagonal, cifras y «?». A tamaño de lista (168 × 94) no se entendían.
+- **La composición:** un personaje a ×6–8, UNA cosa enorme que cuenta el título, el fondo del episodio apagado y luz
+  detrás; sin cifras ni palabras, salvo lo que está escrito de verdad en la historia (Wow!, CROATOAN, NEW, la cifra de Beale).
+- **Dónde:** `atomo/plato/escenas/portada.html?p=<pref>` dibuja `portadas/<pref>.js`; las piezas, en `mini-grande.js`. Las
+  de ep4, 10, 16, 19 y 30 son `<pref>-portada.html`. Las viejas (`<pref>-miniatura.html`) siguen en su sitio.
+- **Coste:** sin agentes.
+- **Qué medir:** el CTR de antes está en `episodios/estadisticas/2026-11-25/`. Por debajo del 2 %: 14, 18, 19, 21, 22, 23,
+  24, 27, 28, 30, 33, 35, 37, 38, 39, 40, 41, 43, 44, 45 y 46. Por encima del 4 %: 4, 9, 12, 15, 16 y 17 (probar con
+  «Probar y comparar», no cambiar a ciegas).

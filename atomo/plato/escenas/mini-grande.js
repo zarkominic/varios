@@ -111,8 +111,12 @@ export function pieza(R, pinta, [x0, y0, x1, y1], X, Y, s, o = {}) {
 // ── cosas enormes, dibujadas para las portadas ──
 // letras de 3 × 5 para lo que en la historia está escrito de verdad (CROATOAN, SWAN…): (x, y) arriba a la izquierda, s el píxel
 const LETRAS = { 5: '111100110001110', 2: '110001010100111', 3: '110001010001110', 4: '101101111001001', 7: '111001010010010', 8: '111101111101111', A: '010101111101101', B: '110101110101110', C: '011100100100011', D: '110101101101110', E: '111100110100111', F: '111100110100100', G: '011100101101011', H: '101101111101101', I: '111010010010111', J: '001001001101010', K: '101101110101101', L: '100100100100111', M: '101111111101101', N: '110101101101101', O: '010101101101010', P: '110101110100100', Q: '010101101111011', R: '110101110101101', S: '011100010001110', T: '111010010010010', U: '101101101101111', V: '101101101101010', W: '101101111111101', X: '101101010101101', Y: '101101010010010', Z: '111001010100111', '!': '010010010000010', 6: '011100111101111', 0: '111101101101111', 1: '010110010010111', 9: '111101111001110' };
-export function letras(R, txt, x, y, s, c, sombra = null, paso = 4) {
-  [...txt].forEach((l, k) => { const g = LETRAS[l]; if (!g) return; for (let i = 0; i < 15; i++) if (g[i] === '1') { const X = x + (k * paso + i % 3) * s, Y = y + Math.floor(i / 3) * s; if (sombra) R.rect(X + 1, Y + 1, X + s, Y + s, hx(sombra)); R.rect(X, Y, X + s - 1, Y + s - 1, hx(c)); } });
+const ANCHAS = { N: ['1001', '1101', '1011', '1001', '1001'], W: ['10001', '10001', '10101', '10101', '01010'], M: ['10001', '11011', '10101', '10001', '10001'], Q: ['0110', '1001', '1001', '1011', '0111'] };
+export function letras(R, txt, x, y, s, c, sombra = null) {
+  let X0 = x;
+  for (const l of txt) { const g = ANCHAS[l] ?? (LETRAS[l] ? [0, 3, 6, 9, 12].map((i) => LETRAS[l].slice(i, i + 3)) : null); if (!g) { X0 += 3 * s; continue; }
+    g.forEach((f, j) => [...f].forEach((b, i) => { if (b !== '1') return; const X = X0 + i * s, Y = y + j * s; if (sombra) R.rect(X + 1, Y + 1, X + s, Y + s, hx(sombra)); R.rect(X, Y, X + s - 1, Y + s - 1, hx(c)); }));
+    X0 += (g[0].length + 1) * s; }
 }
 // un disco con volumen: rampa de claro a oscuro, luz de arriba a la izquierda
 export function bola(R, cx, cy, r, rampa, k = '#120c14') {
@@ -127,3 +131,22 @@ export function bloque(R, x, y, s, [luz, cuerpo, sombra], k = '#120c14') {
 }
 // apaga o tiñe una zona elíptica o una columna
 export function tinta(R, f) { const B = R.buf; for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const r = f(x, y); if (r) B[y * 320 + x] = mez(B[y * 320 + x], hx(r[0]), r[1]); } }
+
+// el gusano de arena de frente: sale de la duna, con la boca redonda llena de dientes
+export function gusanoArena(R, cx, cy, r) {
+  const A = ['#f0b870', '#d09050', '#a86a38', '#7a4826', '#4e2c1a'].map(hx), k = hx('#1c0c08');
+  conCanto(R, () => { for (let y = cy; y < 180; y++) { const u = (y - cy) / 106, w = Math.round(r * (0.97 + u * 0.1) + Math.sin(y * 0.42) * 2.4), c = Math.round(cx + u * u * 22); for (let x = c - w; x <= c + w; x++) { const v = Math.abs((x - c) / w + 0.25), an = (y + Math.round(Math.abs(x - c) * 0.12)) % 15; R.pset(x, y, an < 2 ? k : A[Math.min(4, Math.floor(v * 3.6 + (an > 11 ? 1 : 0)))]); } }
+    for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) { const d = Math.hypot(x, y); if (d > r) continue; const an = Math.atan2(y, x);
+      let c; if (d > r - 13) c = d > r - 2 ? k : A[Math.min(4, Math.floor((x + y + r * 1.4) / (r * 2.8) * 5))]; else { const D = r - 13, dien = (l, n, o) => { const q = ((an / 6.2832 * n + o) % 1 + 1) % 1, p = Math.abs(q - 0.5) * 2; return d < l && d > l - 17 * (1 - p); };
+        c = d > D - 1.5 ? k : dien(D - 1, 26, 0) ? hx(((an * 9) % 1) > 0.5 ? '#fff6dc' : '#f0dcb0') : dien(D - 15, 19, 0.3) ? hx('#d8b890') : dien(D - 28, 12, 0.1) ? hx('#a87a60') : mez(hx('#7a1c18'), hx('#160406'), 1 - d / D); }
+      R.pset(cx + x, cy + y, c); } }, { canto: '#ffe0a0' });
+}
+
+export const azar2 = (a, b) => { const v = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return v - Math.floor(v); };
+// un montón de oro: x0–x1, la cima en y0, hasta abajo
+export function monton(R, x0, x1, y0, suelo = 179) {
+  const F = ['#6a4410', '#b87c1c', '#e8b030', '#ffdc60', '#fff8c8'].map(hx), k = hx('#2a1606');
+  for (let y = y0; y <= suelo; y++) for (let x = x0; x <= x1; x++) { const u = (x - (x0 + x1) / 2) / ((x1 - x0) / 2), top = y0 + (suelo - y0) * Math.pow(Math.abs(u), 1.7) + Math.sin(x * 0.5) * 1.5; if (y >= top) R.pset(x, y, F[1]); }
+  for (let i = 0; i < (x1 - x0) * (suelo - y0) / 26; i++) { const x = Math.round(x0 + azar2(i, 1) * (x1 - x0)), u = (x - (x0 + x1) / 2) / ((x1 - x0) / 2), top = y0 + (suelo - y0) * Math.pow(Math.abs(u), 1.7), y = Math.round(top + azar2(i, 2) * (suelo - top + 4)), q = i % 3;
+    if (q === 0) { R.rect(x - 4, y - 2, x + 4, y + 2, k); R.rect(x - 3, y - 1, x + 3, y + 1, F[2]); R.rect(x - 3, y - 1, x + 2, y - 1, F[4]); } else { R.disco(x, y, 4, k); R.disco(x, y, 3, F[q + 1]); R.rect(x - 2, y - 2, x - 1, y - 1, F[4]); } }
+}
