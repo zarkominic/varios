@@ -92,6 +92,8 @@ ahorrar tiempo bajarlo por ninguna circunstancia».
   `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt` y `sh tools/fetch.sh instruments all` dentro de
   ella. **Si el episodio usa el piano**, la descripción lleva el crédito: «Piano: "Salamander Grand Piano V3" by
   Alexander Holm, CC BY 3.0». Sus guías (los .md) son CC BY-NC: se usan sus ideas, nunca se copian al repositorio.
+- **Cámara en cada plano, 1440p y voz a 44,1 kHz** (norma desde el 59: el usuario, 23/12/2026, «Norma desde el 59», tras
+  verlas en el 58). Las reglas, en `ESTANDAR.md`, «Cámara, 1440p y voz completa»; cómo se hace, en los pasos 6 y 9b.
 - **La banda de cada episodio la decide el tema** (desde el 13, por petición del usuario: «la música de fondo se está
   repitiendo de capítulo a capítulo… no todo es suspenso»; «la banda depende del tema que definamos y el guion»). Se
   diseña con el guion (paso 2.4) y se aprueba con él, con su muestra.
@@ -330,7 +332,7 @@ tiempo deja el hueco. Las descripciones llevan la línea de voz sintética (paso
    `python3 atomo/herramientas/marcas-provisionales.py episodios/<carpeta>/guion.json atomo/plato/escenas/marcas-<ep>.json`
    (en el 11 se desvió un +4,6 % en total). Se pueden subir con el resto. Hazlo ANTES de lanzar la voz: la locución las
    sustituye por las reales al acabar, y la herramienta no pisa unas marcas reales.
-4. Lanza la locución con Bash en segundo plano (`run_in_background`, `timeout` 7200000). Tarda unos 40 minutos y deja
+4. Lanza la locución con Bash en segundo plano (`run_in_background`, `timeout` 7200000). Tarda 1,5–2,5 h (si llega al límite, se relanza igual) y deja
    los clips en caché; desde el 54, con la G, de 45 min a 1,5 h más [Probable]: cada párrafo español corto se vuelve a
    locutar 4–6 veces (dos rondas de dos o tres tomas) y pasa por Whisper (13–14 s por toma con Whisper en párrafos de
    17–22 s, medido el 14/12/2026 [Seguro]). Si se corta, se relanza igual: lo hecho está en la caché. Mientras tanto,
@@ -433,6 +435,10 @@ composición repetida 10 planos que el reparto había puesto así (el puerto de 
 `indicaciones` de cada grupo di qué encuadres le tocan. En el 14, sin este reparto, el pozo en corte salió 5 veces y la
 composición repetida fue el fallo número uno de la calidad (14 de 65): el registro común no basta porque los grupos
 trabajan a la vez.
+
+**En ese mismo reparto, la cámara de cada plano** (desde el 59): una palabra por plano (acercar a qué, alejar desde qué,
+recorrer hacia dónde), y dila en las `indicaciones` para que el dibujo deje aire donde la cámara va a ir. En el 58 se
+decidió al final, con todo dibujado, y hubo que volver a mirar los 107 planos.
 
 Desde el 13 lo hacen los agentes, con el workflow `hacer-video-escenas` (`scriptPath:
 '<raíz>/.claude/workflows/hacer-video-escenas.js'`), en unos 9 grupos de 2–3 escenas repartidos en 3 llamadas a la vez:
@@ -548,6 +554,17 @@ ir más rápido, reparte los grupos en 3 llamadas a la vez, con grupos distintos
    silencio.
 5. Vuelve a pasar `control-sonido.sh` (el pulido toca efectos) y haz commit.
 
+### 9b. La cámara (desde el 59)
+
+Con la calidad aprobada y las escenas ya quietas, sin agentes:
+1. Escribe `episodios/<carpeta>/camara.py` como el del 58: por escena, una pareja `(zoom, x, y)` de principio y final por
+   plano, a partir del reparto del paso 6 (`A` = quieta y entera; `B` = pegada al suelo). Con cartela, el plano 0 es `(A, A)`.
+2. `node atomo/herramientas/camara/cap.mjs atomo/build/largo/<ep> atomo/build/largo/<ep>-capas` (unos 3 min) y
+   `python3 atomo/herramientas/camara/comp.py atomo/build/largo/<ep>-capas episodios/<carpeta>/camara.py <SC>/cam --hoja` (15 s;
+   crea antes `<SC>/cam`). Avisa del **negro sin pintar**: en el 58 había dos huecos que pasaron las tres pasadas.
+3. Mira las hojas, todas: la pregunta es solo si la cámara corta a alguien, tapa algo con el año o se aleja de lo que se
+   cuenta. Júntalas de dos en dos en una imagen para gastar menos.
+
 ### 10. Miniatura
 
 `<pref>-miniatura.html`, **con chibis** (regla del usuario, 09/11/2026: «está bien que aparezcan los chibi en las
@@ -593,7 +610,8 @@ Copia `episodios/11-theranos/publicacion.md` y rellénala con la misma estructur
 
 ### 12. Producción y control
 
-Lanza en UNA orden Bash con `run_in_background` y `timeout` 3600000. En el 11, el render tardó 10–16 min y todo
+Lanza en UNA orden Bash con `run_in_background` y `timeout` 7200000 (con la cámara, más de una hora [Probable]; nunca a la
+vez que la voz). En el 11, el render tardó 10–16 min y todo
 junto, unos 30:
 
 ```
@@ -608,10 +626,14 @@ bash atomo/herramientas/producir.sh <ep> <carpeta> <pref>
   Antes comprueba el disco (6 GB libres, o 2 GB si ya hay fotogramas que sobrescribir) y después que están todos los
   fotogramas. Con `--faltan` solo dibuja lo que falte: es para seguir un render que se cortó sin que nada cambiara
   entre medias;
+- **cámara** (desde el 59; sin `camara.py` se para): dibujos, aviso de negro sin pintar y el vídeo a 1440p. Entonces el
+  render solo barre errores y recoge los efectos, y no deja `<ep>/fotos`;
 - **efectos** y **banda**;
 - **sonido** (antes de nada): que `linea.json` es de la locución que pide `guion.json` (la G desde el 54; si no casan,
   para y hay que volver a locutar);
-- **montar**: monta con `montar-largo.sh` y comprueba que el mp4 y el mp3 son de ahora. Con la G, cada pista pasa por la
+- **montar**: con cámara deja `<ep>-maestro.mp4` (máxima calidad, ~800 MB) y `<ep>.mp4`, la copia de dos pasadas que cabe en
+  el chat (su límite bajó de 500 a 400 MiB el 22/12/2026); si hay carpeta del ordenador conectada, va el maestro. Monta
+  con `montar-largo.sh` y comprueba que el mp4 y el mp3 son de ahora. Con la G, cada pista pasa por la
   premezcla entera y el final lineal: imprime `final lineal: linear (ganancia constante +x dB)` y deja
   `<ep>/final-en.json` y `final-es.json`. Si dice `AVISO … RESPALDO`, loudnorm no pudo ir lineal y se usó una ganancia
   fija con un limitador de pico real: mira el JSON antes de seguir. Para comprobar el sonido sin fotogramas:
@@ -628,7 +650,7 @@ bash atomo/herramientas/producir.sh <ep> <carpeta> <pref>
 **Lee la salida filtrada**, no entera: `tail -45` del registro (el control y el resumen están al final) o `grep -E
 "MAL|ERROR|ROTO|hecho"`. La locución, igual: `grep -E "⚠|·|total"` de su registro.
 
-Si falla a medias, sigue desde ese paso con `--desde fundidos|render|efectos|banda|montar|miniatura|control` (un nombre mal escrito es un error). **Mira la tira y la
+Si falla a medias, sigue desde ese paso con `--desde fundidos|render|camara|efectos|banda|montar|miniatura|control` (un nombre mal escrito es un error). **Mira la tira y la
 miniatura.** Rellena los huecos de la ficha.
 
 ### 12b. Los Shorts (1 o 2 por episodio desde el 01/12/2026; antes 3, aprobado el 01/11/2026)
@@ -669,7 +691,11 @@ aquí, con los fotogramas del render todavía en disco.
    sobre el Short; lo dice `linea.json`). `short.py` deja él solo el pico real del mp4 y del m4a en −2 dBTP o menos (si
    el AAC lo sube, pasa un limitador de pico real y vuelve a codificar: el short1 del 53 salió a −1,7) y **avisa si un
    corte o su fundido cae dentro de una palabra** (`AVISO: el corte de salida … cae en el fundido de «Alejandro.» (es…)`):
-   con un aviso, mueve el corte y vuelve a sacarlo. Si los fotogramas ya se borraron, primero:
+   con un aviso, mueve el corte y vuelve a sacarlo. **Desde el 59**, los fotogramas salen con su cámara, y solo los de
+   las escenas del Short (con `atomo/build/largo/<ep>/fotos` creada):
+   `python3 atomo/herramientas/camara/comp.py atomo/build/largo/<ep>-capas episodios/<carpeta>/camara.py atomo/build/largo/<ep>/fotos --fotos <id,id>`.
+   Y fija TODOS los recortes con `--x`: el automático busca movimiento y la cámara lo despista (en el 58 dejaba el platillo
+   fuera). Hasta el 58, si los fotogramas ya se borraron, primero:
    `node atomo/herramientas/render-escenas.mjs atomo/build/largo/<ep> --solo <ids>`.
 3. **La miniatura vertical** de cada Short va en `atomo/plato/escenas/<pref>-short<N>-miniatura.html`.
    - Partes de `dc-short1-miniatura.html` y dibujas en el lienzo de siempre, pero todo lo que cuenta va en la columna
@@ -791,15 +817,16 @@ Son horas de reloj de la sesión, calibradas con el 11 (26 escenas, 107 planos, 
 | Bloque | Horas |
 |---|---|
 | Tema y guion | 1–2 h, más las rondas del usuario |
-| Voz | ~40 min, en segundo plano |
+| Voz | 1,5–2,5 h, en segundo plano (el 58 a 44,1 kHz pasó de 2 h con otro trabajo a la vez) |
 | Reparto, decorados y escenas, primer borrador (con el movimiento) | ~1,5 h |
 | Pasada de movimiento (solo lo que no aguante) | ~15–30 min |
 | Pasada de decorados (fallos concretos) e integración | ~1 h |
 | Calidad: tu revisión, revisor y escéptico una vez, pulido y verificador | 3–4 h (el 12, con el método anterior: ~6 h) |
-| Producción y control (render 10–16 min) | ~45 min |
+| La cámara: `camara.py`, hojas y retoques (desde el 59) | ~30 min |
+| Producción y control (con cámara y copia para el chat) | ~1,5 h |
 | Miniatura, ficha y entrega | ~1 h |
 | Los 3 Shorts (tramos, short.py, miniaturas verticales y fichas) | ~45 min |
-| **Total** | **unas 9–11 h** con los Shorts (el 12 real: ~15 h; el 13, ~6,5 h desde el guion) |
+| **Total** | **unas 10–12 h** con los Shorts (el 12 real: ~15 h; el 13, ~6,5 h desde el guion) |
 
 ## Trampas conocidas
 

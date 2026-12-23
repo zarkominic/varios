@@ -45,6 +45,13 @@ lista.
   `medir-planos.mjs` avisa por debajo de 3,5 s y por encima de 7,2 s; un plano de 3,5–4 s solo vale como transición
   rápida (el 11 tiene alguno).
   - Un cambio de cámara sobre el mismo dibujo no cuenta como plano nuevo.
+- **Cámara, 1440p y voz completa** (norma desde el 59, aprobada por el usuario el 23/12/2026 tras verlas en el 58):
+  - **cada plano lleva su movimiento de cámara**, decidido uno a uno en `episodios/<carpeta>/camara.py`: acercarse a lo que
+    cuenta la frase, alejarse para descubrir algo, o recorrer. Zoom de 1,1 a 1,3; dos planos seguidos no hacen el mismo
+    movimiento; nadie que habla o actúa queda cortado ni debajo del año; la cartela y la barra del año no se mueven;
+  - **el vídeo sale a 2560×1440** y marcado como BT.709;
+  - **la voz, a 44,1 kHz** en los dos idiomas (hasta el 58, 24 kHz: se perdía todo lo que pasa de 12 kHz);
+  - nada de esto sustituye al movimiento dentro del dibujo, que sigue siendo obligatorio en cada plano.
   - Solo puede tener un único plano una escena de menos de 7 s.
 - **Cada plano tiene las tres cosas:**
   - detalle al nivel del episodio 11 final: texturas (vetas, juntas, tramas), sombreado con luz y sombra, brillos y

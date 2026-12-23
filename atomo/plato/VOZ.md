@@ -1,5 +1,8 @@
 # La voz de los vídeos largos: qué falló en el episodio 2 y cómo se hará desde el 3
 
+> **Desde el 59, la voz se guarda a 44,1 kHz** (el usuario, 23/12/2026), que es como la generan los dos motores; hasta el
+> 58 se bajaba a 24 kHz. Va sola por el `numero` de `guion.json`. Las voces, la G y el ritmo no cambian.
+
 > **Canon desde el episodio 54: la voz española de la G** (elegida de oído por el usuario el 13/12/2026 entre siete
 > muestras del 53, tras quejarse de su pista española, «para, arranca», «parece que se acerca al micro»: «Déjala para
 > siguientes»). Las voces son las de abajo; cambia cómo se pide el español. El 53 y los anteriores, como estaban.

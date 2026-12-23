@@ -1414,8 +1414,10 @@ usuario):**
   pasa de 2 h si comparte la máquina con otro trabajo; los clips quedan en caché y se reanuda.
 - **Short:** el recorte automático busca movimiento y la cámara lo despista: con cámara, fijar todos los planos con `--x`.
 - **Fallo nuevo cazado:** negro puro sin pintar en `aa-palenque` 3 y `aa-libro` 10; había pasado las tres pasadas. Contar
-  píxeles (0,0,0) por plano en las capas lo encuentra en segundos: añadirlo a `--comprobar`.
-- **Pendiente para el próximo (59):** si el usuario confirma el resultado, la cámara y los 44,1 kHz pasan a `producir.sh` y al
-  canon; decidir la cámara al hacer las escenas, no después.
+  píxeles (0,0,0) por plano en las capas lo encuentra en segundos: `comp.py --hoja` lo avisa y `producir.sh` se para.
+- **Norma desde el 59** (el usuario, 23/12/2026): cámara en cada plano, 1440p y voz a 44,1 kHz. Ya están en `producir.sh` (paso
+  `camara`), `locutar_frases.py` (por el `numero`), `ESTANDAR.md`, `VOZ.md` y la skill (pasos 6, 9b, 12 y 12b).
+- **Pendiente para el próximo (59):** decidir la cámara en el reparto de encuadres, no al final; medir cuánto tarda
+  `producir.sh` entero sin la voz a la vez.
 - **Entrega a 1440p:** el límite del chat cambió el mismo día de 500 a 400 MiB. El vídeo se entrega en dos pasadas a 5000k
   (`-preset slow`, unos 370 MB para 10 min, SSIM 0,99 frente al original); con CRF 16 salía de 796 MB. Hacerlo directamente así.

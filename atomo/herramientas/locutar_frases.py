@@ -59,9 +59,9 @@ ruta_marcas = opcion('--marcas')
 args = [a for a in args if a not in ('--solo', '--marcas')]
 guion_path, salida, modelos = args[:3]
 
-# SR_VOZ=44100 conserva la frecuencia a la que generan Supertonic y ZONOS3; sin ella, 24 kHz, como hasta el 58 (que
-# corta todo lo que pasa de 12 kHz). Los clips de cada frecuencia se guardan con su propia clave
-FPS, SR = 30, int(os.environ.get('SR_VOZ') or 24000)
+# Desde el 59 (el usuario, 23/12/2026: «Norma desde el 59»), 44,1 kHz, la frecuencia a la que generan Supertonic y ZONOS3;
+# hasta el 58, 24 kHz, que corta todo lo que pasa de 12. Lo decide el 'numero' de guion.json; SR_VOZ lo fuerza. Los clips de cada frecuencia se guardan con su propia clave
+FPS, SR = 30, int(os.environ.get('SR_VOZ') or (44100 if int(json.load(open(guion_path)).get('numero') or 0) >= 59 else 24000))
 CLAVE_SR = '' if SR == 24000 else f'|sr{SR}'
 ENTRADA, ENTRADA_CARTELA, SALIDA = 0.5, 1.5, 0.7    # s de escena antes de hablar (con cartela, más) y después
 ENTRADA_ACTO = 1.4                                  # s de silencio antes de la primera frase de un acto (un «título»)

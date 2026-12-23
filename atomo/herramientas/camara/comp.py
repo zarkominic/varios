@@ -2,8 +2,9 @@
   python3 comp.py <capas> <camara.py> <salida.mp4>                      el vídeo mudo a 2560×1440
   python3 comp.py <capas> <camara.py> <carpeta> --fotos aa-gancho      esas escenas en JPG de 1920×1080 (para short.py)
   python3 comp.py <capas> <camara.py> <carpeta> --hoja                 principio, medio y final de cada plano, para mirarlos
+                                                                        (y avisa del negro sin pintar)
 El píxel se amplía con bordes nítidos (solo se mezcla el píxel de salida que cae sobre un borde): se mueve sin temblar."""
-import json, os, runpy, subprocess, sys, tempfile
+import json, os, runpy, shutil, subprocess, sys, tempfile
 import numpy as np
 from concurrent.futures import ProcessPoolExecutor
 S, plan, SAL = sys.argv[1:4]; MODO = sys.argv[4] if len(sys.argv) > 4 else ''
@@ -55,11 +56,16 @@ def tramo(a):
     ff = subprocess.Popen(ent + sal, stdin=subprocess.PIPE)
     for n in range(n0, n1): ff.stdin.write(X.cuadro(n).tobytes())
     ff.stdin.close(); assert ff.wait() == 0, out; return n1 - n0
+def negro(im):
+    """Píxeles en bloques de 5×5 de negro puro: lo que ningún decorado pintó (los contornos no llegan a 5 de grueso)."""
+    z = (im[..., :3] == 0).all(2); v = np.lib.stride_tricks.sliding_window_view(z, (5, 5)).all((2, 3)); return int(v.sum())
 def hoja(e):
     from PIL import Image, ImageDraw
     X = Escena(e); T = P[e]['t'] + [P[e]['n'] / 30]; L = [i for i in range(len(T) - 1) if not (P[e]['cartela'] and i == 0)]
     im = Image.new('RGB', (6 * 324, (len(L) + 1) // 2 * 182)); d = ImageDraw.Draw(im)
     for q, i in enumerate(L):
+        n = min(negro(X.m[min(int(t * 15), len(X.m) - 1)]) for t in ((T[i] + T[i + 1]) / 2, T[i + 1] - .1))
+        if n > 60: print(f'NEGRO sin pintar? {e} plano {i} (t {(T[i] + T[i + 1]) / 2:.1f}): {n}', flush=True)
         for c, t in enumerate((T[i] + .45, (T[i] + T[i + 1]) / 2, T[i + 1] - .1)):
             x, y = ((q % 2) * 3 + c) * 324, q // 2 * 182; im.paste(Image.fromarray(X.cuadro(int(t * 30))).resize((320, 180), 1), (x, y)); d.text((x + 4, y + 166), f'{e[3:]} {i}', fill='white', stroke_width=2, stroke_fill='black')
     im.save(f'{SAL}/{e}.png')
@@ -71,4 +77,4 @@ if __name__ == '__main__':
         hechos = 0
         for n in ex.map(tramo, J): hechos += n; print(hechos, flush=True)
     open(d + '/l.txt', 'w').write(''.join(f"file '{j[3]}'\n" for j in J))
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', d + '/l.txt', '-c', 'copy', SAL], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', d + '/l.txt', '-c', 'copy', SAL], check=True); shutil.rmtree(d)
