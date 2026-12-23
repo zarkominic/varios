@@ -53,7 +53,13 @@ the reason in writing: our answer at the end is a guess, and we say so.
 If the decision were yours, would you open the emperor's tomb or leave it closed? Tell me in the comments.
 
 Chapters:
-{CAPITULOS_EN}
+0:00 Two underworlds, one liquid metal
+0:37 The tunnel under Teotihuacan
+1:51 The tomb China won't open
+3:56 Why mercury?
+4:50 The temple under Malta
+6:01 A city behind the wall
+7:40 Why right beneath our feet?
 
 Sources: Teotihuacan: INAH (2003 discovery; Sergio Gómez), Smithsonian Magazine, KQED, Archaeology · Qin Shi Huang: Sima
 Qian, Shiji, ch. 6; Zhao et al., Scientific Reports (2020), on mercury in the air above the tomb; Scientific American and
@@ -93,7 +99,13 @@ escrita la razón: nuestra respuesta del final es una conjetura, y lo decimos.
 Si la decisión fuera tuya, ¿abrirías la tumba del emperador o la dejarías cerrada? Cuéntamelo en los comentarios.
 
 Capítulos:
-{CAPITULOS_ES}
+0:00 Dos inframundos, un mismo metal
+0:37 El túnel de Teotihuacán
+1:51 La tumba que China no abre
+3:56 ¿Por qué mercurio?
+4:50 El templo bajo Malta
+6:01 Una ciudad detrás de la pared
+7:40 ¿Por qué bajo nuestros pies?
 
 Fuentes: las mismas que en la descripción en inglés.
 
@@ -147,4 +159,7 @@ Cuenta cómo un hombre que arreglaba su casa en Turquía tiró una pared y encon
 
 ## Avisos
 
-{AVISOS}
+Escucha estos nombres antes de publicar (Whisper los oye bien, pero escritos de otra forma):
+- **Español:** «se ata una cuerda» (0:53, hueco de 0,19 s), «Teotihuacán» (0:42, 1:45 y 8:11), «Qin Shi Huang» (2:01),
+  «Sima Qian» (2:20) y «Derinkuyu» (6:09).
+- **Inglés:** «Teotihuacan» (0:38, 1:45 y 8:10), «Qin Shi Huang» (1:59), «Sima Qian» (2:18) y «Derinkuyu» (6:08).
