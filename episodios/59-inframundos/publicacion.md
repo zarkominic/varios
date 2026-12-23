@@ -1,6 +1,6 @@
 # Episodio 59 · Material para publicar
 
-**Duración:** {DURACION}. 2560×1440, BT.709.
+**Duración:** 8:47. 2560×1440, BT.709.
 - Un solo vídeo: audio principal en inglés (Supertonic 3, voz `M1`, a 0,95) y pista de audio en español (ZONOS3-Mini,
   voz `Rodrigo`), las dos a 44,1 kHz.
 - Subtítulos en inglés y en español.
@@ -134,7 +134,7 @@ sintéticas (IA).
 
 ## Shorts
 
-### Short 1 · El gancho ({S1})
+### Short 1 · El gancho (37 s)
 
 Archivos: `ep59-short1.mp4`, `ep59-short1-es.m4a`, `ep59-short1-miniatura.jpg`, `ep59-short1-en.srt`, `ep59-short1-es.srt`.
 Cuenta la coincidencia (dos culturas que nunca se conocieron y el mismo metal líquido en su inframundo) y deja la pregunta
@@ -146,10 +146,11 @@ que se responde en el episodio.
 - **Descripción ES:** Dos culturas antiguas nunca se conocieron, y en el inframundo de las dos aparece mercurio líquido: una, debajo de una pirámide de México; la otra, en la tumba del primer emperador de China, que sigue cerrada. ¿Por qué? La respuesta está en el episodio completo (enlazado como vídeo relacionado).
 - **Hashtags:** #AncientHistory #Teotihuacan #TerracottaArmy #Mystery #AskAtom
 
-### Short 2 · La pared de 1963 ({S2})
+### Short 2 · La pared de 1963 (53 s)
 
 Archivos: `ep59-short2.mp4`, `ep59-short2-es.m4a`, `ep59-short2-miniatura.jpg`, `ep59-short2-en.srt`, `ep59-short2-es.srt`.
-Cuenta cómo un hombre que arreglaba su casa en Turquía tiró una pared y encontró Derinkuyu, una ciudad subterránea.
+Cuenta cómo un hombre que arreglaba su casa en Turquía tiró una pared y encontró Derinkuyu, una ciudad subterránea, y remata con la piedra
+redonda que la cerraba por dentro.
 
 - **Título EN:** He Knocked Down a Wall and Found a Whole City #Shorts
 - **Título ES:** Tiró una pared de su casa y encontró una ciudad #Shorts

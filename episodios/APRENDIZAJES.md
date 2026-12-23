@@ -1373,6 +1373,31 @@ del 44.
   posturas de tumbado y sentado en el kit (en el 58, Ezequiel «rostro en tierra» se hizo girando la figura) y «a. C.» en
   la barra del año.
 
+## Episodio 59 · Inframundos: por qué dos culturas enterraron mercurio (23/12/2026)
+
+- **Control final [Seguro]:** 8:47 a 2560×1440; −14,0 LUFS las dos pistas, pico −2,6 (EN) y −3,1 (ES) dBTP; efectos el 48 %
+  del tiempo, voz − efectos mediana 16,4 (EN) y 16,3 (ES) dB; peor caída de la música en una cartela 7,3 dB (210 en
+  in-emperador, máximo 7,5); subtítulos 138 y 143, 0 fuera de norma. 9 escenas, 93 planos. Dos Shorts (37 s y 53 s).
+- **Horas [Probable]:** unas 5 h 30 min desde la aprobación (14:49) hasta la entrega, con un presupuesto de 10–12 h.
+- **Tokens de subagentes [Seguro, sin contar los escépticos del guion]:** 9,9 M: reparto 0,26; decorados 2,62; decorados
+  corregidos 1,35; escenas 1,70; calidad 3,99. El 58: unos 16 M; el 57: 11,7 M.
+- **Calidad:** 44 de 93 suspendidos (47 %; el 58, 50 de 107, 47 %) y 1 tras el pulido, arreglado a mano (Gómez cambiaba de ropa
+  en un fotograma). Por tipo (58 → 59): orden de dibujo 18 → 29, brazo o mano 13 → 14, algo no se lee 18 → 7, quieto 14 → 2,
+  composición repetida 8 → 2, liso 6 → 2, letras en pantalla 3, zona de Atom o barra 2.
+- **`producir.sh` con la norma nueva (cámara, 1440p): 1 h 36 min** (18:18–19:54): dibujos y barrido ~10 min, composición a 1440p
+  36 min, banda 5, montaje 5 y la copia para el chat 39. El ensayo del 58 calculaba unos 32 min para 10 min de vídeo solo en la composición.
+- **Lo que funcionó:** el guion en 1.401 palabras (el 58, 1.515) dejó el episodio en 8:47; reservar la escala de lo que cuenta la
+  historia en el borrador bajó «algo no se lee» de 18 a 7; vigilar lo quieto y lo repetido desde el reparto de encuadres.
+- **Lo que se rompió o se repitió:** (1) «orden de dibujo / flota» es ahora casi la mitad de los fallos (29 de 61);
+  (2) en los Shorts, los planos de una escena se funden durante ~0,5 s: un tramo que empieza en un cambio de plano arranca a
+  medio fundido (se congeló el primer fotograma limpio 0,2–0,6 s en una copia de los fotogramas); (3) en el Short 2 la frase
+  inglesa y la española no dejaban un corte común (la española anterior acababa 0,6 s después): se calló esa cola en una copia
+  de `voz-es.wav`; (4) `short.py` deja subtítulos sueltos de menos de 0,3 s al empezar un tramo.
+- **Pendiente para el próximo:** (1) una comprobación automática de «flota / orden de dibujo» en el borrador: pies fuera de la línea
+  de suelo y objetos de delante pintados antes que los actores; (2) `short.py`: el recorte que sigue a dos personajes, el arranque
+  en el primer fotograma limpio y sin subtítulos sueltos, como opciones; (3) la copia para el chat, 39 min: ver si dos
+  pasadas con un preajuste más rápido dan la misma imagen, medido; (4) revisar todas las miniaturas publicadas (pedido por el usuario).
+
 ## Evaluación técnica del 22/12/2026 (medida sobre el ep58; nada aplicado todavía)
 
 **Pendiente pedido por el usuario:** revisar TODAS las miniaturas publicadas (los 58 episodios), no solo la de Navidad.
