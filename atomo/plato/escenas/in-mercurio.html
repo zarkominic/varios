@@ -12,9 +12,10 @@
 // IN-MERCURIO (frases 12 y 13). Nueve planos (el reparto traía ocho; el quinto se parte en dos porque la voz dura 12,6 s):
 // 1. el manantial: una mujer de Teotihuacán saca del agua su cántaro;  2. el taller: la artesana echa el cinabrio al cuenco, aviva
 //    el fuego y enseña otra piedra, roja como la sangre;  3. la tapa: las gotas ruedan, se juntan y devuelven la cara de Atom;
-// 4. la gruta a oscuras: un charco de agua se seca, la plata espera, y una luz que entra por el fondo la enciende;  5. la lupa sobre
+// 4. la gruta en penumbra azul, con todo a la vista: un charco de agua se seca, una araña teje su tela en el barco, las gotas abren
+//    anillos y los brillos recorren la plata que espera, hasta que una luz que entra por el fondo la enciende en oro;  5. la lupa sobre
 //    la gota: Atom se señala y luego descubre los átomos;  6. la pizarra: los átomos del hierro sueltan sus electrones, se pegan en
-//    una reja y el mazo rebota;  7. dentro de la gota: cada átomo abraza los suyos y resbala; Atom pide uno y no se lo dan;
+//    una reja y el mazo rebota;  7. dentro de la gota, todo plata y átomos: cada uno abraza los suyos y resbala; Atom pide uno y no se lo dan;
 // 8. la torre de gotas que se escurre (GAG 5);  9. el emperador coge un frasco y Atom, junto a su tarro cerrado, dice que no.
 import * as T from '/atomo/plato/escenas/in-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
@@ -109,10 +110,37 @@ const p3 = (t) => {
 };
 
 // 4 · LA GRUTA A OSCURAS: el agua se seca y la plata espera
+// dónde hay metal: lo único que se mueve de verdad por debajo de la boca (y 88) entre varios instantes de la gruta, limpio de motas
+// sueltas y con 2 px más, para coger el borde abombado
+let METAL = null;
+const metal = () => {
+  if (METAL) return METAL; const v = new Uint8Array(57600), tmp = R.nuevo(), prev = R.usar(tmp); let a = null;
+  try { for (let k = 0; k < 8; k++) { T.gruta(R, k * 1.37, { encuadre: 'rio', oscuro: 1, luz: 1 }); if (a) for (let i = 88 * 320; i < 57600; i++) if (a[i] !== tmp[i]) v[i]++; a = tmp.slice(); } } finally { R.usar(prev); }
+  const vec = (w, r, n) => { const s = new Uint8Array(57600); for (let y = 88; y < 180; y++) for (let x = 0; x < 320; x++) { let q = 0, m = 0; for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const X = x + i, Y = y + j; if (X < 0 || X > 319 || Y < 88 || Y > 179) continue; m++; if (w[Y * 320 + X]) q++; } if (q > m * n) s[y * 320 + x] = 1; } return s; };
+  return (METAL = vec(vec(v, 2, 0.5), 2, 0.12));
+};
+// la telaraña que se teje en la proa del barco abandonado: u 0–1 (radios primero, luego los hilos de través)
+const telarana = (x, y, L, u, t) => {
+  const N = 5, P = (k, r) => { const g = -Math.PI / 2 + k / (N - 1) * Math.PI / 2, m = Math.sin(t * 1.3 + r * 3) * 0.5; return [x + Math.cos(g) * r * L + m * r, y + Math.sin(g) * r * L]; };
+  for (let k = 0; k < N; k++) { const q = cl(u * 3 - k * 0.25); if (q > 0) R.linea(x, y, ...P(k, q), hex('#8ea4d0')); }
+  for (let j = 1; j <= 5; j++) for (let k = 0; k < N - 1; k++) { const q = cl(u * 1.5 * 20 - 8 - (j - 1) * 4 - k); if (q <= 0) continue; const [ax, ay] = P(k, j / 5.4), [bx, by] = P(k + 1, j / 5.4), mx = (ax + bx) / 2 - 1, my = (ay + by) / 2 + 1; R.linea(ax, ay, mx, my, hex('#a8bce4')); if (q > 0.5) R.linea(mx, my, bx, by, hex('#a8bce4')); }
+};
 const p4 = (t) => {
-  const lu = su(tramo(t, c(0.9506), c(0.9897))), o = { encuadre: 'rio', oscuro: 1, luz: lu }; T.gruta(R, t, o);
-  // la penumbra azul que deja ver la roca, y la claridad que devuelve el agua del charco
-  if (lu < 1) for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const i = y * 320 + x, q = R.buf[i], m = Math.max(q & 255, (q >> 8) & 255, (q >> 16) & 255), g = (1 - lu) * (0.34 - Math.hypot((x - 160) / 330, (y - 120) / 210) * 0.24); if (g > 0) R.buf[i] = mz(q, m > 60 ? hex('#a4b8e4') : hex('#4a5690'), g * (m > 34 ? 1.35 : 0.8)); }
+  const lu = su(tramo(t, c(0.9506), c(0.9897))), o = { encuadre: 'rio', oscuro: 1, luz: 1 }, ME = metal(); T.gruta(R, t, o);
+  // la penumbra: la gruta encendida se revela en azul de luna (la roca, el dragón y la puerta se leen, con el canto de arriba frío) y
+  // la plata, apagada pero más clara que la piedra; por ella pasa a menudo un brillo, del fondo hacia nosotros. Al entrar la luz,
+  // el metal se enciende con un frente que corre y la roca detrás
+  if (lu < 1) {
+    const B = R.buf, fr = lu * 1.3 - 0.1, kr = cl(lu * 1.15), arriba = new Float32Array(320), pasa = []; for (let k = 0; k < 7; k++) { const f = (t - P4 + 0.35 - k * 1.05) / 1.5; if (f > 0 && f < 1) pasa.push(-0.12 + f * 1.3); }
+    for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) {
+      const i = y * 320 + x, q = B[i], r = q & 255, g = (q >> 8) & 255, b = (q >> 16) & 255, l = r * 0.3 + g * 0.55 + b * 0.15, can = l - arriba[x]; arriba[x] = l; let k = kr, R0, G0, B0;
+      if (ME[i]) { const u = Math.pow((y - 86) / 94, 0.62); k = cl((fr - u) / 0.1); const v = u + Math.sin(x * 0.021 + 1) * 0.05; let br = 0; for (const f of pasa) br = Math.max(br, 1 - Math.abs(v - f) / 0.13); br = br > 0 ? br * br * (3 - 2 * br) * cl((l - 40) / 90) : 0; const m = 0.62 + br * 0.42; R0 = (18 + l * 0.72) * m; G0 = (28 + l * 0.82) * m; B0 = (62 + l * 0.92) * m; if (k > 0.02 && k < 0.9) { k = 1; R0 = G0 = B0 = 255; } }
+      else { const f = can > 14 && y > 20 ? 1.28 : 1, cal = r > b + 14 ? 0.62 : 0.26; R0 = (10 + l * 0.52 + (r - l) * cal) * f; G0 = (14 + l * 0.66 + (g - l) * cal) * f; B0 = (34 + l * 0.98 + (b - l) * cal) * f; }
+      if (k >= 1) continue; const z = 1 - k; B[i] = (0xff000000 | (cl(B0 * z + b * k, 0, 255) << 16) | (cl(G0 * z + g * k, 0, 255) << 8) | cl(R0 * z + r * k, 0, 255)) >>> 0;
+    }
+  }
+  // los siglos: una araña teje su tela en la proa del barco abandonado
+  { const u = tramo(t, c(0.7950), c(0.9100)); if (u > 0) { telarana(38, 97, 25, u, t); const a = -Math.PI / 4 + Math.sin(u * 19) * 0.75 * (1 - u * u), r = 5 + u * 10, X = bi(38 + Math.cos(a) * r), Y = bi(97 + Math.sin(a) * r); const m = Math.floor(t * 8) % 2; for (const q of [-1, 1]) for (const [a1, b1] of [[4, -3 + m], [4, 3 - m], [5, -m], [5, 1 + m]]) R.linea(X, Y, X + a1 * q, Y + b1, hex('#12142c')); R.disco(X, Y, 2, hex('#12142c')); R.disco(X, Y, 1, hex('#c8453c')); R.pset(X - 1, Y - 1, hex('#ffd8c8')); } }
   // el charco de agua, en la orilla izquierda, que mengua y se va en vaho; queda el barro cuarteado
   const s = 1 - su(tramo(t, c(0.7222), c(0.8048))), cx = 74, cy = 133;
   for (let y = -7; y <= 7; y++) for (let x = -30; x <= 30; x++) {
@@ -122,14 +150,21 @@ const p4 = (t) => {
     R.pset(X, Y, mz(q, hex('#9ab0d0'), lu * 0.12));
   }
   if (s > 0.02 && t > c(0.7222)) for (let k = 0; k < 34; k++) { const f = (t * 0.5 + k / 34) % 1, X = cx + (h(k, 3) - 0.5) * 50 * s + Math.sin(f * 6 + k) * 4, Y = cy - 3 - f * 44; if (dit(bi(X), bi(Y)) < 1.1 - f) { R.pset(bi(X), bi(Y), hex('#9ad0ec')); R.pset(bi(X) + 1, bi(Y), hex('#6a9cc4')); } }
-  // la gota que cae del techo cada cierto tiempo y abre un anillo en la plata: los siglos que pasan
-  for (const [x, y, t0] of [[238, 158, c(0.7744)], [128, 166, c(0.8244)], [206, 150, c(0.8614)], [96, 160, c(0.8940)], [250, 168, c(0.9223)]]) { const f = tramo(t, t0 - 0.45, t0), r = tramo(t, t0, t0 + 1.3); if (f > 0 && f < 1) { const Y = lerp(30, y, f * f); R.linea(x, Y - 9, x, Y, hex('#e8f0fa')); R.disco(x, Y, 2, hex('#ffffff')); }
-    if (r > 0 && r < 1) for (let q = 0; q < 2; q++) { const rr = r * 46 - q * 10; if (rr > 1) for (let i = 0; i < 90; i++) { const g = i / 90 * 6.283, X = bi(x + Math.cos(g) * rr), Y = bi(y + Math.sin(g) * rr * 0.26); if (Y > 142 && Y < 180 && X >= 0 && X < 320 && dit(X, Y) < 1.15 - r) R.pset(X, Y, hex(q ? '#7a90b4' : '#dce8f6')); } } }
-  // el brillo que recorre el filo de la plata, esperando la luz
-  for (const [t0, dur] of [[c(0.7439), 2.2], [c(0.8440), 1.9], [c(0.9005), 1.4]]) { const f = tramo(t, t0, t0 + dur); if (f > 0 && f < 1) for (let i = 0; i < 34; i++) { const x = bi(f * 380 - i - 10), a = 1 - i / 34; if (x < 0 || x > 319) continue; for (const [y0, k] of [[142, 1], [152, 0.7], [167, 0.8]]) { const y = bi(y0 + Math.sin(x * 0.03 + k * 4) * (y0 > 145 ? 4 : 0)); if (dit(x, y) < a) { R.pset(x, y, mz(R.pget(x, y), hex('#f0f6ff'), 0.85 * k)); if (i < 12) R.pset(x, y + 1, mz(R.pget(x, y + 1), hex('#a8bcd8'), 0.7 * k)); } } if (i === 0) chispa(x, 142, 3); } }
+  // las gotas que caen del techo, cada vez en un sitio, y abren anillos en la plata: los siglos que pasan
+  for (const [x, y, t0] of [[150, 158, c(0.7120)], [238, 156, c(0.7520)], [128, 166, c(0.7920)], [214, 162, c(0.8250)], [104, 157, c(0.8614)], [184, 168, c(0.8940)], [250, 160, c(0.9223)]]) {
+    const f = tramo(t, t0 - 0.45, t0), r = tramo(t, t0, t0 + 1.5); if (f > 0 && f < 1) { const Y = lerp(30, y, f * f); R.linea(x, Y - 9, x, Y - 2, hex('#b4c8ec')); R.disco(x, Y, 2, hex('#dfeaff')); R.pset(x - 1, bi(Y) - 1, hex('#ffffff')); }
+    if (r <= 0 || r >= 1) continue;
+    for (let q = 0; q < 3; q++) { const rr = (1 - (1 - r) * (1 - r)) * 50 - q * 11, fz = (1 - r) * (1 - q * 0.22); if (rr < 2) continue; const n = Math.ceil(rr * 7); for (let i = 0; i < n; i++) { const g = i / n * 6.2832, X = bi(x + Math.cos(g) * rr), Y = bi(y + Math.sin(g) * rr * 0.3); if (X < 0 || X > 319 || Y < 145 || Y > 178) continue; const w = cl(fz * 1.5) * (Math.sin(g) > 0 ? 1 : 0.7); R.pset(X, Y, mz(R.pget(X, Y), hex('#f0f6ff'), w)); R.pset(X, Y + 1, mz(R.pget(X, Y + 1), hex('#101630'), w * 0.7)); } }
+    if (r < 0.32) for (let k = 0; k < 7; k++) { const w = r / 0.32, a = (k - 3) / 3; R.disco(x + a * 11 * w, y - Math.sin(w * Math.PI) * (12 - Math.abs(a) * 5), k % 2 ? 0 : 1, hex(k % 2 ? '#ffffff' : '#c8d8f4')); }
+  }
+  // el brillo que recorre el filo de la orilla, esperando la luz
+  for (const [t0, dur] of [[c(0.7439), 2.2], [c(0.8440), 1.9], [c(0.9005), 1.4]]) { const f = tramo(t, t0, t0 + dur); if (f > 0 && f < 1) for (let i = 0; i < 44; i++) { const x = bi(f * 380 - i - 10), a = (1 - i / 44) ** 2; if (x < 0 || x > 319) continue; for (let y = 141; y <= 146; y++) { const q = R.pget(x, y), l = (q >> 8) & 255; if (ME[y * 320 + x] && l > 84) R.pset(x, y, mz(q, hex('#f0f6ff'), a * 0.9)); } if (i === 0) chispa(x, 144, 3); } }
   // la luz que entra por la boca del fondo: el farol de Atom
-  const v = tramo(t, c(0.9245), c(1.0050)); if (v > 0) { const x = 168 - Math.sin(v * 3) * 10, y = lerp(84, 101, su(v)); luz(x, y, 14 + 44 * v, 10 + 32 * v, hex('#ffd890'), 0.65); if (v < 0.35) chispa(x, y, 1 + bi(v * 10), hex('#fff4c8')); else T.AT.luciernaga(R, x, y + Math.sin(t * 4), t, { cara: 'sorpresa', brillo: 1, dir: 1 }); }
-  T.grutaDelante(R, t, o);
+  const v = tramo(t, c(0.9245), c(1.0050)); if (v > 0) { const x = 168 - Math.sin(v * 3) * 10, y = lerp(84, 101, su(v)); luz(x, y, 14 + 62 * v, 10 + 46 * v, hex('#ffd890'), 0.7);
+    // y el oro del farol baja por las bandas del río hasta la orilla
+    for (let Y = 90; Y < 180; Y++) for (let X = 0; X < 320; X++) { const i = Y * 320 + X; if (!ME[i]) continue; const q = R.buf[i], l = (q >> 8) & 255; if (l < 110) continue; const f = v * lu * cl(1.15 - Math.hypot((X - x) / (70 + (Y - 88) * 0.9), (Y - y) / 95)) * (l / 255) * 0.75; if (Math.floor(f * 6 + dit(X, Y)) > 0) R.buf[i] = mz(q, hex(l > 200 ? '#ffe9ae' : '#e8b858'), Math.floor(f * 6 + dit(X, Y)) / 6); }
+    if (v < 0.35) chispa(x, y, 1 + bi(v * 10), hex('#fff4c8')); else T.AT.luciernaga(R, x, y + Math.sin(t * 4), t, { cara: 'sorpresa', brillo: 1, dir: 1 }); }
+  T.grutaDelante(R, t, { ...o, luz: 0.35 + 0.65 * lu });
 };
 
 // 5 · LA LUPA SOBRE LA GOTA (fondo local entero)
@@ -263,8 +298,6 @@ const p7 = (t) => {
   for (let k = 0; k < 4; k++) { const x0 = 40 + k * 52 + Math.sin(t * 0.4 + k) * 8; for (let y = 0; y < 150; y++) for (let i = 0; i < 12 + k * 3; i++) { const X = bi(x0 + i - y * 0.42); if (X >= 0 && X < 320 && dit(X, y) < 0.42 * (1 - y / 150)) R.pset(X, y, mz(R.pget(X, y), hex('#ffffff'), 0.4)); } }
   const LEJ = rampa('#263350', '#33446a', '#455a80', '#5a7296', '#7490ae', '#93acc4');
   for (let k = 0; k < 22; k++) { const q = h(k, 71), r = 7 + q * 5, v = (k % 2 ? 1 : -1) * (5 + q * 6), x = ((h(k, 72) * 380 + t * v) % 380 + 380) % 380 - 30, y = 12 + (k % 6) * 31 + Math.sin(t * 0.8 + k) * 4; if (x > 258 && y < 56) continue; R.disco(x, y, r, (X, Y, d2) => (d2 > 0.88 && dit(X, Y) > 0.4 ? R.pget(X, Y) : tono(LEJ, 2.8 - (X - x) / r * 1.4 - (Y - y) / r * 1.8, X, Y))); }
-  // la pared de la gota: por fuera se adivina el taller, curvado
-  for (let y = 0; y < 180; y++) for (const lado of [0, 1]) for (let i = 0; i < 46; i++) { const x = lado ? 319 - i : i, q = Math.hypot((x - 160) / 206, (y - 82) / 128) + Math.sin(y * 0.07 + t * 1.2 + lado * 2) * 0.006; if (q < 0.965) continue; if (lado && y < 50 && q < 1) continue; R.pset(x, y, q > 1.0 ? tono(rampa('#2e1a16', '#4a2a1e', '#6e3e26', '#96562e', '#c87a3a'), 1.8 + Math.sin(y * 0.09 + i * 0.05) * 1.3 + (h(x >> 1, y >> 1, 73) - 0.5) * 0.6, x, y) : q > 0.988 ? hex('#ffffff') : mz(R.pget(x, y), hex('#e4eef6'), 0.5)); }
   // Atom, en medio de la corriente: los átomos se apartan y resbalan a su alrededor
   const ap = su(tramo(t, d(0.4870), d(0.5071))), pide = su(tramo(t, d(0.5038), d(0.5273))), sue = su(tramo(t, d(0.5357), d(0.5508))) * (t < d(0.5592) ? 1 : Math.max(0, 1 - (t - d(0.5592)) / 0.12)), reb = t > d(0.5608) ? Math.exp(-(t - d(0.5608)) * 4) : 0;
   const ax = lerp(96, 142, su(tramo(t, P7, d(0.4971)))) + Math.sin(t * 1.1) * 3 - reb * 9, ay = 104 + Math.sin(t * 1.9) * 3, r = 23, L = [];

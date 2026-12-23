@@ -18,7 +18,8 @@
 // 4. la colina de hoy, cerrada: Atom llega a la verja y prueba el candado; el guarda le dice que no;
 // 5. el estudio: Atom se ajusta la cuerda, enciende el farol y va hacia la maqueta de la tierra;
 // 6. la escalera a oscuras: baja y su farol abre camino, escalón a escalón;
-// 7. sobre la maqueta: se asoma al agujero, mira a cámara con la pregunta y se descuelga;
+// 7. sobre la maqueta: se asoma al agujero, mira a cámara con la pregunta, da un paso, señala a los dos
+//    lados (el guante, siempre dentro del cristal) y se descuelga;
 // 8. el mundo en corte: una mujer de Teotihuacán y un médico chino, de espaldas, que no se conocen, y debajo de los dos
 //    el mismo mundo encendido; Atom baja por su cuerda entre ellos.
 import * as T from '/atomo/plato/escenas/in-comun.js';
@@ -173,13 +174,16 @@ const p7 = (t) => {
   const o = { camara: 'mesa', sin: ['cerebro', 'reloj', 'cesta', 'lupa'] };
   T.estudio(R, t, o);
   const M1 = T.c_tierra(R, 158, 164, t, { escala: 2, pisos: 0 }), [hx, hy] = M1.agujeros[0];
-  const cae = tramo(t, P8 - 0.95, P8 + 0.1), salta = cae > 0, sx = salta ? lerp(hx - 22, hx, Math.min(1, cae * 2.2)) : hx - 22, sue = salta ? hy + 1 - Math.sin(Math.min(1, cae * 2.2) * 3.14) * 12 + Math.max(0, cae - 0.45) * 62 : hy + 1;
+  // antes de señalar a la izquierda da un paso hacia el agujero (pasoU): el guante cabe dentro del cristal y no pisa el marco
+  const cae = tramo(t, P8 - 0.95, P8 + 0.1), salta = cae > 0, pasoU = tramo(t, c(0.63) - 0.32, c(0.63)), x7 = hx - 22 + 8 * ease(pasoU), da = pasoU > 0 && pasoU < 1, sx = salta ? lerp(x7, hx, Math.min(1, cae * 2.2)) : x7, sue = salta ? hy + 1 - Math.sin(Math.min(1, cae * 2.2) * 3.14) * 5 + Math.max(0, cae - 0.45) * 62 : hy + 1;
   const asoma = t < cuestion - 0.45, X = Math.round(sx + (asoma ? 3 + Math.sin(t * 3) : 0));
   const largo = ease(tramo(t, porque + 0.2, porque + 0.75)), y0 = 27; if (largo > 0) { const fin = lerp(y0, hy + 1, largo); for (let y = y0; y < fin; y++) { const xx = Math.round(hx + Math.sin(t * 2.6 + y * 0.07) * (salta ? 0.5 : 1.6) * (y - y0) / 40); R.pset(xx - 1, y, K); R.pset(xx + 1, y, K); R.pset(xx, y, y % 3 ? hex('#e8c888') : hex('#a07838')); } R.rect(hx - 3, y0 - 3, hx + 3, y0 + 1, K); R.rect(hx - 2, y0 - 2, hx + 2, y0, hex('#d8dce8')); R.rect(hx - 1, y0 - 1, hx + 1, y0 - 1, hex('#8a90a0')); }
-  if (salta) R.recorte([0, 0, 319, hy + 1]);
-  const izq = t > c(0.63) && t < c(0.69), der = t > c(0.69) && t < c(0.75), A = T.AT.atom(R, X, Math.round(sue), t, { s: 1.8, dir: izq || (t > cuestion - 0.45 && t < porque) ? -1 : 1, pose: salta ? 'brazos' : asoma ? 'piensa' : izq || der ? 'senala' : t > cuestion - 0.45 && t < porque ? 'saluda' : 'sostiene', cara: salta ? 'sonrisa' : asoma ? 'sorpresa' : 'normal', habla: !asoma && !salta ? 0.8 : 0 });
+  // en el salto se recorta a la boca del agujero (el recorte tiene que incluir el (0, 0): ahí monta AT.atom su sprite escalado)
+  // y lo de arriba (y < 28: el marco y la pared) se repone después, para que las chispas no lo pisen
+  const tapa = salta ? R.buf.slice(0, 28 * 320) : null; if (salta) R.recorte([0, 0, 319, hy + 1]);
+  const izq = t > c(0.63) && t < c(0.69), der = t > c(0.69) && t < c(0.75), A = T.AT.atom(R, X, Math.round(sue), t, { s: 1.8, dir: izq || (t > cuestion - 0.45 && t < porque) ? -1 : 1, pose: salta ? 'brazos' : asoma ? 'piensa' : da ? 'camina' : izq || der ? 'senala' : t > cuestion - 0.45 && t < porque ? 'saluda' : 'sostiene', cara: salta ? 'sonrisa' : asoma ? 'sorpresa' : 'normal', habla: !asoma && !salta ? 0.8 : 0 });
   cincha(A.centro, t, 1.8, 'delante'); farol(izq || der || !(asoma || t >= porque) ? A.mano1 : [A.mano[0] - (asoma ? 14 : 0), A.mano[1]], t, 0.9, 1, salta ? 999 : sue);
-  R.recorte(null);
+  R.recorte(null); if (tapa) R.buf.set(tapa);
   // la luz del farol en la boca del agujero
   brilla(hx, hy - 4, 16, 14, hex('#ffe08a'), asoma ? 0.55 : 0.3);
   if (!salta) globo(X + 2, Math.round(sue) - 37, '?', tramo(t, cuestion - 0.1, cuestion + 0.2));

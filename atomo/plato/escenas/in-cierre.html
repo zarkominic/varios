@@ -10,18 +10,19 @@
 <canvas id="lienzo"></canvas>
 <script type="module">
 // IN-CIERRE (frases 21–24). Trece planos:
-// 1. Capadocia: Atom sale por la trampilla a la luz con su farol y saca la pregunta que guardaba («question»): el «?»;
+// 1. Capadocia, desde DENTRO de la boca de la ciudad: Atom llega a la luz, deja el farol y saca la pregunta que guardaba: el «?»;
 // 2. el manantial al amanecer: una mujer de Teotihuacán llega con su cántaro; el agua brota con fuerza («water came out»);
 // 3. la tierra en corte: la misma mujer deja caer el grano, lo tapa («buried») y vuelve hecho planta («came back»);
 // 4. el lago: el sol se hunde («sank»), una pareja se calienta en la hoguera y el sol vuelve («rise»): los dos lo saludan;
-// 5. el campo: Atom busca la razón en un libro en blanco («in writing») y ve brotar lo sembrado («comes back»);
+// 5. el campo: Atom busca la razón en un libro en blanco («in writing») y ve brotar lo sembrado («comes back»), con el libro ya en el suelo;
 // 6. el mundo en corte: el sol pasa por debajo y despierta a una semilla y a una gota que esperan («wait»); Atom lo sigue;
 // 7. Teotihuacán viva, 250: el sacerdote se inclina y coge un puñado de su tierra;
 // 8. China, −210: el emperador hace el mismo gesto; la tierra se le escurre entre los dedos («everything ends»);
 // 9. EL MOMENTO: la gruta de cerca: los dos se inclinan a la vez y sus reflejos se tocan en el metal («the same metal»);
-// 10. la colina al atardecer: paseantes, una granada que cae; se baja por la tierra («beneath it»), hasta lo oscuro;
-// 11. el río a oscuras; una lucecita baja a lo lejos («waiting for someone») y la plata brilla un instante («light»);
-// 12. el estudio: Atom entra con el farol; sale el «?» en la pizarra y señala la maqueta entera («if the decision were yours»);
+// 10. la colina al atardecer, entera, con su verja y su candado («still closed»); arriba, entre los árboles («trees growing
+//     on top»), cae una granada; se baja por la tierra («beneath it»), hasta lo oscuro;
+// 11. el río a oscuras; alguien sale del palacio y baja las gradas con su farol («waiting for someone»), y lo alza en la orilla y la plata brilla un instante («light»);
+// 12. el estudio: Atom entra con el farol; sale el «?» en la pizarra, lo apoya a su lado y señala la maqueta entera («if the decision were yours»);
 // 13. la mesa: la puertecita se entreabre («open») y se cierra («closed»); Atom deja el farol y mira a cámara.
 import * as T from '/atomo/plato/escenas/in-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
@@ -77,17 +78,81 @@ const brotecito = (x, y, u, t) => { if (u <= 0) return; const H = Math.round(15 
 // una cesta de mimbre llena de tierra; (x, y): el centro de la base
 const cesta = (x, y, n = 1) => { const K = hex('#2a1810'); for (let i = -9; i <= 9; i++) { const q = Math.round(Math.sqrt(1 - (i / 9.6) ** 2) * (3 + 2 * n)); R.rect(x + i, y - 9 - q, x + i, y - 8, K); if (Math.abs(i) < 9) R.rect(x + i, y - 8 - q, x + i, y - 8, PUNADO[(i * 7 + 70) % 3 === 0 ? 1 : 0]); if (i % 3 === 0 && Math.abs(i) < 8) R.pset(x + i, y - 8 - q, PUNADO[2]); }
   R.poligono([[x - 11, y - 9], [x + 11, y - 9], [x + 8, y], [x - 8, y]], K); for (let j = 0; j < 8; j++) for (let i = -9 + (j >> 2); i <= 9 - (j >> 2); i++) R.pset(x + i, y - 8 + j, j === 0 ? hex('#f0d090') : ((i >> 1) + (j >> 1)) & 1 ? hex('#d8a858') : hex('#a87434')); };
-// una figurita lejana con su luz: silueta de alto H con el farol delante; (x, y): los pies
-const lejano = (x, y, H, t) => { const K = hex('#0c0a18'), w = Math.max(1, Math.round(H * 0.22)); if (H > 4) { R.rect(x - w, y - Math.round(H * 0.62), x + w, y - 1, K); R.disco(x, y - Math.round(H * 0.8), Math.max(1, Math.round(H * 0.26)), K); if (Math.floor(t * 4) % 2) R.pset(x - w, y, K); else R.pset(x + w, y, K); } };
+// quien baja a lo lejos con su farol (16 px), de cara a la luz, que lleva delante, a
+// la izquierda: cara, pecho y canto iluminados, y dos piernas que alternan. (x, y): los pies; alza 0–1: levanta el farol.
+const LEJ = [['..kkkkkk..', '.kHHHHHHk.', '.kPPHHHHk.', '.kPPPPHHk.', '.kPkPpHHk.', '.kPPPpHk..', '..kkPpkk..', '.kECCCcck.', '.kECCCcck.', '.kEOOOook.', '.kECCCcck.', '.kECCCcck.'], ['..kknNkk..', '...knNk...', '...knNk...', '...kkkk...'], ['.kknkkNkk.', '.knnk.kNk.', '.knk..kNNk', '.kkk...kkk']];
+const LEJP = { k: hex('#120c1e'), H: hex('#7a4a2c'), P: hex('#ffe0b0'), p: hex('#d8986a'), E: hex('#ffc878'), C: hex('#e0603c'), c: hex('#96343c'), O: hex('#ffe08a'), o: hex('#b8803a'), n: hex('#8a9ae0'), N: hex('#4a5698') };
+const lejano = (x, y, t, anda, alza) => {
+  const [cu, p0, p1] = LEJ, paso = anda && Math.floor(t * 5) % 2, g = [...cu, ...(paso ? p0 : p1)], x0 = x - 5, y0 = y - 15, bob = paso ? -1 : 0;
+  for (let i = -5; i <= 5; i++) R.pset(x + i, y + 1, LEJP.k);
+  g.forEach((f, j) => { for (let i = 0; i < 10; i++) if (f[i] !== '.') R.pset(x0 + i, y0 + j + (j < 12 ? bob : 0), LEJP[f[i]]); });
+  // el brazo, estirado hacia delante, y el farol que cuelga del puño
+  const hy = y0 + bob + 8, mx = x0 - 4, my = Math.round(hy - 2 - alza * 5);
+  for (const d of [-1, 1, 0]) R.linea(x0 + 2, hy + d, mx, my + d, d ? LEJP.k : LEJP.E); R.pset(mx, my, LEJP.P); R.pset(mx - 1, my, LEJP.k);
+  R.pset(mx, my + 1, LEJP.k); R.rect(mx - 3, my + 2, mx + 3, my + 7, LEJP.k); R.rect(mx - 2, my + 3, mx + 2, my + 6, hex('#ffb040')); R.rect(mx - 1, my + 3, mx + 1, my + 6, hex('#fff6c0'));
+  return [mx, my + 4];
+};
 
-// 1 · Capadocia: Atom sale por la trampilla con su farol; se planta al sol y saca la pregunta que se guardaba
+// 1 · Capadocia, DESDE DENTRO: la boca tallada de la ciudad subterránea, con su rueda de piedra apartada, y al otro lado el valle
+// que amanece (la llanura del decorado, en espejo y con luz de alba). Atom llega a la luz, deja el farol a su lado y saca el «?»
+const BY4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], rampa = (...c) => c.map(hex), tono = (P, v, x, y) => P[Math.max(0, Math.min(P.length - 1, Math.floor(v + BY4[((y & 3) << 2) | (x & 3)] / 16)))];
+const vn = (x, y, k) => { const X = Math.floor(x), Y = Math.floor(y), u = suave(x - X), v = suave(y - Y); return lerp(lerp(h(X, Y, k), h(X + 1, Y, k), u), lerp(h(X, Y + 1, k), h(X + 1, Y + 1, k), u), v); };
+const ROCA = rampa('#170f18', '#271a22', '#3c2829', '#573b32', '#7c563f', '#a87a54', '#d4a672', '#f6d8a2'), BARRO = rampa('#24121a', '#4e2820', '#7e4229', '#ae623a', '#d88c56', '#f6c08a');
+const BOCA = [166, 150], lejos1 = (x, y) => { const an = Math.atan2(BOCA[1] - y, x - BOCA[0]), n = (vn(an * 5 + 9, 1, 3) - 0.5) * 9; return (((Math.abs(x - BOCA[0]) / (90 + n)) ** 2.5 + (Math.max(0, BOCA[1] - y) / (116 + n)) ** 2.5) ** 0.4 - 1) * 100; };
+// una tinaja (x, y: el centro de la base; w: medio ancho; a: alto; l: la luz que le da), con el canto encendido por el lado dx
+const tinaja = (x, y, w, a, l, dx) => { for (let j = 0; j <= a; j++) { const u = j / a, m = u < 0.12 ? 0.62 : u < 0.22 ? 0.5 : 0.5 + 0.5 * Math.sin(Math.min(1, (u - 0.22) / 0.72) * 2.55), W = Math.round(w * m); for (let i = -W; i <= W; i++) { const e = i * dx / W; R.pset(x + i, y - a + j, Math.abs(i) === W || j === a || j === 0 ? ROCA[0] : u > 0.4 && u < 0.5 && (i + 40) % 4 < 2 ? BARRO[4] : tono(BARRO, l + e * 1.7 + (h(x + i, j, 5) - 0.5) * 0.7, x + i, y - a + j)); } } };
+let cueva = null; const hacerCueva = () => {
+  const b = R.nuevo().fill(NADA), prev = R.usar(b); try {
+    for (let y = 0; y < 150; y++) for (let x = 0; x < 320; x++) { const d = lejos1(x, y); if (d < 0) continue;
+      // el canto de la boca, encendido por el alba, y la pared picada que se va a lo oscuro
+      if (d < 9) { R.pset(x, y, d < 1.1 ? ROCA[7] : tono(ROCA, 6.4 - d * 0.36 + (vn(x / 3, y / 3, 11) - 0.5) * 1.8 - (((x + y * 2) % 11) < 1 ? 1 : 0), x, y)); continue; }
+      const l = Math.exp(-(d - 9) / 34), ca = (y + vn(x / 26, 2, 12) * 16) / 15, pic = ((x * 0.8 + y * (Math.floor(ca) & 1 ? 1 : -1) + Math.floor(ca) * 5 + 400) % 8) < 1.3 && h(x >> 2, y >> 2, 13) > 0.35;
+      R.pset(x, y, d < 10.4 ? ROCA[1] : tono(ROCA, 1.15 + l * 2.6 + (vn(x / 13, y / 9, 14) - 0.5) * 1.7 + (vn(x / 3.5, y / 3, 15) - 0.5) * 0.9 - (ca % 1 < 0.09 ? 1 : ca % 1 < 0.2 ? -0.4 : 0) - (pic ? 0.8 : 0), x, y)); }
+    // el suelo: losas gastadas en fuga, con la mancha de luz que entra y se abre hacia aquí
+    for (let y = 150; y < 180; y++) for (let x = 0; x < 320; x++) { const z = (y - 132) / 48, X = (x - 166) / z, f = y < 154 ? 0 : y < 160 ? 1 : y < 168 ? 2 : 3, W = 58, c = Math.floor((X + f * 31 + 900) / W), jx = (X + f * 31 + 900) % W, bor = 86 + (y - 150) * 1.7 - Math.abs(x - 166), l = Math.max(0, Math.min(1, bor / 22 + 0.25)) * (1 - (y - 150) / 60);
+      R.pset(x, y, tono(ROCA, 1.7 + l * 4.5 + (h(c, f, 16) - 0.5) * 0.9 + (vn(x / 6, y / 2, 17) - 0.5) * 1.3 - (jx * z < 1.2 || y === 154 || y === 160 || y === 168 ? 1.5 : jx * z < 2.6 || y === 155 || y === 161 || y === 169 ? -0.7 : 0) + (h(x, y, 18) < 0.012 ? 1.4 : 0), x, y)); }
+    for (let i = 0; i < 26; i++) { const x = Math.round(h(i, 1, 19) * 318), y = Math.round(153 + h(i, 2, 19) * 25), g = 1 + (h(i, 3, 19) > 0.6 ? 1 : 0); R.rect(x - g, y, x + g, y, ROCA[1]); R.rect(x - g, y - 1, x + g, y - 1, ROCA[4]); R.pset(x, y - g, ROCA[6]); }
+    // el pasillo que baja a la ciudad (izquierda): arco, peldaños y el resplandor de una lámpara al fondo
+    for (let y = 90; y < 152; y++) for (let x = 0; x < 58; x++) { const e = y < 116 ? Math.hypot((x - 28) / 22, (116 - y) / 24) : Math.abs(x - 28) / 22; if (e > 1.16) continue; if (e > 1) { R.pset(x, y, tono(ROCA, (Math.floor((y + x) / 7) & 1 ? 3.4 : 2.7) + (x > 28 ? 1 : 0) + (h(x, y, 20) - 0.5) - (e > 1.12 ? 2 : 0), x, y)); continue; }
+      const pe = Math.floor((y - 122) / 7), g = 1 - Math.hypot((x - 20) / 26, (y - 118) / 28); R.pset(x, y, y > 122 && x > 9 + (6 - pe) * 1.5 ? tono(ROCA, (y - 122) % 7 < 1 ? 6 : (y - 122) % 7 < 3 ? 4.6 : 1.6 + Math.max(0, g) * 1.6 + (vn(x / 3, y / 2, 25) - 0.5), x, y) : tono(ROCA, 0.4 + Math.max(0, g) * 4.6 + (vn(x / 4, y / 4, 26) - 0.5) * 0.9, x, y)); }
+    // la hornacina de la lámpara y la de las vasijas
+    for (const [x0, y0, w, a] of [[62, 74, 9, 17], [286, 56, 15, 19]]) for (let j = 0; j <= a; j++) for (let i = -w; i <= w; i++) { const e = j < w ? Math.hypot(i / w, (w - j) / w) : Math.abs(i) / w; if (e > 1.02) continue; R.pset(x0 + i, y0 + j, e > 0.86 ? ROCA[0] : j === a ? ROCA[5] : j > a - 3 ? ROCA[4] : tono(ROCA, 1.4 + j / a * 1.6, x0 + i, y0 + j)); }
+    tinaja(279, 73, 5, 10, 2.2, -1); tinaja(291, 73, 6, 12, 2, -1);
+    // la rueda de piedra, apartada en su ranura, picada en radios, con su agujero
+    { const X = 289, Y = 121, r = 32; for (let i = -36; i <= 30; i++) for (let j = 0; j < 3; j++) R.pset(X + i, 152 + j, mz(R.pget(X + i, 152 + j), ROCA[0], 0.75)); for (let j = -r - 1; j <= r + 1; j++) for (let i = -r - 4; i <= r + 1; i++) { const d = Math.hypot(i, j), d2 = Math.hypot(i + 4, j); if (d > r && d2 <= r + 0.4) { R.pset(X + i, Y + j, d2 > r - 0.8 ? ROCA[0] : tono(ROCA, 5.6 - (j + r) * 0.02 + (h(i, j, 21) - 0.5), X + i, Y + j)); continue; } if (d > r) continue;
+      const an = Math.atan2(j, i), ra = Math.sin(an * 26 + d * 0.2) > 0.78; R.pset(X + i, Y + j, d > r - 1.1 ? ROCA[0] : d < 4.4 ? ROCA[0] : d < 6 ? ROCA[5] : tono(ROCA, 3.7 - i * 0.042 - j * 0.012 + (vn(i / 4 + 20, j / 4 + 20, 22) - 0.5) * 1.6 - (ra ? 0.8 : 0) + (d > r - 3 ? 0.8 : 0) - (Math.abs(d - 19) < 0.6 ? 1 : 0), X + i, Y + j)); } }
+    // en el umbral, tinajas y un saco de grano a contraluz
+    tinaja(86, 153, 11, 25, 1.9, 1); tinaja(104, 154, 8, 16, 2.4, 1);
+    for (let j = 0; j < 15; j++) for (let i = -10; i <= 10; i++) { const w = j < 3 ? 4 + (j === 1 ? -1 : 0) : 6 + Math.min(4, (j - 3) * 0.9); if (Math.abs(i) > w) continue; R.pset(236 + i, 140 + j, Math.abs(i) >= w - 0.5 || j === 14 ? ROCA[0] : j === 2 ? hex('#c84a34') : tono(ROCA, 4.1 - i * 0.16 - ((i + j) % 4 === 0 ? 0.8 : 0), 236 + i, 140 + j)); }
+  } finally { R.usar(prev); } return b; };
+// el gato del umbral, de espaldas, que mira amanecer
+const GATO1 = ['.k...k..', 'kGk.kGk.', 'kGGGGGk.', 'kGgGgGk.', 'kGGGGGk.', '.kGGGk..', '.kGgGLk.', 'kGGgGGLk', 'kGGgGGLk', 'kGGGGGLk', '.kkkkkk.'];
+// el valle con más contraste y tibio, para que lo de fuera no se quede lavado
+const ROSA = hex('#ff8a70'), ALBA = (c) => { const f = (v, g, k) => Math.max(0, Math.min(255, Math.round((v - 150) * g + k))); return (0xff000000 | (f((c >> 16) & 255, 1.24, 128) << 16) | (f((c >> 8) & 255, 1.26, 140) << 8) | f(c & 255, 1.22, 152)) >>> 0; };
+let valle = null;
 const p1 = (t) => {
-  const q = { encuadre: 'llanura', camara: 'cerca', ejercito: 0 }, g = T.derinkuyu(R, t, q);
-  const u = tramo(t, 0, 1.15), cx = lerp(170, 131, u), dentro = cx > 138, y = dentro ? g.baja(cx) : lerp(160, 171, tramo(138 - cx, 0, 7));
-  const sale = tramo(t, 1.2, 1.75), coge = tramo(t, a(0.066), a(0.08));   // «hold on to»: la abraza con las dos manos
-  const pinta = () => { const r = T.AT.atom(R, cx, y, t, { s: 1.4, dir: u < 1 ? -1 : 1, pose: u < 1 ? 'sostiene' : coge > 0 ? 'brazos' : 'saluda', cara: u < 1 ? 'normal' : 'sonrisa' }); if (u < 1) farolAtom(r.mano, t, 0.8); return r; };
-  if (dentro) { pinta(); T.derinkuyuDelante(R, t, q); } else { T.derinkuyuDelante(R, t, q); T.c_gagIN(R, 106, 172, t, { tipo: 'farol', escala: 1.1 }); if (u < 1) pinta(); }
-  if (u >= 1) { if (sale > 0) { const s = suave(sale), X = lerp(lerp(98, 150, s), 129, suave(coge)), Y = lerp(lerp(150, 104, s), 112, suave(coge)) + Math.sin(t * 3) * 1.5; pregunta(X, Y, 3); if (sale < 1) for (let k = 0; k < 8; k++) R.pset(X + 7 + Math.cos(k + t * 6) * 15, Y + 10 + Math.sin(k + t * 6) * 14, hex('#ffe890')); } pinta(); }
+  cueva ??= hacerCueva(); valle ??= R.nuevo();
+  { const prev = R.usar(valle); try { T.derinkuyu(R, t, { encuadre: 'llanura', camara: 'general', ejercito: 0 }); } finally { R.usar(prev); }
+    const B = R.buf; for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const k = y * 320 + x, c0 = cueva[k]; if (c0 !== NADA) { B[k] = c0; continue; } const c1 = valle[y * 320 + 319 - x], al = 0.26 * (1 - Math.abs(y - 78) / 90), cc = ALBA(c1); B[k] = y < 98 ? mz(cc, ROSA, al) : cc; } }
+  // las guindillas y los ajos que cuelgan del canto de la boca y se mecen con el aire
+  for (const [x, y0, n, k] of [[112, 48, 8, 0], [122, 44, 6, 1], [222, 49, 7, 1], [231, 54, 9, 0]]) { const v = Math.sin(t * 1.7 + x) * 0.16; if (k) for (let j = 0; j < n; j++) R.disco(Math.round(x + v * j * 3) + (j & 1 ? 2 : -2), y0 + j * 3, 2.7, hex('#94644a')); for (let j = 0; j < n; j++) { const X = Math.round(x + v * j * 3), Y = y0 + j * 3; R.pset(X, Y - 1, ROCA[0]); if (k) { const z = j & 1 ? 2 : -2; R.rect(X + z - 1, Y - 1, X + z + 1, Y + 1, hex('#f8e8d0')); R.pset(X + z + 1, Y + 1, hex('#c8a090')); R.pset(X + z - 1, Y + 1, hex('#e0c0b0')); R.pset(X, Y - 1, hex('#8a9a54')); } else { const z = j & 1 ? 1 : -1; R.linea(X, Y, X + 3 * z, Y + 2, hex('#7a1c1c')); R.linea(X, Y + 1, X + 2 * z, Y + 3, hex('#e8432e')); R.pset(X, Y, hex('#5a7a34')); } } }
+  // la llama de la hornacina y el resplandor del pasillo, que tiemblan
+  for (let k = 0; k < 110; k++) { const an = h(k, 3, 23) * 6.283, r = Math.sqrt(h(k, 4, 23)) * 17, X = Math.round(22 + Math.cos(an) * r), Y = Math.round(110 + Math.sin(an) * r * 0.8); if (Math.hypot((X - 28) / 21, (116 - Y) / 23) < 1 || (Y >= 116 && Math.abs(X - 28) < 21)) R.pset(X, Y, mz(R.pget(X, Y), hex('#ff9a40'), (1 - r / 18) * (0.32 + 0.14 * Math.sin(t * 7 + k)))); }
+  R.rect(58, 88, 66, 90, ROCA[0]); R.rect(59, 88, 65, 89, BARRO[3]); T.a_llama(R, 62, 87, t, 0.7, { chispas: false }); for (let k = 0; k < 90; k++) { const an = h(k, 1, 23) * 6.283, r = h(k, 2, 23) * 15, p = Math.sin(t * 8 + k) * 0.5 + 0.5, X = Math.round(62 + Math.cos(an) * r), Y = Math.round(82 + Math.sin(an) * r); R.pset(X, Y, mz(R.pget(X, Y), hex('#ffb050'), (1 - r / 15) * 0.4 * (0.5 + p * 0.5))); }
+  // el gato y su cola
+  { const X = 206, Y = 154; for (let i = -2; i < 9; i++) R.pset(X + i, Y, ROCA[1]); R.dibujo(GATO1, X, Y - 11, 1, { k: ROCA[0], G: hex('#6a4a48'), g: hex('#3e2a30'), L: hex('#e8b080') }); let px = X + 7, py = Y - 2; for (let j = 0; j < 9; j++) { const an = Math.sin(t * 2.2 - j * 0.35) * 0.7; px += 1; py -= Math.max(0, Math.sin(an) + (j > 3 ? 0.7 : 0)); R.pset(px, py - 1, ROCA[0]); R.pset(px, py + 1, ROCA[0]); R.pset(px, py, hex('#6a4a48')); } }
+  // motas de polvo que flotan en la luz que entra
+  for (let k = 0; k < 34; k++) { const f = (t * 0.05 + h(k, 1, 24)) % 1, X = Math.round(96 + h(k, 2, 24) * 150 + Math.sin(t * 0.8 + k) * 6), Y = Math.round(174 - f * 84); if (Math.sin(t * 2 + k * 1.7) > -0.2) R.pset(X, Y, hex('#fff0c8')); }
+  const u = tramo(t, 0, 0.95), x = lerp(70, 120, u), y = Math.round(lerp(163, 168, u)), baja = suave(tramo(t, 0.97, 1.22)), sale = tramo(t, 1.2, 1.7), coge = tramo(t, a(0.066), a(0.08));   // «hold on to»: la abraza con las dos manos
+  // la sombra larga de Atom, que viene hacia aquí, a contraluz
+  for (let j = 0; j < 12; j++) for (let i = -9; i <= 9; i++) { const X = Math.round(x + i - j * 0.5), Y = y + j - 1; if (Math.abs(i) < 9 - j * 0.35 && Y < 180 && BY4[((Y & 3) << 2) | (X & 3)] < 13 - j) R.pset(X, Y, mz(R.pget(X, Y), ROCA[1], 0.55)); }
+  // el farol: en la mano hasta que llega; luego baja de la mano al suelo, a su derecha (uno solo en todo el plano)
+  const F = [137, 173], pin = (pose, cara) => T.AT.atom(R, x, y, t, { s: 1.4, dir: 1, pose, cara });
+  if (baja < 1) { const r = pin('sostiene', baja > 0 ? 'sonrisa' : 'normal'); if (baja <= 0) farolAtom(r.mano, t, 0.85); else T.c_gagIN(R, lerp(r.mano[0], F[0], baja), lerp(r.mano[1] + 13.5, F[1], baja), t, { tipo: 'farol', escala: 0.85 }); }
+  else { T.c_gagIN(R, F[0], F[1], t, { tipo: 'farol', escala: 0.85 });
+    if (sale > 0) { const s = suave(sale), X = lerp(lerp(128, 146, s), 110, suave(coge)), Y = lerp(lerp(150, 92, s), 112, suave(coge)) + Math.sin(t * 3) * 1.5; for (let j = -19; j <= 19; j++) for (let i = -19; i <= 19; i++) { const w = 1 - Math.hypot(i, j) / 19, px = Math.round(X + 10 + i), py = Math.round(Y + 10 + j); if (w > 0) R.pset(px, py, mz(R.pget(px, py), hex('#4a2230'), Math.min(0.62, w * 1.5) * Math.min(1, sale * 2))); } // un cerco de sombra, para que el oro se lea sobre el campo
+      pregunta(X, Y, 3); if (sale < 1) for (let k = 0; k < 10; k++) R.pset(X + 9 + Math.cos(k + t * 6) * 16, Y + 10 + Math.sin(k + t * 6) * 15, hex('#ffe890')); }
+    pin(coge > 0 ? 'brazos' : 'saluda', 'sonrisa'); }
 };
 // 2 · el manantial: la mujer llega con su cántaro, se agacha y lo llena: el agua sale de la tierra («water came out»)
 const CAUCE = [[214, 92], [212, 104], [205, 114], [196, 122], [186, 130], [176, 138], [164, 145], [146, 150]];
@@ -133,13 +198,14 @@ const enBlanco = (x, y, k) => { const K = hex('#2a1810'), T1 = hex('#8a3a2a'), P
 // 5 · el campo: Atom busca la razón en un libro en blanco («in writing»); la sembradora pasa y lo sembrado vuelve («comes back»)
 const p5 = (t) => {
   const q = { encuadre: 'semilla', camara: 'general' }; T.gruta(R, t, q);
-  const mira = t > a(0.735), br = t - a(0.79), v = tramo(t, P5, P6 + 0.4), sx = Math.round(lerp(146, 236, v));
+  const mira = t > a(0.735) + 0.32, posa = suave(tramo(t, a(0.735), a(0.735) + 0.32)), br = t - a(0.79), v = tramo(t, P5, P6 + 0.4), sx = Math.round(lerp(146, 236, v));
   { const g = Math.sin(t * 4) > 0 ? 1 : 0; R.actor(EL.mexica2IN, 58, 146, t, { dir: 1, sostiene: [76, 132 + g * 3] }); R.linea(77, 118 + g * 3, 78, 145 + g * 2, hex('#5a3420')); R.linea(76, 118 + g * 3, 77, 145 + g * 2, hex('#b8844a')); if (g) for (let k = 0; k < 5; k++) R.pset(74 + k * 2, 143 - k % 3, PUNADO[2]); }
   const r0 = R.actor(EL.teotihuacanaIN, sx, 152, t, { dir: 1, anda: true, sostiene: [sx + 20, 142 + Math.round(Math.sin(t * 5) * 3)] });
   for (let k = 0; k < 4; k++) { const e = (t * 1.1 + k * 0.25) % 1, X = Math.round(r0.mano[0] + 3 + e * (12 + k * 4)), Y = Math.round(r0.mano[1] - Math.sin(e * 3.1) * (7 + k) + e * e * 15); if (e < 0.72) { R.rect(X - 1, Y - 1, X + 2, Y + 2, hex('#2e1810')); R.rect(X, Y, X + 1, Y + 1, hex('#f8c838')); R.pset(X, Y, hex('#fff0c4')); } }
-  for (let k = 0; k < 8; k++) { const X = 142 + k * 13, Y = 166 + (k % 2) * 4, u = tramo(br, k * 0.065, k * 0.065 + 0.5); if (u > 0) brotecito(X, Y, u, t); else if (sx > X - 12) { R.rect(X - 3, Y - 1, X + 3, Y + 1, PUNADO[0]); R.rect(X - 2, Y - 2, X + 2, Y, PUNADO[1]); R.pset(X, Y - 2, hex('#f8c838')); } }
+  for (let k = 0; k < 8; k++) { const X = 156 + k * 11, Y = 164 + (k % 2) * 4, u = tramo(br, k * 0.065, k * 0.065 + 0.5); if (u > 0) brotecito(X, Y, u, t); else if (sx > X - 12) { R.rect(X - 3, Y - 1, X + 3, Y + 1, PUNADO[0]); R.rect(X - 2, Y - 2, X + 2, Y, PUNADO[1]); R.pset(X, Y - 2, hex('#f8c838')); } }
   const r = T.AT.atom(R, 100, 170, t, { s: 1.4, dir: 1, pose: mira ? (br > 0.1 ? 'brazos' : 'piensa') : 'sostiene', cara: br > 0.1 ? 'sonrisa' : mira ? 'normal' : 'triste' });
-  if (!mira) enBlanco(Math.round(r.mano[0] + 15), Math.round(r.mano[1] + 7), 1 - ((t - P5) * 0.9) % 1.25); else enBlanco(72, 178, 0);
+  // el libro no se va de su lado: lo baja de las manos al surco, delante, a su derecha, y ahí se queda, en blanco
+  enBlanco(lerp(Math.round(r.mano[0] + 15), 128, mira ? 1 : posa), Math.round(lerp(r.mano[1] + 7, 178, mira ? 1 : posa)), posa > 0 ? 0 : 1 - ((t - P5) * 0.9) % 1.25);
   T.grutaDelante(R, t, q);
 };
 // 6 · el mundo en corte: el sol pasa por debajo y despierta a lo que espera: la semilla y la gota («where things wait»)
@@ -167,38 +233,61 @@ const p7 = (t) => {
 // 8 · China, −210: el mismo gesto; la tierra se escurre entre los dedos («everything ends»); el consejero se inclina
 const p8 = (t) => {
   const q = { encuadre: 'obras', camara: 'general', hora: 'dia', crece: 0.8 }; T.qin(R, t, q);
-  const x = 146, k = suave(tramo(t, P8 + 0.6, b(0.31))) * (1 - suave(tramo(t, b(0.335), b(0.37)))), tiene = t > b(0.325), n = 1 - tramo(t, b(0.41), b(0.51)), vuelve = t > b(0.585);
-  inclina(173, -1, suave(tramo(t, b(0.55), b(0.58))), () => R.actor(EL.medicoQin2IN, 204, 173, t, { dir: -1, triste: n < 0.4 }));
+  // el emperador, a la izquierda de los del pisón (x 137–167), con el montón de tierra detrás; el consejero, a la derecha
+  const x = 100, k = suave(tramo(t, P8 + 0.6, b(0.31))) * (1 - suave(tramo(t, b(0.335), b(0.37)))), tiene = t > b(0.325), n = 1 - tramo(t, b(0.41), b(0.51)), vuelve = t > b(0.585);
+  const cx = Math.round(lerp(206, 184, tramo(t, P8, P8 + 1.4)));
+  inclina(173, -1, suave(tramo(t, b(0.55), b(0.58))), () => R.actor(EL.medicoQin2IN, cx, 173, t, { dir: -1, anda: t < P8 + 1.4, triste: n < 0.4 }));
   let m; const f = inclina(176, -1, k, () => { m = R.actor(EMP, x, 176, t, { dir: vuelve ? 1 : -1, sostiene: vuelve ? undefined : tiene && k < 0.5 ? [x - 7, 161] : [x - 7, 169], triste: n < 0.7 && !vuelve }); });
   if (tiene) { const p = f(m.mano), P = vuelve ? [x - 7, 162] : p; punado(P[0] - 2, P[1] - 3, n, t, n < 1 ? (n > 0.02 ? 1 : 0.01) : 0, 177, n < 0.98 && n > 0.02 ? 0.9 : 0); }
   T.qinDelante(R, t, q);
 };
 // 9 · EL MOMENTO: los dos se inclinan a la vez y sus reflejos se tocan
+// en el metal oscuro, la seda negra del emperador se perdía: su reflejo lleva la túnica granate, con un canto de plata
+const EMPR = { ...EMP, pal: { ...EMP.pal, J: hex('#6a78b0'), j: hex('#9aa8dc'), C: hex('#b8405a'), c: hex('#7c2a48'), R: hex('#ff7a5a'), G: hex('#ffc04a'), D: hex('#e85a4a'), L: hex('#c8584a') } };
+const cantoPlata = (x0, x1) => { const B = R.buf, N = hex('#2a2639'), C0 = B.slice(), S = hex('#a8b8d8'); for (let y = 40; y < 105; y++) for (let x = x0; x <= x1; x++) { const k = y * 320 + x; if (C0[k] === N && (C0[k - 1] !== N || C0[k + 1] !== N || C0[k + 320] !== N || C0[k - 320] !== N)) B[k] = S; } };
 const p9 = (t) => {
   const u = tramo(t, P9, P9 + 1.5), xs = Math.round(lerp(92, 114, u)), xe = Math.round(lerp(213, 191, u)), an = u > 0 && u < 1, k = suave(tramo(t, b(0.775), b(0.845))), toca = tramo(t, b(0.835), b(0.90)), oj = { sonrisa: toca > 0.2 };
   const sac = () => { let m; const f = inclina(104, 1, k, () => { m = R.actor(SAC, xs, 104, t, { dir: 1, anda: an, sostiene: [xs + 18, 91], ...oj }); }); const p = f([xs + 18, 91]); return T.a_antorchaMano(R, p[0], p[1], t); };
-  const emp = () => { let m; const f = inclina(104, -1, k, () => { m = R.actor(EMP, xe, 104, t, { dir: -1, anda: an, sostiene: [xe - 4, 89], ...oj }); }); const p = f([xe - 4, 89]); return T.a_farolMano(R, p[0], p[1], t); };
+  const emp = (quien = EMP) => { let m; const f = inclina(104, -1, k, () => { m = R.actor(quien, xe, 104, t, { dir: -1, anda: an, sostiene: [xe - 4, 89], ...oj }); }); const p = f([xe - 4, 89]); return T.a_farolMano(R, p[0], p[1], t); };
   const q = { encuadre: 'rio', camara: 'cerca', antorcha: [xs + 19 + 7 * k, 74 + 4 * k], farol: [xe - 5 - 7 * k, 97 + 3 * k] }; T.gruta(R, t, q);
-  T.reflejar(R, 98, 166, 112, t, sac, { estira: 1.25, inclina: lerp(0.12, 0.40, k), onda: 0.5 }); T.reflejar(R, 160, 224, 112, t, emp, { estira: 1.4, inclina: -lerp(0.12, 0.47, k), onda: 0.5 });
+  T.reflejar(R, xs - 34, xs + 46, 112, t, sac, { estira: 1.25, inclina: lerp(0.12, 0.40, k), onda: 0.5 }); T.reflejar(R, xe - 34, xe + 36, 112, t, () => { emp(EMPR); cantoPlata(xe - 34, xe + 36); }, { estira: 1.4, inclina: -lerp(0.12, 0.47, k), onda: 0.5 });
   // donde se tocan, la plata se enciende: un anillo que se abre y unas chispas
   if (toca > 0) { const X = 160, Y = 152; for (let z = 0; z < 2; z++) { const e = toca * 1.5 - z * 0.35; if (e > 0 && e < 1.2) for (let k = 0; k < 220; k++) { const an = k / 220 * 6.283, px = Math.round(X + Math.cos(an) * e * 70), py = Math.round(Y + Math.sin(an) * e * 16); if (py > 113 && py < 180) R.pset(px, py, mz(R.pget(px, py), hex('#ffffff'), Math.max(0, 1 - e * 0.75))); } }
     for (let k = 0; k < 7; k++) { const p = Math.sin(t * 4 + k * 1.9); if (p > 0.2) { const px = X + (h(k, 1, 9) - 0.5) * 30, py = Y + (h(k, 2, 9) - 0.5) * 16; R.pset(px, py, hex('#ffffff')); if (p > 0.7) for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) R.pset(px + i, py + j, hex('#fff0b0')); } } }
   sac(); emp();
   T.grutaDelante(R, t, q);
 };
-// 10 · la colina al atardecer: los paseantes, la granada que cae; Atom señala la tierra y se baja por ella
+// 10 · la colina al atardecer, entera: los paseantes y Atom ante la verja, con el candado que brilla («still closed»); luego,
+// arriba («trees growing on top»), la granada que cae; Atom señala la tierra y se baja por ella
+const C10 = c(0.262); let colA = null;
 const p10 = (t) => {
-  const baja = suave(tramo(t, c(0.30), c(0.53))), q = { encuadre: 'hoy', camara: 'cerca', hora: 'ocaso', baja, brillo: 0.12 * tramo(t, c(0.49), c(0.54)) }, g = T.colina(R, t, q), cam = g.cam ?? 360 * baja;
+  const e = tramo(t, C10, C10 + 0.35); if (e <= 0) return p10a(t); p10b(t); if (e >= 1) return;
+  colA ??= R.nuevo(); const prev = R.usar(colA); try { p10a(t); } finally { R.usar(prev); } const B = R.buf; for (let i = 0; i < 57600; i++) B[i] = mz(colA[i], B[i], e);
+};
+const p10a = (t) => {
+  const q = { encuadre: 'hoy', camara: 'general', hora: 'ocaso' }, v = tramo(t, P10 - 0.2, C10 + 0.4), K = hex('#1a1420'); T.colina(R, t, q);
+  R.actor(EL.paseanteIN, Math.round(lerp(42, 88, v)), 164, t, { dir: 1, anda: true, habla: Math.sin(t * 7) > 0.2 }); R.actor(EL.paseante2IN, Math.round(lerp(20, 66, v)), 166, t, { dir: 1, anda: true, sonrisa: true });
+  T.colinaDelante(R, t, q);
+  // Atom llega a la verja y señala el candado, que da un destello: sigue cerrada
+  const u = tramo(t, P10, P10 + 1.3), x = lerp(196, 226, u), cie = tramo(t, c(0.20), c(0.262));
+  for (let i = -8; i <= 8; i++) R.pset(x + i, 176, K);
+  T.AT.atom(R, x, 176, t, { s: 1.4, dir: 1, pose: u < 1 ? 'camina' : 'senala', cara: cie > 0 ? 'sorpresa' : 'normal' });
+  const br = Math.max(cie > 0 ? 1 - cie : 0, tramo(t, P10 + 1.3, P10 + 1.7) * 0.45); if (br > 0.05) { for (let j = -11; j <= 11; j++) for (let i = -13; i <= 13; i++) { const d = 1 - Math.hypot(i / 13, j / 11); if (d > 0) R.pset(250 + i, 160 + j, mz(R.pget(250 + i, 160 + j), hex('#ffe890'), d * br * 0.8)); } for (let k = -7; k <= 7; k++) if (Math.abs(k) <= 7 * br) { R.pset(253 + k, 156, 0xffffffff); R.pset(253, 156 + k, 0xffffffff); } }
+  // luciérnagas al pie de la colina
+  for (let k = 0; k < 16; k++) { const p = Math.sin(t * 2.4 + k * 2.1); if (p > 0) { const X = Math.round(h(k, 1, 31) * 300 + 10 + Math.sin(t + k) * 6), Y = Math.round(128 + h(k, 2, 31) * 26 + Math.cos(t * 1.3 + k) * 3); R.pset(X, Y, p > 0.5 ? hex('#fff6a0') : hex('#c8c050')); } }
+};
+const p10b = (t) => {
+  const baja = suave(tramo(t, c(0.345), c(0.548))), q = { encuadre: 'hoy', camara: 'cerca', hora: 'ocaso', baja, brillo: 0.12 * tramo(t, c(0.49), c(0.54)) }, g = T.colina(R, t, q), cam = g.cam ?? 360 * baja;
   // a oscuras, los reflejos del río no son rayas blancas (parecían las de una carretera): plata apagada que ondula
   { const B = R.buf, y0 = Math.max(0, Math.round(466 - cam)); for (let y = y0; y < 180; y++) for (let x = 90; x < 300; x++) { const k = y * 320 + x, q = B[k], lu = (q & 255) + ((q >> 8) & 255) + ((q >> 16) & 255); if (lu > 640) { B[k] = B[k - 320]; const Y = y + Math.round(Math.sin(x * 0.35 + t * 2.5) * 1.4); if (Y < 180 && Y > y0) B[Y * 320 + x] = hex('#8494b2'); } } }
   if (cam < 190) { const v = tramo(t, P10, c(0.42)), y = 160 - cam;
     R.actor(EL.paseanteIN, Math.round(lerp(76, 140, v)), y, t, { dir: 1, anda: true, habla: Math.sin(t * 7) > 0.2 }); R.actor(EL.paseante2IN, Math.round(lerp(54, 118, v)), y + 2, t, { dir: 1, anda: true, sonrisa: true });
-    const f0 = c(0.10), e = t - f0, bote = e < 0.45 ? 0 : tramo(e, 0.45, 1.1), fx = e < 0 ? 244 : lerp(244, 224, bote), fy = e < 0 ? 113 : e < 0.45 ? 113 + 48 * (e / 0.45) ** 2 : 161 - Math.abs(Math.sin(bote * 9.4)) * 9 * (1 - bote);
+    const f0 = c(0.30), e = t - f0, bote = e < 0.45 ? 0 : tramo(e, 0.45, 1.1), fx = e < 0 ? 244 : lerp(244, 224, bote), fy = e < 0 ? 113 : e < 0.45 ? 113 + 48 * (e / 0.45) ** 2 : 161 - Math.abs(Math.sin(bote * 9.4)) * 9 * (1 - bote);
     if (e > 0) { R.disco(fx, fy - cam - 1, 3, hex('#3a0c14')); R.disco(fx, fy - cam - 1, 2, hex('#e0303a')); R.pset(fx - 1, fy - cam - 2, hex('#ffb0a0')); R.pset(fx, fy - cam - 5, hex('#5a8a3a')); }
-    T.AT.atom(R, 206, y + 3, t, { s: 1.4, dir: t < c(0.24) ? 1 : -1, pose: t < c(0.24) ? (e > 0 && e < 1.2 ? 'brazos' : 'quieto') : 'senala', cara: e > 0 && e < 0.9 ? 'sorpresa' : 'normal' }); }
+    T.AT.atom(R, 206, y + 3, t, { s: 1.4, dir: t < c(0.375) ? 1 : -1, pose: t < c(0.375) ? (e > 0 && e < 1.2 ? 'brazos' : 'quieto') : 'senala', cara: e > 0 && e < 0.9 ? 'sorpresa' : 'normal' }); }
   T.colinaDelante(R, t, q);
 };
-// 11 · el río a oscuras: un filo de brillo lo recorre («the silver rivers») y, a lo lejos, baja alguien con una luz; al llegar
+// 11 · el río a oscuras: un filo de brillo lo recorre («the silver rivers») y, a lo lejos, sale alguien del palacio con una luz y baja; al llegar
 // a la orilla («light»), toda la plata brilla un instante
 let claro = null;
 const p11 = (t) => {
@@ -207,10 +296,12 @@ const p11 = (t) => {
   T.qin(R, t, { ...q, oscuro: 0.86 });
   // el filo del río a oscuras: del blanco del decorado a una plata apagada que respira y corre
   { const B = R.buf; for (const [y0, y1] of [[119, 124], [154, 160]]) for (let y = y0; y <= y1; y++) for (let x = 0; x < 320; x++) { const k = y * 320 + x, c0 = B[k], lu = (c0 & 255) + ((c0 >> 8) & 255) + ((c0 >> 16) & 255); if (lu > 520 && x > 26 && x < 292) B[k] = mz(hex('#26304e'), hex('#a8bcd8'), 0.35 + 0.35 * Math.sin(x * 0.05 - t * 2.2 + y)); } }
-  const v = tramo(t, c(0.70), c(0.955)), lx = Math.round(lerp(196, 168, v) + Math.sin(v * 9) * 4), ly = Math.round(lerp(96, 119, v)), H = lerp(3, 13, v), en = tramo(t, c(0.70), c(0.74)), rl = lerp(12, 62, v) * en;
+  const v = tramo(t, c(0.70), c(0.955)), lx = Math.round(lerp(216, 168, v)), ly = Math.round(119 - 7 * tramo(lx, 185, 188) - 8 * tramo(lx, 192, 195)), H = 16,   // sale por la puerta del palacio, baja sus dos gradas y llega a la orilla
+     en = tramo(t, c(0.70), c(0.74)), rl = lerp(12, 62, v) * en;
   const br = tramo(t, c(0.60), c(0.80)), bx = lerp(-40, 360, br), fl = suave(tramo(t, c(0.945), c(0.985))) * (1 - 0.45 * tramo(t, c(1), P12 + 0.35)), B = R.buf, D = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const rio = y > 120 && y < 158 ? 1 : 0; let w = rl > 1 ? Math.max(0, 1 - Math.hypot(x - lx, (y - ly + H * 0.4) * 1.25) / rl) * 1.1 : 0; if (rio) { w = Math.max(w, Math.max(0, 1 - Math.abs(x - bx - (y - 138) * 0.8) / 34) * 0.85, rl > 1 ? Math.max(0, 1 - Math.abs(x - lx - Math.sin(y * 0.9 + t * 3) * (1 + (y - 120) * 0.08)) / (4 + v * 9 + (y - 120) * 0.1)) * (0.55 + 0.35 * Math.sin(y * 1.3 - t * 5)) * en : 0, fl); } else w = Math.max(w, fl * 0.42); if (w <= 0.02) continue; const k = y * 320 + x; w = Math.min(1, Math.round((w + (D[((y & 3) << 2) | (x & 3)] / 16 - 0.5) * 0.16) * 8) / 8); if (w > 0) B[k] = mz(B[k], claro[k], w); }
-  if (en > 0) { lejano(lx + 2, ly, Math.round(H), t); const gx = lx - Math.round(H * 0.35), gy = ly - Math.round(H * 0.45), r = 1.4 + v * 2; R.disco(gx, gy, r + 1, hex('#e8902a')); R.disco(gx, gy, r, hex('#fff0a0')); for (let k = 0; k < 8; k++) { const an = k / 8 * 6.283 + t, L = r + 3 + Math.sin(t * 9 + k) * 1; R.pset(gx + Math.cos(an) * L, gy + Math.sin(an) * L, hex('#ffc860')); } }
+  if (en > 0) { const antes = en < 1 ? B.slice() : null, [gx, gy] = lejano(lx + 3, ly, t, v < 1, suave(tramo(t, c(0.955), c(0.985)))), r = 4; for (let k = 0; k < 8; k++) { const an = k / 8 * 6.283 + t * 0.6, L = r + 3 + Math.sin(t * 9 + k); R.pset(gx + Math.cos(an) * L, gy + Math.sin(an) * L, hex('#ffc860')); }
+    if (antes) for (let y = 70; y < 125; y++) for (let x = 185; x < 240; x++) { const k = y * 320 + x; if (B[k] !== antes[k]) B[k] = mz(antes[k], B[k], en); } }
   if (fl > 0.2) for (let k = 0; k < 16; k++) { const p = Math.sin(t * 6 + k * 2.3); if (p < 0.3) continue; const X = Math.round(h(k, 1, 11) * 300 + 10), Y = Math.round(124 + h(k, 2, 11) * 30); for (let z = -3; z <= 3; z++) { R.pset(X + z, Y, hex('#ffffff')); if (Math.abs(z) < 3) R.pset(X, Y + z, hex('#ffffff')); } }
   T.qinDelante(R, t, { ...q, oscuro: 1 });
 };
@@ -221,9 +312,10 @@ const p12 = (t) => {
     const n = 7 * 6 * esc; for (let j = 0; j < 42; j++) for (let i = 0; i < 36; i++) { if (j > n || TIZA_Q[Math.floor(j / 6)][Math.floor(i / 6)] !== '#') continue; const g = h(i, j, 21); if (g > 0.07) R.pset(121 + i, 38 + j, g > 0.35 ? hex('#fff4c8') : hex('#d8d8b8')); }
     if (esc > 0 && esc < 1) for (let k = 0; k < 14; k++) R.pset(124 + h(k, 1, 22) * 30, 40 + n + ((t * 30 + k * 7) % 22), hex('#d8d8b8')); } };
   T.estudio(R, t, q); const m = T.c_tierra(R, 212, 134, t, { pisos: 4, puertecita: 1 });
-  const u = tramo(t, P12, d(0.10)), x = lerp(78, 128, u), tuya = t > d(0.27);
+  const u = tramo(t, P12, d(0.10)), x = lerp(78, 128, u), tuya = t > d(0.27), posa = tuya ? 1 : suave(tramo(t, d(0.27) - 0.22, d(0.27)));
   const r = T.AT.atom(R, x, 162, t, { s: 1.4, dir: 1, pose: u < 1 ? 'camina' : tuya ? 'senala' : 'sostiene', cara: 'sonrisa', habla: t > d(0) && t < d(0.33) ? 1 : 0 });
-  if (!tuya) farolAtom(r.mano, t, 1, { halo: true }); else T.c_gagIN(R, 108, 164, t, { tipo: 'farol', escala: 1 });
+  // el farol, siempre a su derecha: en la mano hasta que lo apoya, delante, justo debajo de donde lo llevaba
+  if (!posa) farolAtom(r.mano, t, 0.85, { halo: true }); else T.c_gagIN(R, lerp(r.mano[0], 141, posa), lerp(r.mano[1] + 13.5, 171, posa) - Math.sin(posa * Math.PI) * 2, t, { tipo: 'farol', escala: 0.85 });
   T.estudioDelante(R, t, q);
 };
 // 13 · la mesa: la puertecita se abre («open») y se cierra («closed»); Atom deja el farol al lado, encendido, y mira a cámara
@@ -242,7 +334,7 @@ const p13 = (t) => {
 };
 const año = (t) => t >= P7 && t < P8 ? 250 : t >= P8 && t < P9 ? -210 : t >= P10 && t < P11 ? 2020 : null;
 const efectos = [
-  [0.15, 'pasos', { n: 3 }], [1.25, 'pop'], [a(0.066), 'aldea', { k: 2 }],
+  [0.15, 'pasos', { n: 3 }], [1.2, 'pop'], [a(0.066), 'aldea', { k: 2 }],
   [P2 + 0.2, 'pajaros', { n: 3 }], [a(0.236), 'burbujas', { dur: 1.6 }],
   [a(0.334), 'chof'], [a(0.375), 'aldea', { k: 0 }], [a(0.42), 'aldea', { k: 4 }],
   [a(0.507), 'rafaga'], [a(0.60), 'pajaros', { n: 4 }],
@@ -251,7 +343,7 @@ const efectos = [
   [P7 + 0.2, 'pasos', { n: 4 }], [b(0.125), 'golpecito'],
   [b(0.32), 'golpecito'], [b(0.42), 'lluvia', { dur: 1.6 }], [b(0.55), 'viento', { dur: 1.5 }],
   [P9 + 0.1, 'pasos', { n: 4 }], [b(0.838), 'campana'], [b(0.90), 'brillo'],
-  [c(0.135), 'toc'], [c(0.33), 'viento', { dur: 2.5 }],
+  [c(0.20), 'cerrojo'], [c(0.335), 'toc'], [c(0.36), 'viento', { dur: 2.3 }],
   [c(0.61), 'ola'], [c(0.80), 'pasos', { n: 5 }], [c(0.95), 'brillo'],
   [d(0.03), 'lapiz'], [d(0.27), 'toc'],
   [d(0.46), 'puerta'], [d(0.67), 'cerrojo'], [d(0.785), 'toc'],

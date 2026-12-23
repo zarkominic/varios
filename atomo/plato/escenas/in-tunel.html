@@ -10,17 +10,21 @@
 <canvas id="lienzo"></canvas>
 <script type="module">
 // IN-TUNEL (frases 4–6), 2003, cartela «2003». Once planos:
-// 1. la tormenta de noche sobre la Ciudadela: el vigilante corre con su farol, un rayo cae en «hit», y el charco que hay
-//    delante del templo se vacía de golpe: el suelo se ha hundido;
-// 2. la mañana: Gómez y su equipo llegan al agujero; tira una piedra y Atom escucha cuánto tarda; señala el templo;
-// 3. el pozo en corte: a Gómez lo bajan a tirones; GAG 1: Atom baja en la misma cuerda girando como una peonza;
-// 4. el fondo: enciende la linterna y descubre las piedras enormes a un lado y al otro; Atom aterriza mareado;
+// 1. la tormenta de noche sobre la Ciudadela: el vigilante corre con su farol, el viento arrastra dos hojas y una rama, un
+//    rayo cae en «hit», y el charco que hay delante del templo se vacía de golpe: el suelo se ha hundido;
+// 2. la mañana: Gómez y su equipo llegan al agujero; tira una piedra y Atom escucha cuánto tarda: abajo salta el agua, sube
+//    el polvo y se sueltan terrones del borde; Gómez señala el templo;
+// 3. el pozo en corte: arriba, los tres compañeros sueltan soga mano a mano; Gómez baja a tirones, colgado del arnés del pecho
+//    y agarrado a la soga; GAG 1: Atom baja en la misma soga girando como una peonza;
+// 4. el fondo: Gómez llega colgado de la soga, se suelta, enciende la linterna y descubre las piedras enormes a un lado y al
+//    otro; Atom aterriza mareado por la misma soga;
 // 5. el túnel en corte: hacia el 250 lo llenan de piedras; en «emptying» pasan los años y el equipo lo vacía;
 // 6. la pared: la mano de Gómez acerca la linterna y el polvo mineral empieza a brillar;
 // 7. EL ASOMBRO: Atom apaga su farol y la bóveda se enciende como un cielo de estrellas;
 // 8. el final: Gómez se asoma y su linterna recorre el paisaje en miniatura, las montañas y los valles;
 // 9. a ras del paisaje: el mercurio llena los lagos y corre por los ríos; la mano enorme de Gómez los señala;
-// 10. Teotihuacán viva: llega una litera, se abre la cortina y no hay nadie dentro; nadie sabe cómo se llamaba la ciudad;
+// 10. Teotihuacán viva: llega una litera por la izquierda y Atom se acerca por la derecha; se abre la cortina y no hay nadie
+//    dentro; nadie sabe cómo se llamaba la ciudad;
 // 11. hacia 1400: dos mexicas llegan por la calzada en ruinas, se quedan mirando y le ponen nombre.
 import * as T from '/atomo/plato/escenas/in-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
@@ -48,6 +52,22 @@ const globo = (x, y, icono, u, c = '#c8303a') => { if (u <= 0) return; const e =
   R.rect(X - w + 2, y0, X + w - 2, y - 3, K); R.rect(X - w, y0 + 2, X + w, y - 5, K); R.rect(X - w + 2, y0 + 1, X + w - 2, y - 4, hex('#fbf6e8')); R.rect(X - w + 1, y0 + 2, X + w - 1, y - 5, hex('#fbf6e8')); R.rect(X - w + 2, y - 5, X + w - 2, y - 4, hex('#dcd2bc'));
   R.rect(X - 2, y - 3, X + 2, y - 3, K); R.rect(X - 1, y - 4, X + 1, y - 3, hex('#dcd2bc')); R.rect(X - 1, y - 2, X + 1, y - 2, K); R.pset(X, y - 2, hex('#dcd2bc')); R.pset(X, y - 1, K); if (h >= 15) R.icono(icono, X - (icono === '!' ? 1 : 2), y0 + 4, hex(c), hex('#e8dcc4')); };
 
+// una soga trenzada de 3 px con su filo, de (x0, y0) a (x1, y1); o.fase la hace correr, o.w 0 la deja en 1 px con filo; o.penumbra la esconde
+// arriba, para que las cifras del año queden sobre un fondo tranquilo
+const SOGA = ['#6a4422', '#a87840', '#dcb470', '#f8e0a8'].map((h) => hex(h));
+const soga = (x0, y0, x1, y1, o = {}) => { const dx = x1 - x0, dy = y1 - y0, tumba = Math.abs(dx) > Math.abs(dy), n = Math.max(1, Math.round(Math.max(Math.abs(dx), Math.abs(dy)))), w = o.w ?? 1, f0 = o.fase ?? 0; for (const filo of [1, 0]) for (let k = 0; k <= n; k++) { const u = k / n, X = Math.round(x0 + dx * u + (tumba ? 0 : Math.sin(u * Math.PI) * (o.comba ?? 0))), Y = Math.round(y0 + dy * u + (tumba ? Math.sin(u * Math.PI) * (o.comba ?? 0) : 0));
+  for (let i = -w - filo; i <= w + filo; i++) { const m = (((k + i * 1.2 - f0) / 1.4) % 4 + 4) % 4, c = filo ? K : SOGA[Math.floor(m)]; if (o.penumbra && (Y - 14) / 20 < tr4(X + i, Y)) continue; if (tumba) R.pset(X, Y + i, c); else R.pset(X + i, Y, c); } } };
+// Gómez colgado: el arnés naranja cruzado en el pecho (Z) y las piernas sueltas, que se balancean (dos posturas)
+const TORSO = ['...kkCWWWCkk...', '..kCZCWoWCZCk..', '.kCkZCWoWCZkCk.', '.kCkCZWoWZCkCk.', '.kCkCCZZZCCkCk.', '.kSkZZZZZZZkSk.', '..kkCCFFFCCkk..'];
+const PIERNAS = [['..kcZFFFFFZck..', '...kkFFkkFFkk..', '....kFFk.kFFk..', '....kFfk.kFFk..', '....kFfk..kFFk.', '....knnnk.knnnk', '....kNNNk.kNNNk', '.....kkk...kkk.'], ['..kcZFFFFFZck..', '...kkFFkkFFkk..', '....kFFkkFFk...', '...kFFk.kFFk...', '...kFfk.kFfk...', '..knnnk.knnnk..', '..kNNNk.kNNNk..', '...kkk...kkk...']];
+const COLGADO = PIERNAS.map((q) => ({ ...EL.gomezIN, cuerpo: [...TORSO, ...q], pal: { ...EL.gomezIN.pal, Z: hex('#e0502c'), F: hex('#7c7c92'), f: hex('#565668'), n: hex('#a06a3c'), N: hex('#6a4426') } }));
+// cuelga de la soga que baja de (x0, y0): x, su izquierda; yg, sus pies. La soga pasa junto a la cara, por la mano, y acaba en el pecho
+const cuelga = (t, x, yg, x0, y0, o = {}) => { const yC = yg - 13, hx = x + 16, hy = yC - 4; soga(x0, y0, hx, hy, { fase: o.fase ?? 0, penumbra: o.penumbra });
+  const m = R.actor(COLGADO[Math.sin(t * 3.1) > 0.1 ? 0 : 1], x, yg, t, { dir: 1, quieto: true, sostiene: [hx, hy], sorpresa: o.sorpresa }).mano;
+  soga(m[0], m[1] + 3, x + 14, yC + 3, { w: 0 }); soga(x + 14, yC + 3, x + 8, yC + 4, { w: 0 }); R.rect(x + 6, yC + 3, x + 9, yC + 6, K); R.rect(x + 7, yC + 4, x + 8, yC + 5, hex('#e8ecf4')); };
+// las hojas que se lleva el viento, en cuatro posturas: abierta, alabeada, enrollada y doblada
+const HOJA = [['..kkkkkkkk', '.kBBBBBBBk', '.kBggggBBk', 'kBBBBBBBk.', 'kBgggggBk.', 'kBBBBBssk.', 'kkkkkkkkk.'], ['.kkk......', 'kBBBkkk...', 'kBggBBBkk.', 'kBBBggBBBk', '.kkBBBgBsk', '...kkBBsk.', '.....kkk..'], ['...kkkkk..', '..kBBBBBkk', '.kBggBBBBk', '.kBBBkkBsk', 'kBgBk..kk.', 'kBssk.....', '.kkk......'], ['..kkkkkkk.', '.kBBBksssk', '.kBgBksgsk', 'kBBBkssssk', 'kBgBksgsk.', 'kBBBkkssk.', 'kkkkk.kkk.']];
+
 const a = (f) => en('lluvia', f), b = (f) => en('estrellas', f), c = (f) => en('paisaje', f);
 const P2 = a(0.2595), P3 = a(0.506), P4 = a(0.744), P5 = b(-0.008), P6 = b(0.379), P7 = b(0.673), P8 = c(-0.008), P9 = c(0.212), P10 = c(0.4745), P11 = c(0.743);
 const rayo = a(0.143), hunde = a(0.215), agujero = a(0.304), serpiente = a(0.427), ata = a(0.585), baja = a(0.665), toca = a(0.784), luzOn = a(0.809), lado1 = a(0.888), lado2 = a(0.956);
@@ -67,14 +87,20 @@ const p1 = (t) => {
   // la noche: todo azul, salvo en el relámpago
   T.tinte(R, 0, 179, [14, 18, 46], 0.36 * (1 - claro * 0.8));
   brilla(44, 131, 38, 20, hex('#ffc060'), 0.6); R.rect(43, 128, 45, 130, hex('#fff0b0'));
-  // el vigilante corre a la caseta con su farol; el viento se lleva unos papeles
+  // el viento se lleva dos hojas, que giran por encima de las cabezas, y una rama rota que rueda por la hierba
+  const lz = claro * 0.45;
+  for (let k = 0; k < 2; k++) { const q = ((t - 1.1) * 0.27 + k * 0.52) % 1; if (q < 0) continue; const X = Math.round(326 - q * 350 + Math.sin(q * 17 + k) * 7), Y = Math.round(113 + k * 9 + Math.sin(q * 13 + k * 2.4) * 9), g = HOJA[Math.floor(t * 5.5 + k * 2) % 4], cB = mez(hex('#aab4d2'), BL, lz), cS = mez(hex('#717ca4'), BL, lz);
+    for (let i = -6; i <= 6; i++) for (let j2 = -1; j2 <= 1; j2++) if (Math.hypot(i / 6, j2 / 1.6) < 1 && (i + j2) & 1) R.pset(X + i, 146 + k * 4 + j2, mez(R.pget(X + i, 146 + k * 4 + j2), K, 0.6)); R.dibujo(g, X - 5, Y - 3, 1, { k: K, B: cB, s: cS, g: hex('#525d86') }); }
+  { const q = ((t - 0.4) * 0.3) % 1, X = 330 - q * 350, bo = Math.abs(Math.sin(q * 19)) * 7, Y = 144 - bo, an0 = -t * 7, pt = (r, d) => [Math.round(X + Math.cos(an0 + d) * r), Math.round(Y + Math.sin(an0 + d) * r * 0.8)];
+    for (let i = -7; i <= 7; i++) if (i & 1) R.pset(Math.round(X) + i, 150, mez(R.pget(Math.round(X) + i, 150), K, 0.6)); const p0 = pt(9, 0), p1b = pt(9, 3.14); for (const d of [-1, 0, 1]) { R.linea(p0[0], p0[1] + d, p1b[0], p1b[1] + d, K); R.linea(p0[0] + d, p0[1], p1b[0] + d, p1b[1], K); } R.linea(p0[0], p0[1], p1b[0], p1b[1], hex('#7a5c48'));
+    for (const [r2, d] of [[8, 0.5], [9, -0.35], [6, 2.6], [5, -0.8]]) { const [hx, hy] = pt(r2, d); R.disco(hx, hy, 2.4, K); R.disco(hx, hy, 1.4, mez(hex('#3f7a4c'), BL, lz * 0.3)); R.pset(hx, hy - 1, mez(hex('#74a86a'), BL, lz * 0.3)); } }
+  // el vigilante corre a la caseta con su farol
   const [xv, an] = paseo(t, 1.3, hunde - 0.9, 296, 172), susto = t > hunde;
   const [xa, an2] = paseo(t, 1.6, rayo + 0.4, -20, 84);
   brilla(xv - 4, 152, 34, 26, hex('#ffc860'), 0.6);
   const g = R.actor(EL.ayudante3IN, xv, 164, t, { dir: -1, anda: an, sorpresa: susto, sostiene: true }); farol([g.mano[0], g.mano[1]], t, 0.62, 1, 165);
   brilla(xa + 8, 160, 30, 24, hex('#ffc860'), 0.55);
   const A = T.AT.atom(R, xa, 169, t, { dir: 1, s: 1.2, pose: an2 ? 'camina' : susto ? 'brazos' : 'sostiene', cara: susto || (t > rayo && t < rayo + 1) ? 'sorpresa' : 'normal' }); farol(susto && !an2 ? A.mano1 : A.mano, t, 0.62, 1, 170);
-  for (let k = 0; k < 3; k++) { const q = ((t - 1.3) * 0.42 + k * 0.33) % 1, X = Math.round(300 - q * 330), Y = Math.round(118 + Math.sin(q * 11 + k * 2) * 12 + k * 6), f = Math.floor(t * 9 + k) % 2; R.rect(X - 3, Y - (f ? 2 : 1), X + 3, Y + (f ? 1 : 2), K); R.rect(X - 2, Y - (f ? 1 : 0), X + 2, Y + (f ? 0 : 1), hex('#d8dce8')); }
   // los terrones y la salpicadura del hundimiento
   const s = tramo(t, hunde + 0.1, hunde + 0.95); if (s > 0 && s < 1) for (let k = 0; k < 16; k++) { const an3 = azar(k) * 6.28, d = 8 + s * 22 * azar(k, 3), X = 145 + Math.cos(an3) * d, Y = cy + Math.sin(an3) * d * 0.35 - Math.sin(s * 3.14) * (6 + azar(k, 5) * 14); R.rect(Math.round(X), Math.round(Y), Math.round(X) + 1, Math.round(Y) + 1, k % 2 ? hex('#a8bcd4') : hex('#6e5038')); }
   T.teotihuacanDelante(R, td, { ...o, sombra: false });
@@ -91,7 +117,15 @@ const p2 = (t) => {
   for (let k = 0; k < 3; k++) for (let q = 0; q < 6.3; q += 0.16) R.pset(Math.round(c2[0] - 1 + Math.cos(q) * (4 - k * 0.6)), Math.round(c2[1] + 3 + Math.sin(q) * (5 - k * 0.6)), k === 0 ? K : Math.floor(q * 5) % 2 ? hex('#e0c080') : hex('#a07838'));
   R.actor(EL.gomezIN, xg, 148, t, { dir: -1, anda: ag, sorpresa: t > llega && t < tira - 0.2, sostiene: t > tira - 0.2 && vuelo <= 0, dedo: templo, habla: templo && Math.sin(t * 9) > 0 });
   if (t > tira - 0.2 && vuelo < 1) { const X = lerp(168, 118, vuelo), Y = lerp(132, 142, vuelo) - Math.sin(vuelo * 3.14) * 22; R.disco(Math.round(X), Math.round(Y), 2.4, K); R.disco(Math.round(X), Math.round(Y), 1.4, hex('#c8ccd4')); }
-  const oye = tramo(t, tira + 1.25, tira + 1.8); if (oye > 0 && oye < 1) for (const w of [0, 0.3]) { const q = oye - w; if (q > 0) for (let an = 0; an < 6.28; an += 0.09) if (Math.floor(an * 6) % 2) R.pset(Math.round(115 + Math.cos(an) * (6 + q * 34)), Math.round(137 + Math.sin(an) * (3 + q * 12)), hex('#fff4d0')); }
+  // la piedra se hunde en lo oscuro; abajo da en el agua: un brillo que se abre, el polvo que sube y terrones del borde
+  const oye = tramo(t, tira + 1.25, tira + 1.8), dentro = (x, y) => Math.hypot((x - 115) / 43, (y - 136) / 15.5) < 1, cae = tramo(t, tira + 0.55, tira + 0.95);
+  if (vuelo >= 1 && cae < 1) { const Y = Math.round(142 + cae * cae * 9); for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (dentro(118 + i, Y + j) && (cae < 0.6 || !(i || j))) R.pset(118 + i, Y + j, mez(hex('#a8acb4'), hex('#1a120e'), cae)); }
+  const da = t - tira - 1.25; if (da > 0 && da < 2.6) {
+    for (let y = 141; y <= 151; y++) for (let x = 84; x <= 148; x++) { if (!dentro(x, y)) continue; const d = Math.hypot((x - 116) / 2.9, y - 146.5), r = da * 6.5; if (d < 9 && Math.abs(d - r) < 0.75 && da < 1.3 || Math.abs(d - r + 3) < 0.6 && da > 0.45 && da < 1.6) if (Math.sin(x * 0.55 + y * 2.1 + t * 6) > -0.35) R.pset(x, y, mez(R.pget(x, y), hex(da < 0.35 ? '#a8c4d4' : '#6e8ea0'), 0.7 * (1 - da / 1.6))); }
+    // el polvo: nubecillas tramadas que suben desde el fondo y se deshacen al salir
+    for (let k = 0; k < 11; k++) { const u = tramo(da, k * 0.05, 1.5 + azar(k, 7) * 0.9); if (u <= 0 || u >= 1) continue; const cx = 115 + (azar(k) - 0.5) * 46 * (0.5 + u * 0.7) + Math.sin(u * 4 + k) * 2, cy = 146 - (1 - (1 - u) * (1 - u)) * (19 + azar(k, 2) * 15), r = 3 + u * 6;
+      for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let x = Math.floor(cx - r); x <= cx + r; x++) { const g = (1 - Math.hypot(x - cx, (y - cy) * 1.3) / r) * (1 - u) * 1.7; if (g > tr4(x, y) && (y < 136 || dentro(x, y))) R.pset(x, y, mez(R.pget(x, y), y - cy < -r * 0.2 ? hex('#d8b88c') : hex('#a88460'), 0.6)); } }
+    for (let k = 0; k < 14; k++) { const u = (da - 0.05 - azar(k, 4) * 0.7) / 0.6; if (u <= 0 || u >= 1) continue; const an = 3.5 + azar(k, 5) * 2.4, X = Math.round(115 + Math.cos(an) * 41), Y = Math.round(137 + Math.sin(an) * 14 + u * u * 22); if (dentro(X, Y)) { R.rect(X - 1, Y - 1, X + 1, Y + 1, hex('#2a1a12')); R.rect(X, Y - 1, X + 1, Y, k % 3 ? hex('#b8865a') : hex('#8a8078')); } } }
   // Atom, al otro lado, pone la oreja en el borde
   const [xa, aa] = paseo(t, P2 - 0.1, llega + 0.2, 30, 92), A = T.AT.atom(R, xa, 174, t, { s: 1.4, dir: 1, pose: aa ? 'camina' : vuelo > 0 && oye <= 0 ? 'piensa' : templo ? 'senala' : 'sostiene', cara: oye > 0 && !templo ? 'sorpresa' : 'normal' }); farol(vuelo > 0 && oye <= 0 ? [xa - 17, 175] : A.mano, t, 0.8, 0.5, 175);
   T.teotihuacanDelante(R, t, o);
@@ -102,36 +136,48 @@ const cincha = (A, t, s, op) => T.c_gagIN(R, A[0], A[1], t, { tipo: 'cuerda', es
 const p3 = (t) => {
   // a tirones: baja un poco, se para, baja otro poco
   const n = 6, q = tramo(t, ata - 0.5, P4 - 0.1) * n, k = Math.floor(q), pasos = (k + ease(Math.min(1, (q - k) * 1.7))) / n;
-  const yg = Math.round(lerp(92, 160, Math.min(1, pasos))), ya = yg - 41;
-  const o = { encuadre: 'pozo', camara: 'general', cuerda: yg - 14, gira: q > 0 && (q - k) * 1.7 < 1 ? 5 : 0, linterna: null };
+  const suelta = q > 0 && q < n && (q - k) * 1.7 < 1, yg = Math.round(lerp(92, 160, Math.min(1, pasos))), ya = yg - 41;
+  const o = { encuadre: 'pozo', camara: 'general', cuerda: false, gente: false, gira: suelta ? 5 : 0, linterna: null };
   T.teotihuacan(R, t, o);
   const v = tramo(t, P3 + 1.1, ata + 0.7), giro = Math.pow(Math.max(0, t - P3 - 1.1), 1.5) * 2.7, cen = [160 + Math.round(Math.sin(giro) * 1.5), ya - 13];
   brilla(160, ya - 6, 30, 26, hex('#ffc050'), 0.45);
+  // Gómez cuelga del arnés, en la misma soga, por debajo de Atom
+  cuelga(t, 149 + Math.round(Math.sin(t * 1.9) * 1.4), yg, 160, ya - 6, { fase: yg, sorpresa: v > 0.6 && t > baja && t < baja + 1.1 });
   const G = cincha(cen, t, 1.3, { parte: 'detras', giro, vel: v, desde: [160, 24] });
   const A = T.AT.atom(R, cen[0], ya, t, { s: 1.3, dir: G.dir, pose: v > 0.5 ? 'brazos' : 'sostiene', cara: v > 0.25 ? 'sorpresa' : 'sonrisa' }); cincha(cen, t, 1.3, { parte: 'delante', giro, vel: v, desde: [160, 24] });
   farol(v > 0.5 ? [cen[0] + Math.cos(giro) * 15, ya - 15] : A.mano, t, 0.6, 1);
   // las rayitas del giro
   if (v > 0.5) for (const [r, dy] of [[17, -18], [20, -10], [16, -2]]) for (let i = 0; i < 16; i++) { const an = giro * 1.3 + dy + i * 0.13; if (Math.sin(an) > -0.1) R.pset(Math.round(cen[0] + Math.cos(an) * r), Math.round(ya + dy + Math.sin(an) * 3), i > 9 ? BL : hex('#f4e6c8')); }
-  R.actor(EL.gomezIN, 153, yg + (Math.floor(t * 3) % 2 ? 0 : 0), t, { dir: Math.floor((t - P3) / 2.1) % 2 ? -1 : 1, sostiene: [161, yg - 22], sorpresa: v > 0.6 && t > baja && t < baja + 1.1 });
   // terrones que se sueltan a cada tirón
   for (let j = 0; j < 5; j++) { const f = (q - k) * 1.4 - j * 0.1; if (q > 0 && q < n && f > 0 && f < 1) R.rect(j % 2 ? 143 + j : 178 - j, Math.round(yg - 20 + f * f * 60), (j % 2 ? 143 + j : 178 - j) + 1, Math.round(yg - 20 + f * f * 60) + 1, hex('#b8865a')); }
   T.teotihuacanDelante(R, t, o);
+  // arriba, los tres compañeros sujetan la soga que sale de la polea: en cada tirón la sueltan mano a mano y luego vuelven a agarrar
+  const m1 = q <= 0 || q >= n ? 0 : (q - k) * 1.7 < 1 ? ease((q - k) * 1.7) : 1 - ease(Math.min(1, ((q - k) * 1.7 - 1) / 0.7));
+  const rr = 10 - pasos * 3; for (let j = -5; j <= 3; j++) for (let i = -11; i <= 11; i++) { const alto = j < 0 ? 5.4 - pasos * 1.6 : 2.6, d = Math.hypot(i / rr, j / alto); if (d > 1) continue; const cl = d > 0.86, X = 265 + i, Y = 38 + j; R.pset(X, Y, cl ? K : j < -2 && Math.hypot(i / rr * 1.9, (j + 3) / 1.6) < 1 ? hex('#4a2e18') : SOGA[(Math.floor((i + 40 + yg * 0.4) / 2) + (j + 9)) % 4 === 0 ? 0 : (j + 9) % 2 ? 2 : 1]); }
+  soga(163, 30, 252, 32, { w: 0, fase: -yg, comba: 1 }); soga(252, 32, 264, 37, { w: 0, fase: -yg });
+  [[EL.ayudante1IN, 194], [EL.ayudante2IN, 216], [EL.ayudante3IN, 238]].forEach(([el, x], i) => { const f = i === 1 ? 1 - m1 : m1, X = x - Math.round(m1 * 2) + (suelta ? 0 : 1); for (let d = 1; d < 14; d++) R.pset(X + d, 41, K); R.actor(el, X, 40, t + i, { dir: -1, sostiene: [X + 2 - 3 - f * 6, 32], sorpresa: i === 0 && v > 0.6 && t > baja && t < baja + 1.1, habla: i === 1 && suelta }); });
+  for (let x = 192; x < 256; x += 5) { const h = 2 + Math.floor(azar(x) * 3), d = Math.sin(t * 2 + x) > 0.3 ? 1 : 0; for (let j = 0; j < h; j++) R.pset(x + (j === h - 1 ? d : 0), 41 - j, j ? hex('#5a9a48') : hex('#2e6a34')); }
 };
 
 // ── 4 · el fondo: piedras a los dos lados ──
 const p4 = (t) => {
-  const pone = tramo(t, P4 - 0.1, toca), yg = Math.round(lerp(128, 168, ease(pone))), on = t > luzOn, izq = t < lado2 - 0.25;
+  const pone = tramo(t, P4 - 0.1, toca), yg = Math.round(lerp(118, 168, ease(pone))), on = t > luzOn, izq = t < lado2 - 0.25;
   const L0 = [104, 118], L1 = [44, 112], L2 = [278, 112], u1 = ease(tramo(t, luzOn + 0.5, lado1 + 0.3)), u2 = ease(tramo(t, lado2 - 0.45, lado2 + 0.25));
   const lx = lerp(lerp(L0[0], L1[0], u1), L2[0], u2) + Math.sin(t * 1.7) * 3, ly = lerp(118, 104, u1) + Math.sin(t * 2.3) * 5 - Math.sin(u2 * 3.14) * 26;
-  const o = { encuadre: 'pozo', camara: 'cerca', linterna: on ? [lx, ly] : null, cuerda: pone < 1 ? yg - 14 : 134 };
+  const o = { encuadre: 'pozo', camara: 'cerca', linterna: on ? [lx, ly] : null, cuerda: false };
   T.teotihuacan(R, t, o);
-  // Atom aterriza detrás, todavía dando vueltas, y se sienta mareado
-  const llegaA = tramo(t, toca + 0.7, toca + 1.7), ya = Math.round(lerp(60, 165, ease(llegaA))), giro = 9 * Math.pow(1 - tramo(t, toca + 0.7, lado1 + 0.4), 2) * 3;
-  const cx = llegaA < 1 ? 172 : 172 + Math.round(18 * ease(tramo(t, toca + 1.7, toca + 2.5)) + Math.sin(t * 3) * 1.5);
-  if (llegaA > 0) { const suel = llegaA < 1 ? ya : 165, A = T.AT.atom(R, cx, suel, t, { s: 1.2, dir: Math.cos(giro) >= 0 ? 1 : -1, pose: llegaA < 1 ? 'brazos' : 'quieto', cara: t < lado2 ? 'sorpresa' : 'normal' }); farol(A.mano1, t, 0.65, 1, llegaA < 1 ? 999 : 166); if (llegaA < 1) for (let y = 0; y < suel - 28; y++) { R.pset(cx, y, y % 3 ? hex('#e0c080') : hex('#a07838')); R.pset(cx + 1, y, hex('#6a4a24')); }
+  // la soga: baja a Gómez; suelta, se balancea; luego trae a Atom, que aterriza detrás dando vueltas y se queda mareado
+  const llegaA = tramo(t, toca + 0.7, toca + 1.7), ya = Math.round(lerp(-10, 165, ease(llegaA))), giro = 9 * Math.pow(1 - tramo(t, toca + 0.7, lado1 + 0.4), 2) * 3;
+  const cx = llegaA < 1 ? 160 + Math.round(12 * ease(llegaA)) : 172 + Math.round(18 * ease(tramo(t, toca + 1.7, toca + 2.5)) + Math.sin(t * 3) * 1.5);
+  if (pone >= 1) { const T1 = t - toca, T2 = t - toca - 1.7, xs = llegaA > 0 && llegaA < 1 ? cx : 161 + (T2 >= 0 ? Math.cos(T2 * 3.4) * 11 * Math.exp(-T2 * 0.8) : Math.cos(T1 * 5) * 5 * Math.exp(-T1 * 1.6)) + Math.sin(t * 1.3) * 1.2, ys = 152 - 42 * ease(tramo(T2, 0.3, 2.4));
+    if (llegaA > 0 && llegaA < 1) { if (ya < 146) soga(cx, Math.max(-2, ya - 8), cx, 154); } else soga(160, -3, xs, ys, { comba: (161 - xs) * 0.2, penumbra: true }); if (llegaA <= 0 || llegaA >= 1 || ya < 146) { const X = Math.round(xs); const Y = Math.round(ys); R.rect(X - 2, Y, X + 2, Y + 8, K); R.rect(X - 3, Y + 1, X + 3, Y + 7, K); R.rect(X - 1, Y + 1, X + 1, Y + 7, hex('#c8ccd8')); R.rect(X - 2, Y + 2, X + 2, Y + 6, hex('#c8ccd8')); R.rect(X - 1, Y + 3, X + 1, Y + 5, K); R.rect(X - 2, Y + 2, X - 2, Y + 4, BL); R.pset(X + 2, Y + 5, hex('#e0502c')); } }
+  if (llegaA > 0) { const vuela = llegaA < 1, suel = vuela ? ya : 165, cen = [cx, ya - 12], op = { giro, vel: 0.8, desde: [160, ya > 54 ? 21 : -4] }; if (vuela) cincha(cen, t, 1.2, { parte: 'detras', ...op });
+    const A = T.AT.atom(R, cx, suel, t, { s: 1.2, dir: Math.cos(giro) >= 0 ? 1 : -1, pose: vuela ? 'brazos' : 'quieto', cara: t < lado2 ? 'sorpresa' : 'normal' }); if (vuela) cincha(cen, t, 1.2, { parte: 'delante', ...op }); farol(A.mano1, t, 0.65, 1, vuela ? 999 : 166);
     if (llegaA >= 1 && t < lado2 + 0.2) for (let k = 0; k < 4; k++) { const an = t * 5 + k * 1.57, X = Math.round(cx + Math.cos(an) * 12), Y = Math.round(suel - 27 + Math.sin(an) * 3); R.rect(X - 1, Y, X + 1, Y, hex('#ffe08a')); R.rect(X, Y - 1, X, Y + 1, hex('#fff6c8')); } }
-  const xg = Math.round(146 - 6 * tramo(t, toca + 0.2, toca + 0.6)), m = R.actor(EL.gomezIN, xg, yg, t, { dir: izq ? -1 : 1, quieto: pone < 1, sostiene: pone < 1 ? [xg + 14, yg - 22] : [izq ? xg - 8 : xg + 22, yg - 15 - (u1 > 0.4 ? 2 : 0)], sorpresa: (t > lado1 - 0.1 && t < lado1 + 0.9) || t > lado2 }).mano;
-  if (pone >= 1) { const p = linternaMano(m, izq ? -1 : 1); if (on) haz(p[0], p[1], lx, ly, 26, 0.75); }
+  // colgado del arnés mientras baja; al tocar el suelo se suelta y da dos pasos hasta su sitio
+  if (pone < 1) cuelga(t, 149 + Math.round(Math.sin((t - P4) * 4) * 1.5), yg, 160, -3, { fase: yg, penumbra: true });
+  else { const [xg, ag] = paseo(t, toca + 0.12, toca + 0.6, 147, 138), m = R.actor(EL.gomezIN, xg, yg, t, { dir: izq ? -1 : 1, anda: ag, sostiene: [izq ? xg - 8 : xg + 22, yg - 15 - (u1 > 0.4 ? 2 : 0)], sorpresa: (t > lado1 - 0.1 && t < lado1 + 0.9) || t > lado2 }).mano;
+    const p = linternaMano(m, izq ? -1 : 1); if (on) haz(p[0], p[1], lx, ly, 26, 0.75); }
   const polvo = tramo(t, toca, toca + 0.7); if (polvo > 0 && polvo < 1) for (let k = 0; k < 20; k++) R.pset(Math.round(153 + (k % 2 ? 1 : -1) * (8 + polvo * 20 * azar(k))), Math.round(168 - azar(k, 4) * 10 * polvo), hex('#d8b888'));
   T.teotihuacanDelante(R, t, o);
 };
@@ -229,9 +275,9 @@ const p10 = (t) => {
   const cw = Math.round(lerp(W - 2, 3, abre)); for (const d of [-1, 1]) for (let i = 0; i < cw; i++) for (let y = y0 - 36; y <= y0 + 3; y++) { const x = d < 0 ? X - W + 2 + i : X + W - 2 - i, p = Math.sin(i * 1.5 / Math.max(0.3, cw / 15) + Math.sin(t * 3 + y * 0.1) * 0.3); R.pset(x, y, y > y0 && y < y0 + 3 ? hex('#f0c040') : p > 0.4 ? hex('#e0563c') : p > -0.4 ? hex('#c8303a') : hex('#8e1e2a')); }
   R.rect(X - W - 3, y0 - 42, X + W + 3, y0 - 36, K); R.rect(X - W - 2, y0 - 41, X + W + 2, y0 - 37, hex('#f0c040')); for (let k = -4; k <= 4; k++) { R.rect(X + k * 4 - 1, y0 - 40, X + k * 4, y0 - 38, hex('#3ab08a')); const h = 11 - Math.abs(k) * 0.9 + Math.sin(t * 3 + k) * 0.8; for (let j = 0; j < h; j++) { const px = Math.round(X + k * 4 + k * j * 0.22); R.rect(px - 2, y0 - 43 - j, px + 1, y0 - 43 - j, K); R.rect(px - 1, y0 - 43 - j, px, y0 - 43 - j, j > h - 4 ? hex('#5ae0c0') : hex('#2a9a58')); } }
   R.actor(EL.mexica2IN, xl + 24, 170, t, { dir: t > nadie && !an ? -1 : 1, anda: an, sorpresa: t > nadie + 0.1 && t < nadie + 1.3, pal: { M: hex('#e0a030'), m: hex('#b07820'), N: hex('#ffd070'), Q: hex('#2a7a5a') } });
-  // la mujer que se acerca a mirar y Atom, que se rasca la cabeza
+  // la mujer que se acerca a mirar y Atom, que viene detrás de ella por la derecha y se rasca la cabeza
   const [xm, am] = paseo(t, P10 + 0.4, rey + 0.5, 250, 206); R.actor(EL.teotihuacanaIN, xm, 172, t, { dir: -1, anda: am, sorpresa: t > nadie + 0.2 && t < nombre - 0.3, habla: t > nombre && Math.sin(t * 8) > 0, dedo: t > nombre });
-  const [xa, aa] = paseo(t, P10, rey - 0.2, 12, 40), A = T.AT.atom(R, xa, 177, t, { s: 1.4, dir: 1, pose: aa ? 'camina' : t > nadie + 0.2 ? 'piensa' : 'sostiene', cara: t > nadie + 0.2 && t < nombre - 0.4 ? 'sorpresa' : 'normal', habla: t > nombre ? 0.7 : 0 }); farol(t > nadie + 0.2 ? [xa - 17, 178] : A.mano, t, 0.8, 0.8, 178);
+  const [xa, aa] = paseo(t, P10 + 0.7, rey + 0.9, 294, 252), pi2 = t > nadie + 0.2, A = T.AT.atom(R, xa, 177, t, { s: 1.4, dir: -1, pose: aa ? 'camina' : pi2 ? 'piensa' : 'sostiene', cara: pi2 && t < nombre - 0.4 ? 'sorpresa' : 'normal', habla: t > nombre ? 0.7 : 0 }); farol(pi2 ? [xa + 18, 178] : A.mano, t, 0.8, 0.8, 178);
   globo(xm + 6, 140, '?', tramo(t, nombre - 0.1, nombre + 0.2));
   T.teotihuacanDelante(R, t, o);
 };

@@ -12,13 +12,18 @@
 // IN-PARED (frases 17–18), cartela «1963». De la pared rota a la ciudad entera. Nueve planos:
 // 1. «So far…»: tres arcos tallados en la roca, uno por cada lugar que ya hemos visto; por cada uno baja alguien con su luz
 //    y Atom pasa por delante con el farol, encendiéndolos («gods», «dead»);
-// 2. «But in 1963…»: la llanura con el tendido eléctrico; el vecino vuelve al pueblo con la carretilla y Atom lo sigue;
-// 3. «…a man fixing up his house»: dos mazazos de prueba y el bueno: la pared se viene abajo («knocked down a wall»);
-// 4. «…and found a room behind it»: desde dentro; el vecino se asoma con el farol, Atom salta y corre hacia el pasillo;
+// 2. «But in 1963…»: la llanura con el tendido eléctrico; el vecino vuelve al pueblo con la carretilla y Atom lo sigue; al ver el
+//    pueblo suelta el farol a su lado y salta;
+// 3. «…a man fixing up his house»: dos mazazos de prueba y el bueno: la pared se viene abajo («knocked down a wall»)
+//    y a Atom se le cae el farol de la mano;
+// 4. «…and found a room behind it»: desde dentro; el vecino se asoma con su farol y lo alza; Atom, con el suyo, salta por el
+//    lado libre del hueco, pasa por delante de él y corre hacia el pasillo;
 // 5. «…a staircase that kept going down»: GAG 7: escalón tras escalón, un ratón lo adelanta y él se sienta a medio bajar;
 // 6. «…was a city»: la ciudad en corte se enciende piso a piso mientras Atom baja volando por el pozo («dug», picos);
-// 7. «…stables, cellars and even a church»: cada sala actúa cuando la voz la nombra; un niño llega con sus cabras;
-// 8. «No one knows…»: una figura a oscuras pica la roca («?»); con los cristianos se encienden los candiles y agrandan;
+// 7. «…stables, cellars and even a church»: cada sala actúa cuando la voz la nombra; un niño (de verde) llega con sus cabras y una niña (de
+//    azul, melena negra) entra en la iglesia;
+// 8. «No one knows…»: una figura a oscuras pica la roca («?»); el pico sube por encima de la cabeza, nunca por delante de la cara;
+//    con los cristianos se encienden los candiles, cada uno en su hornacina, y agrandan;
 // 9. «…to hide from the armies»: el patio: la familia baja por la trampilla mientras el polvo cruza la llanura.
 import * as T from '/atomo/plato/escenas/in-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
@@ -49,6 +54,13 @@ const atomFarol = (x, y, t, o = {}) => {
   if (o.farol !== false) farolito(r.mano[0], r.mano[1] - 1, t, { encendido: o.luz ?? 1 });
   return r;
 };
+// un farol que va de la mano (hx, hy) al suelo (x1, y1), o al revés: u 0 = en la mano, 1 = apoyado. Nunca cambia de lado de golpe
+const farolSuelto = (hx, hy, x1, y1, u, t, o = {}) => {
+  const s = o.escala ?? 0.55; if (u >= 1) return T.c_gagIN(R, x1, y1, t, { tipo: 'farol', ...o, escala: s });
+  farolito(lerp(hx, x1, u), lerp(hy, y1 - 17 * s, u), t, { ...o, escala: s });
+};
+// lo que se ve por un hueco [x0, y0, x1, y1]: se pinta y se repone lo de fuera (R.rect no respeta R.recorte)
+const porHueco = ([x0, y0, x1, y1], pinta) => { const B = R.buf, copia = B.slice(); pinta(); for (let y = 0; y < 180; y++) { const i = y * 320; if (y < y0 || y > y1) B.set(copia.subarray(i, i + 320), i); else { B.set(copia.subarray(i, i + x0), i); B.set(copia.subarray(i + x1 + 1, i + 320), i + x1 + 1); } } };
 const sombra = (x, y, w = 7) => { for (let i = -w; i <= w; i++) { const c = R.pget(x + i, y); if (c != null) R.pset(x + i, y, mez(c, K, 0.4)); if (Math.abs(i) < w - 2) R.pset(x + i, y + 1, mez(R.pget(x + i, y + 1) ?? K, K, 0.3)); } };
 // una herramienta de mango con su cabeza: de la mano (x, y) hacia el ángulo a, largo l; tipo 'mazo' o 'pico'
 const herramienta = (x, y, a, l, tipo = 'mazo') => {
@@ -137,10 +149,11 @@ const p2 = (t) => {
   T.derinkuyu(R, t, { encuadre: 'llanura', camara: 'general', ejercito: 0 });
   const p = [poste(312, 176, 98), poste(238, 142, 60), poste(186, 130, 38), poste(150, 124, 24)]; for (let k = 0; k < 3; k++) for (const s of [0, 1]) cable(p[k][s], p[k + 1][s], t, k + s);
   const pueblo = a(0.41), v = va([[P2 - 0.4, 262, 161], [pueblo - 0.1, 168, 161]], t, -1), señala = t > pueblo && t < pueblo + 1.5;
-  const u = va([[P2 - 0.4, 326, 168], [pueblo + 0.5, 214, 168]], t, -1), salta = t > pueblo + 0.9 && t < pueblo + 1.5 ? Math.round(Math.abs(Math.sin((t - pueblo - 0.9) * 5.2)) * 6) : 0;
+  const u = va([[P2 - 0.4, 326, 168], [pueblo + 0.5, 214, 168]], t, -1), tS = pueblo + 0.9, salta = t > tS, bote = salta ? Math.round(Math.abs(Math.sin((t - tS) * 5.2)) * 6) : 0;
   const mano = [v.x - 3, v.y - 8]; carretilla(v.x - 32, v.y, t, mano[0], mano[1]);
   R.actor(EL.vecinoIN, v.x, v.y, t, señala ? { dir: -1, dedo: true, habla: Math.sin(t * 11) > 0 } : { dir: -1, anda: v.anda, sostiene: mano, sonrisa: true });
-  if (salta) { sombra(u.x, 168, 5); AT.atom(R, u.x, 168 - salta, t, { dir: -1, pose: 'brazos', cara: 'sorpresa' }); T.c_gagIN(R, u.x + 14, 169, t, { tipo: 'farol', escala: 0.55, encendido: 0, halo: false }); } else { sombra(u.x, 169, 6); atomFarol(u.x, 168, t, { dir: -1, anda: u.anda, cara: 'sonrisa', luz: 0.0 }); }
+  // al saltar suelta el farol, que cae a plomo de la mano que lo llevaba, por su mismo lado
+  if (salta) { sombra(u.x, 169, 5); farolSuelto(u.x - 10, 158, u.x - 11, 170, lin(t, tS, tS + 0.15) ** 2, t, { encendido: 0, halo: false }); AT.atom(R, u.x, 168 - bote, t, { dir: -1, pose: 'brazos', cara: 'sorpresa' }); } else { sombra(u.x, 169, 6); atomFarol(u.x, 168, t, { dir: -1, anda: u.anda, cara: 'sonrisa', luz: 0.0 }); }
   if (v.anda) for (let k = 0; k < 6; k++) { const f = (t * 1.5 + k / 6) % 1; R.disco(v.x + 6 + f * 22 + k * 2, v.y - 1 - f * 5, 1 + f * 2, mez(hex('#e8cc98'), hex('#d8b880'), f)); }
   T.derinkuyuDelante(R, t, { encuadre: 'llanura', camara: 'general' });
 };
@@ -157,23 +170,29 @@ const p3 = (t) => {
   else { const r = R.actor(EL.vecinoIN, v.x, 160, t, { dir: 1, sorpresa: true, sostiene: [v.x + 20, 152] }); herramienta(r.mano[0], r.mano[1] + 2, 1.35, 9); }
   // Atom sostiene el cubo y, con cada golpe, da un bote; al caer la pared se cubre de cal
   const bote = g > 0.4 ? Math.round((g - 0.4) * 9) : 0, blanco = t > G3 + 0.5;
-  sombra(112, 171, 6); const r = AT.atom(R, 112, 170 - bote, t, { dir: 1, pose: huye ? 'brazos' : 'sostiene', cara: huye || g > 0.3 ? 'sorpresa' : 'sonrisa' }); if (!huye) farolito(r.mano[0] + 1, r.mano[1] - 3, t, { escala: 0.5, encendido: 0, halo: false }); else T.c_gagIN(R, 94, 171, t, { tipo: 'farol', escala: 0.55, encendido: 0, halo: false });
+  sombra(112, 171, 6); const r = AT.atom(R, 112, 170 - bote, t, { dir: 1, pose: huye ? 'brazos' : 'sostiene', cara: huye || g > 0.3 ? 'sorpresa' : 'sonrisa' }); if (!huye) farolito(r.mano[0] + 1, r.mano[1] - 3, t, { escala: 0.5, encendido: 0, halo: false }); else farolSuelto(121, 161, 126, 172, lin(t, G3 + 0.18, G3 + 0.34) ** 2, t, { escala: 0.5, encendido: 0, halo: false });   // se le cae de la mano, a su lado
   if (blanco) for (let k = 0; k < 26; k++) { const x = 106 + Math.floor(ruido(k, 1, 5) * 13), y = 150 + Math.floor(ruido(k, 2, 5) * 12); if (lin(t, G3 + 0.5, G3 + 0.9) > ruido(k, 3, 5)) R.pset(x, y, hex('#fbf4e4')); }
   T.derinkuyuDelante(R, t, o);
 };
 
 // ── 4 · la habitación escondida ──────────────────────────────────────────────────────────────────────────────────
 const p4 = (t) => {
-  const salta = P4 + 1.15, cae4 = salta + 0.5, corre = a(0.79);
-  // Atom: asoma por el hueco, salta a este lado y corre al pasillo
-  const A = t < salta ? { x: Math.round(lerp(196, 176, suave(t, P4 + 0.35, salta - 0.1))), y: 155, s: 0 } : t < cae4 ? { x: Math.round(lerp(176, 134, lin(t, salta, cae4))), y: Math.round(lerp(155, 168, lin(t, salta, cae4)) - Math.sin(lin(t, salta, cae4) * Math.PI) * 14), s: 1 } : { ...va([[cae4 + 0.15, 134, 168], [P5 - 0.75, 78, 162]], t, -1), s: 2 };
-  const mete = suave(t, P5 - 1.1, P5 - 0.5), vx = Math.round(lerp(176, 142, suave(t, P4 - 0.2, P4 + 0.7))), L0 = [vx - 6, 143], L1 = [A.x - 11, A.y - 8], u = suave(t, salta, cae4 + 0.3), F = [lerp(L0[0], L1[0], u) - mete * 4, lerp(L0[1], L1[1], u) - mete * 14];
+  const salta = P4 + 0.95, cae4 = salta + 0.42, llega = P5 - 0.6, hueco = [126, 84, 196, 158];
+  // Atom, siempre con su farol: asoma por la derecha del hueco, salta a este lado sin acercarse al vecino, le pasa por
+  // delante con los pies más abajo (no le llega a la cara) y corre al pasillo
+  const s4 = lin(t, salta, cae4), A = t < salta ? { ...va([[P4 + 0.2, 214, 155], [salta - 0.12, 184, 155]], t, -1), s: 0 } : t < cae4 ? { x: Math.round(lerp(184, 174, s4)), y: Math.round(lerp(155, 171, s4) - Math.sin(s4 * Math.PI) * 9), s: 1, anda: true } : { ...va([[cae4 + 0.1, 174, 171], [llega - 0.75, 112, 171], [llega, 78, 162]], t, -1), s: 2 };
+  const mete = suave(t, P5 - 0.75, P5 - 0.25), vx = Math.round(lerp(176, 142, suave(t, P4 - 0.2, P4 + 0.7))), L0 = [vx - 6, 143], L1 = [A.x - 11, A.y - 8];
+  // la luz es la del farol que va más adentro: la del vecino y, cuando Atom lo rebasa, la de Atom
+  const u = A.s === 2 ? lin(L0[0] - L1[0], 0, 24) : 0, F = [lerp(L0[0], L1[0], u) - mete * 4, lerp(L0[1], L1[1], u) - mete * 14];
   const o = { encuadre: 'casa', camara: 'cerca', farol: F, polvo: 0.9 * (1 - lin(t, P4 + 0.2, P4 + 1.6)) }; T.derinkuyu(R, t, o);
-  const señala = t > a(0.755);
-  if (A.s === 0) { R.recorte([126, 84, 196, 158]); AT.atom(R, A.x, A.y, t, { dir: -1, pose: 'camina', cara: 'sorpresa' }); R.recorte(null); }
-  R.recorte([126, 84, 196, 158]); const r = R.actor(EL.vecinoIN, vx, 155, t, señala ? { dir: -1, dedo: true, habla: Math.sin(t * 10) > 0 } : { dir: -1, anda: t < P4 + 0.7, sostiene: true, sorpresa: t > P4 + 0.7 }); if (!señala) farolito(r.mano[0] - 1, r.mano[1] - 5, t); R.recorte(null);
+  // el vecino no suelta su farol: al ver la sala lo alza y lo deja en alto
+  const ve = a(0.735), alza = suave(t, ve, ve + 0.45);
+  porHueco(hueco, () => {
+    if (A.s === 0 && t > P4 + 0.2) atomFarol(A.x, A.y, t, { dir: -1, anda: A.anda, cara: 'sorpresa' });
+    const r = R.actor(EL.vecinoIN, vx, 155, t, { dir: -1, anda: t < P4 + 0.7, sostiene: [vx - 8, Math.round(lerp(143, 138, alza))], sorpresa: t > P4 + 0.7 && t < ve, sonrisa: t >= ve, habla: t >= ve && Math.sin(t * 10) > 0 }); farolito(r.mano[0] - 1, r.mano[1] - 5, t);
+  });
   T.derinkuyuDelante(R, t, o);
-  if (A.s > 0) { sombra(A.x, A.y + 1, 6); if (A.s === 1) { const q = AT.atom(R, A.x, A.y, t, { dir: -1, pose: 'brazos', cara: 'sonrisa' }); farolito(q.mano[0], q.mano[1], t); } else atomFarol(A.x, A.y, t, { dir: -1, anda: A.anda, cara: 'sorpresa' }); }
+  if (A.s > 0) { if (A.s === 2) sombra(A.x, A.y + 1, 6); else if (s4 > 0.25) sombra(A.x, Math.round(lerp(160, 172, s4)), 4); atomFarol(A.x, A.y, t, { dir: -1, anda: A.anda, cara: A.s === 1 ? 'sonrisa' : 'sorpresa' }); }
 };
 
 // ── 5 · GAG 7: la escalera que sigue bajando ─────────────────────────────────────────────────────────────────────
@@ -218,6 +237,8 @@ const cantaro = (x, y) => { R.rect(x - 1, y - 8, x + 2, y - 7, K); R.disco(x + 0
 const heno = (x, y) => { R.disco(x, y, 5, K); R.disco(x, y, 4, hex('#e0b850')); for (let k = 0; k < 7; k++) { const A = k * 0.9; R.linea(x, y, Math.round(x + Math.cos(A) * 5), Math.round(y + Math.sin(A) * 4), k % 2 ? hex('#f8dc88') : hex('#a87c28')); } };
 const cabrita = (x, y, t, c, dir = 1) => { const L = hex(c), S = mez(L, K, 0.35), px = (i, j, w, h2, col) => { const x0 = dir > 0 ? x + i : x - i - w + 1; R.rect(x0, y - j, x0 + w - 1, y - j + h2 - 1, col); }, s = Math.floor(t * 7) % 2; sombra(x + 5 * dir, y, 7);
   px(-1, 10, 13, 7, K); px(0, 9, 11, 5, L); px(0, 6, 11, 2, S); for (const [i, q] of [[1, s], [3, 1 - s], [8, s], [10, 1 - s]]) { px(i - 1, 4, 3, 4, K); px(i, 4, 1, 3 + q * 0, q ? L : S); } px(10, 15, 8, 7, K); px(11, 14, 6, 5, L); px(15, 12, 1, 1, K); px(12, 17, 1, 3, hex('#8a7a5a')); px(14, 17, 1, 3, hex('#8a7a5a')); px(15, 9, 1, 2, L); px(-2, 11, 2, 3, K); };
+// la niña de la iglesia: melena negra y túnica azul, para que nadie la tome por el niño de las cabras (de verde, en la cocina)
+const NINA7 = { ...EL.capadocioNinoIN, cab: EL.neoliticaIN.cab, ceja: hex('#1c1424'), pal: { ...EL.capadocioNinoIN.pal, H: hex('#1c1424'), h: hex('#3a3046'), C: hex('#4a7ac0'), c: hex('#f0e6cc'), G: hex('#8a2a3a') } };
 const p7 = (t) => {
   const o = { encuadre: 'ciudad', camara: 'cerca' }; T.derinkuyu(R, t, o);
   const est = b(0.265), bod = b(0.3), igl = b(0.344), miles = b(0.383), anim = b(0.452);
@@ -228,7 +249,7 @@ const p7 = (t) => {
   // iglesia: una vela que se enciende delante de la cruz
   { const v = va([[P7 + 0.6, 176, 168], [igl, 194, 168]], t, 1), q = { ...EL.capadociaIN, pal: { ...EL.capadociaIN.pal, C: hex('#4a7a5a'), c: hex('#345a42'), F: hex('#4a7a5a') } }, r = R.actor(q, v.x, 168, t, { dir: 1, anda: v.anda, sostiene: [v.x + 20, 152] }), [mx, my] = r.mano; R.rect(mx - 1, my - 7, mx + 1, my, K); R.rect(mx, my - 6, mx, my, hex('#f8f0d8')); if (t > igl) T.a_llama(R, mx + 0.5, my - 7, t, 0.7); }
   { const v = va([[igl + 0.5, 262, 168], [miles, 240, 168]], t, -1); if (t > igl + 0.5) R.actor({ ...EL.capadocioIN, pal: { ...EL.capadocioIN.pal, C: hex('#8a6a3a'), c: hex('#6a4e28'), Q: hex('#3a5a6a'), q: hex('#2a424e') } }, v.x, 168, t, { dir: -1, anda: v.anda, parpadea: t > miles + 0.3 ? Math.sin(t * 0.9) > -0.4 : undefined }); }
-  [[EL.capadocioNinoIN, 0.9, 222, 171, null], [EL.capadociaIN, 1.5, 256, 171, ['#8a5a8a', '#6a4068']]].forEach(([d, q, xf, y, c]) => { const v = va([[miles + q - 1, 290, y], [miles + q + (290 - xf) / 45 - 0.6, xf, y]], t, -1); if (v.x > 283) return; R.recorte([0, 0, 278, 179]); R.actor(c ? { ...d, pal: { ...d.pal, C: hex(c[0]), c: hex(c[1]), F: hex(c[0]) } } : d, v.x, y, t, { dir: -1, anda: v.anda, sonrisa: !v.anda }); R.recorte(null); });
+  [[NINA7, 0.9, 222, 171, null], [EL.capadociaIN, 1.5, 256, 171, ['#8a5a8a', '#6a4068']]].forEach(([d, q, xf, y, c]) => { const v = va([[miles + q - 1, 290, y], [miles + q + (290 - xf) / 45 - 0.6, xf, y]], t, -1); if (v.x > 283) return; R.recorte([0, 0, 278, 179]); R.actor(c ? { ...d, pal: { ...d.pal, C: hex(c[0]), c: hex(c[1]), F: hex(c[0]) } } : d, v.x, y, t, { dir: -1, anda: v.anda, sonrisa: !v.anda }); R.recorte(null); });
   // cocina: llegan el niño y sus cabras («with their animals»), y Atom, que ya estaba junto al fuego, les hace sitio
   const n = va([[miles - 0.5, -26, 168], [anim + 0.3, 62, 168]], t, 1); const ax = Math.round(lerp(100, 124, suave(t, anim - 0.5, anim + 0.4)));
   sombra(ax, 169, 6); atomFarol(ax, 168, t, { dir: -1, anda: t > anim - 0.5 && t < anim + 0.4, cara: t > anim ? 'sorpresa' : 'sonrisa' });
@@ -238,18 +259,32 @@ const p7 = (t) => {
 
 // ── 8 · quién cavó ───────────────────────────────────────────────────────────────────────────────────────────────
 const cristianos = b(0.725), agranda = b(0.782);
+// los candiles de las hornacinas, de cerca a lejos: [x, pabilo, escala]; el primero, de barro y bien metido en su hueco (la oscuridad de la
+// hornacina va de x 41 a 72; el alféizar, y 103), que el del decorado queda en la jamba y parecía flotar
+const NICHOS8 = [[67, 98, 2], [115, 91, 0.99], [131, 90, 0.62], [140, 89, 0.41], [146, 88, 0.29]];
+const candiles8 = (t, lm) => {
+  const luz = (k) => { const [x, y, s] = NICHOS8[k], r = Math.min(17, Math.round(26 * s)) * (1 + 0.05 * Math.sin(t * 7 + k * 2.1) + 0.04 * Math.sin(t * 11.3 + k)); for (let j = -Math.ceil(r); j <= r; j++) for (let i = -Math.ceil(r); i <= r; i++) { const g = 1 - Math.hypot(i, j) / r; if (g > 0 && g * 0.8 > bay(x + i, y + j)) R.pset(x + i, y + j, mez(R.pget(x + i, y + j), hex(k ? '#ffd890' : '#e08a40'), 0.16 + g * 0.3)); } };
+  if (lm > 0.3) luz(0);
+  // el candil: el plato, el cuerpo de barro con su brillo y el pico con la mecha
+  R.rect(66, 101, 72, 103, hex('#4a302c')); R.rect(62, 100, 70, 102, K); R.rect(63, 103, 69, 103, K); R.rect(63, 100, 69, 101, hex('#b8683c')); R.rect(63, 100, 68, 100, hex('#e8a068')); R.rect(64, 102, 68, 102, hex('#7a4028')); R.rect(66, 99, 68, 99, K); R.pset(67, 99, hex('#e8d8b0'));
+  if (lm > 0.3) T.a_llama(R, 67, 98, t, 0.75, { chispas: false });
+  for (let k = 1; k < 5; k++) if (lm > k + 0.3) { luz(k); const [x, y, s] = NICHOS8[k]; if (s > 0.7) T.a_llama(R, x, y, t, 0.7, { chispas: false }); else { const f = Math.floor(t * 8 + k * 1.7); R.pset(x, y, hex('#ffc84a')); R.pset(x, y - 1, hex('#fff6c8')); R.pset(x + (f % 3 === 0 ? [0, 1, 0, -1][f & 3] : 0), y - 2, hex(f % 2 ? '#ff8a2a' : '#ffc84a')); } }
+};
 const p8 = (t) => {
   const hay = suave(t, cristianos - 0.5, cristianos + 0.8), ritmo = 0.82, f = ((t - P8) % ritmo) / ritmo, n = Math.floor((t - P8) / ritmo);
-  const o = { encuadre: 'escalera', camara: 'cerca', farol: hay > 0.05 ? [lerp(140, 160, hay), lerp(166, 120, hay)] : [140, 166], alcance: 1.6 + hay * 7.4, lamparas: hay }; T.derinkuyu(R, t, o);
-  const da = f < 0.12 ? lin(f, 0, 0.12) : f < 0.3 ? 1 : 1 - suave(f, 0.3, 0.9), ang = lerp(-2.2, -0.35, da);
+  const o = { encuadre: 'escalera', camara: 'cerca', farol: hay > 0.05 ? [lerp(140, 160, hay), lerp(166, 120, hay)] : [140, 166], alcance: 1.6 + hay * 7.4, lamparas: 0 }; T.derinkuyu(R, t, o); candiles8(t, hay * 5);
+  const da = f < 0.12 ? lin(f, 0, 0.12) : f < 0.3 ? 1 : 1 - suave(f, 0.3, 0.9), ang = lerp(-1.62, -0.35, da);
   // la figura desconocida: de espaldas a la luz, casi una sombra
   const osc = (def) => { const p = {}; for (const [k, c] of Object.entries(def.pal)) p[k] = mez(c, hex('#241a24'), 0.72 * (1 - hay)); return { ...def, pal: { ...p, S: mez(hex('#d89a68'), hex('#241a24'), 0.72 * (1 - hay)), s: mez(hex('#a86c44'), hex('#241a24'), 0.72 * (1 - hay)) } }; };
-  const r = R.actor(osc(EL.capadocioIN), 174, 166, t, { dir: 1, sostiene: [196, 150] }); herramienta(r.mano[0], r.mano[1], ang, 15, 'pico');
+  // el pico sube derecho por encima de la cabeza: se pinta detrás del que cava y la mano, encima del mango
+  const my8 = Math.round(lerp(141, 150, da)), d8 = Math.hypot(10, my8 - 155);   // la mano queda a 9 px del hombro (186, 155), hacia (196, my8)
+  herramienta(Math.round(186 + 90 / d8), Math.round(155 + (my8 - 155) * 9 / d8), ang, 15, 'pico'); R.actor(osc(EL.capadocioIN), 174, 166, t, { dir: 1, sostiene: [196, my8] });
   const [ix, iy] = [211, 142]; if (f < 0.5 && t > P8 + 0.1) for (let k = 0; k < 14; k++) { const v = f * 2, x = ix - v * 22 * (0.3 + ruido(k, n, 1)), y = iy - 14 * v * ruido(k, n, 2) + 30 * v * v; if (y < 175) R.rect(Math.round(x), Math.round(y), Math.round(x) + (k % 3 === 0 ? 1 : 0), Math.round(y) + (k % 3 === 0 ? 1 : 0), k % 2 ? hex('#f0dcb8') : hex('#b89468')); }
   for (let q = 0; q < Math.min(17, 6 + n * 2); q++) { const [px, py, pr] = [[196, 172, 3], [206, 173, 2.4], [189, 174, 2], [201, 169, 2.4], [212, 174, 2], [193, 169, 2], [185, 175, 1.5], [207, 169, 2], [198, 166, 2], [216, 172, 1.6], [181, 173, 1.4], [203, 165, 1.6], [190, 166, 1.4], [210, 166, 1.5], [199, 163, 1.4], [178, 175, 1.2], [219, 175, 1.3]][q]; const pc = lerp(0.45, 1, hay); R.disco(px, py, pr + 1.2, mez(K, hex('#4a382e'), pc)); R.disco(px, py, pr + 0.4, mez(K, hex('#a88c6c'), pc)); R.disco(px - 0.6, py - 0.9, pr * 0.7, mez(K, hex('#e8d6b4'), pc)); }
   // Atom, en primer término, se pregunta; luego alza el farol
   const quien = en('ciudad', 0.6); sombra(122, 175, 6);
-  if (hay < 0.3) { T.c_gagIN(R, 140, 175, t, { tipo: 'farol', escala: 0.6, radio: 30 }); AT.atom(R, 122, 174, t, { dir: 1, pose: 'piensa', cara: 'normal' }); } else atomFarol(122, 174, t, { dir: 1, cara: 'sonrisa' });
+  if (hay < 0.3) { T.c_gagIN(R, 140, 175, t, { tipo: 'farol', escala: 0.6, radio: 30 }); AT.atom(R, 122, 174, t, { dir: 1, pose: 'piensa', cara: 'normal' }); }
+  else { const q = atomFarol(122, 174, t, { dir: 1, cara: 'sonrisa', farol: false }), k = 1 - suave(t, cristianos - 0.03, cristianos + 0.2); farolSuelto(q.mano[0], q.mano[1] - 1, 140, 175, k * 0.999, t, { escala: 0.55 + 0.05 * k }); }   // lo levanta del suelo a la mano
   if (t > quien && hay < 0.3) { const s = Math.round(Math.sin(t * 3) * 1.4); R.disco(122, 143 + s, 8, K); R.disco(122, 143 + s, 7, hex('#f8f0dc')); R.icono('?', 119, 139 + s, K); }
   // los que la agrandaron: una mujer sube con la cesta de cascotes
   if (hay > 0) { const u = lin(t, cristianos - 0.1, P9 + 0.3), y = Math.round(lerp(134, 172, u)), x = Math.round(lerp(150, 147, u)), q = R.actor(EL.capadociaIN, x, y, t, { dir: -1, anda: true, sostiene: true }); R.rect(q.mano[0] - 6, q.mano[1] - 4, q.mano[0] + 4, q.mano[1] + 2, K); R.rect(q.mano[0] - 5, q.mano[1] - 3, q.mano[0] + 3, q.mano[1] + 1, hex('#b8843c')); for (let k = 0; k < 4; k++) R.rect(q.mano[0] - 5 + k * 2, q.mano[1] - 6 + k % 2, q.mano[0] - 4 + k * 2, q.mano[1] - 4, k % 2 ? hex('#e8d4b0') : hex('#b89468')); }
@@ -274,7 +309,7 @@ const p9 = (t) => {
   sombra(222, 174, 6); atomFarol(222, 173, t, { dir: t > ejer && t < ejer + 0.8 ? 1 : -1, cara: t > ejer ? 'sorpresa' : 'sonrisa' });
 };
 const año = (t) => (t < P2 ? null : t < P6 ? 1963 : t < P8 ? 900 : t < P9 ? 700 : 900);
-const efectos = [[1.7, 'pasos'], [en('pared', 0.142), 'brillo'], [P2 + 0.3, 'carro'], [a(0.45), 'pop'], [G1, 'golpecito'], [G2, 'golpecito'], [G3, 'avalancha'], [P4 + 1.6, 'toc'], [a(0.79), 'pasos'], [P5 + 0.4, 'pasos'], [a(0.952), 'boing'], [P6 + 0.3, 'whoosh'], [b(0.2), 'brillo'], [b(0.3), 'burbujas'], [b(0.344), 'arranque'], [P8 + 0.1, 'golpecito'], [P8 + 1.74, 'golpecito'], [P8 + 3.38, 'golpecito'], [b(0.725), 'arranque'], [P9 + 0.3, 'pasos'], [b(0.92), 'carro']];
+const efectos = [[1.7, 'pasos'], [en('pared', 0.142), 'brillo'], [P2 + 0.3, 'carro'], [a(0.45), 'pop'], [G1, 'golpecito'], [G2, 'golpecito'], [G3, 'avalancha'], [P4 + 1.35, 'toc'], [P4 + 1.5, 'pasos'], [P5 + 0.4, 'pasos'], [a(0.952), 'boing'], [P6 + 0.3, 'whoosh'], [b(0.2), 'brillo'], [b(0.3), 'burbujas'], [b(0.344), 'arranque'], [P8 + 0.1, 'golpecito'], [P8 + 1.74, 'golpecito'], [P8 + 3.38, 'golpecito'], [b(0.725), 'arranque'], [P9 + 0.3, 'pasos'], [b(0.92), 'carro']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9]], { cartela: '1963', efectos, año });
 </script>
 </body>

@@ -12,15 +12,16 @@
 // IN-COLINA (frases 9–11), cartela «1974». Doce planos:
 //  1. (1974) el campo de Lintong: tres campesinos cavan y Atom espera el agua con un vaso; el cubo sube con tierra seca;
 //  2. el pozo en corte: salen los trozos del hombre de barro; GAG 3: Atom baja en el cubo y le pone un brazo en el cuello;
-//  3. la fosa enterrada: Atom cae con su farol por el hueco y el ejército se enciende fila a fila;
+//  3. la fosa enterrada: Atom cuelga de la cuerda del pozo, dentro del haz, se suelta con su farol y el ejército se enciende fila a fila;
 //  4. (fondo local) la crónica desplegada: Atom la recorre con la lupa y no hay soldados; los de barro esperan debajo;
 //  5. el estudio: Atom clava varitas en la colina de la maqueta y las de encima de la sala se tiñen de plata;
 //  6. (2020) la noche del láser: el haz cruza la colina, el vapor chisporrotea; el río de la nube no está demostrado;
 //  7. la colina en corte: el vapor sube por las grietas y Atom lo olfatea y se tapa la nariz;
-//  8. el museo: Atom viene con una pala a abrir la tumba, le paran y la decisión es suya;
+//  8. el museo: Atom viene con una pala a abrir la tumba, le paran y la decisión es suya (un foco en el suelo, detrás de él);
 //  9. (1999) el taller: el guerrero con sus colores, el aire seco que lo toca y la pintura que empieza a caer;
 // 10. la armadura de cerca: la pintura se riza y cae; GAG 4: el copo se le queda pegado a Atom en la mano;
-// 11. (2020) la tierra de la colina: una lucecita baja hacia la oscuridad y se apaga;
+// 11. (2020) la tierra de la colina: la lucecita del farol baja entre raíces y capas hasta el techo de la sala cerrada y, por
+//     una rendija, un hilo de luz enseña los colores que guarda dentro;
 // 12. la verja: el guardia cierra el candado y Atom deja la pala.
 import * as T from '/atomo/plato/escenas/in-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
@@ -107,17 +108,22 @@ let CLARO = null;
 const claro = () => { if (CLARO) return CLARO; const mx = R.nuevo().fill(0xff000000), tmp = R.nuevo(), su = (q) => (q & 255) + ((q >> 8) & 255) + ((q >> 16) & 255);
   for (const y of [70, 112, 154]) for (const x of [10, 85, 160, 235, 310]) { const prev = R.usar(tmp); try { T.colina(R, 0, { encuadre: 'fosa', camara: 'general', epoca: 'enterrada', haz: 0, farol: [x, y] }); } finally { R.usar(prev); } for (let i = 0; i < 57600; i++) if (su(tmp[i]) > su(mx[i])) mx[i] = tmp[i]; } return (CLARO = mx); };
 const ejercito = a(0.62), soldados = a(0.68), protege = a(0.768), FILAS = [150, 122, 102, 89, 79, 70, 60, 46];
+// la cuerda del pozo: baja del hueco por la izquierda de las cifras del año y acaba en y 34, dentro del haz; al soltarla, se mece
+const SUELTA = (t) => t > P3 + 0.35, CUERDA = H('#4a3420', '#b08850', '#e8c888');
+const cuerda = (t, m) => { const e = Math.max(0, t - P3 - 0.35), z = e > 0 ? Math.sin(e * 5) * 5 * Math.exp(-e * 0.55) + Math.sin(t * 1.3) : 0, n = 40; let X = 142, Y = 4;
+  for (let i = 0; i <= n; i++) { const u = i / n, y = lerp(4, m ? m[1] + 4 : 40, u), x = m ? lerp(142, m[0], u * u) : 142 + (8 + z) * u * u; for (let q = 0; q <= 1; q += 0.5) { const xx = Math.round(lerp(X, x, q)), yy = Math.round(lerp(Y, y, q)); R.pset(xx - 1, yy, CUERDA[0]); R.pset(xx, yy, CUERDA[yy % 3 ? 1 : 2]); R.pset(xx + 1, yy, CUERDA[0]); } X = x; Y = y; }
+  X = Math.round(X); Y = Math.round(Y); R.rect(X - 1, Y - 1, X + 1, Y + 1, CUERDA[1]); R.pset(X - 1, Y + 2, CUERDA[2]); R.pset(X + 1, Y + 2, CUERDA[0]); R.pset(X, Y + 3, CUERDA[1]); };
 const p3 = (t) => {
-  const cae = tramo(t, P3 + 0.05, P3 + 0.75), x = lerp(178, 134, tramo(t, P3 + 1.1, soldados - 0.3)), an = t > P3 + 1.1 && t < soldados - 0.3, L = [x + 7, 146];
-  const O = { encuadre: 'fosa', camara: 'general', epoca: 'enterrada', haz: 1, farol: cae >= 1 ? L : [170, lerp(20, 146, cae)] }; const M = claro(); T.colina(R, t, O);
+  const cae = tramo(t, P3 + 0.35, P3 + 0.95), x = lerp(178, 134, tramo(t, P3 + 1.1, soldados - 0.3)), qx = SUELTA(t) ? 0 : Math.sin(t * 3.4) * 1.5, an = t > P3 + 1.1 && t < soldados - 0.3, L = [x + 7, 146];
+  const O = { encuadre: 'fosa', camara: 'general', epoca: 'enterrada', haz: 1, farol: cae >= 1 ? L : [lerp(163, 185, cae) + qx, lerp(46, 146, cae * cae)] }; const M = claro(); T.colina(R, t, O);
   // la luz corre de la primera fila al fondo, un escalón por fila, de «whole army» a «soldiers»
   const u = tramo(t, ejercito - 0.5, soldados + 0.7) * (FILAS.length - 1), n = Math.floor(u), f = clamp((u - n) * 2.2), lim = n >= FILAS.length - 1 ? FILAS.at(-1) : lerp(FILAS[n], FILAS[n + 1], suave(f)), B = R.buf;
   if (u > 0) for (let y = Math.max(0, Math.floor(lim) - 8); y < 180; y++) { const k = clamp((y - lim + 8) / 12) * (y < lim + 12 ? 1 : 0.86); for (let q = 0; q < 320; q++) { const i = y * 320 + q; B[i] = mz(B[i], M[i], k * (0.92 + Math.sin(t * 6 + q * 0.03) * 0.05)); } }
   T.colinaDelante(R, t, O);
-  // Atom cae por el hueco del pozo, aterriza entre polvo, se acerca a la primera fila y acaba firme como un soldado más
-  const y = lerp(-6, 158, cae * cae), firme = t > protege - 0.1, asombro = t > ejercito && t < protege - 0.4;
-  const A = atom(cae < 1 ? 178 : x, cae < 1 ? y : 158, t, { sombra: cae >= 1, dir: an ? -1 : 1, pose: cae < 1 ? 'brazos' : an ? 'camina' : firme ? 'saluda' : 'sostiene', cara: cae < 1 || asombro ? 'sorpresa' : 'sonrisa' });
-  farolillo(firme ? A.mano1 : A.mano, t); if (cae >= 1) for (let k = 0; k < 10; k++) { const e = (t - P3 - 0.75) / 0.8; if (e < 1) { const X = 178 + (k - 4.5) * (2 + e * 5), Y = 157 - Math.sin(e * 3.1) * (3 + hs(k, 1) * 5); R.rect(Math.round(X), Math.round(Y), Math.round(X) + 1, Math.round(Y), hex(k % 2 ? '#e0c09a' : '#a08468')); } }
+  // Atom cuelga de la cuerda en medio del haz, se suelta y cae por él, aterriza entre polvo, se acerca a la primera fila y acaba firme como un soldado más
+  const y = lerp(58, 158, cae * cae), firme = t > protege - 0.1, asombro = t > ejercito && t < protege - 0.4;
+  const A = atom(cae < 1 ? lerp(156, 178, cae) + qx : x, cae < 1 ? y : 158, t, { sombra: cae >= 1, dir: an ? -1 : 1, pose: cae < 1 ? 'brazos' : an ? 'camina' : firme ? 'saluda' : 'sostiene', cara: cae < 1 || asombro ? 'sorpresa' : 'sonrisa' });
+  cuerda(t, SUELTA(t) ? null : A.mano1); farolillo(firme ? A.mano1 : A.mano, t); if (cae >= 1) for (let k = 0; k < 10; k++) { const e = (t - P3 - 0.95) / 0.8; if (e < 1) { const X = 178 + (k - 4.5) * (2 + e * 5), Y = 157 - Math.sin(e * 3.1) * (3 + hs(k, 1) * 5); R.rect(Math.round(X), Math.round(Y), Math.round(X) + 1, Math.round(Y), hex(k % 2 ? '#e0c09a' : '#a08468')); } }
 };
 
 // ── 4 ── (fondo local) la crónica desplegada en su vitrina, los guerreros y la puerta que da a la colina
@@ -234,11 +240,14 @@ const p8 = (t) => {
   const vv = 0.8 * tramo(t, P8, c(0.085)) + 0.2 * tramo(t, c(0.16), P9); R.actor(EL.paseante2IN, Math.round(lerp(206, 166, vv)), 140, t, { dir: -1, anda: t < c(0.085) || t > c(0.16), sostiene: t > c(0.085) && t < c(0.16) }); if (t > c(0.12) && t < c(0.12) + 0.14) { const X = Math.round(lerp(206, 166, vv)) - 7; luz(X, 126, 16, 14, hex('#ffffff'), 0.9); chispa(X, 126, 6); }
   // Atom entra decidido con la pala al hombro y empieza a cavar; el arqueólogo lo para con el dedo y le deja la decisión
   const u = tramo(t, P8, P8 + 1.2), cava = t > P8 + 1.2 && t < c(0.105), para = t >= c(0.105), m = tramo(t, c(0.045), c(0.1)), x = lerp(116, 150, u), suya = t > tuya;
-  const A = atom(x, 172, t, { dir: 1, s: 1, pose: u < 1 ? 'camina' : suya ? 'piensa' : 'sostiene', cara: suya || para ? 'sorpresa' : 'sonrisa', salto: para && t < c(0.105) + 0.3 ? Math.sin((t - c(0.105)) / 0.3 * 3.14) * 7 : 0 });
+  // el foco de «the decision is yours» cae en el suelo, ANTES de Atom: él se queda con su contorno y su traje oscuros
+  if (suya) { const f = tramo(t, tuya, tuya + 0.4); luz(x, 166, 34, 26, hex('#ffe8a0'), 0.4 * f); for (let i = -30; i <= 30; i++) for (let j = -6; j <= 6; j++) { const d = (i / 30) ** 2 + (j / 6) ** 2, X = Math.round(x + i), Y = 172 + j; if (d < 1 && Y < 180 && by(X, Y) < 1.5 - d) R.pset(X, Y, mz(R.pget(X, Y), hex(d > 0.8 ? '#fff4c8' : '#ffe08c'), (d > 0.8 ? 0.5 : 0.3) * f)); } }
+  const oA = { dir: 1, s: 1, pose: u < 1 ? 'camina' : suya ? 'piensa' : 'sostiene', cara: suya || para ? 'sorpresa' : 'sonrisa', salto: para && t < c(0.105) + 0.3 ? Math.sin((t - c(0.105)) / 0.3 * 3.14) * 7 : 0 }, A = atom(x, 172, t, oA);
   const go = (t * 2.2) % 1 > 0.5; if (!suya) pala(A.mano[0], A.mano[1], u < 1 ? -2.3 : cava ? (go ? 0.9 : 0.1) : 0.5, 12); else { const e = tramo(t, tuya, tuya + 0.3); pala(lerp(A.mano[0], x + 10, e), lerp(A.mano[1], 173, e), lerp(0.5, 0.02, e), 12); }
+  if (u < 1) atom(x, 172, t, { ...oA, sombra: false }); // la pala al hombro va por detrás de la cabeza
   if (cava) tierraVuela(x + 20, 170, t, Math.floor(t * 2.2) / 2.2 + 0.23, -1, Math.floor(t * 2.2));
   R.actor(EL.arqueologoIN, Math.round(lerp(216, 190, m)), 170, t, { dir: -1, anda: m > 0 && m < 1, dedo: para && !suya, enfado: false, habla: t > c(0.105) && t < P9 - 0.6 && Math.sin(t * 9) > 0, sonrisa: suya });
-  if (suya) { luz(x, 160, 26, 30, hex('#ffe8a0'), 0.45 * tramo(t, tuya, tuya + 0.4)); R.bocadillo(Math.round(x), 146, { icono: '?' }); }
+  if (suya) { R.bocadillo(Math.round(x), 146, { icono: '?' }); }
   T.colinaDelante(R, t, O);
 };
 
@@ -271,14 +280,41 @@ const p10 = (t) => {
   T.colinaDelante(R, t, O);
 };
 
-// ── 11 ── hacia abajo, solo tierra y oscuridad
+// ── 11 ── hacia abajo: raíces, capas y el techo de la sala, que nadie ha abierto
+const vr = (x, y, k = 0) => { const i = Math.floor(x), j = Math.floor(y), u = suave(x - i), v = suave(y - j); return (hs(i, j, k) * (1 - u) + hs(i + 1, j, k) * u) * (1 - v) + (hs(i, j + 1, k) * (1 - u) + hs(i + 1, j + 1, k) * u) * v; };
+// la misma tierra del decorado (sus capas, en las mismas y), pero sin raíces, piedras ni lombrices: para las zonas tranquilas
+let LIMPIA = null, NUBE = null; const Y0 = 166, Y1 = 350;
+const limpia = () => { if (LIMPIA) return LIMPIA; const T = H('#2a1c1a', '#44302a', '#604636', '#7e6046', '#9c7a58', '#bc9870'); LIMPIA = new Uint32Array(320 * (Y1 - Y0)); NUBE = Float32Array.from({ length: 160 * 100 }, (_, i) => vr((i % 160) / 5, Math.floor(i / 160) / 5, 91)); // el borde de esas zonas, irregular
+  for (let sy = Y0; sy < Y1; sy++) for (let x = 0; x < 320; x++) { const p = sy - 162, d = p - 60 + vr(x / 40, 1, 258) * 4, k = Math.floor(d / 11), f = ((d % 11) + 11) % 11, w = Math.sin((x + k * 4) * 0.8) * 0.8;
+    LIMPIA[(sy - Y0) * 320 + x] = ton(T, 0.4 + (p < 60 ? 1.8 + p * 0.022 + (vr(x / 7, sy / 5, 256) - 0.5) * 2 : 3.4 + (hs(k, 1, 259) - 0.5) * 1.7 + (f < 1.2 + w ? -1.5 : f < 2.6 + w ? 0.9 : 0) + (vr(x / 6, sy / 3, 260) - 0.5) * 1.6 - Math.max(0, p - 120) * 0.018), x, sy); }
+  return LIMPIA; };
+const LLEGA = c(0.79), TECHO = 350;
 const p11 = (t) => {
-  const v = suave(tramo(t, P11 + 0.55, P12 - 0.15)), O = { encuadre: 'hoy', camara: 'cerca', baja: 0.5 * v }, g = T.colina(R, t, O), y = 160 - g.cam;
-  const A = y > -4 ? atom(160, y, t, { dir: 1, pose: 'sostiene', cara: 'normal' }) : null; if (A) farolillo(A.mano, t);
-  // la oscuridad crece con la hondura y una lucecita baja delante de la cámara hasta que se apaga
-  if (v > 0) for (let yy = 0; yy < 180; yy++) { const k = clamp((yy + g.cam - 190) / 190) * 0.8; if (k > 0) for (let x = 0; x < 320; x++) R.pset(x, yy, mz(R.pget(x, yy), hex('#0a0810'), k)); }
-  const L = tramo(t, P11 + 0.35, P11 + 0.7) * (1 - tramo(t, P12 - 0.75, P12 - 0.2)); if (L > 0) { const X = 172 + Math.sin(t * 3) * 7, Y = lerp(150, 112, v); luz(X, Y, 46 * L, 42 * L, hex('#ffb850'), 0.65); R.disco(Math.round(X), Math.round(Y), 2, hex('#fff6c8')); chispa(X, Y, 4, L); for (let k = 1; k < 7; k++) R.pset(Math.round(172 + Math.sin((t - k * 0.09) * 3) * 7), Math.round(Y - k * 5), hex(k < 3 ? '#ffd070' : '#c87a34')); }
+  // la bajada empieza con el plano y llega a la sala en «inside the chamber»
+  const v = suave(tramo(t, P11 - 0.1, LLEGA + 0.32)), O = { encuadre: 'hoy', camara: 'cerca', baja: lerp(0.07, 0.77, v) }, g = T.colina(R, t, O), cam = g.cam, y = 160 - cam, B = R.buf, LT = limpia();
+  // la lucecita sale del farol, va por delante de la cámara y se posa en el techo de la sala; allí sigue encendida
+  const L = tramo(t, P11 - 0.1, P11 + 0.3) * (0.93 + Math.sin(t * 9) * 0.05), posa = clamp((cam - 210) / 40), X = lerp(212, 172, suave(clamp(v * 1.6))) + Math.sin(t * 3) * 7 * v * (1 - posa), Y = Math.min(lerp(136, 116, clamp(v * 3)), TECHO - 5 - cam);
+  // la tierra se oscurece con la hondura y con la distancia a la luz; bajo Atom y bajo el año queda limpia y en sombra
+  for (let yy = 0; yy < 180; yy++) { const sy = yy + cam, hondo = clamp((sy - 176) / 90);
+    for (let x = 0; x < 320; x++) { const q = yy * 320 + x, b0 = by(x, yy), dentro = sy > TECHO + 7 + Math.max(0, Math.abs(x - 160) - 96) * 0.34; let col = B[q], k = 0; const f = clamp(1 - Math.hypot((x - X) / 78, (yy - Y) / 62)) * L;
+      if (sy >= Y0 + 4 && sy < Y1) { const zq = yy > 96 ? 0 : Math.max(Math.min((x - 238) / 34, (84 - yy) / 34), Math.min((44 - yy) / 18, (228 - x) / 34)), z = zq <= 0 ? 0 : suave(clamp(zq * 1.25 + (LT[(sy - Y0) * 320 + x] & 31) / 200 + (NUBE[((sy - Y0) >> 1) * 160 + (x >> 1)] - 0.5) * 0.9 * (1 - clamp(zq)))); if (z > b0) col = LT[(sy - Y0) * 320 + x]; k = clamp(0.62 * hondo + z * 0.2) * (1 - f * 1.15); }
+      else if (sy >= Y1 && !dentro) k = 0.62 * hondo * (1 - f * 1.15);
+      if (k > 0) col = mz(col, hex2, k); if (f > 0 && !dentro) col = mz(col, hex1, f * f * (0.42 + b0 * 0.16)); B[q] = col; } }
+  // Atom, arriba, con su farol: se queda en la hierba mientras la cámara baja (lejos de las cifras del año)
+  if (y > -6) { const A = atom(204, y, t, { dir: 1, pose: 'sostiene', cara: v > 0.08 ? 'sorpresa' : 'normal' }); farolillo(A.mano, t); }
+  // la rendija: un hilo de luz entra en la sala y enciende los rojos y los oros de los palacios de madera pintada
+  const e = tramo(t, LLEGA - 0.35, LLEGA + 0.3), yt = TECHO - cam;
+  if (e > 0) { const ba = Math.sin(t * 1.7) * 3, fx = 213 + ba, fy = 471 - cam, y0 = yt + 8, y1 = Math.min(179, Math.round(lerp(y0, fy, e)));
+    for (let yy = y0; yy <= y1; yy++) { const u = (yy - y0) / (fy - y0), cx = lerp(X, fx, u), w = 1.5 + u * 25; for (let x = Math.ceil(cx - w); x <= cx + w; x++) { if (x < 0 || x > 319) continue; const i = yy * 320 + x, p = B[i], r0 = p & 255, b1 = (p >> 16) & 255, m = 1 - Math.abs(x - cx) / w, F = e * Math.min(1, m * 1.8);
+      // lo que está pintado se enciende con su color, las tejas y las piedras se doran y el aire, apenas
+      const cosa = clamp((yy + cam - 416) / 6), g0 = (p >> 8) & 255; if (cosa && r0 > b1 + 20) B[i] = mz(p, hex3, F * 0.95); else if (cosa && g0 > 72) B[i] = mz(p, hex4, F * 0.6 * cosa); else if (by(x, yy) < 0.75) B[i] = mz(p, hex1, F * (0.36 - u * 0.16)); } }
+    for (let k = 0; k < 16; k++) { const u = (hs(k, 1, 7) + t * 0.11) % 1, yy = Math.round(lerp(y0, fy, u)); if (yy < y1) R.pset(Math.round(lerp(X, fx, u) + (hs(k, 2, 7) - 0.5) * (2 + u * 36)), yy, hex(k % 3 ? '#ffd890' : '#fff6d8')); }
+    R.rect(Math.round(X) - 1, yt, Math.round(X), yt + 7, hex('#fff0b8')); }
+  // granos que se desprenden al paso de la luz, su estela y la luz misma
+  for (let k = 0; k < 9; k++) { const u = (t * (0.9 + hs(k, 1, 5) * 0.5) + hs(k, 2, 5)) % 1, gx = Math.round(X + (hs(k, 3, 5) - 0.5) * 64), gy = Math.round(Y - 26 + u * 46); if (gy + cam > 172 && gy < yt) R.rect(gx, gy, gx + (k & 1), gy, hex(k % 2 ? '#e8b878' : '#a87848')); }
+  if (L > 0) { for (let k = 1; k < 8; k++) R.pset(Math.round(X + Math.sin((t - k * 0.09) * 3) * 4 * (1 - posa)), Math.round(Y - 2 - k * lerp(5, 2, posa)), hex(k < 3 ? '#ffe08a' : k < 5 ? '#ffb850' : '#c87a34')); R.disco(Math.round(X), Math.round(Y), 2, hex('#fff6c8')); chispa(X, Y, 5 + Math.sin(t * 11), L); }
 };
+const hex1 = hex('#ffb850'), hex2 = hex('#0e0a10'), hex3 = hex('#ff5a3c'), hex4 = hex('#ffd884');
 
 // ── 12 ── la verja, el guardia y el candado
 const cierra = c(0.905), hasta = c(0.925);
@@ -295,7 +331,7 @@ const p12 = (t) => {
 };
 const efectos = [[1.95, 'golpecito'], [2.75, 'chof'], [3.6, 'maquina'], [agua + 0.4, 'boing'],
   [7.0, 'golpecito'], [saca + 0.1, 'avalancha'], [encaja, 'toc'], [encaja + 0.9, 'boing'],
-  [P3 + 0.75, 'chof'], [ejercito, 'boom'],
+  [P3 + 0.95, 'chof'], [ejercito, 'boom'],
   [P4 + 0.3, 'pasos'], [ellos - 0.1, 'interruptor'], [clava + 0.2, 'toc'], [clava + 0.9, 'toc'], [mas + 0.9, 'brillo'], [dosmil, 'bip'],
   [haz, 'zumbido'], [aire + 0.3, 'vapor'], [rios + 0.55, 'pop'], [cuela, 'vapor'], [cuela + 0.55, 'boing'],
   [P8 + 1.45, 'golpecito'], [c(0.105), 'boing'], [c(0.12), 'flash'], [tuya + 0.3, 'toc'],
