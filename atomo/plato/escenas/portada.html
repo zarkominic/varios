@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>portada nueva</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// PORTADAS NUEVAS (23/12/2026) · portada.html?p=<pref> dibuja portadas/<pref>.js: una función (R, t) por episodio, con la
+// composición de mini-grande.js (un personaje enorme, una cosa enorme, el fondo apagado, ni cifras ni palabras).
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi } from '/atomo/plato/kits/pixel-chibi.js';
+const p = new URLSearchParams(location.search).get('p');
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const { default: dibujar } = await import(`/atomo/plato/escenas/portadas/${p}.js`);
+window.__frame = async (t) => { dibujar(R, t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>

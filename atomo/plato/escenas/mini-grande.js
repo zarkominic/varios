@@ -7,7 +7,9 @@
 //     separa del fondo en miniatura) y una luz de color que le entra por un lado.
 //   rayos(R, cx, cy, color, f, n, giro): el resplandor en abanico de detrás de lo que manda.
 //   chispas(R, cx, cy, rx, ry, color, n, semilla)
-import { figura } from '/atomo/plato/escenas/mini-chibi.js';
+import { figura, grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+export { grado, halo };
+export { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 const VACIO = 0x01020304;
 export const hx = (s) => (0xff000000 | (parseInt(s.slice(5, 7), 16) << 16) | (parseInt(s.slice(3, 5), 16) << 8) | parseInt(s.slice(1, 3), 16)) >>> 0;
 export const mez = (a, b, f) => { let r = 0; for (const sh of [0, 8, 16]) r |= (Math.round(((a >>> sh) & 255) * (1 - f) + ((b >>> sh) & 255) * f) & 255) << sh; return (0xff000000 | r) >>> 0; };
@@ -23,7 +25,7 @@ export function fondoZoom(R, pinta, { cx = 160, cy = 90, s = 1.6, tinte = '#0a0c
 }
 
 // pinta algo en un búfer aparte y lo pega con canto y luz
-export function conCanto(R, pinta, { canto = '#fff2d0', grosor = 1, luz = null, dirLuz = 1, f = 0.35, x0 = 0, x1 = 319 } = {}) {
+export function conCanto(R, pinta, { canto = '#fff2d0', grosor = 1, luz = null, dirLuz = 1, f = 0.35, x0 = 0, x1 = 319, alfa = 1 } = {}) {
   if (!F) F = R.nuevo();
   F.fill(VACIO); const prev = R.usar(F); const g = pinta(); R.usar(prev);
   const B = R.buf, C = canto ? hx(canto) : 0, L = luz ? hx(luz) : 0;
@@ -33,11 +35,11 @@ export function conCanto(R, pinta, { canto = '#fff2d0', grosor = 1, luz = null, 
     if (F[y * 320 + x] !== VACIO) continue;
     let v = false;
     for (let j = -grosor; j <= grosor && !v; j++) for (let i = -grosor; i <= grosor; i++) { const X = x + i, Y = y + j; if (X >= 0 && X < 320 && Y >= 0 && Y < 180 && F[Y * 320 + X] !== VACIO) { v = true; break; } }
-    if (v) B[y * 320 + x] = C;
+    if (v) B[y * 320 + x] = alfa < 1 ? mez(B[y * 320 + x], C, alfa) : C;
   }
   for (let y = 0; y < 180; y++) for (let x = x0; x <= x1; x++) { let c = F[y * 320 + x]; if (c === VACIO) continue;
     if (luz) { const u = (x - a) / Math.max(1, b - a), q = dirLuz > 0 ? u : 1 - u, br = ((c & 255) + ((c >>> 8) & 255) + ((c >>> 16) & 255)) / 765; if (br > 0.12) c = mez(c, L, f * q * q); }
-    B[y * 320 + x] = c; }
+    B[y * 320 + x] = alfa < 1 ? mez(B[y * 320 + x], c, alfa) : c; }
   return g;
 }
 export const grande = (R, def, x, ySuelo, t, op = {}, s = 4, o = {}) => conCanto(R, () => figura(R, def, x, ySuelo, t, op, s), o);
@@ -105,3 +107,23 @@ export function pieza(R, pinta, [x0, y0, x1, y1], X, Y, s, o = {}) {
   Q.fill(VACIO); const prev = R.usar(Q); pinta(); R.usar(prev);
   conCanto(R, () => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { if (x < 0 || x > 319 || y < 0 || y > 179) continue; const c = Q[y * 320 + x]; if (c !== VACIO) { const xx = o.volteo ? x1 - x : x - x0; R.rect(X + xx * s, Y + (y - y0) * s, X + xx * s + s - 1, Y + (y - y0) * s + s - 1, c); } } }, { canto: '#fff2d0', ...o });
 }
+
+// ── cosas enormes, dibujadas para las portadas ──
+// letras de 3 × 5 para lo que en la historia está escrito de verdad (CROATOAN, SWAN…): (x, y) arriba a la izquierda, s el píxel
+const LETRAS = { 5: '111100110001110', 2: '110001010100111', 3: '110001010001110', 4: '101101111001001', 7: '111001010010010', 8: '111101111101111', A: '010101111101101', B: '110101110101110', C: '011100100100011', D: '110101101101110', E: '111100110100111', F: '111100110100100', G: '011100101101011', H: '101101111101101', I: '111010010010111', J: '001001001101010', K: '101101110101101', L: '100100100100111', M: '101111111101101', N: '110101101101101', O: '010101101101010', P: '110101110100100', Q: '010101101111011', R: '110101110101101', S: '011100010001110', T: '111010010010010', U: '101101101101111', V: '101101101101010', W: '101101111111101', X: '101101010101101', Y: '101101010010010', Z: '111001010100111', '!': '010010010000010', 6: '011100111101111', 0: '111101101101111', 1: '010110010010111', 9: '111101111001110' };
+export function letras(R, txt, x, y, s, c, sombra = null, paso = 4) {
+  [...txt].forEach((l, k) => { const g = LETRAS[l]; if (!g) return; for (let i = 0; i < 15; i++) if (g[i] === '1') { const X = x + (k * paso + i % 3) * s, Y = y + Math.floor(i / 3) * s; if (sombra) R.rect(X + 1, Y + 1, X + s, Y + s, hx(sombra)); R.rect(X, Y, X + s - 1, Y + s - 1, hx(c)); } });
+}
+// un disco con volumen: rampa de claro a oscuro, luz de arriba a la izquierda
+export function bola(R, cx, cy, r, rampa, k = '#120c14') {
+  const P = rampa.map(hx), K = hx(k);
+  for (let y = -r - 1; y <= r + 1; y++) for (let x = -r - 1; x <= r + 1; x++) { const d = Math.hypot(x, y); if (d > r + 1) continue; if (d > r) { R.pset(cx + x, cy + y, K); continue; }
+    const l = Math.hypot(x + r * 0.35, y + r * 0.4) / (r * 1.45); R.pset(cx + x, cy + y, P[Math.min(P.length - 1, Math.floor(l * P.length))]); }
+}
+// un bloque con bisel (los tetrominós, ladrillos, piedras)
+export function bloque(R, x, y, s, [luz, cuerpo, sombra], k = '#120c14') {
+  R.rect(x, y, x + s - 1, y + s - 1, hx(k)); R.rect(x + 1, y + 1, x + s - 2, y + s - 2, hx(cuerpo)); const b = Math.max(1, Math.round(s / 7));
+  R.rect(x + 1, y + 1, x + s - 2, y + b, hx(luz)); R.rect(x + 1, y + 1, x + b, y + s - 2, hx(luz)); R.rect(x + 1, y + s - 1 - b, x + s - 2, y + s - 2, hx(sombra)); R.rect(x + s - 1 - b, y + 2, x + s - 2, y + s - 2, hx(sombra));
+}
+// apaga o tiñe una zona elíptica o una columna
+export function tinta(R, f) { const B = R.buf; for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const r = f(x, y); if (r) B[y * 320 + x] = mez(B[y * 320 + x], hx(r[0]), r[1]); } }
