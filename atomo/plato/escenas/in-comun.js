@@ -115,6 +115,8 @@ export async function preparar(id) {
     linterna: ['..###..', '..#.#..', '.#####.', '.#.#.#.', '.#.#.#.', '.#####.', '.#####.'],
   });
   R.tramosTiempo([[-3600, -2500, R.PALA.ORO ?? R.PALA.ROJO, 'dolmen'], [-300, 550, R.PALA.ROJO, 'piramide'], [550, 1200, R.PALA.VERDE ?? R.PALA.ROJO, 'puerta'], [1890, 1980, R.PALA.AZUL ?? R.PALA.ROJO, 'pico'], [1980, 2027, R.PALA.TURQUESA ?? R.PALA.AZUL ?? R.PALA.ROJO, 'linterna']]);
+  // los cinco tramos encendidos (por omisión, barraTiempo solo enciende los tres primeros)
+  const barra = R.barraTiempo; R.barraTiempo = (t, año, o = {}) => barra(t, año, { encendidos: 5, ...o });
   R.companero = () => {};   // canon del 43: Atom no vive en la esquina, actúa en la escena (T.AT)
   return { E, R, M: (k, d) => E.marca(k, d) };
 }
