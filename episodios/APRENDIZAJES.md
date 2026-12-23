@@ -1418,6 +1418,7 @@ usuario):**
 - **Norma desde el 59** (el usuario, 23/12/2026): cámara en cada plano, 1440p y voz a 44,1 kHz. Ya están en `producir.sh` (paso
   `camara`), `locutar_frases.py` (por el `numero`), `ESTANDAR.md`, `VOZ.md` y la skill (pasos 6, 9b, 12 y 12b).
 - **Pendiente para el próximo (59):** decidir la cámara en el reparto de encuadres, no al final; medir cuánto tarda
-  `producir.sh` entero sin la voz a la vez.
+  `producir.sh` entero. Ensayado con el gancho del 58 (50 s, 23/12/2026): todo pasa en 8 min; para 10 min de vídeo, unos 32 min
+  de cámara y 38 de copia para el chat [Probable].
 - **Entrega a 1440p:** el límite del chat cambió el mismo día de 500 a 400 MiB. El vídeo se entrega en dos pasadas a 5000k
   (`-preset slow`, unos 370 MB para 10 min, SSIM 0,99 frente al original); con CRF 16 salía de 796 MB. Hacerlo directamente así.
