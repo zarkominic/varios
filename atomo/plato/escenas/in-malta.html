@@ -262,9 +262,9 @@ const p11 = (t) => {
 const frentes = (t, t0, o) => {
   const { x, y, xi, xd, yt, v, L, suma, f = 1 } = o, r0 = v * (t - t0), F = o.solo ? [[x, y]] : [[x, y], [2 * xi - x, y], [2 * xd - x, y], [x, 2 * yt - y]], or = hex('#ffe070'), na = hex('#ff9040'), bl = hex('#ffffff'); if (r0 <= 0) return;
   for (let j = 0; j < (o.pie ?? 160); j++) for (let i = 0; i < 320; i++) {
-    let dir = 0, n = 0, g = 0; for (let k = 0; k < F.length; k++) { const d = Math.hypot(i - F[k][0], j - F[k][1]); if (d > r0) continue; const q = (((r0 - d) % L) + L) % L, m = Math.min(q, L - q), w = 2.1 + suma * 1.7; if (d > 12 && m < w) { n++; g += 1 - m / w; if (k === 0) dir = 1; } }
+    let dir = 0, n = 0, g = 0; for (let k = 0; k < F.length; k++) { const d = Math.hypot(i - F[k][0], j - F[k][1]); if (d > r0) continue; const q = (((r0 - d) % L) + L) % L, m = Math.min(q, L - q), w = 1.8 + suma * 1.1; if (d > 12 && m < w) { n++; g += 1 - m / w; if (k === 0) dir = 1; } }
     if (!n) continue; const z = cl(Math.max((272 - i) / 34, (j - 40) / 30)) * (i < 172 ? cl(0.35 + (j - 14) / 20) : 1); if (z <= 0) continue;   // el rincón de Atom y la barra del año, tranquilos
-    if (n > 1) pon(i, j, bl, z * cl(0.45 + g * 0.35 + suma * 0.2)); else pon(i, j, dir ? or : na, z * f * (0.3 + 0.45 * g));
+    if (n > 1) pon(i, j, bl, z * cl(0.4 + g * 0.35 + suma * 0.2)); else pon(i, j, dir ? or : na, z * f * (dir ? 0.3 + 0.45 * g : 0.14 + 0.24 * g));
   }
 };
 const S12 = c(0.6);

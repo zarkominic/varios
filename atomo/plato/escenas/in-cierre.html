@@ -158,7 +158,7 @@ const p6 = (t) => {
 const p7 = (t) => {
   const q = { encuadre: 'calzada', camara: 'general', epoca: 'viva' }; T.teotihuacan(R, t, q);
   const u = tramo(t, P7, b(0.07)), x = Math.round(lerp(92, 134, u)), k = suave(tramo(t, b(0.075), b(0.11))) * (1 - suave(tramo(t, b(0.15), b(0.185)))), tiene = t > b(0.13);
-  const w = tramo(t, P7, P8 + 0.4), mx = Math.round(lerp(262, 208, w)); { const r = R.actor(EL.teotihuacanaIN, mx, 152, t, { dir: -1, anda: true, sostiene: [mx - 6, 142] }); cantaro(r.mano[0] - 4, r.mano[1] + 6, true); }
+  const w = tramo(t, P7, P8 + 0.4), mx = Math.round(lerp(262, 214, w)); { const r = R.actor(EL.teotihuacanaIN, mx, 166, t, { dir: -1, anda: true, sostiene: [mx - 6, 156] }); cantaro(r.mano[0] - 4, r.mano[1] + 6, true); }
   cesta(163, 166, tiene ? 0.5 : 1);
   let m; const f = inclina(164, 1, k, () => { m = R.actor(SAC, x, 164, t, { dir: 1, anda: u < 1 && u > 0, sostiene: u >= 1 ? (tiene && k < 0.5 ? [x + 21, 147] : [x + 21, 156]) : undefined, sonrisa: t > b(0.19) }); });
   if (tiene) { const p = f(m.mano); punado(p[0] + 1, p[1] - 3, 1, t, 0.35, 152); }
