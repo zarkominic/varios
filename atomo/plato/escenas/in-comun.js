@@ -40,6 +40,8 @@ import * as CHIBI from '/atomo/plato/kits/pixel-chibi.js';
 import { hex } from '/atomo/plato/kits/pixel-retro.js';
 import { C as COV, rodar as rodarOv, primerT, cielo, arbol, bandada, viento, gato, mano, brazo, silla, visto, tinte, motas, fugaz, halcon } from '/atomo/plato/escenas/ov-comun.js';
 import * as AT from '/atomo/plato/escenas/atom-personaje.js';
+import { equirect, pintar, rosa } from '/atomo/plato/escenas/ov-mapas.js';
+import { TIERRA } from '/atomo/plato/escenas/geo-ov.js';
 
 const { conChibi, ELENCO_CHIBI, tela } = CHIBI;
 // el reparto por su nombre (ELENCO_CHIBI lo pisan las uniones posteriores: lo aprendido en el 43); por el espacio de
@@ -7058,3 +7060,41 @@ function d_hoyCerca(R, t, o) {
 }
 
 const d_VISTAS = { campo: { general: d_campoGeneral, cerca: d_campoCerca }, fosa: { general: d_fosaGeneral, cerca: d_fosaCerca }, colores: { general: d_coloresGeneral, cerca: d_coloresCerca }, laser: { general: d_laserGeneral, cerca: d_laserCerca }, hoy: { general: d_hoyGeneral, cerca: d_hoyCerca } };
+
+// ── EL PACÍFICO (in-emperador, plano 1): un mapa pintado en seda, extendido sobre una mesa, de México (derecha) a China
+//    (izquierda). o.u 0–1 dibuja la ruta punteada; devuelve { camino(k) → [x, y] de la ruta, mexico, china, suelo: null }: la
+//    escena pone a Atom en su barquita en camino(o.u). Las olas se mueven y las dos marcas laten cuando la ruta llega.
+const V_OCEANO = { P: null, base: null };
+export function oceano(R, t, o = {}) {
+  const u = o.u ?? 0, tierra = hex('#d8c08a'), tierraS = hex('#c0a46c'), tinta = hex('#5a4030');
+  if (!V_OCEANO.base) {
+    const b = R.nuevo(), prev = R.usar(b), P = V_OCEANO.P = equirect([14, 27, 306, 168], [84, 286, -18, 62]);
+    // la mesa de madera por los cuatro lados y el paño de seda con su cenefa
+    const mad = ['#3a2418', '#4a3020', '#5a3a28', '#6a4630'].map(hex), sed = ['#8aa8a4', '#94b2ac', '#a0bcb4'].map(hex);
+    for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) R.pset(x, y, mad[Math.min(3, Math.floor(h(x >> 4, y >> 1, 41) * 2 + (y % 22 < 2 ? 0 : 1) + h(x, y, 42) * 1.1))]);
+    R.rect(9, 25, 314, 174, hex('#1e120c')); R.rect(8, 22, 311, 172, tinta); R.rect(9, 23, 310, 171, hex('#a83a2e'));
+    for (let x = 11; x < 309; x += 6) for (const y of [24, 169]) R.rect(x, y, x + 2, y + 1, hex('#f0c860'));
+    for (let y = 27; y < 168; y += 6) for (const x of [10, 308]) R.rect(x, y, x + 1, y + 2, hex('#f0c860'));
+    R.rect(13, 27, 306, 167, tinta);
+    for (let y = 28; y < 167; y++) for (let x = 14; x < 306; x++) R.pset(x, y, sed[Math.min(2, Math.floor(h(x >> 1, y >> 1, 43) * 1.4 + 1 - Math.hypot((x - 160) / 180, (y - 90) / 110) + ((x + y) % 2) * 0.35))]);
+    R.recorte([14, 28, 305, 166]);
+    pintar(R, P, TIERRA, (x, y) => (h(x >> 1, y >> 1, 44) < 0.16 ? tierraS : tierra), { somera: hex('#b8ccc0'), borde: tinta });
+    // montañitas y arbolitos a pincel, solo sobre la tierra
+    for (let k = 0; k < 190; k++) { const x = 16 + Math.floor(h(k, 1, 45) * 288), y = 34 + Math.floor(h(k, 2, 45) * 126); if (![[0, 0], [-5, 0], [5, 0], [0, -5], [0, 3]].every(([a, c]) => { const v = R.pget(x + a, y + c); return v === tierra || v === tierraS; })) continue;
+      if (h(k, 3, 45) < 0.6) { for (let i = 0; i < 4; i++) { R.pset(x - i, y - 3 + i, tinta); R.pset(x + i, y - 3 + i, tinta); if (i < 3) R.rect(x + 1, y - 2 + i, x + 1 + i - 1, y - 2 + i, hex('#8a9a6a')); } } else { R.disco(x, y - 1, 1, hex('#6a8a4a')); R.pset(x, y + 1, tinta); } }
+    R.recorte(null); R.usar(prev); V_OCEANO.base = b;
+  }
+  R.copiar(V_OCEANO.base);
+  const P = V_OCEANO.P, mx = P([261.2, 19.7]).map(Math.round), ch = P([109.3, 34.4]).map(Math.round);
+  const camino = (k) => [mx[0] + (ch[0] - mx[0]) * k, mx[1] + (ch[1] - mx[1]) * k + Math.sin(k * Math.PI) * 26 - Math.sin(k * Math.PI * 4) * 4];
+  // las olas de tres trazos que suben y bajan, solo en el mar
+  const mar = [hex('#6a8c8e'), hex('#c4d8cc')];
+  for (let k = 0; k < 60; k++) { const x = 20 + Math.floor(h(k, 5, 46) * 278), y = 34 + Math.floor(h(k, 6, 46) * 126), f = Math.sin(t * 1.6 + k * 1.9); if (f < -0.35) continue; const c = R.pget(x, y), c2 = R.pget(x + 7, y); if ([c, c2].some((v) => v === tierra || v === tierraS || v === tinta)) continue; const s = Math.round(f); for (let i = 0; i < 8; i++) R.pset(x + i, y + s + (i % 4 === 1 || i % 4 === 2 ? -1 : 0), mar[i % 4 === 1 ? 1 : 0]); }
+  rosa(R, 206, 132, t);
+  for (let k = 0; k <= u; k += 0.012) { if (Math.floor(k / 0.012) % 3 === 2) continue; const [x, y] = camino(k); R.rect(x - 0.5, y - 0.5, x + 0.5, y + 0.5, hex('#a83a2e')); }
+  // las dos marcas: la pirámide y la colina
+  const late = (b) => (b ? Math.round(Math.sin(t * 5) * 0.8 + 0.5) : 0);
+  { const [x, y] = mx, a = late(u < 0.12); for (let j = 0; j < 4; j++) { R.rect(x - 8 + j * 2 - 1, y - 2 - j * 3 - a, x + 8 - j * 2 + 1, y - j * 3 - a, tinta); R.rect(x - 8 + j * 2, y - 2 - j * 3 - a, x + 8 - j * 2, y - 1 - j * 3 - a, hex(j % 2 ? '#d8d0bc' : '#c04a34')); } R.rect(x - 1, y - 11 - a, x + 1, y - 1 - a, hex('#f0e8d4')); }
+  { const [x, y] = ch, a = late(u > 0.88); for (let j = 0; j < 9; j++) { const w = Math.round(11 * Math.sqrt(1 - ((8 - j) / 9) ** 2)); R.rect(x - w - 1, y - 9 + j - a, x + w + 1, y - 9 + j - a, tinta); R.rect(x - w, y - 9 + j - a + (j ? 0 : 1), x + w, y - 9 + j - a, h(j, 7, 47) < 0.5 ? hex('#5a9a4a') : hex('#4a8640')); } R.rect(x - 2, y - 5 - a, x + 2, y - a, tinta); R.rect(x - 1, y - 4 - a, x + 1, y - a, hex(u > 0.88 ? '#ffd070' : '#2a2638')); }
+  return { camino, mexico: mx, china: ch, suelo: null };
+}
