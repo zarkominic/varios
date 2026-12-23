@@ -100,8 +100,8 @@ def hablado(texto, l):
 # Las fechas con día y los números que no son años, en palabras para la voz (los subtítulos no cambian); y las comas de
 # la voz española (regla del 14/11/2026) donde no van escritas en el subtítulo.
 PREVIO = {
-    'en': [],
-    'es': [],
+    'en': [('"Teotihuacan"', 'Teotihuacan')],   # con comillas, la voz para y la deletrea
+    'es': [('«Teotihuacán»', 'Teotihuacán')],
 }
 # Los nombres extranjeros como se dicen en español de México (regla del 05/11/2026), a prueba de oído con ZONOS3 (regla del
 # 16/11/2026): la muestra se manda al usuario; mientras no elija, las grafías que Whisper oiga mejor. 
