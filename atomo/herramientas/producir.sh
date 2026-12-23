@@ -75,10 +75,10 @@ fi
 if toca camara && [ -n "$CAM" ]; then
   paso "cámara: los dibujos"; rm -f "$CAPAS/planos.json"
   node atomo/herramientas/camara/cap.mjs "$L" "$CAPAS" || falla "no se han podido sacar los dibujos"
-  mkdir -p "$CAPAS/hojas"; "$PY" atomo/herramientas/camara/comp.py "$CAPAS" "$CAM" "$CAPAS/hojas" --hoja | tee "$CAPAS/negro.txt"
+  mkdir -p "$CAPAS/hojas"; python3 atomo/herramientas/camara/comp.py "$CAPAS" "$CAM" "$CAPAS/hojas" --hoja | tee "$CAPAS/negro.txt"
   [ ! -s "$CAPAS/negro.txt" ] || [ -n "${NEGRO_VISTO:-}" ] || falla "hay negro sin pintar: arréglalo o, si es a propósito, NEGRO_VISTO=1 … --desde camara"
   paso "cámara: el vídeo a 1440p"
-  "$PY" atomo/herramientas/camara/comp.py "$CAPAS" "$CAM" "$CAPAS/camara.mp4" | tail -1
+  python3 atomo/herramientas/camara/comp.py "$CAPAS" "$CAM" "$CAPAS/camara.mp4" | tail -1
 fi
 if toca efectos; then paso efectos; (cd atomo && node herramientas/efectos.cjs "build/largo/$EP"); fi
 if toca banda; then
