@@ -250,7 +250,8 @@ const p11 = (t) => {
   T.teotihuacanDelante(R, t, o);
 };
 
-const año = (t) => t >= P5 && t < vacia ? 250 : t >= P10 && t < P11 ? 250 : t >= P11 ? 1400 : 2003;
+// El túnel se vació durante años: las paredes, el paisaje y el mercurio son de 2014 (se anunciaron en 2014 y 2015), no de 2003.
+const año = (t) => t < P5 ? 2003 : t < vacia ? 250 : t < P6 ? Math.min(2014, 2003 + Math.floor((t - vacia) / Math.max(0.5, P6 - 0.6 - vacia) * 11.99)) : t < P10 ? 2014 : t < P11 ? 250 : 1400;
 const efectos = [[1.4, 'lluvia'], [rayo, 'trueno'], [hunde, 'avalancha'], [hunde + 0.3, 'chof'], [P2 + 0.1, 'pajaros'], [agujero + 0.6, 'whoosh'], [agujero + 1.9, 'toc'], [ata, 'carro'], [baja - 0.6, 'whoosh'], [baja + 0.7, 'whoosh'], [toca, 'golpecito'], [luzOn, 'interruptor'], [lado1, 'toc'], [cerro + 0.3, 'avalancha'], [vacia - 0.2, 'rafaga'], [vacia + 1, 'pasos'], [paredes - 0.8, 'pasos'], [P7 - 1.2, 'brillo'], [antorcha - 0.1, 'interruptor'], [antorcha + 0.4, 'brillo'], [cielo, 'campana'], [P8 + 0.2, 'pasos'], [hg, 'burbujas'], [lagos, 'golpecito'], [P10, 'pasos'], [nadie, 'papel'], [nombre - 0.1, 'pop'], [P11, 'viento'], [ruina - 0.2, 'toc']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10], [P11, p11]], { cartela: '2003', efectos, año });
 </script>
