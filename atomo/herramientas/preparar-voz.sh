@@ -33,9 +33,12 @@ declare -A ZMD5=([backbone-ptq.gguf]=e8f9d21185262efd322eacb4bc0aa2a2 [zac-keep2
   [spk-encoder.gguf]=0320fb848a914900ea164f841d818001 [steer.gguf]=a56745cf0c1f737456d5371ae0280f10
   [voces/Rodrigo_es_M_1.embedding.npy]=40c5cf8c4e13ce2db1a12c4eff9e5c87)
 ZCLI="$D/zonos3/repo/servers/ggml/build/zonos3-cli"
+# ggml se compila para la CPU de esta máquina (-march=native): si el contenedor cambia de máquina, el binario puede morir
+# con SIGILL (pasó en el 59), así que se guarda la CPU con la que se compiló y se recompila si es otra
+cpu=$(grep -m1 '^flags' /proc/cpuinfo | md5sum | cut -d' ' -f1)
 req=$( (cat "$H/voz-requisitos.txt"; echo "$Z_COMMIT ${ZMD5[*]}") | md5sum | cut -d' ' -f1)
 if [ "$(cat "$D/.lista" 2>/dev/null)" = "$req" ] && [ -x "$D/venv/bin/python" ] && [ -f "$D/modelos/kokoro-v1.0.onnx" ] && [ -f "$D/modelos/voices-v1.0.bin" ] \
-   && [ -x "$ZCLI" ] && [ -f "$D/modelos/zonos3/backbone-ptq.gguf" ] && [ -f "$D/modelos/supertonic3/onnx/vocoder.onnx" ]; then
+   && [ "$(cat "$D/.cpu" 2>/dev/null)" = "$cpu" ] && [ -x "$ZCLI" ] && [ -f "$D/modelos/zonos3/backbone-ptq.gguf" ] && [ -f "$D/modelos/supertonic3/onnx/vocoder.onnx" ]; then
   echo "$D"; exit 0
 fi
 mkdir -p "$D/modelos/zonos3/voces"
@@ -66,7 +69,13 @@ if ! "$ZCLI" 2>&1 | grep -q "^usage" || [ "$(git -C "$D/zonos3/repo" rev-parse H
   git -C "$D/zonos3/repo" init -q && git -C "$D/zonos3/repo" remote add origin "$Z_GIT"
   git -C "$D/zonos3/repo" fetch -q --depth 1 origin "$Z_COMMIT" && git -C "$D/zonos3/repo" checkout -q FETCH_HEAD
   git -C "$D/zonos3/repo" submodule update -q --init --depth 1 servers/ggml/ggml third_party/zyphra-textnorm
-  (cd "$D/zonos3/repo/servers/ggml" && cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF >&2 && cmake --build build -j2 --target zonos3-cli >&2)
+  rm -f "$D/.cpu"
+fi
+if [ "$(cat "$D/.cpu" 2>/dev/null)" != "$cpu" ]; then
+  echo "· compilando ZONOS3-Mini para esta CPU" >&2
+  rm -rf "$D/zonos3/repo/servers/ggml/build"
+  (cd "$D/zonos3/repo/servers/ggml" && cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF >&2 && cmake --build build -j4 --target zonos3-cli >&2)
+  echo "$cpu" > "$D/.cpu"
 fi
 for m in "${!ZMD5[@]}"; do
   f="$D/modelos/zonos3/$m"

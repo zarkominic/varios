@@ -1,0 +1,260 @@
+{
+ "in-gancho": {
+  "duracion": 38.413,
+  "marcas": {
+   "promesa": 0.5,
+   "promesa_fin": 6.242,
+   "cerrada": 7.042,
+   "cerrada_fin": 21.816,
+   "pregunta": 22.616,
+   "pregunta_fin": 37.713
+  },
+  "voz": [
+   0.5,
+   37.713
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    6.242
+   ],
+   [
+    7.042,
+    21.816
+   ],
+   [
+    22.616,
+    37.713
+   ]
+  ]
+ },
+ "in-tunel": {
+  "duracion": 72.961,
+  "marcas": {
+   "lluvia": 1.5,
+   "lluvia_fin": 27.048,
+   "estrellas": 27.848,
+   "estrellas_fin": 45.719,
+   "paisaje": 46.519,
+   "paisaje_fin": 72.261
+  },
+  "voz": [
+   1.5,
+   72.261
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    27.048
+   ],
+   [
+    27.848,
+    45.719
+   ],
+   [
+    46.519,
+    72.261
+   ]
+  ],
+  "cartela": "2003"
+ },
+ "in-emperador": {
+  "duracion": 48.548,
+  "marcas": {
+   "emperador": 1.5,
+   "emperador_fin": 25.177,
+   "cronista": 25.977,
+   "cronista_fin": 47.848
+  },
+  "voz": [
+   1.5,
+   47.848
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    25.177
+   ],
+   [
+    25.977,
+    47.848
+   ]
+  ],
+  "cartela": "210"
+ },
+ "in-colina": {
+  "duracion": 71.477,
+  "marcas": {
+   "pozo": 1.5,
+   "pozo_fin": 21.758,
+   "fijate": 22.558,
+   "fijate_fin": 44.365,
+   "abrir": 45.165,
+   "abrir_fin": 70.777
+  },
+  "voz": [
+   1.5,
+   70.777
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    21.758
+   ],
+   [
+    22.558,
+    44.365
+   ],
+   [
+    45.165,
+    70.777
+   ]
+  ],
+  "cartela": "1974"
+ },
+ "in-mercurio": {
+  "duracion": 52.319,
+  "marcas": {
+   "cinabrio": 1.4,
+   "cinabrio_fin": 23.4,
+   "fijate": 24.2,
+   "fijate_fin": 51.619
+  },
+  "voz": [
+   1.4,
+   51.619
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    23.4
+   ],
+   [
+    24.2,
+    51.619
+   ]
+  ]
+ },
+ "in-malta": {
+  "duracion": 70.252,
+  "marcas": {
+   "cisterna": 1.5,
+   "cisterna_fin": 17.306,
+   "templo": 18.106,
+   "templo_fin": 44.816,
+   "fijate": 45.616,
+   "fijate_fin": 69.552
+  },
+  "voz": [
+   1.5,
+   69.552
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    17.306
+   ],
+   [
+    18.106,
+    44.816
+   ],
+   [
+    45.616,
+    69.552
+   ]
+  ],
+  "cartela": "1902"
+ },
+ "in-pared": {
+  "duracion": 48.161,
+  "marcas": {
+   "pared": 1.5,
+   "pared_fin": 22.403,
+   "ciudad": 23.203,
+   "ciudad_fin": 47.461
+  },
+  "voz": [
+   1.5,
+   47.461
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    22.403
+   ],
+   [
+    23.203,
+    47.461
+   ]
+  ],
+  "cartela": "1963"
+ },
+ "in-refugio": {
+  "duracion": 48.548,
+  "marcas": {
+   "fijate": 1.5,
+   "fijate_fin": 21.887,
+   "noche": 22.687,
+   "noche_fin": 47.848
+  },
+  "voz": [
+   1.5,
+   47.848
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    21.887
+   ],
+   [
+    22.687,
+    47.848
+   ]
+  ],
+  "cartela": "1909"
+ },
+ "in-cierre": {
+  "duracion": 70.113,
+  "marcas": {
+   "acuerdas": 1.4,
+   "acuerdas_fin": 26.11,
+   "conocieran": 26.91,
+   "conocieran_fin": 45.619,
+   "colina": 46.419,
+   "colina_fin": 60.419,
+   "pregunta": 61.219,
+   "pregunta_fin": 69.413
+  },
+  "voz": [
+   1.4,
+   69.413
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    26.11
+   ],
+   [
+    26.91,
+    45.619
+   ],
+   [
+    46.419,
+    60.419
+   ],
+   [
+    61.219,
+    69.413
+   ]
+  ]
+ }
+}

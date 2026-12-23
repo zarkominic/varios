@@ -1,0 +1,346 @@
+{
+ "serie": "ASK Atom",
+ "numero": 59,
+ "estado": "v2",
+ "formato": "16:9",
+ "rotulos": false,
+ "titulo": {
+  "en": "Ancient Underworlds: Why Two Cultures Buried Mercury",
+  "es": "Inframundos: por qué dos culturas enterraron mercurio"
+ },
+ "principal": "en",
+ "narracion": "cuento",
+ "parrafo_entero": true,
+ "pausas": {
+  "respiro": 0.15,
+  "parrafo": 0.4,
+  "acto": 0.5,
+  "entrada": 0.2,
+  "salida": 0.25
+ },
+ "voces": {
+  "en": {
+   "motor": "supertonic",
+   "voz": "M1",
+   "lang": "en",
+   "velocidad": 0.95
+  },
+  "es": {
+   "motor": "zonos3",
+   "voz": "Rodrigo_es_M_1",
+   "lang": "es",
+   "controles": {
+    "mood.valence": 0.4,
+    "mood.arousal": 0.3
+   },
+   "headroom": 3
+  }
+ },
+ "lotes": [],
+ "escenas": [
+  {
+   "id": "in-gancho",
+   "estilo": "pixel",
+   "animo": "misterio",
+   "golpes": [
+    "promesa+0.7"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 1,
+     "marca": "promesa",
+     "es": "Dos culturas antiguas no se conocieron nunca, y en el inframundo de las dos aparece mercurio líquido.",
+     "en": "Two ancient cultures never met, yet liquid mercury turns up in both of their underworlds.",
+     "visual": "A: PRIMER PLANO = la miniatura: una gruta enorme con un río de mercurio que brilla como un espejo; en una orilla, un sacerdote de Teotihuacán (chibi, tocado de plumas, capa) alza una antorcha; en la otra, el primer emperador de China (chibi, corona de hilera de cuentas, túnica negra y roja) con un farol; los dos se reflejan en el río y no se ven; golpe en «mercury»."
+    },
+    {
+     "n": 2,
+     "marca": "cerrada",
+     "es": "Una lo dejó al final de un túnel sellado, debajo de una pirámide de México, y la otra, según su cronista más famoso, lo hizo correr como si fueran ríos dentro de la tumba del primer emperador de China, una tumba que hoy sigue cerrada.",
+     "en": "One left it at the end of a sealed tunnel, beneath a pyramid in Mexico, and the other, according to its most famous chronicler, made it flow like rivers inside the tomb of China's first emperor, a tomb that is still closed today.",
+     "visual": "B y C: el final del túnel de Teotihuacán con el paisaje en miniatura y las gotas de plata; corte, con borde de sueño, a la sala de la tumba china: ríos de plata entre maquetas de palacios bajo un techo de estrellas; corte a la colina de hoy, verde y cerrada."
+    },
+    {
+     "n": 3,
+     "marca": "pregunta",
+     "es": "Así que baja conmigo, porque vamos a entrar en lugares que alguien escondió bajo tierra, y mientras bajamos quiero que te guardes una pregunta: ¿por qué gente que no sabía nada la una de la otra imaginó otro mundo justo debajo de sus pies?",
+     "en": "So come down with me, because we're going into places that someone hid underground, and on the way I want you to hold on to one question: why did people who knew nothing about each other imagine another world right beneath their feet?",
+     "visual": "G: en el estudio, Atom ata una cuerda y enciende un farol junto a la maqueta de la tierra en corte, con cuatro agujeros en la superficie; se asoma a uno, mira a cámara y se descuelga."
+    }
+   ]
+  },
+  {
+   "id": "in-tunel",
+   "estilo": "pixel",
+   "animo": "asombro",
+   "golpes": [],
+   "empieza_con": "cartela 2003",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 4,
+     "marca": "lluvia",
+     "es": "Imagina que es octubre de 2003, que una tormenta ha caído sobre las pirámides de Teotihuacán, y que por la mañana hay un agujero en el suelo, justo delante del templo de la Serpiente Emplumada. El arqueólogo Sergio Gómez se ata una cuerda, sus compañeros lo bajan poco a poco, y cuando toca el fondo, su linterna le enseña un túnel cerrado a los dos lados por piedras enormes.",
+     "en": "Imagine it's October 2003, a storm has hit the pyramids of Teotihuacan, and in the morning there's a hole in the ground, right in front of the Temple of the Feathered Serpent. The archaeologist Sergio Gómez ties on a rope, his colleagues lower him little by little, and when he touches the bottom, his flashlight shows him a tunnel, blocked on both sides by enormous stones.",
+     "visual": "B: lluvia sobre la Ciudadela de Teotihuacán, con el templo de la Serpiente Emplumada al fondo; un agujero en el suelo; Sergio Gómez (chibi, casco, impermeable) baja atado a una cuerda que sujetan tres compañeros; corte al fondo: su linterna descubre un túnel cerrado a los dos lados por piedras enormes; GAG 1: Atom baja en la misma cuerda y se queda girando como una peonza.",
+     "acto": true,
+     "es_voz": "Imagina que es octubre de dos mil tres, que una tormenta ha caído sobre las pirámides de Teotihuacán, y que por la mañana hay un agujero en el suelo, justo delante del templo de la Serpiente Emplumada. El arqueólogo Sergio Gómez se ata una cuerda, sus compañeros lo bajan poco a poco, y cuando toca el fondo, su linterna le enseña un túnel cerrado a los dos lados por piedras enormes.",
+     "en_voz": "Imagine it's October two thousand three, a storm has hit the pyramids of Teh-oh-tee-wah-kahn, and in the morning there's a hole in the ground, right in front of the Temple of the Feathered Serpent. The archaeologist Sergio Gómez ties on a rope, his colleagues lower him little by little, and when he touches the bottom, his flashlight shows him a tunnel, blocked on both sides by enormous stones."
+    },
+    {
+     "n": 5,
+     "marca": "estrellas",
+     "es": "Alguien lo había cerrado hacía unos mil ochocientos años, y vaciarlo con cuidado les llevó mucho tiempo. Pero lo que más los sorprendió fueron las paredes y el techo, porque estaban cubiertos de un mineral que brilla, así que a la luz de una antorcha aquello debía de parecer un cielo lleno de estrellas.",
+     "en": "Someone had closed it some eighteen hundred years earlier, and emptying it carefully took them years. But what surprised them most were the walls and the ceiling, because they were coated with a glittering mineral, so by torchlight it must have looked like a sky full of stars.",
+     "visual": "B: el túnel por dentro, medio lleno de tierra y piedras que el equipo saca en cubos; Gómez acerca la luz a la pared y el polvo mineral se enciende como un cielo de estrellas; Atom apaga su farol para verlo mejor."
+    },
+    {
+     "n": 6,
+     "marca": "paisaje",
+     "es": "Y al final del todo encontraron un paisaje en miniatura, con sus montañas y sus valles, y restos de mercurio líquido. Gómez cree que eran los lagos y los ríos del inframundo, y muchos esperaban encontrar allí a un rey, pero no apareció ninguno, y ni siquiera sabemos cómo llamaban a su ciudad quienes la construyeron, porque «Teotihuacán» es el nombre que le pusieron los mexicas, siglos después de que quedara en ruinas.",
+     "en": "And at the very end they found a landscape in miniature, with its mountains and valleys, and traces of liquid mercury. Gómez believes they were the lakes and rivers of the underworld, and many expected to find a king there, but none appeared, and we don't even know what its builders called their city, because \"Teotihuacan\" is the name the Aztecs gave it, centuries after it fell into ruin.",
+     "visual": "B: el final del túnel: el paisaje en miniatura con montañas y valles, y en los huecos, gotas de mercurio que tiemblan; corte a Teotihuacán en ruinas, con dos mexicas que llegan por la calzada y se quedan mirando las pirámides.",
+     "en_voz": "And at the very end they found a landscape in miniature, with its mountains and valleys, and traces of liquid mercury. Gómez believes they were the lakes and rivers of the underworld, and many expected to find a king there, but none appeared, and we don't even know what its builders called their city, because \"Teh-oh-tee-wah-kahn\" is the name the Aztecs gave it, centuries after it fell into ruin."
+    }
+   ],
+   "cartela": "2003"
+  },
+  {
+   "id": "in-emperador",
+   "estilo": "pixel",
+   "animo": "intriga",
+   "golpes": [],
+   "empieza_con": "cartela 210",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 7,
+     "marca": "emperador",
+     "es": "Ahora cruza conmigo el océano y retrocede un poco más, hasta la China del año 210 antes de Cristo, donde acaba de morir Qin Shi Huang, el primer emperador. Había pasado sus últimos años buscando una medicina para no morirse nunca, y por si no aparecía, llevaba desde niño construyendo bajo una colina un imperio entero en el que seguir reinando.",
+     "en": "Now cross the ocean with me and go back a little further, to China in the year 210 BC, where Qin Shi Huang, the first emperor, has just died. He had spent his last years searching for a medicine that would keep him from ever dying, and in case it never turned up, he had been building a whole empire under a hill since he was a boy, so he could go on ruling.",
+     "visual": "C: el palacio de Qin hacia el 210 a. C.: Qin Shi Huang (chibi) recibe de un médico una bandeja con frascos; por la ventana, una colina en obras con cientos de luces; GAG 2: la fila de médicos con frascos da la vuelta a la sala y Atom está el último con un vaso de agua.",
+     "acto": true,
+     "es_voz": "Ahora cruza conmigo el océano y retrocede un poco más, hasta la China del año doscientos diez antes de Cristo, donde acaba de morir Chin Shi Juang, el primer emperador. Había pasado sus últimos años buscando una medicina para no morirse nunca, y por si no aparecía, llevaba desde niño construyendo bajo una colina un imperio entero en el que seguir reinando.",
+     "en_voz": "Now cross the ocean with me and go back a little further, to China in the year two ten B.C., where Chin Shih Hwahng, the first emperor, has just died. He had spent his last years searching for a medicine that would keep him from ever dying, and in case it never turned up, he had been building a whole empire under a hill since he was a boy, so he could go on ruling."
+    },
+    {
+     "n": 8,
+     "marca": "cronista",
+     "es": "Un siglo después, el cronista Sima Qian describió la sala principal: arriba, un techo con las estrellas del cielo, y abajo, los ríos de China y el mar, hechos de mercurio y movidos por máquinas para que no dejaran de correr. Era una imagen tan extraña que costaba creerla, y durante dos mil años nadie pudo comprobarla.",
+     "en": "A century later, the chronicler Sima Qian described the main chamber: above, a ceiling with the stars of heaven, and below, the rivers of China and the sea, made of mercury and driven by machines so they would never stop flowing. It was an image so strange that it was hard to believe, and for two thousand years no one could check it.",
+     "visual": "C: el escritorio de Sima Qian (chibi, túnica azul, barba): escribe con pincel en tiras de bambú (trazos, no letras) y de las tiras sube, con borde de sueño, la sala de la tumba: techo de estrellas, ríos de mercurio que mueven unas ruedas, barquitos y palacios.",
+     "es_voz": "Un siglo después, el cronista Sema Chien describió la sala principal: arriba, un techo con las estrellas del cielo, y abajo, los ríos de China y el mar, hechos de mercurio y movidos por máquinas para que no dejaran de correr. Era una imagen tan extraña que costaba creerla, y durante dos mil años nadie pudo comprobarla.",
+     "en_voz": "A century later, the chronicler Suh-mah Chyen described the main chamber: above, a ceiling with the stars of heaven, and below, the rivers of China and the sea, made of mercury and driven by machines so they would never stop flowing. It was an image so strange that it was hard to believe, and for two thousand years no one could check it."
+    }
+   ],
+   "cartela": "210"
+  },
+  {
+   "id": "in-colina",
+   "estilo": "pixel",
+   "animo": "suspense",
+   "golpes": [
+    "pozo+0.55"
+   ],
+   "empieza_con": "cartela 1974",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 9,
+     "marca": "pozo",
+     "es": "Hasta que en 1974 unos campesinos que buscaban agua cavaron un pozo a poco más de un kilómetro de la colina y, en lugar de agua, sacaron trozos de un hombre de barro de tamaño real. Debajo esperaba un ejército entero de soldados de terracota, colocados allí para proteger a su emperador, y de ellos el cronista no había dicho ni una palabra.",
+     "en": "Until in 1974, some farmers looking for water dug a well about a mile from the hill and, instead of water, pulled up pieces of a life-size clay man. Below it waited a whole army of terracotta soldiers, placed there to protect their emperor, and the chronicler hadn't said a single word about them.",
+     "visual": "D: campo seco con la colina verde al fondo; tres campesinos chinos (chibis) cavan un pozo; sacan un brazo y un torso de barro de tamaño real; GAG 3: Atom intenta encajar las piezas y pone el brazo donde va la cabeza; corte a la fosa con filas de guerreros de terracota que se pierden en la oscuridad.",
+     "es_voz": "Hasta que en mil novecientos setenta y cuatro unos campesinos que buscaban agua cavaron un pozo a poco más de un kilómetro de la colina y, en lugar de agua, sacaron trozos de un hombre de barro de tamaño real. Debajo esperaba un ejército entero de soldados de terracota, colocados allí para proteger a su emperador, y de ellos el cronista no había dicho ni una palabra.",
+     "en_voz": "Until in nineteen seventy-four, some farmers looking for water dug a well about a mile from the hill and, instead of water, pulled up pieces of a life-size clay man. Below it waited a whole army of terracotta soldiers, placed there to protect their emperor, and the chronicler hadn't said a single word about them."
+    },
+    {
+     "n": 10,
+     "marca": "fijate",
+     "es": "Y fíjate en lo que pasó cuando los científicos midieron la tierra de la colina, porque encontraron mucho más mercurio de lo normal, y en 2020 un láser lo detectó también en el aire. Eso no demuestra que haya ríos, pero el mercurio se evapora poco a poco y puede colarse hacia arriba por las grietas, así que quizá el cronista tenía razón.",
+     "en": "And notice what happened when scientists measured the soil of the hill, because they found far more mercury than normal, and in 2020 they reported that a laser had detected it in the air too. That doesn't prove there are rivers, but mercury slowly evaporates and can seep up through the cracks, so maybe the chronicler was right.",
+     "visual": "G y D: en el estudio, la maqueta en corte enseña la colina con la sala cerrada; Atom clava varitas en la tierra y las de encima de la sala se tiñen de plata; corte a la colina de noche: científicos con un haz láser que cruza el aire sobre la colina y, con borde de sueño, unos hilos de vapor de plata.",
+     "es_voz": "Y fíjate en lo que pasó cuando los científicos midieron la tierra de la colina, porque encontraron mucho más mercurio de lo normal, y en dos mil veinte un láser lo detectó también en el aire. Eso no demuestra que haya ríos, pero el mercurio se evapora poco a poco y puede colarse hacia arriba por las grietas, así que quizá el cronista tenía razón.",
+     "en_voz": "And notice what happened when scientists measured the soil of the hill, because they found far more mercury than normal, and in twenty twenty they reported that a laser had detected it in the air too. That doesn't prove there are rivers, but mercury slowly evaporates and can seep up through the cracks, so maybe the chronicler was right."
+    },
+    {
+     "n": 11,
+     "marca": "abrir",
+     "es": "Entonces, ¿por qué no abren la tumba y salen de dudas? Imagina que te toca decidirlo a ti, y te cuentan que los soldados estaban pintados de colores vivos, y que en cuanto les dio el aire seco, la laca de debajo se encogió y la pintura empezó a caerse en minutos. Piensa en lo que podría perderse dentro de la sala, así que China ha preferido dejarla cerrada hasta saber protegerlo.",
+     "en": "So why don't they just open the tomb and find out? Imagine the decision is yours, and they tell you that the soldiers were painted in bright colors, and that as soon as the dry air touched them, the lacquer underneath curled up and the paint began to fall off within minutes. Think of what could be lost inside the chamber, so China has chosen to leave it closed until they know how to protect it.",
+     "visual": "D: la fosa: dos arqueólogos limpian con pincel un guerrero todavía rojo, verde y azul; la pintura se riza y cae en copos y el color se apaga; GAG 4: Atom intenta pegar un copo con el dedo y se le queda pegado a él; corte a la colina cerrada, con un guardia y una verja."
+    }
+   ],
+   "cartela": "1974"
+  },
+  {
+   "id": "in-mercurio",
+   "estilo": "pixel",
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 12,
+     "marca": "cinabrio",
+     "es": "Pero ¿por qué usar mercurio, si tenían agua de verdad? Imagina que alguien calienta delante de ti una piedra roja como la sangre, el cinabrio, y en la tapa de la vasija aparecen unas gotas de plata que ruedan, se juntan y te devuelven tu propia cara como un espejo. El agua se seca, pero aquel río podía durar siglos, listo para brillar en cuanto entrara una luz.",
+     "en": "But why use mercury, when they had real water? Imagine someone heats a stone in front of you, cinnabar, as red as blood, and on the lid of the pot appear drops of silver that roll, join together and give you back your own face like a mirror. Water dries up, but that river could last for centuries, ready to gleam the moment a light came in.",
+     "visual": "A: un taller antiguo con brasas: una persona artesana calienta una piedra roja en un cuenco tapado y en la tapa se forman gotas de plata que ruedan y se juntan; en la gota grande se ve la cara de Atom deformada; corte a la gruta del río de plata a oscuras.",
+     "acto": true,
+     "en_voz": "But why use mercury, when they had real water? Imagine someone heats a stone in front of you, sinnabar, as red as blood, and on the lid of the pot appear drops of silver that roll, join together and give you back your own face like a mirror. Water dries up, but that river could last for centuries, ready to gleam the moment a light came in."
+    },
+    {
+     "n": 13,
+     "marca": "fijate",
+     "es": "Y fíjate en esto, que me toca de cerca, porque la culpa es de sus átomos: los de casi todos los metales comparten sus electrones, y eso los pega hasta formar algo duro, pero los del mercurio sujetan los suyos con tanta fuerza que apenas los sueltan, y por eso se queda líquido a temperatura ambiente. No lo toques nunca, porque sus vapores envenenan, aunque el emperador, según se cuenta, lo tomaba para vivir más.",
+     "en": "And notice this, which is close to home for me, because its atoms are to blame: the atoms of almost every metal share their electrons, and that glues them together into something hard, but mercury's atoms hold on to theirs so tightly that they barely let go, and that's why it stays liquid at room temperature. Never touch it, because its vapors are poisonous, although the emperor, so the story goes, took it to live longer.",
+     "visual": "G: en el estudio, Atom delante de la pizarra: átomos de hierro que se dan la mano y forman una reja dura; átomos de mercurio que abrazan sus electrones y resbalan unos sobre otros; GAG 5: Atom intenta apilar gotas como ladrillos y se le escurren; un tarro cerrado con tapa y guantes al lado."
+    }
+   ]
+  },
+  {
+   "id": "in-malta",
+   "estilo": "pixel",
+   "animo": "calma",
+   "golpes": [],
+   "empieza_con": "cartela 1902",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 14,
+     "marca": "cisterna",
+     "es": "Pero bajar al otro mundo es una idea mucho más vieja que ese emperador. En 1902, en la isla de Malta, unos obreros que cavaban un depósito de agua para unas casas nuevas rompieron sin querer un techo de roca, y debajo había habitaciones.",
+     "en": "But going down to the other world is an idea far older than that emperor. In 1902, on the island of Malta, some workmen cutting a water tank for new houses accidentally broke through a ceiling of rock, and beneath it there were rooms.",
+     "visual": "E: una obra en Malta en 1902 con casas de piedra dorada a medio hacer; dos obreros (chibis, gorra) rompen el fondo de un depósito de agua y el pico se les cae al vacío; corte por debajo: las salas talladas en la roca, a oscuras.",
+     "acto": true,
+     "es_voz": "Pero bajar al otro mundo es una idea mucho más vieja que ese emperador. En mil novecientos dos, en la isla de Malta, unos obreros que cavaban un depósito de agua para unas casas nuevas rompieron sin querer un techo de roca, y debajo había habitaciones.",
+     "en_voz": "But going down to the other world is an idea far older than that emperor. In nineteen oh-two, on the island of Malta, some workmen cutting a water tank for new houses accidentally broke through a ceiling of rock, and beneath it there were rooms."
+    },
+    {
+     "n": 15,
+     "marca": "templo",
+     "es": "Eran tres pisos de salas talladas hace unos cinco mil años por gente que no conocía el metal, y lo más extraño es que esculpieron algunas para que parecieran un templo de los de arriba, como si los muertos necesitaran uno igual. Allí descansaban, según se calcula, miles de personas, y con ellas apareció una figurita de barro que cabe en la mano, una mujer dormida de lado, tranquila, como quien se ha echado la siesta.",
+     "en": "There were three levels of rooms, carved some five thousand years ago by people who had no metal, and the strangest thing is that they sculpted some of them to look like one of the temples above, as if the dead needed one just like it. By one estimate, thousands of people rested there, and with them was a little clay figure that fits in your hand, a woman asleep on her side, as peaceful as someone taking a nap.",
+     "visual": "E: la sala principal del Hipogeo, con puertas y techos tallados como un templo; con luz de lámpara, gente neolítica la talla con cuernos y piedras (sin metal); corte a la figurita de la mujer dormida en su nicho; GAG 6: Atom la ve, bosteza y se tapa la boca para no despertarla."
+    },
+    {
+     "n": 16,
+     "marca": "fijate",
+     "es": "Y fíjate en cómo suena, porque si alguien canta allí con voz grave, el sonido parece llenar la roca entera. Es lo mismo que te pasa en la ducha: la piedra devuelve las ondas, y las graves, que encajan con el tamaño de la sala, se suman unas a otras. No sabemos si lo hicieron a propósito, pero imagina oír esa voz a oscuras, sin saber de dónde viene.",
+     "en": "And notice how it sounds, because if someone sings there in a deep voice, the sound seems to fill the whole rock. It's the same thing that happens in your shower: the stone sends the waves back, and the deep ones, which fit the size of the room, add up. We don't know if they did it on purpose, but imagine hearing that voice in the dark, not knowing where it comes from.",
+     "visual": "E y G: una persona canta en la sala y las ondas recorren la sala con espirales rojas en el techo; corte al estudio: Atom canta en una ducha con ondas que rebotan y se suman; la maqueta tiene un piso más."
+    }
+   ],
+   "cartela": "1902"
+  },
+  {
+   "id": "in-pared",
+   "estilo": "pixel",
+   "animo": "aventura",
+   "golpes": [
+    "pared+0.8"
+   ],
+   "empieza_con": "cartela 1963",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 17,
+     "marca": "pared",
+     "es": "Hasta aquí, a todos esos lugares se bajaba para estar con los dioses o con los muertos. Pero en 1963, en el pueblo turco de Derinkuyu, según se cuenta, un vecino que arreglaba su casa tiró una pared y encontró detrás una habitación, y de ella salía un pasillo, y del pasillo, una escalera que seguía bajando.",
+     "en": "So far, people went down to all these places to be with the gods or the dead. But in 1963, in the Turkish town of Derinkuyu, the story goes, a man fixing up his house knocked down a wall and found a room behind it, and out of it led a passage, and out of the passage, a staircase that kept going down.",
+     "visual": "F: una casa de Derinkuyu en 1963: un vecino (chibi, bigote, chaleco) tira una pared con un mazo; detrás, una habitación tallada; corte al pasillo y a la escalera que baja; GAG 7: el farol de Atom ilumina escalón tras escalón y él se sienta a descansar en mitad de la bajada.",
+     "acto": true,
+     "es_voz": "Hasta aquí, a todos esos lugares se bajaba para estar con los dioses o con los muertos. Pero en mil novecientos sesenta y tres, en el pueblo turco de Dérinkuyu, según se cuenta, un vecino que arreglaba su casa tiró una pared y encontró detrás una habitación, y de ella salía un pasillo, y del pasillo, una escalera que seguía bajando.",
+     "en_voz": "So far, people went down to all these places to be with the gods or the dead. But in nineteen sixty-three, in the Turkish town of Deh-reen-koo-yoo, the story goes, a man fixing up his house knocked down a wall and found a room behind it, and out of it led a passage, and out of the passage, a staircase that kept going down."
+    },
+    {
+     "n": 18,
+     "marca": "ciudad",
+     "es": "Lo que tenía debajo de casa era una ciudad, excavada en una roca volcánica tan blanda que se deja tallar, con establos, bodegas y hasta una iglesia, donde podían esconderse miles de personas con sus animales. Nadie sabe con certeza quién cavó las primeras salas, pero se cree que los cristianos de la zona la agrandaron hace más de mil años, para esconderse de los ejércitos que cruzaban la llanura.",
+     "en": "What he had beneath his house was a city, dug into volcanic rock so soft that it can be carved, with stables, cellars and even a church, where thousands of people could hide with their animals. No one knows for certain who dug the first rooms, but the local Christians are thought to have enlarged it more than a thousand years ago, to hide from the armies crossing the plain.",
+     "visual": "F: la ciudad en corte, piso a piso: establo con cabras, cocina con humo, bodega con tinajas, iglesia con cruz tallada; familias bizantinas bajan con animales y bultos; arriba, un ejército de lejos levanta polvo en la llanura."
+    }
+   ],
+   "cartela": "1963"
+  },
+  {
+   "id": "in-refugio",
+   "estilo": "pixel",
+   "animo": "ternura",
+   "golpes": [],
+   "empieza_con": "cartela 1909",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 19,
+     "marca": "fijate",
+     "es": "Y fíjate en cómo se vivía ahí abajo, porque la ciudad respiraba: unos pozos muy hondos llevaban el aire a los pisos, y alguno servía además para sacar agua. Y si alguien entraba, los de dentro hacían rodar una piedra redonda, como una rueda de molino, y cerraban el pasillo de forma que desde fuera era casi imposible de abrir.",
+     "en": "And notice how people lived down there, because the city could breathe: very deep shafts carried air to the levels, and at least one also served to draw water. And if someone got in, those inside rolled a round stone, like a millstone, and sealed the passage in a way that was almost impossible to open from outside.",
+     "visual": "G y F: la maqueta en corte: Atom suelta una pluma en un pozo y el aire la lleva de piso en piso; corte al pasillo: dos vecinos hacen rodar la piedra redonda y cierran el paso; GAG 8: Atom se ha quedado del lado de fuera y llama con los nudillos."
+    },
+    {
+     "n": 20,
+     "marca": "noche",
+     "es": "Y no hace tanto que servía para eso, porque en 1909 un estudioso inglés que recorría la zona supo que, en un pueblo cercano, al llegar la noticia de una matanza en otra ciudad, buena parte de los vecinos se metió en las salas bajo tierra, y durante algunas noches no se atrevió a dormir arriba. Para ellos, el inframundo era el lugar más seguro del mundo.",
+     "en": "And it wasn't so long ago that these places still served that purpose, because in 1909 an English scholar traveling the area learned that, in a nearby village, when news came of a massacre in another city, a great part of the villagers went into the rooms underground, and for some nights they didn't dare sleep above. For them, the underworld was the safest place in the world.",
+     "visual": "F: un pueblo vecino en 1909, al anochecer: familias con mantas y faroles entran en una puerta tallada; dentro, una madre arropa a dos niños junto a una lámpara; un estudioso inglés (chibi, sombrero, cuaderno) escucha a una anciana a la puerta.",
+     "es_voz": "Y no hace tanto que servía para eso, porque en mil novecientos nueve un estudioso inglés que recorría la zona supo que, en un pueblo cercano, al llegar la noticia de una matanza en otra ciudad, buena parte de los vecinos se metió en las salas bajo tierra, y durante algunas noches no se atrevió a dormir arriba. Para ellos, el inframundo era el lugar más seguro del mundo.",
+     "en_voz": "And it wasn't so long ago that these places still served that purpose, because in nineteen oh-nine an English scholar traveling the area learned that, in a nearby village, when news came of a massacre in another city, a great part of the villagers went into the rooms underground, and for some nights they didn't dare sleep above. For them, the underworld was the safest place in the world."
+    }
+   ],
+   "cartela": "1909"
+  },
+  {
+   "id": "in-cierre",
+   "estilo": "pixel",
+   "animo": "cierre",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 21,
+     "marca": "acuerdas",
+     "es": "¿Te acuerdas de la pregunta que te pedí que guardaras? Piensa en lo que veía cualquiera de aquellas personas: el agua salía de la tierra, la semilla se enterraba y volvía convertida en planta, y el sol se hundía cada tarde para volver a salir por la mañana. Nadie nos dejó escrita la razón, pero si todo lo que se hunde regresa, es fácil imaginar que ahí abajo hay un sitio donde se está mientras tanto.",
+     "en": "Remember the question I asked you to hold on to? Think about what any of those people saw: water came out of the earth, a seed was buried and came back as a plant, and every evening the sun sank only to rise again in the morning. No one left us the reason in writing, but if everything that sinks comes back, it's easy to imagine a place down there where things wait in the meantime.",
+     "visual": "A: tres vistas del mundo de arriba, cada una con su luz: un manantial que sale de una roca, una semilla que se entierra y brota, el sol que se hunde en el horizonte y vuelve a salir.",
+     "acto": true
+    },
+    {
+     "n": 22,
+     "marca": "conocieran",
+     "es": "Quizá por eso no hizo falta que se conocieran, porque en Teotihuacán y en China miraron la misma tierra, quizá con el mismo miedo a que todo se acabara, y cuando quisieron un río que no se secara nunca, pensaron en el mismo metal, el único que corre como el agua.",
+     "en": "Maybe that's why they never needed to meet, because in Teotihuacan and in China they looked at the same earth, perhaps with the same fear that everything ends, and when they wanted a river that would never run dry, they thought of the same metal, the only one that flows like water.",
+     "visual": "A: otra vez la gruta del primer plano, ahora de más cerca: el sacerdote y el emperador se inclinan a la vez sobre el río de mercurio, cada uno en su orilla, y sus reflejos se tocan.",
+     "en_voz": "Maybe that's why they never needed to meet, because in Teh-oh-tee-wah-kahn and in China they looked at the same earth, perhaps with the same fear that everything ends, and when they wanted a river that would never run dry, they thought of the same metal, the only one that flows like water."
+    },
+    {
+     "n": 23,
+     "marca": "colina",
+     "es": "Y mientras ves esto, la colina del primer emperador sigue cerrada, con árboles encima, y puede que debajo, a oscuras, los ríos de plata sigan ahí, esperando a que alguien baje con una luz.",
+     "en": "And while you're watching this, the first emperor's hill is still closed, with trees growing on top, and maybe beneath it, in the dark, the silver rivers are still there, waiting for someone to come down with a light.",
+     "visual": "D: la colina del emperador hoy, al atardecer, con árboles y gente que pasea; la cámara baja por la tierra y, con borde de sueño, aparece a oscuras el río de plata, que brilla un instante."
+    },
+    {
+     "n": 24,
+     "marca": "pregunta",
+     "es": "Y ahora te pregunto yo: si la decisión fuera tuya, ¿abrirías esa tumba o la dejarías cerrada? Te leo en los comentarios.",
+     "en": "And now let me ask you: if the decision were yours, would you open that tomb or leave it closed? I'll read you in the comments.",
+     "visual": "G: en el estudio, la maqueta tiene ya todos sus pisos; Atom deja el farol encendido junto a una puertecita cerrada y mira a cámara."
+    }
+   ]
+  }
+ ]
+}
