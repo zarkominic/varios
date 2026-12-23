@@ -104,6 +104,7 @@ export const C = {
 export async function preparar(id) {
   const E = await escena(id, 'ep59');
   const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+  R.recorteTodo(true);   // R.rect también respeta R.recorte (desde el 59)
   // la barra del año: el Neolítico de Malta (−3600 a −2500, el dolmen), Qin y Teotihuacán (−300 a 550, la pirámide),
   // Capadocia bizantina (550–1200, la puerta), los descubrimientos (1890–1980, el pico) y hoy (1980–2027, la linterna)
   Object.assign(R.ICONOS, {

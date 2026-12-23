@@ -127,7 +127,10 @@ export async function crearRetro(lienzo) {
   const recorte = (r) => { CL = r ? r.map(Math.round) : null; };
   const pset = (x, y, c) => { x |= 0; y |= 0; if (CL && (x < CL[0] || x > CL[2] || y < CL[1] || y > CL[3])) return; if (x >= 0 && x < W && y >= 0 && y < H) B[y * W + x] = c; };
   const pget = (x, y) => (x >= 0 && x < W && y >= 0 && y < H ? B[(y | 0) * W + (x | 0)] : 0);
-  const rect = (x0, y0, x1, y1, c) => { for (let y = Math.max(0, y0 | 0); y <= Math.min(H - 1, y1 | 0); y++) for (let x = Math.max(0, x0 | 0); x <= Math.min(W - 1, x1 | 0); x++) B[y * W + x] = c; };
+  // rect no respeta el recorte (así se dibujaron los episodios hasta el 58) salvo que se pida con recorteTodo(true), como
+  // hace in-comun.js (59): en el 58, una figura hecha con rect se salía de su ventana
+  let CLR = false; const recorteTodo = (v) => { CLR = !!v; };
+  const rect = (x0, y0, x1, y1, c) => { if (CLR && CL) { x0 = Math.max(x0 | 0, CL[0]); y0 = Math.max(y0 | 0, CL[1]); x1 = Math.min(x1 | 0, CL[2]); y1 = Math.min(y1 | 0, CL[3]); } for (let y = Math.max(0, y0 | 0); y <= Math.min(H - 1, y1 | 0); y++) for (let x = Math.max(0, x0 | 0); x <= Math.min(W - 1, x1 | 0); x++) B[y * W + x] = c; };
   const llenar = (c) => B.fill(c);
   const copiar = (de) => B.set(de);
   const linea = (x0, y0, x1, y1, c, punteado = 0) => {
@@ -993,7 +996,7 @@ export async function crearRetro(lienzo) {
 
   return {
     W, H, TAU, PAL, captura, get buf() { return B; }, PANT, nuevo, usar, pset, pget, rect, llenar, copiar, linea, poligono, disco, anillo, halo,
-    recorte, dentro, sprite, silueta, mascara, numero, icono, ICONOS, atomo, companero, SITIO, marco, caja, cartela, fundido, secuencia,
+    recorte, recorteTodo, dentro, sprite, silueta, mascara, numero, icono, ICONOS, atomo, companero, SITIO, marco, caja, cartela, fundido, secuencia,
     cielo, lunaLlena, nubes, niebla, mar, barco, bandera, figura, pergamino, proyector, costa, mundo, equis, rosa,
     mesa, ancla, vela, interior, cofre, libro, esfera, telefono, globo, presentar,
     tone, tone4, b2, b4, hash2, vnoise, clamp, smooth, easeIO, sale, lerp, tramo, mulberry32, hex,
