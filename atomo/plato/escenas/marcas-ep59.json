@@ -30,18 +30,18 @@
   ]
  },
  "in-tunel": {
-  "duracion": 75.116,
+  "duracion": 74.317,
   "marcas": {
    "lluvia": 1.5,
    "lluvia_fin": 28.266,
    "estrellas": 28.666,
    "estrellas_fin": 47.031,
    "paisaje": 47.431,
-   "paisaje_fin": 74.866
+   "paisaje_fin": 74.067
   },
   "voz": [
    1.5,
-   74.866
+   74.067
   ],
   "fps": 30,
   "frases": [
@@ -55,7 +55,7 @@
    ],
    [
     47.431,
-    74.866
+    74.067
    ]
   ],
   "cartela": "2003"
