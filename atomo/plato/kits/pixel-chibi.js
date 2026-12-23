@@ -13811,3 +13811,462 @@ export const ELENCO_AA = {
     pal: CLARA({ H: '#5a4a3a', h: '#7a6a5a', w: '#a8a8b0', C: '#6a6e5a', c: '#52564a', F: '#6a6e5a', W: '#d8d4c4', J: '#3a3c34', O: '#c8a040', D: '#c8a040', A: '#2a5aa8', Y: '#e8c040', o: '#c8a040' }) },
 };
 Object.assign(ELENCO_CHIBI, ELENCO_AA);
+
+// ── Episodio 59 · Inframundos: por qué dos culturas enterraron mercurio (pref. in): Teotihuacán (el túnel, la
+// excavación de 2003 y la ciudad viva), los mexicas que la visitan, la China de los Qin (Qin Shi Huang, sus médicos, Sima
+// Qian y la artesana del cinabrio), Lintong en 1974 (los campesinos del pozo, los arqueólogos y los guerreros de
+// terracota), los científicos de 2020, Malta (los obreros de 1902 y la gente del Neolítico), Derinkuyu (1963 y los
+// capadocios del año 900), Capadocia en 1909 y los paseantes de hoy. Las personas reales (Qin Shi Huang, Sima Qian,
+// Sergio Gómez), solo con rasgos neutros; nada de caricaturas ni de estereotipos, y los ojos, los del kit. Ninguna pieza
+// lleva letras.
+
+// ── cuerpos ──
+// el sacerdote de Teotihuacán: el collar ancho de cuentas de jade (Y, la sombra y), la capa clara (C/c) con el ribete
+// rojo (R) que tapa los hombros y los brazos, el cinturón de oro (G) con la piedra de jade, el faldellín blanco (T/t) con el
+// paño rojo delante (R, los discos de jade Y) y los flecos (U), y las sandalias (L)
+const CUERPO_SACERDOTE_IN = [
+  '..kkYyYyYyYkk..',
+  '.kCCRYyYyYRCCk.',
+  'kCCkRSYyYSRkCCk',
+  'kCCkRSSYSSRkCCk',
+  'kCCkRSSSSSRkCCk',
+  'kRRkGGGYGGGkRRk',
+  '.kSkTTRRRTTkSk.',
+  '..kkTTRYRTTkk..',
+  '...kTtRRRtTk...',
+  '...kUUkYkUUk...',
+  '....kSk.kSk....',
+  '....kSk.kSk....',
+  '...kLLk.kLLk...',
+];
+// la túnica de gala del emperador (19 de ancho): negra (C, los pliegues c) con el cuello cruzado blanco (W) y rojo (R), el
+// cinturón rojo (G) con la hebilla de oro (O), el paño rojo de delante (D) con los adornos de oro, las mangas muy
+// anchas con su borde rojo, el bajo rojo (R) y los zapatos (L)
+const CUERPO_EMPERADOR_IN = [
+  '.....kkRWWWRRRk....',
+  '...kkCCRRWRRRRkk...',
+  '.kCCCkCCRRRRRkCCCk.',
+  '.kCCCkCOCRRRCkCCCk.',
+  '.kCcCkCCCRCCCkCcCk.',
+  'kCCcCkGGGOGGGkCcCCk',
+  'kCCcCkCCDODCCkCcCCk',
+  'kCcCCkCCDDDCCkCCcCk',
+  'kRRRRkCCDODCCkRRRRk',
+  '.kkkkCcCDDDCcCkkkk.',
+  '...kCCcCDODCcCCk...',
+  '...kRRRRRRRRRRRk...',
+  '...kkkLLkkkLLkkk...',
+];
+// la túnica larga cruzada de la China antigua (C/c) con el ribete ancho (O) del cuello, que cruza de lado, el de las mangas
+// anchas y el del bajo; la camisa (W), el cinturón de tela (G) con la punta que cuelga y los zapatos (L)
+const CUERPO_CRUZADA_IN = [
+  '...kkOWWWOkk...',
+  '..kCCOOWOOCCk..',
+  '.kCkCCOOOCCkCk.',
+  '.kCkCCCCOOCkCk.',
+  'kCCkCCCCCOOkCCk',
+  'kCCkGGGGGGGkCCk',
+  'kOOkCCGGCCCkOOk',
+  '.kSkCCCGCCCkSk.',
+  '..kkCcCGCcCkk..',
+  '...kCcCCCcCk...',
+  '..kCCcCCCcCCk..',
+  '..kOOOOOOOOOk..',
+  '..kkkLkkkLkkk..',
+];
+// la misma con las mangas remangadas y el delantal (X, la mancha roja del cinabrio D) atado: la artesana
+const CUERPO_ARTESANA_IN = [
+  '...kkOWWWOkk...',
+  '..kCCOOWOOCCk..',
+  '.kCkCCOOOCCkCk.',
+  '.kOkCCCCOOCkOk.',
+  '.kSkGGGGGGGkSk.',
+  '.kSkXXXXXXXkSk.',
+  '..kkXXXXDXXkk..',
+  '...kXDXXDDXk...',
+  '...kXDDXXXXk...',
+  '...kXXXXXXXk...',
+  '..kCkkkkkkkCk..',
+  '..kOOOOOOOOOk..',
+  '..kkkLkkkLkkk..',
+];
+// la manta mexica (M/m) anudada al hombro (el nudo N) con el borde de color (Q), el braguero (T), las piernas al aire y las
+// sandalias (L); el hombro de delante, desnudo
+const CUERPO_TILMA_IN = [
+  '...kkSSSSSkk...',
+  '..kMMSSSmNNmk..',
+  '.kMkMMSSMmNkSk.',
+  '.kMkMMMMMMMkSk.',
+  '.kMkMMmMMMMkSk.',
+  '.kMkMMmMMmMkSk.',
+  '..kkMMmMMmMkk..',
+  '...kMMMMMmMk...',
+  '...kQQQQQQQk...',
+  '...kkkTTTkkk...',
+  '....kSkkkSk....',
+  '....kSk.kSk....',
+  '...kLLk.kLLk...',
+];
+// el huipil claro (C/c) de manga corta y ancha con la greca (D) en el escote y en el bajo, sobre la falda (F)
+// con su franja (D): la mujer de Teotihuacán
+const CUERPO_HUIPIL_IN = [
+  '...kkDSSSDkk...',
+  '..kCCDDSDDCCk..',
+  '.kCkCCDDDCCkCk.',
+  '.kDkCCCCCCCkDk.',
+  '.kSkCCCCCCCkSk.',
+  '.kSkDCDCDCDkSk.',
+  '..kkDDDDDDDkk..',
+  '...kCDCDCDCk...',
+  '...kFFFFFFFk...',
+  '...kFFFfFFFk...',
+  '...kDDDDDDDk...',
+  '...kkkkkkkkk...',
+  '....kLk.kLk....',
+];
+// el impermeable largo (C/c) abierto sobre la camisa (W, la botonadura o), el pantalón (F) y las botas de goma (n)
+const CUERPO_IMPERMEABLE_IN = [
+  '...kkCWWWCkk...',
+  '..kCCCWoWCCCk..',
+  '.kCkCCWoWCCkCk.',
+  '.kCkCCWoWCCkCk.',
+  '.kCkCCWoWCCkCk.',
+  '.kSkCCGGGCCkSk.',
+  '..kkCCFFFCCkk..',
+  '..kCCCFkFCCCk..',
+  '..kcCCFkFCCck..',
+  '..kkkkFkFkkkk..',
+  '...knnnknnnk...',
+  '...knnnknnnk...',
+  '..kkkkk.kkkkk..',
+];
+// la chaqueta de algodón de los setenta (C, los bolsillos u, los botones o) con el cuello vuelto, el pantalón (F) y las
+// zapatillas (n)
+const CUERPO_ALGODON_IN = [
+  '...kkCuWuCkk...',
+  '..kCCCCuCCCCk..',
+  '.kCkCCCoCCCkCk.',
+  '.kCkuuCCCuukCk.',
+  '.kCkCCCoCCCkCk.',
+  '.kSkCCCCCCCkSk.',
+  '..kkuuCoCuukk..',
+  '...kCCCCCCCk...',
+  '...kFFFkFFFk...',
+  '...kFFFkFFFk...',
+  '...kFFFkFFFk...',
+  '...knnnknnnk...',
+  '..kkkkk.kkkkk..',
+];
+// el guerrero de terracota: el pañuelo del cuello (D), la armadura de placas (P, las juntas p y los cordones x) con sus
+// hombreras, la manga de la túnica (V), el faldón de la túnica (V/v), las polainas (F/f) y las botas (n)
+const CUERPO_TERRACOTA_IN = [
+  '...kkDDDDDkk...',
+  '..kPPxDDDxPPk..',
+  '.kPkPPPxPPPkPk.',
+  '.kpkpppppppkpk.',
+  '.kVkPxPPPxPkVk.',
+  '.kVkpppppppkVk.',
+  '.kSkPPPxPPPkSk.',
+  '..kkpppppppkk..',
+  '..kVPxPPPxPVk..',
+  '..kVVvVVVvVVk..',
+  '..kkkFFkFFkkk..',
+  '....kfFkFfk....',
+  '...knnnknnnk...',
+];
+// la camisa remangada (C, la botonadura o) con la faja ancha (u) y el pantalón (F): el obrero de Malta
+const CUERPO_FAJA_IN = parche(CUERPO_REMANGADA_CF, [[4, 5, 'uuuuuuu'], [4, 6, 'uuuuuuu'], [2, 2, 'C'], [12, 2, 'C']]);
+// el chaleco (C) sobre la camisa (W) remangada hasta el codo
+const CUERPO_CHALECO_REMANGADO_IN = parche(CUERPO_CHALECO_NV, [[2, 4, 'S'], [12, 4, 'S'], [2, 3, 'w'], [12, 3, 'w']]);
+// el torso desnudo y la falda de piel (M/m) con el cinturón (G) y los flecos: el hombre del Neolítico
+const CUERPO_NEOLITICO_IN = [
+  '....kkSSSkk....',
+  '..kkSSSSSSSkk..',
+  '.kSkSSSSSSSkSk.',
+  '.kSkSsSSSsSkSk.',
+  '.kSkSSSSSSSkSk.',
+  '.kskGGGGGGGksk.',
+  '..kkMMMmMMMkk..',
+  '..kMMmMMMMmMk..',
+  '..kMMMMmMMMMk..',
+  '..kmkMkmkMkmk..',
+  '...kkSk.kSkk...',
+  '....kSk.kSk....',
+  '...kSSk.kSSk...',
+];
+// la blusa de tela corta (C/c) y la falda larga (M/m) de flecos hasta el tobillo: las mujeres del Neolítico de Malta
+const CUERPO_NEOLITICA_IN = [
+  '....kkSSSkk....',
+  '..kkCSSSSSCkk..',
+  '.kCkCCSSSCCkCk.',
+  '.kSkCCCCCCCkSk.',
+  '.kSkcCCCCCckSk.',
+  '.kskGGGGGGGksk.',
+  '..kkMMMMMMMkk..',
+  '..kMMMmMMmMMk..',
+  '..kMMMMMMMMMk..',
+  '..kGmGmGmGmGk..',
+  '..kMmMmMmMmMk..',
+  '..kmkmkmkmkmk..',
+  '....kSk.kSk....',
+];
+// la túnica larga bizantina ceñida (C/c) con las dos tiras bordadas (o), el cinturón (G), los puños y el bajo bordados (O)
+const CUERPO_BIZANTINO_IN = [
+  '...kkOOOOOkk...',
+  '..kCCoCCCoCCk..',
+  '.kCkCoCCCoCkCk.',
+  '.kCkCoCCCoCkCk.',
+  '.kOkCoCCCoCkOk.',
+  '.kSkGGGGGGGkSk.',
+  '..kkCoCCCoCkk..',
+  '...kCoCCCoCk...',
+  '...kCoCCCoCk...',
+  '..kCCcCCCcCCk..',
+  '..kOOOOOOOOOk..',
+  '..kkFFkkkFFkk..',
+  '...kLLk.kLLk...',
+];
+// el vestido largo (C/c) con el chaleco (V) sobre la camisa (W) y el fajín (G): la madre de 1909
+const CUERPO_VESTIDO_CHALECO_IN = parche(VESTIDO_LISO, [[4, 0, 'kkWWWkk'], [4, 1, 'VVWWWVV'], [4, 2, 'VVWWWVV'], [4, 3, 'VVVWVVV'], [4, 4, 'VVVVVVV'], [4, 5, 'GGGGGGG'], [2, 2, 'W'], [12, 2, 'W'], [2, 3, 'W'], [12, 3, 'W'], [2, 4, 'W'], [12, 4, 'W'], [3, 10, 'kOOOOOOOk']]);
+// el niño de 1909: la camisa (C) con el chaleco (V) y el pantalón
+const CUERPO_CHALECO_NINO_IN = parche(CUERPO_JERSEY_NINO_NV, [[4, 1, 'VVCCCVV'], [4, 2, 'VVCCCVV'], [4, 3, 'VVVCVVV'], [4, 4, 'VVVVVVV'], [7, 0, 'S']]);
+// el cortavientos (C/c) con el canesú y las hombreras de otro tono (u), la cremallera (o) y el cuello alto (u)
+const CUERPO_CORTAVIENTOS_IN = parche(CUERPO_MANGA, [[5, 0, 'uuouu'], [3, 1, 'uuuuouuuu'], [2, 2, 'u'], [12, 2, 'u'], [4, 2, 'uuuouuu'], [7, 3, 'o'], [7, 4, 'o'], [7, 5, 'o'], [7, 6, 'o'], [4, 6, 'ccc'], [8, 6, 'ccc']]);
+
+// ── tocados ──
+Object.assign(TOCADOS, {
+  // la diadema del sacerdote en la frente, por encima de las cejas: la banda roja (R) con los discos de jade (Y, la sombra
+  // y) entre dos cenefas de oro (O); el abanico de plumas va detrás (plumasIN)
+  diademaIN: [[
+    '..kkkkkkkkkk...',
+    '.kOOOOOOOOOOk..',
+    'kRYYRRYYRRYYRk.',
+    'kRYyRRYyRRYyRk.',
+    'kOOOOOOOOOOOOk.',
+    'kkkkkkkkkkkkkk.',
+  ], -1],
+  // la corona mianguan del emperador: el casquete negro (J/j) con la cinta de oro (O), y la tabla plana (K, el canto
+  // rojo Q y el filo de oro O) que sobresale por delante y por detrás; las cuentas cuelgan aparte (cuentasIN)
+  mianguanIN: [[
+    '...kkkkkkkk....',
+    '...kJJjJJJk....',
+    '..kJJJjJJJJk...',
+    '.kJJJJjJJJJJk..',
+    'kOOOOOOOOOOOOk.',
+    'kkkkkkkkkkkkkk.',
+  ], -2],
+  // el moño alto de la China antigua (H/h) con la cinta (Q)
+  monoAltoIN: [[
+    '......kkkk.....',
+    '.....kHhHHk....',
+    '.....kHHHHk....',
+    '.....kQQQQk....',
+    '......kkkk.....',
+  ], -4],
+  // el gorro negro de letrado (J/j) sobre el moño, con la banda (D) y la aguja (Z) que lo atraviesa
+  guanIN: [[
+    '....kkkk.......',
+    '...kJJJJkkk....',
+    '...kJjJJJJJk...',
+    '..zkJjJJJjJkz..',
+    '..kkDDDDDDDkk..',
+    '...kkkkkkkkk...',
+  ], -4],
+  // el moño ladeado de los guerreros de terracota (H/h) con la cinta (D)
+  monoLadeadoIN: [[
+    '.kkkk..........',
+    'kHhHHk.........',
+    'kHHhHHk........',
+    'kHHHhHk........',
+    '.kDDDDkk.......',
+    '..kkkkk........',
+  ], -4],
+});
+
+// ── detalles ──
+// el abanico de plumas verdes del sacerdote (V, el raquis claro l, la sombra v; las puntas turquesa Y/y) con las cuentas de
+// oro (O) en la base roja (R), por detrás de la cabeza: 31 de ancho
+const PLUMAS_IN = [
+  '..........kk..kkk..kk..........',
+  '.......kkkYYkkYYYkkYYkkk.......',
+  '......kYYkYYYkYYYkYYYkYYk......',
+  '.....kYYYkyYYvYyYvYYykYYYk.....',
+  '...kkkYYyvyyyvylyvyyyvyYYkkk...',
+  '..kYYkyyvvVlvvVlVvvlVvvyykYYk..',
+  '..kYYYvyVvVlVvVlVvVlVvVyvYYYk..',
+  '..kYYyvvVlvVlvVlVvlVvlVvvyYYk..',
+  '..kkyyvvvVlvVvOOOvVvlVvvvyykk..',
+  '.kYkvyVlvvVORRRORRROVvvlVyvkYk.',
+  'kYYYvvvVlvOORRRRRRROOvlVvvvYYYk',
+  'kYYyyVvvvRRRRRRRRRRRRRvvvVyyYYk',
+  '.kkyVlllvORRRRRRRRRRROvlllVykk.',
+  'kYkvvvvvOORRRRRRRRRRROOvvvvvkYk',
+  'kYYyVVvvRRRRRRRRRRRRRRRvvVVyYYk',
+  'kYYyllllRRRRRRRRRRRRRRRllllyYYk',
+  '.kkkkkkkkkkkkkkkkkkkkkkkkkkkkk.',
+];
+const plumasIN = (c) => c.cab.rej(PLUMAS_IN, -8, -12, { ...c.pal, ...COLORES({ V: '#34a04a', v: '#1c6a34', l: '#6acc58', Y: '#5ae0c0', y: '#2aa890', R: '#c8303a', O: '#f0c040' }) });
+// la capa clara del sacerdote (C, los pliegues c) por detrás hasta los tobillos, con el ribete rojo (R)
+const CAPA_IN = ['..kkkkkkkkkkkkk..', '.kCCCCCCCCCCCCCk.', 'kRCCCCCCCCCCCCCRk', 'kRCCCCCCCCCCCCCRk', 'kRCCCCCCCCCCCCCRk', 'kRCcCCCCCCCCCcCRk', 'kRCcCCCCCCCCCcCRk', 'kRCcCcCCCCCcCcCRk', 'kRCcCcCCCCCcCcCRk', 'kRRRRRRRRRRRRRRRk', 'kkkkkkkkkkkkkkkkk'];
+const capaIN = (c) => c.cuerpo.rej(CAPA_IN, -1, 1);
+// la orejera redonda de jade (Y, el centro rojo) sobre la oreja
+const orejeraIN = (c) => c.cab.rej(['.kkk.', 'kYYYk', 'kYRyk', 'kYyyk', '.kkk.'], 1, 6);
+// la tabla de la corona mianguan, que sobresale por delante y por detrás, y las sartas de cuentas (rojas, de oro y de
+// jade): las largas cuelgan fuera de la cara y las cortas, por encima de las cejas; nunca tapan los ojos
+const TABLA_IN = [
+  '.kkkkkkkkkkkkkkkkkkkkk.',
+  'kKKKKKKKKKKKKKKKKKKKKKk',
+  'kOQOQOQOQOQOQOQOQOQOQOk',
+  'kkkkkkkkkkkkkkkkkkkkkkk',
+];
+const PAL_CUENTAS_IN = COLORES({ K: '#4a4458', Q: '#c8303a', O: '#f0c040', r: '#e0404a', y: '#4ac898' });
+const cuentasIN = (c) => {
+  c.cab.rej(TABLA_IN, -4, -5, { ...c.pal, ...PAL_CUENTAS_IN });
+  const S = ['O', 'r', 'y'];
+  for (const i of [-3, -1, 15, 17]) for (let j = -1; j <= 7; j++) c.cab.px(i, j, PAL_CUENTAS_IN[S[(j + 1 + (i > 0 ? 1 : 0)) % 3]]);
+};
+// el bigote fino de puntas caídas y la perilla del emperador y de Sima Qian, del tono claro del pelo (h) para que no se
+// confundan con la boca ni con el contorno
+const bigotePerillaIN = (c) => {
+  for (const [i, j] of [[8, 11], [11, 11], [8, 12], [11, 12], [8, 13], [11, 13], [9, 14], [10, 14]]) c.cab.px(i, j, P.k);
+  for (const [i, j] of [[9, 8], [10, 8], [11, 8], [12, 8], [8, 9], [13, 9], [9, 11], [10, 11], [9, 12], [10, 12], [9, 13], [10, 13]]) c.cab.px(i, j, c.pal.h);
+};
+// el collar de conchas (claro, con la sombra) sobre el pecho
+const collarConchasIN = (c) => { const a = hex('#f6ecd8'), b = hex('#d8a878'); for (const [i, j, v] of [[4, 1, a], [5, 2, b], [6, 2, a], [7, 3, a], [8, 2, a], [9, 2, b], [10, 1, a]]) c.cuerpo.px(i, j, v); };
+// las dos trenzas (H/h, el lazo r): una por detrás del hombro y la otra que cae por delante, a los lados de la cara
+const trenzasIN = { detras: (c) => c.cab.rej(TRENZA_CORTA_CS, -1, 8, { ...c.pal, D: c.pal.r }), delante: (c) => c.cab.rej(TRENCITA, 10, 11) };
+// la capa ancha de viaje (Q/q) hasta las pantorrillas, con la forma de la del sacerdote: el capadocio
+const capaAnchaIN = (c) => c.cuerpo.rej(CAPA_IN, -1, 1, { ...c.pal, C: c.pal.Q, c: c.pal.q, R: c.pal.q });
+// la mochila pequeña a la espalda (el paseante de hoy)
+const mochilaIN = (c) => c.cuerpo.rej(['.kkkk', 'kBBBk', 'kBBBk', 'kbbbk', 'kBBBk', 'kBBBk', '.kkkk'], -2, 1, { ...c.pal, ...COLORES({ B: '#c8602a', b: '#8a3e18' }) });
+
+// ── el reparto del 59 ──
+export const ELENCO_IN = {
+  // ── el primer plano y la miniatura ──
+  // el sacerdote de Teotihuacán: el abanico ancho de plumas verdes con la diadema roja de discos de jade, las orejeras y el
+  // collar de jade, la capa clara con el ribete rojo, el faldellín y las sandalias
+  sacerdoteIN: { ...B20, cuerpo: CUERPO_SACERDOTE_IN, brazoFilas: [2, 6], tocado: 'diademaIN', ceja: hex('#14101a'), detras: varios(plumasIN, capaIN), delante: orejeraIN,
+    pal: OSCURA({ H: '#14101a', h: '#2a2430', S: '#b0744a', s: '#844e2e', C: '#f4ead0', c: '#d0c09a', R: '#c8303a', Y: '#4ad0a0', y: '#1e8a68', G: '#f0c040', O: '#f0c040', T: '#ffffff', t: '#d8d0bc', U: '#f0c040', L: '#7a4a24' }) },
+  // Qin Shi Huang: la corona mianguan (la tabla plana con las sartas de cuentas delante y detrás), la túnica negra ancha con el
+  // borde rojo, el cinturón, el bigote y la perilla
+  emperadorIN: { ...B20, cuerpo: CUERPO_EMPERADOR_IN, dxCuerpo: -2, brazoCol: 14, brazoFilas: [2, 9], tocado: 'mianguanIN', ceja: hex('#14101a'), delante: varios(bigotePerillaIN, cuentasIN),
+    pal: CLARA({ S: '#eebd8a', s: '#c4875a', H: '#1c1424', h: '#644a50', J: '#3a3446', j: '#5a5268', C: '#443c50', c: '#2a2434', R: '#c8303a', W: '#f2eee2', G: '#c8303a', O: '#f0c040', D: '#a02430', L: '#7a1e26' }) },
+  // ── Teotihuacán, 2003 ──
+  // Sergio Gómez (unos 40): el casco de obra blanco, el impermeable amarillo sobre la camisa caqui y el bigote
+  gomezIN: { ...B20, cuerpo: CUERPO_IMPERMEABLE_IN, tocado: 'cascoObra', ceja: hex('#1c1424'), detras: capuchaTS, delante: bigoteTR,
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', J: '#f4f2ea', j: '#ffffff', C: '#f0c020', c: '#c8960e', W: '#b8a070', o: '#86703e', G: '#5a3a20', F: '#5a5a6a', n: '#24202c' }) },
+  // sus ayudantes: él con el casco amarillo y el chaleco naranja de bandas claras; ella con el casco azul, el impermeable rojo
+  // y la coleta; el tercero con el casco naranja, el impermeable azul y la barba corta
+  ayudante1IN: { ...B20, cuerpo: CUERPO_REFLECTANTE_AT, tocado: 'cascoObra', ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', J: '#f0c020', j: '#ffe070', C: '#5a7a9a', c: '#44607c', V: '#e8702a', Y: '#f4f0c0', F: '#3a4a6a', n: '#24202c' }) },
+  ayudante2IN: { ...B20, cab: CAB_CORTA_VM, cuerpo: CUERPO_IMPERMEABLE_IN, tocado: 'cascoObra', ceja: hex('#2a1c14'), mejillas: [[6, 8], [12, 8]], detras: varios(coleta, capuchaTS),
+    pal: OLIVA({ H: '#2a1c14', h: '#4a3424', J: '#3a7ac8', j: '#7ab0f0', C: '#d03a3a', c: '#a02828', W: '#f2eee2', o: '#c8bc9c', G: '#5a3a20', F: '#4a5a7a', n: '#24202c' }) },
+  ayudante3IN: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_IMPERMEABLE_IN, tocado: 'cascoObra', ceja: hex('#1c1424'), detras: capuchaTS,
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', J: '#e8702a', j: '#ffa060', C: '#2a7a8a', c: '#1e5a68', W: '#c8ccd4', o: '#8a8e98', G: '#2a2430', F: '#6a5e48', n: '#24202c' }) },
+  // ── el siglo XIV y Teotihuacán viva ──
+  // los mexicas que visitan las ruinas: la manta anudada al hombro y el pelo negro; el primero, blanca con el borde rojo y el
+  // bastón de viaje; el segundo, azul turquesa con el borde ocre
+  mexicaIN: { ...B20, cab: CAB_TAZON_TR, cuerpo: CUERPO_TILMA_IN, ceja: hex('#14101a'), delante: bastonNV('pertiga'),
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', S: '#b0744a', s: '#844e2e', M: '#f4ead0', m: '#c8b487', N: '#ffffff', Q: '#c8303a', T: '#f2eee2', L: '#7a4a24' }) },
+  mexica2IN: { ...B20, cab: CAB_MEDIA_TR, cuerpo: CUERPO_TILMA_IN, ceja: hex('#14101a'),
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', S: '#b0744a', s: '#844e2e', M: '#2a9a9a', m: '#1e7070', N: '#5ad0cc', Q: '#e0a030', T: '#f2eee2', L: '#7a4a24' }) },
+  // la mujer de Teotihuacán: el huipil claro con la greca roja, la falda ocre y la trenza con la cinta
+  teotihuacanaIN: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_HUIPIL_IN, ceja: hex('#14101a'), mejillas: [[6, 8], [12, 8]], detras: coletaCortaCS,
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', S: '#b0744a', s: '#844e2e', C: '#f4ead0', c: '#d0c09a', D: '#c8303a', F: '#d89a3a', f: '#b07a28', L: '#7a4a24' }) },
+  // ── la China antigua ──
+  // los médicos del emperador: la túnica larga cruzada verde y el moño alto con la cinta; el mayor, granate, con el gorro negro y
+  // la barba gris; el tercero, ocre, con el pañuelo negro atado
+  medicoQinIN: { ...B20, cuerpo: CUERPO_CRUZADA_IN, brazoFilas: [2, 7], tocado: 'monoAltoIN', ceja: hex('#1c1424'),
+    pal: CLARA({ H: '#1c1424', h: '#3a3046', Q: '#f2eee2', C: '#3a8a5a', c: '#2a6a44', O: '#1e4a34', W: '#f2eee2', G: '#1e4a34', L: '#24202c' }) },
+  medicoQin2IN: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_CRUZADA_IN, brazoFilas: [2, 7], tocado: 'guanIN', ceja: hex('#8a8a94'), delante: arrugasDC,
+    pal: OLIVA({ H: '#a8a8b0', h: '#c8c8d0', J: '#2a2634', j: '#4a4458', D: '#c89a3a', z: '#e0c070', C: '#8a2a3a', c: '#6a1e2c', O: '#e0c890', W: '#f2eee2', G: '#2a2430', L: '#24202c' }) },
+  medicoQin3IN: { ...B20, cuerpo: CUERPO_CRUZADA_IN, brazoFilas: [2, 7], tocado: 'panueloAtadoCS', ceja: hex('#1c1424'), delante: bigoteFinoCS,
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', J: '#2a2634', j: '#4a4458', C: '#d8a040', c: '#b07e28', O: '#7a4a24', W: '#f2eee2', G: '#7a4a24', L: '#24202c' }) },
+  // Sima Qian: la túnica azul cruzada, el moño con el gorro negro y la barba fina
+  simaIN: { ...B20, cuerpo: CUERPO_CRUZADA_IN, brazoFilas: [2, 7], tocado: 'guanIN', ceja: hex('#1c1424'), delante: bigotePerillaIN,
+    pal: CLARA({ H: '#1c1424', h: '#5a4650', J: '#2a2634', j: '#4a4458', D: '#5a8ad8', z: '#e0c070', C: '#2a5aa8', c: '#1e4280', O: '#16305e', W: '#f2eee2', G: '#e0d4b4', L: '#24202c' }) },
+  // la artesana del cinabrio: el pelo recogido con el pañuelo blanco, la túnica malva, el delantal claro manchado de rojo y
+  // las mangas remangadas
+  artesanaIN: { ...B20, cuerpo: CUERPO_ARTESANA_IN, tocado: 'panueloAtadoCS', ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]], detras: monoAF,
+    pal: CLARA({ H: '#1c1424', h: '#3a3046', J: '#f2eee2', j: '#c8c0ac', C: '#8a6a9a', c: '#6a4e78', O: '#5a3e66', W: '#f2eee2', G: '#5a3e66', X: '#e8dcc0', D: '#d83a2a', L: '#24202c' }) },
+  // ── Lintong, 1974 ──
+  // los campesinos del pozo: la chaqueta de algodón azul y el sombrero de paja; el otro, gris con la gorra azul; ella, la chaqueta
+  // azul clara y las dos trenzas con lazos rojos
+  campesino1IN: { ...B20, cuerpo: CUERPO_ALGODON_IN, tocado: 'sombreroPaja', ceja: hex('#1c1424'),
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', T: '#e0c070', t: '#b8944a', D: '#8a6a34', C: '#2e4a80', c: '#22386a', u: '#22386a', o: '#a8b8d8', W: '#f2eee2', F: '#2a3350', n: '#24202c' }) },
+  campesino2IN: { ...B20, cuerpo: CUERPO_ALGODON_IN, tocado: 'gorraPlana', ceja: hex('#1c1424'), delante: arrugasDC,
+    pal: MORENA({ H: '#2a2430', h: '#4a4458', J: '#2e4a80', j: '#4a6aa8', C: '#8a8e94', c: '#6a6e76', u: '#6a6e76', o: '#3a3a44', W: '#f2eee2', F: '#4a4e58', n: '#24202c' }) },
+  campesina3IN: { ...B20, cuerpo: CUERPO_ALGODON_IN, ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]], detras: trenzasIN.detras, delante: trenzasIN.delante,
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', r: '#e0303a', C: '#5a8ac0', c: '#44709e', u: '#44709e', o: '#f2eee2', W: '#f2eee2', F: '#2a3350', n: '#24202c' }) },
+  // los arqueólogos junto a la fosa: él con las gafas, la camisa blanca y los manguitos azules; ella con la bata clara y el pelo
+  // corto
+  arqueologoIN: { ...B20, cuerpo: CUERPO_MANGUITOS_TU, ceja: hex('#1c1424'), delante: gafasPastaDC,
+    pal: CLARA({ H: '#1c1424', h: '#3a3046', C: '#f4f2ea', c: '#d0ccc0', W: '#f4f2ea', o: '#b8b4a8', u: '#2e4a80', F: '#5a5a4a', n: '#24202c' }) },
+  arqueologaIN: { ...B20, cab: CAB_CORTA_VM, cuerpo: CUERPO_BATA_DC, ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]],
+    pal: CLARA({ H: '#1c1424', h: '#3a3046', C: '#e8ecea', c: '#c4ccca', W: '#6a8a5a', o: '#4a6a3e', F: '#3a4458', n: '#24202c' }) },
+  // ── los guerreros ──
+  // el guerrero de terracota entero de color barro; y el mismo con sus colores: la cara rosada, el pelo negro, la armadura oscura con
+  // los cordones rojos, la túnica verde, el pañuelo azul y las polainas azules
+  terracotaIN: { ...B20, cuerpo: CUERPO_TERRACOTA_IN, brazoFilas: [2, 6], tocado: 'monoLadeadoIN', ceja: hex('#6a4228'), delante: bigoteTR,
+    pal: CLARA({ S: '#cc9668', s: '#a06c44', H: '#94623e', h: '#b07c52', D: '#b07c52', P: '#ba8256', p: '#8a5836', x: '#dcae80', V: '#c08a5e', v: '#94623e', F: '#ba8256', f: '#94623e', n: '#7a4c2e' }) },
+  terracotaColorIN: { ...B20, cuerpo: CUERPO_TERRACOTA_IN, brazoFilas: [2, 6], tocado: 'monoLadeadoIN', ceja: hex('#1c1424'), delante: bigoteTR,
+    pal: CLARA({ S: '#f6bca4', s: '#d88878', H: '#1c1424', h: '#3a3046', D: '#d8303a', P: '#6a3a2a', p: '#46241a', x: '#f04a4a', V: '#2a9a5a', v: '#1e7040', F: '#3a6ad0', f: '#2a4e9e', n: '#24202c' }) },
+  // ── 2020 ──
+  // los científicos del radar láser: él con el cortavientos azul y naranja y las gafas; ella con el cortavientos morado y la coleta
+  cientificoIN: { ...B20, cuerpo: CUERPO_CORTAVIENTOS_IN, ceja: hex('#1c1424'), delante: gafasFinasDC,
+    pal: CLARA({ H: '#1c1424', h: '#3a3046', C: '#2a6ab0', c: '#1e4e88', u: '#e87a2a', o: '#f2eee2', F: '#4a4a56', n: '#24202c' }) },
+  cientificaIN: { ...B20, cab: CAB_CORTA_VM, cuerpo: CUERPO_CORTAVIENTOS_IN, ceja: hex('#2a1c14'), mejillas: [[6, 8], [12, 8]], detras: coleta,
+    pal: CLARA({ H: '#2a1c14', h: '#4a3424', C: '#8a3a8a', c: '#6a2a6a', u: '#4ac0b0', o: '#f2eee2', F: '#3a4458', n: '#24202c' }) },
+  // el guarda de hoy: la camisa azul con la placa y la gorra azul marino
+  guardiaIN: { ...B20, cuerpo: CUERPO_GUARDA_CF, tocado: 'beisbol', ceja: hex('#1c1424'),
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', J: '#2e4a8a', j: '#5a7ac0', C: '#6a9ad8', c: '#4470a8', o: '#3a5a90', u: '#4470a8', O: '#f0c040', G: '#1c1c24', F: '#1e2848', n: '#1c1c24' }) },
+  // ── Malta, 1902 y el Neolítico ──
+  // los obreros del hipogeo: el de la gorra parda, el chaleco gris y el bigote; el otro con la gorra gris, la camisa a la vista y la faja
+  // roja
+  obreroMaltaIN: { ...B20, cuerpo: CUERPO_CHALECO_REMANGADO_IN, tocado: 'gorraPlana', ceja: hex('#2a1c14'), delante: bigoteTR,
+    pal: OLIVA({ H: '#2a1c14', h: '#4a3424', J: '#7a5232', j: '#a07448', C: '#5a5e58', c: '#444840', W: '#f2eee2', w: '#c8c0ac', o: '#c8a040', F: '#7a6a4a', n: '#3a2a1c' }) },
+  obreroMalta2IN: { ...B20, cuerpo: CUERPO_FAJA_IN, tocado: 'gorraPlana', ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', J: '#5a5e68', j: '#7a7e88', C: '#e8dcc0', c: '#c4b494', o: '#c4b494', u: '#c8303a', F: '#4a4e5a', n: '#3a2a1c' }) },
+  // la gente del Neolítico de Malta: él, la falda de piel y el collar de conchas; ella, la blusa parda y la falda larga de flecos; la que canta,
+  // mayor, el pelo gris largo y la falda rojiza
+  neoliticoIN: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_NEOLITICO_IN, ceja: hex('#1c1424'), delante: collarConchasIN,
+    pal: MORENA({ H: '#2a1c14', h: '#4a3424', M: '#b07c46', m: '#7a5028', G: '#5a3418' }) },
+  neoliticaIN: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_NEOLITICA_IN, ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]], delante: collarConchasIN,
+    pal: MORENA({ H: '#2a1c14', h: '#4a3424', C: '#d8c49a', c: '#b8a478', G: '#8a4a24', M: '#d8c49a', m: '#a88c5c' }) },
+  neolitica2IN: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_NEOLITICA_IN, ceja: hex('#8a8a94'), delante: varios(collarConchasIN, arrugasDC),
+    pal: MORENA({ H: '#b0b0b8', h: '#d0d0d8', C: '#a8503a', c: '#843a2a', G: '#5a2a1e', M: '#b85e40', m: '#843a2a' }) },
+  // ── Derinkuyu ──
+  // el vecino de 1963: la gorra plana gris, el bigote, el chaleco de punto verde y la camisa clara
+  vecinoIN: { ...B20, cuerpo: CUERPO_CHALECO_NV, tocado: 'gorraPlana', ceja: hex('#1c1424'), delante: bigoteGrandeVM,
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', J: '#6a6e78', j: '#8a8e98', C: '#5a7a3a', c: '#44602a', W: '#f2eee2', o: '#8aa85a', F: '#5a4a3a', n: '#24202c' }) },
+  // los capadocios hacia el año 900: él con la túnica azul ceñida y la capa granate; ella con la túnica granate y el velo claro; el niño con
+  // la túnica verde
+  capadocioIN: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_BIZANTINO_IN, ceja: hex('#2a1c14'), detras: capaAnchaIN,
+    pal: OLIVA({ H: '#2a1c14', h: '#4a3424', C: '#3a5a9a', c: '#2a4478', O: '#e0b040', o: '#e0b040', G: '#5a3418', Q: '#8a2a3a', q: '#6a1e2c', F: '#c8b48a', L: '#5a3418' }) },
+  capadociaIN: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_BIZANTINO_IN, tocado: 'manto', ceja: hex('#2a1c14'), mejillas: [[6, 8], [12, 8]],
+    pal: OLIVA({ H: '#2a1c14', h: '#4a3424', A: '#f0e6cc', a: '#c8b894', C: '#a83a4a', c: '#842a38', O: '#e0b040', o: '#e0b040', G: '#e0b040', F: '#a83a4a', L: '#5a3418' }) },
+  capadocioNinoIN: { ...B20N, cuerpo: CUERPO_TUNICA_NINO_NV, ceja: hex('#4a2e1a'), mejillas: [[6, 8], [12, 8]],
+    pal: OLIVA({ H: '#4a2e1a', h: '#6a462c', C: '#5a9a5a', c: '#e0b040', G: '#7a4a24', L: '#5a3418' }) },
+  // ── Capadocia, 1909 ──
+  // el estudioso inglés (unos 38): el traje claro de tweed, el sombrero de ala y el bigote
+  estudiosoIN: { ...B20, cuerpo: CUERPO_TWEED_VM, tocado: 'alaAT', ceja: hex('#6a4426'), delante: bigoteTR,
+    pal: CLARA({ H: '#7a5030', h: '#9a6c44', J: '#e0d0a8', j: '#f2e6c8', D: '#5a3a20', C: '#c8b088', c: '#a08a62', W: '#f4f2ea', o: '#3a6a4a', F: '#b8a078', n: '#5a3418' }) },
+  // la anciana: el pañuelo y el vestido oscuros
+  ancianaIN: { ...B20, cab: CAB_LARGO, cuerpo: VESTIDO_LISO, tocado: 'panuelo', ceja: hex('#9a9aa4'), delante: arrugasDC,
+    pal: OLIVA({ H: '#b0b0b8', h: '#d0d0d8', J: '#4a4458', y: '#6a6478', C: '#3e3a4e', c: '#2c283a', W: '#5a5468', L: '#24202c' }) },
+  // la madre: el pañuelo rojo con flores amarillas, el vestido azul y el chaleco bordado
+  madreIN: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_VESTIDO_CHALECO_IN, tocado: 'panuelo', ceja: hex('#2a1c14'), mejillas: [[6, 8], [12, 8]],
+    pal: OLIVA({ H: '#2a1c14', h: '#4a3424', J: '#d04030', y: '#f0c040', C: '#3a7a9a', c: '#2a5c78', V: '#7a2a4a', W: '#f2eee2', G: '#f0c040', O: '#f0c040', L: '#3a2a1c' }) },
+  // los niños de 1909: ella con las dos trenzas y el vestido amarillo con delantal; él con la camisa clara y el chaleco pardo
+  nina09IN: { ...B20N, cuerpo: CUERPO_DELANTAL_NINA_TR, ceja: hex('#4a2e1a'), mejillas: [[6, 8], [12, 8]], detras: trenzasIN.detras, delante: trenzasIN.delante,
+    pal: OLIVA({ H: '#4a2e1a', h: '#6a462c', r: '#d04030', C: '#e0a030', c: '#b87e1e', W: '#f2eee2', L: '#3a2a1c' }) },
+  nino09IN: { ...B20N, cuerpo: CUERPO_CHALECO_NINO_IN, ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]],
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', C: '#e8dcc0', c: '#c4b494', V: '#7a4a2a', F: '#4a5a6a', n: '#3a2a1c' }) },
+  // ── hoy ──
+  // los paseantes: ella con la melena castaña, la cazadora vaquera y el pantalón claro; él con la sudadera verde y la mochila naranja
+  paseanteIN: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_CAZADORA_DD, ceja: hex('#6a3a1a'), mejillas: [[6, 8], [12, 8]],
+    pal: CLARA({ H: '#7a4a24', h: '#a8743c', C: '#5a86c0', c: '#44699a', W: '#f4f2ea', o: '#44699a', F: '#d8c8a4', n: '#f2eee2' }) },
+  paseante2IN: { ...B20, cuerpo: CUERPO_SUDADERA_TS, ceja: hex('#1c1424'), detras: mochilaIN,
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', C: '#4a9a6a', c: '#367a50', W: '#f2eee2', o: '#f2eee2', F: '#3a4a6a', n: '#f2eee2' }) },
+};
+Object.assign(ELENCO_CHIBI, ELENCO_IN);
