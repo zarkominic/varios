@@ -1,6 +1,6 @@
 # Búsquedas en tendencia en EE. UU.
 
-Registro diario del RSS de Google Trends (10 días: 2026-10-26 → 2026-12-13; 110 búsquedas distintas).
+Registro diario del RSS de Google Trends (11 días: 2026-10-26 → 2026-12-23; 120 búsquedas distintas).
 Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 
 | Días | Tráfico máx. | Búsqueda | Noticia que la explica |
@@ -15,6 +15,7 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 10.000 | mike evans | [Deebo Samuel Sr.. Puni ACTIVE vs. Rams; Week 14 Inactives #LARvsSF](https://www.49ers.com/news/deebo-samuel-sr-puni-active-vs-rams-week-14-inactives-larvssf) (49ers.com) |
 | 1 | 5.000 | georgia tech vs clemson | [Hours from a career milestone. Dabo Swinney will put on the headset for the 250th time as a head coach](https://www.wltx.com/article/sports/football/hours-from-a-career-milestone-dabo-swinney-will-put-on-the-headset-for-the-250th-time-as-a-head-coach/101-7adfc7d8-423d-4d4c-8104-ff5f4e50e7c1) (WLTX) |
 | 1 | 5.000 | nebraska vs rutgers | [Game 10: Football vs. Nebraska](https://scarletknights.com/news/2026/11/9/game-10-football-vs-nebraska) (Rutgers University Athletics) |
+| 1 | 5.000 | 2027 prime-time tv lineup changes | [NBC. CBS and ABC Announce Major Prime-Time Changes for 2027](https://www.newsweek.com/nbc-cbs-and-abc-announce-major-prime-time-changes-for-2027-12858500) (Newsweek) |
 | 1 | 2.000 | pga tour | [Seamus Power. Austin Smotherman head to Monday playoff as Butterfield Bermuda Championship shortened to 54 holes](https://www.pgatour.com/article/news/latest/2026/10/25/seamus-power-austin-smotherman-head-to-monday-playoff-after-weather-delay-tournament-shortened-to-54-holes-butterfield-bermuda-championship) (PGA Tour) |
 | 1 | 2.000 | sophia bush | [Sophia Bush Speaks Out About Rumors She and Wife Ashlyn Harris Started Off as an ‘Affair’](https://ca.news.yahoo.com/sophia-bush-speaks-rumors-she-160640814.html) (Yahoo News Canada) |
 | 1 | 2.000 | dameon pierce | [Eagles place Dameon Pierce on injured reserve](https://www.nbcsports.com/fantasy/football/player-news/2026-10-28/eagles-place-dameon-pierce-on-injured-reserve) (NBC Sports) |
@@ -29,6 +30,7 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 2.000 | alexander zverev | [Alexander Zverev improved to 7-0 vs. Ben Shelton. advancing to ATP Finals semis](https://www.espn.com/tennis/story/_/id/50513841/alexander-zverev-beats-ben-shelton-semis-atp-finals) (ESPN) |
 | 1 | 2.000 | taylor swift new hairstyle | [Taylor Swift Steps Out in $5.000 Prada Bib Dress at 2026 Society of Composers and Lyricists Holiday Dinner](https://people.com/taylor-swift-appears-at-2026-society-of-composers-and-lyricists-holiday-dinner-in-prada-dress-12360399) (People.com) |
 | 1 | 2.000 | new covid variants | [A ‘Bewildering’ New COVID Variant Has Emerged. How Worried Should You Be About P.J.2.1?](https://time.com/article/2026/12/10/new-covid-variant-pj21/) (Time Magazine) |
+| 1 | 2.000 | pce report | [Core inflation accelerated to a three-year high. Fed’s preferred measure shows](https://www.cnbc.com/2026/12/23/pce-inflation-november.html) (CNBC) |
 | 1 | 1.000 | anthony rivers iii | [15-year-old arrested in connection to weekend mass shooting on Perry Street](https://www.wctv.tv/2026/10/26/tallahassee-police-provide-update-weekend-mass-shooting-perry-street/) (WCTV) |
 | 1 | 1.000 | the walking dead | [The Walking Dead franchise is on the verge of making its biggest mistake](https://undeadwalking.com/the-walking-dead-franchise-verge-making-biggest-twd-mistake) (Undead Walking) |
 | 1 | 1.000 | new dwarf planet | [‘It’s big’: Astronomers make startling discovery of a possible dwarf planet beyond Pluto](https://www.cnn.com/2026/10/28/science/ed138-dwarf-planet-candidate-beyond-pluto) (CNN) |
@@ -108,6 +110,14 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 200 | cahill | [Hogan Lovells and Cahill Gordon Merge as Big Law Consolidates Further](https://www.nytimes.com/2026/12/10/business/hogan-lovells-cahill-gordon-merge.html) (The New York Times) |
 | 1 | 200 | polio | [Namibia: integration helps protect over 500.000 children from measles. rubella and polio](https://polioeradication.org/news/namibia-integration-helps-protect-600-000-children-from-measles-rubella-and-polio/) (Global Polio Eradication) |
 | 1 | 200 | patrick mahomes grabbed his left hamstring late in the fourth quarter of the chiefs' week 14 game against the bengals after a run. | [Will Patrick Mahomes play today? Injury news. update for Chiefs QB](https://sports.yahoo.com/nfl/articles/patrick-mahomes-play-today-injury-123053800.html) (Yahoo Sports) |
+| 1 | 200 | bryce underwood qb future | [Six fits for Michigan QB Bryce Underwood in transfer portal](https://www.espn.com/college-football/story/_/id/50851932/bryce-underwood-michigan-wolverines-six-fits) (ESPN) |
+| 1 | 200 | colossal biosciences dire wolf project | [There’s Disturbing News About the Dire Wolf Experiment. But Not As Disturbing As What Comes Next.](https://slate.com/technology/2026/12/dire-wolves-dogs-colossal-genetic-science.html) (Slate) |
+| 1 | 200 | curry barker | [Get Exclusive Sneak Peek at Curry Barker’s ‘Anything But Ghosts’](https://www.today.com/video/-obsession-director-stars-in-new-movie-anything-but-ghosts-275785797648) (TODAY.com) |
+| 1 | 200 | silas demary jr | [How to watch Georgetown vs. UConn men’s basketball: TV channel and streaming options for December 23](https://www.nytimes.com/athletic/7885647/2026/12/23/georgetown-vs-uconn-stream-how-to-watch-dec-23/) (The New York Times) |
+| 1 | 200 | tini stoessel | [‘t&r 19.12.26’: TINI y Rodrigo De Paul comparten fotos oficiales de su boda](https://www.billboard.com/espanol/noticias/tini-y-rodrigo-de-paul-comparten-fotos-oficiales-de-su-boda-1236412209/) (Billboard) |
+| 1 | 200 | economic calendar | [PPI. Retail Sales Test Hawkish Fed](https://www.moomoo.com/community/feed/ppi-retail-sales-test-hawkish-fed-117782201237510) (Moomoo) |
+| 1 | 200 | weather chicago | [Chicago weather forecast: Severe storms possible Wednesday afternoon. including tornado risk](https://abc7chicago.com/post/chicago-weather-forecast-severe-storms-possible-wednesday-afternoon-including-tornado-risk/20190286/) (ABC7 Chicago) |
+| 1 | 200 | furious | [‘Full marks from me!’ It’s your top TV of 2026](https://www.theguardian.com/tv-and-radio/2026/dec/22/full-marks-from-me-its-your-top-tv-of-2026) (The Guardian) |
 | 1 | 100 | rockstar | [New GTA VI Footage Looks So Stunning Fans Can’t Believe It](https://rockstarintel.com/new-gta-vi-footage-looks-so-stunning-fans-cant-believe-it/) (RockstarINTEL) |
 | 1 | 100 | jennifer aniston | [Jennifer Aniston Says ‘The Rachel’ Was Anything But Effortless](https://www.elle.com/beauty/hair/a74347544/jennifer-aniston-hair-routine-lolavie-hairspray/) (ELLE) |
 | 1 | 100 | mstr stock | [MSTR Stock Jumps In Premarket As Bitcoin Reclaims $61K After Brutal Nasdaq Sell-Off](https://finance.yahoo.com/markets/crypto/articles/mstr-stock-jumps-premarket-bitcoin-094438906.html) (Yahoo Finance) |
