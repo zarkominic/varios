@@ -60,7 +60,9 @@ const soga = (x0, y0, x1, y1, o = {}) => { const dx = x1 - x0, dy = y1 - y0, tum
 // Gómez colgado: el arnés naranja cruzado en el pecho (Z) y las piernas sueltas, que se balancean (dos posturas)
 const TORSO = ['...kkCWWWCkk...', '..kCZCWoWCZCk..', '.kCkZCWoWCZkCk.', '.kCkCZWoWZCkCk.', '.kCkCCZZZCCkCk.', '.kSkZZZZZZZkSk.', '..kkCCFFFCCkk..'];
 const PIERNAS = [['..kcZFFFFFZck..', '...kkFFkkFFkk..', '....kFFk.kFFk..', '....kFfk.kFFk..', '....kFfk..kFFk.', '....knnnk.knnnk', '....kNNNk.kNNNk', '.....kkk...kkk.'], ['..kcZFFFFFZck..', '...kkFFkkFFkk..', '....kFFkkFFk...', '...kFFk.kFFk...', '...kFfk.kFfk...', '..knnnk.knnnk..', '..kNNNk.kNNNk..', '...kkk...kkk...']];
-const COLGADO = PIERNAS.map((q) => ({ ...EL.gomezIN, cuerpo: [...TORSO, ...q], pal: { ...EL.gomezIN.pal, Z: hex('#e0502c'), F: hex('#7c7c92'), f: hex('#565668'), n: hex('#a06a3c'), N: hex('#6a4426') } }));
+const COLGADO = PIERNAS.map((q) => ({ ...EL.gomezIN, cuerpo: [...TORSO, ...q], pal: { ...EL.gomezIN.pal, Z: hex('#e0502c'), F: hex('#5a5a6a'), f: hex('#444452'), n: hex('#3a3444'), N: hex('#24202c') } }));
+// de pie, con el arnés todavía puesto: el mismo torso y las piernas del impermeable, para que no cambie de ropa al pisar el suelo
+const CON_ARNES = { ...EL.gomezIN, cuerpo: [...TORSO, ...EL.gomezIN.cuerpo.slice(7)], pal: { ...EL.gomezIN.pal, Z: hex('#e0502c') } };
 // cuelga de la soga que baja de (x0, y0): x, su izquierda; yg, sus pies. La soga pasa junto a la cara, por la mano, y acaba en el pecho
 const cuelga = (t, x, yg, x0, y0, o = {}) => { const yC = yg - 13, hx = x + 16, hy = yC - 4; soga(x0, y0, hx, hy, { fase: o.fase ?? 0, penumbra: o.penumbra });
   const m = R.actor(COLGADO[Math.sin(t * 3.1) > 0.1 ? 0 : 1], x, yg, t, { dir: 1, quieto: true, sostiene: [hx, hy], sorpresa: o.sorpresa }).mano;
@@ -176,8 +178,8 @@ const p4 = (t) => {
     if (llegaA >= 1 && t < lado2 + 0.2) for (let k = 0; k < 4; k++) { const an = t * 5 + k * 1.57, X = Math.round(cx + Math.cos(an) * 12), Y = Math.round(suel - 27 + Math.sin(an) * 3); R.rect(X - 1, Y, X + 1, Y, hex('#ffe08a')); R.rect(X, Y - 1, X, Y + 1, hex('#fff6c8')); } }
   // colgado del arnés mientras baja; al tocar el suelo se suelta y da dos pasos hasta su sitio
   if (pone < 1) cuelga(t, 149 + Math.round(Math.sin((t - P4) * 4) * 1.5), yg, 160, -3, { fase: yg, penumbra: true });
-  else { const [xg, ag] = paseo(t, toca + 0.12, toca + 0.6, 147, 138), m = R.actor(EL.gomezIN, xg, yg, t, { dir: izq ? -1 : 1, anda: ag, sostiene: [izq ? xg - 8 : xg + 22, yg - 15 - (u1 > 0.4 ? 2 : 0)], sorpresa: (t > lado1 - 0.1 && t < lado1 + 0.9) || t > lado2 }).mano;
-    const p = linternaMano(m, izq ? -1 : 1); if (on) haz(p[0], p[1], lx, ly, 26, 0.75); }
+  else { const [xg, ag] = paseo(t, toca + 0.12, toca + 0.6, 147, 138), saca = t > toca + 0.3, m = R.actor(CON_ARNES, xg, yg, t, { dir: izq ? -1 : 1, anda: ag, sostiene: saca ? [izq ? xg - 8 : xg + 22, yg - 15 - (u1 > 0.4 ? 2 : 0)] : t < toca + 0.14 ? [xg + 16, yg - 17] : undefined, sorpresa: (t > lado1 - 0.1 && t < lado1 + 0.9) || t > lado2 }).mano;
+    const p = saca ? linternaMano(m, izq ? -1 : 1) : m; if (on) haz(p[0], p[1], lx, ly, 26, 0.75); }
   const polvo = tramo(t, toca, toca + 0.7); if (polvo > 0 && polvo < 1) for (let k = 0; k < 20; k++) R.pset(Math.round(153 + (k % 2 ? 1 : -1) * (8 + polvo * 20 * azar(k))), Math.round(168 - azar(k, 4) * 10 * polvo), hex('#d8b888'));
   T.teotihuacanDelante(R, t, o);
 };
