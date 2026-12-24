@@ -448,7 +448,7 @@ export function barcoDelante(R, t, o = {}) { g_vista(o)[2][1]?.(R, t, o); }
 //     'cerca': UN BOTE QUE BORDEA LA COSTA hacia el sur (proa a la derecha) bajo los acantilados, con cascada, aves y una foca que
 //     asoma: g.asientos (y 124, ya con el balanceo), g.manos (los puños de los cuatro remos; los remeros reman DE ESPALDAS a la
 //     proa, dir −1); casco, remos y espuma en egedeDelante.
-//   'caballos': 1728. 'general': LA PLAYA CON LA PARED DE HIELO (x 84–319, y 8–121), azul, con grietas, cuevas, hilos de deshielo y,
+//   'caballos': 1728. (o.vacio true: la misma playa siglos antes, sin barco, barcaza, cajas, paja ni hombres.) 'general': LA PLAYA CON LA PARED DE HIELO (x 84–319, y 8–121), azul, con grietas, cuevas, hilos de deshielo y,
 //     cada 6 s, un trozo que se desprende (o.cae: el instante en que cae uno, y solo ese); dos hombres pequeños con un trineo le dan la medida; una barcaza varada
 //     con su rampa a la izquierda (cubierta y 146) y las cajas a la derecha. Suelo 156, libre x 100–262; los caballos los pone la
 //     escena (T.c_caballo). La borda de la barcaza y las gavillas de paja, en egedeDelante.
@@ -6839,7 +6839,7 @@ const h_grietaCol = (gs, rp, x, y, v) => { const e = h_enGrieta(gs, x, y), q = M
 
 function h_caballos(R, t, o = {}) {
   const orilla = (x) => h_quebrada([[0, 134], [40, 132], [80, 127], [96, 122], [130, 118], [320, 118]], x) + Math.sin(x * 0.13) * 1.2;
-  const P = h_paisaje(R, 'cab', { espejo: [106, 0.4], cielo: (R) => h_cielo(R, H_CIELO2, 96, 141, 1), agua: h_aguaBase(H_MAR, 102, 180, 142, 0.2),
+  const solo = !!o.vacio, P = h_paisaje(R, solo ? 'cab0' : 'cab', { espejo: [106, 0.4], cielo: (R) => h_cielo(R, H_CIELO2, 96, 141, 1), agua: h_aguaBase(H_MAR, 102, 180, 142, 0.2),
     tierra: (R) => {
       h_pared(R, { x0: 0, x1: 110, techo: (x) => 84 - h_vn(x / 21, 1, 143) * 22, pie: () => 102, r: H_LEJOS, sx: 7, sy: 6, k: 144, incl: 0.4, c: 0.8, base: (x, y, u) => 2.8 - u * 0.4, nieve: (x, y, u) => 0.75 - u * 0.9, rn: h_ru('a8c0d2 cddde6 f0f6f8 ffffff') });
       // LA PARED: bloques verticales azules, bandas de polvo, grietas que se hunden y cuevas al pie
@@ -6857,6 +6857,7 @@ function h_caballos(R, t, o = {}) {
       for (const [x, y, w, a, k] of [[108, 127, 9, 8, 1], [128, 124, 6, 5, 2], [182, 126, 11, 9, 3], [199, 124, 5, 4, 4], [254, 126, 9, 7, 5], [308, 129, 13, 12, 6], [264, 124, 4, 3, 7]]) h_penasco(R, x, y, w, a, k + 160, H_HIELO, { k: H_HIELO[1], cs: hex('#1c3a58') });
       // las cajas, el barril y el abrevadero de la derecha; la paja de la izquierda va en el primer término
       const caja = (x, y, w, a) => { for (let i = -2; i < w + 5; i++) for (let j = 0; j < 3; j++) R.pset(x + i, y + j, u_mezcla(R.pget(x + i, y + j), H_K, 0.45)); R.rect(x - 1, y - a - 1, x + w + 1, y, H_K); for (let j = 0; j < a; j++) for (let i = 0; i <= w; i++) R.pset(x + i, y - a + j, j % 6 === 5 ? H_BOTE[0] : h_tono(H_BOTE, 4.1 - i / w * 0.8 - (j < 1 ? -1 : 0) + (h_vn(i / 8 + x, j, 155) - 0.5) * 1.1, i, j)); for (const i of [2, w - 4]) { R.rect(x + i, y - a, x + i + 2, y - 1, H_BOTE[3]); R.rect(x + i, y - a, x + i, y - 1, H_BOTE[5]); R.pset(x + i + 1, y - a + 3, H_K); R.pset(x + i + 1, y - 4, H_K); } };
+      if (solo) return;
       caja(286, 148, 24, 17); caja(271, 153, 21, 13); caja(291, 131, 16, 11); caja(296, 160, 26, 15);
       R.disco(278, 137, 5, H_K); for (let i = 0; i < 26; i++) { const g = i * 0.5; R.pset(278 + Math.cos(g) * (1.6 + (i % 3)), 137 + Math.sin(g) * (1.4 + (i % 3)), i % 2 ? hex('#d8c494') : hex('#a08850')); }
     } });
@@ -6864,22 +6865,23 @@ function h_caballos(R, t, o = {}) {
   h_nubes(R, t, P.S, [{ k: 221, n: 5, y: 62, dy: 14, e: 0.8, v: 1.1, plana: 0.16, c: h_ru('e4eff4 d0e2ec b8d2e2') }, { k: 222, n: 5, y: 34, dy: 16, e: 1.2, v: 3, plana: 0.24, c: h_ru('ffffff e8f2f6 c0d8e6') }]);
   h_aves(R, t, { n: 6, x: 0, y: 30, w: 190, h: 60, c: hex('#4a5a6c'), k: 223 }); h_mueveAgua(R, P, t, 102, 136, { n: 60, cols: [hex('#d8ecf0'), hex('#24506e')] });
   for (const [x, y, w, a, k] of [[74, 108, 10, 9, 21], [6, 106, 8, 8, 24]]) h_pon(R, h_sprite(R, `c${x}`, (R) => h_tempano(R, x, y, w, a, k)), 0, Math.sin(t + k) * 0.8);
-  h_nave(R, 37, 111, 0.62, t, 1); for (let i = 0; i < 16; i++) { const y = 112 + (i % 7), x = 37 + Math.sin(i * 2.1 + t * 1.6) * 16; R.linea(x - 3, y, x + 3, y, i % 2 ? H_CASCO[1] : hex('#8a7444')); }
+  if (!solo) h_nave(R, 37, 111, 0.62, t, 1); if (!solo) for (let i = 0; i < 16; i++) { const y = 112 + (i % 7), x = 37 + Math.sin(i * 2.1 + t * 1.6) * 16; R.linea(x - 3, y, x + 3, y, i % 2 ? H_CASCO[1] : hex('#8a7444')); }
   for (let x = 0; x < 100; x++) { const y = orilla(x) - 1 + Math.sin(t * 1.4 + x * 0.08) * 1.3; R.pset(x, y, hex('#f4fbfb')); if (h(x >> 1, 1, 156) < 0.5) R.pset(x, y - 1, hex('#b8dce4')); }
   // el hielo vive: destellos, hilos de deshielo por las grietas y, cada 6 s, un trozo que se desprende y levanta polvo
   for (let i = 0; i < 26; i++) { const x = 94 + h(i, 1, 157) * 222, y = h_techoH(x) + 3 + h(i, 2, 157) * 70, s = Math.sin(t * (1 + h(i, 3, 157)) + i * 2.4); if (s < 0.86 || (x > 270 && y < 48)) continue; R.pset(x, y, hex('#ffffff')); if (s > 0.94) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) R.pset(x + a, y + b, hex('#e0f6fc')); }
   for (const [g, y0, y1] of [[1, 62, 120], [4, 60, 104], [7, 74, 108]]) for (let y = y0; y < y1; y++) { const n = h_vn(g, y / 4 - t * 8, 158); if (n > 0.35) { const x = h_quebrada(H_GRIETAS[g][1].map(([a, b]) => [b, a]), y); R.pset(x, y, n > 0.6 ? hex('#ffffff') : hex('#a8dcec')); if (n > 0.55) R.pset(x + 1, y, hex('#cfeef6')); } }
   { const c = o.cae == null ? (t + 3.4) % 6 : t - o.cae, x = 189, y0 = 40, ca = 1.15; if (c < 0) ; else if (c < ca) { const y = y0 + 78 * (c / ca) ** 2; for (const [i, j, r, g] of [[0, 0, 5, 0], [6, -5, 3, 2], [-5, -8, 2.6, 1], [2, -14, 2, 3]]) { const p = (e, q) => [0.2, 1.5, 2.7, 4.1, 5.3].map((b, m) => [x + i + Math.cos(b + g + q * 3) * (r + e) * (m % 2 ? 0.8 : 1.1), y + j + Math.sin(b + g + q * 3) * (r + e)]); R.poligono(p(1.2, c), H_HIELO[1]); R.poligono(p(0, c), (m, n) => (n < y + j - r * 0.2 ? H_HIELO[7] : m < x + i ? H_HIELO[5] : H_HIELO[3])); } for (let i = 0; i < 12; i++) R.pset(x + (h(i, 1, 159) - 0.5) * 8, y - 6 - h(i, 2, 159) * 26, H_HIELO[7]); } else if (c < ca + 2) { const u = (c - ca) / 2; for (let i = 0; i < 40; i++) { const a = h(i, 1, 160) * 3.14, r = (6 + h(i, 2, 160) * 20) * h_su(0, 0.5, u); if (h(i, 3, 160) > u) R.disco(x + Math.cos(a) * r * 1.3, 120 - Math.sin(a) * r * 0.7, 1.7 * (1 - u) + 0.5, i % 3 ? hex('#f0fafc') : hex('#b8dcea')); } } }
   // dos hombres diminutos al pie, que arrastran un trineo: dan la medida de la pared
-  { const x = Math.round(116 + (t * 3.2) % 150), y = 132; R.linea(x - 11, y - 5, x - 4, y - 5, hex('#c8b088')); R.rect(x - 28, y - 4, x - 12, y - 1, H_K); R.rect(x - 27, y - 3, x - 13, y - 2, H_BOTE[4]); R.rect(x - 26, y - 9, x - 15, y - 5, H_K); R.rect(x - 25, y - 8, x - 16, y - 5, hex('#d8b458')); R.rect(x - 25, y - 6, x - 16, y - 5, hex('#a07c34')); R.rect(x - 21, y - 8, x - 20, y - 5, H_BOTE[2]); R.linea(x - 29, y, x - 11, y, H_K); R.pset(x - 10, y - 1, H_K); h_figura(R, x - 6, y, t, { ropa: hex('#7a3a34'), pant: hex('#3a3440'), bota: hex('#2a2430'), anda: true, dir: 1, sombrero: hex('#4a3a34') }); h_figura(R, x + 5, y + 1, t + 0.1, { ropa: hex('#3a4a6a'), pant: hex('#5a4a3a'), bota: hex('#2a2430'), anda: true, dir: 1, sombrero: hex('#2e2a34') }); }
+  if (!solo) { const x = Math.round(116 + (t * 3.2) % 150), y = 132; R.linea(x - 11, y - 5, x - 4, y - 5, hex('#c8b088')); R.rect(x - 28, y - 4, x - 12, y - 1, H_K); R.rect(x - 27, y - 3, x - 13, y - 2, H_BOTE[4]); R.rect(x - 26, y - 9, x - 15, y - 5, H_K); R.rect(x - 25, y - 8, x - 16, y - 5, hex('#d8b458')); R.rect(x - 25, y - 6, x - 16, y - 5, hex('#a07c34')); R.rect(x - 21, y - 8, x - 20, y - 5, H_BOTE[2]); R.linea(x - 29, y, x - 11, y, H_K); R.pset(x - 10, y - 1, H_K); h_figura(R, x - 6, y, t, { ropa: hex('#7a3a34'), pant: hex('#3a3440'), bota: hex('#2a2430'), anda: true, dir: 1, sombrero: hex('#4a3a34') }); h_figura(R, x + 5, y + 1, t + 0.1, { ropa: hex('#3a4a6a'), pant: hex('#5a4a3a'), bota: hex('#2a2430'), anda: true, dir: 1, sombrero: hex('#2e2a34') }); }
   h_niebla(R, t, 108, 128, hex('#e4f2f8'), 0.55, 3, 161);
   // la barcaza varada con su rampa: el fondo y las tablas (la borda de delante, en egedeDelante)
-  h_pon(R, h_sprite(R, 'barcF', (R) => { for (let x = 0; x <= 58; x++) for (let y = 134; y < 150; y++) R.pset(x, y, y < 136 ? (y === 134 ? H_K : H_BOTE[5]) : y < 141 ? h_tono(H_BOTE, 2 + ((x % 14) < 2 ? 1 : 0), x, y) : (x % 7) === 0 ? H_BOTE[0] : h_tono(H_BOTE, 3.4 + (h_vn(x / 3, y, 162) - 0.5) * 1.2, x, y));
+  if (!solo) h_pon(R, h_sprite(R, 'barcF', (R) => { for (let x = 0; x <= 58; x++) for (let y = 134; y < 150; y++) R.pset(x, y, y < 136 ? (y === 134 ? H_K : H_BOTE[5]) : y < 141 ? h_tono(H_BOTE, 2 + ((x % 14) < 2 ? 1 : 0), x, y) : (x % 7) === 0 ? H_BOTE[0] : h_tono(H_BOTE, 3.4 + (h_vn(x / 3, y, 162) - 0.5) * 1.2, x, y));
     R.poligono([[56, 142], [97, 154], [92, 163], [56, 150]], H_K); R.poligono([[57, 143], [95, 154], [91, 162], [57, 149]], (x, y) => ((x - 57) % 6 === 0 ? H_BOTE[1] : h_tono(H_BOTE, 4 + (h(x >> 1, y, 163) - 0.5), x, y))); for (let i = 0; i < 40; i++) R.pset(6 + h(i, 1, 164) * 86, 143 + h(i, 2, 164) * 6 + 0, h(i, 3, 164) > 0.5 ? hex('#e8c868') : hex('#b8923c')); }));
   return { suelo: 156, libre: [100, 262], cubierta: 146, rampa: [[52, 146], [93, 156]], pared: [84, 319, 8, 121], cajas: [271, 319], barco: [37, 111], horizonte: 102 };
 }
 
-function h_cabDelante(R, t) {
+function h_cabDelante(R, t, o = {}) {
+  if (o.vacio) return;
   h_pon(R, h_sprite(R, 'barcD', (R) => { for (let x = 0; x <= 60; x++) { const z = 166 - Math.max(0, x - 44) * 0.5; for (let y = 150; y <= z; y++) R.pset(x, y, y === 150 || y > z - 1 || x === 60 ? H_K : y < 153 ? H_BOTE[y === 151 ? 5 : 4] : (y - 153) % 5 === 4 ? H_BOTE[0] : h_tono(H_BOTE, 3 - (y - 153) * 0.1 + (h_vn(x / 9, y, 165) - 0.5), x, y)); } for (let x = 0; x < 72; x++) for (let j = 0; j < 3; j++) if (166 + j - Math.max(0, x - 44) * 0.5 < 180) R.pset(x, 167 + j - Math.max(0, x - 44) * 0.5, u_mezcla(H_GUIJO[1], H_K, 0.4)); for (let i = 0; i < 5; i++) R.pset(5 + i * 12, 155, H_FE[4]); }));
   // la paja atada en gavillas y suelta, en el primer término, con las briznas que vuelan
   h_pon(R, h_sprite(R, 'paja', (R) => { const r = h_ru('5a4018 8a6828 b88e3c dcb458 f4d888'); for (const [x, y, w, a] of [[122, 180, 21, 15], [258, 181, 23, 16], [288, 176, 16, 12]]) { for (let i = -w - 2; i <= w + 3; i++) { R.pset(x + i, y, H_K); R.pset(x + i + 2, y + 1, H_K); }
