@@ -1,6 +1,6 @@
 """Genera guion.json (el que leen locutar_frases.py y el plató) a partir de guion.md y escenas.json.
 
-Uso: python3 episodios/59-inframundos/hacer_guion.py
+Uso: python3 episodios/60-vikingos-groenlandia/hacer_guion.py
 
 - guion.md manda en el texto: las frases son las filas | ES | EN | de sus tablas, en orden.
 - escenas.json manda en el reparto: qué frases van en cada escena, su estilo, su cartela, el nombre de
@@ -100,15 +100,15 @@ def hablado(texto, l):
 # Las fechas con día y los números que no son años, en palabras para la voz (los subtítulos no cambian); y las comas de
 # la voz española (regla del 14/11/2026) donde no van escritas en el subtítulo.
 PREVIO = {
-    'en': [('"Teotihuacan"', 'Teotihuacan')],   # con comillas, la voz para y la deletrea
-    'es': [('«Teotihuacán»', 'Teotihuacán')],
+    'en': [],
+    'es': [],
 }
 # Los nombres extranjeros como se dicen en español de México (regla del 05/11/2026), a prueba de oído con ZONOS3 (regla del
 # 16/11/2026): la muestra se manda al usuario; mientras no elija, las grafías que Whisper oiga mejor. 
 PRONUNCIA = {
-    'en': [('Teotihuacan', 'Teh-oh-tee-wah-kahn'), ('Qin Shi Huang', 'Chin Shih Hwahng'), ('Sima Qian', 'Suh-mah Chyen'),
-           ('Derinkuyu', 'Deh-reen-koo-yoo'), ('cinnabar', 'sinnabar')],
-    'es': [('Qin Shi Huang', 'Chin Shi Juang'), ('Sima Qian', 'Sema Chien'), ('Derinkuyu', 'Dérinkuyu')],
+    'en': [('Hvalsey', 'Kvahl-say'), ('Ívar Bárdarson', 'Eevar Bowr-thar-son'), ('Thorstein Olafsson', 'Thor-stain Oh-lahf-son'),
+           ('Hans Egede', 'Hahns Ay-geh-deh')],
+    'es': [('Hvalsey', 'Jválsei'), ('Thorstein Olafsson', 'Tórstein Ólafson'), ('Hans Egede', 'Jans Éguede'), ('Sigrid', 'Sígrid')],
 }
 
 # Silencio tras las revelaciones grandes (s), para que se asienten; el resto, la pausa de locutar_frases.py.
@@ -144,9 +144,9 @@ for e in plan['escenas']:
 assert usadas == list(range(1, len(filas) + 1)), 'faltan o sobran frases'
 
 guion = {
-    'serie': 'ASK Atom', 'numero': 59, 'estado': 'v2', 'formato': '16:9', 'rotulos': False,
-    'titulo': {'en': 'Ancient Underworlds: Why Two Cultures Buried Mercury',
-               'es': 'Inframundos: por qué dos culturas enterraron mercurio'},
+    'serie': 'ASK Atom', 'numero': 60, 'estado': 'v2', 'formato': '16:9', 'rotulos': False,
+    'titulo': {'en': 'Vikings in Greenland: The Colony That Vanished',
+               'es': 'Vikingos en Groenlandia: la colonia que desapareció'},
     'principal': 'en',
     # desde el 37, las voces elegidas a ciegas por el usuario el 16/11/2026 (atomo/plato/VOZ.md)
     'narracion': 'cuento',
