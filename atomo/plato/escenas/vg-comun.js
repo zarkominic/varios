@@ -3950,7 +3950,7 @@ function f_banco(R, delante) { const y = 146; if (!delante) for (let i = -2; i <
 //     la granja grande de al lado con humo, leña y secadero, vecinos pequeños que llegan andando y en barca, banderines de tela,
 //     candil dentro, sol bajo de septiembre), '1723' (o 'ruina': sin tejado, muros enteros, matas, sauce enano y muñones de la
 //     granja; nadie; nubes grises rápidas y rachas de lluvia fina) y 'hoy' (más gastada, hierba corta, un caminito, un panel con
-//     un dibujo, dos visitantes pequeños, ovejas, un barquito, sol). Cámara 'general': desde el suroeste (el hastial de la
+//     un dibujo, dos visitantes pequeños (o.visitantes false: sin ellos), ovejas, un barquito, sol). Cámara 'general': desde el suroeste (el hastial de la
 //     puerta a la izquierda), con el fiordo y los montes detrás; suelo 156, libre x 30–270. Cámara 'cerca': EL HASTIAL DEL ESTE
 //     con su ventana de arco, desde fuera, y el fiordo con témpanos que lo refleja a la derecha (x > 200); en 1408 la ventana
 //     arde de velas y pasan sombras por dentro; suelo 160.
@@ -4504,7 +4504,7 @@ function a_pradera(R, t, o) {
     const e0 = cam.pr(0, 3.9, 0), e1 = cam.pr(0, 3.9, 8), e2 = cam.pr(14, 3.7, 8); a_banderines(R, 40, 109, e0[0] + 2, e0[1], t, A_TELAS, 1); a_banderines(R, e1[0], e1[1] + 1, e2[0], e2[1] + 2, t, A_TELAS, 2); a_banderines(R, e2[0], e2[1], 236, 114, t, A_TELAS, 3);
   } else if (ep === 'hoy') {
     for (let k = 0; k < 7; k++) a_ovejita(R, Math.round(248 + h(k, 1, 216) * 66 + Math.sin(t * 0.13 + k * 2) * 4), Math.round(125 + h(k, 2, 216) * 9), t, k, Math.cos(t * 0.13 + k * 2) > 0 ? 1 : -1);
-    const u = (t * 0.03) % 1, xa = -9 + u * 8, xb = xa - 1.1, [x, y] = pto(xa, a_sendaZ(xa)), [x2, y2] = pto(xb, a_sendaZ(xb)); a_vecino(R, x2, y2, t, ['#2a6ac0', '#2a6ac0', '#1c4a8c'], { anda: true, mochila: hex('#e8b040') }); a_vecino(R, x, y, t, ['#e8483a', '#e8483a', '#b02c24'], { anda: true, mochila: hex('#3a4a5a'), k: 1 });
+    const u = (t * 0.03) % 1, xa = -9 + u * 8, xb = xa - 1.1, [x, y] = pto(xa, a_sendaZ(xa)), [x2, y2] = pto(xb, a_sendaZ(xb)); if (o.visitantes !== false) a_vecino(R, x2, y2, t, ['#2a6ac0', '#2a6ac0', '#1c4a8c'], { anda: true, mochila: hex('#e8b040') }); if (o.visitantes !== false) a_vecino(R, x, y, t, ['#e8483a', '#e8483a', '#b02c24'], { anda: true, mochila: hex('#3a4a5a'), k: 1 });
     const v = 30 + ((t * 6) % 340); if (v < 330) a_detras(R, V, () => { const Y = 88; R.poligono([[v - 7, Y], [v + 9, Y], [v + 6, Y + 3], [v - 6, Y + 3]], hex('#f4f4f0')); R.rect(v - 3, Y - 4, v + 2, Y - 1, hex('#e04a3a')); for (let i = 0; i < 16; i++) if (!V.mat[(Y + 3) * 320 + a_cl(v - 8 - i, 0, 319) | 0]) R.pset(v - 8 - i, Y + 3, hex('#e8f8fc')); });
   } else {   // 1723: nadie; la lluvia fina a ráfagas y la sombra de las nubes que cruza la hierba
     const ra = a_sm(-0.2, 0.9, Math.sin(t * 0.55)); for (let k = 0; k < 90 * ra; k++) { const X = (h(k, 1, 217) * 380 + t * 60) % 380 - 30, Y = (h(k, 2, 217) * 200 + t * 170) % 200 - 10; for (let j = 0; j < 4; j++) { const a = Math.round(X + j * 0.5), b = Math.round(Y + j); R.pset(a, b, a_mez(R.pget(a, b), hex('#dce4e4'), 0.34)); } }
@@ -7061,7 +7061,8 @@ function h_esteDelante(R, t) {
   const cic = t * 2.6, f = Math.sin(cic), al = Math.max(0, Math.cos(cic)); for (const x of H_ASIENTOS.slice(1)) { const [px, py] = h_remo(R, x - 10, 121 + b, f, al, 24, 10, h_ru('5c4028 b08a5c e8c898')); if (al < 0.2) { for (let i = 0; i < 6; i++) R.pset(px + (h(i, Math.floor(t * 9), 238) - 0.5) * 10, py - h(i, Math.floor(t * 9), 239) * 5, hex('#eef6f8')); R.linea(px - 5, py + 1, px + 5, py + 1, hex('#b4ccd4')); } }
   for (let i = 0; i < 26; i++) { const u = (t * 0.8 + i / 26) % 1; R.pset(222 - u * 30, wl + 2 + u * 8 * (0.4 + h(i, 1, 242)), u < 0.5 ? hex('#eef6f8') : hex('#9cb8c4')); R.pset(78 - u * 40, wl + 1 + (h(i, 2, 242) - 0.3) * 8 * (0.4 + u), hex('#7898a8')); }
   // una placa de hielo que pasa por el primer término
-  h_pon(R, h_sprite(R, 'pd', (R) => { h_placa(R, 60, 168, 38, 7, 41); h_placa(R, 262, 173, 44, 8, 42); }), -((t * 5) % 40) + 14, Math.sin(t * 1.1));
+  // (cada una sale por la izquierda y vuelve a entrar por la derecha, sin saltos)
+  for (const [x, y, w, a, k] of [[60, 168, 38, 7, 41], [262, 173, 44, 8, 42]]) { const X = (((x + 335 - t * 5) % 416) + 416) % 416 - 48; h_pon(R, h_sprite(R, `pd${k}`, (R) => h_placa(R, x, y, w, a, k)), X - x, Math.sin(t * 1.1)); }
 }
 
 function h_playaEste(R, t) {

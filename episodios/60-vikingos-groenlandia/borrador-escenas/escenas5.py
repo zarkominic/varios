@@ -217,11 +217,9 @@ const a = (f) => en('hoy', f), b = (f) => en('finales', f), c = (f) => en('pregu
 const P2 = a(0.27), P3 = a(0.478), P4 = a(0.79), P5 = b(-0.004), P6 = b(0.472), P7 = c(-0.004), P8 = c(0.474);
 
 // ── 1 ── hoy: suben hacia la puerta y ella entra
-const entra = a(0.19); let SENDA = null;
+const entra = a(0.19);
 const p1 = (t) => {
-  const o = { encuadre: 'fuera', epoca: 'hoy' }; T.iglesia(R, t, o);
-  // los dos visitantes diminutos del decorado van por la misma senda: se tapan con la senda vacía
-  if (!SENDA) { const F = R.buf.slice(); T.iglesia(R, 24, o); SENDA = R.buf.slice(); R.buf.set(F); } for (let y = 140; y < 174; y++) for (let x = 24; x < 47; x++) R.buf[y * 320 + x] = SENDA[y * 320 + x];
+  const o = { encuadre: 'fuera', epoca: 'hoy', visitantes: false }; T.iglesia(R, t, o);
   const u = tramo(t, 0.1, entra), v = tramo(t, entra, entra + 0.8);
   if (v < 1) { const X = lerp(16, 67, u), Y = lerp(172, 137, u) - v * 5; if (v <= 0) act(EL.visitanteVG, X, Y, t, { dir: 1, anda: true, sonrisa: true }); else { const L = aparte(() => R.actor(EL.visitanteVG, RD(X), RD(Y), t, { dir: 1, anda: true })); for (let k = 0; k < L.length; k += 2) pon(L[k] % 320, (L[k] / 320) | 0, mz(L[k + 1], hex('#262a38'), v), 1 - v * v); } }
   const v2 = va(EL.visitante2VG, [[0.6, -14], [a(0.17), 38]], RD(lerp(178, 162, tramo(t, 0.6, a(0.17)))), t, { dir: 1, sostiene: t > a(0.19), sonrisa: true });
