@@ -1,6 +1,6 @@
 # Búsquedas en tendencia en EE. UU.
 
-Registro diario del RSS de Google Trends (11 días: 2026-10-26 → 2026-12-23; 120 búsquedas distintas).
+Registro diario del RSS de Google Trends (12 días: 2026-10-26 → 2026-12-24; 130 búsquedas distintas).
 Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 
 | Días | Tráfico máx. | Búsqueda | Noticia que la explica |
@@ -31,6 +31,7 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 2.000 | taylor swift new hairstyle | [Taylor Swift Steps Out in $5.000 Prada Bib Dress at 2026 Society of Composers and Lyricists Holiday Dinner](https://people.com/taylor-swift-appears-at-2026-society-of-composers-and-lyricists-holiday-dinner-in-prada-dress-12360399) (People.com) |
 | 1 | 2.000 | new covid variants | [A ‘Bewildering’ New COVID Variant Has Emerged. How Worried Should You Be About P.J.2.1?](https://time.com/article/2026/12/10/new-covid-variant-pj21/) (Time Magazine) |
 | 1 | 2.000 | pce report | [Core inflation accelerated to a three-year high. Fed’s preferred measure shows](https://www.cnbc.com/2026/12/23/pce-inflation-november.html) (CNBC) |
+| 1 | 2.000 | subway | [Brooklyn subway punch victim's death ruled homicide](https://abc7ny.com/post/brooklyn-subway-punch-victims-death-ruled-homicide/20192938/) (ABC7 New York) |
 | 1 | 1.000 | anthony rivers iii | [15-year-old arrested in connection to weekend mass shooting on Perry Street](https://www.wctv.tv/2026/10/26/tallahassee-police-provide-update-weekend-mass-shooting-perry-street/) (WCTV) |
 | 1 | 1.000 | the walking dead | [The Walking Dead franchise is on the verge of making its biggest mistake](https://undeadwalking.com/the-walking-dead-franchise-verge-making-biggest-twd-mistake) (Undead Walking) |
 | 1 | 1.000 | new dwarf planet | [‘It’s big’: Astronomers make startling discovery of a possible dwarf planet beyond Pluto](https://www.cnn.com/2026/10/28/science/ed138-dwarf-planet-candidate-beyond-pluto) (CNN) |
@@ -51,6 +52,8 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 1.000 | skattebo | [Inactives: Running backs Cam Skattebo. Tyrone Tracy Jr. return](https://www.giants.com/news/inactives-running-backs-cam-skattebo-tyrone-tracy-jr-return-week-14-seattle-seahawks) (Giants.com) |
 | 1 | 1.000 | natalie portman | [Jenna Ortega Movie Removed From Almost 500 Theaters After Bad Reviews & Low Box Office](https://www.yahoo.com/entertainment/movies/box-office-results/articles/jenna-ortega-movie-removed-almost-180805273.html) (Yahoo) |
 | 1 | 1.000 | dominic zvada | [Giants continue to be patient with Dominic Zvada: ‘We’ll know when enough’s enough’](https://www.bigblueview.com/new-york-giants-discussion/183449/giants-continue-to-be-patient-with-dominic-zvada-well-know-when-enoughs-enough) (Big Blue View) |
+| 1 | 1.000 | abc | [Pygmy hippo Poppy gets new baby brother right before Christmas](https://abcnews.com/US/pygmy-hippo-poppy-gets-new-baby-brother-christmas/story?id=139171200) (ABC News - Breaking News. Latest News and Videos) |
+| 1 | 1.000 | brooke rollins christmas message ruling | [GRINCH’D: Trump official blocked by judge from sending Christmas wishes to federal workers](https://www.foxnews.com/politics/grinchd-trump-official-blocked-judge-sending-christmas-wishes-federal-workers) (Fox News) |
 | 1 | 500 | matthew perry | [“The One About Matthew Perry” Docuseries Comes to Netflix](https://www.nytimes.com/2026/10/26/arts/television/matthew-perry-netflix-documentary.html) (The New York Times) |
 | 1 | 500 | santos vs palmeiras | [Santos x Palmeiras: onde assistir ao vivo. horário e escalações](https://ge.globo.com/sp/santos-e-regiao/futebol/brasileirao-serie-a/noticia/2026/10/28/santos-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml) (ge) |
 | 1 | 500 | jaydon blue | [Eagles sign RB Jaydon Blue to the active roster. add three to the practice squad](https://www.philadelphiaeagles.com/news/eagles-sign-rb-jaydon-blue-to-the-active-roster-add-three-to-the-practice-squad-dameon-pierce) (Philadelphia Eagles) |
@@ -88,6 +91,9 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 500 | mercy miller | [Men's Basketball vs Penn St. on 12/12/26 - Box Score - University of Illinois Athletics](https://fightingillini.com/sports/mens-basketball/stats/2026-27/penn-state/boxscore/29604) (University of Illinois Athletics) |
 | 1 | 500 | bloomington shooting | [Suspect in Normandale shooting used ‘Frankenstein’ gun borrowed from victim. police say](https://bringmethenews.com/minnesota-news/suspect-in-normandale-shooting-used-frankenstein-gun-borrowed-from-victim-police-say) (Bring Me The News) |
 | 1 | 500 | jermod mccoy | [Raiders’ Jermod McCoy Available Against Chargers After Sitting Out Browns Game](https://sports.yahoo.com/nfl/articles/raiders-jermod-mccoy-available-against-223808361.html) (Yahoo Sports) |
+| 1 | 500 | michael lewis | [HOLIDAY SALE: Around the World Cup in 40 Years book for your favorite soccer fan](https://www.frontrowsoccer.com/2026/12/24/holiday-sale-around-the-world-cup-in-40-years-book-for-your-favorite-soccer-fan/) (Front Row Soccer) |
+| 1 | 500 | openai rogue ai story debunked | [A Sonnet for Another Machine](https://openai.com/index/surprising-agent-behavior-in-eim1/) (OpenAI) |
+| 1 | 500 | apple emergency iphone security update | [Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks](https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html) (The Hacker News) |
 | 1 | 200 | world | [Russia to stage World Weightlifting Championships. first major hosting since full-scale Ukraine invasion](https://www.nytimes.com/athletic/7726237/2026/10/26/russia-world-championship-olympic-moscow/) (The New York Times) |
 | 1 | 200 | racing sausages world series milwaukee | [Column: Sausage race controversy erupts as Fox Sports ignores Milwaukee’s finest tradition during World Series](https://www.chicagotribune.com/2026/10/26/world-series-milwaukee-brewers-sausage-race/) (Chicago Tribune) |
 | 1 | 200 | vegemite | [Murderer’s bid to eat Vegemite in Australian prison rejected by judge](https://www.cnn.com/2026/10/26/australia/prisoner-vegemite-rejected-judge-scli-intl) (CNN) |
@@ -118,6 +124,10 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 200 | economic calendar | [PPI. Retail Sales Test Hawkish Fed](https://www.moomoo.com/community/feed/ppi-retail-sales-test-hawkish-fed-117782201237510) (Moomoo) |
 | 1 | 200 | weather chicago | [Chicago weather forecast: Severe storms possible Wednesday afternoon. including tornado risk](https://abc7chicago.com/post/chicago-weather-forecast-severe-storms-possible-wednesday-afternoon-including-tornado-risk/20190286/) (ABC7 Chicago) |
 | 1 | 200 | furious | [‘Full marks from me!’ It’s your top TV of 2026](https://www.theguardian.com/tv-and-radio/2026/dec/22/full-marks-from-me-its-your-top-tv-of-2026) (The Guardian) |
+| 1 | 200 | ksenia rakhmanchik | [Ksenia Rakhmanchik commits to Wisconsin volleyball via transfer portal](https://www.jsonline.com/story/sports/college/uw/2026/12/24/wisconsin-badgers-volleyball-transfer-portal-commit-ksenia-rakhmanchik-baylor-all-american/93351675007/) (Milwaukee Journal Sentinel) |
+| 1 | 200 | martin short | [The 1 Food Martin Short Refuses to Eat—Even for $10.000](https://www.allrecipes.com/martin-short-raw-tomatoes-12393119) (Allrecipes) |
+| 1 | 200 | benihana | [Benihana is betting people want its food — without the show](https://www.cnn.com/2026/12/20/food/benihana-express-launch) (CNN) |
+| 1 | 200 | texas tornadoes | [Deadly Christmas storm drenches East Coast with hundreds of flight cancellations. 250K without power across US](https://www.foxweather.com/weather-news/deadly-christmas-week-storm-targets-35-states-snow-severe-storms-tornado-flooding) (FOX Weather) |
 | 1 | 100 | rockstar | [New GTA VI Footage Looks So Stunning Fans Can’t Believe It](https://rockstarintel.com/new-gta-vi-footage-looks-so-stunning-fans-cant-believe-it/) (RockstarINTEL) |
 | 1 | 100 | jennifer aniston | [Jennifer Aniston Says ‘The Rachel’ Was Anything But Effortless](https://www.elle.com/beauty/hair/a74347544/jennifer-aniston-hair-routine-lolavie-hairspray/) (ELLE) |
 | 1 | 100 | mstr stock | [MSTR Stock Jumps In Premarket As Bitcoin Reclaims $61K After Brutal Nasdaq Sell-Off](https://finance.yahoo.com/markets/crypto/articles/mstr-stock-jumps-premarket-bitcoin-094438906.html) (Yahoo Finance) |
