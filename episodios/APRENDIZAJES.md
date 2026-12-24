@@ -1462,3 +1462,14 @@ usuario):**
   24, 27, 28, 30, 33, 35, 37, 38, 39, 40, 41, 43, 44, 45 y 46. Por encima del 4 %: 4, 9, 12, 15, 16 y 17 (probar con
   «Probar y comparar», no cambiar a ciegas).
 - **Pendiente para el próximo (60):** la miniatura, con esta composición desde el primer borrador (paso 5).
+
+## Comprobación automática del orden de dibujo (24/12/2026; pedida por el usuario)
+
+- **Qué:** `medir-planos.mjs <ep> --orden`, sin agentes y en menos de un minuto por episodio. Cada 0,2 s busca cabezas tapadas,
+  luces pintadas encima de un personaje y cosas detrás de las cifras del año. Está en el paso 6 (los agentes del borrador
+  la pasan a sus escenas) y en el 9.
+- **Medido con el 59:** en el borrador, 8 avisos en 93 planos; 5 son de los 29 fallos de orden y de flotar que apuntó el
+  revisor. En la versión final, 2 avisos. En los terminados: 57, 2; 58, 8; 55, 12 (casi todos, la barca de los remeros).
+- **Lo que no ve:** lo que flota, lo que no se lee, un cambio de ropa y las figuritas que pintan los decorados.
+- **Los dibujos no cambian:** 7 fotogramas de 6 episodios, idénticos byte a byte con el código de antes.
+- **Pendiente para el próximo (60):** contar cuántos fallos de orden llegan a la calidad (en el 59, 29) y ver si bajan.

@@ -81,6 +81,7 @@ ${MOVIMIENTO}
 
 ANTES DE ENTREGAR, haz de revisor de la pasada de calidad, con su mismo listón: en el 13 suspendió 47 de los 102 planos del borrador (algo que no se lee 21, quieto 15, composición repetida 13, zonas casi lisas 13, brazos 11, orden de dibujo 6, letras 4), y cada plano suspendido cuesta luego una ronda de revisor, escéptico y pulido. Mira tus hojas finales plano a plano con los ocho fallos de NIVEL-RESUMEN.md delante y arregla lo que veas, sobre todo: ¿lo que cuenta la frase se lee a 640 px sin buscarlo? ¿se mueve algo con propósito del principio al final? ¿el encuadre es distinto de los que ya hay en ${ENCUADRES}?
 Comprueba también que ningún instante da error (las hojas solo miran inicio, centro y final; en el 13 un error a mitad de plano rompió el render): cd atomo && node herramientas/render-escenas.mjs build/largo/${ep} --barrer --carpeta _tmp_S${G.k} --solo ${G.ids.join(',')} (tiene que decir «barrido sin errores»).
+Y el orden de dibujo, con los planos enteros (desde la raíz del repositorio): node atomo/herramientas/medir-planos.mjs ${ep} ${G.ids.map((i) => `_tmp_S${G.k}/${i}`).join(' ')} --orden. Avisa de cabezas tapadas (ENCIMA, TAPADA), luces pintadas encima de un personaje (LUZ) y cosas detrás de las cifras del año (AÑO), con el instante. Son sospechas: mira cada una y arregla las que sean de verdad.
 
 ${REGLAS}
 

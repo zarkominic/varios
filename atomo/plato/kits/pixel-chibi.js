@@ -921,6 +921,7 @@ export function conChibi(R) {
   // o.anda: camina (piernas alternas y un rebote); quieto, cada personaje respira y de vez en cuando cambia el peso de
   // pie, a su ritmo (o.quieto: nada de eso)
   const actor = (def, x, suelo, t, o = {}) => {
+    const antes = globalThis.__actores?.pixeles && R.buf === R.PANT ? R.buf.slice() : null;
     const dir = o.dir ?? 1, pal = { ...P, ...(def.pal || {}), ...(o.pal || {}) }, salto = o.salto ?? 0, fase = x * 0.37 + (def.altoCab || 0);
     const vivo = !o.quieto && !o.anda && salto === 0, resp = (def.respira ?? vivo) && Math.sin(t * 2.6 + fase) > 0.75 ? 1 : 0;
     const paso = o.anda ? Math.floor(t * 5 + fase) % 2 : vivo && (t * 0.35 + fase * 0.1) % 3 < 0.25 ? 0 : -1;
@@ -952,7 +953,7 @@ export function conChibi(R) {
     if (salto > 0) for (let i = -5; i <= 5; i++) if (Math.abs(i) > 2 - salto * 0.2) pset(x + 7 + i, suelo + 1, COL.mad1);
     // ep52: con globalThis.__actores (lo pone medir-planos --comprobar), apunta dónde queda cada actor pintado en la
     // pantalla (no en búferes aparte), para medir los que se pisan unos a otros
-    if (globalThis.__actores && R.buf === R.PANT) globalThis.__actores.push({ x: Math.round(x), suelo: Math.round(suelo - salto), yH: Math.round(yH) });
+    if (globalThis.__actores && R.buf === R.PANT) globalThis.__actores.push({ x: Math.round(x), suelo: Math.round(suelo - salto), yH: Math.round(yH), px: antes && globalThis.__actores.pixeles(antes, R.buf) });
     return { cabeza: [x + 7, yH], mano: sostiene ?? [dir > 0 ? x + 15 : x, yH - 4] };
   };
 

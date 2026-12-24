@@ -7,6 +7,7 @@
 //   node atomo/herramientas/medir-planos.mjs ep11 th-lab --hoja <carpeta>   → <carpeta>/th-lab-1.jpg, th-lab-2.jpg: la hoja de revisión
 //   node atomo/herramientas/medir-planos.mjs ep11 --fundidos       → los fundidos rotos (sale con 1 si hay alguno)
 //   node atomo/herramientas/medir-planos.mjs ep11 --comprobar      → sospechas que se miden solas (ver abajo)
+//   node atomo/herramientas/medir-planos.mjs ep59 --orden          → personajes tapados, luces encima, cosas tras el año
 //   … th-lab --hoja <carpeta> --planos 2,4   → la hoja solo de esos planos (los números de la hoja; 0 es la cartela)
 //   … th-lab --hoja <carpeta> --ligera       → la hoja con dos columnas (inicio y final), para buscar regresiones
 // Cada hoja (1920×1800) pesa unos 4.600 tokens y el agente la vuelve a cargar en cada turno: el verificador y el pulidor
@@ -22,6 +23,17 @@
 // - REPITE: dos planos de la misma escena o de escenas seguidas con el centro casi igual en miniatura (40×22);
 // - SOLAPE (desde el 52): dos personajes en la misma línea de suelo (±4 px) a menos de 9 px en x, con lo que uno tapa
 //   medio cuerpo del otro (lo apunta R.actor de pixel-chibi.js en globalThis.__actores).
+//
+// --orden (desde el 60; lo pidió el usuario tras los 29 fallos de este tipo del borrador del 59) mira cada plano entero,
+// cada 0,2 s, y da SOSPECHAS (sale siempre con 0) de lo que un instante suelto no enseña:
+// - ENCIMA: otro personaje (o Atom) pintado después tapa la mitad o más de una cabeza durante 0,4 s o más;
+// - TAPADA: un objeto o el decorado, pintado después, tapa la mitad o más de una cabeza durante 0,4 s o más;
+// - LUZ: una luz o un halo pintado después del personaje le aclara el contorno negro: parece un fantasma;
+// - AÑO: detrás de las cifras del año hay un personaje, o detalle con mucho contraste, durante 0,6 s o más.
+// Atom delante de una cara o alguien metido en el año salen aunque duren un instante. Solo conoce a los personajes de
+// R.actor y T.AT.atom pintados en la pantalla: las figuritas de los decorados no las ve.
+// No ve lo que flota, lo que no se lee ni un cambio de ropa: eso sigue siendo del revisor. Se puede partir en varias
+// órdenes a la vez, con unos ids cada una.
 // La hoja tiene una fila por plano y tres columnas: inicio (+0,4 s, ya fuera del fundido de 0,35 s), centro y final
 // (−0,35 s), a 640×360 (2 px por píxel del lienzo) y con su etiqueta; con más de 5 planos se parte en varias imágenes (-1,
 // -2…) para que ninguna pase de 2000 px; con cartela de año, su fila dice «cartela» y «plano N» es la entrada N de
@@ -56,9 +68,10 @@ const fundidos = args.includes('--fundidos');
 const ligera = args.includes('--ligera');
 const iq = args.indexOf('--planos'), soloPlanos = iq >= 0 ? new Set(String(args[iq + 1]).split(',').map(Number)) : null;
 const comprobar = args.includes('--comprobar');
+const orden = args.includes('--orden');
 const libres = args.filter((a, i) => !a.startsWith('--') && (ip < 0 || i !== ip + 1) && (ih < 0 || i !== ih + 1) && (iq < 0 || i !== iq + 1));
 const episodio = libres[0];
-if (!episodio) { console.error('uso: medir-planos.mjs <episodio> [id …] [--centros] [--fundidos] [--puerto N] [--hoja carpeta]'); process.exit(1); }
+if (!episodio) { console.error('uso: medir-planos.mjs <episodio> [id …] [--centros] [--fundidos] [--comprobar] [--orden] [--puerto N] [--hoja carpeta]'); process.exit(1); }
 const letra = ['liberation/LiberationSans-Bold.ttf', 'dejavu/DejaVuSans-Bold.ttf'].map((f) => '/usr/share/fonts/truetype/' + f).find((f) => fs.existsSync(f));
 const marcas = JSON.parse(fs.readFileSync(path.join(raiz, `atomo/plato/escenas/marcas-${episodio}.json`), 'utf8'));
 const pedidos = libres.length > 1 ? libres.slice(1) : Object.keys(marcas);
@@ -111,7 +124,38 @@ function bordesAtom(F) {
 }
 const miniatura = (F) => { const o = []; for (let y = 0; y < 22; y++) for (let x = 0; x < 40; x++) { let r = 0, g = 0, b = 0; for (let yy = 0; yy < 8; yy++) for (let xx = 0; xx < 8; xx++) { const j = (Math.min(179, y * 8 + yy) * 320 + x * 8 + xx) * 3; r += F[j]; g += F[j + 1]; b += F[j + 2]; } o.push(r / 64, g / 64, b / 64); } return o; };
 const firmas = [], sospechas = [];
-let errores = [];
+// --orden: lo que pasa con cada personaje en el instante t. Corre dentro de la página
+const mirarOrden = (t) => pg.evaluate(async (t) => {
+  const A = []; A.pixeles = (a, b) => { const o = []; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) o.push(i, b[i]); return o; };
+  globalThis.__actores = A; await window.__frame(t); globalThis.__actores = null;
+  const c = document.querySelector('canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, k = c.width / 320;
+  const lum = (v) => 0.3 * (v & 255) + 0.59 * ((v >> 8) & 255) + 0.11 * ((v >> 16) & 255);
+  const fin = (i) => { const j = (Math.floor(((i / 320) | 0) * k) * c.width + Math.floor((i % 320) * k)) * 4; return d[j] | (d[j + 1] << 8) | (d[j + 2] << 16); };
+  const dif = (a, b) => Math.abs((a & 255) - (b & 255)) + Math.abs(((a >> 8) & 255) - ((b >> 8) & 255)) + Math.abs(((a >> 16) & 255) - ((b >> 16) & 255));
+  const dueño = new Int16Array(57600).fill(-1); A.forEach((a, n) => { for (let i = 0; i < (a.px?.length ?? 0); i += 2) dueño[a.px[i]] = n; });
+  const sal = [];
+  A.forEach((a, n) => {
+    if (!a.px || a.px.length < 200) return;   // casi todo fuera de cuadro
+    // la cara: de la frente a la barbilla, sin el tocado; en Atom, la bola
+    const y0 = a.yH + (a.atom ? 1 : 2), y1 = a.yH + (a.atom ? 15 * a.s : 13), x0 = a.x - (a.atom ? 1 : 0), x1 = a.x + 15; let cara = 0, otro = 0, cosa = 0; const quien = {}, K = [];
+    const suyo = []; for (let i = 0; i < a.px.length; i += 2) if (dueño[a.px[i]] === n) suyo.push([a.px[i], a.px[i + 1], fin(a.px[i])]);
+    // el tinte del plano (noche, ocaso): la recta orig → final de lo que se sigue viendo, sin lo que está tapado
+    let m = 1, b = 0; for (let v = 0; v < 3; v++) { let N = 0, sx = 0, sy = 0, sxx = 0, sxy = 0; for (const [, o, f] of suyo) { const X = lum(o), Y = lum(f); if (v && Math.abs(Y - (m * X + b)) > 30) continue; N++; sx += X; sy += Y; sxx += X * X; sxy += X * Y; } const D = N * sxx - sx * sx; if (N < 30 || !D) break; m = (N * sxy - sx * sy) / D; b = (sy - m * sx) / N; }
+    for (let i = 0; i < a.px.length; i += 2) { const p = a.px[i], y = (p / 320) | 0, x = p % 320; if (y < y0 || y > y1 || x < x0 || x > x1) continue; cara++;
+      if (dueño[p] !== n) { otro++; quien[dueño[p]] = (quien[dueño[p]] ?? 0) + 1; } else if (dif(a.px[i + 1], fin(p)) > 90 && Math.abs(lum(fin(p)) - (m * lum(a.px[i + 1]) + b)) > 28) cosa++; }
+    for (const [, o, f] of suyo) if (lum(o) < 34) K.push(lum(f) - lum(o)); K.sort((p, q) => p - q);
+    if (cara < 40) return;
+    const q = Object.entries(quien).sort((p, r) => r[1] - p[1])[0];
+    sal.push({ x: a.x, s: a.suelo, atom: !!a.atom, n, otro: otro / cara, por: q ? A[q[0]].x : null, porAtom: q ? !!A[q[0]].atom : false, cosa: cosa / cara, velo: K.length > 20 && m > 0.3 && m < 0.95 && Math.abs(K[K.length >> 1] - b) < 30 ? K[K.length >> 1] : 0 });
+  });
+  // el año: lo que hay detrás de sus cifras
+  let año = null; if (A.cifra && A.fondo) { const [mx, base, l] = A.cifra, F = A.fondo; let n = 0, tot = 0, pers = 0, np = 0;
+    const bl = (x, y) => { let r = 0, g = 0, z = 0; for (const [u, v] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const w = F[(y + v) * 320 + x + u]; r += w & 255; g += (w >> 8) & 255; z += (w >> 16) & 255; } return [r / 4, g / 4, z / 4]; }, db = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]);
+    for (let y = base - 9; y <= base + 1; y++) for (let x = mx - l * 4 - 2; x <= mx + l * 4 + 2; x++) { if (x < 0 || x > 316) continue; np++; if (dueño[y * 320 + x] >= 0) pers++; if ((x & 1) || (y & 1)) continue; const c = bl(x, y); tot++; if (db(c, bl(x + 2, y)) > 90 || db(c, bl(x, y + 2)) > 90) n++; }
+    año = { det: n / tot, pers: pers / np }; }
+  return { sal, año };
+}, t);
+let errores = [], planosOrden = 0;
 pg.on('pageerror', (e) => errores.push(e.message));
 pg.on('console', (m) => m.type() === 'error' && errores.push(m.text()));
 if (hoja) fs.mkdirSync(hoja, { recursive: true });
@@ -168,6 +212,30 @@ for (const id of ids) {
     }
     if (errores.length) sospechas.push(`ERROR   ${id}: ${errores.join(' | ')}`);
   }
+  else if (orden) {
+    const PASO = 0.2;
+    for (let i = 0; i < p.length; i++) {
+      if (cartela && i === 0) continue;
+      const vivos = [], hechos = [], n = `${path.basename(id)} ${nombre(i)}`;
+      // un caso sigue vivo mientras el siguiente instante traiga el mismo personaje (a menos de 14 px) con lo mismo
+      const caso = (t, tipo, x, u, txt) => { const v = vivos.find((c) => c.tipo === tipo && Math.abs(c.x - x) < 14 && t - c.b < PASO * 1.6 && t !== c.b); if (v) { v.b = t; v.x = x; if (u > v.u) { v.u = u; v.txt = txt; v.t = t; } } else { const c = { tipo, a: t, b: t, x, u, txt, t }; vivos.push(c); hechos.push(c); } };
+      for (let t = p[i] + (i ? 0.4 : 0.1); t < fin(i) - 0.05; t += PASO) {
+        const { sal, año } = await mirarOrden(t);
+        for (const a of sal) { const q = a.atom ? 'Atom' : `el personaje de x ${a.x}`;
+          if (a.otro >= 0.5) caso(t, 'ENCIMA', a.x, a.otro, `${a.porAtom ? 'Atom' : `el de x ${a.por}`} tapa la cabeza ${q === 'Atom' ? 'de Atom' : q.replace(/^el/, 'del')} (${Math.round(a.otro * 100)} %)`);
+          else if (a.cosa >= 0.5) caso(t, 'TAPADA', a.x, a.cosa, `algo pintado después tapa la cabeza ${q === 'Atom' ? 'de Atom' : q.replace(/^el/, 'del')} (${Math.round(a.cosa * 100)} %)`);
+          if (a.velo > 40) caso(t, 'LUZ', a.x, a.velo, `una luz pintada encima aclara ${q === 'Atom' ? 'a Atom' : q.replace(/^el/, 'al')} (el contorno negro sube ${Math.round(a.velo)})`); }
+        if (año?.pers > 0.08) caso(t, 'AÑO', 0, 1 + año.pers, 'un personaje detrás de las cifras del año');
+        else if (año?.det > 0.45) caso(t, 'AÑO', 0, año.det, `mucho detalle detrás de las cifras del año (${Math.round(año.det * 100)} %)`);
+      }
+      // lo que dura poco solo cuenta si salta mucho a la vista: Atom delante de una cara, o alguien metido en el año
+      const malos = hechos.filter((c) => c.b - c.a + PASO > (c.tipo === 'AÑO' ? (c.u > 1 ? 0 : 0.59) : c.tipo === 'ENCIMA' && c.txt.startsWith('Atom') && c.u >= 0.55 ? 0 : 0.39));
+      // una línea por plano y tipo, con el peor caso: una barca con ocho remeros no son ocho avisos
+      for (const tipo of ['ENCIMA', 'TAPADA', 'LUZ', 'AÑO']) { const L = malos.filter((c) => c.tipo === tipo).sort((x, y) => y.u - x.u), c = L[0]; if (c) sospechas.push(`${tipo.padEnd(7)} ${n}: ${c.txt} (t=${c.a.toFixed(1)}–${c.b.toFixed(1)}, lo peor en ${c.t.toFixed(2)})${L.length > 1 ? `, y ${L.length - 1} más en t=${L.slice(1).map((o) => o.t.toFixed(1)).join(', ')}` : ''}`); }
+      planosOrden++;
+    }
+    if (errores.length) sospechas.push(`ERROR   ${id}: ${errores.join(' | ')}`);
+  }
   else if (!hoja) console.log(id.padEnd(16), d.toFixed(1).padStart(5), p.map((a, i) => { const x = fin(i) - a; return x.toFixed(1) + (x > 7.2 ? '!' : x < 3.5 ? '<' : ''); }).join(' '));
   if (hoja) {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hoja-')), celdas = [], cols = ligera ? 2 : 3;
@@ -215,4 +283,5 @@ if (comprobar) {
   console.log(sospechas.length ? sospechas.join('\n') : 'ninguna sospecha');
   console.log(`${firmas.length} planos comprobados, ${sospechas.length} sospechas (umbrales: liso ${UMB.liso} % o mancha ${UMB.mancha}, quieto ${UMB.quieto} %, atom ${UMB.atom}, repite ${UMB.repite})`);
 }
+if (orden) { console.log(sospechas.length ? sospechas.join('\n') : 'ninguna sospecha'); console.log(`${planosOrden} planos mirados cada 0,2 s, ${sospechas.length} sospechas de orden`); }
 if (fundidos && rotos) { console.log(`${rotos} fundidos rotos`); process.exit(1); }

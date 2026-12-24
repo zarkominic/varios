@@ -454,8 +454,11 @@ revisa con las hojas. El encargo ya lleva:
 Guarda los `avisos` de cada grupo en `<SC>/avisos<N>.md`, haz commit de los módulos y, con todos:
 1. `python3 atomo/herramientas/generar-escenas.py <pref> <ep> episodios/<carpeta>/borrador-escenas/escenas1.py … --pisar`
    (con la voz real, paso 3).
-2. Mide: `node atomo/herramientas/medir-planos.mjs <ep>` («!» si pasa de 7,2 s, «<» si baja de 3,5 s), `--fundidos` y
-   `--comprobar`.
+2. Mide: `node atomo/herramientas/medir-planos.mjs <ep>` («!» si pasa de 7,2 s, «<» si baja de 3,5 s), `--fundidos`,
+   `--comprobar` y `--orden` (desde el 60; menos de un minuto, sin agentes): mira cada plano entero, cada 0,2 s, y avisa de cabezas
+   tapadas, luces pintadas encima de un personaje y cosas detrás de las cifras del año. Son sospechas: mira cada una en
+   el instante que dice (`capturar.mjs`) y arregla aquí las que sean de verdad, antes de la calidad. Remeros en una barca,
+   niebla o una multitud son falsas alarmas normales.
 3. **El control del sonido, ya aquí:** `bash atomo/herramientas/control-sonido.sh <ep> <carpeta>` (unos minutos, sin
    render ni agentes): % del tiempo con efectos, también por escena, voz − efectos y la música en cada cartela. Cada
    escena entre el 40 y el 60 %; las que marque «← poco» llevan efectos sincronizados con lo que se ve. En el 13 esto
@@ -519,7 +522,9 @@ ir más rápido, reparte los grupos en 3 llamadas a la vez, con grupos distintos
    Y la red barata de lo grosero: `node atomo/herramientas/medir-planos.mjs <ep> --comprobar` (unos 5 min, sin
    agentes) da sospechas de zonas de un color, planos quietos, detalle detrás de Atom, planos repetidos seguidos,
    personajes que se pisan en la misma línea de suelo (SOLAPE, desde el 52) y errores de página. Ojo: está calibrada para que el 11 casi no dé ninguna y en el 12, antes de la calidad, no dio
-   ninguna; los fallos de criterio (poco detalle, brazos, orden de dibujo) solo los ven tus ojos y los agentes.
+   ninguna; los fallos de criterio (poco detalle, brazos, lo que flota o no se lee) solo los ven tus ojos y los agentes.
+   Repite también `--orden`: en el borrador del 59 encontró 5 de los 29 fallos de orden y de flotar que apuntó el revisor,
+   así que no sustituye a nadie.
 2. Con lo que ya sabes (fundidos ROTOS, sospechas de `--comprobar` que se confirmen, los «fondo local» y los fallos de
    decorado que dejaron en sus avisos las pasadas de movimiento y decorados), apunta un fallo concreto por plano, con
    el formato del workflow:

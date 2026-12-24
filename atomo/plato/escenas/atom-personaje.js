@@ -110,6 +110,12 @@ export function escalado(R, f, w, h, X, Y, s) {
 
 // Atom de pie con los pies en (x, suelo), a escala o.s (1 por omisión)
 export function atom(R, x, suelo, t, o = {}) {
+  // medir-planos --orden apunta qué píxeles de la pantalla son Atom (en la producción no hace nada)
+  const A = globalThis.__actores?.pixeles && R.buf === R.PANT ? globalThis.__actores : null, antes = A && R.buf.slice(), r = atomSuelto(R, x, suelo, t, o);
+  if (A) A.push({ atom: true, x: Math.round(x - 7), suelo: Math.round(suelo), yH: Math.round(r.centro[1] - 8 * (o.s ?? 1)), s: o.s ?? 1, px: A.pixeles(antes, R.buf) });
+  return r;
+}
+function atomSuelto(R, x, suelo, t, o) {
   const P = piezas(R), s = o.s ?? 1;
   if (s === 1) return P.atom1(Math.round(x), Math.round(suelo), t, o);
   const W = 48, H = 40, cx = 24, sy = 37;
