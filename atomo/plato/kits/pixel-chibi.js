@@ -14271,3 +14271,425 @@ export const ELENCO_IN = {
     pal: OSCURA({ H: '#1c1424', h: '#3a3046', C: '#4a9a6a', c: '#367a50', W: '#f2eee2', o: '#f2eee2', F: '#3a4a6a', n: '#f2eee2' }) },
 };
 Object.assign(ELENCO_CHIBI, ELENCO_IN);
+
+// ── Episodio 60 · Vikingos en Groenlandia (pref. vg): la colonia de Erik (985), los groenlandeses de los siglos XIV y XV, la
+// boda de Hvalsey (1408), Ívar Bárdarson, el marfil en Europa (hacia 1200), Egede (1721–1728), Graah (1829) y hoy. Visten como
+// campesinos medievales europeos, según la ropa de lana de Herjolfsnes: la capucha con esclavina, la túnica ceñida y el vestido
+// largo de paño; SIN cascos con cuernos y sin armas. Los inuit, con respeto y con su ropa de piel: el anorak con la capucha
+// ribeteada y las botas altas. Personas reales (Erik, Ívar, Thorstein y Sigrid, Egede, Gertrud, Graah), solo por la ropa.
+// ── cabezas ──
+// el pelo rubio largo hasta los hombros y la barba cerrada (H/h), con el bigote y la boca en piel: el vikingo del primer plano
+// (la trenza de la barba, aparte: trenzaBarbaVG)
+const CAB_VIKINGO_VG = [
+  '...kkkkkkkk....',
+  '..kHHhhHHhhk...',
+  '.kHhhHHhhHHHk..',
+  'kHhHHHhHHHHHHk.',
+  'kHhHHSSSSSSSSk.',
+  'kHhHSSSSSSSSSk.',
+  'kHhHsSSSSSSSSSk',
+  'kHhHSSSSSSSSsk.',
+  'kHhHHSSSHHHHSk.',
+  'kHhHHHHHSSSSHk.',
+  'kHHhHHhHHHhHHk.',
+  'kHHhHHhHHhHHk..',
+  'kkHhkHHhHHHk...',
+  '.kkk.kkkkkk....',
+];
+// el pelo castaño hasta los hombros con la raya y la frente ancha (Egede)
+const CAB_HOMBROS_VG = parche(CAB_MELENA_H, [[1, 5, 'h'], [2, 7, 'h'], [1, 9, 'h'], [4, 4, 'S']]);
+// ── cuerpos ──
+// la túnica de paño hasta la rodilla (C/c), con el cinturón (G) y la hebilla (O), las calzas (F) y los zapatos de piel (L)
+const CUERPO_TUNICA_VG = [
+  '...kkCWWWCkk...',
+  '..kCCCCWCCCCk..',
+  '.kCkCCCCCCCkCk.',
+  '.kCkCCCCCCCkCk.',
+  '.kCkCCCCCCCkCk.',
+  '.kSkGGGOGGGkSk.',
+  '..kkCCCCCCCkk..',
+  '..kCCcCCCcCCk..',
+  '..kcCcCCCcCck..',
+  '..kkkkkkkkkkk..',
+  '...kFFFkFFFk...',
+  '...kLLLkLLLk...',
+  '..kkkkk.kkkkk..',
+];
+// la misma con la esclavina de la capucha (Q/q, el filo claro u) sobre los hombros
+const ESCLAVINA_VG = [[2, 0, 'kkQQQQQQQkk'], [1, 1, 'kQQQQQQQQQQQk'], [4, 2, 'QQQQQQQ'], [4, 3, 'uQQQQQu'], [5, 4, 'uuuuu']];
+const CUERPO_TUNICA_CAPUCHA_VG = parche(CUERPO_TUNICA_VG, ESCLAVINA_VG);
+// el vestido largo de paño (C/c), ceñido arriba y con mucho vuelo de nesgas abajo, el escote (W) y el cinturón (G/O)
+const CUERPO_VESTIDO_VG = [
+  '...kkCWWWCkk...',
+  '..kCCCWWWCCCk..',
+  '.kCkCCCWCCCkCk.',
+  '.kCkCCCCCCCkCk.',
+  '.kCkcCCCCCckCk.',
+  '.kSkGGGOGGGkSk.',
+  '..kkCCCCCCCkk..',
+  '..kCCcCCCcCCk..',
+  '..kCCcCCCcCCk..',
+  '.kCCcCCCCCcCCk.',
+  '.kCCcCCCCCcCCk.',
+  '.kccccccccccck.',
+  '..kkkLkkkLkkk..',
+];
+const CUERPO_VESTIDO_CAPUCHA_VG = parche(CUERPO_VESTIDO_VG, ESCLAVINA_VG);
+// el vestido con el delantal de tirantes de la época vikinga (D/d), los dos broches redondos (O) y la sarta de cuentas (y/r) entre ellos
+const CUERPO_BROCHES_VG = parche(CUERPO_VESTIDO_VG, [[5, 1, 'D.W.D'], [4, 2, 'DOyryOD'], [4, 3, 'DDDDDDD'], [4, 4, 'DDDDDDD'], [4, 5, 'DDDDDDD'], [4, 6, 'DDDDDDD'], [4, 7, 'dDDDDDd'], [4, 8, 'dDDDDDd'], [4, 9, 'dDDDDDd'], [4, 10, 'uuuuuuu']]);
+// la capa de paño sobre los hombros (Q/q), abierta delante con el broche (O): cubre los brazos y cae por los lados; debajo, la
+// túnica (C/c) con el cinturón. La capa ancha de detrás la pone capaAnchaIN
+const CUERPO_CAPA_VG = [
+  '..kkQQQQQQQkk..',
+  '.kQQQQQOQQQQQk.',
+  '.kQkQQCCCQQkQk.',
+  '.kQkQCCCCCQkQk.',
+  '.kQkQCCCCCQkQk.',
+  '.kSkQGGOGGQkSk.',
+  '.kkkQCCCCCQkkk.',
+  '..kQQCcCcCQQk..',
+  '..kQqCcCcCqQk..',
+  '..kqkkkkkkkqk..',
+  '..kkFFFkFFFkk..',
+  '...kLLLkLLLk...',
+  '..kkkkk.kkkkk..',
+];
+// el vikingo del primer plano (19 de ancho): la esclavina de lana (Q/q) de hombro a hombro con el filo claro (u), las vueltas de piel
+// de la capa (M/m) por los dos lados, la túnica ceñida (C/c), el cinturón (G/O), las calzas (F) y las botas de piel (L/l)
+const CUERPO_VIKINGO_VG = [
+  '..kkQQQQQQQQQQQkk..',
+  '.kQQQQQQQQQQQQQQQk.',
+  'kQQqQQQQQQQQQQQqQQk',
+  'kQqQQQQQQQQQQQQQqQk',
+  'kuuqQQqQQQQQqQQquuk',
+  '.kkuuuuuuuuuuuuukk.',
+  '.kMCkCCCCCCCCCkCMk.',
+  '.kMSkGGGGOGGGGkSMk.',
+  '.kmMkCCCCCCCCCkMmk.',
+  '.kMMkCcCCcCCcCkMMk.',
+  '.kMmkccccccccckmMk.',
+  '..kkkFFFkkkFFFkkk..',
+  '....kLLLLkLLLLk....',
+  '....kLLLlkLLLlk....',
+  '...kkkkkk.kkkkkk...',
+];
+// el alba blanca del cura (C/c) con la estola (D, las puntas de oro O) colgada del cuello
+const CUERPO_ALBA_VG = parche(CUERPO_TUNICA_LARGA, [[7, 1, 'C'], [7, 2, 'C'], [7, 3, 'C'], [7, 4, 'C'], [5, 0, 'D...D'], [5, 1, 'DD.DD'], [5, 2, 'D...D'], [5, 3, 'D...D'], [5, 4, 'D...D'], [5, 6, 'D...D'], [5, 7, 'D...D'], [5, 8, 'O...O'], [4, 11, 'CCCCCCC'], [3, 11, 'kC']]);
+// el tallista: la camisa remangada (W, los antebrazos al aire) y el delantal de cuero (B/b) con el peto
+const CUERPO_TALLISTA_VG = [
+  '...kkWWWWWkk...',
+  '..kWWBWWWBWWk..',
+  '.kWkWBBBBBWkWk.',
+  '.kWkWBBBBBWkWk.',
+  '.kSkWBBBBBWkSk.',
+  '.kSkGGGGGGGkSk.',
+  '..kkBBBBBBBkk..',
+  '...kBBbBBBBk...',
+  '...kBBBBbBBk...',
+  '...kbbbbbbbk...',
+  '...kFFFkFFFk...',
+  '...kLLLkLLLk...',
+  '..kkkkk.kkkkk..',
+];
+// el traje negro de pastor luterano (C/c), abotonado y largo; la golilla blanca, aparte y por delante (golillaVG)
+const CUERPO_PASTOR_VG = CUERPO_SOTANA.map((f) => f.replace(/W/g, 'C'));
+// el anorak de piel de foca (C/c) con el ribete claro (M) en el cuello, los puños y el bajo, los pantalones de piel (F) y las botas
+// altas (L) con la vuelta clara (l)
+const CUERPO_ANORAK_VG = [
+  '...kMMMMMMMk...',
+  '..kCCMMMMMCCk..',
+  '.kCkCCCMCCCkCk.',
+  '.kCkCCCCCCCkCk.',
+  '.kMkCcCCCcCkMk.',
+  '.kSkCCCCCCCkSk.',
+  '..kkcCCCCCckk..',
+  '..kCCCCCCCCCk..',
+  '..kMMMMMMMMMk..',
+  '..kkFFFkFFFkk..',
+  '...klllklllk...',
+  '...kLLLkLLLk...',
+  '..kkkkk.kkkkk..',
+];
+// el de mujer: el faldón en punta por delante, la franja de adorno (u) y las botas altas hasta el muslo
+const CUERPO_ANORAK_F_VG = parche(CUERPO_ANORAK_VG, [[4, 3, 'uCCCCCu'], [4, 4, 'CuCCCuC'], [2, 8, 'kMMMCCCMMMk'], [2, 9, 'kkkkMMMkkkk'], [4, 10, 'lll.lll'], [4, 11, 'LLL.LLL']]);
+// el anorak de niño (10 filas)
+const CUERPO_ANORAK_NINO_VG = [
+  '...kMMMMMMMk...',
+  '..kCCMMMMMCCk..',
+  '.kCkCCCCCCCkCk.',
+  '.kMkCCCCCCCkMk.',
+  '.kSkcCCCCCckSk.',
+  '..kCCCCCCCCCk..',
+  '..kMMMMMMMMMk..',
+  '..kklllklllkk..',
+  '...kLLLkLLLk...',
+  '..kkkkk.kkkkk..',
+];
+// el jersey de lana con el canesú de dibujos (D/d) y las botas de goma altas (n, el brillo l)
+const CUERPO_JERSEY_BOTAS_VG = parche(CUERPO_JERSEY_GT, [[4, 1, 'DdDdDdD'], [4, 2, 'dDdDdDd'], [4, 3, 'CdCdCdC'], [4, 4, 'CCCCCCC'], [4, 9, 'lnn.lnn'], [4, 10, 'nnn.nnn'], [4, 11, 'nnn.nnn']]);
+const CUERPO_JERSEY_BOTAS_NINA_VG = parche(CUERPO_JERSEY_NINO_NV, [[4, 1, 'DdDdDdD'], [4, 2, 'dDdDdDd'], [4, 7, 'lnn.lnn'], [4, 8, 'nnn.nnn']]);
+// el cortavientos de dos colores y el chubasquero, con las botas de goma
+const CUERPO_CHUBASQUERO_VG = parche(CUERPO_CORTAVIENTOS_IN, [[4, 6, 'CCCoCCC'], [2, 7, 'kCCCCCCCCCk'], [4, 10, 'lnn.lnn']]);
+// el chaleco salvavidas naranja (V/v, la banda clara Y, la correa G) sobre el cortavientos (C)
+const CUERPO_SALVAVIDAS_VG = parche(CUERPO_REFLECTANTE_AT, [[4, 0, 'kVCCCVk'], [3, 1, 'VVVCCCVVV'], [4, 2, 'VVVkVVV'], [4, 3, 'YYVkVYY'], [4, 4, 'VVVkVVV'], [4, 5, 'GGGOGGG'], [4, 6, 'VVVkVVV']]);
+// ── tocados ──
+Object.assign(TOCADOS, {
+  // la capucha de lana puesta (Q/q) con el filo claro (u) alrededor de la cara: la frente, los ojos y la boca, enteros
+  capuchaVG: [[
+    '....kkkkkk.....',
+    '..kkQQQQQQkk...',
+    '.kQQQQQQQQQQk..',
+    'kQQqQQQQQQQQQk.',
+    'kQQQQuuuuuuuuk.',
+    'kQQQu..........',
+    'kQqQu..........',
+    'kQQu...........',
+    'kQQu...........',
+    'kQqQu..........',
+    'kQQQu..........',
+    '.kQQQu.........',
+    '.kQQQQu........',
+    '..kkQQQu.......',
+  ], -1],
+  // la toca clara de las casadas (J/j): cubre el pelo, cae por detrás y se recoge en el cuello, por debajo de la barbilla
+  tocaVG: [[
+    '...kkkkkkkk....',
+    '..kJJJJJJJJk...',
+    '.kJJjJJJJJJJk..',
+    'kJJJJJJJJJJJJk.',
+    'kJJJjjjjjjjjjk.',
+    'kJJJj..........',
+    'kJjJj..........',
+    'kJJJj..........',
+    'kJjJj..........',
+    'kJJJJk.........',
+    'kJJjJk.........',
+    'kJJJJJk........',
+    'kJjJJJJkkkkk...',
+    '.kJJjJJJJJJJk..',
+    '..kkkJJJJJkk...',
+  ], -1],
+  // la corona sencilla de flores de la novia (R, Y, E) con las hojas (V)
+  coronaNoviaVG: [[
+    '..kk.kkk.kkk...',
+    '.kRRkEEEkYYRk..',
+    'kVRRVEYEVYRRVk.',
+    'kVVEVVEVVVVEVk.',
+    '.kkkkkkkkkkkk..',
+  ], -1],
+  // el moño alto de las mujeres inuit (H/h) atado con la cinta (Q)
+  monoInuitVG: [[
+    '.....kkkk......',
+    '....kHhHHk.....',
+    '....kHhHHk.....',
+    '....kHHhHk.....',
+    '....kQQQQk.....',
+    '.....kkkk......',
+  ], -5],
+  // la cofia blanca luterana (X/x), rizada en el borde y atada bajo la barbilla
+  cofiaVG: [[
+    '....kkkkkk.....',
+    '..kkXXXXXXkk...',
+    '.kXXxXXXXXXXk..',
+    'kXXXXXXXXXXXXk.',
+    'kXXxXxXxXxXxXk.',
+    'kXXxk..........',
+    'kXXXk..........',
+    'kXxXk..........',
+    '.kXXk..........',
+    '..kXk..........',
+  ], -1],
+  // el gorro bajo de paño (J/j) con la vuelta de piel (M/m): los mercaderes de Bergen
+  gorroPielVG: [[
+    '....kkkkkk.....',
+    '...kJJjJJJk....',
+    '..kJJjJJJJJk...',
+    '.kMmMMmMMmMMk..',
+    'kMMmMMMmMMMmMk.',
+    '.kkkkkkkkkkkk..',
+  ], -3],
+});
+// ── detalles ──
+// la trenza de la barba (H/h) con el aro de bronce (O), que cae sobre el pecho
+const trenzaBarbaVG = (c) => c.cuerpo.rej(['kHhHHHk', '.kHhHk.', '.khHhk.', '.kHhHk.', '.kOyOk.', '.kHhHk.', '..kHk..', '...k...'], 5, 0, { ...c.pal, y: hex('#ffe090') });
+// el broche redondo de bronce (O, la luz y, la sombra g) que cierra la capa en el hombro
+const BROCHE_VG = COLORES({ O: '#e0a040', y: '#ffe090', g: '#9a6420' });
+const brocheVG = (c) => c.cuerpo.rej(['yyO', 'ygO', 'OOg'], 12, 1, { ...c.pal, ...BROCHE_VG });
+// la capucha echada hacia atrás (Q/q, el filo u), en pliegues por detrás del cuello y unida a la esclavina (va por delante para que no quede una
+// raya entre las dos)
+const capuchaAtrasVG = (c) => c.cab.rej(['...kk..', '.kkuu..', 'kuuqq..', 'kQqqq..', 'kQQqq..', '.kQQQQQ', '.kQQQQQ'], -5, 8);
+const capuchaCaidaVG = (c) => c.cuerpo.rej(['.kkkkk', 'kQQQQQ', 'kQqQQQ', '.kkQQQ'], -1, -3);
+// la capa ancha con la vuelta de piel (B/b, M/m) por detrás del vikingo
+const capaPielVG = (c) => c.cuerpo.rej(['....kkkkkkkkkkkkkkk....', '...kBBBBBBBBBBBBBBBk...', '..kBBBBBBBBBBBBBBBBBk..', '..kBBBBBBBBBBBBBBBBBk..', '.kBBBBBBBBBBBBBBBBBBBk.', '.kBBBBBBBBBBBBBBBBBBBk.', '.kBbBBBBBBBBBBBBBBBbBk.', 'kBBbBBBBBBBBBBBBBBBbBBk', 'kBBbBBBBBBBBBBBBBBBbBBk', 'kBBbBBBBBBBBBBBBBBBbBBk', 'kMmMMmMMmMMmMMmMMmMMmMk', '.kkkkkkkkkkkkkkkkkkkkk.'], -4, 0);
+// la golilla blanca de los pastores luteranos (X/x), ancha y plisada, más allá de los hombros, y las puntas del pelo encima
+const golillaVG = (c) => {
+  c.cuerpo.rej(['.kXxXx.....XxXxk.', 'kXXxXXxXXxXXxXXxk', '.kxxXxxXxxXxxXxk.'], -1, 0);
+  c.cab.rej(['kHhHk'], 0, 12);
+};
+// las dos trenzas largas (H/h, el lazo r) que caen por delante, a los lados de la cara
+const TRENZA_VG = ['kHhk', 'khHk', 'kHhk', 'khHk', 'kHhk', 'khHk', 'krrk', '.kHk', '..k.'];
+const trenzasVG = (c) => { c.cab.rej(TRENZA_VG, 1, 9); c.cab.rej(TRENZA_VG, 10, 11); };
+// la capucha del anorak, bajada a la espalda, con el ribete de piel (M)
+const capuchaAnorakVG = (c) => c.cab.rej(['.kkk...', 'kMMMk..', 'kMCCMk.', 'kMCCCMk', '.kMMMMk', '..kkkkk'], -3, 8);
+// el chaleco de piel o el mantón (Q/q) sobre los hombros, con el pico delante
+const mantonVG = (c) => c.cuerpo.rej(['.kQQ.....QQk.', 'kQQQQQQQQQQQk', 'kQqQQQQQQQqQk', '.kkqQQQQQqkk.', '...kkqQqkk...', '.....kkk.....'], 1, 0);
+// las canas (Y) en las sienes y en la barba
+const canasVG = (c) => { const v = c.pal.Y; for (const [i, j] of [[1, 5], [2, 5], [1, 6], [1, 7], [2, 7], [6, 10], [7, 10], [6, 11], [7, 11], [8, 11], [7, 12]]) c.cab.px(i, j, v); };
+
+// ── el reparto del 60 ──
+export const ELENCO_VG = {
+  // ── el primer plano y la miniatura ──
+  // el vikingo groenlandés de 1408: el pelo rubio rojizo largo, la barba con la trenza y el aro, la esclavina azul grisácea con el filo
+  // claro y la capucha echada hacia atrás, la capa parda con vueltas de piel, el broche de bronce, la túnica granate y el cinturón
+  vikingoVG: { ...B20, cab: CAB_VIKINGO_VG, cuerpo: CUERPO_VIKINGO_VG, dxCuerpo: -2, brazoCol: 14, brazoFilas: [2, 7], altoCuerpo: 15, ceja: hex('#8a3e14'), detras: capaPielVG, delante: varios(capuchaAtrasVG, trenzaBarbaVG, brocheVG),
+    pal: CLARA({ H: '#d8702a', h: '#f4a04a', Q: '#6484aa', q: '#46628a', u: '#dce6f0', B: '#6a4630', b: '#4a2e1e', M: '#d8c4a0', m: '#a88c64', C: '#8e3a38', c: '#6a2628', G: '#3a2216', O: '#f0b850', F: '#4a4e5e', L: '#8a5c36', l: '#643e22' }) },
+  // ── 985 ──
+  // Erik el Rojo: el pelo y la barba rojos y abundantes, la capa verde con el broche y la túnica marrón
+  erikVG: { ...B20, cab: CAB_VIKINGO_VG, cuerpo: CUERPO_CAPA_VG, ceja: hex('#7a2410'), detras: capaAnchaIN, delante: barbaLargaVM,
+    pal: CLARA({ H: '#c03c1c', h: '#e8683a', Q: '#2e7a44', q: '#1e5630', C: '#8a5a34', c: '#64401f', G: '#3a2418', O: '#e0b050', F: '#5a5248', L: '#5a3820' }) },
+  // los vecinos de Islandia: él, túnica gris azulada y barba castaña; ella, el delantal de tirantes con los dos broches; el tercero, mayor
+  islandes1VG: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TUNICA_VG, ceja: hex('#4a2c18'),
+    pal: CLARA({ H: '#6a4226', h: '#8a5c38', C: '#6a8296', c: '#4c6274', W: '#e8dcc0', G: '#4a2c18', O: '#d0a050', F: '#7a6a54', L: '#5a3820' }) },
+  islandesa2VG: { ...B20M, cab: CAB_LARGO, cuerpo: CUERPO_BROCHES_VG, ceja: hex('#9a6a30'), mejillas: [[6, 8], [12, 8]], delante: trenza,
+    pal: CLARA({ H: '#d8a850', h: '#f0cc80', C: '#e4d6b4', c: '#bca880', D: '#a84a34', d: '#80341f', u: '#e8c060', W: '#f2eee2', O: '#e8b040', y: '#4a9ac8', r: '#7a1e26', G: '#a84a34', L: '#5a3820' }) },
+  islandes3VG: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TUNICA_VG, tocado: 'gorroPuntoDC', ceja: hex('#8a8a94'), delante: arrugasDC,
+    pal: CLARA({ H: '#a8a4a0', h: '#ccc8c4', J: '#7a4a2a', j: '#96643c', C: '#b08a4c', c: '#866432', W: '#e8dcc0', G: '#3a2418', O: '#c8a050', F: '#5a5248', L: '#4a2e1c' }) },
+  // los colonos que lo siguieron: él, la capa gris y la túnica rojiza; ella, vestido verde azulado con delantal y pañuelo; el niño
+  colonoVG: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_CAPA_VG, ceja: hex('#8a5a24'), detras: capaAnchaIN,
+    pal: CLARA({ H: '#b8803c', h: '#dca45c', Q: '#8a8478', q: '#66604f', C: '#a04a34', c: '#783424', G: '#3a2418', O: '#d0a050', F: '#5a5248', L: '#5a3820' }) },
+  colonaVG: { ...B20M, cab: CAB_LARGO, cuerpo: CUERPO_BROCHES_VG, tocado: 'panueloAtadoCS', ceja: hex('#6a3a1a'), mejillas: [[6, 8], [12, 8]],
+    pal: CLARA({ H: '#8a4a24', h: '#b06c3c', J: '#f0e6cc', j: '#c8b894', C: '#e4d6b4', c: '#bca880', D: '#3a7a7a', d: '#285858', u: '#e4d6b4', W: '#f2eee2', O: '#e8b040', y: '#d86a3a', r: '#e8d060', G: '#3a7a7a', L: '#5a3820' }) },
+  colonoNinoVG: { ...B20N, cab: CAB_TAZON_TR, cuerpo: CUERPO_TUNICA_NINO_NV, ceja: hex('#a87a34'), mejillas: [[6, 8], [12, 8]],
+    pal: CLARA({ H: '#e0b058', h: '#f4d088', C: '#7a9a4a', c: '#e4d6b4', G: '#5a3820', L: '#5a3820' }) },
+  // ── los groenlandeses del siglo XIV y de 1408 ──
+  // los impares, hombres; los pares, mujeres. vecino1 (30 y tantos): la capucha mostaza puesta y la túnica granate
+  vecino1VG: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_TUNICA_CAPUCHA_VG, tocado: 'capuchaVG', ceja: hex('#5a3418'),
+    pal: CLARA({ H: '#6a4226', h: '#8a5c38', Q: '#c8963a', q: '#9a7024', u: '#f0dca0', C: '#8a2e3a', c: '#661e2a', G: '#3a2418', O: '#d0a050', F: '#5a5248', L: '#5a3820' }) },
+  // vecino2 (ella, unos 45): la toca clara y el vestido verde musgo
+  vecino2VG: { ...B20M, cab: CAB_LARGO, cuerpo: CUERPO_VESTIDO_VG, tocado: 'tocaVG', ceja: hex('#6a4226'), mejillas: [[6, 8], [12, 8]],
+    pal: CLARA({ H: '#6a4226', h: '#8a5c38', J: '#f0e8d4', j: '#c8bca0', C: '#6a7a3a', c: '#4e5c28', W: '#e8dcc0', G: '#4a2c18', O: '#d0a050', L: '#5a3820' }) },
+  // vecino3 (él, mayor): la barba gris, la capucha marrón bajada y la túnica azul
+  vecino3VG: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TUNICA_CAPUCHA_VG, ceja: hex('#7a7a84'), detras: capuchaCaidaVG, delante: arrugasDC,
+    pal: CLARA({ H: '#9a9aa2', h: '#c4c4cc', Q: '#7a5434', q: '#5a3a22', u: '#b89468', C: '#3e6a9a', c: '#2c4e76', G: '#3a2418', O: '#d0a050', F: '#4a4a56', L: '#4a2e1c' }) },
+  // vecino4 (ella, joven): las trenzas pelirrojas y el vestido mostaza
+  vecino4VG: { ...B20M, cab: CAB_LARGO, cuerpo: CUERPO_VESTIDO_VG, ceja: hex('#8a3e14'), mejillas: [[6, 8], [12, 8]], delante: trenzasVG,
+    pal: CLARA({ H: '#c8642a', h: '#e88c4a', r: '#3e6a9a', C: '#cc9a34', c: '#a07420', W: '#f0e8d4', G: '#6a3a1e', O: '#f0d080', L: '#5a3820' }) },
+  // vecino5 (él, unos 20): lampiño, rubio, la túnica de lana cruda con la capucha granate bajada
+  vecino5VG: { ...B20, cab: CAB_TAZON_TR, cuerpo: CUERPO_TUNICA_CAPUCHA_VG, ceja: hex('#a87a34'), detras: capuchaCaidaVG,
+    pal: CLARA({ H: '#d8a850', h: '#f0cc80', Q: '#8a2e3a', q: '#661e2a', u: '#d88a7a', C: '#dccca4', c: '#b0a078', G: '#5a3820', O: '#d0a050', F: '#6a5a44', L: '#5a3820' }) },
+  // vecino6 (ella, unos 60): la capucha azul con esclavina puesta y el vestido marrón
+  vecino6VG: { ...B20M, cab: CAB_LARGO, cuerpo: CUERPO_VESTIDO_CAPUCHA_VG, tocado: 'capuchaVG', ceja: hex('#8a8a94'), mejillas: [[6, 8], [12, 8]], delante: arrugasDC,
+    pal: CLARA({ H: '#a8a8b0', h: '#c8c8d0', Q: '#4a6a90', q: '#34506e', u: '#c8d4e0', C: '#8a5a3a', c: '#664026', W: '#e8dcc0', G: '#3a2418', O: '#d0a050', L: '#4a2e1c' }) },
+  // los remeros de la caza de morsas: el gorro de lana y la túnica corta; el uno pelirrojo, el otro moreno
+  remeroVG: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TUNICA_VG, tocado: 'gorroPuntoDC', ceja: hex('#8a3e14'),
+    pal: CLARA({ H: '#b85a2a', h: '#d8804a', J: '#3a5a7a', j: '#5a7e9e', C: '#a89470', c: '#7e6c4c', W: '#e8dcc0', G: '#3a2418', O: '#c8a050', F: '#4a4a56', L: '#4a2e1c' }) },
+  remero2VG: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_TUNICA_VG, tocado: 'gorroPuntoDC', ceja: hex('#2a1c14'),
+    pal: CLARA({ H: '#4a2e1c', h: '#6a462c', J: '#a03a2e', j: '#c45e4a', C: '#5a7058', c: '#40523e', W: '#e8dcc0', G: '#3a2418', O: '#c8a050', F: '#6a5a44', L: '#4a2e1c' }) },
+  // los niños: ella, las dos trenzas y el vestido ocre; él, la capuchita verde y la túnica parda
+  ninaVG: { ...B20N, cuerpo: parche(CUERPO_TUNICA_NINO_NV, [[2, 5, 'kCCCCCCCCCk'], [2, 6, 'kCCcCCCcCCk'], [2, 7, 'kccccccccck'], [3, 8, 'kkkLkkkLk'], [4, 9, 'kLk.kLk']]), ceja: hex('#a87a34'), mejillas: [[6, 8], [12, 8]], detras: trenzasIN.detras, delante: trenzasIN.delante,
+    pal: CLARA({ H: '#d8a850', h: '#f0cc80', r: '#a03a2e', C: '#cc8a30', c: '#a0661c', G: '#6a3a1e', L: '#5a3820' }) },
+  ninoVG: { ...B20N, cab: CAB_TAZON_TR, cuerpo: parche(CUERPO_TUNICA_NINO_NV, [[2, 0, 'kkQQQQQQQkk'], [1, 1, 'kQQQQQQQQQQQk'], [4, 2, 'uQQQQQu'], [5, 3, 'uuuuu']]), ceja: hex('#6a3a1a'), mejillas: [[6, 8], [12, 8]], detras: capuchaCaidaVG,
+    pal: CLARA({ H: '#8a4a24', h: '#b06c3c', Q: '#5a7a48', q: '#40592f', u: '#c8d49a', C: '#a07a50', c: '#7a5a36', G: '#3a2418', L: '#5a3820' }) },
+  // los ancianos: él, la barba blanca larga, la capucha gris bajada y el bastón; ella, la toca y el mantón
+  ancianoVG: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TUNICA_CAPUCHA_VG, ceja: hex('#b8bcc8'), detras: capuchaCaidaVG, delante: varios(barbaLargaVM, arrugasDC, bastonNV('pertiga')),
+    pal: CLARA({ H: '#e8e8ee', h: '#c4c8d4', Q: '#6a6e78', q: '#4e525c', u: '#b8bcc8', C: '#7a5a44', c: '#5a4030', G: '#3a2418', O: '#c8a050', F: '#4a4a56', L: '#4a2e1c' }) },
+  ancianaVG: { ...B20M, cab: CAB_LARGO, cuerpo: CUERPO_VESTIDO_VG, tocado: 'tocaVG', ceja: hex('#a8a8b0'), delante: varios(mantonVG, arrugasDC),
+    pal: CLARA({ H: '#c8c8d0', h: '#e0e0e8', J: '#e8dfc8', j: '#bcb094', Q: '#7a3a44', q: '#5a2630', C: '#4e4a5a', c: '#383444', W: '#e8dcc0', G: '#2a2430', O: '#8a8a94', L: '#2a2430' }) },
+  // Ívar Bárdarson (unos 40): la tonsura, el hábito oscuro, la capa y la capucha bajada
+  ivarVG: { ...B20, cab: CAB_TONSURA_NV, cuerpo: CUERPO_TUNICA_LARGA, ceja: hex('#3a2418'), detras: varios(capaAnchaIN, capuchaCaidaVG),
+    pal: CLARA({ H: '#5a3820', h: '#7a5234', C: '#4a4252', c: '#342e3c', o: '#5e5468', G: '#c8b894', Q: '#2e2a38', q: '#1e1b26', u: '#5a5468', L: '#241c1c' }) },
+  // ── la boda (1408) ──
+  // el cura: la tonsura, el alba clara y la estola granate con las puntas de oro
+  curaVG: { ...B20, cab: CAB_TONSURA_NV, cuerpo: CUERPO_ALBA_VG, ceja: hex('#7a7a84'), delante: arrugasDC,
+    pal: CLARA({ H: '#8a8a94', h: '#b0b0ba', C: '#f4f0e4', c: '#c8c0ac', o: '#c8c0ac', D: '#9a2436', O: '#e8b840', G: '#d8ccac', L: '#3a2a20' }) },
+  // Thorstein Olafsson: SIEMPRE la capa azul, con la túnica buena de color crudo, el pelo castaño y la barba corta
+  thorsteinVG: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_CAPA_VG, ceja: hex('#4a2c18'), detras: capaAnchaIN,
+    pal: CLARA({ H: '#7a4a28', h: '#a06c3e', Q: '#2a62c0', q: '#1c448c', C: '#ecdcb0', c: '#c0a878', G: '#6a3a1e', O: '#f0c040', F: '#4a4a5e', L: '#5a3820' }) },
+  // Sigrid Björnsdóttir: SIEMPRE el vestido rojo, con las dos trenzas rubias y la corona de flores
+  sigridVG: { ...B20M, cab: CAB_LARGO, cuerpo: CUERPO_VESTIDO_VG, tocado: 'coronaNoviaVG', ceja: hex('#a87a34'), mejillas: [[6, 8], [12, 8]], delante: trenzasVG,
+    pal: CLARA({ H: '#eabc50', h: '#ffe08a', r: '#f4ecd8', R: '#f08aa8', Y: '#f8d850', E: '#ffffff', V: '#4a9a44', C: '#d4303a', c: '#9c1e2a', W: '#f4ecd8', G: '#f0c040', O: '#fff0b0', L: '#5a3820' }) },
+  // quince años después: los mismos colores, con canas; ella, la cofia blanca de casada en vez de la corona
+  thorsteinMayorVG: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_CAPA_VG, ceja: hex('#5a4434'), detras: capaAnchaIN, delante: varios(canasVG, arrugasDC),
+    pal: CLARA({ H: '#7a5a44', h: '#a89080', Y: '#d0ccc8', Q: '#2a62c0', q: '#1c448c', C: '#ecdcb0', c: '#c0a878', G: '#6a3a1e', O: '#f0c040', F: '#4a4a5e', L: '#5a3820' }) },
+  sigridMayorVG: { ...B20M, cab: CAB_LARGO, cuerpo: CUERPO_VESTIDO_VG, tocado: 'cofia', ceja: hex('#a08a5a'), mejillas: [[6, 8], [12, 8]], delante: varios(trenzasVG, arrugasDC),
+    pal: CLARA({ H: '#d8bc78', h: '#f0ece4', r: '#f4ecd8', C: '#d4303a', c: '#9c1e2a', W: '#f8f2e4', w: '#c8bca0', G: '#f0c040', O: '#fff0b0', L: '#5a3820' }) },
+  // los testigos islandeses de 1424: la capucha verde; la capa ocre; el mayor de barba gris y gorro
+  testigo1VG: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_TUNICA_CAPUCHA_VG, ceja: hex('#8a5a24'), detras: capuchaCaidaVG,
+    pal: CLARA({ H: '#b8803c', h: '#dca45c', Q: '#4a7a5a', q: '#345a40', u: '#c0d8b8', C: '#7a6a8a', c: '#5a4c68', G: '#3a2418', O: '#d0a050', F: '#4a4a56', L: '#4a2e1c' }) },
+  testigo2VG: { ...B20, cab: CAB_TAZON_TR, cuerpo: CUERPO_CAPA_VG, ceja: hex('#2a1c14'), detras: capaAnchaIN,
+    pal: CLARA({ H: '#3a2418', h: '#5a3c28', Q: '#b8863a', q: '#8a6024', C: '#6a3a34', c: '#4c2824', G: '#2a1c14', O: '#f0d080', F: '#5a5248', L: '#4a2e1c' }) },
+  testigo3VG: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TUNICA_LARGA, tocado: 'gorroPielVG', ceja: hex('#8a8a94'), delante: arrugasDC,
+    pal: CLARA({ H: '#a8a8b0', h: '#ccccd4', J: '#5a3a5a', j: '#7a5a7a', M: '#a88a64', m: '#7e6444', C: '#7e8a94', c: '#5c6670', o: '#98a4ae', G: '#3a2418', L: '#4a2e1c' }) },
+  // el escribano: el bonete negro, la ropa larga oscura y la pluma
+  escribanoVG: { ...B20, cuerpo: CUERPO_TUNICA_LARGA, tocado: 'boneteVM', ceja: hex('#5a3418'), delante: conPlumaNV,
+    pal: CLARA({ H: '#6a4226', h: '#8a5c38', J: '#2a2634', j: '#4a4458', C: '#5a3444', c: '#402430', o: '#7a4c5e', G: '#c8a050', L: '#2a2024' }) },
+  // ── Europa, siglos XII y XIII ──
+  // el tallista del marfil: la camisa remangada, el delantal de cuero y la cofia de lino
+  tallistaVG: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_TALLISTA_VG, tocado: 'panueloAtadoCS', ceja: hex('#3a2418'),
+    pal: CLARA({ H: '#5a3820', h: '#7a5234', J: '#f0e8d4', j: '#c8bca0', W: '#6a94a4', B: '#a8683a', b: '#7e4a26', G: '#5a3018', F: '#5a5248', L: '#4a2e1c' }) },
+  // el comerciante de Bergen: el gorro con la vuelta de piel, el traje largo morado con piel y la bolsa; el cliente, de verde y oro
+  comercianteVG: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_CAFTAN_PIEL_PR, tocado: 'gorroPielVG', ceja: hex('#5a3418'),
+    pal: CLARA({ H: '#7a4a28', h: '#a06c3e', J: '#6a2a5a', j: '#8a4a7a', M: '#d8c4a0', m: '#a88c64', C: '#6a2a5a', c: '#4a1c40', I: '#e0a83a', n: '#3a2418' }) },
+  clienteVG: { ...B20, cab: CAB_TAZON_TR, cuerpo: CUERPO_CAPA_VG, tocado: 'pileo', ceja: hex('#8a5a24'), detras: capaAnchaIN,
+    pal: CLARA({ H: '#b8803c', h: '#dca45c', J: '#a8343a', j: '#cc5a54', Q: '#a8343a', q: '#7a2228', C: '#2e7a6a', c: '#1e584c', G: '#e0b050', O: '#f8d878', F: '#4a4a5e', L: '#3a2418' }) },
+  // ── 1721–1728 ──
+  // Hans Egede (35): el traje negro de pastor luterano, la golilla blanca ancha y plisada y el pelo castaño oscuro hasta los hombros
+  egedeVG: { ...B20, cab: CAB_HOMBROS_VG, cuerpo: CUERPO_PASTOR_VG, ceja: hex('#2a1810'), delante: golillaVG,
+    pal: CLARA({ H: '#4e301e', h: '#7a5034', X: '#ffffff', x: '#c4ccd8', C: '#2c2a36', c: '#1e1c26', o: '#5a586a', L: '#1c1822' }) },
+  // Gertrud Rask: la cofia y el delantal blancos y el vestido oscuro
+  gertrudVG: { ...B20M, cab: CAB_LARGO, cuerpo: CUERPO_VESTIDO, tocado: 'cofiaVG', ceja: hex('#6a4226'), mejillas: [[6, 8], [12, 8]],
+    pal: CLARA({ H: '#8a5a34', h: '#b07c4c', X: '#ffffff', x: '#c4ccd8', C: '#34425e', c: '#242e44', W: '#f6f4ee', L: '#1c1822' }) },
+  hijo1VG: { ...B20N, cuerpo: CUERPO_CHALECO_NINO_IN, ceja: hex('#4a2c18'), mejillas: [[6, 8], [12, 8]],
+    pal: CLARA({ H: '#5a3820', h: '#7a5234', C: '#f0e8d8', c: '#c8bca4', V: '#6a4a3a', F: '#3a4458', n: '#1c1822' }) },
+  hija2VG: { ...B20N, cab: CAB_LARGO, cuerpo: CUERPO_DELANTAL_NINA_TR, tocado: 'cofiaVG', ceja: hex('#8a5a34'), mejillas: [[6, 8], [12, 8]],
+    pal: CLARA({ H: '#a87444', h: '#cc9860', X: '#ffffff', x: '#c4ccd8', C: '#6a7a9a', c: '#4c5a78', W: '#f6f4ee', L: '#1c1822' }) },
+  // los inuit: él, el anorak de foca gris azulado con el ribete claro; ella, el moño alto con la cinta y el anorak claro con las franjas; el niño
+  inuit1VG: { ...B20, cab: CAB_MEDIA_TR, cuerpo: CUERPO_ANORAK_VG, ceja: hex('#1c1424'), detras: capuchaAnorakVG,
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', C: '#7c8290', c: '#5a606e', M: '#f0e6d0', F: '#a08a6a', L: '#5a3a26', l: '#e8dcc0' }) },
+  inuit2VG: { ...B20, cab: CAB_CORTA_VM, cuerpo: CUERPO_ANORAK_F_VG, tocado: 'monoInuitVG', ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]], detras: capuchaAnorakVG,
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', Q: '#d8443a', C: '#b88a58', c: '#8e6438', u: '#f0e6d0', M: '#f6eedc', F: '#7a5a3c', L: '#e8dcc0', l: '#c8563e' }) },
+  inuitNinoVG: { ...B20N, cab: CAB_TAZON_TR, cuerpo: CUERPO_ANORAK_NINO_VG, ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]], detras: capuchaAnorakVG,
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', C: '#9a6e48', c: '#74502f', M: '#f0e6d0', L: '#5a3a26', l: '#e8dcc0' }) },
+  // los soldados de 1728, sin armas: la casaca roja danesa, el tricornio y el bastón
+  soldado1VG: { ...B20, cuerpo: CUERPO_CASACA_CHUPA_SJ, tocado: 'tricornio', ceja: hex('#5a3418'), delante: bastonNV('pertiga'),
+    pal: CLARA({ H: '#7a5030', h: '#9a6c44', J: '#24222c', j: '#e8c860', C: '#c0343a', c: '#8a2228', V: '#e8d8a8', X: '#e8d8a8', W: '#f2eee2', o: '#f0c040', F: '#3a4a7a', w: '#f2eee2', O: '#e8c860' }) },
+  soldado2VG: { ...B20, cuerpo: CUERPO_CASACA_CHUPA_SJ, tocado: 'tricornio', ceja: hex('#2a1c14'), detras: monoAF, delante: varios(bigoteTR, bastonNV('pertiga')),
+    pal: CLARA({ H: '#3a2418', h: '#5a3c28', J: '#24222c', j: '#e8c860', C: '#c0343a', c: '#8a2228', V: '#3a4a7a', X: '#3a4a7a', W: '#f2eee2', o: '#f0c040', F: '#e8d8a8', w: '#f2eee2', O: '#e8c860' }) },
+  // ── 1829 ──
+  // Graah: la levita azul de marino con los botones de oro y la gorra
+  exploradorVG: { ...B20, cab: CAB_PATILLAS_NV, cuerpo: CUERPO_LEVITA_NX, tocado: 'gorraMarinoNX', ceja: hex('#5a3418'),
+    pal: CLARA({ H: '#7a5030', h: '#9a6c44', J: '#24386a', j: '#3e5690', D: '#e8b830', O: '#ffe890', C: '#2c4684', c: '#1e3260', V: '#f2eee2', W: '#f6f4ee', o: '#f0c040', F: '#e4dcc8', n: '#1c1822' }) },
+  // las remeras del umiak: el moño alto con la cinta y el anorak, una rojizo y la otra gris oscuro
+  remeraVG: { ...B20, cab: CAB_CORTA_VM, cuerpo: CUERPO_ANORAK_F_VG, tocado: 'monoInuitVG', ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]], detras: capuchaAnorakVG,
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', Q: '#3a7ad0', C: '#a04e38', c: '#783624', u: '#f0d080', M: '#f6eedc', F: '#5a4030', L: '#f0e6d0', l: '#3a7ad0' }) },
+  remera2VG: { ...B20, cab: CAB_CORTA_VM, cuerpo: CUERPO_ANORAK_F_VG, tocado: 'monoInuitVG', ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]], detras: capuchaAnorakVG,
+    pal: OLIVA({ H: '#2a1c1c', h: '#4a3430', Q: '#4aa85a', C: '#5e6a7c', c: '#444e5e', u: '#e8a040', M: '#e8dcc0', F: '#8a6a48', L: '#8a4a30', l: '#f0e6d0' }) },
+  // ── hoy ──
+  // los científicos de la balsa: el chaleco salvavidas naranja y el gorro de lana; él con barba y gafas, ella con la coleta
+  cientificoVG: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_SALVAVIDAS_VG, tocado: 'gorroPuntoDC', ceja: hex('#4a2c18'), delante: gafasFinasDC,
+    pal: CLARA({ H: '#6a4226', h: '#8a5c38', J: '#2e5a9a', j: '#5a86c4', C: '#2e4a6a', c: '#203650', V: '#f47a20', Y: '#f4f4e0', G: '#2a2430', O: '#c8ccd8', F: '#3a4050', n: '#24202c' }) },
+  cientificaVG: { ...B20, cab: CAB_CORTA_VM, cuerpo: CUERPO_SALVAVIDAS_VG, tocado: 'gorroPuntoDC', ceja: hex('#2a1c14'), mejillas: [[6, 8], [12, 8]], detras: coletas,
+    pal: CLARA({ H: '#3a2418', h: '#5a3c28', r: '#e0b040', J: '#e0b040', j: '#f8dc80', C: '#4a8a7a', c: '#34665a', V: '#f47a20', Y: '#f4f4e0', G: '#2a2430', O: '#c8ccd8', F: '#4a4a5a', n: '#24202c' }) },
+  // Jette (unos 50): el pelo corto y claro y el cortavientos turquesa; su compañero, la gorra y el forro verde
+  arqueologaVG: { ...B20, cab: CAB_CORTA_VM, cuerpo: CUERPO_CORTAVIENTOS_IN, ceja: hex('#a88a5a'), mejillas: [[6, 8], [12, 8]], delante: arrugasDC,
+    pal: CLARA({ H: '#d6c8a2', h: '#f2ead0', C: '#1e8a9a', c: '#14646f', u: '#e8e4d8', o: '#f0a030', F: '#6a5e48', n: '#3a2a20' }) },
+  arqueologo2VG: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_CORTAVIENTOS_IN, tocado: 'beisbol', ceja: hex('#5a3418'),
+    pal: CLARA({ H: '#7a5030', h: '#9a6c44', J: '#c8a050', j: '#e4c480', C: '#5a7a3a', c: '#425c28', u: '#3e5626', o: '#e8e4d8', F: '#7a6a50', n: '#3a2a20' }) },
+  // los visitantes con chubasquero: ella, amarillo; él, rojo
+  visitanteVG: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_CHUBASQUERO_VG, ceja: hex('#6a3a1a'), mejillas: [[6, 8], [12, 8]], detras: capuchaTS,
+    pal: CLARA({ H: '#8a4a24', h: '#b06c3c', C: '#f0c428', c: '#c49614', u: '#f0c428', o: '#fff0b0', F: '#3a4a6a', n: '#2e6a8a', l: '#5a9aba' }) },
+  visitante2VG: { ...B20, cuerpo: CUERPO_CHUBASQUERO_VG, ceja: hex('#1c1424'), detras: varios(mochilaIN, capuchaTS),
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', C: '#d83a3a', c: '#a02828', u: '#d83a3a', o: '#ffc0b0', F: '#4a4a56', n: '#2a3a2e', l: '#5a7a5e' }) },
+  // la familia groenlandesa de hoy: los jerséis de lana con el canesú de dibujos y las botas de goma
+  ganaderoVG: { ...B20, cuerpo: CUERPO_JERSEY_BOTAS_VG, tocado: 'gorraPlana', ceja: hex('#1c1424'),
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', J: '#5a5e68', j: '#7a7e88', C: '#34507a', c: '#243a5a', D: '#f2eee2', d: '#a8b8d0', F: '#5a5248', n: '#2e5a3a', l: '#5a8a64' }) },
+  ganaderaVG: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_JERSEY_BOTAS_VG, ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]], detras: coletaCortaCS,
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', C: '#a83a44', c: '#7e2830', D: '#f2eee2', d: '#e0a0a0', F: '#3a4a6a', n: '#24202c', l: '#5a5668' }) },
+  ganaderaNinaVG: { ...B20N, cuerpo: CUERPO_JERSEY_BOTAS_NINA_VG, ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]], detras: trenzasIN.detras, delante: trenzasIN.delante,
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', r: '#f0c040', C: '#3a9a8a', c: '#2a7266', D: '#f2eee2', d: '#b0dcd0', F: '#4a5a8a', n: '#e0483a', l: '#ff8a70' }) },
+  // ── hacia 1380 ──
+  // la mujer que cierra la casa: el vestido gris azulado, la toca clara y el mantón
+  ultimaVG: { ...B20M, cab: CAB_LARGO, cuerpo: CUERPO_VESTIDO_VG, tocado: 'tocaVG', ceja: hex('#6a4a34'), mejillas: [[6, 8], [12, 8]], delante: mantonVG,
+    pal: CLARA({ H: '#8a5a34', h: '#b07c4c', J: '#f6f0e0', j: '#ccc2aa', Q: '#a87a54', q: '#7e583a', C: '#7a92aa', c: '#586e86', W: '#e8dcc0', G: '#4a3a3a', O: '#d0b070', L: '#4a2e1c' }) },
+};
+Object.assign(ELENCO_CHIBI, ELENCO_VG);
