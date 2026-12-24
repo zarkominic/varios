@@ -76,8 +76,8 @@ const p3 = (t) => {
   R.actor(EL.testigo2VG, 48, 128, t, { dir: 1, habla: charla(t, 6), dedo: t > a(0.63) });
   T.barcoDelante(R, t, o);
   // los vecinos que esperan
-  va(EL.vecino2VG, [[P3, 276], [P3 + 1.7, 226]], 146, t, { dir: -1, sonrisa: true, dedo: t > a(0.62) });
-  va(EL.ninoVG, [[P3 + 0.2, 296], [P3 + 1.6, 244]], 152, t, { dir: -1, sonrisa: true, salto: t > P3 + 1.6 ? RD(Math.abs(Math.sin(t * 7)) * 4) : 0 });
+  va(EL.vecino2VG, [[P3, 276], [P3 + 1.7, 226]], 150, t, { dir: -1, sonrisa: true, dedo: t > a(0.62) });
+  va(EL.ninoVG, [[P3 + 0.2, 296], [P3 + 1.6, 244]], 154, t, { dir: -1, sonrisa: true, salto: t > P3 + 1.6 ? RD(Math.abs(Math.sin(t * 7)) * 4) : 0 });
   // Sigrid baja de su mano; él, delante y vuelto hacia ella a mitad de la tabla
   const u = (x0, x1) => [[P3 + 0.1, x0], [P3 + 2.7, x1]];
   const s = va(EL.sigridVG, u(92, 140), pasarela, t, { dir: 1, sonrisa: true, sombra: false, sostiene: t < P3 + 2.8 }), th = va(EL.thorsteinVG, u(114, 164), pasarela, t, { dir: 1, sonrisa: true, sombra: false, sostiene: t > P3 + 2.9 });
@@ -108,7 +108,7 @@ const p4 = (t) => {
 // ── 5 · la boda, desde el altar ──
 const p5 = (t) => {
   const o = { encuadre: 'dentro', camara: 'cerca', epoca: '1408' }; T.iglesia(R, t, o);
-  const junta = suave(t, P5 + 0.5, b(0.02)), hurra = t > b(0.07);
+  const junta = suave(t, P5 + 0.5, b(0.02)), hurra = t > b(0.062);
   [[EL.vecino5VG, 74, 128], [EL.vecino2VG, 98, 128], [EL.testigo1VG, 206, 128], [EL.vecino4VG, 230, 128], [EL.ancianoVG, 58, 141], [EL.vecino1VG, 84, 141], [EL.testigo2VG, 222, 141], [EL.vecino6VG, 248, 141]].forEach(([d, x, y], k) => { sombra(x + 7, y, 6);
     R.actor(d, x, y, t, { dir: x < 150 ? 1 : -1, sonrisa: true, habla: !hurra && k % 3 === 0 && charla(t + k, 5), brazos: hurra && Math.floor(t * 4 + k * 0.6) % 2 === 0, salto: hurra && k % 2 ? RD(Math.abs(Math.sin(t * 8 + k)) * 3) : 0 }); });
   sombra(168, 140, 7); R.actor(EL.curaVG, 161, 140, t, { dir: hurra ? -1 : 1, brazos: t > b(0.01), habla: t < b(0.05) && charla(t), sonrisa: hurra });
@@ -116,7 +116,7 @@ const p5 = (t) => {
   sombra(x1 + 7, 160, 7); sombra(x2 + 7, 160, 7);
   R.actor(EL.thorsteinVG, x1, 160, t, { dir: 1, sonrisa: true, sostiene: junta > 0.1 ? [167, 150] : false }); R.actor(EL.sigridVG, x2, 160, t, { dir: -1, sonrisa: true, sostiene: junta > 0.1 ? [168, 150] : false });
   // los pétalos de brezo que les echan
-  if (hurra) for (let k = 0; k < 80; k++) { const v = t - b(0.07) - azar(k, 1) * 0.55; if (v < 0) continue; const lado = k % 2 ? 1 : -1, x = 168 + lado * (74 - v * 46 * (0.5 + azar(k, 2))) + Math.sin(v * 5 + k) * 3, y = 122 - 34 * v + 30 * v * v + azar(k, 3) * 14; if (y < 164) { const w = Math.sin(t * 9 + k) > 0 ? 1 : 0; pon(x, y, hex(['#ff9ad0', '#fff0f8', '#f070b0'][k % 3])); pon(x + 1, y - w, hex(['#ffc8e4', '#ffd0e8', '#ff9ad0'][k % 3])); pon(x + w, y + 1, hex(['#c858a0', '#e08ab8', '#a04488'][k % 3])); } }
+  if (hurra) for (let k = 0; k < 80; k++) { const v = t - b(0.062) - azar(k, 1) * 0.55; if (v < 0) continue; const lado = k % 2 ? 1 : -1, x = 168 + lado * (74 - v * 46 * (0.5 + azar(k, 2))) + Math.sin(v * 5 + k) * 3, y = 122 - 34 * v + 30 * v * v + azar(k, 3) * 14; if (y < 164) { const w = Math.sin(t * 9 + k) > 0 ? 1 : 0; pon(x, y, hex(['#ff9ad0', '#fff0f8', '#f070b0'][k % 3])); pon(x + 1, y - w, hex(['#ffc8e4', '#ffd0e8', '#ff9ad0'][k % 3])); pon(x + w, y + 1, hex(['#c858a0', '#e08ab8', '#a04488'][k % 3])); } }
   T.iglesiaDelante(R, t, o);
 };
 
@@ -208,7 +208,7 @@ const p9 = (t) => {
 const CORRO = ['vecino1VG', 'vecino4VG', 'testigo1VG', 'vecino2VG', 'vecino5VG', 'vecino6VG', 'testigo2VG', 'ninaVG'];
 const p10 = (t) => {
   const o = { encuadre: 'dentro', camara: 'general', epoca: '1408', copos: 0.9 }; T.iglesia(R, t, o);
-  sombra(212, 127, 6); R.actor(EL.curaVG, 205, 127, t, { dir: -1, sonrisa: true, brazos: Math.floor(t * 4) % 2 === 0 });
+  sombra(250, 133, 6); R.actor(EL.curaVG, 243, 133, t, { dir: -1, sonrisa: true, brazos: Math.floor(t * 4) % 2 === 0 });
   // el viejo ofrece el pan a los que pasan
   sombra(57, 141, 6); const v = R.actor(EL.ancianoVG, 50, 141, t, { dir: 1, sonrisa: true, habla: charla(t, 5), sostiene: [66, 131 - RD(Math.abs(Math.sin(t * 3)) * 3)] }); cesta(v.mano, t);
   // el corro, de atrás adelante, y los novios en medio
@@ -223,7 +223,7 @@ const p10 = (t) => {
     sombra(p.x + 7, p.y, 6); R.actor(EL[p.d], RD(p.x), RD(p.y), t, { dir: p.dir, anda: true, sonrisa: p.k % 2 === 0, habla: p.k % 2 === 1 && charla(t + p.k, 6), sostiene: [p.x + 7 + p.dir * 14, p.y - 11] });
   }
   const r = atom(262, 168, t, { pose: Math.floor(t * 2.6) % 2 ? 'brazos' : 'saluda', dir: -1, cara: 'sonrisa', habla: 1 }); void r;
-  for (let k = 0; k < 4; k++) { const u = (t * 0.3 + k / 4) % 1; nota(RD([84, 232, 108, 214][k] + Math.sin(u * 8 + k) * 5), RD(116 - u * 30), u); }
+  for (let k = 0; k < 4; k++) { const u = (t * 0.3 + k / 4) % 1; nota(RD([84, 132, 108, 196][k] + Math.sin(u * 8 + k) * 5), RD(116 - u * 30), u); }
   T.iglesiaDelante(R, t, o);
 };
 
@@ -249,7 +249,7 @@ const p12 = (t) => {
   va(EL.vecino3VG, [[q(0.36), 30], [q(0.62), -24]], 154, t, { dir: 1, brazos: t < q(0.33) && saluda(0) });
   va(EL.vecino5VG, [[q(0.46), 58], [q(0.84), -24]], 156, t, { dir: 1, dedo: t < q(0.43) && saluda(1) });
   va(EL.ancianaVG, [[q(0.4), 86], [q(0.92), -24]], 164, t, { dir: 1, dedo: t < q(0.36) && saluda(2), triste: true });
-  sombra(119, 156, 7); R.actor(EL.vecino4VG, 112, 156, t, { dir: 1, dedo: t < q(0.52) && saluda(3), sostiene: t > q(0.74) ? [130, 147] : false });
+  sombra(122, 156, 7); R.actor(EL.vecino4VG, 115, 156, t, { dir: 1, dedo: t < q(0.52) && saluda(3), sostiene: t > q(0.74) ? [134, 148] : false });
   sombra(143, 158, 6); R.actor(EL.ninaVG, 136, 158, t, { dir: 1, brazos: t < q(0.68) && saluda(4), salto: t < q(0.3) ? RD(Math.abs(Math.sin(t * 6)) * 3) : 0 });
   if (noche > 0) { const B = R.buf, N = hex('#16224e'); for (let i = 0; i < 57600; i++) if (B[i] !== antes[i]) B[i] = mez(B[i], N, noche * 0.52); }
   T.barcoDelante(R, t, o);

@@ -5,9 +5,9 @@ E['vg-morsas'] = ('Las morsas y el marfil', '''// VG-MORSAS (frases 6 y 7), sin 
 // 1. la barca de seis remos entre témpanos: Atom, a popa, boga al revés que los demás y la barca da una vuelta entera (GAG 3); los
 //    remeros se quedan mirándolo;  2. la playa del norte: los hombres asoman uno a uno detrás de las rocas, las morsas se desperezan y
 //    una cría cruza por delante; Atom la saluda y ella le contesta;  3. la vuelta, con la barca llena: un colmillo resbala del montón
-//    y Atom, metido entre ellos, lo atrapa;  4. el taller de Europa: el mercader trae un colmillo, lo deja en el banco y el tallista
-//    para de tallar;  5. la reina de ajedrez sale del colmillo, brilla el báculo y Atom, en miniatura, la imita;  6. el estudio: Atom
-//    coloca los colmillos del más grande al más pequeño;  7. Bergen, siglo y pico en un plano: tres hombres dejan en el muelle tres
+//    y Atom, metido entre ellos, lo atrapa;  4. el taller de Europa: el mercader trae un colmillo, se lo lanza por encima del
+//    banco y el tallista, que para de tallar, lo coge;  5. la reina de ajedrez sale del colmillo, brilla el báculo y Atom, en miniatura, la imita;  6. el estudio: Atom
+//    coloca los colmillos del más grande al más pequeño;  7. Bergen, un siglo en un plano (la barra, de 1200 a 1300): tres hombres dejan en el muelle tres
 //    colmillos, cada vez más pequeños, y Atom los mira con la lupa;  8. una hembra con su cría pasa junto a la morsa enorme, que
 //    bosteza y le baja a Atom la capucha hasta los ojos;  9. la maqueta: la barquita sube cada vez más al norte y vuelve con menos;
 //    10. la balanza: baja el colmillo de elefante, el plato cae y al de morsa le salta un colmillo que acaba en brazos de Atom.''', r'''
@@ -56,10 +56,10 @@ const p2 = (t) => {
   const cruza = li(t, P2 - 0.2, P3 - 1.3), cx = lerp(92, 135, cruza), cy = lerp(121, 141, cruza), sal = t > a(0.36) && t < a(0.445);
   // la cría que cruza los guijarros hasta su madre, se vuelve hacia las rocas y le contesta a Atom
   const llega = cruza >= 1; T.c_morsa(R, cx, cy, t, { escala: 0.62, dir: llega ? -1 : 1, anda: !llega, levanta: llega ? 1 : 0, bosteza: llega ? su(li(t, P3 - 1, P3 - 0.7)) - su(li(t, P3 - 0.35, P3 - 0.1)) : 0, vaho: llega });
-  R.actor(EL.remeroVG, 18, 158 + sube(0), t, { dir: 1, dedo: t > a(0.4), habla: t > a(0.4) && habla(t) });
-  R.actor(EL.remero2VG, 48, 159 + sube(1), t, { dir: 1, sonrisa: true });
-  atom(83, 152 + sube(2), t, { pose: sal ? 'saluda' : 'quieto', dir: 1, cara: sal ? 'sonrisa' : 'sorpresa' });
-  R.actor(EL.vecino5VG, 102, 160 + sube(3), t, { dir: 1, sorpresa: true });
+  R.actor(EL.remeroVG, 13, 158 + sube(0), t, { dir: 1, dedo: t > a(0.4), habla: t > a(0.4) && habla(t) });
+  R.actor(EL.remero2VG, 40, 159 + sube(1), t, { dir: 1, sonrisa: true });
+  atom(73, 152 + sube(2), t, { pose: sal ? 'saluda' : 'quieto', dir: 1, cara: sal ? 'sonrisa' : 'sorpresa' });
+  R.actor(EL.vecino5VG, 91, 160 + sube(3), t, { dir: 1, sorpresa: true });
   T.morsasDelante(R, t, o);
 };
 
@@ -137,7 +137,7 @@ const p9 = (t) => {
     const v = li(u, f - 0.035, f + 0.045); if (v <= 0) return; ult = k; const l = 30 - k * 6;
     for (let q = 0; q < n; q++) { const X = 252 + (q % 2) * 3, Y = 141 + k * 15 - q * 5; if (v >= 1 && q === 0) sombra(X + l / 2, Y + 3, l * 0.55 + 2, 0.6); colmillo(lerp(m.oeste[0], X, v), lerp(m.oeste[1], Y, v) - Math.sin(v * 3.14) * 26, -0.22, l, 0.44, 3); }
   });
-  atom(60, 168, t, { s: 2, dir: 1, pose: 'senala', cara: ult === 2 ? 'triste' : ult === 1 ? 'sorpresa' : 'normal', habla: E.energia(t) });
+  atom(60, 168, t, { s: 2, dir: 1, pose: ult === 2 ? 'brazos' : ult === 1 && li(t, P9 + 3.3, P9 + 4.2) < 1 ? 'piensa' : 'senala', cara: ult === 2 ? 'triste' : ult === 1 ? 'sorpresa' : 'normal', habla: E.energia(t) });
 };
 
 // ── 10 · la balanza ──
@@ -147,7 +147,7 @@ const p10 = (t) => {
   R.actor(EL.comercianteVG, ...g.comerciante, t, { dir: 1, dedo: !pesa, habla: habla(t), sonrisa: pesa });
   R.actor(EL.clienteVG, g.cliente[0] + 9, g.cliente[1], t, { dir: -1, sorpresa: !pesa, brazos: pesa, sonrisa: pesa });
   T.morsasDelante(R, t, o);
-  const v = li(t, salta, salta + 0.55), r = atom(36, 172, t, { dir: 1, pose: v >= 1 ? 'sostiene' : v > 0 ? 'brazos' : 'quieto', cara: v >= 1 ? 'triste' : 'sorpresa' });
+  const v = li(t, salta, salta + 0.55), en0 = li(t, P10, P10 + 1.1), r = atom(lerp(-8, 36, en0), 172, t, { dir: 1, pose: v >= 1 ? 'sostiene' : v > 0 ? 'brazos' : en0 < 1 ? 'camina' : t > P10 + 1.8 ? 'senala' : 'quieto', cara: v >= 1 ? 'triste' : 'sorpresa' });
   if (v > 0 && v < 1) colmillo(lerp(112, 44, v), lerp(112, 160, v * v) - Math.sin(v * 3.14) * 40, -1.7 - v * 6.28, 22, 0.6, 2.6); else if (v >= 1) colmillo(r.mano[0], r.mano[1] + 5, -1.75, 22, 0.6, 2.6);
 };
 
