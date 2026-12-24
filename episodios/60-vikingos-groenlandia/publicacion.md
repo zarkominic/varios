@@ -60,7 +60,8 @@ rising sea: Borreggine et al., PNAS (2023) · Hans Egede: his journal and A Desc
 (1886) on the horses · The farm beneath the sand: Jette Arneborg, quoted in Smithsonian Magazine (2017) · How it ended:
 N. Lynnerup (2014); National Geographic (2026) · Today: UNESCO, Kujataa Greenland.
 
-{CREDITO_MUSICA_EN}
+Music: original score, played with sampled real instruments. Piano: "Salamander Grand Piano V3" by Alexander Holm,
+licensed under CC BY 3.0.
 
 This video is an independent explanation, and every drawing is our own. The narration is AI-generated (synthetic
 voices).
@@ -96,7 +97,8 @@ Capítulos:
 
 Fuentes: las mismas que en la descripción en inglés.
 
-{CREDITO_MUSICA_ES}
+Música: banda original, tocada con muestras de instrumentos reales. Piano: «Salamander Grand Piano V3», de Alexander
+Holm, con licencia CC BY 3.0.
 
 Este vídeo es una explicación independiente, y todos los dibujos son propios. La narración está hecha con voces
 sintéticas (IA).
@@ -105,7 +107,7 @@ sintéticas (IA).
 
 ## Etiquetas
 
-- **EN:** `vikings in greenland, greenland vikings, norse greenland, vanished colony, viking mystery, hvalsey church, hvalsey wedding 1408, erik the red, eastern settlement, western settlement, walrus ivory, lewis chessmen, why did the vikings leave greenland, farm beneath the sand, hans egede, lost colony, little ice age, viking history, history mystery, ASK Atom`
+- **EN:** `vikings in greenland, greenland vikings, norse greenland, vanished colony, viking mystery, hvalsey church, hvalsey wedding 1408, erik the red, eastern settlement, western settlement, walrus ivory, why did the vikings leave greenland, farm beneath the sand, hans egede, lost colony, little ice age, viking history, history mystery, ASK Atom`
 - **ES:** `vikingos en Groenlandia, vikingos, colonia perdida, misterio vikingo, iglesia de Hvalsey, boda de Hvalsey, Erik el Rojo, asentamiento oriental, asentamiento occidental, marfil de morsa, por qué desaparecieron los vikingos de Groenlandia, granja bajo la arena, Hans Egede, pequeña edad de hielo, historia vikinga, misterios de la historia, Groenlandia, colonia desaparecida, nórdicos, ASK Atom`
 
 ## Pasos para subirlo
