@@ -104,11 +104,12 @@ PREVIO = {
     'es': [],
 }
 # Los nombres extranjeros como se dicen en español de México (regla del 05/11/2026), a prueba de oído con ZONOS3 (regla del
-# 16/11/2026): la muestra se manda al usuario; mientras no elija, las grafías que Whisper oiga mejor. 
+# 16/11/2026), muestra del 24/12/2026: Hvalsey, Thorstein Olafsson e Ívar Bárdarson se oyen mejor tal cual (con «Jválsei» y
+# «Juálsei», Whisper oyó «Jable» y «Juárez»); Hans Egede y Sigrid, con su grafía.
 PRONUNCIA = {
     'en': [('Hvalsey', 'Kvahl-say'), ('Ívar Bárdarson', 'Eevar Bowr-thar-son'), ('Thorstein Olafsson', 'Thor-stain Oh-lahf-son'),
            ('Hans Egede', 'Hahns Ay-geh-deh')],
-    'es': [('Hvalsey', 'Jválsei'), ('Thorstein Olafsson', 'Tórstein Ólafson'), ('Hans Egede', 'Jans Éguede'), ('Sigrid', 'Sígrid')],
+    'es': [('Hans Egede', 'Jans Éguede'), ('Sigrid', 'Sígrid')],
 }
 
 # Silencio tras las revelaciones grandes (s), para que se asienten; el resto, la pausa de locutar_frases.py.

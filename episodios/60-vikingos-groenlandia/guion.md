@@ -1,6 +1,6 @@
 # Episodio 60 · Vikingos en Groenlandia: la colonia que desapareció
 
-**Estado:** v2, 24 de diciembre de 2026: con las correcciones de los 3 escépticos. Pendiente de la aprobación del usuario.
+**Estado:** v2, 24 de diciembre de 2026: con las correcciones de los 3 escépticos. Aprobado por el usuario, con su música, el 24 de diciembre de 2026 («Dale con todo»).
 
 **Por qué este tema:** lo eligió el usuario el 24/12/2026 entre cinco («Ok la 1»). No hay CSV de Trends [Seguro]. Se parece
 a Roanoke (39) y a Oak Island (14), los dos misterios que mejor aguantaron en noviembre. El 20/01/2027 se estrena
