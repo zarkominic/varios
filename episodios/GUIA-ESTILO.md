@@ -27,10 +27,11 @@ Atom ya no vive en la esquina: actúa en el decorado. Pieza común: `atomo/plato
 - **El detalle y la calidad de las imágenes y las animaciones NO cambian nunca** (el usuario, 20/11/2026: «mantén los
   detalles y calidad de nuestras imágenes y animaciones siempre»): la narración nueva no rebaja ni un plano; decorados,
   movimiento y las tres pasadas siguen al nivel del 11 final.
-- **Miniatura desde el 43** (aprobado el 20/11/2026, a partir del canal de Farid Dieck): el personaje en chibi a la
-  izquierda, Atom grande a la derecha con expresión (pensativo, la mano en la barbilla), un corte en diagonal entre los
-  dos, y **de 1 a 3 palabras** grandes en pixel (el nombre de la obra o del personaje, p. ej. «HAYMITCH»). Sustituye a
-  «sin palabras». Lo demás de la miniatura (luz de cine, una idea fuerte que se lea a 320 × 180) se mantiene.
+- **Miniatura desde el 60** (norma aprobada por el usuario el 24/12/2026, con las 50 portadas rehechas): un personaje
+  chibi enorme (×6–8) y UNA cosa enorme que cuenta el título, con el decorado del episodio ampliado y apagado, luz detrás
+  y un canto claro; sin cifras, años, «?» ni palabras, salvo lo escrito de verdad en la historia. Se tiene que entender a
+  168 × 94. Sustituye a la del 43 (Atom a la derecha, corte en diagonal y el nombre en letras). El cómo, en el paso 10 de
+  la skill `hacer-video`.
 
 ## Personajes
 

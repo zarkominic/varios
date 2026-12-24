@@ -1448,7 +1448,7 @@ usuario):**
 - **Entrega a 1440p:** el límite del chat cambió el mismo día de 500 a 400 MiB. El vídeo se entrega en dos pasadas a 5000k
   (`-preset slow`, unos 370 MB para 10 min, SSIM 0,99 frente al original); con CRF 16 salía de 796 MB. Hacerlo directamente así.
 
-## Portadas nuevas de todo el catálogo (23/12/2026; pedidas por el usuario, pendientes de su visto bueno)
+## Portadas nuevas de todo el catálogo (23/12/2026; pedidas por el usuario; aprobadas como norma desde el 60 el 24/12/2026)
 
 - **Qué:** 50 portadas rehechas (ep4 y del 9 al 57), una por episodio; la 58 y la 59 se quedan, son el modelo.
 - **Por qué:** en las viejas el personaje medía un 15–20 % del alto, el fondo competía con él y había dos ideas partidas
@@ -1461,3 +1461,4 @@ usuario):**
 - **Qué medir:** el CTR de antes está en `episodios/estadisticas/2026-11-25/`. Por debajo del 2 %: 14, 18, 19, 21, 22, 23,
   24, 27, 28, 30, 33, 35, 37, 38, 39, 40, 41, 43, 44, 45 y 46. Por encima del 4 %: 4, 9, 12, 15, 16 y 17 (probar con
   «Probar y comparar», no cambiar a ciegas).
+- **Pendiente para el próximo (60):** la miniatura, con esta composición desde el primer borrador (paso 5).

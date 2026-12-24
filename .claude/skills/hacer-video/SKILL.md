@@ -419,7 +419,7 @@ cualquier otra pasada: la pasada de decorados usa las mismas letras y sus agente
 un intento anterior y siguen desde ahí, con una copia vieja (en el 15 hubo que parar y relanzar la pasada por esto).
 
 **El primer borrador de la miniatura va aquí, no al final** (paso 10): con los decorados recién hechos, compón
-`<pref>-miniatura.html` y mírala también reducida a 320 × 180, que es como la ve el público en la lista de YouTube. En el
+`<pref>-miniatura.html` y mírala también reducida a 320 × 180 y a 168 × 94, que es como la ve el público en la lista de YouTube. En el
 12, el tornado pálido se vio al final y hubo que rehacerlo.
 
 ### 6. Escenas: el primer borrador, ya con el movimiento
@@ -567,22 +567,33 @@ Con la calidad aprobada y las escenas ya quietas, sin agentes:
 
 ### 10. Miniatura
 
-`<pref>-miniatura.html`, **con chibis** (regla del usuario, 09/11/2026: «está bien que aparezcan los chibi en las
-miniaturas, es la esencia del canal, pero no uvitas con ojos, cositas muy de bebés»; antes, el 08/11, pidió que no
-parecieran «para bebés»: el público tiene 25–35 años). Plantillas: `at-miniatura.html` y `vm-mini-chibi.js`, con las
-ayudas de `atomo/plato/escenas/mini-chibi.js`. Es la imagen más trabajada del episodio:
-- **el decorado real del episodio** (sus funciones de `<pref>-comun.js`) y **personas chibi del reparto al doble**
-  (`figura(R, EL.x, x, ySuelo, t, op, 2)`), con lo que sostienen (`op.cosa`);
-- **nada de mascotas ni objetos con cara**: ni animalitos del hilo de gags, ni frutas, pollitos o gatitos con ojos;
-- **luz de cine**: `grado` (viñeta y tinte) y `halo` para recortar al personaje; **una sola idea fuerte** que se lea a
-  320 × 180; el año en blanco hueso (`cifra`); sin palabras; nada morboso; lo que promete el título.
+`<pref>-miniatura.html`, **con la composición de las portadas nuevas** (norma desde el 60, aprobada por el usuario el
+24/12/2026 tras ver las 50 rehechas; sustituye a la del 43: ni Atom a la derecha, ni diagonal, ni nombre en letras).
+Es la imagen más trabajada del episodio:
+- **un personaje chibi del reparto, enorme** (×6–8, media figura), con cara de lo que pasa (`sorpresa`, `enfado`…), y
+  **UNA sola cosa enorme que cuenta el título**, en el otro lado, casi tan alta como el cuadro. Si el título son varios
+  (un reparto, un duelo), dos o tres figuras, pero una idea;
+- **el decorado real del episodio, ampliado, teñido y apagado** (`fondoZoom`), para que no compita; detrás de la cosa,
+  luz (`rayos`, `halo`); un canto claro de 1 px alrededor de lo que manda (`conCanto`, `grande`) y `grado` al final;
+- **ni cifras, ni años, ni «?», ni palabras**, salvo lo que está escrito de verdad en la historia y es la propia cosa
+  (Wow!, CROATOAN, la cifra de Beale);
+- **nada de mascotas ni objetos con cara** (regla del usuario, 09/11/2026: «está bien que aparezcan los chibi en las
+  miniaturas, es la esencia del canal, pero no uvitas con ojos, cositas muy de bebés»), nada morboso, y lo que promete el
+  título.
+
+Las piezas están en `atomo/plato/escenas/mini-grande.js` (su cabecera dice qué hace cada una). Plantilla de página:
+`ov-portada.html`; más ejemplos en `portadas/*.js` (`en`, `nx`, `cs`, `uf`…). Medidas del lienzo (320 × 180): a la izquierda,
+`grande(…, x 4–14, y 206–212, …, 7)` con `dir: 1`; a la derecha, x 226–234, escala 6 y `dir: -1`. Con sombrero o a
+escala 8, más abajo: que no se corte la cabeza. Mira que no se parezca a las últimas portadas ni a la de otro episodio
+del mismo tema (la 33 y la 51 comparten gusano).
 
 Las de los Shorts igual, con lo importante en el centro (x 110–211), porque se recortan a 1080 × 1920
 (`crop=606:1080:657:0,scale=1080:1920:flags=neighbor` sobre la captura a 1920 × 1080). La prueba A/B de Studio, si se
-usa, con dos versiones chibi (otro momento u otro personaje), no con otro estilo.
+usa, con dos versiones de este estilo (otra cosa enorme u otro personaje), no con otro estilo.
 
 El primer borrador ya se hizo con los decorados (paso 5); aquí se termina con los decorados finales. La captura y el
-escalado los hace `producir.sh`. **Mírala** a tamaño completo y a 320 × 180 antes de enviarla.
+escalado los hace `producir.sh`. **Mírala** a tamaño completo, a 320 × 180 y a 168 × 94 (el móvil) antes de enviarla: si a
+168 no se entiende de qué va, se rehace.
 
 ### 11. Ficha de publicación
 
@@ -698,7 +709,7 @@ aquí, con los fotogramas del render todavía en disco.
    fuera). Hasta el 58, si los fotogramas ya se borraron, primero:
    `node atomo/herramientas/render-escenas.mjs atomo/build/largo/<ep> --solo <ids>`.
 3. **La miniatura vertical** de cada Short va en `atomo/plato/escenas/<pref>-short<N>-miniatura.html`.
-   - Partes de `dc-short1-miniatura.html` y dibujas en el lienzo de siempre, pero todo lo que cuenta va en la columna
+   - Partes de `in-short1-miniatura.html`, con las piezas de `mini-grande.js`, y dibujas en el lienzo de siempre, pero todo lo que cuenta va en la columna
      central (x 110–210), que es lo que queda en 9:16.
    - Mismo estilo que la principal (paso 10): chibis del reparto al doble sobre el decorado, nada de mascotas ni objetos con cara.
    - No lleva texto.
