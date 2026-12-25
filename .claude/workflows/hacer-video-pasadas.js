@@ -61,6 +61,7 @@ const REGLAS = `REGLAS QUE NO SE PUEDEN ROMPER:
 - No hagas commits. No toques archivos fuera de los que te tocan.`
 
 const HERRAMIENTAS = (propia) => `HERRAMIENTAS (desde la raíz del repositorio):
+- Disco: nunca copies atomo/ entero ni atomo/build (20 GB de vídeos). Para comparar con la versión anterior, saca de git solo las escenas que te hagan falta.
 - Hoja de revisión de una o varias escenas (una fila por plano: inicio, centro y final, a 640×360 con etiqueta; dice si la página dio errores): node atomo/herramientas/medir-planos.mjs ${ep} <id> [<id> …] --hoja <carpeta>. Un id puede llevar carpeta (_tmp_A/${pref}-lab) para abrir una copia. Mira cada hoja con Read.
 - Solo algunos planos (los números de la hoja; 0 es la cartela): añade --planos 2,4 a la orden de la hoja. Con --ligera, la hoja lleva dos columnas (inicio y final): para buscar regresiones en los planos que no tocas.
 - Duración de cada plano («!» más de 7,2 s, «<» menos de 3,5 s): node atomo/herramientas/medir-planos.mjs ${ep} <ids>. Con --centros da el centro de cada plano.

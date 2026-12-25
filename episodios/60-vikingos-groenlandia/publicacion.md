@@ -1,6 +1,6 @@
 # Episodio 60 · Material para publicar
 
-**Duración:** {DURACION}. 2560×1440, BT.709.
+**Duración:** 8:45. 2560×1440, BT.709.
 - Un solo vídeo: audio principal en inglés (Supertonic 3, voz `M1`, a 0,95) y pista de audio en español (ZONOS3-Mini,
   voz `Rodrigo`), las dos a 44,1 kHz.
 - Subtítulos en inglés y en español.
@@ -166,6 +166,6 @@ Cuenta cómo un desterrado le puso «tierra verde» a una isla de hielo para que
 
 El control automático ha oído esto distinto de como está escrito (yo no oigo el audio: escúchalo):
 - **Español:** «hacer» (en el párrafo que empieza en 0:05, suena «ser»), «sacarlas en brazos» (párrafo de 2:29), «en barca» (párrafo de 6:20,
-  suena «embarca»).
+  suena «embarca»). En el párrafo de 8:01, «haber» suena «ver».
 - **Inglés:** «Ívar Bárdarson» (párrafo de 4:03), «Thorstein Olafsson» (párrafo de 4:47; hay una pausa de 0,16 s antes de «Olafsson») y
   «Hans Egede» (párrafo de 5:55).

@@ -26,8 +26,12 @@ from sonido_g import final_lineal, limitar_pico, linea_final, medir, sonido_line
 
 D, tramos_txt, salida = sys.argv[1:4]
 # --x k=x,k=x: fija a mano la x (0–140, en el lienzo de 320) del recorte del plano k del Short (0 = el primero, -1 = el
-# último), cuando el recorte automático deja fuera algo que cuenta (una cifra, el objeto del gag)
-FIJAS = dict((int(a_), int(b_)) for a_, b_ in (p_.split('=') for p_ in sys.argv[5].split(','))) if len(sys.argv) > 5 and sys.argv[4] == '--x' else {}
+# último), cuando el recorte automático deja fuera algo que cuenta (una cifra, el objeto del gag). k=x>y@s-u: el recorte
+# va de x a y entre los segundos s y u del plano (desde el 60, para seguir a lo que cuenta de un lado al otro)
+def fija_x(v):
+    m = re.fullmatch(r'(\d+)>(\d+)@([\d.]+)-([\d.]+)', v)
+    return tuple(map(float, m.groups())) if m else int(v)
+FIJAS = dict((int(a_), fija_x(b_)) for a_, b_ in (p_.split('=') for p_ in sys.argv[5].split(','))) if len(sys.argv) > 5 and sys.argv[4] == '--x' else {}
 tramos = [tuple(map(float, t.split('-'))) for t in tramos_txt.split(',')]
 FPS, FUNDE = 30, 0.12
 raiz = os.path.dirname(os.path.abspath(__file__))
@@ -137,9 +141,12 @@ for k, (a, b) in enumerate(segs):
         x = FIJAS.get(k, FIJAS.get(k - len(segs), None))
         x = ventana(a, b) if x is None else x
         print(f'  plano {k}: fotogramas {a}–{b}, recorte en x {x}')
+        if isinstance(x, tuple):   # se mueve: u va de 0 a 1 entre s y u, con arranque y frenada suaves
+            u_ = f"clip((t-{x[2]})/{x[3] - x[2]},0,1)"; px = f"'{x[0] * 6}+{(x[1] - x[0]) * 6}*{u_}*{u_}*(3-2*{u_})'"
+        else: px = x * 6
         corre('ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-start_number', str(a), '-i', f'{D}/fotos/%05d.jpg', '-frames:v', str(b - a),
               '-filter_complex', '[0:v]split[a][b];[a]scale=-2:1920:flags=neighbor,crop=1080:1920,boxblur=24:2,eq=brightness=-0.28:saturation=0.8[fondo];'
-              f'[b]scale=1920:1080:flags=neighbor,crop=1080:1080:{x * 6}:0[fr];[fondo][fr]overlay=0:{Y_CUADRO},format=yuv420p[v]', '-map', '[v]', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18',
+              f'[b]scale=1920:1080:flags=neighbor,crop=1080:1080:{px}:0[fr];[fondo][fr]overlay=0:{Y_CUADRO},format=yuv420p[v]', '-map', '[v]', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18',
               '-r', str(FPS), f'{tmp}/p{k}.mp4')
         partes.append(f"file '{tmp}/p{k}.mp4'")
 open(f'{tmp}/lista.txt', 'w').write('\n'.join(partes))

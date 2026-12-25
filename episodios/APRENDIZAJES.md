@@ -1473,3 +1473,27 @@ usuario):**
 - **Lo que no ve:** lo que flota, lo que no se lee, un cambio de ropa y las figuritas que pintan los decorados.
 - **Los dibujos no cambian:** 7 fotogramas de 6 episodios, idénticos byte a byte con el código de antes.
 - **Pendiente para el próximo (60):** contar cuántos fallos de orden llegan a la calidad (en el 59, 29) y ver si bajan.
+
+## Episodio 60 · Los vikingos que desaparecieron de Groenlandia (24–25/12/2026)
+
+- **Control final [Seguro]:** 8:45 a 2560×1440; −14,0 LUFS las dos pistas, pico −2,6 (EN) y −3,1 (ES) dBTP; efectos el 52 %
+  del tiempo, voz − efectos mediana 17,3 (EN) y 17,0 (ES) dB; peor caída de la música en una cartela 7,1 dB (1350);
+  subtítulos 139 y 143, 0 fuera de norma. 10 escenas, 104 planos. Dos Shorts (43 s y 44 s). `producir.sh`, a la primera.
+- **Horas [Seguro]:** 4 h 20 min desde la aprobación (22:26 UTC) hasta los Shorts (02:45); el 59, unas 5 h 30 min.
+- **Tokens de subagentes [Seguro, sin los escépticos del guion]:** 10,4 M: reparto 0,26; decorados 3,67; escenas 1,96;
+  calidad 4,55. El 59: 9,9 M con 93 planos; por plano, 0,100 M frente a 0,106 M.
+- **Calidad:** 34 de 104 suspendidos (33 %; el 59 y el 58, 47 %), 4 tras el primer pulido y 0 tras el segundo. Por tipo
+  (59 → 60): orden de dibujo 29 → 21, brazo o mano 14 → 5, algo no se lee 7 → 12, composición repetida 2 → 4, liso 2 → 2,
+  quieto 2 → 1, zona de Atom o barra 2 → 1, sincronía 1. Total 61 → 49.
+- **`producir.sh`: 55 min** (el 59, 1 h 36): composición a 1440p 20, copia para el chat 22, fundidos 5, banda 2,5.
+- **Lo que funcionó:** `--orden` en el borrador; los cortes estimados pasados a la palabra real con `ajustar-cortes.py`, que
+  dejó escribir las escenas mientras se locutaba; el reparto con la cámara decidida antes (7 de 104 encuadres retocados).
+- **Lo que se rompió o se repitió:** (1) un verificador copió `atomo/` entero, con 20 GB de vídeos, a la carpeta temporal y
+  dejó 5,6 GB libres antes del render: ahora el encargo lo prohíbe; (2) el zoom metía el papel, un mapa o un termómetro
+  debajo de las cifras del año (5 planos), y ninguna comprobación lo ve; (3) en el Short 1, la frase inglesa y la española
+  dejaban solo 0,25 s comunes de silencio, con el cambio de plano ya empezado: se congelaron los últimos 0,4 s.
+- **Herramientas:** `ajustar-cortes.py` (nueva); `short.py --x` acepta un recorte que se mueve (sin él, el resultado es el
+  de antes).
+- **Pendiente para el próximo:** (1) que `comp.py --hoja` avise si la cámara mete algo claro detrás del año; (2) «algo no se
+  lee» subió de 7 a 12: mirar la escala de lo que cuenta la historia en la hoja de decorados, antes de las escenas; (3) el
+  guion, con al menos 0,5 s de silencio común al final del gancho; (4) falta la exportación de Studio posterior al 25/11.

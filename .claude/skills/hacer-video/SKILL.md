@@ -453,7 +453,9 @@ revisa con las hojas. El encargo ya lleva:
 
 Guarda los `avisos` de cada grupo en `<SC>/avisos<N>.md`, haz commit de los módulos y, con todos:
 1. `python3 atomo/herramientas/generar-escenas.py <pref> <ep> episodios/<carpeta>/borrador-escenas/escenas1.py … --pisar`
-   (con la voz real, paso 3).
+   (con la voz real, paso 3). Si los módulos se escribieron con marcas provisionales, antes:
+   `atomo/herramientas/ajustar-cortes.py` (desde el 60) pasa los cortes estimados a las palabras reales (su cabecera dice
+   cómo; en el 60 dejó los 104 planos entre 3,5 y 7,2 s con 11 retoques a mano).
 2. Mide: `node atomo/herramientas/medir-planos.mjs <ep>` («!» si pasa de 7,2 s, «<» si baja de 3,5 s), `--fundidos`,
    `--comprobar` y `--orden` (desde el 60; menos de un minuto, sin agentes): mira cada plano entero, cada 0,2 s, y avisa de cabezas
    tapadas, luces pintadas encima de un personaje y cosas detrás de las cifras del año. Son sospechas: mira cada una en
@@ -710,7 +712,8 @@ aquí, con los fotogramas del render todavía en disco.
    con un aviso, mueve el corte y vuelve a sacarlo. **Desde el 59**, los fotogramas salen con su cámara, y solo los de
    las escenas del Short (con `atomo/build/largo/<ep>/fotos` creada):
    `python3 atomo/herramientas/camara/comp.py atomo/build/largo/<ep>-capas episodios/<carpeta>/camara.py atomo/build/largo/<ep>/fotos --fotos <id,id>`.
-   Y fija TODOS los recortes con `--x`: el automático busca movimiento y la cámara lo despista (en el 58 dejaba el platillo
+   Un recorte también puede moverse: `k=20>120@2.0-4.0` va de x 20 a 120 entre los segundos 2 y 4 del plano (desde el 60).
+   Mira que no deje media cifra del año en el borde. Y fija TODOS los recortes con `--x`: el automático busca movimiento y la cámara lo despista (en el 58 dejaba el platillo
    fuera). Hasta el 58, si los fotogramas ya se borraron, primero:
    `node atomo/herramientas/render-escenas.mjs atomo/build/largo/<ep> --solo <ids>`.
 3. **La miniatura vertical** de cada Short va en `atomo/plato/escenas/<pref>-short<N>-miniatura.html`.
