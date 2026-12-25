@@ -252,6 +252,8 @@ Los datos en bruto y los scripts están en el Mac del usuario, `Atom/estadistica
 - [Seguro] **El anuncio de San José no retuvo:** 5.844 visualizaciones, 20 % a los 30 s y 3 % a la mitad (Haymitch: 48 y 12).
 - [Seguro] **México es el 74 %; EE. UU., el 5 %, con 1:05 de media.** El 92 % lo oye con la pista en inglés.
 - [Seguro] **Búsquedas:** 478 términos; «forrest fenn» 111 y ninguno más pasa de 24.
+- Los suscriptores de anuncios tampoco cuentan para monetizar (answer/12199105). Estudio de canales parecidos:
+  `episodios/estadisticas/2026-12-25-canales/resumen.md`.
 - [Probable] Enoc es el único reciente que la página de inicio movió (71 de 104 visitas): misterio religioso con
   pregunta directa en el título. Una sola muestra: es una hipótesis para el 61, no una regla.
 
