@@ -12,11 +12,13 @@
 // VG-VACIA (frases 12 y 13), cartela «1350». Nueve planos:
 //  1. (1350) una tarde gris en la colonia del sur: un mensajero llega corriendo y los vecinos se juntan a oírlo;
 //  2. de noche, en el embarcadero: rumores alrededor del farol; uno señala al norte y allí lejos se apaga una lucecita;
-//  3. la proa toca la orilla del norte entre la niebla: Ívar salta a tierra; Atom salta detrás y resbala;
+//  3. la proa toca la orilla del norte entre la niebla, con las tres caras asomadas por encima de la borda: Ívar salta a
+//     tierra; Atom salta detrás y resbala (hasta que los pies libran la borda, el salto va por detrás de ella);
 //  4. Ívar llama a las granjas y solo vuelve el eco; en «no one there» se para todo (golpe);
-//  5. la sala: la mesa puesta y nadie; el remero abre los brazos y Atom mira dentro del caldero;
+//  5. la sala: la mesa puesta y nadie; Ívar coge un cuenco vacío de la mesa (a la izquierda del taburete, que queda a la
+//     vista con su muñeco), el remero abre los brazos y Atom mira dentro del caldero;
 //  6. GAG 6: la oveja descorre la cortina, mira a Atom como la dueña de la casa y le cierra en las narices;
-//  7. la vuelta: callados, miran atrás; una oveja los despide en la orilla y la niebla se traga las casas;
+//  7. la vuelta: callados, miran atrás; una oveja los despide desde el prado y la niebla se la traga a la vez que a las casas;
 //  8. (1360→1390) la familia mira el horizonte: un barco se va, pasan las estaciones y no llega ninguno;
 //  9. (sin año) el estudio: el barco de papel del rey se hunde en su cuenco y en la maqueta se apaga la luz de arriba.
 import * as T from '/atomo/plato/escenas/vg-comun.js';
@@ -93,15 +95,19 @@ const p2 = (t) => {
 };
 
 // ── 3 ── la proa toca tierra; salta Ívar y salta Atom
-const G3 = (f) => P3 + (P4 - P3) * f, BOR = (x) => 71 + (118 - x) * 0.34 - Math.max(0, x - 100) * 0.2;
+// REGALA: el canto de arriba de la borda, medido en el decorado; BOR lo interpola
+const G3 = (f) => P3 + (P4 - P3) * f, REGALA = [[0, 93], [16, 93], [28, 92], [50, 89], [66, 86], [78, 83], [90, 80], [106, 74], [118, 70]];
+const BOR = (x) => { const i = clamp(REGALA.findIndex((q) => q[0] >= x), 1, 8), [a, p] = REGALA[i - 1], [d, q] = REGALA[i]; return lerp(p, q, clamp((x - a) / (d - a))); };
 const p3 = (t) => {
   const lle = tramo(t, P3 - 0.5, G3(0.24)), O = { encuadre: 'niebla', camara: 'cerca', llega: lle, aclara: tramo(t, P3, G3(0.8)) }, g = T.vacia(R, t, O), dx = g.roda[0] - 118, dy = g.roda[1] - 71, borda = (x) => BOR(x - dx) + dy;
   const s1 = G3(0.3), c1 = G3(0.46), s2 = G3(0.6), c2 = G3(0.74), j1 = tramo(t, s1, c1), j2 = tramo(t, s2, c2);
   // a bordo: el remero y, hasta que saltan, Ívar y Atom, tapados por la borda
-  trasBorda(() => { R.actor(EL.remeroVG, 34 + dx, 110 + dy, t, { dir: 1, sostiene: t < c1, dedo: t > c1, habla: t > c1 && Math.sin(t * 9) > 0 }); if (j1 === 0) R.actor(EL.ivarVG, 82 + dx, 93 + dy, t, { dir: 1, sorpresa: lle < 1 }); if (j2 === 0) atom(66 + dx, 100 + dy, t, { sombra: false, dir: 1, pose: 'quieto', cara: 'sorpresa' }); }, borda, 0, 118, 40, 130);
+  trasBorda(() => { R.actor(EL.remeroVG, 30 + dx, 100 + dy, t, { dir: 1, sostiene: t < c1, dedo: t > c1, habla: t > c1 && Math.sin(t * 9) > 0 }); if (j1 === 0) R.actor(EL.ivarVG, 82 + dx, 91 + dy, t, { dir: 1, sorpresa: lle < 1 }); if (j2 === 0) atom(66 + dx, 90 + dy, t, { sombra: false, dir: 1, pose: 'quieto', cara: 'sorpresa' }); }, borda, 0, 118, 40, 130);
+  // el salto arranca donde estaba cada uno y va por detrás de la borda hasta que los pies la libran
+  const LIBRA = 0.3, tras = (u, f) => (u < LIBRA ? trasBorda(f, borda, 0, 118, 30, 130) : f());
   const salto = (u, x0, y0, x1, y1, h) => [lerp(x0, x1, u), lerp(y0, y1, u * u) - Math.sin(u * 3.14) * h];
-  if (j2 > 0) { const [x, y] = salto(j2, 73, 92, 142, 164, 18), pat = t > c2 && t < c2 + 0.55; atom(j2 < 1 ? x : lerp(142, 156, suave(tramo(t, c2, c2 + 0.5))), y, t, { sombra: j2 >= 1, dir: 1, pose: j2 < 1 || pat ? 'brazos' : 'saluda', cara: j2 < 1 || pat ? 'sorpresa' : 'sonrisa', caida: pat ? 0.8 : 0 }); if (pat) for (let i = 0; i < 6; i++) { const e = (t - c2) / 0.55; R.disco(Math.round(142 + (i - 3) * (2 + e * 4)), Math.round(163 - Math.sin(e * 3.1) * (3 + i % 3 * 3)), 1.3, hex(i % 2 ? '#949c9e' : '#d6d8d2')); } }
-  if (j1 > 0) { const w = tramo(t, c1 + 0.25, G3(0.92)), [x, y] = salto(j1, 85, 82, 134, 157, 14); act(EL.ivarVG, j1 < 1 ? x : lerp(134, 196, w), y, t, { sombra: j1 >= 1, dir: 1, anda: w > 0 && w < 1, brazos: j1 < 1, dedo: w >= 1, habla: w >= 1, sorpresa: j1 < 1 }); if (t > c1 && t < c1 + 0.5) for (let i = 0; i < 6; i++) { const e = (t - c1) / 0.5; R.disco(Math.round(141 + (i - 3) * (2 + e * 4)), Math.round(157 - Math.sin(e * 3.1) * (3 + i % 3 * 2)), 1.2, hex(i % 2 ? '#949c9e' : '#d6d8d2')); } }
+  if (j2 > 0) { const [x, y] = salto(j2, 66 + dx, 90 + dy, 142, 164, 27), pat = t > c2 && t < c2 + 0.55; tras(j2, () => atom(j2 < 1 ? x : lerp(142, 156, suave(tramo(t, c2, c2 + 0.5))), y, t, { sombra: j2 >= 1, dir: 1, pose: j2 < 1 || pat ? 'brazos' : 'saluda', cara: j2 < 1 || pat ? 'sorpresa' : 'sonrisa', caida: pat ? 0.8 : 0 })); if (pat) for (let i = 0; i < 6; i++) { const e = (t - c2) / 0.55; R.disco(Math.round(142 + (i - 3) * (2 + e * 4)), Math.round(163 - Math.sin(e * 3.1) * (3 + i % 3 * 3)), 1.3, hex(i % 2 ? '#949c9e' : '#d6d8d2')); } }
+  if (j1 > 0) { const w = tramo(t, c1 + 0.25, G3(0.92)), [x, y] = salto(j1, 82 + dx, 91 + dy, 134, 157, 26); tras(j1, () => act(EL.ivarVG, j1 < 1 ? x : lerp(134, 196, w), y, t, { sombra: j1 >= 1, dir: 1, anda: w > 0 && w < 1, brazos: j1 < 1, dedo: w >= 1, habla: w >= 1, sorpresa: j1 < 1 })); if (t > c1 && t < c1 + 0.5) for (let i = 0; i < 6; i++) { const e = (t - c1) / 0.5; R.disco(Math.round(141 + (i - 3) * (2 + e * 4)), Math.round(157 - Math.sin(e * 3.1) * (3 + i % 3 * 2)), 1.2, hex(i % 2 ? '#949c9e' : '#d6d8d2')); } }
   T.vaciaDelante(R, t, O);
 };
 
@@ -126,10 +132,10 @@ const p4 = (t) => {
 // ── 5 ── la sala vacía
 const p5 = (t) => {
   const D = P6 - P5, O = { encuadre: 'granjas', camara: 'dentro' }; T.vacia(R, t, O);
-  const u = tramo(t, P5 + 0.1, P5 + D * 0.4), x = lerp(240, 186, u), y = lerp(142, 160, clamp(u * 2)), coge = t > P5 + D * 0.46, f = tramo(t, P5 + D * 0.55, P5 + D * 0.72);
+  const u = tramo(t, P5 + 0.1, P5 + D * 0.44), x = lerp(240, 160, u), y = lerp(142, 162, clamp(u * 2.4)), coge = t > P5 + D * 0.46, baja = suave(tramo(t, P5 + D * 0.46, P5 + D * 0.55)), f = tramo(t, P5 + D * 0.55, P5 + D * 0.72);
   // el remero se queda en el umbral y, en «the others», abre los brazos
   const w = tramo(t, P5 + D * 0.3, P5 + D * 0.6); if (w > 0) act(EL.remeroVG, lerp(241, 250, w), lerp(141, 157, w), t, { dir: -1, anda: w < 1, brazos: t > P5 + D * 0.7, triste: t > P5 + D * 0.7 });
-  const h1 = act(EL.ivarVG, x, y, t, { dir: -1, anda: u < 1, sostiene: coge ? [176, 146 - f * 5] : false, triste: f > 0.5, sorpresa: u >= 1 && !coge });
+  const h1 = act(EL.ivarVG, x, y, t, { dir: -1, anda: u < 1, sostiene: coge ? [150, lerp(139, 148, baja) - f * 5] : false, triste: f > 0.5, sorpresa: u >= 1 && !coge });
   if (coge) { const [a0, b0] = h1.mano, M = H('#4a2e1c', '#8a5c34', '#c08a50', '#e8b878'); for (let j = 0; j < 7; j++) { const an = 7 - Math.round(j * j * 0.12); for (let i = -an; i <= an; i++) R.pset(a0 - 2 + i, b0 - 4 + j, Math.abs(i) === an || j === 6 ? K : j === 0 ? M[3] : j === 1 ? M[0] : M[i < -2 ? 2 : 1]); } }
   // Atom se asoma al caldero y dentro tampoco hay nadie
   const v = tramo(t, P5 + 0.2, P5 + D * 0.45), no = t > P5 + D * 0.62; atom(lerp(132, 92, v), 164, t, { dir: no ? 1 : -1, pose: v < 1 ? 'camina' : no ? 'brazos' : 'sostiene', cara: no ? 'triste' : 'normal' });
@@ -158,9 +164,13 @@ const p7 = (t) => {
   const u = tramo(t, P7, P8), O = { encuadre: 'niebla', camara: 'general', vuelta: true, u, vela: 1,
     gente: (R2, [x, y]) => { const vuelve = t > atras; R2.actor(EL.ivarVG, x - 24, y, t, { dir: vuelve && t < adios + 1.6 ? 1 : -1, triste: true }); T.j_atomCapucha(R2, x - 2, y - 1, t, { dir: 1, pose: t > adios && t < adios + 1.8 ? 'saluda' : 'quieto', cara: 'triste' }); R2.actor(EL.remeroVG, x + 9, y, t, { dir: t > atras + 0.5 && t < adios + 2 ? 1 : -1, triste: true, sostiene: true }); },
     gente2: (R2, [x, y]) => { R2.actor(EL.remero2VG, x - 20, y, t, { dir: t > atras + 0.9 ? 1 : -1, triste: true }); R2.actor(EL.vecino3VG, x + 4, y, t, { dir: 1, triste: true }); } }; const g = T.vacia(R, t, O);
-  // la oveja que se queda en la orilla y los ve irse; la niebla se va cerrando sobre las casas
-  const X = 296 - tramo(t, atras + 0.4, adios) * 18; T.c_oveja(R, X, 95, t, { escala: 0.8, dir: -1, anda: t > atras + 0.4 && t < adios, mira: t >= adios });
-  const B = R.buf, nb = hex('#b8aec0'), n = 0.75 * suave(tramo(t, adios + 0.6, P8 - 0.3)); for (let y = 58; y < 104; y++) for (let x = 196; x < 320; x++) { const d = 1 - Math.hypot((x - 292) / 40, (y - 84) / 22) + Math.sin(x * 0.11 + t * 0.9) * 0.14 + Math.sin(y * 0.4 - t * 0.6) * 0.08; if (d > 0) { const i = y * 320 + x; B[i] = mz(B[i], nb, clamp(d * 1.9) * n * (0.86 + by(x, y) * 0.28)); } }
+  // la oveja que se queda en el prado y los ve irse. La niebla la vela a la vez y en la misma medida que a las casas: «ve» es el mismo
+  // factor que usa f_nieblaGeneral con la aldea (0,17 → 0,83), más un poco, según se cierra, por la bruma baja que ya ha pasado por delante de
+  // la hierba. Llega andando y se para a mirarlos justo antes de que empiece a velarse, para que se la vea despedirse
+  const B = R.buf, para = P7 + 0.46 * (P8 - P7), X = 296 - tramo(t, P7 + 0.35, para) * 18, antes = B.slice(); T.c_oveja(R, X, 92, t, { escala: 0.8, dir: -1, anda: t > P7 + 0.35 && t < para, mira: t >= para });
+  { const q = suave((u - 0.5) / 0.42), ve = 0.17 + 0.66 * q, nv = hex('#a89cac'), f = ve + (1 - ve) * 0.14 * q; for (let y = 72; y < 96; y++) for (let x = 262; x < 316; x++) { const i = y * 320 + x; if (B[i] !== antes[i]) B[i] = mz(B[i], nv, f); } }
+  // y el banco de niebla que se cierra sobre todo ello
+  const nb = hex('#b8aec0'), n = 0.75 * suave(tramo(t, adios + 0.6, P8 - 0.3)); for (let y = 58; y < 104; y++) for (let x = 196; x < 320; x++) { const d = 1 - Math.hypot((x - 292) / 40, (y - 84) / 22) + Math.sin(x * 0.11 + t * 0.9) * 0.14 + Math.sin(y * 0.4 - t * 0.6) * 0.08; if (d > 0) { const i = y * 320 + x; B[i] = mz(B[i], nb, clamp(d * 1.9) * n * (0.86 + by(x, y) * 0.28)); } }
   T.vaciaDelante(R, t, O);
   // los remos, despacio y a la vez
   const bx = g.barcos[0].x, by0 = g.barcos[0].y; for (const k of [-13, 2, 17]) { const q = t * 1.9, a0 = Math.sin(q) * 7, h0 = Math.cos(q) > 0 ? 0 : 4; palo(bx + k, by0 - 13, bx + k + 5 + a0, by0 + 4 - h0, H('#6a4630', '#c49860')); R.linea(bx + k + 4 + a0, by0 + 3 - h0, bx + k + 7 + a0, by0 + 6 - h0, hex('#e0b878')); if (h0 === 0) { R.linea(bx + k + a0, by0 + 7, bx + k + 11 + a0, by0 + 7, hex('#e8e4f4')); } }

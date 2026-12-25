@@ -19,7 +19,8 @@
 // 5. la puerta en el hielo: las velas del camino se apagan una a una; Atom protege la última y también se apaga;
 // 6. el estudio, la maqueta: las dos luces de la costa se apagan, y Atom se queda a oscuras delante;
 // 7. la puerta de la granja, 1200: el abuelo, el padre con el pan, la madre en el telar y el niño con su oveja;
-// 8. 1723: la silueta de Egede llega bajo la ventana de la iglesia sin tejado, y en «empty» salen volando los cuervos;
+// 8. 1723: Egede, a contraluz (sombrero, gorguera y mapa enrollado), llega y señala las granjas sin techo; sube por dos
+//    sillares caídos, se asoma a la ventana de la iglesia y, en «empty», salen los cuervos y se sujeta el sombrero;
 // 9. el estudio: Atom coge el farol y la manta, abre la puerta a la noche y nos invita;
 // 10. la iglesia en ruinas: Egede mira el mapa y señala lejos; bajo sus pies se encienden las huellas doradas de la boda.
 import * as T from '/atomo/plato/escenas/vg-comun.js';
@@ -177,16 +178,44 @@ const p7 = (t) => {
   T.fiordoDelante(R, t, o);
 };
 
-// ── 8 · la silueta de Egede bajo la ventana ──
-const silueta = (f, u, c1 = '#0c1018') => { const A = R.buf.slice(); f(); const B = R.buf, N = hex(c1); for (let i = 0; i < 57600; i++) if (B[i] !== A[i]) { const cie = i > 319 && i < 57599 && (B[i - 320] === A[i - 320] || B[i + 1] === A[i + 1]); B[i] = cie ? hex('#a8b8c8') : mez(B[i], N, (B[i] & 255) + ((B[i] >> 8) & 255) + ((B[i] >> 16) & 255) > 640 ? u * 0.5 : u); } };
-const vacia = c(8.55);
+// ── 8 · la silueta de Egede en la ventana ──
+// Egede a contraluz: sin rasgos (la cara en sombra), con la gorguera entera, el traje en tres tonos para que se separen
+// los brazos, y el sombrero de ala ancha; EL.egedeVG no se toca
+const EGEDE8 = { ...EL.egedeVG, sinCara: true, delante: (q) => { q.cuerpo.rej(['kXXXXXXXXXXXXXXXk', 'kXxXxXxXxXxXxXxXk', '.kkkkkkkkkkkkkkk.'], -1, -1); },
+  pal: { ...EL.egedeVG.pal, H: hex('#1e1a24'), h: hex('#322a36'), S: hex('#6c5a5c'), s: hex('#544650'), X: hex('#e6ecf2'), x: hex('#9aa8ba'), C: hex('#2c3244'), c: hex('#1e2230'), o: hex('#4a546c'), L: hex('#12141c') } };
+// el filo de luz: el borde de arriba y el del lado del fiordo se encienden (solo el contorno de fuera)
+const contraluz = (f) => { const A = R.buf.slice(); f(); const B = R.buf, F = B.slice(), es = (i) => F[i] !== A[i];
+  for (let y = 90; y < 164; y++) for (let x = 0; x < 200; x++) { const i = y * 320 + x; if (!es(i) || (F[i] & 255) > 60) continue; if (!es(i - 320)) B[i] = hex('#b4c6d6'); else if (!es(i + 1)) B[i] = hex('#8298b0'); } };
+const sombrero = (cx, y) => { const N = hex('#0e1018'), M = hex('#262c3c'); R.rect(cx - 4, y - 6, cx + 4, y - 6, N); R.rect(cx - 5, y - 5, cx + 5, y, N); R.rect(cx - 3, y - 5, cx - 1, y - 3, M); R.rect(cx - 5, y - 2, cx + 5, y - 1, hex('#56627c')); R.rect(cx - 10, y, cx + 10, y + 1, N); R.rect(cx - 8, y + 2, cx + 8, y + 2, hex('#0a0c12')); };
+// el mapa enrollado, que sale de la mano hacia (dx, dy)
+const rollo = (x, y, dx, dy, L = 11) => { const n = Math.hypot(dx, dy), ux = dx / n, uy = dy / n; for (const [r, k] of [[2.5, '#1a1424'], [1.5, '']]) for (let j = -9; j <= 9 + L; j++) for (let i = -9 - L; i <= 9 + L; i++) { const u = i * ux + j * uy, v = -i * uy + j * ux, e = k ? 1 : 0; if (u < -3 - e || u > L + e || Math.abs(v) > r) continue; R.pset(bi(x) + i, bi(y) + j, hex(k || (u > L - 1.2 ? '#8a6c40' : u > 2.4 && u < 4 ? '#a83a30' : v * (ux < 0 ? -1 : 1) < -0.4 ? '#f4e6c0' : '#c8ac74'))); } };
+// dos sillares caídos del muro, que hacen de escalón bajo la ventana (cara de arriba con luz, frente picado, liquen y hierba al pie)
+const PIEDRA8 = ['#262a34', '#383e48', '#4a515a', '#5c646c', '#727a80', '#8c9498', '#a8b0b0'].map((q) => hex(q)), SILLARES = [];
+for (const [x0, x1, y0, y1, s] of [[80, 101, 150, 160, 1], [99, 134, 141, 159, 2]]) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+  const u = Math.min(x - x0, x1 - x), m = Math.floor(azar(x >> 2, s) * 1.9), top = y - y0, techo = 4 + (azar(x >> 3, s + 4) > 0.5 ? 1 : 0); if ((top < 2 && u < 3 - top + m) || (y1 - y < 1 && u < 2) || (u < 1 && azar(y >> 1, s + 9) > 0.55)) continue;
+  const gr = azar(x, y) - 0.5, man = azar((x + (y >> 2)) >> 2, (y >> 2) + s * 7) - 0.5; let k = top < techo ? 5 + man * 1.4 + gr * 0.9 : top === techo ? 1.6 : 3 + man * 1.6 + gr * 1.1 - (y1 - y < 3 ? 1.2 : 0) + (x1 - x < 4 ? 0.8 : 0); if (top === 0 || (top < 2 && u < 4)) k = 6;
+  if (u < 1 || y === y1) k = 0; const gx = s === 2 ? 113 + Math.round(Math.sin(y * 0.9) * 1.4) : 92 + (y >> 2 & 1); if (top > techo && x === gx && y < y1 - 3) k = 0.4;
+  const li = azar((x + s * 3) >> 1, (y >> 1) + 31) > 0.86 && azar(x >> 3, (y >> 2) + 17) > 0.45; SILLARES.push([y * 320 + x, li ? hex(gr > 0 ? '#9a8e48' : '#746c38') : PIEDRA8[Math.max(0, Math.min(6, bi(k)))]]); }
+const sillares = (t) => { for (let x = 76; x < 140; x++) for (let y = 157; y < 163; y++) if (((x - 107) / 32) ** 2 + ((y - 159) / 3.4) ** 2 < 1) R.pset(x, y, mez(R.pget(x, y), hex('#0c1420'), 0.5)); for (const [i, k] of SILLARES) R.buf[i] = k;
+  for (let k = 0; k < 24; k++) { const x = 79 + k * 2.4 + azar(k, 61), al = 2 + Math.floor(azar(k, 62) * 4), v = Math.sin(t * 2.4 + x * 0.14) * 1.3; for (let j = 0; j <= al; j++) R.pset(bi(x + v * (j / al) ** 2), 161 - j, hex(j === al ? '#b4c070' : j > 1 ? '#6e9048' : '#3e5c36')); } };
+// las granjas del fondo, sin techo: dos hastiales pelados, el muro largo con su puerta y una viga caída
+const granja = (x0, y1, w, h, k) => { const N = hex('#262a34'); for (let x = 0; x <= w; x++) { const g = Math.min(x, 7), pico = x <= 8 ? h - Math.abs(x - 4) * 1.5 : x >= w - 5 ? h * 0.72 - Math.abs(x - w + 2) * 1.2 : h * 0.46 + bi(azar(x >> 1, k) * 2), al = bi(pico); for (let j = 0; j <= al; j++) { const X = x0 + x, Y = y1 - j; if (X < 0) continue; const junta = j % 3 === 0 || (x + (Math.floor(j / 3) & 1) * 2) % 4 === 0; let q = junta ? '#454a56' : x <= 8 ? (azar(x >> 1, j >> 1) > 0.5 ? '#8a9098' : '#767c86') : '#626873'; if (j === al) q = '#a8b0b4'; if (x > 11 && x < 15 && j < 5) q = '#1e222c'; R.pset(X, Y, hex(q)); } R.pset(x0 + x, y1 + 1, mez(R.pget(Math.max(0, x0 + x), y1 + 1), N, 0.6)); }
+  R.linea(x0 + 10, y1 - bi(h * 0.4) - 4, x0 + w - 4, y1 - 1, hex('#3a2c26')); R.linea(x0 + 10, y1 - bi(h * 0.4) - 5, x0 + w - 4, y1 - 2, hex('#6a5444')); };
+const vacia = c(8.76), mira8 = c(6.55), sube8 = c(7.56);
 const p8 = (t) => {
   const o = { encuadre: 'fuera', camara: 'cerca', epoca: '1723' }; T.iglesia(R, t, o);
-  // los cuervos salen por la ventana cuando se asoma
+  granja(12, 108, 15, 11, 5); granja(0, 125, 24, 18, 3); sillares(t);
+  // llega andando, señala las granjas sin techo con el mapa enrollado, sube por los sillares y se asoma a la ventana
+  const [xe, ae] = paseo(t, P8, c(6.45), -16, 58), s0 = tramo(t, sube8 - 0.28, sube8), s1 = tramo(t, sube8, sube8 + 0.26), s2 = tramo(t, sube8 + 0.3, sube8 + 0.55), aso = ease(tramo(t, c(8.14), c(8.36))), sus = ease(tramo(t, vacia + 0.05, vacia + 0.25)), calma = ease(tramo(t, c(9.55), c(9.85)));
+  const senala = t > mira8 && t < sube8 - 0.3, x = bi(xe + 12 * s0 + 14 * s1 + 21 * s2 + 8 * aso - 9 * sus + 5 * calma), y = bi(160 - 8 * s1 - 9 * s2 - Math.sin(s1 * Math.PI) * 4 - Math.sin(s2 * Math.PI) * 4), anda = ae || (s0 > 0 && s0 < 1), aire = (s1 > 0 && s1 < 1) || (s2 > 0 && s2 < 1);
+  sombra(x + 7, s2 > 0.5 ? 143 : s1 > 0.5 ? 152 : 160, aire ? 5 : 8, 0.5);
+  const agarra = sus > 0 && !calma, dir = senala ? -1 : 1, vuela = agarra ? bi(Math.abs(Math.sin((t - vacia) * 9)) * 2 * (1 - tramo(t, vacia, vacia + 1))) : 0;
+  let mano = null; if (aso > 0) rollo(x + 5, y - 8, -6, 3, 8);   // al agarrarse, el mapa va bajo el otro brazo
+  contraluz(() => { const q = R.actor(EGEDE8, x, y, t, { dir, anda: anda || aire, quieto: true, sostiene: senala ? [x - 9, y - 15 + bi(Math.sin(t * 7))] : agarra ? [x + 18, y - 22] : aso > 0 ? [x + 21, y - 14] : [x + 20, y - 7] }); mano = q.mano; sombrero(bi(q.cabeza[0]) + (senala ? -1 : 1), bi(q.cabeza[1]) + 1 - vuela); });
+  if (senala) rollo(mano[0] - 1, mano[1], -9, -4 + Math.sin(t * 7) * 0.6); else if (aso <= 0) rollo(mano[0], mano[1], 6, -5 + (anda ? Math.sin(t * 15) * 0.8 : 0), 8);
+  // los cuervos salen por la ventana cuando se asoma, y sueltan unas plumas
   for (let k = 0; k < 6; k++) { const u = tramo(t, vacia + k * 0.09, vacia + 1.7 + k * 0.12); if (u > 0 && u < 1) { const d = k % 2 ? 1 : -1; cuervo(138 + d * u * (60 + k * 22), 104 - u * (64 + (k * 17) % 40) + Math.sin(u * 7 + k) * 6, t, k * 2, u > 0.25 ? 2 : 1); } }
-  const [xe, ae] = paseo(t, P8, c(6.7), -14, 100), aso = ease(tramo(t, c(8.0), c(8.4))), sus = t > vacia + 0.1;
-  sombra(xe + 7 + aso * 8, 160, 9, 0.5);
-  silueta(() => { const q = R.actor(EL.egedeVG, xe + bi(aso * 8) - (sus ? bi(ease(tramo(t, vacia, vacia + 0.3)) * 6) : 0), 160, t, { dir: t > c(6.8) && t < c(7.35) ? -1 : 1, anda: ae, dedo: t > c(7.0) && t < c(7.8), sorpresa: sus }), [cx, cy] = q.cabeza; R.rect(bi(cx) - 10, bi(cy), bi(cx) + 10, bi(cy) + 1, K); R.rect(bi(cx) - 5, bi(cy) - 4, bi(cx) + 5, bi(cy), K); }, 0.93);
+  for (let k = 0; k < 5; k++) { const v = t - vacia - 0.15 - k * 0.12; if (v > 0) { const X = bi(134 + (k - 1.5) * 9 + Math.sin(v * 4 + k) * 5), Y = bi(92 + k * 3 + v * 15); if (Y < 156) { R.rect(X, Y, X + 2, Y, hex('#12141c')); R.pset(X + (Math.sin(v * 4 + k) > 0 ? 3 : -1), Y - 1, hex('#5a6478')); } } }
   // hojas y briznas que cruzan con el viento
   for (let k = 0; k < 9; k++) { const x = ((azar(k, 5) * 340 + t * (50 + k * 6)) % 340) - 10, y = 138 + azar(k, 6) * 34 + Math.sin(t * 5 + k) * 4; R.pset(bi(x), bi(y), hex('#b8a868')); R.pset(bi(x) + 1, bi(y) - (Math.sin(t * 12 + k) > 0 ? 1 : 0), hex('#8a7a44')); }
   T.iglesiaDelante(R, t, o);

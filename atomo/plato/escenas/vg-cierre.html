@@ -14,7 +14,8 @@
 // 2. (2026) por dentro: ella mira el fiordo por la ventana del este; un cordero pasta donde estaban los invitados;
 // 3. (2026) la familia abre el portillo y las ovejas salen en fila, con Atom montado en una;
 // 4. (2026) la niña le da hierba a una oveja junto a las piedras viejas; la oveja le quita la flor a Atom;
-// 5. la fiesta de 1408 vuelve, transparente y dorada: el corro gira alrededor de los novios y Atom baila con ellos;
+// 5. la fiesta de 1408 vuelve, transparente y dorada: seis vecinos con una guirnalda giran en un corro ancho, los novios bailan
+//    en el centro libre, más claros que el resto, bajo las vigas apoyadas en los muros; Atom, fuera del corro, los ve y baila;
 // 6. (1408) la tarde de la boda, de paseo por el prado; en «a beautiful day» se los lleva el viento, en motas de oro;
 // 7. (1410) la orilla que saluda al barco; uno da un paso con su saco y se queda;
 // 8. al caer la tarde, Atom se quita la capucha, la deja doblada en la piedra y mira a cámara.
@@ -47,8 +48,6 @@ const gotas = (x, y, t, t0, n = 9, k = 0, f = 1) => { const u = (t - t0) / 0.6; 
 const aparte = (pinta) => { const an = R.buf.slice(); pinta(); const B = R.buf, L = []; for (let i = 0; i < 57600; i++) if (B[i] !== an[i]) L.push(i, B[i]); B.set(an); return L; };
 const ORO = H('#5e3414', '#96601e', '#d0963a', '#f4c860', '#ffe9a0', '#fffbe0');
 const dora = (c) => { const l = (0.3 * (c & 255) + 0.59 * ((c >> 8) & 255) + 0.11 * ((c >> 16) & 255)) / 255; return ORO[cl(Math.floor(l * 5.4 + 0.9), 0, 5)]; };
-// la fiesta que vuelve: transparente y dorada, con un barrido de luz; u, la fuerza
-const fantasma = (pinta, t, u) => { if (u <= 0) return; const L = aparte(pinta); for (let k = 0; k < L.length; k += 2) { const i = L[k], x = i % 320, y = (i / 320) | 0, c = L[k + 1]; if (u < 1 && by(x, y) > u * 1.25 - (180 - y) * 0.0012) continue; pon(x, y, dora(c), (c === K ? 0.7 : 0.8) + 0.1 * Math.sin(t * 2.6 + x * 0.05 - y * 0.09)); } };
 // se los lleva el viento: se doran y se deshacen en motas hacia la derecha; u 0–1
 const vuela = (pinta, t, u) => { if (u <= 0) { pinta(); return; } if (u >= 1) return; const L = aparte(pinta); for (let k = 0; k < L.length; k += 2) { const i = L[k], x = i % 320, y = (i / 320) | 0, n = hs(x >> 1, y >> 1, 5), p = cl((u * 1.7 - n * 0.5 - (180 - y) * 0.0012 - (1 - x / 320) * 0.35) / 0.9), c = mz(L[k + 1], dora(L[k + 1]), u * 3.2); if (p <= 0) { pon(x, y, c); continue; } if (p >= 1 || hs(x, y, 8) < 0.35 + p * 0.3) continue; { const X = x + p * p * 84 * (0.5 + n), Y = y - p * 34 * hs(x >> 1, y >> 1, 6) + Math.sin(t * 5 + n * 9) * 3 * p, o = 1 - p ** 3; pon(X, Y, ORO[n > 0.6 ? 5 : n > 0.3 ? 4 : 3], o); if (n > 0.75) pon(X + 1, Y, ORO[3], o); } } };
 const nota = (x, y, u, c = ORO[4]) => { const q = cl(Math.min(u * 5, (1 - u) * 3)); if (q <= 0) return; const F = [[0, 0], [1, 0], [0, 1], [1, 1], [2, 0], [2, -1], [2, -2], [2, -3], [2, -4], [3, -4], [4, -3]]; for (const [i, j] of F) for (const [m, n] of [[-1, 0], [1, 0], [0, 1], [0, -1]]) pon(x + i + m, y + j + n, K, q * 0.7); for (const [i, j] of F) pon(x + i, y + j, c, q); };
@@ -117,21 +116,60 @@ const p4 = (t) => {
 };
 
 // ── 5 ── la fiesta vuelve, transparente y dorada
-const CORRO = [EL.vecino1VG, EL.vecino2VG, EL.vecino3VG, EL.vecino4VG, EL.vecino5VG, EL.vecino6VG, EL.ninoVG, EL.ancianaVG, EL.ninaVG];
+const CORRO = [EL.vecino1VG, EL.vecino2VG, EL.ninoVG, EL.vecino4VG, EL.vecino5VG, EL.ancianaVG], NV = CORRO.length;
+// la fiesta que vuelve: transparente y dorada, con un barrido de luz (u, la fuerza); col: algo del color de su ropa, para que cada uno se
+// distinga; claro: los novios, de luz casi blanca
+const espectro = (pinta, t, u, { col = 0, claro = false } = {}) => { if (u <= 0) return; const L = aparte(pinta); for (let k = 0; k < L.length; k += 2) { const i = L[k], x = i % 320, y = (i / 320) | 0, c = L[k + 1]; if (u < 1 && by(x, y) > u * 1.25 - (180 - y) * 0.0012) continue; const d = c === K ? ORO[0] : claro ? mz(mz(dora(c), c, 0.25), hex('#fffdf0'), 0.34) : mz(dora(c), c, col); pon(x, y, d, (claro ? 0.94 : 0.8) + 0.06 * Math.sin(t * 2.6 + x * 0.05 - y * 0.09)); } };
+// el techo de luz: la tablazón, los pares y tres vigas con vetas, nudos y canto de sombra, sobre pies derechos con zapata que pisan los
+// muros rotos. [x0, x1, y, alto, y del muro a la izquierda y a la derecha, fuerza]
+const VIGAS = [[71, 250, 30, 3, 41, 37, 0.62], [63, 257, 23, 4, 41, 43, 0.7], [45, 275, 13, 6, 39, 47, 0.8]];
+const techo = (t, u) => {
+  const pinta = (x, y, n, f) => { const q = u * 1.3 - Math.abs(x - 160) * 0.0022; if (q > by(x, y)) pon(x, y, ORO[cl(RD(n), 0, 5)], f * (0.94 + 0.06 * Math.sin(t * 2 + x * 0.04 + y * 0.1))); };
+  // las tablas se van hacia el fondo; entre ellas se sigue viendo el cielo
+  for (let y = 0; y < 30; y++) { const w = y < 13 ? 115 - (13 - y) * 1.1 : Math.min(115, 1.92 * (74 - y)); for (let x = Math.ceil(160 - w); x < 160 + w; x++) { const e = w - Math.abs(x - 160); if (y < 13 && e < 6) { pinta(x, y, e < 1.2 ? 0 : (x < 160 ? e < 2.6 : e > 4.6) ? 4 : e > 4.6 ? 0 : 2.3 + (hs(x + y, y >> 2, 6) - 0.5) * 1.6, 0.72); continue; } const q = (x - 160) / (74 - y) * 9 + 40, k = Math.floor(q), junta = q - k < 0.14; pinta(x, y, junta ? 0 : 1.6 + hs(k, 3) * 1.1 + (hs(k, y >> 2, 4) - 0.5), junta ? 0.34 : 0.2 + hs(k, 7) * 0.1); } }
+  for (const [x0, x1, y0, h, m0, m1, f] of VIGAS) {
+    // los pies derechos: luz a la izquierda, sombra a la derecha, y la zapata sobre el muro
+    const g = h > 4 ? 5 : h > 3 ? 4 : 3;
+    for (const [X, m, s] of [[x0 + 2, m0, 1], [x1 - 1 - g, m1, -1]]) { for (let y = y0 + h; y <= m; y++) { const z = y > m - 3 ? 2 : 0; for (let i = -z; i < g + z; i++) pinta(X + i, y, i === -z ? 3.6 : i === g + z - 1 || y === m ? 0 : z && y === m - 2 ? 4 : 2.2 + (hs(X + i, y >> 3, 2) - 0.5) * 1.4, f); }
+      // la tornapunta, en diagonal hasta la viga
+      for (let i = 0; i < h * 1.7; i++) for (let w = 0; w < 3; w++) pinta(s > 0 ? X + g + i : X - 1 - i, y0 + h + RD(h * 1.7) - i + w, w === 0 ? 3.4 : w === 1 ? 2 : 0, f * 0.9); }
+    // la viga: arista de luz, vetas largas, nudos, grietas y debajo el canto en sombra
+    for (let y = 0; y < h + 2; y++) for (let x = x0; x <= x1; x++) {
+      const on = RD(Math.sin(x * 0.045 + y0) * 0.8), v = hs((x + (y + on) * 37) >> 4, y + on, y0); let n = 2.5 + (v - 0.5) * 1.9 + (hs(x >> 1, y, 8) - 0.5) * 0.5;
+      const c = Math.floor((x - x0) / 41), nx = x0 + c * 41 + 10 + hs(c, y0) * 20, e = Math.hypot((x - nx) / 2.4, y - h / 2); if (h > 3 && e < 1.7) n = e < 0.7 ? 0 : 1; else if (v < 0.13) n = 0.8;
+      if (y === 0) n = 4 + (hs(x >> 2, y0) > 0.7 ? 1 : 0); if (y >= h) n = y === h ? 1 : 0; if (x === x0 || x === x1) n = 0; else if (x < x0 + 3 && y < h) n = 3.8;
+      pinta(x, y0 + y, n, f);
+    }
+  }
+};
+// la guirnalda que llevan entre todos: cuerda que cuelga, hojas y flores
+const guirn = (x0, y0, x1, y1, t, k) => { const L = Math.hypot(x1 - x0, y1 - y0), n = Math.ceil(L * 1.3); for (let i = 0; i <= n; i++) { const q = i / n, x = lerp(x0, x1, q), y = lerp(y0, y1, q) + Math.sin(q * 3.1416) * Math.min(6, L * 0.09) + Math.sin(t * 5 + q * 6 + k) * 0.7; R.pset(RD(x), RD(y), hex('#c89a4a')); R.pset(RD(x), RD(y) + 1, hex('#6a4a20')); const X = RD(x), Y = RD(y); if (i % 7 === 2) { R.pset(X - 1, Y + 2, hex('#7a9a4a')); R.pset(X, Y + 2, hex('#b8d87a')); R.pset(X, Y + 3, hex('#7a9a4a')); R.pset(X + 1, Y - 1, hex('#b8d87a')); } if (i % 14 === 6) for (const [a, b] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) R.pset(X + a, Y + b, hex(a || b ? '#fffbe8' : '#e89a4a')); } };
+const NOTAS = [91, 143, 155, 168, 181, 230];
 const p5 = (t) => {
-  const u = su(t, b(0.05), b(0.2)), o = { encuadre: 'dentro', camara: 'cerca', epoca: 'ruina', dorada: u }; T.iglesia(R, t, o);
+  const u = su(t, b(0.05), b(0.2)), o = { encuadre: 'dentro', camara: 'cerca', epoca: 'ruina', dorada: u };
+  // el techo dorado del decorado son franjas lisas: arriba se deja el cielo sin él y se pintan las vigas aquí
+  let cielo = null; if (u > 0) { T.iglesia(R, t, { ...o, dorada: 0 }); cielo = R.buf.slice(0, 320 * 34); } T.iglesia(R, t, o);
+  if (cielo) { const B = R.buf, S = hex('#2c2040'); for (let i = 0; i < cielo.length; i++) B[i] = mz(cielo[i], S, 0.34 * u); techo(t, u); }
   // el suelo se calienta bajo el corro
-  if (u > 0) for (let y = 128; y < 172; y++) for (let x = 60; x < 262; x++) { const d = 1 - Math.hypot((x - 160) / 104, (y - 150) / 24); if (d > 0 && d * u * 0.9 > by(x, y)) pon(x, y, hex('#ffcf6a'), 0.3); }
-  const G = CORRO.map((d, k) => { const q = t * 0.85 + k / CORRO.length * 6.283; return [d, 153 + Math.cos(q) * 78, 147 + Math.sin(q) * 13, -Math.sin(q) >= 0 ? 1 : -1, k]; }).sort((p, q) => p[2] - q[2]);
-  const pinta = (f) => fantasma(() => { for (const [d, x, y, dir, k] of G) if (f(y)) R.actor(d, RD(x), RD(y) - RD(Math.abs(Math.sin(t * 6 + k)) * 3), t, { dir, anda: true, brazos: Math.floor(t * 1.7 + k * 0.5) % 2 === 0, sonrisa: true }); }, t, u);
-  pinta((y) => y < 150);
-  // los novios, en medio, de la mano, dando vueltas
-  const vu = Math.floor(t * 1.4) % 2 ? 1 : -1; fantasma(() => { R.actor(EL.thorsteinVG, 160 - vu * 11 - 7, 151, t, { dir: vu, sostiene: [160, 141], sonrisa: true }); R.actor(EL.sigridVG, 160 + vu * 11 - 7, 151, t, { dir: -vu, sostiene: [160, 141], sonrisa: true }); }, t, u);
-  pinta((y) => y >= 150);
-  // Atom, de verdad y en color, delante: los ve llegar y baila
-  const ba = t > b(0.24), r = atom(ba ? 98 + Math.sin(t * 1.7) * 9 : 92, 171, t, { dir: 1, pose: ba ? 'brazos' : u > 0.1 ? 'senala' : 'piensa', cara: ba ? 'sonrisa' : u > 0.05 ? 'sorpresa' : 'triste', al: ba ? Math.abs(Math.sin(t * 6)) * 4 : 0 });
-  if (u > 0.5) for (let k = 0; k < 6; k++) { const q = (t * 0.32 + k / 6) % 1; nota(74 + k * 34 + Math.sin(t * 2 + k) * 5, 122 - q * 60, q); }
-  if (u > 0) for (let k = 0; k < 40; k++) { const q = (t * (0.1 + hs(k, 1) * 0.12) + hs(k, 2)) % 1; pon(hs(k, 3) * 260 + 30 + Math.sin(t + k) * 6, 170 - q * 130, ORO[3 + (k % 3)], u * Math.sin(q * 3.14)); }
+  if (u > 0) for (let y = 122; y < 174; y++) for (let x = 50; x < 272; x++) { const d = 1 - Math.hypot((x - 162) / 112, (y - 147) / 28); if (d > 0 && d * u * 0.9 > by(x, y)) pon(x, y, hex('#ffcf6a'), 0.3); }
+  if (u > 0) for (let k = 0; k < 40; k++) { const q = (t * (0.1 + hs(k, 1) * 0.12) + hs(k, 2)) % 1; pon(hs(k, 3) * 240 + 34 + Math.sin(t + k) * 6, 170 - q * 126, ORO[3 + (k % 3)], u * Math.sin(q * 3.14)); }
+  // el corro: una elipse ancha y con fondo; los de atrás quedan por encima de la cabeza de los novios y los de delante, a sus pies
+  const G = CORRO.map((d, k) => { const q = (t - P5) * 0.62 + 0.3 + k / NV * 6.2832; return { d, k, x: 162 + Math.cos(q) * 91, y: 148 + Math.sin(q) * 23, dir: Math.sin(q) <= 0 ? 1 : -1, al: RD(Math.abs(Math.sin(t * 6 + k)) * 2) }; }); for (const g of G) g.m = [RD(g.x) + g.dir * 10, RD(g.y) - g.al - 11 - RD(Math.sin(t * 3 + g.k * 2) * 3)];   // la mano que lleva la guirnalda
+  const luz = (x, y, w, f) => { for (let j = -2; j <= 2; j++) for (let i = -w; i <= w; i++) if ((i / w) ** 2 + (j / 2.4) ** 2 < 1) pon(x + i, y + j, ORO[4], f * u); };
+  for (const g of G) luz(g.x, g.y, 9, 0.3); luz(162, 147, 26, 0.42);
+  const pinta = (atras) => espectro(() => {
+    for (const g of G) { const s = G[(g.k + 1) % NV]; if ((g.y + s.y) / 2 < 148 === atras) guirn(...g.m, ...s.m, t, g.k); }
+    for (const g of [...G].sort((p, q) => p.y - q.y)) if (g.y < 148 === atras) R.actor(g.d, RD(g.x) - 7, RD(g.y) - RD(g.al), t, { dir: g.dir, anda: true, sostiene: g.m, sonrisa: true });
+  }, t, u, { col: 0.34 });
+  pinta(true);
+  // los novios, en el centro libre, de la mano: se mecen juntos y ella da una vuelta
+  const me = RD(Math.sin(t * 2.4) * 4), CX = 162 + me, mh = 137 + RD(Math.sin(t * 4.8) * 2), gi = (t - P5) % 1.9, gira = gi > 1.3 && Math.floor(gi * 7) % 2 === 0;
+  espectro(() => { R.actor(EL.thorsteinVG, CX - 12 - 7, 147, t, { dir: 1, anda: true, sostiene: [CX, mh], sonrisa: true }); R.actor(EL.sigridVG, CX + 12 - 7, 147, t, { dir: gira ? 1 : -1, anda: true, ...(gira ? { brazos: true } : { sostiene: [CX, mh] }), sonrisa: true }); }, t, u, { claro: true });
+  pinta(false);
+  // Atom, de verdad y en color, fuera del corro: los ve llegar y baila
+  const ba = t > b(0.24); atom(ba ? 42 + Math.sin(t * 1.7) * 4 : 42, 171, t, { dir: 1, pose: ba ? 'brazos' : u > 0.1 ? 'senala' : 'piensa', cara: ba ? 'sonrisa' : u > 0.05 ? 'sorpresa' : 'triste', al: ba ? Math.abs(Math.sin(t * 6)) * 4 : 0 });
+  // las notas nacen por encima de las cabezas
+  if (u > 0.5) NOTAS.forEach((x, k) => { const q = (t * 0.32 + k * 0.381) % 1; nota(x + Math.sin(t * 2 + k) * 3, 92 - q * 42, q); });
   T.iglesiaDelante(R, t, o);
 };
 

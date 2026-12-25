@@ -14,15 +14,20 @@
 //     en «a pile of hay» una horcada le cae en la cabeza;
 //  2. (1300) el establo en invierno: la vecina y el niño se llevan brazadas a las vacas y el montón baja; en «in the dark»
 //     se apaga el candil y solo queda el farol de Atom;
-//  3. GAG 4: cuatro vecinos sacan una vaca flaca en brazos al prado; Atom empuja desde abajo y acaba encima de la vaca;
-//  4. la vaca come en la hierba y le da un lametón a Atom, que resopla; la familia, feliz;
+//  3. GAG 4: cuatro vecinos (dos por el lado de allá y dos por el de acá) sacan al prado una vaca flaca, echada en una manta
+//     entre dos varas; Atom empuja la vara desde abajo y acaba encima de la vaca, y las varas se comban;
+//  4. la vaca come en la hierba; Atom se le acerca, sin aliento, y ella le da dos lametones que le mueven la capucha;
 //  5. la misma familia, seria: el padre recoge el último puñado y se lo da a la vaca, y fuera sigue nevando;
-//  6. (sin año) el estudio: Atom señala en la pizarra montones cada vez más bajos, levanta el dedo y coge la lupa;
+//  6. (sin año) la pizarra de cerca, a todo el cuadro: Atom corre por la repisa con una tiza atada a un palo y dibuja montones
+//     cada vez más bajos delante de una vaca de tiza; levanta el dedo («not for the reason…»), los copos de tiza se caen hechos
+//     polvo, y coge la lupa de la repisa;
 //  7. (1350) lo que se ha dicho siempre: los vecinos se van con sus mantas por el embarcadero, en plena ventisca;
 //  8. (2018) la balsa: el tubo baja hasta el barro del lago y sube lleno de capas; Atom bucea a su lado;
-//  9. (2018) el tubo abierto: Atom lleva la lupa del verde al ocre; el termómetro no se mueve y el frasco se vacía;
+//  9. (2018) el tubo abierto: Atom lleva la lupa del verde al ocre; detrás, en un estante, el termómetro grande no se mueve y
+//     la probeta se vacía; cada científico (a escala normal) señala lo suyo;
 // 10. (1200→1400) el prado que se seca: Atom corre con un cubo detrás de la nube, que pasa de largo;
-// 11. (1400) la guadaña no encuentra qué cortar: del cesto solo cae una paja.
+// 11. (1400) la guadaña no encuentra qué cortar: del cesto solo cae una paja, despacio, sobre un paño, y la vaca flaca la mira.
+//     La hierba de delante se recorta al paño (TELA): en la tela no hay más que esa paja.
 import * as T from '/atomo/plato/escenas/vg-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 const { E, R, M } = await T.preparar('vg-invierno');
@@ -97,34 +102,54 @@ const p2 = (t) => {
   if (osc > 0 && osc < 1 || (t > oscuro && t < oscuro + 1.1)) for (let k = 0; k < 5; k++) { const u = clamp((t - oscuro) / 1.1 - k * 0.09); if (u > 0) R.pset(Math.round(g.candil[0] + Math.sin(u * 9 + k) * 2), Math.round(g.candil[1] - 3 - u * 16), hex('#b8bcd0')); }
 };
 
-// ── 3 ── GAG 4: la vaca en brazos y Atom, que acaba encima
-const G = (f) => P3 + (P4 - P3) * f, empuja = a(0.503), vuela = a(0.54), monta = a(0.57);
+// ── 3 ── GAG 4: la vaca en su manta, entre dos varas y cuatro vecinos, y Atom, que acaba encima
+const empuja = a(0.503), vuela = a(0.54), monta = a(0.57);
+const LANA = H('#223a5c', '#34547e', '#4c74a4', '#7aa0c8'), CRU = H('#8a7c64', '#bcae90', '#e4d8bc', '#fbf4e0');
 const p3 = (t) => {
   const O = { encuadre: 'prado', camara: 'general' }; T.establo(R, t, O);
-  const u = tramo(t, P3, P4), c = 112 + u * 92, hund = t > monta ? Math.round(Math.abs(Math.sin((t - monta) * 9)) * 3 * Math.max(0, 1 - (t - monta) * 1.1)) + 1 : 0, sube = pul(t, empuja, vuela, 0.12) * 5;
-  const cara = t > monta ? (t < monta + 0.6 ? { sorpresa: true } : { enfado: true }) : t > vuela ? { sorpresa: true } : { habla: Math.sin(t * 8) > 0.2 };
-  const lleva = (def, x, y, dir) => act(def, x, y + (hund > 1 ? 1 : 0), t, { dir, anda: t < monta || t > monta + 0.35, sostiene: [dir > 0 ? c - 22 : c + 22, 128], ...cara });
-  lleva(EL.vecino5VG, c - 40, 151, 1); lleva(EL.vecino4VG, c + 26, 151, -1);
-  sombra(c, 155, 30); const V = T.c_vaca(R, c, 141 + hund - sube, t, { escala: 1.7, dir: 1, pal: 0, flaca: t < monta, enbrazos: true, mira: t > monta, mastica: t > monta }), lomo = V.lomo ?? [c, 115];
-  lleva(EL.vecino1VG, c - 50, 158, 1); lleva(EL.vecino3VG, c + 36, 158, -1);
-  // Atom llega corriendo, se mete debajo, empuja… y sale volando hasta el lomo
-  const llega = tramo(t, P3 + 0.15, empuja), fl = tramo(t, vuela, monta), x = lerp(300, c + 2, llega);
-  if (fl <= 0) atom(x, 164, t, { dir: -1, pose: llega < 1 && t < empuja ? 'camina' : 'brazos', cara: t < empuja ? 'sonrisa' : 'enfado', salto: t > empuja ? Math.abs(Math.sin((t - empuja) * 16)) * 5 : 0 });
-  else { const y = fl < 1 ? lerp(160, lomo[1] + 3, fl) - Math.sin(fl * 3.14) * 40 : lomo[1] + 3, X = fl < 1 ? c + 2 + Math.sin(fl * 3.14) * 16 : c - 3; atom(X, y, t, { sombra: false, dir: 1, pose: fl < 1 ? 'brazos' : t < monta + 0.5 ? 'brazos' : 'saluda', cara: fl < 1 || t < monta + 0.35 ? 'sorpresa' : 'sonrisa' }); }
+  const u = tramo(t, P3, P4), c = Math.round(118 + u * 84), anda = t < monta || t > monta + 0.35, paso = anda ? Math.round(Math.sin(t * 15.7) * 0.6) : 0;
+  // cuánto se comban las varas: con el peso, hacia abajo; cuando empuja Atom, hacia arriba; cuando les cae encima, más abajo
+  const golpe = t > monta ? 2.5 + Math.abs(Math.sin((t - monta) * 9)) * 4 * Math.max(0, 1 - (t - monta) * 1.3) : 0, arco = 2 + golpe - pul(t, empuja, vuela, 0.12) * (5 + Math.sin(t * 32) * 1.5);
+  const comba = (i) => arco * (1 - Math.min(1, (i / 60) ** 2)), yF = (i) => Math.round(140 + paso + comba(i)), yN = (i) => Math.round(147 + paso + comba(i)), W = H('#6a4526', '#a87a48', '#dcb478');
+  const vara = (y, x0, x1) => { for (let i = x0; i <= x1; i++) { const Y = y(i); R.pset(c + i, Y - 1, K); R.pset(c + i, Y, W[(i + 90) % 17 === 0 ? 0 : 2]); R.pset(c + i, Y + 1, W[(i + 90) % 11 < 2 ? 0 : 1]); R.pset(c + i, Y + 2, K); } for (const i of [x0 - 1, x1 + 1]) { R.pset(c + i, y(i), K); R.pset(c + i, y(i) + 1, K); } };
+  const cara = t > monta ? (t < monta + 0.6 ? { sorpresa: true } : { enfado: true }) : t > vuela ? { sorpresa: true } : {}, hd = t > monta && t < monta + 0.3 ? 1 : 0;
+  const lleva = (def, i, y, yv, k) => act(def, c + i, y, t, { dir: 1, anda, sostiene: [c + i + 19, yv(i + 18) + hd], ...cara, ...(t < empuja ? { habla: Math.sin(t * 8 + k * 2) > 0.4 } : {}) });
+  // la sombra de la carga en el camino
+  for (let j = -4; j <= 4; j++) for (let i = -40; i <= 40; i++) if ((i / 40) ** 2 + (j / 4.4) ** 2 < 1 && by(c + i, 157 + j) < 0.85) R.pset(c + i, 157 + j, mz(R.pget(c + i, 157 + j), K, 0.4));
+  // los dos de allá, su vara y sus manos, que la cogen por encima
+  const m = [lleva(EL.vecino5VG, -50, 152, yF, 0).mano, lleva(EL.vecino4VG, 27, 152, yF, 1).mano]; vara(yF, -56, 60);
+  for (const [X, Y] of m) { R.disco(X, Y, 2.3, K); R.disco(X, Y, 1.4, hex('#f6c290')); }
+  // la manta, de vara a vara, de lana azul; el borde de acá vuelve por encima de la vara y cuelga con sus flecos
+  const franja = (i, y) => { const q = y - yF(i), r = q === 2 || (Math.abs(i) > 25 && Math.abs(i) < 28) ? CRU : LANA; return ton(r, 1.9 - i / 34 + Math.sin(i * 0.33) * 0.5 + (hs(i, y, 3) - 0.5) * 0.7, c + i, y); };
+  for (let i = -31; i <= 31; i++) for (let y = yF(i); y <= yN(i); y++) R.pset(c + i, y, Math.abs(i) === 31 ? K : franja(i, y));
+  const V = T.c_vaca(R, c - 3, yN(0) + 1, t, { escala: 1.6, dir: 1, pal: 0, flaca: true, enbrazos: true, tumbada: true, mira: t > monta }), lomo = V.lomo ?? [c, 130];
+  vara(yN, -62, 68);
+  for (let i = -31; i <= 31; i++) { const y0 = yN(i) - 1, al = 5 + Math.round(Math.sin(i * 0.3 + t * 6) * 0.6), bo = Math.abs(i) === 31; for (let j = 0; j <= al; j++) R.pset(c + i, y0 + j, bo || j === 0 || j === al ? K : j === 3 ? CRU[2] : ton(LANA, (j === 1 ? 3 : 1.5) + Math.sin(i * 0.33) * 0.6 - i / 50, c + i, y0 + j)); if (i % 3 === 0 && !bo) { R.pset(c + i, y0 + al + 1, CRU[2]); R.pset(c + i, y0 + al + 2, CRU[1]); } }
+  // las patas de acá, que le cuelgan por fuera de la manta
+  for (const [i, f] of [[-19, 0], [13, 1.4]]) { const X = c + i, Y = yN(i) - 3, s = Math.sin(t * 7.8 + f) * 1.6; for (let j = 0; j <= 10; j++) { const x = Math.round(X + s * j / 10), g = j < 4 ? 2 : 1; for (let q = -g; q <= g + 1; q++) R.pset(x + q, Y + j, q === -g || q === g + 1 || j === 10 ? K : j > 7 ? hex('#5a4a48') : hex(q < 1 ? '#a8683c' : '#7c4628')); } }
+  lleva(EL.vecino1VG, -63, 159, yN, 2); lleva(EL.vecino3VG, 41, 159, yN, 3);
+  // Atom llega corriendo, se mete debajo, empuja la vara con las dos manos… y sale volando hasta el lomo
+  const llega = tramo(t, P3 + 0.15, empuja), fl = tramo(t, vuela, monta), x = lerp(304, c, llega);
+  if (fl <= 0) atom(x, 168, t, { dir: -1, pose: llega < 1 && t < empuja ? 'camina' : 'brazos', cara: t < empuja ? 'sonrisa' : 'enfado', salto: t > empuja ? Math.abs(Math.sin((t - empuja) * 16)) * 3 : 0 });
+  else { const yl = lomo[1] + 3, y = fl < 1 ? lerp(166, yl, fl) - Math.sin(fl * 3.14) * 40 : yl, X = fl < 1 ? c + Math.sin(fl * 3.14) * 16 - fl * 8 : c - 8; atom(X, y, t, { sombra: false, dir: 1, pose: fl < 1 || t < monta + 0.5 ? 'brazos' : 'saluda', cara: fl < 1 || t < monta + 0.35 ? 'sorpresa' : 'sonrisa' }); }
   // el esfuerzo: gotas de sudor de los que cargan
-  for (const [k, X] of [c - 44, c + 44].entries()) for (let i = 0; i < 3; i++) { const e = (t * 1.5 + i * 0.33 + k * 0.2) % 1; if (t > monta) R.rect(Math.round(X + (k ? 1 : -1) * e * 7), Math.round(131 - Math.sin(e * 3.1) * 6 + i), Math.round(X + (k ? 1 : -1) * e * 7), Math.round(132 - Math.sin(e * 3.1) * 6 + i), hex('#bfe8ff')); }
+  if (t > monta) for (const [k, X] of [c - 55, c + 50].entries()) for (let i = 0; i < 3; i++) { const e = (t * 1.5 + i * 0.33 + k * 0.2) % 1, X1 = Math.round(X + (k ? 1 : -1) * (5 + e * 7)), Y1 = Math.round(136 - Math.sin(e * 3.1) * 6 + i); R.rect(X1, Y1, X1, Y1 + 1, hex('#bfe8ff')); }
   T.establoDelante(R, t, O);
 };
 
-// ── 4 ── la vaca en la hierba; el lametón; la familia, feliz
-const lame = P4 + (P5 - P4) * 0.5;
+// ── 4 ── la vaca en la hierba; los dos lametones; la familia, feliz
+const lame = P4 + (P5 - P4) * 0.5, LAM = [lame, lame + 0.62];
 const p4 = (t) => {
-  const tt = t - P4 + 4.05 - (lame - P4), O = { encuadre: 'prado', camara: 'cerca', vacaX: 164 }, g = T.establo(R, tt, O), cab = g.cabeza ?? [206, 142];
+  const tt = t - P4 + 4.05 - (lame - P4), O = { encuadre: 'prado', camara: 'cerca', vacaX: 164 }, g = T.establo(R, tt, O), cab = g.cabeza ?? [197, 141];
   const F = [[EL.vecino1VG, 34, 158], [EL.vecino2VG, 56, 161], [EL.ninoVG, 78, 163]]; F.forEach(([d, x, y], k) => act(d, x, y, t, { dir: 1, sonrisa: true, brazos: k === 2 || (k === 0 && t > lame), dedo: k === 1 && t < lame + 0.4, salto: k === 2 ? Math.abs(Math.sin(t * 7)) * 4 : 0 }));
-  // Atom, sin aliento, junto a la cabeza; la vaca la levanta y le da un lametón
-  const l = pul(t, lame, lame + 0.7, 0.15), X = 222 + l * 3, A = atom(X, 165, t, { dir: -1, pose: t < lame ? 'piensa' : l > 0 ? 'brazos' : 'saluda', cara: t < lame ? 'triste' : l > 0 ? 'sorpresa' : 'sonrisa', caida: l * 0.6 });
-  if (t < lame) { soplo(X - 7, 157, t, -1, 0.75); for (let i = 0; i < 3; i++) { const e = (t * 1.3 + i / 3) % 1; R.rect(Math.round(X + 7 + e * 6), Math.round(148 - Math.sin(e * 3.1) * 5), Math.round(X + 7 + e * 6), Math.round(149 - Math.sin(e * 3.1) * 5), hex('#bfe8ff')); } }
-  if (l > 0) { const x0 = cab[0] + 4, y0 = cab[1] + 3, x1 = X - 5, y1 = A.centro[1] + 1 - Math.sin((t - lame) * 9) * 4; for (const [w, q] of [[2.2, K], [1.2, hex('#e87a8a')]]) for (let i = 0; i <= 20; i++) { const e = i / 20 * Math.max(0.2, l); R.disco(Math.round(lerp(x0, x1, e)), Math.round(lerp(y0, y1, e) + Math.sin(e * 3) * 2), w, q); } }
+  // Atom se le acerca, sin aliento, hasta quedar pegado al morro
+  const v = suave(tramo(t, P4 + 0.1, P4 + 0.85)), q = LAM.map((t0) => tramo(t, t0, t0 + 0.42)).find((e) => e > 0 && e < 1) ?? 0, sub = Math.sin(q * Math.PI), X = lerp(238, 217, v) + sub * 1.5, fin = t > LAM[1] + 0.42;
+  const A = atom(X, 165, t, { dir: -1, pose: v < 1 ? 'camina' : t < lame ? 'piensa' : fin ? 'saluda' : 'brazos', cara: t < lame ? 'triste' : fin ? 'sonrisa' : 'sorpresa', caida: q > 0 ? 0.75 * (1 - q) : t > LAM[0] && !fin ? 0.5 : 0, salto: sub * 2 });
+  if (v >= 1 && t < lame) { soplo(X - 6, 158, t, -1, 0.75); for (let i = 0; i < 3; i++) { const e = (t * 1.3 + i / 3) % 1, x1 = Math.round(X + 7 + e * 6), y1 = Math.round(148 - Math.sin(e * 3.1) * 5); R.rect(x1, y1, x1, y1 + 1, hex('#bfe8ff')); } }
+  // la lengua: corta, curva y con la punta más ancha; sube por la capucha y la arrastra
+  if (q > 0) { const l = clamp(sub * 1.6), x0 = cab[0] + 10, y0 = cab[1] + 4, x1 = lerp(x0 + 1, X - 4, l), y1 = lerp(152, 142, suave(q)), cx = (x0 + x1) / 2 - 1, cy = Math.max(y0, y1) + 3; for (const [b, k] of [[1, 0], [0, 1]]) for (let i = 0; i <= 14; i++) { const e = i / 14, x = (1 - e) * (1 - e) * x0 + 2 * e * (1 - e) * cx + e * e * x1, y = (1 - e) * (1 - e) * y0 + 2 * e * (1 - e) * cy + e * e * y1; R.disco(x, y, 0.8 + e * 1.1 + b, k ? hex(e > 0.6 ? '#f79aa4' : '#e2707e') : K); } }
+  // las babas que saltan
+  for (const t0 of LAM) { const e = (t - t0 - 0.2) / 0.5; if (e > 0 && e < 1) for (let i = 0; i < 5; i++) { const X1 = Math.round(212 + (hs(i, 3) - 0.3) * 22 * e), Y1 = Math.round(146 - (6 + hs(i, 4) * 8) * e + 20 * e * e); R.pset(X1, Y1, hex('#ffffff')); R.pset(X1, Y1 + 1, hex('#bfe8ff')); } }
   T.establoDelante(R, tt, O);
 };
 
@@ -147,19 +172,58 @@ const p5 = (t) => {
   T.establoDelante(R, t, O);
 };
 
-// ── 6 ── el estudio: los montones de tiza, el dedo y la lupa
-const dedo = b(0.115), lupa = b(0.163), TIZ = [0.012, 0.03, 0.048, 0.066].map(b), MH = [34, 24, 15, 7];
+// ── 6 ── la pizarra de cerca: los montones de tiza, el dedo, los copos que se borran y la lupa
+const dedo = b(0.115), lupa = b(0.163), TIZ = [0.012, 0.03, 0.048, 0.066].map(b), MX = [54, 120, 178, 227], MH = [82, 58, 36, 15], MW = [31, 26, 21, 15], YT = 136, YR = 155;
+let PZ = null;
+// el fondo fijo: el marco de roble, la pizarra con las pasadas del borrador, la repisa con sus cosas y la pared de ladrillo
+const pizarraCerca = () => { if (PZ) return PZ; PZ = R.nuevo(); const prev = R.usar(PZ), V = H('#1e352a', '#264234', '#2e4e3e', '#385c4a', '#466c58'), RO = H('#3a2212', '#5c381c', '#80522a', '#a4703c', '#c89658'), LA = H('#3c1c18', '#5c2c22', '#7c3e2e', '#985240', '#b06a52');
+  for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const n = R.vnoise(x * 0.02, y * 0.035 + 7), sw = Math.sin(x * 0.045 + Math.sin(y * 0.09) * 1.8 + y * 0.05), sw2 = Math.sin(x * 0.03 - y * 0.07 + 2 + Math.sin(x * 0.05) * 1.3), lu = 1 - Math.hypot((x - 120) / 230, (y - 50) / 150);
+    let c = ton(V, 1.1 + lu * 1.1 + (n - 0.5) * 1.3 + (hs(x, y, 71) - 0.5) * 0.7 + (Math.abs(sw - 0.6) < 0.14 && hs(x >> 1, y, 72) < 0.5 ? 0.9 : 0) + (Math.abs(sw2) < 0.1 && hs(x >> 2, y, 73) < 0.4 ? 0.6 : 0) - (y < 13 || x < 12 ? 1 : 0), x, y);
+    if (y > 162) { const f = Math.floor((y - 163) / 8), xx = x + (f & 1) * 11, ju = (y - 163) % 8 === 7 || xx % 22 === 21; c = ju ? LA[0] : ton(LA, 1.9 + (hs(Math.floor(xx / 22), f, 74) - 0.5) * 1.6 + ((y - 163) % 8 === 0 ? 0.8 : 0) + (hs(x, y, 75) - 0.5) * 0.8 - (y < 169 ? 1.6 - (y - 163) * 0.25 : 0), x, y); }
+    const marco = y < 8 ? 8 - y : x < 8 ? 8 - x : x > 311 ? x - 311 : 0; if (marco && y < 144) { const l = y < 8 ? x : y, g = y < 8 ? y : x < 8 ? x : 319 - x; c = marco === 1 ? K : ton(RO, 2.2 + (R.vnoise(l * 0.05, g * 0.9) - 0.5) * 3 + (g === 1 ? 1 : 0) - (g === 6 ? 1 : 0), x, y); }
+    PZ[y * 320 + x] = c; }
+  // un dibujo viejo mal borrado y dos hojas con su chincheta: el fiordo con su témpano y unas briznas secas pegadas
+  const hoja = (x, y, w, al, f) => { for (let j = 0; j <= al + 2; j++) for (let i = 0; i <= w + 2; i++) if (i > w || j > al) PZ[(y + j) * 320 + x + i] = mz(PZ[(y + j) * 320 + x + i], K, 0.4); R.rect(x, y, x + w, y + al, K); for (let j = 1; j < al; j++) for (let i = 1; i < w; i++) R.pset(x + i, y + j, ton(H('#c8b88c', '#e4d8b0', '#f4ecd0', '#fffaea'), 2.2 - j / al + (hs(i, j, 90) - 0.5) * 0.6, x + i, y + j)); f(x, y); R.disco(x + w / 2, y + 2, 2.4, K); R.disco(x + w / 2, y + 2, 1.5, hex('#e04a3a')); R.pset(x + Math.round(w / 2) - 1, y + 1, hex('#ffc0b0')); };
+  hoja(16, 17, 34, 26, (x, y) => { R.recorte([x + 3, y + 5, x + 31, y + 23]); for (let i = 3; i <= 31; i++) for (let j = 5; j <= 23; j++) R.pset(x + i, y + j, j > 15 ? hex((i + j * 3) % 7 < 2 ? '#7ab0d0' : '#4a80a8') : hex('#c4dcec')); R.poligono([[x + 3, y + 15], [x + 10, y + 7], [x + 15, y + 12], [x + 22, y + 6], [x + 31, y + 15]], hex('#8c98a8')); R.poligono([[x + 13, y + 18], [x + 17, y + 11], [x + 23, y + 18]], hex('#ffffff')); R.recorte(null); });
+  hoja(268, 58, 28, 34, (x, y) => { for (let k = 0; k < 5; k++) { const X = x + 7 + k * 4; R.linea(X, y + 29, X + (k - 2) * 1.5, y + 9 + (k * 3) % 5, PAJ[1 + k % 3]); for (let q = 0; q < 4; q++) R.linea(X + (k - 2) * 1.3, y + 11 + q * 3, X + (k - 2) * 1.3 + (q & 1 ? 2 : -2), y + 9 + q * 3, PAJ[2 + q % 3]); } R.rect(x + 7, y + 25, x + 22, y + 26, hex('#c8d4d8')); });
+  for (let i = 0; i < 90; i++) { const q = i / 90 * 6.28, X = Math.round(96 + Math.cos(q) * 22), Y = Math.round(34 + Math.sin(q * 2) * 9); if (hs(i, 1, 76) < 0.5) PZ[Y * 320 + X] = V[4]; }
+  // la repisa: el listón, el tablero visto un poco desde arriba, su canto y su sombra
+  for (let x = 0; x < 320; x++) for (let y = 144; y <= 162; y++) { const n = (R.vnoise(x * 0.035, y * 0.8 + 3) - 0.5) * 2.6; PZ[y * 320 + x] = y === 144 || y === 162 ? K : y < 148 ? ton(RO, 1.6 + n * 0.6 + (y === 145 ? 1 : 0), x, y) : y < 157 ? ton(RO, 3 + n + (hs(x >> 2, y, 77) - 0.5) * 0.5 - (y === 148 ? 1.6 : 0), x, y) : ton(RO, y === 157 ? 4 : 1.7 + n * 0.7, x, y); }
+  // el polvo de tiza, las tizas, el borrador, la esponja y el bote
+  for (let i = 0; i < 260; i++) { const X = Math.floor(hs(i, 1, 78) * 320), Y = 148 + Math.floor(hs(i, 2, 78) * 9); if (R.vnoise(X * 0.05, 5) > 0.42) PZ[Y * 320 + X] = hex(i % 3 ? '#e8e4d4' : '#c8b89a'); }
+  const tiza = (x, y, l, c) => { const q = hex(c); R.rect(x - 1, y - 1, x + l + 1, y + 3, K); R.rect(x, y, x + l, y + 2, q); R.rect(x, y, x + l, y, mz(q, hex('#ffffff'), 0.5)); R.rect(x, y + 2, x + l, y + 2, mz(q, K, 0.25)); R.rect(x, y + 4, x + l + 1, y + 4, RO[1]); };
+  tiza(92, 150, 12, '#f4f2e8'); tiza(108, 152, 8, '#f0d860'); tiza(196, 150, 14, '#f0a0b8'); tiza(214, 152, 7, '#a8dcf0');
+  R.rect(284, 144, 308, 155, K); R.rect(285, 145, 307, 149, RO[2]); R.rect(285, 145, 307, 145, RO[4]); for (let x = 287; x < 306; x += 4) R.rect(x, 147, x + 1, 147, RO[1]); R.rect(285, 150, 307, 154, hex('#6a6a74')); for (let x = 285; x < 308; x += 3) R.rect(x, 150, x, 154, hex('#8c8c96')); R.rect(285, 154, 307, 154, hex('#dcd8cc'));
+  R.disco(270, 150, 9, K); for (let j = -8; j <= 5; j++) for (let i = -8; i <= 8; i++) if (i * i + j * j < 62) R.pset(270 + i, 150 + j, hs(i, j, 79) < 0.14 ? hex('#a87a28') : ton(H('#b08030', '#d8a848', '#f0cc70', '#fbe6a4'), 2.2 - (i + j) * 0.12, i + 40, j + 40)); R.rect(262, 156, 280, 156, RO[1]);
+  R.usar(prev); return PZ; };
+const punto6 = (k, q) => { const c = -Math.cos(q * Math.PI); return [MX[k] + c * MW[k], YT - MH[k] * Math.pow(Math.max(0, 1 - Math.abs(c) ** 2.4), 0.6)]; };
 const p6 = (t) => {
-  const xs = [128, 148, 168, 188], pizarra = (R2) => { const W = H('#e8f0e4', '#a8c0b0');
-      for (const [k, x] of xs.entries()) { const u = tramo(t, TIZ[k] - 0.15, TIZ[k] + 0.3); if (u <= 0) continue; const w = 8, al = MH[k], n = 60; for (let i = 0; i <= n * u; i++) { const q = i / n * 2 - 1, X = x + q * w, Y = 84 - al * Math.pow(1 - Math.abs(q) ** 2.4, 0.6); R2.pset(Math.round(X), Math.round(Y), W[0]); R2.pset(Math.round(X), Math.round(Y) + 1, W[i % 3 ? 0 : 1]); } if (u >= 1) { for (let i = 0; i < al * 0.8; i++) { const X = x + (hs(i, k, 5) - 0.5) * 11, Y = 83 - hs(i, k, 6) * al * 0.8; R2.linea(X, Y, X + 2, Y - 1.5, hex(i % 2 ? '#e8cc78' : '#c8a850')); } R2.linea(x - w - 1, 85, x + w + 1, 85, W[1]); } }
-      const f = tramo(t, TIZ[3], TIZ[3] + 0.5); if (f > 0) { for (let i = 0; i <= 62 * f; i++) { const X = 126 + i, Y = 42 + i * 0.5; for (const j of [0, 1]) R2.pset(X, Math.round(Y) + j, hex('#f0a090')); } if (f >= 1) { R2.linea(188, 73, 181, 73, hex('#f0a090')); R2.linea(188, 73, 187, 66, hex('#f0a090')); } } };
-  const O = { pizarra, sin: t > lupa ? ['lupa'] : [] }; T.estudio(R, t, O);
-  // la mano con el puntero: toca cada montón; luego el dedo; luego la lupa de la mesa
-  const k = TIZ.filter((q) => t > q - 0.35).length, idx = clamp(k - 1, 0, 3), apunta = t < dedo - 0.15, an = tramo(t, dedo + 1.2, lupa), x = lerp(82 + (apunta ? idx * 4 : 12), 226, suave(an)), con = t > lupa, dir = 1;
-  const A = atom(x, 160, t, { s: 2, dir, pose: an > 0 && an < 1 ? 'camina' : apunta ? 'senala' : con ? 'sostiene' : 'saluda', cara: apunta ? 'triste' : con ? 'sonrisa' : 'guino', habla: 0 });
-  if (apunta) { const px = xs[idx] + 1, py = 88 + Math.round(Math.sin(t * 9)); palo(A.mano[0] - 6, A.mano[1] + 5, px, py, H('#8a5a30', '#d8a868'), 1); R.disco(px, py, 1.6, K); R.disco(px, py, 0.8, hex('#ffffff')); }
-  if (con) { T.AT.lupa(R, Math.round(A.mano[0]), Math.round(A.mano[1]), 2, 1); }
-  T.estudioDelante(R, t, O);
+  R.copiar(pizarraCerca()); const B = R.buf, W = H('#f0f4e8', '#b4c8b8'), AZ = H('#cfeaf6', '#8cb8cc'), linea = (x0, y0, x1, y1, c = W) => { const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0))); for (let i = 0; i <= n; i++) { const X = Math.round(x0 + (x1 - x0) * i / n), Y = Math.round(y0 + (y1 - y0) * i / n); R.pset(X, Y, hs(X, Y, 80) < 0.86 ? c[0] : c[1]); if (hs(X, Y, 81) < 0.55) R.pset(X, Y + 1, c[1]); } };
+  // la luz de la ventana sobre la pizarra, con la sombra de una rama que se mece
+  for (let y = 16; y < 128; y++) for (let x = 66; x < 262; x++) { const xx = x + y * 0.55, p = (xx - 128) / 62; if (p < 0 || p > 2 || (p % 1) < 0.06 || Math.abs(y - 70) < 3) continue; const r = Math.sin(xx * 0.09 + Math.sin(t * 1.1) * 1.4) * 15 + 58 + Math.sin(xx * 0.31 + t * 1.7) * 7; if (Math.abs(y - r) < 3.5 + Math.sin(xx * 0.5) * 2.5) continue; if (by(x, y) < 0.42) B[y * 320 + x] = mz(B[y * 320 + x], hex('#d8e8b8'), 0.16); }
+  // el suelo de tiza y la vaca, que espera su heno
+  linea(16, YT + 1, 300, YT + 1);
+  { const x = 264, y = YT, w = Math.sin(t * 3) * 3, m = Math.sin(t * 6) > 0 ? 1 : 0, ba = tramo(t, TIZ[3], TIZ[3] + 0.5) * 3; for (const d of [2, 7, 23, 28]) linea(x + d, y - 9, x + d, y); linea(x, y - 19, x + 29, y - 19); linea(x, y - 19, x + 1, y - 9); linea(x + 1, y - 9, x + 29, y - 9); linea(x + 29, y - 19, x + 30, y - 9); linea(x + 30, y - 18, x + 34 + w, y - 8);
+    const hy = y - 24 + ba; linea(x, y - 19, x - 5, hy + 2); linea(x - 5, hy + 1, x - 13, hy + 6); linea(x - 13, hy + 6, x - 12, hy + 10 + m); linea(x - 12, hy + 10 + m, x - 4, hy + 9); linea(x - 4, hy + 9, x + 1, y - 10); linea(x - 5, hy + 1, x - 7, hy - 3); linea(x - 3, hy + 2, x + 2, hy); R.rect(x - 8, hy + 5, x - 7, hy + 6, W[0]); for (let i = 0; i < 3; i++) linea(x + 9 + i * 4, y - 16, x + 8 + i * 4, y - 12, H('#b4c8b8', '#80a090')); }
+  // los copos: se caen hechos polvo cuando levanta el dedo (no fue por eso)
+  for (let k = 0; k < 11; k++) { const x = [104, 138, 160, 188, 214, 240, 122, 202, 150, 228, 252][k], y = [30, 24, 46, 28, 48, 30, 54, 70, 74, 84, 62][k], e = (t - dedo - 0.1 - k * 0.05) / 0.9; if (e <= 0) { const g = Math.sin(t * 1.5 + k) * 0.25; for (let i = 0; i < 3; i++) { const q = i * 1.047 + g, r = k % 3 ? 5 : 6.5; linea(x - Math.cos(q) * r, y - Math.sin(q) * r, x + Math.cos(q) * r, y + Math.sin(q) * r, AZ); } R.disco(x, y, 1.2, AZ[0]); } else if (e < 1.2) for (let i = 0; i < 16; i++) { const Y = y + (hs(i, k, 82) - 0.5) * 11 + e * e * (60 + hs(i, k, 83) * 70); if (Y < 153) R.pset(Math.round(x + (hs(i, k, 84) - 0.5) * (11 + e * 8)), Math.round(Y), AZ[i & 1]); } }
+  // los montones: la tiza sigue la punta del palo; detrás se llenan de pajas
+  const T0 = P6 + 0.12, T1 = TIZ[3] + 0.5, g = tramo(t, T0, T1) * 4, kk = Math.min(3, Math.floor(g)), fr = clamp((g - kk) / 0.88);
+  for (let k = 0; k <= kk; k++) { const hasta = k < kk ? 1 : fr; if (g <= 0) break; let pa = punto6(k, 0); for (let i = 1; i <= 48 * hasta; i++) { const p = punto6(k, i / 48); linea(...pa, ...p); pa = p; }
+    const t0 = T0 + (k + 0.86) * (T1 - T0) / 4, n = Math.round(MH[k] * MW[k] / 17), lle = hasta < 0.98 ? 0 : tramo(t, t0, t0 + 0.55); for (let i = 0; i < n * lle; i++) { const c = (hs(i, k, 85) - 0.5) * 1.8, al = MH[k] * Math.pow(1 - Math.abs(c) ** 2.4, 0.6), X = MX[k] + c * MW[k], Y = YT - 2 - hs(i, k, 86) * (al - 5), q = (hs(i, k, 87) - 0.5) * 2; linea(X - Math.cos(q) * 3, Y - Math.sin(q) * 3, X + Math.cos(q) * 3, Y + Math.sin(q) * 3, i % 3 ? H('#ecd078', '#b89a48') : H('#d0a850', '#96803c')); } }
+  // la tiza y el palo, apoyados cuando termina; la lupa, en la repisa hasta que la coge
+  const dib = t < T1 + 0.12, [tx, ty] = g < 4 ? (g - kk > 0.88 && kk < 3 ? (() => { const p = punto6(kk, 1), q = punto6(kk + 1, 0), e = (g - kk - 0.88) / 0.12; return [lerp(p[0], q[0], e), lerp(p[1], q[1], e) - 4]; })() : punto6(kk, fr)) : punto6(3, 1);
+  const baston = (x0, y0, x1, y1) => { palo(x0, y0, x1, y1, H('#8a5a30', '#dcae70'), 1); const L = Math.hypot(x1 - x0, y1 - y0) || 1, dx = (x1 - x0) / L, dy = (y1 - y0) / L; for (const [r, c] of [[2.6, K], [1.7, hex('#ffffff')]]) for (let i = -4; i <= 0; i++) R.disco(x1 + dx * i, y1 + dy * i, r, c); };
+  if (!dib) baston(249, YR - 1, 246, 82);
+  const vu = suave(tramo(t, dedo + 1.15, lupa)), con = t > lupa, cx = Math.max(24, tx - 17), x = dib ? cx : lerp(225, 182, vu), an = vu > 0 && vu < 1;
+  if (!con) { sombra(158, YR, 9); T.AT.lupa(R, 150, YR - 3, 2, 1); }
+  // la sombra de Atom en la pizarra y él, pequeño, delante
+  for (let j = 0; j < 25; j++) for (let i = -9; i <= 9; i++) if ((i / 9) ** 2 + ((j - 12) / 12) ** 2 < 1) { const X = Math.round(x + 6 + i), Y = YR - 32 + j; if (Y < 144 && X < 312) B[Y * 320 + X] = mz(B[Y * 320 + X], hex('#101c18'), 0.35); }
+  const A = atom(x, YR, t, { dir: an || con ? -1 : 1, pose: dib ? (g < 4 ? 'camina' : 'senala') : an ? 'camina' : con ? 'sostiene' : 'saluda', cara: dib ? 'triste' : con ? 'sonrisa' : 'guino', salto: !dib && !an && !con ? Math.abs(Math.sin(clamp((t - dedo) / 0.35) * 3.14)) * 4 : 0 });
+  if (dib) { baston(A.mano[0], A.mano[1], tx, ty); R.disco(A.mano[0], A.mano[1], 2.2, K); R.disco(A.mano[0], A.mano[1], 1.3, hex('#ffffff')); for (let i = 0; i < 6; i++) { const e = (t * 1.6 + i / 6) % 1; R.pset(Math.round(tx + (hs(i, 9) - 0.5) * 8), Math.round(ty + 3 + e * 26), W[i & 1]); } }
+  if (con) T.AT.lupa(R, Math.round(A.mano[0]), Math.round(A.mano[1]), 2, -1);
+  // el polvo que flota en la luz
+  for (let i = 0; i < 26; i++) { const X = (hs(i, 1, 88) * 250 + t * (3 + hs(i, 2, 88) * 5)) % 250 + 20, Y = 20 + (hs(i, 3, 88) * 120 + Math.sin(t * 0.7 + i) * 9 + 120) % 120; R.pset(Math.round(X), Math.round(Y), mz(R.pget(Math.round(X), Math.round(Y)), hex('#fff8dc'), 0.35 + 0.35 * Math.sin(t * 2 + i * 1.7))); }
 };
 
 // ── 7 ── «the cold drove them out»: la ventisca y las mantas
@@ -193,19 +257,30 @@ const p8 = (t) => {
   for (let k = 0; k < 7; k++) { const e = (t * 0.8 + k / 7) % 1, X = x + 9 + Math.sin(e * 9 + k) * 2, Y = y - 2 - e * (y - 136); if (Y > 135) { R.pset(Math.round(X), Math.round(Y), hex('#e8f8ff')); if (k % 2) R.pset(Math.round(X) + 1, Math.round(Y), hex('#a8d8ec')); } }
 };
 
-// ── 9 ── el tubo abierto: del verde al ocre; el termómetro quieto y el frasco que se vacía
+// ── 9 ── el tubo abierto: del verde al ocre; el termómetro quieto y la probeta que se vacía
 const cambia = b(0.612), agua9 = b(0.635);
-const doble = (def, x, y, t, o, extra) => T.AT.escalado(R, () => { const r = R.actor(def, 20, 50, t, o); extra?.(r); }, 60, 56, x - 27 * 2, y - 50 * 2, 2);
 const p9 = (t) => {
-  const v = suave(tramo(t, cambia, cambia + 1.15)), lx = lerp(76, 90, tramo(t, P9, cambia)) + v * 142, O = { encuadre: 'balsa', camara: 'cerca', lupa: [Math.round(lx), 108] }; T.lago(R, t, O);
-  const veT = t < cambia, veA = t >= cambia;
-  // él: el termómetro, siempre igual
-  doble(EL.cientificoVG, 112, 110, t, { dir: 1, sostiene: [38, 38], habla: veT && Math.sin(t * 9) > 0, sonrisa: !veT }, (r) => { const [x, y] = r.mano; R.rect(x - 1, y - 16, x + 3, y + 1, K); R.rect(x, y - 15, x + 2, y, hex('#f4f8ff')); R.rect(x + 1, y - 8, x + 1, y, hex('#e03a3a')); R.disco(x + 1, y + 2, 2.6, K); R.disco(x + 1, y + 2, 1.8, hex('#e03a3a')); for (let k = 0; k < 4; k++) R.pset(x + 2, y - 13 + k * 3, K); });
-  // ella: el frasco de agua, que baja
-  const n = 1 - 0.8 * suave(tramo(t, agua9 - 0.2, P10 - 0.15)); doble(EL.cientificaVG, 184, 110, t, { dir: -1, sostiene: [18, 38], habla: veA && Math.sin(t * 9) > 0, sorpresa: false }, (r) => { const [x, y] = r.mano; R.rect(x - 7, y - 11, x + 1, y + 2, K); R.rect(x - 6, y - 10, x, y + 1, hex('#dcecf4')); const h1 = Math.round(11 * n); for (let j = 0; j < h1; j++) R.rect(x - 6, y + 1 - j, x, y + 1 - j, hex(j === h1 - 1 ? '#a8e4ff' : '#3a9ad8')); R.rect(x - 8, y - 12, x + 2, y - 11, K); R.pset(x - 5, y - 8, hex('#ffffff')); });
+  const v = suave(tramo(t, cambia, cambia + 1.15)), lx = lerp(60, 72, tramo(t, P9, cambia)) + v * 174, O = { encuadre: 'balsa', camara: 'cerca', lupa: [Math.round(lx), 108] }; T.lago(R, t, O);
+  const veT = t < cambia, G = hex('#eef6fa');
+  // los dos, de pie detrás de la mesa, cada uno junto a lo suyo
+  const h1 = act(EL.cientificoVG, 101, 97, t, { dir: 1, sostiene: [125, veT ? 77 + Math.round(Math.sin(t * 7)) : 90], habla: veT && Math.sin(t * 9) > 0, sonrisa: !veT });
+  const h2 = act(EL.cientificaVG, 208, 97, t, { dir: -1, sostiene: [199, veT ? 90 : 77 + Math.round(Math.sin(t * 7))], habla: !veT && Math.sin(t * 9) > 0, triste: t > agua9 + 0.7 });
+  // el estante de madera, apoyado en la mesa por detrás del tubo
+  const MA = H('#4a2c16', '#7a5028', '#a87840', '#d0a464', '#ecc890'); for (let y = 84; y < 96; y++) for (let x = 124; x <= 200; x++) R.pset(x, y, y === 84 || x === 124 || x === 200 || y === 89 ? K : y < 89 ? ton(MA, 3 + (R.vnoise(x * 0.07, y * 0.9) - 0.5) * 2.2, x, y) : ton(MA, 1 + (R.vnoise(x * 0.07, y * 0.9) - 0.5) * 1.6, x, y));
+  // el termómetro: la tabla, el tubo de cristal, las marcas y la columna roja, que ni se inmuta
+  R.rect(131, 33, 149, 84, K); for (let y = 34; y <= 83; y++) for (let x = 132; x <= 148; x++) R.pset(x, y, ton(H('#c8b890', '#e4d8b4', '#f6eed4', '#ffffff'), 2.2 - (x - 132) * 0.07 + (hs(x, y, 5) - 0.5) * 0.7, x, y)); R.disco(140, 36, 1, hex('#8a94a0'));
+  for (let k = 0; k < 12; k++) R.rect(k % 3 ? 144 : 143, 42 + k * 3, 147, 42 + k * 3, hex('#5a4c40')); for (let y = 39; y <= 75; y++) { R.pset(137, y, K); R.pset(143, y, K); for (let x = 138; x <= 142; x++) R.pset(x, y, y === 39 ? K : x === 138 ? hex('#ffffff') : hex('#cfe0ea')); } R.rect(139, 56, 141, 76, hex('#e03a3a')); R.rect(139, 56, 139, 76, hex('#ff8a7a')); R.disco(140, 77, 5, K); R.disco(140, 77, 4, hex('#d42e30')); R.disco(138.6, 75.6, 1.3, hex('#ff9a8c'));
+  if (veT) { const p = clamp(1 - Math.abs((t * 1.1) % 2 - 1) * 1.4); for (const d of [-1, 1]) for (let i = 0; i < 3; i++) R.pset(140 + d * (12 + i), 56 + (d > 0 ? i : -i) * 0, mz(R.pget(140 + d * (12 + i), 56), hex('#ff6a5a'), p)); }
+  // la probeta: el agua baja, deja sus marcas en el cristal y se va en vapor
+  const n = 1 - 0.84 * suave(tramo(t, agua9 - 0.2, P10 - 0.25)), x0 = 164, x1 = 192, y0 = 38, y1 = 82, yA = Math.round(lerp(y1, y0 + 6, n)), AG = H('#1c5c9c', '#2c7cc0', '#4aa0dc', '#8ad0f4');
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const bo = x === x0 || x === x1 || y === y1, ol = yA + Math.round(Math.sin(x * 0.6 + t * 6) * 0.7); if (bo) R.pset(x, y, K); else if (y >= ol) R.pset(x, y, y === ol ? hex('#d4f2ff') : ton(AG, 2.3 - (x - x0) / 14 + Math.sin(y * 0.4 + t * 3 + x * 0.2) * 0.35, x, y)); else { const q = R.pget(x, y), marca = y > y0 + 6 && (y - y0) % 7 === 0 && by(x, y) < 0.7; R.pset(x, y, mz(q, G, marca ? 0.9 : 0.66)); } }
+  R.rect(x0 + 2, y0 + 2, x0 + 3, y1 - 4, hex('#ffffff')); R.rect(x1 - 3, y0 + 4, x1 - 3, y1 - 8, mz(R.pget(x1 - 3, y1 - 9), hex('#ffffff'), 0.5)); for (let k = 0; k < 10; k++) R.rect(x1 - (k % 2 ? 6 : 9), y0 + 7 + k * 3.5 | 0, x1 - 1, y0 + 7 + k * 3.5 | 0, hex('#34506a'));
+  R.rect(x0 - 3, y0 - 1, x1 + 3, y0 + 1, K); R.rect(x0 - 2, y0, x1 + 2, y0, hex('#ffffff')); R.rect(x0 - 5, 82, x1 + 5, 84, K); R.rect(x0 - 4, 83, x1 + 4, 83, hex('#9cb4c8'));
+  for (let i = 0; i < 5; i++) { const e = (t * 0.9 + i / 5) % 1, X = 170 + i * 4 + Math.sin(e * 7 + i) * 2, Y = yA - 2 - e * 26; if (t > agua9 - 0.2) for (let q = 0; q < 3; q++) R.pset(Math.round(X + Math.sin(q + e * 6)), Math.round(Y - q), mz(R.pget(Math.round(X), Math.round(Y - q)), hex('#ffffff'), 0.8 * (1 - e))); const X2 = Math.round(168 + i * 5), Y2 = Math.round(y1 - 2 - e * (y1 - yA - 3)); if (Y2 > yA + 1) R.pset(X2, Y2, hex('#bfe8ff')); }
+  for (const h of [h1, h2]) { R.disco(h.mano[0], h.mano[1], 2.3, K); R.disco(h.mano[0], h.mano[1], 1.4, hex('#f6c290')); }
   const d = T.lagoDelante(R, t, O), m = d?.mango ?? [lx + 30, 138];
   atom(m[0] + 9, 143, t, { dir: -1, pose: v > 0 && v < 1 ? 'camina' : 'sostiene', cara: v >= 0.6 ? 'sorpresa' : 'sonrisa' });
-  T.c_gagVG; { const A = m; R.disco(A[0], A[1], 2.4, K); R.disco(A[0], A[1], 1.5, hex('#ffffff')); }
+  R.disco(m[0], m[1], 2.4, K); R.disco(m[0], m[1], 1.5, hex('#ffffff'));
 };
 
 // ── 10 ── siglo a siglo: la nube pasa de largo y Atom corre detrás con el cubo
@@ -219,25 +294,50 @@ const p10 = (t) => {
 };
 
 // ── 11 ── la guadaña y el cesto
-const corta1 = b(0.867), corta2 = b(0.925), pajaF = b(0.965);
-// el cesto de mimbre, grande, que gira (an) alrededor del asa
-const cesto = (x, y, an) => { const M = H('#5a3a1c', '#8a5c2c', '#b8864a', '#dcb070', '#f0d098'), ca = Math.cos(an), sa = Math.sin(an); for (let j = -17; j <= 17; j++) for (let i = -19; i <= 19; i++) { const p = ca * i + sa * j, q = -sa * i + ca * j, w = 13.5 - (q + 9) * 0.22; if (q < -9 || q > 9 || Math.abs(p) > w) continue; const bo = Math.abs(p) > w - 1.2 || q > 7.9 || q < -7.9, fi = Math.floor((q + 9) / 3), co = Math.floor((p + 30 + (fi & 1) * 2) / 4); R.pset(Math.round(x + i), Math.round(y + j), bo ? K : q < -4.6 ? M[q < -6.4 ? 3 : 0] : M[((fi + co) & 1 ? 1 : 3) + (p < -5 ? 1 : p > 7 ? -1 : 0)]); } };
+const corta1 = b(0.867), corta2 = b(0.922), pajaF = b(0.944);
+// el cesto de mimbre (s, su tamaño), que gira (an) alrededor del asa
+const cesto = (x, y, an, s = 1) => { const M = H('#5a3a1c', '#8a5c2c', '#b8864a', '#dcb070', '#f0d098'), ca = Math.cos(an), sa = Math.sin(an), L = Math.ceil(20 * s); for (let j = -L; j <= L; j++) for (let i = -L; i <= L; i++) { const p = (ca * i + sa * j) / s, q = (-sa * i + ca * j) / s, w = 13.5 - (q + 9) * 0.22, e = 1.05 / s; if (q < -9 || q > 9 || Math.abs(p) > w) continue; const bo = Math.abs(p) > w - e || q > 9 - e || q < -9 + e, fi = Math.floor((q + 9) / (3 / Math.min(1, s * 1.3))), co = Math.floor((p + 30 + (fi & 1) * 2) / 4); R.pset(Math.round(x + i), Math.round(y + j), bo ? K : q < -4.6 ? M[q < -6.4 ? 3 : 0] : M[((fi + co) & 1 ? 1 : 3) + (p < -5 ? 1 : p > 7 ? -1 : 0)]); } };
+// el paño de lino tendido en el suelo, con su cenefa y sus pliegues: centro (x, y); TELA guarda los píxeles que ocupa
+const TELA = new Uint8Array(320 * 180), pano = (x, y, t) => { TELA.fill(0); const pon = (X, Y, c) => { R.pset(X, Y, c); TELA[Y * 320 + X] = 1; }; const L = H('#8c8068', '#c4b898', '#e8dfc4', '#fbf6e6'); for (let j = -8; j <= 8; j++) { const a = -34 - j * 0.9 + Math.sin(j * 0.9) * 1.2, z = 34 - j * 0.5 + Math.sin(j * 0.7 + 1) * 1.4; for (let i = Math.round(a); i <= z; i++) { const bo = j === -8 || j === 8 || i === Math.round(a) || i >= z - 1, ce = Math.abs(j) === 6 || Math.abs(i - a - 4) < 1 || Math.abs(z - i - 4) < 1, pl = Math.sin(i * 0.16 + j * 0.35) + Math.sin(i * 0.07 - j * 0.5 + 2); pon(x + i, y + j, bo ? K : ce ? hex((i + j) & 1 ? '#3e6ea0' : '#5c8cbc') : ton(L, 2.3 + pl * 0.55 + (hs(i, j, 91) - 0.5) * 0.5, x + i, y + j)); } } const e = Math.max(0, Math.sin(t * 2.3)) * 3; for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) pon(x + 24 + i, Math.round(y - 8 + j - e * i / 9), j === 0 || i === 8 ? K : L[j === 1 ? 3 : 2]); };
 const APARTE = R.nuevo();
 const p11 = (t) => {
-  const seco = 0.25 + 0.75 * suave(tramo(t, P11, corta2)), O = { encuadre: 'seco', camara: 'cerca', seco, escala: 2 }; T.establo(R, t, O);
+  const seco = 0.25 + 0.75 * suave(tramo(t, P11, corta2)), O = { encuadre: 'seco', camara: 'cerca', seco, escala: 1.4 }; T.establo(R, t, O);
   const sg = t < corta1 - 0.5 ? 0 : t < corta1 + 0.2 ? suave(tramo(t, corta1 - 0.25, corta1 + 0.15)) : t < corta2 + 0.6 ? 1 - suave(tramo(t, corta1 + 0.35, corta2 - 0.3)) + suave(tramo(t, corta2 - 0.05, corta2 + 0.3)) : 1;
-  // el vecino, con su cesto: espera, lo vuelca y no cae más que una paja
-  const vu = suave(tramo(t, pajaF - 0.5, pajaF)); sombra(58, 167, 16);
-  let me = [0, 0]; doble(EL.vecino5VG, 58, 166, t, { dir: 1, sostiene: [38, 38 - vu * 5], triste: t > corta2 }, (r) => { me = r.mano; });
-  cesto(58 - 54 + me[0] * 2 + 9, 66 + me[1] * 2 + 1, vu * 2.75);
-  const O2 = { s: 2, dir: -1, pose: 'sostiene', cara: t > corta2 + 0.2 ? 'triste' : 'normal' }, prev = R.usar(APARTE), m = T.AT.atom(R, 148, 167, t, O2).mano; R.usar(prev);
-  T.c_gagVG(R, m[0], m[1], t, { pieza: 'guadana', escala: 1.7, dir: -1, siega: 0.2 + 0.8 * sg }); atom(148, 167, t, O2);
+  // la vaca flaca espera su heno; cuando cae la paja, vuelve la cara
+  T.c_vaca(R, 74, 153, t, { escala: 1.5, dir: 1, pal: 0, flaca: true, mira: t > pajaF + 0.5 });
+  // el vecino, con su cesto: espera, lo vuelca sobre el paño y no cae más que una paja
+  pano(160, 167, t);
+  const vu = suave(tramo(t, pajaF - 0.45, pajaF)), h1 = act(EL.vecino5VG, 118, 159, t, { dir: 1, sostiene: [137, 149 - vu * 4], triste: t > pajaF, sorpresa: t > pajaF - 0.1 && t < pajaF + 0.4 }), cx = h1.mano[0] + 8, cy = h1.mano[1] - 1;
+  cesto(cx, cy, vu * 2.5, 0.62); R.disco(h1.mano[0], h1.mano[1], 2.3, K); R.disco(h1.mano[0], h1.mano[1], 1.4, hex('#f6c290'));
+  // Atom siega: la guadaña pasa y no encuentra nada
+  const O2 = { dir: -1, pose: 'sostiene', cara: t > corta2 + 0.2 ? 'triste' : 'normal' }, prev = R.usar(APARTE), m = T.AT.atom(R, 224, 165, t, O2).mano; R.usar(prev);
+  T.c_gagVG(R, m[0], m[1], t, { pieza: 'guadana', escala: 1, dir: -1, siega: 0.2 + 0.8 * sg });
+  // la hierba de delante no atraviesa la tela (ni lo que la pisa, como la hoja de la guadaña) ni le tapa la cara a Atom: se
+  // guarda lo pintado en el paño y en la silueta de Atom (menos los pies) y se repone después de la hierba y las pajas del tajo
+  const CX = 204, CY = 132, CW = 44, antes = []; for (let y = CY; y < 161; y++) for (let x = CX; x < CX + CW; x++) antes.push(R.pget(x, y));
+  atom(224, 165, t, O2);
+  const repon = []; antes.forEach((c, i) => { const x = CX + i % CW, y = CY + Math.floor(i / CW), q = R.pget(x, y); if (q !== c) repon.push([x, y, q]); });
+  // (y cinco píxeles por encima del borde de arriba, para que no queden puntas ni flores cortadas)
+  for (let y = 145; y < 178; y++) for (let x = 110; x < 206; x++) if (TELA[y * 320 + x] || TELA[(y + 5) * 320 + x] || TELA[(y + 2) * 320 + x]) repon.push([x, y, R.pget(x, y)]);
   T.establoDelante(R, t, O);
-  pajitas(108, 160, t, corta1, 14, 3, 1.4);
-  for (let i = 0; i < 12; i++) { const e = (t - corta2) / 0.9; if (e > 0 && e < 1) R.disco(104 + (i - 6) * (2 + e * 5), 164 - Math.sin(e * 3.1) * (4 + hs(i, 1) * 9), 1.4 - e, hex(i % 2 ? '#c8b088' : '#94805c')); }
-  // el viento seco se lleva las últimas pajas
-  if (t > corta1 + 0.3) for (let i = 0; i < 9; i++) { const e = ((t - corta1) * 0.42 + hs(i, 51)) % 1, X = -10 + e * 345, Y = 128 + hs(i, 52) * 44 - Math.sin(e * 9 + i) * 7, q = t * 7 + i; R.linea(X, Y, X + Math.cos(q) * 4, Y + Math.sin(q) * 3, PAJ[2 + i % 4]); }
-  if (t > pajaF) { const e = tramo(t, pajaF, pajaF + 1.3), X = 96 + Math.sin(e * 8) * 9 * (1 - e * 0.5), Y = lerp(148, 171, e), q = Math.sin(e * 8) * 0.8; for (const [o, c] of [[1, K], [0, PAJ[4]]]) for (const w of o ? [-1, 1, 2] : [0]) R.linea(X - Math.cos(q) * 8, Y - Math.sin(q) * 7 + w, X + Math.cos(q) * 8, Y + Math.sin(q) * 7 + w, c); }
+  pajitas(214, 160, t, corta1, 12, 3, 0.8);
+  for (const [x, y, c] of repon) R.pset(x, y, c);
+  // cuatro briznas del borde de abajo asoman por delante de la tela; al secarse se quedan en el ribete
+  for (const [x, l, k] of [[127, 8, 0], [141, 6, 1], [172, 7, 2], [186, 9, 3]]) { const h = l * lerp(1, 0.4, seco), v = Math.sin(t * 1.9 + k * 1.7) * 1.6 * h / 8; R.linea(x, 178, x + v, 178 - h, mz(hex('#3f7a34'), PAJ[1], seco)); R.linea(x + 1, 178, x + 1 + v * 1.4, 179 - h, mz(hex('#8cc850'), PAJ[3], seco)); }
+  // el viento seco se lleva el polvo y las últimas pajas
+  if (t > corta1 + 0.3) for (let i = 0; i < 9; i++) { const e = ((t - corta1) * 0.42 + hs(i, 51)) % 1, X = -10 + e * 345, Y = 128 + hs(i, 52) * 18 - Math.sin(e * 9 + i) * 6, q = t * 7 + i; R.linea(X, Y, X + Math.cos(q) * 3, Y + Math.sin(q) * 2, PAJ[2 + i % 4]); }
+  // la única paja: baja despacio, a vaivenes, con su filo claro y su sombra en el paño
+  if (t > pajaF) { const e = tramo(t, pajaF, pajaF + 1.2), z = 1 - e * 0.8, X = 156 + Math.sin(e * 10) * 8 * z, Y = lerp(150, 167, e), q = Math.sin(e * 10 + 1) * 0.6 * z, C = Math.cos(q), S = Math.sin(q);
+    R.linea(X - 9, Y > 160 ? Y + 3 : 170, X + 11, Y > 160 ? Y + 3 : 170, hex('#8c8068'));
+    // la caña, fina y un poco curva, con su nudo, y la espiga de granos en la punta: primero el contorno y luego el color
+    const pt = (l, w) => [Math.round(X + l * C - w * S), Math.round(Y + l * S + w * C + l * l * 0.012)], caja = (l, w) => { const [px, py] = pt(l, w); for (let v = -1; v <= 1; v++) for (let h = -1; h <= 1; h++) if (!v || !h) R.pset(px + h, py + v, K); };
+    const esp = []; for (let l = 4; l <= 13; l++) for (let w = -1; w <= 1; w++) if (!w || (l > 4 && l < 12)) esp.push([l, w]);
+    for (let l = -11; l <= 5; l++) caja(l, 0); for (const [l, w] of esp) caja(l, w);
+    for (let l = -11; l <= 5; l++) R.pset(...pt(l, 0), l === -4 ? PAJ[1] : l & 3 ? PAJ[4] : PAJ[5]);
+    for (const [l, w] of esp) R.pset(...pt(l, w), w ? ((l + (w > 0 ? 1 : 0)) % 3 ? PAJ[w < 0 ? 5 : 3] : PAJ[1]) : PAJ[l & 1 ? 2 : 4]);
+  }
+  // los cardos secos del primer término, a los lados, que se mecen
+  for (const [x, al, k] of [[7, 46, 0], [18, 30, 1], [300, 34, 2], [312, 50, 3]]) { let px = x, py = 181; const w = (u) => Math.sin(t * 1.6 + k) * 4 * u * u + (k < 2 ? 5 : -5) * u * u, TA = H('#3e2c16', '#7a5c2c', '#b08c48'); for (let i = 1; i <= al; i++) { const u = i / al, X = Math.round(x + w(u)), Y = 181 - i; R.rect(X - 1, Y, X + 2, Y, K); R.rect(X, Y, X + 1, Y, TA[1]); if (i % 9 === 5) { const d = i % 18 === 5 ? 1 : -1; for (let j = 1; j < 8; j++) { R.pset(X + d * j, Y - (j >> 1), TA[1]); R.pset(X + d * j, Y - (j >> 1) + 1, K); } } px = X; py = Y; } R.disco(px + 0.5, py - 2, 4.4, K); R.disco(px + 0.5, py - 2, 3.4, (q, y) => ton(H('#5a3e1c', '#8a642c', '#c09a50'), 1.4 - (y - py) * 0.3, q, y)); for (let i = -4; i <= 4; i++) R.linea(px, py - 4, px + i * 1.3, py - 9 + Math.abs(i) * 0.6, i & 1 ? hex('#d8c08a') : hex('#8a5a6a')); }
 };
 const año = (t) => t < P6 ? 1300 : t < P7 ? null : t < P8 ? 1350 : t < P10 ? 2018 : t < P11 ? Math.round(lerp(1200, 1400, tramo(t, P10, P11 - 0.2))) : 1400;
 const efectos = [[asoma, 'pop'], [cae1, 'papel'], [P2 + 0.4, 'pasos'], [oscuro, 'interruptor'], [vuela, 'boing'], [monta + 0.05, 'golpecito'], [lame, 'chof'], [coge, 'papel'], [nieve, 'viento'], [TIZ[0], 'lapiz'], [TIZ[2], 'lapiz'], [lupa, 'toc'], [P7 + 0.2, 'rafaga'], [P8 + 0.3, 'maquina'], [clava, 'chof'], [arriba + 0.3, 'burbujas'], [cambia, 'brillo'], [P10 + 0.4, 'lluvia'], [corta1, 'whoosh'], [corta2, 'toc'], [pajaF - 0.3, 'golpecito']];

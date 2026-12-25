@@ -21,12 +21,13 @@
 //  6. la iglesia sin techo: en «the wedding» se ven un momento los novios en la puerta; Egede llega y toca el muro;
 //  7. dentro, donde estuvieron los novios: mira la luz, mira el mapa y marca una cruz en el oeste; Atom mira la hierba;
 //  8. GAG 8: Egede señala las montañas de hielo (allí late una luz fantasma) y Atom, detrás, señala el suelo a saltos;
-//     nadie lo mira;
+//     nadie lo mira; el compañero se arrima a Egede cuando este guarda el mapa;
 //  9. lo que imagina: colonos que le saludan en un valle verde; en «until the day he died» se deshacen en vaho;
 // 10. los caballos: uno baja de la barcaza, ve la pared, se da la vuelta y se lleva al soldado; otro mira a Atom;
 // 11. arriba: tres hombres contra el viento; llegan, miran a un lado y a otro, y a uno se le vuela el sombrero;
 // 12. 1829: Graah en el umiak; las remeras reman y él busca con el catalejo a lo largo de los acantilados;
-// 13. la playa vacía: Graah barre la costa y baja el catalejo; Atom levanta una piedra y solo sale un cangrejo;
+// 13. la playa vacía: Graah barre la costa y baja el catalejo; Atom levanta una piedra sobre la cabeza, apoyada
+//     en las dos manos, y solo sale un cangrejo;
 // 14. la maqueta: en «mistake» la luz fantasma del este se apaga; en «both colonies» brillan las dos del oeste (golpe);
 // 15. Atom señala: los dos meridianos y la flecha; la Oriental, solo un poco más a la derecha. Se da una palmada y la
 //     capucha le cae sobre los ojos.
@@ -221,7 +222,8 @@ const p8 = (t) => {
   // la luz fantasma detrás del hielo, donde él la imagina
   const f = suave(t, b(0.665), b(0.71)) * (0.7 + 0.3 * Math.sin(t * 7)); if (f > 0) { for (let y = 46; y < 100; y++) for (let x = 226; x < 291; x++) { const d = Math.hypot(x - 258, y - 67) / 32; if (d < 1 && um(x, y) < (1 - d) * 1.6) pon(x, y, hex('#9ae8ff'), 0.85 * f * (1 - d)); } destello(258, 67, 0.5, hex('#ffffff'), 10); }
   const pt = t > senala8;
-  va(EL.remero2VG, [[P8 - 0.2, 214], [b(0.6), 196]], 161, t, { dir: 1, sorpresa: t > b(0.675), dedo: t > b(0.71), habla: false });
+  // el compañero se acerca a mirar el mapa sin meterse detrás; cuando Egede lo guarda, da unos pasos hasta su lado
+  va(EL.remero2VG, [[P8 - 0.2, 232], [b(0.575), 217], [senala8 + 0.1, 217], [senala8 + 0.75, 198]], 161, t, { dir: t > senala8 + 0.75 ? 1 : -1, sorpresa: t > b(0.675), dedo: t > b(0.71) || (t > b(0.575) + 0.35 && t < senala8 - 0.15), habla: false });
   const e = act(EL.egedeVG, 166, 160, t, { dir: pt ? 1 : t < b(0.575) ? -1 : 1, sostiene: pt ? [186, 140] : true, habla: charla(t, 7), sonrisa: t > b(0.7) });
   if (!pt) gag('mapa', e.mano[0] + (t < b(0.575) ? -8 : 9), e.mano[1] + 9, t, { escala: 0.62, abierto: 1, oeste: 1.6 });
   // el suelo brilla debajo de Atom: las flechas, los saltos, y nadie se vuelve
@@ -319,11 +321,14 @@ const p13 = (t) => {
   if (!nada) gag('catalejo', e.mano[0], e.mano[1] - 1, t, { ang: -0.1 + Math.sin((t - P13) * 2.4) * 0.22 }); else gag('catalejo', e.mano[0], e.mano[1], t, { dir: e.mano[0] < 121 ? -1 : 1, ang: 0.9 });
   act(EL.remera2VG, 166, 156, t, { dir: nada ? -1 : 1, dedo: t > c(0.52) && !nada, brazos: false, habla: nada && charla(t, 6) });
   // Atom levanta la piedra: debajo, un cangrejo que se va
-  const u = suave(t, alza13 - 0.35, alza13), X = 214, r = atom(X, 163, t, { dir: 1, pose: u > 0.1 ? 'brazos' : 'sostiene', cara: t > alza13 + 0.2 ? 'sorpresa' : 'normal' });
+  const u = tramo(t, alza13 - 0.35, alza13), X = 214, arriba = u > 0.5, r = atom(X, 163, t, { dir: 1, pose: arriba ? 'brazos' : 'sostiene', cara: t > alza13 + 0.2 ? 'sorpresa' : 'normal' });
   sombra(X + 21, 163, 9, 0.5);
   const cx = X + 21 + Math.max(0, t - alza13 - 0.35) * 26, cy = 162; if (t > alza13 - 0.2) { const p = Math.floor(t * 12) % 2; for (const s of [-1, 1]) { for (let q = 0; q < 3; q++) { pon(cx + s * (4 + q % 2), cy - 1 + q - p * (q % 2), K); pon(cx + s * 5, cy + q - 1, hex('#c8442a')); } R.rect(RD(cx + s * 6 - 1), RD(cy - 6 - p), RD(cx + s * 6 + 1), RD(cy - 4 - p), K); pon(cx + s * 6, cy - 5 - p, hex('#ff8a5a')); } for (let i = -4; i <= 4; i++) for (let j = -4; j <= 1; j++) { const d = Math.hypot(i / 4.4, (j + 1.5) / 2.9); if (d < 1) pon(cx + i, cy + j, d > 0.75 ? K : hex(j < -2 ? '#ff8a5a' : '#e0522e')); } pon(cx - 1, cy - 5, K); pon(cx + 1, cy - 5, K); }
-  const px = lerp(X + 21, X + 1, u), py = lerp(163, 140, u); for (let j = -10; j <= 0; j++) for (let i = -12; i <= 12; i++) { const d = Math.hypot(i / (11.5 + Math.sin(i) * 0.6), (j + 5) / 5.6); if (d > 1) continue; pon(px + i, py + j, d > 0.86 ? K : hex(j < -7 ? '#b4b8c8' : (i * 3 + j * 5) % 11 === 0 ? '#c0a850' : i < 2 ? '#8a8ea2' : '#5e6276')); }
-  if (t > alza13 + 0.3) { const y = RD(108 - Math.abs(Math.sin(t * 4)) * 2), x = X + 1; R.disco(x, y, 11, K); R.disco(x, y, 10, hex('#ffffff')); for (let k = 0; k < 4; k++) R.rect(x - 2 + (k >> 1), y + 10 + k, x + 2 - (k >> 1), y + 10 + k, k === 3 ? K : hex('#ffffff')); pon(x - 3, y + 11, K); pon(x + 3, y + 11, K); pon(x - 2, y + 12, K); pon(x + 2, y + 12, K); R.icono('?', x - 5, y - 7, hex('#c8442a'), hex('#e8dcd8'), 2); }
+  // la piedra: primero sube pegada a la mano de delante y luego pasa por encima; al final descansa en las dos manos
+  const [mx, my] = [(r.mano1[0] + r.mano[0]) / 2, Math.min(r.mano1[1], r.mano[1])], px = RD(lerp(X + 19, arriba ? mx : X + 1, suave(u, 0.45, 1))), py = RD(lerp(163, arriba ? my : 148, suave(u, 0, 0.55))); for (let j = -10; j <= 0; j++) for (let i = -12; i <= 12; i++) { const d = Math.hypot(i / (11.5 + Math.sin(i) * 0.6), (j + 5) / 5.6); if (d > 1) continue; pon(px + i, py + j, d > 0.86 ? K : hex(j < -7 ? '#b4b8c8' : (i * 3 + j * 5) % 11 === 0 ? '#c0a850' : i < 2 ? '#8a8ea2' : '#5e6276')); }
+  // los guantes, por delante de la piedra
+  for (const [gx, gy] of [r.mano1, r.mano]) { const x = RD(gx), y = RD(gy); R.rect(x - 2, y - 2, x + 1, y + 1, K); R.rect(x - 1, y - 1, x, y, T.C.hielo4); }
+  if (t > alza13 + 0.3) { const y = RD(113 - Math.abs(Math.sin(t * 4)) * 2), x = X + 1; R.disco(x, y, 11, K); R.disco(x, y, 10, hex('#ffffff')); for (let k = 0; k < 4; k++) R.rect(x - 2 + (k >> 1), y + 10 + k, x + 2 - (k >> 1), y + 10 + k, k === 3 ? K : hex('#ffffff')); pon(x - 3, y + 11, K); pon(x + 3, y + 11, K); pon(x - 2, y + 12, K); pon(x + 2, y + 12, K); R.icono('?', x - 5, y - 7, hex('#c8442a'), hex('#e8dcd8'), 2); }
   T.egedeDelante(R, t, o);
 };
 
