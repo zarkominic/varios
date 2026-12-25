@@ -1,4 +1,5 @@
-"""La voz de A con el ritmo y la melodía de B (dicen lo mismo): DTW sobre MFCC y PSOLA de Praat."""
+"""La voz de A con el ritmo y la melodía de B (dicen lo mismo): DTW sobre MFCC y PSOLA de Praat. Así se hizo voces/michael-m1.wav:
+  python3 prosodia.py michael.wav m1.wav michael-m1.wav      (pip install praat-parselmouth soundfile numpy)"""
 import sys,numpy as np,parselmouth as pm
 from parselmouth.praat import call
 A,B,SAL=sys.argv[1:4]
