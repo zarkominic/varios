@@ -21,7 +21,7 @@ const dibujar = (t) => {
   fondoZoom(R, () => T.fiordo(R, t, { encuadre: 'verde', camara: 'general' }), { cx: 160, cy: 104, s: 1.6, tinte: '#2a5a6c', f: 0.05, oscuro: 0.05 });
     halo(R, 160, 60, 70, 50, '#fff0b0', 0.4);
   T.c_barcoN(R, 160, 92, t, { escala: 1.05 });
-  grande(R, EL.erikVG, 120, 232, t, { dir: 1, sonrisa: true }, 5, { canto: '#fff2d0', luz: '#ffe090', dirLuz: 1, f: 0.35 });
+  grande(R, EL.erikVG, 120, 224, t, { dir: 1, sonrisa: true }, 5, { canto: '#fff2d0', luz: '#ffe090', dirLuz: 1, f: 0.35 });
   grado(R, { cx: 160, cy: 90, rx: 110, ry: 140, desde: 0.66, max: 0.45 });
 };
 window.__frame = async (t) => { dibujar(t); R.presentar(); };
