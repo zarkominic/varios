@@ -51,7 +51,16 @@ which parts are known and which are ideas.
 If you had watched that ship set sail in 1410, would you have climbed aboard or stayed home? Tell me in the comments.
 
 Chapters:
-{CAPITULOS_EN}
+0:00 The last news: a wedding
+0:55 Erik the Red and the green land
+1:41 The walrus and the ivory
+2:28 The winter of the cows
+3:16 The sea that rose
+4:01 The first empty colony
+4:46 The last wedding
+5:54 The man who came looking for them
+7:13 What they left behind
+8:00 The church today
 
 Sources: The wedding: Diplomatarium Islandicum III (nos. 597 and 632) and IV (no. 376); Grönlands historiske Mindesmærker
 III · Erik the Red: Saga of Erik the Red; Landnámabók · Walrus ivory: Star et al. (2018); Barrett et al., Quaternary
@@ -93,7 +102,16 @@ Si en 1410 hubieras visto zarpar aquel barco, ¿te habrías subido o te habrías
 comentarios.
 
 Capítulos:
-{CAPITULOS_ES}
+0:00 La última noticia: una boda
+0:55 Erik el Rojo y la tierra verde
+1:41 La morsa y el marfil
+2:28 El invierno de las vacas
+3:16 El mar que subía
+4:01 La primera colonia vacía
+4:46 La última boda
+5:54 El hombre que vino a buscarlos
+7:13 Lo que dejaron
+8:00 La iglesia, hoy
 
 Fuentes: las mismas que en la descripción en inglés.
 
@@ -122,8 +140,32 @@ sintéticas (IA).
 
 ## Shorts
 
-{SHORTS}
+### Short 1 · El gancho
+
+Archivos: `ep60-short1.mp4`, `ep60-short1-es.m4a`, `ep60-short1-miniatura.jpg`, `ep60-short1-en.srt`, `ep60-short1-es.srt`.
+Cuenta la boda de 1408, la última noticia segura de los vikingos de Groenlandia, y acaba en la iglesia vacía.
+
+- **Título EN:** Greenland's Vikings Vanished After a Wedding #Shorts
+- **Título ES:** Los vikingos que desaparecieron tras una boda #Shorts
+- **Descripción EN:** In September 1408, a couple got married in a stone church in Greenland. It is the last certain news we have of the Vikings who had lived there for more than four hundred years. What happened to them? The answer is in the full episode (linked as Related video).
+- **Descripción ES:** En septiembre de 1408, una pareja se casó en una iglesia de piedra de Groenlandia. Es la última noticia segura que tenemos de los vikingos que vivieron allí más de cuatrocientos años. ¿Qué les pasó? La respuesta está en el episodio completo (enlazado como vídeo relacionado).
+- **Hashtags:** #Vikings #Greenland #History #Mystery #AskAtom
+
+### Short 2 · Erik el Rojo y el nombre de Groenlandia
+
+Archivos: `ep60-short2.mp4`, `ep60-short2-es.m4a`, `ep60-short2-miniatura.jpg`, `ep60-short2-en.srt`, `ep60-short2-es.srt`.
+Cuenta cómo un desterrado le puso «tierra verde» a una isla de hielo para que la gente quisiera seguirlo, y lo siguieron.
+
+- **Título EN:** Why a Viking Named an Icy Island Greenland #Shorts
+- **Título ES:** Por qué un vikingo llamó Groenlandia a una isla helada #Shorts
+- **Descripción EN:** Banished from Iceland, Erik the Red found a coast with grass at the heads of its fjords and, according to the saga, gave it a nice name so people would want to follow him. They did. What became of them is in the full episode (linked as Related video).
+- **Descripción ES:** Desterrado de Islandia, Erik el Rojo encontró una costa con hierba al fondo de los fiordos y, según la saga, le puso un nombre bonito para que la gente quisiera seguirlo. Y lo siguieron. Qué fue de ellos está en el episodio completo (enlazado como vídeo relacionado).
+- **Hashtags:** #Vikings #ErikTheRed #Greenland #History #AskAtom
 
 ## Avisos
 
-{AVISOS}
+El control automático ha oído esto distinto de como está escrito (yo no oigo el audio: escúchalo):
+- **Español:** «hacer» (en el párrafo que empieza en 0:05, suena «ser»), «sacarlas en brazos» (párrafo de 2:29), «en barca» (párrafo de 6:20,
+  suena «embarca»).
+- **Inglés:** «Ívar Bárdarson» (párrafo de 4:03), «Thorstein Olafsson» (párrafo de 4:47; hay una pausa de 0,16 s antes de «Olafsson») y
+  «Hans Egede» (párrafo de 5:55).

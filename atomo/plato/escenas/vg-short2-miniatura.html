@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ep60 · short 2 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// VG-SHORT2-MINIATURA · ep60, vertical (cuenta la columna central, x 110–210): Erik el Rojo enorme y, detrás, el fiordo verde entre
+// dos paredes de hielo.
+import * as T from '/atomo/plato/escenas/vg-comun.js';
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+import { fondoZoom, grande, rayos, chispas } from '/atomo/plato/escenas/mini-grande.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+R.recorteTodo?.(true);
+const dibujar = (t) => {
+  fondoZoom(R, () => T.fiordo(R, t, { encuadre: 'verde', camara: 'general' }), { cx: 160, cy: 104, s: 1.6, tinte: '#2a5a6c', f: 0.05, oscuro: 0.05 });
+    halo(R, 160, 60, 70, 50, '#fff0b0', 0.4);
+  T.c_barcoN(R, 160, 92, t, { escala: 1.05 });
+  grande(R, EL.erikVG, 120, 232, t, { dir: 1, sonrisa: true }, 5, { canto: '#fff2d0', luz: '#ffe090', dirLuz: 1, f: 0.35 });
+  grado(R, { cx: 160, cy: 90, rx: 110, ry: 140, desde: 0.66, max: 0.45 });
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>
