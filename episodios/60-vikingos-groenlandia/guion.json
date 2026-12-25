@@ -43,7 +43,7 @@
    "estilo": "pixel",
    "animo": "misterio",
    "golpes": [
-    "promesa+0.7"
+    "promesa+1.1"
    ],
    "empieza_con": "corte desde la escena anterior",
    "termina_con": "",
@@ -186,7 +186,7 @@
    "estilo": "pixel",
    "animo": "suspense",
    "golpes": [
-    "nadie+3.2"
+    "nadie+17.2"
    ],
    "empieza_con": "cartela 1350",
    "termina_con": "",
@@ -255,7 +255,7 @@
    "estilo": "pixel",
    "animo": "intriga",
    "golpes": [
-    "fijate+0.8"
+    "fijate+20.7"
    ],
    "empieza_con": "cartela 1721",
    "termina_con": "",

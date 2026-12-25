@@ -243,7 +243,8 @@ E['vg-vacia'] = ('La colonia vacía', '''// VG-VACIA (frases 12 y 13), cartela �
 //  7. la vuelta: callados, miran atrás; una oveja los despide en la orilla y la niebla se traga las casas;
 //  8. (1360→1390) la familia mira el horizonte: un barco se va, pasan las estaciones y no llega ninguno;
 //  9. (sin año) el estudio: el barco de papel del rey se hunde en su cuenco y en la maqueta se apaga la luz de arriba.''', COMUN + r'''
-const b = (f) => en('nadie', f), c = (f) => en('ultimos', f);
+const AJ_T = {"ultimos": [[0.0, 0.0], [0.045, 0.0334], [0.064, 0.0574], [0.08, 0.0667], [0.097, 0.0886], [0.113, 0.1262], [0.172, 0.1606], [0.198, 0.1856], [0.208, 0.2044], [0.221, 0.2096], [0.24, 0.2284], [0.254, 0.2639], [0.263, 0.2774], [0.276, 0.2889], [0.309, 0.3035], [0.371, 0.3473], [0.444, 0.4234], [0.531, 0.4808], [0.575, 0.5402], [0.602, 0.558], [0.717, 0.6654], [0.757, 0.7154], [0.776, 0.7655], [0.823, 0.8093], [0.839, 0.8291], [0.883, 0.8959], [0.908, 0.9199], [0.953, 0.9407], [0.984, 0.9699], [1.0, 1.0]]}, AJ = (m, x) => { const t = AJ_T[m], n = t.length - 1; if (x <= t[0][0]) return t[0][1] + x - t[0][0]; for (let i = 0; i < n; i++) if (x <= t[i + 1][0]) return t[i][1] + (t[i + 1][1] - t[i][1]) * (x - t[i][0]) / (t[i + 1][0] - t[i][0]); return t[n][1] + x - t[n][0]; };   // estimado → voz real (ajustar-cortes.py)
+const b = (f) => en('nadie', f), c = (f) => en('ultimos', AJ('ultimos', f));
 // los cortes, en la palabra: «when word», «They sent», «Ívar», tras «no one there», «cows and sheep», «trip back»,
 // «And think», «until the king's»
 const P2 = b(0.157), P3 = b(0.437), P4 = b(0.598), P5 = b(0.775), P6 = b(0.93), P7 = c(0.064), P8 = c(0.43), P9 = c(0.757);

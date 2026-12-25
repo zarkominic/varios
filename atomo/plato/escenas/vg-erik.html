@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Erik el Rojo · ep60</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// VG-ERIK (frases 4–5), cartela «985». Diez planos (la barra: 982, 982, 982, 985, 985, 985, 985, 1000, null, 1729):
+// 1. el salón de Islandia: los vecinos le señalan la puerta y Erik recoge su manta y se va;
+// 2. el barco: Erik mira por última vez a Islandia, que se encoge, y se agarra al timón; Atom, mareado en la borda;
+// 3. la proa entre dos paredes de hielo, que se abren como un telón: hierba al fondo;
+// 4. GAG 2: Erik enseña un puñado de hierba como un tesoro y tapa con el pie el trozo de hielo; Atom lo ve todo;
+// 5. la playa: suben familias por la pasarela; la vaca no quiere, Atom la empuja y se cae de bruces;
+// 6. la cubierta en mar gruesa (crónica): la familia arropada, y una oveja se come la punta de la capucha de Atom;
+// 7. la flota desde el acantilado (crónica): once barcos se borran en la niebla y a Atom se le cae la mano;
+// 8. la granja, hacia 1000: levantan un muro de turba, tepe a tepe;
+// 9. el estudio, la maqueta: se enciende la luz de arriba y luego la de abajo; Atom señala la segunda y guiña;
+// 10. siglos después, 1729: los hombres suben por el hielo, miran desde arriba y no hay nadie: los engañó un nombre.
+import * as T from '/atomo/plato/escenas/vg-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { figura, grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+const { E, R, M } = await T.preparar('vg-erik');
+const { tramo, lerp, hex } = R;
+const en = (k, f) => T.momento(M, k, f);
+const K = hex('#1a1424'), BL = hex('#ffffff'), ORO = hex('#ffd76a'), bi = Math.round;
+const ease = (u) => u * u * (3 - 2 * u);
+const mez = (a, b, f) => { let r = 0; for (const s of [0, 8, 16]) r |= (Math.round(((a >>> s) & 255) * (1 - f) + ((b >>> s) & 255) * f) & 255) << s; return (0xff000000 | r) >>> 0; };
+const azar = (a, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
+const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], tr4 = (x, y) => (B4[((y & 3) << 2) | (x & 3)] + 0.5) / 16;
+const voz = (t) => E.energia(t);
+// anda de x0 a x1 entre a y b: [x, ¿anda?]
+const paseo = (t, a, b, x0, x1) => { const u = tramo(t, a, b); return [bi(lerp(x0, x1, u)), u > 0 && u < 1]; };
+// la sombra de contacto: una elipse tramada pegada a los pies
+const sombra = (cx, y, rx = 8, f = 0.42) => { for (let j = -1; j <= 2; j++) for (let i = -rx; i <= rx; i++) { const d = (i / rx) ** 2 + ((j - 0.4) / 2) ** 2; if (d < 1) { const X = bi(cx + i), Y = bi(y + j); if (X >= 0 && X < 320 && Y < 180) R.pset(X, Y, mez(R.pget(X, Y), hex('#0c0e1e'), f * (d > 0.6 ? 0.6 : 1))); } } };
+// un personaje con su sombra, y Atom con su capucha (o.cap 0–1: se la pone; sin ella, 1)
+const pie = (d, x, y, t, o = {}) => { sombra(x + 7, y, o.rx ?? 8, o.fs); return R.actor(d, x, y, t, o); };
+const atom = (x, y, t, o = {}) => { const s = o.s ?? 1.5; if (o.sombra !== false) sombra(x, y, bi(7 * s), o.fs); if (o.cap != null && o.cap < 1) { const r = T.AT.atom(R, x, y, t, { ...o, s }); if (o.cap >= 0) T.c_gagVG(R, r.centro[0], r.centro[1] - 6 * s - (1 - o.cap) * 15, t, { pieza: 'capucha', escala: s, dir: o.dir ?? 1, anda: true, manos: [r.mano1, r.mano] }); return r; } return T.j_atomCapucha(R, x, y, t, { ...o, s }); };
+// un resplandor tramado que se suma
+const brilla = (cx, cy, rx, ry, c, f) => { if (f <= 0) return; for (let y = Math.max(0, Math.floor(cy - ry)); y <= Math.min(179, cy + ry); y++) for (let x = Math.max(0, Math.floor(cx - rx)); x <= Math.min(319, cx + rx); x++) { const g = 1 - Math.hypot((x - cx) / rx, (y - cy) / ry); if (g > 0 && g * f * 1.5 > tr4(x, y) * 0.9) R.pset(x, y, mez(R.pget(x, y), c, Math.min(0.62, g * f))); } };
+// un destello de cuatro puntas
+const destello = (x, y, r, c = BL) => { x = bi(x); y = bi(y); r = bi(r); if (r < 0) return; R.linea(x - r, y, x + r, y, c); R.linea(x, y - r, x, y + r, c); R.pset(x, y, BL); };
+// el bocadillo con un símbolo, que sale con un salto
+const globo = (x, y, icono, u, c = '#c8303a') => { if (u <= 0) return; const e = u < 1 ? Math.sin(u * 2.2) * 1.1 : 1, h = bi(17 * Math.min(1.1, e)), w = bi(9 * Math.min(1.1, e)); if (h < 5) return; const y0 = bi(y - h), X = bi(x);
+  R.rect(X - w + 2, y0, X + w - 2, y - 3, K); R.rect(X - w, y0 + 2, X + w, y - 5, K); R.rect(X - w + 2, y0 + 1, X + w - 2, y - 4, hex('#fbf6e8')); R.rect(X - w + 1, y0 + 2, X + w - 1, y - 5, hex('#fbf6e8')); R.rect(X - w + 2, y - 5, X + w - 2, y - 4, hex('#dcd2bc'));
+  R.rect(X - 2, y - 3, X + 2, y - 3, K); R.rect(X - 1, y - 4, X + 1, y - 3, hex('#dcd2bc')); R.rect(X - 1, y - 2, X + 1, y - 2, K); R.pset(X, y - 2, hex('#dcd2bc')); R.pset(X, y - 1, K); if (h >= 15) R.icono(icono, X - (icono === '!' ? 1 : 2), y0 + 4, hex(c), hex('#e8dcc4')); };
+// un cuervo que vuela
+const cuervo = (x, y, t, k = 0, s = 1) => { x = bi(x); y = bi(y); const a = bi(Math.sin(t * 13 + k) * 3 * s), c = hex('#0e1018'), l = hex('#3a4258'); R.rect(x - 2, y, x + 2 * s, y + s, c); R.linea(x, y, x - 4 * s, y - a, c); R.linea(x, y + 1, x - 4 * s, y - a + 1, c); R.linea(x + 1, y, x + 4 * s, y - a, c); R.linea(x + 1, y + 1, x + 4 * s, y - a + 1, l); R.pset(x + 3 * s, y, hex('#8a8066')); };
+
+const a = (s) => en('erik', s / 18.72), b = (s) => en('barcos', s / 24.48);
+const P2 = a(3.65), P3 = a(8.0), P4 = a(12.15), P5 = b(-0.45), P6 = b(3.8), P7 = b(8.4), P8 = b(12.2), P9 = b(16.0), P10 = b(20.95);
+// el fardo de lana de Erik
+const fardo = (x, y) => { x = bi(x); y = bi(y); R.rect(x - 7, y - 8, x + 7, y, K); R.rect(x - 8, y - 6, x + 8, y - 2, K); for (let i = -7; i <= 7; i++) for (let j = -7; j <= -1; j++) if (Math.abs(i) < 7 || (j > -6 && j < -2)) R.pset(x + i, y + j, hex(i % 4 === 0 ? '#5e2418' : j < -5 ? '#d8785a' : j < -2 ? '#b0482e' : '#8a3420')); R.linea(x - 3, y - 8, x - 3, y - 1, hex('#e8d8b0')); R.linea(x + 3, y - 8, x + 3, y - 1, hex('#e8d8b0')); };
+
+// ── 1 · ya no lo quieren ──
+const p1 = (t) => {
+  const o = { encuadre: 'verde', camara: 'cerca' }; T.fiordo(R, t, o);
+  const echa = a(1.1), coge = a(1.75), va = a(2.05);
+  // Erik: explica, se encoge, recoge su fardo y va a la puerta
+  const [x, an] = paseo(t, va, P2 + 0.2, 112, 42), y = bi(lerp(156, 146, tramo(t, va, P2 + 0.2))), lleva = t > coge + 0.15;
+  if (!lleva) { sombra(101, 157, 9); fardo(101, 157); }
+  const r = pie(EL.erikVG, x, y, t, { dir: t > coge - 0.2 ? -1 : 1, anda: an, triste: t > echa + 0.3, habla: t < echa && Math.sin(t * 8) > 0, brazos: t < echa - 0.2 && t > 1.5, sostiene: lleva || (t > coge - 0.2) ? true : null }); if (lleva) fardo(r.mano[0], r.mano[1] + 5);
+  // los vecinos dan un paso hacia él y le señalan la puerta
+  const [d1] = paseo(t, echa, echa + 0.5, 0, -8);
+  [['islandes1VG', 188], ['islandesa2VG', 212], ['islandes3VG', 236]].forEach(([k, xv], i) => { const m = t > echa + i * 0.22; pie(EL[k], xv + d1, 156 + (i % 2) * 2, t, { dir: -1, anda: t > echa && t < echa + 0.5, enfado: true, dedo: m, habla: !m ? Math.sin(t * 6 + i * 2) > 0.4 : i === 0 && Math.sin(t * 9) > 0 }); });
+  globo(188, 126, '!', tramo(t, echa + 0.1, echa + 0.35) * (1 - tramo(t, a(2.9), a(3.0))));
+  T.fiordoDelante(R, t, o);
+};
+
+// ── 2 · Islandia se encoge ──
+const p2 = (t) => {
+  const o = { encuadre: 'cabo', lejos: ease(tramo(t, P2, P3)) }, g = T.fiordo(R, t, o);
+  const vira = a(6.2), tim = t > vira + 0.2;
+  R.actor(EL.erikVG, 88, g.en(90), t, { dir: t < vira ? -1 : 1, triste: t < vira, sostiene: tim ? g.cana : null, dedo: t > a(4.3) && t < a(5.1) });
+  // un marinero que tira de la escota: se echa atrás y vuelve
+  const ti = Math.sin(t * 2.6), xm = 128 + bi(ti * 2), M = R.actor(EL.remero2VG, xm, g.en(xm), t, { dir: -1, sostiene: [xm - 4, g.en(xm) - 16] }); R.linea(bi(M.mano[0]), bi(M.mano[1]), 106, 84, hex('#c8a870'));
+  // Atom mareado: se tambalea, verdoso, y en cada ola se asoma por la borda
+  const ola = Math.sin(t * 2.2), as = t > a(6.6) && t < a(7.5) ? 1 : 0, xa = 188 + bi(ola * 2) + as * 4, ya = g.en(188) + as * 5, A0 = R.buf.slice();
+  const A = atom(xa, ya, t, { dir: 1, sombra: false, pose: as ? 'sostiene' : 'piensa', cara: 'triste' }), B = R.buf;
+  for (let i = 0; i < 57600; i++) if (B[i] !== A0[i]) { const r = B[i] & 255, gg = (B[i] >> 8) & 255, bb = (B[i] >> 16) & 255; if (r > 200 && gg > 150 && bb < 120) B[i] = mez(B[i], hex('#8cc850'), 0.6); }
+  for (let k = 0; k < 3; k++) { const q = t * 3.4 + k * 2.1, X = bi(A.centro[0] + Math.cos(q) * 13), Y = bi(A.centro[1] - 14 + Math.sin(q) * 3); R.pset(X, Y, ORO); R.pset(X + 1, Y, ORO); R.pset(X - 1, Y, ORO); R.pset(X, Y - 1, ORO); R.pset(X, Y + 1, ORO); }
+  T.fiordoDelante(R, t, o);
+};
+
+// ── 3 · el telón de hielo ──
+const hierba = a(10.34);
+const p3 = (t) => {
+  const o = { encuadre: 'cabo', camara: 'cerca', abre: ease(tramo(t, a(8.3), a(10.6))) }, g = T.fiordo(R, t, o), y = g.en ? g.en(130) : g.suelo;
+  const ve = t > hierba - 0.3; pie(EL.erikVG, 126, y, t, { dir: 1, sorpresa: ve && t < hierba + 0.7, brazos: t > hierba + 0.7, dedo: ve && t < hierba + 0.7, sonrisa: t > hierba + 0.7, salto: t > hierba + 0.7 && t < hierba + 1.5 ? bi(Math.abs(Math.sin((t - hierba) * 8)) * 4) : 0 });
+  const [xa, aa] = paseo(t, P3 + 0.3, a(9.4), 218, 188); atom(xa, y + 3, t, { dir: -1, pose: aa ? 'camina' : ve ? 'brazos' : 'quieto', cara: ve ? 'sorpresa' : 'normal' });
+  T.fiordoDelante(R, t, o);
+};
+
+// ── 4 · el puñado de hierba ──
+const nombra = a(12.72), pisa = a(13.7);
+const p4 = (t) => {
+  const o = { encuadre: 'verde', hielo: false }; T.fiordo(R, t, o); sombra(206, 155, 13); T.c_gagVG(R, 206, 156, t, { pieza: 'hielito', escala: 1.5 }); if (t < pisa) destello(211, 146, 1.5 + 2 * Math.abs(Math.sin(t * 4)));
+  // los vecinos se acercan, encantados
+  const [d, an] = paseo(t, a(14.3), a(16.6), 0, 44), mar = t > a(16.3);
+  pie(EL.islandes3VG, 74 + d, 153, t, { dir: 1, anda: an, sorpresa: !mar && t > nombra + 0.4, sonrisa: mar, habla: mar && Math.sin(t * 7) > 0 });
+  pie(EL.islandes1VG, 96 + d, 157, t, { dir: 1, anda: an, sorpresa: t > nombra + 0.2 && t < a(15), sonrisa: true, brazos: t > a(17.6) });
+  pie(EL.islandesa2VG, 118 + d, 154, t, { dir: 1, anda: an, sorpresa: t > nombra && t < a(14.6), sonrisa: true, dedo: t > a(16.8) });
+  // Erik: levanta la hierba como un tesoro y pone el pie encima del hielo
+  const [x, ae] = paseo(t, pisa, pisa + 0.35, 220, 200), sube = ease(tramo(t, nombra - 0.2, nombra + 0.15)), agit = t > a(16.2) ? bi(Math.sin(t * 7) * 2) : 0;
+  { const cx = x - 7, cy = 130 - sube * 8 + agit - 11; brilla(cx, cy, 30, 25, hex('#fff2a8'), 0.95 * sube); if (sube > 0) for (let k = 0; k < 12; k++) { const q = k / 12 * 6.283 + t * 0.5, l0 = 17, l1 = 17 + (k % 2 ? 5 : 9) * sube * (0.8 + 0.2 * Math.sin(t * 6 + k)); R.linea(bi(cx + Math.cos(q) * l0), bi(cy + Math.sin(q) * l0), bi(cx + Math.cos(q) * l1), bi(cy + Math.sin(q) * l1), hex(k % 2 ? '#fff6c8' : '#ffd84a')); } }
+  const r = pie(EL.erikVG, x, 154, t, { dir: -1, anda: ae, sostiene: [x - 8, 138 - sube * 8 + agit], sonrisa: true, habla: t > a(14.4) && t < a(17.6) && Math.sin(t * 9) > 0 });
+  T.c_gagVG(R, bi(r.mano[0]), bi(r.mano[1]), t, { pieza: 'hierba', escala: 1.5, dir: -1 });
+  if (sube > 0.9) for (let k = 0; k < 3; k++) { const q = (t * 0.9 + k / 3) % 1; destello(r.mano[0] + [-13, 10, -3][k], r.mano[1] + [-10, -14, -25][k], Math.sin(q * Math.PI) * 3, hex('#fff6c0')); }
+  // Atom, detrás, ve el hielo, lo señala, y Erik le hace que no
+  const ve = t > pisa + 0.5, [xa, aa] = paseo(t, pisa + 0.1, pisa + 0.5, 254, 240); atom(xa, 164, t, { dir: -1, pose: aa ? 'camina' : ve && t < a(16.4) ? 'senala' : t > a(16.4) ? 'piensa' : 'quieto', cara: ve && t < a(16.4) ? 'sorpresa' : t > a(17.4) ? 'guino' : 'normal' });
+  globo(240, 128, '?', tramo(t, pisa + 0.6, pisa + 0.85) * (1 - tramo(t, a(16.2), a(16.3))));
+  T.fiordoDelante(R, t, o);
+};
+
+// ── 5 · embarcan ──
+const empuja = b(1.5), arranca = b(2.75);
+// de bruces: se dibuja de pie, se recoge y se vuelca un cuarto de vuelta exacto hacia la izquierda (el píxel queda limpio)
+const deBruces = (x, y, dib) => { const B = R.buf, A = B.slice(); dib(); const L = []; for (let j = Math.max(0, y - 60); j < 180; j++) for (let i = Math.max(0, x - 40); i < Math.min(320, x + 40); i++) { const k = j * 320 + i; if (B[k] !== A[k]) L.push([i - x, j - y, B[k]]); } B.set(A); let m = 0; for (const q of L) m = Math.max(m, -q[0]);
+  for (const [dx, dy, c] of L) { const X = x + dy, Y = y - dx - m; if (X >= 0 && X < 320 && Y >= 0 && Y < 180) B[Y * 320 + X] = c; } };
+const p5 = (t) => {
+  const o = { encuadre: 'playa' }; T.barco(R, t, o);
+  const ram = (u) => [lerp(150, 90, u), lerp(156, 128, u)];
+  // Erik los llama desde cubierta
+  R.actor(EL.erikVG, 50, 128, t, { dir: 1, brazos: Math.sin(t * 5) > -0.2, sonrisa: true, habla: Math.sin(t * 8) > 0 }); R.actor(EL.remeroVG, 16, 128, t, { dir: 1, dedo: t > b(1.4) });
+  T.barcoDelante(R, t, o);
+  // por la pasarela, la familia
+  [['colonaVG', 0.42, 'pan'], ['colonoNinoVG', 0.12, null]].forEach(([k, u0, ces]) => { const u = Math.min(0.9, u0 + tramo(t, P5, P6) * 0.55), [cx, cy] = ram(u); const q = R.actor(EL[k], bi(cx - 7), bi(cy), t, { dir: -1, anda: u < 0.9, sostiene: !!ces, sonrisa: true }); if (ces) T.c_gagVG(R, bi(q.mano[0]), bi(q.mano[1]) + 8, t, { pieza: 'cesta', con: 'pan', escala: 0.8 }); });
+  // la vaca no quiere: el hombre tira, Atom empuja, y de pronto echa a andar
+  const v = ease(tramo(t, arranca, P6 + 0.3)), xv = bi(lerp(204, 172, v) + (t > empuja && t < arranca ? Math.sin(t * 16) * 1 : 0)), tira = t < arranca ? bi(Math.abs(Math.sin(t * 4)) * 2) : 0;
+  const H = pie(EL.colonoVG, bi(xv - 47 - tira), 162, t, { dir: 1, anda: v > 0, sostiene: true, enfado: t < arranca, sonrisa: t > arranca });
+  const V = T.c_vaca(R, xv, 163, t, { dir: -1, pal: 0, anda: v > 0, mira: t < empuja, mastica: t < arranca }); R.linea(bi(H.mano[0]), bi(H.mano[1]), bi(V.boca[0]), bi(V.boca[1]), hex('#d8b878'));
+  const caeA = tramo(t, arranca + 0.1, arranca + 0.4), xa = bi(lerp(lerp(243, 230, tramo(t, P5, empuja)), 232, caeA)), an = t < empuja;
+  if (caeA < 0.6) atom(xa, 169 + bi(caeA * 3), t, { dir: -1, pose: an ? 'camina' : 'senala', cara: caeA > 0 ? 'sorpresa' : t > empuja ? 'triste' : 'normal' });
+  else { sombra(xa - 13, 174, 17, 0.45); deBruces(xa, 175, () => atom(xa, 175, t, { dir: -1, pose: 'brazos', cara: 'sorpresa', sombra: false })); for (let k = 0; k < 8; k++) { const q = tramo(t, arranca + 0.35, arranca + 1.0); if (q < 1) R.disco(xa - 14 + bi((k - 3.5) * 5 * (0.6 + q)), 173 - bi(Math.sin(q * 3.1) * 4 + (k % 3)), 2 * (1 - q) + 0.4, hex(k % 2 ? '#b8a888' : '#94866c')); } }
+};
+
+// ── 6 · la cubierta, en mar gruesa ──
+const muerde = b(6.6);
+const p6 = (t) => {
+  const o = { encuadre: 'flota', camara: 'cerca' }, g = T.fiordo(R, t, o);
+  g.familia.forEach(([x, y], i) => R.actor(EL[['colonoVG', 'colonoNinoVG', 'colonaVG'][i]], bi(x), bi(y), t, { dir: i === 2 ? -1 : 1, triste: i !== 1 && t < b(6.2), sorpresa: i === 1 && t > muerde && t < muerde + 1.2, dedo: i === 1 && t > muerde + 0.1, habla: i === 2 && Math.sin(t * 7) > 0.3, sonrisa: t > b(6.4) }));
+  // la oveja le ha cogido la punta de la capucha: tira ella, tira él
+  const ti = t > muerde ? Math.sin((t - muerde) * 7) * 2.5 : 0, xa = bi(286 - (t > muerde ? 0 : 0) + ti), y = g.en(280) - 4;
+  const Ov = T.c_oveja(R, bi(246 + (t > muerde ? ti * 0.6 : lerp(-8, 0, tramo(t, P6, muerde)))), bi(y + 1), t, { dir: 1, escala: 1.3, anda: t < muerde, bala: false, come: false });
+  const At = atom(xa, bi(y), t, { dir: 1, sombra: false, pose: t > muerde ? 'brazos' : t < b(5.6) ? 'saluda' : 'quieto', cara: t > muerde ? 'sorpresa' : 'sonrisa', caida: t > muerde + 0.2 ? 0.14 + 0.14 * Math.sin(t * 7) : 0 });
+  // la punta de la capucha, estirada desde donde cuelga hasta la boca de la oveja
+  if (t > muerde) { const A = R.buf.slice(), [x0, y0] = T.c_gagVG(R, At.centro[0], At.centro[1] - 6, t, { pieza: 'capucha', escala: 1, dir: 1, caida: 0.14 + 0.14 * Math.sin(t * 7) }).punta; R.buf.set(A); const [x1, y1] = Ov.boca, n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0)) * 2); for (const [c, w] of [[K, 3], [hex('#8e3f22'), 2], [hex('#c86a42'), 1]]) for (let k = 0; k <= n; k++) { const u = k / n; if (w > 2.5 && u < 0.35) continue; R.disco(bi(lerp(x0 - 8, x1, u)), bi(lerp(y0 - 1, y1 + 1, u) + Math.sin(u * Math.PI) * (1.5 - ti * 0.6) - (w < 2 ? 1 : 0)), w * (1 - 0.3 * u), c); } }
+  if (t > muerde) globo(290, 94, '!', tramo(t, muerde, muerde + 0.25) * (1 - tramo(t, muerde + 1.1, muerde + 1.2)));
+  T.fiordoDelante(R, t, o); T.sueno(R, t, 0.6);
+};
+
+// ── 7 · solo llegan catorce ──
+const p7 = (t) => {
+  const o = { encuadre: 'flota', pierde: tramo(t, b(8.7), b(11.5)) }; T.fiordo(R, t, o);
+  const mal = t > b(10.6); pie(EL.islandes3VG, 32, 171, t, { dir: 1, dedo: t < b(10.2), habla: t < b(10.2) && Math.sin(t * 8) > 0, triste: mal });
+  atom(72, 173, t, { dir: 1, pose: mal ? 'quieto' : t < b(9.6) ? 'saluda' : 'senala', cara: mal ? 'triste' : t < b(9.6) ? 'sonrisa' : 'sorpresa' });
+  T.fiordoDelante(R, t, o); T.sueno(R, t, 0.6);
+};
+
+// ── 8 · el muro de turba ──
+const tepe = (x, y, k) => { x = bi(x); y = bi(y); const v = azar(k, 2); R.rect(x, y - 6, x + 9, y, hex('#2e2014')); R.rect(x + 1, y - 5, x + 8, y - 1, hex(v < 0.4 ? '#7a5a38' : '#8a6842')); R.rect(x + 1, y - 5, x + 8, y - 5, hex('#8ab84a')); R.rect(x + 1, y - 4, x + 8, y - 4, hex('#5c8a34')); R.pset(x + 3, y - 6, hex('#9cc85a')); R.pset(x + 7, y - 6, hex('#7aa842')); for (let i = 0; i < 4; i++) R.pset(x + 2 + i * 2, y - 2 + (i % 2), hex('#543a22')); };
+const p8 = (t) => {
+  const o = { encuadre: 'granja' }; T.fiordo(R, t, o);
+  // cuatro hiladas de siete tepes: en la voz se ponen las dos últimas
+  const N = 28, pone = 15 + 13 * tramo(t, P8 + 0.2, b(15.7)), n = Math.floor(pone), f = pone - n, X = (k) => 74 + (k % 7) * 9 + (Math.floor(k / 7) % 2 ? 3 : 0), Y = (k) => 156 - Math.floor(k / 7) * 6;
+  sombra(108, 157, 38, 0.4); for (let k = 0; k < n; k++) tepe(X(k), Y(k), k);
+  // Erik los coloca detrás del muro; el colono se los pasa desde el montón
+  for (let k = 0; k < 5 - Math.floor(4 * tramo(t, P8, P9)); k++) tepe(36 + (k % 2) * 8 - Math.floor(k / 2) * 1, 160 - Math.floor(k / 2) * 6, k + 40);
+  const C0 = [56, 150], k = Math.min(N - 1, n), xe = bi(Math.min(140, X(k) + 12)), alza = Math.sin(f * Math.PI);
+  pie(EL.colonoVG, 50, 163, t, { dir: 1, sostiene: true, anda: false, sonrisa: true }); const D = [64, 148];
+  const Er = pie(EL.erikVG, 146, 159, t, { dir: -1, sostiene: true, dedo: false, habla: t > b(14.2) && Math.sin(t * 8) > 0, sonrisa: true, salto: n >= N ? bi(Math.abs(Math.sin(t * 7)) * 4) : 0 });
+  if (n < N) { const v = ease(f); tepe(lerp(D[0], X(k), v), lerp(D[1], Y(k), v) - Math.sin(v * Math.PI) * 14, k); }
+  // la colona trae agua y un niño corre con el cordero
+  const [xc, ac] = paseo(t, P8, b(14.6), 222, 192); const q = pie(EL.colonaVG, xc, 156, t, { dir: -1, anda: ac, sostiene: true, sonrisa: true }); T.c_gagVG(R, bi(q.mano[0]), bi(q.mano[1]) + 8, t, { pieza: 'cesta', con: 'pan', escala: 0.8 });
+  const [xn, an] = paseo(t, P8 + 0.2, b(15.6), 316, 222); pie(EL.colonoNinoVG, xn, 168, t, { dir: -1, anda: an, sonrisa: true, brazos: !an }); T.c_oveja(R, xn + 32, 169, t, { dir: -1, anda: an, escala: 0.8 });
+  T.fiordoDelante(R, t, o);
+};
+
+// ── 9 · dos luces en la maqueta ──
+const p9 = (t) => {
+  const o = { camara: 'mesa', sin: ['cerebro', 'reloj', 'cesta', 'lupa'] }; T.estudio(R, t, o);
+  const l1 = tramo(t, b(16.2), b(16.6)), l2 = tramo(t, b(17.75), b(18.15)), ojo = t > b(19.3);
+  const m = T.c_groenlandia(R, 176, 170, t, { escala: 1.8, luces: { oeste: l1, este: l2 }, late: ojo ? 'este' : t < b(17.6) && l1 > 0 ? 'oeste' : l2 > 0 ? 'este' : undefined });
+  brilla(m.oeste[0], m.oeste[1] - 2, 16, 14, hex('#ffc060'), 0.45 * l1 * (ojo ? 0.5 : 1)); brilla(m.este[0], m.este[1] - 2, ojo ? 22 : 16, ojo ? 19 : 14, hex('#ffc060'), 0.5 * l2);
+  const [xa, an] = paseo(t, b(16.9), b(17.6), 54, 74), gu = t > b(19.95) && t < b(20.8);
+  atom(xa, 172, t, { s: 2, dir: 1, pose: an ? 'camina' : 'senala', cara: gu ? 'guino' : l2 > 0 ? 'sonrisa' : 'normal', habla: gu ? 0 : voz(t) });
+  if (ojo) { const u = tramo(t, b(19.3), b(19.9)); T.AT.anillo(R, m.este[0], m.este[1] - 3, 15, 12, t, u); }
+  T.estudioDelante(R, t, o);
+};
+
+// ── 10 · a todo el mundo ──
+const p10 = (t) => {
+  const o = { encuadre: 'caballos', camara: 'cerca' }, g = T.egede(R, t, o), Es = g.escalones;
+  const sube = (i, t0) => { const u = tramo(t, t0, t0 + 0.55), [x0, y0] = Es[i], [x1, y1] = Es[i + 1] ?? [276, 96]; return [bi(lerp(x0, x1, u)) - 7, bi(lerp(y0, y1, ease(u)) - Math.sin(u * Math.PI) * 7), u > 0 && u < 1]; };
+  // tres subidas: el primero llega arriba y mira con el catalejo; no hay nadie
+  const t1 = b(21.3), arriba = t1 + 1.3, nada = b(23.1);
+  const [x1, y1, m1] = t < t1 + 0.7 ? sube(2, t1) : [Es[3][0] - 7 + bi(tramo(t, t1 + 0.7, arriba) * 20), Es[3][1], t < arriba];
+  const mira = t > arriba && t < nada, dirM = mira && t > arriba + 0.7 ? -1 : 1;
+  const [x2, y2, m2] = t < b(22.2) ? sube(1, b(21.5)) : (([X, Y, m]) => [X - bi(tramo(t, b(22.5), b(22.9)) * 8), Y, m])(sube(2, b(22.5))), [x3, y3, m3] = sube(0, b(22.0));
+  const [xa, aa] = paseo(t, P10, b(22.0), 62, 90);
+  pie(EL.soldado2VG, x3 + (t < b(22.0) ? 24 : 0), t < b(22.0) ? Es[0][1] : y3, t, { dir: 1, anda: m3 });
+  pie(EL.soldado2VG, x2, y2, t, { dir: 1, anda: m2, triste: t > nada + 0.3, pal: { H: hex('#c8883a'), h: hex('#e8b060') } });
+  const r = pie(EL.soldado1VG, x1, y1, t, { dir: t > nada ? -1 : dirM, anda: m1, sostiene: t > arriba, sorpresa: t > nada && t < nada + 0.6, triste: t > nada + 0.6 }); if (t > arriba) T.c_gagVG(R, bi(r.mano[0]), mira ? bi(y1 - 20) : bi(r.mano[1]), t, { pieza: 'catalejo', dir: t > nada ? -1 : dirM, ang: mira ? Math.sin(t * 2) * 0.1 : 0.6 });
+  globo(x1 + 7, y1 - 34, '?', tramo(t, nada, nada + 0.25));
+  T.egedeDelante(R, t, o);
+  atom(xa, 160, t, { dir: 1, pose: aa ? 'camina' : t > nada ? 'piensa' : 'senala', cara: t > nada + 0.3 ? 'guino' : 'normal' });
+};
+const año = (t) => t < P4 ? 982 : t < P8 ? 985 : t < P9 ? 1000 : t < P10 ? null : 1729;
+const efectos = [[a(1.2), 'golpecito'], [a(2.5), 'pasos'], [P2 + 0.1, 'ola'], [a(6.6), 'burbujas'], [a(8.4), 'avalancha'], [hierba + 0.75, 'pop'], [nombra, 'brillo'], [pisa + 0.3, 'toc'], [P5 + 0.2, 'aldea'], [arranca, 'carro'], [arranca + 0.4, 'chof'],
+  [P6 + 0.1, 'ola'], [muerde, 'boing'], [b(9.0), 'viento'], [b(11.0), 'rafaga'], [b(12.6), 'golpecito'], [b(14.4), 'golpecito'], [b(15.7), 'pop'], [b(16.3), 'interruptor'], [b(17.85), 'interruptor'], [b(19.4), 'brillo'], [b(21.3), 'pasos'], [b(22.0), 'viento']];
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10]], { efectos, cartela: '985', año });
+</script>
+</body>
+</html>

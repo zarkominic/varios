@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El cierre · ep60</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// VG-CIERRE (frases 22–24): calma y emoción. Ocho planos:
+// 1. (2026) dos visitantes suben por el camino hasta la iglesia sin techo; ella entra por la puerta y Atom los sigue;
+// 2. (2026) por dentro: ella mira el fiordo por la ventana del este; un cordero pasta donde estaban los invitados;
+// 3. (2026) la familia abre el portillo y las ovejas salen en fila, con Atom montado en una;
+// 4. (2026) la niña le da hierba a una oveja junto a las piedras viejas; la oveja le quita la flor a Atom;
+// 5. la fiesta de 1408 vuelve, transparente y dorada: el corro gira alrededor de los novios y Atom baila con ellos;
+// 6. (1408) la tarde de la boda, de paseo por el prado; en «a beautiful day» se los lleva el viento, en motas de oro;
+// 7. (1410) la orilla que saluda al barco; uno da un paso con su saco y se queda;
+// 8. al caer la tarde, Atom se quita la capucha, la deja doblada en la piedra y mira a cámara.
+import * as T from '/atomo/plato/escenas/vg-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+const { E, R, M } = await T.preparar('vg-cierre');
+const { tramo, lerp, hex } = R;
+const en = (k, f) => T.momento(M, k, f);
+const K = T.C.k, FIN = E.duracion, RD = Math.round, cl = (v, i = 0, s = 1) => Math.max(i, Math.min(s, v));
+const su = (t, i, f) => { const u = cl((t - i) / (f - i)); return u * u * (3 - 2 * u); };
+const mz = (p, q, u) => { u = cl(u); const f = (d) => RD(((p >> d) & 255) + (((q >> d) & 255) - ((p >> d) & 255)) * u); return (0xff000000 | (f(16) << 16) | (f(8) << 8) | f(0)) >>> 0; };
+const H = (...v) => v.map((q) => hex(q)), charla = (t, v = 7, f = 0) => Math.sin(t * v + f) > 0;
+const hs = (x, y = 0, k = 0) => { const s = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return s - Math.floor(s); };
+const BY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], by = (x, y) => (BY[((y & 3) << 2) | (x & 3)] + 0.5) / 16;
+const pon = (x, y, c, u = 1) => { x = RD(x); y = RD(y); if (x >= 0 && x < 320 && y >= 0 && y < 180) R.pset(x, y, u >= 1 ? c : mz(R.pget(x, y), c, u)); };
+const sombra = (x, y, w = 7, u = 0.36) => { for (let j = -1; j <= 1; j++) for (let i = -w; i <= w; i++) if ((i / w) ** 2 + j * j * 0.45 < 1) pon(x + i, y + j, K, u); };
+const act = (def, x, y, t, o = {}) => { x = RD(x); y = RD(y); if (o.sombra !== false) sombra(x + 7, y + (o.salto ?? 0) * 0, 7); return R.actor(def, x, y, t, o); };
+// Atom, siempre con la capucha de lana; o.al: lo que ha saltado (px)
+const atom = (x, y, t, o = {}) => { x = RD(x); y = RD(y); if (o.sombra !== false) sombra(x, y, 7 * (o.s ?? 1)); return T.j_atomCapucha(R, x, y - RD(o.al ?? 0), t, o); };
+// un camino [[t, x], …]: la x, si anda y hacia dónde
+const ruta = (cam, t, dir = 1) => { let x = cam[0][1], anda = false; for (let k = 1; k < cam.length; k++) { const [t0, x0] = cam[k - 1], [t1, x1] = cam[k]; if (t >= t1) { x = x1; continue; } if (t > t0) { x = lerp(x0, x1, (t - t0) / (t1 - t0)); if (x1 !== x0) { anda = true; dir = Math.sign(x1 - x0); } } break; } return { x: RD(x), anda, dir }; };
+const va = (def, cam, y, t, o = {}) => { const c = ruta(cam, t, o.dir ?? 1), r = act(def, c.x, y, t, { ...o, dir: c.dir, anda: c.anda, dedo: c.anda ? false : o.dedo }); return { ...c, mano: r.mano }; };
+// un trazo grueso con contorno (cañas, palos): [sombra, luz]
+const palo = (x0, y0, x1, y1, C2 = H('#7a5230', '#c89a5e'), g = 1) => { const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 1.5)), L = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / L, ny = (x1 - x0) / L; for (const bo of [1, 0]) for (let i = 0; i <= n; i++) for (let w = -bo; w <= g + bo; w++) pon(x0 + (x1 - x0) * i / n + nx * w, y0 + (y1 - y0) * i / n + ny * w, bo ? K : typeof C2 === 'function' ? C2(i / n, w) : C2[w > 0 ? 0 : 1]); };
+// una flecha de tiza gorda, con su contorno: de (x, y) hacia abajo (d = 1) o hacia arriba (−1), de largo l
+const flecha = (x, y, l, d, c, u = 1) => { const q = []; for (let i = 0; i < l; i++) for (let w = -1; w <= 1; w++) q.push([x + w, y + i * d]); for (let i = 0; i < 7; i++) for (let w = -i; w <= i; w++) q.push([x + w, y + (l + 6 - i) * d]); for (const [a, b] of q) for (const [m, n] of [[-1, 0], [1, 0], [0, 1], [0, -1]]) pon(a + m, b + n, K, u); for (const [a, b] of q) pon(a, b, c, u); };
+const signo = (k, x, y, c, e = 2) => { for (const [i, j] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [-2, 0], [2, 0], [0, -2], [0, 2]]) R.icono(k, x + i, y + j, K, K, e); R.icono(k, x, y, c, K, e); };
+const gotas = (x, y, t, t0, n = 9, k = 0, f = 1) => { const u = (t - t0) / 0.6; if (u <= 0 || u >= 1) return; for (let i = 0; i < n; i++) { const X = x + (hs(i, k, 3) - 0.5) * 34 * u * f, Y = y - (8 + hs(i, k, 4) * 12) * u * 2 * f * (1 - u) ; pon(X, Y, hex(i % 2 ? '#e8fbff' : '#8ad0e8')); pon(X, Y + 1, hex('#4a9ac0')); } };
+// lo que pinta() añade al lienzo, devuelto como lista de píxeles [i, color]; el lienzo queda como estaba
+const aparte = (pinta) => { const an = R.buf.slice(); pinta(); const B = R.buf, L = []; for (let i = 0; i < 57600; i++) if (B[i] !== an[i]) L.push(i, B[i]); B.set(an); return L; };
+const ORO = H('#5e3414', '#96601e', '#d0963a', '#f4c860', '#ffe9a0', '#fffbe0');
+const dora = (c) => { const l = (0.3 * (c & 255) + 0.59 * ((c >> 8) & 255) + 0.11 * ((c >> 16) & 255)) / 255; return ORO[cl(Math.floor(l * 5.4 + 0.9), 0, 5)]; };
+// la fiesta que vuelve: transparente y dorada, con un barrido de luz; u, la fuerza
+const fantasma = (pinta, t, u) => { if (u <= 0) return; const L = aparte(pinta); for (let k = 0; k < L.length; k += 2) { const i = L[k], x = i % 320, y = (i / 320) | 0, c = L[k + 1]; if (u < 1 && by(x, y) > u * 1.25 - (180 - y) * 0.0012) continue; pon(x, y, dora(c), (c === K ? 0.7 : 0.8) + 0.1 * Math.sin(t * 2.6 + x * 0.05 - y * 0.09)); } };
+// se los lleva el viento: se doran y se deshacen en motas hacia la derecha; u 0–1
+const vuela = (pinta, t, u) => { if (u <= 0) { pinta(); return; } if (u >= 1) return; const L = aparte(pinta); for (let k = 0; k < L.length; k += 2) { const i = L[k], x = i % 320, y = (i / 320) | 0, n = hs(x >> 1, y >> 1, 5), p = cl((u * 1.7 - n * 0.5 - (180 - y) * 0.0012 - (1 - x / 320) * 0.35) / 0.9), c = mz(L[k + 1], dora(L[k + 1]), u * 3.2); if (p <= 0) { pon(x, y, c); continue; } if (p >= 1 || hs(x, y, 8) < 0.35 + p * 0.3) continue; { const X = x + p * p * 84 * (0.5 + n), Y = y - p * 34 * hs(x >> 1, y >> 1, 6) + Math.sin(t * 5 + n * 9) * 3 * p, o = 1 - p ** 3; pon(X, Y, ORO[n > 0.6 ? 5 : n > 0.3 ? 4 : 3], o); if (n > 0.75) pon(X + 1, Y, ORO[3], o); } } };
+const nota = (x, y, u, c = ORO[4]) => { const q = cl(Math.min(u * 5, (1 - u) * 3)); if (q <= 0) return; const F = [[0, 0], [1, 0], [0, 1], [1, 1], [2, 0], [2, -1], [2, -2], [2, -3], [2, -4], [3, -4], [4, -3]]; for (const [i, j] of F) for (const [m, n] of [[-1, 0], [1, 0], [0, 1], [0, -1]]) pon(x + i + m, y + j + n, K, q * 0.7); for (const [i, j] of F) pon(x + i, y + j, c, q); };
+
+const AJ_T = {"hoy": [[0.0, 0.0], [0.041, 0.0196], [0.094, 0.0647], [0.127, 0.1069], [0.149, 0.1206], [0.176, 0.149], [0.209, 0.1931], [0.24, 0.2245], [0.27, 0.2696], [0.292, 0.2794], [0.325, 0.3235], [0.338, 0.3314], [0.377, 0.3667], [0.423, 0.403], [0.437, 0.4216], [0.478, 0.5157], [0.502, 0.5334], [0.529, 0.5628], [0.578, 0.5971], [0.611, 0.6383], [0.635, 0.651], [0.642, 0.6618], [0.684, 0.6942], [0.79, 0.7961], [0.81, 0.8255], [0.863, 0.8785], [0.877, 0.8853], [0.933, 0.9363], [0.96, 0.953], [1.0, 1.0]], "finales": [[0.0, -0.0], [0.027, 0.016], [0.087, 0.0729], [0.103, 0.0943], [0.119, 0.1406], [0.146, 0.1583], [0.184, 0.2117], [0.271, 0.2633], [0.298, 0.3042], [0.326, 0.322], [0.374, 0.3452], [0.402, 0.3701], [0.472, 0.4679], [0.518, 0.5017], [0.558, 0.5462], [0.593, 0.5747], [0.713, 0.6654], [0.736, 0.7313], [0.793, 0.7757], [0.822, 0.8202], [0.977, 0.9359], [1.0, 1.0]], "pregunta": [[0.0, -0.0], [0.024, 0.0123], [0.09, 0.0617], [0.168, 0.1482], [0.234, 0.187], [0.282, 0.2205], [0.312, 0.2417], [0.342, 0.2699], [0.396, 0.3387], [0.414, 0.3669], [0.474, 0.4922], [0.554, 0.5257], [0.633, 0.6122], [0.649, 0.6545], [0.686, 0.6915], [0.761, 0.7762], [0.846, 0.8309], [0.915, 0.8909], [0.931, 0.9244], [0.952, 0.9332], [1.0, 1.0]]}, AJ = (m, x) => { const t = AJ_T[m], n = t.length - 1; if (x <= t[0][0]) return t[0][1] + x - t[0][0]; for (let i = 0; i < n; i++) if (x <= t[i + 1][0]) return t[i][1] + (t[i + 1][1] - t[i][1]) * (x - t[i][0]) / (t[i + 1][0] - t[i][0]); return t[n][1] + x - t[n][0]; };   // estimado → voz real (ajustar-cortes.py)
+const a = (f) => en('hoy', AJ('hoy', f)), b = (f) => en('finales', AJ('finales', f)), c = (f) => en('pregunta', AJ('pregunta', f));
+// los cortes, en la palabra: «without a roof», «And not far away», «began raising», «What stays», «endings», «And now let me», «would you»
+const P2 = a(0.27), P3 = a(0.478), P4 = a(0.79), P5 = b(-0.004), P6 = b(0.472), P7 = c(-0.004), P8 = c(0.474);
+
+// ── 1 ── hoy: suben hacia la puerta y ella entra
+const entra = a(0.19);
+const p1 = (t) => {
+  const o = { encuadre: 'fuera', epoca: 'hoy', visitantes: false }; T.iglesia(R, t, o);
+  const u = tramo(t, 0.1, entra), v = tramo(t, entra, entra + 0.8);
+  if (v < 1) { const X = lerp(16, 67, u), Y = lerp(172, 137, u) - v * 5; if (v <= 0) act(EL.visitanteVG, X, Y, t, { dir: 1, anda: true, sonrisa: true }); else { const L = aparte(() => R.actor(EL.visitanteVG, RD(X), RD(Y), t, { dir: 1, anda: true })); for (let k = 0; k < L.length; k += 2) pon(L[k] % 320, (L[k] / 320) | 0, mz(L[k + 1], hex('#262a38'), v), 1 - v * v); } }
+  const v2 = va(EL.visitante2VG, [[0.6, -14], [a(0.17), 38]], RD(lerp(178, 162, tramo(t, 0.6, a(0.17)))), t, { dir: 1, sostiene: t > a(0.19), sonrisa: true });
+  if (t > a(0.19)) { const [mx, my] = v2.mano; R.rect(mx, my - 5, mx + 5, my + 2, K); R.rect(mx + 1, my - 4, mx + 4, my + 1, hex('#8ad0f0')); if (t > a(0.225) && t < a(0.225) + 0.15) for (let k = 0; k < 8; k++) for (let r = 4; r < 9; r++) pon(mx + 3 + Math.cos(k * 0.785) * r, my - 2 + Math.sin(k * 0.785) * r, hex('#ffffff')); }
+  // Atom llega por el prado, se para y señala los muros
+  const r = ruta([[0, 236], [a(0.09), 158]], t, -1), se = t > a(0.13); atom(r.x, 160, t, { dir: r.anda || !se ? -1 : -1, pose: r.anda ? 'camina' : se && t < a(0.22) ? 'senala' : 'saluda', cara: 'sonrisa', habla: 0 });
+  // una oveja que cruza por delante, a lo suyo
+  T.c_oveja(R, lerp(262, 214, tramo(t, 0, P2)), 172, t, { dir: -1, anda: Math.sin(t * 1.3) > -0.4, come: Math.sin(t * 1.3) <= -0.4 });
+  T.iglesiaDelante(R, t, o);
+};
+
+// ── 2 ── la hierba donde estaban los invitados
+const MATAS = [[62, 141, 1], [92, 142, 2], [216, 142, 3], [243, 143, 4], [76, 153, 5], [229, 154, 6], [58, 166, 7], [118, 168, 8], [190, 168, 9], [246, 169, 10]];
+const mataFlor = (x, y, k, t) => { for (let i = -5; i <= 5; i++) { const l = 10 + hs(i, k) * 9 - Math.abs(i), w = Math.sin(t * 2.2 + x * 0.05 + i * 0.3) * 2.2; for (let j = 0; j < l; j++) pon(x + i + w * (j / l) ** 2 + i * 0.05 * j, y - j, H('#3e6a34', '#5a8a42', '#86b656', '#b8dc78')[cl(Math.floor(j / l * 3 + hs(i, k, 2)), 0, 3)]); if (i % 3 === 0) { const X = x + i * 1.2 + w, Y = y - l - 1, F = hex(k % 2 ? '#ffffff' : '#ff9ac8'); for (const [m, n] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) pon(X + m, Y + n, F); pon(X, Y, hex('#ffd34a')); } } };
+const p2 = (t) => {
+  const o = { encuadre: 'dentro', epoca: 'hoy' }; T.iglesia(R, t, o);
+  for (const [x, y, k] of MATAS) if (y < 150) mataFlor(x, y, k, t);
+  const v = va(EL.visitanteVG, [[P2 - 0.3, 100], [a(0.355), 150]], RD(lerp(152, 134, su(t, P2 - 0.3, a(0.355)))), t, { dir: 1, dedo: t > a(0.4), sonrisa: true });
+  for (const [x, y, k] of MATAS) if (y > 150 && y < 160) mataFlor(x, y, k, t);
+  T.c_oveja(R, 206, 160, t, { dir: -1, come: true, escala: 1 });
+  // Atom va de mata en mata; en «guests once stood» se vuelve hacia la hierba y la acaricia
+  const r = ruta([[P2, 74], [a(0.36), 140]], t); atom(r.x, 163, t, { dir: r.anda ? 1 : -1, pose: r.anda ? 'camina' : t > a(0.42) ? 'senala' : 'quieto', cara: t > a(0.42) ? 'sonrisa' : 'sorpresa' });
+  for (const [x, y, k] of MATAS) if (y >= 160) mataFlor(x, y, k, t);
+  // dos mariposas entre las flores
+  for (const k of [0, 1]) { const X = 120 + k * 70 + Math.sin(t * 1.1 + k * 2) * 26, Y = 120 + Math.sin(t * 2.3 + k) * 9, w = Math.sin(t * 16 + k) > 0 ? 2 : 1; for (let i = 1; i <= w; i++) for (const s of [-1, 1]) { pon(X + s * i, Y - i, hex(k ? '#ffffff' : '#ffb03a')); pon(X + s * i, Y - i + 1, hex(k ? '#d0e0ff' : '#e87a2a')); } pon(X, Y, K); }
+  T.iglesiaDelante(R, t, o);
+};
+
+// ── 3 ── las ovejas otra vez
+const abre0 = a(0.5), abre1 = a(0.76), SU = 4;
+const p3 = (t) => {
+  const o = { encuadre: 'hoy', abre: tramo(t, abre0, abre1) }, g = T.vecinos(R, t, o), ab = o.abre;
+  act(EL.ganaderaVG, 84, 156, t, { dir: 1, dedo: ab > 0.3, habla: ab > 0.3 && charla(t), sonrisa: true });
+  act(EL.ganaderoVG, 106, 156, t, { dir: 1, sostiene: ab < 0.34 ? g.tirador : false, sonrisa: true, brazos: ab > 0.5 && charla(t, 5) });
+  act(EL.ganaderaNinaVG, 62, 158, t, { dir: 1, brazos: ab > 0.25, salto: ab > 0.25 ? RD(Math.abs(Math.sin(t * 7)) * 4) : 0, sonrisa: true });
+  const v = g.ovejas[SU], ox = v.x ?? v[0], oy = v.y ?? v[1], M0 = ov0; const lista = ab > M0, j = tramo(ab, M0, M0 + 0.06);
+  atom(lerp(196, ox, j), lerp(160, oy - 8, j) - Math.sin(j * 3.14) * 12, t, { dir: lista ? 1 : -1, sombra: !lista, pose: lista ? 'brazos' : 'saluda', cara: lista && j < 1 ? 'sorpresa' : 'sonrisa', al: lista && j >= 1 && ab < 0.97 ? Math.abs(Math.sin(t * 12)) * 2 : 0 });
+  T.vecinosDelante(R, t, o);
+};
+const ov0 = 0.5;
+
+// ── 4 ── la niña y la oveja, junto a las piedras de los vikingos
+const roba = a(0.9);
+const p4 = (t) => {
+  const o = { encuadre: 'hoy', camara: 'cerca' }, g = T.vecinos(R, t, o);
+  act(EL.ganaderoVG, 88, 158, t, { dir: -1, sostiene: [g.piedra[0] - 2, g.piedra[1] + 6], habla: charla(t) && t < roba, sonrisa: true });
+  const n = act(EL.ganaderaNinaVG, 142, 160, t, { dir: 1, sostiene: true, sonrisa: true, sorpresa: t > roba && t < roba + 0.7, salto: t > roba + 0.7 ? RD(Math.abs(Math.sin(t * 7)) * 3) : 0 }), [mx, my] = n.mano; for (let i = -4; i <= 4; i++) { R.linea(mx + 1, my + 1, mx + 3 + i, my - 9 + Math.abs(i), hex(i % 2 ? '#c8ec78' : '#2e5a28')); if (i % 3 === 0) pon(mx + 3 + i, my - 10 + Math.abs(i), hex('#ffffff')); }
+  const ox = lerp(222, 172, su(t, P4 - 0.3, a(0.85))) + 18 * su(t, a(0.885), roba); const gira = t > a(0.88);
+  const ov = T.c_oveja(R, ox, 161, t, { dir: gira ? 1 : -1, anda: t < a(0.85) || (t > a(0.885) && t < roba), come: false, escala: 1.4, mira: false });
+  const ac = tramo(t, roba + 0.9, roba + 1.5), r = atom(lerp(224, 219, ac), 163, t, { dir: -1, pose: t < roba ? 'sostiene' : t < roba + 0.9 ? 'brazos' : ac < 1 ? 'camina' : 'senala', cara: t < roba ? 'sonrisa' : t < roba + 1 ? 'sorpresa' : 'guino', al: t > roba && t < roba + 0.35 ? Math.sin((t - roba) * 9) * 6 : 0 });
+  const [fx, fy] = t < roba ? [r.mano[0] - 1, r.mano[1] - 2] : [ov.boca[0] - 5, ov.boca[1] + Math.sin(t * 12) * 0.8]; for (let j = 0; j < 5; j++) pon(fx + (t < roba ? 0 : j * 0.8), fy + (t < roba ? -j : -j * 0.3), hex('#3e7a34')); const [qx, qy] = t < roba ? [fx, fy - 7] : [fx + 5, fy - 2]; for (let m = -3; m <= 3; m++) for (let k = -3; k <= 3; k++) { const d = Math.hypot(m, k); if (d < 3.4) pon(qx + m, qy + k, d > 2.6 ? K : d < 1.2 ? hex('#ffe060') : hex((m + k) % 2 ? '#ff7ac0' : '#ffb8dc')); }
+  T.vecinosDelante(R, t, o);
+};
+
+// ── 5 ── la fiesta vuelve, transparente y dorada
+const CORRO = [EL.vecino1VG, EL.vecino2VG, EL.vecino3VG, EL.vecino4VG, EL.vecino5VG, EL.vecino6VG, EL.ninoVG, EL.ancianaVG, EL.ninaVG];
+const p5 = (t) => {
+  const u = su(t, b(0.05), b(0.2)), o = { encuadre: 'dentro', camara: 'cerca', epoca: 'ruina', dorada: u }; T.iglesia(R, t, o);
+  // el suelo se calienta bajo el corro
+  if (u > 0) for (let y = 128; y < 172; y++) for (let x = 60; x < 262; x++) { const d = 1 - Math.hypot((x - 160) / 104, (y - 150) / 24); if (d > 0 && d * u * 0.9 > by(x, y)) pon(x, y, hex('#ffcf6a'), 0.3); }
+  const G = CORRO.map((d, k) => { const q = t * 0.85 + k / CORRO.length * 6.283; return [d, 153 + Math.cos(q) * 78, 147 + Math.sin(q) * 13, -Math.sin(q) >= 0 ? 1 : -1, k]; }).sort((p, q) => p[2] - q[2]);
+  const pinta = (f) => fantasma(() => { for (const [d, x, y, dir, k] of G) if (f(y)) R.actor(d, RD(x), RD(y) - RD(Math.abs(Math.sin(t * 6 + k)) * 3), t, { dir, anda: true, brazos: Math.floor(t * 1.7 + k * 0.5) % 2 === 0, sonrisa: true }); }, t, u);
+  pinta((y) => y < 150);
+  // los novios, en medio, de la mano, dando vueltas
+  const vu = Math.floor(t * 1.4) % 2 ? 1 : -1; fantasma(() => { R.actor(EL.thorsteinVG, 160 - vu * 11 - 7, 151, t, { dir: vu, sostiene: [160, 141], sonrisa: true }); R.actor(EL.sigridVG, 160 + vu * 11 - 7, 151, t, { dir: -vu, sostiene: [160, 141], sonrisa: true }); }, t, u);
+  pinta((y) => y >= 150);
+  // Atom, de verdad y en color, delante: los ve llegar y baila
+  const ba = t > b(0.24), r = atom(ba ? 98 + Math.sin(t * 1.7) * 9 : 92, 171, t, { dir: 1, pose: ba ? 'brazos' : u > 0.1 ? 'senala' : 'piensa', cara: ba ? 'sonrisa' : u > 0.05 ? 'sorpresa' : 'triste', al: ba ? Math.abs(Math.sin(t * 6)) * 4 : 0 });
+  if (u > 0.5) for (let k = 0; k < 6; k++) { const q = (t * 0.32 + k / 6) % 1; nota(74 + k * 34 + Math.sin(t * 2 + k) * 5, 122 - q * 60, q); }
+  if (u > 0) for (let k = 0; k < 40; k++) { const q = (t * (0.1 + hs(k, 1) * 0.12) + hs(k, 2)) % 1; pon(hs(k, 3) * 260 + 30 + Math.sin(t + k) * 6, 170 - q * 130, ORO[3 + (k % 3)], u * Math.sin(q * 3.14)); }
+  T.iglesiaDelante(R, t, o);
+};
+
+// ── 6 ── un día bonito, y el viento
+const sopla = b(0.875);
+const p6 = (t) => {
+  const o = { encuadre: 'playa', camara: 'cerca' }; T.barco(R, t, o);
+  const u = tramo(t, sopla, P7 - 0.25), q = tramo(t, P6 - 0.3, sopla + 0.4);
+  vuela(() => {
+    act(EL.vecino6VG, 208, 140, t, { dir: 1, habla: charla(t), sonrisa: true }); act(EL.vecino1VG, 230, 141, t, { dir: -1, habla: !charla(t), dedo: t > b(0.7), sonrisa: true });
+    act(EL.ancianaVG, 258, 153, t, { dir: -1, sonrisa: true, dedo: charla(t, 4) }); act(EL.ancianoVG, 276, 155, t, { dir: -1, sonrisa: true });
+    const x = lerp(64, 158, q); act(EL.thorsteinVG, x, 160, t, { dir: 1, anda: true, sostiene: [x + 18, 150], sonrisa: true }); act(EL.sigridVG, x + 19, 160, t, { dir: 1, anda: true, sonrisa: true });
+    // la niña corre alrededor con una cinta; el niño va detrás del cordero
+    const nx = lerp(130, 238, (Math.sin(t * 0.95 - 1.1) + 1) / 2), nd = Math.cos(t * 0.95 - 1.1) > 0 ? 1 : -1, n = act(EL.ninaVG, nx, 169, t, { dir: nd, anda: true, sostiene: true, sonrisa: true }); for (let i = 0; i < 26; i++) for (const w of [0, 1]) pon(n.mano[0] - nd * i * 0.9, n.mano[1] - 4 + Math.sin(i * 0.5 - t * 10) * 2.4 + w, hex(w ? '#c83a4a' : '#ff7a80'));
+  }, t, u);
+  // Atom pasea con ellos y se queda solo, con la mano tendida
+  const ax = lerp(30, 122, q), s = t > sopla + 0.45; atom(ax, 163, t, { dir: 1, pose: q < 1 ? 'camina' : 'senala', cara: s ? 'triste' : 'sonrisa' });
+  T.barcoDelante(R, t, o);
+};
+
+// ── 7 ── la orilla que saluda
+const duda = c(0.2), para = c(0.34);
+const p7 = (t) => {
+  const o = { encuadre: 'adios', u: lerp(0.14, 0.6, su(t, P7, P8 + 0.3)), noche: 0 }, g = T.barco(R, t, o), ag = (f) => Math.sin(t * 6 + f) > 0;
+  act(EL.ancianoVG, 16, 153, t, { dir: 1, dedo: ag(0) }); act(EL.vecino2VG, 36, 157, t, { dir: 1, brazos: ag(1.5) }); act(EL.vecino3VG, 56, 152, t, { dir: 1, dedo: ag(3), triste: true });
+  va(EL.ninaVG, [[P7 + 0.2, 150], [c(0.2), 190]], 161, t, { dir: 1, brazos: t > c(0.25), salto: t > c(0.25) ? RD(Math.abs(Math.sin(t * 8)) * 4) : 0 });
+  // el que duda: coge el saco, da unos pasos hacia el barco y se para
+  const d = ruta([[duda, 134], [para, 164]], t), dm = act(EL.vecino5VG, d.x, 154, t, { dir: t > c(0.42) ? -1 : 1, anda: d.anda, sostiene: true, triste: t > para, sorpresa: t < duda }); T.k_bulto(R, dm.mano[0] + (t > c(0.42) ? -2 : 2), dm.mano[1] + 6, 'saco', t);
+  // Atom te lo pregunta a ti y luego señala el barco
+  const s = t > c(0.18); atom(104, 171, t, { s: 2, dir: 1, pose: s ? 'senala' : 'saluda', cara: s ? 'sorpresa' : 'sonrisa', habla: E.energia(t) });
+  T.barcoDelante(R, t, o);
+};
+
+// ── 8 ── la capucha, en la piedra
+const senala = c(0.555), casa = c(0.64), quita = c(0.705), dobla = c(0.79), mira = c(0.835);
+const p8 = (t) => {
+  const o = { encuadre: 'vela', u: lerp(0.9, 0.1, su(t, P8 - 0.4, FIN - 0.4)) }, g = T.barco(R, t, o);
+  // la tarde: el oro baja por el cielo y el prado
+  for (let k = 0; k < 11; k++) T.tinte(R, k * 8, k * 8 + 7, [lerp(116, 255, k / 10), lerp(84, 176, k / 10), lerp(168, 96, k / 10)], lerp(0.3, 0.42, k / 10)); T.tinte(R, 88, 140, [255, 176, 96], 0.2); T.tinte(R, 141, 179, [255, 170, 60], 0.16);
+  // la piedra plana, con su liquen
+  const px = 92, pt = 149, pb = 170; sombra(px, pb, 34, 0.42); for (let y = pt; y <= pb; y++) for (let x = px - 32; x <= px + 32; x++) { const q = (y - pt) / (pb - pt), w = 27 + Math.sin(q * 2.6) * 4.5 + (hs(y, 5) - 0.5) * 2 - (y === pt ? 3 : 0) - (y > pb - 2 ? 3 : 0), e = Math.abs(x - px); if (e > w) continue; const bo = e > w - 1.2 || y === pb || y === pt, tapa = y < pt + 6; let c0 = H('#54505c', '#706c76', '#8e8a90', '#aeaaaa', '#d0c8bc', '#ecdcc0')[cl(Math.floor((tapa ? 3.9 : 2.1 - q * 1.2) + (x - px) / 32 * 0.8 + (hs(x >> 2, y >> 1, 6) - 0.5) * 1.5 + by(x, y) * 0.5), 0, 5)]; if (hs(x >> 2, y >> 2, 9) > 0.86) c0 = hex('#c8a04a'); pon(x, y, bo ? K : c0); }
+  for (let i = -30; i <= 30; i++) if (hs(i, 4) > 0.35) R.linea(px + i, pb + 2, px + i + Math.sin(t * 2 + i) * 1.2, pb - 2 - hs(i, 5) * 5, H('#4a6a30', '#6e8e3c', '#98b04e')[(hs(i, 6) * 3) | 0]);
+  // Atom: señala el barco, señala la granja, se quita la capucha, la dobla en la piedra y te mira
+  const puesta = t < quita, sube = su(t, quita, quita + 0.45), deja = su(t, quita + 0.5, dobla), X = 152, Y = 169, dir = puesta ? (t < casa ? 1 : -1) : t < mira ? -1 : 1;
+  const op = { s: 2, dir, pose: t < senala ? 'quieto' : t < quita - 0.15 ? 'senala' : t < quita + 0.5 ? 'brazos' : t < dobla ? 'senala' : t < mira ? 'quieto' : t < mira + 1.5 ? 'saluda' : 'quieto', cara: t < mira ? (t > casa ? 'normal' : 'sonrisa') : t > c(0.95) && t < c(0.95) + 0.5 ? 'guino' : 'sonrisa', habla: t > mira ? E.energia(t) : 0 };
+  if (puesta) atom(X, Y, t, op); else { sombra(X, Y, 14); const r = T.AT.atom(R, X, Y, t, op); if (t < dobla) { const cx = lerp(r.centro[0], px + 8, deja), cy = lerp(r.centro[1] - 12 - sube * 16, pt - 8, deja) - Math.sin(deja * 3.14) * 8; T.c_gagVG(R, RD(cx), RD(cy), t, { pieza: 'capucha', escala: 2, dir }); } }
+  if (t >= dobla) T.c_gagVG(R, px, pt + 3, t, { pieza: 'capucha', doblada: true, escala: 1.6 });
+  T.barcoDelante(R, t, o);
+};
+
+const año = (t) => t < P5 ? 2026 : t < P6 ? null : t < P7 ? 1408 : t < P8 ? 1410 : null;
+const efectos = [[0.4, 'pajaros'], [1.2, 'pasos'], [a(0.225), 'flash'], [P2 + 0.3, 'viento'], [abre0, 'puerta'], [a(0.56), 'pasos'], [a(0.64), 'boing'], [P4 + 0.4, 'masca'], [roba, 'pop'], [b(0.05), 'brillo'], [b(0.22), 'publico'], [P6 + 0.3, 'pajaros'], [sopla, 'rafaga'], [P7 + 0.2, 'ola'], [duda, 'pasos'], [quita, 'whoosh'], [dobla, 'golpecito'], [mira + 0.6, 'ola']];
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8]], { efectos, año });
+</script>
+</body>
+</html>

@@ -224,7 +224,7 @@ const p10 = (t) => {
   // Egede entra por la puerta, despliega el mapa, mira y señala lejos
   const [ue, ae] = [tramo(t, P10, c(18.3)), t < c(18.3)], y = bi(lerp(121, 158, ue)), mira = t > c(18.5), senala = t > c(20.95);
   if (t > pies) brilla(161, 158, 26, 9, hex('#ffd060'), 0.5 * tramo(t, pies, pies + 0.6) + 0.3 * fu);
-  const Eg = pie(EL.egedeVG, 153, y, t, { dir: senala || (mira && Math.floor((t - c(18.5)) / 0.9) % 2 === 0) || !mira ? 1 : -1, anda: ae, tocado: 'capotain', sostiene: !senala, dedo: senala, habla: senala && Math.sin(t * 8) > 0 });
+  const Eg = pie(EL.egedeVG, 153, y, t, { dir: senala || (mira && Math.floor((t - c(18.5)) / 0.9) % 2 === 0) || !mira ? 1 : -1, anda: ae, sostiene: !senala, dedo: senala, habla: senala && Math.sin(t * 8) > 0 });
   const ab = ease(tramo(t, c(17.6), c(18.4))); if (!senala) T.c_gagVG(R, bi(Eg.mano[0]) + bi((Eg.mano[0] < 160 ? -5 : 5) * ab), bi(Eg.mano[1]) + bi(lerp(3, 11, ab)), t, { pieza: 'mapa', escala: 0.6, abierto: ab, dir: 1 });
   // Atom lo sigue con el farol, ve las huellas y se queda con la boca abierta
   const [xa, aa] = paseo(t, c(16.4), c(18.6), 292, 236), vio = t > pies + 0.7;
