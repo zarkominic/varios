@@ -4,7 +4,7 @@ Uso: python locutar_frases.py <guion.json> <salida> <carpeta_modelos> [--solo id
 
 Sustituye a locutar_escenas.py + preparar_largo.py desde el episodio 3 (ver atomo/plato/VOZ.md):
   1. Cada frase de cada idioma es un clip propio (desde el 37: Supertonic 3 en inglés y ZONOS3-Mini en español; hasta
-     el 36, Kokoro; el motor lo dice guion.json «voces»). Nunca se corta una locución: las pausas
+     el 36, Kokoro; desde el 61, Ming-3.0 en los dos; el motor lo dice guion.json «voces»). Nunca se corta una locución: las pausas
      solo van entre clips. Se locuta el texto «<idioma>_voz» si existe (cifras escritas como se
      dicen); los subtítulos usan el texto original.
   2. Control de cada clip con Whisper: palabras que faltan, sobran o se repiten, y huecos dentro de
@@ -42,6 +42,7 @@ párrafo entero ('parrafo_entero'), el español ya no termina cada párrafo 5–
      ninguna vale, o todas las que valen tienen fallos nuevos, la natural. Nunca más despacio que 14,4 (lo más lento
      que se ha oído) ni más rápido que la natural.
      Si el español ya es más largo que el inglés, va como siempre. La línea de tiempo no cambia (manda el inglés).
+     Con Ming (desde el 61) este paso no va: no tiene mando de velocidad.
   6. Retiempo de la pista ya nivelada (retiempo.py): el silencio que sobra al final de cada párrafo se reparte entre sus
      pausas de oración (hasta 1,1 s) y delante y detrás del párrafo. Las palabras de ese idioma siguen los tiempos
      nuevos y cada subtítulo empieza en su primera palabra (subtitulos.por_palabras), dentro de la norma. linea.json
@@ -119,8 +120,25 @@ def supertonic():
     return _supertonic
 
 # Los motores que no tienen velocidad fiable: cada intento es otra toma (otra semilla), no otra velocidad.
-TOMAS = ('chatterbox', 'zonos3')
+TOMAS = ('chatterbox', 'zonos3', 'ming')
 ZONOS3_CLI = os.path.join(os.path.dirname(os.path.abspath(modelos)), 'zonos3/repo/servers/ggml/build/zonos3-cli')
+
+_ming = None
+def ming(peticion):
+    """Ming-3.0-tts (inclusionAI, MIT), las dos voces desde el 61: un proceso aparte con su venv (ming/obrero.py), que carga el
+    modelo una vez y atiende una petición por línea."""
+    global _ming
+    if _ming is None:
+        d = os.path.join(os.path.dirname(os.path.abspath(modelos)), 'ming')
+        _ming = subprocess.Popen([f'{d}/venv/bin/python', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ming/obrero.py'), d],
+                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=open(f'{salida}/ming.log', 'w'), text=True)
+        if not json.loads(_ming.stdout.readline() or '{}').get('listo'):
+            sys.exit(f'Ming no arrancó: mira {salida}/ming.log')
+    _ming.stdin.write(json.dumps(peticion, ensure_ascii=False) + '\n'); _ming.stdin.flush()
+    r = json.loads(_ming.stdout.readline() or '{"error": "se cerró"}')
+    if not r.get('ok'):
+        raise RuntimeError(f"Ming: {r.get('error')} (mira {salida}/ming.log)")
+    return r
 
 def a_sr(a, sr):
     """Pasa un clip a SR (24 kHz) con un filtro polifásico (44,1 kHz → 24 kHz es 80/147), sin el aliasing de np.interp."""
@@ -219,6 +237,17 @@ def sintetizar(texto, l, vel, ritmo=None):
                 if 'eos_frame=-1' in (r.stderr + r.stdout):
                     raise RuntimeError(f'ZONOS3 no llegó al final del texto (eos_frame=-1): {texto[:60]}…')
                 a, sr = sf.read(f'{d}/z.wav')
+            sf.write(f, recortar(a_sr(a, sr)), SR)
+        a, _ = sf.read(f)
+        return a, f
+    if v.get('motor') == 'ming':
+        # «vel» es el número de toma (la semilla). La versión de la clave cambia si cambian las muestras o el obrero
+        clave = hashlib.sha1(f"ming1|{v['voz']}|{int(vel)}|{texto}{CLAVE_SR}".encode()).hexdigest()[:16]
+        f = f'{CLIPS}/{l}-{clave}.wav'
+        if not os.path.exists(f):
+            with tempfile.TemporaryDirectory() as d:
+                ming({'texto': texto, 'lang': v.get('lang', l), 'voz': v['voz'], 'semilla': 1895 + int(vel), 'salida': f'{d}/m.wav'})
+                a, sr = sf.read(f'{d}/m.wav')
             sf.write(f, recortar(a_sr(a, sr)), SR)
         a, _ = sf.read(f)
         return a, f
@@ -415,7 +444,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sonido_g import que_sonido
 SONIDO = que_sonido(g)
 G_VOZ = SONIDO == 'G' and VOCES[OTRO].get('motor') == 'zonos3'
-if SONIDO == 'G' and not G_VOZ:
+# Ming (desde el 61) no tiene mando de velocidad: de la G lleva solo el retiempo de los silencios (paso 6), no el ritmo (5)
+G_RETIEMPO = G_VOZ or (SONIDO == 'G' and VOCES[OTRO].get('motor') == 'ming')
+if SONIDO == 'G' and not G_RETIEMPO:
     print(f"la G: la voz pausada va con ZONOS3 en el idioma que no es el principal; aquí ({OTRO}: "
           f"{VOCES[OTRO].get('motor', 'kokoro')}) solo cambia la mezcla", flush=True)
 if G_VOZ and (not PARRAFO_ENTERO or VOCES[OTRO].get('ritmo') or VOCES[OTRO].get('ritmo_base')):
@@ -584,7 +615,7 @@ for e in escenas:
             for w, s, x in oidas[l]:
                 palabras[l].append({'p': w, 'i': round(ini + s, 3), 'f': round(ini + x, 3), 'escena': e['id']})
             subtitulos[l].append((ini, ini + len(a) / SR, f[l]))
-        if G_VOZ:
+        if G_RETIEMPO:
             par_g.append({'escena': e['id'], 'n': f['n'], 'ini': ini, 'texto': texto[OTRO], 'sub': f[OTRO], 'd_p': d_p,
                           'a': a_o, 'oid': oid_o, 'prob': prob_o, 'av': av_o, 'vel': vel_o, 'colocados': colocados,
                           'k_col': len(colocados) - 1, 'pal': (p0, len(palabras[OTRO])), 'k_sub': len(subtitulos[OTRO]) - 1,
@@ -697,6 +728,10 @@ if G_VOZ:
         subtitulos[OTRO][p['k_sub']] = (p['ini'], p['ini'] + len(p['a']) / SR, p['sub'])
     palabras[OTRO] = pal
 
+if G_RETIEMPO and not G_VOZ:
+    for p in par_g:
+        p['k_pal'] = p['pal']   # sin tomas nuevas, las palabras se quedan donde estaban
+
 for colocados, n in escenas_col:
     for l in IDIOMAS:
         buf = np.zeros(n)
@@ -722,7 +757,7 @@ for l in IDIOMAS:
     # empezar la siguiente, en los dos idiomas (el usuario lo oyó en el 39 y el 40).
     voz = nivelar_idioma(voz, SR, l)
     sf.write(f'{salida}/voz-{l}.wav', voz, SR)
-    if G_VOZ and l == OTRO:
+    if G_RETIEMPO and l == OTRO:
         # la G: el retiempo de los silencios, sobre la pista ya escrita en 16 bits (como en la muestra del 53)
         from retiempo import retiempo, textos_guion, resumen as resumen_retiempo
         x, _ = sf.read(f'{salida}/voz-{l}.wav', dtype='float64')

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reparto · ep61</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// _REPARTO-CL · hoja estática del reparto del episodio 61 (la tumba de Cleopatra), a escala 1, sobre fondo neutro: una fila
+// por grupo (Cleopatra, Antonio y Octavio; los romanos; Alejandría y los que lo contaron; Kathleen y Egipto hoy; el mar y los expertos). En t = 2, los
+// cuatro principales al triple (figura de mini-chibi.js), sobre un fondo oscuro y otro claro; en t = 3, Cleopatra a ×7, a ×3
+// y a ×1; en t = 4, los cuatro al doble hablando, sosteniendo algo y sonriendo.
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CL as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { hex } from '/atomo/plato/kits/pixel-retro.js';
+import { figura } from '/atomo/plato/escenas/mini-chibi.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const FILAS = [
+  ['cleopatraCL', 'cleopatraVelaCL', 'cleopatraIsisCL', 'irasCL', 'carmionCL', 'antonioCL', 'antonioTunicaCL', 'antonioOsirisCL', 'octavioCL', 'octavioTogaCL', 'octavioLaurelCL', 'egipcioOroCL', 'osirisCL'],
+  ['enviado1CL', 'enviado2CL', 'dolabelaCL', 'legionarioCL', 'centurionCL', 'romano1CL', 'romana2CL', 'romano3CL', 'ninoRomanoCL', 'criado1CL', 'criado2CL', 'mensajeroCL', 'vecino1CL'],
+  ['vecina2CL', 'vecino3CL', 'vecina4CL', 'ninoCL', 'sacerdote1CL', 'sacerdote2CL', 'sacerdotisaCL', 'plutarcoCL', 'estrabonCL', 'historiadorCL', 'cantero1CL', 'cantero2CL'],
+  ['kathleenJovenCL', 'kathleenOficinaCL', 'kathleenCL', 'kathleenCascoCL', 'kathleenHoyCL', 'papaCL', 'hawassCL', 'hawassTeleCL', 'excavador1CL', 'excavador2CL', 'excavadora3CL', 'vecinoHoy1CL', 'vecinoHoy2CL'],
+  ['goddioCL', 'buzoCL', 'ballardCL', 'tecnicaCL', 'experto1CL', 'experta2CL', 'experto3CL', 'periodista1CL', 'periodista2CL'],
+];
+const SUELOS = [34, 69, 104, 139, 174];
+const PRINCIPALES = ['cleopatraCL', 'antonioCL', 'octavioCL', 'kathleenCL'];
+window.__frame = async (t) => {
+  if (t >= 2 && t < 3) {
+    R.rect(0, 0, 319, 89, hex('#1a2436')); R.rect(0, 90, 319, 179, hex('#dfe8ee'));
+    for (const y of [87, 177]) PRINCIPALES.forEach((k, i) => figura(R, EL[k], 17 + i * 79, y, 0, { parpadea: false }, 3));
+    R.presentar(); return;
+  }
+  if (t >= 3 && t < 4) {
+    R.rect(0, 0, 319, 179, hex('#9ab4c4'));
+    figura(R, EL.cleopatraCL, 50, 198, 0, { parpadea: false }, 7); figura(R, EL.cleopatraCL, 200, 176, 0, { parpadea: false }, 3); figura(R, EL.cleopatraCL, 285, 176, 0, { parpadea: false }, 1);
+    R.presentar(); return;
+  }
+  if (t >= 4) {
+    R.rect(0, 0, 319, 179, hex('#b8c8cc'));
+    PRINCIPALES.forEach((k, i) => {
+      figura(R, EL[k], 22 + i * 80, 58, 0, { parpadea: false, habla: true, dedo: true }, 2);
+      figura(R, EL[k], 22 + i * 80, 118, 0, { parpadea: false, sonrisa: true, sostiene: true }, 2);
+      figura(R, EL[k], 22 + i * 80, 177, 0.1, { parpadea: false, sorpresa: true, anda: true, dir: -1 }, 2);
+    });
+    R.presentar(); return;
+  }
+  R.rect(0, 0, 319, 179, hex('#dcd8cc'));
+  FILAS.forEach((fila, f) => fila.forEach((k, i) => R.actor(EL[k], 7 + i * 24, SUELOS[f], 0, { quieto: true, parpadea: false })));
+  for (const y of SUELOS) R.rect(0, y + 1, 319, y + 1, hex('#b8b0a0'));
+  R.presentar();
+};
+window.__listo = true;
+</script>
+</body>
+</html>

@@ -14693,3 +14693,241 @@ export const ELENCO_VG = {
     pal: CLARA({ H: '#8a5a34', h: '#b07c4c', J: '#f6f0e0', j: '#ccc2aa', Q: '#a87a54', q: '#7e583a', C: '#7a92aa', c: '#586e86', W: '#e8dcc0', G: '#4a3a3a', O: '#d0b070', L: '#4a2e1c' }) },
 };
 Object.assign(ELENCO_CHIBI, ELENCO_VG);
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// Episodio 61 · La tumba perdida de Cleopatra
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Object.assign(TOCADOS, {
+  // la diadema de oro con la cobra y las cintas de turquesa (O oro, Y brillo, A turquesa): Cleopatra, más rica que la del 8
+  diademaCL: [[
+    '...........kkk.',
+    '...........kYOk',
+    '...........kOk.',
+    'kkkkkkkkkkkkOk.',
+    'kOYOAOYOAOYOOk.',
+    '.kkkkkkkkkkkk..',
+  ], 0],
+  // la corona de Isis: el disco del sol (R/r) entre los dos cuernos de oro (O), sobre la diadema
+  isisCL: [[
+    '..kk......kk...',
+    '.kOk.kkkk.kOk..',
+    '.kOkkRRRRkkOk..',
+    '.kOOkRrRRkOOk..',
+    '..kOOkRRkOOk...',
+    '...kOOOOOOk....',
+    'kkkkkkkkkkkkkk.',
+    'kOYOAOYOAOYOOk.',
+    '.kkkkkkkkkkkk..',
+  ], -4],
+  // la corona atef de Osiris: la mitra blanca (W, w) con las dos plumas verdes (V) y la bola de oro
+  atefCL: [[
+    '......kk.......',
+    '.....kOOk......',
+    '..kkkWWWWkkk...',
+    '.kVVkWWwWkVVk..',
+    '.kVvkWWwWkVvk..',
+    '.kVVkWWwWkVVk..',
+    '..kVkWWWWkVk...',
+    '..kOOOOOOOOOk..',
+    '...kkkkkkkkk...',
+  ], -7],
+});
+// el vestido de reina: el collar ancho de oro y turquesa (O, A, Y), el lino blanco plisado (T, t), el cinturón de oro con la
+// caída de delante (R) y los brazaletes
+const CUERPO_REINA_CL = [
+  '...kOAOYOAOk...',
+  '..kAOYOAOYOAk..',
+  '.kSkOAOYOAOkSk.',
+  '.kOkTTOAOTTkOk.',
+  '.kSkTTTTTTTkSk.',
+  '.kOkYOOROOYkOk.',
+  '..kkTtTRTtTkk..',
+  '...kTtTRTtTk...',
+  '..kTTtTRTtTTk..',
+  '..kTtTTRTTtTk..',
+  '..kTtTTOTTtTk..',
+  '..kOOOOOOOOOk..',
+  '...kkLkkkLkk...',
+];
+// la coraza romana de general: el bronce moldeado (Q, q), la banda de oro, las tiras del faldón y la capa que asoma (M)
+const CUERPO_CORAZA_CL = [
+  '..kkMMMMMMMkk..',
+  '.kMMQQQQQQQMMk.',
+  '.kSkQqQQQqQkSk.',
+  '.kSkQQQQQQQkSk.',
+  '.kSkqQQqQQqkSk.',
+  '.kskOOOYOOOksk.',
+  '..kkZQZQZQZkk..',
+  '...kZQZQZQZk...',
+  '...kZzZzZzZk...',
+  '...kkkkkkkkk...',
+  '....kSk.kSk....',
+  '...kLLk.kLLk...',
+  '...kLLk.kLLk...',
+];
+// la túnica momiforme de Osiris: el lino blanco cruzado, el collar y las manos juntas con el cayado
+const CUERPO_OSIRIS_CL = parche(CUERPO_TUNICA_LARGA, [[4, 0, 'OAOAOAO'], [4, 1, 'AOAOAOA'], [5, 4, 'SSSSS'], [5, 5, 'OOOOO']]);
+// la capa por detrás, con letras propias (M, m) para no llevarse el color de la coraza
+const capaCL = (c) => c.cuerpo.rej(CAPA_IN, -1, 1, { ...c.pal, C: c.pal.M, c: c.pal.m, R: c.pal.m });
+// el cayado y el flagelo cruzados de Osiris
+const cayadoCL = (c) => { if (manoLibre(c)) { c.cuerpo.rej(['.kkk.', 'kOOOk', 'kOkOk', '.k.kO', '...kO', '...kA', '...kO', '...kA', '...kO'], 12, -3, c.pal); } };
+// las primeras canas de Kathleen, en la sien
+const canasCL = (c) => { c.cab.px(4, 3, hex('#b8b0b4')); c.cab.px(3, 5, hex('#b8b0b4')); c.cab.px(3, 6, hex('#a8a0a6')); };
+export const ELENCO_CL = {
+  // ── Cleopatra ──
+  // la reina: la peluca negra con flequillo, la diadema de oro con la cobra, el ojo pintado, el collar ancho y el lino blanco
+  cleopatraCL: { ...B20, cab: CAB_EGIPCIA, cuerpo: CUERPO_REINA_CL, tocado: 'diademaCL', kohl: true, ceja: hex('#14101a'), mejillas: [[6, 8], [12, 8]],
+    pal: OLIVA({ H: '#1c1626', h: '#40365a', O: '#f0b838', Y: '#ffe890', A: '#2aa8a0', T: '#f8f2e4', t: '#cfc4ac', R: '#2a5ab0', L: '#c89a3a' }) },
+  // la reina sin corona, los últimos días en la tumba: el mismo vestido con un manto azul oscuro
+  cleopatraVelaCL: { ...B20, cab: CAB_EGIPCIA, cuerpo: CUERPO_REINA_CL, detras: capaCL, kohl: true, ceja: hex('#14101a'),
+    pal: OLIVA({ H: '#1c1626', h: '#40365a', O: '#f0b838', Y: '#ffe890', A: '#2aa8a0', T: '#e8e0d0', t: '#b8ac98', R: '#2a5ab0', M: '#2c3a6a', m: '#1e2848', L: '#c89a3a' }) },
+  // vestida de Isis (el sueño): el disco entre los cuernos y el vestido verde azulado
+  cleopatraIsisCL: { ...B20, cab: CAB_EGIPCIA, cuerpo: CUERPO_REINA_CL, tocado: 'isisCL', kohl: true, ceja: hex('#14101a'), mejillas: [[6, 8], [12, 8]],
+    pal: OLIVA({ H: '#1c1626', h: '#40365a', O: '#f0b838', Y: '#ffe890', A: '#2aa8a0', R: '#e0502a', r: '#ff9060', T: '#3a8a94', t: '#286670', L: '#c89a3a' }) },
+  // las dos sirvientas: Iras, lino crema y cinta roja; Carmión, mayor, lino azul claro
+  irasCL: { ...B20, cab: CAB_EGIPCIA, cuerpo: CUERPO_EGIPCIA, kohl: true, ceja: hex('#14101a'), mejillas: [[6, 8], [12, 8]],
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', T: '#f0e4c8', t: '#c8b890', Y: '#c8483a', O: '#e8c060', L: '#8a5a30' }) },
+  carmionCL: { ...B20, cab: CAB_EGIPCIA, cuerpo: CUERPO_EGIPCIA, kohl: true, ceja: hex('#3a3046'), delante: arrugasDC,
+    pal: MORENA({ H: '#3a3040', h: '#6a5e74', T: '#a8c8d8', t: '#7a9cb0', Y: '#3a6a9a', O: '#e8c060', L: '#8a5a30' }) },
+  // ── Marco Antonio ──
+  // de general: el pelo castaño rizado, la coraza de bronce y la capa roja
+  antonioCL: { ...B20, cab: CAB_RIZOS, cuerpo: CUERPO_CORAZA_CL, detras: capaCL, ceja: hex('#3a2212'),
+    pal: OLIVA({ H: '#5a3820', h: '#865a34', Q: '#d09a48', q: '#9a6a2a', M: '#c8303a', m: '#8e1e2a', O: '#f0c850', Y: '#fff0a8', Z: '#c8303a', z: '#8e1e2a', L: '#6a4020' }) },
+  // en casa y en la subida: la túnica clara con la franja y la capa roja por encima
+  antonioTunicaCL: { ...B20, cab: CAB_RIZOS, cuerpo: CUERPO_TOGA, ceja: hex('#3a2212'),
+    pal: OLIVA({ H: '#5a3820', h: '#865a34', T: '#f0e6d0', t: '#c4b594', A: '#c8303a', L: '#6a4020' }) },
+  // de Osiris (el sueño): la corona atef, el lino blanco y el cayado
+  antonioOsirisCL: { ...B20, cab: CAB_RIZOS, cuerpo: CUERPO_OSIRIS_CL, tocado: 'atefCL', delante: cayadoCL, ceja: hex('#3a2212'),
+    pal: OLIVA({ H: '#5a3820', h: '#865a34', C: '#f6f2e8', c: '#cfc8b8', B: '#f6f2e8', b: '#cfc8b8', o: '#e8d8b0', O: '#f0b838', A: '#2aa8a0', W: '#fbf8f0', w: '#d4ccbc', V: '#4a9a5a', v: '#2f6e3e', G: '#e8d8b0', L: '#cfc8b8' }) },
+  // ── Octavio y los romanos ──
+  // el vencedor, de 33 años: el pelo rubio oscuro corto, la coraza de plata y la capa púrpura
+  octavioCL: { ...B20, cuerpo: CUERPO_CORAZA_CL, detras: capaCL, ceja: hex('#8a6a3a'),
+    pal: CLARA({ H: '#b88e4e', h: '#dcb878', Q: '#c4c8d6', q: '#888ea2', M: '#7a2a8a', m: '#561c64', O: '#e8c050', Y: '#fff0b0', Z: '#f2ecdc', z: '#b8ae9c', L: '#6a4020' }) },
+  // en su despacho y en el desfile: la toga con la franja púrpura (y el laurel, en el desfile)
+  octavioTogaCL: { ...B20, cuerpo: CUERPO_TOGA, ceja: hex('#8a6a3a'),
+    pal: CLARA({ H: '#b88e4e', h: '#dcb878', T: '#f8f2e4', t: '#cabfa6', A: '#7a2a8a', L: '#6a4020' }) },
+  octavioLaurelCL: { ...B20, cuerpo: CUERPO_TOGA, tocado: 'laurel', ceja: hex('#8a6a3a'),
+    pal: CLARA({ H: '#b88e4e', h: '#dcb878', T: '#7a2a8a', t: '#5a1c68', A: '#f0c040', V: '#5aa83a', v: '#3a7a24', L: '#6a4020' }) },
+  // los dos hombres que mandó a la tumba: el que platica (capa verde) y el de la escalera (túnica roja)
+  enviado1CL: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_TOGA, ceja: hex('#2a1c14'),
+    pal: OLIVA({ H: '#3a281c', h: '#5e4430', T: '#f0e6d0', t: '#c4b594', A: '#3a7a4a', L: '#6a4020' }) },
+  enviado2CL: { ...B20, cuerpo: CUERPO_LEGIO, ceja: hex('#2a1c14'),
+    pal: OLIVA({ H: '#2a1c14', h: '#4a3424', Z: '#b8b8c4', z: '#84848e', Q: '#b8302e', q: '#8a2220', G: '#6a4020', L: '#6a4020' }) },
+  // el romano joven que le contó a Cleopatra lo que iba a pasar
+  dolabelaCL: { ...B20, cab: CAB_RIZOS, cuerpo: CUERPO_TOGA, ceja: hex('#8a5a28'), mejillas: [[6, 8], [12, 8]],
+    pal: CLARA({ H: '#9a6a34', h: '#c4925a', T: '#e8eef4', t: '#b0bcc8', A: '#3a6a9a', L: '#6a4020' }) },
+  // legionarios y centurión (penacho atravesado: la capa)
+  legionarioCL: { ...B20, cab: CAB_LEGIO, cuerpo: CUERPO_LEGIO, ojosY: 7, bocaY: 10, ceja: hex('#2a1c14'),
+    pal: OLIVA({ Q: '#b8302e', q: '#8a2220', Z: '#c0c4d0', z: '#868a98', G: '#6a4020', L: '#6a4020' }) },
+  centurionCL: { ...B20, cab: CAB_LEGIO, cuerpo: CUERPO_LEGIO, detras: capaCL, ojosY: 7, bocaY: 10, ceja: hex('#2a1c14'),
+    pal: OLIVA({ Q: '#b8302e', q: '#8a2220', Z: '#d8a848', z: '#a87c2a', M: '#b8302e', m: '#7e1e1c', G: '#6a4020', L: '#6a4020' }) },
+  // el público del desfile
+  romano1CL: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TOGA, ceja: hex('#6a5a4a'),
+    pal: OLIVA({ H: '#7a6a5a', h: '#a09080', T: '#f4eedc', t: '#c8bc9a', A: '#a8483a', L: '#6a4020' }) },
+  romana2CL: { ...B20M, cuerpo: CUERPO_QUITON, tocado: 'manto', ceja: hex('#5a3418'), mejillas: [[6, 8], [12, 8]],
+    pal: CLARA({ H: '#7a4a24', h: '#a0683a', T: '#e8c878', t: '#c09c50', A: '#c86a4a', a: '#9c4a30', G: '#6a4020', L: '#6a4020' }) },
+  romano3CL: { ...B20, cab: CAB_CALVO, cuerpo: CUERPO_TUNICA, ceja: hex('#5a4a3a'),
+    pal: OLIVA({ A: '#7a9a5a', Q: '#5a7a40', C: '#7a9a5a', c: '#5a7a40', G: '#5a3a1a', L: '#5a3a1a' }) },
+  ninoRomanoCL: { ...B20N, cab: CAB_RIZOS, cuerpo: CUERPO_TUNICA_NINO_NV, ceja: hex('#5a3418'), mejillas: [[6, 8], [12, 8]],
+    pal: CLARA({ H: '#7a4a24', h: '#a0683a', C: '#e8dcc0', c: '#c0b08c', G: '#a8483a', A: '#a8483a', a: '#7a2e24', W: '#f6f2e8', L: '#6a4020' }) },
+  // ── la gente de Alejandría ──
+  criado1CL: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_EG, ceja: hex('#14101a'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', T: '#f0e8d4', t: '#c4b898', Y: '#2a8a8a', O: '#e8c060', L: '#8a5a30' }) },
+  criado2CL: { ...B20, cab: CAB_CALVO, cuerpo: CUERPO_EG, ceja: hex('#14101a'),
+    pal: OSCURA({ T: '#e8d8b0', t: '#b8a478', Y: '#c8583a', O: '#e8c060', L: '#6a4020' }) },
+  mensajeroCL: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_TUNICA, ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', A: '#d8a03a', Q: '#a87820', C: '#d8a03a', c: '#a87820', G: '#5a3a1a', L: '#5a3a1a' }) },
+  vecino1CL: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_HIMATION_GZ, ceja: hex('#1c1424'),
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', T: '#f0e8d4', t: '#c8bc9a', M: '#c86a3a', m: '#9a4c26', L: '#6a4020' }) },
+  vecina2CL: { ...B20M, cuerpo: CUERPO_QUITON, ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]],
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', T: '#4a9a8a', t: '#34746a', G: '#e8c060', L: '#6a4020' }) },
+  vecino3CL: { ...B20, cab: CAB_CALVO, cuerpo: CUERPO_TUNICA_LARGA, ceja: hex('#3a3046'),
+    pal: OSCURA({ C: '#e8e0cc', c: '#bcb094', o: '#3a6a9a', G: '#3a6a9a', B: '#e8e0cc', b: '#bcb094', L: '#6a4020' }) },
+  vecina4CL: { ...B20M, cuerpo: CUERPO_QUITON, tocado: 'manto', ceja: hex('#5a3418'),
+    pal: OLIVA({ H: '#5a3418', h: '#7a4a24', T: '#d88a9a', t: '#b06272', A: '#f0e4d0', a: '#c4b69c', G: '#e8c060', L: '#6a4020' }) },
+  ninoCL: { ...B20N, cab: CAB_CORTO, cuerpo: CUERPO_TUNICA_NINO_NV, ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]],
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#e8b850', c: '#b88a2a', G: '#2a6a7a', A: '#2a6a7a', a: '#1e4c58', W: '#f6f2e8', L: '#6a4020' }) },
+  // los sacerdotes de Isis: la cabeza rapada y el lino blanco; ella, con la peluca y la banda azul
+  sacerdote1CL: { ...B20, cab: CAB_CALVO, cuerpo: CUERPO_TUNICA_LARGA, kohl: true, ceja: hex('#1c1424'),
+    pal: MORENA({ C: '#f6f2e8', c: '#cfc8b4', o: '#d8a03a', G: '#d8a03a', B: '#f6f2e8', b: '#cfc8b4', L: '#8a5a30' }) },
+  sacerdote2CL: { ...B20, cab: CAB_CALVO, cuerpo: CUERPO_TUNICA_LARGA, kohl: true, ceja: hex('#1c1424'),
+    pal: OSCURA({ C: '#f0e8d8', c: '#c4baa4', o: '#2a8a8a', G: '#2a8a8a', B: '#f0e8d8', b: '#c4baa4', L: '#8a5a30' }) },
+  sacerdotisaCL: { ...B20, cab: CAB_EGIPCIA, cuerpo: CUERPO_EGIPCIA, kohl: true, ceja: hex('#14101a'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', T: '#f6f2e8', t: '#cfc8b4', Y: '#2a5ab0', O: '#e8c060', L: '#8a5a30' }) },
+  // ── los que lo contaron ──
+  // Plutarco: la barba gris y el manto azul; Estrabón: el sombrero de viaje, la barba castaña y el rollo bajo el brazo
+  plutarcoCL: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_HIMATION_GZ, ceja: hex('#9a9aa2'), delante: arrugasDC,
+    pal: OLIVA({ H: '#b0b0b8', h: '#d4d4da', T: '#f4eedc', t: '#c8bc9a', M: '#3a5a94', m: '#28406c', L: '#6a4020' }) },
+  estrabonCL: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_HIMATION_GZ, tocado: 'petasoGZ', ceja: hex('#5a3a20'), delante: conRolloGZ,
+    pal: OLIVA({ H: '#6a4628', h: '#8e663e', J: '#c8a060', j: '#e4c48c', T: '#f4eedc', t: '#c8bc9a', M: '#6a8a4a', m: '#4a6632', L: '#6a4020' }) },
+  // el historiador del plano y los canteros que acaban la tumba
+  historiadorCL: { ...B20, cab: CAB_CALVA_BARBA_PR, cuerpo: CUERPO_TOGA, ceja: hex('#c8c4bc'), delante: arrugasDC,
+    pal: OLIVA({ H: '#d8d4cc', h: '#f0ece4', T: '#f0e6d0', t: '#c4b594', A: '#a8483a', L: '#6a4020' }) },
+  cantero1CL: { ...B20, cuerpo: CUERPO_TUNICA, ceja: hex('#2a1c14'),
+    pal: MORENA({ H: '#2a1c14', h: '#4a3424', A: '#b8a078', Q: '#8e7852', C: '#b8a078', c: '#8e7852', G: '#5a3a1a', L: '#5a3a1a' }) },
+  cantero2CL: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_TUNICA, ceja: hex('#1c1424'),
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', A: '#a86a4a', Q: '#7e4a30', C: '#a86a4a', c: '#7e4a30', G: '#4a3020', L: '#4a3020' }) },
+  // ── Kathleen Martínez ──
+  // 1990, a los 24: el pelo castaño oscuro largo, la blusa coral y la falda vaquera
+  kathleenJovenCL: { ...B20M, cuerpo: CUERPO_CAMISERO_QE, ceja: hex('#2a1812'), mejillas: [[6, 8], [12, 8]], detras: melena,
+    pal: MORENA({ S: '#d8a47a', s: '#b07c54', H: '#3a2218', h: '#65402c', C: '#e8705a', c: '#bc4c3c', W: '#f6f0e6', o: '#f6f0e6', I: '#3a5a8a', O: '#e8c060', L: '#5a3a24' }) },
+  // en la oficina de Hawass: la chaqueta crema sobre la blusa azul
+  kathleenOficinaCL: { ...B20M, cuerpo: CUERPO_REBECA_DC, ceja: hex('#2a1812'), mejillas: [[6, 8], [12, 8]],
+    pal: MORENA({ S: '#d8a47a', s: '#b07c54', H: '#3a2218', h: '#65402c', C: '#f0e2c4', c: '#c8b48c', J: '#3a7aa8', j: '#2a5a80', W: '#3a7aa8', o: '#a8845a', F: '#3a4a6a', f: '#2a3850', G: '#6a4020', L: '#5a3a24', n: '#2a2430' }) },
+  // en la excavación: el sombrero de ala, la camisa caqui, las botas y el pañuelo turquesa
+  kathleenCL: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_CAMPO_GZ, tocado: 'alaAT', ceja: hex('#2a1812'), mejillas: [[6, 8], [12, 8]],
+    pal: MORENA({ S: '#d8a47a', s: '#b07c54', H: '#3a2218', h: '#65402c', J: '#e8cc94', j: '#c0a064', D: '#2a8a94', C: '#d8c294', c: '#ac9464', o: '#f6eed8', u: '#ac9464', G: '#6a4020', F: '#6a6248', n: '#4a3422' }) },
+  // en el túnel, 2022: el casco con linterna
+  kathleenCascoCL: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_CAMPO_GZ, tocado: 'cascoFrontalGZ', ceja: hex('#2a1812'), mejillas: [[6, 8], [12, 8]],
+    pal: MORENA({ S: '#d8a47a', s: '#b07c54', H: '#3a2218', h: '#65402c', J: '#f4c030', j: '#c8921a', z: '#4a4e5a', E: '#fff6c8', C: '#d8c294', c: '#ac9464', o: '#f6eed8', u: '#ac9464', G: '#6a4020', F: '#6a6248', n: '#4a3422' }) },
+  // en el barco, 2025, y en la entrevista, 2026: las primeras canas, la blusa blanca y el pañuelo turquesa
+  kathleenHoyCL: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_CAMPO_GZ, ceja: hex('#3a2820'), mejillas: [[6, 8], [12, 8]], delante: varios(canasCL, arrugasDC),
+    pal: MORENA({ S: '#d8a47a', s: '#b07c54', H: '#4a3028', h: '#7a5648', C: '#f4f0e6', c: '#c4beb0', o: '#2a8a94', u: '#2a8a94', G: '#6a4020', F: '#8a7a58', n: '#4a3422' }) },
+  // el papá, jurista: el pelo canoso, los lentes de pasta y la guayabera clara
+  papaCL: { ...B20, cab: CAB_SIENES, cuerpo: CUERPO_LINO_PR, ceja: hex('#5a5a62'), delante: varios(gafasPastaDC, arrugasDC),
+    pal: MORENA({ S: '#c8946a', s: '#a06a44', H: '#5a5258', h: '#8a828a', w: '#d4d0d4', C: '#f2f0e2', c: '#c0beac', W: '#f2f0e2', F: '#4a4a5e', G: '#4a3020', n: '#2a2430', L: '#2a2430' }) },
+  // ── Egipto, hoy ──
+  // Hawass (el del 30), con su sombrero; y en la televisión, 2026, más canoso y con la chaqueta
+  hawassCL: ELENCO_GZ.hawass,
+  hawassTeleCL: { ...B20, cab: CAB_SIENES, cuerpo: CUERPO_LINO_PR, ceja: hex('#c8c8d0'), delante: arrugasDC,
+    pal: MORENA({ H: '#d8d8de', h: '#f0f0f4', w: '#f6f6f8', C: '#3a4a6a', c: '#28344e', W: '#5a7aa8', F: '#c8b48a', G: '#5a3a20', n: '#2a2430', L: '#2a2430' }) },
+  excavador1CL: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_GALABIYA_GZ, tocado: 'turbante', ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', A: '#f6f2e8', a: '#c8c0b0', Q: '#f6f2e8', C: '#6a8ab0', c: '#4c6a8c', G: '#6a8ab0', B: '#6a8ab0', b: '#4c6a8c', L: '#5a3a1a' }) },
+  excavador2CL: { ...B20, cuerpo: CUERPO_GALABIYA_GZ, ceja: hex('#1c1424'),
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', C: '#c8b088', c: '#9c865e', G: '#c8b088', B: '#c8b088', b: '#9c865e', L: '#5a3a1a' }) },
+  excavadora3CL: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_CAMPO_GZ, tocado: 'panueloAtadoCS', ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]],
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', J: '#c85a7a', j: '#963e58', C: '#8ab0a0', c: '#64887a', o: '#f0e8d8', u: '#64887a', G: '#4a3020', F: '#5a5a62', n: '#3a2a1a' }) },
+  // los dos vecinos del burro
+  vecinoHoy1CL: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_GALABIYA_GZ, tocado: 'turbante', ceja: hex('#8a8a94'), delante: arrugasDC,
+    pal: OSCURA({ H: '#b8b8c0', h: '#d8d8de', A: '#e8e0d0', a: '#b8ae9c', Q: '#e8e0d0', C: '#7a6a8a', c: '#5a4c68', G: '#7a6a8a', B: '#7a6a8a', b: '#5a4c68', L: '#5a3a1a' }) },
+  vecinoHoy2CL: { ...B20, cuerpo: CUERPO_GALABIYA_GZ, ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#f0ece0', c: '#c0baa8', G: '#f0ece0', B: '#f0ece0', b: '#c0baa8', L: '#5a3a1a' }) },
+  // ── el mar ──
+  // Goddio: el pelo blanco, el neopreno azul marino con la máscara subida y la botella; y buceando, el segundo buzo
+  goddioCL: { ...B20, cuerpo: CUERPO_NEOPRENO_BANDAS_AF, tocado: 'mascaraAF', ceja: hex('#c8c8d0'), detras: botellaAF, delante: arrugasDC,
+    pal: CLARA({ H: '#e8e8ee', h: '#f8f8fa', C: '#24406a', c: '#182c4c', B: '#e8a030', o: '#182c4c', G: '#2a2a32', Z: '#c8ccd8', n: '#1c2436', N: '#e8a030', J: '#4a4e5a', j: '#3a3e48', Y: '#a8d4ec', y: '#f6fbff' }) },
+  buzoCL: { ...B20, cuerpo: CUERPO_NEOPRENO_AF, tocado: 'mascaraAF', ceja: hex('#1c1424'), detras: botellaAF,
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', C: '#2e2e38', c: '#1e1e26', B: '#c8d0dc', o: '#4a4a56', G: '#c8303a', Z: '#c8ccd8', n: '#2e2e38', N: '#c8303a', J: '#4a4e5a', j: '#3a3e48', Y: '#a8d4ec', y: '#f6fbff' }) },
+  // Bob Ballard: el pelo cano, la gorra azul y la chaqueta marinera; y el técnico del barco
+  ballardCL: { ...B20, cuerpo: CUERPO_POLO_DC, tocado: 'visera', ceja: hex('#b8b8c0'), delante: arrugasDC,
+    pal: CLARA({ H: '#d8d8de', h: '#f0f0f4', J: '#24407a', j: '#3a5a9a', D: '#f0c040', A: '#24407a', a: '#182c56', Q: '#24407a', C: '#2a4a86', c: '#1c3460', W: '#f2f2f6', o: '#f2f2f6', F: '#c8b890', f: '#a09068', G: '#4a3020', n: '#2a2430', L: '#2a2430' }) },
+  tecnicaCL: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_POLO_DC, ceja: hex('#5a3418'), mejillas: [[6, 8], [12, 8]],
+    pal: CLARA({ H: '#8a5a30', h: '#b48048', C: '#e8803a', c: '#b85c20', W: '#f2f2f6', o: '#f2f2f6', F: '#3a4a6a', f: '#28344e', G: '#4a3020', n: '#2a2430', L: '#2a2430' }) },
+  // ── los expertos, los periodistas y el sueño ──
+  experto1CL: { ...B20, cab: CAB_CALVA_BARBA_PR, cuerpo: CUERPO_PANA_DC, ceja: hex('#8a8a94'), delante: gafasPastaDC,
+    pal: CLARA({ H: '#a8a8b2', h: '#d0d0d8', C: '#8a5a3a', c: '#643e26', W: '#f2eee2', o: '#4a7a5a', X: '#6a4028', F: '#5a5a62', f: '#44444c', n: '#2a2430', L: '#2a2430' }) },
+  experta2CL: { ...B20, cab: CAB_MEDIA_TR, cuerpo: CUERPO_REBECA_DC, ceja: hex('#6a3a1a'), mejillas: [[6, 8], [12, 8]], delante: gafasFinasDC,
+    pal: CLARA({ H: '#b8683a', h: '#dc9460', C: '#5a7a6a', c: '#40594c', J: '#f2eee2', j: '#ccc6b4', W: '#f2eee2', o: '#e8c060', F: '#4a4a5e', f: '#36364a', G: '#4a3020', n: '#2a2430', L: '#2a2430' }) },
+  experto3CL: { ...B20, cab: CAB_RIZOS, cuerpo: CUERPO_TRAJE_DC, ceja: hex('#14101a'),
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', C: '#3a4a7a', c: '#28345a', W: '#f2eee2', o: '#c8a030', F: '#3a4a7a', f: '#28345a', n: '#1c1c24', L: '#1c1c24' }) },
+  periodista1CL: { ...B20, cab: CAB_MEDIA_TR, cuerpo: CUERPO_CAMPO_GZ, ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]],
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#c8484a', c: '#943034', o: '#f2eee2', u: '#943034', G: '#3a2a1a', F: '#4a5a7a', n: '#2a2430' }) },
+  periodista2CL: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_CAMPO_GZ, ceja: hex('#5a3418'),
+    pal: CLARA({ H: '#8a5a30', h: '#b48048', C: '#7a9ac0', c: '#587698', o: '#f2eee2', u: '#587698', G: '#3a2a1a', F: '#c8b48a', n: '#4a3422' }) },
+  // el egipcio de la lengua de oro (el otro mundo, sueño): el lino blanco y el collar; y Osiris, verde, con la corona atef
+  egipcioOroCL: { ...B20, cab: CAB_EGIPCIA, cuerpo: CUERPO_OSIRIS_CL, kohl: true, ceja: hex('#14101a'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#f6f2e8', c: '#cfc8b8', B: '#f6f2e8', b: '#cfc8b8', o: '#e8d8b0', O: '#f0b838', A: '#2aa8a0', G: '#e8d8b0', L: '#cfc8b8' }) },
+  osirisCL: { ...B20, cab: CAB_CALVO, cuerpo: CUERPO_OSIRIS_CL, tocado: 'atefCL', kohl: true, delante: cayadoCL, ceja: hex('#14301e'),
+    pal: { ...CLARA({ C: '#f6f2e8', c: '#cfc8b8', B: '#f6f2e8', b: '#cfc8b8', o: '#e8d8b0', O: '#f0b838', A: '#c8483a', W: '#fbf8f0', w: '#d4ccbc', V: '#4a9a5a', v: '#2f6e3e', G: '#e8d8b0', L: '#cfc8b8' }), S: hex('#6aa870'), s: hex('#4a8252') } },
+};
+Object.assign(ELENCO_CHIBI, ELENCO_CL);

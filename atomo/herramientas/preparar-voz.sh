@@ -13,7 +13,9 @@
 # - modelos/: kokoro-v1.0.onnx y voices-v1.0.bin, de las versiones de kokoro-onnx (se comprueba el md5).
 # - Whisper «small» se baja a ~/.cache/huggingface la primera vez y se deja listo aquí.
 # - zonos3/: el CLI de ZONOS3-Mini compilado (~0,5 GB); modelos/zonos3 (~1,2 GB) y modelos/supertonic3 (~0,4 GB).
-# Si ya está todo, no hace nada. Ocupa ~3,5 GB.
+# - ming/: Ming-3.0-tts-0.5B (desde el 61, las dos voces): su repositorio con ming/cpu.patch, su venv de Python 3.11 con torch de CPU
+#   (~1,1 GB) y sus pesos (~2,8 GB). Se prepara aparte, con su marca ming/.lista.
+# Si ya está todo, no hace nada. Ocupa ~7,5 GB.
 set -euo pipefail
 D=${1:-${VOZ:-$HOME/.cache/ask-atom/voz}}
 H=$(cd "$(dirname "$0")" && pwd)
@@ -33,12 +35,36 @@ declare -A ZMD5=([backbone-ptq.gguf]=e8f9d21185262efd322eacb4bc0aa2a2 [zac-keep2
   [spk-encoder.gguf]=0320fb848a914900ea164f841d818001 [steer.gguf]=a56745cf0c1f737456d5371ae0280f10
   [voces/Rodrigo_es_M_1.embedding.npy]=40c5cf8c4e13ce2db1a12c4eff9e5c87)
 ZCLI="$D/zonos3/repo/servers/ggml/build/zonos3-cli"
+# Ming-3.0-tts-0.5B (inclusionAI, MIT), elegido a ciegas por el usuario el 25/12/2026; commit y tamaño de los pesos fijados
+M_COMMIT=c88c023ea6ccc08fd1e7a1d289cb6246c21deff1; M_HF=inclusionAI/Ming-3.0-tts-0.5b; M_PESOS=2959055504
+ming_listo() { [ "$(cat "$D/ming/.lista" 2>/dev/null)" = "$M_COMMIT" ] && [ -x "$D/ming/venv/bin/python" ] && [ "$(stat -c %s "$D/ming/modelo/model.safetensors" 2>/dev/null)" = "$M_PESOS" ]; }
+preparar_ming() {
+  ming_listo && return 0
+  command -v uv >/dev/null || { echo "Ming necesita uv (para su venv de Python 3.11)" >&2; return 1; }
+  mkdir -p "$D/ming/modelo"
+  if [ "$(git -C "$D/ming/repo" rev-parse HEAD 2>/dev/null)" != "$M_COMMIT" ]; then
+    echo "· bajando Ming-3.0-tts ($M_COMMIT)" >&2
+    git init -q "$D/ming/repo"; git -C "$D/ming/repo" fetch -q --depth 1 https://github.com/inclusionAI/Ming-3.0-tts.git "$M_COMMIT"
+    git -C "$D/ming/repo" checkout -q FETCH_HEAD
+  fi
+  git -C "$D/ming/repo" diff --quiet && git -C "$D/ming/repo" apply "$H/ming/cpu.patch"
+  if ! "$D/ming/venv/bin/python" -c 'import torch, torchaudio, transformers' 2>/dev/null; then
+    uv venv -q --python 3.11 "$D/ming/venv" >&2
+    uv pip install -q --python "$D/ming/venv/bin/python" --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match -r "$H/ming/requisitos.txt" >&2
+  fi
+  for f in added_tokens.json campplus.onnx config.json merges.txt model.safetensors special_tokens_map.json tokenizer.json tokenizer_config.json vocab.json; do
+    [ -s "$D/ming/modelo/$f" ] || curl -fsSL --retry 4 -o "$D/ming/modelo/$f" "https://huggingface.co/$M_HF/resolve/main/$f"
+  done
+  [ "$(stat -c %s "$D/ming/modelo/model.safetensors")" = "$M_PESOS" ] || { echo "los pesos de Ming no miden lo esperado" >&2; return 1; }
+  echo "$M_COMMIT" > "$D/ming/.lista"
+}
 # ggml se compila para la CPU de esta máquina (-march=native): si el contenedor cambia de máquina, el binario puede morir
 # con SIGILL (pasó en el 59), así que se guarda la CPU con la que se compiló y se recompila si es otra
 cpu=$(grep -m1 '^flags' /proc/cpuinfo | md5sum | cut -d' ' -f1)
 req=$( (cat "$H/voz-requisitos.txt"; echo "$Z_COMMIT ${ZMD5[*]}") | md5sum | cut -d' ' -f1)
 if [ "$(cat "$D/.lista" 2>/dev/null)" = "$req" ] && [ -x "$D/venv/bin/python" ] && [ -f "$D/modelos/kokoro-v1.0.onnx" ] && [ -f "$D/modelos/voices-v1.0.bin" ] \
    && [ "$(cat "$D/.cpu" 2>/dev/null)" = "$cpu" ] && [ -x "$ZCLI" ] && [ -f "$D/modelos/zonos3/backbone-ptq.gguf" ] && [ -f "$D/modelos/supertonic3/onnx/vocoder.onnx" ]; then
+  preparar_ming || exit 1
   echo "$D"; exit 0
 fi
 mkdir -p "$D/modelos/zonos3/voces"
@@ -110,4 +136,5 @@ with tempfile.TemporaryDirectory() as d:
 print('· voz lista: Whisper small, Kokoro, Supertonic 3 M1 y ZONOS3 Rodrigo', file=sys.stderr)
 EOF
 echo "$req" > "$D/.lista"
+preparar_ming
 echo "$D"

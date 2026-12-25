@@ -1,6 +1,6 @@
 # Episodio 61 · La tumba perdida de Cleopatra: la abogada que fue a buscarla
 
-**Estado:** v2, 25 de diciembre de 2026: con las correcciones de 2 escépticos. Falta la aprobación del usuario.
+**Estado:** v2, con las correcciones de 2 escépticos; aprobado por el usuario el 25/12/2026 («Aprobar y producir»), con su banda.
 
 **Por qué este tema:** lo eligió el usuario el 25/12/2026 entre cuatro («La tumba de cleopatra es»). No hay CSV de Trends [Seguro].
 En el estudio de canales, Cleopatra rinde ×0,71 de la mediana de cada canal (37 vídeos), con un máximo de 3,6 M: lo tienen que
