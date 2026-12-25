@@ -236,6 +236,25 @@ una pasada o detalle no entra.
   5 personajes lleven siempre dos filas.
 - Siguiente tema: los archivos OVNI del gobierno.
 
+## Lo que dice el público · lectura directa de Studio del 25/12/2026 (19/10–25/12)
+
+Los datos en bruto y los scripts están en el Mac del usuario, `Atom/estadisticas-2026-12-25/` (no en el repositorio).
+50 largos y 118 Shorts; 15 curvas de retención y tráfico de los largos desde el 22/11, más Haymitch.
+- [Seguro] **106.431 visualizaciones, 84.994 de anuncios (80 %).** Horas: 2.553, de ellas 2.446 de anuncios. Quitando
+  anuncios y feed de Shorts quedan ~86 h [estimado: resta]. YouTube no cuenta para monetizar las horas de campañas ni
+  las del feed de Shorts (support.google.com/youtube/answer/72851): ~86 de 4.000. Suscriptores: 1.021 (umbral, 1.000).
+- [Seguro] **Últimos 28 días:** 14.658 visualizaciones, 12.224 de anuncios; +128 suscriptores, pocos atribuidos a vídeos.
+- [Seguro] **Los 11 largos desde el 25/11, sin anuncios:** de 30 a 104 visualizaciones, mediana 37. El mejor, Enoc (104).
+- [Seguro] **CTR 1,53 %** (1,25 % en 28 días). Sugeridos 0,75 %, búsqueda 1,23 %, inicio 2,13 %, páginas del canal 3,81 %.
+  Los últimos: Pentágono 0,67, Dioses 0,53, Ching Shih 0,91, Atlántida 0,96, Alejandro 0,98.
+- [Seguro, muestras de 30–140 personas] **Orgánico a los 30 s:** mediana 36 %. Mejores: Enoc 53 y San José 53; peores:
+  Göbekli 24, Pentágono 25, Alejandro 27, Ching Shih 28, Beale 30, Atlántida 30.
+- [Seguro] **El anuncio de San José no retuvo:** 5.844 visualizaciones, 20 % a los 30 s y 3 % a la mitad (Haymitch: 48 y 12).
+- [Seguro] **México es el 74 %; EE. UU., el 5 %, con 1:05 de media.** El 92 % lo oye con la pista en inglés.
+- [Seguro] **Búsquedas:** 478 términos; «forrest fenn» 111 y ninguno más pasa de 24.
+- [Probable] Enoc es el único reciente que la página de inicio movió (71 de 104 visitas): misterio religioso con
+  pregunta directa en el título. Una sola muestra: es una hipótesis para el 61, no una regla.
+
 ## Lo que dice el público · exportación completa del 25/11/2026 (toda la vida del canal)
 
 Datos: `episodios/estadisticas/2026-11-25/` (137 vídeos, tráfico por fuente y por vídeo, público, 11 curvas, `resumen.md`).
