@@ -434,6 +434,41 @@ const V_HUNDIDO = { barco: { general: { col: ['#9adcec', '#2a72a8'], geo: { suel
   boca: { general: { col: ['#1c5a7e', '#12385a'], geo: { suelo: 166 } }, cerca: { col: ['#12385a', '#3a8aa8'], geo: { suelo: 170 } } } };
 export function hundidoDelante(R, t, o = {}) {}
 
+// ── N · Los añadidos del reparto de planos (para no repetir encuadre dentro de una escena) ──────────────────────
+// plaza(R, t, o). o.encuadre:
+//   'puerta': LA PLAZA DELANTE DEL MAUSOLEO EN OBRA (el mismo de mausoleo()), al caer la tarde. Cámara 'general': LA PUERTA DE PIEDRA CERRADA enorme en
+//     el centro-derecha (x 150–250, y 40–156, con el disco de Isis partido por la junta), los escalones, andamios y cestos de cantería a los lados; los hombres
+//     llegan por la izquierda con unas parihuelas de manta (las pone la escena, x 40–130); suelo 158. Cámara 'cerca': LA GENTE DE ABAJO DE ESPALDAS, desde detrás
+//     de sus hombros (plazaDelante: seis o siete cabezas y brazos alzados que animan, x 0–319, y 120–179, con pañuelos que se agitan; o.anima 0–1) y encima el muro
+//     con dos cuerdas (x 150 y x 172, y 0–120) por las que sube el bulto (geometría { bulto: [161, 70] }) y el cabo suelto donde Atom sale volando ({ cabo: [226, 84] }).
+//   'ola': EL DÍA DEL MAREMOTO (365), visto desde una azotea alta con tejas y ropa tendida: el puerto SE HA QUEDADO SIN AGUA (barcos tumbados en el lodo, peces que
+//     saltan, gente pequeña que corre hacia arriba) y al fondo una pared de agua que crece en el horizonte (o.ola 0–1), con gaviotas que huyen; no golpea a nadie. Cámara
+//     'general': suelo 160 (la azotea, x 20–300). Cámara 'cerca': una calle en cuesta por la que sube la gente con bultos y un perro; suelo 158.
+export function plaza(R, t, o = {}) { return esqueleto(R, t, V_PLAZA, o, 'puerta'); }
+const V_PLAZA = { puerta: { general: { col: ['#f08a6a', '#b8a890'], geo: { suelo: 158 } }, cerca: { col: ['#f08a6a', '#b8a890'], geo: { suelo: 178, bulto: [161, 70], cabo: [226, 84] } } },
+  ola: { general: { col: ['#9adcec', '#c05a3a'], geo: { suelo: 160 } }, cerca: { col: ['#9adcec', '#b8a890'], geo: { suelo: 158 } } } };
+export function plazaDelante(R, t, o = {}) {}
+// rincon(R, t, o): MÁS SITIOS DE LA CASA DEL PAPÁ EN SANTO DOMINGO (la misma biblioteca de caoba que biblioteca()) y del tribunal soñado. o.encuadre:
+//   'estante': Cámara 'general': LOS LOMOS DE LOS LIBROS EN GRANDE con el hueco de uno que falta, y ese libro de pie delante, EN SU PORTADA EL PERFIL DORADO DE CLEOPATRA (x 110–200,
+//     y 36–140; sin letras: filetes), polvo en la luz rayada de la persiana; la mano de Kathleen la pone la escena por la derecha; suelo 170. Cámara 'cerca': EL RINCÓN DEL PAPÁ: sillón de
+//     cuero (x 190, suelo 156), lámpara de pie, radio antigua, periódico en el suelo, una cotorra en su percha que se tapa con el ala (o.cotorra 0–1) y Kathleen de pie en x 100, suelo 158.
+//   'madrugada': LA MESA VISTA DESDE LA VENTANA, de noche: en primer término el alféizar con macetas y una polilla que da vueltas a la lámpara (rinconDelante), Kathleen al otro
+//     lado rodeada de pilas de libros (x 160, suelo 146), papeles por el suelo, el ventilador y la luna; o.libros 0–1. Cámara 'cerca' (opcional): las páginas que pasan con el viento.
+//   'silla': EL TRIBUNAL SOÑADO DESDE DETRÁS DE LA SILLA VACÍA DEL ABOGADO DEFENSOR (rinconDelante: el respaldo tallado enorme en primer término, x 96–170, y 84–179, iluminado), y al
+//     fondo CLEOPATRA SOLA EN EL BANQUILLO (x 214, suelo 132) con el jurado de romanos en su tribuna (x 20–90, pequeños, cuchichean); suelo 132. o.sienta 0–1: alguien ocupa la silla
+//     (la melena y los hombros de Kathleen, de espaldas).
+export function rincon(R, t, o = {}) { return esqueleto(R, t, V_RINCON, o, 'estante'); }
+const V_RINCON = { estante: { general: { col: ['#5a3820', '#8a5a34'], geo: { suelo: 170 } }, cerca: { col: ['#8a5a34', '#5a3820'], geo: { suelo: 158 } } },
+  madrugada: { general: { col: ['#24305e', '#5a3820'], geo: { suelo: 146 } } }, silla: { general: { col: ['#3e4c86', '#b88050'], geo: { suelo: 132 } } } };
+export function rinconDelante(R, t, o = {}) {}
+// visita(R, t, o): LA OFICINA DE HAWASS DESDE EL OTRO LADO (la misma de oficina(): persianas, ventilador, mapa, perchero con sombrero). Cámara 'general': DESDE DETRÁS DE HAWASS: su espalda, su
+//   sombrero y el respaldo de la silla enormes en primer término a la derecha (visitaDelante, x 200–300, y 70–179), el escritorio con la bandeja desbordada y al fondo LA PUERTA por la que entra Kathleen
+//   (x 110, suelo 146). Cámara 'cerca': EL RELOJ DE ARENA PEQUEÑITO EN PRIMER TÉRMINO sobre la mesa (x 150–170, y 118–150: es la única vista donde es grande; o.reloj 0–1: la arena que cae) y,
+//   detrás de la mesa, Hawass a la derecha (x 226) y Kathleen a la izquierda (x 92), de cintura para arriba, suelo 128 (la mesa en visitaDelante). Devuelve { reloj: [x, y] }.
+export function visita(R, t, o = {}) { return esqueleto(R, t, V_VISITA, o, 'entrada'); }
+const V_VISITA = { entrada: { general: { col: ['#b88050', '#8a5a34'], geo: { suelo: 146 } }, cerca: { col: ['#b88050', '#5a3820'], geo: { suelo: 128, reloj: [160, 150] } } } };
+export function visitaDelante(R, t, o = {}) {}
+
 // ── M · El mapa y los objetos ───────────────────────────────────────────────────────────────────────────────────
 // mapa(R, t, o): MAPA con costas reales (geo-ov.js y ov-mapas.js), de papel antiguo en relieve, sin letras; mares con olas y barquitos. o.vista:
 //   'atlantico' (por omisión): del Nilo al Caribe; o.ruta 0–1: una línea que sale de Alejandría y cruza hasta Santo Domingo (o al revés con o.vuelta true, con un avión);

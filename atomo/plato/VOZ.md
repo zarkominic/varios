@@ -1,5 +1,14 @@
 # La voz de los vídeos largos: qué falló en el episodio 2 y cómo se hará desde el 3
 
+> **Canon desde el episodio 61: la voz es Ming-3.0-tts 0.5B en los dos idiomas** (licencia MIT, gratis, en CPU; el usuario la
+> eligió de oído el 25/12/2026: «La española de ming»; en inglés, «me gusta el audio 1 pero me gusta la voz del 2»).
+> - Inglés, `mezcla`: la muestra que imita (la «onda») cuenta como Supertonic M1 y el timbre (vector CampPlus) es el de
+>   Michael. Español, `rodrigo`: la muestra de Rodrigo. Nada de voces británicas: «en USA no lo van a escuchar».
+> - Las muestras y el programa están en `atomo/herramientas/ming/` (`obrero.py`, `voces/`); `preparar-voz.sh` instala el modelo
+>   en `~/.cache/ask-atom/voz/ming`. El motor es `ming` en `locutar_frases.py`.
+> - Una instancia a la vez: ~8,7 GB de memoria y unos 5 s de cálculo por segundo de audio (más con agentes trabajando).
+> - La mezcla «B» y el resto del sonido no cambian.
+
 > **Desde el 59, la voz se guarda a 44,1 kHz** (el usuario, 23/12/2026), que es como la generan los dos motores; hasta el
 > 58 se bajaba a 24 kHz. Va sola por el `numero` de `guion.json`. Las voces, la G y el ritmo no cambian.
 
