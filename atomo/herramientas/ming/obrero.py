@@ -12,7 +12,7 @@ ENTONACIÓN y el ritmo (la onda, que continúa). Se pueden coger de dos muestras
   pero me gusta la voz del 2»;
 - «michael» y «michael-agil»: solo am_michael, leído a 0,95 y a 1,12.
 """
-import json, os, sys, time
+import ctypes, gc, json, os, sys, time
 D = sys.argv[1]
 V = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voces')
 sys.path.insert(0, f'{D}/repo')
@@ -52,7 +52,8 @@ for linea in sys.stdin:
         finally:
             m.prepare_prompt = guarda
         sf.write(p['salida'], w.reshape(-1).float().numpy(), m.sample_rate)
-        responde({'ok': True, 'dura': round(w.shape[-1] / m.sample_rate, 2), 'calculo': round(time.time() - t, 1)})
+        dura = w.shape[-1] / m.sample_rate; del w, latente; gc.collect(); ctypes.CDLL('libc.so.6').malloc_trim(0)
+        responde({'ok': True, 'dura': round(dura, 2), 'calculo': round(time.time() - t, 1)})
     except Exception as e:
         import traceback; traceback.print_exc()
         responde({'ok': False, 'error': f'{type(e).__name__}: {e}'})

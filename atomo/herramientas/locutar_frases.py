@@ -125,7 +125,7 @@ TOMAS = ('chatterbox', 'zonos3', 'ming')
 ZONOS3_CLI = os.path.join(os.path.dirname(os.path.abspath(modelos)), 'zonos3/repo/servers/ggml/build/zonos3-cli')
 
 _ming = None
-def ming(peticion):
+def ming(peticion, reintento=False):
     """Ming-3.0-tts (inclusionAI, MIT), las dos voces desde el 61: un proceso aparte con su venv (ming/obrero.py), que carga el
     modelo una vez y atiende una petición por línea."""
     global _ming
@@ -135,10 +135,21 @@ def ming(peticion):
                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=open(f'{salida}/ming.log', 'w'), text=True)
         if not json.loads(_ming.stdout.readline() or '{}').get('listo'):
             sys.exit(f'Ming no arrancó: mira {salida}/ming.log')
-    _ming.stdin.write(json.dumps(peticion, ensure_ascii=False) + '\n'); _ming.stdin.flush()
-    r = json.loads(_ming.stdout.readline() or '{"error": "se cerró"}')
+    try:
+        _ming.stdin.write(json.dumps(peticion, ensure_ascii=False) + '\n'); _ming.stdin.flush()
+        r = json.loads(_ming.stdout.readline() or '{"error": "se cerró"}')
+    except BrokenPipeError:
+        r = {'error': 'se cerró'}
+    if r.get('error') == 'se cerró' and not reintento:
+        _ming.wait(); _ming = None
+        print('  Ming se cerró (¿memoria?): lo abro otra vez', flush=True)
+        return ming(peticion, True)
     if not r.get('ok'):
         raise RuntimeError(f"Ming: {r.get('error')} (mira {salida}/ming.log)")
+    # va guardando memoria de una petición a otra: en el 61, a los siete párrafos pasó de 8,7 a 12,6 GB y el sistema lo cerró
+    gb = next(int(x.split()[1]) for x in open(f'/proc/{_ming.pid}/status') if x.startswith('VmRSS')) / 2**20
+    if gb > 9.8:
+        _ming.stdin.close(); _ming.wait(); _ming = None
     return r
 
 def a_sr(a, sr):

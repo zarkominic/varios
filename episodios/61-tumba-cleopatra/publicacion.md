@@ -1,8 +1,8 @@
 # Episodio 61 · Material para publicar
 
 **Duración:** {DURACION}. 2560×1440, BT.709.
-- Un solo vídeo: audio principal en inglés y pista de audio en español, las dos con la voz nueva (Ming-3.0-tts, gratis), a
-  44,1 kHz.
+- Un solo vídeo: audio principal en inglés (Supertonic 3, voz `M1`, a 0,95, la de siempre) y pista de audio en español (Ming, con
+  la voz de Rodrigo), las dos a 44,1 kHz.
 - Subtítulos en inglés y en español.
 - **Estilo:** relato hablado en pasado, con un hilo (la carta que Cleopatra le mandó a Octavio y la puerta de su tumba); Atom en
   escena. Pixel chibi con el detalle de siempre y cámara en cada plano. El primer plano es el de la miniatura.

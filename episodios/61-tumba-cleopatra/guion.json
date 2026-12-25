@@ -20,9 +20,10 @@
  },
  "voces": {
   "en": {
-   "motor": "ming",
-   "voz": "mezcla",
-   "lang": "en"
+   "motor": "supertonic",
+   "voz": "M1",
+   "lang": "en",
+   "velocidad": 0.95
   },
   "es": {
    "motor": "ming",

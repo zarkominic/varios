@@ -155,7 +155,9 @@ guion = {
     'pausas': {'respiro': 0.15, 'parrafo': 0.4, 'acto': 0.5, 'entrada': 0.2, 'salida': 0.25},
     # desde el 61, Ming-3.0-tts (el usuario, a ciegas, el 25/12/2026): en español, Rodrigo; en inglés, la forma de contar de
     # M1 con el timbre de Michael («me gusta el audio 1 pero me gusta la voz del 2»)
-    'voces': {'en': {'motor': 'ming', 'voz': 'mezcla', 'lang': 'en'}, 'es': {'motor': 'ming', 'voz': 'rodrigo', 'lang': 'es'}},
+    # y después: «deja la voz […] que teníamos hasta ahora en los videos publicados»: el inglés, el de siempre (Supertonic M1)
+    'voces': {'en': {'motor': 'supertonic', 'voz': 'M1', 'lang': 'en', 'velocidad': 0.95},
+              'es': {'motor': 'ming', 'voz': 'rodrigo', 'lang': 'es'}},
     'lotes': plan.get('lotes', []),
     'escenas': escenas,
 }
