@@ -203,7 +203,8 @@
      "marca": "buzo",
      "es": "Ahí bucea desde los años noventa un francés, Franck Goddio, que es de los mejores del mundo en encontrar cosas hundidas. En el puerto de Alejandría encontró columnas, estatuas y una isla entera con su templo de Isis, así que parecía cuestión de tiempo, pero él mismo ha dicho que de la tumba todavía no tiene ninguna prueba.",
      "en": "Franck Goddio, a Frenchman who is one of the best in the world at finding sunken things, has been diving there since the nineties. In Alexandria's harbor he found columns, statues and a whole island with its own temple of Isis, so it seemed like only a matter of time, but he has said himself that he still has no evidence of the tomb.",
-     "visual": "H: el puerto de Alejandría hoy, con edificios modernos detrás y un barco de buceo; Goddio (chibi, traje de neopreno, pelo blanco) baja entre columnas, una esfinge y una estatua; alumbra la isla con las ruinas del templo de Isis; abre los brazos ante un hueco vacío; Atom, con un casco de buzo antiguo, levanta una vasija y sale un pulpo."
+     "visual": "H: el puerto de Alejandría hoy, con edificios modernos detrás y un barco de buceo; Goddio (chibi, traje de neopreno, pelo blanco) baja entre columnas, una esfinge y una estatua; alumbra la isla con las ruinas del templo de Isis; abre los brazos ante un hueco vacío; Atom, con un casco de buzo antiguo, levanta una vasija y sale un pulpo.",
+     "es_voz": "Ahí bucea desde los años noventa un francés, Frank Godió, que es de los mejores del mundo en encontrar cosas hundidas. En el puerto de Alejandría encontró columnas, estatuas y una isla entera con su templo de Isis, así que parecía cuestión de tiempo, pero él mismo ha dicho que de la tumba todavía no tiene ninguna prueba."
     }
    ],
    "cartela": "365"
@@ -259,14 +260,16 @@
      "es": "Le escribió más de cien correos al jefe de las antigüedades de Egipto, Zahi Hawass, y como nadie le contestaba, se subió a un avión. Cuando por fin lo tuvo enfrente, él le preguntó quién era y qué quería, y ella ni siquiera le mencionó a Cleopatra, solo le pidió permiso para visitar unos lugares cerrados al público.",
      "en": "She wrote more than a hundred emails to the head of antiquities in Egypt, Zahi Hawass, and since nobody answered, she got on a plane. When she finally had him in front of her, he asked who she was and what she wanted, and she didn't even mention Cleopatra, she just asked for permission to visit some places closed to the public.",
      "visual": "I y J: Kathleen teclea y manda un correo tras otro, y los sobres de luz vuelan hasta la oficina de Hawass y hacen un montón en su escritorio que nadie toca; se sube a un avión; corte a la oficina: Hawass (chibi, sombrero de ala, camisa de mezclilla) levanta la vista; ella señala en un mapa unos lugares con candado.",
-     "acto": true
+     "acto": true,
+     "es_voz": "Le escribió más de cien correos al jefe de las antigüedades de Egipto, Sáji Jauás, y como nadie le contestaba, se subió a un avión. Cuando por fin lo tuvo enfrente, él le preguntó quién era y qué quería, y ella ni siquiera le mencionó a Cleopatra, solo le pidió permiso para visitar unos lugares cerrados al público."
     },
     {
      "n": 19,
      "marca": "silla",
      "es": "Al año siguiente volvió, y él le dijo que tenía dos minutos. Entonces sí se lo soltó, que creía saber dónde estaba enterrada Cleopatra, y Hawass se tuvo que agarrar de la silla. Ella le pidió dos meses para encontrarla, y así empezó a excavar en Taposiris Magna, un templo en ruinas a unos cuarenta y cinco kilómetros de Alejandría, donde casi nadie esperaba gran cosa.",
      "en": "The next year she went back, and he told her she had two minutes. This time she came right out with it, that she thought she knew where Cleopatra was buried, and Hawass had to grab hold of his chair. She asked him for two months to find her, and that's how she started digging at Taposiris Magna, a ruined temple about thirty miles from Alexandria, where hardly anyone expected much.",
-     "visual": "J y K: al año siguiente, Hawass le da la vuelta a un reloj de arena pequeñito; ella habla y él se agarra de los brazos de la silla; GAG 5: las patas de la silla se quedan marcadas en la alfombra; corte a la llanura: el templo de Taposiris Magna en ruinas junto al mar; Kathleen clava la primera estaca y dos vecinos con un burro se miran."
+     "visual": "J y K: al año siguiente, Hawass le da la vuelta a un reloj de arena pequeñito; ella habla y él se agarra de los brazos de la silla; GAG 5: las patas de la silla se quedan marcadas en la alfombra; corte a la llanura: el templo de Taposiris Magna en ruinas junto al mar; Kathleen clava la primera estaca y dos vecinos con un burro se miran.",
+     "es_voz": "Al año siguiente volvió, y él le dijo que tenía dos minutos. Entonces sí se lo soltó, que creía saber dónde estaba enterrada Cleopatra, y Jauás se tuvo que agarrar de la silla. Ella le pidió dos meses para encontrarla, y así empezó a excavar en Taposiris Magna, un templo en ruinas a unos cuarenta y cinco kilómetros de Alejandría, donde casi nadie esperaba gran cosa."
     }
    ]
   },
@@ -286,7 +289,7 @@
      "en": "Those two months turned into twenty years, but not twenty wasted years, because first came coins with Cleopatra's face on them, and then, around the temple, a cemetery. It even won over Hawass, who told reporters in 2009 that there had to be someone important buried there, and over the years they also found mummies with a golden tongue in their mouths, so they could speak to Osiris when they reached the next world.",
      "visual": "K: la excavación: GAG 6: Atom arranca dos hojas de un calendario y se le viene encima el calendario entero; de la arena sale una moneda y al limpiarla aparece el perfil de Cleopatra; alrededor del templo, bocas de tumbas con escaleras y lonas; Hawass habla ante los micrófonos y señala el suelo; corte a una mesa del laboratorio: unas pinzas levantan una lengüita de oro; al lado, un sarcófago pintado y cerrado; con borde de sueño, un egipcio con la boca dorada platica con Osiris.",
      "acto": true,
-     "es_voz": "Los dos meses se le hicieron veinte años, pero no fueron veinte años de balde, porque primero salieron monedas con la cara de Cleopatra, y después, alrededor del templo, un cementerio. Aquello convenció hasta a Hawass, que en dos mil nueve les dijo a los periodistas que ahí tenía que haber alguien importante, y con los años salieron también momias con una lengua de oro en la boca, para que pudieran hablar con Osiris cuando llegaran al otro mundo.",
+     "es_voz": "Los dos meses se le hicieron veinte años, pero no fueron veinte años de balde, porque primero salieron monedas con la cara de Cleopatra, y después, alrededor del templo, un cementerio. Aquello convenció hasta a Jauás, que en dos mil nueve les dijo a los periodistas que ahí tenía que haber alguien importante, y con los años salieron también momias con una lengua de oro en la boca, para que pudieran hablar con Osiris cuando llegaran al otro mundo.",
      "en_voz": "Those two months turned into twenty years, but not twenty wasted years, because first came coins with Cleopatra's face on them, and then, around the temple, a cemetery. It even won over Hawass, who told reporters in two thousand nine that there had to be someone important buried there, and over the years they also found mummies with a golden tongue in their mouths, so they could speak to Osiris when they reached the next world."
     }
    ]
@@ -338,7 +341,8 @@
      "es": "Ahora, te tengo que decir que un puerto no es una tumba. Los que no le creen a Kathleen recuerdan que ningún texto antiguo pone a Cleopatra en ese templo, y uno de ellos dice que era muy difícil esconderle la tumba a Octavio, si fue él quien la enterró, aunque Kathleen contesta que se la llevaron después. Y Hawass, el que se agarró de la silla, ahora dice que nunca la van a encontrar, porque está debajo del agua.",
      "en": "Now, I have to tell you that a port is not a tomb. The people who don't believe Kathleen point out that no ancient text puts Cleopatra in that temple, and one of them says it would have been hard to hide the tomb from Octavian, when he was the one who buried her, although Kathleen's answer is that they moved her later. And Hawass, the one who grabbed his chair, now says they'll never find it, because it's underwater.",
      "visual": "L y J: el puerto hundido, vacío: solo peces; corte a una mesa de expertos: uno abre un rollo antiguo, lo recorre con el dedo y no encuentra nada; otro pone una lupa sobre una figurita de Octavio; Kathleen mueve la figurita de una tumba a otra; corte a un plató de televisión: Hawass, sentado en su silla (con las mismas patas marcadas en la alfombra, GAG 5 otra vez), dice que no con la mano y señala hacia abajo, al agua.",
-     "acto": true
+     "acto": true,
+     "es_voz": "Ahora, te tengo que decir que un puerto no es una tumba. Los que no le creen a Kathleen recuerdan que ningún texto antiguo pone a Cleopatra en ese templo, y uno de ellos dice que era muy difícil esconderle la tumba a Octavio, si fue él quien la enterró, aunque Kathleen contesta que se la llevaron después. Y Jauás, el que se agarró de la silla, ahora dice que nunca la van a encontrar, porque está debajo del agua."
     },
     {
      "n": 24,

@@ -106,7 +106,7 @@ PREVIO = {
 # Desde el 61 la voz es Ming (atomo/plato/VOZ.md): los nombres, a prueba de oído con Ming (muestra del 25/12/2026)
 PRONUNCIA = {
     'en': [],
-    'es': [],
+    'es': [('Zahi Hawass', 'Sáji Jauás'), ('Hawass', 'Jauás'), ('Franck Goddio', 'Frank Godió')],
 }
 
 # Silencio tras las revelaciones grandes (s), para que se asienten; el resto, la pausa de locutar_frases.py.

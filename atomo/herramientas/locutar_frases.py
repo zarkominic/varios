@@ -57,7 +57,8 @@ opcion = lambda n: args.pop(args.index(n) + 1) if n in args else None
 solo = opcion('--solo')
 solo = solo.split(',') if solo else None
 ruta_marcas = opcion('--marcas')
-args = [a for a in args if a not in ('--solo', '--marcas')]
+adelantar = opcion('--adelantar')     # --adelantar es: solo deja en la caché los clips de ese idioma (sus tomas) y acaba
+args = [a for a in args if a not in ('--solo', '--marcas', '--adelantar')]
 guion_path, salida, modelos = args[:3]
 
 # Desde el 59 (el usuario, 23/12/2026: «Norma desde el 59»), 44,1 kHz, la frecuencia a la que generan Supertonic y ZONOS3;
@@ -563,6 +564,13 @@ if os.environ.get('COMO'):
     COMO = {f_['n']: (_v[f_['n']], _m[e_['id']][f_['marca'] + '_fin'] - _m[e_['id']][f_['marca']]) for e_ in g['escenas'] for f_ in e_['frases']}
 escenas_col = []   # (colocados, muestras) de cada escena: las pistas se montan al final (la G cambia clips del otro idioma)
 par_g = []         # con la G: cada párrafo, con dónde está su clip del otro idioma en colocados, palabras, subtítulos e informe
+if adelantar:
+    assert VOCES[adelantar].get('motor') == 'ming', '--adelantar es para las voces lentas (ming)'
+    for e in escenas:
+        for f in e['frases']:
+            a_, _, v_, prob_, av_ = frase_voz(f.get(f'{adelantar}_voz', f[adelantar]), adelantar, [0, 1, 2] if adelantar == OTRO else [0, 1, 2, 3])
+            print(f"{adelantar} frase {f['n']}: {len(a_) / SR:.1f} s, toma {v_} {'; '.join(prob_ + av_)}", flush=True)
+    sys.exit()
 for e in escenas:
     entrada = ENTRADA_CARTELA if e.get('cartela') else ENTRADA
     if e['frases'][0].get('acto'):
