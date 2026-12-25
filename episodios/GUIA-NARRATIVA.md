@@ -136,6 +136,11 @@ tras la primera prueba: «sigue pareciendo lo que hacíamos, frases cortas sin h
   - las pausas «fíjate» explican despacio, como quien piensa en voz alta, y vuelven a la historia;
   - revisa el guion entero buscando oraciones de menos de 10 palabras antes de presentarlo: cada una tiene que estar ahí
     por algo (un remate, como mucho una por acto).
+- **Ni frases cortas ni datos que no le importan a nadie (el usuario, 25/12/2026, tras el estudio de canales):** «lo que no
+  quiero es volver a las narraciones que por la forma de describir o narrar suenan a ia, frases cortas, concatenadas,
+  hablando de factos que no le importan a nadie». De otros canales se puede tomar el arranque o el plano, nunca su prosa.
+  Además de las frases cortas y de los hechos encadenados, se revisa que cada dato le pase a alguien de la historia o cambie lo
+  que va a ocurrir; si se puede quitar y la historia se entiende igual, se quita.
 - **Duración y destripes** (decidido el 20/11/2026 para el 43): relatos de 12–14 min (unas 2.100–2.300 palabras en
   inglés); la historia se cuenta entera, con un aviso de destripes a los 10–15 s («si aún no la has visto, guárdate este
   vídeo para después»), y la violencia nunca se ve.

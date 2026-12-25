@@ -11,6 +11,9 @@ los 393 con algún vídeo de 8.000 visualizaciones o más. Fechas de más de un 
   (2.600), Leto II, 483.000 en 10 días; el nuestro, 184 en un mes (antes del estreno de Dune 3).
 - [Seguro] 21 de 24 miniaturas llevan texto; casi todas, cara de frente. Las 15 nuestras: chibi de perfil y, salvo un año y
   unas cifras, sin texto.
+  **Corrección:** las 15 son las portadas nuevas, puestas a partir del 23/12/2026; los clics de debajo los ganaron casi
+  enteros las viejas, y dos de ellas (Enoc «BOOK OF ENOCH», Leto «LETO») sí llevaban texto. De las nuevas no hay datos todavía.
+  Prueba de cara de frente con texto (25/12/2026): `portadas/en-b.js`, `lt-b.js`, `dd-b.js` y `mini-frente.js`; no es norma.
 - [Seguro] Tema frente a la mediana del propio canal (<150.000): Arca de Noé ×2,8; Atlántida ×2,6 (14 vídeos); Enoc ×2,1;
   Hunger Games ×1,7; Doom ×1,6; Egipto ×1,5; Dune ×1,4; Göbekli ×1,4; OVNI ×1,0; desapariciones ×0,75; piratas ×0,7.
 - [Seguro] La fórmula del título apenas cambia nada (13.613 vídeos; dos puntos, pregunta, largo: ×1,0). «Solved/found»
