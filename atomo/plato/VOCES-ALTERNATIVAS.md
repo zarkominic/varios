@@ -63,7 +63,7 @@ prueba, en voces/*.py y zonos_run.sh. ZONOS3 se compila en servers/ggml (CMake +
 - Ajustes de la prueba: ZONOS3 con `--seed 1 --headroom-db 3`, voz `Rodrigo_es_M_1.embedding.npy`, texto por párrafo;
   Supertonic 3 con `voice_name="M1"`, `lang="en"`, valores por omisión (8 pasos, velocidad 1,05).
 
-## Ming-3.0-tts 0.5B (25/12/2026) — medido; falta el oído del usuario
+## Ming-3.0-tts 0.5B (25/12/2026) — la voz desde el 61
 - Licencia MIT, 3 GB, español incluido. Va en CPU cambiando `autocast` de `cuda` a `cpu` con bfloat16 (torch 2.6 CPU):
   3,9 s de cálculo por s de audio [Seguro], frente a ~0,5 de las actuales. Whisper oyó el texto entero en los dos idiomas.
 - Sin voz española propia: se le dio de muestra a Rodrigo (sintética). Inglés: `UK_George` (acento británico).
@@ -71,3 +71,10 @@ prueba, en voces/*.py y zonos_run.sh. ZONOS3 se compila en servers/ggml (CMake +
 - Elección del usuario (25/12/2026): español, ES-1 (Ming con el timbre de Rodrigo), si aguanta la prueba larga; inglés, la forma
   de contar de la muestra 1 (`p_m1`, Supertonic M1) con la voz de la 2 (`p_mi`, Kokoro am_michael). Mezcla 1: onda de M1 y
   timbre (CampPlus) de Michael; mezcla 2: onda y timbre de Michael, con la muestra leída a 1,12. Parecido a la voz 2: 0,95 las dos.
+- **Corrección (25/12/2026):** la «mezcla 1» que se le envió no era una mezcla: el parche no se aplicó y era la voz 2 (Michael) con su
+  propia forma de contar; la «mezcla 2», la misma algo más rápida. Medido después con CampPlus (parecido entre M1 y Michael: 0,62):
+  onda de M1 con timbre de Michael da M1 0,85 / Michael 0,75, porque la onda arrastra el timbre; repetirlo sobre su propia salida
+  no lo acerca (0,73 / 0,73 y 0,67 / 0,71). Lo que sí funciona: copiar a la muestra de Michael el ritmo y la melodía de M1
+  (`atomo/herramientas/ming/prosodia.py`: DTW sobre MFCC y PSOLA de Praat) y dársela a Ming como onda: M1 0,51 / Michael 0,92 en un
+  párrafo de 19,6 s, sin palabras perdidas. Es la voz `mezcla` del 61 (`voces/michael-m1.wav`).
+- Cálculo por segundo de audio: ~5 s con la máquina para él solo o con agentes; hasta 29 si a la vez se compila algo.

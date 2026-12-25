@@ -862,6 +862,27 @@ export function conChibi(R) {
     else { px(10, my, P.k); px(11, my, P.k); }
   };
 
+  // la mirada de la reina (def.reina: color de los labios; ep61): párpado de kohl con su raya, blanco del ojo y labios de color,
+  // para que la cara se lea también a gran tamaño (la miniatura y el primer plano)
+  const caraReina = (x, y, dir, o, labio) => {
+    const px = (i, j, c) => pset(Math.round(x + (dir > 0 ? i : 14 - i)), Math.round(y + j), c);
+    const ey = o.ojosY ?? 6;
+    for (const ex of [7, 11]) {
+      if (o.parpadea && !o.sorpresa) { px(ex, ey + 1, P.k); px(ex + 1, ey + 1, P.k); if (ex === 7) px(6, ey + 1, P.k); continue; }
+      const l = ey - (o.sorpresa ? 1 : 0);
+      px(ex, l, P.k); px(ex + 1, l + (o.enfado && ex === 7 ? 1 : 0), P.k);
+      if (ex === 7) px(6, l + (o.triste ? 1 : 0), P.k);
+      px(ex, ey + 1, P.E); px(ex + 1, ey + 1, P.k);
+      if (o.sorpresa) { px(ex, ey, P.E); px(ex + 1, ey, P.E); }
+    }
+    const my = o.bocaY ?? 9;
+    if (o.sorpresa) { px(9, my, labio); px(10, my, labio); px(9, my + 1, P.k); px(10, my + 1, P.k); }
+    else if (o.habla) { px(8, my, labio); px(9, my, labio); px(10, my, labio); px(9, my + 1, P.k); }
+    else if (o.sonrisa) { px(8, my, labio); px(9, my + 1, labio); px(10, my + 1, labio); px(11, my, labio); }
+    else if (o.triste) { px(8, my + 1, labio); px(9, my, labio); px(10, my, labio); }
+    else { px(9, my, labio); px(10, my, labio); }
+  };
+
   // brazo levantado: con el índice arriba (explica) o con la mano abierta (sorpresa, saludo)
   // brazo levantado, dibujado a mano (9 × 9, para el lado derecho; dir −1 lo voltea): sale del hombro con la manga del
   // color de la ropa (letra M), el codo hacia fuera, un antebrazo corto de piel y una mano abierta redondeada a media
@@ -941,6 +962,7 @@ export function conChibi(R) {
     dibujo(def.cab, x, yH, dir, pal);
     const px = (i, j, c) => pset(Math.round(x + (dir > 0 ? i : 14 - i)), Math.round(yH + j), c);
     if (!def.sinCara) {
+      if (def.reina) caraReina(x, yH, dir, { ojosY: def.ojosY, bocaY: def.bocaY, parpadea: (t + x * 0.13) % 2.6 < 0.1, ...o }, def.reina); else
       cara(x, yH, dir, { ceja: def.ceja, ojosY: def.ojosY, bocaY: def.bocaY, parpadea: (t + x * 0.13) % 2.6 < 0.1, ...o });
       if (def.kohl || o.kohl) for (const ex of [8, 12]) px(ex + 1, def.ojosY ?? 5, P.k);   // el ojo pintado de los egipcios
       for (const [i, j] of def.mejillas ?? []) px(i, j, pal.s);
@@ -14702,10 +14724,9 @@ Object.assign(TOCADOS, {
   diademaCL: [[
     '...........kkk.',
     '...........kYOk',
-    '...........kOk.',
     'kkkkkkkkkkkkOk.',
     'kOYOAOYOAOYOOk.',
-    '.kkkkkkkkkkkk..',
+    'k...ssssssss.k.',
   ], 0],
   // la corona de Isis: el disco del sol (R/r) entre los dos cuernos de oro (O), sobre la diadema
   isisCL: [[
@@ -14776,13 +14797,13 @@ const canasCL = (c) => { c.cab.px(4, 3, hex('#b8b0b4')); c.cab.px(3, 5, hex('#b8
 export const ELENCO_CL = {
   // ── Cleopatra ──
   // la reina: la peluca negra con flequillo, la diadema de oro con la cobra, el ojo pintado, el collar ancho y el lino blanco
-  cleopatraCL: { ...B20, cab: CAB_EGIPCIA, cuerpo: CUERPO_REINA_CL, tocado: 'diademaCL', kohl: true, ceja: hex('#14101a'), mejillas: [[6, 8], [12, 8]],
+  cleopatraCL: { ...B20, cab: CAB_EGIPCIA, cuerpo: CUERPO_REINA_CL, tocado: 'diademaCL', reina: hex('#b8383e'), mejillas: [[6, 8], [12, 8]],
     pal: OLIVA({ H: '#1c1626', h: '#40365a', O: '#f0b838', Y: '#ffe890', A: '#2aa8a0', T: '#f8f2e4', t: '#cfc4ac', R: '#2a5ab0', L: '#c89a3a' }) },
   // la reina sin corona, los últimos días en la tumba: el mismo vestido con un manto azul oscuro
-  cleopatraVelaCL: { ...B20, cab: CAB_EGIPCIA, cuerpo: CUERPO_REINA_CL, detras: capaCL, kohl: true, ceja: hex('#14101a'),
+  cleopatraVelaCL: { ...B20, cab: CAB_EGIPCIA, cuerpo: CUERPO_REINA_CL, detras: capaCL, reina: hex('#b8383e'),
     pal: OLIVA({ H: '#1c1626', h: '#40365a', O: '#f0b838', Y: '#ffe890', A: '#2aa8a0', T: '#e8e0d0', t: '#b8ac98', R: '#2a5ab0', M: '#2c3a6a', m: '#1e2848', L: '#c89a3a' }) },
   // vestida de Isis (el sueño): el disco entre los cuernos y el vestido verde azulado
-  cleopatraIsisCL: { ...B20, cab: CAB_EGIPCIA, cuerpo: CUERPO_REINA_CL, tocado: 'isisCL', kohl: true, ceja: hex('#14101a'), mejillas: [[6, 8], [12, 8]],
+  cleopatraIsisCL: { ...B20, cab: CAB_EGIPCIA, cuerpo: CUERPO_REINA_CL, tocado: 'isisCL', reina: hex('#b8383e'), mejillas: [[6, 8], [12, 8]],
     pal: OLIVA({ H: '#1c1626', h: '#40365a', O: '#f0b838', Y: '#ffe890', A: '#2aa8a0', R: '#e0502a', r: '#ff9060', T: '#3a8a94', t: '#286670', L: '#c89a3a' }) },
   // las dos sirvientas: Iras, lino crema y cinta roja; Carmión, mayor, lino azul claro
   irasCL: { ...B20, cab: CAB_EGIPCIA, cuerpo: CUERPO_EGIPCIA, kohl: true, ceja: hex('#14101a'), mejillas: [[6, 8], [12, 8]],

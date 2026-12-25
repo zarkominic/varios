@@ -23,7 +23,7 @@ from ming_tts import MingTTS
 
 EN = 'I spent that whole summer driving across Montana with my brother, and I still think about it.'
 ES = 'Los vikingos de Groenlandia desaparecieron, y la última noticia que tenemos de ellos es una boda.'
-VOCES = {'rodrigo': ('rodrigo', 'rodrigo', ES), 'mezcla': ('m1', 'michael', EN), 'm1': ('m1', 'm1', EN),
+VOCES = {'rodrigo': ('rodrigo', 'rodrigo', ES), 'mezcla': ('michael-m1', 'michael', EN), 'm1': ('m1', 'm1', EN),
          'michael': ('michael', 'michael', EN), 'michael-agil': ('michael-agil', 'michael-agil', EN)}   # onda, timbre, lo que dicen
 
 m = MingTTS(f'{D}/modelo', device='cpu', text_normalization=False)
