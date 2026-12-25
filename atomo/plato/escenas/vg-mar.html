@@ -210,7 +210,7 @@ const p9 = (t) => {
 };
 
 const año = (t) => t < P3 ? 1300 : t < P4 ? null : t < P5 ? 1320 : t < P8 ? null : t < P9 ? 1350 : 1380;
-const efectos = [[0.5, 'ola'], [alza1, 'chof'], [deja1, 'golpecito'], [deja2, 'golpecito'], [P2 + 0.2, 'avalancha'], [choca, 'toc'], [choca + 0.1, 'boing'], [a(0.62), 'burbujas'], [a(0.73), 'chof'], [a(0.83), 'ola'], [deb, 'lapiz'], [golpe - 0.45, 'whoosh'], [golpe, 'boom'], [golpe + 0.2, 'boing'], [golpe + 1.2, 'burbujas'], [b(0.165), 'brillo'],
+const efectos = [[0.5, 'ola'], [alza1, 'chof'], [deja1, 'golpecito'], [deja2, 'golpecito'], [P2 + 0.2, 'avalancha'], [choca, 'toc'], [choca + 0.1, 'boing'], [a(0.62), 'burbujas'], [a(0.73), 'chof'], [deb, 'lapiz'], [golpe - 0.45, 'whoosh'], [golpe, 'boom'], [golpe + 0.2, 'boing'], [b(0.165), 'brillo'],
   [b(0.25), 'avalancha'], [b(0.29), 'whoosh'], [b(0.39), 'ola'], [luna, 'brillo'], [P8 + 0.65, 'whoosh'], [P8 + 1.25, 'golpecito'], [P8 + 2.45, 'golpecito'], [salta, 'boing'], [dentro, 'chof'], [b(0.72), 'ola'], [P9 + 0.4, 'burbujas'], [b(0.86), 'burbujas'], [coge, 'toc']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9]], { efectos, año });
 </script>
