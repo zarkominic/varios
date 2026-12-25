@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ep61 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// CL-MINIATURA · ep61. Una sola idea, la del primer plano del vídeo: Cleopatra enorme delante de la puerta sellada de su tumba,
+// hundida en el mar, con un hilo de luz que se escapa por la rendija.
+import * as T from '/atomo/plato/escenas/cl-comun.js';
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+import { fondoZoom, grande, rayos, chispas } from '/atomo/plato/escenas/mini-grande.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+R.recorteTodo?.(true);
+const U = +(new URLSearchParams(location.search).get('u') ?? 0);
+const dibujar = (t) => {
+  fondoZoom(R, () => T.puerta(R, t, { encuadre: 'mar', rendija: 1, burbujas: 0.6 }), { cx: 186, cy: 92, s: 1.42, tinte: '#0a3a5c', f: 0.12, oscuro: 0 });
+  halo(R, 236, 96, 74, 92, '#ffd070', 0.5);
+  grande(R, EL.cleopatraCL, 2, 214, t, { dir: 1, sorpresa: U > 0.5 }, 8, { canto: '#e0fbff', luz: '#ffd890', dirLuz: 1, f: 0.42 });
+  grado(R, { cx: 175, cy: 88, rx: 215, ry: 130, desde: 0.66, max: 0.5 });
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>

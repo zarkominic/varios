@@ -1,0 +1,449 @@
+{
+ "serie": "ASK Atom",
+ "numero": 56,
+ "estado": "v2",
+ "formato": "16:9",
+ "rotulos": false,
+ "titulo": {
+  "en": "The Pentagon's UFO Files: What It Still Can't Explain",
+  "es": "Los archivos ovni del Pentágono: lo que no sabe explicar"
+ },
+ "principal": "en",
+ "narracion": "cuento",
+ "parrafo_entero": true,
+ "pausas": {
+  "respiro": 0.15,
+  "parrafo": 0.4,
+  "acto": 0.5,
+  "entrada": 0.2,
+  "salida": 0.25
+ },
+ "voces": {
+  "en": {
+   "motor": "supertonic",
+   "voz": "M1",
+   "lang": "en",
+   "velocidad": 0.95
+  },
+  "es": {
+   "motor": "zonos3",
+   "voz": "Rodrigo_es_M_1",
+   "lang": "es",
+   "controles": {
+    "mood.valence": 0.4,
+    "mood.arousal": 0.3
+   },
+   "headroom": 3
+  }
+ },
+ "lotes": [],
+ "escenas": [
+  {
+   "id": "uf-gancho",
+   "estilo": "pixel",
+   "animo": "misterio",
+   "golpes": [
+    "promesa+1"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 1,
+     "marca": "promesa",
+     "es": "En 2026, el Pentágono abrió sus archivos de ovnis, y algunos casos todavía no sabe explicarlos.",
+     "en": "In 2026, the Pentagon opened its UFO files, and it still can't explain some.",
+     "visual": "A: PRIMER PLANO = la miniatura: en la sala de archivo a oscuras, una caja de archivo abierta sobre la mesa, con carpetas tachadas de negro; de dentro sube despacio la luz naranja de un orbe que flota sobre los papeles e ilumina la cara de Atom, que se asoma por el borde; golpe en «explain».",
+     "es_voz": "En dos mil veintiséis, el Pentágono abrió sus archivos de ovnis, y algunos casos todavía no sabe explicarlos.",
+     "en_voz": "In twenty twenty-six, the Pentagon opened its UFO files, and it still can't explain some."
+    },
+    {
+     "n": 2,
+     "marca": "desierto",
+     "es": "Imagina que está anocheciendo en un desierto del oeste de Estados Unidos, en 2023, y que estás junto a unos agentes federales que miran al cielo. Allí arriba hay una luz naranja, y de pronto suelta otras luces más pequeñas, rojas, que se alejan cada una por su lado.",
+     "en": "Picture dusk falling over a desert in the western United States, in 2023, and you're standing beside a group of federal agents looking up at the sky. Up there is an orange light, and suddenly it releases smaller red lights, which drift away in different directions.",
+     "visual": "E: el desierto al anochecer, con el cielo morado y las primeras estrellas: tres agentes federales chibi (chaquetas oscuras) junto a una camioneta miran al cielo; en el cielo, una luz naranja quieta suelta tres luces rojas más pequeñas que se alejan cada una por su lado; uno baja la mano con la que se tapaba el sol despacio.",
+     "es_voz": "Imagina que está anocheciendo en un desierto del oeste de Estados Unidos, en dos mil veintitrés, y que estás junto a unos agentes federales que miran al cielo. Allí arriba hay una luz naranja, y de pronto suelta otras luces más pequeñas, rojas, que se alejan cada una por su lado.",
+     "en_voz": "Picture dusk falling over a desert in the western United States, in twenty twenty-three, and you're standing beside a group of federal agents looking up at the sky. Up there is an orange light, and suddenly it releases smaller red lights, which drift away in different directions."
+    },
+    {
+     "n": 3,
+     "marca": "web",
+     "es": "Eso no lo cuenta un vídeo de internet, sino un archivo oficial, porque desde mayo el Departamento de Guerra va publicando por tandas en una web, war.gov barra UFO, documentos, fotos y vídeos del FBI, de la NASA, de la CIA y de las fuerzas armadas.",
+     "en": "And that isn't some internet video; it comes from an official file, because since May the Department of War has been publishing, batch by batch, on a website called war.gov slash UFO, documents, photos and videos from the FBI, NASA, the CIA and the armed forces.",
+     "visual": "A: en la pantalla del archivo, una página web (sin texto: recuadros, miniaturas de fotos y vídeos) va llenándose de iconos; en la mesa, cajas con sellos de colores distintos (el FBI, la NASA, la CIA, las fuerzas armadas, como escudos sin letras) que alguien va dejando una tras otra.",
+     "es_voz": "Eso no lo cuenta un vídeo de internet, sino un archivo oficial, porque desde mayo el Departamento de Guerra va publicando por tandas en una web, guór punto gov barra ufo, documentos, fotos y vídeos del efebeí, de la NASA, de la cía y de las fuerzas armadas.",
+     "en_voz": "And that isn't some internet video; it comes from an official file, because since May the Department of War has been publishing, batch by batch, on a website called war dot gov slash U.F.O., documents, photos and videos from the FBI, NASA, the CIA and the armed forces."
+    },
+    {
+     "n": 4,
+     "marca": "pregunta",
+     "es": "En el episodio diez ya te conté Roswell y el Tic Tac, así que hoy solo vamos a abrir lo que ha salido este año. Y guárdate esta pregunta para el final: si es el propio gobierno el que publica todo esto, ¿por qué no nos dice qué son?",
+     "en": "We already covered Roswell and the Tic Tac in episode ten, so today we're only opening what came out this year. And keep this question for the end: if the government itself is publishing all of this, why doesn't it just tell us what they are?",
+     "visual": "J y A: Atom en su estudio junto a la caja; saca una carpeta con una vieja foto de un platillo y la deja a un lado (lo del episodio diez); se sienta sobre la caja, mira a cámara y se rasca la cabeza (la pregunta que se guarda para el final).",
+     "es_voz": "En el episodio diez ya te conté Rósuel y el Tic Tac, así que hoy solo vamos a abrir lo que ha salido este año. Y guárdate esta pregunta para el final: si es el propio gobierno el que publica todo esto, ¿por qué no nos dice qué son?"
+    }
+   ]
+  },
+  {
+   "id": "uf-cajas",
+   "estilo": "pixel",
+   "animo": "intriga",
+   "golpes": [],
+   "empieza_con": "cartela 2026",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 5,
+     "marca": "promesa",
+     "es": "Todo empezó con una promesa: en febrero, el secretario de Guerra, Pete Hegseth, dijo que el Pentágono iba a cumplir lo que había prometido el presidente sobre los ovnis. Y el 8 de mayo se abrió la primera caja: unos ciento sesenta archivos, entre documentos, vídeos y fotos, con un nombre largo que se resume en una palabra, PURSUE.",
+     "en": "It all started with a promise: in February, Secretary of War Pete Hegseth said the Pentagon would deliver on the president's pledge about UFOs. And on May 8, the first box was opened: some hundred and sixty files of documents, videos and photos, under a long name that boils down to one word, PURSUE.",
+     "visual": "A: un atril con micrófonos y banderas en una sala de prensa; un portavoz chibi (traje oscuro) habla y los periodistas levantan la mano; corte al archivo: una mano corta la cinta de una caja de cartón, la abre y la luz de la lámpara cae sobre las carpetas.",
+     "acto": true,
+     "es_voz": "Todo empezó con una promesa: en febrero, el secretario de Guerra, Pete Hegseth, dijo que el Pentágono iba a cumplir lo que había prometido el presidente sobre los ovnis. Y el ocho de mayo, se abrió la primera caja: unos ciento sesenta archivos, entre documentos, vídeos y fotos, con un nombre largo que se resume en una palabra, Persú.",
+     "en_voz": "It all started with a promise: in February, Secretary of War Pete Hegseth said the Pentagon would deliver on the president's pledge about UFOs. And on May eighth, the first box was opened: some hundred and sixty files of documents, videos and photos, under a long name that boils down to one word, PURSUE."
+    },
+    {
+     "n": 6,
+     "marca": "tandas",
+     "es": "Desde entonces ya van nueve tandas, más o menos una al mes, la última el 11 de diciembre, y quien las abre buscando un platillo estrellado se encuentra otra cosa: informes de pilotos, fichas del FBI, transcripciones de la NASA y páginas enteras cruzadas por franjas de tinta negra.",
+     "en": "There have now been nine batches, roughly one a month, the latest on December 11, and anyone who opens them looking for a crashed saucer finds something else: pilot reports, FBI case files, NASA transcripts, and whole pages crossed out with bars of black ink.",
+     "visual": "A: una fila de cajas que van apareciendo sobre la mesa, una tras otra; Atom saca un papel y lo pone a contraluz: franjas negras que tapan líneas enteras; GAG 1: tacha una línea con un rotulador negro y el rotulador sigue tachando solo, la mesa, la lámpara y su propia cara.",
+     "es_voz": "Desde entonces ya van nueve tandas, más o menos una al mes, la última el once de diciembre, y quien las abre buscando un platillo estrellado se encuentra otra cosa: informes de pilotos, fichas del efebeí, transcripciones de la NASA y páginas enteras cruzadas por franjas de tinta negra.",
+     "en_voz": "There have now been nine batches, roughly one a month, the latest on December eleventh, and anyone who opens them looking for a crashed saucer finds something else: pilot reports, FBI case files, NASA transcripts, and whole pages crossed out with bars of black ink."
+    }
+   ],
+   "cartela": "2026"
+  },
+  {
+   "id": "uf-tinta",
+   "estilo": "pixel",
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 7,
+     "marca": "fijate",
+     "es": "Y fíjate en esa tinta, porque lo que tapa suele ser otra cosa que el ovni: el nombre del testigo, el lugar de una base, las operaciones militares y lo que puede ver el sensor que lo grabó. Si publicas cuánto detalle saca una cámara militar desde tantos kilómetros, le estás contando a cualquier ejército del mundo lo que tú puedes ver de él.",
+     "en": "And notice that ink, because what it covers is usually something other than the UFO: the witness's name, the location of a base, military operations, and what the sensor that recorded it can actually see. If you publish how much detail a military camera picks up from so many miles away, you're telling every army in the world what you can see of them.",
+     "visual": "J: Atom en su estudio con un papel lleno de franjas negras; pone encima tres recortes que se iluminan: una silueta de persona (el nombre), un mapa con un punto (la base) y el ojo de una cámara (el sensor); al tapar el ojo de la cámara, en la pantalla de al lado un avión lejano deja de verse nítido."
+    }
+   ]
+  },
+  {
+   "id": "uf-tremonton",
+   "estilo": "pixel",
+   "animo": "suspense",
+   "golpes": [],
+   "empieza_con": "cartela 1952",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 8,
+     "marca": "tremonton",
+     "es": "Una de las cajas nos lleva al 2 de julio de 1952, a una carretera cerca de Tremonton, en Utah. Un suboficial de la Marina, Delbert Newhouse, viaja en coche con su mujer cuando ella ve unas luces brillantes en el cielo, y él para en el arcén, saca su cámara de cine y filma hasta que se le acaba la película.",
+     "en": "One of the boxes takes us to July 2, 1952, on a road near Tremonton, Utah. A Navy warrant officer named Delbert Newhouse is driving with his wife when she spots some bright lights in the sky, so he pulls over, grabs his movie camera and films until the film runs out.",
+     "visual": "B: una carretera recta en el desierto de Utah a mediodía; un coche de 1952 se para en el arcén levantando polvo; la mujer (chibi, vestido de lunares y pañuelo) señala al cielo y el marino (chibi, uniforme azul de la Marina y gorra) saca una cámara de cine y filma un grupo de puntos brillantes; GAG 2: la película se acaba y la cola sale disparada aleteando como una serpentina.",
+     "acto": true,
+     "es_voz": "Una de las cajas nos lleva al dos de julio de mil novecientos cincuenta y dos, a una carretera cerca de Trémonton, en Yúta. Un suboficial de la Marina, Délbert Niújaus, viaja en coche con su mujer cuando ella ve unas luces brillantes en el cielo, y él para en el arcén, saca su cámara de cine y filma hasta que se le acaba la película.",
+     "en_voz": "One of the boxes takes us to July second, nineteen fifty-two, on a road near Tremonton, Utah. A Navy warrant officer named Delbert Newhouse is driving with his wife when she spots some bright lights in the sky, so he pulls over, grabs his movie camera and films until the film runs out."
+    },
+    {
+     "n": 9,
+     "marca": "gaviotas",
+     "es": "Los analistas de la Marina estudiaron aquella película fotograma a fotograma y no supieron decir qué era, pero unos meses después un grupo de científicos reunido por la CIA concluyó que lo más probable eran gaviotas reflejando el sol. Newhouse siempre dijo que no eran pájaros, y este año su película ha salido digitalizada en la sexta tanda.",
+     "en": "Navy analysts studied that film frame by frame and couldn't say what it was, but a few months later a panel of scientists brought together by the CIA concluded it was most likely seagulls reflecting the sunlight. Newhouse always said they weren't birds, and this year his film came out digitized in the sixth batch.",
+     "visual": "B y A: en un laboratorio, unos analistas con bata pasan la película fotograma a fotograma en un visor; corte: sobre el visor, los puntos brillantes se convierten en gaviotas que vuelan al sol, y vuelven a ser puntos; el marino, con los brazos cruzados, niega con la cabeza.",
+     "es_voz": "Los analistas de la Marina estudiaron aquella película fotograma a fotograma y no supieron decir qué era, pero unos meses después un grupo de científicos reunido por la cía concluyó que lo más probable eran gaviotas reflejando el sol. Niújaus siempre dijo que no eran pájaros, y este año su película ha salido digitalizada en la sexta tanda."
+    },
+    {
+     "n": 10,
+     "marca": "cia",
+     "es": "Ese mismo verano, la CIA estaba preocupada, y en la octava tanda está el informe que se preparó para sus jefes el 14 de agosto de 1952: hablaba de unos mil quinientos avistamientos en Estados Unidos en pocos años, doscientos cincuenta solo en julio, y decía que, según la Fuerza Aérea, después de investigarlos uno de cada cinco seguía sin explicación.",
+     "en": "That same summer the CIA was worried, and the eighth batch includes the briefing prepared for its leaders on August 14, 1952: it spoke of some fifteen hundred sightings in the United States in just a few years, two hundred and fifty in July alone, and said that, according to the Air Force, even after investigation about one in five remained unexplained.",
+     "visual": "C: la oficina de la CIA en 1952: máquinas de escribir, archivadores, un mapa de Estados Unidos lleno de chinchetas que no para de llenarse; GAG 3: suena un teléfono, lo cuelgan, suena el de al lado, y al final todos los teléfonos de la oficina saltan a la vez sobre las mesas.",
+     "es_voz": "Ese mismo verano, la cía estaba preocupada, y en la octava tanda está el informe que se preparó para sus jefes el catorce de agosto de mil novecientos cincuenta y dos: hablaba de unos mil quinientos avistamientos en Estados Unidos en pocos años, doscientos cincuenta solo en julio, y decía que, según la Fuerza Aérea, después de investigarlos uno de cada cinco seguía sin explicación.",
+     "en_voz": "That same summer the CIA was worried, and the eighth batch includes the briefing prepared for its leaders on August fourteenth, nineteen fifty-two: it spoke of some fifteen hundred sightings in the United States in just a few years, two hundred and fifty in July alone, and said that, according to the Air Force, even after investigation about one in five remained unexplained."
+    }
+   ],
+   "cartela": "1952"
+  },
+  {
+   "id": "uf-guerra",
+   "estilo": "pixel",
+   "animo": "intriga",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 11,
+     "marca": "fijate",
+     "es": "Y fíjate en lo que de verdad le quitaba el sueño a la CIA, porque no eran los marcianos: era que, con tantas llamadas por platillos, las líneas de la defensa aérea se saturaban, y un enemigo podía esconder un ataque de verdad entre tanto ruido. Por eso, en la CIA de aquellos meses, hubo quien trató los ovnis como un asunto de guerra psicológica.",
+     "en": "And notice what was really keeping the CIA up at night, because it wasn't Martians: it was that, with so many calls about saucers, the air defense lines got jammed, and an enemy could hide a real attack in all that noise. That's why, at the CIA back then, some treated UFOs as a matter of psychological warfare.",
+     "visual": "J y C: Atom en su estudio con un viejo teléfono negro: la centralita de la defensa aérea se llena de lucecitas de llamadas; entre ellas, una luz roja distinta parpadea escondida y nadie la ve; Atom la busca con una lupa entre todas las demás.",
+     "es_voz": "Y fíjate en lo que de verdad le quitaba el sueño a la cía, porque no eran los marcianos: era que, con tantas llamadas por platillos, las líneas de la defensa aérea se saturaban, y un enemigo podía esconder un ataque de verdad entre tanto ruido. Por eso, en la cía de aquellos meses, hubo quien trató los ovnis como un asunto de guerra psicológica."
+    }
+   ]
+  },
+  {
+   "id": "uf-apolo",
+   "estilo": "pixel",
+   "animo": "asombro",
+   "golpes": [],
+   "empieza_con": "cartela 1972",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 12,
+     "marca": "apolo",
+     "es": "Otra caja trae a la NASA, y nos sube al Apolo 17, en diciembre de 1972, la última misión que llevó gente a la Luna. En la transcripción, la tripulación describe unas partículas brillantes que pasan dando vueltas junto a la ventanilla, y Harrison Schmitt dice que aquello parece el Cuatro de Julio.",
+     "en": "Another box brings in NASA and puts us aboard Apollo 17, in December 1972, the last mission that took people to the Moon. In the transcript, the crew describes bright particles tumbling past the window, and Harrison Schmitt says it looks like the Fourth of July.",
+     "visual": "D: el cohete Saturno V despega de noche con su llamarada; corte a la nave Apolo entre la Tierra y la Luna; por dentro, la cabina con los astronautas chibi (traje blanco) junto a la ventanilla, por la que pasan chispas brillantes dando vueltas; uno abre los brazos (el Cuatro de Julio).",
+     "acto": true,
+     "es_voz": "Otra caja trae a la NASA, y nos sube al Apolo diecisiete, en diciembre de mil novecientos setenta y dos, la última misión que llevó gente a la Luna. En la transcripción, la tripulación describe unas partículas brillantes que pasan dando vueltas junto a la ventanilla, y Járrison Shmit dice que aquello parece el Cuatro de Julio.",
+     "en_voz": "Another box brings in NASA and puts us aboard Apollo seventeen, in December nineteen seventy-two, the last mission that took people to the Moon. In the transcript, the crew describes bright particles tumbling past the window, and Harrison Schmitt says it looks like the Fourth of July."
+    },
+    {
+     "n": 13,
+     "marca": "flotar",
+     "es": "Imagina flotar dentro de esa cápsula, recién lanzada hacia la Luna, con la Tierra todavía enorme en una ventanilla y el negro absoluto en la otra, y que por fuera pase un enjambre de chispas que brillan al sol y que no se quedan atrás, sino que viajan contigo.",
+     "en": "Imagine floating inside that capsule, just sent on its way to the Moon, with the Earth still huge in one window and pure black in the other, while a swarm of sparks drifts past outside, shining in the sun, and doesn't fall behind but travels right along with you.",
+     "visual": "D: Atom flota dentro de la cápsula, con la Tierra azul por un lado de la ventanilla y el negro por el otro; un enjambre de chispas viaja a la par de la nave; GAG 4: Atom intenta atrapar un copo brillante y todos los copos se ponen a girar a su alrededor."
+    }
+   ],
+   "cartela": "1972"
+  },
+  {
+   "id": "uf-chispas",
+   "estilo": "pixel",
+   "animo": "asombro",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 14,
+     "marca": "fijate",
+     "es": "Y fíjate, porque en el espacio no hay aire que frene nada: los trocitos de hielo, de pintura o de aislante que se desprenden de la nave siguen a su lado durante horas, y al darles el sol brillan como bengalas. Y los destellos que los astronautas veían con los ojos cerrados eran otra cosa todavía más rara: partículas del espacio que les atravesaban el ojo.",
+     "en": "And notice this, because in space there's no air to slow anything down: the bits of ice, paint or insulation that flake off the spacecraft stay beside it for hours, and when the sunlight hits them they glow like sparklers. And the flashes the astronauts saw with their eyes closed were something even stranger: particles from space passing right through their eyes.",
+     "visual": "J y D: Atom en su estudio con una maqueta de la nave: le sopla y se le desprenden escamitas de pintura y de hielo que se quedan flotando a su lado y brillan con la lámpara; corte: Atom cierra los ojos y, dentro de la oscuridad, cruza un destello fino como una aguja."
+    }
+   ]
+  },
+  {
+   "id": "uf-desierto",
+   "estilo": "pixel",
+   "animo": "misterio",
+   "golpes": [],
+   "empieza_con": "cartela 2023",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 15,
+     "marca": "agentes",
+     "es": "Volvamos al desierto de 2023, porque esa historia está en la primera caja. Seis agentes federales, en tres equipos y durante dos tardes, vieron al anochecer luces naranjas que soltaban otras más pequeñas y rojas, y no una vez, sino varias.",
+     "en": "Let's go back to that desert in 2023, because that story is in the very first box. Six federal agents, in three teams and over two evenings, watched orange lights at dusk releasing smaller red ones, and not just once, but several times.",
+     "visual": "E: el desierto al anochecer, otro día: tres equipos de agentes en tres colinas distintas miran lo mismo; en el cielo, una luz naranja suelta luces rojas, y otra vez, y otra; los agentes apuntan en un cuaderno (sin letras) y uno levanta el teléfono para avisar al otro grupo.",
+     "acto": true,
+     "es_voz": "Volvamos al desierto de dos mil veintitrés, porque esa historia está en la primera caja. Seis agentes federales, en tres equipos y durante dos tardes, vieron al anochecer luces naranjas que soltaban otras más pequeñas y rojas, y no una vez, sino varias.",
+     "en_voz": "Let's go back to that desert in twenty twenty-three, because that story is in the very first box. Six federal agents, in three teams and over two evenings, watched orange lights at dusk releasing smaller red ones, and not just once, but several times."
+    },
+    {
+     "n": 16,
+     "marca": "aaro",
+     "es": "El AARO, la oficina del Pentágono que investiga estos casos, lo analizó después, y más de la mitad de lo que vieron podría explicarse con bengalas lanzadas por aviones militares, pero cerca del cuarenta por ciento sigue sin explicación, y el propio documento lo dice así, sin adornos.",
+     "en": "AARO, the Pentagon office that investigates these cases, analyzed it later, and more than half of what they saw could be explained by flares dropped from military aircraft, but about forty percent is still unexplained, and the document itself says so, plainly.",
+     "visual": "H: la sala de análisis del AARO: en una pantalla grande, las luces del desierto; un analista chibi pone junto a muchas de ellas el icono de una bengala que cae de un avión militar, y esas se apagan; las que quedan siguen brillando y él se queda mirándolas.",
+     "es_voz": "El Áro, la oficina del Pentágono que investiga estos casos, lo analizó después, y más de la mitad de lo que vieron podría explicarse con bengalas lanzadas por aviones militares, pero cerca del cuarenta por ciento sigue sin explicación, y el propio documento lo dice así, sin adornos.",
+     "en_voz": "Ahro, the Pentagon office that investigates these cases, analyzed it later, and more than half of what they saw could be explained by flares dropped from military aircraft, but about forty percent is still unexplained, and the document itself says so, plainly."
+    },
+    {
+     "n": 17,
+     "marca": "colorado",
+     "es": "Ese mismo año, en Colorado, la policía de un pueblo grabó con el móvil luces raras en el cielo, y esos vídeos están en la sexta tanda. Pero el Pentágono los publicó con una advertencia pegada: el enfoque automático y el procesado del teléfono pueden cambiar la forma y el movimiento de algo que está muy lejos.",
+     "en": "That same year, in Colorado, local police filmed strange lights in the sky with a phone, and those videos are in the sixth batch. But the Pentagon released them with a warning attached: a phone's autofocus and digital processing can change the shape and movement of something very far away.",
+     "visual": "F: la calle de un pueblo de Colorado de noche: un coche patrulla con sus luces, dos policías con el móvil levantado grabando unas luces sobre los tejados; en la pantalla del móvil, la luz sale como un disco borroso que da saltos."
+    }
+   ],
+   "cartela": "2023"
+  },
+  {
+   "id": "uf-movil",
+   "estilo": "pixel",
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 18,
+     "marca": "fijate",
+     "es": "Y fíjate por qué, porque un punto de luz lejano no tiene forma: cuando la cámara no consigue enfocarlo, lo dibuja como un disco borroso, a veces con un hueco en medio, y el estabilizador lo hace saltar de un lado a otro. Así un avión de noche puede salir en tu móvil como un platillo que da tirones.",
+     "en": "And notice why, because a distant point of light has no shape: when the camera can't focus on it, it draws it as a blurry disc, sometimes with a hole in the middle, and the stabilizer makes it jump from side to side. That's how a plane at night can show up on your phone as a saucer that jerks around.",
+     "visual": "J: Atom en su estudio con un móvil enorme sobre un trípode apuntando a una bombilla lejana: en la pantalla, la bombilla se convierte en un círculo borroso con un hueco en medio y tiembla; GAG 5: Atom se hace una foto y el enfoque automático lo convierte a él en un platillo borroso; al acercarse, la bombilla vuelve a ser un punto."
+    }
+   ]
+  },
+  {
+   "id": "uf-sensores",
+   "estilo": "pixel",
+   "animo": "suspense",
+   "golpes": [],
+   "empieza_con": "cartela 2025",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 19,
+     "marca": "esferas",
+     "es": "Los sensores militares de hoy no dependen de un teléfono, y aun así en 2025, sobre un desierto de Oriente Medio, una cámara infrarroja del Mando Central de Estados Unidos grabó seis esferas pequeñas que volaban juntas y cambiaban de dirección una y otra vez, y quien lo reportó calculó a ojo que iban a unos setecientos setenta kilómetros por hora.",
+     "en": "Today's military sensors don't rely on a phone, and even so, in 2025, over a desert in the Middle East, a U.S. Central Command infrared camera recorded six small spheres flying together and changing direction again and again, and whoever reported it estimated they were moving at about four hundred and eighty miles an hour.",
+     "visual": "G: la consola de un sensor militar con la pantalla en infrarrojo (tonos de gris) sobre un desierto de Oriente Medio; seis esferas blancas pequeñas cruzan la pantalla juntas y cambian de dirección una y otra vez; el operador chibi (casco y auriculares) se inclina hacia la pantalla.",
+     "acto": true,
+     "es_voz": "Los sensores militares de hoy no dependen de un teléfono, y aun así, en dos mil veinticinco, sobre un desierto de Oriente Medio, una cámara infrarroja del Mando Central de Estados Unidos grabó seis esferas pequeñas que volaban juntas y cambiaban de dirección una y otra vez, y quien lo reportó calculó a ojo que iban a unos setecientos setenta kilómetros por hora.",
+     "en_voz": "Today's military sensors don't rely on a phone, and even so, in twenty twenty-five, over a desert in the Middle East, a U.S. Central Command infrared camera recorded six small spheres flying together and changing direction again and again, and whoever reported it estimated they were moving at about four hundred and eighty miles an hour."
+    },
+    {
+     "n": 20,
+     "marca": "infrarrojo",
+     "es": "Una cámara infrarroja no ve la luz que vemos nosotros, sino el calor, así que en su pantalla un motor brilla como una brasa y un globo puede casi desaparecer contra el cielo, y por eso esos vídeos, en tonos de gris, son tan difíciles de leer.",
+     "en": "An infrared camera doesn't see the light we see but heat, so on its screen an engine glows like an ember while a balloon can almost vanish against the sky, and that's why those videos, all in shades of gray, are so hard to read.",
+     "visual": "G y J: Atom con unas gafas de visión térmica en su estudio: la taza de té brilla blanca como una brasa, un globo de cumpleaños casi desaparece en el gris, y la nariz de Atom brilla; Atom se toca la nariz."
+    }
+   ],
+   "cartela": "2025"
+  },
+  {
+   "id": "uf-humo",
+   "estilo": "pixel",
+   "animo": "suspense",
+   "golpes": [
+    "humo+0.7"
+   ],
+   "empieza_con": "cartela 2005",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 21,
+     "marca": "humo",
+     "es": "Y la última caja, la del 11 de diciembre, trae algo que el AARO no ha cerrado: en 2005, dos empleados federales vieron sobre un lugar sensible de seguridad nacional un objeto como de humo, en completo silencio. Su nombre y el sitio van tachados, pero el informe dice que el caso merece seguir investigándose.",
+     "en": "And the latest box, from December 11, holds something AARO hasn't closed: in 2005, two federal employees saw a smoke-like object hanging in complete silence over a sensitive national security site. Their names and the location are blacked out, but the report says the case deserves further investigation.",
+     "visual": "I: un lugar sensible al atardecer: una valla alta con cámaras, edificios bajos y antenas; dos empleados chibi (traje y acreditación al cuello, sin letras) se detienen en el aparcamiento y miran arriba: una forma como de humo, quieta y en silencio, sobre los tejados; corte al informe con dos franjas negras y un sello rojo de «abierto» (sin letras); golpe en «investigation».",
+     "es_voz": "Y la última caja, la del once de diciembre, trae algo que el Áro no ha cerrado: en dos mil cinco, dos empleados federales vieron sobre un lugar sensible de seguridad nacional un objeto como de humo, en completo silencio. Su nombre y el sitio van tachados, pero el informe dice que el caso merece seguir investigándose.",
+     "en_voz": "And the latest box, from December eleventh, holds something Ahro hasn't closed: in two thousand five, two federal employees saw a smoke-like object hanging in complete silence over a sensitive national security site. Their names and the location are blacked out, but the report says the case deserves further investigation."
+    }
+   ],
+   "cartela": "2005"
+  },
+  {
+   "id": "uf-aaro",
+   "estilo": "pixel",
+   "animo": "calma",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 22,
+     "marca": "aaro",
+     "es": "El AARO ya tiene más de dos mil casos sobre la mesa, y en su informe de julio contó que los que consigue resolver suelen acabar siendo globos, satélites, drones, pájaros o aviones, que ninguno ha mostrado una tecnología fuera de lo conocido, y que en la mayoría de los casos nuevos, sencillamente, faltan datos para decidir.",
+     "en": "AARO now has more than two thousand cases on its desk, and in its July report it said that the ones it manages to solve usually turn out to be balloons, satellites, drones, birds or aircraft, that none has shown any technology beyond what we know, and that in most of the new cases there simply isn't enough data to decide.",
+     "visual": "H: la sala del AARO con una pared de casos: un analista va moviendo carpetas a montones con su icono (un globo, un dron, un pájaro, un satélite, un reflejo) y los montones crecen; queda un montón pequeño, aparte, bajo una lámpara; GAG 7: el cajón del archivador no cierra, Atom lo empuja con todo el cuerpo y salen disparadas todas las carpetas.",
+     "acto": true,
+     "es_voz": "El Áro ya tiene más de dos mil casos sobre la mesa, y en su informe de julio contó que los que consigue resolver suelen acabar siendo globos, satélites, drones, pájaros o aviones, que ninguno ha mostrado una tecnología fuera de lo conocido, y que en la mayoría de los casos nuevos, sencillamente, faltan datos para decidir.",
+     "en_voz": "Ahro now has more than two thousand cases on its desk, and in its July report it said that the ones it manages to solve usually turn out to be balloons, satellites, drones, birds or aircraft, that none has shown any technology beyond what we know, and that in most of the new cases there simply isn't enough data to decide."
+    }
+   ]
+  },
+  {
+   "id": "uf-distancia",
+   "estilo": "pixel",
+   "animo": "calma",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 23,
+     "marca": "fijate",
+     "es": "Y fíjate en lo que significa «sin resolver», porque casi nunca quiere decir «imposible», sino que faltan datos. Si ves una luz desde un solo sitio, no sabes si es pequeña y está cerca o enorme y está lejos, y sin la distancia tampoco sabes su tamaño ni su velocidad: la misma luz puede ser un dron despacio o algo rapidísimo.",
+     "en": "And notice what \"unresolved\" actually means, because it almost never means \"impossible\"; it means data is missing. If you see a light from just one spot, you can't tell whether it's small and close or huge and far away, and without the distance you don't know its size or its speed either: the same light could be a slow drone or something incredibly fast.",
+     "visual": "J: Atom en su estudio, de noche, junto a la ventana con la Luna; GAG 6: levanta una moneda delante de la cámara y tapa la Luna entera; corte: un dron pequeño y lento cerca de la ventana y un objeto enorme lejos se ven iguales desde el ojo de Atom, alineados en la misma línea de mira."
+    }
+   ]
+  },
+  {
+   "id": "uf-datos",
+   "estilo": "pixel",
+   "animo": "calma",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 24,
+     "marca": "dos",
+     "es": "Para saberlo hacen falta dos sensores a la vez, o un radar que mida la distancia, y en muchos de estos casos solo hubo un par de ojos o una cámara. Por eso los archivos están llenos de testigos serios con datos pobres, y eso es justo lo que el Pentágono no puede arreglar a posteriori.",
+     "en": "To find out, you need two sensors at once, or a radar that measures distance, and in many of these cases there was only one pair of eyes or one camera. That's why the files are full of serious witnesses with poor data, and that's exactly what the Pentagon can't fix after the fact.",
+     "visual": "H y E: dos sensores (una cámara en una colina y un radar en otra) apuntan a la misma luz y sus líneas se cruzan en un punto: aparece la distancia, marcada con un punto; corte a una sola cámara: su línea sigue y sigue sin cruzarse con nada."
+    },
+    {
+     "n": 25,
+     "marca": "conclusiones",
+     "es": "Cuando abrió la primera caja, el Pentágono dijo que la gente podía sacar sus propias conclusiones, y ha prometido seguir publicando más tandas.",
+     "en": "When it opened the first box, the Pentagon said people could draw their own conclusions, and it has promised to keep releasing more batches.",
+     "visual": "A: el archivo con la luz encendida: las cajas se apilan en la estantería, una nueva llega con su cinta; un portavoz deja la última caja abierta en la mesa y se aparta, invitando a mirar."
+    }
+   ]
+  },
+  {
+   "id": "uf-cierre",
+   "estilo": "pixel",
+   "animo": "cierre",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 26,
+     "marca": "acuerdas",
+     "es": "¿Te acuerdas de los agentes en el desierto, mirando una luz naranja que soltaba otras más pequeñas? Eran testigos de fiar, agentes con experiencia, y aun así nadie pudo medir con seguridad lo lejos que estaba aquella luz.",
+     "en": "Remember those agents in the desert, watching an orange light release smaller ones? They were reliable witnesses, experienced agents, and even so no one could measure for sure how far away that light was.",
+     "visual": "E: otra vez el desierto al anochecer: los agentes mirando, la luz naranja allá arriba; uno extiende el brazo hacia ella con el pulgar, como midiendo, y lo baja sin saber.",
+     "acto": true
+    },
+    {
+     "n": 27,
+     "marca": "respuesta",
+     "es": "Así que, si me preguntas por qué el gobierno publica todo esto y no nos dice qué son, la respuesta es que, en esos casos, el gobierno tampoco lo sabe. Los archivos no esconden una respuesta, sino que enseñan el tamaño del hueco: lo que vieron, lo que se pudo explicar y lo que todavía no.",
+     "en": "So if you ask me why the government publishes all this and doesn't tell us what they are, the answer is that, in those cases, the government doesn't know either. The files aren't hiding an answer; they show the size of the gap: what was seen, what could be explained, and what still can't.",
+     "visual": "A y J: Atom vuelve a la caja de la primera escena y la vuelca: salen carpetas con etiquetas de icono (resuelto, resuelto, resuelto) y al final unas pocas con un hueco en blanco; Atom pone las manos alrededor del hueco, como enseñando su tamaño."
+    },
+    {
+     "n": 28,
+     "marca": "pregunta",
+     "es": "Y ahora te pregunto yo: de todos los casos de las cajas, ¿cuál te gustaría que investigaran primero? Te leo en los comentarios.",
+     "en": "And now let me ask you: out of all the cases in those boxes, which one would you want them to investigate first? I'll read you in the comments.",
+     "visual": "J: Atom sentado sobre la caja de archivo en su estudio, con una luz naranja pequeña flotando por encima, mira a cámara."
+    }
+   ]
+  }
+ ]
+}

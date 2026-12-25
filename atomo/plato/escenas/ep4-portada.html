@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ep04 · portada nueva</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// EP4 · una sola idea: el cofre del pirata se abre y lo que brilla dentro no es el oro, es tu teléfono con el mapa.
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+import { fondoZoom, conCanto, grande, rayos, chispas, hx, mez, cofreGrande, telefonoMapa } from '/atomo/plato/escenas/mini-grande.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+// el pirata: pañuelo rojo, parche y barba corta
+const PIRATA = { ...EL.capitanBlancoCS, pal: { ...EL.capitanBlancoCS.pal, J: hx('#d8303a'), j: hx('#9a1c2a'), C: hx('#2a4a8a'), c: hx('#1c3464'), O: hx('#f6cf5c'), G: hx('#f6cf5c') },
+  delante: (c) => { const k = hx('#120c14'); for (let j = 5; j <= 7; j++) for (let i = 7; i <= 9; i++) c.cab.px(i, j, k); } };
+const dibujar = (t) => {
+  fondoZoom(R, () => { R.cielo(t, { luna: [70, 40, 16], hor: 112 }); R.mar(t, { hor: 112, y1: 179, luzX: 70 }); }, { cx: 110, cy: 92, s: 1.25, tinte: '#1a1040', f: 0.25, oscuro: 0.2 });
+  rayos(R, 226, 78, '#ffc850', 0.5, 16, 0.02);
+  halo(R, 226, 84, 120, 96, '#ffd870', 0.7);
+  conCanto(R, () => cofreGrande(R, 222, 184, 160, { dentro: (r, a, b, y) => { telefonoMapa(r, 222, y - 42, 116); } }), { canto: '#ffe9a0' });
+  chispas(R, 226, 60, 96, 60, '#ffe89a', 34, 3);
+  grande(R, PIRATA, 16, 212, t, { dir: 1, sorpresa: true }, 6, { canto: '#ffe0a0', luz: '#ffc050', dirLuz: 1, f: 0.4 });
+  grado(R, { cx: 170, cy: 92, rx: 205, ry: 130, desde: 0.65, max: 0.55 });
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>

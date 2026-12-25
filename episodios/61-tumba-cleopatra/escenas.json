@@ -1,0 +1,278 @@
+{
+ "banda": {
+  "tono": "la",
+  "modo": "menor",
+  "tempo": 80,
+  "motivo": [
+   0,
+   3,
+   2,
+   0,
+   7,
+   8,
+   5,
+   7
+  ],
+  "sampleado": true,
+  "biblioteca": "real",
+  "paleta": {
+   "solista": "oboe",
+   "punteo": "arpa",
+   "metal": "trompa",
+   "madera": "corno_ingles",
+   "aire": "flauta",
+   "color": "arpa"
+  }
+ },
+ "escenas": [
+  {
+   "id": "cl-gancho",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 1,
+   "frase_fin": 3,
+   "marcas": [
+    "promesa",
+    "reina",
+    "abogada"
+   ],
+   "guion_visual": [
+    "A: PRIMER PLANO = la miniatura: Cleopatra enorme (chibi, diadema de oro, kohl) delante de una puerta de piedra sellada bajo el agua, con peces y rayos de luz; mira a cámara y se deshace en burbujas; queda la puerta cerrada.",
+    "B y D: el puerto de Alejandría de día, con el faro y los barcos, y Cleopatra y Antonio en la terraza del palacio, de la mano; corte al cortejo de noche hacia la tumba terminada, con antorchas y flores (sin cuerpos: dos coronas de laurel y oro sobre unas andas); corte a la misma playa hoy, vacía, y Atom que mira la arena con las manos en la cabeza.",
+    "H y K: un buzo alumbra columnas hundidas; corte al aeropuerto o la carretera del desierto: una mujer con sombrero, maleta y un rollo de planos bajo el brazo (Kathleen) llega a unas ruinas; señala el suelo; corte al túnel oscuro que se pierde al fondo y tres expertos arriba discutiendo con los brazos en alto."
+   ],
+   "animo": "misterio",
+   "golpes": [
+    "promesa+1.1"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "cl-tumba",
+   "estilo": "pixel",
+   "cartela": "30",
+   "frase_ini": 4,
+   "frase_fin": 5,
+   "marcas": [
+    "alejandria",
+    "tesoro"
+   ],
+   "guion_visual": [
+    "B: Alejandría a la orilla del Mediterráneo, con el faro y el palacio; en la terraza, Cleopatra y Antonio miran el horizonte y las velas romanas; corte a las puertas de la ciudad: Octavio a caballo con sus legionarios en filas y los estandartes al viento.",
+    "D y C: la tumba en obra junto al templo de Isis, con andamios y una estatua de la diosa; corte adentro: los criados apilan cofres de oro, perlas y esmeraldas, y alrededor montones de leña; GAG 1: Atom entra con una vela encendida, ve la leña y la apaga de un soplido; corte a Octavio, que se come las uñas mirando un cofre dibujado."
+   ],
+   "animo": "suspense",
+   "golpes": [],
+   "empieza_con": "cartela 30",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "cl-cuerdas",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 6,
+   "frase_fin": 7,
+   "marcas": [
+    "encierro",
+    "cuerdas"
+   ],
+   "guion_visual": [
+    "C y B: Cleopatra y sus dos sirvientas (Iras y Carmión) cierran una puerta de piedra enorme y corren la tranca; corte a Antonio, que patea un taburete en el palacio; llega un mensajero con la cabeza baja; Antonio se sienta en el suelo y se tapa la cara (nada de armas ni sangre); corte al mensajero que vuelve corriendo por la calle.",
+    "D y C: unos hombres traen a Antonio en una manta hasta el pie de la tumba; la puerta sigue cerrada; por la ventana de arriba caen las cuerdas de la obra; las tres mujeres jalan y él sube despacio, envuelto en la capa; abajo la gente grita ánimos; GAG 2: Atom jala al final de la cuerda y lo que sube es él; adentro, Cleopatra lo abraza y la luz de la ventana se va apagando."
+   ],
+   "animo": "ternura",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "cl-carta",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 8,
+   "frase_fin": 9,
+   "marcas": [
+    "escalera",
+    "carta"
+   ],
+   "guion_visual": [
+    "E y D: Octavio mira una maqueta de su desfile con una silla vacía y manda a dos hombres; corte a la puerta de la tumba: uno platica por la rendija y ella contesta del otro lado; detrás, el otro apoya una escalera y se mete por la ventana; Atom sujeta la escalera sin querer y se da cuenta tarde.",
+    "C y E: Cleopatra en su cuarto escucha a un romano joven que le cuenta algo al oído; escribe, dobla el papiro y aprieta el sello en la cera; corte a la mesa de Octavio: rompe el sello, lee, se levanta de golpe y tira la silla; corte a los guardias que corren por el pasillo; corte a la puerta del cuarto: silencio, una lámpara que se apaga sola."
+   ],
+   "animo": "suspense",
+   "golpes": [
+    "carta+15"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "cl-serpiente",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 10,
+   "frase_fin": 12,
+   "marcas": [
+    "serpiente",
+    "cumplio",
+    "estrabon"
+   ],
+   "guion_visual": [
+    "C y F: el cuarto vacío con una cesta de higos: unos guardias buscan debajo de la cama, detrás de las cortinas y dentro de una jarra, y no encuentran nada; Plutarco (chibi, barba gris, manto) escribe en su mesa y se encoge de hombros; corte al desfile de Roma: sobre un carro, la figura de Cleopatra con una serpiente de madera; el público la señala; un niño dibuja lo mismo en la arena.",
+    "D y M: canteros romanos ponen la última piedra de la tumba, de noche, con el cortejo que se acerca; corte a la mesa de un historiador que dibuja un plano; GAG 3: Atom sostiene el plano, que tiene una cruz enorme y ninguna calle, y lo gira tres veces; se lo enseña a un vecino que señala a los dos lados a la vez.",
+    "B: Estrabón (chibi, sombrero de viaje, rollo) baja de un barco en el puerto y lo va anotando todo, el faro, los palacios, el mausoleo de los reyes; pasa por delante de un edificio alto y cerrado, levanta la pluma, duda y sigue andando; Atom, detrás, señala el edificio con las dos manos."
+   ],
+   "animo": "misterio",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "cl-mar",
+   "estilo": "pixel",
+   "cartela": "365",
+   "frase_ini": 13,
+   "frase_fin": 14,
+   "marcas": [
+    "ola",
+    "buzo"
+   ],
+   "guion_visual": [
+    "G: el mismo muelle en cuatro épocas: con palacios y gente; con las murallas rotas después de una guerra; el mar que se retira y vuelve; un barco sobre un techo; GAG 4: un gato duerme en el barco que quedó sobre la casa; y siglo a siglo el agua sube por los escalones hasta tapar las columnas.",
+    "H: el puerto de Alejandría hoy, con edificios modernos detrás y un barco de buceo; Goddio (chibi, traje de neopreno, pelo blanco) baja entre columnas, una esfinge y una estatua; alumbra la isla con las ruinas del templo de Isis; abre los brazos ante un hueco vacío; Atom, con un casco de buzo antiguo, levanta una vasija y sale un pulpo."
+   ],
+   "animo": "ternura",
+   "golpes": [],
+   "empieza_con": "cartela 365",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "cl-biblioteca",
+   "estilo": "pixel",
+   "cartela": "1990",
+   "frase_ini": 15,
+   "frase_fin": 17,
+   "marcas": [
+    "papa",
+    "pruebas",
+    "isis"
+   ],
+   "guion_visual": [
+    "M e I: el mapa cruza el océano desde Egipto hasta el Caribe; Santo Domingo con sus casas de colores y palmeras; corte a la biblioteca: Kathleen joven saca un libro del estante; su papá (chibi, lentes, guayabera) deja el periódico, señala el libro y empieza a hablar moviendo la mano como quien espanta una mosca.",
+    "I: Kathleen saca más libros y los pone sobre la mesa uno a uno; discuten mientras por la ventana pasa la tarde y se hace de noche; el papá se quita los lentes y asiente; corte a un tribunal soñado: Cleopatra sola en el banquillo, con Octavio y los romanos en el jurado y la silla del abogado defensor vacía; Kathleen se sienta en ella.",
+    "I y K: la mesa llena de papeles de madrugada, con una lámpara; de un libro abierto salen, con borde de sueño, Cleopatra vestida de Isis y Antonio de Osiris; Isis busca con una lámpara por la orilla del Nilo; corte a unos sacerdotes que llevan unas andas tapadas por el desierto de noche hacia un templo, lejos de una torre romana encendida; Atom va el último barriendo las huellas."
+   ],
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "cartela 1990",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "cl-minutos",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 18,
+   "frase_fin": 19,
+   "marcas": [
+    "correos",
+    "silla"
+   ],
+   "guion_visual": [
+    "I y J: Kathleen teclea y manda un correo tras otro, y los sobres de luz vuelan hasta la oficina de Hawass y hacen un montón en su escritorio que nadie toca; se sube a un avión; corte a la oficina: Hawass (chibi, sombrero de ala, camisa de mezclilla) levanta la vista; ella señala en un mapa unos lugares con candado.",
+    "J y K: al año siguiente, Hawass le da la vuelta a un reloj de arena pequeñito; ella habla y él se agarra de los brazos de la silla; GAG 5: las patas de la silla se quedan marcadas en la alfombra; corte a la llanura: el templo de Taposiris Magna en ruinas junto al mar; Kathleen clava la primera estaca y dos vecinos con un burro se miran."
+   ],
+   "animo": "aventura",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "cl-monedas",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 20,
+   "frase_fin": 20,
+   "marcas": [
+    "monedas"
+   ],
+   "guion_visual": [
+    "K: la excavación: GAG 6: Atom arranca dos hojas de un calendario y se le viene encima el calendario entero; de la arena sale una moneda y al limpiarla aparece el perfil de Cleopatra; alrededor del templo, bocas de tumbas con escaleras y lonas; Hawass habla ante los micrófonos y señala el suelo; corte a una mesa del laboratorio: unas pinzas levantan una lengüita de oro; al lado, un sarcófago pintado y cerrado; con borde de sueño, un egipcio con la boca dorada platica con Osiris."
+   ],
+   "animo": "aventura",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "cl-tunel",
+   "estilo": "pixel",
+   "cartela": "2022",
+   "frase_ini": 21,
+   "frase_fin": 22,
+   "marcas": [
+    "tunel",
+    "puerto"
+   ],
+   "guion_visual": [
+    "K: el templo en corte: arriba, el sol y las ruinas; abajo, un túnel recto excavado en la roca; Kathleen baja con casco y linterna y camina de pie; agua hasta los tobillos; corte a unos obreros griegos antiguos que miran correr el agua por un túnel igual; corte a Kathleen con una brújula: el túnel va hacia el mar; Atom, delante, choca con la pared al mirar la brújula.",
+    "L: un barco sobre el mar con Kathleen y Bob Ballard (chibi, gorra azul, pelo blanco) ante unas pantallas; bajan los buzos: filas de piedra altísimas, columnas caídas, un piso pulido y anclas; corte al plano general bajo el agua: el puerto entero y, al fondo, la boca del túnel que apunta hacia él; un pez entra y vuelve a salir."
+   ],
+   "animo": "asombro",
+   "golpes": [
+    "puerto+17"
+   ],
+   "empieza_con": "cartela 2022",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "cl-falta",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 23,
+   "frase_fin": 24,
+   "marcas": [
+    "dudas",
+    "prueba"
+   ],
+   "guion_visual": [
+    "L y J: el puerto hundido, vacío: solo peces; corte a una mesa de expertos: uno abre un rollo antiguo, lo recorre con el dedo y no encuentra nada; otro pone una lupa sobre una figurita de Octavio; Kathleen mueve la figurita de una tumba a otra; corte a un plató de televisión: Hawass, sentado en su silla (con las mismas patas marcadas en la alfombra, GAG 5 otra vez), dice que no con la mano y señala hacia abajo, al agua.",
+    "I y K: el tribunal soñado: el sitio de la prueba, sobre un cojín, está vacío; Atom revisa debajo del cojín; corte a la excavación al atardecer: Kathleen, con más canas, sigue cepillando una piedra; la entrevista en unas sillas plegables frente al templo; al levantar la vista, con borde de sueño, Cleopatra la está mirando desde lo alto del muro."
+   ],
+   "animo": "intriga",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "cl-cierre",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 25,
+   "frase_fin": 25,
+   "marcas": [
+    "carta2"
+   ],
+   "guion_visual": [
+    "C, D y A: la carta cerrada sobre la mesa, con el sello; la mano de Cleopatra la suelta; Antonio y Cleopatra de la mano en la terraza de Alejandría, de espaldas, con el faro encendido; corte partido en dos: la puerta bajo el mar y la puerta bajo el templo, las dos cerradas y con la misma luz por la rendija; Atom, delante, mira una, mira la otra y mira a cámara; deja la carta en el umbral."
+   ],
+   "animo": "cierre",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  }
+ ],
+ "lotes": []
+}

@@ -1,6 +1,54 @@
 # La voz de los vídeos largos: qué falló en el episodio 2 y cómo se hará desde el 3
 
-> **Canon desde el episodio 10 (lo que vale hoy):**
+> **Canon desde el episodio 61: la voz es Ming-3.0-tts 0.5B en los dos idiomas** (licencia MIT, gratis, en CPU; el usuario la
+> eligió de oído el 25/12/2026: «La española de ming»; en inglés, «me gusta el audio 1 pero me gusta la voz del 2»).
+> - Inglés, `mezcla`: Michael (Kokoro) con el ritmo y la melodía de Supertonic M1 copiados a la muestra que imita
+>   (`ming/prosodia.py`), y el timbre (vector CampPlus) de Michael. Español, `rodrigo`: la muestra de Rodrigo. Nada de voces británicas: «en USA no lo van a escuchar».
+> - Las muestras y el programa están en `atomo/herramientas/ming/` (`obrero.py`, `voces/`); `preparar-voz.sh` instala el modelo
+>   en `~/.cache/ask-atom/voz/ming`. El motor es `ming` en `locutar_frases.py`.
+> - Una instancia a la vez: ~8,7 GB de memoria y unos 5 s de cálculo por segundo de audio (más con agentes trabajando).
+> - La mezcla «B» y el resto del sonido no cambian.
+
+> **Desde el 59, la voz se guarda a 44,1 kHz** (el usuario, 23/12/2026), que es como la generan los dos motores; hasta el
+> 58 se bajaba a 24 kHz. Va sola por el `numero` de `guion.json`. Las voces, la G y el ritmo no cambian.
+
+> **Canon desde el episodio 54: la voz española de la G** (elegida de oído por el usuario el 13/12/2026 entre siete
+> muestras del 53, tras quejarse de su pista española, «para, arranca», «parece que se acerca al micro»: «Déjala para
+> siguientes»). Las voces son las de abajo; cambia cómo se pide el español. El 53 y los anteriores, como estaban.
+> - Va sola: `locutar_frases.py` la usa si el `numero` de `guion.json` es 54 o más (`'sonido': 'G'` o `'B'` en el guion
+>   lo fuerza; `atomo/herramientas/sonido_g.py`). Pide `parrafo_entero` y el español sin `ritmo`.
+> - Cada párrafo, primero a su velocidad natural (~18 bytes/s). Si dura menos que su inglés menos 1,5 s, se vuelve a pedir
+>   a ZONOS3 con `--speaking-rate` (bytes UTF-8 por segundo) en dos rondas: la fórmula directa (bytes / duración, entre
+>   15,5 y 18,2; la casilla, `bisect_right` sobre los 29 bordes del gguf: 30 casillas) y otra calibrada en proporción a
+>   lo que salió. Rodrigo habla 1,0–1,4 B/s más rápido de lo pedido, y la fórmula sola dejaba los párrafos 2,2–6,0 s más
+>   cortos que el inglés. Dos semillas por ronda (la tercera si ninguna sale sin fallos nuevos).
+> - Vale una toma que no pase la duración inglesa ni vaya más rápida que la natural, y nunca se pide por debajo de 14,4
+>   (lo más lento que se ha oído). Se elige como en la muestra D: sin fallos nuevos de Whisper (los de la toma natural son
+>   del control), sin saltos de más de 3 dB del balance graves (60–250 Hz) − medios (1–4 kHz) entre oraciones, y con el
+>   balance más cerca de la mediana del español del episodio. Si ninguna vale sin fallos nuevos, la natural.
+> - Ojo, ritmo «igualar» (el 44, hasta 21 B/s): ZONOS3 se comía el final de las frases («a propósi(to)»). La G solo va
+>   más despacio; el control de finales cortados de `problemas()` sigue mirando cada toma.
+> - Después, `retiempo.py` sobre la pista ya nivelada: corta solo en pausas de fin de oración con 0,30 s de silencio
+>   (35 dB bajo la mediana), alarga esas pausas hacia 1,1 s y reparte lo que sobra delante (sin acercarse a menos de
+>   0,4 s del párrafo anterior) y detrás del párrafo; fundidos de 8 y 40 ms. Las palabras de `linea.json` y el SRT
+>   español siguen los tiempos nuevos; la línea de tiempo (la imagen) no cambia.
+> - En el 53 (P12–P16) [Seguro]: pedido 14,4–15,7, real 16,2–17,0 B/s frente al natural 17,3–19,2; huecos de 3,25 /
+>   1,86 / 2,65 s en vez de 7,8 / 3,4 / 5,1 / 8,4; el español a 0,93 s de media del dibujo.
+> - Cuesta tiempo: 4–6 tomas más por párrafo corto, de 45 min a 1,5 h más de locución por episodio [Probable] (13–14 s
+>   por toma con Whisper en párrafos de 17–22 s, medido el 14/12/2026 [Seguro]).
+>
+> **Canon desde el episodio 37 (las voces: lo que vale hoy; elegido a ciegas por el usuario el 16/11/2026, ver
+> `VOCES-ALTERNATIVAS.md` y las muestras de `voces-prueba/`):**
+> - Inglés: **Supertonic 3** (Supertone, licencia OpenRAIL-M, que obliga a declarar que la voz es sintética), voz `M1`,
+>   velocidad 1,05, 8 pasos. Español: **ZONOS3-Mini** (Zyphra, Apache-2.0), voz `Rodrigo_es_M_1` con `mood.valence` y
+>   `mood.arousal` a 1 y 3 dB de margen. Se fijan en `voces` de `hacer_guion.py` (el bloque está en la skill, paso 3).
+> - Los dos van en CPU y son rápidos (~0,5 s de cálculo por s de audio), **pero de uno en uno**: dos motores a la vez en
+>   los 4 núcleos se estorban y van ~25 veces más lentos.
+> - ZONOS3 no tiene velocidad fiable: cada reintento es otra toma (semilla); el español no se acelera.
+> - `preparar-voz.sh` compila el CLI de ZONOS3 (commit y pesos fijados, md5) y baja Supertonic 3 a `modelos/supertonic3`.
+> - Kokoro sigue instalado para rehacer los episodios hasta el 36.
+>
+> **Canon de los episodios 10 a 36:**
 > - Las dos voces son de Kokoro: en inglés `am_puck` a 0,85 y en español `em_santa` a 0,92. Se fijan en `voces` de
 >   `hacer_guion.py`, y el montaje las iguala a −19 dB RMS (`ESTANDAR.md`).
 > - El español se sintetiza entre 0,85 y 1,10 y se estira como mucho un 10 % (`locutar_frases.py`).

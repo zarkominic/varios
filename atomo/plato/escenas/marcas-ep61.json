@@ -1,0 +1,300 @@
+{
+ "cl-gancho": {
+  "duracion": 42.09,
+  "marcas": {
+   "promesa": 0.5,
+   "promesa_fin": 5.855,
+   "reina": 6.655,
+   "reina_fin": 25.171,
+   "abogada": 25.971,
+   "abogada_fin": 41.39
+  },
+  "voz": [
+   0.5,
+   41.39
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    5.855
+   ],
+   [
+    6.655,
+    25.171
+   ],
+   [
+    25.971,
+    41.39
+   ]
+  ]
+ },
+ "cl-tumba": {
+  "duracion": 40.226,
+  "marcas": {
+   "alejandria": 1.5,
+   "alejandria_fin": 18.855,
+   "tesoro": 19.655,
+   "tesoro_fin": 39.526
+  },
+  "voz": [
+   1.5,
+   39.526
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    18.855
+   ],
+   [
+    19.655,
+    39.526
+   ]
+  ],
+  "cartela": "30"
+ },
+ "cl-cuerdas": {
+  "duracion": 44.903,
+  "marcas": {
+   "encierro": 0.5,
+   "encierro_fin": 21.855,
+   "cuerdas": 22.655,
+   "cuerdas_fin": 44.203
+  },
+  "voz": [
+   0.5,
+   44.203
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    21.855
+   ],
+   [
+    22.655,
+    44.203
+   ]
+  ]
+ },
+ "cl-carta": {
+  "duracion": 37.932,
+  "marcas": {
+   "escalera": 1.4,
+   "escalera_fin": 18.303,
+   "carta": 19.103,
+   "carta_fin": 37.232
+  },
+  "voz": [
+   1.4,
+   37.232
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    18.303
+   ],
+   [
+    19.103,
+    37.232
+   ]
+  ]
+ },
+ "cl-serpiente": {
+  "duracion": 65.123,
+  "marcas": {
+   "serpiente": 0.5,
+   "serpiente_fin": 23.016,
+   "cumplio": 23.816,
+   "cumplio_fin": 47.106,
+   "estrabon": 47.906,
+   "estrabon_fin": 64.423
+  },
+  "voz": [
+   0.5,
+   64.423
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    23.016
+   ],
+   [
+    23.816,
+    47.106
+   ],
+   [
+    47.906,
+    64.423
+   ]
+  ]
+ },
+ "cl-mar": {
+  "duracion": 43.323,
+  "marcas": {
+   "ola": 1.5,
+   "ola_fin": 20.21,
+   "buzo": 21.01,
+   "buzo_fin": 42.623
+  },
+  "voz": [
+   1.5,
+   42.623
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    20.21
+   ],
+   [
+    21.01,
+    42.623
+   ]
+  ],
+  "cartela": "365"
+ },
+ "cl-biblioteca": {
+  "duracion": 78.897,
+  "marcas": {
+   "papa": 1.5,
+   "papa_fin": 23.371,
+   "pruebas": 24.171,
+   "pruebas_fin": 48.235,
+   "isis": 49.035,
+   "isis_fin": 78.197
+  },
+  "voz": [
+   1.5,
+   78.197
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    23.371
+   ],
+   [
+    24.171,
+    48.235
+   ],
+   [
+    49.035,
+    78.197
+   ]
+  ],
+  "cartela": "1990"
+ },
+ "cl-minutos": {
+  "duracion": 48.835,
+  "marcas": {
+   "correos": 1.4,
+   "correos_fin": 22.626,
+   "silla": 23.426,
+   "silla_fin": 48.135
+  },
+  "voz": [
+   1.4,
+   48.135
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    22.626
+   ],
+   [
+    23.426,
+    48.135
+   ]
+  ]
+ },
+ "cl-monedas": {
+  "duracion": 29.906,
+  "marcas": {
+   "monedas": 1.4,
+   "monedas_fin": 29.206
+  },
+  "voz": [
+   1.4,
+   29.206
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    29.206
+   ]
+  ]
+ },
+ "cl-tunel": {
+  "duracion": 48.806,
+  "marcas": {
+   "tunel": 1.5,
+   "tunel_fin": 23.694,
+   "puerto": 24.494,
+   "puerto_fin": 48.106
+  },
+  "voz": [
+   1.5,
+   48.106
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    23.694
+   ],
+   [
+    24.494,
+    48.106
+   ]
+  ],
+  "cartela": "2022"
+ },
+ "cl-falta": {
+  "duracion": 51.287,
+  "marcas": {
+   "dudas": 1.4,
+   "dudas_fin": 28.497,
+   "prueba": 29.297,
+   "prueba_fin": 50.587
+  },
+  "voz": [
+   1.4,
+   50.587
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    28.497
+   ],
+   [
+    29.297,
+    50.587
+   ]
+  ]
+ },
+ "cl-cierre": {
+  "duracion": 20.555,
+  "marcas": {
+   "carta2": 0.5,
+   "carta2_fin": 19.855
+  },
+  "voz": [
+   0.5,
+   19.855
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    19.855
+   ]
+  ]
+ }
+}

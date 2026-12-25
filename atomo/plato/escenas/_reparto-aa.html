@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reparto · ep58</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// _REPARTO-AA · hoja estática del reparto del episodio 58 (los antiguos astronautas), a escala 1, sobre fondo neutro:
+// una fila por grupo (Davos; Babilonia, la NASA y Palenque; Nazca y Núremberg; Aurora, 1944 y Suecia).
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_AA as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { hex } from '/atomo/plato/kits/pixel-retro.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const FILAS = [
+  ['danikenAA', 'daniken70AA', 'camareroAA', 'huespedAA', 'huesped2AA', 'policiaSuizoAA', 'policiaSuizo2AA'],
+  ['ezequielAA', 'desterradoAA', 'desterrada2AA', 'blumrichAA', 'ruzAA', 'ayudanteRuzAA', 'escultorMayaAA'],
+  ['reicheAA', 'nazcaAA', 'nazca2AA', 'vecinoNurembergAA', 'vecinaNurembergAA', 'glaserAA', 'granjeroAA'],
+  ['vecinoAuroraAA', 'herreroAA', 'vecinaAuroraAA', 'pilotoAA', 'radaristaAA', 'militarSuecoAA', 'militarSueco2AA'],
+];
+const SUELOS = [40, 84, 128, 172];
+window.__frame = async (t) => {
+  R.rect(0, 0, 319, 179, hex('#e8e4dc'));
+  FILAS.forEach((fila, f) => fila.forEach((k, i) => R.actor(EL[k], 16 + i * 38, SUELOS[f], 0, { quieto: true, parpadea: false })));
+  for (const y of SUELOS) R.rect(0, y + 1, 319, y + 1, hex('#c8c0b0'));
+  R.presentar();
+};
+window.__listo = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La presa · ep54</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// SJ-PRESA (frase 14), 1708 → 1980. Tres planos (entre corchetes, sus efectos de sonido; desde el control de sonido del
+// borrador, solo los que tienen su acción en pantalla):
+// 1. baru 'presa' general, de madrugada con la luna alta: un bote inglés con cuatro remeros va del Expedition al Santa
+//    Cruz; de «takes» a «Santa Cruz» la bandera de Borgoña del Santa Cruz baja por la driza del palo mayor y luego sube
+//    la enseña roja inglesa (las dos del decorado: o.bandera y o.ensena; sin efecto: la imagen basta);
+// 2. baru 'presa' cerca, la pasarela entre los dos cascos: dos marineros ingleses pasan un cofre del Santa Cruz al
+//    Expedition y lo dejan en la punta, a los pies del comodoro Wager (cofre en x 122) [golpecito]; el del gorro rojo se
+//    aparta por delante del cofre, Wager da dos pasos y levanta la tapa: plata y oro («rich», Wager sonríe y alza los
+//    brazos) [brillo]. En «But the great treasure» se le borra la sonrisa; el marinero gris va a la barandilla, se agarra
+//    al candelero y se asoma doblado, mirando abajo: bajo la tabla (y 134–157, x ≈ 200) un montón de oro con su halo,
+//    sus rayos, monedas sueltas y burbujas que abren anillos arriba se hunde y en «bottom» se apaga, verdoso [burbujas,
+//    desde que empieza a hundirse];
+// 3. pecio 'corte' general, o.siglos (de 0, el principio de los siglos, a 1): las últimas burbujas suben desde el pecio
+//    y se deshacen; sin barcas ni robot; arriba pasan deprisa veleros, vapores y un barco de hoy; el pecio se cubre de sedimento en la oscuridad;
+//    Atom, luciérnaga, baja al casco en «San José» y su luz se apaga; la barra del año corre de 1708 a 1980.
+import * as T from '/atomo/plato/escenas/sj-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+const { E, R, M } = await T.preparar('sj-presa');
+const { tramo, lerp, hex } = R;
+const en = (k, f) => T.momento(M, k, f);
+const K = hex('#14101c');
+const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], bay = (x, y) => (B4[((y & 3) << 2) | (x & 3)] + 0.5) / 16;
+const cl = (u) => Math.max(0, Math.min(1, u)), lin = (t, a, b) => cl((t - a) / Math.max(1e-6, b - a));
+const hh = (x, y, k = 0) => { const v = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return v - Math.floor(v); };
+const rgb = (c) => [c & 255, (c >> 8) & 255, (c >> 16) & 255];
+const mez = (a, b, u) => { const A = rgb(a), B = rgb(b); return (0xff000000 | (Math.round(A[2] + (B[2] - A[2]) * u) << 16) | (Math.round(A[1] + (B[1] - A[1]) * u) << 8) | Math.round(A[0] + (B[0] - A[0]) * u)) >>> 0; };
+const ps = (x, y, c) => R.pset(Math.round(x), Math.round(y), c);
+const osc = (x, y, a, col = K) => { x = Math.round(x); y = Math.round(y); if (x < 0 || y < 0 || x > 319 || y > 179) return; R.pset(x, y, mez(R.pget(x, y), col, a)); };
+// la sombra de contacto de unos pies, unas patas o un objeto
+const sombraPie = (x, y, w, a = 0.42) => { for (let i = -w; i <= w; i++) { const u = 1 - Math.abs(i) / (w + 1); osc(x + i, y + 1, a * u); if (Math.abs(i) < w - 1) osc(x + i, y + 2, a * u * 0.6); } };
+// un halo de luz (o de sombra) que se funde con lo de debajo
+const halo = (cx, cy, rx, ry, col, a) => { for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) { const d = Math.hypot((x - cx) / rx, (y - cy) / ry); if (d < 1) osc(x, y, Math.min(1, a * (1 - d) * (1 - d) * (0.75 + 0.5 * bay(x, y))), col); } };
+// un resplandor más lleno (cae linealmente): lo que brilla de verdad en lo oscuro
+const brilla = (cx, cy, rx, ry, col, a) => { for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) { const d = Math.hypot((x - cx) / rx, (y - cy) / ry); if (d < 1 && bay(x, y) < 0.35 + 0.65 * (1 - d)) osc(x, y, Math.min(1, a * (1 - d) * 0.9), col); } };
+// el actor con su sombra pegada a los pies
+const A = (def, x, suelo, t, o = {}) => { if (!o.sinSombra) sombraPie(x + 7, suelo, 6); return R.actor(def, Math.round(x), suelo, t, o); };
+const voz = (t) => E.energia(t);
+// un rectángulo con pset (respeta R.recorte, al contrario que R.rect)
+const rr = (x0, y0, x1, y1, c) => { for (let y = Math.round(y0); y <= Math.round(y1); y++) for (let x = Math.round(x0); x <= Math.round(x1); x++) R.pset(x, y, c); };
+// una línea a trazos (para lo que «falta»: el galeón que el informe no dibuja)
+const trazos = (x0, y0, x1, y1, c, fase = 0) => { const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0))); for (let i = 0; i <= n; i++) if (((i + fase) >> 1) % 2 === 0) ps(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, c); };
+
+const pr = (f) => en('presa', f);
+const P2 = pr(0.27), P3 = pr(0.64);
+const TAKES = pr(0.069), CRUZ = pr(0.21), SILVER = pr(0.287), RICH = pr(0.429), BUT = pr(0.493), BOTTOM = pr(0.59), LOST = pr(0.70), DARK = pr(0.899);
+const siglos = (t) => tramo(t, P3 + 0.5, E.duracion - 0.3);   // también el 0: el decorado lo toma como el principio de los siglos
+
+// 1. el Santa Cruz arría su bandera; el bote inglés va a tomarlo
+const p1 = (t) => {
+  // en el palo mayor del Santa Cruz, las del decorado: la bandera de Borgoña baja por su driza de «takes» a «Santa Cruz»
+  // (y con ella la pequeña del asta de popa) y, en cuanto llega a cubierta, sube la enseña roja inglesa
+  T.baru(R, t, { encuadre: 'presa', camara: 'general', luz: 'noche', bandera: tramo(t, TAKES, CRUZ), ensena: tramo(t, CRUZ + 0.25, P2 - 0.25) });
+  // el bote de los que abordan: sale de la popa del Expedition y llega al costado del Santa Cruz
+  const u = tramo(t, 0.3, P2 - 0.3), bx = lerp(84, 160, u);
+  T.c_bote(R, Math.round(bx), 158, t, { escala: 0.62, dir: 1, figuras: 4, remos: u < 0.97 ? 1 : 0, marcha: u > 0.02 && u < 0.97 ? 1 : 0, cabecea: true, luz: 'noche' });
+  // el farol de proa del bote: un punto que se refleja en el agua negra
+  const fx = Math.round(bx + 16), fl = 0.7 + 0.3 * Math.sin(t * 9);
+  halo(fx, 150, 5, 4, hex('#ffd890'), 0.45 * fl); ps(fx, 150, hex('#fff0b0')); for (let k = 0; k < 3; k++) osc(fx + (k % 2), 160 + k * 3, 0.5 * fl, hex('#ffd890'));
+};
+
+// 2. la pasarela: el cofre pasa al Expedition
+// el oro hundido (13 × 7): a la izquierda un montón de monedas, a la derecha un lingote de canto (k contorno, O sombra,
+// Y oro, W brillo, L y l el lingote)
+const ORO = ['....kOOk.....', '..kOYWYOk....', '.kOYYYYYOkLLk', 'kOYYOYYYYOLWL', 'kOOYYYOYOOLLl', '.kkOOOOOkklll', '...kkkkk.....'];
+const ORO_C = { k: '#6a4410', O: '#c8901c', Y: '#ffd040', W: '#fff6c8', L: '#f0c030', l: '#a87818' };
+const TEAL = hex('#2a6a70'), HONDO = hex('#16304a');
+// el brillo del oro que se hunde bajo la pasarela («But the great treasure had gone to the bottom»): aparece en «But»
+// justo bajo la tabla (y 134), baja hasta y 153 en «bottom» y allí se apaga (de «bottom» al corte baja a y 157, pierde casi la
+// mitad de su luz y se oscurece hacia el color del agua honda); su halo, cuatro rayos que suben hasta la superficie y la tiñen, monedas sueltas que giran y se
+// quedan atrás, burbujas que suben (calientes cerca del oro, frías arriba) y abren anillos en la superficie
+const oroHundido = (t) => {
+  const ap = lin(t, BUT + 0.1, BUT + 0.45);
+  if (ap <= 0) return;
+  const h = lin(t, BUT + 0.1, BOTTOM), h2 = lin(t, BOTTOM, P3);
+  const gx = 200 + Math.sin(t * 1.3) * 1.2, gy = lerp(134, 153, h) + 4 * h2;
+  const a = ap * (1 - 0.15 * h) * (1 - 0.45 * h2), dep = 0.08 + 0.12 * h + 0.3 * h2, enc = 1 - 0.25 * h2;
+  const col = (q) => mez(mez(hex(q), TEAL, dep * 0.35), HONDO, dep);   // el oro, más verdoso y más oscuro cuanto más hondo
+  R.recorte([100, 124, 238, 179]);
+  // la luz del oro en la superficie y los rayos que suben hasta ella
+  for (let x = Math.round(gx - 12); x <= gx + 12; x++) for (let y = 124; y <= 126; y++) if (bay(x, y) < 0.6) osc(x, y, 0.32 * a * (1 - Math.abs(x - gx) / 13), hex('#ffd860'));
+  for (let k = 0; k < 4; k++) for (let y = 125; y < gy - 5; y++) { const u = (y - 125) / Math.max(1, gy - 130), x = gx + (k - 1.5) * 3 + (gy - y) * (k - 1.5) * 0.16;
+    osc(x, y, 0.24 * a * (0.55 + 0.45 * Math.sin(t * 3 + k * 2 + y * 0.18)) * Math.sqrt(u), col('#ffd860')); }
+  // el halo: uno ancho y otro lleno, cada vez más pequeños y verdosos
+  brilla(gx, gy, 28 * enc, 16 * enc, col('#ffc830'), 0.75 * a);
+  halo(gx, gy, 15 * enc, 9 * enc, col('#ffd860'), 0.85 * a);
+  brilla(gx, gy, 10 * enc, 6 * enc, col('#fff0a0'), 0.85 * a);
+  // las monedas sueltas: se quedan atrás (arriba) al hundirse y giran (cara, canto)
+  for (let k = 0; k < 4; k++) { const cx = gx + [-9, 9, -5, 12][k] + Math.sin(t * 2.5 + k) * 1.5, cy = lerp(gy - 2, gy - 9 - k * 3, h) + Math.sin(t * 2 + k * 1.3);
+    const f = Math.floor(t * 7 + k * 1.7) % 4, cY = col('#ffd040'), cO = col('#c8901c'), cW = col('#fff6c8');
+    if (a < 0.12) continue;
+    if (f === 0) { ps(cx - 1, cy, cY); ps(cx, cy, cW); ps(cx + 1, cy, cO); ps(cx, cy + 1, cO); } else if (f === 2) { ps(cx, cy, cO); ps(cx, cy + 1, cY); } else { ps(cx, cy, cY); ps(cx + 1, cy, cO); } }
+  // el montón y el lingote, con su contorno
+  if (a > 0.1) for (let j = 0; j < ORO.length; j++) for (let i = 0; i < ORO[j].length; i++) { const ch = ORO[j][i]; if (ch === '.') continue;
+    ps(gx - 6 + i, gy - 3 + j, ch === 'k' ? mez(hex(ORO_C.k), HONDO, 0.25 + 0.4 * h2) : col(ORO_C[ch])); }
+  // los destellos del montón (tres que se turnan), mientras aún brilla
+  if (a > 0.35) { const [sx, sy] = [[gx - 3, gy - 2], [gx + 1, gy - 3], [gx + 5, gy - 1]][Math.floor(t * 5) % 3];
+    ps(sx, sy, hex('#ffffff')); for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) ps(sx + dx, sy + dy, hex('#fff0b0')); ps(sx - 2, sy, hex('#ffe070')); ps(sx + 2, sy, hex('#ffe070')); }
+  // las burbujas: salen del oro desde que se ve y suben hasta la superficie
+  const vivas = t - (BUT + 0.1);
+  for (let k = 0; k < 9; k++) { const v = 18 + (k % 4) * 5, D = Math.max(6, gy - 132), s = (t * v + k * 11) % D;
+    if (s > vivas * v) continue;
+    const by = Math.round(gy - 6 - s), bx = Math.round(gx + [-4, 0, 3, -2, 5, 1, -6, 4, -1][k] + Math.sin(t * 3 + k * 1.9) * 1.5), u = s / D;
+    const cb = mez(hex('#ffe8a8'), hex('#9ac8e8'), Math.min(1, u * 1.6 + h2)), cbr = hex('#ffffff');
+    if (k % 3 === 0) { for (const [dx, dy] of [[-1, -2], [0, -2], [1, -2], [-2, -1], [2, -1], [-2, 0], [2, 0], [-1, 1], [0, 1], [1, 1]]) ps(bx + dx, by + dy, cb); ps(bx - 1, by - 1, cbr); }
+    else { ps(bx, by - 1, cb); ps(bx - 1, by, cb); ps(bx + 1, by, cb); ps(bx, by + 1, cb); ps(bx - 1, by - 1, cbr); } }
+  // los anillos que abren en la superficie, cuando llegan las burbujas
+  for (let k = 0; k < 3; k++) { const fr = ((t - BUT - 0.5) / 0.9 + k / 3); if (t < BUT + 0.5 + k * 0.3) continue;
+    const f = fr - Math.floor(fr), r = 1 + f * 6, cx = gx + [-3, 2, 6][k];
+    for (let q = 0; q < 22; q++) { const ang = q / 22 * Math.PI * 2; osc(cx + Math.cos(ang) * r, 126 + Math.sin(ang) * r * 0.32, 0.6 * (1 - f), hex('#bcd8f0')); } }
+  R.recorte(null);
+};
+// el marinero gris asomado: se pinta en un búfer aparte y se copia con el cuerpo doblado por la cintura (que queda tras el
+// cabo de la barandilla de delante): de la cintura arriba se adelanta (hasta 7 px) y baja (hasta 5) con el cuello
+const LB = R.nuevo();
+const asomado = (def, x, suelo, t, lean, o) => {
+  sombraPie(x + 7, suelo, 6);
+  if (lean <= 0) return R.actor(def, x, suelo, t, o);
+  const prev = R.usar(LB); const r = R.actor(def, x, suelo, t, o); R.usar(prev);
+  const dir = o.dir ?? 1, cin = 112, top = suelo - 27, x0 = x - 6, x1 = x + 22;
+  for (let y = suelo + 1; y >= top - 4; y--) { const f = y >= cin ? 0 : Math.min(1.15, (cin - y) / (cin - top)), dx = Math.round(dir * 7 * lean * f), dy = Math.round(5 * lean * f);
+    for (let xx = x0; xx <= x1; xx++) { const i = y * 320 + xx, c = LB[i]; if (c) R.pset(xx + dx, y + dy, c); LB[i] = 0; } }
+  return r;
+};
+const p2 = (t) => {
+  T.baru(R, t, { encuadre: 'presa', camara: 'cerca', luz: 'noche' });
+  // abajo, entre los cascos: el oro que se hunde en «bottom», con sus burbujas (recortado al agua)
+  oroHundido(t);
+  // el cofre: del Santa Cruz (derecha) al Expedition (izquierda); los dos marineros lo dejan a los pies de Wager (x 122)
+  const ida = tramo(t, P2, RICH - 1.02), m = Math.round(lerp(176, 122, ida));
+  const baja = tramo(t, RICH - 1.02, RICH - 0.75), andan = ida > 0 && ida < 1, suelta = baja >= 1;
+  const cy = Math.round(lerp(113, 120, baja)) + (andan && Math.floor(t * 5) % 2 ? 1 : 0);
+  const abre = tramo(t, RICH - 0.02, RICH + 0.48);
+  const caja = T.c_cofre(R, m, cy, t, { tam: 'grande', escala: 0.8, abierto: abre, luz: 0.8 });
+  if (abre > 0.6) {
+    halo(m, cy - 11, 18, 10, hex('#ffe8a0'), 0.7 * abre);
+    const MON = [[-7, 0, 1], [-5, -1, 0], [-3, -1, 1], [-1, -2, 0], [1, -2, 0], [3, -1, 1], [5, -1, 0], [7, 0, 1], [-4, 0, 0], [0, -1, 1], [4, 0, 0], [-2, 0, 0], [2, 0, 1], [6, 0, 0]];
+    for (const [dx, dy, oro] of MON) { const x = m + dx, y = cy - 9 + dy; ps(x, y, oro ? hex('#ffd040') : hex('#dfe4ee')); ps(x + 1, y, oro ? hex('#c89a20') : hex('#9aa4b8')); ps(x, y - 1, oro ? hex('#fff2a0') : hex('#ffffff')); }
+    const b = Math.floor(t * 5) % 3; const [sx, sy] = [[m - 4, cy - 13], [m + 3, cy - 12], [m, cy - 14]][b];
+    ps(sx, sy, hex('#ffffff')); ps(sx - 1, sy, hex('#fff0c0')); ps(sx + 1, sy, hex('#fff0c0')); ps(sx, sy - 1, hex('#fff0c0')); ps(sx, sy + 1, hex('#fff0c0')); ps(sx - 2, sy, hex('#ffe070')); ps(sx + 2, sy, hex('#ffe070'));
+  }
+  // el marinero del gorro rojo, delante: camina de espaldas mirando al cofre; al soltarlo se aparta por delante del cofre
+  // (entre él y el cabo de delante) hasta x 134 y se vuelve a mirarlo; en «But» mira al compañero que se asoma
+  const va = tramo(t, RICH - 0.72, RICH - 0.02), xa = suelta ? Math.round(lerp(m - 26, 134, va)) : m - 26;
+  A(EL.marineroInglesSJ, xa, 120, t, { dir: !suelta || va < 1 || t > BUT + 0.5 ? 1 : -1, anda: andan || (va > 0 && va < 1), sostiene: suelta ? false : [m - 11, cy - 6], sonrisa: t > RICH && t < BUT + 0.3, triste: t > BOTTOM + 0.2 });
+  // Wager espera en la punta de la pasarela (x 86) dando órdenes; cuando el del gorro rojo se aparta, da dos pasos hasta
+  // el cofre (x 97) y levanta la tapa con la mano; sonríe con la plata («rich»), alza los brazos, y en «But the great
+  // treasure» se le borra la sonrisa
+  const wp = tramo(t, RICH - 0.42, RICH - 0.02), wx = Math.round(lerp(86, 97, wp));
+  const tapa = abre > 0 && abre < 1 ? [caja.x0, cy - 9 - Math.round(abre * 5) - 2] : false;
+  A(EL.wagerSJ, wx, 120, t, { dir: 1, anda: wp > 0 && wp < 1, sonrisa: t > RICH - 0.1 && t < BUT + 0.2, brazos: t > RICH + 0.5 && t < RICH + 1.0, sostiene: tapa,
+    dedo: !tapa && t > P2 + 0.2 && t < RICH - 1.0, habla: t < RICH - 1.0 ? voz(t) > 0.3 : false, triste: t > BUT + 0.3 });
+  // el marinero gris, detrás del cofre: al soltar se aparta a x 158 y se vuelve a mirarlo; en «But the great treasure»
+  // va a la barandilla (x 181), se agarra al candelero y se asoma, doblado, mirando abajo, al oro que se hunde («bottom»)
+  const vb = tramo(t, RICH - 0.72, RICH - 0.17), vb2 = tramo(t, BUT + 0.05, BUT + 0.5), lean = tramo(t, BUT + 0.5, BUT + 0.9);
+  const xb = !suelta ? m + 12 : vb2 > 0 ? Math.round(lerp(158, 181, vb2)) : Math.round(lerp(m + 12, 158, vb));
+  const dirB = !suelta ? -1 : (vb > 0 && vb < 1) || vb2 > 0 ? 1 : -1;
+  asomado(EL.marineroIngles2SJ, xb, 120, t, lean, { dir: dirB, anda: andan || (vb > 0 && vb < 1) || (vb2 > 0 && vb2 < 1), sostiene: !suelta ? [m + 11, cy - 6] : lean > 0 ? [xb + 16, 111] : false,
+    sonrisa: t > RICH && t < BUT, sorpresa: t > BOTTOM - 0.35 && t < BOTTOM + 0.45, triste: t > BOTTOM + 0.45 });
+  T.baruDelante(R, t, { encuadre: 'presa', camara: 'cerca', luz: 'noche' });
+};
+
+// 3. el pecio a oscuras: los siglos pasan por encima
+const p3 = (t) => {
+  const s = siglos(t);
+  T.pecio(R, t, { encuadre: 'corte', camara: 'general', siglos: s });
+  // las últimas burbujas del oro hundido suben desde el pecio y se deshacen antes de la superficie
+  const bu = t - P3;
+  if (bu < 2.0) for (let k = 0; k < 10; k++) { const sube = (bu * (24 + k * 3) + k * 8) % 72, by = Math.round(118 - sube), bx = 150 + (k % 3) * 8 - 8 + Math.round(Math.sin(t * 4 + k * 1.7) * 2);
+    if (by > 46 && sube > 2 && bu < 1.5 + k * 0.05) { const r = k % 3 === 0 ? 2 : 1;   // anillos de burbuja con su brillo, que crecen al subir
+      if (r === 2) { for (const [dx, dy] of [[-1, -2], [0, -2], [1, -2], [-2, -1], [2, -1], [-2, 0], [2, 0], [-1, 1], [0, 1], [1, 1]]) ps(bx + dx, by + dy, hex('#8ac8e8')); ps(bx - 1, by - 1, hex('#ffffff')); ps(bx, by - 1, hex('#2a4a68')); ps(bx, by, hex('#2a4a68')); }
+      else { ps(bx, by - 1, hex('#8ac8e8')); ps(bx - 1, by, hex('#8ac8e8')); ps(bx + 1, by, hex('#8ac8e8')); ps(bx, by + 1, hex('#8ac8e8')); ps(bx - 1, by - 1, hex('#e8f8ff')); } } }
+  // Atom, luciérnaga, baja hasta el casco en «the San José stayed in the dark» y su luz se va apagando
+  const SAN = pr(0.81), b = tramo(t, SAN - 0.6, SAN + 1.0);
+  if (b > 0) T.AT.luciernaga(R, Math.round(lerp(196, 150, b)), Math.round(lerp(56, 122, b)), t, { brillo: 1 - 0.65 * tramo(t, DARK, E.duracion), cara: t > DARK ? 'triste' : 'normal', dir: -1 });
+  T.pecioDelante(R, t, { encuadre: 'corte', camara: 'general', siglos: s });
+};
+
+const año = (t) => (t < P3 ? 1708 : Math.round(lerp(1708, 1980, siglos(t))));
+// los efectos (control de sonido del borrador: sonaban el 78 % del tiempo; ahora, en el 40–60 %): solo los de una acción
+// clara y única, el cofre en el suelo, el cofre que se abre y las burbujas del oro que se hunde (desde que empieza a
+// hundirse). Quitados: la ola del principio y la de «dark» (sin acción), la campana (no se veía), los pasos de la pasarela
+// (relleno bajo el paseo del cofre) y el whoosh de los barcos (tapado por las burbujas, sin un instante claro)
+const efectos = [[RICH - 0.74, 'golpecito'], [RICH + 0.28, 'brillo'], [BUT + 0.15, 'burbujas']];
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3]], { efectos, año });
+</script>
+</body>
+</html>

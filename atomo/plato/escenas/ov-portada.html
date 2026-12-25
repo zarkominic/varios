@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ep10 · portada nueva</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// EP10 · una sola idea: el piloto de 2004 y el Tic Tac, enorme y liso, sobre el mar que hierve.
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+import { fondoZoom, conCanto, grande, rayos, chispas, hx, mez } from '/atomo/plato/escenas/mini-grande.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+import { pacifico, caza } from '/atomo/plato/escenas/ov-comun.js';
+const AUX = R.nuevo();
+const dibujar = (t) => {
+  fondoZoom(R, () => { pacifico(R, t, { hor: 62, cerca: true, portaaviones: null, crucero: null, hierve: 0, gaviotas: false }); }, { cx: 130, cy: 90, s: 1.25, tinte: '#06204a', f: 0.32, oscuro: 0.22 });
+  halo(R, 122, 66, 150, 80, '#dff4ff', 0.75);
+  // el agua que hierve debajo: anillos de espuma y surtidores
+  for (let y = 126; y < 168; y++) for (let x = 40; x < 216; x++) { const e = Math.hypot((x - 128) / 80, (y - 147) / 17) + Math.sin(x * 0.35) * 0.05 + Math.sin(x * 0.13 + y) * 0.04; if (e > 1) continue; const b = Math.sin(x * 0.5 + Math.sin(y * 0.8) * 2) + Math.sin(y * 1.3 + x * 0.11); R.pset(x, y, hx(e > 0.9 ? '#ffffff' : b > 0.7 ? '#ffffff' : b > -0.3 ? '#cfeaf8' : '#8cc6e6')); }
+  const cx = 116, cy = 72, rx = 98, ry = 29, ca = Math.cos(-0.17), sa = Math.sin(-0.17);
+  conCanto(R, () => { for (let y = 0; y < 150; y++) for (let x = 0; x < 240; x++) {
+    const X = (x - cx) * ca + (y - cy) * sa, Y = -(x - cx) * sa + (y - cy) * ca, e = (Math.max(0, Math.abs(X) - (rx - ry)) / ry) ** 2 + (Y / ry) ** 2; if (e > 1) continue;
+    const v = Y / ry, tr = (((x * 7 + y * 13) % 16) / 16 - 0.5) * 0.16;
+    const n = v * 0.75 + X / rx * 0.18 + e * 0.35 + tr;
+    R.pset(x, y, hx(n < -0.35 ? '#ffffff' : n < -0.05 ? '#f2f8fc' : n < 0.25 ? '#d4e4ee' : n < 0.55 ? '#a6c0d2' : n < 0.85 ? '#7494ae' : '#4c6c8a'));
+  } for (let i = -60; i < 36; i++) for (let j = -20; j < -17; j++) R.pset(Math.round(cx + i * ca - j * sa), Math.round(cy + i * sa + j * ca), hx('#ffffff')); }, { canto: '#0a1c34', grosor: 2 });
+  // un caza detrás, para la escala
+  conCanto(R, () => { const b = AUX, prev = R.usar(b); b.fill(0x01020304); caza(R, 60, 60, t, { dir: 1 }); R.usar(prev); for (let y = 45; y < 76; y++) for (let x = 36; x < 84; x++) { const c = b[y * 320 + x]; if (c !== 0x01020304) R.rect(6 + (x - 48) * 2, 128 + (y - 60) * 2, 7 + (x - 48) * 2, 129 + (y - 60) * 2, c); } }, { canto: '#eaf8ff' });
+  grande(R, EL.fravor, 236, 206, t, { dir: -1, sorpresa: true }, 5, { canto: '#eaf8ff', luz: '#c8ecff', dirLuz: -1, f: 0.35 });
+  grado(R, { cx: 160, cy: 84, rx: 215, ry: 135, desde: 0.68, max: 0.5 });
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>

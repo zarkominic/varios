@@ -127,10 +127,14 @@ export async function crearRetro(lienzo) {
   const recorte = (r) => { CL = r ? r.map(Math.round) : null; };
   const pset = (x, y, c) => { x |= 0; y |= 0; if (CL && (x < CL[0] || x > CL[2] || y < CL[1] || y > CL[3])) return; if (x >= 0 && x < W && y >= 0 && y < H) B[y * W + x] = c; };
   const pget = (x, y) => (x >= 0 && x < W && y >= 0 && y < H ? B[(y | 0) * W + (x | 0)] : 0);
-  const rect = (x0, y0, x1, y1, c) => { for (let y = Math.max(0, y0 | 0); y <= Math.min(H - 1, y1 | 0); y++) for (let x = Math.max(0, x0 | 0); x <= Math.min(W - 1, x1 | 0); x++) B[y * W + x] = c; };
+  // rect no respeta el recorte (así se dibujaron los episodios hasta el 58) salvo que se pida con recorteTodo(true), como
+  // hace in-comun.js (59): en el 58, una figura hecha con rect se salía de su ventana
+  let CLR = false; const recorteTodo = (v) => { CLR = !!v; };
+  const rect = (x0, y0, x1, y1, c) => { if (CLR && CL) { x0 = Math.max(x0 | 0, CL[0]); y0 = Math.max(y0 | 0, CL[1]); x1 = Math.min(x1 | 0, CL[2]); y1 = Math.min(y1 | 0, CL[3]); } for (let y = Math.max(0, y0 | 0); y <= Math.min(H - 1, y1 | 0); y++) for (let x = Math.max(0, x0 | 0); x <= Math.min(W - 1, x1 | 0); x++) B[y * W + x] = c; };
   const llenar = (c) => B.fill(c);
   const copiar = (de) => B.set(de);
   const linea = (x0, y0, x1, y1, c, punteado = 0) => {
+    if (!Number.isFinite(x0 + y0 + x1 + y1)) return;   // con un NaN (p. ej. R.actor() sin .mano) el bucle no acababa y la página se colgaba sin error (ep19)
     x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
     const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
     let e = dx + dy, k = 0;
@@ -214,6 +218,16 @@ export async function crearRetro(lienzo) {
     g.font = fuente; g.textBaseline = 'alphabetic'; g.fillStyle = '#fff';
     const BL = Math.round(size * 1.5);
     g.fillText(texto, 2, BL);
+    // El «8» de Press Start 2P lleva trazos en diagonal y, a este tamaño, se lee «S» (el 838 salía «S3S» en el 19):
+    // se cambia por un 8 propio de dos óvalos en la misma celda de 8 × 8 unidades (desde el 03/11/2026).
+    if (fuente.includes('Press Start') && texto.includes('8')) {
+      const u = size / 8, OCHO = ['.#####.', '##...##', '##...##', '.#####.', '##...##', '##...##', '.#####.'];
+      for (let i = 0; i < texto.length; i++) if (texto[i] === '8') {
+        const x0 = 2 + Math.round(g.measureText(texto.slice(0, i)).width), y0 = BL - size;
+        g.clearRect(x0, y0, size, size);
+        OCHO.forEach((fila, j) => { for (let k = 0; k < fila.length; k++) if (fila[k] === '#') g.fillRect(x0 + k * u, y0 + j * u, u, u); });
+      }
+    }
     const d = g.getImageData(0, 0, c.width, c.height).data;
     const w = c.width, h = c.height, m = new Uint8Array(w * h);
     for (let i = 0; i < m.length; i++) m[i] = d[i * 4 + 3] > 110 ? 1 : 0;
@@ -982,7 +996,7 @@ export async function crearRetro(lienzo) {
 
   return {
     W, H, TAU, PAL, captura, get buf() { return B; }, PANT, nuevo, usar, pset, pget, rect, llenar, copiar, linea, poligono, disco, anillo, halo,
-    recorte, dentro, sprite, silueta, mascara, numero, icono, ICONOS, atomo, companero, SITIO, marco, caja, cartela, fundido, secuencia,
+    recorte, recorteTodo, dentro, sprite, silueta, mascara, numero, icono, ICONOS, atomo, companero, SITIO, marco, caja, cartela, fundido, secuencia,
     cielo, lunaLlena, nubes, niebla, mar, barco, bandera, figura, pergamino, proyector, costa, mundo, equis, rosa,
     mesa, ancla, vela, interior, cofre, libro, esfera, telefono, globo, presentar,
     tone, tone4, b2, b4, hash2, vnoise, clamp, smooth, easeIO, sale, lerp, tramo, mulberry32, hex,

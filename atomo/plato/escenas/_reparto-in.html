@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reparto · ep59</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// _REPARTO-IN · hoja estática del reparto del episodio 59 (los inframundos), a escala 1, sobre fondo neutro: una fila por
+// grupo (los dos del primer plano, Teotihuacán en 2003 y los mexicas; la China antigua y los guerreros; Lintong, 2020 y Malta;
+// el Neolítico, Derinkuyu y 1909, y los de hoy). Con ?doble=1, los dos principales al doble (figura de mini-chibi.js),
+// sobre un fondo oscuro y otro claro, con la mano que sostiene y hablando.
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_IN as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { hex } from '/atomo/plato/kits/pixel-retro.js';
+import { figura } from '/atomo/plato/escenas/mini-chibi.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const FILAS = [
+  ['sacerdoteIN', 'emperadorIN', 'gomezIN', 'ayudante1IN', 'ayudante2IN', 'ayudante3IN', 'mexicaIN', 'mexica2IN', 'teotihuacanaIN'],
+  ['medicoQinIN', 'medicoQin2IN', 'medicoQin3IN', 'simaIN', 'artesanaIN', 'terracotaIN', 'terracotaColorIN', 'campesino1IN', 'campesino2IN', 'campesina3IN'],
+  ['arqueologoIN', 'arqueologaIN', 'cientificoIN', 'cientificaIN', 'guardiaIN', 'obreroMaltaIN', 'obreroMalta2IN', 'neoliticoIN', 'neoliticaIN', 'neolitica2IN'],
+  ['vecinoIN', 'capadocioIN', 'capadociaIN', 'capadocioNinoIN', 'estudiosoIN', 'ancianaIN', 'madreIN', 'nina09IN', 'nino09IN', 'paseanteIN', 'paseante2IN'],
+];
+const SUELOS = [42, 84, 128, 172];
+const DOBLE = new URLSearchParams(location.search).has('doble');
+window.__frame = async (t) => {
+  if (DOBLE) {
+    R.rect(0, 0, 159, 179, hex('#1a1626')); R.rect(160, 0, 319, 179, hex('#e8e4dc'));
+    for (const x of [0, 160]) {
+      figura(R, EL.sacerdoteIN, x + 28, 84, 0, { parpadea: false }, 2); figura(R, EL.emperadorIN, x + 100, 84, 0, { parpadea: false }, 2);
+      figura(R, EL.sacerdoteIN, x + 28, 174, 0, { parpadea: false, sostiene: true, habla: true }, 2); figura(R, EL.emperadorIN, x + 100, 174, 0, { parpadea: false, sostiene: true, habla: true }, 2);
+    }
+    R.presentar(); return;
+  }
+  R.rect(0, 0, 319, 179, hex('#e8e4dc'));
+  FILAS.forEach((fila, f) => { const paso = Math.min(34, 296 / (fila.length - 1)); fila.forEach((k, i) => R.actor(EL[k], Math.round(9 + i * (paso - 1)), SUELOS[f], 0, { quieto: true, parpadea: false })); });
+  for (const y of SUELOS) R.rect(0, y + 1, 319, y + 1, hex('#c8c0b0'));
+  R.presentar();
+};
+window.__listo = true;
+</script>
+</body>
+</html>

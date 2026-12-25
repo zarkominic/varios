@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El junco · ep55</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// CS-JUNCO (frase 10), pausa «fíjate», sin cartela; barra del año 1805. Cuatro planos:
+// 1. [0–«so»] el estudio: Atom entra, señala el junco de tiza de la pizarra en «junk»; va a la ventana y tira del cordón
+//    de la persiana de bambú: sube en «sails», baja en «stiffened» y en «battens» GAG 2: de un tirón la persiana sube
+//    de golpe, rebota y se convierte en una vela roja de listones con su palo; Atom se queda boquiabierto;
+// 2. [«so»–«And its hull»] la mar gris abierta: nuestro junco grande de costado, muy a la izquierda y cerca (escala 1,32),
+//    y a la derecha otro junco de la flota que se acerca y cierra el cuadro; en medio, la flota lejana. En «fold up» las
+//    velas de los dos se pliegan listón a listón como la persiana (dos marineros tiran de las drizas); en «wind turns
+//    rough» rachas y rociones que saltan de la proa; en «keep their shape» se despliegan y en «torn» una vela rota sigue tensa;
+// 3. [«And its hull»–«the others»] la maqueta en corte: en «divided» brillan los tabiques uno a uno; en «solid walls»
+//    Atom golpea con los nudillos un tabique; en «floods» entra agua en la bodega de proa y el barco sigue a flote;
+// 4. [«the others»–fin] la cubierta del mercante europeo: un carpintero mira pasar un junco por la borda; en «centuries»
+//    se rasca la cabeza y en «idea» le salta un «!»; un marinero friega la cubierta; Atom luciérnaga junto al farol.
+import * as T from '/atomo/plato/escenas/cs-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+const { E, R, M } = await T.preparar('cs-junco');
+const { tramo, lerp, hex } = R;
+const en = (k, f) => T.momento(M, k, f);
+const c = (f) => en('fijate', f);
+const P2 = c(0.2747), P3 = c(0.5325), P4 = c(0.7610);
+const junk = c(0.0655), clumsy = c(0.0966), sails = c(0.1629), stiffened = c(0.1932), bamboo = c(0.2217), battens = c(0.2369);
+const fold = c(0.2915), blind = c(0.3376), wind = c(0.3746), rough = c(0.3964), keep = c(0.4242), shape = c(0.4426), torn = c(0.4762);
+const hull = c(0.5443), divided = c(0.5602), solid = c(0.6115), walls = c(0.6333), floods = c(0.7181);
+const afloat = c(0.7971), european = c(0.8601), centuries = c(0.8987), copy = c(0.9281), idea = c(0.9752);
+const ease = (u) => u * u * (3 - 2 * u), K = hex, AT = T.AT;
+
+// 1 · el estudio: el junco de tiza y la persiana que se convierte en vela (GAG 2)
+const tiza = (R, t, [x0, y0, x1, y1]) => {
+  const C1 = K('#e8ece4'), C2 = K('#a8b4a8'), cx = (x0 + x1) / 2 + 6, ag = y1 - 14;
+  R.linea(cx - 30, ag - 6, cx + 26, ag - 6, C1); R.linea(cx - 30, ag - 6, cx - 24, ag, C1); R.linea(cx - 24, ag, cx + 20, ag, C1); R.linea(cx + 20, ag, cx + 26, ag - 6, C1);
+  R.linea(cx - 30, ag - 6, cx - 34, ag - 11, C1); R.linea(cx - 34, ag - 11, cx - 26, ag - 9, C2);
+  R.linea(cx - 4, ag - 6, cx - 4, y0 + 8, C1); R.linea(cx + 14, ag - 6, cx + 14, y0 + 16, C2);
+  R.poligono([[cx - 20, y0 + 10], [cx - 2, y0 + 7], [cx, ag - 9], [cx - 22, ag - 9]], (x, y) => ((x + y) % 7 === 0 ? C2 : R.pget(x, y)));
+  R.linea(cx - 20, y0 + 10, cx - 2, y0 + 7, C1); R.linea(cx - 22, ag - 9, cx, ag - 9, C1); R.linea(cx - 20, y0 + 10, cx - 22, ag - 9, C1);
+  for (let k = 1; k < 6; k++) { const v = k / 6, ya = Math.round(y0 + 10 + (ag - 19 - y0) * v); R.linea(Math.round(cx - 20 - 2 * v), ya, cx - 1, ya - Math.round(3 * (1 - v)), C1); }
+  R.poligono([[cx + 6, y0 + 18], [cx + 18, y0 + 16], [cx + 18, ag - 9], [cx + 6, ag - 9]], (x, y) => ((x * 3 + y) % 9 === 0 ? C2 : R.pget(x, y)));
+  for (let k = 0; k < 4; k++) { const ya = Math.round(y0 + 18 + k * (ag - 27 - y0) / 3); R.linea(cx + 6, ya, cx + 18, ya - 1, C1); }
+  for (let k = 0; k < 9; k++) { const wx = cx - 36 + k * 8; R.linea(wx, ag + 3, wx + 4, ag + 2, C2); }
+  if (t > junk && t < junk + 1) { const f = Math.floor((t - junk) * 8) % 2; R.pset(cx - 10, y0 + 4, f ? C1 : C2); R.pset(cx - 11, y0 + 4, C1); R.pset(cx - 9, y0 + 4, C1); R.pset(cx - 10, y0 + 3, C1); R.pset(cx - 10, y0 + 5, C1); }
+};
+const p1 = (t) => {
+  const o = { camara: 'general', pizarra: tiza };
+  const r = T.estudio(R, t, o);
+  // la persiana sobre la ventana: baja; sube en «sails», baja en «stiffened»; en «battens», el tirón
+  const W = [224, 34, 260, 86];
+  let baja = 1;
+  if (t > sails) baja = 1 - ease(tramo(t, sails, sails + 0.45));
+  if (t > stiffened) baja = ease(tramo(t, stiffened, stiffened + 0.4));
+  const tiron = tramo(t, battens - 0.05, battens + 0.2), morf = ease(tramo(t, battens + 0.25, battens + 0.75));
+  if (t > battens - 0.05) baja = 1 - tiron + (tiron >= 1 ? Math.max(0, Math.sin((t - battens - 0.2) * 14) * 0.12 * (1 - morf)) : 0);
+  const rp = T.c_gagCS(R, 242, 86, t, { tipo: 'persiana', baja, escala: 1 });
+  // la persiana se hace vela: las tablillas se tiñen de rojo y se abren en abanico alrededor de un palo
+  if (morf > 0) {
+    const L = (p, q) => [Math.round(lerp(p[0], q[0], morf)), Math.round(lerp(p[1], q[1], morf))];
+    const a0 = L([226, 44], [218, 30]), a1 = L([258, 44], [258, 42]), a2 = L([258, 58], [266, 90]), a3 = L([226, 58], [214, 86]);
+    const roj = [K('#6a1810'), K('#b8341e'), K('#e0583a')];
+    R.linea(238, Math.round(lerp(44, 22, morf)), 238, 96, K('#4a2a12')); R.linea(239, Math.round(lerp(44, 22, morf)), 239, 96, K('#8a5a2a'));
+    R.poligono([a0, a1, a2, a3], (x, y) => { const v = (y - a0[1]) / Math.max(1, a3[1] - a0[1]); return Math.round(v * 9 + (x - a0[0]) * 0.05) % 2 === 0 && (y % 5) === 0 ? K('#e8c070') : (x + y) % 11 === 0 ? roj[2] : roj[1]; });
+    R.linea(a0[0], a0[1], a1[0], a1[1], roj[0]); R.linea(a1[0], a1[1], a2[0], a2[1], roj[0]); R.linea(a2[0], a2[1], a3[0], a3[1], roj[0]); R.linea(a3[0], a3[1], a0[0], a0[1], roj[0]);
+    if (morf > 0.8) { const w = Math.round(Math.sin(t * 9) * 1); R.poligono([[238, 22], [230 + w, 25], [238, 28]], K('#e0b828')); }
+  }
+  // Atom: entra, señala el junco de tiza, se ríe del «clumsy», va a la ventana, sube a la mesa de un salto y tira del cordón
+  const e1 = ease(tramo(t, 0.25, junk - 0.1)), e2 = ease(tramo(t, clumsy + 0.45, sails - 0.75)), sb = tramo(t, sails - 0.7, sails - 0.15);
+  let ax = Math.round(e2 > 0 ? lerp(150, 222, e2) : lerp(30, 150, e1)), ay = 160;
+  if (sb > 0) { ax = Math.round(lerp(222, 240, sb)); ay = Math.round(lerp(160, 134, sb) - Math.sin(sb * Math.PI) * 14); }
+  const andando = (e1 > 0 && e1 < 1) || (e2 > 0 && e2 < 1);
+  const tira = t > sails - 0.15;
+  const pose = andando ? 'camina' : sb > 0 && sb < 1 ? 'brazos' : tira && morf <= 0.2 ? 'sostiene' : morf > 0.2 ? 'brazos' : t > junk - 0.1 && t < clumsy + 0.4 ? 'senala' : 'quieto';
+  const ra = AT.atom(R, ax, ay, t, { s: 1.4, dir: e2 > 0 || sb > 0 ? 1 : t > junk - 0.1 && t < clumsy + 0.4 ? -1 : 1, pose, cara: morf > 0.2 ? 'sorpresa' : t > clumsy && t < clumsy + 0.6 ? 'guino' : 'sonrisa', habla: t > clumsy - 0.2 && t < clumsy + 0.5 ? 0.8 : 0 });
+  // el cordón con su borla: cuelga junto a la ventana; desde «sails» Atom lo tiene en la mano
+  const [cx, cy] = rp.cordon ?? [256, 70];
+  const tirando = (t > sails && t < sails + 0.45) || (t > battens - 0.05 && t < battens + 0.2);
+  const [bx, by] = tira && morf < 0.3 ? [ra.mano[0], ra.mano[1] + (tirando ? 3 : 0)] : [cx + 2, 118];
+  if (morf < 0.6) { R.linea(cx, cy, bx, by, K('#c8a058')); R.linea(cx + 1, cy, bx + 1, by, K('#8a6a30')); R.rect(bx - 1, by, bx + 1, by + 3, K('#d8402a')); R.pset(bx, by + 4, K('#a02a1a')); R.pset(bx - 1, by + 4, K('#a02a1a')); R.pset(bx + 1, by + 4, K('#a02a1a')); }
+  if ((morf > 0.3 && morf < 1) || (t > battens + 0.75 && t < battens + 1.2)) R.icono('!', ax + 10, ay - 46, K('#ffe070'), K('#1a1020'), 1);
+  T.estudioDelante(R, t, o);
+};
+
+// 2 · el junco grande de costado, muy a la izquierda y cerca, en la mar gris abierta; la flota cierra a la derecha
+const p2 = (t) => {
+  const o = { encuadre: 'flota', camara: 'general', hora: 'gris', n: 0.55 };
+  T.costa(R, t, o);
+  const racha = Math.max(0, Math.min(1, tramo(t, wind - 0.4, wind) - tramo(t, keep, keep + 0.6)));
+  let pl = ease(tramo(t, fold, blind + 0.3)) * 0.82;
+  if (t > keep) pl = 0.82 * (1 - ease(tramo(t, keep, shape + 0.4)));
+  // a la derecha, un junco de la flota que se acerca y cierra el cuadro (por delante de los lejanos, detrás del nuestro)
+  const xb = Math.round(lerp(318, 280, tramo(t, P2, P3))), ab = 160 + Math.round(Math.sin(t * 1.1 + 1) * 1);
+  T.c_junco(R, xb, ab, t, { escala: 0.8, dir: -1, luz: 'gris', estela: 0.8, pliega: pl * 0.8, inclina: -0.03 * racha, k: 19, gente: true });
+  // el nuestro, grande y de costado: proa a la derecha, cortado casi en el borde izquierdo
+  const x = 98, agua = 168 + Math.round(Math.sin(t * 0.9) * 1), S = 1.32;
+  const r = T.c_junco(R, x, agua, t, { escala: S, dir: 1, luz: 'gris', estela: 1, pliega: pl, inclina: -0.04 * racha + Math.sin(t * 3) * 0.01 * racha, k: 7 });
+  // la vela rota de «torn»: un desgarrón en la mayor que aletea, y la vela sigue tensa
+  if (t > torn - 0.15) { const g = ease(tramo(t, torn - 0.15, torn + 0.2)), tx = x - 34, ty = agua - 92, n = Math.round(g * 20);
+    for (let i = 0; i < n; i++) { const yy = ty + i, xx = tx + Math.round(i * 0.6 + ((i * 7) % 3) - 1), w = 1 + Math.round(Math.sin(i / 20 * Math.PI) * 3); for (let q = 0; q <= w; q++) R.pset(xx + q, yy, q % 2 ? K('#9aa4ac') : K('#7a848c')); R.pset(xx - 1, yy, K('#3a1410')); R.pset(xx + w + 1, yy, K('#3a1410')); }
+    if (g >= 1) { const fl = Math.round(Math.sin(t * 16) * 3); R.poligono([[tx + 5, ty + 5], [tx + 15 + fl, ty + 9], [tx + 6, ty + 15]], K('#a8301c')); R.linea(tx + 5, ty + 5, tx + 15 + fl, ty + 9, K('#e06040')); R.pset(tx + 15 + fl, ty + 9, K('#3a1410')); } }
+  // dos marineros en el combés tiran de las drizas mientras pliegan
+  const tope = r.tope ?? [x - 4, agua - 130];
+  [[88, 0], [112, 1]].forEach(([px, i]) => { const su = r.sueloEn ? r.sueloEn(px + 7) : r.cubierta, tirando = (t > fold - 0.1 && t < blind + 0.4) || (t > keep - 0.1 && t < shape + 0.5), h = tirando && Math.sin(t * 7 + i * 2) > 0 ? 3 : 0;
+    const hx = px + (i ? -2 : 14), hy = su - 16 + h;
+    R.linea(hx, hy, tope[0], tope[1] + 6, K('#4a3a2a'));
+    R.actor(i ? EL.pirataMujerCS : EL.pirataCS, px, su, t, { dir: i ? -1 : 1, sostiene: [hx, hy], sorpresa: racha > 0.5 && i === 0, enfado: racha > 0.5 && i === 1, sonrisa: t > torn + 0.4 }); });
+  // las rachas: rayas de viento y rociones que saltan de la proa
+  if (racha > 0) { for (let k = 0; k < 16; k++) { const f = (t * 1.8 + k * 0.137) % 1, yy = 30 + (k * 37) % 120, xx = Math.round(330 - f * 360);
+      if (h01(k) < racha && !(xx > 270 && yy < 46) && !(xx < 175 && yy < 22)) R.linea(xx, yy, xx + 10 + (k % 3) * 4, yy, (xx + yy) % 2 ? K('#e8eef0') : K('#c0c8cc')); }
+    const pr = r.proa ?? [x + 63, agua - 10];
+    for (let k = 0; k < 7; k++) { const f = (t * 1.3 + k / 7) % 1; R.disco(Math.round(pr[0] + 4 - f * 60), Math.round(agua - 6 - Math.sin(f * Math.PI) * 18), 1 + (k % 2), K('#f0f6f8')); } }
+};
+const h01 = (k) => { const s = Math.sin(k * 127.1) * 43758.5453; return s - Math.floor(s); };
+
+// 3 · la maqueta en corte: los tabiques, los nudillos y la bodega de proa que se inunda
+const p3 = (t) => {
+  const inunda = ease(tramo(t, floods - 0.3, floods + 0.9));
+  const o = { encuadre: 'corte', inunda };
+  const r = T.junco(R, t, o);
+  // en «divided» brilla cada tabique, uno detrás de otro
+  const tab = r.tabiques || [];
+  tab.forEach((tb, i) => { const [tx, y0, y1] = Array.isArray(tb) ? tb : [tb, 104, 142]; const t0 = divided + i * 0.13, u = tramo(t, t0, t0 + 0.35);
+    if (u > 0 && u < 1) for (let y = y0; y <= y1; y++) if ((y + Math.floor(u * 6)) % 2 === 0) { R.pset(tx, y, K('#fff2a0')); R.pset(tx + 1, y, K('#ffe070')); } });
+  // Atom llega desde la izquierda, señala y golpea con los nudillos el tabique en «solid walls»
+  const e = ease(tramo(t, P3 + 0.05, divided + 0.3));
+  const ax = Math.round(lerp(-10, 122, e));
+  const golpe = (t > solid - 0.1 && t < walls + 0.5), toc = golpe && ((t - solid + 0.1) % 0.42) < 0.12;
+  const mira = t > floods - 0.2;
+  const rA = AT.atom(R, ax + (toc ? 2 : 0), 158, t, { s: 1.5, dir: 1, pose: e > 0 && e < 1 ? 'camina' : golpe ? 'sostiene' : mira ? (t > floods + 1 ? 'saluda' : 'senala') : t > divided ? 'senala' : 'quieto', cara: mira && t < floods + 0.9 ? 'sorpresa' : 'sonrisa' });
+  if (toc) { const [hx, hy] = rA.mano; for (const [dx, dy] of [[3, -3], [4, 0], [3, 3], [5, -5], [6, 0], [5, 5]]) R.pset(Math.round(hx + dx), Math.round(hy + dy), K('#ffffff')); }
+  if (t > floods + 0.9 && t < floods + 1.6) R.icono('!', 268, 86, K('#ffe070'), K('#1a1020'), 1);
+  T.juncoDelante(R, t, o);
+};
+
+// 4 · la cubierta del mercante europeo: el carpintero ve pasar el junco
+const p4 = (t) => {
+  const o = { camara: 'cerca' };
+  T.barcoIngles(R, t, o);
+  // el junco que pasa por detrás de la borda (recortado al hueco entre la verga y la regala, antes del palo)
+  R.recorte([0, 54, 204, 115]);
+  T.c_junco(R, Math.round(lerp(236, 92, tramo(t, P4, P4 + 6))), 113, t, { escala: 0.42, dir: -1, luz: 'dia', estela: 1, k: 11 });
+  R.recorte(null);
+  // el marinero friega la cubierta con la lampazo, de un lado a otro
+  const fx = Math.round(190 + Math.sin(t * 1.6) * 14);
+  const rm = R.actor(EL.marineroBritCS, fx, 160, t, { dir: Math.cos(t * 1.6) > 0 ? 1 : -1, anda: true, sostiene: [fx + 7 + Math.round(Math.sin(t * 1.6) * 4), 150] });
+  { const [hx, hy] = rm.mano; R.linea(hx, hy, hx + 2, hy + 10, K('#8a6a3a')); for (let i = -3; i <= 3; i++) R.linea(hx + 2 + i, hy + 10, hx + 2 + i + Math.round(Math.sin(t * 9 + i)), hy + 13, K('#d8d0b8')); }
+  // el carpintero, en la borda con su martillo: mira el junco, se vuelve, se rasca y le salta la idea
+  const vuelve = t > european, rasca = t > centuries - 0.1 && t < copy, ide = t > idea - 0.3;
+  const rc = R.actor(EL.marineroBrit2CS, 104, 150, t, { dir: vuelve ? -1 : 1, sostiene: rasca ? [113, 120] : ide ? false : true, dedo: ide, sorpresa: t > afloat && t < afloat + 0.9, triste: rasca, sonrisa: ide, habla: t > european && t < centuries && Math.sin(t * 8) > 0 });
+  if (!rasca && !ide) { const [hx, hy] = rc.mano; R.linea(hx, hy, hx + (vuelve ? -5 : 5), hy - 5, K('#6a4a28')); R.rect(hx + (vuelve ? -7 : 4), hy - 7, hx + (vuelve ? -4 : 7), hy - 5, K('#5a5a64')); }
+  if (rasca && Math.sin(t * 14) > 0) R.pset(118, 118, K('#ffffff'));
+  if (ide) R.icono('!', 111, 98, K('#ffe070'), K('#1a1020'), 1);
+  // Atom luciérnaga junto al farol, que se acerca al carpintero en «idea»
+  const v = ease(tramo(t, idea - 0.4, idea + 0.4));
+  AT.luciernaga(R, lerp(244, 134, v) + Math.sin(t * 2) * 2, lerp(94, 104, v) + Math.sin(t * 2.7) * 2, t, { dir: -1, cara: ide ? 'sonrisa' : 'normal' });
+  T.barcoInglesDelante(R, t, o);
+};
+
+const efectos = [[0.3, 'pasos'], [junk, 'golpecito'], [sails, 'papel'], [stiffened, 'papel'], [battens + 0.05, 'boing'], [battens + 0.4, 'whoosh'],
+  [fold, 'papel'], [wind - 0.2, 'rafaga'], [rough + 0.2, 'ola'], [torn, 'viento'],
+  [solid, 'toc'], [solid + 0.42, 'toc'], [floods, 'burbujas'],
+  [P4 + 0.3, 'ola'], [centuries, 'tic'], [idea, 'pop']];
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4]], { efectos, año: 1805 });
+</script>
+</body>
+</html>

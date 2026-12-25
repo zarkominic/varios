@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ep58 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// AA-MINIATURA · ep58, segunda versión (22/12/2026, el usuario pidió cambiarla: en la primera el sueño azul era tenue y
+// ganaba el hotel). Una sola idea: el visitante que von Däniken imaginó en Nazca (gancho, plano 5, «visitors from
+// space»), con su borde de sueño: el platillo enorme, el haz que enciende el colibrí y él al cuádruple, asombrado.
+import * as T from '/atomo/plato/escenas/aa-comun.js';
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { figura, grado, halo, cifra } from '/atomo/plato/escenas/mini-chibi.js';
+import { platillo, haz, noche, estrellas } from '/atomo/plato/escenas/aa-mini-ovni.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const dibujar = (t) => {
+  T.nazca(R, t, { encuadre: 'aire', camara: 'general', figura: 'colibri' });
+  noche(R); estrellas(R);
+  haz(R, 156, 52, 28, 130, 92);
+  halo(R, 156, 42, 130, 62, '#8ab8ff', 0.45);
+  platillo(R, 156, 46, 70);
+  halo(R, 262, 120, 56, 70, '#ffd8a0', 0.35);
+  figura(R, EL.danikenAA, 254, 202, t, { dir: -1, sorpresa: true }, 4);
+  cifra(R, '1968', 42, 148, 16);
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>

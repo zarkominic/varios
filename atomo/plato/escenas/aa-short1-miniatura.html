@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ep58 · short 1 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// AA-SHORT1-MINIATURA · ep58, segunda versión (22/12/2026), vertical: todo lo que cuenta en la columna central (x 110–210).
+// La misma idea que la principal con otro protagonista: el platillo con su borde de sueño sobre el colibrí de Nazca y, bajo
+// el haz, una persona nazca de hace 2.000 años con los brazos en alto. Sin año: 1968 sería falso junto a ella.
+import * as T from '/atomo/plato/escenas/aa-comun.js';
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { figura, grado, halo, cifra } from '/atomo/plato/escenas/mini-chibi.js';
+import { platillo, haz, noche, estrellas } from '/atomo/plato/escenas/aa-mini-ovni.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const dibujar = (t) => {
+  T.nazca(R, t, { encuadre: 'aire', camara: 'general', figura: 'colibri' });
+  noche(R); estrellas(R);
+  haz(R, 160, 46, 18, 158, 47);
+  halo(R, 160, 38, 70, 56, '#8ab8ff', 0.45);
+  platillo(R, 160, 40, 45);
+  figura(R, EL.nazcaAA, 153, 181, t, { dir: 1, brazos: true, sorpresa: true }, 3);
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ep60 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// VG-MINIATURA · ep60. Una sola idea, la del primer plano del vídeo: un vikingo enorme que se deshace en nieve y, detrás,
+// lo único que quedó de los suyos: la iglesia vacía con la última luz dentro.
+import * as T from '/atomo/plato/escenas/vg-comun.js';
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+import { fondoZoom, grande, rayos, chispas } from '/atomo/plato/escenas/mini-grande.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+R.recorteTodo?.(true);
+const U = +(new URLSearchParams(location.search).get('u') ?? 0.27);
+const dibujar = (t) => {
+  fondoZoom(R, () => T.iglesia(R, t, { encuadre: 'hielo', luz: 1, nieve: 0.4, aurora: 1 }), { cx: 222, cy: 92, s: 1.6, tinte: '#2a4a7c', f: 0.1, oscuro: 0 });
+  halo(R, 262, 98, 70, 60, '#ffb050', 0.5);
+  T.vaho(R, (r) => grande(r, EL.vikingoVG, 6, 206, t, { dir: 1, sorpresa: true }, 7, { canto: '#eaf6ff', luz: '#ffc070', dirLuz: 1, f: 0.4 }), t, U, { grano: 3 });
+  grado(R, { cx: 175, cy: 88, rx: 215, ry: 130, desde: 0.66, max: 0.5 });
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>
