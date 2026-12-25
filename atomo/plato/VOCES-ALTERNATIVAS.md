@@ -62,3 +62,9 @@ prueba, en voces/*.py y zonos_run.sh. ZONOS3 se compila en servers/ggml (CMake +
 - «Guárdalas por ahora»: las cuatro están en `atomo/plato/voces-prueba/`. El canon NO cambia hasta que el usuario lo diga.
 - Ajustes de la prueba: ZONOS3 con `--seed 1 --headroom-db 3`, voz `Rodrigo_es_M_1.embedding.npy`, texto por párrafo;
   Supertonic 3 con `voice_name="M1"`, `lang="en"`, valores por omisión (8 pasos, velocidad 1,05).
+
+## Ming-3.0-tts 0.5B (25/12/2026) — medido; falta el oído del usuario
+- Licencia MIT, 3 GB, español incluido. Va en CPU cambiando `autocast` de `cuda` a `cpu` con bfloat16 (torch 2.6 CPU):
+  3,9 s de cálculo por s de audio [Seguro], frente a ~0,5 de las actuales. Whisper oyó el texto entero en los dos idiomas.
+- Sin voz española propia: se le dio de muestra a Rodrigo (sintética). Inglés: `UK_George` (acento británico).
+- Muestras a ciegas del arranque del 61: ES-1 Ming, ES-2 ZONOS3 Rodrigo; EN-1 Supertonic M1, EN-2 Ming.

@@ -141,6 +141,15 @@ tras la primera prueba: «sigue pareciendo lo que hacíamos, frases cortas sin h
   hablando de factos que no le importan a nadie». De otros canales se puede tomar el arranque o el plano, nunca su prosa.
   Además de las frases cortas y de los hechos encadenados, se revisa que cada dato le pase a alguien de la historia o cambie lo
   que va a ocurrir; si se puede quitar y la historia se entiende igual, se quita.
+- **En pasado, explicando y con palabras de conversación (el usuario, 25/12/2026, con el arranque del 61):**
+  - la historia se cuenta en pasado, también el arranque: «“Cada mañana la mujer de la granja mira cuánto…” suena a ia. Un
+    humano diría “…miraba cuánto”». El presente, solo para lo que existe hoy o cuando Atom habla a quien escucha (manda sobre
+    el «en presente» de arriba);
+  - todo lugar, persona o cosa que el público no tenga por qué conocer se explica un poquito la primera vez, ahí mismo: «la
+    gente ni siquiera sabe qué es el monte Ararat… yo haría algo así como “en el monte Ararat, que está en…, el astronauta…
+    decidió…”»: dónde, quién y qué quería, antes de que le pase nada;
+  - entre dos formas de decirlo, la hablada: de tres parejas, las tres pulidas («Había perdido casi todos los dientes») le sonaron
+    a IA; las otras eran «Del golpe se quedó casi sin dientes» y «Les gritó y les gritó, pero no lo oyeron».
 - **Duración y destripes** (decidido el 20/11/2026 para el 43): relatos de 12–14 min (unas 2.100–2.300 palabras en
   inglés); la historia se cuenta entera, con un aviso de destripes a los 10–15 s («si aún no la has visto, guárdate este
   vídeo para después»), y la violencia nunca se ve.
