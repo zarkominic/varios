@@ -68,3 +68,6 @@ prueba, en voces/*.py y zonos_run.sh. ZONOS3 se compila en servers/ggml (CMake +
   3,9 s de cálculo por s de audio [Seguro], frente a ~0,5 de las actuales. Whisper oyó el texto entero en los dos idiomas.
 - Sin voz española propia: se le dio de muestra a Rodrigo (sintética). Inglés: `UK_George` (acento británico).
 - Muestras a ciegas del arranque del 61: ES-1 Ming, ES-2 ZONOS3 Rodrigo; EN-1 Supertonic M1, EN-2 Ming.
+- Elección del usuario (25/12/2026): español, ES-1 (Ming con el timbre de Rodrigo), si aguanta la prueba larga; inglés, la forma
+  de contar de la muestra 1 (`p_m1`, Supertonic M1) con la voz de la 2 (`p_mi`, Kokoro am_michael). Mezcla 1: onda de M1 y
+  timbre (CampPlus) de Michael; mezcla 2: onda y timbre de Michael, con la muestra leída a 1,12. Parecido a la voz 2: 0,95 las dos.
