@@ -21,3 +21,19 @@ los 393 con algún vídeo de 8.000 visualizaciones o más. Fechas de más de un 
 - No se copia: títulos falsos («solved with proof») ni textos inventados atribuidos a Enoc.
 - [Seguro] Los suscriptores de campañas tampoco cuentan para monetizar (support.google.com/youtube/answer/12199105), y las
   promociones no afectan al rendimiento orgánico. Promociones detenidas por el usuario el 25/12/2026.
+
+## Los vídeos por dentro (visto con Gemini, 25/12/2026)
+
+8 vídeos ajenos (Lore Gap ×2, Nils, Oraclewick, Owens, LIT, MythLore, First Humans) y 3 nuestros (Enoc, Leto II, Atlántida).
+Gemini se comprobó con un arranque ya leído y con nuestro Enoc: acertó. Los cortes son aproximados (ve ~1 fotograma/s); lo que
+dice de voces y debilidades es opinión. Respuestas enteras: Mac del usuario, `Atom/estadisticas-2026-12-25/gemini/`.
+
+- **No nos separa la animación:** la suya es poca (zooms, imágenes quietas, parpadeos). Ni la voz: 6 de 8 le suenan sintéticas.
+- **Cortes en el primer minuto:** ellos 8–20, mediana ~14; nosotros 11–12. Diferencia pequeña.
+- **[Probable] Una sola historia en los primeros 30 s:** Paul rechaza y su hijo acepta; un foso con cada vez más esqueletos;
+  John White desembarca. Enoc y Atlántida encadenan datos y sitios (siete en Enoc). Aviso: Enoc es de los que mejor retienen,
+  así que no está demostrado.
+- **[Seguro] Primeros planos de cara:** 6 de 13 planos en el Leto II de Lore Gap (30 s); 0 en Enoc y 0 en Atlántida.
+- **[Seguro] Pausas de Atom:** nuestro Leto II se para cinco veces a explicar psicología; el suyo cuenta la historia seguida.
+- **La pregunta del vídeo:** Enoc la hace a 1:31; Atlántida, a 0:43. En los suyos, de 0:00 a 1:40: no es regla.
+- **Voz, por comprobar de oído:** Enoc 1:24 («piecing»), 11:03 y 14:06 («read» en pasado como «reed»); Atlántida, «Hercules».
