@@ -55,7 +55,7 @@ const P2 = a(4.12), P3 = a(7.84), P4 = a(12.38), P5 = a(15.9);
 let AUX = null;
 const todo = a(3.66), suelta = a(1.76);
 const p1 = (t) => {
-  const te = su(t, a(3.0), todo) * (1 - su(t, todo + 0.25, P2 + 0.1)), lam = 1 - te * 0.55 + (te > 0.05 ? Math.sin(t * 23) * 0.06 : 0), o = { encuadre: 'cuarto', camara: 'cerca', lampara: lam, carta: 1, mano: false };
+  const te = su(t, a(3.0), todo) * (1 - su(t, todo + 0.25, P2 + 0.1)), lam = 1 - te * 0.55 + (te > 0.05 ? Math.sin(t * 23) * 0.06 : 0), o = { encuadre: 'cuarto', camara: 'cerca', lampara: lam, carta: 1, mano: false, borde: 116 };
   T.camara(R, t, o); T.camaraDelante(R, t, o);
   // la carta del decorado no está: la mesa sigue, tabla a tabla
   const S = R.buf.slice(); for (let y = 119; y < 166; y++) { const q = 34 * (y - 40) / 140, m = (y - 121) * 0.1; for (let x = Math.floor(142 - m); x <= 181; x++) { const X = bi(x < 161 ? x - q : x + q); R.pset(x, y, S[y * 320 + X]); } }
@@ -65,7 +65,7 @@ const p1 = (t) => {
   const xC = 149, u = su(t, suelta + 0.1, suelta + 0.8), op = { dir: 1, triste: t > suelta + 0.4, ojosY: t > todo ? 6 : undefined, parpadea: (t > 0.9 && t < 1.02) || (t > suelta + 0.75 && t < suelta + 0.95) }, F = R.buf.slice(), Q = (AUX ??= R.nuevo()); Q.set(F); const prev = R.usar(Q); R.actor(EL.cleopatraCL, xC, 118, t, op); R.usar(prev);
   // (se pinta aparte sin el brazo, para saber qué píxeles son del brazo)
   R.actor(EL.cleopatraCL, xC, 118, t, { ...op, sostiene: [xC + 13, bi(lerp(y - 35, 106, u))] });
-  for (let Y = 111; Y < 135; Y++) for (let X = xC - 8; X < xC + 26; X++) if (R.buf[Y * 320 + X] === Q[Y * 320 + X]) R.pset(X, Y, F[Y * 320 + X]);
+  for (let Y = 116; Y < 135; Y++) for (let X = xC - 8; X < xC + 26; X++) if (R.buf[Y * 320 + X] === Q[Y * 320 + X]) R.pset(X, Y, F[Y * 320 + X]);
 };
 
 // ── 2 · la terraza de noche, de espaldas ──
@@ -134,7 +134,7 @@ const p5 = (t) => {
 };
 
 const año = (t) => t < P2 ? -30 : null;
-const efectos = [[a(0.9), 'papel'], [a(4.6), 'ola'], [a(12.05), 'puerta'], [a(16.35), 'papel']];
+const efectos = [[a(0.9), 'papel'], [a(2.95), 'rafaga'], [a(4.6), 'ola'], [a(8.7), 'whoosh'], [a(12.05), 'puerta'], [a(13.0), 'pasos'], [a(14.7), 'burbujas'], [a(16.35), 'papel'], [a(17.0), 'ola'], [a(18.4), 'campana']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5]], { efectos, año });
 </script>
 </body>
