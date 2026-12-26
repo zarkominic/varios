@@ -76,7 +76,8 @@ if toca camara && [ -n "$CAM" ]; then
   paso "cámara: los dibujos"; rm -f "$CAPAS/planos.json"
   node atomo/herramientas/camara/cap.mjs "$L" "$CAPAS" || falla "no se han podido sacar los dibujos"
   mkdir -p "$CAPAS/hojas"; python3 atomo/herramientas/camara/comp.py "$CAPAS" "$CAM" "$CAPAS/hojas" --hoja | tee "$CAPAS/negro.txt"
-  [ ! -s "$CAPAS/negro.txt" ] || [ -n "${NEGRO_VISTO:-}" ] || falla "hay negro sin pintar: arréglalo o, si es a propósito, NEGRO_VISTO=1 … --desde camara"
+  # solo el negro para la producción; «CLARO detrás del año» es un aviso para mirarlo (en el 61 la paró sin haber negro)
+  ! grep -q '^NEGRO' "$CAPAS/negro.txt" || [ -n "${NEGRO_VISTO:-}" ] || falla "hay negro sin pintar: arréglalo o, si es a propósito, NEGRO_VISTO=1 … --desde camara"
   paso "cámara: el vídeo a 1440p"
   python3 atomo/herramientas/camara/comp.py "$CAPAS" "$CAM" "$CAPAS/camara.mp4" | tail -1
 fi
