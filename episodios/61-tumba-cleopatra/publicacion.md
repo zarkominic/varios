@@ -1,6 +1,6 @@
 # Episodio 61 · Material para publicar
 
-**Duración:** {DURACION}. 2560×1440, BT.709.
+**Duración:** 9:10 (550,1 s). 2560×1440, BT.709.
 - Un solo vídeo: audio principal en inglés (Supertonic 3, voz `M1`, a 0,95, la de siempre) y pista de audio en español (ZONOS3-Mini,
   voz `Rodrigo`), las dos a 44,1 kHz.
 - Subtítulos en inglés y en español.
@@ -49,12 +49,12 @@ So where do you think they are, under the sea or under the temple? Tell me in th
 
 Chapters:
 0:00 A tomb nobody can find
-0:39 The queen who locked herself in
-2:06 The sealed letter
+0:40 The queen who locked herself in
+2:07 The sealed letter
 3:48 The palaces under the sea
-4:32 Cleopatra's lawyer
-5:52 Two minutes with Hawass
-6:41 What was under the temple
+4:33 Cleopatra's lawyer
+5:53 Two minutes with Hawass
+6:42 What was under the temple
 8:00 The missing evidence
 
 Sources: The last days: Plutarch, Life of Antony 74 and 76–86; Cassius Dio 51.8–15; Suetonius, Augustus 17 · The harbor:
@@ -95,12 +95,12 @@ creen que esté ahí. En el vídeo se dice qué se sabe y qué son ideas.
 
 Capítulos:
 0:00 Una tumba que nadie encuentra
-0:39 La reina que se encerró
-2:06 La carta cerrada
+0:40 La reina que se encerró
+2:07 La carta cerrada
 3:48 Los palacios bajo el mar
-4:32 La abogada de Cleopatra
-5:52 Dos minutos con Hawass
-6:41 Lo que había bajo el templo
+4:33 La abogada de Cleopatra
+5:53 Dos minutos con Hawass
+6:42 Lo que había bajo el templo
 8:00 La prueba que falta
 
 Fuentes: las mismas que en la descripción en inglés.
@@ -153,4 +153,7 @@ Cuenta de dónde salió la historia de la serpiente y por qué quienes escribier
 
 ## Avisos
 
-{AVISOS}
+- **Hawass:** el egiptólogo Zahi Hawass sale en la pista española escrito como se dice («Jauás»), en 5:59, 6:26, 6:57 y 8:22. El
+  control lo oye como «Hawas», que es lo que se busca. Escúchalo una vez.
+- **Goddio, Ballard y Taposiris Magna** en español: 4:15, 7:39 y 6:34.
+- Lo que el vídeo dice como idea y no como hecho: que el túnel lleve a la tumba y que la mudaran después (no hay ningún texto).
