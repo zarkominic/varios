@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Veinte años de monedas y momias · ep61</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// CL-MONEDAS (frase 20). Seis planos (la voz real deja el laboratorio entero, sarcófago y lengüita, en 4,9 s: van juntos
+// los planos 5 y 6 del reparto). La barra: 2005→2025, 2006, 2008 y 2009, 2009, 2021 y, en el otro mundo, sin año.
+//  1. la excavación: GAG 6: Atom arranca dos hojas («two months») y en «twenty years» se le viene encima el calendario entero;
+//     vuelan las hojas de veinte años, las catas se hacen cada vez más hondas y él saca la cabeza por el papel;
+//  2. a ras de arena: Atom barre con la brocha y sale la moneda («coins»); limpia, brilla el perfil («face»), da una vuelta
+//     entera, y detrás Kathleen y el excavador saltan y chocan las manos;
+//  3. el cementerio: las lonas se apartan una a una y aparecen las bocas de las tumbas («around the temple»); llega Hawass con el
+//     ceño fruncido, mira, se queda de una pieza («won over») y le da la mano a Kathleen («Hawass»);
+//  4. la rueda de prensa: Hawass habla ante los micrófonos y en «there» da un pisotón y señala el suelo: todos miran abajo a la
+//     vez; Atom levanta la punta de la alfombra («buried»);
+//  5. el laboratorio: en su escalera, la arqueóloga cepilla la cara del sarcófago cerrado («mummies»); en «golden tongue» Kathleen
+//     levanta la lupa y se ve enorme la lengüita en las pinzas; Atom enseña la suya («mouths»);
+//  6. con borde de sueño: el egipcio de la boca dorada le cuenta su vida a Osiris con dibujos de luz que le salen de la boca, y
+//     a Osiris se le escapa un bostezo («next world»).
+import * as T from '/atomo/plato/escenas/cl-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+const { E, R, M } = await T.preparar('cl-monedas');
+const { tramo, lerp, hex } = R;
+const en = (k, f) => T.momento(M, k, f);
+const K = hex('#1a1424'), BL = hex('#ffffff'), bi = Math.round, H = (...v) => v.map((q) => hex(q)), lim = (v, p = 0, q = 1) => Math.max(p, Math.min(q, v));
+const su = (t, p, q) => { const u = tramo(t, p, q); return u * u * (3 - 2 * u); }, bum = (t, p, d) => (t > p && t < p + d ? Math.sin((t - p) / d * Math.PI) : 0), entre = (t, p, q) => t >= p && t < q;
+const mz = (p, q, u) => { u = lim(u); const f = (d) => bi(((p >> d) & 255) + (((q >> d) & 255) - ((p >> d) & 255)) * u); return (0xff000000 | (f(16) << 16) | (f(8) << 8) | f(0)) >>> 0; };
+const BY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], by = (x, y) => (BY[((y & 3) << 2) | (x & 3)] + 0.5) / 16;
+const hs = (x, y = 0, k = 0) => { const s = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return s - Math.floor(s); };
+const ton = (r, v, x, y) => r[lim(Math.floor(v + by(x, y)), 0, r.length - 1)];
+const pon = (x, y, c, u = 1) => { x = bi(x); y = bi(y); if (x >= 0 && x < 320 && y >= 0 && y < 180) R.pset(x, y, u >= 1 ? c : mz(R.pget(x, y), c, u)); };
+// quien habla abre y cierra la boca entre los instantes p y q
+const hab = (t, p, q) => t > p && t < q && Math.sin(t * 21) + Math.sin(t * 12.7) > -0.2;
+// la sombra de contacto, pegada a los pies: (x, y) el centro y el suelo; w, medio ancho; al, lo que ha saltado
+const sombra = (x, y, w = 8, al = 0) => { x = bi(x); y = bi(y); const n = w * (1 - Math.min(0.5, al * 0.02)); for (let j = -1; j <= 1; j++) for (let i = -Math.ceil(n); i <= n; i++) if ((i / n) ** 2 + j * j * 0.45 < 1) pon(x + i, y + j, K, 0.42 / (1 + al * 0.05)); };
+const act = (def, x, y, t, o = {}) => { x = bi(x); y = bi(y); if (o.sombra !== false) sombra(x + 7, y, 8, o.salto ?? 0); return R.actor(def, x, y, t, o); };
+const atom = (x, y, t, o = {}) => { const s = o.s ?? 1.5, al = o.salto ?? 0; if (o.sombra !== false) sombra(x, y, bi(7 * s), al); return T.AT.atom(R, bi(x), bi(y - al), t, { ...o, s }); };
+// el mismo personaje con la cabeza n píxeles más hundida (reverencia, mirar al suelo) y de espaldas (el pelo tapa la cara)
+const GA = new Map(), gacha = (def, n = 2) => { if (!GA.has(def)) GA.set(def, {}); return (GA.get(def)[n] ??= { ...def, altoCab: def.altoCab - n }); };
+const ES = new Map(), espaldas = (d, capa) => { if (!ES.has(d)) ES.set(d, { ...d, cab: d.cab.map((f) => f.replace(/[Ss]/g, 'H')), sinCara: true, tocado: null, mejillas: null, delante: null, cuerpo: capa ? d.cuerpo.map((f, j) => (j < 10 ? [...f].map((c, i) => (c === '.' || c === 'k' ? c : i % 4 === 1 ? 'm' : 'M')).join('') : f)) : d.cuerpo }); return ES.get(d); };
+// un chibi a ×s detrás de una mesa de cerca: x es su CENTRO; sostiene va en coordenadas de la pantalla; devuelve la mano
+const grande = (def, x, y, t, o = {}, s = 2) => { const ox = bi(x) - 28 * s, oy = bi(y) - 46 * s, g = globalThis.__actores, q = { ...o }; if (Array.isArray(o.sostiene)) q.sostiene = [bi((o.sostiene[0] - ox) / s), bi((o.sostiene[1] - oy) / s)]; let r; globalThis.__actores = null; T.AT.escalado(R, () => { r = R.actor(def, 20, 46, t, q); }, 56, 50, ox, oy, s); globalThis.__actores = g; return { mano: [ox + r.mano[0] * s + s / 2, oy + r.mano[1] * s + s / 2], cabeza: [bi(x), oy + r.cabeza[1] * s] }; };
+// una rejilla girada (ang), a escala s, centrada en (cx, cy)
+const gira = (G, Q, cx, cy, ang = 0, s = 1, dir = 1) => { const w = G[0].length, h = G.length, r = Math.ceil(Math.hypot(w, h) / 2 * s) + 1, c = Math.cos(ang), q = Math.sin(ang); cx = bi(cx); cy = bi(cy); for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const u = Math.floor(((i * c + j * q) / s) * dir + w / 2), v = Math.floor((-i * q + j * c) / s + h / 2), ch = G[v]?.[u]; if (ch && ch !== '.') pon(cx + i, cy + j, Q[ch]); } };
+// un trazo grueso con contorno (varas, mangos, astas)
+const palo = (x0, y0, x1, y1, C2 = H('#c89a5e', '#7a5230'), g = 1) => { const L = Math.hypot(x1 - x0, y1 - y0) || 1, n = Math.max(1, Math.ceil(L * 1.5)), nx = -(y1 - y0) / L, ny = (x1 - x0) / L; for (const bo of [1, 0]) for (let i = 0; i <= n; i++) for (let w = -bo; w <= g + bo; w++) pon(x0 + (x1 - x0) * i / n + nx * w, y0 + (y1 - y0) * i / n + ny * w, bo ? K : C2[w > 0 ? 1 : 0]); };
+// un resplandor tramado, un destello de cuatro puntas y el polvo de un golpe
+const brilla = (cx, cy, rx, ry, c, f) => { if (f <= 0) return; for (let y = Math.max(0, Math.floor(cy - ry)); y <= Math.min(179, cy + ry); y++) for (let x = Math.max(0, Math.floor(cx - rx)); x <= Math.min(319, cx + rx); x++) { const g = 1 - Math.hypot((x - cx) / rx, (y - cy) / ry); if (g > 0 && g * f * 1.5 > by(x, y) * 0.9) R.pset(x, y, mz(R.pget(x, y), c, Math.min(0.62, g * f))); } };
+const chispa = (x, y, r = 3, c = hex('#fff6c8')) => { r = bi(r); if (r <= 0) return; for (let i = -r; i <= r; i++) { const u = 1 - Math.abs(i) / (r + 1); pon(x + i, y, c, u); pon(x, y + i, c, u); } pon(x, y, BL); };
+// una llamita: (x, y) el pie, al el alto, w el medio ancho
+const llama = (x, y, al, w, t) => { for (let v = 0; v < al; v++) { const u = v / al, an = w * (u < 0.25 ? 0.6 + u * 1.6 : (1 - u) * 1.34), dx = Math.sin(t * 13 + v * 0.5) * u * 1.6; for (let i = -Math.ceil(an); i <= an; i++) pon(x + i + dx, y - v, hex(Math.abs(i) < an * 0.45 && u < 0.6 ? '#fff4b0' : u < 0.7 && Math.abs(i) < an * 0.8 ? '#ffb83a' : '#f0602a')); } };
+const polvo = (x, y, t, t0, n = 10, k = 0, f = 1, col = ['#f2e4bc', '#d0ba8c']) => { const u = (t - t0) / 0.7; if (u <= 0 || u >= 1) return; for (let i = 0; i < n; i++) { const an = hs(i, k, 3) * 3.14, l = (6 + hs(i, k, 4) * 14) * f * Math.sqrt(u), X = x + Math.cos(an) * l * 1.6, Y = y - Math.sin(an) * l * 0.5 + u * 2, r = (1 - u) * 2; for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) if (a * a + b * b <= r * r) pon(X + a, Y + b, hex(col[i & 1])); } };
+const sudor = (x, y, t, t0, dir = 1, s = 1) => { const u = (t - t0) / 0.5; if (u <= 0 || u >= 1) return; for (let i = 0; i < 3; i++) { const X = x + dir * (4 + i * 3) * u * 2 * s, Y = y + (-(6 + i * 3) * u * 1.6 + 16 * u * u) * s; R.rect(bi(X), bi(Y), bi(X) + s - 1, bi(Y) + s - 1, BL); R.rect(bi(X), bi(Y) + s, bi(X) + s - 1, bi(Y) + 2 * s - 1, hex('#7ac4ea')); } };
+
+// C(s): el segundo s de la escena, escrito como fracción de la frase (sigue a la voz si cambia)
+const C = (s) => en('monedas', (s - 0.5) / 28.512);
+// los cortes, en la palabra: «because», «then», «who told», «and over», «so they»
+const P2 = C(4.36), P3 = C(7.94), P4 = C(13.8), P5 = C(19.84), P6 = C(24.7);
+const MAD = H('#5a3820', '#8a5a34', '#b88050', '#d8a870'), ORO3 = H('#a8741e', '#f0b838', '#ffe890');
+const tabla = (x0, y0, x1, y1, vert = true) => { R.rect(x0 - 1, y0 - 1, x1 + 1, y1 + 1, K); for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const a = vert ? x - x0 : y - y0, b = vert ? y : x, an = vert ? x1 - x0 : y1 - y0; R.pset(x, y, ton(MAD, 2.6 - a / Math.max(1, an) * 1.6 + Math.sin(b * 0.21 + a * 1.9) * 0.5, x, y)); } };
+// una hoja suelta de calendario que da vueltas: (x, y) el centro, ang, ap lo abierta que se ve (0 = de canto)
+const hoja = (x, y, ang, ap, k = 0) => { const c = Math.cos(ang), s = Math.sin(ang), h1 = Math.max(0.6, 6 * Math.abs(ap)); for (let j = -h1 - 1; j <= h1 + 1; j += 0.5) for (let i = -5.5; i <= 5.5; i += 0.5) { const bo = Math.abs(i) > 4.6 || Math.abs(j) > h1, v = j / h1; pon(x + i * c - j * s, y + i * s + j * c, bo ? hex('#5a4a52') : v < -0.6 ? hex('#d8404a') : Math.hypot(i, v * 6 - 0.6) < 2.2 ? hex(k & 1 ? '#8ab0e0' : '#f0b030') : hex('#fbf4e0')); } };
+const pala = (m, ang, t) => { const c = Math.cos(ang), s = Math.sin(ang); palo(m[0] - c * 9, m[1] - s * 9, m[0] + c * 11, m[1] + s * 11); R.poligono([[-3, 11], [3, 11], [3, 17], [0, 20], [-3, 17]].map(([a, b]) => [bi(m[0] + c * b - s * a), bi(m[1] + s * b + c * a)]), K); R.poligono([[-2, 12], [2, 12], [2, 16], [0, 18], [-2, 16]].map(([a, b]) => [bi(m[0] + c * b - s * a), bi(m[1] + s * b + c * a)]), hex('#a8b4c0')); };
+
+// ── 1 ── GAG 6: el calendario
+const h1 = C(0.6), h2 = C(0.98), ladea = C(1.42), cae = C(1.84), suelo1 = C(2.24), asoma = C(3.05), nada = C(3.62);
+const CX = 226, CY = 112, CS = 1.75;
+const p1 = (t) => {
+  const u = t < h2 ? 0.3 * tramo(t, h1, h2) : t < ladea ? 0.3 + 0.3 * tramo(t, h2, ladea) : t < cae ? 0.6 + 0.12 * tramo(t, ladea, cae - 0.1) : 0.72 + 0.28 * tramo(t, cae, suelo1);
+  const O = { encuadre: 'excavacion', hondo: su(t, cae, C(4.1)) }; T.templo(R, t, O);
+  // el tablón de la obra: dos postes, su travesaño y su tejadillo
+  sombra(186, 158, 7); sombra(270, 158, 7); tabla(184, 30, 187, 158); tabla(268, 30, 271, 158); tabla(178, 26, 277, 30, false); R.poligono([[172, 26], [228, 15], [284, 26]], K); R.poligono([[176, 25], [228, 16], [280, 25]], MAD[1]); for (let k = 0; k < 11; k++) R.linea(180 + k * 9, 25, bi(lerp(180 + k * 9, 228, 0.28)), bi(lerp(25, 15, 0.28)) + 1, MAD[k & 1 ? 0 : 2]);
+  // las dos cajas a las que se sube Atom
+  sombra(213, 158, 15); for (const [x, y] of [[199, 146], [202, 134]]) { R.rect(x, y, x + 24, y + 12, K); for (let j = 1; j < 12; j++) for (let i = 1; i < 24; i++) R.pset(x + i, y + j, j === 6 ? MAD[0] : i < 4 || i > 20 ? MAD[3 - (i > 20 ? 1 : 0)] : ton(MAD, 2.2 - j * 0.08 + Math.sin(i * 0.5 + y) * 0.4, x + i, y + j)); }
+  // Kathleen, con su libreta, y dos excavadores que cavan sin parar hasta que oyen el golpe
+  const oye = entre(t, suelo1, C(3.0)), cava = (x, f, def, d) => { const w = Math.sin(t * 6 + f), m = act(def, x, 158, t, { dir: d, sostiene: [x + (d > 0 ? 17 : -3), 148 + w * 3], sorpresa: oye }); pala(m.mano, d > 0 ? 0.95 - w * 0.5 : 2.2 + w * 0.5, t); if (w < -0.4 && !oye) for (let i = 0; i < 6; i++) pon(x + 7 + d * (20 + hs(i, 3) * 7), 152 - hs(i, bi(t * 9)) * 13, hex(i & 1 ? '#e8d098' : '#b89458')); };
+  cava(44, 0, EL.excavador1CL, 1); cava(96, 2.4, EL.excavadora3CL, -1);
+  const kt = act(EL.kathleenCL, 140, 160, t, { dir: 1, sostiene: [157, 150], sorpresa: oye, sonrisa: t > C(3.0), habla: hab(t, C(3.62), C(4.3)), salto: bum(t, suelo1, 0.25) * 3 }); R.rect(kt.mano[0] - 1, kt.mano[1] - 5, kt.mano[0] + 7, kt.mano[1] + 4, K); R.rect(kt.mano[0], kt.mano[1] - 4, kt.mano[0] + 6, kt.mano[1] + 3, hex('#f4ecd4')); for (let j = -2; j < 3; j += 2) R.linea(kt.mano[0] + 1, kt.mano[1] + j, kt.mano[0] + 5, kt.mano[1] + j, hex('#8a7a9a'));
+  // Atom arranca hojas; cuando se ladea, se tapa
+  const tira = bum(t, h1 - 0.12, 0.3) + bum(t, h2 - 0.12, 0.3), miedo = t > ladea + 0.1; const quien = () => atom(208, 133, t, { s: 1.5, dir: 1, sombra: false, pose: miedo ? 'piensa' : 'brazos', cara: miedo ? 'sorpresa' : 'sonrisa', salto: tira * 4 }), cal = () => T.c_calendario(R, CX, CY, t, { escala: CS, hojas: u, caida: 46, clavo: true });
+  if (t < cae + 0.06) { cal(); quien(); } else { if (t < suelo1) quien(); cal(); }   // al caer, el calendario le pasa por delante
+  polvo(222, 158, t, suelo1 - 0.03, 22, 3, 1.6); polvo(250, 158, t, suelo1 + 0.05, 14, 5, 1.2);
+  // Atom asoma por el agujero del papel
+  if (t > asoma) { const e = su(t, asoma, asoma + 0.14), x = 226, y = 130; const r = 14 * e; for (let j = -17; j <= 17; j++) for (let i = -17; i <= 17; i++) { const d = Math.hypot(i, j), an = Math.atan2(j, i), li = r + Math.sin(an * 7) * 2.2; if (d < li) pon(x + i, y + j, d > li - 1.6 ? hex('#fffaf0') : d > li - 2.8 ? hex('#8a7a70') : hex('#2a1c22')); } for (let k = 0; k < 7; k++) { const an = k * 0.9 + 0.3, X = x + Math.cos(an) * (r + 1), Y = y + Math.sin(an) * (r + 1); R.poligono([[bi(X - Math.sin(an) * 3), bi(Y + Math.cos(an) * 3)], [bi(X + Math.cos(an) * 5), bi(Y + Math.sin(an) * 5)], [bi(X + Math.sin(an) * 3), bi(Y - Math.cos(an) * 3)]], hex(k & 1 ? '#e8dcc0' : '#fffaf0')); }
+    const di = entre(t, nada - 0.05, nada + 0.6) ? (Math.floor((t - nada) * 7) & 1 ? -1 : 1) : -1; T.AT.escalado(R, () => T.AT.luciernaga(R, 20, 20, t, { brillo: 0, dir: di, cara: t < nada - 0.05 ? 'sorpresa' : 'sonrisa' }), 40, 40, x - 30, y - 30 - bum(t, asoma, 0.25) * 5, 1.5); }
+  // las hojas de veinte años, que se van con el viento
+  for (let k = 0; k < 34; k++) { const t0 = suelo1 - 0.05 + k * 0.05, v = t - t0; if (v <= 0) continue; const vx = 46 + hs(k, 1) * 95, X = 226 - v * vx + Math.sin(v * 4 + k) * 7, Y = 112 - Math.sin(Math.min(1.57, v * 1.5)) * (26 + hs(k, 2) * 46) + v * v * (8 + hs(k, 3) * 12) + Math.sin(v * 5 + k) * 3; if (X < -8 || (Y < 26 && X < 190)) continue; hoja(X, Math.min(Y, 172), Math.sin(v * 3 + k) * 0.9, Math.cos(v * (4 + hs(k, 4) * 4) + k), k); }
+  T.temploDelante(R, t, O);
+};
+
+// ── 2 ── la moneda
+const sale = C(5.5), cara = C(6.72), gir = C(7.06);
+const p2 = (t) => {
+  const li = su(t, sale + 0.05, cara - 0.1), lej = su(t, cara - 0.05, cara + 0.3), bx = lerp(163 + Math.sin(t * 10) * 11, 194, lej), byy = lerp(lerp(121, 131, li), 146, lej) + Math.cos(t * 10) * 2 * (1 - lej);
+  const O = { encuadre: 'excavacion', camara: 'cerca', moneda: su(t, C(4.7), sale), limpia: li, gira: su(t, gir, gir + 0.75), brocha: [bx, byy] }, g = T.templo(R, t, O);
+  // detrás, Kathleen llega corriendo con el excavador; en «face» saltan y chocan las manos
+  const ll = tramo(t, P2 - 0.2, C(5.7)), fi = t > cara, br = fi ? Math.abs(Math.sin((t - cara) * 7.5)) * 8 : 0, xK = lerp(10, 98, ll);
+  act(EL.excavador2CL, xK - 32, 100, t, { dir: 1, anda: ll < 1, sorpresa: entre(t, sale, cara), sonrisa: fi, sostiene: fi ? [xK - 8, 82 - br] : false, salto: br }); act(EL.kathleenCL, xK, 100, t, { dir: fi ? -1 : 1, anda: ll < 1, sorpresa: entre(t, sale, cara), sonrisa: fi, sostiene: fi ? [xK - 7, 82 - br] : ll === 1 ? [xK + 18, 92] : false, salto: br, habla: hab(t, sale, cara) }); if (fi) chispa(xK - 8, 80 - br, bum(t, cara + 0.15, 0.3) * 6);
+  // la arena que levanta la brocha
+  if (t < cara) for (let i = 0; i < 26; i++) { const v = (t * 1.9 + hs(i, 1)) % 1, d = Math.cos(t * 10 - v * 2) > 0 ? 1 : -1, X = bx - 4 + d * v * (10 + hs(i, 2) * 26), Y = byy + 2 - Math.sin(v * Math.PI) * (5 + hs(i, 3) * 15) + v * 7; pon(X, Y, hex(i % 3 ? '#e8cf96' : '#a8844c')); if (i & 1) pon(X + 1, Y, hex('#c8a868')); }
+  // el resplandor y los destellos del perfil
+  if (fi) { const f = 0.5 * su(t, cara, cara + 0.25); brilla(160, 127, 46 + Math.sin(t * 4) * 3, 36, hex('#ffd76a'), f); for (let i = 0; i < 12; i++) { const an = i / 12 * 6.283 + t * 0.5, a = 27 + (i & 1) * 2, b = a + 6 + (i & 1) * 4; for (let r = a; r < b; r++) pon(160 + Math.cos(an) * r, 127 + Math.sin(an) * r, hex('#fff0b0'), f * 1.6); } for (const [x, y, k] of [[147, 116, 0], [173, 121, 0.2], [158, 141, 0.42]]) chispa(x, y, bum(t, cara + k, 0.45) * 7); }
+  // Atom, con el mango en las manos
+  const [mx, my] = g.mango ?? [bx + 37, byy - 38], hx = lerp(bx, mx, 0.62), hy = lerp(byy, my, 0.62), ale = fi && t > cara + 0.3;
+  atom(hx + 17, hy + 13, t, { s: 2, dir: -1, pose: 'sostiene', cara: ale ? 'sonrisa' : t > sale ? 'sorpresa' : 'normal', salto: ale ? Math.abs(Math.sin(t * 8)) * 3 : 0 });
+  T.temploDelante(R, t, O);
+};
+
+// ── 3 ── las bocas de las tumbas y Hawass
+const BOCAS = [[12, 112, 52, 142, 1, 8.42], [62, 98, 78, 109, 1, 8.8], [146, 103, 170, 120, -1, 9.1], [222, 108, 276, 148, -1, 9.45], [297, 97, 314, 108, 1, 9.88]], ceme = C(9.86), mira3 = C(12.3), mano3 = C(12.96);
+const LONAS = [H('#2e4a68', '#44698a', '#5c86a6', '#82a8c0'), H('#7e5730', '#a07642', '#bc9258', '#d6b27a')];
+const p3 = (t) => {
+  const O = { encuadre: 'cementerio' }; T.templo(R, t, O);
+  // cada lona se recoge hacia un lado y deja la boca a la vista, con su farol encendido
+  BOCAS.forEach(([x0, y0, x1, y1, la, t0], k) => { const u = su(t, C(t0), C(t0 + 0.55)), w = x1 - x0 + 7, W = w * (1 - u * 0.7), a = la > 0 ? x1 + 4 - W : x0 - 3, b = a + W, CO = LONAS[k & 1], al = Math.sin(u * Math.PI) * 11, he = lerp(y1 - y0 + 4, 7 + (x1 - x0) * 0.08, u * u); if (u > 0) brilla((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) * 0.6, (y1 - y0) * 0.7, hex('#ffb84a'), u * (0.4 + Math.sin(t * 7 + k) * 0.05));
+    // la tela: costuras, ojales, el borde que ondea y, recogida, un montón de pliegues en el suelo
+    for (let x = bi(a); x <= b; x++) { const q = (x - a) / Math.max(1, W), joro = u > 0.5 ? (1 - (2 * q - 1) ** 2) : 1, yt = bi(y1 + 2 - he * (0.35 + 0.65 * lerp(1, joro, lim(u * 2 - 1))) - al * (la > 0 ? 1 - q : q) + Math.sin(x * 0.5 + t * 3) * 0.5), yb = bi(y1 + 1 + Math.sin(x * 0.9 + k) * 0.8); for (let y = yt; y <= yb; y++) { const bo = x === bi(a) || x >= b - 1 || y === yt || y === yb, cos1 = u < 0.3 && (x - x0) % 13 === 6, dob = Math.sin((x - a) * (0.24 + u * 0.8) + Math.sin(y * 0.16 + k) * 1.3 + Math.sin(t * 2.2 + k) * 0.5); pon(x, y, bo ? K : cos1 ? ((y & 1) ? CO[0] : CO[2]) : y === yt + 1 ? CO[3] : ton(CO, 1.5 + dob * 0.75 - (y - yt) / Math.max(1, yb - yt) * 0.5, x, y)); } }
+    if (u === 0) for (const [px, py] of [[x0 - 1, y1 + 1], [x1 + 1, y1 + 1], [x0 - 1, y0 - 1], [x1 + 1, y0 - 1]]) { R.disco(px, py, 2.4, K); R.disco(px, py, 1.4, hex('#c8b490')); } polvo((x0 + x1) / 2, y1 + 2, t, C(t0 + 0.4), 9, k, (x1 - x0) / 40); });
+  // un excavador se mete en la tumba grande con su farol
+  const ba = tramo(t, C(10.1), C(11.6)); if (ba > 0) { const x = lerp(292, 244, Math.min(1, ba * 1.5)), y = lerp(160, 146, lim(ba * 2 - 1)); const e = act(EL.excavador2CL, x, y, t, { dir: -1, anda: ba < 1, sostiene: [x - 4, y - 12] }), [fx, fy] = e.mano; R.rect(fx - 3, fy + 1, fx + 2, fy + 8, K); R.rect(fx - 2, fy + 3, fx + 1, fy + 6, hex('#ffe08a')); R.rect(fx - 2, fy + 2, fx + 1, fy + 2, hex('#8a92a0')); brilla(fx, fy + 4, 20, 17, hex('#ffb84a'), 0.5); }
+  // Atom tira de la lona grande de la izquierda y se cae de culo; la arqueóloga, de la otra
+  const j0 = C(8.42), at = t < j0 ? 0 : 1, cu = su(t, j0 + 0.1, j0 + 0.6); atom(lerp(66, 84, cu), 150, t, { s: 1.5, dir: at && t > C(9.6) ? 1 : -1, pose: t < j0 + 0.45 ? 'sostiene' : 'brazos', cara: t < j0 + 0.2 ? 'normal' : t < C(9.4) ? 'sorpresa' : 'sonrisa', salto: bum(t, j0 + 0.15, 0.45) * 9 });
+  const j1 = C(9.45), cx = lerp(204, 194, su(t, j1, j1 + 0.4)); act(EL.excavadora3CL, cx, 152, t, { dir: 1, sostiene: t < j1 + 0.5 ? [cx + 20, 142] : false, dedo: entre(t, j1 + 0.6, C(11)), sonrisa: t > j1 + 0.4, salto: bum(t, j1 + 0.1, 0.35) * 4 });
+  // Kathleen espera, llama a Hawass y le enseña las tumbas; él llega con el ceño fruncido y se queda de una pieza
+  const v = su(t, C(10.2), C(12.1)), xH = lerp(-18, 122, v), cve = t > mira3, sal = bum(t, mira3, 0.35) * 7, ap = su(t, mano3 - 0.15, mano3 + 0.05), sac = ap === 1 ? Math.sin((t - mano3) * 15) * 2 * (1 - tramo(t, C(13.5), C(13.8))) : 0, mp = [145, 150 + sac];
+  act(EL.kathleenCL, 154, 162, t, { dir: t < C(10.2) ? 1 : entre(t, C(11.9), mano3 - 0.2) ? 1 : -1, brazos: entre(t, ceme, C(10.35)), dedo: entre(t, C(11.9), mano3 - 0.2), sostiene: ap > 0 ? mp : false, sonrisa: t > ceme, habla: hab(t, C(11.9), C(12.6)), salto: bum(t, ceme, 0.35) * 6 });
+  act(EL.hawassCL, xH, 162, t, { dir: 1, anda: v > 0 && v < 1, enfado: !cve, sorpresa: entre(t, mira3, mano3 - 0.1), sonrisa: t >= mano3 - 0.1, salto: sal, sostiene: ap > 0 ? mp : false, habla: hab(t, mano3 + 0.1, C(13.7)) });
+  chispa(145, 148, bum(t, mano3 + 0.05, 0.4) * 7);
+  T.temploDelante(R, t, O);
+};
+
+// ── 4 ── la rueda de prensa
+const ahi = C(16.96), import4 = C(17.7), bajo = C(18.64);
+const p4 = (t) => {
+  const O = { encuadre: 'cementerio', camara: 'cerca' }; T.templo(R, t, O);
+  const miran = entre(t, ahi + 0.05, C(18.9)), G = (d) => (miran ? gacha(d, 3) : d), atras = su(t, ahi, ahi + 0.25), re = bum(t, ahi + 0.04, 0.3) * 5;
+  // Atom levanta la punta de la alfombra y mira debajo; sale una luz dorada
+  const le = su(t, bajo - 0.15, bajo + 0.15); atom(232, 155, t, { s: 1.4, dir: -1, pose: t > bajo - 0.3 ? 'sostiene' : miran ? 'piensa' : 'quieto', cara: t > bajo + 0.2 ? 'sorpresa' : 'normal', salto: re });
+  if (le > 0) { brilla(212, 151, 20, 13, hex('#ffd76a'), 0.7 * le); R.poligono([[196, 153], [219, 153], [bi(lerp(218, 206, le)), bi(153 - 12 * le)]], K); R.poligono([[199, 152], [216, 152], [bi(lerp(216, 206, le)), bi(153 - 10 * le)]], hex('#7a2430')); R.linea(200, 152, bi(lerp(216, 206, le)), bi(153 - 10 * le), hex('#f0b838')); chispa(213, 150, bum(t, bajo + 0.2, 0.5) * 5); }
+  // la prensa de pie: apunta, graba y, con el pisotón, da un paso atrás y mira al suelo
+  const p1x = 102 - atras * 5, a1 = act(G(EL.periodista1CL), p1x, 152, t, { dir: 1, sostiene: [p1x + 18, 144], sorpresa: miran, habla: hab(t, C(14.4), C(15)), salto: re }); T.c_gagCL(R, a1.mano[0], a1.mano[1], t, { pieza: 'microfono', dir: 1, ang: 0.5, sinSombra: true });
+  const p2x = 76 - atras * 5, a2 = act(G(EL.periodista2CL), p2x, 155, t + 0.4, { dir: 1, sostiene: [p2x + 17, 148], sorpresa: miran, salto: bum(t, ahi + 0.1, 0.3) * 4 }); { const [x, y] = a2.mano, w = miran ? 0 : Math.sin(t * 16) * 1.5; R.rect(x - 1, y - 5, x + 6, y + 4, K); R.rect(x, y - 4, x + 5, y + 3, hex('#fff6dc')); palo(x + 3 + w, y - 1, x + 6 + w, y - 7, H('#4a7ac0', '#26406e'), 0); }
+  act(G(EL.kathleenCL), 135 - atras * 3, 149, t, { dir: 1, sonrisa: true, salto: re * 0.6, dedo: entre(t, C(18.0), C(18.6)), sostiene: entre(t, C(14.3), C(16.6)) ? [152, 140] : false });
+  // Hawass: explica, pisa y señala; luego abre los brazos en «important»
+  const sube = tramo(t, ahi - 0.32, ahi), pis = Math.sin(sube * Math.PI) * 8 * (t < ahi ? 1 : 0), ex = Math.floor((t - P4) * 1.5) % 3;
+  act(EL.hawassCL, 160 + Math.sin(t * 1.9) * (t < ahi - 0.4 ? 2 : 0), 146, t, { dir: entre(t, C(15.2), C(16.1)) || t > C(18.3) ? 1 : -1, habla: hab(t, C(13.9), C(16.1)) || hab(t, C(16.9), C(19.5)), dedo: t < ahi - 0.35 && ex === 1, brazos: entre(t, import4, bajo - 0.1), sostiene: entre(t, ahi - 0.05, import4) ? [155, 146] : t >= bajo - 0.1 ? [175, 146] : t < ahi - 0.35 && ex === 2 ? [152, 134] : false, enfado: entre(t, ahi - 0.3, ahi + 0.3), sonrisa: t > bajo, salto: pis });
+  polvo(167, 147, t, ahi, 16, 6, 1.1);
+  // lo que todos se imaginan ahí abajo: una corona de luz dentro de la arena, entre las cabezas de la prensa
+  const lz = su(t, import4 - 0.1, import4 + 0.45); if (lz > 0) { const la = 0.78 + Math.sin(t * 6) * 0.14; brilla(164, 164, 30 + Math.sin(t * 6) * 2, 15, hex('#ffd76a'), 0.75 * lz); const V = R.buf.slice(); T.c_corona(R, 164, 177, t, { tipo: 'isis', escala: 1.6, sinSombra: true }); for (let i = 0; i < 57600; i++) if (R.buf[i] !== V[i]) { const c = R.buf[i], l = ((c & 255) + ((c >> 8) & 255) + ((c >> 16) & 255)) / 765; R.buf[i] = mz(V[i], l < 0.2 ? hex('#a8641e') : ton(H('#e89a2a', '#ffc84a', '#ffe890', '#fffbe0'), l * 4, i % 320, bi(i / 320)), lz * la); if (l > 0.2 && ((c & 255) > 150 && ((c >> 16) & 255) < 120)) R.buf[i] = mz(R.buf[i], c, 0.4 * lz); }
+    for (let k = 0; k < 2; k++) { const u = (t * 0.8 + k / 2) % 1; for (let i = 0; i < 90; i++) if (i % 5 < 3) { const an = i / 90 * 6.283; pon(164 + Math.cos(an) * (14 + u * 16), 165 + Math.sin(an) * (7 + u * 7), hex('#fff0b0'), (1 - u) * lz); } } }
+  T.temploDelante(R, t, O);
+  // más fogonazos cuando lo dice
+  for (const [x, y, t0] of [[60, 128, 14.5], [262, 128, 15.25], [122, 164, 15.6], [205, 166, 17.75], [44, 128, 18.1], [276, 128, 18.7]]) { const f = bum(t, C(t0), 0.16); if (f > 0) { brilla(x, y, 26 * f, 20 * f, BL, 0.8); chispa(x, y, 9 * f); } }
+};
+
+// ── 5 ── el laboratorio: el sarcófago y la lengüita bajo la lupa
+const momia = C(21.74), lupa5 = C(22.14), lengua = C(22.56), boca5 = C(23.56);
+// pinta f() solo dentro del círculo (cx, cy, r)
+const lente = (cx, cy, r, f) => { const A = R.buf.slice(); f(); const B = R.buf; for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) if (Math.hypot(x - cx, y - cy) > r) B[y * 320 + x] = A[y * 320 + x]; };
+const p5 = (t) => {
+  const O = { encuadre: 'laboratorio' }; T.tunel(R, t, O);
+  const lu = su(t, lupa5 - 0.1, lupa5 + 0.32), pz = su(t, C(20.6), lupa5);
+  // detrás de la mesa: el técnico toma la lengüita con las pinzas, y Kathleen con la lupa
+  const m1 = act(EL.excavador2CL, 91, 140, t, { sombra: false, dir: 1, sostiene: [111, lerp(132, 121, pz)], sorpresa: entre(t, momia, lupa5), sonrisa: t > lengua });
+  const xK = 153, m2 = act(EL.kathleenHoyCL, xK, 140, t, { sombra: false, dir: -1, sostiene: lu > 0 ? [xK - 4, lerp(134, 124, lu)] : [xK - 5, 133], sorpresa: entre(t, momia, momia + 0.5), sonrisa: t > lengua, habla: hab(t, C(20.2), C(21.5)) });
+  T.tunelDelante(R, t, O);
+  // las pinzas con la lengüita pequeña
+  { const [x, y] = m1.mano, bx = x + 13, byy = y - 5; R.linea(x, y, bx, byy, K); R.linea(x, y + 2, bx, byy + 2, K); R.linea(x, y + 1, bx, byy, hex('#dce4ec')); if (lu < 0.5) { T.c_lengua(R, bx + 7, byy + 4, t, { dir: 1, sinSombra: true }); chispa(bx + 9, byy - 1, (0.5 + 0.5 * Math.sin(t * 5)) * 4); } }
+  // la lupa grande: sube desde la mesa y agranda lo que hay detrás
+  if (lu > 0) { const cx = bi(lerp(132, 126, lu) + Math.sin(t * 1.3) * 1.4 * lu), cy = bi(lerp(150, 82, lu)), r = 35, hx = m2.mano[0], hy = m2.mano[1], an = Math.atan2(hy - cy, hx - cx); palo(cx + Math.cos(an) * r, cy + Math.sin(an) * r, hx + Math.cos(an) * 5, hy + Math.sin(an) * 5, H('#b8683a', '#6a3420'), 3);
+    R.disco(cx, cy, r + 3, K); R.disco(cx, cy, r + 2, ORO3[1]); for (let k = 0; k < 220; k++) { const p = k / 220 * 6.283, l = Math.cos(p + 2.4); pon(cx + Math.cos(p) * (r + 1.4), cy + Math.sin(p) * (r + 1.4), l > 0.4 ? ORO3[2] : l < -0.3 ? ORO3[0] : ORO3[1]); } R.disco(cx, cy, r, K);
+    lente(cx, cy, r - 1, () => {
+      const T2 = H('#1c1838', '#2a2450', '#3a3268', '#4e4684'); for (let y = cy - r; y <= cy + r; y++) for (let x = cx - r; x <= cx + r; x++) R.pset(x, y, ton(T2, 1.5 + ((x + y) % 4 === 0 ? 0.5 : 0) + ((x - y) % 4 === 0 ? 0.4 : 0) - Math.hypot(x - cx + 10, y - cy + 12) * 0.03, x, y));
+      const os = Math.sin(t * 2.2) * 1.6, lx = cx + 3, ly = cy + 13 + os; brilla(lx, ly - 10, 34, 24, hex('#ffd76a'), 0.4); T.c_lengua(R, lx, ly, t, { escala: 3, dir: 1, sinSombra: true });
+      for (const q of [-1, 1]) palo(cx - 40, cy + q * 13 + 2 + os, lx - 19, ly - 11 + q * 3, H('#e4ecf4', '#8a96a8'), 2);
+      chispa(lx + 12, ly - 18, bum(t, lengua, 0.6) * 9); chispa(lx - 4, ly - 8, bum(t, lengua + 0.5, 0.5) * 6); chispa(lx + 16, ly - 9, bum(t, boca5 + 0.3, 0.6) * 8);
+    });
+    for (let k = 0; k < 26; k++) { const p = 3.5 + k / 26 * 1.05; pon(cx + Math.cos(p) * (r - 5), cy + Math.sin(p) * (r - 5), BL, 0.8); pon(cx + Math.cos(p) * (r - 6), cy + Math.sin(p) * (r - 6), BL, 0.5); }
+    const [a, b] = m2.mano; R.disco(a, b, 2.4, K); R.disco(a, b, 1.5, hex('#f6c290')); }
+  // la escalera de tijera, delante del sarcófago, y la arqueóloga que le cepilla la cara
+  const EX = 246, ES0 = 162, EY = 121; for (const d of [6, 0]) for (const q of [-1, 1]) palo(EX + d + q * 6, EY, EX + d + q * 9, ES0 - d * 0.5, d ? H('#8a5a34', '#5a3820') : H('#d8a870', '#8a5a34')); for (let k = 0; k < 4; k++) R.rect(EX - 8, EY + 8 + k * 9, EX + 8, EY + 10 + k * 9, K); for (let k = 0; k < 4; k++) R.rect(EX - 7, EY + 9 + k * 9, EX + 7, EY + 9 + k * 9, hex('#e0b47c')); R.rect(EX - 9, EY, EX + 14, EY + 2, K); R.rect(EX - 8, EY + 1, EX + 13, EY + 1, hex('#e8c08a')); sombra(EX + 2, ES0, 13);
+  const ce = t < momia ? Math.sin(t * 9) : 0, m3 = act(EL.excavadora3CL, EX - 6, EY, t, { sombra: false, dir: -1, sostiene: t < momia + 0.1 ? [EX - 12, EY - 15 + ce * 2] : false, brazos: entre(t, momia + 0.1, momia + 0.8), sorpresa: entre(t, momia, momia + 0.8), sonrisa: t > momia + 0.8 }); if (t < momia + 0.1) { const [x, y] = m3.mano; palo(x, y, x - 9, y - 6 + ce, H('#c8783a', '#7a4420'), 0); R.rect(x - 14, y - 10 + bi(ce), x - 9, y - 5 + bi(ce), K); R.rect(x - 13, y - 9 + bi(ce), x - 10, y - 6 + bi(ce), hex('#f0d8a0')); for (let i = 0; i < 14; i++) { const v = (t * 1.3 + hs(i, 1)) % 1; pon(x - 12 + (hs(i, 2) - 0.5) * 14, y - 4 + v * 44, hex(i & 1 ? '#e8d8b0' : '#c0a878'), 1 - v * 0.6); } }
+  for (const [x, y, k] of [[214, 86, 0], [226, 88, 0.12], [220, 104, 0.3]]) chispa(x, y, bum(t, momia + k, 0.5) * 7);
+  // Atom, delante, se pone su propia lengüita
+  const ay = t > boca5 - 0.1, am = atom(34, 170, t, { s: 1.5, dir: 1, pose: ay ? 'brazos' : t > lupa5 ? 'piensa' : 'quieto', cara: ay ? 'sorpresa' : t > lupa5 ? 'sonrisa' : 'normal', salto: bum(t, boca5 - 0.1, 0.35) * 5 }); if (ay) { const [x, y] = am.centro.map(bi); R.rect(x - 3, y + 2, x + 3, y + 8, K); R.rect(x - 2, y + 3, x + 2, y + 7, ORO3[1]); R.rect(x - 2, y + 3, x - 1, y + 5, ORO3[2]); chispa(x + 1, y + 6, bum(t, boca5 + 0.05, 0.55) * 7); }
+};
+
+// ── 6 ── el otro mundo: la lengua de oro habla con Osiris
+const DIB = [['...k...', '..kYk..', '.kYYYk.', 'kYYYYYk', '.kYYYk.', '..kYk..', '...k...'], ['..k....', '.kYk...', 'kYYYk.k', 'kYYYYkY', 'kYYYYkY', '.kYYk.k', '..kk...'], ['...k...', '...kk..', '..kYYk.', '..kYYYk', '.kkkkkk', 'kYYYYYk', '.kkkkk.'], ['...k...', '..kYk..', '..kYk..', '.kYYYk.', '.kYYYk.', 'kYYYYYk', 'kkkkkkk'], ['.k...k.', 'kYk.kYk', 'kYYkYYk', '.kYYYk.', '..kYk..', '..kYk..', '...k...']], DIQ = { k: hex('#f0a030'), Y: hex('#fff6c8') };
+const bosteza = C(27.55), nota = C(28.35);
+const p6 = (t) => {
+  const O = { encuadre: 'otroMundo' }; T.tunel(R, t, O);
+  // Osiris atiende, asiente, se le cae la cabeza y bosteza
+  const bo = bum(t, bosteza, 0.85), cab = entre(t, C(26.6), bosteza) ? (Math.floor((t - C(26.6)) * 2.2) & 1 ? 3 : 1) : 0, OS = cab ? gacha(EL.osirisCL, cab) : EL.osirisCL;
+  const os = act(OS, 213, 146, t, { sombra: false, dir: -1, parpadea: bo > 0.1 || cab === 3, sorpresa: entre(t, nota, nota + 0.5) });
+  T.tunelDelante(R, t, O);
+  if (bo > 0.05) { const X = 217, Y = os.cabeza[1] + 9, h1 = 1 + bo * 4; for (let j = -1; j <= h1 + 1; j++) for (let i = -3; i <= 2; i++) { const d = Math.hypot((i + 0.5) / 3, (j - h1 / 2) / (h1 / 2 + 1)); if (d < 1) pon(X + i, Y + j, d > 0.72 ? K : j > h1 * 0.55 ? hex('#d8606a') : hex('#4a1420')); } for (let k = 0; k < 3; k++) { const v = lim(bo * 1.2 - k * 0.2); if (v > 0) R.disco(208 - k * 8 - v * 4, bi(Y - 6 - k * 7), 1.4 + k, mz(hex('#b8c8f0'), hex('#5a5aa0'), 0.3)); } }
+  // el egipcio de la boca dorada: no para de moverse
+  const f = Math.floor((t - P6) * 2.6) % 4, cal = entre(t, bosteza + 0.35, nota), xE = 118 + Math.sin(t * 2.1) * 5, sa = cal ? 0 : Math.abs(Math.sin(t * 6.2)) * 3 + bum(t, nota, 0.4) * 8;
+  const eg = act(EL.egipcioOroCL, xE, 157, t, { dir: 1, habla: !cal && Math.sin(t * 21) > -0.3, brazos: !cal && (f === 1 || t > nota), dedo: !cal && f === 3, sostiene: !cal && f === 0 ? [xE + 19, 142] : f === 2 && !cal ? [xE + 18, 134] : false, sorpresa: cal, salto: sa });
+  const bx = bi(xE) + 12, byy = 157 - bi(sa) - 25 + 10; brilla(bx, byy, 13, 10, hex('#ffd76a'), cal ? 0.25 : 0.6); R.rect(bx - 2, byy - 1, bx + 1, byy, ORO3[2]); chispa(bx, byy, (0.5 + 0.5 * Math.sin(t * 9)) * 4);
+  // lo que cuenta: dibujos de luz que van de su boca al oído de Osiris por encima de la balanza
+  for (let k = 0; k < 7; k++) { const t0 = P6 - 0.85 + k * 0.66, u = (t - t0) / 2.1; if (u <= 0 || u >= 1 || entre(t0, bosteza + 0.3, nota)) continue; const X = lerp(bx + 4, 205, u), Y = lerp(byy, 128, u) - Math.sin(u * Math.PI) * 52 + Math.sin(t * 4 + k) * 1.5, s = 0.7 + Math.sin(u * Math.PI) ** 1.4 * 2.3; brilla(X, Y, 7 * s, 7 * s, hex('#ffd76a'), 0.5); gira(DIB[k % 5], DIQ, X, Y, Math.sin(t * 3 + k) * 0.15, s); for (let q = 1; q < 5; q++) { const w = u - q * 0.03; if (w > 0) pon(lerp(bx + 4, 205, w) + (hs(k, q) - 0.5) * 5, lerp(byy, 128, w) - Math.sin(w * Math.PI) * 52 + (hs(q, k) - 0.5) * 6, hex('#ffe890')); } }
+  T.sueno_(R, t, 0.85);
+};
+
+const año = (t) => (t < P2 ? Math.round(lerp(2005, 2025, tramo(t, cae, C(4.05)))) : t < P3 ? 2006 : t < C(11.7) ? 2008 : t < P5 ? 2009 : t < P6 ? 2021 : null);
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6]], {
+  año,
+  efectos: [[h1, 'papel'], [h2, 'papel'], [suelo1 - 0.03, 'boom'], [suelo1 + 0.5, 'rafaga'], [asoma, 'pop'], [C(4.7), 'lapiz'], [cara, 'brillo'], [cara + 0.17, 'palmada'], [C(8.42), 'whoosh'], [C(9.45), 'whoosh'], [C(10.3), 'pasos'], [mira3, 'boing'], [C(14.5), 'flash'], [C(15.25), 'flash'], [ahi, 'toc'], [C(17.75), 'flash'], [bajo, 'papel'], [C(20.0), 'lapiz'], [lupa5, 'whoosh'], [lengua, 'brillo'], [boca5, 'boing'], [P6 + 0.3, 'campana'], [bosteza + 0.1, 'vapor'], [nota, 'boing']],
+});
+</script>
+</body>
+</html>
