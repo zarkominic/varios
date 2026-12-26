@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ep61 · short 1 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// CL-SHORT1-MINIATURA · ep61, vertical (cuenta la columna central, x 110–210): Cleopatra de media figura, sorprendida, y
+// detrás, más alta que ella, la puerta sellada de su tumba hundida, con la luz que se escapa por la rendija.
+import * as T from '/atomo/plato/escenas/cl-comun.js';
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+import { fondoZoom, grande, tinta, hx } from '/atomo/plato/escenas/mini-grande.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+R.recorteTodo?.(true);
+const DX = 32, DY = 14;
+const dibujar = (t) => {
+  fondoZoom(R, () => T.puerta(R, t, { encuadre: 'mar', rendija: 1, burbujas: 0, peces: false }), { cx: 160, cy: 90, s: 1, tinte: '#0a4a78', f: 0.08, oscuro: 0 });
+  // la puerta, al centro de la columna: se corre el dibujo DX px a la izquierda y DY hacia arriba (abajo, el suelo reflejado)
+  { const B = R.buf, C = B.slice(); for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) B[y * 320 + x] = C[(y + DY > 179 ? 358 - y - DY : y + DY) * 320 + Math.min(319, x + DX)]; }
+  tinta(R, (x, y) => { const d = Math.min(1, Math.hypot((x - 160) / 90, (y - 80) / 105)), r = Math.max(0, Math.sin((x + y * 0.55) * 0.052 + 0.6)) ** 6 * (1 - y / 170); return r > 0.12 && (x * 7 + y * 5) % 3 ? ['#a8ecff', r * 0.42] : d > 0.6 ? ['#0a5a9c', (d - 0.6) * 1.1] : null; });
+  halo(R, 163, 84, 50, 62, '#ffd070', 0.6); halo(R, 163, 84, 16, 80, '#fff4c8', 0.6);
+  grande(R, EL.cleopatraCL, 112, 222, t, { dir: 1, sorpresa: true, parpadea: false }, 4, { canto: '#e0fbff', luz: '#ffd890', dirLuz: 1, f: 0.4 });
+  const burbuja = (cx, cy, r) => { for (let y = -r - 1; y <= r + 1; y++) for (let x = -r - 1; x <= r + 1; x++) { const d = Math.hypot(x, y); if (d > r + 0.4) continue; const k = (cy + y) * 320 + cx + x; if (d > r - 1.1) R.buf[k] = hx('#dff8ff'); else if (x < -r * 0.2 && y < -r * 0.2 && d < r * 0.75 && d > r * 0.35) R.buf[k] = hx('#ffffff'); } };
+  for (const [x, y, r] of [[119, 66, 5], [125, 50, 3], [118, 38, 4], [203, 120, 5], [200, 104, 3], [204, 90, 4]]) burbuja(x, y, r);
+  grado(R, { cx: 160, cy: 90, rx: 110, ry: 140, desde: 0.7, max: 0.45 });
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>
