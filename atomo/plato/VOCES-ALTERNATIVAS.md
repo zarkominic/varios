@@ -79,3 +79,14 @@ prueba, en voces/*.py y zonos_run.sh. ZONOS3 se compila en servers/ggml (CMake +
   párrafo de 19,6 s, sin palabras perdidas. Es la voz `mezcla` (`voces/michael-m1.wav`): el usuario la eligió («Usar la voz B») y
   después pidió la de los vídeos publicados, así que en inglés no se usa.
 - Cálculo por segundo de audio: ~5 s con la máquina para él solo o con agentes; hasta 29 si a la vez se compila algo.
+
+### Ming en un episodio entero (61, 26/12/2026): lee el español demasiado rápido y no se deja frenar
+
+- Español a 226 palabras por minuto (el del 60, con ZONOS3 y la G: 184; el inglés, 167). Con las escenas al paso del inglés, la pista
+  española dejaba 155 s de silencios de más de 1 s, el peor de 9,5 s (en el 60: 65 s y 3,0 s). [Seguro, medido con las dos pistas]
+- No obedece: una muestra leída más despacio (6,3 y 7,3 s en vez de 5,3) da la misma duración (13,7 / 14,5 / 14,1 s); el mando
+  «velocidad lenta» (BASIC, 慢速), casi igual (7,7 frente a 7,2 s). Solo queda ralentizar la grabación (PSOLA de Praat, 1,2).
+- Tope de unos 20 s por petición (512 posiciones): se comía el final de los párrafos de más de 420 letras. Arreglado: dos mitades.
+- Guarda memoria de una petición a otra (8,7 → 12,6 GB en siete párrafos). Arreglado: el proceso se reinicia.
+- Lo que hay que mirar ANTES de aprobar una voz: palabras por minuto en un párrafo largo y silencios de la pista ya montada, no solo
+  cómo suena una frase suelta.
