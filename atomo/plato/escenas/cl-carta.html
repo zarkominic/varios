@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La carta · ep61</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// CL-CARTA (frases 8 y 9). Siete planos, todos en el año −30 (el pasillo y la lámpara, juntos: «sent his people running» y «too
+// late» no daban para dos planos de 3,5 s):
+//  1. el despacho: Octavio rodea la mesa, empuja con el dedo el carrito de la silla vacía y manda a los dos hombres;
+//  2. la puerta en corte: uno platica por la rendija y Cleopatra contesta del otro lado; detrás, el otro pasa de puntillas
+//     con la escalera al hombro y le hace «chis»;
+//  3. la fachada: apoya la escalera, Atom la sujeta sin pensar, el hombre trepa y se mete por la ventana; Atom mira arriba
+//     y se da cuenta: se tapa la boca;
+//  4. la terraza, de noche: pasa el guardia, el romano joven le habla al oído y a ella se le cae la guirnalda al agua;
+//  5. la mesa: escribe, dobla, sella en «sealed» y la carta se levanta, enorme;
+//  6. el despacho: el soldado trae la carta, Octavio parte el sello, lee, se le cambia la cara y en «happening» (el golpe de la
+//     banda) da un puñetazo en la mesa que sacude la maqueta;
+//  7. el pasillo: los guardias llegan corriendo a la puerta cerrada, uno la golpea y la lámpara se apaga sola.
+import * as T from '/atomo/plato/escenas/cl-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+const { E, R, M } = await T.preparar('cl-carta');
+const { tramo, lerp, hex } = R;
+const en = (k, f) => T.momento(M, k, f);
+const K = T.C.k, clamp = (v, p = 0, q = 1) => Math.max(p, Math.min(q, v)), suave = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
+const mz = (p, q, u) => { u = clamp(u); const f = (d) => Math.round(((p >> d) & 255) + (((q >> d) & 255) - ((p >> d) & 255)) * u); return (0xff000000 | (f(16) << 16) | (f(8) << 8) | f(0)) >>> 0; };
+const BY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], by = (x, y) => (BY[((y & 3) << 2) | (x & 3)] + 0.5) / 16;
+const hs = (x, y = 0, k = 0) => { const s = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return s - Math.floor(s); };
+const H = (...v) => v.map((q) => hex(q)), ton = (r, v, x, y) => r[clamp(Math.floor(v + by(x, y)), 0, r.length - 1)];
+// quien habla abre y cierra la boca entre los instantes p y q
+const hab = (t, p, q) => t > p && t < q && Math.sin(t * 21) + Math.sin(t * 12.7) > -0.2;
+// la sombra de contacto, pegada a los pies: (x, y) el centro y el suelo; w, medio ancho; al, lo que ha saltado
+const sombra = (x, y, w = 8, al = 0) => { x = Math.round(x); y = Math.round(y); const n = w * (1 - Math.min(0.5, al * 0.02)); for (let j = -1; j <= 1; j++) for (let i = -Math.ceil(n); i <= n; i++) if ((i / n) ** 2 + j * j * 0.45 < 1 && y + j < 180) R.pset(x + i, y + j, mz(R.pget(x + i, y + j), K, 0.42 / (1 + al * 0.05))); };
+const act = (def, x, y, t, o = {}) => { x = Math.round(x); y = Math.round(y); if (o.sombra !== false) sombra(x + 7, y, 8, o.salto ?? 0); return R.actor(def, x, y, t, o); };
+// la cabeza gacha: el mismo personaje con la cabeza n píxeles más hundida
+const GA = new Map(), gacha = (def, n = 2) => { const k = n + '·'; if (!GA.has(def)) GA.set(def, {}); return (GA.get(def)[k] ??= { ...def, altoCab: def.altoCab - n }); };
+// lo que pinte f, teñido (la noche): solo cambia los píxeles que f ha tocado
+const tenido = (f, col, u) => { if (u < 0.02) return f(); const B = R.buf, c = B.slice(), r = f(); for (let i = 0; i < 57600; i++) if (B[i] !== c[i]) B[i] = mz(B[i], col, u); return r; };
+// un trazo grueso con contorno (varas, mangos): grosor g, colores [luz, sombra]
+const palo = (x0, y0, x1, y1, C2 = H('#c89a5e', '#7a5230'), g = 1) => { const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 1.5)), nx = -(y1 - y0) / (n / 1.5), ny = (x1 - x0) / (n / 1.5); for (const bo of [1, 0]) for (let i = 0; i <= n; i++) for (let w = -bo; w <= g + bo; w++) R.pset(Math.round(x0 + (x1 - x0) * i / n + nx * w), Math.round(y0 + (y1 - y0) * i / n + ny * w), bo ? K : C2[w > 0 ? 1 : 0]); };
+const polvo = (x, y, t, t0, n = 10, k = 0, f = 1, col = ['#e8d8b0', '#c8b48c']) => { const u = (t - t0) / 0.7; if (u <= 0 || u >= 1) return; for (let i = 0; i < n; i++) { const an = hs(i, k, 3) * 3.14, l = (6 + hs(i, k, 4) * 14) * f * Math.sqrt(u), X = x + Math.cos(an) * l * 1.6, Y = y - Math.sin(an) * l * 0.5 + u * 2, r = (1 - u) * 1.8; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) if (a * a + b * b <= r * r) R.pset(Math.round(X + a), Math.round(Y + b), hex(col[i & 1])); } };
+// gotas de esfuerzo que saltan de una cabeza
+const sudor = (x, y, t, t0, dir = 1) => { const u = (t - t0) / 0.5; if (u <= 0 || u >= 1) return; for (let i = 0; i < 3; i++) { const X = x + dir * (4 + i * 3) * u * 2, Y = y - (6 + i * 3) * u * 1.6 + 16 * u * u; R.pset(Math.round(X), Math.round(Y), hex('#ffffff')); R.pset(Math.round(X), Math.round(Y) + 1, hex('#7ac4ea')); } };
+const ROJ = H('#5c1420', '#8c2430', '#b83a3e', '#d8605a'), MAN = H('#6a5638', '#a88a5c', '#d8bc88', '#f4e2b8');
+// la capa roja que envuelve un cuerpo: de (x − w, y0) a (x + w, y1), con pliegues y filo
+const envuelve = (x, y0, y1, w, t) => { for (let y = y0 - 1; y <= y1 + 1; y++) for (let i = -w - 1; i <= w + 1; i++) { const v = (y - y0) / (y1 - y0), an = w * (0.86 + 0.2 * Math.sin(clamp(v) * 2.6)), bo = Math.abs(i) > an || v < 0 || v > 1; if (Math.abs(i) > an + 1.2) continue; R.pset(x + i, y, bo ? K : ton(ROJ, 1.5 - i / w * 0.7 + Math.sin(i * 0.9 + v * 4 + Math.sin(t * 1.4) * 0.2) * 0.8, x + i, y)); } };
+// ANTONIO EN LA MANTA, entre cuatro: xc, el centro; s, el suelo de los de delante; an: andan
+const porta = (xc, s, t, an = false, o = {}) => {
+  xc = Math.round(xc); const bal = Math.round(an ? Math.abs(Math.sin(t * 7)) * 1.4 : Math.sin(t * 1.7) * 0.6), yt = s - 17 - bal, q = { anda: an, triste: true };
+  for (let i = -20; i <= 20; i++) if (by(xc + i, s) < 0.7) for (const j of [-2, -1, 0]) R.pset(xc + i, s + j, mz(R.pget(xc + i, s + j), K, 0.3));
+  act(EL.criado2CL, xc - 35, s - 7, t, { ...q, dir: 1, sostiene: [xc - 19, yt] }); act(EL.vecino3CL, xc + 21, s - 7, t + 0.3, { ...q, dir: -1, sostiene: [xc + 20, yt] });
+  const sag = (i, h1) => Math.sin(clamp((i + 24) / 48) * Math.PI) * h1;
+  for (let i = -24; i <= 24; i++) { const y0 = Math.round(yt + sag(i, 5)), y1 = Math.round(yt + sag(i, 11)); for (let y = y0; y <= y1; y++) R.pset(xc + i, y, y === y0 ? K : MAN[0]); }
+  R.actor(EL.antonioCL, xc - 7, s - 5 - bal, t, { dir: o.dir ?? 1, quieto: true, triste: true, parpadea: (t * 0.6) % 1 < 0.4 }); envuelve(xc, s - 18 - bal, s - 6 - bal, 9, t);
+  for (let i = -25; i <= 25; i++) { const y0 = Math.round(yt + 2 + sag(i, 8)), y1 = Math.round(yt + 5 + sag(i, 14)); for (let y = y0; y <= y1; y++) { const f = (i + 48) % 12; R.pset(xc + i, y, y === y0 || y === y1 || Math.abs(i) === 25 ? K : f < 2 ? hex('#3a6a9a') : f === 2 ? hex('#26486e') : ton(MAN, 2.4 - (y - y0) / (y1 - y0) * 1.5 + Math.sin(i * 0.7) * 0.5, xc + i, y)); } if (i % 3 === 0 && Math.abs(i) < 22) { R.pset(xc + i, y1 + 1, MAN[2]); R.pset(xc + i, y1 + 2, MAN[1]); } }
+  act(EL.criado1CL, xc - 47, s, t + 0.5, { ...q, dir: 1, sostiene: [xc - 25, yt + 4] }); act(EL.vecino1CL, xc + 33, s, t + 0.8, { ...q, dir: -1, sostiene: [xc + 25, yt + 4] });
+};
+// el casco de Antonio, de bronce con penacho rojo; (x, y) su centro; giro en radianes
+const CASCO = ['...rrrrr...', '..rRRRRRr..', '.rRkkkkkRr.', '..kOYOOOk.r', '.kOYOOOOok.', '.kOOOOOOok.', '.kOOkkkkkk.', '.kOok......', '.kook......', '..kk.......'], CASP = { r: hex('#8e1e2a'), R: hex('#d8404a'), k: K, O: hex('#d09a48'), Y: hex('#ffe08a'), o: hex('#8a5e26') };
+const casco = (x, y, g = 0, dir = 1, e = 1) => { const c = Math.cos(g) / e, s = Math.sin(g) / e, n = Math.ceil(7 * e); for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) { const a = Math.round((i * c + j * s) * dir + 5), b = Math.round(-i * s + j * c + 4.5), q = CASCO[b]?.[a]; if (q && q !== '.') R.pset(Math.round(x + i), Math.round(y + j), CASP[q]); } };
+// una escalera de madera de pie (x0, y0) a punta (x1, y1), w de ancho
+const escala = (x0, y0, x1, y1, w = 10) => { const L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L, nx = -uy * w / 2, ny = ux * w / 2; for (let d = 4; d < L - 2; d += 6) { const cx = x0 + ux * d, cy = y0 + uy * d; for (const [e, c] of [[1, K], [0, hex('#c08e52')], [-1, hex('#ecc888')]]) R.linea(Math.round(cx - nx + e * -ux), Math.round(cy - ny + e * -uy), Math.round(cx + nx + e * -ux), Math.round(cy + ny + e * -uy), c); } for (const s of [-1, 1]) palo(x0 + nx * s, y0 + ny * s, x1 + nx * s, y1 + ny * s, H('#e0b070', '#8a5a2e')); };
+
+const a = (s) => en('escalera', (s - 0.5) / 16.286), b = (s) => en('carta', (s - 17.186) / 19.068);
+// los cortes: «to the tomb», «the other», «A few days later», «So she sent», «And when he opened it», «and sent his people»
+const P2 = a(7.15), P3 = a(11.0), P4 = b(16.97), P5 = b(22.42), P6 = b(26.0), P7 = b(32.42);
+
+// ── 1 ── la maqueta del desfile
+const p1 = (t) => {
+  const mq = suave(tramo(t, a(2.95), a(5.05))), O = { encuadre: 'despacho', camara: 'general', maqueta: mq }; T.octavio(R, t, O);
+  // Octavio, detrás de la mesa: llega, mira la silla, empuja el carro y da la orden
+  const v = suave(tramo(t, 0.1, a(1.9))), d = mq * 16, orden = t > a(6.2), xO = lerp(205, 129, v) + d;
+  act(EL.octavioTogaCL, xO, 141, t, { sombra: false, dir: v < 1 || orden ? -1 : 1, anda: (v > 0 && v < 1) || (mq > 0 && mq < 1), sostiene: v >= 1 && t < a(5.3) ? [xO + 19, 132] : false, sonrisa: t > a(1.5) && !orden, dedo: orden, enfado: orden, habla: hab(t, a(1.5), a(2.5)) || hab(t, a(6.2), a(7.3)), brazos: t > a(5.55) && t < a(5.95) });
+  T.octavioDelante(R, t, O);
+  // el brillo de la silla vacía
+  const br = Math.max(0, Math.sin(tramo(t, a(1.3), a(2.3)) * 3.14)) + Math.max(0, Math.sin(tramo(t, a(4.2), a(5.4)) * 3.14)); if (br > 0) { const x = Math.round(148 + d), y = 121, n = Math.round(br * 7); for (let i = 2; i <= n; i++) { const c = hex(i > 4 ? '#ffe08a' : '#fffbe0'); R.pset(x + i, y, c); R.pset(x - i, y, c); R.pset(x, y - i, c); R.pset(x, y + i, c); } R.rect(x - 1, y - 1, x + 1, y + 1, hex('#ffffff')); }
+  // los dos hombres: el segundo no puede con las ganas de tocar los soldaditos y el primero lo aparta
+  const ir = suave(tramo(t, a(2.1), a(2.7))) - suave(tramo(t, a(4.1), a(4.5))), sale = tramo(t, a(6.75), a(7.9)), x1 = lerp(36, -20, sale), x2 = lerp(60, 80, ir) - sale * 62, no = t > a(3.9) && t < a(4.6);
+  const s2 = act(EL.enviado2CL, x2, 164, t, { dir: sale > 0 || (t > a(4.1) && t < a(4.5)) ? -1 : 1, anda: (ir > 0 && ir < 1) || sale > 0, sostiene: ir >= 1 ? [103, 149] : false, sonrisa: ir > 0.5, sorpresa: no, salto: t > a(6.4) && t < a(6.6) ? 2 : 0 });
+  act(EL.enviado1CL, x1 + (no ? 6 : 0), 168, t, { dir: sale > 0 ? -1 : 1, anda: sale > 0, dedo: t > a(0.8) && t < a(1.7), enfado: no, sostiene: no ? [x1 + 24, 154] : false, habla: hab(t, a(0.8), a(1.7)) || hab(t, a(3.9), a(4.5)), salto: t > a(6.4) && t < a(6.6) ? 2 : 0 });
+  // el guardia de la derecha, con su lanza
+  const g1 = act(EL.legionarioCL, 283, 166, t, { dir: -1, sostiene: [280, 154] }); palo(g1.mano[0], 168, g1.mano[0], 122); R.poligono([[g1.mano[0] - 3, 122], [g1.mano[0] + 1, 113], [g1.mano[0] + 5, 122]], K); R.poligono([[g1.mano[0] - 1, 121], [g1.mano[0] + 1, 115], [g1.mano[0] + 3, 121]], hex('#d8dce8'));
+};
+
+// ── 2 ── a través de la puerta
+const p2 = (t) => {
+  const contesta = t > a(9.95), O = { encuadre: 'entrada', camara: 'cerca', voz: contesta ? 'dentro' : 'fuera' }; T.camara(R, t, O);
+  // el de la escalera, por detrás: de puntillas, se para y pide silencio
+  const q1 = tramo(t, a(8.1), a(9.2)), q2 = tramo(t, a(9.85), a(11.3)), chis = q1 >= 1 && q2 === 0, x2 = lerp(lerp(92, 58, q1), 2, q2), pu = chis ? 0 : Math.abs(Math.sin(t * 9)) * 2;
+  const e2 = act(EL.enviado2CL, x2, 152, t * 0.8, { dir: chis ? 1 : -1, anda: !chis, salto: pu, dedo: chis }); escala(x2 - 26, 146 - pu, x2 + 42, 142 - pu, 7);
+  // el que platica
+  const v = suave(tramo(t, P2 - 0.2, a(8.35))), x1 = lerp(28, 119, v); act(EL.enviado1CL, x1, 158, t, { dir: 1, anda: v < 1, dedo: t > a(8.9) && t < a(9.45), brazos: t > a(9.55) && t < a(9.9), sostiene: v >= 1 && (t < a(8.9) || contesta) ? [134, 149] : false, sonrisa: !contesta, habla: hab(t, a(8.5), a(9.95)), sorpresa: t > a(10.7) });
+  // Cleopatra al otro lado, e Iras detrás con la lámpara de mano
+  const w = suave(tramo(t, a(8.2), a(8.8))); act(EL.irasCL, lerp(206, 190, w), 157, t, { dir: -1, anda: w > 0 && w < 1, sorpresa: t > a(8.7) && t < a(9.6), triste: contesta, sostiene: contesta ? [189, 146] : false });
+  act(EL.cleopatraVelaCL, lerp(178, 163, w), 159, t, { dir: -1, anda: w > 0 && w < 1, sostiene: w >= 1 && !(t > a(10.1) && t < a(10.6)) ? [160, 149] : false, dedo: t > a(10.1) && t < a(10.6), enfado: t > a(9.9), sorpresa: t > a(8.7) && t < a(9.3), habla: hab(t, a(9.95), P3 + 0.3) });
+};
+
+// ── 3 ── la escalera y Atom
+const apoya = a(11.95), sube3 = a(12.65), entra = a(15.25), cuenta = a(15.55);
+const p3 = (t) => {
+  const O = { encuadre: 'pie', camara: 'general', hora: 'dia' }, g = T.mausoleo(R, t, O), [vx0, vy0, vx1, vy1] = g.ventana;
+  const ap = tramo(t, P3 + 0.25, apoya), pt = lerp(276, 214, ap * ap), py = lerp(66, 57, ap), tem = (t > apoya && t < apoya + 0.4 ? Math.sin(t * 50) * 1.4 : 0) + (t > sube3 && t < entra ? Math.sin(t * 8) * 0.6 : 0);
+  // el que ya entra: dentro del hueco, tapado por el alféizar
+  const de = tramo(t, entra, a(15.95)); if (de > 0) { R.recorte([vx0, vy0, vx1, vy1 + 1]); R.actor(EL.enviado2CL, Math.round(lerp(204, 190, de)), Math.round(lerp(66, 84, de ** 2)), t, { dir: -1, quieto: true, brazos: de < 0.5, sorpresa: de < 0.6 }); R.recorte(null); }
+  T.mausoleoDelante(R, t, { ...O, capa: 'ventana' });
+  for (let i = 0; i < 100; i++) { const u = i / 100, X = lerp(240, pt + 6, u), Y = lerp(158, py + 4, u); for (const d of [0, 1, 2, 10, 11, 12]) R.pset(Math.round(X + d), Math.round(Y), mz(R.pget(Math.round(X + d), Math.round(Y)), K, 0.26 * ap)); }
+  escala(236, 158, pt + tem, py, 11);
+  // trepa: cinco pasos, uno para mirar abajo
+  const paso = [12.65, 13.1, 13.55, 14.3, 14.75].map(a), ns = paso.reduce((s, q) => s + suave(tramo(t, q, q + 0.38)), 0) / 5, mira = t > a(13.95) && t < a(14.28);
+  if (de === 0) { if (t < sube3) { const xe = lerp(250, 232, ap); act(EL.enviado2CL, xe + 14 * (1 - tramo(t, apoya, sube3)), 160, t, { dir: -1, anda: t < apoya || t > apoya + 0.3, brazos: t < apoya, enfado: t < apoya }); } else { const ex = lerp(229, 209, ns), ey = lerp(158, 82, ns); R.actor(EL.enviado2CL, Math.round(ex), Math.round(ey), t, { dir: mira ? 1 : -1, anda: !mira, sostiene: mira ? false : [ex - 5, ey - 16 - (Math.floor(t * 5) % 2) * 3], dedo: mira }); } }
+  // el que platica, en la rendija; tose fuerte cuando golpea la escalera
+  const tos = t > apoya && t < apoya + 0.7; act(EL.enviado1CL, 58, 160, t, { dir: 1, sostiene: !tos ? [80, 146] : false, brazos: tos, habla: hab(t, P3, a(14.9)), sorpresa: tos, sonrisa: true });
+  // Atom pasa por ahí, sujeta la escalera, mira arriba y cae en la cuenta
+  const va = tramo(t, P3 + 0.1, a(12.35)), xA = lerp(306, 257, va) + suave(tramo(t, cuenta + 0.35, cuenta + 0.6)) * 9, dc = t > cuenta; sombra(xA, 164, 11);
+  T.AT.atom(R, xA, 164, t, { s: 1.5, dir: -1, pose: va < 1 ? 'camina' : dc ? (t > cuenta + 0.3 ? 'piensa' : 'brazos') : 'sostiene', cara: dc ? 'sorpresa' : t > a(14.35) ? 'normal' : 'sonrisa' });
+  if (dc && t < cuenta + 0.8) for (const [i, j] of [[-10, -6], [0, -9], [10, -6]]) R.linea(xA + i, 128 + j, Math.round(xA + i * 1.5), 128 + j - 6, hex('#fff2b0'));
+  T.mausoleoDelante(R, t, { ...O, capa: 'frente' });
+};
+
+// ── 4 ── el aviso, de noche
+const FLO = H('#dfe2f6', '#e88cbc', '#ecca78', '#e0688c'), VE = H('#1c4a30', '#3a8a4a', '#74c060');
+const guirnalda = (x0, y0, x1, y1, co, k = 0) => { const P = []; for (let i = 0; i <= 30; i++) { const u = i / 30; P.push([Math.round(lerp(x0, x1, u)), Math.round(lerp(y0, y1, u) + co * 4 * u * (1 - u))]); } for (const [x, y] of P) R.rect(x - 2, y - 2, x + 2, y + 2, VE[0]); P.forEach(([x, y], i) => { R.rect(x - 1, y - 1, x + 1, y + 1, VE[1]); if (i & 1) R.pset(x, y - 2, VE[2]); else R.pset(x + 1, y + 1, VE[2]); }); for (let i = 1; i <= 29; i += 4) { const [x, y] = P[i], c = FLO[((i >> 2) + k) % 4]; R.disco(x, y, 3, VE[0]); R.rect(x - 2, y - 1, x + 2, y + 1, c); R.rect(x - 1, y - 2, x + 1, y + 2, c); R.rect(x, y, x, y, hex('#e88a2a')); R.pset(x + 1, y + 2, mz(c, K, 0.25)); R.pset(x + 2, y + 1, mz(c, K, 0.25)); } };
+const suel = b(21.1);
+const p4 = (t) => {
+  const O = { encuadre: 'terraza', camara: 'cerca', hora: 'noche' }; T.puerto(R, t, O); const N = hex('#1c2450');
+  // la lámpara del cuarto, encendida detrás de ellos
+  for (let y = 74; y < 146; y++) for (let x = 116; x < 206; x++) { const q = 1 - Math.hypot((x - 161) / 44, (y - 118) / 40); if (q > 0 && by(x, y) < q * 1.5 + 0.1) R.pset(x, y, mz(R.pget(x, y), hex('#ffb04e'), Math.min(0.5, q * 0.8) * (1 + Math.sin(t * 6.3) * 0.05))); }
+  // el guardia que hace la ronda y se aleja
+  const gu = tramo(t, P4 - 0.4, b(18.9)); tenido(() => { const q = act(EL.legionarioCL, lerp(128, 26, gu), 148, t, { dir: -1, anda: true, sostiene: true }); palo(q.mano[0], 150, q.mano[0], 112); R.poligono([[q.mano[0] - 2, 112], [q.mano[0] + 1, 104], [q.mano[0] + 4, 112]], hex('#c0c8dc')); }, N, 0.42);
+  tenido(() => {
+    // el romano joven: espera a que pase, se acerca y le habla al oído
+    const v = suave(tramo(t, b(17.7), b(18.45))), xD = lerp(210, 173, v), ap = t > b(20.9) && t < b(21.6); act(EL.dolabelaCL, xD, 151, t, { dir: t < b(17.65) && t > b(17.25) ? 1 : -1, anda: v > 0 && v < 1, triste: v >= 1, dedo: ap, sostiene: v >= 1 && !ap ? [xD - 3, 135] : false, habla: hab(t, b(18.5), b(22)) });
+    const oye = t > b(18.6), sab = t > suel - 0.1; act(EL.cleopatraVelaCL, 150, 151, t, { dir: oye && !sab ? 1 : -1, sostiene: !sab ? (oye ? [165, 143] : [146, 143]) : false, sonrisa: t < b(17.8), sorpresa: sab && t < suel + 0.7, triste: sab || (oye && t > b(20)) });
+  }, N, 0.06);
+  T.puertoDelante(R, t, O);
+  // la guirnalda, por delante de la balaustrada: en la mano y luego hacia el agua
+  const u = Math.max(0, t - suel), y = 146 + Math.min(33, u * u * 26 + u * 5), dx = Math.sin(u * 5) * 5 * clamp(u), x = 157; if (y >= 178) { const r = (u - 1) * 26; for (let i = 0; i < 60; i++) { const an = i / 60 * 6.28; for (const d of [0, 6]) if (r > d) R.pset(Math.round(x + Math.cos(an) * (18 + r - d)), Math.round(177 + Math.sin(an) * (1.5 + (r - d) * 0.1)), hex('#c8dcff')); } }
+  guirnalda(x - 17 + dx, y + Math.sin(u * 4) * 5, x + 17 + dx, y - Math.sin(u * 4) * 5, u > 0 ? lerp(8, 3, clamp(u * 2)) : 8 + Math.sin(t * 2) * 1);
+  for (let i = 0; i < 6; i++) { const q = u - 0.1 - i * 0.09; if (q > 0) { const Y = 148 + q * 16, X = x - 14 + i * 6 + Math.sin(q * 4 + i) * 4; if (Y < 178) { R.pset(Math.round(X), Math.round(Y), FLO[i % 4]); R.pset(Math.round(X) + 1, Math.round(Y), FLO[i % 4]); } } }
+};
+
+// ── 5 ── la carta: la escribe, la dobla y la sella
+const sella = b(24.36), alza = b(24.72);
+const p5 = (t) => {
+  const c = t < b(23.2) ? lerp(0.3, 0.5, tramo(t, P5 - 0.2, b(23.2))) : t < b(23.72) ? lerp(0.5, 0.7, tramo(t, b(23.2), b(23.72))) : t < b(24.12) ? lerp(0.7, 0.85, tramo(t, b(23.72), b(24.12))) : lerp(0.85, 1, tramo(t, b(24.12), b(24.68))), O = { encuadre: 'cuarto', camara: 'cerca', carta: c }; T.camara(R, t, O);
+  act(gacha(EL.carmionCL, 1), 188, 118, t, { sombra: false, dir: -1, triste: true, sostiene: t > alza ? [190, 106] : false }); act(gacha(EL.irasCL, 1), 104, 118, t + 0.6, { sombra: false, dir: 1, triste: true });
+  act(gacha(EL.cleopatraVelaCL, t < sella ? 2 : 0), 138, 118, t, { sombra: false, dir: 1, triste: true, parpadea: t > b(25.3) && t < b(25.9) });
+  T.camaraDelante(R, t, O);
+  // y la levanta: la carta, enorme, con su sello
+  const u = suave(tramo(t, alza, alza + 0.45)); if (t > alza) { for (let y = 119; y <= 164; y++) for (let x = 141; x <= 184; x++) R.pset(x, y, R.pget(x - 41, y)); const s = lerp(1.3, 2.6, u), yy = lerp(162, 170, u) + Math.sin(t * 2.2) * 1.2, m = T.c_carta(R, 160, yy, t, { escala: Math.round(s * 10) / 10, brilla: u, sinSombra: u > 0.3 }); T.brazo(R, 246, 186, m.mano[0] - 4, m.mano[1] + 2, '#e8e0d0', -1, { codo: [226, 172] }); }
+};
+
+// ── 6 ── Octavio la abre
+const abre = b(26.85), cambia = b(29.3), entiende = b(31.17), golpe = b(32.186);
+const p6 = (t) => {
+  const sac = t > golpe ? Math.exp(-(t - golpe) * 5) * Math.sin(t * 60) : 0, O = { encuadre: 'despacho', camara: 'cerca', maqueta: clamp(0.3 + sac * 0.12, 0, 1) }; T.octavio(R, t, O);
+  // el soldado que la ha traído
+  const v = suave(tramo(t, P6 - 0.3, b(26.5))), va2 = suave(tramo(t, golpe + 0.05, golpe + 0.6)); act(EL.legionarioCL, lerp(60, 104, v) - va2 * 50, 122, t, { sombra: false, dir: va2 > 0 ? -1 : 1, anda: v < 1 || va2 > 0, sostiene: v >= 1 && t < abre - 0.1 ? [122, 110] : false, sorpresa: t > entiende });
+  // la carta, abierta de par en par sobre la cortina roja, y Octavio que la sostiene
+  const ab = suave(tramo(t, abre, abre + 0.55)), tie = t > cambia ? Math.sin(t * 34) * 0.7 : 0, baj = suave(tramo(t, entiende, entiende + 0.45)), cayo = tramo(t, entiende + 0.3, entiende + 0.75), xL = 146 + tie, yL = lerp(116, 112, ab) + baj * 8 + cayo ** 2 * 92, m = T.c_carta(R, Math.round(xL), Math.round(yL), t, { escala: 1.5, abierta: ab, sinSombra: true });
+  const xO = 172 + baj * 4, gp = t > golpe - 0.18 && t < golpe; act(EL.octavioTogaCL, xO, 122 - (baj > 0.5 ? 3 : 0), t, { sombra: false, dir: -1, sostiene: baj < 0.9 ? [m.mano[0] - 2, m.mano[1] - 3] : false, sonrisa: t < cambia - 0.6 && ab < 1, sorpresa: t > cambia && t < entiende + 0.5, enfado: t > entiende + 0.5, brazos: gp, dedo: t > golpe, habla: hab(t, entiende + 0.5, P7 + 0.4) });
+  // los trozos de cera que saltan al partir el sello
+  { const u = (t - abre) / 0.6; if (u > 0 && u < 1) for (let i = 0; i < 9; i++) { const X = 146 + (hs(i, 2) - 0.5) * 60 * u, Y = 98 - hs(i, 3) * 30 * u + 60 * u * u; R.rect(Math.round(X), Math.round(Y), Math.round(X) + 1, Math.round(Y) + 1, hex(i & 1 ? '#c8262e' : '#f0584e')); } }
+  // la lectura: una luz que baja por los renglones
+  if (ab >= 1 && baj === 0) { const u = tramo(t, abre + 0.6, cambia + 0.2), y = Math.round(yL - 78 + u * 66); for (let j = 0; j < 5; j++) for (let x = Math.round(xL) - 18; x <= xL + 18; x++) if (by(x, y + j) < 0.75) R.pset(x, y + j, mz(R.pget(x, y + j), hex('#ffb83a'), 0.45)); }
+  T.octavioDelante(R, t, O); polvo(160, 128, t, golpe, 14, 3, 1.6);
+};
+
+// ── 7 ── corren, y ya es tarde
+const apaga = b(35.45);
+const p7 = (t) => {
+  const O = { encuadre: 'pasillo', camara: 'cerca', lampara: 1 - suave(tramo(t, apaga, apaga + 0.5)) }; T.octavio(R, t, O); const N = hex('#141c46'), no = suave(tramo(t, apaga, apaga + 0.6)) * 0.45;
+  tenido(() => {
+    const run = (def, x0, x1, t0, t1, y, o = {}) => { const v = tramo(t, t0, t1), e = v < 0.85 ? v / 0.85 * 0.93 : 0.93 + 0.07 * (v - 0.85) / 0.15, tq = t > b(34.95); return act(tq && o.ga !== false ? gacha(def, 1) : def, lerp(x0, x1, e), y, v < 1 ? t * 1.7 : t, { dir: 1, anda: v < 1 && v > 0, triste: tq, ...(typeof o.op === 'function' ? o.op(v) : {}) }); };
+    run(EL.enviado1CL, -44, 98, b(32.5), b(34.1), 160, { op: (v) => ({ sorpresa: v >= 1 && t < b(35) }) });
+    run(EL.legionarioCL, -90, 68, b(32.6), b(34.4), 163);
+    const gp = [34.25, 34.55].some((q) => t > b(q) - 0.07 && t < b(q) + 0.12); run(EL.centurionCL, -8, 138, b(32.36), b(33.9), 164, { op: (v) => ({ sostiene: v >= 1 && t < b(34.95) ? (gp ? [161, 142] : [156, 148]) : false, enfado: t < b(34.9), habla: hab(t, b(33.2), b(34.8)) }) });
+    run(EL.enviado2CL, -130, 40, b(32.7), b(34.7), 168);
+  }, N, no);
+  for (const q of [34.25, 34.55].map(b)) { const u = (t - q) / 0.35; if (u > 0 && u < 1) for (let r = 0; r < 9; r++) { const an = r / 9 * 6.28; R.pset(Math.round(162 + Math.cos(an) * (3 + u * 11)), Math.round(141 + Math.sin(an) * (3 + u * 9)), hex('#ffe8a8')); } }
+};
+
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7]], {
+  año: -30,
+  efectos: [[a(3), 'carro'], [a(5.7), 'palmada'], [a(6.8), 'pasos'], [apoya, 'toc'], [sube3 + 0.1, 'pasos'], [cuenta, 'pop'], [b(17), 'pasos'], [suel + 0.95, 'chof'], [P5 + 0.05, 'lapiz'], [b(23.25), 'papel'], [sella, 'sello'], [abre, 'papel'], [golpe, 'boom'], [P7 + 0.15, 'pasos'], [b(34.25), 'golpecito'], [b(34.55), 'golpecito'], [apaga, 'vapor']],
+});
+</script>
+</body>
+</html>

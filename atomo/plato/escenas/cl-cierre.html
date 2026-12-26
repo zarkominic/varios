@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La carta · ep61</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// CL-CIERRE (frase 25), sin cartela. Calma y casi en silencio. Cinco planos (la barra: −30 y luego null):
+// 1. (−30) la mesa de la reina: Cleopatra empuja despacio la carta sellada hacia nosotros, la suelta y baja la cabeza; en «lost
+//    everything» la lámpara casi se apaga y vuelve;
+// 2. (sueño) la terraza de noche: Cleopatra, de espaldas, sola ante el faro; llega Antonio y, en «left with Antony», se dan la mano y ella
+//    apoya la cabeza en su hombro mientras pasa el haz;
+// 3. (sueño) el camino de estrellas: los guardianes abren sus varas para que pasen, los dos entran en la luz de la mano y, en «two
+//    thousand years», las hojas de la puerta se cierran hasta dejar un hilo de luz;
+// 4. (sueño) las dos puertas selladas, nadie las ha tocado; Atom llega de puntillas con la carta, mira una, mira la otra y se rasca la cabeza;
+// 5. (sueño) los dos umbrales: Atom deja la carta en medio, la endereza y se sienta a su lado; en «the sea» late la rendija de la izquierda, en
+//    «the temple» la de la derecha, y al final las dos a la vez, en silencio (aguanta la cola).
+import * as T from '/atomo/plato/escenas/cl-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+const { E, R, M } = await T.preparar('cl-cierre');
+const { tramo, lerp, hex } = R;
+const en = (k, f) => T.momento(M, k, f);
+const K = hex('#1a1424'), BL = hex('#ffffff'), ORO = hex('#ffd76a'), OROS = hex('#f0a838'), bi = Math.round;
+const lim = (v, i = 0, s = 1) => Math.max(i, Math.min(s, v));
+const ease = (u) => u * u * (3 - 2 * u);
+const su = (t, i, f) => ease(tramo(t, i, f));
+const mez = (a, b, f) => { let r = 0; for (const s of [0, 8, 16]) r |= (Math.round(((a >>> s) & 255) * (1 - f) + ((b >>> s) & 255) * f) & 255) << s; return (0xff000000 | r) >>> 0; };
+const azar = (a, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
+const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], tr4 = (x, y) => (B4[((y & 3) << 2) | (x & 3)] + 0.5) / 16;
+const pon = (x, y, c, u = 1) => { x = bi(x); y = bi(y); if (x >= 0 && x < 320 && y >= 0 && y < 180) R.pset(x, y, u >= 1 ? c : mez(R.pget(x, y), c, u)); };
+// un camino [[t, x, y], …]: dónde está, si anda y hacia dónde mira
+const ruta = (cam, t, dir = 1) => { let [, x, y] = cam[0], anda = false; for (let k = 1; k < cam.length; k++) { const [t0, x0, y0] = cam[k - 1], [t1, x1, y1] = cam[k]; if (t >= t1) { x = x1; y = y1; if (x1 !== x0) dir = Math.sign(x1 - x0); continue; } if (t > t0) { const u = (t - t0) / (t1 - t0); x = lerp(x0, x1, u); y = lerp(y0, y1, u); if (x1 !== x0 || y1 !== y0) anda = true; if (x1 !== x0) dir = Math.sign(x1 - x0); } break; } return { x: bi(x), y: bi(y), anda, dir }; };
+// la sombra de contacto: una elipse tramada pegada a los pies
+const sombra = (cx, y, rx = 8, f = 0.42) => { for (let j = -1; j <= 2; j++) for (let i = -rx; i <= rx; i++) { const d = (i / rx) ** 2 + ((j - 0.4) / 2) ** 2; if (d < 1) pon(cx + i, y + j, hex('#0c0e1e'), f * (d > 0.6 ? 0.6 : 1)); } };
+const pie = (d, x, y, t, o = {}) => { x = bi(x); y = bi(y); if (o.sombra !== false) sombra(x + 7, y, o.rx ?? 8, o.fs); return R.actor(d, x, y, t, o); };
+const atom = (x, y, t, o = {}) => { const s = o.s ?? 1.5; if (o.sombra !== false) sombra(x, y, bi(7 * s), o.fs); return T.AT.atom(R, bi(x), bi(y), t, { ...o, s }); };
+// un resplandor tramado que se suma
+const brilla = (cx, cy, rx, ry, c, f) => { if (f <= 0) return; for (let y = Math.max(0, Math.floor(cy - ry)); y <= Math.min(179, cy + ry); y++) for (let x = Math.max(0, Math.floor(cx - rx)); x <= Math.min(319, cx + rx); x++) { const g = 1 - Math.hypot((x - cx) / rx, (y - cy) / ry); if (g > 0 && g * f * 1.5 > tr4(x, y) * 0.9) R.pset(x, y, mez(R.pget(x, y), c, Math.min(0.62, g * f))); } };
+// un destello de cuatro puntas
+const destello = (x, y, r, c = BL) => { x = bi(x); y = bi(y); r = bi(r); if (r < 0) return; R.linea(x - r, y, x + r, y, c); R.linea(x, y - r, x, y + r, c); R.pset(x, y, BL); };
+// pinta lo de f() y le multiplica el color [r, g, b] (la noche, la cueva): el contorno negro sigue negro
+const conLuz = ([mr, mg, mb], f) => { const A = R.buf.slice(); const r = f(), B = R.buf; for (let i = 0; i < 57600; i++) { const c = B[i]; if (c === A[i]) continue; B[i] = (0xff000000 | (bi(((c >>> 16) & 255) * mb) << 16) | (bi(((c >>> 8) & 255) * mg) << 8) | bi((c & 255) * mr)) >>> 0; } return r; };
+// un personaje de espaldas: el pelo cubre la cara; con capa, la tela le tapa la espalda
+const espaldas = (d, capa, o = {}) => ({ ...d, cab: d.cab.map((f) => f.replace(/[Ss]/g, 'H')), sinCara: true, tocado: null, cuerpo: capa ? d.cuerpo.map((f, j) => (j < 10 ? [...f].map((c, i) => (c === '.' || c === 'k' ? c : i % 4 === 1 ? 'm' : 'M')).join('') : f)) : d.cuerpo, ...o });
+
+// instantes por palabra: el segundo de la escena, puesto como fracción de su frase
+const a = (s) => en('carta2', (s - 0.2) / 18.99);
+const P2 = a(4.12), P3 = a(7.84), P4 = a(12.38), P5 = a(15.9);
+
+// ── 1 · la carta sellada ──
+let AUX = null;
+const todo = a(3.66), suelta = a(1.76);
+const p1 = (t) => {
+  const te = su(t, a(3.0), todo) * (1 - su(t, todo + 0.25, P2 + 0.1)), lam = 1 - te * 0.55 + (te > 0.05 ? Math.sin(t * 23) * 0.06 : 0), o = { encuadre: 'cuarto', camara: 'cerca', lampara: lam, carta: 1, mano: false };
+  T.camara(R, t, o); T.camaraDelante(R, t, o);
+  // la carta del decorado no está: la mesa sigue, tabla a tabla
+  const S = R.buf.slice(); for (let y = 119; y < 166; y++) { const q = 34 * (y - 40) / 140, m = (y - 121) * 0.1; for (let x = Math.floor(142 - m); x <= 181; x++) { const X = bi(x < 161 ? x - q : x + q); R.pset(x, y, S[y * 320 + X]); } }
+  // ella la empuja, la suelta y la carta resbala sola hacia nosotros
+  const em = su(t, a(0.6), suelta), des = 1 - (1 - tramo(t, suelta, suelta + 1.15)) ** 3, y = bi(150 + 5 * em + 10 * des); T.c_carta(R, 160, y, t, { escala: 2, brilla: 0.35 * su(t, a(1.4), a(2.2)) });
+  // Cleopatra, detrás de la mesa: el tablero le tapa el cuerpo y solo el brazo pasa por encima
+  const xC = 149, u = su(t, suelta + 0.1, suelta + 0.8), op = { dir: 1, triste: t > suelta + 0.4, ojosY: t > todo ? 6 : undefined, parpadea: (t > 0.9 && t < 1.02) || (t > suelta + 0.75 && t < suelta + 0.95) }, F = R.buf.slice(), Q = (AUX ??= R.nuevo()); Q.set(F); const prev = R.usar(Q); R.actor(EL.cleopatraCL, xC, 118, t, op); R.usar(prev);
+  // (se pinta aparte sin el brazo, para saber qué píxeles son del brazo)
+  R.actor(EL.cleopatraCL, xC, 118, t, { ...op, sostiene: [xC + 13, bi(lerp(y - 35, 106, u))] });
+  for (let Y = 111; Y < 135; Y++) for (let X = xC - 8; X < xC + 26; X++) if (R.buf[Y * 320 + X] === Q[Y * 320 + X]) R.pset(X, Y, F[Y * 320 + X]);
+};
+
+// ── 2 · la terraza de noche, de espaldas ──
+const cobra = (cx) => { for (let i = 1; i <= 12; i++) cx.cab.px(i, 3, hex(i % 3 === 0 ? '#2aa8a0' : i % 2 ? '#f0b838' : '#ffe890')); cx.cab.px(6, 11, hex('#1c1626')); };
+const cleoE = espaldas(EL.cleopatraCL, false, { delante: cobra }), antoE = espaldas(EL.antonioCL, true, { detras: undefined });
+const anto = a(6.88);
+const p2 = (t) => {
+  const o = { encuadre: 'terraza', hora: 'noche' }; T.puerto(R, t, o);
+  const A = ruta([[P2 - 0.35, 214, 168], [a(6.2), 163, 158]], t, -1), junta = t > anto - 0.1, ap = su(t, anto + 0.2, anto + 0.7), xC = 148;
+  conLuz([0.78, 0.82, 1], () => {
+    const m = [xC + 15, 150];
+    pie(A.anda ? EL.antonioCL : antoE, A.x, A.y, t, { dir: -1, anda: A.anda, sostiene: junta ? m : false, sonrisa: true });
+    pie(cleoE, xC + bi(ap), 158, t, { dir: 1, sostiene: junta ? m : false });
+  });
+  T.puertoDelante(R, t, o);
+  // el haz del faro les pasa por encima
+  T.sueno_(R, t, 0.85);
+};
+
+// ── 3 · el camino de estrellas ──
+const mil = a(11.52);
+const p3 = (t) => {
+  const o = { encuadre: 'otroMundo', camara: 'cerca' }; T.tunel(R, t, o);
+  const llega = a(10.5), u = tramo(t, P3 - 0.35, llega), y = lerp(177, 143, u), en1 = su(t, a(10.35), a(11.3)), cierra = su(t, a(11.1), a(12.15));
+  // las varas de los guardianes, cruzadas ante la puerta, se abren
+  const ab = su(t, a(8.7), a(9.4)), ang = lerp(0.88, -0.05, ab); for (const s of [-1, 1]) { const bx = s < 0 ? 128 : 192, by = 137, ex = bx - s * Math.sin(ang) * 44, ey = by - Math.cos(ang) * 44; for (const [d, cc] of [[-1, K], [2, K], [0, ORO], [1, OROS]]) R.linea(bx + d, by, bi(ex) + d, bi(ey), cc); R.disco(bi(ex), bi(ey), 2.6, K); R.disco(bi(ex), bi(ey), 1.6, hex('#ffe890')); }
+  if (en1 < 1) { const AA = R.buf.slice(), m = [160, bi(y) - 8];
+    pie(antoE, 161, y, t + 0.2, { dir: -1, anda: u < 1, sostiene: m }); pie(cleoE, 144, y, t, { dir: 1, anda: u < 1, sostiene: m });
+    // al entrar, la luz los va dorando y se los lleva
+    if (en1 > 0) for (let Y = 100; Y < 160; Y++) for (let X = 130; X < 192; X++) { const i = Y * 320 + X, cc = R.buf[i]; if (cc === AA[i]) continue; R.buf[i] = tr4(X, Y) < en1 * 1.15 - 0.12 ? AA[i] : mez(cc, hex('#ffe89a'), en1 * 0.8); } }
+  if (en1 > 0) for (let k = 0; k < 22; k++) { const v = tramo(t, a(10.5) + azar(k, 1) * 0.6, a(11.4) + azar(k, 1) * 0.8); if (v > 0 && v < 1) { const X = 160 + (azar(k, 2) - 0.5) * 34, Y = 140 - azar(k, 3) * 24 - v * 34; k % 3 ? pon(X, Y, hex('#fff6d0')) : destello(X, Y, 1 + (k % 2), ORO); } }
+  // las hojas se cierran hasta dejar el hilo de luz
+  if (cierra > 0) { const g = bi(lerp(22, 1, cierra)); for (let Y = 72; Y < 141; Y++) for (let X = 138; X <= 182; X++) { const d = X < 160 ? 160 - X : X - 160; if (d < g || (X === 160)) continue; const j = Y - 72, q = X < 160 ? X - 138 : 182 - X, f = Math.floor(j / 12), l = ((X * 5 + Y * 3) % 7) / 7, bo = d === g || j === 0; const rd = Math.hypot(X < 160 ? X - (160 - g) : X - (160 + g), Y - 100);
+      R.pset(X, Y, bo ? hex('#fff0b0') : rd < 13 ? (rd > 11.6 ? hex('#8a5a18') : rd > 7 ? hex('#f0b838') : rd > 5.6 ? hex('#b87a20') : hex('#ffd860')) : j % 12 === 0 || q === 2 ? hex('#5a4a78') : l > 0.7 ? hex('#b0a4cc') : (f + (q >> 3)) % 2 ? hex('#8a7eae') : hex('#9c90be')); }
+    brilla(160, 112, 8 + 16 * (1 - cierra), 44, hex('#ffe08a'), 0.75); }
+  T.tunelDelante(R, t, o); T.sueno_(R, t, 0.85);
+};
+
+// ── 4 · las dos puertas ──
+const donde = a(15.3);
+const p4 = (t) => {
+  const o = { encuadre: 'dos', rendija: 0.62 + 0.22 * Math.sin(t * 2.2), sueno: false }; T.puerta(R, t, o);
+  const A = ruta([[P4 - 0.05, 334, 173], [a(14.6), 166, 172]], t, -1), q = t > a(14.6), der = t >= donde;
+  const pi_ = der, dir = der ? 1 : -1, r = atom(A.x, A.y, t, { s: 2, dir, pose: A.anda ? 'camina' : pi_ ? 'piensa' : 'sostiene', cara: 'normal' });
+  // la carta, siempre en la mano izquierda (cuando se vuelve, queda bajo el brazo)
+  const [mx, my] = [A.x - 19, r.centro[1] + 9];
+  T.c_carta(R, bi(mx), bi(my + 7), t, { escala: 0.75, sinSombra: true, brilla: 0.35 });
+  T.puertaDelante(R, t, o); T.sueno_(R, t, 0.8);
+};
+
+// ── 5 · los dos umbrales: la carta, y a esperar ──
+const mar = a(17.38), templo = a(18.74);
+// Atom sentado de frente: el cuerpo baja hasta el suelo y las botas quedan delante, con las suelas hacia nosotros
+const BOTA = ['.kkk.', 'kpRRk', 'kRRRk', 'krrrk', '.kkk.'];
+const sentado = (x, y, t, o) => { const s = o.s, G = R.buf.slice(); const r = T.AT.atom(R, x, bi(y + 3 * s * o.baja), t, o); for (let Y = y; Y < 180; Y++) for (let X = Math.max(0, x - 12 * s); X < Math.min(320, x + 12 * s); X++) R.pset(X, Y, G[Y * 320 + X]);
+  sombra(x, y + 2, 8 * s, 0.5); if (o.baja > 0.35) for (const d of [-1, 1]) BOTA.forEach((f, k) => { for (let q = 0; q < 5; q++) { const cc = { k: K, R: hex('#d8405a'), p: hex('#f08090'), r: hex('#a02a44') }[f[q]]; if (cc) R.rect(x + (d * 3 + q - 2.5) * s, y + (k - 3) * s, x + (d * 3 + q - 1.5) * s - 1, y + (k - 2) * s - 1, cc); } }); return r; };
+const p5 = (t) => {
+  const L = su(t, a(16.95), mar) * (1 - su(t, a(18.0), a(18.35))), D = su(t, a(18.35), templo), F = su(t, a(19.0), a(19.3)), o = { encuadre: 'dos', camara: 'cerca', rendija: 0.5 + 0.12 * Math.sin(t * 2.2) + 0.35 * F, sueno: false }; T.puerta(R, t, o);
+  // cada puerta late cuando la voz la nombra; al final, las dos a la vez
+  const la = Math.max(L, F * 0.85), lb = Math.max(D * (1 - F * 0.15), F * 0.85); brilla(50, 96, 40, 90, hex('#ffd060'), 0.85 * la); brilla(270, 96, 40, 90, hex('#ffd060'), 0.85 * lb);
+  const baja = su(t, a(16.0), a(16.45)), recto = su(t, a(16.55), a(16.8)), ba = su(t, a(16.95), a(17.2)), xL = 134, yS = 171;
+  if (ba <= 0) atom(187, yS, t, { s: 3, dir: -1, pose: recto > 0.9 ? 'quieto' : 'sostiene', cara: 'sonrisa' });
+  T.c_carta(R, bi(xL + 4 - 4 * recto + (recto > 0 && recto < 1 ? Math.sin(t * 40) : 0)), bi(yS - 16 * (1 - baja)), t, { escala: 2, sinSombra: baja < 0.95, brilla: 0.4 + 0.45 * F });
+  if (ba > 0) sentado(187, yS, t, { s: 3, baja: ba, dir: t < a(18.2) ? -1 : 1, pose: 'quieto', cara: F > 0.5 ? 'sonrisa' : 'normal' });
+  T.puertaDelante(R, t, o); T.sueno_(R, t, 0.8);
+};
+
+const año = (t) => t < P2 ? -30 : null;
+const efectos = [[a(0.9), 'papel'], [a(4.6), 'ola'], [a(12.05), 'puerta'], [a(16.35), 'papel']];
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5]], { efectos, año });
+</script>
+</body>
+</html>

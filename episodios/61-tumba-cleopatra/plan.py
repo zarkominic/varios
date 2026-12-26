@@ -61,7 +61,7 @@ E = [
  ('cl-tunel', '2022', 21, 22, ['tunel', 'puerto'],
   ['K: el templo en corte: arriba, el sol y las ruinas; abajo, un túnel recto excavado en la roca; Kathleen baja con casco y linterna y camina de pie; agua hasta los tobillos; corte a unos obreros griegos antiguos que miran correr el agua por un túnel igual; corte a Kathleen con una brújula: el túnel va hacia el mar; Atom, delante, choca con la pared al mirar la brújula.',
    'L: un barco sobre el mar con Kathleen y Bob Ballard (chibi, gorra azul, pelo blanco) ante unas pantallas; bajan los buzos: filas de piedra altísimas, columnas caídas, un piso pulido y anclas; corte al plano general bajo el agua: el puerto entero y, al fondo, la boca del túnel que apunta hacia él; un pez entra y vuelve a salir.'],
-  'asombro', ['puerto+17']),
+  'asombro', ['puerto+23.8']),
  ('cl-falta', None, 23, 24, ['dudas', 'prueba'],
   ['L y J: el puerto hundido, vacío: solo peces; corte a una mesa de expertos: uno abre un rollo antiguo, lo recorre con el dedo y no encuentra nada; otro pone una lupa sobre una figurita de Octavio; Kathleen mueve la figurita de una tumba a otra; corte a un plató de televisión: Hawass, sentado en su silla (con las mismas patas marcadas en la alfombra, GAG 5 otra vez), dice que no con la mano y señala hacia abajo, al agua.',
    'I y K: el tribunal soñado: el sitio de la prueba, sobre un cojín, está vacío; Atom revisa debajo del cojín; corte a la excavación al atardecer: Kathleen, con más canas, sigue cepillando una piedra; la entrevista en unas sillas plegables frente al templo; al levantar la vista, con borde de sueño, Cleopatra la está mirando desde lo alto del muro.'],
