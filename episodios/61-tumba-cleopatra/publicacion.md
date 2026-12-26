@@ -48,7 +48,14 @@ she is there. The video tells you which parts are known and which are ideas.
 So where do you think they are, under the sea or under the temple? Tell me in the comments.
 
 Chapters:
-{CAPITULOS_EN}
+0:00 A tomb nobody can find
+0:39 The queen who locked herself in
+2:06 The sealed letter
+3:48 The palaces under the sea
+4:32 Cleopatra's lawyer
+5:52 Two minutes with Hawass
+6:41 What was under the temple
+8:00 The missing evidence
 
 Sources: The last days: Plutarch, Life of Antony 74 and 76–86; Cassius Dio 51.8–15; Suetonius, Augustus 17 · The harbor:
 Strabo, Geography 17.1; Ammianus Marcellinus 22.16 and 26.10 (the tsunami of 365) · The sunken palaces: Franck Goddio and
@@ -87,7 +94,14 @@ creen que esté ahí. En el vídeo se dice qué se sabe y qué son ideas.
 ¿Tú dónde crees que están, debajo del mar o debajo del templo? Cuéntamelo en los comentarios.
 
 Capítulos:
-{CAPITULOS_ES}
+0:00 Una tumba que nadie encuentra
+0:39 La reina que se encerró
+2:06 La carta cerrada
+3:48 Los palacios bajo el mar
+4:32 La abogada de Cleopatra
+5:52 Dos minutos con Hawass
+6:41 Lo que había bajo el templo
+8:00 La prueba que falta
 
 Fuentes: las mismas que en la descripción en inglés.
 
@@ -114,6 +128,28 @@ sintéticas (IA).
 6. Los Shorts, después del vídeo largo, enlazándolo («Vídeo relacionado»).
 
 ## Shorts
+
+### Short 1 · El gancho
+
+Archivos: `ep61-short1.mp4`, `ep61-short1-es.m4a`, `ep61-short1-miniatura.jpg`, `ep61-short1-en.srt`, `ep61-short1-es.srt`.
+Cuenta que nadie sabe dónde está la tumba de Cleopatra, y acaba con la abogada que dice que la buscan en el lugar equivocado.
+
+- **Título EN:** Nobody Can Find Cleopatra's Tomb #Shorts
+- **Título ES:** Nadie encuentra la tumba de Cleopatra #Shorts
+- **Descripción EN:** Cleopatra was buried next to Mark Antony two thousand years ago, and nobody knows where. Many people think it's under the sea, but a lawyer from the Dominican Republic went to look somewhere else. What she found is in the full episode (linked as Related video).
+- **Descripción ES:** A Cleopatra la enterraron junto a Marco Antonio hace dos mil años, y nadie sabe dónde. Muchos creen que está bajo el mar, pero una abogada de República Dominicana se fue a buscarla a otro sitio. Lo que encontró está en el episodio completo (enlazado como vídeo relacionado).
+- **Hashtags:** #Cleopatra #AncientEgypt #History #Mystery #AskAtom
+
+### Short 2 · La serpiente de Cleopatra
+
+Archivos: `ep61-short2.mp4`, `ep61-short2-es.m4a`, `ep61-short2-miniatura.jpg`, `ep61-short2-en.srt`, `ep61-short2-es.srt`.
+Cuenta de dónde salió la historia de la serpiente y por qué quienes escribieron sobre su tumba no dejaron dicho dónde estaba.
+
+- **Título EN:** Did a Snake Really Kill Cleopatra? #Shorts
+- **Título ES:** ¿De verdad mató una serpiente a Cleopatra? #Shorts
+- **Descripción EN:** The Greek writer who told Cleopatra's story best said that nobody knew the truth and that no snake was found in the room. So where did the snake come from? And where is she buried? The search is in the full episode (linked as Related video).
+- **Descripción ES:** El griego que mejor contó la historia de Cleopatra dijo que nadie sabía la verdad y que en el cuarto no encontraron ninguna serpiente. ¿De dónde salió entonces? ¿Y dónde está enterrada? La búsqueda está en el episodio completo (enlazado como vídeo relacionado).
+- **Hashtags:** #Cleopatra #AncientEgypt #History #Mystery #AskAtom
 
 ## Avisos
 
