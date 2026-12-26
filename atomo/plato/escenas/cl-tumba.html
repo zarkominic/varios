@@ -232,10 +232,16 @@ const isis = B(25.4), amada = B(26.64), diosa = B(27.1);
 // (la vecina, entre el pedestal y la cesta; los otros dos, al otro lado y a 28 px: cada ramo cabe entre dos cabezas y no tapa
 // ninguna cara; el del vecino es de loto morado, que delante del sillar blanco se ve)
 const DEV = [['vecina4CL', 95, 162, isis - 0.35, 65, 0], ['sacerdote1CL', 137, 165, B(26.1), 42, 1], ['vecino1CL', 165, 163, B(26.75), 88, 4]];
+const mez = (a, b, f) => { let r = 0; for (const s of [0, 8, 16]) r |= (Math.round(((a >>> s) & 255) * (1 - f) + ((b >>> s) & 255) * f) & 255) << s; return (0xff000000 | r) >>> 0; };
 const p6 = (t) => {
   const O = { encuadre: 'obra', camara: 'cerca' }; T.mausoleo(R, t, O);
   // detrás, los criados llevan los cofres a la tumba
-  for (let k = 0; k < 3; k++) { const x = lerp(312, 186, tramo(t, P6 - 1.8 + k * 1.55, P6 + 1.9 + k * 1.55)), s2 = tramo(t, P6 + 1.9 + k * 1.55, P6 + 2.6 + k * 1.55), X = lerp(x, 175, s2), Y = lerp(150, 137, s2); if (x > 306 || s2 >= 1) continue; act(k & 1 ? EL.criado2CL : EL.criado1CL, X, Y, t + k, { dir: -1, anda: true, brazos: true }); T.c_cofre(R, X + 7, Y - 23, t, { escala: 0.55, sinSombra: true }); }
+  // (con el cofre al hombro hasta el umbral; ahí lo bajan delante del pecho, caben por el hueco x 167-180, y 102-134, y se
+  // pierden en lo oscuro)
+  for (let k = 0; k < 3; k++) { const q = P6 + 1.9 + k * 1.55, x = lerp(312, 186, tramo(t, P6 - 1.8 + k * 1.55, q)), s2 = tramo(t, q, q + 0.7), s3 = tramo(t, q + 0.7, q + 1.25); if (x > 306 || s3 >= 1) continue;
+    const X = lerp(x, 167, s2), Y = lerp(150, 136, s2) - s3 * 3, bajo = su(t, q + 0.25, q + 0.65), F = s3 > 0 ? R.buf.slice() : null;
+    act(k & 1 ? EL.criado2CL : EL.criado1CL, X, Y, t + k, { dir: -1, anda: true, brazos: bajo < 0.5 }); T.c_cofre(R, X + 7, lerp(Y - 23, Y + 1, bajo), t, { escala: 0.55, sinSombra: true });
+    if (F) for (let y = 90; y < 150; y++) for (let xx = 150; xx < 205; xx++) { const n = y * 320 + xx; if (R.buf[n] === F[n]) continue; const dentro = xx >= 167 && xx <= 180 && y >= 102 && y <= 134; R.buf[n] = dentro ? mez(R.buf[n], F[n], su(t, q + 0.75, q + 1.2)) : F[n]; } }
   // el disco de la diosa: un guiño con cada flor y toda ella encendida en «beloved»
   const gl = Math.max(su(t, amada - 0.1, amada + 0.35) * 0.75, 0); brilla(60, 38, 34 + Math.sin(t * 3) * 2, 21, hex('#ffd36a'), gl); if (gl > 0.2) for (let i = 0; i < 10; i++) { const an = i / 10 * 6.283 + t * 0.35, r0 = 21, r1 = 26 + (i & 1) * 4; for (let r = r0; r < r1; r++) { const Y = 35 + Math.sin(an) * r * 0.8; if (Y > 17) pon(60 + Math.cos(an) * r, Y, hex('#ffe08a'), gl); } }
   const ty = [isis + 0.15, B(26.6), B(27.25), diosa + 0.55]; ty.forEach((q, i) => chispa(60 + [8, -9, 5, 0][i], 27 + [2, 3, -5, 0][i], bum(t, q, 0.45) * 6));
@@ -251,8 +257,8 @@ const p6 = (t) => {
   });
   // el niño: salta dos veces y no llega; a la tercera, la flor entra y lo celebra a brincos
   const s1 = bum(t, B(25.9), 0.45), s2 = bum(t, B(26.45), 0.42), s3 = bum(t, diosa, 0.5), fies = entre(t, diosa + 0.74, diosa + 1.94), al = s1 * 9 + s2 * 10 + s3 * 17 + (fies ? Math.abs(Math.sin((t - diosa - 0.74) / 0.3 * Math.PI)) * 4 : 0), xN = lerp(90, 74, su(t, P6 - 0.4, B(25.05)));
-  act(EL.ninoCL, xN, 178, t, { dir: -1, anda: t < B(25.05), brazos: (t > B(25.7) && t < diosa + 0.3) || fies, salto: al, enfado: entre(t, B(26.35), diosa), sonrisa: t > diosa + 0.2 });
-  if (t < diosa + 0.24) ramo(xN + 1, 178 - 27 - al, 3, -0.2); else echa(xN + 1, 178 - 27 - 17, 76, diosa + 0.24, 3);
+  const nino = act(EL.ninoCL, xN, 178, t, { dir: -1, anda: t < B(25.05), sostiene: t <= B(25.7) ? [xN - 5, 165] : false, brazos: (t > B(25.7) && t < diosa + 0.3) || fies, salto: al, enfado: entre(t, B(26.35), diosa), sonrisa: t > diosa + 0.2 });
+  if (t <= B(25.7)) ramo(nino.mano[0] - 2, nino.mano[1] - 5, 3, -0.3); else if (t < diosa + 0.24) ramo(xN - 6, 155 - al, 3, -0.35); else echa(xN - 6, 155 - 17, 76, diosa + 0.24, 3);
   T.mausoleoDelante(R, t, O);
 };
 
