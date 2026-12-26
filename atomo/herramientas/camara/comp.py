@@ -2,8 +2,7 @@
   python3 comp.py <capas> <camara.py> <salida.mp4>                      el vídeo mudo a 2560×1440
   python3 comp.py <capas> <camara.py> <carpeta> --fotos aa-gancho      esas escenas en JPG de 1920×1080 (para short.py)
   python3 comp.py <capas> <camara.py> <carpeta> --hoja                 principio, medio y final de cada plano, para mirarlos
-                                                                        (y avisa del negro sin pintar
-                                                                        y de algo claro detrás del año)
+                                                                        (y avisa del negro sin pintar)
 El píxel se amplía con bordes nítidos (solo se mezcla el píxel de salida que cae sobre un borde): se mueve sin temblar."""
 import json, os, runpy, shutil, subprocess, sys, tempfile
 import numpy as np
@@ -49,8 +48,6 @@ class Escena:
             i = max(q for q, x in enumerate(P[e]['t']) if (k * 2 // 2) / 15 + 1e-6 >= x or q == 0); im = pinta(s.tex, cam(e, i, t))
         if s.hud is not None:
             y0, y1, x0, x1 = (v * F for v in s.b); r = im[y0:y1, x0:x1]
-            c = s.mas[max(0, 15 * F - y0):].any(0).nonzero()[0]      # las cifras del año, bajo la barra
-            if MODO == '--hoja' and len(c): s.claro = float((r[max(0, 15 * F - y0):, c[0]:c[-1] + 1] @ np.float32([.3, .59, .11]) > 200).mean())
             r[s.mas] = s.hud[s.mas]
         return im
 
@@ -71,8 +68,7 @@ def hoja(e):
         n = min(negro(X.m[min(int(t * 15), len(X.m) - 1)]) for t in ((T[i] + T[i + 1]) / 2, T[i + 1] - .1))
         if n > 60: print(f'NEGRO sin pintar? {e} plano {i} (t {(T[i] + T[i + 1]) / 2:.1f}): {n}', flush=True)
         for c, t in enumerate((T[i] + .45, (T[i] + T[i + 1]) / 2, T[i + 1] - .1)):
-            x, y = ((q % 2) * 3 + c) * 324, q // 2 * 182; X.claro = 0.; im.paste(Image.fromarray(X.cuadro(int(t * 30))).resize((320, 180), 1), (x, y))
-            if X.claro > .3: print(f'CLARO detrás del año? {e} plano {i} (t {t:.1f}): {X.claro:.0%}', flush=True)
+            x, y = ((q % 2) * 3 + c) * 324, q // 2 * 182; im.paste(Image.fromarray(X.cuadro(int(t * 30))).resize((320, 180), 1), (x, y))
             d.text((x + 4, y + 166), f'{e[3:]} {i}', fill='white', stroke_width=2, stroke_fill='black')
     im.save(f'{SAL}/{e}.png')
 if __name__ == '__main__':

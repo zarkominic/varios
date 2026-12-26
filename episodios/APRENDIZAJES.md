@@ -1518,3 +1518,31 @@ usuario):**
 - **Pendiente para el próximo:** (1) que `comp.py --hoja` avise si la cámara mete algo claro detrás del año; (2) «algo no se
   lee» subió de 7 a 12: mirar la escala de lo que cuenta la historia en la hoja de decorados, antes de las escenas; (3) el
   guion, con al menos 0,5 s de silencio común al final del gancho; (4) falta la exportación de Studio posterior al 25/11.
+
+## Episodio 61 · La tumba perdida de Cleopatra (25–26/12/2026)
+
+- **Control final [Seguro]:** 9:10 a 2560×1440; −14,0 LUFS las dos pistas, pico −2,4 (EN) y −3,2 (ES) dBTP; efectos el 55 % del
+  tiempo, voz − efectos mediana 16,1 (EN) y 15,9 (ES) dB; peor caída de la música en una cartela 5,7 dB (2022); subtítulos 144 y
+  145, 0 fuera de norma. 12 escenas, 116 planos con las 4 cartelas. Dos Shorts.
+- **Horas [Seguro]:** 5 h 15 min desde el primer commit de la producción (22:34 UTC) hasta el vídeo (03:49); el 60, 4 h 20 min hasta
+  los Shorts.
+- **Tokens de subagentes [Seguro, sin los escépticos del guion ni el reparto]:** 12,7 M: decorados 2,70 + 1,08 en su pasada, escenas
+  2,22 y calidad 6,74. El 60: 10,4 M con 104 planos.
+- **Calidad:** 50 de 113 suspendidos (44 %; el 60, 33 %), 5 tras el primer pulido y 1 tras el segundo, arreglado a mano. Por tipo
+  (60 → 61): orden de dibujo 21 → 31, brazo o mano 5 → 14, algo no se lee 12 → 11, composición repetida 4 → 4, liso 2 → 3, quieto
+  1 → 1, zona de Atom o barra 1 → 4.
+- **La causa del orden de dibujo:** leídos uno a uno, lo que más se repite es la profundidad: un personaje con los pies más
+  arriba que la base de una cosa del decorado (cestas, pedestal, puesto de fruta) se pinta por delante de ella. `--orden` no lo ve,
+  porque los decorados no dicen dónde apoya cada cosa.
+- **La voz costó una vuelta entera y no quedó en el vídeo.** El usuario eligió Ming con frases sueltas; en el episodio leía a 226
+  palabras por minuto, dejaba silencios de hasta 9,5 s, se cortaba a los 20 s y se comía la memoria. Con el mismo párrafo hecho con las dos,
+  volvió a la de siempre. Regla nueva en la skill (paso 3): antes de proponer una voz, medirla en un párrafo largo y en la pista
+  montada.
+- **Lo que se rompió:** (1) `producir.sh` se paró a los 6 min porque el aviso «CLARO detrás del año», pedido tras el 60, contaba como
+  negro sin pintar; (2) ese aviso dio 29 alarmas y las 29 eran falsas (las cifras llevan contorno y se leen hasta sobre el beige):
+  se ha quitado; (3) `short.py --x` quiere una sola lista con comas; repetido, solo valió el último (2,5 min perdidos).
+- **Lo que funcionó:** la voz definitiva entró con las escenas ya hechas sin tocar ninguna (las marcas las mueven); la cámara, con una
+  hoja de un fotograma por plano y sus coordenadas, salió con 1 plano corregido de 116.
+- **Pendiente para el próximo:** (1) [propuesto] que cada decorado devuelva las bases de sus cosas (x, x, y) y que `--orden` compare
+  los pies de cada personaje con ellas; (2) brazos: volvieron a subir a 14; mirar en el borrador los que pasan de 45 px o van sin
+  codo; (3) falta la exportación de Studio posterior al 25/11.
