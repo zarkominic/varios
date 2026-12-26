@@ -26,9 +26,14 @@
    "velocidad": 0.95
   },
   "es": {
-   "motor": "ming",
-   "voz": "rodrigo",
-   "lang": "es"
+   "motor": "zonos3",
+   "voz": "Rodrigo_es_M_1",
+   "lang": "es",
+   "controles": {
+    "mood.valence": 0.4,
+    "mood.arousal": 0.3
+   },
+   "headroom": 3
   }
  },
  "lotes": [],

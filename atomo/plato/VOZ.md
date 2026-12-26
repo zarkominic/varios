@@ -1,13 +1,12 @@
 # La voz de los vídeos largos: qué falló en el episodio 2 y cómo se hará desde el 3
 
-> **Canon desde el episodio 61 (el usuario, 25/12/2026):**
-> - **Inglés: la de siempre**, Supertonic 3 `M1` a 0,95 («la que teníamos hasta ahora en los videos publicados»). Probó Ming en
->   inglés, eligió la «B» (la voz 2 contando como la 1) y después prefirió quedarse con la de siempre. No se vuelve a proponer.
-> - **Español: Ming-3.0-tts 0.5B** (licencia MIT, gratis, en CPU) con la muestra de Rodrigo: «La española de ming».
-> - Las muestras y el programa están en `atomo/herramientas/ming/` (`obrero.py`, `voces/`); `preparar-voz.sh` instala el modelo
->   en `~/.cache/ask-atom/voz/ming`. El motor es `ming` en `locutar_frases.py`.
-> - Una instancia a la vez: ~8,7 GB de memoria y unos 5 s de cálculo por segundo de audio (más con agentes trabajando).
-> - La mezcla «B» y el resto del sonido no cambian.
+> **Canon (el usuario, 26/12/2026): las voces de siempre en los dos idiomas.**
+> - **Inglés:** Supertonic 3 `M1` a 0,95. **Español:** ZONOS3-Mini `Rodrigo` con emoción (0,4 / 0,3) y la G.
+> - En el 61 probó Ming-3.0-tts en los dos. En inglés eligió la «B» y después «la que teníamos hasta ahora en los videos
+>   publicados». En español eligió Ming con frases sueltas («La española de ming»), pero en el episodio entero lee a 226 palabras
+>   por minuto y dejaba silencios de hasta 9,5 s; con el mismo párrafo hecho con las dos, contestó «La de siempre».
+> - Ming no se vuelve a proponer salvo que salga una versión con mando de velocidad en español. Lo medido, en
+>   `VOCES-ALTERNATIVAS.md`; el programa sigue en `atomo/herramientas/ming/` por si hiciera falta.
 
 > **Desde el 59, la voz se guarda a 44,1 kHz** (el usuario, 23/12/2026), que es como la generan los dos motores; hasta el
 > 58 se bajaba a 24 kHz. Va sola por el `numero` de `guion.json`. Las voces, la G y el ritmo no cambian.

@@ -23,8 +23,8 @@ ahorrar tiempo bajarlo por ninguna circunstancia».
 - **Comparación lado a lado** de cada plano con la referencia. Si no aguanta, no pasa.
 - **Si algo no cabe en el plazo, se pregunta.** No se baja el listón en silencio ni se propone acortar el episodio («eso
   no se cuestiona por el largo del video»).
-- **El canon manda:** estilo pixel chibi, mano de 14 px, voces (elegidas de oído por el usuario) Supertonic 3 `M1` en inglés y, desde el 61, Ming `rodrigo` en español
-  (`atomo/plato/VOZ.md`; del 37 al 60, el español era ZONOS3-Mini `Rodrigo` con emoción; hasta el 36, Kokoro `am_puck` y `em_santa`), música
+- **El canon manda:** estilo pixel chibi, mano de 14 px, voces (elegidas de oído por el usuario) Supertonic 3 `M1` en inglés y ZONOS3-Mini `Rodrigo` con emoción en español
+  (`atomo/plato/VOZ.md`; en el 61 probó Ming y volvió a las de siempre; hasta el 36, Kokoro `am_puck` y `em_santa`), música
   `banda.cjs`, narración del 10 y del 11. No se cambia sin preguntar.
 - **El sonido que eligió el usuario de oído (30/10/2026, con el 16), también canon:**
   - **la mezcla «B»** en `montar-largo.sh`: la música 9 dB por debajo de su nivel de `banda.cjs`, con un hueco a la voz
@@ -283,18 +283,17 @@ Todo se ejecuta desde la raíz del repositorio, salvo lo que diga `cd atomo`.
 oraciones enteras (sin cortar en las comas) con 0,32 s entre oraciones, 0,5 s entre párrafos y 0,9 s al empezar un acto.
 Antes, el inglés se partía en cada coma y la entonación volvía a empezar en cada trozo: sonaba «a robot».
 
-**Las voces desde el 61 (el usuario, 25/12/2026):** el inglés, la de siempre («la que teníamos hasta ahora en los videos
-publicados»); el español, Ming con la voz de Rodrigo («La española de ming»). En `hacer_guion.py`, el bloque `voces` es:
+**Las voces (confirmadas por el usuario el 26/12/2026, tras probar Ming en el 61: «La de siempre»).** En `hacer_guion.py`, el
+bloque `voces` es:
 
 ```python
 'voces': {'en': {'motor': 'supertonic', 'voz': 'M1', 'lang': 'en', 'velocidad': 0.95},
-          'es': {'motor': 'ming', 'voz': 'rodrigo', 'lang': 'es'}},
+          'es': {'motor': 'zonos3', 'voz': 'Rodrigo_es_M_1', 'lang': 'es',
+                 'controles': {'mood.valence': 0.4, 'mood.arousal': 0.3}, 'headroom': 3}},
 ```
 
-- El inglés no se vuelve a cambiar salvo que lo pida: probó Ming en inglés (la «B») y volvió a la de siempre.
-- Ming: una sola instancia a la vez (~8,7 GB de memoria) y lenta (unos 5 s de cálculo por segundo de audio). El español se adelanta
-  en segundo plano con `locutar_frases.py … --adelantar es` (`timeout` 7200000) y después va la orden de siempre.
-- La muestra de nombres extranjeros en español (abajo) se saca con Ming, no con ZONOS3.
+- **Antes de proponer otra voz**, se mide en un párrafo largo y en la pista montada: palabras por minuto (el español, unas 184; el
+  inglés, unas 167) y silencios (ninguno de más de 4 s). Con frases sueltas, Ming sonaba bien y no servía para un episodio.
 
 **Las voces del 37 al 60 (elegidas a ciegas por el usuario el 16/11/2026), para rehacer uno de ellos:**
 

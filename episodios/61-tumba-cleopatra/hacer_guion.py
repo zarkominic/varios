@@ -103,7 +103,7 @@ PREVIO = {
     'en': [],
     'es': [],
 }
-# Desde el 61 la voz es Ming (atomo/plato/VOZ.md): los nombres, a prueba de oído con Ming (muestra del 25/12/2026)
+# Los nombres, a prueba de oído (muestra del 25/12/2026, con Ming; la voz final es ZONOS3)
 PRONUNCIA = {
     'en': [],
     'es': [('Zahi Hawass', 'Sáji Jauás'), ('Hawass', 'Jauás'), ('Franck Goddio', 'Frank Godió')],
@@ -153,11 +153,11 @@ guion = {
     # ambos idiomas»: inglés a 0,95 y español a su velocidad natural (sin 'ritmo'); las pausas cortas del 44 se quedan
     # desde el 54, la voz española de la G (pausada y retiempada) la pone locutar_frases.py sola por el `numero`; sin 'ritmo'
     'pausas': {'respiro': 0.15, 'parrafo': 0.4, 'acto': 0.5, 'entrada': 0.2, 'salida': 0.25},
-    # desde el 61, Ming-3.0-tts (el usuario, a ciegas, el 25/12/2026): en español, Rodrigo; en inglés, la forma de contar de
-    # M1 con el timbre de Michael («me gusta el audio 1 pero me gusta la voz del 2»)
-    # y después: «deja la voz […] que teníamos hasta ahora en los videos publicados»: el inglés, el de siempre (Supertonic M1)
+    # las de siempre en los dos idiomas: el usuario probó Ming y volvió («la que teníamos hasta ahora en los videos
+    # publicados», 25/12/2026; el español, «La de siempre», 26/12/2026, tras oír el mismo párrafo con las dos)
     'voces': {'en': {'motor': 'supertonic', 'voz': 'M1', 'lang': 'en', 'velocidad': 0.95},
-              'es': {'motor': 'ming', 'voz': 'rodrigo', 'lang': 'es'}},
+              'es': {'motor': 'zonos3', 'voz': 'Rodrigo_es_M_1', 'lang': 'es',
+                     'controles': {'mood.valence': 0.4, 'mood.arousal': 0.3}, 'headroom': 3}},
     'lotes': plan.get('lotes', []),
     'escenas': escenas,
 }
