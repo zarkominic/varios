@@ -1,36 +1,36 @@
 {
  "cl-gancho": {
-  "duracion": 39.845,
+  "duracion": 40.291,
   "marcas": {
    "promesa": 0.2,
    "promesa_fin": 5.004,
-   "reina": 5.404,
-   "reina_fin": 23.892,
-   "abogada": 24.292,
-   "abogada_fin": 39.595
+   "reina": 5.851,
+   "reina_fin": 24.338,
+   "abogada": 24.738,
+   "abogada_fin": 40.041
   },
   "voz": [
    0.2,
-   39.595
+   40.041
   ],
   "fps": 30,
   "frases": [
    [
     0.2,
-    5.004
+    5.451
    ],
    [
-    5.404,
-    23.892
+    5.851,
+    24.338
    ],
    [
-    24.292,
-    39.595
+    24.738,
+    40.041
    ]
   ]
  },
  "cl-tumba": {
-  "duracion": 42.385,
+  "duracion": 42.619,
   "marcas": {
    "alejandria": 1.5,
    "alejandria_fin": 20.004,
@@ -39,7 +39,7 @@
   },
   "voz": [
    1.5,
-   42.135
+   42.369
   ],
   "fps": 30,
   "frases": [
@@ -49,7 +49,7 @@
    ],
    [
     20.404,
-    42.135
+    42.369
    ]
   ],
   "cartela": "30"
