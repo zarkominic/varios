@@ -602,8 +602,10 @@ export async function crearRoma(lienzo) {
     if (año != null) {
       const mx = X(clamp(año, a0, a1)), parp = Math.sin(t * 6) > -0.3;
       if (parp) { pset(mx, y + alto + 1, PALA.BLANCO[3]); rect(mx - 1, y + alto + 2, mx + 1, y + alto + 2, PALA.BLANCO[3]); rect(mx - 2, y + alto + 3, mx + 2, y + alto + 3, PALA.BLANCO[3]); }
-      if (o.numero !== false) R.numero(String(Math.abs(Math.round(año))), mx, y + alto + 13, { centro: true });
-      if (globalThis.__actores?.pixeles && o.numero !== false) globalThis.__actores.cifra = [mx, y + alto + 13, String(Math.abs(Math.round(año))).length];
+      const txt = String(Math.abs(Math.round(año))) + (o.siglas && año < 0 ? ' ' + o.siglas : '');   // o.siglas ('BC', desde el 61): detrás de los años negativos
+      const cx = o.siglas ? Math.max(mx, x0 + txt.length * 4) : mx;   // con siglas, sin salirse por la izquierda de la barra
+      if (o.numero !== false) R.numero(txt, cx, y + alto + 13, { centro: true });
+      if (globalThis.__actores?.pixeles && o.numero !== false) globalThis.__actores.cifra = [cx, y + alto + 13, txt.length];
     }
   };
 

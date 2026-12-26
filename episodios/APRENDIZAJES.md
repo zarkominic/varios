@@ -1539,10 +1539,14 @@ usuario):**
   volvió a la de siempre. Regla nueva en la skill (paso 3): antes de proponer una voz, medirla en un párrafo largo y en la pista
   montada.
 - **Lo que se rompió:** (1) `producir.sh` se paró a los 6 min porque el aviso «CLARO detrás del año», pedido tras el 60, contaba como
-  negro sin pintar; (2) ese aviso dio 29 alarmas y las 29 eran falsas (las cifras llevan contorno y se leen hasta sobre el beige):
+  negro sin pintar; (2) ese aviso dio 29 alarmas y las 29 eran falsas (las cifras se leen, aunque solo llevan sombra debajo: sobre
+  la piedra clara es donde peor):
   se ha quitado; (3) `short.py --x` quiere una sola lista con comas; repetido, solo valió el último (2,5 min perdidos).
 - **Lo que funcionó:** la voz definitiva entró con las escenas ya hechas sin tocar ninguna (las marcas las mueven); la cámara, con una
   hoja de un fotograma por plano y sus coordenadas, salió con 1 plano corregido de 116.
+- **Lo vio el usuario, no yo:** «¿qué es ese número 30 que sale suelto después de la intro?». Era el año 30 a. C. sin decirlo, 15 s
+  antes de que la voz lo dijera, y mezclado con años de después de Cristo. Ahora los años negativos llevan «BC» en la cartela y en la
+  barra (`siglas: 'BC'` en `barraTiempo`, puesto en `cl-comun.js`); los episodios anteriores salen igual. Hubo que rehacer el vídeo.
 - **Pendiente para el próximo:** (1) [propuesto] que cada decorado devuelva las bases de sus cosas (x, x, y) y que `--orden` compare
   los pies de cada personaje con ellas; (2) brazos: volvieron a subir a 14; mirar en el borrador los que pasan de 45 px o van sin
   codo; (3) falta la exportación de Studio posterior al 25/11.

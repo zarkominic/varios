@@ -95,7 +95,7 @@ export async function preparar(id) {
   });
   R.tramosTiempo([[-70, 30, R.PALA.ROJO, 'corona'], [300, 500, R.PALA.AZUL ?? R.PALA.ROJO, 'ola'], [1985, 2027, R.PALA.TURQUESA ?? R.PALA.AZUL ?? R.PALA.ROJO, 'lupa']]);
   // todos los tramos encendidos (por omisión, barraTiempo solo enciende los tres primeros)
-  const barra = R.barraTiempo; R.barraTiempo = (t, año, o = {}) => barra(t, año, { encendidos: 5, ...o });
+  const barra = R.barraTiempo; R.barraTiempo = (t, año, o = {}) => barra(t, año, { encendidos: 5, siglas: 'BC', ...o });   // «30 BC»: un «30» solo no se entendía (el usuario, 26/12/2026)
   R.companero = () => {};   // canon del 43: Atom no vive en la esquina, actúa en la escena (T.AT)
   return { E, R, M: (k, d) => E.marca(k, d) };
 }
