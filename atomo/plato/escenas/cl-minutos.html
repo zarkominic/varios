@@ -10,22 +10,24 @@
 <canvas id="lienzo"></canvas>
 <script type="module">
 // CL-MINUTOS (frases 18 y 19). Dos minutos: diez planos, todos con acción y vida de fondo:
-//  1. (2004) de noche, Kathleen teclea y le da a enviar una y otra vez: los sobres de luz salen de la pantalla en tandas
-//     y se van por la ventana hacia el cielo («more than a hundred emails»);
+//  1. (2004) de noche, Kathleen, con la silla subida y las dos manos sobre el teclado, teclea y le da a enviar una y otra vez:
+//     los sobres de luz salen de la pantalla en tandas y se van por la ventana hacia el cielo («more than a hundred emails»);
 //  2. (2004) «in Egypt»: los sobres entran por la ventana del despacho y crecen en cerro sobre la bandeja; Hawass firma
-//     papeles sin mirar, el mozo barre los que se caen hasta que se le viene el montón, y uno se posa en el sombrero;
+//     papeles sin mirar, el mozo (la escoba pasa por su mano, las babuchas en el suelo) barre los que se caen hasta que se le
+//     viene el montón, y uno se posa en el sombrero;
 //  3. «she got on a plane»: Kathleen repasa sus planos y señala la costa; Atom, con el cinturón de sombrero, y con el
 //     bache se le cae hasta los ojos; la azafata llega con el carrito;
 //  4. «him in front of her»: desde detrás de Hawass: se abre la puerta, el aire tumba el montón y aparece ella; dos
 //     preguntas (?, ?); el libro con el perfil de oro asoma a su espalda y ella lo esconde («didn't even mention Cleopatra»);
-//  5. «she just asked»: el puntero de Kathleen toca los sitios cerrados y sale un candado en cada uno; el de Taposiris se abre;
-//  6. (2005) «The next year»: ella entra; él tira dos sobres al montón y le da la vuelta al reloj de arena («two minutes»);
+//  5. «she just asked»: el puntero de Kathleen toca los sitios cerrados y en cada toque (TOCA) cae un candado; el de Taposiris se abre;
+//  6. (2005) «The next year»: ella entra; él tira dos sobres al montón y le da la vuelta al reloj de arena, del que
+//     solo giran sus píxeles («two minutes»);
 //  7. «This time»: la figurita de Cleopatra sale de la luz de Alejandría, salta por la orilla y se hunde en el templo de
 //     Taposiris, que se enciende («buried»);
 //  8. GAG 5, la silla: se agarra a los brazos, las patas se hunden y el sombrero salta («chair»); la silla se aparta y
 //     quedan LAS CUATRO MARCAS (vuelven en cl-falta); ella enseña dos hojas de calendario y él le da el permiso;
-//  9. «started digging»: tres mazazos a la primera estaca; Atom la aguanta con los ojos cerrados; un excavador trae una caja
-//     y los dos vecinos del burro se miran y a uno se le escapa la risa;
+//  9. «started digging»: tres mazazos a la primera estaca (en alto, el mazo va por detrás del sombrero); Atom la aguanta
+//     con los ojos cerrados; un excavador trae una caja y los dos vecinos del burro se miran y a uno se le escapa la risa;
 // 10. «a ruined temple»: el templo solo al atardecer; el grupo cava; la cabra tira del plano, Atom del otro lado, y se rompe.
 import * as T from '/atomo/plato/escenas/cl-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
@@ -62,6 +64,15 @@ const sobre = (x, y, s, inc) => { x = ri(x); y = ri(y); if (s > 0.72) return T.h
 // ── 1 ── teclea y los sobres salen en tandas de la pantalla y se van por la ventana
 const TANDAS = [[a(0.0022), 5], [a(0.0214), 6], [a(0.0471), 10], [a(0.0667), 7], [a(0.0943), 9], [a(0.1156), 8]], ANTES = [-1.1, -0.75, -0.3, 0.1];
 const VUELOS = [...ANTES.flatMap((e) => [0, 1, 2, 3].map((k) => [e, k])), ...TANDAS.flatMap(([e, n]) => Array.from({ length: n }, (_, k) => [e, k]))].map(([e, k], i) => ({ l: e + k * 0.06, i }));
+// la silla de oficina de la biblioteca con el asiento subido (va en vez de bibliotecaDelante, que pinta el asiento bajo): las piernas
+// de Kathleen bajo la mesa, con los zapatos en el suelo, el asiento, el pistón hasta la base de ruedas y el reposabrazos
+const sillaAlta = () => {
+  const q = (c) => mz(hex(c), hex('#1c2448'), 0.28), r = (x0, y0, x1, y1, c) => R.rect(x0, y0, x1, y1, c);
+  sombra(119, 155, 6); r(112, 143, 116, 149, K); r(113, 143, 115, 149, q('#5a5a6c')); r(113, 143, 113, 149, q('#9a9ab0'));
+  r(116, 142, 121, 152, K); r(117, 142, 120, 151, q('#3a4a6a')); r(117, 142, 117, 151, q('#5a6e98')); r(120, 143, 120, 151, q('#2a3850')); r(116, 151, 123, 155, K); r(117, 152, 122, 154, q('#7a4e30')); r(117, 152, 120, 152, q('#b07c54'));
+  r(103, 136, 122, 143, K); r(104, 137, 121, 142, q('#4a6aa0')); r(104, 137, 121, 137, q('#8ab0e0')); r(104, 141, 121, 142, q('#28406a')); for (let x = 106; x < 121; x += 5) R.pset(x, 139, q('#28406a'));
+  r(103, 131, 115, 133, K); r(104, 132, 114, 132, q('#6a6a7a')); r(106, 133, 107, 136, K);
+};
 const p1 = (t) => {
   const o = { encuadre: 'libro', camara: 'cerca', sobres: 0 }, W = [214, 32, 261, 98];
   T.biblioteca(R, t, o);
@@ -72,10 +83,13 @@ const p1 = (t) => {
   // el golpe a la tecla de enviar: la mano sube y baja, y la pantalla destella
   const q = Math.max(0, ...TANDAS.map(([e]) => golpe(t, e, 0.4)));
   for (const [e] of TANDAS) { const f = (t - e) / 0.22; if (f > 0 && f < 1) for (let y = 93; y < 118; y++) for (let x = 154; x < 174; x++) if (by(x, y) > f) R.pset(x, y, mz(R.pget(x, y), 0xffffffff, 0.75)); }
-  for (let k = 0; k < 3; k++) { const X = 129 + Math.floor(hs(Math.floor(t * 12), k) * 17); R.rect(X, 127, X + 1, 127, 0xffffffff); }
-  const ult = t > a(0.0943);
-  act(EL.kathleenOficinaCL, 110, 149 - (q > 0.9 ? 1 : 0), t, { dir: 1, sombra: false, quieto: true, sostiene: q > 0.05 ? [133 - ri(q * 3), 135 - ri(q * 9)] : [132 + Math.floor(t * 11) % 3, 135 + Math.floor(t * 15) % 2], sonrisa: t > a(0.0471) && !ult, enfado: ult });
-  T.bibliotecaDelante(R, t, o);
+  for (let k = 0; k < 3; k++) { const X = 126 + Math.floor(hs(Math.floor(t * 12), k) * 12); R.rect(X, 127, X + 1, 127, 0xffffffff); }
+  // sentada con la silla subida: los hombros por encima del tablero (y 129) y las dos manos sobre el teclado (x 123–147, y 126),
+  // que suben y bajan a contratiempo; el tablero le tapa la cintura
+  const ult = t > a(0.0943), te = Math.floor(t * 11), canto = copia(116, 129, 127, 135);
+  { const X = 134 + (te >> 1) % 2, Y = 125 - (te % 2 ? 0 : 2); palo(122, 126, X - 2, Y, H('#c8b48c', '#a8946c')); for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const r = Math.hypot(i, j); if (r <= 2.3) R.pset(X + i, Y + j, r > 1.5 ? K : H('#c08c62')[0]); } }
+  act(EL.kathleenOficinaCL, 110, 136, t, { dir: 1, sombra: false, quieto: true, sostiene: q > 0.05 ? [131, 126 - ri(q * 6)] : [130 + (te >> 2) % 2, te % 2 ? 124 : 126], sonrisa: t > a(0.0471) && !ult, enfado: ult });
+  pega(canto, 116, 129, 127, 135); sillaAlta();
 };
 
 // ── 2 ── los sobres entran por la ventana y caen en la bandeja; Hawass firma sin mirar y el mozo barre
@@ -86,10 +100,15 @@ const p2 = (t) => {
   const g = T.oficina(R, t, o);
   const f = act(EL.hawassCL, 197, 144, t, { dir: -1, sombra: false, sostiene: [189 + ri(Math.sin(t * 11) * 2), 134] });
   // el mozo de la escoba, que barre los sobres caídos y salta atrás cuando se viene el montón
-  const ll = suave(tramo(t, P2 - 0.6, a(0.1824))), at = suave(tramo(t, ALUD, ALUD + 0.35)), xm = lerp(lerp(30, 104, ll), 84, at), ba = Math.sin(t * 7) * (ll >= 1 && at === 0 ? 1 : 0), dm = [xm + 21 + ba * 4, 170 - at * 1];
+  const ll = suave(tramo(t, P2 - 0.6, a(0.1824))), at = suave(tramo(t, ALUD, ALUD + 0.35)), xm = lerp(lerp(30, 104, ll), 84, at), ba = Math.sin(t * 7) * (ll >= 1 && at === 0 ? 1 : 0), an = ll < 1 || (at > 0 && at < 1), sl = at > 0 && at < 1 ? Math.sin(at * Math.PI) * 4 : 0;
+  // la escoba pasa por la mano (hm) en todo el barrido: gira sobre ella, y la mano se pinta encima del palo
+  const hm = [xm + 18 + ba * 0.8, 154 - sl], ade = 2.5 + ba * 4, dm = [hm[0] + ade, hm[1] + 17];
   T.oficinaDelante(R, t, o);
-  act(EL.excavador2CL, xm, 170, t, { dir: 1, anda: ll < 1 || (at > 0 && at < 1), sostiene: [xm + 18 + ba * 2, 156], sorpresa: at > 0, salto: at > 0 && at < 1 ? Math.sin(at * Math.PI) * 4 : 0 });
-  T.c_gagCL(R, dm[0], dm[1], t, { pieza: 'escoba', ang: ba * 0.16 });
+  for (const w of [12, 10, 8]) sombra(xm + 8, 172, w, sl * 4);
+  T.c_gagCL(R, dm[0], dm[1], t, { pieza: 'escoba', ang: -Math.atan2(ade, 17) });
+  act(EL.excavador2CL, xm, 170, t, { dir: 1, anda: an, sombra: false, sostiene: hm, sorpresa: at > 0, salto: sl });
+  // los pies: las babuchas claras, que asoman por debajo de la túnica y pisan el parqué
+  for (const k of [0, 1]) { const fx = ri(xm) + 4 + k * 5, fy = 171 - ri(sl) - (an && Math.floor(t * 9) % 2 === k ? 1 : 0); R.rect(fx - 1, fy - 3, fx + 4, fy, K); R.rect(fx, fy - 2, fx + 3, fy - 1, H('#e0a850')[0]); R.rect(fx, fy - 2, fx + 1, fy - 2, H('#8a5a3a')[0]); R.rect(fx + 2, fy - 2, fx + 3, fy - 2, H('#ffe0a0')[0]); }
   if (at === 0 && ll > 0.7) for (let k = 0; k < 3; k++) T.h_sobre(R, dm[0] + 7 + k * 8 + ba * 3, 172 - (k % 2) * 4, k % 2 ? 1 : -1, 0.9);
   // la pluma y el papel firmado, que pasa al montón de la derecha
   { const [mx, my] = f.mano; R.linea(mx - 2, my + 4, mx + 4, my - 5, K); R.linea(mx - 1, my + 4, mx + 5, my - 5, H('#f0c848')[0]); }
@@ -148,11 +167,13 @@ const INTERR = ['..#####..', '.#######.', '###...###', '##.....##', '......###',
 const interr = (x, y) => { for (const bo of [1, 0]) INTERR.forEach((f, j) => [...f].forEach((c, i) => { if (c !== '#') return; if (bo) R.rect(x + i - 1, y + j - 1, x + i + 1, y + j + 1, K); else R.pset(x + i, y + j, j < 7 ? 0xffffffff : H('#bfe4f8')[0]); })); };
 
 // ── 5 ── el puntero de Kathleen va tocando los sitios cerrados, y el último se abre
+// los siete toques: en cada uno la punta llega al sitio y el candado cae ahí mismo (la caída dura 0,2 s)
+const TOCA = Array.from({ length: 7 }, (_, k) => lerp(a(0.814), a(0.9585), k / 6)), PASO = TOCA[1] - TOCA[0];
 const p5 = (t) => {
-  const CAN = [a(0.8118), a(0.9585)], n = tramo(t, ...CAN), o = { encuadre: 'mapaMesa', camara: 'general', candados: n, abre: tramo(t, a(0.9763), a(0.9986)) }, g = T.oficina(R, t, o);
+  const kt = clamp(Math.floor((t - TOCA[0]) / PASO), -1, 6), dt = kt < 0 ? 0 : t - TOCA[kt], n = kt < 0 ? 0 : Math.min(7, kt + 0.2 + 0.6 * clamp(dt / 0.2) + 0.31 * clamp((dt - 0.2) / (PASO - 0.2))) / 7, o = { encuadre: 'mapaMesa', camara: 'general', candados: n, abre: tramo(t, a(0.9763), a(0.9986)) }, g = T.oficina(R, t, o);
   // la punta: salta de sitio en sitio y baja cuando aparece cada candado
-  const L = g.candados, S = [1, 2, 3, 4, 5, 6, 0].map((i) => [L[i][0] + 9, L[i][1] - 4]), q = clamp(n * 7 - 0.15, 0, 6.001), i = Math.min(5, Math.floor(q)), f = suave((q - i - 0.35) / 0.65), uu = suave(tramo(t, P5, CAN[0]));
-  let px = lerp(S[i][0], S[i + 1][0], f), py = lerp(S[i][1], S[i + 1][1], f) - Math.sin(f * Math.PI) * 9; if (q >= 6) { px = S[6][0]; py = S[6][1]; } px = lerp(150, px, uu); py = lerp(170, py, uu);
+  const L = g.candados, S = [1, 2, 3, 4, 5, 6, 0].map((i) => [L[i][0] + 9, L[i][1] - 4]), i = clamp(kt, 0, 5), f = kt < 0 ? 0 : kt > 5 ? 1 : suave((dt - 0.13) / (PASO - 0.16)), q = i + f, uu = suave((t - P5 + 0.2) / (TOCA[0] - P5 + 0.2));
+  let px = lerp(S[i][0], S[i + 1][0], f), py = lerp(S[i][1], S[i + 1][1], f) - Math.sin(f * Math.PI) * 9 + (dt > 0 && dt < 0.13 ? 2 : 0); px = lerp(150, px, uu); py = lerp(170, py, uu);
   const toca = golpe(t, a(0.9763), 0.4); py -= toca * 8;
   // el puntero de madera, con la punta de latón, y el brazo de la chaqueta crema, que entra por abajo
   const bx = lerp(lerp(178, 206, tramo(q, 2.5, 4)), 116, suave(tramo(q, 5.35, 6))), dx = bx - px, dy = 212 - py, d = Math.hypot(dx, dy), LL = Math.min(82, (156 - py) * d / dy), hx = px + dx / d * LL, hy = py + dy / d * LL;
@@ -163,7 +184,19 @@ const p5 = (t) => {
 
 // ── 6 ── el relojito: Hawass le da la vuelta
 const GIRA = b(0.092), POSA = b(0.1153);
-const enReloj = (x, y) => { const dx = Math.abs(x - 160); if ((y >= 104 && y <= 110) || (y >= 145 && y <= 151)) return dx <= 14; if (y > 110 && y < 145) { if (dx >= 9 && dx <= 14) return true; const j = Math.abs(y - 128) / 15; return dx <= 2.4 + 8.6 * Math.pow(Math.min(1, j), 0.62) - (j > 0.86 ? (j - 0.86) * 12 : 0); } return y > 99 && y < 104 && dx <= 2; };
+// la silueta exacta del reloj de k_relojArena: 0, nada (lo que hay entre los postes y el vidrio es decorado y no gira); 1, sus píxeles
+// (tapas, postes, bolita, filo del vidrio y arena); 2, el vidrio vacío, que deja ver el fondo que tenga detrás en cada momento
+const parteReloj = (x, y) => {
+  const d = Math.abs(x - 160), j = y >= 145 ? y - 145 : y - 104;
+  if (Math.hypot(x - 160.5, y - 103) <= 2.4) return 1; if (j >= 0 && j < 7) return d <= (j === 0 || j === 6 ? 12 : 14) ? 1 : 0; if (y < 111 || y > 144) return 0;
+  const n = y % 8 === 7 ? 1 : 0; for (const X of [149, 171]) if (x >= X - 1 - n && x <= X + 2 + n) return 1;
+  const h = Math.abs(y - 128) / 15, an = 1.3 + 8.6 * Math.pow(Math.min(1, h), 0.62) - (h > 0.86 ? (h - 0.86) * 12 : 0);
+  if (d <= an + 0.9) return d > an - 0.1 || (y >= 128 && y > 131.6 + d * 0.62) || (d <= 9 && x === ri(160 - an + 2.4) && ((y > 112 && y < 122) || (y > 134 && y < 143))) ? 1 : 2;
+  return d === 7 ? 1 : 0;
+};
+// el reloj con toda la arena abajo, sacado una vez a un búfer aparte (en un instante sin el destello)
+let relojV = null; const RX0 = 144, RX1 = 176, RY0 = 99, RY1 = 152, VIDRIO = H('#dff4f4')[0];
+const sacaReloj = () => { if (!relojV) { const bf = R.nuevo(), prev = R.usar(bf); T.visitaDelante(R, 1.3, { encuadre: 'entrada', camara: 'cerca', reloj: 1, sobres: 0 }); relojV = copia(RX0, RY0, RX1, RY1); R.usar(prev); } return relojV; };
 const p6 = (t) => {
   const gi = tramo(t, GIRA, POSA), o = { encuadre: 'entrada', camara: 'cerca', reloj: gi < 1 ? 1 : lerp(0.01, 0.45, tramo(t, POSA, P7 + 0.3)), sobres: 0.8 };
   T.visita(R, t, o);
@@ -175,9 +208,11 @@ const p6 = (t) => {
   T.visitaDelante(R, t, o);
   for (const e of [b(0.0143), b(0.0396)]) { const u = (t - e) / 0.5; if (u > 0 && u < 1) { const x = lerp(217, 284, u), y = lerp(121, 112, u) - Math.sin(u * Math.PI) * 24; halo(x, y, 10, FRIO, 0.3); T.h_sobre(R, x, y, Math.sin(t * 16) > 0 ? 1 : -1, 1); } }
   if (gi > 0 && gi < 1) {
-    const X0 = 126, Y0 = 92, X1 = 194, Y1 = 152, v = copia(X0, Y0, X1, Y1), w = X1 - X0 + 1;
-    for (let y = 99; y <= 151; y++) for (let x = 144; x <= 176; x++) if (enReloj(x, y)) R.pset(x, y, y < 121 ? antes[(y - 96) * 61 + x - 130] : R.pget(hs(x, y, 9) < 0.5 ? 177 + ri(hs(x, y, 10) * 5) : 138 + ri(hs(x, y, 11) * 4), y));
-    const an = suave(gi) * Math.PI, ca = Math.cos(an), sa = Math.sin(an), cy = 128 - li * 13; for (let y = -29; y <= 29; y++) for (let x = -29; x <= 29; x++) { const sx = ri(160 + x * ca + y * sa), sy = ri(128 - x * sa + y * ca); if (sx >= X0 && sx <= X1 && sy >= Y0 && sy <= Y1 && enReloj(sx, sy)) R.pset(160 + x, ri(cy) + y, v[(sy - Y0) * w + sx - X0]); }
+    // se quita el reloj quieto: por encima de la mesa vuelve lo que había detrás; en la mesa, el tapete de los lados
+    sacaReloj(); const w = RX1 - RX0 + 1;
+    for (let y = 99; y <= 151; y++) for (let x = 141; x <= 178; x++) { if (y < 120) R.pset(x, y, antes[(y - 96) * 61 + x - 130]); else if (parteReloj(x, y)) R.pset(x, y, R.pget(hs(x, y, 9) < 0.5 ? 179 + ri(hs(x, y, 10) * 4) : 137 + ri(hs(x, y, 11) * 3), y)); }
+    // y se pinta girado, solo con sus píxeles: por los huecos se ve lo de detrás
+    const an = suave(gi) * Math.PI, ca = Math.cos(an), sa = Math.sin(an), cy = ri(128 - li * 13); for (let y = -29; y <= 29; y++) for (let x = -29; x <= 29; x++) { const sx = ri(160 + x * ca + y * sa), sy = ri(128 - x * sa + y * ca), p = parteReloj(sx, sy); if (p) R.pset(160 + x, cy + y, p === 2 ? mz(R.pget(160 + x, cy + y), VIDRIO, 0.5) : relojV[(sy - RY0) * w + sx - RX0]); }
   }
   if (t > POSA && t < POSA + 0.3) for (const s of [-1, 1]) for (const [i, j] of [[18, 0], [17, -5], [18, 4]]) R.linea(160 + s * i, 148 + j, 160 + s * (i + 6), 148 + j * 1.7, H('#fff4c0')[0]);
 };
@@ -237,14 +272,17 @@ const p9 = (t) => {
   const o = { encuadre: 'ruinas', camara: 'cerca' }; T.templo(R, t, o);
   // un excavador llega por la izquierda con su caja y la deja junto a la mochila
   { const u = tramo(t, P9 - 0.5, b(0.739)), x = lerp(-6, 72, u), q = act(EL.excavador1CL, x, 157, t, { dir: 1, anda: u < 1, sostiene: u < 1 ? [x + 18, 147] : false, sonrisa: u >= 1 }), [mx, my] = u < 1 ? q.mano : [94, 154]; R.rect(mx - 3, my - 5, mx + 11, my + 5, K); R.rect(mx - 2, my - 4, mx + 10, my + 4, H('#b88050')[0]); R.rect(mx - 2, my, mx + 10, my, H('#5a3820')[0]); R.rect(mx - 2, my - 4, mx + 10, my - 4, H('#e0b07c')[0]); R.rect(mx, my - 8, mx + 3, my - 5, H('#e8d8a8')[0]); R.rect(mx + 6, my - 10, mx + 7, my - 5, H('#c8ccd8')[0]); }
-  const n = MAZO.filter((e) => t > e).length, ulti = n ? t - MAZO[n - 1] : 9, alto = [24, 20, 15, 10][n], top = 160 - alto, EX = 168;
+  const n = MAZO.filter((e) => t > e).length, ulti = n ? t - MAZO[n - 1] : 9, alto = [19, 16, 13, 9][n], top = 160 - alto, EX = 168;
   // Atom la aguanta con los ojos cerrados y pega un respingo a cada golpe
   palo(EX, top + 1, EX, 159); T.i_estaca(R, EX, 160, alto, t);
-  const fin = t > MAZO[2] + 0.5; atom(EX + 14, 161, t, { dir: -1, fase: fin ? 0.3 : 0.02 - ((t * 0.37) % 1), pose: fin ? 'brazos' : 'sostiene', cara: fin ? 'sonrisa' : 'triste', salto: ulti < 0.22 ? Math.sin(ulti / 0.22 * Math.PI) * 4 : 0 });
+  const fin = t > MAZO[2] + 0.5; atom(EX + 12, 161, t, { dir: -1, fase: fin ? 0.3 : 0.02 - ((t * 0.37) % 1), pose: fin ? 'brazos' : 'sostiene', cara: fin ? 'sonrisa' : 'triste', salto: ulti < 0.22 ? Math.sin(ulti / 0.22 * Math.PI) * 4 : 0 });
   // Kathleen: el mazo sube y cae en cada golpe
   let sube = 0; for (const e of MAZO) { const u = (t - e + 0.34) / 0.34; if (u > 0 && u < 1) sube = Math.max(sube, u < 0.72 ? suave(u / 0.72) : 1 - ((u - 0.72) / 0.28) ** 2); }
-  const an = lerp(0.1, -1.9, sube), h1 = [lerp(158, 153, sube), lerp(top + 1, 139, sube)], xk = 143, ff = suave(tramo(t, MAZO[2] + 0.35, MAZO[2] + 0.75)), ka = act(EL.kathleenCL, xk, 160, t, { dir: 1, quieto: t < MAZO[2] + 0.3, sostiene: [lerp(h1[0], xk + 16, ff), lerp(h1[1], 149, ff)], enfado: false, sonrisa: fin });
-  { const [mx, my] = ka.mano, g = lerp(an, 1.68, ff), cx = mx + Math.cos(g) * 12, cy = my + Math.sin(g) * 12, ux = -Math.sin(g), uy = Math.cos(g); palo(mx - Math.cos(g) * 3, my - Math.sin(g) * 3, cx, cy); for (const bo of [1, 0]) for (let i = -5 - bo; i <= 5 + bo; i++) for (let j = -3 - bo; j <= 3 + bo; j++) R.pset(ri(cx + ux * i + Math.cos(g) * j), ri(cy + uy * i + Math.sin(g) * j), bo ? K : i < -3 ? H('#e8c088')[0] : j < -1 ? H('#c08a50')[0] : j > 1 ? H('#6a4020')[0] : H('#9a6434')[0]); }
+  // en alto, la mano queda delante de la cara y el mazo va por detrás del sombrero; al caer, la boca del mazo da en la cabeza de la estaca
+  const LM = 14, gc = -0.5, ff = suave((t - MAZO[2] - 0.35) / 0.4), xk = 136, h0 = [EX - 1.5 - Math.cos(gc) * LM, top - 5.5 - Math.sin(gc) * LM], h1 = [lerp(lerp(h0[0], 154, sube), 155, ff) - Math.sin(ff * Math.PI) * 3, lerp(lerp(h0[1], 142, sube), 145, ff) + Math.sin(ff * Math.PI) * 3], g = lerp(lerp(gc, -1.8, sube), 1.57, ff), cx = h1[0] + Math.cos(g) * LM, cy = h1[1] + Math.sin(g) * LM, ux = -Math.sin(g), uy = Math.cos(g);
+  if (ff > 0.8) sombra(155, 162, 8);
+  palo(h1[0] - Math.cos(g) * 3, h1[1] - Math.sin(g) * 3, cx, cy); for (const bo of [1, 0]) for (let i = -5 - bo; i <= 5 + bo; i += 0.5) for (let j = -3 - bo; j <= 3 + bo; j += 0.5) R.pset(ri(cx + ux * i + Math.cos(g) * j), ri(cy + uy * i + Math.sin(g) * j), bo ? K : i < -3 ? H('#e8c088')[0] : j < -1 ? H('#c08a50')[0] : j > 1 ? H('#6a4020')[0] : H('#9a6434')[0]);
+  act(EL.kathleenCL, xk, 160, t, { dir: 1, quieto: t < MAZO[2] + 0.3, sostiene: h1, enfado: false, sonrisa: fin });
   if (n && ulti < 0.24) for (const [i, j] of [[-6, -7], [1, -10], [8, -7], [11, -1]]) R.linea(EX + i, top + j, EX + i * 1.7, top + j * 1.6, H('#ffffff')[0]);
   for (const e of MAZO) salta(EX, 160, t, e, 10, H('#f2dca8', '#c8a870', '#8a7048'), e, { alto: 8, ancho: 40, dura: 0.5 });
   // los dos vecinos y su burro: miran la estaca, se miran, y a uno se le escapa la risa
@@ -312,7 +350,7 @@ const efectos = [
   [a(0.1557), 'papel'], [ALUD, 'papel'], [SOM, 'toc'],
   [P3 + 0.05, 'jet'], [CLIC, 'cerrojo'], [BACHE, 'boing'],
   [a(0.4915), 'puerta'], [ABRE + 0.2, 'rafaga'], [QUIEN, 'pop'], [LIBRO, 'brillo'], [ESCONDE, 'golpecito'],
-  [a(0.814), 'toc'], [a(0.8763), 'toc'], [a(0.9385), 'toc'], [a(0.9786), 'cerrojo'],
+  [TOCA[0], 'toc'], [TOCA[3], 'toc'], [TOCA[5], 'toc'], [a(0.9786), 'cerrojo'],
   [P6 + 0.1, 'pasos'], [POSA, 'toc'], [b(0.1406), 'tic'],
   [SALE, 'pop'], [BRINCA + 0.25, 'golpecito'], [b(0.3038), 'golpecito'], [HUNDE + 0.1, 'boom'],
   [COGE, 'palmada'], [HONDO - 0.05, 'boing'], [LEVANTA + 0.15, 'carro'], [MESES - 0.3, 'papel'],

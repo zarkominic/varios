@@ -23,7 +23,8 @@
 // 6. entre las columnas hundidas: tres buzos con sus linternas; el haz del primero recorre las piedras y en «under the sea» descubre
 //    un capitel; se acerca, lo toca: solo es eso, un capitel;
 // 7. la loma del templo, 2005: Kathleen llega con su maleta y sus planos; en «Egypt» el viento le quita el sombrero y ella lo caza al
-//    vuelo; dos hombres miran el mar con un catalejo; en «the wrong place» ella señala el suelo y los dos se vuelven;
+//    vuelo; al borde de la loma, un buzo recorre el mar con su catalejo y, a su espalda, un experto apunta hacia allí; en «the wrong
+//    place» ella señala el suelo y los dos se vuelven, él con el catalejo ya bajado;
 // 8. el túnel (une el 8 y el 9 del reparto: la voz no daba 3,5 s a ninguno): la linterna de Kathleen entra en la oscuridad; en «still has
 //    the experts arguing» llegan tres expertos con casco, con los brazos en alto; uno le quita la lupa a otro y Atom, en medio, mira a un
 //    lado y a otro como en un partido de tenis.
@@ -215,21 +216,36 @@ const p6 = (t) => {
 // ── 7 · llega Kathleen, 2005 ──
 const SOMB = ['....kkkkkk.....', '...kJJJJJJk....', '...kJjJJJJk....', '...kDDDDDDk....', '.kkkkkkkkkkkk..', 'kJJJJJJJJJJJJJk', '.kkkkkkkkkkkkk.'], SP = { k: K, J: hex('#e8cc94'), j: hex('#c0a064'), D: hex('#2a8a94') };
 const egi = c(31.33), malo = c(33.27);
+// el catalejo de latón, del ojo (x0, y0) a la lente (x1, y1): tres tramos cada vez más gruesos, con su canto, sus anillos y el cristal azul
+const catalejo = (x0, y0, x1, y1) => {
+  const dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, lado = ux < 0 || (Math.abs(ux) < 0.4 && uy > 0) ? -1 : 1;
+  const gro = (u) => (u < 0.34 ? 1 : u < 0.72 ? 1.5 : 2.1);
+  for (const canto of [1, 0]) for (let y = Math.floor(Math.min(y0, y1) - 4); y <= Math.max(y0, y1) + 4; y++) for (let x = Math.floor(Math.min(x0, x1) - 4); x <= Math.max(x0, x1) + 4; x++) {
+    const a = (x - x0) * ux + (y - y0) * uy, b = ((y - y0) * ux - (x - x0) * uy) * lado, g = gro(a / l); if (a < -canto || a > l + canto || Math.abs(b) > g + canto) continue;
+    if (canto) { R.pset(x, y, K); continue; }
+    const u = a / l; R.pset(x, y, a > l - 1.5 ? hex(b < 0 ? '#e8fbff' : '#7cc8e8') : Math.abs(u - 0.34) * l < 0.6 || Math.abs(u - 0.72) * l < 0.6 ? hex('#7a4e18') : hex(b < -0.4 ? '#ffe08a' : b < 0.8 ? '#e8a838' : '#a8741e'));
+  }
+};
 const p7 = (t) => {
   const o = { encuadre: 'ruinas', hora: 'dia' }; T.templo(R, t, o);
-  // los dos que miran el mar: el buzo con su catalejo y el otro, que apunta
-  const vu = t > c(33.55), X1 = 222, X2 = 250;
-  const h2 = pie(EL.experto3CL, X2, 160, t, { dir: vu ? -1 : 1, dedo: !vu && Math.sin(t * 2.4) > -0.2, sorpresa: vu, habla: !vu && Math.sin(t * 8) > 0.2 });
-  const h1 = pie(EL.buzoCL, X1, 164, t, { dir: vu ? -1 : 1, sostiene: vu ? [X1 - 6, 156] : [X1 + 21, 146], sorpresa: vu });
-  if (!vu) { const [mx, my] = h1.mano, v = bi(Math.sin(t * 1.7)); R.linea(mx - 4, my - 4, mx + 12, my - 6 + v, K); R.linea(mx - 4, my - 3, mx + 12, my - 5 + v, hex('#f0b838')); R.linea(mx - 4, my - 2, mx + 12, my - 4 + v, hex('#a8741e')); R.linea(mx - 4, my - 1, mx + 12, my - 3 + v, K); R.rect(mx + 12, my - 7 + v, mx + 14, my - 2 + v, K); R.rect(mx + 13, my - 6 + v, mx + 13, my - 3 + v, hex('#a8e0f0')); }
-  if (vu) for (const x of [X1 + 7, X2 + 7]) R.bocadillo(x, bi(132 - 3 * su(t, c(33.55), c(33.75))), {});
+  // los dos que miran el mar: el buzo, al borde de la loma, recorre el horizonte con el catalejo; el experto, a su espalda, apunta con el dedo.
+  // Van entre el pastor y las cabras (la blanca, en medio de los dos; la parda, a los pies del buzo) y la lente acaba en aire libre, sobre el mar
+  const gira = c(33.55), vu = t > gira, X1 = 259, Y1 = 153, X2 = 219, Y2 = 157;
+  pie(EL.experto3CL, X2, Y2, t, { dir: vu ? -1 : 1, dedo: !vu && Math.sin(t * 2.4) > -0.2, sorpresa: vu, habla: !vu && Math.sin(t * 8) > 0.2 });
+  const baja = su(t, gira, gira + 0.3), h1 = pie(EL.buzoCL, X1, Y1, t, { dir: vu ? -1 : 1, sostiene: vu ? [lerp(X1 - 6, X1 - 1, baja), lerp(Y1 - 12, Y1 - 4, baja)] : [X1 + 21, Y1 - 19], sorpresa: vu });
+  if (!vu) {   // del ojo a la lente, hacia el horizonte: barre el mar despacio y, al pasar por el sol, la lente da un destello
+    const [mx, my] = h1.mano, v = Math.sin(t * 1.5) * 1.6, x0 = X1 + 14, y0 = Y1 - 18.5, fx = x0 + 19, fy = y0 - 9 + v; catalejo(x0, y0, fx, fy);
+    R.pset(mx, my - 1, EL.buzoCL.pal.S); R.pset(mx + 1, my - 1, EL.buzoCL.pal.S);
+    const d = Math.max(0, 1 - Math.abs(t - c(29.4)) / 0.3) + Math.max(0, 1 - Math.abs(t - c(32.6)) / 0.3); if (d > 0) destello(fx, fy, 4 * d, hex('#fff6d0'));
+  } else { const [mx, my] = h1.mano; catalejo(mx, my - 4, mx - lerp(9, 2, baja), my + lerp(-1, 4, baja)); R.pset(mx, my, EL.buzoCL.pal.S); R.pset(mx + 1, my, EL.buzoCL.pal.S); }
+  if (vu) { const s = 3 * su(t, gira, gira + 0.2); R.bocadillo(X1 + 7, bi(Y1 - 31 - s), {}); R.bocadillo(X2 + 7, bi(Y2 - 28 - s), {}); }
   // Kathleen sube por el camino; la ráfaga, el sombrero y la maleta
   const llega = c(30.6), A = ruta([[P7 - 0.35, 52, 176], [llega, 134, 162]], t), vuela = llega + 0.12, caza = egi + 0.1, pone = caza + 0.35, fuera = t > vuela && t < pone, sue = t > vuela + 0.05;
   const def = fuera ? { ...EL.kathleenCL, tocado: null } : EL.kathleenCL, sen = t > malo - 0.1, alto = t > vuela + 0.2 && t < caza + 0.1 ? bi(Math.sin(tramo(t, vuela + 0.2, caza + 0.1) * Math.PI) * 8) : 0;
   if (sen) { const u = su(t, malo, malo + 0.4); brilla(161, 164, 30, 9, hex('#ffd860'), 0.8 * u); }
-  // el rollo de planos asoma por detrás de ella, bajo el brazo
-  T.c_gagCL(R, A.x + 1, A.y - 9 - alto, t, { pieza: 'rollo', largo: 24, ang: -0.6, sinSombra: true });
-  const xm = sue ? 115 : A.x - 8; T.c_gagCL(R, xm, sue ? 164 : A.y - 1 - (Math.floor(t * 5) % 2), t, { pieza: 'maleta', sinSombra: !sue });
+  // el rollo de planos: al andar le asoma por encima del hombro; con la ráfaga se le escurre bajo el brazo
+  const esc = su(t, vuela + 0.05, vuela + 0.3); T.c_gagCL(R, A.x + lerp(-1, 1, esc), A.y - lerp(18, 9, esc) - alto, t, { pieza: 'rollo', largo: 24, ang: lerp(0.6, -0.6, esc), sinSombra: true });
+  const xm = lerp(A.x - 8, 115, esc); T.c_gagCL(R, bi(xm), sue ? 164 : A.y - 1 - (Math.floor(t * 5) % 2), t, { pieza: 'maleta', sinSombra: !sue });
   const r = pie(def, A.x, A.y - 0, t, { dir: 1, anda: A.anda, salto: alto, brazos: t > vuela + 0.1 && t < caza + 0.05, dedo: t >= caza + 0.05 && t < pone + 0.2, sostiene: sen ? [A.x + 22, 166] : false, sorpresa: t > vuela && t < caza, sonrisa: t > pone && t < c(32.1), enfado: sen, habla: t > c(32.1) && Math.sin(t * 9) > -0.1 });
   if (fuera) { const u = tramo(t, vuela, caza), v = tramo(t, caza, pone), sx = A.x + (u < 1 ? Math.sin(u * Math.PI) * 17 : 0) + (1 - v) * 3, sy = r.cabeza[1] - 4 + (u < 1 ? alto : 0) - (u < 1 ? Math.sin(u * Math.PI) * 24 + u * 5 : 5 * (1 - v)); R.dibujo(SOMB, bi(sx), bi(sy), Math.sin(u * 9) > -0.4 ? 1 : -1, SP); }
   // la ráfaga: rayas de polvo que cruzan

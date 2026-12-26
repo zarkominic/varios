@@ -15,17 +15,20 @@
 //  2. 100: Plutarco deja la pluma y les cuenta la historia a dos niños; en «best» una gallina le roba la pluma;
 //  3. su mano dibuja la serpiente («nobody knows the truth») y la tacha («no snake»); los niños se encogen de hombros;
 //  4. −29: el desfile: pasa la carroza con el muñeco de madera, Octavio saluda detrás y un niño corre y la señala;
-//  5. la figura enorme pasa y el niño la dibuja en la arena con su serpiente; Atom compara y se rasca la cabeza;
+//  5. la figura enorme pasa y el niño la dibuja en la arena con un palito, de la cabeza a la serpiente, andando hacia atrás
+//     para no pisarla; al acabar salta con el palito en alto; Atom, detrás de él, compara y se rasca la cabeza;
 //  6. −30: Octavio lee la carta y da la orden; dos sacerdotes cierran la puerta con LAS DOS CORONAS dentro y la luz del
 //     camino se estrecha hasta apagarse («Antony»); el cortejo baja las antorchas;
 //  7. los dos canteros guían la última piedra, que encaja en «tomb»; uno la limpia con la manga («finished»);
 //  8. 100: el historiador abre un rollo, nada, y lo tira; otro, nada; en «where it was» pinta una cruz y se encoge de
 //     hombros; Atom mira por encima de su hombro;
-//  9. GAG 3: Atom gira el plano tres veces tirando de la esquina: sigue siendo una cruz («temple of Isis», «palace»);
+//  9. GAG 3: Atom gira el plano tres veces empujando la esquina con la mano, y corre a por la siguiente: sigue siendo una
+//     cruz («temple of Isis», «palace»);
 // 10. −25: se lo enseña a un vecino, que señala a los dos lados a la vez: hay DOS tiendas iguales («the store»);
-// 11. Estrabón baja del barco anotándolo todo; una gaviota le quita la pluma del sombrero y saca otra («Strabo»);
-// 12. describe el puerto, los palacios y la tumba de los otros reyes, que se encienden cuando los nombra; Atom le
-//     señala el edificio que falta;
+// 11. Estrabón baja del barco anotándolo todo; una gaviota le quita la pluma del sombrero y saca otra («Strabo»); dos
+//     estibadores se llevan las ánforas en la cabeza, por delante de la mercancía y por detrás de Atom y su plano;
+// 12. describe el puerto, los palacios y la tumba de los otros reyes, que se encienden cuando los nombra; luego se
+//     apagan un poco y una interrogación roja cae sobre la tumba que falta, y Atom la señala;
 // 13. ante el edificio cerrado levanta la pluma, duda, la guarda y se va; Atom lo señala con las dos manos (sueño).
 import * as T from '/atomo/plato/escenas/cl-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
@@ -169,15 +172,29 @@ const p4 = (t) => {
 
 // ── 5 · el niño la dibuja ──
 const dib5 = a(0.842), fin5 = a(0.976);
+// el surco, en el orden en que lo traza el niño (x, y desde la esquina 212, 144): de la cabeza a la cola, para que él vaya siempre por delante y no pise lo dibujado
+const SURCO = [[[18, 16], [21, 10], [19, 5], [14, 3], [9, 6], [8, 12], [11, 17]], [[13, 13], [16, 13]], [[12, 10], [13, 10]], [[17, 10], [18, 10]], [[8, 7], [20, 7]], [[6, 16], [3, 20], [4, 27], [26, 27]], [[14, 26], [13, 20], [18, 17], [28, 19]], [[20, 19], [27, 15], [35, 14]], [[28, 19], [38, 16]], [[26, 27], [42, 27]],
+  [[28, 3], [30, 5]], [[28, 7], [30, 5], [34, 5]], [[40, 7], [34, 5], [36, 2], [42, 2], [45, 7], [41, 12], [46, 18], [51, 15]], [[38, 16], [48, 21], [58, 23]], [[42, 27], [60, 27], [61, 21]], [[51, 15], [56, 20]]];
+const PASOS5 = []; SURCO.forEach((p) => { for (let i = 0; i + 1 < p.length; i++) { const [x0, y0] = p[i], [x1, y1] = p[i + 1], n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 1.3); for (let j = 0; j <= n; j++) PASOS5.push([212 + RD(lerp(x0, x1, j / n)), 144 + RD(lerp(y0, y1, j / n))]); } p.fin = PASOS5.length; });
+// dónde está el niño (su x) al empezar y al acabar cada trazo: siempre a la derecha de lo que ya hay
+const NINO5 = [[0, 238], [5, 238], [6, 238], [7, 243], [8, 250], [9, 254], [10, 257], [12, 259], [13, 268], [14, 270], [15, 272], [16, 281]];
+const surco = (n) => {
+  for (let i = 0; i < n; i++) { const [x, y] = PASOS5[i]; pon(x + 1, y + 2, hex('#e6caa0')); pon(x + 2, y + 1, hex('#e6caa0')); }
+  for (let i = 0; i < n; i++) { const [x, y] = PASOS5[i]; pon(x, y, hex('#523323')); pon(x + 1, y, hex('#523323')); pon(x, y + 1, hex('#3e241c')); pon(x + 1, y + 1, hex('#8a6440')); }
+};
 const p5 = (t) => {
-  const u = lin(t, dib5, fin5), o = { encuadre: 'desfile', camara: 'cerca', avanza: lerp(0.2, 0.72, lin(t, P5 - 0.35, P6 + 0.2)), dibujo: Math.max(0.02, u), palo: u < 1 ? [295, 158] : null }; T.roma(R, t, o);
-  for (let y = 144; y < 177; y++) for (let x = 210; x < 279; x++) { const p = R.pget(x, y), l = (p & 255) * 0.3 + ((p >> 8) & 255) * 0.59 + ((p >> 16) & 255) * 0.11; if (l < 118) pon(x, y, hex('#3a1c14'), 0.62); }   // el surco, más hondo: que se lea de lejos
-  // Atom llega por detrás del dibujo, mira el muñeco, mira la arena y se rasca la cabeza
-  const xA = lerp(326, 283, lin(t, P5 - 0.2, a(0.872))), anda = xA > 283 && t < a(0.872), arriba = t > a(0.905) && t < a(0.93);
+  const u = lin(t, dib5, fin5), o = { encuadre: 'desfile', camara: 'cerca', avanza: lerp(0.2, 0.72, lin(t, P5 - 0.35, P6 + 0.2)), dibujo: 0 }; T.roma(R, t, o);
+  const n = Math.max(1, RD(u * PASOS5.length)), punta = PASOS5[n - 1]; surco(n);
+  // Atom llega por detrás del niño, mira el muñeco, mira la arena y se rasca la cabeza
+  const xA = lerp(328, 309, lin(t, P5 - 0.2, a(0.858))), anda = xA > 309, arriba = t > a(0.905) && t < a(0.93);
   atom(xA, 150, t, { dir: -1, pose: anda ? 'camina' : t > a(0.93) ? 'saluda' : 'piensa', cara: arriba ? 'sorpresa' : 'normal' });
-  if (t > a(0.945)) signo('?', 283, 116, t, a(0.945));
-  act(EL.ninoRomanoCL, 296, 165, t, { dir: -1, sonrisa: true, sostiene: u < 1 ? [295, 158 + Math.sin(t * 12)] : false, brazos: u >= 1, salto: brinco(t, fin5, 5) });
-  T.romaDelante(R, t, o);
+  if (t > a(0.945)) signo('?', 309, 114, t, a(0.945));
+  // el niño retrocede junto al dibujo mientras lo traza, con el palito cogido y la punta en el surco
+  const nx = (m) => { let k = 0; while (k < SURCO.length - 1 && m > SURCO[k].fin) k++; const q = k + cl((m - (k ? SURCO[k - 1].fin : 0)) / (SURCO[k].fin - (k ? SURCO[k - 1].fin : 0))); for (let i = 1; i < NINO5.length; i++) if (q <= NINO5[i][0]) return lerp(NINO5[i - 1][1], NINO5[i][1], (q - NINO5[i - 1][0]) / (NINO5[i][0] - NINO5[i - 1][0])); return NINO5[NINO5.length - 1][1]; };
+  const x = RD(nx(n)), y = 166, dibuja = u < 1, mueve = dibuja && nx(Math.min(PASOS5.length, n + 14)) - nx(Math.max(1, n - 6)) > 1.2, hx = x + 2, hy = y - 7, d = Math.hypot(hx - punta[0], hy - punta[1]) || 1, l = Math.max(8, Math.min(14, d - 5));
+  const r = act(EL.ninoRomanoCL, x, y, t, { dir: -1, anda: mueve, sonrisa: true, sostiene: dibuja ? [punta[0] + (hx - punta[0]) / d * l, punta[1] + (hy - punta[1]) / d * l] : [x - 4, y - 18], salto: brinco(t, fin5, 5) + brinco(t, fin5 + 0.36, 4) });
+  if (!dibuja) { const [mx, my] = r.mano, bx = mx - 4 + RD(Math.sin(t * 9)), by = my - 12; for (const e of [-1, 1]) R.linea(mx + e, my + 2, bx + e, by, K); R.linea(mx, my + 3, bx, by, hex('#d8a864')); }
+  T.romaDelante(R, t, { ...o, palo: dibuja ? r.mano : null, punta });
 };
 
 // ── 6 · la puerta se cierra con las dos coronas dentro ──
@@ -249,24 +266,34 @@ const p8 = (t) => {
 };
 
 // ── 9 · GAG 3: el plano, girado tres veces ──
-const G9 = [[b(0.592), b(0.612)], [b(0.622), b(0.643)], [b(0.702), b(0.722)]], isis9 = b(0.6535), pal9 = b(0.7248);
+const G9 = [[b(0.592), b(0.61)], [b(0.6245), b(0.6445)], [b(0.702), b(0.722)]], isis9 = b(0.6535), pal9 = b(0.7248);
 // dónde cae un punto del plano (en el derecho) con el giro que lleva, como lo pinta roma/plano/cerca
 const enPlano = (x, y, a9, z) => { const u = x - 160, v = y - 95; return [160 + (Math.cos(a9) * u - Math.sin(a9) * v) * z, 95 + (Math.sin(a9) * u + Math.cos(a9) * v) * z]; };
+// los pies de Atom para que su mano caiga en la esquina de abajo a la derecha de la hoja (138 × 100) en la vuelta k; cuando la esquina baja
+// más que su mano (y 168), la mano sigue por el canto
+const ESQ9 = [[229, 145], [229, 45], [91, 45]];
+const empuja9 = (k, an) => { const [X, Y] = enPlano(...ESQ9[k], an, 1), e = an - k * Math.PI / 2, d = Y > 168 ? (Y - 168) / Math.max(0.05, Math.cos(e)) : 0; return [X + Math.sin(e) * d + 9, Math.min(Y, 168) + 9]; };
 const p9 = (t) => {
   let q = 0; for (const [i, f] of G9) q += suave(t, i, f); const g = T.roma(R, t, { encuadre: 'plano', camara: 'cerca', gira: q / 4 }), an = g.angulo, z = g.escalaPlano;
   // lo único que se sabe: el templo y el palacio, que se encienden cuando los nombra
   const luce = (x, y, rx, ry, t0, dur) => { const u = lin(t, t0, t0 + 0.35), v = 1 - lin(t, t0 + dur, t0 + dur + 0.3); if (u <= 0 || v <= 0) return; const [X, Y] = enPlano(x, y, an, z); for (let j = -ry - 6; j <= ry + 6; j++) for (let i = -rx - 6; i <= rx + 6; i++) { const d = Math.hypot(i / (rx + 6), j / (ry + 6)); if (d < 1 && (1 - d) * 1.1 * v > um(RD(X + i), RD(Y + j))) pon(X + i, Y + j, hex('#fff0a0'), 0.5); } const n = 90; for (let k = 0; k < n * u; k++) { const p = k / n * Math.PI * 2 - 1.57; for (const [e, col] of [[1.6, K], [0, hex('#ffcf3a')], [-1, hex('#fff4c0')]]) pon(X + Math.cos(p) * (rx + e), Y + Math.sin(p) * (ry + e), col, v); } };
   luce(99, 104, 24, 22, isis9 - 0.1, 1.05); luce(222, 102, 19, 19, pal9 - 0.1, 1.4);
-  // Atom tira de la esquina de abajo a la derecha y se la lleva a la izquierda: a cada vuelta, un cuarto
-  let x = 268, tira = false, dir = -1, corre = false; const esq = (k, u) => enPlano(k & 1 ? 260 : 260, 150, 0, 1);
-  void esq; const XI = [260, 197, 260], XF = [123, 60, 123];
-  G9.forEach(([i, f], k) => { const u = suave(t, i, f); if (t >= i) { x = lerp(XI[k], XF[k], u) + 7; tira = t < f; } });
-  if (t < G9[0][0]) { x = lerp(300, 267, lin(t, P9 - 0.3, G9[0][0] - 0.05)); corre = t < G9[0][0] - 0.05; }
-  if (t > G9[0][1] && t < G9[1][0]) { const u = lin(t, G9[0][1] + 0.03, G9[1][0] - 0.03); x = lerp(130, 204, u); dir = 1; corre = true; }
-  const v9 = b(0.683); if (t > G9[1][1] && t < G9[2][0]) { const u = lin(t, v9, G9[2][0] - 0.05); x = lerp(67, 267, u); dir = 1; corre = u > 0 && u < 1; }
-  const mareo = t > G9[2][1] + 0.05, r = atom(x + (mareo && t < pal9 + 0.4 ? Math.sin(t * 14) * 1.5 : 0), 177, t, { dir: tira || t < G9[0][0] ? -1 : mareo ? 1 : dir, pose: tira ? 'saluda' : corre ? 'camina' : mareo ? (t > pal9 + 0.5 ? 'brazos' : 'piensa') : t > isis9 ? 'senala' : 'piensa', cara: tira ? 'sonrisa' : mareo ? 'triste' : t > isis9 ? 'sorpresa' : 'normal' }); void r;
-  if (tira) for (let k = 0; k < 7; k++) { const u = (t * 3 + azar(k, 8)) % 1; pon(x + 8 + u * 16, 164 + azar(k, 9) * 12, hex('#e8c890'), (1 - u) * 0.8); }
-  if (mareo) signo('?', x - 17, 146, t, G9[2][1] + 0.1);
+  // Atom empuja la esquina de abajo a la derecha hasta la izquierda: a cada vuelta, un cuarto; y corre a por la siguiente
+  const Q = Math.PI / 2, [[i0, f0], [i1, f1], [i2, f2]] = G9, v9 = b(0.683), ve9 = f1 + 0.3; let pos, dir = -1, pose = 'camina', tira = false; const entre = (A, B, u, baja = 0) => [lerp(A[0], B[0], u), lerp(A[1], B[1], u) + Math.sin(u * Math.PI) * baja];
+  const mareo = t > f2 + 0.05, LEE = [92, 170];
+  if (t < i0) pos = entre([272, 192], empuja9(0, 0), lin(t, P9 - 0.3, i0 - 0.05));
+  else if (t < f0) { pos = empuja9(0, an); tira = true; }
+  else if (t < i1) { pos = entre(empuja9(0, Q), empuja9(1, Q), lin(t, f0 + 0.03, i1 - 0.03), 4); dir = 1; }
+  else if (t < f1) { pos = empuja9(1, an); tira = true; }
+  else if (t < v9) { const u = lin(t, f1 + 0.05, ve9); pos = entre(empuja9(1, Q * 2), LEE, u); dir = u < 1 ? -1 : 1; if (u >= 1) pose = t > isis9 ? 'senala' : 'piensa'; }
+  else if (t < i2) { const u = lin(t, v9, i2 - 0.04); pos = entre(LEE, empuja9(2, Q * 2), u, 5); dir = 1; }
+  else if (t < f2) { pos = empuja9(2, an); tira = true; }
+  else { const u = suave(t, f2 + 0.05, f2 + 0.45); pos = entre(empuja9(2, Q * 3), [91, 176], u); dir = 1; pose = u < 1 ? 'camina' : t > pal9 + 0.5 ? 'brazos' : 'piensa'; if (t < pal9 + 0.4) pos[0] += Math.sin(t * 14) * 1.5; }
+  if (tira) pose = 'senala';
+  const [x, y] = pos;
+  if (tira || (t > f0 && t < i1)) for (let k = 0; k < 9; k++) { const u = (t * 3 + azar(k, 8)) % 1, s = tira ? 1 : -1; pon(x + s * (8 + u * 18), y - 11 + azar(k, 9) * 11, hex('#e8c890'), (1 - u) * 0.8); }
+  atom(x, y - (tira ? Math.floor(t * 14) & 1 : 0), t, { dir, pose, cara: tira ? 'sonrisa' : mareo ? 'triste' : t > isis9 && t < v9 ? 'sorpresa' : 'normal' });
+  if (mareo) signo('?', 92, 133, t, f2 + 0.35, OROL, 3);
 };
 
 // ── 10 · las dos tiendas iguales ──
@@ -317,9 +344,10 @@ const gaviota = (x, y, t, dir, al = 1) => filo(x - 14, y - 13, x + 14, y + 12, (
 });
 const p11 = (t) => {
   const o = { encuadre: 'bahia', camara: 'cerca' }; T.puerto(R, t, o);
-  // los estibadores: uno descarga un ánfora y otro vuelve por más
-  const e = va(EL.criado2CL, [[P11 - 0.4, 124], [c(0.24), 324]], 152, t, { dir: 1 }); if (e.x < 322) { const y = 127 - (e.anda && Math.floor(t * 5) % 2 ? 1 : 0); filo(e.x - 3, y - 12, e.x + 17, y + 3, () => { for (let i = 0; i < 15; i++) { const w = [1, 2, 2, 1, 2, 3, 4, 4, 4, 4, 3, 3, 2, 1, 1][i]; R.rect(e.x + i, y - 5 - w, e.x + i, y - 5 + w, hex(i === 5 || i === 10 ? '#f0b070' : '#c8683a')); } }); }
-  if (t > c(0.25)) va(EL.criado1CL, [[c(0.25), 324], [P12 + 0.3, 282]], 152, t, { dir: -1 });
+  // los estibadores pasan por delante de la mercancía (pies en y 163, más abajo que las ánforas): uno se lleva un ánfora en la cabeza y el otro vuelve por la suya
+  const S11 = 163, carga = (x, y) => { x = RD(x); y = RD(y); filo(x - 2, y - 11, x + 17, y + 2, () => { for (let i = 0; i < 15; i++) { const w = [1, 2, 2, 1, 2, 3, 4, 4, 4, 4, 3, 3, 2, 1, 1][i]; for (let j = -w; j <= w; j++) R.pset(x + i, y - 5 + j, hex(i === 5 || i === 10 ? '#f0b070' : j < -1 && i > 5 ? '#e08a52' : j > 1 ? '#9a4628' : '#c8683a')); } }); };
+  const e = va(EL.criado2CL, [[P11 - 0.4, 124], [c(0.24), 324]], S11, t, { dir: 1, brazos: true }); if (e.x < 322) carga(e.x, S11 - 25 - (e.anda && Math.floor(t * 5) % 2 ? 1 : 0));
+  if (t > c(0.25)) { const co = c(0.312), f = va(EL.criado1CL, [[c(0.25), 324], [c(0.305), 285], [c(0.35), 285], [c(0.403), 326]], S11, t, { dir: 1, brazos: t > co, sonrisa: true }), q = suave(t, co, co + 0.35); if (q > 0 && f.x < 322) carga(lerp(f.x + 15, f.x, q), lerp(154, S11 - 25, q) - Math.sin(q * Math.PI) * 2 - (f.anda && Math.floor(t * 5) % 2 ? 1 : 0)); }
   // Atom, con el plano: al ver al griego que lo apunta todo, da saltos
   const ve = t > c(0.262), sal = ve ? brinco(t, c(0.29), 5) + brinco(t, c(0.325), 5) + brinco(t, c(0.39), 5) : 0;
   atom(226, 170, t, { dir: -1, pose: ve ? 'saluda' : 'piensa', cara: ve ? 'sonrisa' : 'triste', alto: sal }); T.c_plano(R, 254, 171 - RD(sal * 0.6), t, {});
@@ -334,17 +362,20 @@ const p11 = (t) => {
 };
 
 // ── 12 · lo que sí describió ──
-const faro12 = c(0.5), pal12 = c(0.556), gira12 = c(0.61), reyes12 = c(0.7), falta12 = c(0.738);
+const faro12 = c(0.5), pal12 = c(0.556), gira12 = c(0.61), reyes12 = c(0.686), falta12 = c(0.7155);
 // la tumba de los otros reyes: redonda, con su tejado de gradas y su estrella (la de Cleopatra es la cuadrada de la derecha)
 const reyes = (cx, y, t) => filo(cx - 20, y - 46, cx + 20, y, () => {
   const M = [hex('#8a7a86'), hex('#b8a8a0'), hex('#e4d8c4'), hex('#fff8e8')]; R.rect(cx - 18, y - 3, cx + 18, y - 1, M[1]); R.rect(cx - 18, y - 3, cx + 18, y - 3, M[3]); R.rect(cx - 16, y - 6, cx + 16, y - 4, M[2]);
   for (let i = -14; i <= 14; i++) { const v = i < -8 ? 3 : i < 3 ? 2 : i < 9 ? 1 : 0; for (let j = 7; j < 24; j++) R.pset(cx + i, y - j, (i + 14) % 6 < 3 ? M[v] : hex('#4a2c50')); } R.rect(cx - 3, y - 18, cx + 3, y - 6, hex('#7a4a1e')); R.rect(cx - 2, y - 17, cx + 2, y - 6, hex('#d89a3a')); R.rect(cx - 16, y - 27, cx + 16, y - 24, M[2]); R.rect(cx - 16, y - 27, cx + 16, y - 27, M[3]); for (let i = -15; i <= 15; i += 3) R.pset(cx + i, y - 25, hex('#3a6ab0'));
   for (let k = 0; k < 5; k++) { R.rect(cx - 13 + k * 3, y - 30 - k * 3, cx + 13 - k * 3, y - 28 - k * 3, M[k & 1 ? 1 : 2]); R.rect(cx - 13 + k * 3, y - 30 - k * 3, cx + 2 - k, y - 30 - k * 3, M[3]); } R.disco(cx, y - 43, 2.2, hex('#f0b838')); R.pset(cx - 1, y - 44, hex('#fff4c0'));
 });
-const enciende = (cx, cy, rx, ry, t, t0) => { const u = suave(t, t0, t0 + 0.45); if (u <= 0) return; const p = 0.85 + 0.15 * Math.sin(t * 5); for (let j = -ry; j <= ry; j++) for (let i = -rx; i <= rx; i++) { const d = 1 - Math.hypot(i / rx, j / ry); if (d > 0 && Math.min(1, d * 1.7) * u * p > um(RD(cx + i), RD(cy + j))) pon(cx + i, cy + j, hex('#ffe070'), 0.42); } for (let k = 0; k < 6; k++) destello(cx + (azar(k, 11) - 0.5) * rx * 1.5, cy + (azar(k, 12) - 0.5) * ry * 1.4, ((t - t0) * 0.9 + azar(k, 13)) % 1.6, OROL, 4); };
-const marca = (x, y, t, t0) => { const u = lin(t, t0 + 0.1, t0 + 0.3); if (u <= 0) return; const s = 2; const dy = -RD(Math.sin(u * Math.PI) * 4); const P = []; for (let i = 0; i < 4; i++) P.push([i, i]); for (let i = 0; i < 8; i++) P.push([4 + i, 4 - i]); for (const pasa of [1, 0]) for (const [i, j] of P) R.rect(x + i * s - pasa * 1, y + dy + j * s - pasa * 1, x + i * s + s + pasa * 1, y + dy + j * s + s + 1 + pasa * 1, pasa ? K : hex('#5ad86a')); };
+const enciende = (cx, cy, rx, ry, t, t0) => { const u = suave(t, t0, t0 + 0.45) * (1 - 0.6 * lin(t, falta12, falta12 + 0.3)); if (u <= 0) return; const p = 0.85 + 0.15 * Math.sin(t * 5); for (let j = -ry; j <= ry; j++) for (let i = -rx; i <= rx; i++) { const d = 1 - Math.hypot(i / rx, j / ry); if (d > 0 && Math.min(1, d * 1.7) * u * p > um(RD(cx + i), RD(cy + j))) pon(cx + i, cy + j, hex('#ffe070'), 0.42); } if (t < falta12) for (let k = 0; k < 6; k++) destello(cx + (azar(k, 11) - 0.5) * rx * 1.5, cy + (azar(k, 12) - 0.5) * ry * 1.4, ((t - t0) * 0.9 + azar(k, 13)) % 1.6, OROL, 4); };
+const marca = (x, y, t, t0) => { const u = lin(t, t0 + 0.1, t0 + 0.3); if (u <= 0) return; const s = 2; const dy = -RD(Math.sin(u * Math.PI) * 4); const P = []; for (let i = 0; i < 4; i++) P.push([i, i]); for (let i = 0; i < 8; i++) P.push([4 + i, 4 - i]); for (const pasa of [1, 0]) for (const [i, j] of P) R.rect(x + i * s - pasa * 1, y + dy + j * s - pasa * 1, x + i * s + s + pasa * 1, y + dy + j * s + s + 1 + pasa * 1, pasa ? K : mez(hex('#5ad86a'), hex('#3a7a5a'), lin(t, falta12, falta12 + 0.3))); };
+// la que falta: una interrogación roja, el doble de gorda que las otras y con su filo negro, que cae sobre el tejado y bota
+const FALTA = ['..####..', '.######.', '##....##', '##....##', '......##', '.....##.', '....##..', '...##...', '...##...', '........', '...##...', '...##...'];
+const faltaAqui = (cx, y1, t, t0) => { const u = lin(t, t0, t0 + 0.16); if (u <= 0) return; const v = t - t0 - 0.16, x0 = cx - 8, y0 = RD(y1 - 24 - (1 - u) * 14 - (v > 0 ? Math.abs(Math.sin(v * 9)) * 6 * Math.exp(-v * 5) : 0)); for (const pasa of [2, 1, 0]) FALTA.forEach((f, j) => { for (let i = 0; i < 8; i++) if (f[i] === '#') { const x = x0 + i * 2, y = y0 + j * 2; if (pasa) { R.rect(x - pasa, y - (2 - pasa) - 0, x + 1 + pasa, y + 1 + (2 - pasa), K); R.rect(x - (2 - pasa), y - pasa, x + 1 + (2 - pasa), y + 1 + pasa, K); } else { R.rect(x, y, x + 1, y + 1, hex('#ff4a34')); if (j < 2 || f[i - 1] !== '#') R.pset(x, y, hex('#ffb09a')); } } }); };
 const p12 = (t) => {
-  const o = { encuadre: 'bahia' }; T.puerto(R, t, o); reyes(84, 150, t);
+  const o = { encuadre: 'bahia' }, tB = t + 2629; T.puerto(R, tB, o); reyes(84, 150, t);   // el reloj de la bahía, adelantado: así ningún barco cruza por detrás de la interrogación ni de los vistos, ni pisa la barca real
   enciende(196, 46, 24, 48, t, faro12); enciende(150, 88, 64, 13, t, faro12 + 0.15); enciende(291, 86, 28, 22, t, pal12); enciende(84, 126, 30, 34, t, reyes12);
   marca(158, 34, t, faro12); marca(262, 66, t, pal12); marca(102, 104, t, reyes12);
   // Estrabón mira, señala con la pluma y apunta; luego se vuelve hacia la ciudad vieja
@@ -353,8 +384,8 @@ const p12 = (t) => {
   if (apunta) pluma(s.mano[0], s.mano[1], izq ? -2.5 : t > pal12 - 0.08 ? -0.45 : -0.95, 12); else { papiro(s.mano[0] + (izq ? -4 : 4), s.mano[1] - 1, 11, 11); pluma(s.mano[0] + (izq ? -5 : 5) + Math.sin(t * 13) * 2, s.mano[1], -1.2, 9); }
   // Atom lo sigue con la mirada y, al final, le señala el que falta
   const falta = t > falta12, r = atom(196, 174, t, { dir: falta || (t < gira12 && t > pal12) ? 1 : t > gira12 ? -1 : 1, pose: falta ? 'senala' : t > reyes12 ? 'brazos' : 'quieto', cara: falta ? 'sorpresa' : 'sonrisa', alto: brinco(t, reyes12 + 0.2, 4) + brinco(t, falta12, 5) }); void r;
-  if (falta) signo('?', 246, 78, t, falta12 + 0.05);
-  T.puertoDelante(R, t, o);
+  if (falta) faltaAqui(246, 92, t, falta12);
+  T.puertoDelante(R, tB, o);
 };
 
 // ── 13 · el que calló ──

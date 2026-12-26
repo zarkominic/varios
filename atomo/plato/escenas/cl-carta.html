@@ -13,11 +13,13 @@
 // late» no daban para dos planos de 3,5 s):
 //  1. el despacho: Octavio rodea la mesa, empuja con el dedo el carrito de la silla vacía y manda a los dos hombres;
 //  2. la puerta en corte: uno platica por la rendija y Cleopatra contesta del otro lado; detrás, el otro pasa de puntillas
-//     con la escalera al hombro y le hace «chis»;
+//     con la escalera al hombro (la cabeza entre los dos largueros, la túnica y las piernas a la vista), se para, hace
+//     «chis» y sigue por delante del pedestal de la esfinge (suelo 156 → 158; la base está en 155). Salen juntos y se separan;
 //  3. la fachada: apoya la escalera, Atom la sujeta sin pensar, el hombre trepa y se mete por la ventana; Atom mira arriba
 //     y se da cuenta: se tapa la boca;
 //  4. la terraza, de noche: pasa el guardia, el romano joven le habla al oído y a ella se le cae la guirnalda al agua;
-//  5. la mesa: escribe, dobla, sella en «sealed» y la carta se levanta, enorme;
+//  5. la mesa: ella misma escribe, dobla y sella en «sealed» (su brazo lo pone el decorado); en «letter» levanta la carta, la
+//     cogen entre las dos, y Carmión se da la vuelta y se la lleva: la manda;
 //  6. el despacho: el soldado trae la carta, Octavio parte el sello, lee, se le cambia la cara y en «happening» (el golpe de la
 //     banda) da un puñetazo en la mesa que sacude la maqueta;
 //  7. el pasillo: los guardias llegan corriendo a la puerta cerrada, uno la golpea y la lámpara se apaga sola.
@@ -89,11 +91,17 @@ const p1 = (t) => {
 // ── 2 ── a través de la puerta
 const p2 = (t) => {
   const contesta = t > a(9.95), O = { encuadre: 'entrada', camara: 'cerca', voz: contesta ? 'dentro' : 'fuera' }; T.camara(R, t, O);
-  // el de la escalera, por detrás: de puntillas, se para y pide silencio
-  const q1 = tramo(t, a(8.1), a(9.2)), q2 = tramo(t, a(9.85), a(11.3)), chis = q1 >= 1 && q2 === 0, x2 = lerp(lerp(92, 58, q1), 2, q2), pu = chis ? 0 : Math.abs(Math.sin(t * 9)) * 2;
-  const e2 = act(EL.enviado2CL, x2, 152, t * 0.8, { dir: chis ? 1 : -1, anda: !chis, salto: pu, dedo: chis }); escala(x2 - 26, 146 - pu, x2 + 42, 142 - pu, 7);
+  // el de la escalera, a la espalda del que platica: de puntillas (paso a paso), se para y pide silencio. Pisa siempre más abajo que la
+  // base del pedestal de la esfinge (155), así que pasa por delante
+  const q1 = tramo(t, P2 - 0.2, a(9.2)), q2 = tramo(t, a(9.85), a(11.3)), chis = q1 >= 1 && q2 === 0, pz = chis ? 5 : q1 < 1 ? q1 * 5 : 5 + q2 * 8, pn = Math.floor(pz), pa = pn + suave((pz - pn) * 1.5), x2 = Math.round(pa <= 5 ? lerp(72, 52, pa / 5) : lerp(52, -4, (pa - 5) / 8)), s2 = Math.round(lerp(156, 158, clamp((72 - x2) / 20)));
+  // la escalera, al hombro: el larguero de allá pasa por detrás de la nuca y el de acá por delante del pecho; al pararse, se balancea
+  const bal = chis ? Math.sin((t - a(9.2)) * 13) * 2.4 * Math.exp(-(t - a(9.2)) * 4) : (pn % 2 ? 0.8 : -0.8), ye = s2 - 14.5 - (!chis && pn % 2 ? 1 : 0), esc2 = () => escala(x2 - 32, ye + 1.5 + bal, x2 + 34, ye - 1.5 - bal, 7);
+  const suelo2 = R.buf.slice(); esc2(); act(EL.enviado2CL, x2, s2, (pn + 0.5 - x2 * 0.37 - 12) / 5, { dir: chis ? 1 : -1, anda: !chis, dedo: chis, sostiene: chis ? false : [x2 - 5, ye + 4], parpadea: (t * 0.45) % 1 < 0.05 });
+  R.recorte(chis ? [x2 + 1, 0, x2 + 10, 179] : [x2 + 4, 0, x2 + 13, 179]); palo(x2 - 32, ye + 5 + bal, x2 + 34, ye + 2 - bal, H('#e0b070', '#8a5a2e')); R.recorte(null);
+  // el escarabajo del decorado rueda más cerca de nosotros (suelo 157): vuelve a quedar por delante de sus pies
+  { const ex = Math.round(12 + ((t * 5 + 30) % 118)); if (s2 < 158) for (let y = 153; y <= 157; y++) for (let x = ex - 1; x <= ex + 8; x++) if (Math.hypot(x - ex - 5.5, y - 155.5) <= 2.5 || (x <= ex + 2 && (y === 155 || y === 156))) R.pset(x, y, suelo2[y * 320 + x]); }
   // el que platica
-  const v = suave(tramo(t, P2 - 0.2, a(8.35))), x1 = lerp(28, 119, v); act(EL.enviado1CL, x1, 158, t, { dir: 1, anda: v < 1, dedo: t > a(8.9) && t < a(9.45), brazos: t > a(9.55) && t < a(9.9), sostiene: v >= 1 && (t < a(8.9) || contesta) ? [134, 149] : false, sonrisa: !contesta, habla: hab(t, a(8.5), a(9.95)), sorpresa: t > a(10.7) });
+  const v = suave(tramo(t, P2 - 0.2, a(8.35))), x1 = lerp(88, 119, v); act(EL.enviado1CL, x1, 158, t, { dir: 1, anda: v < 1, dedo: t > a(8.9) && t < a(9.45), brazos: t > a(9.55) && t < a(9.9), sostiene: v >= 1 && (t < a(8.9) || contesta) ? [134, 149] : false, sonrisa: !contesta, habla: hab(t, a(8.5), a(9.95)), sorpresa: t > a(10.7) });
   // Cleopatra al otro lado, e Iras detrás con la lámpara de mano
   const w = suave(tramo(t, a(8.2), a(8.8))); act(EL.irasCL, lerp(206, 190, w), 157, t, { dir: -1, anda: w > 0 && w < 1, sorpresa: t > a(8.7) && t < a(9.6), triste: contesta, sostiene: contesta ? [189, 146] : false });
   act(EL.cleopatraVelaCL, lerp(178, 163, w), 159, t, { dir: -1, anda: w > 0 && w < 1, sostiene: w >= 1 && !(t > a(10.1) && t < a(10.6)) ? [160, 149] : false, dedo: t > a(10.1) && t < a(10.6), enfado: t > a(9.9), sorpresa: t > a(8.7) && t < a(9.3), habla: hab(t, a(9.95), P3 + 0.3) });
@@ -144,14 +152,31 @@ const p4 = (t) => {
 };
 
 // ── 5 ── la carta: la escribe, la dobla y la sella
-const sella = b(24.36), alza = b(24.72);
+const sella = b(24.36), alza = b(24.6), toma = alza + 0.36, suelta = alza + 0.72, vuelta = alza + 0.96;
+// el actor con su brazo de chibi (R.actor con sostiene), y ese mismo brazo otra vez, para ponerlo por encima de lo que coge: se queda con lo
+// que cambia entre pintarlo con el brazo y sin él
+let BZ = null; const conBrazo = (def, x, y, t, o) => { const fo = R.buf.slice(), [A, B] = (BZ ??= [R.nuevo(), R.nuevo()]), prev = R.usar(A); A.set(fo); R.actor(def, x, y, t, { ...o, sostiene: false }); R.usar(B); B.set(fo); R.actor(def, x, y, t, o); R.usar(prev); act(def, x, y, t, o); const q = []; for (let Y = y - 18; Y < y; Y++) for (let X = Math.round(x) - 14; X < x + 30; X++) { const i = Y * 320 + X; if (A[i] !== B[i] && B[i] !== fo[i]) q.push(X, Y, B[i]); } return () => { for (let i = 0; i < q.length; i += 3) R.pset(q[i], q[i + 1], q[i + 2]); }; };
 const p5 = (t) => {
-  const c = t < b(23.2) ? lerp(0.3, 0.5, tramo(t, P5 - 0.2, b(23.2))) : t < b(23.72) ? lerp(0.5, 0.7, tramo(t, b(23.2), b(23.72))) : t < b(24.12) ? lerp(0.7, 0.85, tramo(t, b(23.72), b(24.12))) : lerp(0.85, 1, tramo(t, b(24.12), b(24.68))), O = { encuadre: 'cuarto', camara: 'cerca', carta: c }; T.camara(R, t, O);
-  act(gacha(EL.carmionCL, 1), 188, 118, t, { sombra: false, dir: -1, triste: true, sostiene: t > alza ? [190, 106] : false }); act(gacha(EL.irasCL, 1), 104, 118, t + 0.6, { sombra: false, dir: 1, triste: true });
-  act(gacha(EL.cleopatraVelaCL, t < sella ? 2 : 0), 138, 118, t, { sombra: false, dir: 1, triste: true, parpadea: t > b(25.3) && t < b(25.9) });
+  const c = t < b(23.2) ? lerp(0.3, 0.5, tramo(t, P5 - 0.2, b(23.2))) : t < b(23.72) ? lerp(0.5, 0.7, tramo(t, b(23.2), b(23.72))) : t < b(24.12) ? lerp(0.7, 0.85, tramo(t, b(23.72), b(24.12))) : lerp(0.85, 1, tramo(t, b(24.12), alza)), O = { encuadre: 'cuarto', camara: 'cerca', carta: c }; T.camara(R, t, O);
+  const va = t > alza, limpia = va ? R.buf.slice() : null;   // la mesa sin la carta, para cuando la levanta
+  // la carta sellada: sube de la mesa (u), la cogen entre las dos, pasa por delante del cuerpo de Carmión, sin taparle la cara, cuando se da la vuelta (g) y se va con ella
+  const u = suave(tramo(t, alza, toma)), g = suave(tramo(t, suelta, vuelta)), anda = t > vuelta - 0.06, xc = 191 + 10 * tramo(t, vuelta - 0.06, P6 + 0.15), bt = anda ? Math.round(Math.abs(Math.sin(t * 11))) : 0;
+  const cx = Math.round(g > 0 ? lerp(172, xc + 31, g) : lerp(156, 172, u)), cy = Math.round(g > 0 ? 114 + Math.min(1, Math.sin(g * Math.PI) * 3) * 15 - bt : lerp(143, 114, u) + (t > toma ? Math.sin((t - toma) * 9) * 0.8 : 0)), dc = g > 0.5 ? 1 : -1;
+  const oC = { sombra: false, dir: dc, anda, triste: true }, d2 = va && t > toma - 0.14 ? conBrazo(gacha(EL.carmionCL, 1), xc, 118, t, { ...oC, sostiene: [cx - dc * 14, cy - 8] }) : act(gacha(EL.carmionCL, 1), xc, 118, t, oC) && null;
+  act(gacha(EL.irasCL, t > suelta ? 2 : 1), 104, 118, t + 0.6, { sombra: false, dir: 1, triste: true, parpadea: t > suelta + 0.2 && t < suelta + 0.5 });
+  const da = va && t < suelta + 0.14, oR = { sombra: false, dir: 1, triste: true, parpadea: t > b(25.62) && t < b(25.95) }, reina = gacha(EL.cleopatraVelaCL, t < sella ? 2 : t > vuelta + 0.1 ? 1 : 0), d1 = da ? conBrazo(reina, 138, 118, t, { ...oR, sostiene: g > 0 ? [159, 108] : [lerp(156, 159, u), lerp(114, 106, u)] }) : act(reina, 138, 118, t, oR) && null;
   T.camaraDelante(R, t, O);
-  // y la levanta: la carta, enorme, con su sello
-  const u = suave(tramo(t, alza, alza + 0.45)); if (t > alza) { for (let y = 119; y <= 164; y++) for (let x = 141; x <= 184; x++) R.pset(x, y, R.pget(x - 41, y)); const s = lerp(1.3, 2.6, u), yy = lerp(162, 170, u) + Math.sin(t * 2.2) * 1.2, m = T.c_carta(R, 160, yy, t, { escala: Math.round(s * 10) / 10, brilla: u, sinSombra: u > 0.3 }); T.brazo(R, 246, 186, m.mano[0] - 4, m.mano[1] + 2, '#e8e0d0', -1, { codo: [226, 172] }); }
+  if (va) {
+    // al despegarla de la mesa, el papiro doblado (24 × 28) se endereza hasta su medida en la mano (31 × 22): e, 0–1
+    const e = tramo(t, alza, alza + 0.14), hoja = R.buf.slice(), yS = Math.round(lerp(142, 128, u));
+    for (let y = 117; y <= 150; y++) for (let x = 138; x <= 178; x++) R.pset(x, y, limpia[y * 320 + x]);
+    if (u < 1) for (let j = -3; j <= 3; j++) for (let i = -17; i <= 17; i++) if ((i / 17) ** 2 + (j / 3.4) ** 2 < 1 && by(cx + i, yS + j) < 0.9 - u * 0.8) R.pset(cx + i, yS + j, mz(R.pget(cx + i, yS + j), K, 0.42));   // su sombra en la mesa, que se deshace al subir
+    if (e < 1) { const an = Math.round(lerp(28, 33, e)), al = Math.round(lerp(28, 23, e)); for (let y = 0; y < al; y++) for (let x = 0; x < an; x++) { const Y = 119 + Math.round(y * 27 / (al - 1)), m = (Y - 119) * 0.05, X = 142 + Math.round(x * 28 / (an - 1)); if (X >= Math.round(144.5 - m) - 1 && X <= Math.round(167.5 + m) + 1) R.pset(cx - (an >> 1) + x, cy - al + y + Math.round(4 * (1 - e)), Math.round((y + 1) * 27 / (al - 1)) > Y - 118 && hoja[(Y + 1) * 320 + X] === K && Y < 146 ? K : hoja[Y * 320 + X]); } }
+    else { T.c_carta(R, cx, cy, t, { escala: 1.2, brilla: u * 0.8, sinSombra: true });
+      // el papiro, a la luz de la lámpara: el mismo amarillo que tenía en la mesa (la cera, la cinta y el contorno se quedan como están)
+      const lu = lerp(0.6, 0.34, tramo(t, alza + 0.14, toma)); for (let y = cy - 22; y <= cy; y++) for (let x = cx - 16; x <= cx + 16; x++) { const q = R.pget(x, y), r = q & 255, v = (q >> 8) & 255; if (v > 150 && r - v < 50) R.pset(x, y, mz(q, hex('#fff09a'), lu)); } }
+    if (d1 && g === 0) d1(); if (d2) d2();
+  }
 };
 
 // ── 6 ── Octavio la abre

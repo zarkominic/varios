@@ -15,8 +15,9 @@
 //  2. el palacio: Antonio da vueltas, entra el mensajero con la cabeza gacha y en «furious» el taburete sale rodando a sus
 //     pies; Antonio señala, furioso, y al final el mensajero habla y él se queda helado;
 //  3. el mismo palacio, ya sin luz: se le doblan las piernas, el casco rueda, se tapa la cara; el mensajero se va de espaldas;
-//  4. la calle: otro mensajero corre contra la gente, choca con el carro de fruta y ruedan naranjas; al otro lado un criado
-//     trae el casco de Antonio y dice que no con la cabeza; el mensajero cae de rodillas;
+//  4. la calle: otro mensajero corre contra la gente (la vecina del cántaro rodea el puesto por delante, con los pies en el
+//     enlosado), choca con el carro de fruta y ruedan naranjas; al otro lado un criado trae el casco de Antonio y dice que no
+//     con la cabeza; el mensajero cae de rodillas;
 //  5. la plaza: cuatro hombres traen a Antonio en una manta; uno golpea la puerta, pega el oído y se vuelve: no abren;
 //  6. al pie del muro: dos canteros trabajan; se asoman las tres mujeres, caen las cuerdas de la obra con su sillar atado y
 //     el cantero lo desata y lo aparta;
@@ -146,8 +147,9 @@ const carro = (cx, s, t, inc) => { cx = Math.round(cx); const io = (i) => Math.r
   for (const w of [-9, 9]) { R.disco(cx + w, s - 6, 6, K); R.anillo(cx + w, s - 6, 5, hex('#c08a4a')); R.anillo(cx + w, s - 6, 4, hex('#8a5a2e')); const an = -cx / 6; for (let k = 0; k < 3; k++) { const q = an + k * 1.047; R.linea(Math.round(cx + w - Math.cos(q) * 4), Math.round(s - 6 - Math.sin(q) * 4), Math.round(cx + w + Math.cos(q) * 4), Math.round(s - 6 + Math.sin(q) * 4), hex('#dca868')); } R.pset(cx + w, s - 6, hex('#ffe08a')); } };
 const p4 = (t) => {
   const O = { encuadre: 'calle', camara: 'general', hora: 'velas' }; T.puerto(R, t, O); const d = t - P4;
-  // la gente, en contra: una vecina con su cántaro y otra con el niño de la mano
-  const g1 = act(EL.vecina2CL, 100 - d * 30, 150, t, { dir: -1, anda: true }); { const [x, y] = [g1.cabeza[0], g1.cabeza[1]]; R.disco(x, y - 5, 5, K); R.disco(x, y - 5, 4, hex('#b05a30')); R.rect(x - 2, y - 11, x + 2, y - 8, K); R.rect(x - 1, y - 11, x + 1, y - 8, hex('#d07a48')); R.pset(x - 2, y - 7, hex('#f0a878')); R.rect(x - 3, y - 4, x + 3, y - 4, hex('#f0e0b8')); }
+  // la gente, en contra: una vecina con su cántaro y otra con el niño de la mano. La del cántaro rodea el puesto de fruta (x 2–46,
+  // con la base en y 155): baja en diagonal y pasa por delante con los pies y la sombra en el enlosado (y 160)
+  const xV = 100 - d * 30, g1 = act(EL.vecina2CL, xV, lerp(150, 160, suave((92 - xV) / 40)), t, { dir: -1, anda: true }); { const [x, y] = [g1.cabeza[0], g1.cabeza[1]]; R.disco(x, y - 5, 5, K); R.disco(x, y - 5, 4, hex('#b05a30')); R.rect(x - 2, y - 11, x + 2, y - 8, K); R.rect(x - 1, y - 11, x + 1, y - 8, hex('#d07a48')); R.pset(x - 2, y - 7, hex('#f0a878')); R.rect(x - 3, y - 4, x + 3, y - 4, hex('#f0e0b8')); }
   // el carro de la fruta, que se para con el golpe
   const cx = lerp(210, 146, suave(tramo(t, P4 - 0.6, choca))), inc = t > choca ? Math.exp(-(t - choca) * 2.6) * Math.cos((t - choca) * 13) : 0; carro(cx, 160, t, inc); act(EL.vecino1CL, cx + 27, 160, t, { dir: -1, anda: t < choca, sostiene: t < choca ? [cx + 26, 144] : false, brazos: t > choca + 0.15 && t < choca + 1.5, enfado: t > choca, dedo: t > choca + 1.7 && t < choca + 2.6, habla: hab(t, choca + 0.2, choca + 2.6) });
   // el criado que viene de palacio con el casco
