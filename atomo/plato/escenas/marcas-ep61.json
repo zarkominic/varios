@@ -1,299 +1,299 @@
 {
  "cl-gancho": {
-  "duracion": 42.09,
+  "duracion": 39.845,
   "marcas": {
-   "promesa": 0.5,
-   "promesa_fin": 5.855,
-   "reina": 6.655,
-   "reina_fin": 25.171,
-   "abogada": 25.971,
-   "abogada_fin": 41.39
+   "promesa": 0.2,
+   "promesa_fin": 5.004,
+   "reina": 5.404,
+   "reina_fin": 23.892,
+   "abogada": 24.292,
+   "abogada_fin": 39.595
   },
   "voz": [
-   0.5,
-   41.39
+   0.2,
+   39.595
   ],
   "fps": 30,
   "frases": [
    [
-    0.5,
-    5.855
+    0.2,
+    5.004
    ],
    [
-    6.655,
-    25.171
+    5.404,
+    23.892
    ],
    [
-    25.971,
-    41.39
+    24.292,
+    39.595
    ]
   ]
  },
  "cl-tumba": {
-  "duracion": 40.226,
+  "duracion": 42.385,
   "marcas": {
    "alejandria": 1.5,
-   "alejandria_fin": 18.855,
-   "tesoro": 19.655,
-   "tesoro_fin": 39.526
+   "alejandria_fin": 20.004,
+   "tesoro": 20.404,
+   "tesoro_fin": 42.135
   },
   "voz": [
    1.5,
-   39.526
+   42.135
   ],
   "fps": 30,
   "frases": [
    [
     1.5,
-    18.855
+    20.004
    ],
    [
-    19.655,
-    39.526
+    20.404,
+    42.135
    ]
   ],
   "cartela": "30"
  },
  "cl-cuerdas": {
-  "duracion": 44.903,
+  "duracion": 44.587,
   "marcas": {
-   "encierro": 0.5,
-   "encierro_fin": 21.855,
-   "cuerdas": 22.655,
-   "cuerdas_fin": 44.203
+   "encierro": 0.2,
+   "encierro_fin": 22.09,
+   "cuerdas": 22.49,
+   "cuerdas_fin": 44.337
   },
   "voz": [
-   0.5,
-   44.203
+   0.2,
+   44.337
   ],
   "fps": 30,
   "frases": [
    [
-    0.5,
-    21.855
+    0.2,
+    22.09
    ],
    [
-    22.655,
-    44.203
+    22.49,
+    44.337
    ]
   ]
  },
  "cl-carta": {
-  "duracion": 37.932,
+  "duracion": 36.504,
   "marcas": {
-   "escalera": 1.4,
-   "escalera_fin": 18.303,
-   "carta": 19.103,
-   "carta_fin": 37.232
-  },
-  "voz": [
-   1.4,
-   37.232
-  ],
-  "fps": 30,
-  "frases": [
-   [
-    1.4,
-    18.303
-   ],
-   [
-    19.103,
-    37.232
-   ]
-  ]
- },
- "cl-serpiente": {
-  "duracion": 65.123,
-  "marcas": {
-   "serpiente": 0.5,
-   "serpiente_fin": 23.016,
-   "cumplio": 23.816,
-   "cumplio_fin": 47.106,
-   "estrabon": 47.906,
-   "estrabon_fin": 64.423
+   "escalera": 0.5,
+   "escalera_fin": 16.786,
+   "carta": 17.186,
+   "carta_fin": 36.254
   },
   "voz": [
    0.5,
-   64.423
+   36.254
   ],
   "fps": 30,
   "frases": [
    [
     0.5,
-    23.016
+    16.786
    ],
    [
-    23.816,
-    47.106
+    17.186,
+    36.254
+   ]
+  ]
+ },
+ "cl-serpiente": {
+  "duracion": 64.931,
+  "marcas": {
+   "serpiente": 0.2,
+   "serpiente_fin": 22.893,
+   "cumplio": 23.293,
+   "cumplio_fin": 48.566,
+   "estrabon": 48.966,
+   "estrabon_fin": 64.681
+  },
+  "voz": [
+   0.2,
+   64.681
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    22.893
    ],
    [
-    47.906,
-    64.423
+    23.293,
+    48.566
+   ],
+   [
+    48.966,
+    64.681
    ]
   ]
  },
  "cl-mar": {
-  "duracion": 43.323,
+  "duracion": 44.731,
   "marcas": {
    "ola": 1.5,
-   "ola_fin": 20.21,
-   "buzo": 21.01,
-   "buzo_fin": 42.623
+   "ola_fin": 21.442,
+   "buzo": 21.842,
+   "buzo_fin": 44.481
   },
   "voz": [
    1.5,
-   42.623
+   44.481
   ],
   "fps": 30,
   "frases": [
    [
     1.5,
-    20.21
+    21.442
    ],
    [
-    21.01,
-    42.623
+    21.842,
+    44.481
    ]
   ],
   "cartela": "365"
  },
  "cl-biblioteca": {
-  "duracion": 78.897,
+  "duracion": 79.617,
   "marcas": {
    "papa": 1.5,
-   "papa_fin": 23.371,
-   "pruebas": 24.171,
-   "pruebas_fin": 48.235,
-   "isis": 49.035,
-   "isis_fin": 78.197
+   "papa_fin": 24.196,
+   "pruebas": 24.596,
+   "pruebas_fin": 48.604,
+   "isis": 49.004,
+   "isis_fin": 79.367
   },
   "voz": [
    1.5,
-   78.197
+   79.367
   ],
   "fps": 30,
   "frases": [
    [
     1.5,
-    23.371
+    24.196
    ],
    [
-    24.171,
-    48.235
+    24.596,
+    48.604
    ],
    [
-    49.035,
-    78.197
+    49.004,
+    79.367
    ]
   ],
   "cartela": "1990"
  },
  "cl-minutos": {
-  "duracion": 48.835,
+  "duracion": 49.366,
   "marcas": {
-   "correos": 1.4,
-   "correos_fin": 22.626,
-   "silla": 23.426,
-   "silla_fin": 48.135
-  },
-  "voz": [
-   1.4,
-   48.135
-  ],
-  "fps": 30,
-  "frases": [
-   [
-    1.4,
-    22.626
-   ],
-   [
-    23.426,
-    48.135
-   ]
-  ]
- },
- "cl-monedas": {
-  "duracion": 29.906,
-  "marcas": {
-   "monedas": 1.4,
-   "monedas_fin": 29.206
-  },
-  "voz": [
-   1.4,
-   29.206
-  ],
-  "fps": 30,
-  "frases": [
-   [
-    1.4,
-    29.206
-   ]
-  ]
- },
- "cl-tunel": {
-  "duracion": 48.806,
-  "marcas": {
-   "tunel": 1.5,
-   "tunel_fin": 23.694,
-   "puerto": 24.494,
-   "puerto_fin": 48.106
-  },
-  "voz": [
-   1.5,
-   48.106
-  ],
-  "fps": 30,
-  "frases": [
-   [
-    1.5,
-    23.694
-   ],
-   [
-    24.494,
-    48.106
-   ]
-  ],
-  "cartela": "2022"
- },
- "cl-falta": {
-  "duracion": 51.287,
-  "marcas": {
-   "dudas": 1.4,
-   "dudas_fin": 28.497,
-   "prueba": 29.297,
-   "prueba_fin": 50.587
-  },
-  "voz": [
-   1.4,
-   50.587
-  ],
-  "fps": 30,
-  "frases": [
-   [
-    1.4,
-    28.497
-   ],
-   [
-    29.297,
-    50.587
-   ]
-  ]
- },
- "cl-cierre": {
-  "duracion": 20.555,
-  "marcas": {
-   "carta2": 0.5,
-   "carta2_fin": 19.855
+   "correos": 0.5,
+   "correos_fin": 22.982,
+   "silla": 23.382,
+   "silla_fin": 49.116
   },
   "voz": [
    0.5,
-   19.855
+   49.116
   ],
   "fps": 30,
   "frases": [
    [
     0.5,
-    19.855
+    22.982
+   ],
+   [
+    23.382,
+    49.116
+   ]
+  ]
+ },
+ "cl-monedas": {
+  "duracion": 29.262,
+  "marcas": {
+   "monedas": 0.5,
+   "monedas_fin": 29.012
+  },
+  "voz": [
+   0.5,
+   29.012
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    29.012
+   ]
+  ]
+ },
+ "cl-tunel": {
+  "duracion": 48.818,
+  "marcas": {
+   "tunel": 1.5,
+   "tunel_fin": 23.619,
+   "puerto": 24.019,
+   "puerto_fin": 48.568
+  },
+  "voz": [
+   1.5,
+   48.568
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    23.619
+   ],
+   [
+    24.019,
+    48.568
+   ]
+  ],
+  "cartela": "2022"
+ },
+ "cl-falta": {
+  "duracion": 49.932,
+  "marcas": {
+   "dudas": 0.5,
+   "dudas_fin": 28.086,
+   "prueba": 28.486,
+   "prueba_fin": 49.682
+  },
+  "voz": [
+   0.5,
+   49.682
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    28.086
+   ],
+   [
+    28.486,
+    49.682
+   ]
+  ]
+ },
+ "cl-cierre": {
+  "duracion": 19.44,
+  "marcas": {
+   "carta2": 0.2,
+   "carta2_fin": 19.19
+  },
+  "voz": [
+   0.2,
+   19.19
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    19.19
    ]
   ]
  }

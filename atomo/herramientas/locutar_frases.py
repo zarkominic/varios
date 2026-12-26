@@ -254,13 +254,22 @@ def sintetizar(texto, l, vel, ritmo=None):
         return a, f
     if v.get('motor') == 'ming':
         # «vel» es el número de toma (la semilla). La versión de la clave cambia si cambian las muestras o el obrero
-        clave = hashlib.sha1(f"ming1|{v['voz']}|{int(vel)}|{texto}{CLAVE_SR}".encode()).hexdigest()[:16]
+        # Ming corta el audio hacia los 20 s (512 posiciones para el texto y el audio juntos): en el 61 se comió el final de
+        # dos párrafos de 428 y 449 letras. Uno de más de 400 se locuta en dos mitades, partidas en el punto más centrado
+        mitades = [texto]
+        puntos = [m.end() for m in re.finditer(r'[.!?…]\s+', texto)]
+        if len(texto) > 400 and puntos:
+            c = min(puntos, key=lambda x: abs(x - len(texto) / 2)); mitades = [texto[:c].strip(), texto[c:].strip()]
+        clave = hashlib.sha1(f"ming1|{v['voz']}|{int(vel)}|{'|'.join(mitades)}{CLAVE_SR}".encode()).hexdigest()[:16]
         f = f'{CLIPS}/{l}-{clave}.wav'
         if not os.path.exists(f):
-            with tempfile.TemporaryDirectory() as d:
-                ming({'texto': texto, 'lang': v.get('lang', l), 'voz': v['voz'], 'semilla': 1895 + int(vel), 'salida': f'{d}/m.wav'})
-                a, sr = sf.read(f'{d}/m.wav')
-            sf.write(f, recortar(a_sr(a, sr)), SR)
+            partes = []
+            for trozo in mitades:
+                with tempfile.TemporaryDirectory() as d:
+                    ming({'texto': trozo, 'lang': v.get('lang', l), 'voz': v['voz'], 'semilla': 1895 + int(vel), 'salida': f'{d}/m.wav'})
+                    a, sr = sf.read(f'{d}/m.wav')
+                partes += ([np.zeros(int(0.3 * SR))] if partes else []) + [recortar(a_sr(a, sr))]
+            sf.write(f, np.concatenate(partes), SR)
         a, _ = sf.read(f)
         return a, f
     if v.get('motor') == 'supertonic':
