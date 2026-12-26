@@ -131,7 +131,7 @@ sintéticas (IA).
 
 ### Short 1 · El gancho
 
-Archivos: `ep61-short1.mp4`, `ep61-short1-es.m4a`, `ep61-short1-miniatura.jpg`, `ep61-short1-en.srt`, `ep61-short1-es.srt`.
+40 s. Archivos: `ep61-short1.mp4`, `ep61-short1-es.m4a`, `ep61-short1-miniatura.jpg`, `ep61-short1-en.srt`, `ep61-short1-es.srt`.
 Cuenta que nadie sabe dónde está la tumba de Cleopatra, y acaba con la abogada que dice que la buscan en el lugar equivocado.
 
 - **Título EN:** Nobody Can Find Cleopatra's Tomb #Shorts
@@ -142,7 +142,7 @@ Cuenta que nadie sabe dónde está la tumba de Cleopatra, y acaba con la abogada
 
 ### Short 2 · La serpiente de Cleopatra
 
-Archivos: `ep61-short2.mp4`, `ep61-short2-es.m4a`, `ep61-short2-miniatura.jpg`, `ep61-short2-en.srt`, `ep61-short2-es.srt`.
+49 s. Archivos: `ep61-short2.mp4`, `ep61-short2-es.m4a`, `ep61-short2-miniatura.jpg`, `ep61-short2-en.srt`, `ep61-short2-es.srt`.
 Cuenta de dónde salió la historia de la serpiente y por qué quienes escribieron sobre su tumba no dejaron dicho dónde estaba.
 
 - **Título EN:** Did a Snake Really Kill Cleopatra? #Shorts
