@@ -12,7 +12,8 @@
 // LB-PASTEL (frases 8 y 9), cartela «25 BC». Once planos; la barra, en −25 (y null en el 10, que es lo que piensan los de hoy):
 // 1. la barca de vela atraca y Estrabón salta al muelle; el anfitrión lo recibe con los brazos abiertos;
 // 2. de frente: Estrabón se quita el sombrero ante el cocodrilo dormido, que abre un ojo, y da un brinco;
-// 3. la bandeja: la mano del anfitrión deja el pastelito, la carne y la jarrita, cada cosa en su palabra;
+// 3. la bandeja: el anfitrión, de rodillas detrás de ella, va sacando el pastelito, la carne y la jarrita y los deja cada uno en su
+//    palabra, inclinándose hacia su sitio; en «honey and milk» se relame y se frota las manos; el cocodrilo espera al fondo;
 // 4. un sacerdote le abre la boca y el otro le vacía la bandeja entera; la boca se cierra y la garganta traga;
 // 5. el cocodrilo cruza el lago muy digno, con una garcilla de pasajera, y los de la orilla le dicen adiós;
 // 6. llega otro visitante con otra bandeja en alto y los sacerdotes salen corriendo con las túnicas recogidas;
@@ -87,13 +88,57 @@ const p2 = (t) => {
   act(EL.sacerdote1LB, 288, 136, t, { dir: -1, sonrisa: t > OJO });
 };
 // ── 3 · la bandeja ──
-const pone = (t) => escalones(t, [[en('pastel', 0.3365), 0.06], [en('pastel', 0.3749), 0.62], [en('pastel', 0.3812), 0.7], [en('pastel', 0.3925), 1], [en('pastel', 0.3938), 1.02], [en('pastel', 0.4152), 1.62], [en('pastel', 0.4202), 1.7], [en('pastel', 0.4265), 2], [en('pastel', 0.4271), 2.02], [en('pastel', 0.4472), 2.62], [en('pastel', 0.4545), 2.7], [en('pastel', 0.4686), 3]]);
-// el manto azul del anfitrión, que cae por encima del brazo desde el hombro: ancho arriba, con sus pliegues y su greca de oro
-const manto = ([x0, y0], [x1, y1], t) => { const L = Math.hypot(x1 - x0, y1 - y0) || 1, ux = (x1 - x0) / L, uy = (y1 - y0) / L, M = ['#1c2c58', '#283e74', '#3a5aa0', '#5a80cc', '#86a8e4'].map(hex), ORO = [hex('#a8741e'), hex('#f0b838'), hex('#ffe890')];
-  for (let q = 3; q <= L + 30; q += 0.5) { const w = 7 + Math.min(1, q / 60) * 10 + Math.sin(q * 0.16 + t * 2) * 0.7, cx = x0 + ux * q, cy = y0 + uy * q; for (let i = -w - 1; i <= w + 1; i += 0.5) { const n = i / w, x = RD(cx - uy * i), y = RD(cy + ux * i + Math.abs(n) * 2.4); if (x < 0 || x > 319 || y < 0 || y > 179) continue; const pl = Math.sin(n * 7.5 + q * 0.035 + Math.sin(q * 0.05) * 0.8), z = 2 - n * 1.1 + pl * 1.15; R.pset(x, y, Math.abs(i) > w || q < 4 ? K : q < 9 ? ORO[q < 5 ? 0 : (Math.floor(i + 40) % 4 < 2) ? 2 : 1] : M[Math.max(0, Math.min(4, RD(z)))]); } } };
+// los tres aterrizajes: «little cake», «some meat», «small jug»
+const CAEN = [en('pastel', 0.3749), en('pastel', 0.4108), en('pastel', 0.4435)], SITIOS = [[106, 127], [166, 134], [229, 142]];
+const VAC = 0x01020304, capas = [], capaN = (k) => { const c = (capas[k] ??= R.nuevo()); c.fill(VAC); return c; };
+const sv = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+// (x, y) cae dentro de la bandeja: lo que está detrás queda tapado por ella
+const enBandeja = (x, y) => Math.hypot((x - 162) / 105.6, (y - 126) / 35.4) < 1;
+// cada cosa, recortada una vez del propio inserto (en el aire, sin sombra ni humo): lo que cambia al ponerla y no se mueve con el tiempo
+const RECORTES = [];
+const recorte = (k) => { if (RECORTES[k]) return RECORTES[k];
+  const foto = (p, t) => { const b = R.nuevo(), prev = R.usar(b); T.inserto(R, t, { encuadre: 'bandeja', pone: p }); R.usar(prev); return b; }, a0 = foto(k, 0.21), a1 = foto(k + 0.31, 0.21), a2 = foto(k + 0.31, 3.03);
+  const [sx, sy] = SITIOS[k], X = sx + 13, Y = sy - 62, x0 = X - 60, x1 = X + 60, y0 = Math.max(0, Y - 56), y1 = Y + 16, W = x1 - x0 + 1, H = y1 - y0 + 1, m = new Uint8Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y + y0) * 320 + x + x0; if (x + x0 >= 0 && x + x0 < 320 && a1[i] !== a0[i] && a1[i] === a2[i]) m[y * W + x] = 1; }
+  // la mancha más grande y, con ella, sus huecos de dentro
+  let mejor = [], visto = new Uint8Array(W * H); const llena = (s0, vale) => { const L = [s0]; visto[s0] = 1; for (let q = 0; q < L.length; q++) { const x = L[q] % W, y = (L[q] / W) | 0; for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X2 = x + i, Y2 = y + j, z = Y2 * W + X2; if (X2 >= 0 && X2 < W && Y2 >= 0 && Y2 < H && !visto[z] && vale(z)) { visto[z] = 1; L.push(z); } } } return L; };
+  for (let z = 0; z < W * H; z++) if (m[z] && !visto[z]) { const L = llena(z, (q) => m[q]); if (L.length > mejor.length) mejor = L; }
+  const si = new Uint8Array(W * H); for (const z of mejor) si[z] = 1; visto = new Uint8Array(W * H); const fuera = new Uint8Array(W * H); for (let z = 0; z < W * H; z++) { const x = z % W, y = (z / W) | 0; if ((x === 0 || y === 0 || x === W - 1 || y === H - 1) && !si[z] && !visto[z]) for (const q of llena(z, (w) => !si[w])) fuera[q] = 1; }
+  const P = []; for (let z = 0; z < W * H; z++) if (!fuera[z]) { const x = z % W + x0, y = ((z / W) | 0) + y0; P.push([x - X, y - Y, a1[y * 320 + x]]); } return (RECORTES[k] = P); };
+// la figura al triple, con sus píxeles tal cual (como Heródoto en el primer plano del episodio)
+const triple = (A, D, x0, y0, x1, y1, ox, oy) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const v = A[y * 320 + x]; if (v !== VAC) for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) { const X = ox + (x - x0) * 3 + i, Y = oy + (y - y0) * 3 + j; if (X >= 0 && X < 320 && Y >= 0 && Y < 180) D[Y * 320 + X] = v; } } };
+// el anfitrión sin sus bracitos: los de cerca son los canónicos
+const ANF = { ...EL.anfitrionLB, cuerpo: ['...kkMMTTTkk...', '..kMMMMMTTTTk..', '..kMMMMMMTTTk..', '..kMmMMMMMTTk..', '..kMMmMMMMMTk..', '..kMMMMmMMMMk..', ...EL.anfitrionLB.cuerpo.slice(6)] };
+const PIEL = [[hex('#f6c290'), hex('#c8946a')], [hex('#d48a5a'), hex('#a06a44')]];
+// un brazo del hombro a la muñeca, doblado por el codo (lado: hacia dónde sale), con la mano canónica del color de su piel; tras: queda detrás de la bandeja
+const brazoSac = (h, m, dir, lado, tras, cu = capas[1]) => { const dx = m[0] - h[0], dy = m[1] - h[1], L = Math.hypot(dx, dy) || 1, q = Math.max(L / 2 + 0.6, 17), al = Math.sqrt(Math.max(0, q * q - L * L / 4)), codo = [h[0] + dx / 2 + lado * Math.abs(dy) / L * al, h[1] + dy / 2 + Math.abs(dx) / L * al * 0.8];
+  const c = capaN(3), prev = R.usar(c); T.brazo(R, ...h.map(RD), ...m.map(RD), lado < 0 ? '#3a5aa0' : '#f0c868', dir, { codo: codo.map(RD), puno: lado < 0 ? '#283e74' : '#c09a40', sombra: false }); R.usar(prev);
+  for (const s of [1, 0]) for (let y = 20; y < 178; y++) for (let x = 60; x < 290; x++) { let v = c[y * 320 + x]; if (v === VAC) continue; if (s) { if (!(tras && enBandeja(x + 2, y + 5))) osc(x + 2, y + 5, 0.24); continue; } if (tras && enBandeja(x, y)) continue; for (const [a, b] of PIEL) if (v === a) v = b; R.pset(x, y, v); }
+  for (let j = -6; j <= 6; j++) for (let i = -6; i <= 6; i++) { const r = Math.hypot(i, j), X = RD(h[0]) + i, Y = RD(h[1]) + j; if (r < 4.7) R.pset(X, Y, lado < 0 ? (i < -2.4 || j > 3 ? hex('#283e74') : hex('#3a5aa0')) : i > 2.4 || j > 3 ? hex('#c09a40') : hex('#f0c868')); else if (r < 5.7 && cu[Y * 320 + X] === VAC && c[Y * 320 + X] === VAC) R.pset(X, Y, K); } };
 const p3 = (t) => {
-  const g = T.inserto(R, t, { encuadre: 'bandeja', pone: pone(t) });
-  if (g.mano) { T.brazo(R, ...g.hombro, ...g.mano, '#3a5aa0', -1, { codo: g.codo }); manto(g.codo, g.hombro, t); }
+  // cuántas hay puestas ya: las pone el decorado; la que va en la mano, la escena
+  const n = CAEN.filter((c) => t >= c).length; T.inserto(R, t, { encuadre: 'bandeja', pone: n });
+  // el cuerpo se echa hacia el sitio de cada cosa
+  const FIN3 = en('pastel', 0.4600), cx = escalones(t, [[P3, 158], [CAEN[0] - 0.5, 156], [CAEN[0] - 0.05, 146], [CAEN[0] + 0.2, 146], [CAEN[1] - 0.5, 164], [CAEN[1] + 0.15, 160], [CAEN[2] - 0.45, 164], [CAEN[2] - 0.05, 172], [CAEN[2] + 0.22, 172], [FIN3, 154]]), feliz = t > FIN3 - 0.1;
+  const baja = Math.max(...CAEN.map((c) => 1 - Math.min(1, Math.abs(t - c) / 0.3))), hy = 64 + sv(baja) * 4 + Math.sin(t * 2.6) * 0.8 + (feliz ? Math.abs(Math.sin(t * 7)) * -1.6 : 0), dir = t < CAEN[0] + 0.25 ? -1 : feliz && t < FIN3 + 0.55 ? -1 : 1;
+  // su sombra en el mantel y él, de rodillas, con las piernas detrás de la bandeja
+  for (let j = -7; j <= 9; j++) for (let i = -44; i <= 46; i++) { const r = Math.hypot(i / 44, j / 8), X = RD(cx) + i + 5, Y = 92 + j; if (r < 1 && !enBandeja(X, Y)) osc(X, Y, r > 0.75 ? 0.16 : 0.32); }
+  const A = capaN(0), D = capaN(1), prev = R.usar(A); R.actor(ANF, 60, 90, t, { dir, quieto: true, sonrisa: true, habla: habla(t, CAEN[0] - 0.95, CAEN[0] - 0.15) });
+  R.usar(prev); triple(A, D, 58, 60, 78, 92, RD(cx) - 28, RD(hy) - 51);
+  for (let y = 18; y < 128; y++) for (let x = 90; x < 230; x++) { const v = D[y * 320 + x]; if (v !== VAC && !enBandeja(x, y)) R.pset(x, y, v); }
+  const HI = [RD(cx) - 12, hy + 6], HD = [RD(cx) + 12, hy + 6];
+  // la cosa que toca: sube de detrás de la bandeja, pasa el borde y aterriza; la mano va con ella y luego se retira
+  let k = CAEN.findIndex((c) => t < c + 0.32); if (k < 0) k = 3;
+  const LLEVA = [{ de: [128, 134], por: [118, 93], mano: [[29, -18, -1, 'I']] }, { de: [188, 146], por: [178, 96], mano: [[-9, -27, -1, 'I'], [24, -29, 1, 'D']] }, { de: [196, 150], por: [206, 93], mano: [[-15, -40, 1, 'D']] }][k];
+  const libre = (q) => (q === 'I' ? [HI[0] - 9, hy + 27] : [HD[0] + 9, hy + 27]); let usa = '';
+  if (LLEVA) {
+    const c = CAEN[k], s = sv(li(t, c - 0.82, c - 0.38)), v = li(t, c - 0.38, c), w = v * v * (3 - 2 * v), [ax, ay] = LLEVA.de, [bx, by] = LLEVA.por, [fx, fy] = SITIOS[k], x = v > 0 ? lerp(bx, fx, w) : lerp(ax, bx, s), y = v > 0 ? lerp(by, fy, v * v) - Math.sin(v * Math.PI) * 5 : lerp(ay, by, s), tras = v <= 0, suelta = sv(li(t, c + 0.06, c + 0.32));
+    if (t < c && t > c - 0.82) { const P = recorte(k); if (!tras) for (let j = -5; j <= 5; j++) for (let i = -30; i <= 30; i++) if (Math.hypot(i / 30, j / 5) < 1 && enBandeja(x + i + 4, fy + j + 4)) osc(x + i + 4, fy + j + 4, 0.3 * v); for (const [i, j, q] of P) { const X = RD(x) + i, Y = RD(y) + j; if (X >= 0 && X < 320 && Y >= 0 && Y < 180 && !(tras && enBandeja(X, Y))) R.pset(X, Y, q); } }
+    const coge = sv(li(t, c - 1.0, c - 0.82)); for (const [mx, my, d, q] of LLEVA.mano) { const l = libre(q), u = coge * (1 - suelta); usa += q; brazoSac(q === 'I' ? HI : HD, [lerp(l[0], x + mx, u), lerp(l[1], y + my, u) - Math.sin(suelta * Math.PI) * 5], d, q === 'I' ? -1 : 1, tras || suelta > 0.5); }
+  }
+  // la mano libre, en la rodilla; al final las dos se frotan, contentas
+  const fr = sv(li(t, FIN3 - 0.15, FIN3 + 0.15)), z = Math.sin(t * 26) * 2.6;
+  for (const [q, H, s] of [['D', HD, 1], ['I', HI, -1]]) if (!usa.includes(q)) { const l = libre(q); brazoSac(H, [lerp(l[0], RD(cx) + s * (9 + s * z), fr), lerp(l[1], hy + 17 + s, fr)], fr > 0.3 ? -s : s, s, fr < 0.5); }
 };
 // ── 4 · la boca ──
 const come = (t) => escalones(t, [[en('pastel', 0.5328), 0], [en('pastel', 0.5366), 0.06], [en('pastel', 0.5825), 0.7], [en('pastel', 0.5919), 0.79], [en('pastel', 0.6196), 1]]);
@@ -213,7 +258,7 @@ const p11 = (t) => {
 const efectos = [
   [1.35, 'ola'], [ATRACA, 'toc'], [SALTA + 0.36, 'golpecito'],
   [OJO, 'boing'],
-  [en('pastel', 0.3749), 'golpecito'], [en('pastel', 0.4152), 'golpecito'], [en('pastel', 0.4472), 'toc'],
+  [CAEN[0], 'golpecito'], [CAEN[1], 'golpecito'], [CAEN[2], 'toc'],
   [en('pastel', 0.5101), 'pop'], [en('pastel', 0.5384), 'chof'], [en('pastel', 0.5510), 'chof'], [en('pastel', 0.5630), 'burbujas', { dur: 0.9 }], [en('pastel', 0.5907), 'palmada'], [en('pastel', 0.6007), 'masca'],
   [P5 + 0.2, 'ola'], [en('pastel', 0.6856), 'oca'],
   [en('pastel', 0.7863), 'pop'], [CORRE, 'whoosh'], [CORRE + 0.2, 'pasos', { dur: 1.7 }],

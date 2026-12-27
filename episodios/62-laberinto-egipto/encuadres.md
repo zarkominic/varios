@@ -297,3 +297,5 @@ lb-base p3: fuera 'lineas' general (sueño: la libreta y el laberinto que se lev
 lb-base p4: fuera 'lineas' cerca (sueño, desde el aire: Luxor y Karnak encajan; Atom estaciona su burro en el rincón)
 lb-base p5: cantera 'cincel' (parten el bloque del cocodrilo; dos cargadores se llevan el ojo de una estatua)
 lb-base p6: inserto 'astilla' (la mano de Petrie sube de la cesta y le caen las piedritas)
+
+- CAMBIOS TRAS EL BORRADOR (mandan): lb-guardias 3, en el sueño baja Atom con la lamparita (Heródoto nunca bajó); lb-guardias 5, Atom a 1,35 a contraluz; lb-pastel 3, el anfitrión, a escala 3 detrás de la bandeja, pone el pastelito, la carne y la jarrita.

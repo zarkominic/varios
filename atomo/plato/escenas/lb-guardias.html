@@ -9,16 +9,18 @@
 <body>
 <canvas id="lienzo"></canvas>
 <script type="module">
-// LB-GUARDIAS (frases 6 y 7). Nueve planos, en el año −450 (el 3, sin año: es lo que se imagina Heródoto):
+// LB-GUARDIAS (frases 6 y 7). Nueve planos, en el año −450 (el 3, sin año: es lo que se imagina Atom; a Heródoto no lo dejaron bajar):
 //  1. el patio de arena: el guía dibuja con la vara el laberinto en corte; en «upstairs» se llenan los cuartos de arriba y en
 //     «underground» los de abajo; Heródoto llega, da un brinco en «three thousand» y en «asked» señala los de abajo con su bastón;
 //  2. la puerta de la escalera, desde dentro: Heródoto entra con la lámpara; en «looked after» los dos guardias se juntan
 //     hombro con hombro, él brinca para ver por encima y en «wouldn't hear of it» dicen que no a la vez y clavan las lanzas;
-//  3. sueño: Heródoto se imagina entre los reyes de piedra dormidos; en «sacred crocodiles» una cola le barre la espalda y se
-//     mete detrás de la columna;
+//  3. sueño: Atom se lo imagina: entra de puntitas en la sala a oscuras con una lamparita en alto y la luz va descubriendo a los
+//     reyes de piedra dormidos; en «buried» la sube y se ven todos; en «sacred» una cola le toca la espalda y él la aparta sin
+//     mirar; en «crocodiles» da un saltito, se da la vuelta y se tapa la boca mientras la cola se mete detrás de la columna;
 //  4. el rollo: la mano dibuja el edificio y, en «hadn't seen it», deja abajo unos puntos y los tacha con una raya roja;
-//  5. GAG 2: desde lo oscuro, la puerta de luz: Atom entra de puntitas entre los guardias; en «anyone» bajan las lanzas a la
-//     vez, sin mirarlo, y sube de espaldas; las sombras, larguísimas, caen por los peldaños;
+//  5. GAG 2: desde lo oscuro, la puerta de luz: Atom, a contraluz y con su filo de sol, asoma los ojos, sube y entra de puntitas
+//     entre los guardias; en «anyone» bajan las dos lanzas a la vez, sin girar la cabeza; salta, mira a uno y a otro y se va
+//     de espaldas; en «there» asoma otra vez, las lanzas se menean y se esconde; las sombras, larguísimas, por los peldaños;
 //  6. el muelle: en «crocodiles» asoman dos ojos; los dos griegos se esconden uno detrás del otro, por turnos;
 //  7. la estatua de Sobek al amanecer: los niños le ponen lotos en las garras en «god» y todos se inclinan en «seriously»;
 //  8. el cocodrilo manso en su estera: una niña le acaricia el morro, el sacerdote le lima una uña y Atom lo abanica; brillan
@@ -104,15 +106,55 @@ const p2 = (t) => {
   fig(EL.herodotoLamparaLB, xh, 162, t, { dir: -1, anda: e < 1 || (r > 0 && r < 1), salto: sh, habla: hab(t, a(6.9), a(8.2)), sorpresa: (t > JUNTA + 0.15 && t < a(9.7)) || t > a(12.5), triste: t > a(11.1) && t < a(12.5) });
 };
 
-// ── 3 ── el sueño: los reyes dormidos y la cola
-const SALE = a(16.55), VUELVE = a(18.15);
+// ── Atom de puntitas ── el de atom-personaje.js (núcleo con cara, tres órbitas, guantes y zapatos rojos) a 1,35, la altura de un chibi,
+// con rodillas y codos para poder exagerar las puntitas. o: dir; fase (los pasos dados; sin ella, de pie) y zan (px por paso); punta 0–1;
+// salto; cara (normal, sonrisa, sorpresa, guino); m1 y m2, las manos de atrás y de delante, desde el centro del núcleo (x hacia donde mira)
+const NUC = ['#ff7a5c', '#ffcf5a', '#fff3d0', '#e8f4ff', '#7fa6f0', '#8ea6dc'].map((q) => hex(q)), ZAPA = hex('#c94558'), KA = hex('#1a1424'), CREMA = hex('#f4e6c8'), RN = 6.6;
+const tira = (P, c) => { for (const bo of [1, 0]) for (let k = 1; k < P.length; k++) { const [x0, y0] = P[k - 1], [x1, y1] = P[k], n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 1.4)); for (let i = 0; i <= n; i++) { const X = Math.round(x0 + (x1 - x0) * i / n), Y = Math.round(y0 + (y1 - y0) * i / n); for (let b = -bo; b <= 1 + bo; b++) for (let q = -bo; q <= 1 + bo; q++) if (!bo || (q >= 0 && q < 2) || (b >= 0 && b < 2)) R.pset(X + q, Y + b, bo ? KA : c); } } };
+const orbitas = (cx, cy, t, front, o = {}) => { for (let i = 0; i < 3; i++) { const an = [0, 1.0472, -1.0472][i], ca = Math.cos(an), sa = Math.sin(an), en2 = (p) => { const ex = 12 * Math.cos(p), ey = 3.8 * Math.sin(p); return [Math.round(cx - 0.5 + ex * ca - ey * sa), Math.round(cy - 0.5 + ex * sa + ey * ca)]; }, tapa = (X, Y) => front && Math.hypot(X - cx + 0.5, Y - cy + 0.5) < RN + 1.2;
+  for (let k = 0; k < 100; k++) { const p = k / 100 * 6.2832; if ((Math.sin(p) > 0) !== front) continue; const [X, Y] = en2(p); if (!tapa(X, Y) && (o.llena || ((X + Y) & 1) === 0)) R.pset(X, Y, o.col ?? NUC[5]); }
+  const p = 6.2832 * (0.9 + i * 0.2) * t + i * 2.1; if ((Math.sin(p) > 0) === front) { const [X, Y] = en2(p); if (!tapa(X, Y)) { for (const [q, w] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) R.pset(X + q, Y + w, o.el ?? NUC[4]); R.pset(X, Y, NUC[3]); } } } };
+const atomo = (x, suelo, t, o = {}) => {
+  const d = o.dir ?? 1, pu = o.punta ?? 1, sal = o.salto ?? 0, f = o.fase, an = f != null, zan = o.zan ?? 7.5, cx = Math.round(x), cy = Math.round(suelo - sal - 14 - pu * 2.4 - (an ? Math.abs(Math.sin(f * Math.PI)) * 2 : Math.sin(t * 2.6) > 0.4 ? 0 : -0.8));
+  if (o.orb !== false) orbitas(cx, cy, t, false);
+  for (const q of [0, 1]) { let dx = 0, sube = 0; if (an) { const u = (((f + q) / 2) % 1 + 1) % 1; if (u < 0.5) { dx = lerp(-zan / 2, zan / 2, suave(u * 2)); sube = Math.sin(u * 6.2832) * 6.5; } else dx = lerp(zan / 2, -zan / 2, u * 2 - 1); } else if (sal > 1) { dx = q ? 1.5 : -1.5; sube = q ? 1 : 0; }
+    const px = cx - 1 + (q ? 3 : -3) + dx * (o.mar ?? d), py = suelo - sal - sube, hx = cx - 1 + (q ? 2.6 : -2.6), hy = cy + 5, ta = pu * 2 + (sube > 1 ? 1 : 0);
+    tira([[hx, hy], [(hx + px) / 2 + d * (0.8 + sube * 0.55), (hy + py - 4) / 2 - sube * 0.25], [px - d * 0.8, py - 4 - ta * 0.6]], CREMA); tira([[px - d * 1.4, py - 2 - ta], [px + d * 2.6, py - 2 + (sube > 1 ? 1 : 0)]], ZAPA); }
+  const mano = (m, k) => { const hx = cx - 1 + k * d * 6.2, hy = cy + 3, X = cx + d * m[0], Y = cy + m[1]; tira([[hx, hy], [(hx + X) / 2 + k * d * 1.4, (hy + Y) / 2 + 1.6], [X - 0.5, Y - 0.5]], CREMA); for (let b = -3; b <= 3; b++) for (let q = -3; q <= 3; q++) { const r = Math.hypot(q, b); if (r < 3.1) R.pset(Math.round(X) + q, Math.round(Y) + b, r > 2.05 ? KA : NUC[3] && b > 1 ? hex('#d0d8ec') : C.blanco); } return [Math.round(X), Math.round(Y)]; };
+  const m1 = mano(o.m1 ?? [-8, 4], -1);
+  for (let j = -8; j <= 8; j++) for (let i = -8; i <= 8; i++) { const r = Math.hypot(i + 0.5, j + 0.5); if (r < RN + 0.6) R.pset(cx + i, cy + j, r > RN - 0.4 ? KA : Math.hypot(i + 2.2, j + 2.2) > RN + 0.3 ? NUC[0] : i + j < -7 ? NUC[2] : NUC[1]); } R.pset(cx - 4, cy - 4, C.blanco); R.pset(cx - 3, cy - 5, C.blanco);
+  const e = cx + (d > 0 ? 1 : -1), cara = o.cara ?? 'normal', ab = cara === 'sorpresa', pa = !ab && (t * 0.37) % 1 < 0.05;
+  for (const [q, i] of [[0, -4], [1, 1]]) if (pa || (cara === 'guino' && q === (d > 0 ? 1 : 0))) R.rect(e + i, cy - 1, e + i + 2 - (q ^ (d < 0)), cy - 1, KA); else if (ab) { R.rect(e + i - (q ? 0 : 1), cy - 3, e + i + (q ? 2 : 1), cy, KA); R.pset(e + i, cy - 3, C.blanco); R.pset(e + i + (q ? 1 : -1), cy - 2, C.blanco); } else R.rect(e + i, cy - 2, e + i + 1, cy, KA);
+  if (ab) { R.rect(e - 2, cy + 2, e, cy + 4, KA); R.pset(e - 1, cy + 4, hex('#c03048')); } else if (cara === 'normal') R.rect(e - 2, cy + 3, e, cy + 3, KA); else { R.rect(e - 3, cy + 3, e + 1, cy + 3, KA); R.pset(e - 4, cy + 2, KA); R.pset(e + 2, cy + 2, KA); }
+  const m2 = mano(o.m2 ?? [8, 4], 1); if (o.orb !== false) orbitas(cx, cy, t, true);
+  return { mano: m2, mano1: m1, centro: [cx, cy] };
+};
+// medir-planos --orden sigue a este Atom igual que a AT.atom (en la producción no hace nada)
+const apunta = (x, suelo, f) => { const A = globalThis.__actores?.pixeles && R.buf === R.PANT ? globalThis.__actores : null, antes = A && R.buf.slice(), g = f(); if (A) A.push({ atom: true, x: Math.round(x - 7), suelo: Math.round(suelo), yH: Math.round(g.centro[1] - 8), s: 1.35, px: A.pixeles(antes, R.buf) }); return g; };
+// la zancada de puntitas: n pasos entre p y q, cada uno con su espera en el aire → { fase, u } (u 0–1, lo andado)
+const puntitas = (t, p, q, n) => { const v = clamp((t - p) / (q - p)) * n, k = Math.min(n - 1, Math.floor(v)), w = suave((v - k) * 1.25 - 0.1), fa = k + w; return { fase: v > 0 && v < n ? fa : null, u: fa / n }; };
+
+// ── 3 ── el sueño de Atom: los reyes dormidos y la cola
+const SALE = a(16.55), VUELVE = a(18.3), TOCA = a(17.62), BRINCA = a(17.94);
+// la sala a oscuras, menos lo que alcanza la lámpara (lx, ly, radio r), de la columna x0 a la x1; siempre antes de pintar a Atom
+const penumbra = (lx, ly, r, x0, x1) => { const B = R.buf, N = hex('#080b1c'); for (let y = 0; y < 180; y++) for (let x = x0; x <= x1; x++) { const L = clamp(1.3 - Math.hypot((x - lx) * 0.86, (y - ly) * 1.12) / r + (by(x, y) - 0.5) * 0.18), i = y * 320 + x, k = suave(L); let c = B[i]; if (k < 1) c = mz(c, N, 0.66 * (1 - k)); if (k > 0.1) { const g = (k - 0.1) * 0.5; c = (0xff000000 | (Math.min(255, Math.round(((c >> 16) & 255) * (1 - g * 0.34))) << 16) | (Math.min(255, Math.round(((c >> 8) & 255) * (1 + g * 0.24))) << 8) | Math.min(255, Math.round((c & 255) * (1 + g * 0.8)))) >>> 0; } B[i] = c; } };
 const p3 = (t) => {
-  const cola = 1 - suave(tramo(t, SALE, SALE + 0.75)) + suave(tramo(t, VUELVE, VUELVE + 1.1)), O = { encuadre: 'reyes', camara: 'general', cola };
+  // la cola: sale, se cimbrea, le da tres toques en la espalda y se esconde
+  const toques = t > TOCA - 0.2 && t < BRINCA + 0.1 ? Math.sin((t - TOCA) * 15) * 0.11 : 0, cola = 1 - suave(tramo(t, SALE, SALE + 0.8)) + suave(tramo(t, VUELVE, VUELVE + 1.0)) + toques, O = { encuadre: 'reyes', camara: 'general', cola };
   T.debajo(R, t, O);
-  const v = tramo(t, P3, a(15.6)), x = lerp(228, 183, v), da = t > a(17.3) ? 1 : -1, sal = bote(t, a(17.98), 0.36, 7);
-  luz(Math.round(x) + (da < 0 ? 0 : 15), 148 - sal, 40, t, 0.5);
-  act(EL.herodotoLamparaLB, x, 168, t, { dir: da, anda: v < 1, salto: sal, sorpresa: t > a(17.6), sonrisa: v < 1, habla: hab(t, a(15.7), a(16.4)) });
-  T.debajoDelante(R, t, O); T.sueno_(R, t, 1);
+  const w = puntitas(t, P3 - 0.2, a(15.55), 6), sube = suave(tramo(t, a(14.95), a(15.45))), gira = t > BRINCA + 0.12, d = gira ? 1 : -1, sal = bote(t, BRINCA, 0.4, 10), tapa = suave(tramo(t, a(18.3), a(18.5))), atras = puntitas(t, a(18.75), a(19.35), 2);
+  // cada toque lo empuja un poco y él aparta lo que sea con la mano de atrás, sin mirar; antes, pasea la luz de un rey a otro
+  const pica = t > TOCA - 0.2 && t < BRINCA, em = pica ? Math.max(0, -Math.sin((t - TOCA) * 15)) * 2 : 0, pasea = Math.sin((t - a(15.45)) * 3.6) * 4 * suave(tramo(t, a(15.45), a(15.8))) * (1 - suave(tramo(t, a(16.9), a(17.2))));
+  const x = 235 - 45 * w.u - 8 * atras.u - em, tie = gira && t < a(18.8) ? Math.round(Math.sin(t * 42) * 0.7) : 0, m2 = [lerp(10, 11, sube) + pasea, lerp(-9, -13, sube) + (gira ? 2 : 0) + tie], cyL = 164 - sal - 17, lx = x + d * m2[0] + 3, ly = cyL + m2[1] - 12;
+  // la luz crece cuando la levanta, y late
+  const r = lerp(66, 124, sube) + Math.sin(t * 9) * 1.4 + Math.sin(t * 23) * 0.8; penumbra(lx, ly, r, 0, 249); luz(Math.round(lx), Math.round(ly), 17, t, 0.55);
+  T.debajoDelante(R, t, O); penumbra(lx, ly, r * 0.8, 250, 319);
+  sombra(x, 164, 9, sal, 0.5);
+  const g = apunta(x, 164, () => atomo(x, 164, t, { dir: d, mar: atras.fase != null ? -1 : d, fase: w.fase ?? atras.fase, punta: gira && atras.fase == null ? 0.3 : 1, salto: sal, cara: t > BRINCA ? 'sorpresa' : t > a(14.95) && t < a(15.95) ? 'sorpresa' : 'sonrisa', m1: gira ? [lerp(-8, 1, tapa), lerp(-6, 4, tapa)] : pica ? [-11, 2 + Math.sin((t - TOCA) * 15) * 4] : [-9, -1 + Math.sin((w.fase ?? 0) * 3.14) * 2], m2 }));
+  // la mano de atrás, en la boca, por delante de la cara
+  if (tapa > 0.5) { const [cx, cy] = g.centro; tira([[cx - 6, cy + 3], [cx - 5, cy + 7], [cx - 1, cy + 4]], CREMA); for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const q = Math.hypot(i, j); if (q < 3.3) R.pset(cx + 1 + i, cy + 4 + j, q > 2.3 ? KA : j > 1 ? hex('#d0d8ec') : C.blanco); } }
+  lamparita(g.mano[0] + (d < 0 ? -1 : 1), g.mano[1] - 3, t); polvo(x, 164, t, BRINCA + 0.4, 8, 3, 0.7, ['#8a9ac0', '#5a6a90']);
+  T.sueno_(R, t, 1);
 };
 
 // el vuelo del manto recogido en el codo, por detrás del brazo
@@ -125,31 +167,43 @@ const p4 = (t) => {
 };
 
 // ── 5 ── gag 2: Atom de puntitas, las dos lanzas a la vez
-const BAJA = a(26.96), HUYE = a(27.75), SUBE = a(28.75);
+const BAJA = a(26.96), HUYE = a(27.85), SUBE = a(28.72), OTRA = a(28.95);
 // una lanza a contraluz desde la mano (x, y), girada an radianes hacia di: asta de dos píxeles con el filo de sol, hoja de bronce y cinta
 const lanzaL = (x, y, an, di, cin, t) => { const ux = Math.sin(an) * di, uy = -Math.cos(an), pon = (q, w, c) => R.pset(Math.round(x + ux * q - uy * w * di), Math.round(y + uy * q + ux * w * di), c), BR = hex('#ffc860'), BO = hex('#c8702a');
   for (let q = -7; q < 31; q += 0.5) { pon(q, 1.4, K); pon(q, -1.4, K); pon(q, 0, q % 8 < 1 ? C.maderaS : C.maderaL); pon(q, 0.6, C.madera); }
   for (let q = 0; q < 6; q++) for (const w of [0, 1]) R.pset(Math.round(x + ux * 29 - di * q * 0.9), Math.round(y + uy * 29 + q * 0.7 + w + Math.sin(t * 6 - q) * 0.7), hex(cin));
   for (let q = 31; q <= 40; q += 0.5) { const w = q < 33 ? 1 + (q - 31) * 0.8 : (40 - q) * 0.38; for (let v = -w - 1.2; v <= w + 1.2; v += 0.5) pon(q, v, Math.abs(v) > w ? K : v < 0 ? BR : BO); } };
+// Atom a contraluz: las órbitas de una línea, el cuerpo en penumbra (el núcleo, menos: es quien brilla) y un filo de sol de un píxel por fuera
+const contraluz = (x, y, t, o) => {
+  const L = capaN(3), prev = R.usar(L), g = atomo(x, y, t, { ...o, orb: false }); R.usar(prev); const [cx, cy] = g.centro, V = (i, j) => L[j * 320 + i] === VAC, FI = hex('#fff0b8'), q0 = { col: C.hondo2, el: C.lapis };
+  orbitas(cx, cy, t, false, q0);
+  for (let j = Math.max(1, cy - 24); j < Math.min(179, y + 4); j++) for (let i = cx - 24; i < cx + 24; i++) if (V(i, j)) { if (!V(i - 1, j) || !V(i + 1, j) || !V(i, j - 1) || !V(i, j + 1)) R.pset(i, j, FI); } else R.pset(i, j, mz(L[j * 320 + i], C.hondo1, Math.hypot(i - cx + 0.5, j - cy + 0.5) < RN ? 0.1 : 0.42));
+  orbitas(cx, cy, t, true, q0);
+  return g;
+};
 const p5 = (t) => {
   const O = { encuadre: 'paso', camara: 'cerca' }, g = T.escalera(R, t, O); const capa = capaN(2);
-  // Atom: sube desde el patio, pasa entre los dos, pisa el primer peldaño; las lanzas; y para atrás
-  const en1 = tramo(t, P5, a(25.75)), en2 = suave(tramo(t, a(25.95), a(26.3))), en3 = suave(tramo(t, a(26.5), a(26.8))), sal = suave(tramo(t, HUYE, a(28.2))), fue = suave(tramo(t, a(28.2), a(28.7)));
-  const ya = 108 - 16 * en1 + (en2 * 1 + en3 * 2) * (1 - sal) + fue * 24, dentro = en1 < 1 || fue > 0, anda = (en1 < 1) || (en2 > 0 && en2 < 1) || (en3 > 0 && en3 < 1) || (t > HUYE && fue < 1), susto = t > BAJA && t < HUYE;
-  const baja = suave(tramo(t, BAJA - 0.16, BAJA)) - suave(tramo(t, SUBE, SUBE + 0.2)), ang = lerp(0.03, 1.83, baja) + (t > BAJA && t < BAJA + 0.4 ? Math.sin((t - BAJA) * 50) * 0.05 * (1 - (t - BAJA) / 0.4) : 0);
+  // Atom: asoma los ojos por el borde del patio, sube, da tres pasos de puntitas, las lanzas, el susto, y para atrás; y vuelve a asomar
+  const aso = suave(tramo(t, P5 - 0.1, a(25.3))), arr = suave(tramo(t, a(25.7), a(25.98))), pa = puntitas(t, a(26.02), a(26.9), 3), vu = puntitas(t, HUYE, a(28.35), 3), cae = suave(tramo(t, a(28.35), a(28.6))), otra = suave(tramo(t, OTRA, OTRA + 0.16)) - suave(tramo(t, a(29.32), a(29.4)));
+  const x = t > SUBE ? 150 : 169 - 12 * pa.u + 11 * vu.u, ya = 126 - 19 * aso - 15 * arr + 3 * pa.u - 3 * vu.u + 32 * cae - 17 * otra, dentro = arr < 1 || cae > 0;
+  const susto = t > BAJA && t < HUYE, sal = bote(t, BAJA + 0.02, 0.36, 8) + bote(t, a(25.7), 0.3, 4), mira = susto ? (t < a(27.4) ? 1 : t < a(27.62) ? -1 : 1) : t < a(25.5) ? -1 : t < a(25.7) ? 1 : t > OTRA ? (t < OTRA + 0.18 ? -1 : 1) : -1;
+  // las dos lanzas, con el mismo ángulo: se echan una pizca atrás, caen de golpe, rebotan y vuelven a su sitio; al final, un meneo de aviso
+  const baja = tramo(t, BAJA - 0.13, BAJA) ** 2 - suave(tramo(t, SUBE, SUBE + 0.2)), avisa = suave(tramo(t, a(29.2), a(29.28))) - suave(tramo(t, a(29.44), a(29.6)));
+  const ang = lerp(0.03, 1.8, baja) - 0.1 * suave(tramo(t, BAJA - 0.32, BAJA - 0.16)) * (t < BAJA - 0.13 ? 1 : 0) + 0.42 * avisa - (t > BAJA && t < BAJA + 0.45 ? Math.abs(Math.sin((t - BAJA) * 21)) * 0.16 * (1 - (t - BAJA) / 0.45) : 0);
+  const patas = Math.sin((pa.fase ?? vu.fase ?? 0) * 3.14) * 2;
   const pinta = () => {
     if (dentro) R.recorte([120, 20, 199, 92]);
-    T.AT.atom(R, 160, ya, t, { pose: susto ? 'brazos' : anda ? 'camina' : 'piensa', dir: susto ? (Math.floor((t - BAJA) / 0.28) % 2 ? 1 : -1) : 1, cara: susto ? 'sorpresa' : t >= HUYE ? 'sonrisa' : 'guino' });
+    apunta(x, ya, () => contraluz(x, ya, t, { dir: mira, mar: vu.fase != null ? 1 : -1, fase: pa.fase ?? vu.fase, zan: 5, punta: susto && sal < 1 ? 0.2 : 1, salto: sal, cara: susto ? 'sorpresa' : t >= HUYE ? 'normal' : pa.fase != null ? 'guino' : 'normal', m1: susto ? [-10, -8] : [-9, -3 - patas], m2: susto ? [10, -8] : [9, -3 + patas] }));
     R.recorte(null);
   };
-  const guardias = () => { const hy = Math.round(lerp(82, 84, baja)), uno = (def, x, dir, cin) => { const m = T.a_contraluz(R, def, x, 91, t, { dir, sostiene: [dir > 0 ? x + 18 : x - 4, hy], sinObjeto: true, quieto: true }); for (let i = 5; i <= 12; i++) R.pset(dir > 0 ? x + i : x + 14 - i, m.cabeza[1] + 3, mz(hex(cin), C.hondo1, i === 12 ? 0 : 0.3)); return m; };
+  const guardias = () => { const hy = Math.round(lerp(82, 84, clamp(baja))), uno = (def, x, dir, cin) => { const m = T.a_contraluz(R, def, x, 91, t, { dir, sostiene: [dir > 0 ? x + 18 : x - 4, hy], sinObjeto: true, quieto: true }); for (let i = 5; i <= 12; i++) R.pset(dir > 0 ? x + i : x + 14 - i, m.cabeza[1] + 3, mz(hex(cin), C.hondo1, i === 12 ? 0 : 0.3)); return m; };
     const m1 = uno(EL.guardia1LB, 121, 1, '#4a8af0'), m2 = uno(EL.guardia2LB, 184, -1, '#f04a4a'); lanzaL(m1.mano[0], m1.mano[1], ang, 1, '#3a6ad0', t); lanzaL(m2.mano[0], m2.mano[1], ang, -1, '#d83a3a', t); };
   // las sombras: lo mismo que tapa la luz, estirado peldaños abajo
   const prev = R.usar(capa); pinta(); guardias(); R.usar(prev);
   for (let y = 98; y < 176; y++) { const d = (y - 92) / 84, sy = Math.round(91 - d * 38), es = 1 + d * 1.35; for (let x = 60; x < 290; x++) { const sx = Math.round(160 + (x - 160 - d * 30) / es); if (sx > 118 && sx < 204 && sy > 20 && capa[sy * 320 + sx] !== VAC) mezcla(x, y, C.hondo0, 0.62 - d * 0.22); } }
   sombra(136 - 7, 92, 8); sombra(191, 92, 8);
-  if (dentro) { pinta(); guardias(); } else { sombra(160, ya, 8); pinta(); guardias(); }
-  if (t > BAJA) { polvo(160, 94, t, BAJA, 9, 1, 0.8); destello(146, 93, t, BAJA - 0.02, 5); destello(175, 93, t, BAJA - 0.02, 5); }
+  if (!dentro) sombra(x, ya, 9, sal, 0.55); pinta(); guardias();
+  if (t > BAJA) { polvo(160, 95, t, BAJA + 0.36, 9, 1, 0.8); destello(160, 90, t, BAJA - 0.03, 7); }
   T.escaleraDelante(R, t, O);
 };
 
@@ -211,8 +265,8 @@ T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p
   año: (t) => (t >= P3 && t < P4 ? null : -450),
   efectos: [[0.3, 'pasos'], [a(1.12), 'pop'], [a(2.75), 'lapiz'], [a(4.35), 'lapiz'], [a(5.75), 'golpecito'],
     [P2 + 0.15, 'pasos'], [JUNTA, 'pasos'], [PLANTA, 'toc'], [a(10.05), 'boing'], [GOLPES[1], 'toc'], [GOLPES[2], 'toc'],
-    [P3 + 0.4, 'pasos'], [SALE, 'whoosh'], [a(18.0), 'boing'], [P4 + 0.3, 'lapiz'], [a(22.6), 'tic'], [a(24.05), 'lapiz'],
-    [a(25.95), 'tic'], [a(26.5), 'tic'], [BAJA, 'cerrojo'], [HUYE + 0.1, 'pasos'], [SUBE + 0.18, 'toc'],
+    [P3 + 0.4, 'pasos'], [SALE, 'whoosh'], [BRINCA, 'boing'], [P4 + 0.3, 'lapiz'], [a(22.6), 'tic'], [a(24.05), 'lapiz'],
+    [a(26.3), 'tic'], [a(26.6), 'tic'], [BAJA, 'cerrojo'], [HUYE + 0.1, 'pasos'], [SUBE + 0.18, 'toc'],
     [b(30.5), 'burbujas'], [b(31.15), 'boing'], [b(32.4), 'chof'], [b(32.75), 'pasos'], [P7 + 0.1, 'pajaros'], [FL[0], 'pop'], [FL[1], 'pop'], [b(38.5), 'palmada'],
     [P8 + 0.5, 'lapiz'], [b(41.7), 'golpecito'], [b(43.4), 'brillo'], [b(44.5), 'brillo'], [P9 + 0.1, 'pasos'], [DEJA + 0.05, 'toc'], [b(48.9), 'campana']],
 });
