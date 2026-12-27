@@ -409,6 +409,11 @@ Nunca a costa del detalle de la general.
 cabecera del encuadre lo dice: «llama a <x>Delante después de los actores». En el 18, el orden de dibujo fue el fallo número
 uno de la calidad (26), casi todo por mesas de delante que tapaban o que se pintaban antes de tiempo.
 
+**Cada encuadre apunta las bases de sus cosas** (desde el 62; aprobado el 27/12/2026): una tabla `BASES` con
+`[x0, y0, x1, y1, nombre]` por cada cosa que se apoya en el suelo (y1 = donde pisa) y `R.base(...b)` en cada fotograma, fuera de lo
+que va en búfer. No pinta nada; con eso `medir-planos.mjs --orden` avisa (PIES) de quien pisa más atrás que una cosa y sale por
+delante. Modelo: `BASES` y `apunta` en `cl-comun.js`. No se apunta lo que se pisa o se ocupa (tronos, escalones, barcas).
+
 Cada encuadre se prueba con un personaje chibi de pie, a la escala de las escenas, junto a lo que tendrá que tocar: en el
 13 se añadió un escritorio en el que los personajes no encajaban y no sirvió.
 
@@ -469,7 +474,9 @@ Guarda los `avisos` de cada grupo en `<SC>/avisos<N>.md`, haz commit de los mód
    cómo; en el 60 dejó los 104 planos entre 3,5 y 7,2 s con 11 retoques a mano).
 2. Mide: `node atomo/herramientas/medir-planos.mjs <ep>` («!» si pasa de 7,2 s, «<» si baja de 3,5 s), `--fundidos`,
    `--comprobar` y `--orden` (desde el 60; menos de un minuto, sin agentes): mira cada plano entero, cada 0,2 s, y avisa de cabezas
-   tapadas, luces pintadas encima de un personaje y cosas detrás de las cifras del año. Son sospechas: mira cada una en
+   tapadas, luces pintadas encima de un personaje, cosas detrás de las cifras del año y, desde el 62, pies mal puestos (PIES: alguien
+   que pisa más atrás que una cesta o un pedestal y sale pintado por delante). PIES solo conoce lo que los decorados apuntan con
+   `R.base`: la última línea dice en cuántos planos hay algo apuntado, y si son pocos, faltan bases. Son sospechas: mira cada una en
    el instante que dice (`capturar.mjs`) y arregla aquí las que sean de verdad, antes de la calidad. Remeros en una barca,
    niebla o una multitud son falsas alarmas normales.
 3. **El control del sonido, ya aquí:** `bash atomo/herramientas/control-sonido.sh <ep> <carpeta>` (unos minutos, sin

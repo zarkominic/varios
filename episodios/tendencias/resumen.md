@@ -1,6 +1,6 @@
 # Búsquedas en tendencia en EE. UU.
 
-Registro diario del RSS de Google Trends (12 días: 2026-10-26 → 2026-12-24; 130 búsquedas distintas).
+Registro diario del RSS de Google Trends (13 días: 2026-10-26 → 2026-12-27; 140 búsquedas distintas).
 Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 
 | Días | Tráfico máx. | Búsqueda | Noticia que la explica |
@@ -54,6 +54,9 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 1.000 | dominic zvada | [Giants continue to be patient with Dominic Zvada: ‘We’ll know when enough’s enough’](https://www.bigblueview.com/new-york-giants-discussion/183449/giants-continue-to-be-patient-with-dominic-zvada-well-know-when-enoughs-enough) (Big Blue View) |
 | 1 | 1.000 | abc | [Pygmy hippo Poppy gets new baby brother right before Christmas](https://abcnews.com/US/pygmy-hippo-poppy-gets-new-baby-brother-christmas/story?id=139171200) (ABC News - Breaking News. Latest News and Videos) |
 | 1 | 1.000 | brooke rollins christmas message ruling | [GRINCH’D: Trump official blocked by judge from sending Christmas wishes to federal workers](https://www.foxnews.com/politics/grinchd-trump-official-blocked-judge-sending-christmas-wishes-federal-workers) (Fox News) |
+| 1 | 1.000 | al-nassr - al wasl | [Al-Nassr leave out all but two foreign players for Asian clash with Al-Wasl](https://www.goal.com/en/news/al-nassr-leave-out-all-but-two-foreign-players-for-asian-clash-with-al-wasl/blt007443df978a92d1) (Goal.com) |
+| 1 | 1.000 | maldives christmas ban | [Maldives reassures tourists over Christmas celebrations after ban drew criticism](https://www.reuters.com/world/asia-pacific/maldives-reassures-tourists-over-christmas-celebrations-after-ban-drew-criticism-2026-12-26/) (Reuters) |
+| 1 | 1.000 | rhamondre stevenson | [Patriots looking to lighten Rhamondre Stevenson's workload](https://www.espn.com/video/clip/_/id/50879573/patriots-looking-lighten-rhamondre-stevenson-workload) (ESPN) |
 | 1 | 500 | matthew perry | [“The One About Matthew Perry” Docuseries Comes to Netflix](https://www.nytimes.com/2026/10/26/arts/television/matthew-perry-netflix-documentary.html) (The New York Times) |
 | 1 | 500 | santos vs palmeiras | [Santos x Palmeiras: onde assistir ao vivo. horário e escalações](https://ge.globo.com/sp/santos-e-regiao/futebol/brasileirao-serie-a/noticia/2026/10/28/santos-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml) (ge) |
 | 1 | 500 | jaydon blue | [Eagles sign RB Jaydon Blue to the active roster. add three to the practice squad](https://www.philadelphiaeagles.com/news/eagles-sign-rb-jaydon-blue-to-the-active-roster-add-three-to-the-practice-squad-dameon-pierce) (Philadelphia Eagles) |
@@ -94,6 +97,7 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 500 | michael lewis | [HOLIDAY SALE: Around the World Cup in 40 Years book for your favorite soccer fan](https://www.frontrowsoccer.com/2026/12/24/holiday-sale-around-the-world-cup-in-40-years-book-for-your-favorite-soccer-fan/) (Front Row Soccer) |
 | 1 | 500 | openai rogue ai story debunked | [A Sonnet for Another Machine](https://openai.com/index/surprising-agent-behavior-in-eim1/) (OpenAI) |
 | 1 | 500 | apple emergency iphone security update | [Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks](https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html) (The Hacker News) |
+| 1 | 500 | ted turner | [In 2000. Jane Fonda fell in love with a 2.300-acre New Mexico ranch at first sight and began a new chapte](https://timesofindia.indiatimes.com/entertainment/english/hollywood/news/in-2000-jane-fonda-fell-in-love-with-a-2300-acre-new-mexico-ranch-at-first-sight-and-began-a-new-chapter-after-her-split-from-ted-turner/articleshow/137061861.cms) (The Times of India) |
 | 1 | 200 | world | [Russia to stage World Weightlifting Championships. first major hosting since full-scale Ukraine invasion](https://www.nytimes.com/athletic/7726237/2026/10/26/russia-world-championship-olympic-moscow/) (The New York Times) |
 | 1 | 200 | racing sausages world series milwaukee | [Column: Sausage race controversy erupts as Fox Sports ignores Milwaukee’s finest tradition during World Series](https://www.chicagotribune.com/2026/10/26/world-series-milwaukee-brewers-sausage-race/) (Chicago Tribune) |
 | 1 | 200 | vegemite | [Murderer’s bid to eat Vegemite in Australian prison rejected by judge](https://www.cnn.com/2026/10/26/australia/prisoner-vegemite-rejected-judge-scli-intl) (CNN) |
@@ -128,6 +132,12 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 200 | martin short | [The 1 Food Martin Short Refuses to Eat—Even for $10.000](https://www.allrecipes.com/martin-short-raw-tomatoes-12393119) (Allrecipes) |
 | 1 | 200 | benihana | [Benihana is betting people want its food — without the show](https://www.cnn.com/2026/12/20/food/benihana-express-launch) (CNN) |
 | 1 | 200 | texas tornadoes | [Deadly Christmas storm drenches East Coast with hundreds of flight cancellations. 250K without power across US](https://www.foxweather.com/weather-news/deadly-christmas-week-storm-targets-35-states-snow-severe-storms-tornado-flooding) (FOX Weather) |
+| 1 | 200 | malik washington | [Maryland QB Malik Washington plans to enter NCAA Transfer Portal](https://sports.yahoo.com/college-football/articles/maryland-qb-malik-washington-plans-144955665.html) (Yahoo Sports) |
+| 1 | 200 | red dead redemption 2 | [Red Dead Redemption 2 takes a page out of the GTA 6 playbook with this new immersive banking add-on](https://www.gamingbible.com/news/platform/pc/red-dead-redemption-2-banking-framework-mod-915355-20261221) (GAMINGbible) |
+| 1 | 200 | jalen coker | [Three takeaways from Friday. including hope for Jalen Coker and Darren Waller](https://www.panthers.com/news/three-takeaways-from-friday-including-hope-for-jalen-coker-and-darren-waller-jaycee-horn-ikem-ekwonu) (Carolina Panthers) |
+| 1 | 200 | kate o'flynn | [Mike Leigh’s ‘Tender Loving Care’ is one of the year’s best movies](https://www.bostonglobe.com/2026/12/23/arts/kate-oflynn-tender-loving-care/) (The Boston Globe) |
+| 1 | 200 | princess charlotte christmas walkabout | [Princess Charlotte Wore a Burgundy Coat and Bow to the 2026 Royal Family Christmas Service](https://www.elle.com/culture/celebrities/a74655885/princess-charlotte-outfit-photos-royal-family-christmas-service-2026/) (ELLE) |
+| 1 | 200 | sam leavitt | [LSU QB Sam Leavitt Under Fire After Leaving Future College Decision Entirely on Money](https://sports.yahoo.com/college-football/articles/lsu-qb-sam-leavitt-under-113000024.html) (Yahoo Sports) |
 | 1 | 100 | rockstar | [New GTA VI Footage Looks So Stunning Fans Can’t Believe It](https://rockstarintel.com/new-gta-vi-footage-looks-so-stunning-fans-cant-believe-it/) (RockstarINTEL) |
 | 1 | 100 | jennifer aniston | [Jennifer Aniston Says ‘The Rachel’ Was Anything But Effortless](https://www.elle.com/beauty/hair/a74347544/jennifer-aniston-hair-routine-lolavie-hairspray/) (ELLE) |
 | 1 | 100 | mstr stock | [MSTR Stock Jumps In Premarket As Bitcoin Reclaims $61K After Brutal Nasdaq Sell-Off](https://finance.yahoo.com/markets/crypto/articles/mstr-stock-jumps-premarket-bitcoin-094438906.html) (Yahoo Finance) |

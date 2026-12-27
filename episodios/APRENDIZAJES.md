@@ -1547,6 +1547,8 @@ usuario):**
 - **Lo vio el usuario, no yo:** «¿qué es ese número 30 que sale suelto después de la intro?». Era el año 30 a. C. sin decirlo, 15 s
   antes de que la voz lo dijera, y mezclado con años de después de Cristo. Ahora los años negativos llevan «BC» en la cartela y en la
   barra (`siglas: 'BC'` en `barraTiempo`, puesto en `cl-comun.js`); los episodios anteriores salen igual. Hubo que rehacer el vídeo.
-- **Pendiente para el próximo:** (1) [propuesto] que cada decorado devuelva las bases de sus cosas (x, x, y) y que `--orden` compare
-  los pies de cada personaje con ellas; (2) brazos: volvieron a subir a 14; mirar en el borrador los que pasan de 45 px o van sin
+- **Pendiente para el próximo:** (1) [aprobado y hecho el 27/12/2026] cada decorado apunta las bases de sus cosas con `R.base` y
+  `--orden` compara con ellas los pies de cada personaje (aviso PIES). Probado con el borrador del 61: da los 3 fallos de este tipo
+  que se sabían (carta 2, serpiente 11, cuerdas 4) y ninguno en la versión entregada; el dibujo y los avisos del 60 salen iguales.
+  En el 62, contar cuántos caza y cuántos se le escapan (los encuadres sin bases no los mira); (2) brazos: volvieron a subir a 14; mirar en el borrador los que pasan de 45 px o van sin
   codo; (3) falta la exportación de Studio posterior al 25/11.

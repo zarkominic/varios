@@ -29,7 +29,10 @@
 // - ENCIMA: otro personaje (o Atom) pintado después tapa la mitad o más de una cabeza durante 0,4 s o más;
 // - TAPADA: un objeto o el decorado, pintado después, tapa la mitad o más de una cabeza durante 0,4 s o más;
 // - LUZ: una luz o un halo pintado después del personaje le aclara el contorno negro: parece un fantasma;
-// - AÑO: detrás de las cifras del año hay un personaje, o detalle con mucho contraste, durante 0,6 s o más.
+// - AÑO: detrás de las cifras del año hay un personaje, o detalle con mucho contraste, durante 0,6 s o más;
+// - PIES (desde el 62): un personaje pisa más atrás que la base de una cosa del decorado y se ve por delante de ella, o
+//   pisa más adelante y ella lo tapa, durante 0,4 s o más. Solo sabe de las cosas que el decorado apunta con R.base; si un
+//   episodio no apunta ninguna, lo dice al final.
 // Atom delante de una cara o alguien metido en el año salen aunque duren un instante. Solo conoce a los personajes de
 // R.actor y T.AT.atom pintados en la pantalla: las figuritas de los decorados no las ve.
 // No ve lo que flota, lo que no se lee ni un cambio de ropa: eso sigue siendo del revisor. Se puede partir en varias
@@ -126,7 +129,7 @@ const miniatura = (F) => { const o = []; for (let y = 0; y < 22; y++) for (let x
 const firmas = [], sospechas = [];
 // --orden: lo que pasa con cada personaje en el instante t. Corre dentro de la página
 const mirarOrden = (t) => pg.evaluate(async (t) => {
-  const A = []; A.pixeles = (a, b) => { const o = []; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) o.push(i, b[i]); return o; };
+  const A = []; A.bases = []; A.pixeles = (a, b) => { const o = []; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) o.push(i, b[i]); return o; };
   globalThis.__actores = A; await window.__frame(t); globalThis.__actores = null;
   const c = document.querySelector('canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, k = c.width / 320;
   const lum = (v) => 0.3 * (v & 255) + 0.59 * ((v >> 8) & 255) + 0.11 * ((v >> 16) & 255);
@@ -148,14 +151,26 @@ const mirarOrden = (t) => pg.evaluate(async (t) => {
     const q = Object.entries(quien).sort((p, r) => r[1] - p[1])[0];
     sal.push({ x: a.x, s: a.suelo, atom: !!a.atom, n, otro: otro / cara, por: q ? A[q[0]].x : null, porAtom: q ? !!A[q[0]].atom : false, cosa: cosa / cara, velo: K.length > 20 && m > 0.3 && m < 0.95 && Math.abs(K[K.length >> 1] - b) < 30 ? K[K.length >> 1] : 0 });
   });
+  // los pies contra las bases del decorado: cuántos píxeles suyos se ven, o le faltan, dentro de la caja de cada cosa
+  const pies = [];
+  if (A.bases.length) A.forEach((a, n) => {
+    if (!a.px || a.px.length < 200) return;
+    const pie = a.pie ?? a.suelo;
+    for (const [x0, y0, x1, y1, que] of A.bases) {
+      const tras = pie < y1 - 2, ante = pie > y1 + 2; if (!tras && !ante) continue;
+      let ve = 0, falta = 0;
+      for (let i = 0; i < a.px.length; i += 2) { const p = a.px[i], y = (p / 320) | 0, x = p % 320; if (x < x0 || x > x1 || y < y0 || y > y1 || dueño[p] !== n) continue; if (dif(a.px[i + 1], fin(p)) > 90) falta++; else ve++; }
+      if (tras && ve >= 30) pies.push({ x: a.x, atom: !!a.atom, u: ve, pie, y1, que, tras }); else if (ante && falta >= 60 && falta > ve) pies.push({ x: a.x, atom: !!a.atom, u: falta, pie, y1, que, tras });
+    }
+  });
   // el año: lo que hay detrás de sus cifras
   let año = null; if (A.cifra && A.fondo) { const [mx, base, l] = A.cifra, F = A.fondo; let n = 0, tot = 0, pers = 0, np = 0;
     const bl = (x, y) => { let r = 0, g = 0, z = 0; for (const [u, v] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const w = F[(y + v) * 320 + x + u]; r += w & 255; g += (w >> 8) & 255; z += (w >> 16) & 255; } return [r / 4, g / 4, z / 4]; }, db = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]);
     for (let y = base - 9; y <= base + 1; y++) for (let x = mx - l * 4 - 2; x <= mx + l * 4 + 2; x++) { if (x < 0 || x > 316) continue; np++; if (dueño[y * 320 + x] >= 0) pers++; if ((x & 1) || (y & 1)) continue; const c = bl(x, y); tot++; if (db(c, bl(x + 2, y)) > 90 || db(c, bl(x, y + 2)) > 90) n++; }
     año = { det: n / tot, pers: pers / np }; }
-  return { sal, año };
+  return { sal, año, pies, bases: A.bases.length };
 }, t);
-let errores = [], planosOrden = 0;
+let errores = [], planosOrden = 0, planosBases = 0;
 pg.on('pageerror', (e) => errores.push(e.message));
 pg.on('console', (m) => m.type() === 'error' && errores.push(m.text()));
 if (hoja) fs.mkdirSync(hoja, { recursive: true });
@@ -216,11 +231,12 @@ for (const id of ids) {
     const PASO = 0.2;
     for (let i = 0; i < p.length; i++) {
       if (cartela && i === 0) continue;
-      const vivos = [], hechos = [], n = `${path.basename(id)} ${nombre(i)}`;
+      let conBases = false; const vivos = [], hechos = [], n = `${path.basename(id)} ${nombre(i)}`;
       // un caso sigue vivo mientras el siguiente instante traiga el mismo personaje (a menos de 14 px) con lo mismo
       const caso = (t, tipo, x, u, txt) => { const v = vivos.find((c) => c.tipo === tipo && Math.abs(c.x - x) < 14 && t - c.b < PASO * 1.6 && t !== c.b); if (v) { v.b = t; v.x = x; if (u > v.u) { v.u = u; v.txt = txt; v.t = t; } } else { const c = { tipo, a: t, b: t, x, u, txt, t }; vivos.push(c); hechos.push(c); } };
       for (let t = p[i] + (i ? 0.4 : 0.1); t < fin(i) - 0.05; t += PASO) {
-        const { sal, año } = await mirarOrden(t);
+        const { sal, año, pies, bases } = await mirarOrden(t); if (bases) conBases = true;
+        for (const c of pies) caso(t, 'PIES', c.x, c.u, `${c.atom ? 'Atom' : `el personaje de x ${c.x}`} pisa en y ${c.pie}, ${c.tras ? 'más atrás' : 'más adelante'} que «${c.que}» (y ${c.y1}), y ${c.tras ? 'se ve por delante' : 'queda tapado'}`);
         for (const a of sal) { const q = a.atom ? 'Atom' : `el personaje de x ${a.x}`;
           if (a.otro >= 0.5) caso(t, 'ENCIMA', a.x, a.otro, `${a.porAtom ? 'Atom' : `el de x ${a.por}`} tapa la cabeza ${q === 'Atom' ? 'de Atom' : q.replace(/^el/, 'del')} (${Math.round(a.otro * 100)} %)`);
           else if (a.cosa >= 0.5) caso(t, 'TAPADA', a.x, a.cosa, `algo pintado después tapa la cabeza ${q === 'Atom' ? 'de Atom' : q.replace(/^el/, 'del')} (${Math.round(a.cosa * 100)} %)`);
@@ -231,8 +247,8 @@ for (const id of ids) {
       // lo que dura poco solo cuenta si salta mucho a la vista: Atom delante de una cara, o alguien metido en el año
       const malos = hechos.filter((c) => c.b - c.a + PASO > (c.tipo === 'AÑO' ? (c.u > 1 ? 0 : 0.59) : c.tipo === 'ENCIMA' && c.txt.startsWith('Atom') && c.u >= 0.55 ? 0 : 0.39));
       // una línea por plano y tipo, con el peor caso: una barca con ocho remeros no son ocho avisos
-      for (const tipo of ['ENCIMA', 'TAPADA', 'LUZ', 'AÑO']) { const L = malos.filter((c) => c.tipo === tipo).sort((x, y) => y.u - x.u), c = L[0]; if (c) sospechas.push(`${tipo.padEnd(7)} ${n}: ${c.txt} (t=${c.a.toFixed(1)}–${c.b.toFixed(1)}, lo peor en ${c.t.toFixed(2)})${L.length > 1 ? `, y ${L.length - 1} más en t=${L.slice(1).map((o) => o.t.toFixed(1)).join(', ')}` : ''}`); }
-      planosOrden++;
+      for (const tipo of ['ENCIMA', 'TAPADA', 'PIES', 'LUZ', 'AÑO']) { const L = malos.filter((c) => c.tipo === tipo).sort((x, y) => y.u - x.u), c = L[0]; if (c) sospechas.push(`${tipo.padEnd(7)} ${n}: ${c.txt} (t=${c.a.toFixed(1)}–${c.b.toFixed(1)}, lo peor en ${c.t.toFixed(2)})${L.length > 1 ? `, y ${L.length - 1} más en t=${L.slice(1).map((o) => o.t.toFixed(1)).join(', ')}` : ''}`); }
+      planosOrden++; if (conBases) planosBases++;
     }
     if (errores.length) sospechas.push(`ERROR   ${id}: ${errores.join(' | ')}`);
   }
@@ -283,5 +299,5 @@ if (comprobar) {
   console.log(sospechas.length ? sospechas.join('\n') : 'ninguna sospecha');
   console.log(`${firmas.length} planos comprobados, ${sospechas.length} sospechas (umbrales: liso ${UMB.liso} % o mancha ${UMB.mancha}, quieto ${UMB.quieto} %, atom ${UMB.atom}, repite ${UMB.repite})`);
 }
-if (orden) { console.log(sospechas.length ? sospechas.join('\n') : 'ninguna sospecha'); console.log(`${planosOrden} planos mirados cada 0,2 s, ${sospechas.length} sospechas de orden`); }
+if (orden) { console.log(sospechas.length ? sospechas.join('\n') : 'ninguna sospecha'); console.log(`${planosOrden} planos mirados cada 0,2 s, ${sospechas.length} sospechas de orden; ${planosBases} planos con cosas apuntadas con R.base${planosBases ? '' : ' (sin ellas, PIES no mira nada)'}`); }
 if (fundidos && rotos) { console.log(`${rotos} fundidos rotos`); process.exit(1); }

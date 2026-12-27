@@ -975,9 +975,14 @@ export function conChibi(R) {
     if (salto > 0) for (let i = -5; i <= 5; i++) if (Math.abs(i) > 2 - salto * 0.2) pset(x + 7 + i, suelo + 1, COL.mad1);
     // ep52: con globalThis.__actores (lo pone medir-planos --comprobar), apunta dónde queda cada actor pintado en la
     // pantalla (no en búferes aparte), para medir los que se pisan unos a otros
-    if (globalThis.__actores && R.buf === R.PANT) globalThis.__actores.push({ x: Math.round(x), suelo: Math.round(suelo - salto), yH: Math.round(yH), px: antes && globalThis.__actores.pixeles(antes, R.buf) });
+    if (globalThis.__actores && R.buf === R.PANT) globalThis.__actores.push({ x: Math.round(x), suelo: Math.round(suelo - salto), pie: Math.round(suelo), yH: Math.round(yH), px: antes && globalThis.__actores.pixeles(antes, R.buf) });
     return { cabeza: [x + 7, yH], mano: sostiene ?? [dir > 0 ? x + 15 : x, yH - 4] };
   };
+
+  // R.base(x0, y0, x1, y1, nombre): una cosa del decorado que se apoya en el suelo (cesta, pedestal, puesto, mesa): su caja,
+  // con y1 donde pisa. No pinta nada: es para que medir-planos --orden avise de quien pisa más atrás y sale por delante (desde
+  // el 62). Se llama en cada fotograma, fuera de lo que va en búfer, y no para lo que se pisa o se ocupa (tronos, escalones)
+  R.base = (x0, y0, x1, y1, nombre = 'una cosa') => { globalThis.__actores?.bases?.push([Math.min(x0, x1), Math.min(y0, y1), Math.max(x0, x1), Math.max(y0, y1), nombre]); };
 
   // un busto del público en (x, y) = esquina de arriba; t para parpadear; o.rie, o.saluda
   const busto = (tipo, pal, x, y, t, o = {}) => {

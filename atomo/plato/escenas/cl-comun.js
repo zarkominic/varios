@@ -252,9 +252,17 @@ export function deshacer(R, pinta, t, u = 0) {
 //     una red a secar (x 92–140), huellas y gaviotas; suelo 156, libre x 70–256. 'cerca': a ras de agua: la espuma sube y se retira
 //     (y 142–151), el pedazo de fuste acanalado (x 214–250, y 114–156) y el capitel caído (x 256–294, y 138–157), un cangrejo que
 //     cruza y la ciudad de hoy en la bruma, con sus coches; suelo 160, libre x 36–204.
+// BASES: las cosas que se apoyan en el suelo de cada vista, [x0, y0, x1, y1 (donde pisa), nombre], para el aviso PIES de
+// medir-planos --orden. No pintan nada
+const BASES = {
+  'puerto calle general': [[0, 90, 46, 155, 'el puesto de fruta']],
+  'puerto bahia cerca': [[163, 142, 182, 154, 'la cesta de peces'], [185, 143, 203, 155, 'la cesta de púrpura'], [204, 134, 213, 154, 'el ánfora suelta'], [271, 133, 293, 157, 'los sacos'], [292, 131, 319, 162, 'las ánforas']],
+  'camara entrada cerca': [[4, 118, 48, 155, 'la esfinge']],
+};
+const apunta = (R, v) => { for (const b of BASES[v] ?? []) R.base(...b); };
 export function puerto(R, t, o = {}) {
   const enc = b_VISTAS[o.encuadre] ? o.encuadre : 'terraza', cam = o.camara === 'cerca' ? 'cerca' : 'general';
-  const g = b_VISTAS[enc][cam](R, t, o); R.recorte(null);
+  const g = b_VISTAS[enc][cam](R, t, o); R.recorte(null); apunta(R, `puerto ${enc} ${cam}`);
   return { encuadre: enc, camara: cam, ...g };
 }
 const V_PUERTO = { terraza: { general: { col: ['#4a9ecc', '#ece4d4'], geo: { suelo: 158 } }, cerca: { col: ['#ece4d4', '#2a72a8'], geo: { suelo: 150 } } },
@@ -300,7 +308,7 @@ export function puertoDelante(R, t, o = {}) {
 //     o.carta 0–1: se escribe con rayitas (0–0,5), se dobla en tres (0,5–0,7), cae la cera (0,7–0,85) y se aprieta el sello (0,85–1);
 //     devuelve paso, pluma: [x, y], escribe (el sitio de la reina) y papiro (x 137–175, y 118–146). El brazo sale solo mientras 0 < carta < 1; o.mano false lo quita y o.mano '#hex' es la manga.
 // camaraDelante(R, t, o): lo que tapa a los personajes, con LAS MISMAS opciones y después de ellos (en 'entrada' no pinta nada).
-export function camara(R, t, o = {}) { const [enc, cam] = c_iVista(o); return { encuadre: enc, camara: cam, ...C_ISALAS[enc][cam][0](R, t, o) }; }
+export function camara(R, t, o = {}) { const [enc, cam] = c_iVista(o); apunta(R, `camara ${enc} ${cam}`); return { encuadre: enc, camara: cam, ...C_ISALAS[enc][cam][0](R, t, o) }; }
 const V_CAMARA = { tesoro: { general: { col: ['#6e5434', '#a88654'], geo: { suelo: 156 } }, cerca: { col: ['#5a3820', '#a8741e'], geo: { suelo: 154 } } },
   entrada: { general: { col: ['#7e6e60', '#a88654'], geo: { suelo: 158 } }, cerca: { col: ['#4a9ecc', '#7e6e60'], geo: { suelo: 158 } } },
   ventana: { general: { col: ['#7e6e60', '#f08a6a'], geo: { suelo: 156 } }, cerca: { col: ['#6e5434', '#8a3a28'], geo: { suelo: 158 } } },
