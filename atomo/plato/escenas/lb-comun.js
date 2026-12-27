@@ -8779,17 +8779,22 @@ function b_shaduf(R, x, y, t, agua) {
   b_gente(R, bx + 10, y, 18, t, 3, { anda: false, dir: -1, torso: true, ropa: b_ROPA[0] }); R.linea(bx + 8, y - 11, bx + 1, Math.min(by - 8, y - 9), b_PIEL[0]); R.linea(bx + 8, y - 10, bx + 1, Math.min(by - 7, y - 8), b_PIEL[2]); return bx;
 }
 
+// arena lejana en lo que un fondo dejó sin pintar entre dos alturas (y0–y1)
+function b_relleno(R, y0, y1) { for (let y = y0; y <= y1; y++) for (let x = 0; x < 320; x++) if (R.pget(x, y) === b_VACIO) R.pset(x, y, b_tono(b_P.arena, 0.62 + (b_ruido(x / 24, y / 3, 726) - 0.5) * 0.4, x, y)); }
+
 function b_gizaFondo(R) {
   b_lomas(R, 86, 9, 12, b_P.arena.map((c) => b_mez(c, hex('#c8e4e8'), 0.42)), { v: 0.66, w: 58 }); b_lomas(R, 97, 9, 5, b_P.arena, { v: 0.62, w: 74 });
   const pir = (cx, base, w, al) => { for (let j = 0; j < 9; j++) for (let i = 0; i < w * 0.75 - j * 5; i++) b_tinte(R, Math.round(cx + w * 0.16 + i), base - 1 - Math.round(j * 0.7), b_P.sombra, 0.12); piramideBlanca(R, cx, base, w, al); };
   pir(64, 94, 50, 32); pir(140, 97, 104, 66); pir(232, 99, 116, 72);
   for (const [x, b, w] of [[34, 96, 12], [22, 97, 10], [286, 100, 14], [300, 101, 12]]) piramideBlanca(R, x, b, w, Math.round(w * 0.6));   // las de las reinas
+  b_relleno(R, 85, 100);   // sin esto, entre el horizonte y la meseta quedaba una franja negra
   // la meseta: arena con su roca y las calzadas que bajan
   for (let y = 94; y < 114; y++) for (let x = 0; x < 320; x++) { const c = R.pget(x, y), e = 97 + b_ruido(x / 22, 4, 725) * 4; if (y < e && c !== b_VACIO) continue; if (y < e) continue; const n = b_ruido(x / 16, y / 4, 726), gr = y - 102 - b_ruido(x / 30, 9, 727) * 5; R.pset(x, y, gr > 0 ? b_tono(b_P.campo, 0.42 + n * 0.4 - ((x + y * 3) % 7 < 2 ? 0.14 : 0) - (Math.floor((x - y * 1.6) / 26) % 3 === 0 ? 0.12 : 0), x, y) : b_tono(b_P.arena, 0.56 + (n - 0.5) * 0.6 + (y - e < 1.4 ? 0.2 : 0), x, y)); }
   for (const [x0, x1] of [[150, 134], [240, 214]]) for (let y = 98; y < 109; y++) { const u = (y - 98) / 11, x = Math.round(lerp(x0, x1, u)); for (let i = -1; i <= 1 + u; i++) R.pset(x + i, y, i === -1 ? b_P.piedra[5] : i > u ? b_P.piedra[1] : b_P.piedra[4]); } for (const [x, w] of [[130, 12], [208, 14]]) for (let j = 0; j < 6; j++) for (let i = 0; i < w; i++) R.pset(x + i - 2, 111 - j, i === w - 1 ? b_P.sombraP[1] : j === 5 ? b_P.piedra[5] : j === 4 ? b_P.piedra[3] : i < 2 || i > w - 4 || i % 3 === 0 ? b_P.piedra[4] : b_P.sombraP[0]);
   // el pueblito de adobe con sus toldos y sus parras
   for (const [x, y, w, a, p, to] of [[4, 113, 15, 9, 0.3, 0], [23, 114, 12, 13, 0.5, 2], [40, 113, 17, 8, 0.2, 0], [62, 115, 14, 11, 0.4, 1], [82, 114, 11, 8, 0.3, 0], [268, 113, 13, 9, 0.4, 0], [286, 115, 17, 11, 0.3, 3], [308, 114, 12, 8, 0.3, 0]]) { b_sombra(R, x + w * 0.7, y, w * 0.7, 1.6, 0.35); b_casa(R, x, y, w, a, { puerta: p, toldo: to }); }
   for (const [x, y, r] of [[58, 115, 5], [100, 115, 6], [116, 114, 4], [176, 114, 5], [190, 115, 7], [262, 115, 5], [252, 114, 4]]) b_copa(R, x, y - 3, r, r * 0.7, x, b_P.hoja);
+  b_relleno(R, 113, 116);   // la orilla
 }
 
 const b_NILO = [116, 146];
@@ -8819,7 +8824,7 @@ function b_gizaCerca(R, t, o) {
   bandada(R, t, { tipo: 'ibis', n: 5, y: 58, cada: 11, v: 18 });
   b_capa(R, 'gizaCerca', () => {
     b_lomas(R, 132, 9, 21, b_P.arena.map((c) => b_mez(c, hex('#d0e8e8'), 0.38)), { v: 0.66, x1: 150 }); piramideBlanca(R, 30, 132, 58, 36);
-    piramideBlanca(R, 316, 142, 520, 336);
+    b_relleno(R, 130, 142); piramideBlanca(R, 316, 142, 520, 336);
     // lo que tiene de cerca una cara de sesenta siglos menos: la luz que cae, manchas, desconchados, sillares de otro tono y polvo en las juntas
     const esq = (y) => 316 - (y - (142 - 336)) / 336 * 260, al = 15; for (let y = 0; y < 142; y++) for (let x = Math.max(0, Math.round(esq(y))); x < 320; x++) { const f = Math.floor((y + 200) / al), i = Math.floor((x + (f & 1) * 15) / 30), n = b_ruido(x / 26, y / 18, 730), fx = (x + (f & 1) * 15) / 30 - i, fy = (y + 200) / al - f, tono = h(i, f, 731), at = x > 272 && y < 48 ? 0.5 : 1;
       if (tono > 0.7) b_tinte(R, x, y, b_P.dorada[4], 0.3 * at); else if (tono < 0.22) b_tinte(R, x, y, b_P.piedra[3], 0.3 * at); if (n > 0.66) b_tinte(R, x, y, b_P.arena[4], 0.24 * at); if (fy > 0.84 && fy < 0.93) b_tinte(R, x, y, b_P.piedra[2], 0.26 * at); if (fx > 0.94 && h(i, f, 732) > 0.4) b_tinte(R, x, y, b_P.piedra[2], 0.4 * at); if (h(i, f, 733) > 0.86 && Math.hypot((fx - 0.9) * 2, fy - 0.9) < 0.34) b_tinte(R, x, y, b_P.piedra[1], 0.6 * at); }

@@ -19,6 +19,40 @@ Personajes ELENCO_LB: Heródoto herodotoRolloLB de viaje, herodotoLamparaLB en l
 deCordier2025LB en 2025.
 NADA MORBOSO: sarcófagos vacíos; de los reyes enterrados, estatuas de piedra dormidas; a nadie le pasa nada. Lo que nadie ha encontrado lleva T.sueno_.
 
+## AJUSTES CON LA VOZ REAL (27/12/2026, 17:50) — MANDAN SOBRE LAS LÍNEAS DE ABAJO
+Los tiempos son segundos de la escena, medidos con la voz inglesa ya hecha (linea.json): escríbelos como en('marca', fracción). Lo que no se nombra corta
+donde empieza su frase. Ningún plano por encima de 7,2 s ni por debajo de 3,5 s.
+- lb-gancho: 3 empieza en «almost 2,500 years ago» (~10,9), no en «writing». 7 empieza en «and what you find there today» (~31,8).
+- lb-patios: 8 empieza en «more rooms and another courtyard» (~34,2). 1 (mapa/egipto) va con año null: el mapa enseña El Cairo de hoy, y la cartela ya dijo 450 BC;
+  la barra con −450 empieza en el 2.
+- lb-guardias: 2 empieza en «to see the ones below» (~6,7); 3, en «the kings who had built it» (~13,0).
+- lb-pastel: 2 empieza en «named Strabo» (~7,1: la barca toca el muelle y corta al cocodrilo). 7 empieza en «over there, caught it» (~29,8). 11 (azotea) empieza en
+  «so nobody built it to get people lost» (50,2), y el 10 (ofrendas) llega hasta ahí.
+- lb-petrie: 8 empieza en «as tall as a person that went on» (~41,3); 9, en «and when he said that people had made it» (45,3).
+- lb-base: 2 empieza en «that's how Petrie confirmed» (~5,1). 6 (la mano y la astilla) empieza en «what fell to the ground» (~26,1); el 5 (cincel) llega hasta ahí.
+- lb-cantera: 2 empieza en 7,1; 8 (la carretilla de Atom) empieza en «went to the labyrinth for it» (~35,8).
+- lb-tunel: 5 lleva «There was only room for one man, and three times a day Petrie himself» (20,6 → ~24,9) y 6 empieza en «went in to put up boards» (~24,9). 9 llega hasta
+  «peering through the gap» y 10 empieza en «saw two sarcophagi» (43,3). 11 empieza en 48,0.
+- lb-trampas son CINCO planos: 1 corte (0 → 6,7) · 2 cuarto (6,7 → 10,4) · 3 pozos (10,4 → ~13,9) · 4 pasillo/cerca (~13,9 → 18,3: quitan la última piedra que tapaba
+  el fondo y detrás hay una pared; se miran los tres) · 5 lodo (18,3 → fin). pasillo/general no se usa.
+- lb-radar: 2 empieza en 7,1 (acabando «2008»). 4 (la tapa) empieza en «According to him» (17,2) y llega a ~23,9; 5 (los cuartos) empieza en «farther down» (~23,9).
+  10 empieza en «about a metal object» (~50,0).
+- lb-formas son CINCO planos: 5 (dosCosas) lleva «and to know if it's a room… somebody has to dig» (23,9 → fin): Atom entra con una pala más grande que él cuando la voz dice
+  «dig». hoy/estacas/cerca no se usa.
+- lb-hoy: 2 empieza en ~7,1. 4 empieza en «of stone, and nobody» (~18,9). 5 (la bomba) lleva «and there's also the problem of the water, which came up to Petrie's waist»
+  (22,7 → ~27,1) y 6 (la entrada) empieza en «and now covers even the entrance» (~27,1).
+- lb-cierre, en este orden: 1 guardias (0 → ~6,7) · 2 resto (~6,7 → 11,8) · 3 la puerta (11,8 → ~15,9) · 4 guardias con o.arena (~15,9 → ~20,1) · 5 hoy/atardecer: Atom ve
+  asomar la punta del hilo rojo, jala, se tensa y alguien jala desde abajo (~20,1 → 23,9: «people forgot the way down. So what do you think is down there?») · 6 (final) debajo/tres:
+  el hilo rojo baja desde la arena hasta lo oscuro entre los huecos, que se encienden en «tombs», «crocodiles» y «water»; al acabar la voz, el hilo da dos tirones (remate del gag 6).
+
+## AVISOS DE LOS DECORADOS PARA QUIEN COMPONE
+- T.h_gatea para gatear en la pirámide; T.a_contraluz para los guardias de 'paso' cerca; T.c_columnaOvillo, T.c_vara, T.c_ofrenda (patios y templo); T.e_huevo, T.e_mangosta,
+  T.e_bronce (heracleopolis); T.g_enMano, T.m_folio, T.m_trapo. Sus firmas, en la cabecera de su grupo.
+- escalera/paso: detrás de Atom (x 278–318, y 4–44) hay columnas pintadas: no pongas nada más ahí. patios/arena, igual.
+- debajo/reyes: a Heródoto o a quien camine, en x 180–186. siglos de cantera: baja deprisa entre queda 0,3 y 0,1.
+- heracleopolis/ribera: pasa o.para de 0 a 1 en 0,3–0,5 s. inserto/bandeja y astilla: el brazo, poco rato y con codo.
+- hawara/zanja/cerca y hawara/visitas: la astilla en la mano, alta y sobre algo oscuro, o no se ve.
+
 ## lb-gancho (8) · frases 1–3 · sin cartela
 1 «Under Egypt's lost labyrinth there was a floor…» escalera/gran/general · PRIMER PLANO = LA MINIATURA desde el fotograma 0: Heródoto ENORME (figura() ×4) con la lámpara a la izquierda, la escalera gigantesca que baja a lo oscuro; la luz baja por los escalones, abajo algo se mueve; en «refused» dos lanzas se cruzan delante · null · → acercar a la oscuridad
 2 «The one who told us was Herodotus…» fuera/giza/general · Heródoto camina con su rollo por el camino del Nilo, las pirámides detrás; lo adelanta un burro cargado · −450 · → recorrer con él

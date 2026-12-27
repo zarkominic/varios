@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ep62 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// LB-MINIATURA · ep62. Una sola idea, la del primer plano del vídeo: Heródoto enorme, con su lámpara, ante la escalera gigantesca que
+// baja a lo oscuro del laberinto; las dos lanzas de los guardias se cruzan delante y le cierran el paso.
+import * as T from '/atomo/plato/escenas/lb-comun.js';
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+import { fondoZoom, grande, tinta } from '/atomo/plato/escenas/mini-grande.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+R.recorteTodo?.(true);
+const Q = new URLSearchParams(location.search), V = Q.get('v') ?? 'a';
+const dibujar = (t) => {
+  const o = { encuadre: 'gran', luz: 0.55, lampara: [128, 118], sombra: 0, figura: null, cruce: V === 'b' ? 0 : 1 };
+  fondoZoom(R, () => { T.escalera(R, t, o); T.escaleraDelante(R, t, o); }, { cx: 208, cy: 96, s: 1.18, tinte: '#1c2c66', f: 0.08, oscuro: 0 });
+  // lo oscuro de abajo, más azul y más hondo que el resto
+  tinta(R, (x, y) => { const d = Math.hypot((x - 205) / 62, (y - 62) / 52); return d < 1 ? ['#1a3c9c', (1 - d) * 0.42] : null; });
+  halo(R, 134, 104, 74, 74, '#ffc860', 0.6);
+  grande(R, EL.herodotoLamparaLB, -4, 208, t, { dir: 1, sorpresa: true, parpadea: false }, 8, { canto: '#fff0c8', luz: '#ffc868', dirLuz: 1, f: 0.4 });
+  grado(R, { cx: 175, cy: 92, rx: 215, ry: 130, desde: 0.66, max: 0.5 });
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>

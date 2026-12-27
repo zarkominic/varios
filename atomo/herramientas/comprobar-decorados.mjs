@@ -23,7 +23,7 @@ const args = process.argv.slice(2), ih = args.indexOf('--hoja'), hoja = ih >= 0 
 const [pref, listaRuta] = args.filter((a, i) => !a.startsWith('--') && i !== ih + 1);
 if (!pref || !listaRuta) { console.error('uso: comprobar-decorados.mjs <pref> <lista.json> [--hoja carpeta]'); process.exit(1); }
 const lista = JSON.parse(fs.readFileSync(listaRuta, 'utf8'));
-const pagina = `atomo/plato/escenas/_comprobar-${pref}.html`;
+const pagina = `atomo/plato/escenas/_comprobar-${pref}-${process.pid}.html`;   // con el número de proceso (62): varias a la vez, con la lista partida, no se pisan la página
 const marcas = JSON.parse(fs.readFileSync(fs.readdirSync(path.join(raiz, 'atomo/plato/escenas')).filter((f) => /^marcas-ep\d+\.json$/.test(f)).map((f) => path.join(raiz, 'atomo/plato/escenas', f)).sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs)[0], 'utf8'));
 const unaEscena = Object.keys(marcas).find((k) => k.startsWith(pref + '-')) ?? Object.keys(marcas)[0];
 fs.writeFileSync(path.join(raiz, pagina), `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block;position:fixed;inset:0}</style></head><body><canvas id="lienzo"></canvas>
