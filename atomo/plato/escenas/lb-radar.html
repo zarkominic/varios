@@ -139,23 +139,13 @@ const p4 = (t) => {
 };
 
 // ── 5 ── los muros gruesos, los cuartos cerrados y la casa de tres pisos boca abajo
-const TIE = R.nuevo(), pul5 = [a(0.7755), a(0.8035), a(0.8345), a(0.8595)];
-{ // la tierra que tapa el hueco hasta que hace falta: capas, vetas y piedras
-  const prev = R.usar(TIE); TIE.fill(0); const r0 = H('#6a4424', '#8a5c30', '#a87840', '#c49454'), r1 = H('#4a3024', '#64422e', '#7e563a', '#966a48'), r2 = H('#2e2026', '#40302e', '#54403a', '#6a5248'), nv = (u, v) => { const i = Math.floor(u), j = Math.floor(v), p = u - i, q = v - j, P = p * p * (3 - 2 * p), Q = q * q * (3 - 2 * q); return lerp(lerp(hs(i, j, 21), hs(i + 1, j, 21), P), lerp(hs(i, j + 1, 21), hs(i + 1, j + 1, 21), P), Q); };
-  for (let y = 28; y < 167; y++) for (let x = 13; x < 110; x++) { const w = 1.4 * Math.sin(y * 0.2) + (y > 158 ? (y - 158) * 0.9 : 0); if (x < 16 + w || x > 107 - w) continue; const yy = y + (nv(x / 14, 3) - 0.5) * 9, rr = yy < 50 ? r0 : yy < 108 ? r1 : r2, veta = Math.sin(yy * 0.42 + nv(x / 22, y / 12) * 5); R.pset(x, y, ton(rr, 1.3 + (nv(x / 9, y / 4) - 0.5) * 2.2 + veta * 0.45 + (hs(x, y, 22) - 0.5) * 0.5, x, y)); }
-  for (let k = 0; k < 34; k++) { const x = Math.round(24 + hs(k, 23) * 74), y = Math.round(38 + hs(k, 24) * 118), w = 4 + Math.floor(hs(k, 25) * 4), h1 = 2 + Math.floor(hs(k, 26) * 2), q = y < 50 ? H('#7a5a38', '#b08a58', '#dcb880') : y < 108 ? H('#5a4a48', '#8a7a74', '#b8a89c') : H('#443a48', '#6a5e6e', '#9488a0'); R.rect(x + 1, y + h1 + 1, x + w, y + h1 + 1, hex('#241a20')); R.rect(x, y + 1, x + w, y + h1, q[1]); R.rect(x + 1, y, x + w - 1, y, q[2]); R.pset(x, y + 1, q[2]); R.rect(x + 1, y + h1, x + w, y + h1, q[0]); R.rect(x + w, y + 1, x + w, y + h1, q[0]); }
-  R.usar(prev);
-}
+const pul5 = [a(0.7755), a(0.8035), a(0.8345), a(0.8595)];
 // el aparato en pequeño, arriba: naranja, con la antena y la pantallita
 const carro5 = (x, y, t, dir) => { x = Math.round(x); const p = (i, j, k, l, c) => R.rect(x + (dir > 0 ? i : -k), y + j, x + (dir > 0 ? k : -i), y + l, c); p(-9, -10, 9, -3, K); p(-8, -9, 8, -4, hex('#e86a1e')); p(-8, -9, 8, -9, hex('#ffa24a')); p(-8, -4, 8, -4, hex('#a8420e')); p(-3, -7, 4, -6, hex('#3a3a4c')); p(-13, -13, -8, -8, K); p(-12, -12, -9, -9, hex('#123a40')); p(-12, -10 - (Math.floor(t * 6) % 2), -9, -10 - (Math.floor(t * 6) % 2), hex('#7af0e0')); p(2, -14, 2, -11, K); p(-1, -16, 5, -14, K); p(0, -15, 4, -15, hex('#e8ecf4')); for (const c of [-6, 6]) { p(c - 3, -4, c + 3, 0, K); p(c - 2, -5, c + 2, 1, K); p(c - 1, -3, c + 1, -1, hex('#8a90a0')); const f = Math.floor(t * 9) % 2; p(c, f ? -3 : -2, c, f ? -1 : -2, hex('#e8ecf4')); } };
 const luz5 = [a(0.7935), a(0.878)], baja5 = a(0.8895), fondo5 = a(0.9415), pisos5 = [a(0.9445), a(0.9565), a(0.9685)];
 const p5 = (t) => {
   const u = tramo(t, baja5, fondo5), O = { encuadre: 'cuartos', cuelga: u, enciende: lin(t, luz5[0], luz5[1]) };
   T.debajo(R, t, O);
-  // al principio es tierra maciza: el aparato cruza por arriba y sus ondas bajan y llegan a los muros; luego se abre el hueco
-  const B = R.buf, fr5 = 28 + lin(t, baja5 - 0.3, baja5 + 0.85) * 142;
-  if (fr5 < 168) { for (let y = 28; y < 167; y++) for (let x = 13; x < 110; x++) { const c = TIE[y * 320 + x]; if (!c || y < fr5 + (fr5 > 28 ? Math.sin(x * 0.5) * 2 + hs(x >> 2, 3) * 7 - 4 : 0)) continue; R.pset(x, y, c); if (fr5 > 28 && y < fr5 + Math.sin(x * 0.5) * 2 + hs(x >> 2, 3) * 7 - 2) R.pset(x, y, hex('#c89c68')); }
-    if (fr5 > 29) for (let k = 0; k < 22; k++) { const q = (t * 1.7 + hs(k, 31)) % 1, x = 22 + hs(k, 32) * 80, y = fr5 - 18 + q * 26 + hs(k, 33) * 5; if (y > 29 && y < 164) { const m = hs(k, 34) > 0.6 ? 2 : 1; R.rect(x, y, x + m + 1, y + m + 1, hex('#241a20')); R.rect(x, y, x + m, y + m, hs(k, 35) > 0.5 ? hex('#b48a5a') : hex('#9a8a84')); R.pset(x, y, hex('#dcc098')); } } }
   const ida = lin(t, P5 - 0.3, a(0.862)), sale = lin(t, a(0.866), a(0.884)), xC = lerp(20, 90, ida) - sale * sale * 130;
   pul5.forEach((q, k) => { const w = (t - q) / 1.25; if (w <= 0 || w >= 1) return; const cx = lerp(20, 90, lin(q, P5 - 0.3, a(0.862))), rad = 6 + w * 190; for (let j = 0; j < 3; j++) { const rr = rad - j * 9; if (rr < 5) continue; const n = Math.ceil(rr * 2.4); for (let i = 0; i <= n; i++) { const an = Math.PI * (0.06 + 0.88 * i / n), X = Math.round(cx + Math.cos(an) * rr), Y = Math.round(29 + Math.sin(an) * rr); if (X < 10 || X > 312 || Y < 30 || Y > 167) continue; const f = (1 - w) * (1 - j * 0.28) * (X > 120 ? 0.55 : 1); R.pset(X, Y, mz(R.pget(X, Y), C.luz, f)); if (Y > 31) R.pset(X, Y - 1, mz(R.pget(X, Y - 1), C.luz, f * 0.45)); } } });
   if (xC > -16) { if (pul5.some((q) => t > q && t < q + 0.2)) brillo(xC, 28, 11, C.luz, 0.7); carro5(xC, 26, t, 1); }

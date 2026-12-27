@@ -201,8 +201,6 @@ const cabezaAbajo = (x, y, t, osc, o) => {
 const PISO = [[-14, 172], [40, 169], [96, 172], [150, 169], [177, 165]], CX = 191, S8 = 1.5;
 const p8 = (t) => {
   const o = { encuadre: 'patio', camara: 'cerca' }; T.patios(R, t, o);
-  // la penumbra del techo, más honda a la izquierda: ahí va el año
-  for (let y = 13; y <= 23; y++) for (let x = 0; x < 150; x++) R.pset(x, y, mz(R.pget(x, y), hex('#141a38'), 0.66 * clamp((150 - x) / 70) * (y > 21 ? 0.5 : 1)));
   // Heródoto, por detrás: sale de una puerta, cruza boquiabierto, entra por otra… y vuelve a salir por la de al lado
   const porPuerta = (cx, u, dir, dib) => { R.recorte([cx - 10, 97, cx + 10, 142]); dib(cx - 7 - dir * (1 - u) * 20); R.recorte(null); };
   const h1 = camino(t, [[P8 + 0.25, 42, 141], [P8 + 0.6, 56, 146], [cruza - 0.3, 238, 146], [cruza, 254, 142]]), ob = { dir: 1, sorpresa: true };
