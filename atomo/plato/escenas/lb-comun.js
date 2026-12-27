@@ -64,6 +64,7 @@ const { conChibi, ELENCO_CHIBI, tela } = CHIBI;
 // el reparto por su nombre (ELENCO_CHIBI lo pisan las uniones posteriores: lo aprendido en el 43)
 export const LB = CHIBI.ELENCO_LB ?? {};
 export { primerT, cielo, arbol, bandada, viento, gato, mano, brazo, silla, visto, tinte, motas, fugaz, halcon, tela, ELENCO_CHIBI, AT };
+export { f_burro as burro, g_burro as burroViaje };   // los dos burros, para las escenas: burro(R, x, suelo, t, { s, dir, anda, carga: 'bloques' | 'vacio' }) y burroViaje(R, x, suelo, t, { dir, anda, carga: 'cajas' | 'baul' | 'tienda' | 'cestas' | 'silla' }): sus cabeceras, en f_burro y g_burro
 
 const pal = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, hex(v)]));
 export const C = {

@@ -48,6 +48,7 @@ donde empieza su frase. Ningún plano por encima de 7,2 s ni por debajo de 3,5 s
 ## AVISOS DE LOS DECORADOS PARA QUIEN COMPONE
 - T.h_gatea para gatear en la pirámide; T.a_contraluz para los guardias de 'paso' cerca; T.c_columnaOvillo, T.c_vara, T.c_ofrenda (patios y templo); T.e_huevo, T.e_mangosta,
   T.e_bronce (heracleopolis); T.g_enMano, T.m_folio, T.m_trapo. Sus firmas, en la cabecera de su grupo.
+- Burros: T.burroViaje (a la escala de los chibis; con carga 'silla' para montar, 'cajas', 'cestas'…; x = la grupa) y T.burro. No dibujes otro.
 - escalera/paso: detrás de Atom (x 278–318, y 4–44) hay columnas pintadas: no pongas nada más ahí. patios/arena, igual.
 - debajo/reyes: a Heródoto o a quien camine, en x 180–186. siglos de cantera: baja deprisa entre queda 0,3 y 0,1.
 - heracleopolis/ribera: pasa o.para de 0 a 1 en 0,3–0,5 s. inserto/bandeja y astilla: el brazo, poco rato y con codo.
