@@ -16,7 +16,8 @@
 //    alemanes, en sepia, señalan las paredes y el plano; Petrie entra en color, mira el plano y dice que no con la cabeza;
 // 5. (1888) toca a la vez las dos paredes del cuartito, saca la olla y la huele; los obreros se miran: «unusual»;  6. (1888) pasa de largo ante
 //    la estatuilla dorada, un obrero tira una cesta de tiestos al montón y Petrie recoge uno;  7. (1888) baja a la zanja, pica tres veces y con
-//    «little stones» se le viene encima la lluvia de piedritas; levanta una;  8. (1888) la capa cortada, igual de alta que Petrie (la tabla del
+//    «little stones» se le viene encima la lluvia de piedritas, que salen de la pared (queda la mella), ruedan y se apilan en un montículo
+//    con el hierro del pico asomando y la cesta que sube llena; levanta una;  8. (1888) la capa cortada, igual de alta que Petrie (la tabla del
 //    muchacho le toca el sombrero), y los jalones con banderín que se plantan hasta el horizonte;  9. (1888) enseña la astilla a las visitas,
 //    que golpean la alfombra con el bastón y se ríen.
 import * as T from '/atomo/plato/escenas/lb-comun.js';
@@ -167,24 +168,72 @@ const pico = ([mx, my], an, d) => {
   for (const s of [-1, 1]) { const q = (u, v) => { const [x, y] = P(u, v); return [x + 1, y + 1]; }; for (const [u0, v0, u1, v1, g] of [[15, 0, 13, s * 5, 3], [13, s * 5, 9, s * 9, 2]]) for (let k = 0; k <= 16; k++) { const [x, y] = q(lerp(u0, u1, k / 16), lerp(v0, v1, k / 16)); for (let i = 0; i < g; i++) for (let j = 0; j < g; j++) R.pset(x + i, y + j, i + j === 0 ? hex('#eef2f6') : hex('#8a94a4')); } }
   for (let k = 0; k <= 30; k++) { const [x, y] = P(lerp(-5, 12, k / 30), 0); R.pset(x + 1, y + 1, MAD[2]); R.pset(x + 2, y + 1, MAD[2]); R.pset(x + 1, y + 2, MAD[1]); R.pset(x + 2, y + 2, MAD[1]); }
 };
+// una piedrita de la capa blanca, de ancho w y girada an, sin contorno: la luz viene siempre de arriba a la izquierda (cara clara, media y en sombra, con
+// el filo de abajo más oscuro). Con «borde», solo la silueta un píxel más grande: el montículo la pinta primero, para que haya un único borde exterior
+const piedrita = (x, y, w, an, k, borde, so = 0) => {
+  if (w < 4) { x = bi(x); y = bi(y); if (borde) { for (let j = -2; j < 2; j++) for (let i = -1; i < 4; i++) R.pset(x + i, y + j, borde); return; } for (let i = 0; i < 3; i++) { if (i < 2) R.pset(x + i, y - 1, BLANCA[4]); R.pset(x + i, y, BLANCA[i < 1 ? 3 : i < 2 ? 2 : 1]); } return; }
+  const c = Math.cos(an), q = Math.sin(an), G = [[-0.52, 0.1], [-0.4 + az(k, 1) * 0.16, -0.24], [-0.02 + az(k, 2) * 0.16, -0.33], [0.36 + az(k, 3) * 0.1, -0.2], [0.52, 0.06], [0.3 + az(k, 4) * 0.12, 0.3], [-0.34 + az(k, 5) * 0.1, 0.29]].map(([u, v]) => [x + (u * c - v * q) * w, y + (u * q + v * c) * w]);
+  if (borde) { for (const [i, j] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) R.poligono(G.map(([a, b]) => [a + i, b + j]), borde); return; }
+  R.poligono(G, (i, j) => { const v = ((i - x) * 0.42 + (j - y) * 1.15) / w + (az(i >> 1, j, k) - 0.5) * 0.07 + so; return BLANCA[v > 0.3 ? 0 : v > 0.14 ? 1 : v > 0.05 ? 2 : v > -0.09 ? 3 : 4]; });
+};
+// EL MONTÍCULO: un talud contra la pared derecha (de x 158 a 200, cima en 187, 21 px de alto, base en y 155). Cada piedra tiene su sitio: se pintan
+// de arriba abajo (la de abajo tapa a la de encima) y llegan de abajo arriba
+const BASE7 = 155, alto7 = (x) => (x < 187 ? 21 * cl((x - 157) / 30) ** 1.15 : 21 - (x - 187) * 0.5), pared7 = (y) => 206.5 - (y - 88) * 0.1, FILO7 = mez(K, BLANCA[0], 0.3);
+const PILA = [];
+// los sitios, al azar pero sin pisarse (así no salen hiladas): las del borde siguen el perfil del talud; las de dentro lo rellenan
+for (let n = 0; n < 900; n++) { const b0 = n < 90, x = 160 + az(n, 1, 7) * 37, h = b0 ? alto7(x) : az(n, 2, 7) * alto7(x), y = BASE7 - 2 - Math.max(0, h - 1.5); if (PILA.some((p) => ((p.x - x) / 1.45) ** 2 + (p.y - y) ** 2 < 14)) continue;
+  const w = 6.5 + az(n, 3, 7) ** 1.6 * 5; PILA.push({ x: Math.min(x, 199 - w / 2), y, w, an: (az(n, 4, 7) - 0.5) * 1.3 + (x < 184 ? -0.25 : 0.15), k: n, h: BASE7 - y, so: (az(n, 5, 7) - 0.45) * 0.16 + (x > 190 ? 0.08 : 0) }); }
+PILA.sort((p, q) => p.h - q.h); PILA.forEach((p, n) => { const u = n / PILA.length; p.t0 = 0.62 * u ** 1.15 + az(n, 4, 7) * 0.05; p.y0 = 91 + az(n, 5, 7) * 36; p.rueda = 2 + az(n, 6, 7) * 5; }); const PINTA = [...PILA].reverse();
+// las menudas, que llenan la lluvia: caen sobre lo que ya hay apilado, botan y se cuelan entre las otras
+const MENUDAS = [...Array(34)].map((_, n) => { const t0 = 0.02 + n * 0.024, p = PILA[Math.min(PILA.length - 1, Math.floor((t0 / 0.95) * PILA.length * (0.6 + az(n, 1, 9) * 0.4)))]; return { x: p.x - 3 + az(n, 2, 9) * 4, y: p.y - 2, w: 3.6 + az(n, 3, 9) * 2.4, an: 0, k: n + 200, t0, y0: 88 + az(n, 4, 9) * 38, rueda: 3 + az(n, 5, 9) * 6 }; });
+// las que saltan más lejos y se quedan sueltas alrededor de los pies de Petrie (sin taparlos)
+const SUELTAS = [[136.5, 155.5, 5], [157, 156, 5], [153, 156, 3]].map(([x, y, w], k) => ({ x, y, w, k: k + 90, an: (az(k, 8) - 0.5) * 0.4, t0: 0.08 + k * 0.13, y0: 94 + az(k, 9) * 22, rueda: 16, lejos: true }));
+// dónde está una piedra a los e segundos: cae en parábola desde la pared, da en el montón y rueda hasta su sitio
+const cae7 = (p, e) => {
+  const ti = e - p.t0; if (ti < 0) return null; const X0 = pared7(p.y0) - 2, xl = Math.min(p.x + p.rueda, 199 - p.w / 2), dur = Math.sqrt((p.y - p.y0) / 130), q = Math.min(ti / dur, 1), re = cl((ti - dur) / (p.lejos ? 0.5 : 0.26)), giro = (p.k % 2 ? 1 : -1) * (1 - q) * 5 + (1 - re) * (1 - re) * 1.4;
+  return { x: q < 1 ? lerp(X0, xl, q) : lerp(xl, p.x, 1 - (1 - re) ** 2), y: q < 1 ? p.y0 + (p.y - p.y0) * q * q : p.y - Math.abs(Math.sin(re * Math.PI * (p.lejos ? 2 : 1))) * (p.lejos ? 7 : 4) * (1 - re * 0.6), an: p.an + giro, aire: q < 1, re };
+};
+const suelta7 = (x, y, w, an, k) => { for (let i = -bi(w / 2); i <= w / 2 + 1; i++) for (let j = 1; j < 3; j++) if (j < 2 || (i & 1)) { const X = bi(x + i + 1), Y = bi(y + j); R.pset(X, Y, mez(R.pget(X, Y), K, 0.5)); } piedrita(x, y - (w < 4 ? 0 : w * 0.2), w, an, k); };
+const monticulo = (e) => {
+  const L = []; for (const p of PINTA) { const o = cae7(p, e); if (o && !o.aire) L.push([p, o]); } if (!L.length) return;
+  // la mella que deja cada piedra en la pared la pinta mellas(); aquí, la sombra tramada, el borde único, el relleno en sombra y las piedras
+  let x0 = 999, x1 = 0; const tope = {}; for (const [p, o] of L) for (let i = bi(o.x - p.w * 0.42); i <= o.x + p.w * 0.42; i++) { tope[i] = Math.min(tope[i] ?? 999, o.y); x0 = Math.min(x0, i); x1 = Math.max(x1, i); }
+  for (let x = x0 - 3; x <= x1 + 2; x++) for (let y = BASE7 - 1; y < BASE7 + 3; y++) if (dit(x, y) < 0.8 - Math.max(0, y - BASE7) * 0.2) R.pset(x, y, mez(R.pget(x, y), K, 0.6));
+  for (const [p, o] of L) for (const [i, j] of [[0, 0], [0, -1], [-1, 0]]) piedrita(o.x + i, o.y + j, p.w, o.an, p.k, FILO7);
+  for (const i in tope) for (let y = Math.ceil(tope[i]); y < BASE7; y++) R.pset(+i, y, BLANCA[dit(+i, y) < 0.35 ? 0 : 1]);
+  for (const [p, o] of L) { piedrita(o.x, o.y - 1, p.w, o.an, p.k, null, 0.3); piedrita(o.x - 1, o.y, p.w, o.an, p.k, null, 0.36); piedrita(o.x, o.y, p.w, o.an, p.k, null, p.so); }   // la rendija oscura de cada piedra, y la piedra
+};
+// el hueco que deja en la pared cada piedra que se desprende
+const mellas = (e) => { for (const p of PILA) if (p.k % 3 === 0 && e > p.t0) { const x = pared7(p.y0) + 1, y = p.y0, w = p.w * 0.62; R.poligono([[x - w * 0.5, y - 1], [x + w * 0.1, y - w * 0.4], [x + w * 0.8, y - w * 0.2], [x + w * 0.5, y + w * 0.3], [x - w * 0.5, y + w * 0.3]], (i, j) => BLANCA[j > y + w * 0.1 ? 1 + (dit(i, j) > 0.5) : 0]); } };
+// las piedritas de cada golpe del pico: saltan hacia él, caen y se quedan en el suelo hasta que el montón las tapa
+const golpe7 = (t) => { for (let n = 0; n < 3; n++) { const e = t - cava0 - CIC * (n + 1); if (e <= 0) continue; for (let k = 0; k < 9; k++) { const vy = 30 + az(k, n, 2) * 55, fin = 150 + az(k, n, 5) * 5, dur = (vy + Math.sqrt(vy * vy + 760 * (fin - 143))) / 380, q = Math.min(e, dur), x = 180 - (14 + az(k, n) * 40) * (q + cl((e - dur) / 0.2) * 0.06), w = 3 + az(k, n, 3) * 3.4, an = (dur - q) * 14 + (az(k, n, 4) - 0.5) * 0.5; if (e < dur) piedrita(x, 143 - vy * q + 190 * q * q, w, an, k + n * 9); else suelta7(x, fin, w, an, k + n * 9); } } };
 const p7 = (t) => {
-  const O = { encuadre: 'zanja', cesta: 0.696 - 0.16 * (b(39.4) - 39.4), caen: t < lluvia ? 0.25 : 1 }, g = T.hawara(R, t, O);
+  const O = { encuadre: 'zanja', cesta: 0.696 - 0.16 * (b(39.4) - 39.4), caen: t < lluvia ? 0.25 : 0.5 }, g = T.hawara(R, t, O);
   // arriba: los dos que jalan la cuerda de la polea y el muchacho que se asoma al borde
   const tira7 = g.cesta.sube ? 1 : -1, j = Math.sin(t * 3) * 1.5; for (const [k, x, f] of [['obrero1LB', 222, 0], ['obrero2LB', 241, 1]]) { const m = act(k, x + j * tira7 + f, 63, t + f, { dir: -1, anda: true, sostiene: true }).mano; R.linea(f ? 226 : 208, f ? 52 : 60, m[0], m[1], hex('#e8d8b0')); }
   act('muchachoLB', 97, 63, t, { dir: 1, sorpresa: t > lluvia, dedo: t > lluvia + 0.3, salto: brinca(t, lluvia, lluvia + 0.5, 5, 0.5) });
   const u = li(t, P7 - 0.2, cava0 - 0.25), abajo = u >= 1;
   if (!abajo) act('petrieLB', lerp(121, 134, u), lerp(84, 150, u), t, { dir: 1, anda: true, sostiene: [lerp(121, 134, u) + 20, lerp(84, 150, u) - 14], sinSombra: true });
   else {
-    const c = (t - cava0) / CIC, f = c - Math.floor(c), pega = t < lluvia + 0.05, an = t < cava0 ? 0.3 : f < 0.62 ? lerp(0.35, -1.25, su(f / 0.62)) : lerp(-1.25, 0.35, ((f - 0.62) / 0.38) ** 2), hx = 146, atras = t > lluvia && t < coge7;
-    if (pega) { const m = act('petrieLB', hx, 151, t, { dir: 1, quieto: true, enfado: f > 0.5, sostiene: [hx + 13 + Math.cos(an) * 8, 141 + Math.sin(an) * 9] }).mano; pico(m, an, 1); }
-    else { // el pico cae al suelo; él se cubre y, cuando escampa, levanta una
-      sombra(180, 154, 9); pico([174, 151], 0.06, 1);
-      const m = act('petrieLB', hx - 4, 151, t, { dir: 1, sorpresa: atras, brazos: atras && t > lluvia + 0.12 && t < lluvia + 0.75, sonrisa: t > alza7, quieto: atras, sostiene: t > coge7 ? (t < alza7 ? [158, 150] : [161, 128]) : undefined, habla: t > alza7 && habla(t) }).mano;
+    const c = (t - cava0) / CIC, f = c - Math.floor(c), pega = t < lluvia + 0.05, an = t < cava0 ? 0.3 : f < 0.62 ? lerp(0.35, -1.25, su(f / 0.62)) : lerp(-1.25, 0.35, ((f - 0.62) / 0.38) ** 2), hx = 146, atras = t > lluvia && t < coge7, e = t - lluvia;
+    if (e > 0) mellas(e);
+    if (pega) { golpe7(t); const m = act('petrieLB', hx, 151, t, { dir: 1, quieto: true, enfado: f > 0.5, sostiene: [hx + 13 + Math.cos(an) * 8, 141 + Math.sin(an) * 9] }).mano; pico(m, an, 1); }
+    else { // el polvo, por detrás; suelta el pico, que da la vuelta en el aire, y el montón le entierra el mango (el hierro queda fuera); Petrie se cubre y, cuando escampa, levanta una
+      for (const [x, y, d] of [[192, 118, 0], [182, 142, 0.3], [172, 146, 0.4]]) polvo(x, y, li(e, d, d + 0.6), 15, ramas('#c8beb4', '#ece4d6', '#ffffff'));
+      const ca = li(e, 0.05, 0.42); sombra(184, 150, 9); pico([lerp(167, 184, ca), lerp(144, 142, ca) - Math.sin(ca * Math.PI) * 9], lerp(0.29, -2, ca), 1);
+      golpe7(t); monticulo(e);
+      // la piedra buena: cae con las demás, se queda al pie del montón y es la que él coge
+      const v = li(e, 0.3, 0.92), sube = su(li(t, alza7 - 0.22, alza7 + 0.12)); if (t <= coge7 && v > 0) T.g_enMano(R, 'astilla', lerp(200, 163, v), v < 1 ? 104 + 49 * v * v : 153 - Math.sin(li(e, 0.92, 1.1) * Math.PI) * 4, t);
+      const m = act('petrieLB', lerp(hx, hx - 4, su(li(e, 0.05, 0.2))), 151, t, { dir: 1, sorpresa: atras, brazos: atras && t > lluvia + 0.12 && t < lluvia + 0.75, sonrisa: t > alza7, quieto: atras, sostiene: t > coge7 ? [lerp(158, 160, sube) + Math.sin(sube * Math.PI), lerp(151, 127, sube)] : undefined, habla: t > alza7 && habla(t) }).mano;
       if (t > coge7) { T.g_enMano(R, 'astilla', m[0] + 5, m[1] + 1, t); if (t > alza7) brillo(m[0] + 9, m[1] - 9, 3, hex('#fff0a8')); } }
-    // cada golpe: chispa y lascas; y con «little stones», la lluvia
-    for (let n = 0; n < 3; n++) { const e = t - cava0 - CIC * (n + 1); if (e > 0 && e < 0.7) { for (let k = 0; k < 9; k++) lasca(180 - (8 + az(k, n) * 40) * e, Math.min(149 + az(k, n, 5) * 4, 143 - (30 + az(k, n, 2) * 60) * e + 190 * e * e), 3 + az(k, n, 3) * 3, k + e * 9); polvo(181, 146, e / 0.7, 9); } }
-    const e = t - lluvia; if (e > 0 && e < 2.6) for (let k = 0; k < 46; k++) { const ti = e - k * 0.018; if (ti < 0) continue; const y0 = 88 + az(k, 4) * 40, fin = 149 + az(k, 5) * 6, dur = Math.sqrt((fin - y0) / 130), v = 14 + az(k, 6) * 52, q = Math.min(ti, dur), re = cl((ti - dur) / 0.3), X = 197 - v * (q + re * 0.12), Y = y0 + 130 * q * q - Math.sin(re * Math.PI) * 6; if (X < 128) continue; lasca(X, Y, 4 + az(k, 7) * 6, k * 2 + (re < 1 ? ti * 8 : dur * 8)); }
-    if (e > 0) for (const [x, y, d] of [[190, 120, 0], [176, 150, 0.25], [160, 154, 0.35]]) polvo(x, y, li(e, d, d + 0.9), 18, ramas('#c8beb4', '#ece4d6', '#ffffff'));
+    for (let n = 0; n < 3; n++) polvo(181, 146, li(t, cava0 + CIC * (n + 1), cava0 + CIC * (n + 1) + 0.7), 9);
+    // las que van por el aire, por delante de todo; las sueltas; y las últimas, que bajan rodando por el talud
+    if (e > 0) {
+      for (const p of SUELTAS) { const o = cae7(p, e); if (o) (o.re < 1 ? piedrita : suelta7)(o.x, o.y, p.w, o.an, p.k); }
+      for (const p of MENUDAS) { const o = cae7(p, e); if (o && o.re < 0.9) piedrita(o.x, o.y, p.w, o.an, p.k); }
+      for (const p of PILA) { const o = cae7(p, e); if (o && o.aire) piedrita(o.x, o.y, p.w, o.an, p.k); }
+      for (let n = 0; n < 6; n++) { const r = li(e, 0.95 + n * 0.22, 1.65 + n * 0.22); if (r <= 0 || r >= 1) continue; const x = lerp(188, 160 + n * 2, r ** 1.4); piedrita(x, BASE7 - 3 - alto7(x) - Math.abs(Math.sin(r * 11)) * 3 * (1 - r), 4.4, r * 12, n + 60); }
+    }
   }
   T.hawaraDelante(R, t, O);
 };

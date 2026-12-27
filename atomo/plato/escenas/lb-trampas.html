@@ -16,8 +16,8 @@
 //     saca una piedra del pasillo relleno;
 //  4. (pasillo, cerca) «that they had cleared»: las últimas piedras se abren como un telón, entra la antorcha y detrás hay una losa
 //     lisa; toca dos veces y se miran los tres;
-//  5. (lodo) «lying flat in the mud»: Petrie se empuja con los dedos y los pies, apunta en la libreta, llega a la misma losa, deja
-//     la lámpara en el barro y le pone la mano con respeto.
+//  5. (lodo) «lying flat in the mud»: Petrie se empuja con los dedos y los pies, apunta en la libreta, deja la lámpara apoyada en el
+//     barro, pasa por delante de ella, llega a la misma losa y le pone la mano con respeto.
 import * as T from '/atomo/plato/escenas/lb-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 const { E, R, M } = await T.preparar('lb-trampas');
@@ -127,15 +127,27 @@ const p4 = (t) => {
 };
 
 // ── 5 ── Petrie, tumbado en el lodo: se empuja con los dedos y con la punta de los pies, apunta en la libreta, llega a la misma losa y le pone la mano
-const PASOS = [[a(0.739), 60], [a(0.7632), 82], [a(0.7713), 82], [a(0.7955), 106], [a(0.8036), 106], [a(0.8238), 126], [a(0.8702), 126], [a(0.8864), 150], [a(0.8945), 150], [a(0.9127), 176], [a(0.9207), 176], [a(0.9369), 202], [a(0.945), 202], [a(0.9611), 226], [a(0.9672), 226], [a(0.9793), 252]];
+const PASOS = [[a(0.739), 60], [a(0.7632), 82], [a(0.7713), 82], [a(0.7955), 106], [a(0.8036), 106], [a(0.8238), 126], [a(0.8702), 126], [a(0.8864), 150], [a(0.8945), 150], [a(0.9127), 176], [a(0.9207), 176], [a(0.9369), 202], [a(0.945), 202], [a(0.9665), 243], [a(0.9712), 243], [a(0.9793), 252]];
+// la lámpara apoyada en el lodo: y, la fila de su base; debajo, la sombra pegada y el reflejo de la llama; a los lados, el barro que se le sube
+const LODO = H('#8a6240', '#b08858', '#6e4c30');
+const lamparaLodo = (x, y, t) => { x = ri(x); y = ri(y); T.i_lampara(R, x, y - 2, t); for (let i = -6; i <= 6; i++) { const q = Math.abs(i); R.pset(x + i, y + 1, mz(R.pget(x + i, y + 1), K, q < 5 ? 0.62 : 0.3)); if (q > 2 && q < 6) R.pset(x + i, y, LODO[q === 5 ? 2 : 0]); if (q === 4) R.pset(x + i, y - 1, LODO[1]); if (q < 4) R.pset(x + i, y + 2, mz(R.pget(x + i, y + 2), H('#ffc060')[0], 0.25 + 0.3 * clamp(Math.sin(t * 9 + i * 1.7)))); } };
+// Petrie a rastras, entero: al estirarse, i_arrastra deja 1 o 2 px de fondo entre el pantalón y la camisa (y en los tobillos); aquí se cierran fila a fila
+const arrastra = (x, suelo, t, o) => { const X0 = ri(x) - 1, Y0 = suelo - 12, W = EL.petrieLodoLB.altoCuerpo + 4, A = []; for (let j = 0; j < 13; j++) for (let i = 0; i < W; i++) A.push(R.pget(X0 + i, Y0 + j));
+  const w = T.i_arrastra(R, EL.petrieLodoLB, x, suelo, t, o), hay = (i, j) => i >= 0 && i < W && R.pget(X0 + i, Y0 + j) !== A[j * W + i];
+  for (let j = 0; j < 13; j++) for (let i = 1; i < W - 1; i++) if (!hay(i, j) && hay(i - 1, j)) { const n = hay(i + 1, j) ? 1 : hay(i + 2, j) ? 2 : 0; for (let q = 0; q < n; q++) R.pset(X0 + i + q, Y0 + j, R.pget(X0 + i + n, Y0 + j)); }
+  return w; };
+// DEJA: en la penúltima parada posa la lámpara en el barro; pasa por delante de ella (su cuerpo la tapa) y llega a la losa con la mano libre
+const DEJA = a(0.9369), XL = 240, YL = 145;
 const p5 = (t) => {
-  const x = kl(t, PASOS), an = seMueve(t, PASOS), escribe = t > a(0.8258) && t < a(0.8682), llega = t > a(0.9773), foco = escribe ? [x + 46, 138] : llega ? [258, 134] : [x + 41, 136], o = { encuadre: 'lodo', foco, cuerpo: [x, x + 24] }; T.trampas(R, t, o);
-  const w = T.i_arrastra(R, EL.petrieLodoLB, x, 145, t, { dir: 1, anda: an, alarga: escribe ? 0.2 : llega ? 1 : 0.9, sonrisa: llega || escribe, habla: false, pinta: (Q, m) => { if (!escribe && !llega) T.i_lampara(R, m[0] + 3, m[1] - 1, t); } }); if (llega) rayas(w.mano[0] - 1, w.mano[1] - 2, t, a(0.9813), -1, ORO[2]);
-  if (escribe) { T.i_lampara(R, x + 49, 143, t); const [mx, my] = w.mano, k = Math.floor((t - a(0.8258)) * 9); R.rect(mx + 1, my - 5, mx + 12, my + 3, K); R.rect(mx + 2, my - 4, mx + 11, my + 2, H('#fff6dc')[0]); for (let i = 0; i < Math.min(8, k); i++) R.pset(mx + 3 + i, my - 2 + [0, 0, 1, 1, 0, 2, 2, 1][i], H('#5a4a3a')[0]); R.linea(mx + 3 + k % 7, my, mx + 6 + k % 7, my - 6, H('#c8483a')[0]); }
-  // el lodo que salta de las puntas de los pies y de los dedos a cada empujón
-  const LODO = H('#8a6240', '#b08858', '#6e4c30'); PASOS.forEach(([e, X], i) => { if (i % 2 || i > 14) return; salta(X - 1, 146, t, e, 9, LODO, i, { alto: 9, ancho: 26, dura: 0.55 }); salta(X + 40, 146, t, e, 5, LODO, i + 30, { alto: 6, ancho: 16, dura: 0.45 }); });
+  const x = kl(t, PASOS), an = seMueve(t, PASOS), escribe = t > a(0.8258) && t < a(0.8682), llega = t > a(0.9773), dejada = t > DEJA, foco = escribe ? [x + 46, 138] : dejada ? [lerp(243, 256, suave(tramo(t, DEJA, a(0.9793)))), 135] : [x + 41, 136], o = { encuadre: 'lodo', foco, cuerpo: [x, x + 24] }; T.trampas(R, t, o);
+  if (dejada) { const u = suave(tramo(t, DEJA, a(0.9425))); lamparaLodo(lerp(238, XL, u), lerp(143, YL, u), t); }
+  if (escribe) lamparaLodo(x + 49, 144, t);
+  const w = arrastra(x, 145, t, { dir: 1, anda: an, alarga: escribe ? 0.2 : llega ? 1 : 0.9, sonrisa: llega || escribe, habla: false, pinta: (Q, m) => { if (!escribe && !dejada) T.i_lampara(R, m[0] + 3, m[1] - 1, t); } }); if (llega) rayas(w.mano[0] - 1, w.mano[1] - 2, t, a(0.9813), -1, ORO[2]);
+  if (escribe) { const [mx, my] = w.mano, k = Math.floor((t - a(0.8258)) * 9); R.rect(mx + 1, my - 5, mx + 12, my + 3, K); R.rect(mx + 2, my - 4, mx + 11, my + 2, H('#fff6dc')[0]); for (let i = 0; i < Math.min(8, k); i++) R.pset(mx + 3 + i, my - 2 + [0, 0, 1, 1, 0, 2, 2, 1][i], H('#5a4a3a')[0]); R.linea(mx + 3 + k % 7, my, mx + 6 + k % 7, my - 6, H('#c8483a')[0]); }
+  // el lodo que salta de las puntas de los pies y de los dedos a cada empujón, y al posar la lámpara
+  PASOS.forEach(([e, X], i) => { if (i % 2 || i > 14) return; salta(X - 1, 146, t, e, 9, LODO, i, { alto: 9, ancho: 26, dura: 0.55 }); salta(X + 40, 146, t, e, 5, LODO, i + 30, { alto: 6, ancho: 16, dura: 0.45 }); });
+  salta(XL, YL, t, a(0.9425), 6, LODO, 61, { alto: 4, ancho: 18, dura: 0.35 });
   T.trampasDelante(R, t, o);
-  if (llega) T.i_lampara(R, 262, 154, t);
 };
 const efectos = [[a(0.0323), 'whoosh'], [a(0.1696), 'toc'], [a(0.2746), 'golpecito'], [a(0.3291), 'avalancha'], [a(0.3392), 'toc'], [a(0.4377), 'toc'], [a(0.4482), 'boing'], [a(0.5387), 'golpecito'], [a(0.5977), 'golpecito'], [a(0.6098), 'cerrojo'], [a(0.6784), 'toc'], [a(0.6857), 'toc'], [a(0.739), 'chof'], [a(0.8278), 'lapiz'], [a(0.8945), 'chof'], [a(0.945), 'chof'], [a(0.9813), 'palmada']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5]], { efectos, año: (t) => (t < P5 ? null : 1889) });

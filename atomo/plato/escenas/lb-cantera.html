@@ -21,8 +21,9 @@
 //  6. el mostrador: el cantero da dos golpes de nudillos en el sillar («very good stone»), lo ata («already cut») y el cliente se lo lleva en la
 //     cabeza («ready to go»); la siguiente se adelanta;
 //  7. la fila hasta el horizonte: Atom llega con su carretilla; pasan dos con una columna en alto («a column») y otro con un bloque («a block»);
-//  8. GAG 4: Atom, subido a un sillar, sujeta la carretilla; la columna baja rodando y cae en el morro («for it»); pausa, cruje, y en «hardware»
-//     la carretilla hace palanca y sale volando él; los de la fila dan un paso atrás;
+//  8. GAG 4: Atom, subido a un sillar, sujeta la carretilla; el cantero, de pie en el escalón del muro (x 258–278, y 82) y por detrás de la
+//     columna, tira de su borde hasta que arranca, y le pasa rodando por delante de los pies; cae en el morro («for it»); pausa, cruje, y en
+//     «hardware» la carretilla hace palanca y sale volando Atom; los de la fila dan un paso atrás. La fila del fondo pasa por detrás de la rampa;
 //  9. los siglos: el edificio baja día tras día («haul away»), Atom sigue cruzando el cielo, y encima salen las casitas («settled»);
 // 10. el pueblito: Atom cae por fin («houses»), abre el plano de los alemanes («Germans»), mira las casitas y el plano se tacha («labyrinth»).
 // Depende de: heracleopolis plaza (cesta x 117–147, borde y 147), plinio (torre x 196–226, g.pluma), ribera (o.x, o.para, o.ojosX), cantera
@@ -193,10 +194,27 @@ const p7 = (t) => {
 };
 // 8 · GAG 4: la columna, la carretilla y Atom por los aires
 const rueda = s(35.95), cruje = s(37.65), sale8 = s(38.2);
+// la silueta de la columna del decorado respecto a su centro (g.columna): lo que va detrás se pinta y luego se le devuelven sus píxeles
+const TAMBOR = (() => { const m = new Map(), r = 14, D = 26, dx = 0.82, dy = -0.5, h = Math.hypot(dx, dy), da = (x, y) => { x = RD(x + 400) - 400; y = RD(y + 400) - 400; m.set(`${x},${y}`, [x, y]); };
+  for (let d = 0; d <= D; d += 0.5) for (let j = -r - 1; j <= r + 1; j++) for (let i = -r - 1; i <= r + 1; i++) if (Math.hypot(i, j) <= r + 0.2) da(d * dx + i, d * dy + j);
+  for (const q of [1, -1]) for (let d = 0; d <= D; d += 0.5) da(d * dx + q * dy / h * (r + 1), d * dy - q * dx / h * (r + 1));
+  return [...m.values()]; })();
+const trasColumna = ([cx, cy], pinta) => { const q = TAMBOR.map(([i, j]) => (cx + i < 320 ? R.pget(cx + i, cy + j) : 0)); pinta(); TAMBOR.forEach(([i, j], k) => { if (cx + i < 320) pon(cx + i, cy + j, q[k]); }); };
+// la rampa limpia, sin la fila del fondo (el color que más se repite en trece instantes): tapa a los que pasan por detrás de ella
+const RA = { x0: 236, y0: 86, y1: 138 }, rampaY = (x, [[x0, y0], [x1, y1]]) => lerp(y0, y1, (x - x0) / (x1 - x0));
+let rampaLimpia = null;
+const limpiaRampa = (g) => {
+  if (!rampaLimpia) { const b = R.nuevo(), n = 13, tomas = []; for (let k = 0; k < n; k++) { const prev = R.usar(b); T.cantera(R, 2 + k * 18.7, { encuadre: 'fila', camara: 'cerca', columna: 1, palanca: 0, gira: 0 }); R.usar(prev); tomas.push(b.slice()); }
+    rampaLimpia = []; for (let x = RA.x0; x < 320; x++) for (let y = Math.max(RA.y0, RD(rampaY(x, g.rampa)) - 1); y <= RA.y1; y++) { const v = new Map(); for (const q of tomas) v.set(q[y * 320 + x], (v.get(q[y * 320 + x]) ?? 0) + 1); rampaLimpia.push([x, y, [...v].sort((p, q) => q[1] - p[1])[0][0]]); } }
+  trasColumna(g.columna, () => { for (const [x, y, c] of rampaLimpia) R.pset(x, y, c); });
+};
 const p8 = (t) => {
   const col = lin(t, rueda, s(37.35)), pal = lin(t, sale8 - 0.08, sale8 + 0.22), o = { encuadre: 'fila', camara: 'cerca', columna: col, palanca: pal, gira: 0 }, g = T.cantera(R, t, o);
   const S = g.suelo, vu = lin(t, sale8 + 0.04, s(39.15)), fuera = vu > 0;
-  act(EL.canteroLB, g.cargador.x - 6, g.cargador.suelo, t, { sombra: false, dir: -1, sostiene: t < rueda + 0.4 ? [g.cargador.x - 14, g.cargador.suelo - 9] : false, enfado: t < rueda + 0.2, sorpresa: t > sale8, brazos: t > s(38.7), sonrisa: t > s(36.9) && t < sale8 });
+  limpiaRampa(g);
+  // el cantero, de pie en el escalón del muro y detrás de la columna: tira de su borde, la suelta y da un brinco cuando le pasa por delante
+  const tira = t < rueda + 0.16, xc = 262 - (tira && Math.sin((t - P8) * 17) > 0 ? 1 : 0);
+  trasColumna(g.columna, () => act(EL.canteroLB, xc, 82, t, { dir: t < rueda + 0.5 ? 1 : -1, sostiene: tira ? [g.columna[0] - 9, g.columna[1] - 14] : false, enfado: tira, salto: brinco(t, rueda + 0.42, 5), dedo: t > s(36.75) && t < s(37.5), habla: t > s(36.75) && t < s(37.5) && charla(t), sorpresa: t > sale8, brazos: t > s(38.7), sonrisa: t > rueda + 0.16 && t < sale8 }));
   const ay = t > sale8 + 0.1, atras = suave(t, s(38.75), s(39.3));
   act(EL.clienta2LB, 34 - atras * 4, 170, t, { dir: 1, sorpresa: ay, sonrisa: !ay, habla: t < s(36.8) && charla(t) });
   act(EL.cliente3LB, 62 - atras * 10, 164, t, { dir: 1, sorpresa: ay, anda: atras > 0 && atras < 1, salto: brinco(t, sale8 + 0.12, 5), dedo: t > s(36.1) && t < s(36.9) });

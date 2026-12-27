@@ -11,7 +11,8 @@
 <script type="module">
 // LB-RADAR (frases 18 y 19), 2008 → 2026, cartela «2008». Once planos:
 //  1. (2008) el canal: Atom se asoma al agua y, en «the guards' floor», salen reflejados los dos guardias, sin nadie en la
-//     orilla; el barquito de papel pasa por encima y deshace el reflejo («that's where things stood»);
+//     orilla; el barquito de papel pasa por encima (él, su estela y su reflejo, siempre delante del de los guardias) y lo
+//     deshace («that's where things stood»);
 //  2. (2008) el campo: De Cordier baja de la camioneta, le da la mano al científico («teamed up») y en «Egyptian scientists»
 //     empujan todos el aparato;
 //  3. (2008) en corte: el aparato cruza, las ondas bajan y encienden una línea; Atom va detrás de puntitas;
@@ -63,17 +64,26 @@ const P2 = a(0.1922), P3 = a(0.3961), P4 = a(0.5389), P5 = a(0.7675), P6 = b(0),
 // ── 1 ── el canal: los guardias, solo en el reflejo
 const guard1 = a(0.0575), mira1 = a(0.098), BG = R.nuevo();
 const xBarco = (t) => lerp(-16, 268, lin(t, 1.3, P2 + 0.3)), borra1 = (cx) => 1.3 + (cx - 14 + 16) / 284 * (P2 - 1);
+// el barquito flota: sus píxeles (los cuatro colores que le pone el decorado, en su ventana) no los pisa el reflejo de los
+// guardias, y su estela y su propio reflejo, con las cuentas del decorado, se vuelven a pintar donde sí ha pisado
+const BARCO1 = new Set(H('#fffdf4', '#c8cfdc', '#e8eaee', '#4a4a62')), PISA1 = new Uint8Array(320 * 180);
+const estela1 = (xb, t) => {
+  const yb = 135 + Math.round(Math.sin(t * 2.2)), bl = hex('#fffdf4'), pon = (x, y, k) => { x = Math.round(x); y = Math.round(y); if (dentro(x, y) && PISA1[y * 320 + x]) R.pset(x, y, mz(R.pget(x, y), bl, k)); };
+  for (let k = 0; k < 15; k++) for (let i = -10 + k * 0.4; i <= 10 - k * 0.4; i++) if (by(i + 40, k) > 0.3 + k * 0.04) pon(xb + i + Math.sin(k * 1.3 + t * 4) * 1.2, yb + 1 + k, 0.46 - k * 0.022);
+  for (let k = 0; k < 26; k++) for (const s of [-1, 1]) if ((k + Math.floor(t * 8)) % 3) pon(xb - 12 - k * 1.5, yb + s * k * 0.2 + 1, 0.6 - k * 0.02);
+};
 const p1 = (t) => {
   const xb = xBarco(t), O = { encuadre: 'canal', camara: 'general', barco: (xb + 16) / 352 };
   // los dos guardias, en su búfer: los pies en y 70
   const prev = R.usar(BG); BG.fill(0); const golpe = Math.floor(t * 2.6) % 2; R.actor(EL.guardia1LB, 40, 70, t, { dir: 1, enfado: true, quieto: true }); R.actor(EL.guardia2LB, 100, 70, t, { dir: -1, enfado: true, quieto: true }); R.usar(prev);
   T.hoy(R, t, O);
-  const B = R.buf, sal = suave(tramo(t, guard1, guard1 + 0.55)), E1 = 1.72;
+  const B = R.buf, sal = suave(tramo(t, guard1, guard1 + 0.55)), E1 = 1.72; PISA1.fill(0);
   for (const [cx, gx] of [[128, 47], [196, 107]]) {
     const tb = borra1(cx), u = 1 - suave(tramo(t, tb, tb + 0.8)), vis = sal * u; if (vis <= 0) continue;
     for (let y = 101; y < 152; y++) { const d = y - 101, sy = Math.round(70 - d / E1), am = 0.9 + d * 0.012 + (1 - u) * 9 + (1 - sal) * 6, w = Math.round(Math.sin(d * 0.3 + t * 3.4) * am);
       if (sy < 12) break; const raya = d < 18 && Math.sin(d * 0.45 - t * 2.6) > 0.965;
-      for (let x = cx - 38; x <= cx + 38; x++) { const sx = Math.round(gx + (x - cx + w) / E1), c = sx > gx - 24 && sx < gx + 24 ? BG[sy * 320 + sx] : 0; if (!c) continue; const i = y * 320 + x; if (vis < 0.98 && by(x, y) > vis) continue; B[i] = raya ? mz(B[i], hex('#fff6dc'), 0.45) : mz(B[i], c, 0.93 - d * 0.002); } } }
+      for (let x = cx - 38; x <= cx + 38; x++) { const sx = Math.round(gx + (x - cx + w) / E1), c = sx > gx - 24 && sx < gx + 24 ? BG[sy * 320 + sx] : 0; if (!c) continue; const i = y * 320 + x; if (vis < 0.98 && by(x, y) > vis) continue; if (y > 112 && y < 142 && Math.abs(x - xb) < 18 && BARCO1.has(B[i])) continue; PISA1[i] = 1; B[i] = raya ? mz(B[i], hex('#fff6dc'), 0.45) : mz(B[i], c, 0.93 - d * 0.002); } } }
+  estela1(xb, t);
   T.hoyDelante(R, t, O);
   // Atom llega, se asoma, da un brinco y mira a la otra orilla: no hay nadie
   const llega = 2.75, xA = t < llega ? lerp(222, 163, tramo(t, 1.3, llega)) : 163, salto = brinco(t, guard1 + 0.3, 0.42, 9), ve = t > guard1 + 0.25, busca = t > mira1, sigue = t > a(0.128);
