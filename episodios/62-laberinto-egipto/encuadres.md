@@ -1,0 +1,156 @@
+# Encuadres y cámara del ep62: el reparto de los planos
+Regla: dentro de una escena un encuadre + cámara no se repite nunca; el mismo encuadre + cámara, como mucho dos veces en el episodio y nunca en
+escenas vecinas. Los planos se cortan por ORACIONES y comas de la voz inglesa real; ninguno pasa de 7,2 s ni baja de 3,5 s (si la voz real deja uno
+fuera, júntalo o pártelo con otra acción del MISMO plano, no con el encuadre de otra escena).
+Notación: función/encuadre/cámara · qué pasa · año de la barra (null = sin barra: lo imaginado) · → CÁMARA (la pone camara.py después, zoom 1,1–1,3:
+TÚ NO LA PROGRAMAS, pero deja aire hacia donde va y pon ahí la acción).
+ORDEN DE DIBUJO: fondo → actores (de lejos a cerca: quien pisa más abajo, después) → <x>Delante con LAS MISMAS opciones → lo que está delante de todo.
+Nadie flota. Los decorados apuntan sus bases con R.base: si alguien pisa más atrás que una cosa, se pinta ANTES o se aparta (aviso PIES de --orden).
+LO QUE SE LEE A 320 PX: cada plano tiene UNA cosa que se mira, de 40 px o más, y pasa en ella la acción de la frase.
+BRAZOS: en el 61 suspendieron 14. Un chibi que sostiene algo: R.actor(…, { sostiene }) y el objeto en .mano. Un brazo de inserto: T.brazo con codo,
+45 px como mucho, sin cruzar lo de delante.
+EL AÑO es el único número en pantalla. Barra: −450, −25, 1888, 2008, 2010, 2025, 2026; con BC los de antes de Cristo (ya va en preparar()). La cartela de
+lb-patios es «450 BC» y la de lb-pastel «25 BC». Nada de contadores ni cifras de cuartos, metros o pisos.
+EL HILO: LOS DOS GUARDIAS (cinta azul y cinta roja, siempre serios y a la vez) y EL OVILLO rojo de Atom (T.ovillo, T.hilo). Atom en escena (T.AT), un
+gag de los seis donde se dice; no habla con globos ni señala mirando a cámara como un presentador.
+EL 30 YA CONTÓ EL LABERINTO: no se copia nada suyo (el portazo en la escalera, el sombrero que vuela, el hoyo de Petrie).
+Personajes ELENCO_LB: Heródoto herodotoRolloLB de viaje, herodotoLamparaLB en la escalera, herodotoLB con las manos libres; los guardias con lanza
+(guardia1LB, guardia2LB) y sin ella para señalar (…LibreLB); Petrie petrieLB fuera y petrieLodoLB dentro de la pirámide; De Cordier deCordierLB en 2008 y
+deCordier2025LB en 2025.
+NADA MORBOSO: sarcófagos vacíos; de los reyes enterrados, estatuas de piedra dormidas; a nadie le pasa nada. Lo que nadie ha encontrado lleva T.sueno_.
+
+## lb-gancho (8) · frases 1–3 · sin cartela
+1 «Under Egypt's lost labyrinth there was a floor…» escalera/gran/general · PRIMER PLANO = LA MINIATURA desde el fotograma 0: Heródoto ENORME (figura() ×4) con la lámpara a la izquierda, la escalera gigantesca que baja a lo oscuro; la luz baja por los escalones, abajo algo se mueve; en «refused» dos lanzas se cruzan delante · null · → acercar a la oscuridad
+2 «The one who told us was Herodotus…» fuera/giza/general · Heródoto camina con su rollo por el camino del Nilo, las pirámides detrás; lo adelanta un burro cargado · −450 · → recorrer con él
+3 «…writing down what he saw» fuera/giza/cerca · sentado en un bloque, mira la pirámide, moja la caña y escribe; Atom asoma por detrás y lee por encima del hombro · −450 · → acercar al rollo
+4 «He already knew the pyramids, and he said the labyrinth beat them» fuera/entrada/general · el laberinto inmenso con su pirámide blanca; a Heródoto se le cae el rollo y rueda · −450 · → alejar para que se vea entero
+5 «but when he asked to go down… not a chance» escalera/guardias/general · Heródoto señala abajo; los dos guardias niegan con el dedo, los dos a la vez · −450 · → acercar a los guardias
+6 «Then the whole building disappeared» fuera/aire/general · desde el aire, el edificio entero se deshace en bloques que se van volando y queda arena (golpe) · null · → alejar
+7 «and what you find there today is a field of sand…» hoy/campo/general · el campo con el canal y la pirámide de adobe; Atom, donde estaba la puerta, gira un pomo que no existe y cruza el umbral vacío · 2026 · → recorrer por el canal
+8 «How do you lose something that size…» debajo/escalera/general · en corte: la arena arriba con Atom diminuto que pega la oreja al suelo; debajo, con borde de sueño, la escalera de antes que sigue bajando · null · → bajar por la escalera
+
+## lb-patios (10) · frases 4–5 · cartela «450 BC»
+1 «The labyrinth was in Hawara, about fifty-five miles south of Cairo» mapa/egipto/general · el Nilo, El Cairo y un hilo rojo que baja hacia el sur hasta un laberinto pequeño · −450 · → recorrer hacia el sur
+2 «at the entrance to a huge oasis called the Fayum» mapa/fayun/general · en relieve, el oasis verde con su lago, y Hawara en la entrada, con el laberinto que brilla · −450 · → acercar a Hawara
+3 «A pharaoh named Amenemhat the Third had ordered it built…» fuera/obra/general · Amenemhat mira cómo los obreros empujan la última losa pegada a su pirámide; encaja y salta el polvo · null · → acercar a la losa
+4 «and when Herodotus got there, around 450 BC» fuera/entrada/cerca · Heródoto llega en burro a la puerta, mira hacia arriba y no se acaba · −450 · → subir por la fachada
+5 «it was already almost as old to him as the fall of Rome is to us» fuera/siglos/general · partido en dos: Heródoto toca un coloso gastado con hierbas en las grietas; un turista de hoy toca una columna rota de Roma; los dos ponen la misma cara · null · → quieta
+6 «He went in through a courtyard of white stone columns» patios/patio/general · Heródoto cruza el patio entre columnas y luz de lado; al fondo, una puerta · −450 · → recorrer con él
+7 «and from there into some rooms, and then into a gallery» patios/cuartos/general · cuartos en fila vistos de lado, uno detrás de otro: entra por una puerta y sale por la siguiente · −450 · → recorrer de cuarto en cuarto
+8 «and then into more rooms and another courtyard… more amazed» patios/patio/cerca · GAG 1: Atom ha atado el ovillo a una columna, sigue el hilo muy seguro y acaba enredado delante de la misma columna; Heródoto pasa por detrás con la boca abierta · −450 · → acercar al nudo
+9 «He came from the land of the Greek temples» fuera/grecia/general · un templo griego en su colina, con el mar; Heródoto (de recuerdo) lo saluda; van saliendo otros templos en las colinas de al lado · null · → recorrer las colinas
+10 «all of them put together hadn't taken as much work as that one building» inserto/balanza/general · una balanza en un escalón del patio: templitos griegos amontonados en un plato, el laberinto pequeñito en el otro, y el plato de los templos no lo levanta; cae otro templito y nada · −450 · → acercar al plato que no sube
+
+## lb-guardias (9) · frases 6–7 · sin cartela
+1 «He was told it had three thousand rooms» patios/arena/general · el guía dibuja con una vara, en la arena de un patio, el edificio en corte: los cuartos de arriba y los de abajo se van llenando solos · −450 · → acercar al dibujo
+2 «so he asked to see the ones below. The Egyptians… wouldn't hear of it» escalera/guardias/cerca · Heródoto da un paso con la lámpara y los guardias se ponen delante, hombro con hombro · −450 · → acercar a las caras serias
+3 «the kings who had built it were buried down there, along with the sacred crocodiles» debajo/reyes/general · sueño: reyes de piedra acostados en fila, y una cola de cocodrilo que se mete detrás de una columna · null · → recorrer la fila
+4 «Herodotus wrote it down just like that…» inserto/rollo/general · el rollo sobre las rodillas: la mano dibuja el edificio y deja la parte de abajo con una raya de puntos · −450 · → acercar a la raya
+5 «and to this day we don't know of anyone who said they went down there» escalera/paso/cerca · desde dentro de lo oscuro, mirando hacia arriba: las siluetas de los guardias en la puerta de luz; GAG 2: Atom baja de puntitas y un guardia baja la lanza sin mirarlo; Atom sube de espaldas · −450 · → alejar hacia lo oscuro
+6 «The part about the crocodiles sounds like a story to scare off tourists» lago/orilla/general · dos turistas griegos en el muelle; dos ojos salen del agua y se esconden uno detrás del otro, y luego al revés · −450 · → acercar a los ojos
+7 «but in that region the crocodile was a god» lago/santuario/general · la estatua de Sobek al amanecer; los niños le ponen flores de loto en las garras · −450 · → subir hasta la cara de Sobek
+8 «they raised a tame one, with gold earrings and bracelets» lago/cocodrilo/general · el cocodrilo en su estera, con aretes y pulseras; un sacerdote le lima una uña; Atom lo abanica con una hoja de palma · −450 · → recorrer del arete a la pulsera
+9 «and that when it died they buried it in a sacred tomb» lago/tumba/general · la tumbita cerrada con un cocodrilo tallado encima; un sacerdote deja una lámpara y se inclina · −450 · → alejar
+
+## lb-pastel (11) · frases 8–9 · cartela «25 BC»
+1 «Four centuries later… Strabo came through» lago/orilla/cerca · Estrabón baja de una barca de vela al embarcadero, con su sombrero y su rollo; el anfitrión lo saluda · −25 · → recorrer con la barca
+2 «and he did get to meet the crocodile» lago/cocodrilo/cerca · de frente: el cocodrilo abre un ojo, Estrabón se quita el sombrero · −25 · → acercar al ojo
+3 «His host had brought it a little cake, some meat and a small jug» inserto/bandeja/general · la bandeja con el pastelito, la carne y la jarrita; una mano pone cada cosa · −25 · → recorrer la bandeja
+4 «and the priests opened its mouth and put it all in» lago/boca/general · un sacerdote sujeta la mandíbula de arriba, el otro vacía la bandeja entera; el cocodrilo traga y cierra · −25 · → acercar a la boca
+5 «The crocodile swam off to the other side of the lake» lago/nado/general · cruza el lago muy digno, con su estela y los patos que se apartan · −25 · → recorrer con él
+6 «another visitor showed up with another gift, so the priests ran over there» lago/carrera/general · los sacerdotes corren por la orilla con las túnicas recogidas; el visitante, detrás, con la bandeja en alto · −25 · → recorrer con ellos
+7 «caught it, and fed it all over again» lago/carrera/cerca · le dan de comer otra vez; GAG 3: Atom le ofrece una galletita y el cocodrilo se le come el sombrero · −25 · → acercar a Atom sin sombrero
+8 «no stranger could find the way in or out… without a guide» patios/corredor/general · Estrabón sigue al guía con la antorcha por el corredor tallado; las sombras crecen en las paredes · −25 · → recorrer hacia el fondo
+9 «because of all the passages it had» patios/cruce/general · desde arriba, el cruce de pasillos: el mercader perdido pasa tres veces, cada vez por otro lado · −25 · → alejar
+10 «most experts think it was the temple of the pyramid…» templo/ofrendas/general · los sacerdotes dejan pan y flores ante la estatua del faraón, con el humo del incienso · null · → subir hasta la cara
+11 «it was just so big that they did» templo/azotea/general · Estrabón, de pie en la azotea, mira un mar de losas que no se acaba; una cabecita asoma por un patio y pregunta por dónde · −25 · → alejar todo lo que dé
+
+## lb-petrie (9) · frases 10–11 · cartela «1888»
+1 «Over the centuries the labyrinth was wiped off the map» mapa/viejo/general · un mapa viejo sobre una mesa: el dibujo del laberinto se va borrando con el polvo, y una mano pasa un trapo · null · → acercar al hueco vacío
+2 «and when an Englishman named Flinders Petrie got to Hawara in 1888» hawara/llegada/general · la caravana de burros con cajas llega a la pirámide de adobe; Petrie delante, a pie · 1888 · → recorrer con la caravana
+3 «what he found next to the pyramid was a bunch of sandy mounds with brick walls» hawara/lomas/general · Petrie sube una loma y mira: lomas con paredes bajas de ladrillo hasta la pirámide · 1888 · → alejar
+4 «Some Germans had said those walls were the rooms of the labyrinth» hawara/lomas/cerca · los dos alemanes, con su plano abierto, señalan las paredes muy contentos (de recuerdo, sepia) · null · → acercar al plano
+5 «to him they looked like village houses» hawara/cuartito/general · Petrie, de pie en un cuartito, abre los brazos y toca las dos paredes; saca una olla de cocina y la huele · 1888 · → acercar a la olla
+6 «instead of looking for treasure he cared about what everyone else threw away» hawara/campamento/general · alguien le ofrece una estatuilla dorada; él pasa de largo y recoge un tiesto del montón de basura · 1888 · → acercar al tiesto
+7 «So he dug under the houses, and what came out was little stones» hawara/zanja/general · la zanja en corte: la casita arriba y, debajo, la capa blanca de astillas más alta que él; caen piedritas · 1888 · → bajar por la zanja
+8 «that went on and on across the whole field» hawara/zanja/cerca · a ras de suelo, el blanco de las astillas sigue hasta el horizonte; los obreros llevan cestas · 1888 · → alejar
+9 «his visitors didn't believe him» hawara/visitas/general · la dama de la sombrilla y el señor de la chistera golpean el suelo con el bastón y se ríen; Petrie les enseña una astilla · 1888 · → acercar a la astilla
+
+## lb-base (6) · frase 12 · sin cartela
+1 «Under the chips there was a smooth floor» hawara/piso/general · los obreros barren y el piso liso aparece y sigue · 1888 · → recorrer con las escobas
+2 «that he was standing on the labyrinth» hawara/piso/cerca · desde arriba: Petrie cuenta pasos, se detiene, mira a sus pies · 1888 · → alejar
+3 «By his figures, it covered so much ground…» fuera/lineas/general · sueño: el laberinto entero se levanta en líneas de luz alrededor de Petrie · 1888 · → alejar
+4 «Karnak and Luxor… would have fit there together» fuera/lineas/cerca · desde el aire: dentro de la planta de luz caben los dos templos, que bajan y encajan; sobra sitio y Atom estaciona ahí su burro (golpe) · null · → quieta
+5 «Nearly the whole thing had been carried off» cantera/cincel/general · hace siglos: los canteros parten un bloque; las astillas saltan y tapan el suelo · null · → acercar al cincel
+6 «while they broke it to pieces» inserto/astilla/general · una mano abierta: le cae una astilla, y otra, con la marca del cincel; detrás, la zanja blanca · 1888 · → acercar a la astilla
+
+## lb-cantera (10) · frases 13–14 · sin cartela
+1 «the neighbors worshipped the mongoose» heracleopolis/plaza/general · la plaza con la estatua de la mangosta de pie; los vecinos le dejan huevos en una cesta · null · → subir hasta la mangosta
+2 «so you can guess what they thought of sacred crocodiles» heracleopolis/plaza/cerca · desde la muralla ven a lo lejos la bandera del cocodrilo sobre el laberinto; los tres ponen mala cara, y la mangosta de verdad también · null · → acercar a la bandera
+3 «Pliny, a Roman who wrote about a hundred years after Strabo» heracleopolis/plinio/general · Plinio escribe rodeado de rollos; se le cae encima una torre de rollos · null · → acercar a Plinio
+4 «and had already done terrible damage to it» cantera/esquina/general · la esquina del laberinto picada, una nariz de piedra en el suelo; un vecino pasa silbando con las manos atrás · null · → bajar a la nariz
+5 «the crocodiles probably didn't help» heracleopolis/ribera/general · la mangosta empuja un huevo rodando por la orilla; unos ojos la miran desde el agua · null · → recorrer con el huevo
+6 «very good stone, already cut and ready to go» cantera/mostrador/general · el cantero golpea un bloque con los nudillos, lo envuelve con una cuerda y lo despacha como un ferretero · null · → acercar al mostrador
+7 «anyone who needed a column or a block went to the labyrinth for it» cantera/fila/general · la fila de gente con carretas y burros hasta el horizonte · null · → recorrer la fila
+8 «the way you'd go to the hardware store» cantera/fila/cerca · GAG 4: Atom con su carretilla; le ponen una columna, la carretilla hace palanca y sale volando · null · → subir con Atom
+9 «there was so much to haul away…» cantera/siglos/general · el edificio baja año tras año (o.queda 1→0), pasan soles y carretas · null · → quieta
+10 «in those little brick houses…» cantera/pueblito/general · el pueblito de ladrillo encima de las ruinas, con ropa tendida y humo; la última columna se va por el camino · null · → alejar
+
+## lb-tunel (11) · frases 15–16 · sin cartela
+1 «The pyramid was still there next door, but nobody… had found the way in» piramide/ladera/general · Petrie, pequeño, rodea la pirámide enorme; Atom toca los ladrillos con los nudillos y pega la oreja · 1888 · → recorrer la ladera
+2 «Petrie looked on one side and then on another» piramide/ladera/cerca · pegado a los ladrillos: Petrie quita uno y mira por el hueco; sale un lagarto · 1888 · → acercar al hueco
+3 «he had a tunnel dug straight toward the middle» piramide/boca/general · la boca del túnel recién abierta, los obreros sacan ladrillos en cadena · 1888 · → acercar a la boca
+4 «as soon as they took one out, the sand came pouring down» piramide/tunel/general · el túnel de lado, en corte: un hombre quita un ladrillo y la arena cae a chorro · 1888 · → acercar al chorro
+5 «three times a day Petrie himself went in to put up boards» piramide/tunel/cerca · de frente, por el túnel: Petrie gatea hacia nosotros con una tabla y la encaja en el techo · 1888 · → alejar
+6 «so the roof wouldn't fall» piramide/boca/cerca · GAG 5: Atom sujeta el techo de la boca con una tabla; un hilito de arena, y luego toda; solo queda fuera el sombrero · 1888 · → acercar al sombrero
+7 «It took him two seasons to reach the pharaoh's chamber» piramide/corte/cerca · la pirámide en corte por un lado: el túnel avanza (o.tunel 0→1) mientras pasan soles y lunas · 1888 · → recorrer con el túnel
+8 «his shoulders wouldn't fit through the hole» camara/hueco/general · desde dentro, a oscuras: el hueco del techo con la cara de Petrie y los hombros atorados · 1889 · → acercar al hueco
+9 «So they sent a boy down with a rope ladder and a candle» camara/bajada/general · el muchacho baja; la luz de la vela va descubriendo la cámara · 1889 · → bajar con él
+10 «saw two sarcophagi, open and empty, in a room half full of water» camara/sarcofagos/general · desde arriba, con la vela: los dos sarcófagos vacíos y el agua (golpe) · 1889 · → alejar
+11 «because the robbers had gotten there long before he did» camara/hueco/cerca · arriba, en el túnel: Petrie apoya la frente en la piedra; Atom, todavía lleno de arena, le da palmaditas · 1889 · → acercar a Petrie
+
+## lb-trampas (6) · frase 17 · sin cartela
+1 «nobody had made it easy for the robbers…» piramide/corte/general · de noche, la pirámide entera en corte con su laberinto dentro; las antorchas de los ladrones entran por el sur · null · → acercar a los pasillos
+2 «dead-end rooms with a trapdoor hidden in the ceiling» trampas/cuarto/general · los tres ladrones en un cuarto sin salida; palpan las paredes y uno mira al techo: la losa se corre · null · → subir al techo
+3 «two fake wells» trampas/pozos/general · uno se asoma a un pozo, tira una piedra y suena enseguida; el otro ya está dentro del segundo y solo se le ve la mano que dice que no · null · → bajar al pozo
+4 «a passage packed with stone that they had cleared from one end to the other» trampas/pasillo/general · sacan piedras una por una en cadena; el pasillo se vacía · null · → recorrer el pasillo
+5 «only to get nowhere» trampas/pasillo/cerca · llegan al fondo: una pared; se miran los tres · null · → alejar
+6 «Petrie discovered it all lying flat in the mud» trampas/lodo/general · Petrie se arrastra con la lámpara por el pasillo bajo, apunta en su libreta; llega a la misma pared y asiente con respeto · 1889 · → recorrer con él
+
+## lb-radar (11) · frases 18–19 · cartela «2008»
+1 «What Petrie never found was the guards' floor…» hoy/canal/general · el canal que parte el campo, con garzas y un barquito de papel; la pirámide detrás · 2008 · → recorrer el canal
+2 «when a Belgian artist, Louis De Cordier, teamed up with some Egyptian scientists» hoy/radar/general · De Cordier y los tres científicos empujan el aparato por la arena · 2008 · → recorrer con el aparato
+3 «who used radar to see what was under the field» hoy/radar/cerca · a ras de suelo, en corte: el aparato pasa, las ondas bajan y encienden una línea; Atom camina detrás de puntitas · 2008 · → bajar con las ondas
+4 «what Petrie had taken for the base… might really have been the roof» debajo/tapa/general · sueño: la losa de Petrie se levanta como una tapa · null · → bajar
+5 «as deep as a three-story building is tall» debajo/cuartos/general · sueño: los muros gruesos y los cuartos cerrados; al lado, una casa de tres pisos cuelga cabeza abajo como medida, con la ropa tendida al revés · null · → bajar por la casa
+6 «De Cordier says the authorities asked him to stop talking about it» gabinete/estudio/general · De Cordier cierra la carpeta y la mete en un cajón; mira por la ventana · 2008 · → acercar al cajón
+7 «and in 2025 he published some images, made with satellites, as he explains it» internet/satelite/general · un satélite sobre el Nilo de noche pasa su luz por el Fayún · 2025 · → acercar al Fayún
+8 «that showed gigantic halls very far down» debajo/salones/general · sueño: la lámina con los salones gigantes a muchísima profundidad; arriba, el campo diminuto · null · → bajar mucho
+9 «On the internet the story kept growing» internet/pantallas/general · una pared de noche llena de pantallas; en cada una, el dibujo es más grande que en la anterior · 2025 · → alejar
+10 «a metal object a hundred and thirty feet long» internet/pantallas/cerca · un teléfono en la mano: el dedo sube la página y aparece el objeto brillante con forma de pastilla, con estrellitas · 2026 · → acercar al objeto
+11 «I looked for a study that proved it… and I couldn't find any» internet/escritorio/general · Atom busca debajo de los papeles, en el cajón, detrás de la pantalla; se queda con un folio en blanco · 2026 · → acercar al folio
+
+## lb-formas (6) · frase 20 · sin cartela
+1 «What did get published, in 2010, was a study by the same Egyptian institute» gabinete/instituto/general · los tres científicos repasan las hojas del estudio que salen de la impresora y las grapan · 2010 · → acercar al estudio
+2 «which measured a patch of the field» hoy/estacas/general · ponen estacas y cuerda en un cuadro pequeño del campo · 2010 · → acercar al cuadro
+3 «a whole group of long and square shapes that are a good match…» debajo/mancha/general · la imagen se dibuja por líneas junto al dibujo de Heródoto: se parecen · 2010 · → recorrer de una a otra
+4 «these devices don't see walls, they only see that the ground changes» debajo/mancha/cerca · en corte: las ondas bajan y rebotan donde cambia la tierra; Atom, abajo, busca la pared con las manos y no hay · null · → acercar a Atom
+5 «to know if it's a room or a pocket of salty water» debajo/dosCosas/general · partido: la misma mancha puede ser un cuarto o una bolsa de agua · null · → quieta
+6 «somebody has to dig» (si da 3,5 s; si no, dentro del 5) hoy/estacas/cerca · Atom mira el suelo, mira la pala, y la pala es más grande que él · 2010 · → acercar a la pala
+
+## lb-hoy (7) · frase 21 · cartela «2026»
+1 «nobody had officially dug at the labyrinth since 1911» hoy/campo/cerca · una pala vieja clavada y olvidada, con un nido encima; el viento mueve la arena · 2026 · → acercar a la pala
+2 «but in 2026 there was a team of Egyptian archaeologists there» excavacion/cuadricula/general · la cuadrícula con cuerdas, los cascos, las brochas y las cribas · 2026 · → recorrer la cuadrícula
+3 «photos went around of a trench with huge blocks of stone» excavacion/bloques/general · la zanja con los bloques enormes; todos se asoman · 2026 · → bajar a los bloques
+4 «and nobody has explained yet what they belonged to» excavacion/bloques/cerca · un teléfono saca la foto; en su pantalla, los bloques; Atom mide uno con los brazos y se encoge de hombros · 2026 · → acercar a la pantalla
+5 «and there's also the problem of the water» excavacion/bomba/general · la bomba saca agua hacia el canal y el nivel no baja; un arqueólogo mira la manguera · 2026 · → recorrer la manguera
+6 «which came up to Petrie's waist and now covers even the entrance» excavacion/entrada/general · la entrada de la pirámide, con el agua hasta el dintel; Atom mete un pie y se queda con el agua por la cintura · 2026 · → acercar a la entrada
+7 «about any stairs going down… nobody has said a word» excavacion/cuadricula/cerca · la arqueóloga levanta una tabla del suelo con mucha ilusión: solo hay más arena · 2026 · → acercar a la tabla
+
+## lb-cierre (6) · frase 22 · sin cartela
+1 «I keep thinking about those guards…» escalera/paso/general · los dos guardias, muy serios, no se mueven mientras detrás se llevan el piso de arriba en carretas · null · → acercar a los guardias
+2 «little was left but small stones and a few broken pieces» cantera/resto/general · al atardecer, piedritas y tres pedazos de columna; el viento · null · → recorrer los pedazos
+3 «it's the one they wouldn't show him» escalera/gran/cerca · abajo del todo: la puerta del piso de abajo, entera y cerrada, con una línea de luz · null · → acercar a la puerta
+4 «people forgot the way down» escalera/guardias/general con o.arena 0→1 · la arena sube y tapa a los guardias y la escalera; quedan las dos puntas de las lanzas · null · → subir con la arena
+5 «the tombs of the kings, the crocodiles, or nothing but water?» debajo/tres/general · sueño: tres huecos bajo la arena que se encienden uno a uno: los reyes, los cocodrilos y el agua · null · → recorrer de uno a otro
+6 (final) hoy/atardecer/general · GAG 6: de la arena asoma la punta del hilo rojo; Atom jala, el hilo se tensa y del otro lado alguien jala también; Atom mira a cámara · 2026 · → acercar al hilo

@@ -1,6 +1,6 @@
 # Episodio 62 · El laberinto perdido de Egipto: el piso que no dejaban ver
 
-**Estado:** v2, con las correcciones de 2 escépticos (27/12/2026); pendiente de que lo apruebe el usuario, con su banda.
+**Estado:** v2, con las correcciones de 2 escépticos; aprobado por el usuario el 27/12/2026, con su banda.
 
 **Por qué este tema:** lo eligió el usuario el 27/12/2026 («Ok laberinto»). No hay CSV de Trends [Seguro]. En el estudio de canales
 de menos de 150.000 suscriptores, el laberinto rinde ×2,3 de la mediana (11 vídeos), y tres pasan de ×5.

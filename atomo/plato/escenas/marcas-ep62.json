@@ -1,0 +1,295 @@
+{
+ "lb-gancho": {
+  "duracion": 44.8,
+  "marcas": {
+   "promesa": 0.5,
+   "promesa_fin": 5.274,
+   "herodoto": 6.074,
+   "herodoto_fin": 25.945,
+   "campo": 26.745,
+   "campo_fin": 44.1
+  },
+  "voz": [
+   0.5,
+   44.1
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    5.274
+   ],
+   [
+    6.074,
+    25.945
+   ],
+   [
+    26.745,
+    44.1
+   ]
+  ]
+ },
+ "lb-patios": {
+  "duracion": 46.484,
+  "marcas": {
+   "hawara": 1.5,
+   "hawara_fin": 22.597,
+   "patios": 23.397,
+   "patios_fin": 45.784
+  },
+  "voz": [
+   1.5,
+   45.784
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    22.597
+   ],
+   [
+    23.397,
+    45.784
+   ]
+  ],
+  "cartela": "450"
+ },
+ "lb-guardias": {
+  "duracion": 49.742,
+  "marcas": {
+   "guardias": 0.5,
+   "guardias_fin": 29.016,
+   "sobek": 29.816,
+   "sobek_fin": 49.042
+  },
+  "voz": [
+   0.5,
+   49.042
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    29.016
+   ],
+   [
+    29.816,
+    49.042
+   ]
+  ]
+ },
+ "lb-pastel": {
+  "duracion": 53.194,
+  "marcas": {
+   "pastel": 1.5,
+   "pastel_fin": 31.242,
+   "perdidos": 32.042,
+   "perdidos_fin": 52.494
+  },
+  "voz": [
+   1.5,
+   52.494
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    31.242
+   ],
+   [
+    32.042,
+    52.494
+   ]
+  ],
+  "cartela": "25"
+ },
+ "lb-petrie": {
+  "duracion": 49.452,
+  "marcas": {
+   "petrie": 1.5,
+   "petrie_fin": 24.919,
+   "piedritas": 25.719,
+   "piedritas_fin": 48.752
+  },
+  "voz": [
+   1.5,
+   48.752
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    24.919
+   ],
+   [
+    25.719,
+    48.752
+   ]
+  ],
+  "cartela": "1888"
+ },
+ "lb-base": {
+  "duracion": 29.91,
+  "marcas": {
+   "base": 0.5,
+   "base_fin": 29.21
+  },
+  "voz": [
+   0.5,
+   29.21
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    29.21
+   ]
+  ]
+ },
+ "lb-cantera": {
+  "duracion": 51.029,
+  "marcas": {
+   "mangosta": 1.4,
+   "mangosta_fin": 25.465,
+   "ferreteria": 26.265,
+   "ferreteria_fin": 50.329
+  },
+  "voz": [
+   1.4,
+   50.329
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    25.465
+   ],
+   [
+    26.265,
+    50.329
+   ]
+  ]
+ },
+ "lb-tunel": {
+  "duracion": 51.416,
+  "marcas": {
+   "tunel": 1.4,
+   "tunel_fin": 28.239,
+   "vela": 29.039,
+   "vela_fin": 50.716
+  },
+  "voz": [
+   1.4,
+   50.716
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.4,
+    28.239
+   ],
+   [
+    29.039,
+    50.716
+   ]
+  ]
+ },
+ "lb-trampas": {
+  "duracion": 24.748,
+  "marcas": {
+   "trampas": 0.5,
+   "trampas_fin": 24.048
+  },
+  "voz": [
+   0.5,
+   24.048
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    24.048
+   ]
+  ]
+ },
+ "lb-radar": {
+  "duracion": 58.355,
+  "marcas": {
+   "radar": 1.5,
+   "radar_fin": 29.694,
+   "internet": 30.494,
+   "internet_fin": 57.655
+  },
+  "voz": [
+   1.5,
+   57.655
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    29.694
+   ],
+   [
+    30.494,
+    57.655
+   ]
+  ],
+  "cartela": "2008"
+ },
+ "lb-formas": {
+  "duracion": 28.619,
+  "marcas": {
+   "formas": 0.5,
+   "formas_fin": 27.919
+  },
+  "voz": [
+   0.5,
+   27.919
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    27.919
+   ]
+  ]
+ },
+ "lb-hoy": {
+  "duracion": 34.523,
+  "marcas": {
+   "hoy": 1.5,
+   "hoy_fin": 33.823
+  },
+  "voz": [
+   1.5,
+   33.823
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    33.823
+   ]
+  ],
+  "cartela": "2026"
+ },
+ "lb-cierre": {
+  "duracion": 29.006,
+  "marcas": {
+   "guardias2": 0.5,
+   "guardias2_fin": 28.306
+  },
+  "voz": [
+   0.5,
+   28.306
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    28.306
+   ]
+  ]
+ }
+}

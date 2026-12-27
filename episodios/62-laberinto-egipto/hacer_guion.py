@@ -144,7 +144,7 @@ for e in plan['escenas']:
 assert usadas == list(range(1, len(filas) + 1)), 'faltan o sobran frases'
 
 guion = {
-    'serie': 'ASK Atom', 'numero': 62, 'estado': 'v1', 'formato': '16:9', 'rotulos': False,
+    'serie': 'ASK Atom', 'numero': 62, 'estado': 'v2 aprobado por el usuario el 27/12/2026', 'formato': '16:9', 'rotulos': False,
     'titulo': {'en': "Egypt's Lost Labyrinth: The Floor They Refused to Show",
                'es': 'El laberinto perdido de Egipto: el piso que no dejaban ver'},
     'principal': 'en',

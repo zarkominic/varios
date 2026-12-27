@@ -14957,3 +14957,152 @@ export const ELENCO_CL = {
     pal: { ...CLARA({ C: '#f6f2e8', c: '#cfc8b8', B: '#f6f2e8', b: '#cfc8b8', o: '#e8d8b0', O: '#f0b838', A: '#c8483a', W: '#fbf8f0', w: '#d4ccbc', V: '#4a9a5a', v: '#2f6e3e', G: '#e8d8b0', L: '#cfc8b8' }), S: hex('#6aa870'), s: hex('#4a8252') } },
 };
 Object.assign(ELENCO_CHIBI, ELENCO_CL);
+
+// ── Episodio 62 · El laberinto perdido de Egipto (pref. lb) ──────────────────────────────────────────────────────
+// Cuatro épocas: Heródoto (hacia el 450 a. C.), Estrabón (hacia el 25 a. C.), Petrie (1888) y hoy (2008–2026). Personas
+// reales con lo que se sabe de ellas; de De Cordier, vivo, un dibujo neutro. Sin máscaras, momias ni armas en uso: la lanza
+// de los guardias solo cierra el paso.
+// la lámpara de aceite en la mano (Heródoto): el cuenco de barro (B/b) y la llama (O, el corazón o)
+const conLamparaLB = enMano(['...o...', '..OoO..', '..kOk..', '.kkkkk.', 'kBBBBBk', '.kbbbk.', '..kkk..'], 11, -2, { ...PAL_MANO_GZ, B: hex('#c07a44'), b: hex('#8a4e2a'), O: hex('#ff9a3a'), o: hex('#ffe89a') });
+// la antorcha en la mano (los ladrones, el guía de noche): el palo (B) y la llama (O, o)
+const conAntorchaLB = enMano(['...o..', '..oO..', '.OooO.', '.OOoO.', '..kk..', '..kBk.', '..kBk.', '..kBk.', '..kBk.', '...k..'], 11, -5, { ...PAL_MANO_GZ, B: hex('#8a5a34'), O: hex('#ff8a2a'), o: hex('#ffe08a') });
+// las flores de los niños del lago (loto azul y blanco)
+const conFloresLB = enMano(['.A.W.A.', 'AWAAAWA', '.V.V.V.', '..VVV..', '...V...'], 10, 1, { ...PAL_MANO_GZ, A: hex('#5a8ae0'), W: hex('#f6f6fa'), V: hex('#4a9a4a') });
+// el lodo de Petrie en la cara y la camisa (dentro de la pirámide)
+const lodoLB = (c) => { const q = hex('#7a5a3a'), w = hex('#5c4128'); c.cab.px(4, 8, q); c.cab.px(5, 8, q); c.cab.px(10, 5, q); c.cuerpo.px(5, 3, q); c.cuerpo.px(6, 4, w); c.cuerpo.px(8, 6, q); c.cuerpo.px(9, 7, w); c.cuerpo.px(5, 8, w); };
+// la cinta de la frente (Y) con su cuenta de oro y el collar ancho (Y, con el filo O): lo que distingue a los dos guardias
+const guardiaLB = (con) => (c) => { const { Y, O } = c.pal; for (let x = 5; x <= 12; x++) c.cab.px(x, 3, Y); c.cab.px(12, 3, O); for (let x = 1; x <= 4; x++) c.cab.px(x, 4, Y); for (let x = 4; x <= 10; x++) c.cuerpo.px(x, 1, x % 2 ? Y : O); for (let x = 5; x <= 9; x++) c.cuerpo.px(x, 2, O); for (let x = 4; x <= 10; x++) c.cuerpo.px(x, 5, Y); if (con) con(c); };
+const collarLB = (con) => (c) => { const { Y, O } = c.pal; for (let x = 4; x <= 10; x++) c.cuerpo.px(x, 1, x % 2 ? Y : O); for (let x = 5; x <= 9; x++) c.cuerpo.px(x, 2, Y); for (let x = 4; x <= 10; x++) c.cuerpo.px(x, 5, Y); if (con) con(c); };
+export const ELENCO_LB = {
+  // ── hacia el 450 a. C. ──
+  // Heródoto: la barba castaña rizada con canas, el quitón crema y el manto terracota; con la lámpara (la escalera) y con el rollo (el viaje)
+  herodotoLB: { ...B20, cab: CAB_BARBA_RIZOS_TR, cuerpo: CUERPO_HIMATION_GZ, ceja: hex('#4a2a18'),
+    pal: OLIVA({ H: '#6a4426', h: '#946640', T: '#f6eed8', t: '#cbbf9c', M: '#d8743a', m: '#a04c22', L: '#6a4020' }) },
+  herodotoLamparaLB: { ...B20, cab: CAB_BARBA_RIZOS_TR, cuerpo: CUERPO_HIMATION_GZ, ceja: hex('#4a2a18'), delante: conLamparaLB,
+    pal: OLIVA({ H: '#6a4426', h: '#946640', T: '#f6eed8', t: '#cbbf9c', M: '#d8743a', m: '#a04c22', L: '#6a4020' }) },
+  herodotoRolloLB: { ...B20, cab: CAB_BARBA_RIZOS_TR, cuerpo: CUERPO_HIMATION_GZ, ceja: hex('#4a2a18'), detras: conRolloGZ,
+    pal: OLIVA({ H: '#6a4426', h: '#946640', T: '#f6eed8', t: '#cbbf9c', M: '#d8743a', m: '#a04c22', L: '#6a4020', X: '#f0e2b4', x: '#c8a868' }) },
+  // los dos guardias de la escalera: gemelos en todo menos en la cinta (azul y roja); el faldellín de lino, el collar ancho y la lanza
+  guardia1LB: { ...B20, cab: CAB_EGIPCIA, cuerpo: CUERPO_EG, kohl: true, ceja: hex('#14101a'), delante: guardiaLB(lanzaGZ),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', T: '#f6f0e0', t: '#c8bc9c', Y: '#2a5ab0', O: '#e8b830', B: '#8a5a34', L: '#8a5a30' }) },
+  guardia2LB: { ...B20, cab: CAB_EGIPCIA, cuerpo: CUERPO_EG, kohl: true, ceja: hex('#14101a'), delante: guardiaLB(lanzaGZ),
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', T: '#f6f0e0', t: '#c8bc9c', Y: '#c8383a', O: '#e8b830', B: '#8a5a34', L: '#8a5a30' }) },
+  // sin lanza, para cuando señalan o dicen que no con el dedo
+  guardia1LibreLB: { ...B20, cab: CAB_EGIPCIA, cuerpo: CUERPO_EG, kohl: true, ceja: hex('#14101a'), delante: guardiaLB(),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', T: '#f6f0e0', t: '#c8bc9c', Y: '#2a5ab0', O: '#e8b830', L: '#8a5a30' }) },
+  guardia2LibreLB: { ...B20, cab: CAB_EGIPCIA, cuerpo: CUERPO_EG, kohl: true, ceja: hex('#14101a'), delante: guardiaLB(),
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', T: '#f6f0e0', t: '#c8bc9c', Y: '#c8383a', O: '#e8b830', L: '#8a5a30' }) },
+  // Amenemhat Tercero (hacia el 1800 a. C.): el nemes de rayas, el collar y el faldellín real
+  amenemhatLB: { ...ELENCO_EG.faraon, mejillas: [[6, 8], [12, 8]] },
+  // sus obreros
+  obreroAntiguo1LB: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_EG, ceja: hex('#14101a'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', T: '#e8dcc0', t: '#b8a884', Y: '#e8dcc0', O: '#b8a884', L: '#8a5a30' }) },
+  obreroAntiguo2LB: { ...B20, cab: CAB_CALVO, cuerpo: CUERPO_EG, ceja: hex('#14101a'),
+    pal: OSCURA({ T: '#d8c8a0', t: '#a8986c', Y: '#d8c8a0', O: '#a8986c', L: '#6a4020' }) },
+  // el guía del laberinto: la cabeza rapada, el faldellín largo y el collar turquesa; con la antorcha
+  guiaLB: { ...B20, cab: CAB_CALVO, cuerpo: CUERPO_EG, kohl: true, ceja: hex('#1c1424'), delante: collarLB(),
+    pal: MORENA({ T: '#f0e8d4', t: '#c4b898', Y: '#2aa8a0', O: '#e8c060', L: '#8a5a30' }) },
+  guiaAntorchaLB: { ...B20, cab: CAB_CALVO, cuerpo: CUERPO_EG, kohl: true, ceja: hex('#1c1424'), delante: collarLB(conAntorchaLB),
+    pal: MORENA({ T: '#f0e8d4', t: '#c4b898', Y: '#2aa8a0', O: '#e8c060', L: '#8a5a30' }) },
+  // los dos turistas griegos que se esconden uno detrás del otro
+  griego1LB: { ...B20, cab: CAB_RIZOS, cuerpo: CUERPO_TUNICA, ceja: hex('#5a3418'),
+    pal: OLIVA({ H: '#8a5a30', h: '#b48048', A: '#5aa0d8', Q: '#3a78ac', C: '#5aa0d8', c: '#3a78ac', G: '#6a4020', L: '#6a4020' }) },
+  griego2LB: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_HIMATION_GZ, ceja: hex('#2a1c14'),
+    pal: OLIVA({ H: '#2a1c14', h: '#4a3424', T: '#f0e8d4', t: '#c8bc9a', M: '#7ab05a', m: '#54803a', L: '#6a4020' }) },
+  // los niños del lago, con flores de loto
+  ninaLB: { ...B20N, cab: CAB_EGIPCIA, cuerpo: CUERPO_TUNICA_NINO_NV, ceja: hex('#14101a'), mejillas: [[6, 8], [12, 8]], delante: conFloresLB,
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#f6f0e0', c: '#c8bc9c', G: '#2aa8a0', A: '#2aa8a0', a: '#1c7a74', W: '#f6f2e8', L: '#8a5a30' }) },
+  ninoLB: { ...B20N, cab: CAB_CORTO, cuerpo: CUERPO_TUNICA_NINO_NV, ceja: hex('#14101a'), mejillas: [[6, 8], [12, 8]], delante: conFloresLB,
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', C: '#e8c878', c: '#b8984c', G: '#a8483a', A: '#a8483a', a: '#7a2e24', W: '#f6f2e8', L: '#6a4020' }) },
+  // ── hacia el 25 a. C. ──
+  // Estrabón: el sombrero de viaje, la barba gris y el manto verde; con el rollo
+  estrabonLB: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_HIMATION_GZ, tocado: 'petasoGZ', ceja: hex('#6a6470'), detras: conRolloGZ,
+    pal: OLIVA({ H: '#8a8490', h: '#b0aab4', J: '#c8985a', j: '#e6c088', T: '#f4ecd8', t: '#c8bc9a', M: '#3a8a6a', m: '#26624a', L: '#6a4020', X: '#f0e2b4', x: '#c8a868' }) },
+  // su anfitrión, un señor importante del pueblo: la túnica amarilla y el manto azul
+  anfitrionLB: { ...B20, cab: CAB_ENTRADAS, cuerpo: CUERPO_HIMATION_GZ, ceja: hex('#2a1c14'), mejillas: [[6, 8], [12, 8]],
+    pal: MORENA({ H: '#2a1c14', h: '#4a3424', T: '#f0c868', t: '#c09a40', M: '#3a5aa0', m: '#283e74', L: '#6a4020' }) },
+  // el otro visitante, que llega con su bandeja
+  visitanteLB: { ...B20, cab: CAB_RIZOS, cuerpo: CUERPO_HIMATION_GZ, ceja: hex('#5a3418'),
+    pal: OLIVA({ H: '#a8683a', h: '#cc9058', T: '#f4ecd8', t: '#c8bc9a', M: '#b04a7a', m: '#7e3054', L: '#6a4020' }) },
+  // los dos sacerdotes de Sobek: la cabeza rapada, la túnica de lino hasta los pies y la banda (verde y azul)
+  sacerdote1LB: { ...B20, cab: CAB_CALVO, cuerpo: CUERPO_TUNICA_LARGA, kohl: true, ceja: hex('#1c1424'),
+    pal: MORENA({ C: '#f8f4ea', c: '#d0c8b4', o: '#3a9a5a', G: '#3a9a5a', B: '#f8f4ea', b: '#d0c8b4', L: '#8a5a30' }) },
+  sacerdote2LB: { ...B20, cab: CAB_CALVO, cuerpo: CUERPO_TUNICA_LARGA, kohl: true, ceja: hex('#1c1424'), delante: arrugasDC,
+    pal: OSCURA({ C: '#f8f4ea', c: '#d0c8b4', o: '#2a6ab0', G: '#2a6ab0', B: '#f8f4ea', b: '#d0c8b4', L: '#6a4020' }) },
+  // el mercader perdido en los pasillos: el turbante a rayas y la túnica morada, con su farol
+  mercaderLB: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_TUNICA_LARGA, tocado: 'turbante', ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', A: '#f0c050', a: '#b88a2a', Q: '#f0c050', C: '#8a4a9a', c: '#62306e', o: '#f0c050', G: '#f0c050', B: '#8a4a9a', b: '#62306e', L: '#6a4020' }) },
+  // ── Heracleópolis y los siglos de la cantera ──
+  vecinoHer1LB: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_TUNICA_LARGA, ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#d88a4a', c: '#a86228', o: '#f6e8c8', G: '#6a4020', B: '#d88a4a', b: '#a86228', L: '#6a4020' }) },
+  vecinaHer2LB: { ...B20M, cab: CAB_EGIPCIA, cuerpo: CUERPO_EGIPCIA, kohl: true, ceja: hex('#14101a'), mejillas: [[6, 8], [12, 8]],
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', T: '#8ac8b0', t: '#5e9a82', Y: '#c8483a', O: '#e8c060', L: '#8a5a30' }) },
+  vecinoHer3LB: { ...B20, cab: CAB_CALVO, cuerpo: CUERPO_TUNICA, ceja: hex('#3a3046'), delante: arrugasDC,
+    pal: OSCURA({ A: '#c8b0d8', Q: '#9a80ac', C: '#c8b0d8', c: '#9a80ac', G: '#5a3a1a', L: '#5a3a1a' }) },
+  // Plinio: romano, el pelo gris corto y la toga blanca con la franja púrpura
+  plinioLB: { ...B20, cab: CAB_ENTRADAS, cuerpo: CUERPO_TOGA, ceja: hex('#8a8490'), delante: arrugasDC,
+    pal: CLARA({ H: '#a8a2ac', h: '#ccc6d0', T: '#f8f4ea', t: '#c8c0ae', A: '#7a2a6a', L: '#6a4020' }) },
+  // el cantero que despacha bloques, con el mandil de cuero; y la gente de la fila
+  canteroLB: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_MANDIL, ceja: hex('#2a1c14'),
+    pal: OSCURA({ H: '#2a1c14', h: '#4a3424', C: '#e8dcc0', c: '#b8a884', D: '#9a6a3a', d: '#6e4824', M: '#9a6a3a', m: '#6e4824', V: '#9a6a3a', v: '#6e4824', G: '#5a3a1a', L: '#5a3a1a', B: '#e8dcc0', o: '#6e4824', F: '#b8a884', W: '#b07a44', A: '#6e4824', n: '#5a3a1a' }) },
+  cliente1LB: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_TUNICA, ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', A: '#c85a3a', Q: '#943c24', C: '#c85a3a', c: '#943c24', G: '#5a3a1a', L: '#5a3a1a' }) },
+  clienta2LB: { ...B20M, cuerpo: CUERPO_QUITON, tocado: 'manto', ceja: hex('#5a3418'), mejillas: [[6, 8], [12, 8]],
+    pal: OLIVA({ H: '#5a3418', h: '#7a4a24', T: '#6aa8c8', t: '#467e9c', A: '#f0e4d0', a: '#c4b69c', G: '#e8c060', L: '#6a4020' }) },
+  cliente3LB: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_GALABIYA_GZ, tocado: 'turbante', ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', A: '#f0e8d8', a: '#beb49e', Q: '#f0e8d8', C: '#5a8a5a', c: '#3e643e', G: '#5a8a5a', B: '#5a8a5a', b: '#3e643e', L: '#5a3a1a' }) },
+  // ── los alemanes (1843) y Hawara, 1888 ──
+  // la expedición alemana: la levita azul prusiano y la gorra; el del plano y el del bigote
+  aleman1LB: { ...B20, cab: CAB_PATILLAS_NV, cuerpo: CUERPO_EUROPEO, tocado: 'gorraPlana', ceja: hex('#a8783a'),
+    pal: CLT({ H: '#b8863e', h: '#dcb068', J: '#28407a', j: '#3e5aa0', C: '#2e4a8a', c: '#1e3264', W: '#f2eee2', o: '#e8c050', F: '#d8d0b8', f: '#b0a888', G: '#2a2430', L: '#2a2430' }) },
+  aleman2LB: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_EUROPEO, tocado: 'gorraPlana', ceja: hex('#5a3418'),
+    pal: CLT({ H: '#7a4a24', h: '#a0683a', J: '#28407a', j: '#3e5aa0', C: '#2e4a8a', c: '#1e3264', W: '#f2eee2', o: '#e8c050', F: '#d8d0b8', f: '#b0a888', G: '#2a2430', L: '#2a2430' }) },
+  // Petrie: la barba oscura, el sombrero de ala, la chaqueta parda gastada (con su remiendo) y las botas; y dentro de la
+  // pirámide, sin sombrero ni chaqueta, la camisa llena de lodo
+  petrieLB: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_CAMPANA_GZ, tocado: 'fedora', ceja: hex('#2a1a10'),
+    pal: CLT({ H: '#3a2618', h: '#5e4230', J: '#c8a870', j: '#e4cc98', X: '#c8a870', x: '#a08048', D: '#6a4a2a', C: '#a88a5a', c: '#806640', W: '#f2ead6', o: '#806640', F: '#8a7a5e', f: '#6a5c44', n: '#4a3020', L: '#4a3020' }) },
+  petrieLodoLB: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_MANGA, ceja: hex('#2a1a10'), delante: lodoLB,
+    pal: CLT({ H: '#3a2618', h: '#5e4230', C: '#d8ccb0', c: '#a89a78', W: '#d8ccb0', o: '#a89a78', G: '#6a4a2a', F: '#7a6a50', f: '#5c4e38', n: '#4a3020', L: '#4a3020' }) },
+  // sus obreros y el muchacho que bajó con la vela
+  obrero1LB: { ...B20, cuerpo: CUERPO_GALABIYA_GZ, tocado: 'turbante', ceja: hex('#1c1424'), delante: bigoteTR,
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', n: '#2a2430', A: '#f2eee2', a: '#c8c0b0', Q: '#f2eee2', C: '#4a72a8', c: '#345482', G: '#4a72a8', B: '#4a72a8', b: '#345482', L: '#5a3a1a' }) },
+  obrero2LB: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_GALABIYA_GZ, tocado: 'turbante', ceja: hex('#2a1c14'),
+    pal: OSCURA({ H: '#2a1c14', h: '#4a3424', A: '#d8b060', a: '#a88438', Q: '#d8b060', C: '#a8744a', c: '#7e5230', G: '#a8744a', B: '#a8744a', b: '#7e5230', L: '#4a3020' }) },
+  muchachoLB: { ...B20N, cab: CAB_CORTO, cuerpo: CUERPO_TUNICA_NINO_NV, ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]],
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#f0e8d8', c: '#beb49e', G: '#c8483a', A: '#c8483a', a: '#943034', W: '#f6f2e8', L: '#8a5a30' }) },
+  // las visitas elegantes de 1888: ella, la falda larga y el sombrero; él, la chistera y la levita gris
+  visita1LB: { ...B20M, cab: CAB_VICTORIA_NV, cuerpo: CUERPO_1893_TR, ceja: hex('#7a4a24'), mejillas: [[6, 8], [12, 8]],
+    pal: CLT({ H: '#a8683a', h: '#cc9058', W: '#f6eef0', o: '#c8485a', I: '#8a3a5a', C: '#c86a8a', c: '#984a66', L: '#4a3020' }) },
+  visita2LB: { ...B20, cab: CAB_PATILLAS_NV, cuerpo: CUERPO_EUROPEO, tocado: 'chistera', ceja: hex('#7a7480'),
+    pal: CLT({ H: '#8a8490', h: '#b0aab4', X: '#2a2834', x: '#46445a', J: '#2a2834', j: '#46445a', D: '#8a3a4a', C: '#5a5e72', c: '#3e4256', W: '#f2eee2', o: '#e8c050', F: '#8a8ea0', f: '#686c80', G: '#2a2430', L: '#2a2430' }) },
+  // ── los ladrones antiguos (la pirámide en corte, con borde de sueño): el pañuelo a la cabeza y la antorcha ──
+  ladron1LB: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_EG, tocado: 'panueloAtadoCS', ceja: hex('#14101a'), delante: conAntorchaLB,
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', J: '#8a3a3a', j: '#642626', T: '#8a7a5a', t: '#665a3e', Y: '#8a7a5a', O: '#665a3e', L: '#4a3020' }) },
+  ladron2LB: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_EG, tocado: 'panueloAtadoCS', ceja: hex('#14101a'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', J: '#3a5a6a', j: '#26404c', T: '#9a8a6a', t: '#74664a', Y: '#9a8a6a', O: '#74664a', L: '#4a3020' }) },
+  ladron3LB: { ...B20, cab: CAB_CALVO, cuerpo: CUERPO_EG, ceja: hex('#14101a'),
+    pal: OSCURA({ T: '#7a6a4a', t: '#584c32', Y: '#7a6a4a', O: '#584c32', L: '#4a3020' }) },
+  // ── hoy ──
+  // De Cordier (dibujo neutro): el pelo castaño, la camisa clara arremangada; y en 2025, con canas en las sienes
+  deCordierLB: { ...B20, cab: CAB_LADO_DC, cuerpo: CUERPO_CAMPO_GZ, ceja: hex('#5a3a20'),
+    pal: CLT({ H: '#7a5434', h: '#a07850', C: '#e8e4d8', c: '#b8b2a0', o: '#b8b2a0', u: '#b8b2a0', G: '#4a3020', F: '#5a6a4a', f: '#40502f', L: '#4a3020' }) },
+  deCordier2025LB: { ...B20, cab: CAB_SIENES, cuerpo: CUERPO_CAMPO_GZ, ceja: hex('#6a5a50'), delante: arrugasDC,
+    pal: CLT({ H: '#8a7464', h: '#c8c0bc', C: '#5a7a9a', c: '#40586f', o: '#40586f', u: '#40586f', G: '#4a3020', F: '#4a4a56', f: '#36363e', L: '#4a3020' }) },
+  // los tres científicos egipcios del radar: el chaleco naranja con franjas
+  cientifico1LB: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_REFLECTANTE_AT, ceja: hex('#1c1424'), delante: bigoteTR,
+    pal: MORENA({ H: '#2a2028', h: '#4a3a46', n: '#2a2430', C: '#e8e4dc', c: '#b8b2a4', V: '#f08030', Y: '#f0ecd0', G: '#3a2a1a', F: '#4a5a7a', f: '#36445e', L: '#4a3020' }) },
+  cientifica2LB: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_REFLECTANTE_AT, tocado: 'panuelo', ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]],
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', J: '#2a8a8a', y: '#2a8a8a', C: '#e8dcc8', c: '#b8ac94', V: '#f08030', Y: '#f0ecd0', G: '#3a2a1a', F: '#5a4a6a', f: '#40344e', L: '#4a3020' }) },
+  cientifico3LB: { ...B20, cab: CAB_CALVO, cuerpo: CUERPO_REFLECTANTE_AT, tocado: 'beisbol', ceja: hex('#3a3046'), delante: gafasPastaDC,
+    pal: OSCURA({ J: '#e8e4dc', j: '#c0bab0', C: '#8ab0d8', c: '#6284ac', V: '#f08030', Y: '#f0ecd0', G: '#3a2a1a', F: '#c8b48a', f: '#9c8a62', n: '#2a2430', L: '#4a3020' }) },
+  // el equipo de 2026: cascos de obra y ropa de campo
+  arqueologo1LB: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_CAMPO_GZ, tocado: 'cascoObra', ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', X: '#f6f6f6', x: '#c8ccd8', w: '#ffffff', J: '#f6f6f6', j: '#ffffff', y: '#c8ccd8', C: '#c8a868', c: '#9a7e44', o: '#f0e8d8', u: '#9a7e44', G: '#4a3020', F: '#5a5a62', f: '#44444c', L: '#4a3020' }) },
+  arqueologa2LB: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_CAMPO_GZ, tocado: 'cascoObra', ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]],
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', X: '#f0c030', x: '#c09018', w: '#ffe890', J: '#f0c030', j: '#ffe890', y: '#c09018', C: '#5a9a8a', c: '#3e7266', o: '#f0e8d8', u: '#3e7266', G: '#4a3020', F: '#6a5a4a', f: '#4e4236', L: '#4a3020' }) },
+  arqueologo3LB: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_CAMPO_GZ, tocado: 'cascoObra', ceja: hex('#1c1424'), delante: bigoteTR,
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', n: '#2a2430', X: '#3a7ac8', x: '#28588f', w: '#8ab8ec', J: '#3a7ac8', j: '#8ab8ec', y: '#28588f', C: '#e8e4dc', c: '#b8b2a4', o: '#b8b2a4', u: '#b8b2a4', G: '#4a3020', F: '#6a6a50', f: '#4e4e3a', L: '#4a3020' }) },
+  // los turistas de hoy en Roma (la comparación de los siglos)
+  turistaHoyLB: { ...ELENCO_GZ.turista1 },
+};
+Object.assign(ELENCO_CHIBI, ELENCO_LB);
