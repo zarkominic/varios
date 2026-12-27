@@ -1,6 +1,6 @@
 # Episodio 62 · Material para publicar
 
-**Duración:** {DURACION}. 2560×1440, BT.709.
+**Duración:** 9:18 (558,3 s). 2560×1440, BT.709.
 - Un solo vídeo: audio principal en inglés (Supertonic 3, voz `M1`, a 0,95, la de siempre) y pista de audio en español (ZONOS3-Mini,
   voz `Rodrigo`), las dos a 44,1 kHz.
 - Subtítulos en inglés y en español.
@@ -48,7 +48,14 @@ metal object people talk about online, and couldn't find one.
 So what do you think is down there: the tombs of the kings, the crocodiles, or nothing but water? Tell me in the comments.
 
 Chapters:
-{CAPITULOS_EN}
+0:00 The floor they refused to show
+0:43 The Greek they said no to
+1:32 The crocodile with gold earrings
+3:18 The Englishman and the little stones
+4:37 Carried off piece by piece
+5:27 The other labyrinth
+6:44 What's under the field
+8:13 What nobody has dug up yet
 
 Sources: The ancient visitors: Herodotus, Histories 2.69 and 2.148; Strabo, Geography 17.1.37–39; Pliny, Natural History 36.19
 · The dig: Flinders Petrie, Ten Years' Digging in Egypt (1892) and Hawara, Biahmu, and Arsinoe (1889) · The 2008 radar and
@@ -87,7 +94,14 @@ probara los salones gigantes y el objeto de metal del que se habla en internet, 
 ¿Tú qué crees que hay ahí abajo: las tumbas de los reyes, los cocodrilos o nada más que agua? Cuéntamelo en los comentarios.
 
 Capítulos:
-{CAPITULOS_ES}
+0:00 El piso que no dejaban ver
+0:43 El griego al que le dijeron que no
+1:32 El cocodrilo con aretes de oro
+3:18 El inglés de las piedritas
+4:37 Se lo llevaron a pedazos
+5:27 El otro laberinto
+6:44 Lo que hay debajo del campo
+8:13 Lo que nadie ha excavado
 
 Fuentes: las mismas que en la descripción en inglés.
 
