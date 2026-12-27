@@ -21,8 +21,8 @@
 
 Comprobados contra el guion: el piso que no le enseñaron (párrafos 1, 3 y 6), Heródoto dentro del laberinto (4 y 5) y quién se lo llevó (12–14).
 
-**Miniatura** (`ep62-miniatura.jpg`, de `atomo/plato/escenas/lb-miniatura.html`): Heródoto enorme, con su lámpara, ante la escalera
-gigantesca que baja a lo oscuro; dos lanzas le cierran el paso. Es el primer plano del vídeo.
+**Miniatura** (`ep62-miniatura.jpg`, de `atomo/plato/escenas/lb-miniatura.html`): Heródoto enorme, con su lámpara, ante la puerta
+enorme de la escalera que baja a lo oscuro; dos lanzas le cierran el paso. Es el primer plano del vídeo.
 
 ## Descripción (EN)
 
@@ -129,7 +129,27 @@ sintéticas (IA).
 
 ## Shorts
 
-{SHORTS}
+### Short 1 · El gancho
+
+43 s. Archivos: `ep62-short1.mp4`, `ep62-short1-es.m4a`, `ep62-short1-miniatura.jpg`, `ep62-short1-en.srt`, `ep62-short1-es.srt`.
+Cuenta que a Heródoto no le dejaron bajar al piso de abajo del laberinto, y acaba con la pregunta de cómo se pierde un edificio así.
+
+- **Título EN:** Egypt's Lost Labyrinth Had a Forbidden Floor #Shorts
+- **Título ES:** El laberinto perdido de Egipto y su piso prohibido #Shorts
+- **Descripción EN:** Herodotus said this labyrinth beat the pyramids, but the guards wouldn't let him see the floor below. Then the whole building disappeared. Where it went, and what the radar found under the sand, is in the full episode (linked as Related video).
+- **Descripción ES:** Heródoto dijo que este laberinto superaba a las pirámides, pero los guardias no lo dejaron ver el piso de abajo. Después desapareció el edificio entero. Adónde fue a parar, y qué encontró el radar bajo la arena, está en el episodio completo (enlazado como vídeo relacionado).
+- **Hashtags:** #AncientEgypt #Labyrinth #History #Mystery #AskAtom
+
+### Short 2 · El cocodrilo con aretes de oro
+
+53 s. Archivos: `ep62-short2.mp4`, `ep62-short2-es.m4a`, `ep62-short2-miniatura.jpg`, `ep62-short2-en.srt`, `ep62-short2-es.srt`.
+Cuenta que el cocodrilo sagrado llevaba aretes de oro y que los sacerdotes corrieron al otro lado del lago para darle de comer dos veces.
+
+- **Título EN:** This Egyptian Crocodile Wore Gold Earrings #Shorts
+- **Título ES:** El cocodrilo egipcio que llevaba aretes de oro #Shorts
+- **Descripción EN:** In one corner of Egypt the crocodile was a god, with gold earrings and bracelets, and visitors brought him cake. A Greek traveler watched the priests feed him twice. The lost labyrinth next door is in the full episode (linked as Related video).
+- **Descripción ES:** En un rincón de Egipto el cocodrilo era un dios, con aretes de oro y brazaletes, y las visitas le llevaban pastel. Un viajero griego vio cómo los sacerdotes le daban de comer dos veces. El laberinto perdido que había al lado está en el episodio completo (enlazado como vídeo relacionado).
+- **Hashtags:** #AncientEgypt #Crocodile #History #Mythology #AskAtom
 
 ## Avisos
 
