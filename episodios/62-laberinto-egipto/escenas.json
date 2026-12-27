@@ -43,7 +43,7 @@
    ],
    "animo": "misterio",
    "golpes": [
-    "campo+3.2"
+    "campo+1.3"
    ],
    "empieza_con": "corte desde la escena anterior",
    "termina_con": "",
@@ -143,7 +143,7 @@
    ],
    "animo": "asombro",
    "golpes": [
-    "base+6.0"
+    "base+20.1"
    ],
    "empieza_con": "corte desde la escena anterior",
    "termina_con": "",
@@ -185,7 +185,7 @@
    ],
    "animo": "suspense",
    "golpes": [
-    "vela+11.5"
+    "vela+14.7"
    ],
    "empieza_con": "corte desde la escena anterior",
    "termina_con": "",
