@@ -131,7 +131,7 @@ sintéticas (IA).
 
 ### Short 1 · El gancho
 
-43 s. Archivos: `ep62-short1.mp4`, `ep62-short1-es.m4a`, `ep62-short1-miniatura.jpg`, `ep62-short1-en.srt`, `ep62-short1-es.srt`.
+44 s. Archivos: `ep62-short1.mp4`, `ep62-short1-es.m4a`, `ep62-short1-miniatura.jpg`, `ep62-short1-en.srt`, `ep62-short1-es.srt`.
 Cuenta que a Heródoto no le dejaron bajar al piso de abajo del laberinto, y acaba con la pregunta de cómo se pierde un edificio así.
 
 - **Título EN:** Egypt's Lost Labyrinth Had a Forbidden Floor #Shorts

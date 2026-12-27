@@ -1557,8 +1557,9 @@ usuario):**
 
 - **Control final [Seguro]:** 9:18 a 2560×1440; −14,0 LUFS las dos pistas, pico −2,5 (EN) y −3,1 (ES) dBTP; efectos el 51 %
   del tiempo, voz − efectos mediana 15,9 (EN) y 15,7 (ES) dB; peor caída de la música en una cartela 7,1 dB (25 a. C.; tope 7,5);
-  subtítulos 143 y 140, 0 fuera de norma. 13 escenas, 108 planos. Dos Shorts (43 s y 52 s). `producir.sh`, a la primera.
-- **Horas [Seguro]:** @HORAS@
+  subtítulos 143 y 140, 0 fuera de norma. 13 escenas, 108 planos. Dos Shorts (44 s y 53 s). `producir.sh`, a la primera.
+- **Horas [Seguro]:** 4 h 14 min desde la aprobación (16:50 UTC) hasta el vídeo (21:04) y 4 h 33 min hasta los Shorts (21:23), con el corte
+  del límite de uso dentro; el presupuesto decía 5–7 h. El 61, 5 h 35 min; el 60, 4 h 20 min.
 - **Tokens de subagentes [Seguro, sin los escépticos del guion ni el reparto]:** 10,9 M: decorados 3,13 + 0,62 en su pasada,
   escenas 1,95, movimiento 0,32 y calidad 4,85. El 61: 12,7 M; por plano, 0,101 M frente a 0,110 M (el 60, 0,100 M).
 - **Calidad:** 34 de 108 suspendidos (31 %; el 61, 44 %; el 60, 33 %), 2 tras el primer pulido, arreglados a mano. Por tipo
@@ -1573,7 +1574,8 @@ usuario):**
   `resumeFromRunId` siguió desde lo terminado y no quedó nada a medio editar; (2) un agente de la calidad deshizo un plano que yo
   había hecho a escala ×3 con manos fuera del canon (pastel 3): el arreglo suyo es el bueno; (3) once planos con la cámara mal
   puesta, vistos en las hojas; (4) el gancho vuelve a dejar solo 0,26 s de silencio común al final (se pidieron 0,5 en el 60);
-  (5) el Short 2 empezaba en mitad de un fundido: se estiraron los fotogramas limpios sobre su primer segundo.
+  (5) el Short 2 empezaba en mitad de un fundido: se estiraron los fotogramas limpios sobre su primer segundo; y
+  los Shorts salieron a la segunda (un fundido sobre «Four», el cocodrilo cortado en dos planos y el canal casi fuera).
 - **Lo que funcionó:** las marcas y la línea de tiempo se sacaron de los clips ya hechos sin esperar al final de la locución,
   así que las escenas se escribieron con la voz real; las miniaturas de los Shorts reutilizan las piezas de la principal
   (`lb-puerta.js`).
