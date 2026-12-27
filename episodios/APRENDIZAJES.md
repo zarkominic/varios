@@ -1552,3 +1552,32 @@ usuario):**
   que se sabían (carta 2, serpiente 11, cuerdas 4) y ninguno en la versión entregada; el dibujo y los avisos del 60 salen iguales.
   En el 62, contar cuántos caza y cuántos se le escapan (los encuadres sin bases no los mira); (2) brazos: volvieron a subir a 14; mirar en el borrador los que pasan de 45 px o van sin
   codo; (3) falta la exportación de Studio posterior al 25/11.
+
+## Episodio 62 · El laberinto perdido de Egipto (27/12/2026)
+
+- **Control final [Seguro]:** 9:18 a 2560×1440; −14,0 LUFS las dos pistas, pico −2,5 (EN) y −3,1 (ES) dBTP; efectos el 51 %
+  del tiempo, voz − efectos mediana 15,9 (EN) y 15,7 (ES) dB; peor caída de la música en una cartela 7,1 dB (25 a. C.; tope 7,5);
+  subtítulos 143 y 140, 0 fuera de norma. 13 escenas, 108 planos. Dos Shorts (43 s y 52 s). `producir.sh`, a la primera.
+- **Horas [Seguro]:** @HORAS@
+- **Tokens de subagentes [Seguro, sin los escépticos del guion ni el reparto]:** 10,9 M: decorados 3,13 + 0,62 en su pasada,
+  escenas 1,95, movimiento 0,32 y calidad 4,85. El 61: 12,7 M; por plano, 0,101 M frente a 0,110 M (el 60, 0,100 M).
+- **Calidad:** 34 de 108 suspendidos (31 %; el 61, 44 %; el 60, 33 %), 2 tras el primer pulido, arreglados a mano. Por tipo
+  (61 → 62): orden de dibujo 31 → 18, brazo o mano 14 → 12, algo no se lee 11 → 6, zona de Atom o barra 4 → 6, quieto 1 → 3,
+  composición repetida 4 → 1, liso 3 → 1.
+- **`R.base` y el aviso PIES, contados como se pidió en el 61:** lo que buscaba (alguien pintado delante de algo que pisa más
+  cerca, o al revés) salió en 2 planos de la calidad: el cantero sobre el tambor de piedra (cantera 8) y el jalón sobre el cargador
+  (petrie 8). Se le escaparon los dos: el tambor y el jalón los pinta la escena, no el decorado, y nadie les apunta la base. Al
+  acabar daba 5 avisos y los 5 eran falsos o leves. Cuántos cazó en el borrador no quedó apuntado.
+- **`producir.sh`: 1 h 02** (el 60, 55 min): composición a 1440p 22, banda y montaje 7, copia para el chat 25, fundidos y capas 8.
+- **Lo que se rompió o se repitió:** (1) el límite de uso cortó la calidad a los 19 min con 5 agentes a medias; con
+  `resumeFromRunId` siguió desde lo terminado y no quedó nada a medio editar; (2) un agente de la calidad deshizo un plano que yo
+  había hecho a escala ×3 con manos fuera del canon (pastel 3): el arreglo suyo es el bueno; (3) once planos con la cámara mal
+  puesta, vistos en las hojas; (4) el gancho vuelve a dejar solo 0,26 s de silencio común al final (se pidieron 0,5 en el 60);
+  (5) el Short 2 empezaba en mitad de un fundido: se estiraron los fotogramas limpios sobre su primer segundo.
+- **Lo que funcionó:** las marcas y la línea de tiempo se sacaron de los clips ya hechos sin esperar al final de la locución,
+  así que las escenas se escribieron con la voz real; las miniaturas de los Shorts reutilizan las piezas de la principal
+  (`lb-puerta.js`).
+- **Pendiente para el próximo:** (1) que las escenas apunten también la base de lo que pintan ellas (`R.base` desde la escena), que
+  es donde se escaparon los dos; (2) contar los avisos PIES del borrador, no solo los del final; (3) 0,5 s de silencio común al
+  final del gancho, comprobado en cuanto esté la voz; (4) `short.py`, que avise si un tramo empieza o acaba dentro de un fundido
+  entre planos; (5) falta la exportación de Studio posterior al 25/11.

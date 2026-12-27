@@ -40,7 +40,7 @@ What we cover:
 - the 2008 radar, the images from 2025 and the 2026 dig: what each one shows, and what it doesn't.
 
 Fair to the evidence: the floor below is known only from what Herodotus was told. The 2010 study found shapes under the field
-that match his description, but nobody has dug there to check. We looked for a study that proved the giant halls and the
+that match his description, but no dig has confirmed them yet. We looked for a study that proved the giant halls and the
 metal object people talk about online, and couldn't find one.
 
 🎧 Audio in English and Spanish: choose the track in ⚙️ → Audio track.
@@ -86,7 +86,7 @@ Lo que contamos:
 - el radar de 2008, las imágenes de 2025 y la excavación de 2026: qué enseña cada cosa y qué no.
 
 Justos con las pruebas: el piso de abajo solo se conoce por lo que le contaron a Heródoto. El estudio de 2010 encontró
-debajo del campo formas que se parecen a su descripción, pero nadie ha excavado ahí para comprobarlo. Buscamos un estudio que
+debajo del campo formas que se parecen a su descripción, pero ninguna excavación las ha confirmado todavía. Buscamos un estudio que
 probara los salones gigantes y el objeto de metal del que se habla en internet, y no encontramos ninguno.
 
 🎧 Audio en inglés y en español: elige la pista en ⚙️ → Pista de audio.
@@ -153,4 +153,11 @@ Cuenta que el cocodrilo sagrado llevaba aretes de oro y que los sacerdotes corri
 
 ## Avisos
 
-{AVISOS}
+- **Los cuatro nombres en español** van escritos como se dicen y son los que hay que oír una vez: Hawara en 0:47 y 3:26,
+  Amenemhat en 0:57, Flinders Petrie en 3:27 (luego «Petrie» solo en 3:39, 5:34, 5:52, 6:07, 6:46 y 7:03) y Louis De Cordier en
+  6:54 y 7:16. El control oye «Yahuara», «a Menemjad», «Pitri» y «Decordier».
+- **En español, 0:42:** en «no le enseñaron a Heródoto» el control junta las dos aes y oye «aeródoto».
+- **En inglés:** «Fayum» en 0:52, «Amenemhat the Third» en 0:55, «De Cordier» en 6:53 y 7:15, y el «wouldn't» de 1:43, donde
+  mide un hueco de dos décimas.
+- **Lo que el vídeo cuenta como idea y no como hecho:** los muros que vio el radar de 2008 y las salas profundas de 2025. Solo los
+  han publicado sus promotores, y la narración lo dice («según él», «según explica»).
