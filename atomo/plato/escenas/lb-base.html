@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El piso liso · ep62</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// LB-BASE (frase 12). Seis planos:
+// 1. (1888) los obreros barren las astillas y el piso liso aparece; el muchacho patina por él; Petrie entra y abre los brazos: no se acaba;
+// 2. (1888) desde arriba, Petrie cuenta pasos y dos obreros cuchichean; se para, da un pisotón y con «labyrinth» el dibujo del laberinto se
+//    enciende en las losas alrededor de sus pies y todo se va a la noche;  3. (1888, sueño) hace cuentas en la libreta; la planta se traza y el
+//    laberinto se levanta en líneas de luz; se le cae la libreta;  4. (sin año, sueño) desde el aire, Luxor y Karnak bajan y encajan con «fit» y
+//    «together»; en el rincón que sobra, Atom le hace señas a su burro, que entra marcha atrás, como quien estaciona;
+// 5. (sin año) hace siglos: los canteros parten el bloque con «off» y dos cargadores se llevan una pieza; las astillas tapan el suelo;
+// 6. (1888) la mano abierta de Petrie: le cae una astilla y otra más grande, con las marcas del cincel.
+import * as T from '/atomo/plato/escenas/lb-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+const { E, R, M } = await T.preparar('lb-base');
+const { tramo, lerp, hex } = R;
+const en = (k, f) => T.momento(M, k, f);
+// los instantes, en segundos de esta voz y escritos como en('marca', fracción): si la voz cambia, se mueven con ella
+const a = (s) => en('base', (s - 0.2) / 29.282);
+const P2 = a(4.95), P3 = a(11.55), P4 = a(15.5), P5 = a(22.3), P6 = a(26.02);
+
+// ── utilidades ──
+const cl = (v, p = 0, q = 1) => Math.max(p, Math.min(q, v)), li = (t, p, q) => cl((t - p) / Math.max(1e-6, q - p)), su = (u) => { u = cl(u); return u * u * (3 - 2 * u); }, bi = Math.round;
+const az = (x, y = 0, k = 0) => { const s = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return s - Math.floor(s); };
+const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], dit = (x, y) => (B4[((y & 3) << 2) | (x & 3)] + 0.5) / 16;
+const mez = (p, q, k) => (0xff000000 | (bi(((p >> 16) & 255) * (1 - k) + ((q >> 16) & 255) * k) << 16) | (bi(((p >> 8) & 255) * (1 - k) + ((q >> 8) & 255) * k) << 8) | bi((p & 255) * (1 - k) + (q & 255) * k)) >>> 0;
+const ramas = (...c) => c.map((x) => hex(x)), K = hex('#1c1420'), BL = hex('#ffffff');
+const BLANCA = ramas('#7c6c66', '#b4a692', '#dcd0ba', '#f4ecd8', '#fffcf2'), MAD = ramas('#4a2e1c', '#8a5a34', '#c08a54', '#ecc48c');
+const habla = (t, v = 7, f = 0) => Math.sin(t * v + f) > 0;
+// la sombra tramada, pegada a los pies
+const sombra = (x, y, w, f = 0.5, c = K) => { for (let j = -1; j <= 2; j++) for (let i = -w; i <= w; i++) if ((i / w) ** 2 + ((j - 0.4) / 2.2) ** 2 < 1 && dit(bi(x + i), bi(y + j)) < f + 0.25) R.pset(bi(x + i), bi(y + j), mez(R.pget(bi(x + i), bi(y + j)), c, 0.55)); };
+// un personaje con su sombra
+const act = (k, x, s, t, o = {}) => { if (!o.sinSombra) sombra(x + 7, s, o.salto ? 6 : 9, o.salto ? 0.25 : 0.5); return R.actor(EL[k], bi(x), bi(s), t, o); };
+// un paseo por puntos [instante, x]: dónde está, si anda y hacia dónde
+const paseo = (t, P) => { if (t <= P[0][0]) return { x: P[0][1], anda: false, dir: 0 }; for (let k = 1; k < P.length; k++) if (t < P[k][0]) { const [t0, x0] = P[k - 1], [t1, x1] = P[k]; return { x: lerp(x0, x1, (t - t0) / (t1 - t0)), anda: x0 !== x1, dir: Math.sign(x1 - x0) }; } return { x: P[P.length - 1][1], anda: false, dir: 0 }; };
+// saltitos de alegría: alto h, uno cada p segundos, desde t0
+const brinca = (t, t0, t1, h = 4, p = 0.36) => (t < t0 || t > t1 ? 0 : bi(Math.abs(Math.sin((t - t0) / p * Math.PI)) * h));
+// una lasca de piedra blanca de largo s, girada an: cara al sol, cara en sombra y filo oscuro
+const lasca = (x, y, s, an, borde = K) => {
+  if (s < 2.4) { R.pset(bi(x), bi(y), BL); R.pset(bi(x) + 1, bi(y), BLANCA[3]); R.pset(bi(x), bi(y) + 1, BLANCA[1]); R.pset(bi(x) + 1, bi(y) + 1, BLANCA[0]); return; }
+  const c = Math.cos(an), q = Math.sin(an), G = (k) => [[-0.62, 0.06], [-0.1, -0.4], [0.66, -0.12], [0.2, 0.38]].map(([u, v]) => [x + (u * c - v * q) * k, y + (u * q + v * c) * k]);
+  R.poligono(G(s + 2.4), borde); R.poligono(G(s), (i, j) => ((i - x) * -q + (j - y) * c > 0.08 * s ? BLANCA[1] : BLANCA[4]));
+};
+// una nubecita de polvo que se abre (u 0–1)
+const polvo = (x, y, u, r, C = ramas('#c8a878', '#ecd4a4', '#fff2d4')) => { if (u <= 0 || u >= 1) return; const k = r * (0.35 + u * 0.75); for (let j = -bi(k * 0.7); j <= k * 0.45; j++) for (let i = -bi(k); i <= k; i++) { const d = (i * i) / (k * k) + (j * j) / (k * k * 0.5); if (d < 1 && dit(bi(x + i), bi(y + j)) > u * 0.95 + d * 0.25) R.pset(bi(x + i), bi(y + j - u * 3), C[cl(bi(1 - j / k * 1.4), 0, 2)]); } };
+// un brillo en cruz
+const brillo = (x, y, r = 2, c = BL) => { x = bi(x); y = bi(y); R.pset(x, y, BL); for (let q = 1; q <= r; q++) for (const [i, j] of [[q, 0], [-q, 0], [0, q], [0, -q]]) R.pset(x + i, y + j, q === 1 ? BL : c); };
+
+// ── 1 · barren, y el piso liso aparece ──
+const patina = a(1.3), para1 = a(2.6), entra = a(1.75), ve1 = a(3.32), abre = a(3.8);
+const p1 = (t) => {
+  const O = { encuadre: 'piso', barrido: lerp(0.26, 0.8, li(t, 0, P2)) }, g = T.hawara(R, t, O);
+  const barre = (k, s, d, f) => { const x = Math.min(292, g.frente(s) - d), m = act(k, x, s, t + f, { dir: 1, anda: true, sostiene: true }).mano; T.g_enMano(R, 'escoba', m[0], m[1], t + f, { suelo: s, dir: 1 }); };
+  barre('obrero2LB', 136, 47, 0.4); barre('obrero1LB', 150, 14, 0);
+  // el muchacho toma carrera y se desliza con los brazos abiertos: así de liso está
+  const w = paseo(t, [[0.1, -30], [patina, 12]]), e = 1 - (1 - li(t, patina, para1)) ** 2, x = t < patina ? w.x : lerp(12, 101, e), des = t >= patina && t < para1;
+  if (des) for (let q = 0; q < 5; q++) { const X = bi(x - 6 - q * 7 - az(q, 1) * 5); R.rect(X - bi(7 * (1 - e)), 153 + (q % 3) * 2, X, 153 + (q % 3) * 2, BL); }
+  act('muchachoLB', x, 156, t, { dir: t > para1 + 0.25 ? -1 : 1, anda: t < patina, brazos: des || (t > para1 + 0.3 && t < para1 + 1), sonrisa: true, salto: brinca(t, para1 + 0.3, para1 + 1, 4, 0.35), quieto: des });
+  
+  // Petrie entra por lo ya barrido, lo ve y abre los brazos hacia los dos lados
+  const p = paseo(t, [[entra, -18], [ve1, 64]]), ab = t > abre; barre('obrero2LB', 166, 44, 0.8); act('petrieLB', p.x, 167, t, { dir: ab && Math.floor((t - abre) / 0.42) % 2 ? -1 : 1, anda: p.anda, sorpresa: t > ve1 && !ab, brazos: ab, sonrisa: ab, habla: ab && habla(t) });
+  T.hawaraDelante(R, t, O);
+};
+
+// ── 2 · cuenta pasos, se para y el laberinto se enciende bajo sus pies ──
+const alto2 = a(8.98), pisa = a(9.5), luz2 = a(10.3);
+// el dibujo del laberinto sobre las losas, en la perspectiva de los cordeles: tramos [x0, z0, x1, z1] en coordenadas del suelo
+const LOSA = (X, Z) => [167 + X * (83 + Z * 19), 60 + Z * 80];
+const CESTAS = [[42, 48, 57, 60], [58, 42, 71, 54], [34, 80, 50, 92], [38, 116, 56, 128], [36, 134, 53, 146]];   // las cestas del borde: la luz pasa por debajo
+const TRAMOS = []; { const N = 5, cx = 0.01, cz = 0.55; for (let k = 1; k <= N; k++) { const rx = k * 0.27, rz = k * 0.26, g = 0.09, A = [cx - rx, cz - rz], B = [cx + rx, cz + rz], lado = k % 4; const L = [[A[0], A[1], B[0], A[1]], [B[0], A[1], B[0], B[1]], [B[0], B[1], A[0], B[1]], [A[0], B[1], A[0], A[1]]]; L.forEach(([x0, z0, x1, z1], n) => { if (n === lado) { const u0 = 0.5 - g / (n % 2 ? 2 * rz : 2 * rx), u1 = 1 - u0; TRAMOS.push([x0, z0, lerp(x0, x1, u0), lerp(z0, z1, u0)], [lerp(x0, x1, u1), lerp(z0, z1, u1), x1, z1]); } else TRAMOS.push([x0, z0, x1, z1]); }); if (k < N) { const s = k % 2 ? 1 : -1; TRAMOS.push([cx + s * rx, cz - rz * 0.4 * s, cx + s * (rx + 0.27), cz - rz * 0.4 * s], [cx - rx * 0.35 * s, cz + s * rz, cx - rx * 0.35 * s, cz + s * (rz + 0.26)]); } } }
+const p2 = (t) => {
+  const O = { encuadre: 'piso', camara: 'cerca', pasos: li(t, P2 + 0.1, alto2) }, g = T.hawara(R, t, O), r = li(t, luz2, luz2 + 0.95), [px, ps] = g.petrie;
+  // anochece y las líneas de luz salen de sus pies hacia fuera
+  if (r > 0) {
+    const B = R.buf, N = hex('#101a58'), n = 0.72 * su(r); for (let i = 0; i < 57600; i++) B[i] = mez(B[i], N, n);
+    const D = r * 230, L0 = hex('#1e9ab0'), L1 = hex('#7af0f0'), L2 = hex('#eaffff');
+    const PT = [];
+    for (const [x0, z0, x1, z1] of TRAMOS) { const [ax, ay] = LOSA(x0, z0), [bx, by] = LOSA(x1, z1), m = Math.max(1, Math.ceil(Math.max(Math.abs(bx - ax), Math.abs(by - ay)))); for (let i = 0; i <= m; i++) { const x = bi(lerp(ax, bx, i / m)), y = bi(lerp(ay, by, i / m)), d = Math.hypot(x - px, (y - ps) * 1.5); if (d > D || y < 24 || (x > 270 && y < 46) || CESTAS.some(([p, q, u, v]) => x > p - 3 && x < u + 4 && y > q - 3 && y < v + 3)) continue; PT.push([x, y, d > D - 16 || ((x + y - Math.floor(t * 34)) % 46 + 46) % 46 < 5]); } }
+    for (const [x, y] of PT) for (const [p, q] of [[-2, 0], [2, 0], [0, -2], [0, 2]]) R.pset(x + p, y + q, mez(R.pget(x + p, y + q), L0, 0.3));
+    for (const [x, y] of PT) for (const [p, q] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) R.pset(x + p, y + q, L0);
+    for (const [x, y, f] of PT) R.pset(x, y, f ? L2 : L1);
+  }
+  // los dos obreros que lo sospechaban: cuchichean y, cuando se enciende, saltan
+  const sus = t > a(6.5) && t < alto2, ay = t > luz2 + 0.3;
+  act('obrero1LB', 96, 84, t, { dir: 1, habla: sus && habla(t, 8), sonrisa: sus, dedo: sus && t > a(7.3), sorpresa: ay, salto: brinca(t, luz2 + 0.35, luz2 + 1.1, 5, 0.36) });
+  act('obrero2LB', 116, 86, t, { dir: sus ? -1 : 1, habla: sus && habla(t, 7, 3), sonrisa: sus, sorpresa: ay, salto: brinca(t, luz2 + 0.45, luz2 + 1.2, 5, 0.36) });
+  // Petrie: anda contando, se para, mira a sus pies, da un pisotón y salta de alegría
+  const anda = t < alto2, fe = t > luz2, sa = fe ? brinca(t, luz2 + 0.05, 20, 7, 0.42) : t > pisa - 0.28 && t < pisa ? bi(Math.sin((t - pisa + 0.28) / 0.28 * Math.PI) * 5) : 0;
+  act('petrieLB', px - 7, ps, t, { dir: anda || t < alto2 + 0.3 ? -1 : t < pisa ? 1 : -1, anda, habla: anda && Math.floor((t - P2) * 2.5) % 2 === 0, dedo: anda && Math.floor((t - P2) * 1.25) % 2 === 0, sorpresa: t > alto2 && !fe, brazos: fe, sonrisa: fe, salto: sa });
+  polvo(px, ps + 1, li(t, pisa, pisa + 0.5), 12);
+  T.hawaraDelante(R, t, O);
+};
+
+// ── 3 · las cuentas, y el laberinto entero en líneas de luz ──
+const sube3 = a(13.6), cae3 = a(14.0);
+const libreta = (x, y, ang = 0) => { x = bi(x); y = bi(y); if (ang) { R.rect(x - 6, y - 3, x + 6, y, K); R.rect(x - 5, y - 2, x + 5, y - 1, hex('#fff2d0')); R.rect(x, y - 2, x, y - 1, hex('#b89c6a')); return; } R.rect(x - 5, y - 8, x + 5, y + 1, K); R.rect(x - 4, y - 7, x + 4, y, hex('#fff2d0')); R.rect(x - 4, y - 7, x + 4, y - 6, hex('#b8483a')); for (const j of [-4, -2]) R.rect(x - 3, y + j, x + 2, y + j, hex('#8a7a9a')); };
+const p3 = (t) => {
+  const O = { encuadre: 'lineas', alza: t < sube3 ? 0.14 * li(t, P3 + 0.15, sube3) : lerp(0.14, 1, 1 - (1 - li(t, sube3, a(15.0))) ** 2) }; T.fuera(R, t, O);
+  const es = t < sube3 + 0.1, x = 153, m = act('petrieLB', x, 160, t, { dir: es || t < cae3 + 0.35 ? -1 : t < cae3 + 0.8 ? 1 : -1, sostiene: t < cae3 ? [x - 5, 148] : undefined, habla: es && habla(t, 8), sorpresa: !es && t < a(14.8), brazos: t > a(14.6), sonrisa: t > a(14.8) }).mano;
+  if (t < cae3) { libreta(m[0] - 4, m[1] + 1); if (es) { const q = Math.sin(t * 17) * 2; R.linea(m[0] - 3 + q, m[1] - 3, m[0] + 3 + q, m[1] - 9, K); R.linea(m[0] - 2 + q, m[1] - 3, m[0] + 4 + q, m[1] - 9, hex('#ffd860')); } }
+  else { const f = li(t, cae3, cae3 + 0.32); libreta(lerp(143, 138, f), lerp(147, 163, f * f), f >= 1 ? 1 : 0); polvo(138, 163, li(t, cae3 + 0.3, cae3 + 0.7), 8, ramas('#5a68b0', '#8a9ad8', '#c8d4ff')); }
+  T.fueraDelante(R, t, O);
+};
+
+// ── 4 · Karnak y Luxor caben juntos, y sobra para el burro ──
+const TE = [[15.6, 0.14], [17.0, 0.42], [19.5, 0.6], [20.3, 0.67], [20.9, 0.93], [21.2, 1]], cabe = a(20.3), juntos = a(20.86), mete = a(20.0), fin4 = a(21.55);
+const templos = (t) => { for (let k = 1; k < TE.length; k++) if (t < a(TE[k][0])) return lerp(TE[k - 1][1], TE[k][1], li(t, a(TE[k - 1][0]), a(TE[k][0]))); return 1; };
+const p4 = (t) => {
+  const O = { encuadre: 'lineas', camara: 'cerca', templos: templos(t) };
+  T.fuera(R, t, O);
+  // el burro entra marcha atrás hasta el rincón y Atom, delante, le hace señas con los dos brazos
+  const w = paseo(t, [[a(18.2), 332], [a(19.75), 214]]), bx = bi(lerp(330, 232, su(li(t, mete, fin4)))), listo = t > fin4, bru = t > mete && !listo;
+  if (t > mete) { sombra(bx + 14, 140, 15); T.burroViaje(R, bx, 140, t, { dir: 1, anda: bru, carga: 'cestas', P: { k: '#1c1428', a: '#c4b4a4', s: '#8e7e78', l: '#eadcc6', m: '#fff6e6', n: '#6a5650', h: '#2a2028' } }); }
+  if (t > a(18.2)) { const cae = t > cabe && t < cabe + 0.2 || (t > juntos && t < juntos + 0.2); sombra(bi(w.x), 146, 7); T.AT.atom(R, bi(w.x), 146 - (cae ? 3 : 0) - (listo ? brinca(t, fin4, 60, 4, 0.36) : 0), t, { pose: w.anda ? 'camina' : listo ? 'brazos' : Math.floor(t * 5) % 2 ? 'brazos' : 'saluda', dir: w.anda ? -1 : 1, cara: listo ? 'sonrisa' : cae ? 'sorpresa' : 'normal' }); }
+  if (listo) brillo(228, 114, 3, hex('#fff0a8'));
+};
+
+// ── 5 · hace siglos: lo hicieron pedazos ──
+const parte = a(24.06), GO = 1.1;
+// la pieza que se llevan entre dos, colgada de un palo: un trozo de relieve pintado
+const pieza = (x, y) => { x = bi(x); y = bi(y); R.poligono([[x - 15, y - 21], [x + 12, y - 22], [x + 17, y - 9], [x + 12, y + 1], [x - 13, y + 1], [x - 18, y - 9]], K); R.poligono([[x - 14, y - 20], [x + 11, y - 21], [x + 16, y - 9], [x + 11, y], [x - 12, y], [x - 17, y - 9]], (i, j) => (j < y - 18 ? BLANCA[4] : i > x + 12 ? BLANCA[1] : az(i >> 1, j >> 1, 5) > 0.82 ? BLANCA[1] : BLANCA[2]));
+  // el ojo pintado de una estatua: ceja azul, párpado y pupila
+  const T0 = hex('#1c8c94'), T1 = hex('#38c0b8'); for (let i = -11; i <= 9; i++) { const c = bi((i / 10) ** 2 * 4); R.rect(x + i, y - 16 + c, x + i, y - 15 + c, i < 0 ? T1 : T0); const o = bi((1 - (i / 11) ** 2) * 4); if (o > 0) { R.rect(x + i, y - 7 - o, x + i, y - 7 + o, K); R.rect(x + i, y - 6 - o, x + i, y - 8 + o, hex('#fffaf0')); } } R.disco(x - 1, y - 7, 2.6, K); R.pset(x - 2, y - 9, BL); R.linea(x + 9, y - 6, x + 13, y - 4, T0); R.linea(x - 2, y - 3, x - 5, y - 1, T0); };
+const p5 = (t) => {
+  const O = { encuadre: 'cincel', golpe: (((t - parte) / GO + 0.85) % 1 + 1) % 1, dura: GO, raja: t < parte ? lerp(0.25, 0.78, li(t, P5, parte)) : lerp(0.8, 1, 1 - (1 - li(t, parte, parte + 0.3)) ** 2), capa: lerp(0.15, 1, su(li(t, P5 + 0.2, P6 - 0.3))) };
+  const g = T.cantera(R, t, O);
+  const c = g.canteros; act('canteroLB', c[0].x, c[0].suelo, t, { dir: 1, sostiene: c[0].mano, quieto: true, enfado: t < parte, sonrisa: t >= parte }); act('obreroAntiguo2LB', c[1].x + (t > parte ? 4 : 0), c[1].suelo, t, { dir: -1, sostiene: c[1].mano, quieto: true, enfado: t < parte, sonrisa: t >= parte });
+  T.canteraDelante(R, t, O);
+  // los dos cargadores se llevan una pieza por delante; otro vuelve a por más
+  const x = lerp(88, 256, li(t, P5 - 0.2, P6 + 0.2)), bo = Math.floor(t * 5) % 2, s = 174;
+  act('obreroAntiguo1LB', x + 54, s, t, { dir: 1, anda: true, sostiene: [x + 66, s - 14] }); pieza(x + 35, s + bo); act('vecinoHer3LB', x, s, t, { dir: 1, anda: true, sostiene: [x + 14, s - 14] });
+  R.rect(bi(x) + 6, s - 25 + bo, bi(x) + 68, s - 22 + bo, K); R.rect(bi(x) + 7, s - 24 + bo, bi(x) + 67, s - 23 + bo, MAD[2]); for (const i of [25, 45]) R.rect(bi(x) + i, s - 25 + bo, bi(x) + i + 1, s - 19 + bo, hex('#e8d8b0'));
+  const v = lerp(58, 4, li(t, P5 - 0.2, P6 + 0.2)); { const o = act('cliente1LB', v, 172, t, { dir: -1, anda: true, brazos: true }), q = bi(v) + 7, y = o.cabeza[1] - 1; R.poligono([[q - 13, y - 9], [q + 9, y - 11], [q + 14, y - 3], [q + 11, y + 1], [q - 12, y + 1]], K); R.poligono([[q - 12, y - 8], [q + 8, y - 10], [q + 12, y - 3], [q + 10, y], [q - 11, y]], (i, j) => (j < y - 6 ? BLANCA[4] : i > q + 7 ? BLANCA[1] : BLANCA[3])); for (let i = -8; i < 6; i += 4) R.linea(q + i, y - 2, q + i + 2, y - 5, BLANCA[1]); }
+};
+
+// ── 6 · la astilla en la mano ──
+const CAE = [[26.02, 0], [26.55, 0.14], [27.15, 0.39], [28.1, 0.62], [28.78, 0.88], [29.3, 1]];
+const cesta = (x, y, w, h) => {
+  for (let i = -w; i <= w; i++) for (let j = 0; j <= 3; j++) if (dit(x + i, y + j) < 0.7) R.pset(x + i + 3, y + j, mez(R.pget(x + i + 3, y + j), K, 0.5));
+  for (let q = 0; q < 34; q++) { const f = q / 34, X = x + (az(q, 1, 9) * 2 - 1) * (w - 4) * (1 - f * 0.5), Y = y - h - 1 - f * 9 + Math.abs(az(q, 2, 9)) * 3; lasca(X, Y + 2, 9 + az(q, 3, 9) * 6, (az(q, 4, 9) - 0.5) * 1.1); }
+  for (let j = 0; j <= h; j++) { const q = bi(w - 5 * (1 - j / h) ** 1.4 + (j > h - 4 ? 1 : 0)); for (let i = -q; i <= q; i++) { const bo = Math.abs(i) === q || j === 0 || j === h || j === h - 4, tr = ((i + 60) >> 2) + ((j >> 1) % 2), lu = i < -q * 0.4 ? 1 : i > q * 0.45 ? -1 : 0; R.pset(x + i, y - j, bo ? hex('#3a2214') : j > h - 4 ? [hex('#c8944e'), hex('#ecc07c')][(i + 60) % 5 < 2 ? 0 : 1] : [hex('#6e4422'), hex('#94642e'), hex('#c8944e'), hex('#f0c884')][cl((tr & 1 ? 2 : 1) + lu, 0, 3)]); } }
+};
+const p6 = (t) => {
+  let c = 1; for (let k = 1; k < CAE.length; k++) if (t < a(CAE[k][0])) { c = lerp(CAE[k - 1][1], CAE[k][1], li(t, a(CAE[k - 1][0]), a(CAE[k][0]))); break; }
+  const g = T.inserto(R, t, { encuadre: 'astilla', astillas: 4, cae: c });
+  // la mano sube de la cesta a tiempo para la primera, y el brazo cede un poco cuando le cae la grande
+  const k = su(li(t, P6 - 0.15, a(26.42))), ce = Math.sin(li(t, a(27.15), a(27.5)) * Math.PI) * 3;
+  T.brazo(R, ...g.hombro, bi(lerp(124, g.palma[0] - 3, k)), bi(lerp(140, g.palma[1], k) + ce * 0.4), '#a88a5a', 1, { codo: [g.codo[0], g.codo[1] + ce], sombra: false });
+  cesta(102, 179, 25, 24);
+};
+
+const año = (t) => ((t >= P4 && t < P6) ? null : 1888);
+const efectos = [[0.4, 'papel'], [patina, 'whoosh'], [P2 + 0.3, 'pasos'], [pisa, 'golpecito'], [luz2, 'brillo'], [P3 + 0.4, 'lapiz'], [sube3, 'zumbido'], [cabe, 'boom'], [juntos, 'boom'], [mete + 0.35, 'bip'], [fin4 - 0.15, 'bip'], [parte - GO, 'toc'], [parte - GO / 2, 'toc'], [parte, 'avalancha'], [a(26.6), 'golpecito'], [a(27.15), 'toc'], [a(28.78), 'toc']];
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6]], { efectos, año });
+</script>
+</body>
+</html>
