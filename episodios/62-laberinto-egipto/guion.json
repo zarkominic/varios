@@ -1,0 +1,379 @@
+{
+ "serie": "ASK Atom",
+ "numero": 62,
+ "estado": "v1",
+ "formato": "16:9",
+ "rotulos": false,
+ "titulo": {
+  "en": "Egypt's Lost Labyrinth: The Floor They Refused to Show",
+  "es": "El laberinto perdido de Egipto: el piso que no dejaban ver"
+ },
+ "principal": "en",
+ "narracion": "cuento",
+ "parrafo_entero": true,
+ "pausas": {
+  "respiro": 0.15,
+  "parrafo": 0.4,
+  "acto": 0.5,
+  "entrada": 0.2,
+  "salida": 0.25
+ },
+ "voces": {
+  "en": {
+   "motor": "supertonic",
+   "voz": "M1",
+   "lang": "en",
+   "velocidad": 0.95
+  },
+  "es": {
+   "motor": "zonos3",
+   "voz": "Rodrigo_es_M_1",
+   "lang": "es",
+   "controles": {
+    "mood.valence": 0.4,
+    "mood.arousal": 0.3
+   },
+   "headroom": 3
+  }
+ },
+ "lotes": [],
+ "escenas": [
+  {
+   "id": "lb-gancho",
+   "estilo": "pixel",
+   "animo": "misterio",
+   "golpes": [
+    "campo+3.2"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 1,
+     "marca": "promesa",
+     "es": "Debajo del laberinto perdido de Egipto había un piso que los guardias no querían enseñar por nada del mundo.",
+     "en": "Under Egypt's lost labyrinth there was a floor the guards refused to show.",
+     "visual": "A: PRIMER PLANO = la miniatura: Heródoto enorme (chibi, barba rizada, manto claro, lámpara de aceite en la mano) delante de una escalera de piedra gigantesca que baja a lo oscuro; la luz de la lámpara alumbra los primeros escalones y abajo se mueve una sombra; dos lanzas se cruzan delante de él."
+    },
+    {
+     "n": 2,
+     "marca": "herodoto",
+     "es": "El que lo contó fue Heródoto, un viajero griego que hace casi dos mil quinientos años recorrió medio mundo escribiendo lo que veía. Ya conocía las pirámides, y dijo que el laberinto les ganaba, pero cuando pidió bajar al piso de abajo, los que lo cuidaban le dijeron que ni pensarlo.",
+     "en": "The one who told us was Herodotus, a Greek traveler who went around half the world almost twenty-five hundred years ago, writing down what he saw. He already knew the pyramids, and he said the labyrinth beat them, but when he asked to go down to the floor below, the people guarding it told him not a chance.",
+     "visual": "B y A: Heródoto camina por Egipto con su rollo y su bastón, con las pirámides detrás; las mira, apunta algo; corte al laberinto inmenso junto a su pirámide blanca y el rollo se le cae de las manos; corte a la escalera: señala hacia abajo y los guardias dicen que no con el dedo, los dos a la vez."
+    },
+    {
+     "n": 3,
+     "marca": "campo",
+     "es": "Después el edificio entero desapareció, y eso que era de los más grandes de Egipto, y hoy en ese lugar lo que hay es un campo de arena con un canal de agua que lo parte en dos. ¿Cómo se pierde algo de ese tamaño, y qué pasó con el piso que no le enseñaron a Heródoto?",
+     "en": "Then the whole building disappeared, even though it was one of the biggest in Egypt, and what you find there today is a field of sand with a water canal cutting it in two. How do you lose something that size, and what happened to the floor they wouldn't show Herodotus?",
+     "visual": "B y K: el mismo sitio, la misma cámara: el edificio entero se deshace de arriba abajo en bloques que se van volando, y queda un campo de arena con la pirámide de ladrillo gastada y un canal que lo parte en dos; Atom, en el lugar donde estaba la puerta, abre una puerta que ya no existe; corte al suelo: la escalera de antes, dibujada con borde de sueño debajo de la arena."
+    }
+   ]
+  },
+  {
+   "id": "lb-patios",
+   "estilo": "pixel",
+   "animo": "asombro",
+   "golpes": [],
+   "empieza_con": "cartela 450",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 4,
+     "marca": "hawara",
+     "es": "El laberinto estaba en Hawara, a unos noventa kilómetros al sur de El Cairo, a la entrada de un oasis enorme que se llama Fayún. Lo había mandado construir un faraón, Amenemhat Tercero, pegado a su propia pirámide, y cuando llegó Heródoto, hacia el año 450 antes de Cristo, ya era casi tan viejo para él como la caída de Roma para nosotros.",
+     "en": "The labyrinth was in Hawara, about fifty-five miles south of Cairo, at the entrance to a huge oasis called the Fayum. A pharaoh named Amenemhat the Third had ordered it built right beside his own pyramid, and when Herodotus got there, around 450 BC, it was already almost as old to him as the fall of Rome is to us.",
+     "visual": "M y B: el mapa: el Nilo, El Cairo y, al sur, el oasis verde del Fayún; la cámara baja hasta Hawara; Amenemhat Tercero (chibi, tocado de rayas) mira cómo los obreros ponen la última losa pegada a su pirámide; pasan los siglos sobre las piedras; llega Heródoto en un burro y mira hacia arriba con la boca abierta.",
+     "acto": true,
+     "es_voz": "El laberinto estaba en Jawára, a unos noventa kilómetros al sur de El Cairo, a la entrada de un oasis enorme que se llama Fayún. Lo había mandado construir un faraón, Amenemját Tercero, pegado a su propia pirámide, y cuando llegó Heródoto, hacia el año cuatrocientos cincuenta antes de Cristo, ya era casi tan viejo para él como la caída de Roma para nosotros.",
+     "en_voz": "The labyrinth was in Hawara, about fifty-five miles south of Cairo, at the entrance to a huge oasis called the Fayum. A pharaoh named Ahmen-em-hot the Third had ordered it built right beside his own pyramid, and when Herodotus got there, around four fifty B.C., it was already almost as old to him as the fall of Rome is to us."
+    },
+    {
+     "n": 5,
+     "marca": "patios",
+     "es": "Entró por un patio de columnas de piedra blanca, y de ahí pasó a unos cuartos, y luego a un corredor, y luego a más cuartos y a otro patio, y cada puerta que cruzaba lo dejaba más asombrado. Él venía de la tierra de los templos griegos, y escribió que todos juntos no habían costado tanto trabajo como ese solo edificio.",
+     "en": "He went in through a courtyard of white stone columns, and from there into some rooms, and then into a gallery, and then into more rooms and another courtyard, and every door he went through left him more amazed. He came from the land of the Greek temples, and he wrote that all of them put together hadn't taken as much work as that one building.",
+     "visual": "C: el patio de columnas blancas con la luz de lado; Heródoto cruza una puerta y sale a unos cuartos tallados; otra, y sale a un corredor larguísimo; otra, y sale a otro patio igual; GAG 1: Atom ha atado un ovillo a una columna para no perderse, sigue el hilo muy seguro y acaba enredado delante de la misma columna; corte a Heródoto sentado en un escalón, escribiendo, con templitos griegos amontonados en una balanza que no levantan el otro plato."
+    }
+   ],
+   "cartela": "450"
+  },
+  {
+   "id": "lb-guardias",
+   "estilo": "pixel",
+   "animo": "intriga",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 6,
+     "marca": "guardias",
+     "es": "Le contaron que tenía tres mil cuartos, la mitad arriba y la mitad bajo tierra, así que pidió ver los de abajo. Los egipcios que cuidaban el lugar no quisieron de ninguna manera, y le explicaron que ahí estaban enterrados los reyes que lo habían construido, junto con los cocodrilos sagrados. Heródoto lo apuntó tal cual y dejó claro que él no lo había visto, y hasta hoy no se sabe de nadie que haya contado que bajó.",
+     "en": "He was told it had three thousand rooms, half of them upstairs and half underground, so he asked to see the ones below. The Egyptians who looked after the place wouldn't hear of it, and they explained that the kings who had built it were buried down there, along with the sacred crocodiles. Herodotus wrote it down just like that and made it clear that he hadn't seen it, and to this day we don't know of anyone who said they went down there.",
+     "visual": "C y A: un guía le enseña a Heródoto el edificio en corte dibujado en la arena, con los cuartos de arriba y los de abajo; Heródoto señala los de abajo; corte a la escalera: dos guardias (chibi, faldellín, lanza) se ponen delante; con borde de sueño, los reyes dormidos de piedra y la cola de un cocodrilo en la penumbra; GAG 2: Atom intenta colarse de puntitas y un guardia baja la lanza sin mirarlo; Heródoto escribe y tacha con una raya la parte de abajo de su dibujo."
+    },
+    {
+     "n": 7,
+     "marca": "sobek",
+     "es": "Lo de los cocodrilos suena a cuento para espantar turistas, pero en esa región el cocodrilo era un dios, y la gente se lo tomaba muy en serio. Heródoto cuenta que criaban uno manso, con aretes de oro y pulseras en las patas de adelante, y que cuando se moría lo enterraban en una tumba sagrada.",
+     "en": "The part about the crocodiles sounds like a story to scare off tourists, but in that region the crocodile was a god, and people took him very seriously. Herodotus says they raised a tame one, with gold earrings and bracelets on its front legs, and that when it died they buried it in a sacred tomb.",
+     "visual": "D: el lago del templo al amanecer, con Sobek de piedra en la orilla; unos niños le ponen flores; el cocodrilo manso, con aretes de oro y pulseras en las patas, toma el sol sobre una estera mientras un sacerdote le lima una uña; dos turistas griegos se esconden uno detrás del otro; corte a una tumba pequeñita con una puerta decorada y un cocodrilo tallado encima (cerrada).",
+     "acto": true
+    }
+   ]
+  },
+  {
+   "id": "lb-pastel",
+   "estilo": "pixel",
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "cartela 25",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 8,
+     "marca": "pastel",
+     "es": "Cuatro siglos después, hacia el año veinticinco antes de Cristo, pasó por ahí otro viajero griego, Estrabón, y a él sí le presentaron al cocodrilo. Su anfitrión le llevaba un pastelito, carne y una jarrita de miel con leche, y los sacerdotes le abrieron la boca al animal y se lo metieron todo. El cocodrilo se fue nadando a la otra orilla del lago, y en eso llegó otro visitante con otro regalo, así que los sacerdotes corrieron hasta allá, lo agarraron y le volvieron a dar de comer.",
+     "en": "Four centuries later, around the year twenty-five BC, another Greek traveler named Strabo came through, and he did get to meet the crocodile. His host had brought it a little cake, some meat and a small jug of honey and milk, and the priests opened its mouth and put it all in. The crocodile swam off to the other side of the lake, and just then another visitor showed up with another gift, so the priests ran over there, caught it, and fed it all over again.",
+     "visual": "D: Estrabón (chibi, sombrero de viaje, rollo) llega al lago con su anfitrión, que lleva una bandeja con el pastelito, la carne y la jarrita; los sacerdotes le abren la boca al cocodrilo y se lo vacían todo; el cocodrilo cruza el lago nadando muy digno; llega otro visitante con otra bandeja; los sacerdotes corren por la orilla con las túnicas recogidas; GAG 3: Atom le ofrece una galletita y el cocodrilo se come el sombrero.",
+     "en_voz": "Four centuries later, around the year twenty-five B.C., another Greek traveler named Strabo came through, and he did get to meet the crocodile. His host had brought it a little cake, some meat and a small jug of honey and milk, and the priests opened its mouth and put it all in. The crocodile swam off to the other side of the lake, and just then another visitor showed up with another gift, so the priests ran over there, caught it, and fed it all over again."
+    },
+    {
+     "n": 9,
+     "marca": "perdidos",
+     "es": "Estrabón también contó que en el laberinto ningún extraño encontraba la entrada ni la salida sin un guía, de tantos pasillos que tenía. Hoy casi todos los expertos creen que era el templo de la pirámide, donde los sacerdotes le llevaban ofrendas al faraón muerto, o sea que nadie lo hizo para que la gente se perdiera, lo que pasa es que era tan grande que se perdían.",
+     "en": "Strabo also said that no stranger could find the way in or out of the labyrinth without a guide, because of all the passages it had. Today most experts think it was the temple of the pyramid, where priests brought offerings to the dead pharaoh, so nobody built it to get people lost, it was just so big that they did.",
+     "visual": "C y E: Estrabón sigue a un guía con una antorcha por los corredores; un mercader perdido pasa tres veces por el mismo cruce en dirección contraria; corte a la azotea: Estrabón mira el campo de losas y los pasillos que se adivinan debajo; corte al templo: los sacerdotes dejan pan y flores ante la estatua del faraón; la cámara se aleja y el templo no se acaba nunca."
+    }
+   ],
+   "cartela": "25"
+  },
+  {
+   "id": "lb-petrie",
+   "estilo": "pixel",
+   "animo": "aventura",
+   "golpes": [],
+   "empieza_con": "cartela 1888",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 10,
+     "marca": "petrie",
+     "es": "Con los siglos el laberinto se borró del mapa, y cuando en 1888 llegó a Hawara un inglés que se llamaba Flinders Petrie, lo que encontró junto a la pirámide fue un montón de lomas de arena con paredes de ladrillo. Unos alemanes habían dicho que esas paredes eran los cuartos del laberinto, pero Petrie no se lo creía, porque a él le parecían casitas de pueblo.",
+     "en": "Over the centuries the labyrinth was wiped off the map, and when an Englishman named Flinders Petrie got to Hawara in 1888, what he found next to the pyramid was a bunch of sandy mounds with brick walls. Some Germans had said those walls were the rooms of the labyrinth, but Petrie didn't buy it, because to him they looked like village houses.",
+     "visual": "H: la caravana de Petrie (chibi, barba, sombrero, ropa gastada) llega a Hawara: la pirámide de ladrillo desmoronada y, al lado, lomas de arena con paredes bajas; corte a unos alemanes con uniforme y plano que señalan las paredes muy contentos; Petrie se agacha, mide un cuartito con las manos y encuentra una olla de cocina; mira a los alemanes del plano y niega.",
+     "acto": true,
+     "es_voz": "Con los siglos el laberinto se borró del mapa, y cuando en mil ochocientos ochenta y ocho llegó a Jawára un inglés que se llamaba Flínders Pítri, lo que encontró junto a la pirámide fue un montón de lomas de arena con paredes de ladrillo. Unos alemanes habían dicho que esas paredes eran los cuartos del laberinto, pero Pítri no se lo creía, porque a él le parecían casitas de pueblo.",
+     "en_voz": "Over the centuries the labyrinth was wiped off the map, and when an Englishman named Flinders Peetree got to Hawara in eighteen eighty-eight, what he found next to the pyramid was a bunch of sandy mounds with brick walls. Some Germans had said those walls were the rooms of the labyrinth, but Peetree didn't buy it, because to him they looked like village houses."
+    },
+    {
+     "n": 11,
+     "marca": "piedritas",
+     "es": "Petrie era un arqueólogo raro para su época, porque en lugar de buscar tesoros se interesaba por lo que los demás tiraban. Así que excavó debajo de las casas, y lo que salió fueron piedritas, una capa de astillas tan alta como una persona que seguía y seguía por todo el campo, y cuando decía que eso lo había hecho la gente, las visitas no le creían.",
+     "en": "Petrie was an unusual archaeologist for his time, because instead of looking for treasure he cared about what everyone else threw away. So he dug under the houses, and what came out was little stones, a layer of chips as tall as a person that went on and on across the whole field, and when he said that people had made it, his visitors didn't believe him.",
+     "visual": "H: Petrie pasa de largo ante una estatuilla dorada que alguien le ofrece y recoge un tiesto; la zanja en corte: casa de ladrillo arriba, y debajo una capa blanca de astillas más alta que él que sigue hasta el horizonte; unas visitas con sombrilla golpean el suelo con el bastón y se ríen; Petrie les enseña una astilla con la marca del cincel.",
+     "es_voz": "Pítri era un arqueólogo raro para su época, porque en lugar de buscar tesoros se interesaba por lo que los demás tiraban. Así que excavó debajo de las casas, y lo que salió fueron piedritas, una capa de astillas tan alta como una persona que seguía y seguía por todo el campo, y cuando decía que eso lo había hecho la gente, las visitas no le creían.",
+     "en_voz": "Peetree was an unusual archaeologist for his time, because instead of looking for treasure he cared about what everyone else threw away. So he dug under the houses, and what came out was little stones, a layer of chips as tall as a person that went on and on across the whole field, and when he said that people had made it, his visitors didn't believe him."
+    }
+   ],
+   "cartela": "1888"
+  },
+  {
+   "id": "lb-base",
+   "estilo": "pixel",
+   "animo": "asombro",
+   "golpes": [
+    "base+6.0"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 12,
+     "marca": "base",
+     "es": "Debajo de las astillas había un piso liso, la base de un edificio enorme, y así fue como Petrie confirmó lo que muchos sospechaban, que estaba parado encima del laberinto. Según sus cuentas, ocupaba tanto terreno que ahí habrían cabido juntos los templos de Karnak y de Luxor, que son de los más grandes de Egipto. Se lo habían llevado casi entero, y esas piedritas eran lo que iba cayendo al suelo mientras lo hacían pedazos.",
+     "en": "Under the chips there was a smooth floor, the base of an enormous building, and that's how Petrie confirmed what many people suspected, that he was standing on the labyrinth. By his figures, it covered so much ground that the temples of Karnak and Luxor, some of the biggest in Egypt, would have fit there together. Nearly the whole thing had been carried off, and those little stones were what fell to the ground while they broke it to pieces.",
+     "visual": "H: abajo del todo, los obreros barren y aparece un piso liso que sigue y sigue; Petrie camina, cuenta pasos y se detiene; con borde de sueño, el laberinto entero se levanta en líneas de luz alrededor de él, y dentro caben los templos de Karnak y de Luxor; las líneas se rompen en bloques, los bloques en astillas, y las astillas le caen en la mano abierta.",
+     "es_voz": "Debajo de las astillas había un piso liso, la base de un edificio enorme, y así fue como Pítri confirmó lo que muchos sospechaban, que estaba parado encima del laberinto. Según sus cuentas, ocupaba tanto terreno que ahí habrían cabido juntos los templos de Karnak y de Luxor, que son de los más grandes de Egipto. Se lo habían llevado casi entero, y esas piedritas eran lo que iba cayendo al suelo mientras lo hacían pedazos.",
+     "en_voz": "Under the chips there was a smooth floor, the base of an enormous building, and that's how Peetree confirmed what many people suspected, that he was standing on the labyrinth. By his figures, it covered so much ground that the temples of Karnak and Luxor, some of the biggest in Egypt, would have fit there together. Nearly the whole thing had been carried off, and those little stones were what fell to the ground while they broke it to pieces."
+    }
+   ]
+  },
+  {
+   "id": "lb-cantera",
+   "estilo": "pixel",
+   "animo": "epico",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 13,
+     "marca": "mangosta",
+     "es": "En la ciudad de al lado, los vecinos adoraban a la mangosta, un animalito que se come los huevos del cocodrilo, así que ya te puedes figurar lo que opinaban de los cocodrilos sagrados. Plinio, un romano que escribió unos cien años después de Estrabón, cuenta que esa gente odiaba el laberinto y que ya le había hecho unos destrozos tremendos, y aunque no dice por qué, los cocodrilos no ayudaban mucho.",
+     "en": "In the next city over, the neighbors worshipped the mongoose, a little animal that eats crocodile eggs, so you can guess what they thought of sacred crocodiles. Pliny, a Roman who wrote about a hundred years after Strabo, says those people hated the labyrinth and had already done terrible damage to it, and although he doesn't say why, the crocodiles probably didn't help.",
+     "visual": "F y B: la plaza de Heracleópolis, con la estatua de una mangosta de pie y los vecinos que le dejan huevos; una mangosta de verdad rueda un huevo grande por el suelo; un vecino señala a lo lejos la bandera del cocodrilo sobre el laberinto y todos ponen mala cara; corte a Plinio (chibi romano, toga) que escribe rodeado de rollos; corte al laberinto con las esquinas picadas y una nariz de piedra en el suelo.",
+     "acto": true
+    },
+    {
+     "n": 14,
+     "marca": "ferreteria",
+     "es": "Pero su peor problema era que estaba hecho de piedra muy buena, ya cortada y lista para llevar. Durante siglos, el que necesitaba una columna o un bloque iba por ellos al laberinto, como quien va a la ferretería, y había tanto que sacar que los canteros se quedaron a vivir encima de las ruinas, en esas casitas de ladrillo que los alemanes habían confundido con el laberinto.",
+     "en": "But its worst problem was being made of very good stone, already cut and ready to go. For centuries, anyone who needed a column or a block went to the labyrinth for it, the way you'd go to the hardware store, and there was so much to haul away that the stonecutters settled right on top of the ruins, in those little brick houses the Germans had mistaken for the labyrinth.",
+     "visual": "G: el laberinto a medio desmontar: una fila de gente con carretas; un cantero corta y despacha bloques como un ferretero en su mostrador; GAG 4: Atom hace fila con una carretilla, le ponen una columna y sale volando él; pasan los años: el edificio baja, las carretas siguen, y encima de las ruinas se levantan casitas de ladrillo con ropa tendida y humo; la última columna se va por el camino."
+    }
+   ]
+  },
+  {
+   "id": "lb-tunel",
+   "estilo": "pixel",
+   "animo": "suspense",
+   "golpes": [
+    "vela+11.5"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 15,
+     "marca": "tunel",
+     "es": "La pirámide seguía ahí al lado, pero en los tiempos modernos nadie había encontrado la puerta. Petrie la buscó por un lado y por otro, y al final mandó hacer un túnel derecho hacia el centro, entre ladrillos de barro puestos sobre arena, y en cuanto quitaban uno, la arena se les venía encima. Cabía un solo hombre, y tres veces al día se metía el propio Petrie a poner tablas para que no se cayera el techo.",
+     "en": "The pyramid was still there next door, but nobody in modern times had found the way in. Petrie looked on one side and then on another, and in the end he had a tunnel dug straight toward the middle, through mud bricks laid in sand, and as soon as they took one out, the sand came pouring down. There was only room for one man, and three times a day Petrie himself went in to put up boards so the roof wouldn't fall.",
+     "visual": "H e I: Petrie da la vuelta a la pirámide buscando una puerta, toca los ladrillos, se rasca la cabeza; los obreros abren un túnel; corte de cerca: un solo hombre dentro, quita un ladrillo despacito y la arena cae a chorro; Petrie entra gateando con tablas; GAG 5: Atom sujeta el techo con una tabla y toda la arena le cae encima; solo le queda fuera el sombrero.",
+     "acto": true,
+     "es_voz": "La pirámide seguía ahí al lado, pero en los tiempos modernos nadie había encontrado la puerta. Pítri la buscó por un lado y por otro, y al final mandó hacer un túnel derecho hacia el centro, entre ladrillos de barro puestos sobre arena, y en cuanto quitaban uno, la arena se les venía encima. Cabía un solo hombre, y tres veces al día se metía el propio Pítri a poner tablas para que no se cayera el techo.",
+     "en_voz": "The pyramid was still there next door, but nobody in modern times had found the way in. Peetree looked on one side and then on another, and in the end he had a tunnel dug straight toward the middle, through mud bricks laid in sand, and as soon as they took one out, the sand came pouring down. There was only room for one man, and three times a day Peetree himself went in to put up boards so the roof wouldn't fall."
+    },
+    {
+     "n": 16,
+     "marca": "vela",
+     "es": "Tardó dos temporadas en llegar a la cámara del faraón, y resultó que por el agujero no le cabían los hombros. Entonces bajaron a un muchacho con una escalera de cuerda y una vela, y Petrie, asomado por el hueco, vio dos sarcófagos abiertos y vacíos en un cuarto medio lleno de agua, porque los ladrones habían llegado muchísimo antes que él.",
+     "en": "It took him two seasons to reach the pharaoh's chamber, and it turned out his shoulders wouldn't fit through the hole. So they sent a boy down with a rope ladder and a candle, and Petrie, peering through the gap, saw two sarcophagi, open and empty, in a room half full of water, because the robbers had gotten there long before he did.",
+     "visual": "J: cambia la luz de la entrada (otra temporada); por fin, un hueco negro; Petrie mete la cabeza y se le atoran los hombros; bajan a un muchacho con una escalera de cuerda y una vela; la luz va bajando por la cámara: el agua, las paredes pulidas, dos sarcófagos con la tapa corrida, vacíos; el muchacho voltea uno de los cuencos y sale agua; Petrie, arriba, cierra los ojos y apoya la frente en la piedra.",
+     "es_voz": "Tardó dos temporadas en llegar a la cámara del faraón, y resultó que por el agujero no le cabían los hombros. Entonces bajaron a un muchacho con una escalera de cuerda y una vela, y Pítri, asomado por el hueco, vio dos sarcófagos abiertos y vacíos en un cuarto medio lleno de agua, porque los ladrones habían llegado muchísimo antes que él.",
+     "en_voz": "It took him two seasons to reach the pharaoh's chamber, and it turned out his shoulders wouldn't fit through the hole. So they sent a boy down with a rope ladder and a candle, and Peetree, peering through the gap, saw two sarcophagi, open and empty, in a room half full of water, because the robbers had gotten there long before he did."
+    }
+   ]
+  },
+  {
+   "id": "lb-trampas",
+   "estilo": "pixel",
+   "animo": "aventura",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 17,
+     "marca": "trampas",
+     "es": "Y eso que a los ladrones no se lo habían puesto fácil, porque la pirámide también era un laberinto. Tenía cuartos sin salida con una trampilla escondida en el techo, dos pozos falsos y un pasillo relleno de piedra que ellos vaciaron de punta a punta para no llegar a ningún lado, y Petrie lo fue descubriendo acostado en el lodo, empujándose con los dedos de las manos y de los pies.",
+     "en": "And nobody had made it easy for the robbers, because the pyramid was a labyrinth too. It had dead-end rooms with a trapdoor hidden in the ceiling, two fake wells, and a passage packed with stone that they had cleared from one end to the other only to get nowhere, and Petrie discovered it all lying flat in the mud, pushing himself along with his fingers and toes.",
+     "visual": "I: la pirámide en corte, de noche, con unos ladrones antiguos (chibi, antorchas): entran a un cuarto sin salida y uno mira al techo; vacían un pasillo de piedras, una por una, y al final hay una pared; se asoman a un pozo que no lleva a nada; corte al mismo corte con Petrie, que se arrastra por el lodo con una lámpara y va dibujando el plano; pasa por el pasillo vacío, mira la pared del fondo y asiente con respeto.",
+     "es_voz": "Y eso que a los ladrones no se lo habían puesto fácil, porque la pirámide también era un laberinto. Tenía cuartos sin salida con una trampilla escondida en el techo, dos pozos falsos y un pasillo relleno de piedra que ellos vaciaron de punta a punta para no llegar a ningún lado, y Pítri lo fue descubriendo acostado en el lodo, empujándose con los dedos de las manos y de los pies.",
+     "en_voz": "And nobody had made it easy for the robbers, because the pyramid was a labyrinth too. It had dead-end rooms with a trapdoor hidden in the ceiling, two fake wells, and a passage packed with stone that they had cleared from one end to the other only to get nowhere, and Peetree discovered it all lying flat in the mud, pushing himself along with his fingers and toes."
+    }
+   ]
+  },
+  {
+   "id": "lb-radar",
+   "estilo": "pixel",
+   "animo": "intriga",
+   "golpes": [],
+   "empieza_con": "cartela 2008",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 18,
+     "marca": "radar",
+     "es": "Lo que Petrie no encontró fue el piso de los guardias, y así se quedó la cosa hasta 2008, cuando un artista belga, Louis De Cordier, se juntó con unos científicos egipcios que pasaron un radar para ver qué había debajo del campo. Según él, lo que Petrie había tomado por la base del laberinto era en realidad el techo, y más abajo había muros gruesos y cuartos cerrados, a la profundidad de un edificio de tres pisos.",
+     "en": "What Petrie never found was the guards' floor, and that's where things stood until 2008, when a Belgian artist, Louis De Cordier, teamed up with some Egyptian scientists who used radar to see what was under the field. According to him, what Petrie had taken for the base of the labyrinth was really the roof, and farther down there were thick walls and closed rooms, as deep as a three-story building is tall.",
+     "visual": "K y L: el campo hoy, con el canal, la pirámide y los cables de la luz; De Cordier (chibi, pelo largo, camisa clara) y tres científicos con chaleco arrastran un aparato con ruedas por la arena; cada pasada enciende una línea debajo del suelo; con borde de sueño, la base de Petrie se levanta como una tapa y debajo hay muros gruesos y cuartos cerrados.",
+     "acto": true,
+     "es_voz": "Lo que Pítri no encontró fue el piso de los guardias, y así se quedó la cosa hasta dos mil ocho, cuando un artista belga, Luí De Cordié, se juntó con unos científicos egipcios que pasaron un radar para ver qué había debajo del campo. Según él, lo que Pítri había tomado por la base del laberinto era en realidad el techo, y más abajo había muros gruesos y cuartos cerrados, a la profundidad de un edificio de tres pisos.",
+     "en_voz": "What Peetree never found was the guards' floor, and that's where things stood until two thousand eight, when a Belgian artist, Louis De Cordier, teamed up with some Egyptian scientists who used radar to see what was under the field. According to him, what Peetree had taken for the base of the labyrinth was really the roof, and farther down there were thick walls and closed rooms, as deep as a three-story building is tall."
+    },
+    {
+     "n": 19,
+     "marca": "internet",
+     "es": "De Cordier dice que las autoridades le pidieron que dejara de contarlo, y ya sabes lo que pasa en internet cuando alguien dice eso. Empezaron a circular imágenes hechas, según esto, desde satélites, con salones gigantes y hasta un objeto de metal de cuarenta metros, y yo busqué alguna prueba de ese objeto y no la encontré, porque los que hicieron las imágenes nunca han publicado cómo.",
+     "en": "De Cordier says the authorities asked him to stop talking about it, and you know what happens on the internet when somebody says that. Images started going around, supposedly made from satellites, with gigantic halls and even a metal object a hundred and thirty feet long, and I looked for some proof of that object and couldn't find any, because the people who made the images have never published how.",
+     "visual": "L: De Cordier guarda unos papeles en una carpeta; corte a muchas pantallas encendidas en la noche, con dibujos cada vez más grandes: un salón, un salón con otro salón dentro, un objeto brillante con forma de pastilla; Atom, en un escritorio, busca por debajo de los papeles, dentro de un cajón y detrás de la pantalla, y se queda con un folio en blanco en la mano.",
+     "es_voz": "De Cordié dice que las autoridades le pidieron que dejara de contarlo, y ya sabes lo que pasa en internet cuando alguien dice eso. Empezaron a circular imágenes hechas, según esto, desde satélites, con salones gigantes y hasta un objeto de metal de cuarenta metros, y yo busqué alguna prueba de ese objeto y no la encontré, porque los que hicieron las imágenes nunca han publicado cómo."
+    }
+   ],
+   "cartela": "2008"
+  },
+  {
+   "id": "lb-formas",
+   "estilo": "pixel",
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 20,
+     "marca": "formas",
+     "es": "Lo que sí se publicó, en 2010, fue un estudio de un instituto egipcio, que midió un pedazo del campo y encontró, a poca profundidad, un montón de formas alargadas y cuadradas que coinciden bastante con lo que describió Heródoto. El problema es que esos aparatos no ven paredes, solo ven que el suelo cambia, y para saber si es un cuarto o una bolsa de agua salada, alguien tiene que excavar.",
+     "en": "What did get published, in 2010, was a study by an Egyptian institute, which measured a patch of the field and found, not very deep, a whole group of long and square shapes that are a good match for what Herodotus described. The trouble is that these devices don't see walls, they only see that the ground changes, and to know if it's a room or a pocket of salty water, somebody has to dig.",
+     "visual": "K y L: unos científicos ponen estacas en un cuadro pequeño del campo; la imagen se dibuja por líneas: formas alargadas y cuadradas de colores, unas unidas y otras sueltas; al lado, el dibujo de Heródoto; se parecen, pero no encajan del todo; corte en dos: la misma mancha puede ser un cuarto o una bolsa de agua; Atom mira el suelo, mira la pala y mira a cámara.",
+     "es_voz": "Lo que sí se publicó, en dos mil diez, fue un estudio de un instituto egipcio, que midió un pedazo del campo y encontró, a poca profundidad, un montón de formas alargadas y cuadradas que coinciden bastante con lo que describió Heródoto. El problema es que esos aparatos no ven paredes, solo ven que el suelo cambia, y para saber si es un cuarto o una bolsa de agua salada, alguien tiene que excavar.",
+     "en_voz": "What did get published, in twenty ten, was a study by an Egyptian institute, which measured a patch of the field and found, not very deep, a whole group of long and square shapes that are a good match for what Herodotus described. The trouble is that these devices don't see walls, they only see that the ground changes, and to know if it's a room or a pocket of salty water, somebody has to dig."
+    }
+   ]
+  },
+  {
+   "id": "lb-hoy",
+   "estilo": "pixel",
+   "animo": "calma",
+   "golpes": [],
+   "empieza_con": "cartela 2026",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 21,
+     "marca": "hoy",
+     "es": "Ese estudio dice que en el laberinto no se había excavado oficialmente desde 1911, pero en 2026 ya había ahí un equipo de arqueólogos egipcios buscando lo que queda de él. Lo que más les complica las cosas es el agua, porque a Petrie le llegaba a la cintura y hoy la pirámide está inundada hasta la entrada, y todavía nadie ha dicho que haya encontrado una escalera para bajar.",
+     "en": "That study says nobody had officially dug at the labyrinth since 1911, but in 2026 there was a team of Egyptian archaeologists there, looking for what's left of it. What makes it so hard is the water, because it came up to Petrie's waist and today the pyramid is flooded all the way to the entrance, and so far nobody has said they've found any stairs going down.",
+     "visual": "K: la excavación de 2026: arqueólogos egipcios con cascos y brochas en una cuadrícula junto a la pirámide; una manguera saca agua hacia el canal y el nivel no baja; corte a la entrada de la pirámide: el agua llega al último escalón y Atom mete un pie y se queda con el agua por la cintura, igual que Petrie; al fondo, una arqueóloga barre con la brocha un bloque liso; debajo solo hay más arena.",
+     "acto": true,
+     "es_voz": "Ese estudio dice que en el laberinto no se había excavado oficialmente desde mil novecientos once, pero en dos mil veintiséis ya había ahí un equipo de arqueólogos egipcios buscando lo que queda de él. Lo que más les complica las cosas es el agua, porque a Pítri le llegaba a la cintura y hoy la pirámide está inundada hasta la entrada, y todavía nadie ha dicho que haya encontrado una escalera para bajar.",
+     "en_voz": "That study says nobody had officially dug at the labyrinth since nineteen eleven, but in twenty twenty-six there was a team of Egyptian archaeologists there, looking for what's left of it. What makes it so hard is the water, because it came up to Peetree's waist and today the pyramid is flooded all the way to the entrance, and so far nobody has said they've found any stairs going down."
+    }
+   ],
+   "cartela": "2026"
+  },
+  {
+   "id": "lb-cierre",
+   "estilo": "pixel",
+   "animo": "cierre",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 22,
+     "marca": "guardias2",
+     "es": "Yo me quedo pensando en aquellos guardias, porque el piso que sí le enseñaron a Heródoto se lo llevaron en carretas, y no quedaron más que piedritas y unos cuantos pedazos sueltos. Si algo del laberinto sigue entero, es lo que no le quisieron enseñar, y a lo mejor lo que lo salvó fue que con los siglos se olvidó cómo bajar. ¿Tú qué crees que hay ahí abajo, las tumbas de los reyes, los cocodrilos o pura agua?",
+     "en": "I keep thinking about those guards, because the floor they did show Herodotus was hauled away in carts, and little was left but small stones and a few broken pieces. If any part of the labyrinth is still in one piece, it's the one they wouldn't show him, and maybe what saved it is that over the centuries people forgot the way down. So what do you think is down there, the tombs of the kings, the crocodiles, or nothing but water?",
+     "visual": "A, G y K: los dos guardias otra vez, delante de la escalera, muy serios; detrás de ellos el piso de arriba se va en carretas y ellos no se mueven; la arena sube y los tapa a ellos y a la escalera; corte al campo al atardecer; GAG 6: de la arena asoma la punta del ovillo; Atom jala, el hilo se tensa, y del otro lado alguien jala también; Atom mira a cámara."
+    }
+   ]
+  }
+ ]
+}
