@@ -3658,18 +3658,18 @@ function i_bajadaFijo(R, G, P) {
 
 function i_bajadaP(R, t, o) {
   const u = Math.max(0, Math.min(1, o.baja ?? 0)), eje = i_ejeEscala(t), pie = Math.round(lerp(66, 149, u)), ex = eje(pie - 12), mx = Math.round(ex - 7), vela = o.vela ?? [mx + 19, pie - 15], G = i_lienzo(R, 'bajada general', i_bajadaFijo);
-  const F = [[vela[0], vela[1] - 4, 74, 1], [172, 14, 34, 0.8], [150, 44, 26, 0.5], ...(o.focos ?? [])]; i_alumbra(R, G, F, t, 0.17);
+  const F = [[vela[0], vela[1] - 4, 74, 1], [176, 18, 26, 0.6], [226, 14, 34, 0.8], [150, 44, 26, 0.5], ...(o.focos ?? [])]; i_alumbra(R, G, F, t, 0.17);
   i_agua(R, G, [[vela[0], vela[1], 0, 0.9]], t, { c0: C.hondo2, c1: C.aguaO, esp: 0.6, f: 3.2, h: 8, brillo: 1.1 });
   // los reflejos del agua, que bailan en la piedra pulida, cerca de la vela
   for (let y = 78; y < 134; y++) for (let x = 36; x < 285; x++) { const d = Math.hypot(x - vela[0], (y - vela[1]) * 0.9), a = 0.42 * (1 - d / 92) * (0.35 + 0.65 * (y - 78) / 56); if (a > 0.05 && Math.sin(x * 0.17 + Math.sin(y * 0.24 + t * 1.7) * 2.2 + t * 1.1) + Math.sin(y * 0.36 - t * 1.3 + x * 0.05) > 1.35 + z_bay(x, y) * 0.3) R.pset(x, y, z_mez(R.pget(x, y), hex('#fff0b0'), a)); }
-  i_farol(R, 172, 5, t, 3);
+  i_farol(R, 226, 5, t, 3);
   // el haz del farol por el boquete y el polvo que se cuela
   for (let y = 26; y < 96; y++) { const q = (y - 26) / 70, w = 9 + q * 13; for (let x = Math.floor(150 - w); x <= 150 + w; x++) if ((0.34 - q * 0.32) * Math.min(1, (w - Math.abs(x - 150)) / 4) > z_bay(x, y) * 0.34) R.pset(x, y, z_mez(R.pget(x, y), C.fuegoL, 0.24)); }
   i_polvo(R, 141, 159, 46, 136, t, 0.45, 41, 30); i_motas(R, vela[0] - 60, vela[0] + 60, 60, 132, t, 22, 19);
   i_pato(R, 128, 139, t, 2);
   // una rana en la tapa del sarcófago pequeño, que parpadea y da un brinco cuando le llega la luz
   { const b = u > 0.62 && u < 0.72 ? Math.round(Math.sin((u - 0.62) * 31.4) * 6) : 0; i_rana(R, 92, 112 - b, t, vela[0] > 92 ? 1 : -1); }
-  R.rect(140, 17, 160, 19, i_K); R.rect(141, 17, 159, 18, C.maderaL); i_escala(R, eje, 19, 154, 9, 7);
+  R.rect(134, 23, 166, 26, i_K); R.rect(135, 24, 165, 25, C.maderaL); i_escala(R, eje, 26, 154, 9, 7);
   return { suelo: pie, agua: 141, fondo: 157, muchacho: [mx, pie], vela, escala: Math.round(ex), libre: [118, 180], sarcofagos: [[186, 102, 280, 156], [46, 114, 110, 156]], hueco: [139, 25, 161, 46] };
 }
 
@@ -5258,7 +5258,7 @@ function k_telefonoD(R, t, o) {
   const f = k_cl(o.foto ?? 0), B = R.buf, des = f <= 0 || f >= 0.4 ? 0 : f < 0.14 ? f / 0.14 : 1 - (f - 0.14) / 0.26, x0 = 194, y0 = 67, w = 92, a = 46, md = (p, q) => (((p >>> 1) & 0x7f7f7f7f) + ((q >>> 1) & 0x7f7f7f7f)) | 0xff000000;
   const mira = (b) => { const S = new Uint32Array(w * a); for (let j = 0; j < a; j++) for (let i = 0; i < w; i++) { const k = (66 + j * 2) * 320 + 2 + i * 2; S[j * w + i] = md(md(b[k], b[k + 1]), md(b[k + 320], b[k + 321])) >>> 0; } return S; };
   let S; if (f >= 0.4) { const ax = Math.round(o.atomX ?? 90); S = K_FOTO.get(ax); if (!S) { const b = R.nuevo(); b.set(K_BUF.get('telefono') ?? B); const prev = R.usar(b); AT.atom(R, ax, 158, 0.4, { pose: 'brazos', cara: 'sonrisa' }); R.usar(prev); S = mira(b); K_FOTO.set(ax, S); } } else S = mira(B);
-  if (des > 0) for (let y = 0; y < 180; y++) for (let x = 0; x < 200; x++) { const e = des * (1 - Math.hypot(x - 90, y - 100) / 190) * 0.62; if (e > 0.02) B[y * 320 + x] = z_mez(B[y * 320 + x], hex('#ffffff'), e); }
+  if (des > 0) for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const e = des * (1 - Math.hypot(x - 90, y - 100) / 240) * 0.62; if (e > 0.02) B[y * 320 + x] = z_mez(B[y * 320 + x], hex('#ffffff'), e); }
   // el cuerpo: el canto de metal, el cristal negro y los botones
   for (let y = 62; y <= 117; y++) for (let x = 187; x <= 292; x++) { const r = Math.hypot(Math.max(194 - x, x - 285, 0), Math.max(69 - y, y - 110, 0)); if (r > 7.4) continue; R.pset(x, y, r > 6.3 ? K_K : r > 5 ? (y < 69 || x < 194 ? hex('#b8c4d8') : hex('#5a6478')) : hex('#16121e')); }
   R.rect(206, 61, 214, 61, hex('#8a94a8')); R.rect(219, 61, 225, 61, hex('#8a94a8'));
@@ -10123,7 +10123,7 @@ function c_azoteaDelante(R, t, o, luz) { const F = c_fijo(R, 'azotea|' + luz, ()
 //     Los dos sacerdotes, DESPUÉS de lago(): sujeta { x 97–105, suelo 105, mano }, en la grada de atrás, con la mano en la frente del cocodrilo; vacia { x 206, suelo 130, mano, dir −1 }, en la grada de la derecha, con la mano en la bandeja.
 //   'nado': EL LAGO DESDE ARRIBA y de lado: el cocodrilo nada de izquierda a derecha muy digno (o.x 40→280; o.croco = opciones o false), con estela en V, los patos que se apartan, lotos que se mecen, peces que se adivinan y la otra orilla con palmeras y templo; sin personajes en el agua (los sacerdotes, en la orilla de arriba, suelo 60; o.gente false quita la gente pequeña).
 //   'carrera': cámara 'general': LA ORILLA LARGA de lado, con el camino de losas (y 146–170; suelo 158) para correr de izquierda a derecha, cocodrilitos de piedra en sus pedestales, y el lago detrás con el cocodrilo que ya sale por la derecha (o.x, 262; o.croco); el paisaje resbala en cinco planos (o.corre: px que ha corrido el suelo; da igual cuántos). Cámara 'cerca': EL OTRO LADO DEL LAGO: el cocodrilo en la
-//     arena a la izquierda (x 28–155, suelo 160; o.boca, o.traga, o.croco), con la bandeja volcada (236, 152); Atom delante, a la derecha (atom: x 188, suelo 160); o.sombrero 0–1: el sombrero asomando entre sus dientes (con o.boca 0,3).
+//     arena a la izquierda (x 28–155, suelo 160; o.boca, o.traga, o.croco), con la bandeja volcada (236, 152; o.volcada: false para que aún no esté); Atom delante, a la derecha (atom: x 188, suelo 160); o.sombrero 0–1: el sombrero asomando entre sus dientes (con o.boca 0,3).
 //   'tumba': LA TUMBITA DEL COCODRILO: una capilla de piedra (x 150–250, y 60–161) con la puerta pintada y cerrada y un cocodrilo tallado encima con su guirnalda de flores; palmeras, el muro del lago y un gato; tarde. El sacerdote, x 120, suelo 164; o.lampara 0–1 (0): la lamparita encendida que deja en el escalón (164, 156).
 // lagoDelante(R, t, o), con las mismas opciones y después de los personajes: juncos, papiros y lotos del primer término y el casco de la barca.
 // ·· utilidades del grupo D (d_): rampas, ruido y luces de cada hora
@@ -10678,7 +10678,7 @@ function d_vPlaya(R, t, P, o) {
     for (let k = 0; k < 24; k++) { const x = h(k, 1, 117) * 320, y = 132 + h(k, 2, 117) * 46; R.rect(x, y, x + 1 + (k % 3), y + (k % 2), P.piedra[3]); R.pset(x, y, P.piedra[5]); R.rect(x, y + 1 + (k % 2), x + 1 + (k % 3), y + 1 + (k % 2), P.arena[1]); } for (const [x, y] of [[24, 164], [270, 150], [306, 170], [232, 176]]) for (let q = 0; q < 11; q++) { const a = -Math.PI * (0.1 + q / 10 * 0.8), L = 5 + h(q, x, 118) * 5; for (let i = 0; i < L; i++) R.pset(Math.round(x + Math.cos(a) * i), Math.round(y + Math.sin(a) * i), d_t(P.junco, 2.4 + i * 0.4, q, i)); } }), 108, 179);
   for (let x = 0; x < 320; x++) { const y = borde(x), w = Math.sin(t * 1.1 + x * 0.02) * 2 + Math.sin(x * 0.11 + t * 1.6); for (let j = 0; j < 3; j++) R.pset(x, Math.round(y + w - j), j === 0 ? C.blanco : j === 1 ? P.agua[7] : P.agua[6]); }
   // la bandeja volcada, la jarrita y el charco de leche con miel
-  d_sombra(R, 236, 153, 15, 2, 0.35); for (let i = -9; i <= 9; i++) for (let j = -2; j <= 2; j++) if ((i / 9.5) ** 2 + (j / 2.4) ** 2 < 1) R.pset(253 + i, 157 + j, j < 0 ? C.blanco : hex('#ffeab8')); for (let i = -14; i <= 14; i++) for (let j = -7; j <= 7; j++) { const d = (i / 14) ** 2 + (j / 6) ** 2, Y = Math.round(150 + j + i * 0.2); if (d < 1) R.pset(236 + i, Y, d > 0.8 ? d_ORO[0] : d > 0.52 ? d_t(d_ORO, 4.2 - i / 14 - j / 8, i, j) : d_t(d_ORO, 2 + (i + j) / 16 + (Math.abs(i) + Math.abs(j) * 2 < 6 ? 1.6 : 0), i, j)); } d_comida(R, 2, 254, 152, 1.4, 1.2); for (let q = 0; q < 6; q++) R.pset(218 + q * 5 + (q % 2), 156 + (q * 3) % 5, q % 2 ? hex('#f0b848') : hex('#a8642a'));
+  if (o.volcada !== false) { d_sombra(R, 236, 153, 15, 2, 0.35); for (let i = -9; i <= 9; i++) for (let j = -2; j <= 2; j++) if ((i / 9.5) ** 2 + (j / 2.4) ** 2 < 1) R.pset(253 + i, 157 + j, j < 0 ? C.blanco : hex('#ffeab8')); for (let i = -14; i <= 14; i++) for (let j = -7; j <= 7; j++) { const d = (i / 14) ** 2 + (j / 6) ** 2, Y = Math.round(150 + j + i * 0.2); if (d < 1) R.pset(236 + i, Y, d > 0.8 ? d_ORO[0] : d > 0.52 ? d_t(d_ORO, 4.2 - i / 14 - j / 8, i, j) : d_t(d_ORO, 2 + (i + j) / 16 + (Math.abs(i) + Math.abs(j) * 2 < 6 ? 1.6 : 0), i, j)); } d_comida(R, 2, 254, 152, 1.4, 1.2); for (let q = 0; q < 6; q++) R.pset(218 + q * 5 + (q % 2), 156 + (q * 3) % 5, q % 2 ? hex('#f0b848') : hex('#a8642a')); }
   // la tortuga curiosa
   { const x = 288, y = 158, c = Math.sin(t * 0.8) > 0.2 ? 2 : 0; d_sombra(R, x, y, 11, 1); for (let i = -8; i <= 8; i++) { const a = Math.round(7 * Math.sqrt(1 - (i / 8.6) ** 2)); for (let j = 0; j < a; j++) R.pset(x + i, y - 2 - j, j === a - 1 || Math.abs(i) === 8 ? d_K : d_t(P.hoja, 2.6 + j * 0.35 - i * 0.1 + ((i + 20) % 5 === 0 || j === 3 ? -1.2 : 0.3), x + i, y - j)); } R.rect(x - 11 - c, y - 6, x - 8, y - 3, P.junco[4]); R.pset(x - 10 - c, y - 5, d_K); R.rect(x - 6, y - 2, x - 4, y - 1, P.junco[3]); R.rect(x + 4, y - 2, x + 6, y - 1, P.junco[3]); }
   d_ibis(R, 268, 138, t, 3, -1, P);

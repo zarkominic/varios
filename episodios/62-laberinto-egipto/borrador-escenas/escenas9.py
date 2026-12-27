@@ -267,8 +267,6 @@ const p4 = (t) => {
   atom(x, 158, t, { dir: mira ? -1 : 1, pose: mira ? 'piensa' : 'brazos', cara: enc ? 'triste' : mira ? 'normal' : 'sonrisa', salto: enc ? (t < que4 + 0.3 ? Math.sin((t - que4) / 0.3 * Math.PI) * 4 : 0) : paso });
   if (enc) { const u = suave(lin(t, que4, que4 + 0.25)), y = ri(134 - 12 * u + Math.sin(t * 3) * 1.4); for (const [dx, dy, e] of [[-6, 0, 3]]) { for (const [a, b] of [[-1, 0], [1, 0], [0, -1], [0, 1], [1, 1], [-1, 1]]) R.icono('?', 90 + dx + a, y - 14 + b, K, K, e); R.icono('?', 90 + dx, y - 14, C.oroL, C.oroS, e); } }
   T.excavacionDelante(R, t, O);
-  // el destello del decorado se corta en x 200: aquí sigue hasta el borde, por fuera del teléfono
-  const des = f <= 0 || f >= 0.4 ? 0 : f < 0.14 ? f / 0.14 : 1 - (f - 0.14) / 0.26; if (des > 0) for (let y = 0; y < 180; y++) for (let x2 = 200; x2 < 320; x2++) { if (x2 < 294 && y > 60 && y < 119 && Math.hypot(Math.max(194 - x2, x2 - 285, 0), Math.max(69 - y, y - 110, 0)) < 7.5) continue; const e = des * (1 - Math.hypot(x2 - 90, y - 100) / 190) * 0.62; if (e > 0.02) px(x2, y, BL, e); }
   // la mano que sujeta el teléfono y aprieta
   const ap = t > disp4 - 0.18 && t < disp4 + 0.12 ? -2 : 0; T.brazo(R, 336, 146, 281 + ap, 113 + ap, '#5a9a8a', -1, { codo: [319, 131] });
 };

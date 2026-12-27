@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Las trampas · ep62</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// LB-TRAMPAS (frase 17), sin cartela; los ladrones, con borde de sueño y sin año; Petrie, 1889. Cinco planos:
+//  1. (corte) de noche, la pirámide con su laberinto dentro: las tres antorchas entran, espantan a los murciélagos y dan vueltas;
+//  2. (cuarto) «dead-end rooms with a trapdoor»: palpan las paredes; una piedrecita en la cabeza, y la losa del techo se corre;
+//  3. (pozos) «two fake wells»: la piedra da en el fondo enseguida, del otro pozo sale una mano que dice que no, y el tercero
+//     saca una piedra del pasillo relleno;
+//  4. (pasillo, cerca) «that they had cleared»: las últimas piedras se abren como un telón, entra la antorcha y detrás hay una losa
+//     lisa; toca dos veces y se miran los tres;
+//  5. (lodo) «lying flat in the mud»: Petrie se empuja con los dedos y los pies, apunta en la libreta, llega a la misma losa, deja
+//     la lámpara en el barro y le pone la mano con respeto.
+import * as T from '/atomo/plato/escenas/lb-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+const { E, R, M } = await T.preparar('lb-trampas');
+const { tramo, lerp, hex } = R;
+const en = (k, f) => T.momento(M, k, f);
+const K = T.C.k, ri = Math.round, clamp = (v, p = 0, q = 1) => Math.max(p, Math.min(q, v)), suave = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
+const mz = (p, q, u) => { u = clamp(u); const f = (d) => Math.round(((p >> d) & 255) + (((q >> d) & 255) - ((p >> d) & 255)) * u); return (0xff000000 | (f(16) << 16) | (f(8) << 8) | f(0)) >>> 0; };
+const BY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], by = (x, y) => (BY[((y & 3) << 2) | (x & 3)] + 0.5) / 16;
+const hs = (x, y = 0, k = 0) => { const s = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return s - Math.floor(s); };
+const H = (...v) => v.map((q) => hex(q));
+// la curva de un valor por sus puntos [[t, v], …]: kf, con entrada y salida suaves; kl, en línea recta; seMueve: si cambia ahora
+const curva = (t, P, f) => { if (t <= P[0][0]) return P[0][1]; for (let i = 1; i < P.length; i++) if (t <= P[i][0]) return P[i - 1][1] + (P[i][1] - P[i - 1][1]) * f((t - P[i - 1][0]) / Math.max(1e-6, P[i][0] - P[i - 1][0])); return P[P.length - 1][1]; };
+const kf = (t, P) => curva(t, P, suave), kl = (t, P) => curva(t, P, (u) => u), seMueve = (t, P) => Math.abs(kl(t + 0.04, P) - kl(t - 0.04, P)) > 0.25;
+// la sombra de contacto, pegada a los pies: (x, y), el centro y el suelo
+const sombra = (x, y, w = 8, al = 0) => { x = ri(x); y = ri(y); const n = w * (1 - Math.min(0.5, al * 0.02)); for (let j = -1; j <= 1; j++) for (let i = -Math.ceil(n); i <= n; i++) if ((i / n) ** 2 + j * j * 0.45 < 1) R.pset(x + i, y + j, mz(R.pget(x + i, y + j), K, 0.36)); };
+const act = (def, x, y, t, o = {}) => { x = ri(x); y = ri(y); if (o.sombra !== false) sombra(x + 7, y, 8, o.salto ?? 0); return R.actor(def, x, y, t, o); };
+const atom = (x, y, t, o = {}) => { if (o.sombra !== false) sombra(x, y, 8, o.salto ?? 0); return T.AT.atom(R, x, y - (o.salto ?? 0), t, o); };
+// un salto corto que empieza en t0
+const brinco = (t, t0, alto = 5, d = 0.34) => { const u = (t - t0) / d; return u > 0 && u < 1 ? ri(Math.sin(u * Math.PI) * alto) : 0; };
+// granos que saltan de (x, y) en t0 y caen
+const salta = (x, y, t, t0, n, C2, k = 0, o = {}) => { const d = o.dura ?? 0.7, u = (t - t0) / d; if (u <= 0 || u >= 1) return; for (let i = 0; i < n; i++) { const vx = (hs(i, k, 3) - 0.5) * (o.ancho ?? 40), vy = (o.alto ?? 14) * (0.5 + hs(i, k, 4) * 0.7), X = ri(x + vx * u), Y = ri(y - vy * 4 * u * (1 - u)); R.pset(X, Y, C2[i % C2.length]); if (i % 3 === 0) R.pset(X + 1, Y, C2[i % C2.length]); } };
+// una nube de polvo tramada, de radio r y fuerza f
+const polvo = (x, y, r, f, c) => { if (f <= 0) return; for (let j = -ri(r * 0.75); j <= r * 0.75; j++) for (let i = -ri(r); i <= r; i++) { const X = ri(x) + i, Y = ri(y) + j, d = Math.hypot(i, j * 1.35) / r; if (d < 1 && by(X, Y) < (1 - d * 0.6) * f) R.pset(X, Y, mz(R.pget(X, Y), c, 0.6)); } };
+// las rayitas de un golpe de nudillos en (x, y), hacia d
+const rayas = (x, y, t, t0, d = 1, c = 0xffffffff) => { const u = (t - t0) / 0.24; if (u < 0 || u > 1) return; for (const a of [-0.9, 0, 0.9]) for (let q = 3 + ri(u * 2); q < 6 + ri(u * 3); q++) R.pset(ri(x + Math.cos(a) * q * d), ri(y + Math.sin(a) * q), c); };
+// un símbolo ('?' o '!') que sale encima de una cabeza, con su contorno: brota, se mece y se va; x, el centro; y, su borde de abajo
+const SIGNOS = { '?': ['..#####..', '.#######.', '###...###', '##.....##', '......###', '....####.', '...###...', '...###...', '.........', '...###...', '...###...'], '!': ['####', '####', '####', '####', '####', '.##.', '.##.', '....', '....', '####', '####'] };
+const signo = (s, x, y, t, t0, t1, c) => { if (t < t0 || t > t1) return; const u = clamp((t - t0) / 0.18), al = ri((1 - u) * 5 - Math.sin(u * Math.PI) * 3 + Math.sin(t * 5) * 0.8), G = SIGNOS[s], X = ri(x - G[0].length / 2), Y = ri(y) - G.length + al, f = c ?? H('#fff0b8')[0], ve = (i, j) => G[j]?.[i] === '#'; for (let j = -1; j <= G.length; j++) for (let i = -1; i <= G[0].length; i++) { if (ve(i, j)) R.pset(X + i, Y + j, j > G.length / 2 ? mz(f, H('#e08a3a')[0], 0.25) : f); else if ([[-1, 0], [1, 0], [0, -1], [0, 1], [1, 1], [-1, -1], [1, -1], [-1, 1]].some(([a2, b2]) => ve(i + a2, j + b2))) R.pset(X + i, Y + j, K); } };
+
+const a = (f) => en('trampas', f);
+const ARENA = H('#f9e4b6', '#efd098', '#cfa568', '#b88c56'), POLVO = H('#d8c498')[0], ORO = H('#ffd878', '#f0a838', '#fff4c8');
+// «It had dead-end rooms», «two fake wells», «that they had cleared», «and Petrie»
+const P2 = a(0.2609), P3 = a(0.4095), P4 = a(0.5516), P5 = a(0.7229);
+// una piedra de las del pasillo, con la luz k (0, en sombra; 1, a la luz): x, el centro; y, donde se apoya
+const piedra = (x, y, w, al, k, luz = 1) => { const x0 = ri(x - w / 2), y0 = ri(y) - al + 1; T.i_piedra(R, x0, ri(y), w, al, k); if (luz < 1) for (let j = 0; j < al; j++) for (let i = 0; i < w; i++) { if ((i === 0 || i === w - 1) && (j === 0 || j === al - 1)) continue; R.pset(x0 + i, y0 + j, mz(R.pget(x0 + i, y0 + j), H('#1c2646')[0], (1 - luz) * 0.8)); } };
+
+// un bloque grande de caliza, con su cara de arriba, los golpes de cincel y una grieta: x, el centro; y, donde se apoya
+const bloque = (x, y, w, al, k, luz = 1) => { const x0 = ri(x - w / 2), y0 = ri(y) - al + 1, C2 = H('#fbeec8', '#e8d3a0', '#cfb47e', '#a98c5c', '#7c6242'), F = H('#1c2646')[0]; for (let j = 0; j < al; j++) for (let i = 0; i < w; i++) { const b = i === 0 || i === w - 1 || j === 0 || j === al - 1; if ((i === 0 || i === w - 1) && (j === 0 || j === al - 1)) continue; const g = hs(i, j, k), v = hs(i >> 2, j >> 1, k + 7), tapa = j < 6; let c = b ? K : tapa ? (j === 5 ? C2[2] : g > 0.9 ? C2[1] : C2[0]) : j === 6 ? C2[0] : v > 0.78 ? C2[2] : v < 0.12 ? C2[0] : C2[1];
+    if (!b && !tapa) { if ((i * 2 + j * 3 + k * 5) % 23 < 2 && v > 0.35) c = C2[3]; if (i > w - 5 || j > al - 4) c = c === C2[3] ? C2[4] : C2[2]; if (i === w - 2 || j === al - 2) c = C2[3]; if (g > 0.965) c = C2[3]; const gr = ri(w * (0.3 + (k % 3) * 0.2) + Math.sin(j * 0.9 + k) * 1.6 + (j - 6) * 0.35); if (j < al * 0.75 && i === gr) c = C2[4]; if (j < al * 0.75 && i === gr + 1) c = C2[0]; if ((i < 3 && j > al - 5) || (i > w - 4 && j < 9 && k % 2)) c = C2[3]; } R.pset(x0 + i, y0 + j, luz < 1 && !b ? mz(c, F, (1 - luz) * 0.8) : c); } for (let i = -1; i <= w + 1; i++) R.pset(x0 + i, y0 + al, mz(R.pget(x0 + i, y0 + al), K, 0.45)); };
+// la antorcha en la mano (x, y): el palo, la llama que baila y su resplandor
+const tea = (x, y, t, k = 0) => { x = ri(x); y = ri(y); for (let j = -14; j <= 14; j++) for (let i = -14; i <= 14; i++) { const d = Math.hypot(i, j) / 14; if (d < 1 && by(x + i, y - 12 + j) < (1 - d) * 0.8) R.pset(x + i, y - 12 + j, mz(R.pget(x + i, y - 12 + j), H('#ffc060')[0], 0.5)); }
+  R.rect(x - 1, y - 8, x + 2, y + 5, K); R.rect(x, y - 8, x, y + 4, H('#b8804a')[0]); R.rect(x + 1, y - 8, x + 1, y + 4, H('#7a4e2a')[0]); R.rect(x - 2, y - 9, x + 3, y - 7, K); R.rect(x - 1, y - 9, x + 2, y - 8, H('#5a3820')[0]);
+  const f = Math.sin(t * 11 + k) * 1.4, W = [2.4, 3.2, 3.4, 3, 2.4, 1.8, 1.2, 0.8, 0.5]; for (let c = 0; c < 3; c++) W.forEach((w, j) => { const q = w * [1.15, 0.72, 0.34][c] + (c ? 0 : Math.sin(t * 17 + j) * 0.3), X = x + 0.5 + f * (j / 8) ** 1.5; if (c && j > [9, 6, 4][c]) return; for (let i = Math.ceil(X - q); i <= X + q; i++) R.pset(i, y - 10 - j, H('#f0702a', '#ffc04a', '#fffbe0')[c]); }); };
+
+// ── 1 ── de noche, la pirámide en corte: los tres ladrones entran con sus antorchas y dan vueltas; salen murciélagos
+const p1 = (t) => {
+  const o = { encuadre: 'corte', camara: 'general' }, g0 = T.piramide(R, 0, { ...o, ladrones: false, antorchas: [] });
+  const U = [[a(0.0121), 0], [a(0.0848), 0.2], [a(0.101), 0.2], [a(0.1656), 0.42], [a(0.1777), 0.42], [a(0.2544), 0.66]], u = kl(t, U), an = seMueve(t, U.map(([p, q]) => [p, q * 340]));
+  const gente = [0, 1, 2].map((k) => { const q = Math.max(0, u - k * 0.036), p = g0.en(q), s = g0.en(Math.min(1, q + 0.012)); const fuera = q <= 0 ? k * 7 : 0; return [p[0] + fuera, p[1] - (fuera ? 2 : 0), s[0] > p[0] + 0.3 ? 1 : -1]; });
+  T.piramide(R, t, { ...o, antorchas: gente });
+  // el camino que llevan hecho, en puntos de oro
+  for (let q = 0; q < u - 0.02; q += 0.0145) { const [x, y] = g0.en(q); R.pset(ri(x), ri(y) - 2, Math.sin(t * 5 - q * 60) > 0.2 ? ORO[2] : ORO[0]); R.pset(ri(x) + 1, ri(y) - 2, ORO[1]); }
+  // los murciélagos que salen de la entrada
+  for (let k = 0; k < 6; k++) { const v = (t - a(0.0323) - k * 0.17) / 2.6; if (v <= 0 || v >= 1) continue; const x = 288 + Math.sin(v * 7 + k) * 10 - v * 40 + k * 4, y = 128 - v * 100 - k * 3, al = Math.floor(t * 11 + k) % 2; if (x > 272 && y < 48) continue; const c = H('#0c1024')[0]; for (const [i, j] of al ? [[0, 0], [-1, -1], [1, -1], [-2, -2], [2, -2], [-3, -1], [3, -1]] : [[0, 0], [-1, 0], [1, 0], [-2, 1], [2, 1], [-3, 2], [3, 2]]) { R.pset(ri(x + i), ri(y + j), c); R.pset(ri(x + i), ri(y + j) + 1, c); } R.pset(ri(x), ri(y), H('#ffb060')[0]); }
+  T.sueno_(R, t, 0.85);
+};
+
+// ── 2 ── un cuarto sin salida: palpan las paredes; cae una piedrecita, la losa del techo se corre y miran arriba
+const p2 = (t) => {
+  const tr = kl(t, [[a(0.3291), 0], [a(0.3433), 0.12], [a(0.3493), 0.12], [a(0.3877), 1]]), X1 = [[P2, 78], [a(0.3109), 136], [a(0.3392), 136], [a(0.3513), 146]], x1 = kl(t, X1), a1 = seMueve(t, X1);
+  const X2 = [[P2, 170], [a(0.3029), 190], [a(0.3533), 190], [a(0.3735), 176]], x2 = kl(t, X2), a2 = seMueve(t, X2), X3 = [[a(0.3554), 226], [a(0.3836), 205]], x3 = kl(t, X3), a3 = seMueve(t, X3);
+  const o = { encuadre: 'cuarto', trampilla: tr, focos: [[x1 + 16, 130, 100, 0.82], [118, 140, 46, 0.5], [262, 96, 60, 0.3], [40, 90, 60, 0.3], ...(tr > 0.1 ? [[160, 24, 40, tr * 0.6]] : [])] }; T.trampas(R, t, o);
+  const toc = a(0.3392), ve = t > a(0.3554);
+  // el segundo palpa la pared del fondo, de lado; el tercero empuja la de la derecha
+  act(EL.ladron2LB, x2, ve ? lerp(131, 142, tramo(t, a(0.3533), a(0.3756))) : 131, t, { dir: ve ? -1 : 1, anda: a2, sostiene: ve ? null : [ri(x2) + 22, 112 + ri(Math.sin(t * 11) * 4)], dedo: ve && !a2, sorpresa: ve, quieto: !a2 });
+  act(EL.ladron3LB, x3 + (t < a(0.3513) ? ri(Math.max(0, Math.sin(t * 7)) * 3) : 0), lerp(143, 150, tramo(t, a(0.3554), a(0.3877))), t, { dir: ve ? -1 : 1, anda: a3, sostiene: ve ? null : [ri(x3) + 20, 126], enfado: !ve, sorpresa: ve, dedo: ve && !a3, quieto: true });
+  // el de la antorcha se rasca la cabeza hasta que le cae la piedrecita
+  const w = act(EL.ladron1LB, x1, 156, t, { dir: t > a(0.2827) && t < a(0.2928) ? -1 : 1, anda: a1, sostiene: [ri(x1) + (t > a(0.2827) && t < a(0.2928) ? -8 : 22), 131 - brinco(t, toc, 5) - (t > a(0.3554) ? 6 : 0)], salto: brinco(t, toc, 5), sorpresa: t > toc, quieto: !a1 }); tea(w.mano[0], w.mano[1], t);
+  { const u = (t - a(0.3295)) / (toc - a(0.3295)), q = (t - toc) / 0.45; if (u > 0 && u < 1) R.rect(150, ri(lerp(34, 126, u * u)), 152, ri(lerp(34, 126, u * u)) + 2, ARENA[0]); if (q > 0 && q < 1) R.rect(ri(151 - q * 22), ri(126 + q * q * 30 - Math.sin(q * 3) * 12), ri(151 - q * 22) + 2, ri(126 + q * q * 30 - Math.sin(q * 3) * 12) + 2, ARENA[0]); rayas(151, 124, t, toc, 1, ORO[2]); rayas(147, 124, t, toc, -1, ORO[2]); }
+  signo('?', x1 + 5, 124, t, a(0.2726), a(0.3352)); signo('!', x1 + 4, 122, t, a(0.3574), P3 + 1);
+  T.trampasDelante(R, t, o); T.sueno_(R, t, 0.85);
+};
+
+// ── 3 ── los pozos: tira una piedra y suena enseguida; del otro sale una mano que dice que no; y un tercero saca una piedra del pasillo relleno
+const p3 = (t) => {
+  const pi = t < a(0.4184) ? null : clamp((t - a(0.4184)) / 0.95), X = [[a(0.4705), 153], [a(0.529), 168]], u = tramo(t, a(0.4705), a(0.529)), an = u > 0 && u < 1, suelta = t > a(0.5322);
+  const o = { encuadre: 'pozos', piedra: pi }; T.trampas(R, t, o);
+  // el pasillo del fondo, relleno de piedra: quitan una y las de encima se asientan
+  const saca = tramo(t, a(0.4563), a(0.4745)), cae = suave(tramo(t, a(0.4745), a(0.4846))); R.recorte([143, 38, 177, 98]);
+  for (let f = 0; f < 5; f++) for (let c = 0; c < 4; c++) { if (f === 0 && c === 1 && saca > 0) continue; const y = 97 - f * 9 + (c === 1 && f > 0 ? cae * 9 : 0); const W3 = [[9, 7, 11, 8], [12, 9, 6, 9], [7, 10, 9, 9], [10, 8, 11, 7], [8, 11, 7, 10]][f], x0 = 143 + W3.slice(0, c).reduce((p, q) => p + q, 0) + W3[c] / 2, al = [9, 8, 9, 7, 9][(f * 2 + c) % 5]; piedra(x0, y, W3[c], al, (f * 3 + c * 2) % 5, 0.86 - f * 0.05 - hs(f, c) * 0.14); } R.recorte(null);
+  // el que se asoma: suelta la piedra, se inclina y se rasca la cabeza
+  const w1 = act(EL.ladron1LB, 66, 120, t, { dir: 1, sostiene: t < a(0.4208) ? [92, 104] : null, sorpresa: t > a(0.4382) && t < a(0.4806), dedo: t > a(0.4886), triste: t > a(0.4806), quieto: true }); if (pi == null) piedra(w1.mano[0] + 1, w1.mano[1] + 3, 6, 5, 2);
+  signo('?', 88, 92, t, a(0.4886), P4 + 1);
+  // el del pasillo, que la trae en brazos y la deja caer
+  if (t > a(0.4563)) { const y = lerp(100, 121, u), x = kl(t, X), w = act(EL.ladron3LB, x - (1 - saca) * 3, y, t, { dir: 1, anda: an, sostiene: suelta ? null : [ri(x) + 20, ri(y) - 9], enfado: !suelta, sonrisa: suelta, quieto: !an }); const q = clamp((t - a(0.5322)) / 0.16); piedra(lerp(w.mano[0] + 1, x + 20, suelta ? 1 : 0), lerp(w.mano[1] + 5, 122, suelta ? q * q : 0), 13, 10, 1); if (suelta) for (const d of [-1, 1]) polvo(x + 20 + d * (6 + (t - a(0.5371)) * 10), 119, 5, 0.6 - (t - a(0.5371)) * 1.2, POLVO); }
+  T.i_manoPozo(R, t, EL.ladron2LB, { sube: suave(tramo(t, a(0.4422), a(0.4563))), no: t > a(0.4583) ? 1 : 0 });
+  T.trampasDelante(R, t, o); T.sueno_(R, t, 0.85);
+};
+
+// ── 4 ── quitan las tres últimas piedras, que se abren como un telón, y detrás hay una losa lisa: entra la antorcha, tocan, suena a macizo y se miran los tres
+const p4 = (t) => {
+  const xa = kl(t, [[a(0.5956), 144], [a(0.6441), 103]]), xb = kl(t, [[a(0.6078), 177], [a(0.6502), 213]]), y1 = lerp(204, 149, tramo(t, a(0.6017), a(0.6623))), luz = tramo(t, a(0.6259), a(0.6744)), fin = t > a(0.6966), tira = (p, q) => t > p && t < q;
+  const X3 = [[a(0.5734), 200], [a(0.5916), 224], [a(0.5977), 224], [a(0.6057), xb + 20], [a(0.6078), xb + 20]], x3 = t < a(0.6078) ? kl(t, X3) : xb + 20, x2 = xa - 36, coge = tramo(t, a(0.5573), a(0.5714)), suelta = tramo(t, a(0.5916), a(0.5977));
+  const o = { encuadre: 'pasillo', camara: 'cerca', focos: [[166, Math.min(150, y1 - 22), 44 + luz * 52, 0.3 + luz * 0.4], [48, 96, 52, 0.6], [272, 96, 52, 0.6]] }; T.trampas(R, t, o);
+  const cosas = [
+    [150, () => { bloque(xa, 151, 33, 27, 3, 0.7 + luz * 0.3); bloque(xb, 151, 33, 27, 1, 0.7 + luz * 0.3); if (coge <= 0) bloque(160, 125, 29, 18, 5, 0.7);
+      for (const [x, d, p, q] of [[xa + 16, 1, a(0.5956), a(0.6441)], [xb - 16, -1, a(0.6078), a(0.6502)]]) if (tira(p, q)) for (let k = 0; k < 3; k++) polvo(x + d * (4 + k * 7), 149 - k * 2, 5 + k * 2, 0.55 - k * 0.14, POLVO); }],
+    [157, () => act(EL.ladron2LB, x2, 157, t, { dir: 1, anda: tira(a(0.5956), a(0.6441)), sostiene: t < a(0.6502) ? [ri(x2) + 22, 143 + ri(Math.sin(t * 16) * (tira(P4, a(0.5956)) ? 1 : 0))] : null, enfado: t < a(0.6502), triste: fin, sorpresa: t > a(0.6744) && !fin, quieto: true })],
+    [155, () => { const lleva = t > a(0.5714) && t < a(0.5916), w = act(EL.ladron3LB, x3, 155, t, { dir: lleva || tira(a(0.5916), a(0.5977)) ? 1 : -1, anda: lleva || tira(a(0.5977), a(0.6057)) || tira(a(0.6078), a(0.6502)), sostiene: t < a(0.5714) ? [189, 128] : lleva ? [ri(x3) + 21, 138] : t > a(0.6057) && t < a(0.6562) ? [ri(x3) - 8, 142] : null, enfado: t < a(0.6562), triste: fin, sorpresa: t > a(0.6744) && !fin, quieto: true });
+      if (coge > 0) { if (t < a(0.5714)) bloque(lerp(160, 184, coge), lerp(125, 133, coge), 29, 18, 5, 0.75); else if (lleva) bloque(w.mano[0] + 10, w.mano[1] + 9, 29, 18, 5, 0.85); else bloque(lerp(x3 + 32, 260, suelta), lerp(145, 158, suelta * suelta), 29, 18, 5, 0.9); } }],
+    [y1, () => { if (y1 > 200) return; const da = [a(0.6784), a(0.6857)].some((e) => t > e - 0.08 && t < e + 0.03), izq = tira(a(0.6986), a(0.7107)), w = act(EL.ladron1LB, 153, y1, t, { dir: izq ? -1 : 1, anda: tira(a(0.6017), a(0.6623)), sostiene: [izq ? 144 : da ? 176 : 174, ri(y1) - 20 + (da ? -3 : 0)], sorpresa: t > a(0.6724), quieto: true }); tea(w.mano[0], w.mano[1], t); }],
+  ].sort((p, q) => p[0] - q[0]);
+  for (const [, f] of cosas) f();
+  for (const e of [a(0.6784), a(0.6857)]) { rayas(182, 122, t, e, 1, 0xffffffff); salta(182, 112, t, e, 7, ARENA, 3, { alto: 3, ancho: 14, dura: 0.6 }); }
+  signo('?', 160, 116, t, a(0.6986), P5 + 1);
+  T.trampasDelante(R, t, o); T.sueno_(R, t, 0.85);
+};
+
+// ── 5 ── Petrie, tumbado en el lodo: se empuja con los dedos y con la punta de los pies, apunta en la libreta, llega a la misma losa y le pone la mano
+const PASOS = [[a(0.739), 60], [a(0.7632), 82], [a(0.7713), 82], [a(0.7955), 106], [a(0.8036), 106], [a(0.8238), 126], [a(0.8702), 126], [a(0.8864), 150], [a(0.8945), 150], [a(0.9127), 176], [a(0.9207), 176], [a(0.9369), 202], [a(0.945), 202], [a(0.9611), 226], [a(0.9672), 226], [a(0.9793), 252]];
+const p5 = (t) => {
+  const x = kl(t, PASOS), an = seMueve(t, PASOS), escribe = t > a(0.8258) && t < a(0.8682), llega = t > a(0.9773), foco = escribe ? [x + 46, 138] : llega ? [258, 134] : [x + 41, 136], o = { encuadre: 'lodo', foco, cuerpo: [x, x + 24] }; T.trampas(R, t, o);
+  const w = T.i_arrastra(R, EL.petrieLodoLB, x, 145, t, { dir: 1, anda: an, alarga: escribe ? 0.2 : llega ? 1 : 0.9, sonrisa: llega || escribe, habla: false, pinta: (Q, m) => { if (!escribe && !llega) T.i_lampara(R, m[0] + 3, m[1] - 1, t); } }); if (llega) rayas(w.mano[0] - 1, w.mano[1] - 2, t, a(0.9813), -1, ORO[2]);
+  if (escribe) { T.i_lampara(R, x + 49, 143, t); const [mx, my] = w.mano, k = Math.floor((t - a(0.8258)) * 9); R.rect(mx + 1, my - 5, mx + 12, my + 3, K); R.rect(mx + 2, my - 4, mx + 11, my + 2, H('#fff6dc')[0]); for (let i = 0; i < Math.min(8, k); i++) R.pset(mx + 3 + i, my - 2 + [0, 0, 1, 1, 0, 2, 2, 1][i], H('#5a4a3a')[0]); R.linea(mx + 3 + k % 7, my, mx + 6 + k % 7, my - 6, H('#c8483a')[0]); }
+  // el lodo que salta de las puntas de los pies y de los dedos a cada empujón
+  const LODO = H('#8a6240', '#b08858', '#6e4c30'); PASOS.forEach(([e, X], i) => { if (i % 2 || i > 14) return; salta(X - 1, 146, t, e, 9, LODO, i, { alto: 9, ancho: 26, dura: 0.55 }); salta(X + 40, 146, t, e, 5, LODO, i + 30, { alto: 6, ancho: 16, dura: 0.45 }); });
+  T.trampasDelante(R, t, o);
+  if (llega) T.i_lampara(R, 262, 154, t);
+};
+const efectos = [[a(0.0323), 'whoosh'], [a(0.1696), 'toc'], [a(0.2746), 'golpecito'], [a(0.3291), 'avalancha'], [a(0.3392), 'toc'], [a(0.4377), 'toc'], [a(0.4482), 'boing'], [a(0.5387), 'golpecito'], [a(0.5977), 'golpecito'], [a(0.6098), 'cerrojo'], [a(0.6784), 'toc'], [a(0.6857), 'toc'], [a(0.739), 'chof'], [a(0.8278), 'lapiz'], [a(0.8945), 'chof'], [a(0.945), 'chof'], [a(0.9813), 'palmada']];
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5]], { efectos, año: (t) => (t < P5 ? null : 1889) });
+</script>
+</body>
+</html>

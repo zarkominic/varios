@@ -133,9 +133,7 @@ const p6 = (t) => {
 // ── 7 · otra vez, y el sombrero ──
 const PILLA = «30.52», ABRE = «31.18», CAE = «31.42», CIERRA = «32.08», MUERDE = «32.86»;
 const p7 = (t) => {
-  const o = { encuadre: 'carrera', camara: 'cerca', croco: false }, g = T.lago(R, t, o), lanza = li(t, «32.12», «32.62»);
-  // la bandeja volcada es la que tira el sacerdote: hasta que cae, arena
-  if (lanza < 1) for (let y = 141; y < 162; y++) for (let x = 216; x < 266; x++) R.pset(x, y, R.pget(x - 48, y));
+  const o = { encuadre: 'carrera', camara: 'cerca', croco: false, volcada: t >= «32.62» }, g = T.lago(R, t, o), lanza = li(t, «32.12», «32.62»);   // la bandeja volcada es la que tira el sacerdote
   // el de la bandeja: pasa por detrás del cocodrilo, se vuelve y se la vacía encima
   const s2 = ruta(t, [[P7 - 0.1, 44, 131], [«30.20», 128, 129], [PILLA + 0.1, 162, 146], [«32.30», 162, 146], [«32.70», 184, 138]]), llega = t > PILLA + 0.1, vu = tramo(t, CAE - 0.1, CAE + 0.25), g2 = (llega ? (...q) => act(EL.sacerdote2LB, ...q) : (...q) => corredor(CORRE2, ...q))(s2.x, s2.y, t, { dir: llega ? -1 : 1, anda: s2.anda, ...(t < «32.30» && llega && lanza <= 0 ? { sostiene: [s2.x - 6, 146 - 24 - vu * 3] } : {}), sonrisa: t > CIERRA && t < MUERDE, sorpresa: t > MUERDE });
   const L = [['pastel', -9, -1, 0], ['carne', 1, -1, 0.14], ['jarra', 10, -1, 0.3]];
