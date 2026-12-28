@@ -17,9 +17,9 @@
    En pantalla caben tres etiquetas si la tercera es MUERTOS, como en la referencia; suben y bajan, y nada más.
 
 6. **Frases cortas, como la referencia** (28/12/2026). La queja del 25/12/2026 («frases cortas, concatenadas… suenan a ia») era de ASK
-   Atom; aplicarla aquí fue una decisión de Claude, no del usuario. Al aclararlo contestó «Ok pero el bunker tambien entonces»: el guion 2
-   y el búnker se reescriben con este ritmo. Muestra del arranque del búnker: `historias/ritmo-corto/bunker-arranque.txt`.
-   Al reescribir el búnker se conservan los trozos de frase a los que van enganchados los planos (`en(k,'…')` en `01-bunker/caps`).
+   Atom; aplicarla aquí fue una decisión de Claude, no del usuario. El guion 2 va con frases cortas. **El búnker se queda como
+   está, con frases largas**: «Deja el del bunquer coml está asi podemos evaluar que narracion gusta mas». Muestra del ritmo corto con el
+   arranque del búnker: `historias/ritmo-corto/bunker-arranque.txt`.
 
 ## El patrón de la referencia y qué hacemos con cada cosa
 
