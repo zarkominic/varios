@@ -17,3 +17,11 @@ portadas y 13 fotogramas mirados, y Gemini para el vídeo por dentro (ve ~1 foto
 - Portadas (13 de 13): texto grande (plazo + 2–3 palabras), cara asustada, refugio con luz cálida y amenaza fuera; tres, en corte.
 - Descripción: cuento corto en segunda persona, una regla, capítulos «Día 45: Los saguaros», pregunta final y 5 etiquetas.
 - Narración: segunda persona, presente y frases cortas: lo que el usuario rechazó el 25/12/2026. No se copia.
+
+## Idea del usuario (28/12/2026): un canal APARTE con este tipo de historia y de narración
+
+- Sus normas de ASK Atom (pasado, sin contadores, sin texto en portada) no valen para ese canal; ASK Atom no cambia.
+- [Seguro] En español ya hay varios con lo mismo (búsqueda de hoy): Saw 1.109.180; Crónicas de Supervivencia 153.957 (depósito de
+  agua, 2 semanas); Dia Cero Animado de 5.939 a 97.786; Último Refugio de 214 a 5.711, casi un vídeo al día. Hundidos: 2, 7, 10, 34, 82, 134.
+- [Seguro] Regla de YouTube (support.google.com/youtube/answer/1311392): no monetiza «Videos where characters are put in the same
+  situation over and over again with the same outcome». Sí, una serie con personajes fijos si cada vídeo tiene su propia historia.
