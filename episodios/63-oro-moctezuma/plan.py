@@ -2,14 +2,14 @@
 Una fila por escena: (id, cartela, frase_ini, frase_fin, [marcas], [guion visual], ánimo, golpes).
 - Relato en pasado, hablado, con ATOM EN ESCENA; sin «fíjate» ni «imagina» (GUIA-NARRATIVA, 25/12/2026).
 - Decorados (mz-comun.js): A la montaña de oro (la miniatura), B la ciudad del lago (de lejos y de noche), C el palacio del padre
-  (la pared tapada; el cuarto del tesoro), D el patio de los orfebres (hornos y barras; la mesa del reparto), E el salón de
+  (la pared tapada; el cuarto del tesoro), D el patio de los orfebres (hornos y barras), E el salón de
   Bruselas, F la calzada de noche (los canales; el agua en corte), G el fondo del lago y la orilla, H la casa de la pared blanca,
   I el mar, J la Alameda en 1981 (la obra en corte; la mesa de los rayos equis), K Kanab (la calle; las tiendas; el túnel),
   L el estanque (la roca; debajo del agua; la bomba y el caracol).
-- El hilo visual: EL SOL DE ORO (filas 4, 8, 15 y 23) y LAS CUATRO PIEDRAS VERDES (filas 11 y 13). PRIMER PLANO = la miniatura.
+- El hilo visual: EL SOL DE ORO (filas 4, 8, 14 y 22) y LAS CUATRO PIEDRAS VERDES (filas 10 y 12). PRIMER PLANO = la miniatura.
 - NADA MORBOSO: ni sacrificios, ni cuerpos, ni tortura, ni gente que se ahoga; en la huida se ven las barras que caen, no las
   personas. Los dos bandos, con respeto. Sin letras: las pintadas de la pared y el mapa no se leen.
-- SIN NÚMEROS EN PANTALLA SALVO EL AÑO (ni los kilos, ni la multa, ni la quinta parte).
+- SIN NÚMEROS EN PANTALLA SALVO EL AÑO (ni los kilos ni la multa).
 - Lo que es leyenda (el tesoro camino del norte, lo que vieron los buzos) lleva borde de sueño. ESCENAS DE 3 PÁRRAFOS COMO MUCHO.
 - Cada decorado apunta las bases de sus cosas con R.base, y las escenas las de lo que dibujan ellas (pendiente del 62).
 - CÁMARA POR PLANO (norma del 59): camara.py. PORTADA con el estilo nuevo (norma del 60).
@@ -38,38 +38,35 @@ E = [
  ('mz-durero', '1520', 8, 8, ['durero'],
   ['E: un salón de Bruselas con ventanales; el sol de oro, más ancho que una persona, colgado entre escudos de plumas; Durero (chibi, melena rizada, barba) deja caer el sombrero, se acerca, casi lo toca y saca el cuaderno; corte al niño Durero en el taller de su padre, con el mismo gesto; corte al salón vacío, con la marca redonda del sol en la pared.'],
   'ternura', []),
- ('mz-reparto', None, 9, 9, ['reparto'],
-  ['D: la mesa del reparto: Cortés aparta un montón y luego otro, y después va quitando uno por un barco de juguete, otro por un caballito; delante, los soldados en fila; a Cárdenas (chibi, marinero) le ponen en la mano una piedrita de oro; mira el dibujo de su mujer y sus hijos; detrás pasan los orfebres con una pila de platos de oro para Cortés.'],
-  'curiosidad', []),
- ('mz-huida', None, 10, 11, ['encierro', 'medianoche'],
-  ['B y C: una fiesta con flores y tambores en la plaza se queda en silencio cuando los soldados cierran las puertas (nada más); corte a la ciudad entera rodeando el palacio con antorchas; el trono de Moctezuma vacío, con su penacho encima; dentro, soldados que rascan el fondo de una olla.',
+ ('mz-huida', None, 9, 10, ['encierro', 'medianoche'],
+  ['B y C: Cortés, en la playa, reparte cadenas de oro a unos soldados que bajan de un barco; en la ciudad, una fiesta con flores y tambores se queda en silencio cuando los soldados cierran las puertas (nada más); corte a la ciudad entera rodeando el palacio con antorchas; el trono de Moctezuma vacío, con su penacho encima; dentro, soldados que rascan el fondo de una olla.',
    'C: el cuarto del oro a medianoche; unos caballos cargados; Cortés abre los brazos ante el montón y los soldados se lanzan: barras en las botas, en el casco, debajo de la camisa, y uno camina como un pato; Bernal Díaz, en un rincón, abre una cajita, saca cuatro piedras verdes, las mira a la luz de la vela y se las guarda debajo de la armadura.'],
   'suspense', []),
- ('mz-canales', None, 12, 13, ['alarma', 'fondo'],
+ ('mz-canales', None, 11, 12, ['alarma', 'fondo'],
   ['F: la calzada bajo la llovizna, con neblina; la fila pasa de puntitas sobre el puente de madera; una mujer con un cántaro los ve, suelta el cántaro y grita; se encienden antorchas en las azoteas y el lago se llena de canoas; el puente se ladea y se va al agua; los de atrás empujan a los de adelante.',
    'F: el agua en corte: las barras bajan derechas, brillando, y se clavan en el lodo una detrás de otra; GAG 3: Atom, en un aparte, llena de oro una botella de agua, la quiere levantar y lo que baja es la mesa, con él; corte al amanecer en la otra orilla: Bernal Díaz, empapado, abre la mano con las cuatro piedras y cambia una por un plato de comida.'],
   'epico', []),
- ('mz-buzos', '1521', 14, 15, ['lago', 'buzos'],
+ ('mz-buzos', '1521', 13, 14, ['lago', 'buzos'],
   ['F, B y G: al amanecer, los aztecas sacan barras de los canales con redes y canastas; el ejército de muchos pueblos, con sus estandartes, llega a la orilla; la ciudad callada, con humo a lo lejos; Cuauhtémoc, joven y de pie entre dos guardias, señala el lago (nada más).',
    'G y H: los soldados se tiran al agua uno detrás de otro; Bernal Díaz sale, escupe agua y enseña una joyita minúscula; en el estanque de un patio, dos soldados levantan un sol de oro lleno de algas; amanece: la casa blanca de Cortés llena de garabatos de carbón (no se leen); sale en camisa de dormir, se pone rojo, y tres soldados silban con las manos negras.'],
   'aventura', []),
- ('mz-barra', '1981', 16, 16, ['barra'],
+ ('mz-barra', '1981', 15, 15, ['barra'],
   ['B y J: el tiempo pasa sobre el lago: baja el agua, los canales se vuelven calles y crecen los edificios; la obra junto a la Alameda, en corte, con las capas de tierra y el canal antiguo abajo; la pala de la máquina levanta lodo y algo brilla; Félix (chibi, casco, camisa de trabajo) baja a la fosa, saca una barra curva, la limpia con el pulgar y le alumbra la cara.'],
   'asombro', ['barra+13.0']),
- ('mz-rayos', '2020', 17, 17, ['rayos'],
+ ('mz-rayos', '2020', 16, 16, ['rayos'],
   ['J: dos ingenieros jalan de la barra y Félix la abraza y niega con la cabeza; se la entrega a una arqueóloga y le ponen un casco nuevo; corte al laboratorio: un aparato lanza rayos equis a la barra y le salen tres brillos de colores; al lado, una joya del gran templo da los mismos tres; corte al mapa de la huida, con un puntito que se enciende.'],
   'curiosidad', []),
- ('mz-kanab', '1914', 18, 19, ['leyenda', 'pueblo'],
+ ('mz-kanab', '1914', 17, 18, ['leyenda', 'pueblo'],
   ['B y K: con borde de sueño, una fila de cargadores se aleja de la ciudad hacia el norte, con el sol de oro a cuestas; el dibujo se deshace en polvo y del polvo sale un hombre en bicicleta (Freddy Crystal, chibi, gorra) por un camino de rocas rojas; entra en Kanab y la gente sale a las puertas a mirarlo.',
    'K: Crystal extiende su mapa sobre una roca y da con una pared de piedras y lodo; corte al pueblo vacío, con una mecedora que se mueve sola; las tiendas junto al cerro, vigías con catalejo, todos con el dedo en los labios; GAG 4: Atom abre la boca para decir la palabra y ya le están escribiendo la multa; pasan las estaciones, el túnel vacío; la bicicleta se va por donde vino.'],
   'aventura', []),
- ('mz-estanque', None, 20, 20, ['estanque'],
+ ('mz-estanque', None, 19, 19, ['estanque'],
   ['L: Brandt Child (chibi, sombrero vaquero, bigote) levanta la vista del agua y ve el símbolo en la roca; lo cuenta en el porche a los vecinos; con borde de sueño, lo que él contaba: debajo del agua, un buzo con linterna entra en un túnel y unas figuras de luz lo miran; el detector se pone a pitar y a brillar; el buzo sale disparado; de vuelta al día, Child clava la cerca de su terreno y saca una manguera enorme.'],
   'misterio', []),
- ('mz-caracol', None, 21, 21, ['caracol'],
+ ('mz-caracol', None, 20, 20, ['caracol'],
   ['L: GAG 5: Atom tiene el pie en el arranque de la bomba; una bióloga levanta la mano y señala el borde: un caracol pequeñísimo, de color ámbar, cruza despacio por encima de la manguera; todos esperan y esperan; Child se quita el sombrero y se rasca la cabeza; corte a años después (2021): se quita la cerca del caracol y Atom corre a la bomba, pero los perros del refugio se tiran al estanque, y uno, empapado, se le sienta encima de la manguera.'],
   'curiosidad', []),
- ('mz-cierre', None, 22, 23, ['fundido', 'anillo'],
+ ('mz-cierre', None, 21, 22, ['fundido', 'anillo'],
   ['I y D: el desierto de Utah se queda sin cargadores; en el mar, el corsario francés (chibi, sombrero) destapa un arca del barco del rey y le brilla la cara; corte: una barra se vuelve moneda, la moneda cadena, la cadena un broche, y pasan por manos de épocas distintas en un solo movimiento.',
    'J, B y A: debajo de la calle de hoy, en corte, brilla algo entre el lodo mientras arriba pasa la gente; GAG 6: Atom le da la mano a todo el que pasa para mirarle el anillo con una lupa; un anillo echa un destello redondo, y en el destello se ve el sol de Moctezuma; Atom se mira su propia mano y después mira a cámara.'],
   'cierre', []),
@@ -83,6 +80,6 @@ for id_, cartela, a, b, marcas, vis, animo, golpes in E:
                     'empieza_con': 'cartela ' + cartela if cartela else 'corte desde la escena anterior',
                     'termina_con': '', 'produccion': ''})
 assert [e['frase_ini'] for e in escenas][1:] == [e['frase_fin'] + 1 for e in escenas][:-1]
-assert escenas[-1]['frase_fin'] == 23
+assert escenas[-1]['frase_fin'] == 22
 json.dump({'banda': BANDA, 'escenas': escenas, 'lotes': []}, open(f'{D}/escenas.json', 'w'), ensure_ascii=False, indent=1)
 print(len(escenas), 'escenas')
