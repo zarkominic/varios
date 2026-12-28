@@ -156,7 +156,7 @@ const p5 = (t) => {
   if (q > 0 && q < 0.26) { const d = Math.floor(q * 30) % 2 ? 1 : -1, B = R.buf, c = B.slice(); for (let y = 0; y < 180; y++) { const f = Math.max(0, Math.min(179, y + d)); B.set(c.subarray(f * 320, f * 320 + 320), y * 320); } }
   if (t > s(26.0)) estrella(118, 88, Math.sin(clamp((t - s(26.0)) / 0.5) * Math.PI) * 9);
 };
-const efectos = [[0.35, 'burbujas'], [s(1.86), 'chof'], [s(4.62), 'pop'], [CLAXON, 'claxon'], [P2 + 0.25, 'motor'], [s(7.9), 'avalancha'], [s(9.4), 'carro'], [s(11.35), 'golpecito'], [s(13.1), 'maquina'], [s(15.2), 'tic'], [s(17.35), 'brillo'], [s(18.5), 'motor'], [s(19.1), 'burbujas'], [GOLPE + 0.5, 'chof'], [CAE, 'sello'], [s(23.4), 'lapiz'], [s(24.9), 'lapiz'], [s(26.0), 'brillo']];
+const efectos = [[0.35, 'burbujas', { dur: 2.2 }], [s(1.86), 'chof'], [s(4.62), 'pop'], [CLAXON, 'claxon'], [P2 + 0.25, 'motor', { dur: 2.6 }], [s(7.9), 'avalancha'], [s(9.4), 'carro'], [s(11.35), 'golpecito'], [s(13.1), 'maquina', { dur: 2 }], [s(15.2), 'tic'], [s(17.35), 'brillo'], [s(18.5), 'motor', { dur: 2.4 }], [s(20.2), 'burbujas', { dur: 1.6 }], [GOLPE + 0.5, 'chof'], [CAE, 'sello'], [s(23.4), 'lapiz'], [s(24.9), 'lapiz'], [s(26.0), 'brillo']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5]], { efectos, año: (t) => (t < P2 ? null : 1981) });
 </script>
 </body>

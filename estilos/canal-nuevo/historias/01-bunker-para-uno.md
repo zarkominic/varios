@@ -1,6 +1,7 @@
 # Canal nuevo · Historia 1 · Un búnker para uno
 
-**Estado:** v4, 28/12/2026. **Aprobada para producir entera al terminar el episodio 63** (ver `../NORMAS.md`).
+**Estado:** v4, 28/12/2026. **Aprobada para producir entera al terminar el episodio 63** (ver `../NORMAS.md`). **Historia y
+narración aprobadas** el 28/12/2026 («Ok con la historia y narrracion del nuevo»), con la petición de un minuto de muestra: `../prueba-1min/`.
 **Cambio de la v3 a la v4:** todo en presente y por días, como la referencia. La construcción ya no ocupa cinco capítulos al
 principio: se cuenta en recuerdos cortos, cuando hace falta.
 **De dónde sale:** el mecanismo y los datos, de un vídeo de 2:20 que mandó el usuario (@ozzienews); el texto, los dibujos y la
