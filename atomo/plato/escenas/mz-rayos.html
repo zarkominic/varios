@@ -11,7 +11,8 @@
 <script type="module">
 // MZ-RAYOS (frase 16): 1981, luego 2020, y el mapa de la huida, sin cartela. Seis planos:
 //  1. (el fondo de la fosa) Félix baja la escalera, cruza el lodo y jala de la barra atascada hasta que sale con un «plop» que salpica a Atom;
-//     la limpia con la manga y la levanta: la fosa se llena de luz de oro;
+//     se la echa al cinturón, con una mano por debajo; con la otra le frota el lodo, y la levanta con las dos, por encima del casco, y la
+//     empuja hacia arriba: la fosa se llena de luz de oro;
 //  2. (arriba, en el borde) dos ingenieros jalan de la barra, uno de cada lado, y Atom mueve la cabeza como en el tenis; con «he wouldn't let
 //     go», Félix da un tirón, los dos salen hacia atrás sin casco, y él la abraza y dice que no con la cabeza;
 //  3. (la caseta, con los personajes al doble) le pasa la barra a la arqueóloga, que la deja en el paño azul; se quita el casco; ella le da
@@ -22,7 +23,7 @@
 //  6. (el mapa de la huida) tres soldados cruzan el lago pintado, con el botín en alto; en el canal de en medio al último se le cae la barra,
 //     se hunde, se hace de noche y se enciende el punto de oro.
 import * as T from '/atomo/plato/escenas/mz-comun.js';
-import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { ELENCO_CHIBI as EL, sinBrazo } from '/atomo/plato/kits/pixel-chibi.js';
 import { figura } from '/atomo/plato/escenas/mini-chibi.js';
 const { E, R, M } = await T.preparar('mz-rayos');
 const { tramo, lerp, hex } = R;
@@ -68,18 +69,35 @@ const puno = (x, y, c = '#c88a5a') => { x = ri(x); y = ri(y); R.disco(x, y, 2.3,
 
 // ── 1 ── Félix baja, saca la barra del lodo, la limpia y la levanta
 const PLOP = s(3.86), ALZA = s(5.2);
+// Félix con la barra en alto: el brazo levantado de los chibis (el de R.actor con o.brazos: su mano, su antebrazo y su manga), estirado hasta la barra.
+//   Las manos salen siempre de donde está ella (yb): la agarran por el borde de abajo en todos los fotogramas, también en el brinco y en el empujón.
+//   El cuerpo va sin sus dos brazos caídos.
+const FELIX_ALZA = { ...EL.felixMZ, cuerpo: sinBrazo(EL.felixMZ.cuerpo, EL.felixMZ.brazoCol).map((f, j) => (j >= 2 && j <= 5 ? '...k' + f.slice(4) : f)) };
+const ALTO = { mano: ['.....kkk.', '....kSSSk', '....kSSsk', '.....kSk.'], ante: '....kSsk.', manga: ['....kcck.', '....kCCk.', '....kCck.', '...kCCk..', '...kCck..', '..kCCk...', '..kCck...', '.kCCk....', '.kck.....'] };
+const brazosAltos = (x, suelo, yb) => { const pie = suelo - 12, y0 = Math.min(pie - 8, ri(yb) + 1), n = pie - y0 - 3, m = Math.min(9, n - 1), g = [...ALTO.mano, ...Array(n - m).fill(ALTO.ante), ...ALTO.manga.slice(9 - m)], pal = { ...EL.felixMZ.pal, k: K }; R.dibujo(g, x + 11, y0, 1, pal); R.dibujo(g, x - 5, y0, -1, pal); };
+// los mismos dos brazos mientras la tiene abajo: el brazo canónico de R.actor (o.sostiene) sin nada más, para pintarlo por delante de la barra.
+//   dir 1, el de delante; dir −1, el otro; [hx, hy], a dónde va la mano (como mucho, a 9 px del hombro)
+const BRAZO_F = { ...EL.felixMZ, cab: ['.'.repeat(15)], cuerpo: EL.felixMZ.cuerpo.map((f, j) => (j === 2 ? '............C..' : '.'.repeat(15))), brazoCol: 12, brazoFilas: [2, 2], tocado: undefined, sinCara: true, delante: null };
+const brazoF = (x, suelo, t, [hx, hy], dir) => figura(R, BRAZO_F, x, suelo, t, { dir, sostiene: [60 + ri(hx) - x, 90 + ri(hy) - suelo] }, 1);
 const p1 = (t) => {
   const YE = [[0, 88], [s(1.36), 150]], X = [[s(1.5), 64], [s(3.0), 192]], escalera = t < s(1.42), fx = kl(t, X), tira = entre(t, s(3.08), PLOP), jala = tira ? Math.max(0, Math.sin((t - s(3.08)) * 15)) : 0;
-  const saca = tramo(t, PLOP, PLOP + 0.2), limpia = tramo(t, s(4.15), s(5.05)), alza = suave(tramo(t, s(5.08), ALZA)), bota = brinco(t, ALZA + 0.05, 5);
-  const xf = ri(fx - jala * 3), bx = t < PLOP ? 215 - jala * 3 : lerp(212, xf + 7, alza), yb = t < PLOP ? 160 - jala * 3 : lerp(153, 133 - bota, alza), ang = t < PLOP ? -0.6 : lerp(-0.6, 0, saca), luz = t < PLOP ? 0.12 : 0.22 + limpia * 0.78;
+  const saca = tramo(t, PLOP, PLOP + 0.2), limpia = tramo(t, s(4.15), s(5.05)), alza = suave(tramo(t, s(5.05), ALZA)), bota = brinco(t, ALZA + 0.05, 5), empuja = brinco(t, ALZA + 0.42, 3, 0.3);
+  // la barra: sale de un brinco, le cae en el cinturón y ahí la frota (la barra va y la mano viene); toma: ya la tiene; frota: la mano, encima; abre: las manos, a los lados
+  const toma = tramo(t, PLOP, PLOP + 0.24), frota = suave(tramo(t, s(4.12), s(4.24))) * (1 - suave(tramo(t, s(4.94), s(5.02)))), roce = Math.sin((t - s(4.15)) * 16) * frota, abre = suave(tramo(t, s(4.96), s(5.06)));
+  const xf = ri(fx - jala * 3), bx = t < PLOP ? 215 - jala * 3 : lerp(lerp(214, xf + 11, suave(toma)) - roce * 3.2, xf + 7, alza), yb = t < PLOP ? 160 - jala * 3 : lerp(lerp(154, 159, toma) - Math.sin(toma * Math.PI) * 1.5 + Math.sin(abre * Math.PI) * 1.4, 135 - bota - empuja, alza), ang = t < PLOP ? -0.6 : lerp(lerp(-0.6, -0.1, saca), 0, alza), luz = t < PLOP ? 0.12 : 0.22 + limpia * 0.78;
   const o = { encuadre: 'fosa', camara: 'general', luz, luzEn: [ri(bx), ri(yb)] }; T.alameda(R, t, o);
   if (escalera) { const fy = kl(t, YE), k = Math.floor(t * 5) % 2; act(EL.felixMZ, 58, fy, t, { dir: 1, sombra: false, anda: true, sostiene: [71, ri(fy) - 16 - k * 5] }); }
   if (t < PLOP) { barra(bx, yb, 32, t, { ang, lodo: 0.4, brillo: 0.6 }); for (let j = 0; j < 11; j++) for (let i = -20; i <= 20; i++) { const d = Math.hypot(i / 20, (j - 5) / 6) + (hs(i >> 1, j >> 1) - 0.5) * 0.12; if (d < 1 && j > 3) R.pset(214 + i, 161 + j, d > 0.86 || j === 4 ? LODO[0] : LODO[ri(clamp(hs(i, j) * 1.3 + (j < 7 ? 0.7 : 0), 0, 3))]); } }
   if (!escalera) {
-    if (alza > 0.4) { act(EL.felixMZ, xf, 166, t, { dir: 1, brazos: true, sonrisa: true, salto: bota }); barra(xf + 7, yb, 34, t, { brillo: 1 }); }
+    if (yb < 145.5) { act(FELIX_ALZA, xf, 166, t, { dir: 1, sonrisa: true, salto: bota }); barra(xf + 7, yb, 34, t, { brillo: 1 }); brazosAltos(xf, 166 - bota, yb); }
     else if (t < PLOP) act(EL.felixMZ, xf, 166, t, { dir: 1, anda: seMueve(t, X), sostiene: t > s(2.9) ? [ri(bx) - 9, ri(yb) + 3] : null, enfado: tira });
-    else { act(EL.felixMZ, xf, 166, t, { dir: 1, sostiene: [xf + 20, 155], sonrisa: limpia > 0, sorpresa: limpia <= 0 }); barra(bx, yb, 34, t, { ang, lodo: 0.6 * (1 - limpia), brillo: limpia }); puno(bx - 5 + (limpia > 0 && limpia < 1 ? Math.sin(t * 16) * 8 : 0), yb + 1); }
-    if (limpia > 0 && limpia < 1) for (let k = 0; k < 7; k++) { const u = (t * 2.4 + k / 7) % 1, X2 = ri(bx - 14 + k * 4.8), Y2 = ri(yb + 4 + u * 11); R.rect(X2, Y2, X2 + 1, Y2 + 1, LODO[k % 3]); }
+    else {
+      // dos manos: la de detrás la aguanta por el borde de abajo, contra el cinturón, y la de delante frota por encima; para alzarla, las dos a los lados, por debajo
+      const atras = [lerp(lerp(xf + 2, bx - 10, toma), xf - 3, abre), lerp(lerp(161, yb + 4, toma), yb + 3, abre)], delante = [lerp(lerp(lerp(bx - 9, bx + 6, toma), xf + 18.3 + roce * 2.7, frota), xf + 17, abre), lerp(yb + lerp(6, 3, toma), yb - 2, frota)];
+      act(FELIX_ALZA, xf, 166, t, { dir: 1, sonrisa: limpia > 0, sorpresa: limpia <= 0 }); barra(bx, yb, 34, t, { ang, lodo: 0.6 * (1 - limpia), brillo: limpia });
+      brazoF(xf, 166, t, atras, -1); brazoF(xf, 166, t, delante, 1);
+    }
+    if (limpia > 0 && limpia < 1) for (let k = 0; k < 7; k++) { const u = (t * 2.4 + k / 7) % 1, X2 = ri(bx - 14 + k * 4.8), Y2 = ri(yb + 3 + u * u * 5); R.rect(X2, Y2, X2 + 1, Y2 + 1, LODO[k % 3]); }
   }
   salta(214, 162, t, PLOP, 30, LODO, 3, { alto: 26, ancho: 80, dura: 0.7 });
   // Atom, al otro lado: señala dónde, le salpica el lodo y lo celebra

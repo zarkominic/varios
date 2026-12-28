@@ -10,7 +10,7 @@
 <canvas id="lienzo"></canvas>
 <script type="module">
 // MZ-GANCHO (frases 1–3). Diez planos, 49,3 s; ningún encuadre se repite.
-// 1 (0) T.oro 'montana': la miniatura en marcha. Moctezuma ×4, con el agua al pecho; la montaña de oro tiembla y se hunde a golpes («lost», «night»), una barra cae al lago, él estira el brazo y no llega; Atom entra en canoa con una red de mariposas y falla.
+// 1 (0) T.oro 'montana': la miniatura en marcha. Moctezuma ×4, con el agua al pecho; la montaña de oro tiembla y se hunde a golpes («lost», «night»), una barra cae al lago y su destello se queda tumbado en el agua (a él solo le enciende, por casillas, el canto de la piel, las plumas y el manto que mira hacia allá), él estira el brazo y no llega; Atom entra en canoa con una red de mariposas y falla.
 // 2 (6,06) T.ciudad 'lago', 1520: Moctezuma sube a la loma y los vecinos se inclinan («ruled»); con «right where» Atom, que viene de hoy, levanta la mano y la ciudad de ahora crece en líneas de luz sobre la de entonces; se apaga antes de cortar.
 // 3 (12,64) T.aposentos 'porton', de noche: asoma un casco, y salen de puntillas tres soldados con sacos de barras; el perro levanta una oreja y se quedan de piedra. De fondo: gato, polillas, murciélagos, lluvia, ventanas.
 // 4 (18,28) T.calzada 'fila' cerca: dos soldados ×2 forrados de oro; a uno se le escapa una barra y la caza al vuelo («gold»); el otro lo manda callar … y se le cae la suya. La fila se para detrás.
@@ -18,7 +18,7 @@
 // 6 (27,88) T.agua 'corte': la barra se hunde y se clava en el lodo («heavy»); otras caen detrás; al dueño se le va el casco, que baja y se posa encima de la barra.
 // 7 (31,87) T.calle 'corte', 2026: Atom, a cuatro patas, pega un vaso al suelo; lo que escucha baja en aros por la tubería y el metro hasta las barras del lodo, que se encienden («lake»); pasa el metro y todos botan.
 // 8 (36,5) T.estanque 'roca', 1990: Child mete la manguera en la laguna y sale volando una rana; Atom rodea la bomba con la manivela, se planta delante de los juncos, la encaja en el volante («drain»), da un tirón con todo el cuerpo y la prende.
-// 9 (40,1) T.estanque 'bomba' cerca: el caracol asoma por detrás de la manguera, trepa y la cruza («turned up»); la bióloga llega corriendo; con «stop», manos arriba, y la mano que iba a la palanca se para en seco.
+// 9 (40,1) T.estanque 'bomba' cerca: el caracol asoma por detrás de la manguera, trepa y la cruza («turned up»); Atom y la bióloga llegan corriendo por la orilla del fondo, detrás de la manguera, y él da un respingo al verlo; con «stop», manos arriba los dos, y la mano que iba a la palanca se para en seco. Delante solo hay arena, huellas de bota y juncos: nada pequeño más cerca que el caracol.
 // 10 (43,6) T.mapa 'norte': Atom ×2, metido hasta la cintura en un hoyo junto a la ciudad: hinca la pala en lo hondo y echa tres paletadas por encima de la cabeza, y el montón crece; en la última solo sale una espina de pescado («found»), se vuelve a señalarla y se le caen los brazos; salta fuera, se echa la pala al hombro y sube por la línea de puntos hacia la pared roja, que brilla lejísimos («so far away»); se seca la frente y sigue, más despacio, hasta el corte.
 import * as T from '/atomo/plato/escenas/mz-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
@@ -63,6 +63,33 @@ const canoa = (x, y, t) => {
 const red = (x0, y0, ang, L, t) => { const cx = x0 + Math.cos(ang) * L, cy = y0 + Math.sin(ang) * L; for (const d of [-1, 1]) R.linea(bi(x0), bi(y0 + d), bi(cx), bi(cy + d), K); R.linea(bi(x0), bi(y0), bi(cx), bi(cy), hex('#d8a060')); const X = cx + Math.cos(ang) * 8, Y = cy + Math.sin(ang) * 8, bx = X + 7, by = Y + 11 + Math.sin(t * 9);
   for (let q = 0; q <= 14; q++) for (let w = -1; w <= 1; w += 0.08) { const u = q / 14, r = 8 * (1 - u * 0.75), px = lerp(X, bx, u) + w * r, py = lerp(Y, by, u) + (u < 0.05 ? 0 : 0); if ((bi(px) + bi(py)) % 3 === 0 || Math.abs(w) > 0.95) pon(px, py, hex('#e8f0f0'), 0.75); }
   for (let q = 0; q < 60; q++) { const w = q / 60 * 6.283; pon(X + Math.cos(w) * 9, Y + Math.sin(w) * 5, K); pon(X + Math.cos(w) * 8, Y + Math.sin(w) * 4, hex('#d8a060')); } return [X, Y]; };
+// el fogonazo de la barra al entrar en el agua: sube de golpe y se apaga en 0,7 s
+const fogonazo = (t) => { const u = tramo(t, noche, noche + 0.7); return u > 0 && u < 1 ? Math.min(1, u / 0.12) * (1 - u) ** 1.25 : 0; };
+// SIL: los píxeles de Moctezuma (los que cambian al pintarlo), para que la luz del agua no se le suba encima
+const SIL = new Uint8Array(57600), silueta = (antes) => { for (let i = 0; i < 57600; i++) SIL[i] = R.buf[i] !== antes[i] ? 1 : 0; };
+// lo que coge luz: la piel, las plumas y el manto; ni el pelo, ni el contorno, ni los ojos, ni la boca
+const CLAROS = new Set([...Object.entries(EL.moctezumaMZ.pal).filter(([k]) => k !== 'H' && k !== 'h').map(([, c]) => c), ...['#2fa457', '#17683a', '#7ee070', '#58e0b4', '#2aa0c8', '#c8303a', '#f6c842', '#b8842a'].map(hex)]);
+// el canto cálido, por casillas de 4 × 4 como la propia figura: de cada una se tira hacia el chapuzón y cuenta lo que falta para salir de él
+const luzCalida = (ox, oy, [lx, ly], f) => {
+  const B = R.buf, F = B.slice(), dentro = (X, Y) => X >= 0 && X < 320 && Y >= 0 && Y < 180 && SIL[Y * 320 + X] === 1, m = (v) => ((v % 4) + 4) % 4;
+  for (let Y0 = m(oy); Y0 < 172; Y0 += 4) for (let X0 = m(ox); X0 < 170; X0 += 4) {
+    if (!dentro(X0 + 1, Y0 + 1) || !CLAROS.has(F[(Y0 + 1) * 320 + X0 + 1])) continue;
+    const dx = lx - X0, dy = ly - Y0, d = Math.hypot(dx, dy) || 1; let n = 1; while (n < 9 && dentro(bi(X0 + 1 + dx / d * n * 4), bi(Y0 + 1 + dy / d * n * 4))) n++;
+    const v = f * (n <= 2 ? 1 : n <= 4 ? 0.72 : n <= 6 ? 0.42 : n <= 8 ? 0.2 : 0) * lim(1.25 - d / 170); if (v < 0.02) continue;
+    for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const k = (Y0 + j) * 320 + X0 + i; if (SIL[k] && CLAROS.has(F[k])) B[k] = mez(F[k], hex('#ffe09a'), v); }
+  }
+};
+// el destello fuerte, tumbado en el agua donde cae la barra: el corazón blanco, los reflejos de oro que corren por las olas y las chispas
+const destelloAgua = (g, t, f) => {
+  const B = R.buf, [ex, ey] = g.salpica, cx = g.sol[0] + 2, hw = cx - g.laderaIzq, libre = (X, Y) => !SIL[Y * 320 + X] || Y >= 168;
+  for (let y = Math.max(112, ey - 14); y < 180; y++) for (let x = Math.max(0, ex - 84); x <= Math.min(319, ex + 84); x++) {
+    const q = Math.abs((x - cx) / hw); if (!libre(x, y) || (q < 1 && y < 152 + 8 * Math.sqrt(1 - q * q))) continue;   // ni en él ni en el montón
+    const v = f * 1.25 * (1 - Math.hypot((x - ex) / 84, (y - ey - 3) / (y < ey + 3 ? 17 : 27))); if (v <= 0) continue;
+    const ola = 0.72 * Math.sin(y * 1.75 - t * 9 + Math.sin(x * 0.085 + t * 4) * 1.9) + 0.5 * Math.sin(x * 0.27 + y * 2.3 + Math.sin(y * 0.9 + t * 5) * 2 - t * 6), i = y * 320 + x;
+    if (v > 0.66 + ola * 0.24) B[i] = mez(B[i], BL, 0.92); else if (v > 0.58) B[i] = mez(B[i], ola > 0.5 ? T.C.oro : T.C.oroLL, 0.85); else if (ola > 0.95 - v * 1.7) B[i] = mez(B[i], v > 0.36 ? T.C.oroLL : T.C.oroL, Math.min(0.9, 0.3 + bi(v * 5) / 5)); else B[i] = mez(B[i], hex('#a8641e'), bi(v * 5) / 5 * 0.4);
+  }
+  for (let k = 0; k < 9; k++) { const w = -Math.PI * (0.06 + 0.88 * k / 8), r = 12 + (1 - f) * 34 + azar(k, 21) * 8, X = bi(ex + Math.cos(w) * r * 1.25), Y = bi(ey + Math.sin(w) * r * 0.8); if (X > 1 && X < 318 && libre(X, Y)) { pon(X, Y, BL); if (f > 0.3) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (libre(X + a, Y + b)) pon(X + a, Y + b, T.C.oroLL, 0.8); } }
+};
 const p1 = (t) => {
   // el tesoro tiembla, se vence de golpe con «lost», se come otro trozo con «night» y se va hundiendo hasta dejar medio sol
   const tiembla = t < perdido ? Math.sin(t * 40) * 0.006 * tramo(t, 0.5, perdido) : 0;
@@ -72,10 +99,13 @@ const p1 = (t) => {
   // Moctezuma: mira, se sobresalta, alarga la mano hacia el oro que se va y la baja
   const brinco = 7 * Math.sin(Math.PI * tramo(t, perdido + 0.04, perdido + 0.34)), va = su(t, a(1.95), a(2.5)), baja = su(t, falla, falla + 0.6), alarga = va * (1 - baja), x = bi(39 + 3 * su(t, 0.15, 1.2) + 7 * va - 4 * baja);
   const mano = alarga > 0.04 ? [60 + 13 + 10 * alarga, 90 - 6 - 10 * alarga + Math.sin(t * 7) * 0.7] : null;
+  const antes = fogonazo(t) > 0 ? R.buf.slice() : null;
   figura(R, EL.moctezumaMZ, x, bi(196 - brinco), t, { dir: 1, quieto: false, sorpresa: t > perdido && t < a(2.6), triste: t > falla, habla: t > a(2.6) && t < a(3.4) && Math.sin(t * 14) > 0, sostiene: mano }, 4);
-  // el chapuzón de la barra le enciende la cara
-  { const u = tramo(t, noche, noche + 0.7); if (u > 0 && u < 1) brilla(x + 50, 132, 40, 44, T.C.oroLL, 0.75 * (1 - u)); }
+  // el chapuzón de la barra: en él, solo un canto cálido en lo que mira al agua; el destello fuerte se queda en el agua
+  const fg = fogonazo(t);
+  if (fg > 0) { silueta(antes); luzCalida(x - 240, 196 - brinco - 360, g.salpica, 0.34 * fg); }
   T.oroDelante(R, t, o);
+  if (fg > 0) destelloAgua(g, t, fg);
   // «people have chased it»: Atom entra remando a toda prisa, tira la red al sol y se le escapa
   const cx = bi(lerp(372, 279, 1 - (1 - tramo(t, a(2.95), a(4.3))) ** 2)), cy = 170 + Math.sin(t * 4) * 1.2, tira = su(t, a(4.1), falla), vac = su(t, falla + 0.1, falla + 0.5);
   if (cx < 350) {
@@ -279,12 +309,23 @@ const p8 = (t) => {
 const sale = c(40.42), arriba = c(41.2), alto = c(42.12);
 // el caracol; al encogerse, los cuernos siguen pegados a la cabeza
 const caracol = (x, y, t, CE) => T.m_caracol(R, x, y, t, CE);
+// las huellas de bota de quien trajo la manguera, en la arena de este lado, donde todo es grande; suben hacia la bomba, un pie y otro.
+// Hundidas, con el sol de frente: el canto de arriba en sombra, el fondo algo más oscuro que la arena con los tacos marcados, y el labio de abajo con luz
+const HUELLAS = [[92, 173, 1], [120, 162, -1], [147, 173, 1], [181, 160, -1], [214, 167, 1], [252, 157, -1]];
+const suela = (dx, dy, pie) => { const X = dx, Y = dy / 0.52, u = X * 0.93 - Y * 0.37, v = X * 0.37 + Y * 0.93 + pie * 0.9 * Math.sin((u + 10) * 0.16), w = u < -10 || u > 10.5 ? 0 : u < -4 ? 3.5 * Math.sqrt(Math.max(0, 1 - ((u + 6) / 4.2) ** 4)) : u < -2.6 ? 0 : 4.6 * Math.sqrt(Math.max(0, 1 - Math.abs((u - 4) / 6.7) ** 3)); return Math.abs(v) < w ? [u, v] : null; };
+const huella = (x, y, pie) => { for (let j = -9; j <= 9; j++) for (let i = -13; i <= 13; i++) { const q = suela(i, j, pie); if (!q) { if (suela(i, j - 1, pie)) pon(x + i, y + j, hex('#fff2d0'), 0.75); continue; }
+  const alto = !suela(i, j - 1, pie), sombraB = !suela(i, j - 2, pie); pon(x + i, y + j, hex(alto ? '#5e3820' : '#8a5a34'), alto ? 0.7 : sombraB ? 0.55 : ((q[0] + 40) % 3.4) < 1.3 ? 0.14 : 0.4); } };
 const p9 = (t) => {
   const o = { encuadre: 'bomba', camara: 'cerca', caracol: false, palanca: 0 };
   T.estanque(R, t, o);
-  // la bióloga llega corriendo y señala; con «stop», las manos arriba, todos a la vez
-  const Bq = ruta([[c(40.5), -18, 112], [c(41.35), 62, 112]], t), para = t > alto;
+  // en la arena de delante, solo las huellas grandes de quien trajo la manguera: así se ve lo cerca que está
+  for (const [X, Y, d] of HUELLAS) huella(X, Y, d);
+  // Atom y la bióloga llegan corriendo por la orilla de enfrente, él delante; con «stop», las manos arriba, todos a la vez
+  const Bq = ruta([[c(40.5), -18, 112], [c(41.35), 57, 112]], t), para = t > alto;
   if (t > c(40.5)) pie(EL.biologaMZ, Bq.x, 112, t, { dir: 1, anda: Bq.anda, sorpresa: !para, enfado: para, dedo: !Bq.anda && !para, brazos: para, habla: !Bq.anda && Math.sin(t * 15) > 0 });
+  // Atom, a su lado y del otro lado de la manguera: frena, da un respingo al asomar el caracol y con «stop» salta con las manos arriba
+  const At = ruta([[P9 - 0.1, -18, 114], [c(41.05), 97, 114]], t), bota = 4 * Math.sin(Math.PI * tramo(t, arriba, arriba + 0.26)) + 6 * Math.sin(Math.PI * tramo(t, alto, alto + 0.3)) + (t > alto + 0.3 ? 1.6 * Math.abs(Math.sin((t - alto) * 8)) * (1 - tramo(t, alto + 0.6, alto + 1.3)) : 0);
+  atom(At.x, 114 - bi(bota), t, { dir: 1, suelo: 114, pose: At.anda ? 'camina' : para ? 'brazos' : t > arriba ? 'senala' : 'quieto', cara: At.anda ? 'normal' : 'sorpresa' });
   // el caracol asoma por detrás de la manguera, trepa y se queda en medio
   const s = su(t, sale, arriba), x = lerp(140, 176, tramo(t, arriba - 0.2, P10 + 0.4)), y = lerp(148, 119, s), CE = { s: 1.5, dir: 1, anda: t > arriba, esconde: Math.sin(Math.PI * tramo(t, alto + 0.05, alto + 0.9)) * 0.9, luz: 1 };
   if (t < arriba) { R.recorte([0, 0, 319, 124]); caracol(x, bi(y), t, CE); R.recorte(null); }
@@ -293,8 +334,6 @@ const p9 = (t) => {
   // la mano que iba a la palanca: se para en seco a un palmo
   const v = 1 - (1 - tramo(t, P9 - 0.2, c(41.5))) ** 1.6, atras = su(t, alto, alto + 0.3), tz = para ? Math.sin(t * 26) * 0.7 * (1 - tramo(t, alto, alto + 1)) : 0, hx = lerp(330, 288, v) + 12 * atras + tz, hy = lerp(52, 90, v) - 10 * atras;
   T.brazo(R, hx + 34, hy - 32, hx, hy, '#a8ccd4', -1, { codo: [hx + 24, hy - 8], sombra: false });
-  // Atom, de este lado de la manguera: llega, mira para arriba y levanta las manos como los demás
-  const At = ruta([[c(40.7), 338, 177], [c(41.75), 236, 177]], t, -1); if (t > c(40.7)) atom(At.x, 177, t, { dir: -1, pose: At.anda ? 'camina' : para ? 'brazos' : 'quieto', cara: At.anda ? 'normal' : 'sorpresa' });
 };
 
 // ── 10 · tan lejos ──

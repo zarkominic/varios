@@ -18,7 +18,7 @@
 // 7. debajo del agua, las barras se clavan una detrás de otra y el ajolote se muda al casco;  8. GAG 3: Atom tira de la botella llena de oro y lo
 //    que baja es la mesa, con él;  9. baja abrazado a ella, patalea, cae en el lodo y un ajolote le pasa por delante nadando tan tranquilo;
 // 10. al amanecer Bernal vacía la bota (sale un pez, que vuelve al agua a saltos), la deja en el suelo y cuenta señalando el lago, por donde pasan el
-//    sombrero y una tabla con una barra, que se vuelca con «loaded down»;
+//    sombrero, el pañuelo y una tabla con una barra (a la medida de la gente: 17, 15, 28 y 13 px); con «loaded down» la barra resbala y se hunde;
 // 11. abre el pañito con las cuatro piedras, deja una en la mesa con «paid», la curandera la mira al trasluz y le da un tazón («food») y un manojo de
 //    hierbas («medicine»).
 import * as T from '/atomo/plato/escenas/mz-comun.js';
@@ -146,10 +146,18 @@ const p9 = (t) => {
 // ── 10 · la otra orilla, al amanecer ──
 const vacia = b(41.0), posa10 = b(43.5), pez = b(42.0), vuelca = b(44.95);
 const bota = (x, y, ang) => { const c = Math.cos(ang), s = Math.sin(ang), F = ['kkkkk....', 'kLbbk....', 'kLbbk....', 'kLbbk....', 'kLbbbkkk.', 'kLbbbbbbk', 'kDDDDDDDk', '.kkkkkkk.'], P = { k: K, L: hex('#b07a48'), b: hex('#7a4e2c'), D: hex('#3e2618') }; for (let j = -10; j <= 10; j++) for (let i = -10; i <= 10; i++) { const u = bi(i * c + j * s) + 3, v = bi(-i * s + j * c), q = F[v]?.[u]; if (q && q !== '.') R.pset(bi(x) + i, bi(y) + j, P[q]); } };
-const pescadito = (x, y, t) => { const c = Math.sin(t * 24) > 0 ? 1 : 0; R.dibujo(['...kkkkkk...kk', '..kbBBBBbk.kbk', '.kbBBBBBBbkbBk', 'kbekBBBBBBbBk.', 'kbBBBBBBBbkbBk', '.kssssssbk.kbk', '..kkkkkkk...kk'], bi(x) - 7, bi(y) - 6 + c, 1, { k: K, b: hex('#7ab0d4'), B: hex('#e8f8ff'), e: BL, s: BL }); };
+const pescadito = (x, y, t) => { const c = Math.sin(t * 24) > 0 ? 1 : 0; R.dibujo(['..kkkkk..kk', '.kbBBBbkkbk', 'kbkBBBBbBk.', 'kBBBBBBbkbk', '.kssssskkbk', '..kkkkk..kk'], bi(x) - 5, bi(y) - 5 + c, 1, { k: K, b: hex('#7ab0d4'), B: hex('#e8f8ff'), e: BL, s: BL }); };
 const p10 = (t) => {
-  const O = { encuadre: 'amanecer', pasan: li(t, P10 - 1, P11 + 1) }, g = T.orilla(R, t, O), tb = g.flotan[1], bv = li(t, vuelca, vuelca + 1.2);
-  if (bv <= 0) T.barraOro(R, tb[0], tb[1] - 3, 20, t, { ang: Math.sin(t * 1.5) * 0.06 + li(t, vuelca - 0.5, vuelca) * 0.35, brillo: 1 }); else T.h_barraCae(R, t, bv, [tb[0] + 6, tb[1] - 5], [tb[0] + 26, tb[1] + 5], { w: 20 });
+  // lo que flota pasa despacio: ni pisa al pez cuando cae al agua ni llega a la garza
+  const O = { encuadre: 'amanecer', pasan: lerp(0.27, 0.74, (t - P10) / (P11 - P10)) }, g = T.orilla(R, t, O), tb = g.flotan[1], bv = li(t, vuelca, vuelca + 1.2);
+  // LA BARRA DE LA TABLA, de 13 px: apoyada en la madera, con su sombra, su reflejo quebrado en el agua y un destello; resbala hasta la punta, vuelca y se hunde
+  if (bv <= 0) {
+    const rs = li(t, vuelca - 0.8, vuelca), dx = -6 + rs * rs * 19, bx = tb[0] + dx, by = tb[1] - 2, bal = Math.sin(t * 1.1 + 1) * 0.05;
+    for (let i = -6; i <= 7; i++) if (bx + i <= tb[0] + 14) tinta(bx + i, by + 3 + (dx + i) * bal, K, 0.6);
+    for (let j = 0; j < 5; j++) for (let i = -6; i <= 6; i++) if (Math.sin(i * 1.3 + j * 2.1 + t * 3) > -0.55) tinta(bx + i + Math.sin(j * 1.4 + t * 2.4) * 1.4, tb[1] + 8 + j, hex(j < 2 ? '#ffd860' : '#f0a830'), 0.62 - j * 0.09);
+    T.barraOro(R, bx, by + dx * bal, 13, t, { ang: bal + su(li(rs, 0.7, 1)) * 0.4, brillo: 1, alto: 4.4 });
+    const d = (t * 0.8) % 1; if (d < 0.35) brillo(bx - 3 + Math.floor(t * 0.8) % 3 * 3, by - 1, d > 0.08 && d < 0.27 ? 2 : 1, hex('#fff2a8'));
+  } else T.h_barraCae(R, t, bv, [tb[0] + 13, tb[1] - 2], [tb[0] + 21, tb[1] + 6], { w: 13 });
   // vacía la bota, la deja en el suelo, cuenta lo que pasó señalando el lago y, cuando se vuelca la tabla, se lleva las manos a la cabeza
   const posa = posa10, an = su(li(t, b(40.4), vacia)) * (1 - su(li(t, posa - 0.5, posa))), ay = g.asiento[1] - 10 + 12 * su(li(t, posa - 0.5, posa)), suelta10 = t > posa, susto = t > vuelca + 0.3;
   const m = T.j_sentado(R, EL.bernalSinCascoMZ, g.asiento[0], g.asiento[1], t, { dir: -1, pies: g.pies, descalzo: true, ...(suelta10 ? (susto ? { brazos: t < vuelca + 1 } : { dedo: t > b(43.9) }) : { sostiene: [g.asiento[0] - 20, ay] }), sorpresa: (t > pez && t < pez + 0.9) || susto, triste: suelta10 && !susto, habla: (t > b(40.2) && t < vacia || suelta10 && !susto) && habla(t) }).mano;
@@ -157,7 +165,7 @@ const p10 = (t) => {
   for (let k = 0; k < 4; k++) { const v = (t * 0.9 + k * 0.27) % 1; if (v < 0.7) tinta(g.asiento[0] - 7 + k * 5, g.asiento[1] - 8 + v * v * 40, BL, 0.85); }   // sigue chorreando
   if (suelta10) { const v = li(t, posa, posa + 0.2); sombra(170, 157, 6); bota(170, lerp(149, 150, v), 0); R.base(166, 149, 176, 157, 'la bota'); } else bota(m[0], m[1] - 2, an * 2.7);
   // el pez que salía de la bota: tres saltos y al agua
-  if (t > pez) { const v = li(t, pez, pez + 0.35), q = li(t, pez + 0.35, pez + 1.35), n = Math.min(2, Math.floor(q * 3)), f = q * 3 - n, X = v < 1 ? 172 : lerp(172, 118, q), Y = v < 1 ? lerp(134, 156, v * v) : lerp(156, 141, q) - Math.abs(Math.sin(f * Math.PI)) * 14; if (q < 1) pescadito(X, Y, t); else { chapoteo(118, 142, li(t, pez + 1.35, pez + 1.95), 14, 12); if (t < pez + 3) aros(118, 142, t, 6, 0.7); } }
+  if (t > pez) { const v = li(t, pez, pez + 0.35), q = li(t, pez + 0.35, pez + 1.35), n = Math.min(2, Math.floor(q * 3)), f = q * 3 - n, X = v < 1 ? 172 : lerp(172, 140, q), Y = v < 1 ? lerp(134, 156, v * v) : lerp(156, 130, q) - Math.abs(Math.sin(f * Math.PI)) * 14; if (q < 1) pescadito(X, Y, t); else { chapoteo(140, 130, li(t, pez + 1.35, pez + 1.95), 14, 12); if (t < pez + 3) aros(140, 130, t, 5, 0.7 * (1 - li(t, pez + 2.2, pez + 3))); } }
   T.orillaDelante(R, t, O);
 };
 

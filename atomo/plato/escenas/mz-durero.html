@@ -17,13 +17,14 @@
 //  3. el taller del padre, sin año: el niño, subido al cajón, dibuja en su caballete la copa que el padre martilla; en
 //     «goldsmith's son» el padre la levanta, echa rayos y el niño alarga la mano;
 //  4. muy cerca del sol: el mismo gesto, ya de mayor: en «seen» un aro de brillo recorre el canto; en «heart», el
-//     corazón; y saca la libreta y dibuja sin mirar el papel; el galgo lleva puesto el sombrero;
+//     corazón, con la mano en el pecho; la otra mano entra en la túnica y saca la libreta cerrada, la del pecho le abre la
+//     tapa y dibuja sin mirar el papel: siempre dos manos, y la manga le llega a la muñeca; el galgo lleva el sombrero;
 //  5. el salón vacío, sin año: Atom arrima un banquito y pone la mano en la marca redonda; vuelve un momento el sol, y en
 //     «melted» se escurre por la pared y se apaga el aro de luz del suelo.
 import * as T from '/atomo/plato/escenas/mz-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 import { figura } from '/atomo/plato/escenas/mini-chibi.js';
-import { TOCADOS } from '/atomo/plato/kits/pixel-chibi.js';
+import { TOCADOS, sinBrazo } from '/atomo/plato/kits/pixel-chibi.js';
 const { E, R, M } = await T.preparar('mz-durero');
 const { tramo, lerp, hex } = R;
 const en = (k, f) => T.momento(M, k, f);
@@ -147,22 +148,48 @@ const p3 = (t) => {
 // ── 4 ── casi lo toca
 const TOCA = d(19.72), LATE = d(20.94), SACA = d(21.95);
 const CORA = ['.kkk.kkk.', 'kRLRkRRRk', 'kLLRRRRRk', 'kRLRRRRrk', '.kRRRRrk.', '..kRRrk..', '...krk...', '....k....'];
+// Durero por capas, para que la libreta vaya entre el pecho y los brazos: DU1, sin el brazo que alarga; DU2, sin ninguno;
+// DUB, solo el brazo canónico de R.actor (dir 1, el que alarga y dibuja; dir −1, el otro)
+const DU = EL.dureroMZ, REV = (f) => [...f].reverse().join(''), DU1 = { ...DU, cuerpo: sinBrazo(DU.cuerpo, 11) }, DU2 = { ...DU, cuerpo: sinBrazo(DU1.cuerpo.map(REV), 11).map(REV) };
+const DUB = { ...DU, cab: ['.'.repeat(15)], cuerpo: DU.cuerpo.map((f, j) => (j === 2 ? '............C..' : '.'.repeat(15))), brazoCol: 12, brazoFilas: [2, 2], sinCara: true, delante: null };
+// la manga hasta la muñeca, con luz arriba: de piel solo queda la mano
+const manga = (R, [mx, my]) => { const L = []; for (let y = my - 12; y <= my + 12; y++) for (let x = mx - 12; x <= mx + 12; x++) { const c = R.pget(x, y); if (c === VAC || Math.hypot(x - mx, y - my) < 1.5) continue; const n = c & 255, a = R.pget(x, y - 1); if (n > 140 || c === DU.pal.C) L.push([x, y, a !== VAC && a !== DU.pal.C && (a & 255) < 60]); } for (const [x, y, l] of L) R.pset(x, y, l ? hex('#6a5872') : hex('#463850')); };
+const brazoD = (x, y, t, [hx, hy], dir, o = {}) => figura(R, DUB, x, y, t, { quieto: true, ...o, dir, sostiene: [60 + (hx - x) / 2, 90 + (hy - y) / 2], cosa: manga }, 2).mano;
+// la libreta, de 15 × 19 cerrada y 31 × 19 abierta: ab 0–1 abre la tapa, que gira sobre el lomo hacia la derecha; dib 0–1, el sol a lápiz;
+// solo se ve a la derecha de la solapa (corte). Devuelve la punta del dibujo
+const libreta = (X, Y, ab, dib, corte) => {
+  const q = (x0, y0, x1, y1, c) => { for (let y = y0; y <= y1; y++) for (let x = Math.max(x0, corte - X); x <= x1; x++) pon(X + x, Y + y, c); }, cue = hex('#8a5428'), cueL = hex('#b87a40'), cueS = hex('#5e3618');
+  const w = Math.round(14 * (1 - 2 * ab)), der = Math.round(15 * (2 * ab - 1));
+  q(-1, -1, 15 + Math.max(0, der) + 1, 19, K); q(0, 0, 15, 18, cueS); q(1, 1, 14, 17, hex('#e4d6b4')); q(1, 16, 14, 17, hex('#c8b68c'));
+  if (ab > 0) for (const [i, j, l] of [[3, 3, 8], [3, 6, 9], [3, 9, 6], [3, 12, 9]]) for (let k = 0; k < l; k++) q(i + k, j + (Math.sin(k * 1.7 + j) > 0.3 ? 1 : 0), i + k, j + (Math.sin(k * 1.7 + j) > 0.3 ? 1 : 0), hex('#8a7458'));
+  if (w > 0) { q(15 - w, 0, 15, 18, cue); q(15 - w, 0, 15, 0, cueL); q(15 - w, 0, 15 - w, 18, cueL); q(15 - w, 18, 15, 18, cueS); if (w > 8) { q(17 - w, 2, 13, 2, cueS); q(17 - w, 16, 13, 16, cueS); q(7, 7, 9, 11, C.oro); q(7, 7, 8, 7, C.oroLL); } }
+  if (der > 0) { q(16, 0, 16 + der - 1, 18, cueS); if (der > 2) { q(16, 1, 16 + der - 2, 17, hex('#f8f0da')); q(16, 16, 16 + der - 2, 17, hex('#dccca4')); } }
+  if (ab > 0) { q(15, 1, 15, 17, hex('#a89674')); if (dib <= 0) { q(15, 3, 16, 14, hex('#d8903a')); q(15, 2, 15, 2, K); } }   // el lápiz viene guardado en el lomo
+  if (ab < 1) return null;
+  // el canto, la cara y los rayos; acaba abajo a la izquierda, para que la mano no tape el sol terminado
+  const P = [], cx = X + 23, cy = Y + 8.5; for (let an = 0; an < 6.4; an += 0.16) P.push([cx + Math.cos(an) * 6.2, cy + Math.sin(an) * 6.2]); for (let an = 0; an < 6.4; an += 0.36) P.push([cx + Math.cos(an) * 2.4, cy + Math.sin(an) * 2.4]); for (let k = 4; k < 12; k++) for (let r = 3; r < 6; r++) P.push([cx + Math.cos(k * 0.785) * r, cy + Math.sin(k * 0.785) * r]);
+  const n = Math.floor(P.length * dib); for (let k = 0; k < n; k++) pon(P[k][0], P[k][1], hex('#5a3420')); return P[Math.min(P.length - 1, n)];
+};
 const p4 = (t) => {
   const O = { encuadre: 'salon', camara: 'cerca', toca: tramo(t, TOCA, d(21.4)), dedo: [216, 138] }; T.bruselas(R, t, O);
   // el galgo, con el sombrero puesto
   const con = t > LATE; R.base(10, 150, 62, 177, 'el galgo'); sombra(34, 177, 26); cola(12, 172, t, con ? 17 : 5, hex('#8a8694'), 2); const w = Math.sin(t * 1.7) > 0.3 ? 1 : 0; pinta(GECHA, 10, 154, PG(0), 2); if (w) R.rect(18, 162, 33, 163, K); pinta(SOMB, 34, 140 + (t % 3.1 < 0.25 ? 2 : 0), PS, 2);
-  // Durero se acerca despacio, alarga la mano, se la lleva al pecho y saca la libreta
-  const v = tramo(t, P4 - 0.2, d(19.25)), x = lerp(78, 142, 1 - (1 - v) ** 1.6), al = suave(tramo(t, d(19.3), TOCA)), pe = suave(tramo(t, d(20.7), LATE)), lib = suave(tramo(t, SACA, d(22.2))), dib = tramo(t, d(22.2), d(23.75)), sal = bote(t, d(21.6), 0.34, 6);
-  const hx = x + 38, hy = 166 - 24 * lib;   // la libreta: 30 × 22, abierta hacia nosotros
-  let pt = null; if (lib > 0) { const X = Math.round(hx - 14), Y = Math.round(hy - 2); R.rect(X - 1, Y - 1, X + 31, Y + 23, K); R.rect(X, Y, X + 30, Y + 22, hex('#7a4a24')); R.rect(X + 1, Y + 1, X + 14, Y + 20, hex('#e4d6b4')); R.rect(X + 16, Y + 1, X + 29, Y + 20, hex('#f6eed8')); R.rect(X + 15, Y + 1, X + 15, Y + 20, hex('#a89674')); for (const [i, j, l] of [[3, 4, 8], [3, 7, 9], [3, 10, 6], [3, 13, 9]]) for (let q = 0; q < l; q++) pon(X + i + q, Y + j + (Math.sin(q * 1.7 + j) > 0.3 ? 1 : 0), hex('#8a7458'));
-    const P = [], cx = X + 22.5, cy = Y + 10.5; for (let an = 0; an < 6.4; an += 0.16) P.push([cx + Math.cos(an) * 6.2, cy + Math.sin(an) * 6.2]); for (let an = 0; an < 6.4; an += 0.36) P.push([cx + Math.cos(an) * 2.4, cy + Math.sin(an) * 2.4]); for (let k = 0; k < 8; k++) for (let r = 3; r < 6; r++) P.push([cx + Math.cos(k * 0.785) * r, cy + Math.sin(k * 0.785) * r]);
-    const n = Math.floor(P.length * dib); for (let k = 0; k < n; k++) pon(P[k][0], P[k][1], hex('#5a3420')); pt = P[Math.min(P.length - 1, n)]; }
-  const m = doble(EL.dureroMZ, x, 174, t, { dir: 1, anda: v < 1, salto: sal, sorpresa: t > d(19.35) && t < d(20.6), sonrisa: t > d(20.7), mejillas: true, hacia: lib > 0.3 ? [pt[0] - 3, pt[1] + 10 + Math.sin(t * 24) * 1.2] : pe > 0.05 ? [lerp(x + 40, x + 17, pe), lerp(148, 157, pe)] : al > 0 ? [lerp(x + 28, 216, al), lerp(160, 138, al)] : undefined });
-  if (lib > 0.3 && pt) { const [a0, b0] = m.mano; for (const [i, c] of [[-1, K], [2, K], [0, hex('#d8903a')], [1, hex('#a06224')]]) R.linea(Math.round(a0 + 5), Math.round(b0 + 1) + i, Math.round(pt[0]), Math.round(pt[1]) + i, c);
-    // la otra mano, sujetando la libreta por la esquina
-    pinta(['.kkkk.', 'kPPPPk', 'kPPPpk', 'kPPPPk', 'kpPPpk', '.kkkk.'], hx - 18, hy + 12, cols({ k: K, P: '#f4c49a', p: '#d89a70' })); }
+  // Durero se acerca despacio, alarga la mano y se la lleva al pecho
+  const v = tramo(t, P4 - 0.2, d(19.25)), x = Math.round(lerp(78, 142, 1 - (1 - v) ** 1.6)), al = suave(tramo(t, d(19.3), TOCA)), pe = suave(tramo(t, d(20.7), LATE)), sal = Math.round(bote(t, d(21.6), 0.34, 6)), y = 174 - sal;
+  // la otra mano entra en la túnica (mete), saca la libreta (sa), la del pecho le abre la tapa (ab) y dibuja (dib)
+  const mete = suave(tramo(t, d(21.68), d(21.9))), sa = suave(tramo(t, SACA - 0.05, d(22.13))), ab = suave(tramo(t, d(22.11), d(22.33))), dib = tramo(t, d(22.36), d(23.74)), LX = Math.round(lerp(x + 2, x + 24, sa)), LY = y - 27, o = { anda: v < 1 };
+  sombra(x + 15, 174, 16, sal, 0.46);
+  figura(R, mete > 0 ? DU2 : al > 0 ? DU1 : DU, x, y, t, { dir: 1, ...o, quieto: sal > 0, sorpresa: t > d(19.35) && t < d(20.6), sonrisa: t > d(20.7), mejillas: true }, 2);
+  const pt = sa > 0 ? libreta(LX, LY, ab, dib, sa < 1 ? x + 16 : 0) : null;
+  if (mete > 0) brazoD(x + 3, y, t, [lerp(lerp(x + 5, x + 9, mete), LX + 1, sa), lerp(lerp(y - 12, y - 13, mete), LY + 15, sa)], -1);
+  let mano = null; if (al > 0) {
+    const pec = [x + 17, y - 17], tapa = [LX + (ab < 0.5 ? 1 + 28 * ab : 15 + 28 * (ab - 0.5)), LY + 5];
+    const a = dib > 0 ? [pt[0] - 8, pt[1] + 6 + Math.sin(t * 24) * 1.2] : sa > 0 ? [lerp(pec[0], tapa[0], sa), lerp(pec[1], tapa[1], sa)] : pe > 0.05 ? [lerp(x + 40, pec[0], pe), lerp(y - 26, pec[1], pe)] : [lerp(x + 28, 216, al), lerp(y - 14, 138, al)];
+    mano = brazoD(x, y, t, a, 1, o);
+    if (dib > 0) { const [a0, b0] = mano; for (const [i, c] of [[-1, K], [2, K], [0, hex('#d8903a')], [1, hex('#a06224')]]) R.linea(a0 + 4, b0 + i, Math.round(pt[0]), Math.round(pt[1]) + i, c); }
+  }
   // del canto a la mano saltan chispas de oro
-  if (al > 0.5 && pe < 0.5) for (let k = 0; k < 12; k++) { const u = (t * 1.5 + k / 12) % 1, X = lerp(219, m.mano[0] + 4, u), Y = lerp(138, m.mano[1], u) - Math.sin(u * Math.PI) * (6 + (k % 4) * 4) * (k % 2 ? 1 : -0.6); pon(X, Y, C.oroLL); pon(X + 1, Y, C.oroL); if (k % 3 === 0) { pon(X, Y - 1, C.calL); pon(X - 1, Y, C.oroL); pon(X, Y + 1, C.oro); } }
+  if (al > 0.5 && pe < 0.5) for (let k = 0; k < 12; k++) { const u = (t * 1.5 + k / 12) % 1, X = lerp(219, mano[0] + 4, u), Y = lerp(138, mano[1], u) - Math.sin(u * Math.PI) * (6 + (k % 4) * 4) * (k % 2 ? 1 : -0.6); pon(X, Y, C.oroLL); pon(X + 1, Y, C.oroL); if (k % 3 === 0) { pon(X, Y - 1, C.calL); pon(X - 1, Y, C.oroL); pon(X, Y + 1, C.oro); } }
   // el corazón: dos latidos y sus aros
   const co = tramo(t, LATE - 0.1, LATE + 0.06) - tramo(t, d(21.75), d(21.9)); if (co > 0) { const la = [0, 0.38, 0.76].reduce((s, q) => s + bote(t, LATE + q, 0.2, 1), 0), cx = x + 15, cy = 120 - sal - (1 - co) * 8; for (let q = 0; q < 3; q++) { const u = (t - LATE - q * 0.38) / 0.7; if (u > 0 && u < 1) for (let an = 0; an < 6.283; an += 0.05) { mezcla(cx + Math.cos(an) * (10 + u * 24), cy - 14 + Math.sin(an) * (10 + u * 24) * 0.8, C.oroL, (1 - u) * 0.9); mezcla(cx + Math.cos(an) * (9 + u * 24), cy - 14 + Math.sin(an) * (9 + u * 24) * 0.8, C.rojoL, (1 - u) * 0.6); } } const s = la > 0.5 ? 3 : 2; pinta(CORA, cx - 4.5 * s, cy - 14 - 4 * s, cols({ k: K, R: '#e0384a', L: '#ff9aa0', r: '#9a1e34' }), s); }
   T.bruselasDelante(R, t, O);
