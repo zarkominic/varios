@@ -17,7 +17,10 @@ const Q=[
  [u=>viste({paso:'calcetines',k:.55}),N0], [u=>viste({paso:'guantes',k:.45}),N0], [u=>viste({paso:'toalla',k:.45}),N0], [u=>viste({paso:'toalla',k:1}),N0], [u=>viste({paso:'gorra',k:.35}),N0],
  [u=>rayoSol({ab:0,dobla:.15}),N0], [u=>rayoSol({ab:1,dobla:1}),N0], [u=>charcoPie({k:.25}),N0], [u=>charcoPie({k:.65}),N0], [u=>charcoPie({k:1}),N0],
  [u=>clavoTabla({k:.4}),N0], [u=>clavoTabla({k:1}),N0], [u=>abrelatasC({k:.1}),N0], [u=>abrelatasC({k:.5}),N0], [u=>abrelatasC({k:1}),N0], [u=>manosSaludo({k:.2}),N0], [u=>manosSaludo({k:.7}),N0],
- [u=>tostadas({}),N0], [u=>tostadas({plato:1,golpe:[72.45]}),N0],
+ [u=>tostadas({}),N0], [u=>tostadas({plato:1,golpe:[73.45]}),N0],
+ [u=>suelaTiembla({}),N0], [u=>suelaTiembla({golpe:[75.35]}),N0], [u=>gotaTecho({k:.55}),N0], [u=>gotaTecho({k:.8}),N0], [u=>gotaTecho({mano:1}),N0],
+ [u=>tablasCama({}),N0], [u=>tablasCama({n:14,saca:.2}),N0], [u=>tablasCama({n:9,saca:.8}),N0], [u=>tablasCama({n:4}),N0],
+ [u=>duerme({cama:1,ojos:1}),N0], [u=>duerme({cama:1,ojos:0}),N0], [u=>duerme({ojos:1,mano:1}),N0], [u=>duerme({ojos:0,mano:1}),N0],
 ];
 window.pinta1=t=>{ tt=t;_id=0; const q=Q[Math.floor(t)]; if(!q)return; const c=q[1]??N0; V=[c[0],c[1],c[2],c[2]*.5625]; C.setTransform(1,0,0,1,0,0); const k=LIENZO.width/V[2]; C.setTransform(k,0,0,k,-V[0]*k,-V[1]*k); C.fillStyle='#f0f'; C.fillRect(V[0],V[1],V[2],V[3]); C.save(); q[0](t-Math.floor(t)); C.restore(); grano(.12) };
 document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{document.title='listo'});</script>
