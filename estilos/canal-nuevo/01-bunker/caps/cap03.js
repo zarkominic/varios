@@ -1,7 +1,7 @@
 // 3 · Día 1: La manivela
 capitulo(3, m=>{ const {P,E,en,tras,ini,fin,S,R}=m; const VQ=17;
   const M=(o={})=>mundo({...E,vent:VQ,foco:[820,-440,900],...o});
-  const gira=(v=4)=>tt*v, girando=(o={},v=4.4)=>D=>fig(D,'capitan',818,-8,2.33,{...POSE.manivela(tt*v),lid:.34,...o});
+  const gira=(v=4)=>tt*v, girando=(o={},v=4.4)=>D=>girador(tt*v,o)(D);
   // p0 · el ventilador parado
   P(0,portadilla('Día 1','La manivela',0,D=>D.g('translate(1340 700) scale(2.4)',()=>{ D.v('M-120 -90H-20V90H-120z','#a7b0a6',5,8,6); D.l('M-20 0H70',15); D.l('M-20 0H70',7,'#8d938f'); D.l('M70 0L112 -84',15); D.l('M70 0L112 -84',7,'#c9a24a'); D.v(rr(96,-128,34,52,10),'#7a4a2c',4.5,5,4); D.l('M40 60q60 60 120 0M160 60l-4 -26M160 60l-26 2',4.5,'#b3261e'); for(let i=0;i<4;i++)D.l(`M-104 ${-54+i*34}h68`,3) }),80),[0,0,1920],[60,30,1800]);
   { const t=en(0,'por un tubo que sube'); P(t,()=>M({luces:[[[[0,'#fff0cc'],[.4,'#c9a98a'],[1,'#3a3355']],1110,-1000,980]]}),[860,-930,640],[640,-2060,1080]); R(t+.2,t+5.4,'EL BÚNKER',58,27); S(t,'viento',{dur:2.4}); }
@@ -35,11 +35,11 @@ capitulo(3, m=>{ const {P,E,en,tras,ini,fin,S,R}=m; const VQ=17;
   // p3 · a dar vueltas
   { const t=en(3,'De modo que enciendes'); P(t,()=>{ const on=tt>t+.35; return on?M({foco:[830,-470,820],gente:D=>{ cap(D,700,-8,2.33,{lid:.34,mx:.5,gira:3,br:[[104,28],[-20,30]]}); linternaM(D,1004,-456,-10) },haz:[1050,-464,-10,640,34]}):mundo({...E,vent:VQ,luz:'nada',gente:D=>cap(D,700,-8,2.33,{lid:.1,br:[[104,28],[-20,30]]})}) },[180,-990,1500],[320,-960,1280]); S(t+.35,'interruptor'); }
   { const t=en(3,'encajas la manivela'); P(t,()=>manivelaC({a:-1.2,encaja:sv2(c01((tt-t)/.6)),luz:'linterna',ropa:'camisa'}),[0,0,1920],[200,110,1520]); S(t+.6,'metal'); }
-  { const t=en(3,'y empiezas a dar vueltas'); P(t,()=>M({man:tt*4,vent:tt*220,gente:girando()}),[470,-820,1240],[540,-780,1080]); S(t,'manivela',{vueltas:3,dur:3}); }
+  { const t=en(3,'y empiezas a dar vueltas'); P(t,()=>M({vent:tt*220,gente:girando()}),[470,-820,1240],[540,-780,1080]); S(t,'manivela',{vueltas:3,dur:3}); }
   { const t=en(3,'y suena mucho más'); P(t,()=>manivelaC({a:tt*5,luz:'linterna',ropa:'camisa',chirria:1}),[260,130,1400],[330,170,1260]); S(t,'manivela',{vueltas:3,dur:2.6}); }
   { const t=en(3,'como una bicicleta'); P(t,hoja(D=>{ dibuja(D,t-.2,1.2,70,()=>bici(D)); for(let i=0;i<40;i++){const r=rnd(i+3),x=r()*1920,y=(r()*1080+tt*900)%1080;D.l(`M${x} ${y}l-8 34`,3,'#6f86a0')} }),[60,30,1800],[200,90,1540]); S(t,'lluvia',{dur:2.2}); S(t+.3,'crujido',{dur:.8}); }
-  { const t=en(3,'Pero por la rejilla'); P(t,()=>M({man:tt*4.4,vent:tt*260,foco:[1080,-690,520],gente:girando(),post:D=>brisa(D)}),[820,-960,640],[790,-960,720]); S(t,'rafaga'); S(t+.6,'manivela',{vueltas:2,dur:2}); }
-  { const t=en(3,'y la cabeza se te despeja'); P(t,()=>M({man:tt*4.4,vent:tt*260,foco:[880,-520,560],gente:girando({lid:.12,cab:-14}),post:D=>brisa(D)}),[640,-800,620],[660,-790,540]); }
+  { const t=en(3,'Pero por la rejilla'); P(t,()=>M({vent:tt*260,foco:[1080,-690,520],gente:girando(),post:D=>brisa(D)}),[820,-960,640],[790,-960,720]); S(t,'rafaga'); S(t+.6,'manivela',{vueltas:2,dur:2}); }
+  { const t=en(3,'y la cabeza se te despeja'); P(t,()=>M({vent:tt*260,foco:[880,-520,560],gente:girando({lid:.12,cab:-14}),post:D=>brisa(D)}),[640,-800,620],[660,-790,540]); }
   { const t=en(3,'Haces la cuenta'); P(t,()=>M({foco:[440,-520,620],vent:tt*90,gente:D=>esp(D,250,-8,2.33,{gira:2+sn(2)*2,br:[[104,28],[-24+sn(5)*6,34]]}),extra:D=>cuentaAire(D,c01((tt-t)/2.2))}),[60,-860,980],[120,-800,820]); S(t+.2,'tiza',{dur:1.8}); }
   { const t=en(3,'que con veinte minutos'); P(t,()=>M({foco:[480,-470,420],vent:tt*60,extra:D=>cuentaAire(D,1)}),[330,-560,400],[345,-548,360]); S(t+.4,'tiza',{dur:.6}); }
   { const t=en(3,'Para las noches decides'); P(t,()=>M({foco:[760,-420,620],vent:20,mesaC:['radio',{latas:1,x:890}],gente:D=>cap(D,520,-8,2.33,{lid:.5,mx:.6,my:.2,gira:4,grita:tt<t+1.3?.36:0,br:[[104,28],[22,30]]})}),[260,-900,960],[330,-850,840]); }
@@ -47,8 +47,8 @@ capitulo(3, m=>{ const {P,E,en,tras,ini,fin,S,R}=m; const VQ=17;
   // p4 · los turnos
   const N={latas:26,mesaC:E.mesaC.concat('relojlata')};
   { const t=en(4,'El turno de la una'); P(t,()=>relojLata({h:1,suena:tt<t+1?1:0,luz:'linterna'}),[330,170,1260],[430,230,1060]); S(t,'timbre'); }
-  { const t=en(4,'se te hace hasta corto'); P(t,()=>M({latas:26,man:tt*4.6,vent:tt*250,gente:girando({lid:.24}),mesaC:E.mesaC.concat('relojlata')}),[640,-720,900],[690,-680,780]); S(t,'manivela',{vueltas:3,dur:2.2}); }
-  { const t=en(4,'El de las tres'); P(t,()=>M({latas:26,man:tt*1.9,vent:tt*110,foco:[860,-460,620],gente:girando({lid:.72,cab:16+sn(1.3)*7},1.9),mesaC:E.mesaC.concat('relojlata')}),[440,-860,1200],[500,-820,1080]); S(t,'manivela',{vueltas:1.5,dur:2.6}); }
+  { const t=en(4,'se te hace hasta corto'); P(t,()=>M({latas:26,vent:tt*250,gente:girando({lid:.24}),mesaC:E.mesaC.concat('relojlata')}),[640,-720,900],[690,-680,780]); S(t,'manivela',{vueltas:3,dur:2.2}); }
+  { const t=en(4,'El de las tres'); P(t,()=>M({latas:26,vent:tt*110,foco:[860,-460,620],gente:girando({lid:.72,cab:16+sn(1.3)*7},1.9),mesaC:E.mesaC.concat('relojlata')}),[440,-860,1200],[500,-820,1080]); S(t,'manivela',{vueltas:1.5,dur:2.6}); }
   { const t=en(4,'vas contando las vueltas'); P(t,hoja(D=>{ for(let i=0;i<9;i++){ const x=300+(i%5)*300,y=390+(i>4?330:0),q=t+i*.22; for(let j=0;j<4;j++)trazo(D,`M${x+j*46} ${y}v170`,9,D.T,q+j*.04,.05); trazo(D,`M${x-24} ${y+140}L${x+170} ${y+24}`,9,D.T,q+.16,.05) } escribe(D,1500,640,110,'…zzz',R_,-4,t+1.9,.4) }),[60,30,1800],[130,70,1660]); for(let i=0;i<5;i++)S(t+i*.4,'lapiz'); }
   { const t=en(4,'cuentas otra vez las latas'); P(t,()=>{ const u=tt-t; return M({latas:26,luces:[[[[0,'#fff8e2'],[.42,'#f2cf9a'],[.7,'#7c6076'],[1,'#1f1b36']],670+((u*330)%280),-815+(Math.floor(u*330/280)%4)*84,250]]}) },[600,-910,460],[610,-900,430]); [0,.5,1,1.5,2].forEach(x=>S(t+x,'golpecito')); }
   { const t=en(4,'que siguen siendo'); P(t,()=>estanteC({n:26,luz:'linterna'}),[200,80,1500],[380,160,1160]);  }
