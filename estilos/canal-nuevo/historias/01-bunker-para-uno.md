@@ -48,8 +48,8 @@ historia son nuestros.
 14. **Se callan.** Dos noches mandando tu jugada sin respuesta. Llegas a una pared de tablas. Metes el tubo por el agujero y giras
     la manivela hasta que no sientes el brazo. Al rato alguien tose y dice: «Te tocaba a ti».
 15. **Día quince.** Su puerta sí abre. Las noches de los tres golpes te estaba preguntando si ya se podía salir. En la calle se
-    abre otra trampilla, y otra, y otra: todos llevaban un año cavando y nadie había dicho nada. Alguien pregunta qué hacemos ahora y te miran a ti, por la gorra. La tostada sigue en la
-    tostadora.
+    abre otra trampilla, y otra, y otra: todos llevaban meses cavando y nadie había dicho nada.
+    Alguien pregunta qué hacemos ahora y te miran a ti, por la gorra. La tostada sigue en la tostadora.
 
 ## Texto: la entrada y el capítulo 1
 
