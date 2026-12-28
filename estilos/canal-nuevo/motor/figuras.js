@@ -54,7 +54,7 @@ const POSE={
   zancada(f){ const s=Math.sin(f),c=Math.cos(f); return {cad:[0,-99],tor:-3,cab:4,p1:[-4+s*44,-Math.max(0,c)*52,-Math.max(0,c)*14],p2:[8-s*44,-Math.max(0,-c)*52,-Math.max(0,-c)*14],m1:[-30-s*10,-180],m2:[50-s*10,-182]} },   // pasos largos y altos, para no levantar polvo
   rodillas(){ return {cad:[-4,-64],tor:4,p1:[-44,2,86],p2:[-30,2,86],rod:-1} },
   cuclillas(){ return {cad:[-10,-56],tor:22,cab:6,p1:[-2,0,0],p2:[24,0,0]} },
-  sentado(h=78){ return {cad:[0,-h],tor:-2,p1:[44,0,0],p2:[60,0,0],m1:[58,-h-22],m2:[72,-h-24]} },            // silla o cama: h = alto del asiento en unidades (45 cm = 78)
+  sentado(h=78){ const c=h>92; return {cad:[0,-h],tor:-2,p1:c?[36,-(h-78)+2,16]:[44,0,0],p2:c?[54,-(h-78)-4,22]:[60,0,0],m1:[58,-h-22],m2:[72,-h-24]} },            // silla o cama: h = alto del asiento en unidades (45 cm = 78)
   suelo(){ return {cad:[0,-22],tor:-14,cab:0,p1:[84,0,-22],p2:[66,0,-14],rod:-1,m1:[46,-62],m2:[68,-68]} },    // sentado en el suelo, espalda contra algo a la izquierda
   gatas(f=0){ const s=Math.sin(f); return {cad:[-46,-62],tor:74,cab:14,p1:[-86+s*12,2,84],p2:[-72-s*12,2,84],m1:[74-s*22,-6],m2:[92+s*22,-6],codo:1} },
   tumbado(f=0){ const s=Math.sin(f); return {cad:[-70,-34],tor:86,cab:6,p1:[-148+s*8,0,88],p2:[-142-s*8,-6,88],m1:[112,-30+s*6],m2:[120,-24-s*6],rod:-1,codo:-1} },   // boca abajo, para el túnel
