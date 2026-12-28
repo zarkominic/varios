@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Cav;font-weight:700;src:url(vendor/caveat-latin-700-normal.woff2)}</style><canvas id="c"></canvas><script src="vendor/rough.js"></script><script src="motor.js"></script><script src="figuras.js"></script><script src="personajes.js"></script><script src="viejo-bunker.js"></script><script src="viejo-dia1.js"></script><script src="mundo.js"></script><script src="insertos.js"></script>
+<script>escala(1);window.FIN=9;
+// la imagen del canal: la puerta del refugio, unos ojos por la mirilla y las rayas de los días. Vale para cualquier historia (no sale ningún protagonista).
+// t = 0 avatar (se recorta el cuadrado 420–1500) · 1 banner 1920×1080, con todo lo importante en el centro (la zona segura de YouTube)
+const ojoG=(D,x,y,r)=>{ D.k(x,y,r+7,r+7,'#1a141c'); D.k(x,y,r-7,r-7,'#fbf3dc'); D.k(x+r*.3,y+r*.12,r*.36,r*.4,'#1a141c'); D.k(x+r*.16,y-r*.04,r*.1,r*.1,'#fff') };
+const raya=(d,w,c)=>{ C.save(); C.lineCap='round'; C.lineJoin='round'; C.strokeStyle='#120d14'; C.lineWidth=w*1.75; C.stroke(new Path2D(d)); C.strokeStyle=c; C.lineWidth=w; C.stroke(new Path2D(d)); C.restore() };
+function puerta(D,x0,x1){ C.fillStyle=grad(0,0,0,1080,[[0,'#56607a'],[.55,'#3d4560'],[1,'#252a42']]); C.fillRect(x0,0,x1-x0,1080); const r=rnd(9); C.save(); C.globalAlpha=.35; for(let i=0;i<60;i++){const x=x0+r()*(x1-x0),y=r()*1080,l=20+r()*70; D.l(`M${x} ${y}l${l*.5} ${l*.12}`,3,r()>.5?'#7a86a0':'#20253a')} C.restore() }
+function mirilla(D,cx,cy,w,h){ const x=cx-w/2,y=cy-h/2,R=rr(x,y,w,h,70);
+  D.v(rr(x-46,y-46,w+92,h+92,104),'#77829a',16,-16,-14); for(const [a,b] of[[x-6,y-6],[x+w+6,y-6],[x-6,y+h+6],[x+w+6,y+h+6]]){D.k(a,b,13,13,'#39415a')}
+  C.save(); C.clip(new Path2D(R)); C.fillStyle=grad(0,y,0,y+h,[[0,'#ff9d3c'],[.5,'#ffc261'],[1,'#e8772e']]); C.fillRect(x,y,w,h);
+  D.v(`M${cx-316} ${y+h+60}V${y+70}Q${cx-306} ${y-80} ${cx} ${y-84}Q${cx+306} ${y-80} ${cx+316} ${y+70}V${y+h+60}z`,'#cf9468',14,-18,8);   // la cara, muy cerca
+  ojoG(D,cx-134,cy+22,124); ojoG(D,cx+134,cy+22,124);
+  D.l(`M${cx-262} ${cy-92}Q${cx-190} ${cy-140} ${cx-64} ${cy-152}M${cx+64} ${cy-152}Q${cx+190} ${cy-140} ${cx+262} ${cy-92}`,28,'#2a1a1e');
+  D.v(`M${cx-34} ${cy+40}Q${cx-86} ${cy+170} ${cx} ${cy+190}Q${cx+86} ${cy+170} ${cx+34} ${cy+40}Q${cx} ${cy+10} ${cx-34} ${cy+40}z`,'#b8674a',13,-10,8);
+  D.v(`M${cx+280} ${cy-62}q-42 64 0 82q42 -18 0 -82z`,'#a9d6e6',11,4,4);
+  C.globalCompositeOperation='multiply'; const s=C.createLinearGradient(0,y,0,y+h); s.addColorStop(0,'#6a4a66'); s.addColorStop(.22,'#fff'); s.addColorStop(.85,'#fff'); s.addColorStop(1,'#a9728a'); C.fillStyle=s; C.fillRect(x,y,w,h); C.restore();
+  D.l(R,18) }
+function rayas(cx,y,h,w,g){ for(let i=0;i<4;i++){const x=cx+(i-1.5)*g; raya(`M${x-6+i*3} ${y}Q${x+9} ${y+h*.5} ${x-3} ${y+h}`,w,'#ffd84a')} raya(`M${cx-g*2.15} ${y+h*.8}Q${cx} ${y+h*.42} ${cx+g*2.15} ${y+h*.14}`,w,'#ff5a3c') }
+window.pinta1=t=>{ tt=1.2; _id=0; C.setTransform(1,0,0,1,0,0); V=[0,0,1920,1080]; const k=LIENZO.width/1920; C.setTransform(k,0,0,k,0,0); const D=Pintor('color'); D.gros=1; D.esc=1; puerta(D,0,1920); const cx=960;
+  mirilla(D,cx,410,690,370); rayas(cx,718,216,40,96);
+  C.save(); C.globalCompositeOperation='screen'; const g=C.createRadialGradient(cx,400,60,cx,400,640); g.addColorStop(0,'rgba(255,180,90,.20)'); g.addColorStop(1,'rgba(255,180,90,0)'); C.fillStyle=g; C.fillRect(0,0,1920,1080); C.restore();
+  C.save(); C.globalCompositeOperation='multiply'; const h=C.createRadialGradient(cx,500,360,cx,540,640); h.addColorStop(0,'#fff'); h.addColorStop(1,'#4a4068'); C.fillStyle=h; C.fillRect(0,0,1920,1080); C.restore(); grano(.08) };
+document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{document.title='listo'});</script>
