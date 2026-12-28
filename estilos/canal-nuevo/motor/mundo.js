@@ -124,7 +124,7 @@ function vecinoB(D,o){ if(!o.vec||!ve(VX-120,VX2+130)||V[1]>150)return; const T0
 // ── LA CÁMARA EN EL MUNDO ── actores: o.pre(D) detrás de los muebles de delante · o.gente(D) · o.post(D). o.gl grosor de línea (sube en los generales)
 function mundo(o={}){ const D=Pintor('color'); const z=V[2]/1920; D.esc=o.gl??Math.max(.8,Math.min(3.2,.45+z*.62)); D.gros=.6; const nz=o.ruidoG??0;
   C.save(); if(o.tiembla||nz)C.translate(Math.sin(tt*58)*7*(o.tiembla||nz),Math.sin(tt*47)*5*(o.tiembla||nz));
-  const quieto=()=>{ tierra(D,o); if(V[1]<SUELO+120)0 }; quieto(); superficie(D,o); tunel2(D,o); D.v(`M1052 ${SUELO+20}V${TECHO-90}H1118V${SUELO+20}z`,'#8d938f',6,10,0); if(ve(3180,3700))D.v(`M3057 ${TECHO+30}V-1250H3300V${SUELO+30}H3356V-1194H3107V${TECHO+30}z`,'#a08d78',6,8,6); vecinoB(D,o); tunel1(D,o); pozo(D,o); cuarto(D,o); if(o.gente)o.gente(D);
+  const quieto=()=>{ tierra(D,o); if(V[1]<SUELO+120)0 }; quieto(); superficie(D,o); tunel2(D,o); D.v(`M1052 ${SUELO+20}V${TECHO-90}H1118V${SUELO+20}z`,'#8d938f',6,10,0); if(o.tuboV!==0&&ve(3180,3700))D.v(`M3057 ${TECHO+30}V-1250H3300V${SUELO+30}H3356V-1194H3107V${TECHO+30}z`,'#a08d78',6,8,6); vecinoB(D,o); tunel1(D,o); pozo(D,o); cuarto(D,o); if(o.gente)o.gente(D);
   // la luz
   const L=o.luz??'bombilla', cx=V[0]+V[2]/2, ve0=V[1]<SUELO-40, bajo=V[1]+V[3]>SUELO+200;
   const fuera=()=>{ const n=o.cielo==='noche'||o.cielo==='luna'||o.cielo==='lluvia'; luz(n?[[0,'#cfd6e6'],[.6,'#8a93b4'],[1,'#46507a']]:o.cielo==='ceniza'?[[0,'#fff8ec'],[.6,'#e6dccc'],[1,'#94899a']]:o.cielo==='tarde'?[[0,'#ffe9c0'],[.55,'#f0b482'],[1,'#6a4668']]:[[0,'#fffaf0'],[.55,'#ffeed6'],[1,'#8d7a9c']],o.lx??cx,o.ly??V[1]+V[3]*.42,V[2]*.72) };
