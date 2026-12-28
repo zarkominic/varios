@@ -19,7 +19,7 @@ def comprobar():
     def f(n): return n, sh(*V, '--planos', 'x', str(n))
     with ThreadPoolExecutor(4) as ex:
         for n, s in ex.map(f, range(NC)):
-            l = s.split('\n'); mal = [x for x in l if 'AVISO' in x or 'corto' in x or 'largo' in x or 'no encuentro' in x or (x[:3].strip().isdigit() and '[' in x and float(x[10:17]) > 5.6)]
+            l = s.split('\n'); mal = [x for x in l if 'AVISO' in x or 'corto' in x or 'largo' in x or 'no encuentro' in x or ('[' in x and x.split()[0].isdigit() and not .9 <= float(x.split()[2]) <= 5.2)]
             print(f'cap {n}: {l[-1]}' + ''.join('\n   ' + x[:110] for x in mal))
 def montaje():
     def f(n): sh(*V, '--montaje', f'{B}/m{n}.json', str(n)); return {**json.load(open(f'{B}/m{n}.json')), 'inicio': E[n]['inicio']}
