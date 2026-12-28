@@ -91,25 +91,30 @@ const p1 = (t) => {
 };
 
 // ── 2 ── las cadenas de oro
-const DA1 = a(8.45), DA2 = a(10.95), PESA = a(11.75);
+const DA1 = a(8.45), DA2 = a(10.95), PESA = a(11.75), COGE = [a(6.95), a(9.7), a(11.9)], GIRA = [a(7.3), a(10.05), a(12.2)], AMONTON = [P2 - 1, a(8.95), a(11.35)];
 const p2 = (t) => {
   const O = { encuadre: 'cuba' }; T.costa(R, t, O);
-  // Cortés, detrás de la mesa: coge una cadena del montón, se arrima y la cuelga
-  const [xc, ac, dc] = paseo(t, [[P2, 176], [a(7.35), 144], [a(9.0), 144], [a(9.6), 170], [a(10.05), 170], [a(10.65), 144]]);
-  const t1 = t > P2 && t < DA1, t2 = t > a(9.9) && t < DA2, alza = suave(tramo(t, DA1 - 0.55, DA1 - 0.15)) * (t < DA1 ? 1 : 0) + suave(tramo(t, DA2 - 0.35, DA2 - 0.1)) * (t2 ? 1 : 0);
-  const cor = act(EL.cortesMZ, xc, 146, t, { sombra: false, dir: t > a(9.0) && t < a(10.05) ? 1 : -1, anda: ac, habla: hab(t, a(7.4), a(8.3)) || hab(t, a(11.2), a(12.6)), sonrisa: t > DA1, sostiene: t1 || t2 ? [xc - 12, 134 - alza * 10] : t > a(9.6) && t < a(9.95) ? [xc + 24, 142] : undefined });
-  if (t1 || t2) { const [mx, my] = cor.mano; cadena(mx - 2, my, 7, 11, t); }
-  // el tercero, que espera su turno
-  act(EL.cubano2MZ, 48, 160, t, { dir: 1, sorpresa: t > a(9.9) && t < a(10.7), sonrisa: t > a(10.7), dedo: t > a(10.0) && t < a(10.9), brazos: t > a(12.0), salto: bote(t, a(12.0), 0.3, 5) + bote(t, a(12.4), 0.3, 5) });
-  // el segundo: no se puede esperar, llega, la agarra y se la prueba en la cabeza
-  const [x2, a2] = paseo(t, [[P2, 84], [a(9.35), 84], [a(10.2), 118]]), pe = suave(tramo(t, PESA, PESA + 0.16)) * (1 - suave(tramo(t, PESA + 0.4, PESA + 0.55)));
-  const s2 = act(gacha(EL.marineroMZ, Math.round(pe * 2)), x2, 160, t, { dir: 1, anda: a2, sorpresa: t > PESA + 0.1 && t < a(12.2), sonrisa: t > a(9.3), sostiene: t > DA2 - 0.25 && t < DA2 + 0.12 ? [x2 + 24, 142] : undefined, brazos: t > a(12.2), salto: bote(t, a(7.7), 0.28, 4) + bote(t, a(8.1), 0.28, 3) + bote(t, a(12.25), 0.3, 4) });
-  if (t > DA2) { const u = clamp((t - DA2) / 0.32), yh = s2.cabeza[1] + 1 + pe * 4; if (u < 1) cadena(lerp(136, x2 + 7, u), lerp(126, yh, u) - Math.sin(u * 3.14) * 7, lerp(7, 17, u), lerp(11, 3, u), t); else cadena(x2 + 7, yh, 17, 2, t, false); }
-  // el primero: agacha la cabeza, la recibe y se va a presumirla
-  const [x1, a1] = paseo(t, [[P2, 104], [a(7.2), 118], [a(9.05), 118], [a(10.5), 72]]), g1 = Math.round(2 * suave(tramo(t, DA1 - 0.5, DA1 - 0.2)) * (1 - suave(tramo(t, DA1 + 0.3, DA1 + 0.55)))), y1 = Math.round(lerp(160, 168, suave(tramo(t, a(9.0), a(9.5)))));
-  const s1 = act(gacha(EL.cubano1MZ, g1), x1, y1, t, { dir: t > a(9.05) ? -1 : 1, anda: a1, sonrisa: t > DA1 + 0.2, habla: hab(t, a(10.6), a(11.8)) });
-  if (t > DA1) { const u = clamp((t - DA1) / 0.32), luce = t > a(10.6) ? Math.abs(Math.sin((t - a(10.6)) * 5)) * 2 : 0; if (u < 1) cadena(lerp(136, x1 + 7, u), lerp(124, y1 - 12, u) - Math.sin(u * 3.14) * 6, lerp(7, 13, u), lerp(11, 8, u), t); else cadena(x1 + 7, y1 - 12 - luce, 13, 8, t); }
-  destello(x1 + 7, y1 - 2, t, DA1 + 0.35, 6); destello(x1 + 7, y1 - 4, t, a(10.8), 5); destello(x2 + 7, 136, t, DA2 + 0.35, 6);
+  // el tercero, que espera su turno y salta cuando Cortés levanta la suya
+  act(EL.cubano2MZ, 40, 160, t, { dir: 1, sorpresa: t > a(9.9) && t < a(10.7), sonrisa: t > a(10.7), dedo: t > a(10.0) && t < a(10.9), brazos: t > a(12.25), salto: bote(t, a(12.25), 0.3, 5) + bote(t, a(12.6), 0.3, 5) });
+  // el segundo espera más atrás, así pasa por detrás del que se va sin taparlo; no se puede esperar, llega, la agarra y se la prueba en la cabeza
+  const [x2, a2] = paseo(t, [[P2, 72], [a(9.4), 72], [a(10.25), 98]]), y2 = Math.round(lerp(146, 159, suave(tramo(t, a(9.85), a(10.25))))), pe = suave(tramo(t, PESA, PESA + 0.16)) * (1 - suave(tramo(t, PESA + 0.4, PESA + 0.55)));
+  const s2 = act(gacha(EL.marineroMZ, Math.round(pe * 2)), x2, y2, t, { dir: 1, anda: a2, sorpresa: t > PESA + 0.1 && t < a(12.2), sonrisa: t > a(9.3), sostiene: t > DA2 - 0.25 && t < DA2 + 0.12 ? [x2 + 17, y2 - 16] : undefined, brazos: t > a(12.2), salto: bote(t, a(7.7), 0.28, 4) + bote(t, a(8.1), 0.28, 3) + bote(t, a(12.25), 0.3, 4) });
+  // Cortés, de pie entre el montón y la cola: mete la mano en el oro, saca una cadena, se vuelve, la levanta y la cuelga; y otra vez, y otra
+  const k = t < AMONTON[1] ? 0 : t < AMONTON[2] ? 1 : 2, alOro = t < GIRA[k], lleva = t > COGE[k] && t < [DA1, DA2, 1e9][k], saca = suave(tramo(t, COGE[k], GIRA[k]));
+  const [xc, ac] = paseo(t, [[P2, 124], [a(7.25), 124], [a(7.5), 120], [a(8.95), 120], [a(9.2), 124], [a(10.0), 124], [a(10.25), 120], [a(11.35), 120], [a(11.6), 124], [a(12.15), 124], [a(12.4), 121]]);
+  const alza = k < 2 ? suave(tramo(t, [DA1, DA2][k] - 0.5, [DA1, DA2][k] - 0.12)) : suave(tramo(t, GIRA[2], GIRA[2] + 0.2)), hurga = alOro && !lleva ? Math.sin(t * 17) * 1.4 : 0;
+  const manoC = alOro ? (t > AMONTON[k] + 0.3 ? [xc + 24 - saca * 3 + hurga, 137 - saca * 8] : undefined) : lleva ? [xc - 10, 147 - alza * (k === 2 ? 16 : 9)] : undefined;
+  const cor = act(EL.cortesMZ, xc, 160, t, { dir: alOro ? 1 : -1, anda: ac, habla: hab(t, a(7.4), a(8.3)) || hab(t, a(10.2), a(10.8)) || hab(t, a(12.3), a(12.9)), sonrisa: t > DA1, sostiene: manoC, dedo: !alOro && !lleva && k === 0 && t > DA1 + 0.15 });
+  // el primero: agacha la cabeza, la recibe y se va por delante, hacia la orilla, a presumirla
+  const [x1, a1] = paseo(t, [[P2, 90], [a(7.1), 97], [a(9.05), 97], [a(10.3), 62]]), g1 = Math.round(2 * suave(tramo(t, DA1 - 0.5, DA1 - 0.2)) * (1 - suave(tramo(t, DA1 + 0.3, DA1 + 0.55)))), y1 = Math.round(lerp(160, 176, suave(tramo(t, a(9.0), a(9.55)))));
+  const presume = t > a(10.6);
+  act(gacha(EL.cubano1MZ, g1), x1, y1, t, { dir: t > a(9.05) ? (presume && Math.floor((t - a(10.6)) / 0.7) % 2 ? 1 : -1) : 1, anda: a1, sonrisa: t > DA1 + 0.2, habla: hab(t, a(10.6), a(11.8)) });
+  // las cadenas: la que lleva Cortés en la mano, la que cuelga del primero y la que se planta en la cabeza el segundo
+  if (lleva) { const [mx, my] = cor.mano; cadena(mx + (alOro ? 1 : -1), my, 7, 11, t); }
+  const de = [DA1, DA2].map((q) => [110, 138, q]);
+  if (t > DA1) { const u = clamp((t - DA1) / 0.32), luce = presume ? Math.abs(Math.sin((t - a(10.6)) * 5)) * 2 : 0; if (u < 1) cadena(lerp(de[0][0], x1 + 7, u), lerp(de[0][1], y1 - 12, u) - Math.sin(u * 3.14) * 6, lerp(7, 13, u), lerp(11, 8, u), t); else cadena(x1 + 7, y1 - 12 - luce, 13, 8, t); }
+  if (t > DA2) { const u = clamp((t - DA2) / 0.32), yh = s2.cabeza[1] + 1 + pe * 4; if (u < 1) cadena(lerp(de[1][0], x2 + 7, u), lerp(de[1][1], yh, u) - Math.sin(u * 3.14) * 7, lerp(7, 17, u), lerp(11, 3, u), t); else cadena(x2 + 7, yh, 17, 2, t, false); }
+  destello(x1 + 7, y1 - 2, t, DA1 + 0.35, 6); destello(x1 + 7, y1 - 4, t, a(10.8), 5); destello(x2 + 7, y2 - 24, t, DA2 + 0.35, 6); destello(149, 128, t, COGE[0], 5); if (k === 2) destello(xc - 11, 138, t, GIRA[2] + 0.2, 7);
   T.costaDelante(R, t, O);
 };
 

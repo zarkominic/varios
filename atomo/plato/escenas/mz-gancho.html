@@ -17,9 +17,9 @@
 // 5 (23,12) T.calzada 'canal': con las barras a la espalda, frenazo en el borde y los de atrás chocan en dominó; llegan los guerreros por el otro lado y en canoa («right on top of them»), y la barra se va al agua.
 // 6 (27,88) T.agua 'corte': la barra se hunde y se clava en el lodo («heavy»); otras caen detrás; al dueño se le va el casco, que baja y se posa encima de la barra.
 // 7 (31,87) T.calle 'corte', 2026: Atom, a cuatro patas, pega un vaso al suelo; lo que escucha baja en aros por la tubería y el metro hasta las barras del lodo, que se encienden («lake»); pasa el metro y todos botan.
-// 8 (36,5) T.estanque 'roca', 1990: Child mete la manguera en la laguna y sale volando una rana; Atom rodea la bomba con la manivela, la encaja en el volante («drain») y la prende.
+// 8 (36,5) T.estanque 'roca', 1990: Child mete la manguera en la laguna y sale volando una rana; Atom rodea la bomba con la manivela, se planta delante de los juncos, la encaja en el volante («drain»), da un tirón con todo el cuerpo y la prende.
 // 9 (40,1) T.estanque 'bomba' cerca: el caracol asoma por detrás de la manguera, trepa y la cruza («turned up»); la bióloga llega corriendo; con «stop», manos arriba, y la mano que iba a la palanca se para en seco.
-// 10 (43,6) T.mapa 'norte': Atom cava junto a la ciudad y no sale nada; se echa la pala al hombro y sube por la línea de puntos hacia la pared roja, que brilla lejísimos; se seca la frente y sigue, más despacio, hasta el corte.
+// 10 (43,6) T.mapa 'norte': Atom ×2, metido hasta la cintura en un hoyo junto a la ciudad: hinca la pala en lo hondo y echa tres paletadas por encima de la cabeza, y el montón crece; en la última solo sale una espina de pescado («found»), se vuelve a señalarla y se le caen los brazos; salta fuera, se echa la pala al hombro y sube por la línea de puntos hacia la pared roja, que brilla lejísimos («so far away»); se seca la frente y sigue, más despacio, hasta el corte.
 import * as T from '/atomo/plato/escenas/mz-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 import { figura, halo } from '/atomo/plato/escenas/mini-chibi.js';
@@ -267,16 +267,18 @@ const p8 = (t) => {
   const saluda = t > c(38.35) && t < c(39.4);
   pie(EL.childMZ, xC, 160, t, { dir: 1, sostiene: ya ? null : [xC + 21, 148 + bi(e * 2)], dedo: saluda, sonrisa: ya, sorpresa: t > mete && t < mete + 0.6, habla: saluda && Math.sin(t * 13) > 0 });
   // Atom rodea la bomba con la manivela en las manos, la encaja en el eje del volante (266, 138) y de un tirón la prende
-  const A = ruta([[P8 - 0.3, 208, 177], [llega, 289, 173]], t), pie1 = t > llega, z = su(t, encaja - 0.42, encaja), tira = t > encaja ? Math.sin(Math.min(1, (t - encaja) / 0.22) * Math.PI) * 0.9 + 0.12 * Math.sin(t * 30) : 0;
-  atom(A.x, A.y - (t > encaja + 0.15 ? 3 * Math.abs(Math.sin((t - encaja) * 9)) : 0), t, { dir: pie1 ? -1 : 1, pose: A.anda ? 'camina' : 'sostiene', cara: t > encaja ? 'sonrisa' : 'normal', suelo: A.y });
-  { const an = lerp(-0.45, -2.42, z) + tira * 0.5, q = Math.cos(an), w = Math.sin(an), xe = 266 - (22 * q - 9 * w), ye = 138 - (22 * w + 9 * q), bot = A.anda ? Math.floor(t * 6) % 2 : 0; manivela(lerp(A.x + (pie1 ? -9 : 5), xe, z), lerp(A.y - 9 - bot, ye, z), an); }
+  // (se queda en x 281: los juncos de la esquina empiezan en x 295 y no le tapan ni la cara ni las manos)
+  const A = ruta([[P8 - 0.3, 208, 177], [llega, 281, 171]], t), pie1 = t > llega, z = su(t, encaja - 0.42, encaja), tira = t > encaja ? Math.sin(Math.min(1, (t - encaja) / 0.22) * Math.PI) * 0.9 + 0.12 * Math.sin(t * 30) : 0;
+  const an = lerp(pie1 ? -2.69 : -0.45, -2.15, z) + tira * 0.5, punoX = (w) => 266 - (22 * Math.cos(w) - 9 * Math.sin(w)), tiron = t > encaja ? punoX(an) - punoX(-2.15) : 0;   // el cuerpo va con el puño
+  atom(A.x + tiron, A.y - (t > encaja + 0.15 ? 2 * Math.abs(Math.sin((t - encaja) * 9)) : 0), t, { dir: pie1 ? -1 : 1, pose: A.anda ? 'camina' : 'sostiene', cara: t > encaja ? 'sonrisa' : 'normal', suelo: A.y });
+  { const q = Math.cos(an), w = Math.sin(an), xe = punoX(an), ye = 138 - (22 * w + 9 * q), bot = A.anda ? Math.floor(t * 6) % 2 : 0; manivela(lerp(A.x + (pie1 ? -12 : 5), xe, z), lerp(A.y - 9 - bot, ye, z), an); }
   T.estanqueDelante(R, t, o);
 };
 
 // ── 9 · el caracol ──
 const sale = c(40.42), arriba = c(41.2), alto = c(42.12);
 // el caracol; al encogerse, los cuernos siguen pegados a la cabeza
-const caracol = (x, y, t, CE) => { T.m_caracol(R, x, y, t, CE); const es = CE.esconde; if (es < 0.04) return; const on = CE.anda ? Math.sin(t * 2.6) : 0, pun = Math.round((14 - es * 3) * (1 + on * 0.045)), X = Math.round(x); for (const bx of [pun - 1, pun - 4]) for (let j = 4; j <= 9 - Math.round(es * 2); j++) for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) { R.pset(X + bx * 2 + a, y - j * 2 + b, hex('#f4dcc0')); R.pset(X + bx * 2 + 2 + a, y - j * 2 + b, hex('#3a160c')); } };
+const caracol = (x, y, t, CE) => T.m_caracol(R, x, y, t, CE);
 const p9 = (t) => {
   const o = { encuadre: 'bomba', camara: 'cerca', caracol: false, palanca: 0 };
   T.estanque(R, t, o);
@@ -296,22 +298,68 @@ const p9 = (t) => {
 };
 
 // ── 10 · tan lejos ──
-const halla = c(45.2), parte = c(45.95), paraA = c(47.7), sigue = c(48.42);
-const pala = (x, y, ang) => { const q = Math.cos(ang), z = Math.sin(ang); for (const g of [1, 0]) for (let k = 0; k <= 22; k++) { const X = x + q * k, Y = y + z * k; if (g) for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) pon(X + i, Y + j, K); else pon(X, Y, hex('#c89058')); } for (let k = 21; k <= 31; k++) for (let w = -4; w <= 4; w++) { const m = k > 28 ? 4 - (k - 28) * 1.2 : 4; if (Math.abs(w) > m) continue; pon(x + q * k - z * w, y + z * k + q * w, Math.abs(w) > m - 1 || k === 21 || k === 31 ? K : w < 0 ? hex('#e4ecf4') : hex('#9aa8b8')); } };
+// el hoyo, junto a la ciudad: centro y radios; una paletada cada CICLO segundos desde CAVA0; sale con las manos vacías, salta fuera y se va
+const HX = 264, HY = 165, RX = 25, RY = 7, AX = 272, CAVA0 = c(43.42), CICLO = c(43.98) - c(43.42), halla = c(45.12), parte = c(45.85), fuera = c(46.15), paraA = c(47.75), sigue = c(48.42);
+const TIE = ['#2a1612', '#4a2c1c', '#6e4426', '#8e5e36', '#b27e4a', '#d8a868'].map(hex), tie = (v, x, y) => TIE[lim(Math.floor(v + tr4(x, y)), 0, 5)];
+// la pala: (x, y), por donde la agarra; la hoja apunta a ang; carga: el terrón que lleva encima; cola: el mango que sobresale por detrás de la mano
+const pala = (x, y, ang, carga = 0, cola = 8) => {
+  const S = 1.35, q = Math.cos(ang), z = Math.sin(ang), O = [];
+  for (let Y = bi(y) - 34; Y <= y + 34; Y++) for (let X = bi(x) - 34; X <= x + 34; X++) {
+    const u = ((X - x) * q + (Y - y) * z) / S + cola, v = (-(X - x) * z + (Y - y) * q) / S, m = u > 28 ? 4.4 - (u - 28) * 1.1 : 4.4;
+    const mango = u > -1.6 && u < 22 && Math.abs(v) < 1.6, hoja = u > 20.4 && u < 32 && Math.abs(v) < m;
+    if (hoja) pon(X, Y, u < 21.3 || u > 31 || Math.abs(v) > m - 0.8 ? K : Math.abs(v) < 0.6 && u < 27 ? hex('#6a7688') : v < 0 ? hex('#e4ecf4') : hex('#9aa8b8'));
+    else if (mango) pon(X, Y, Math.abs(v) > 0.85 || u < -0.8 ? K : v < 0 ? hex('#e0ac70') : hex('#a86c38'));
+  }
+  if (carga > 0) { const X = x + q * (27 - cola) * S, Y = y + z * (27 - cola) * S; for (let j = -5; j <= 4; j++) for (let i = -6; i <= 6; i++) { const d = Math.hypot(i / 6, j / 4.6) + (azar(i, j) - 0.5) * 0.3; if (d < carga) pon(X + i, Y + j, d > carga - 0.26 ? TIE[0] : tie(3.4 - j * 0.4 - i * 0.12, bi(X) + i, bi(Y) + j)); } }
+};
+// un terrón que vuela, con su borde; y la espina de pescado que sale en la última paletada: lo único que hay ahí abajo
+const terron = (x, y, r) => { for (let j = -r - 1; j <= r + 1; j++) for (let i = -r - 1; i <= r + 1; i++) { const d = Math.hypot(i, j); if (d <= r + 0.9) pon(x + i, y + j, d > r ? TIE[0] : i + j < 0 ? TIE[4] : TIE[3]); } };
+const espina = (x, y, a) => { const q = Math.cos(a), z = Math.sin(a), P = (i, j) => [x + i * q - j * z, y + i * z + j * q], L = []; for (let i = -7; i <= 5; i += 0.5) L.push([i, 0]); for (const i of [-3, 0, 3]) for (let j = -3; j <= 3; j += 0.5) L.push([i - Math.abs(j) * 0.3, j]); for (let j = -3; j <= 3; j += 0.5) L.push([-7 - Math.abs(j) * 0.5, j]); for (let j = -2; j <= 2; j += 0.5) for (let i = 5; i <= 8 - Math.abs(j) * 0.8; i += 0.5) L.push([i, j]);
+  for (const [i, j] of L) { const [X, Y] = P(i, j); for (const [p, o] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) pon(X + p, Y + o, K); } for (const [i, j] of L) { const [X, Y] = P(i, j); pon(X, Y, BL); } const [ox, oy] = P(6, -0.5); pon(ox, oy, K); };
+// el borde de delante del hoyo en la columna x: lo que queda más abajo tapa a quien está dentro
+const labio = (x) => HY + RY * Math.sqrt(Math.max(0, 1 - ((x - HX) / RX) ** 2));
+const hoyo = () => {
+  for (let j = -RY - 5; j <= RY + 5; j++) for (let i = -RX - 9; i <= RX + 9; i++) {
+    const X = HX + i, Y = HY + j, d = Math.hypot(i / RX, j / RY), dr = Math.hypot(i / (RX + 7), j / (RY + 4)) + (azar(i >> 1, j) - 0.5) * 0.22;
+    if (d < 1) { const y0 = -RY * Math.sqrt(1 - (i / RX) ** 2), h = j - y0; pon(X, Y, h < 1 ? TIE[4] : h < 8 ? tie(3.1 - h * 0.34 - Math.abs(i / RX) * 0.5 + (bi(h + i * 0.08) % 3 === 0 ? 0.5 : 0), X, Y) : TIE[0]); }   // la pared del fondo, por capas, y lo hondo
+    else if (dr < 1) pon(X, Y, j > 0 && d < 1.14 ? TIE[5] : tie(3.5 - j * 0.12 + (azar(i, j) - 0.5) * 1.8, X, Y), dr > 0.86 ? 0.7 : 1);   // la tierra removida del borde
+  }
+};
+// el montón de tierra, que crece con cada paletada
+const MX = 299, MY = 168, monton = (n) => { const w = bi(9 + n * 2), H = 5 + n * 3.6; for (let i = -w - 2; i <= w + 4; i++) for (let j = 0; j < 3; j++) if (Math.hypot(i / (w + 3), j / 3) < 1) pon(MX + i, MY + 1 + j, hex('#1c2c20'), 0.42);
+  for (let i = -w; i <= w; i++) { const q = Math.abs(i / w), h = H * (1 - q ** 1.7) + (azar(i, 7) - 0.5) * 2.2, b = 2.4 * Math.sqrt(1 - q * q); for (let Y = bi(MY - h); Y <= MY + b; Y++) { const j = Y - (MY - h), g = azar(i * 3.1, Y - MY); pon(MX + i, Y, j < 1 || Math.abs(i) === w || Y > MY + b - 1 ? TIE[0] : j < 2.2 ? TIE[5] : g > 0.9 ? TIE[5] : g < 0.09 ? TIE[1] : tie(3.3 - (i / w) * 1.3 - (j / H) * 0.9, MX + i, Y)); } } return H; };
 const p10 = (t) => {
-  const f = t < parte ? 0 : 0.53 * (tramo(t, parte, paraA) * 0.82 + 0.18 * ease(tramo(t, parte, paraA))) + 0.085 * tramo(t, sigue, sigue + 1.5), o = { encuadre: 'norte', ruta: f }, g = T.mapa(R, t, o), [x, y] = g.ruta(f), cava = t < halla;
-  if (cava) {
-    // cava junto a la ciudad: tres paletadas de tierra por encima del hombro
-    const w = (t - P10) * 2.1, u = w % 1, gol = u < 0.45 ? ease(u / 0.45) : 1 - ease((u - 0.45) / 0.55), at = atom(190, 158, t, { dir: 1, pose: 'sostiene', cara: 'normal' });
-    pala(at.mano[0] - 6, at.mano[1] - 12 - 8 * (1 - gol), lerp(0.5, 1.15, gol));
-    for (let k = 0; k < 12; k++) { const v = u - 0.4 - azar(k, 1) * 0.15; if (v < 0 || v > 0.55) continue; const q = v / 0.55; pon(210 - q * (26 + azar(k, 2) * 24), 158 - Math.sin(q * Math.PI) * (26 + azar(k, 3) * 14), k % 2 ? hex('#8a5a34') : hex('#c89058')); }
-  } else if (t < parte) { const at = atom(190, 158, t, { dir: -1, pose: 'brazos', cara: 'triste' }); pala(212, 134, 1.4); }
-  else {
-    // sube por la línea de puntos con la pala al hombro; se para, se seca la frente … y le toca seguir, más despacio
-    const seca = t > paraA && t < sigue, lento = t >= sigue;
-    pala(x + 3, y - 9, -0.72 + (seca ? 0 : Math.sin(t * (lento ? 7 : 12)) * 0.06));
-    const at = atom(x, y, lento ? sigue + (t - sigue) * 0.6 : t, { dir: -1, pose: seca ? 'saluda' : 'camina', cara: t < paraA ? 'normal' : 'triste' });
-    if (t > paraA) for (let k = 0; k < 4; k++) { const u = ((t - paraA) * 1.15 + k * 0.25) % 1, lado = k % 2 ? 1 : -1, X = bi(x + lado * (9 + u * 11)), Y = bi(y - 34 - Math.sin(u * Math.PI) * 7 + u * 16); if (u > 0.92 || (lado > 0 && u > 0.5)) continue; R.rect(X - 1, Y, X + 1, Y + 2, hex('#3a9ad8')); R.rect(X, Y - 1, X, Y + 1, hex('#c8f0ff')); pon(X - 1, Y + 1, BL); }
+  // cuánto lleva andado: del borde del hoyo a la línea de puntos y, por ella, hacia arriba
+  const w = tramo(t, fuera, paraA), f = t < fuera ? 0 : lerp(0, 0.47, tramo(w, 0.36, 1)) + 0.085 * tramo(t, sigue, sigue + 1.5), g = T.mapa(R, t, { encuadre: 'norte', ruta: f });
+  const cae = (k) => CAVA0 + (k + 0.62) * CICLO, vuelo = 0.3; let n = 0.6; for (let k = 0; k < 3; k++) n += su(t, cae(k) + vuelo, cae(k) + vuelo + 0.12);
+  hoyo(); const alto10 = monton(n);
+  if (t > cae(2) + vuelo) espina(MX - 1, MY - alto10 - 1, -0.35);
+  if (t < fuera) {
+    const antes = R.buf.slice(), cava = t < CAVA0 + 3 * CICLO, x = (t - CAVA0) / CICLO, k = Math.floor(x), u = x - k, sal = tramo(t, parte, fuera), hondo = 176 + 1.4 * lim(x, 0, 3);
+    if (!cava) pala(236, 141, 1.45);   // la pala, clavada al lado
+    if (cava) {
+      // hinca la pala dentro del hoyo (la hoja se pierde en lo hondo), la levanta cargada por encima de la cabeza y la vacía en el montón de atrás
+      const sube = su(u, 0.26, 0.6), baja = su(u, 0.7, 1), arriba10 = u > 0.4 && u < 0.84, at = atom(AX, hondo + (u < 0.24 ? 1 : 0), t, { s: 2, dir: -1, pose: arriba10 ? 'brazos' : 'sostiene', cara: 'normal', sombra: false });
+      pala(at.mano[0] + (arriba10 ? 2 : 0), at.mano[1] + (u < 0.26 ? 3 * su(u, 0, 0.12) : 0), lerp(lerp(1.72, 5.35, sube), 1.72, baja), u > 0.24 && u < 0.62 ? 1 : 0, 3);
+      // las migas que saltan al morder la tierra
+      for (let q = 0; q < 9; q++) { const v = (u - 0.08) / 0.34; if (v > 0 && v < 1) pon(252 + (azar(q, k) - 0.5) * 22 * v, 166 - Math.sin(v * Math.PI) * (5 + azar(q, 9) * 9), q % 3 ? TIE[4] : TIE[5]); }
+    } else {
+      // se vuelve a ver qué ha salido, se le cae el alma a los pies y, de un salto, fuera
+      const ve = t < parte - 0.36, pena = su(t, parte - 0.36, parte - 0.2) * (1 - su(t, parte - 0.12, parte));
+      atom(lerp(AX, 240, sal), lerp(hondo, 166, ease(sal)) - 17 * Math.sin(Math.PI * sal) + 3 * pena, t, { s: 2, dir: ve ? 1 : -1, pose: ve ? 'senala' : sal > 0 ? 'brazos' : 'quieto', cara: ve ? 'sorpresa' : 'triste', sombra: false });
+    }
+    // lo que queda por debajo del borde de delante lo tapa la tierra
+    if (sal < 0.4) { const B = R.buf; for (let X = HX - RX - 9; X <= HX + RX + 9; X++) for (let Y = Math.ceil(Math.abs(X - HX) < RX ? labio(X) : HY + 3); Y < 180; Y++) if (Math.abs(X - HX) < RX || (Y > HY + 2 && sal === 0 && X > HX)) B[Y * 320 + X] = antes[Y * 320 + X]; }
+  }
+  // los terrones en el aire: seis por paletada; en la última, la espina
+  for (let k = 0; k < 3; k++) for (let q = 0; q < 7; q++) { const v = (t - cae(k) - azar(q, k) * 0.07) / vuelo; if (v <= 0 || v >= 1) continue; const X = lerp(274 + azar(q, 3 + k) * 8, MX + (azar(q, 5 + k) - 0.5) * 18, v), Y = lerp(126 + azar(q, 8) * 6, MY - 8, v * v) - Math.sin(v * Math.PI) * 7; if (k === 2 && q === 6) espina(X, Y, v * 7); else terron(X, Y, q % 3 ? 1 : 2); }
+  if (t >= fuera) {
+    // la pala al hombro y hacia arriba; se para, se seca la frente … y le toca seguir, más despacio
+    const [x0, y0] = g.ruta(0.05), l0 = tramo(w, 0, 0.36), [x1, y1] = g.ruta(Math.max(0.05, f)), x = l0 < 1 ? lerp(240, x0, l0) : x1, y = l0 < 1 ? lerp(166, y0, l0) : y1, seca = t > paraA && t < sigue, lento = t >= sigue;
+    const echa = su(t, fuera, fuera + 0.2);   // de clavada en el suelo al hombro
+    pala(lerp(236, x + 14, echa), lerp(141, y - 23, echa), lerp(1.45, -0.72, echa) + (seca ? 0 : Math.sin(t * (lento ? 7 : 12)) * 0.06));
+    atom(x, y, lento ? sigue + (t - sigue) * 0.6 : t, { s: 2, dir: -1, pose: seca ? 'saluda' : 'camina', cara: t < paraA ? 'normal' : 'triste' });
+    if (t > paraA) for (let k = 0; k < 4; k++) { const u = ((t - paraA) * 1.15 + k * 0.25) % 1, lado = k % 2 ? 1 : -1, X = bi(x + lado * (13 + u * 13)), Y = bi(y - 44 - Math.sin(u * Math.PI) * 8 + u * 20); if (u > 0.92 || (lado > 0 && u > 0.5)) continue; R.rect(X - 1, Y, X + 1, Y + 2, hex('#3a9ad8')); R.rect(X, Y - 1, X, Y + 1, hex('#c8f0ff')); pon(X - 1, Y + 1, BL); }
   }
   // allá arriba, la pared roja que lo espera
   const l = su(t, c(47.8), c(48.3)); if (l > 0) { for (let k = 0; k < 3; k++) { const u = (t * 0.7 + k / 3) % 1; aro(99, 38, 20 + u * 16, 10 + u * 9, ORO, l * (1 - u)); } destello(99, 28, 5 * l * Math.abs(Math.sin(t * 4)), BL); }
@@ -320,7 +368,7 @@ const efectos = [[0.05, 'lluvia'], [perdido, 'avalancha'], [noche, 'chof'], [caz
   [b(6.3), 'pajaros'], [hoyT, 'brillo'], [b(12.85), 'puerta'], [sale1 + 0.2, 'pasos'], [oreja, 'aviso'], [b(18.9), 'pasos'], [salta, 'tic'], [atrapa, 'palmada'], [suelo2, 'cuelga'],
   [b(23.3), 'pasos'], [frena, 'golpecito'], [choque, 'toc'], [b(25.7), 'publico'], [b(27.55), 'chof'], [P6 + 0.1, 'burbujas'], [clava, 'boom'], [pierde + 0.28, 'chof'], [posa, 'toc'],
   [oido, 'golpecito'], [fondo, 'brillo'], [pasa - 0.35, 'maquina'], [pasa + 0.1, 'boing'], [mete, 'chof'], [encaja, 'cerrojo'], [encaja + 0.15, 'arranque'], [arriba, 'pop'], [alto, 'tapestop'],
-  [c(43.85), 'golpecito'], [c(44.35), 'golpecito'], [c(44.85), 'golpecito'], [parte + 0.2, 'pasos'], [paraA + 0.1, 'vapor']];
+  [CAVA0 + 0.92 * CICLO, 'golpecito'], [CAVA0 + 1.92 * CICLO, 'golpecito'], [CAVA0 + 2.92 * CICLO, 'toc'], [parte, 'boing'], [fuera + 0.1, 'pasos'], [paraA + 0.1, 'vapor']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10]], { efectos, año: (t) => (t < P2 || t >= P10 ? null : t < P7 ? 1520 : t < P8 ? 2026 : 1990) });
 </script>
 </body>

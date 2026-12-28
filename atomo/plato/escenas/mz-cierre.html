@@ -27,8 +27,9 @@
 //  8. (sin año) «scattered around the world»: de México salen volando una moneda, una cadena, un anillo, una copa, un reloj y una barrita, y donde caen
 //     se encienden luces; Atom no sabe a cuál seguir («without anyone knowing it») y se le ocurre algo;
 //  9. (2026) «Ever since I started»: GAG 6: Atom le da la mano a todo el que pasa y no la suelta hasta mirarle el anillo con la lupa; la tercera se va
-//     de espaldas y se lo lleva a rastras («rings»);
-// 10. (2026) «because a little bit»: la lupa llega al anillo y dentro del destello gira el sol de oro («Montezuma's gold»);
+//     de espaldas y se lo lleva a rastras («can't stop looking»); la cuarta lo ve, esconde la mano y se da media vuelta;
+// 10. (2026) «at people's rings»: la lupa sube buscando por los dedos y se planta en el anillo («because»); dentro del destello gira el sol de oro
+//     («Montezuma's gold»);
 // 11. (2026) «on anybody's hand right now»: Atom mira a cámara, baja los ojos a nuestra mano («hand»), le llega el brillo de nuestro anillo, lo mira con
 //     la lupa y se la pone en el ojo, que se ve enorme y nos busca («So where do you think»);
 // 12. (sin año) «under the city, in Utah, or in a ring like yours?»: una chispa enciende la ciudad («city»), la laguna («Utah») y el anillo («ring»);
@@ -72,7 +73,7 @@ const globo = (n, x, y, t, t0, dura) => { const u = (t - t0) / dura; if (u <= 0 
 const POR = { k: K, O: C.oro, L: C.oroLL, l: C.oroL, S: C.oroS, R: hex('#c2303e'), J: C.jade, j: C.jadeL, W: hex('#fffaf0'), w: hex('#d8d0c0') };
 const parla = (t) => Math.sin(t * 10) > 0;
 
-const P2 = s(4.94), P3 = s(9.84), P4 = s(13.4), P5 = s(20.34), P6 = s(24.86), P7 = z(28.42), P8 = z(35.38), P9 = z(41.14), P10 = z(45.8), P11 = z(48.6), P12 = z(52.77);
+const P2 = s(4.94), P3 = s(9.84), P4 = s(13.4), P5 = s(20.34), P6 = s(24.86), P7 = z(28.42), P8 = z(35.38), P9 = z(41.14), P10 = z(44.94), P11 = z(48.6), P12 = z(52.77);
 
 // ── 1 · el desierto se queda sin cargadores ──
 const u1 = s(1.2), d1 = s(2.05), t1 = s(3.1), sol1 = s(3.72), fin1 = s(4.35);
@@ -241,25 +242,28 @@ const p8 = (t) => {
 };
 
 // ── 9 · GAG 6: los anillos ──
-const VIS = [{ d: 'hoy1MZ', l: 1, llega: 41.62, lupa: 42.05, suelta: 42.72 }, { d: 'hoy3MZ', l: -1, llega: 42.98, lupa: 43.3, suelta: 43.9 }, { d: 'hoy2MZ', l: 1, llega: 44.2, lupa: 44.5, suelta: 46.4, pal: { C: hex('#3a6ab0'), c: hex('#28488a'), o: hex('#28488a') } }].map((v) => ({ ...v, llega: z(v.llega), lupa: z(v.lupa), suelta: z(v.suelta) }));
-const anillos = z(45.55), lista9 = z(44.7);
+const VIS = [{ d: 'hoy1MZ', l: 1, llega: 41.5, lupa: 41.82, suelta: 42.32 }, { d: 'hoy3MZ', l: -1, llega: 42.56, lupa: 42.82, suelta: 43.28 }, { d: 'hoy2MZ', l: 1, llega: 43.5, lupa: 43.74, suelta: 46.4, pal: { C: hex('#3a6ab0'), c: hex('#28488a'), o: hex('#28488a') } }].map((v) => ({ ...v, llega: z(v.llega), lupa: z(v.lupa), suelta: z(v.suelta) }));
+const anillos = z(44.66), lista9 = z(43.86), tira9 = z(43.98);
 const p9 = (t) => {
-  const O = { encuadre: 'acera', cruza: false }, jalon = t > z(44.95) ? suave(lin(t, z(44.95), z(46.1)) * 0.5) * 2 * 26 : 0, X0 = 151 + jalon, Y0 = 164; T.calle(R, t, O);   // jalon: la tercera se va de espaldas y se lo lleva a rastras
+  const O = { encuadre: 'acera', cruza: false }, jalon = t > tira9 ? suave(lin(t, tira9, tira9 + 1.15) * 0.5) * 2 * 26 : 0, X0 = 151 + jalon, Y0 = 164; T.calle(R, t, O);   // jalon: la tercera se va de espaldas y se lo lleva a rastras
   // la que lo ha visto todo: esconde la mano a la espalda y se va de puntitas por detrás
-  const hx9 = tramos(t, [[z(43.2), 262], [lista9 - 0.25, 206], [lista9 + 0.1, 206], [z(46), 250]]), da = t > lista9; if (t > z(43.2)) act(EL.hoy4MZ, hx9, 156, t, { dir: da ? 1 : -1, anda: t < lista9 - 0.25 || t > lista9 + 0.1, sorpresa: t > lista9 - 0.25 && t < lista9 + 0.35 });
+  // (viene por la fila de delante, detrás de la tercera, y nunca se cruza con el primero, que se va por la de atrás)
+  const hx9 = tramos(t, [[lista9 - 2.65, 334], [lista9 - 0.25, 210], [lista9 + 0.1, 210], [lista9 + 1.4, 262]]), da = t > lista9, cuarta = () => act(EL.hoy4MZ, hx9, 177, t, { dir: da ? 1 : -1, anda: t < lista9 - 0.25 || t > lista9 + 0.1, sorpresa: t > lista9 - 0.25 && t < lista9 + 0.35, sostiene: da ? false : [hx9 - 5, 166] });
   let dir = 1, pose = 'camina', cara = 'sonrisa', lu = null, mano = null;
   const pinta = [];
   for (const v of VIS) {
-    if (t < v.llega - 1.15) continue; const quieto9 = v.l > 0 ? 163 : 124, x = t < v.llega ? quieto9 + v.l * (v.llega - t) * 52 : t < v.suelta ? quieto9 : quieto9 + v.l * (t - v.suelta) * 60;
-    const YV = Y0 - (t > v.suelta && v.l > 0 ? 5 * lin(t, v.suelta, v.suelta + 0.3) : 0), co = t > v.llega && t < v.suelta, mira = t > v.lupa && t < v.suelta, tira = mira && t > v.lupa + 0.22 ? (Math.sin(t * 26) > 0 ? v.l : 0) : 0;
+    const quieto9 = v.l > 0 ? 163 : 124, x = t < v.llega ? quieto9 + v.l * (v.llega - t) * 52 : t < v.suelta ? quieto9 : quieto9 + v.l * (t - v.suelta) * 60;
+    // el primero se va por detrás y la tercera llega por delante: al cruzarse, 26 px de suelo entre los dos
+    const YV = Y0 - (v.d === 'hoy1MZ' && t > v.suelta ? 12 * suave(lin(t, v.suelta, v.suelta + 0.3)) - 6 * suave(lin(t, v.suelta + 0.8, v.suelta + 1.1)) : 0) + (v.d === 'hoy2MZ' ? 14 * suave(lin(v.llega - t, 0, 0.5)) : 0), co = t > v.llega && t < v.suelta, mira = t > v.lupa && t < v.suelta, tira = mira && t > v.lupa + 0.22 ? (Math.sin(t * 26) > 0 ? v.l : 0) : 0;
     if (co) { dir = v.l; pose = mira ? 'sostiene' : Math.sin(t * 20) > 0 ? 'senala' : 'sostiene'; cara = mira ? 'sorpresa' : 'sonrisa'; }
     const ob = co ? (mira ? [X0 + v.l * 12, Y0 - 13] : [X0 + v.l * 10, Y0 - (Math.sin(t * 20) > 0 ? 10 : 7)]) : null;
     pinta.push(() => { const r = act(EL[v.d], x + tira + (v.d === 'hoy2MZ' ? jalon : 0), YV, t, { ...(v.pal ? { pal: v.pal } : {}), dir: co || t < v.llega ? -v.l : v.l, anda: t < v.llega || t > v.suelta || (co && jalon > 0), sostiene: ob ?? false, sonrisa: t < v.lupa, sorpresa: mira, enfado: t > v.suelta }); if (co) { mano = r.mano; if (mira) lu = v; } });
   }
   const entre = VIS.some((v) => t > v.llega && t < v.suelta); if (!entre) { const sig = VIS.find((v) => t <= v.llega); dir = sig ? sig.l : 1; pose = 'saluda'; }
   for (const f of pinta) f();
-  if (jalon > 0) { for (let k = 0; k < 3; k++) polvo(X0 - 4 - k * 3, Y0, t, z(44.95) + k * 0.28, hex('#cfc6b6'), { r: 6, n: 4, dura: 0.55 }); for (let i = 0; i < jalon; i++) px(148 + i, Y0, hex('#7a7280'), 0.35); }   // los talones, que derrapan
+  if (jalon > 0) { for (let k = 0; k < 3; k++) polvo(X0 - 4 - k * 3, Y0, t, tira9 + k * 0.28, hex('#cfc6b6'), { r: 6, n: 4, dura: 0.55 }); for (let i = 0; i < jalon; i++) px(148 + i, Y0, hex('#7a7280'), 0.35); }   // los talones, que derrapan
   atom(X0, Y0, t, { dir, pose, cara, salto: !entre ? Math.abs(Math.sin(t * 9)) * 2 : 0 });
+  cuarta();
   // la mano que tiene cogida, con su anillo, y la lupa encima
   if (mano) { R.rect(mano[0] - 1, mano[1] - 1, mano[0] + 1, mano[1] + 1, hex('#e0a070')); px(mano[0], mano[1] - 1, C.oroLL); px(mano[0], mano[1], C.oro); px(mano[0], mano[1] + 1, C.oroS); }
   if (lu) { const c = T.AT.lupa(R, mano[0] - dir * 9, mano[1] + 9, 1, dir); R.disco(c[0] + 0.5, c[1] + 0.5, 3.4, hex('#e8b088')); R.rect(c[0] - 1, c[1] - 3, c[0] + 1, c[1] + 3, C.oroS); R.rect(c[0] - 1, c[1] - 3, c[0], c[1] + 3, C.oroL); px(c[0], c[1] - 1, BL); destello(c[0], c[1], t, lu.lupa + 0.2, 6, BL, 0.35); if (t > anillos - 0.1) destello(c[0], c[1], t, anillos - 0.05, 16, C.oroLL, 0.6); }
@@ -267,10 +271,11 @@ const p9 = (t) => {
 };
 
 // ── 10 · el sol dentro del anillo ──
-const pizca = z(46.55), oro10 = z(47.75);
+const pizca = z(46.55), oro10 = z(47.75), halla10 = z(46.05);
 const p10 = (t) => {
-  const g = T.inserto(R, t, { encuadre: 'anillo', lupa: lin(t, P10 - 0.15, P10 + 0.55), destello: lin(t, pizca, oro10) });
-  T.AT.atom(R, g.atom[0], g.atom[1], t, { s: 2, dir: 1, pose: 'sostiene', cara: t > pizca + 0.1 ? 'sorpresa' : 'normal' });
+  // la lupa busca: sube por los dedos, se pasa, vuelve atrás y se planta en el anillo con «because»
+  const g = T.inserto(R, t, { encuadre: 'anillo', lupa: tramos(t, [[P10 + 0.28, 0], [P10 + 0.66, 0.6], [P10 + 0.82, 0.5], [halla10, 1]]), destello: lin(t, pizca, oro10) });
+  T.AT.atom(R, g.atom[0], g.atom[1], t, { s: 2, dir: 1, pose: 'sostiene', cara: t > pizca + 0.1 ? 'sorpresa' : t > halla10 ? 'sonrisa' : 'normal' });
   if (t > pizca) { const f = lin(t, pizca, oro10) * 0.4; luz(g.atom[0] + 8, g.atom[1] - 26, 26, 24, C.oroL, f); }
 };
 
@@ -320,7 +325,7 @@ T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p
     [sale5 + 0.2, 'burbujas', { dur: 1 }], [mon5, 'golpecito'], [cad5, 'toc'], [ola, 'brillo'], [rec, 'pop'],
     [abre7, 'cerrojo'], [z(29.5), 'maquina', { dur: 2.6 }], [cae7 + 0.26, 'golpecito'], [salta7, 'boing'], [da7, 'palmada'],
     [sale8, 'whoosh'], [idea, 'pop'], [VIS[0].llega, 'palmada'], [VIS[1].llega, 'palmada'], [VIS[2].llega, 'palmada'],
-    [pizca, 'brillo'], [lupa11, 'golpecito'], [ciudad, 'interruptor'], [utah, 'interruptor'], [aro, 'interruptor'], [tuyo, 'campana']],
+    [halla10, 'golpecito'], [pizca, 'brillo'], [lupa11, 'golpecito'], [ciudad, 'interruptor'], [utah, 'interruptor'], [aro, 'interruptor'], [tuyo, 'campana']],
 });
 </script>
 </body>

@@ -21,7 +21,7 @@
 //  9. el dedo empieza la raya de luz en «used to be a door» y la raya sigue sola hasta dibujar la puerta entera; Atom arrima el ojo;
 // 10. años atrás, de noche: los dos albañiles ponen la última piedra, la alisan bajando la escalera y en «nobody would notice» se van de puntitas;
 // 11. a la tercera, el pico tira la primera piedra («opened»); Cortés pide silencio en «secret» y el oro cruza el salón;
-// 12. LA REVELACIÓN (golpe en 52,2, entre «was» y «a room»): la luz llena el cuarto de abajo arriba; entran; Cortés levanta una plancha en «sheets»; Atom se tira de cabeza a un cofre y solo se le ven los pies;
+// 12. LA REVELACIÓN (golpe en 52,2, entre «was» y «a room»): la luz llena el cuarto de abajo arriba; entran; Cortés levanta una plancha en «sheets»; en primer término, Atom salta de cabeza a la copa grande de oro: patalea con los pies fuera y saltan las cuentas;
 // 13. Bernal se asoma, se le cae la mandíbula en «Bernal» y el casco se le resbala;
 // 14. Bernal viejo moja la pluma y del papel sale en tinta de oro el cuarto entero;
 // 15. el montón se mueve y sale Atom cubierto de collares, con un cuenco de sombrero; en «that much wealth» vuelve a hundirse;
@@ -318,9 +318,17 @@ const p11 = (t) => {
 };
 
 // ── 12 · LA REVELACIÓN ──
-// Atom, girado ang radianes alrededor de su centro (x, y); no se pinta por debajo de abajo
-const atomGirado = (x, y, t, ang, abajo) => { x = ri(x); y = ri(y); const prev = R.usar(APARTE); APARTE.fill(VAC); const a = T.AT.atom(R, 160, 120, t, { dir: -1, pose: 'camina', cara: 'sonrisa' }), cx = ri(a.centro[0]), cy = ri(a.centro[1]); R.usar(prev); const c = Math.cos(ang), n = Math.sin(ang); for (let j = -20; j <= 20; j++) for (let i = -20; i <= 20; i++) { const X = ri(cx + i * c + j * n), Y = ri(cy - i * n + j * c), q = Y > 90 && Y < 130 ? APARTE[Y * 320 + X] : VAC; if (q !== VAC && y + j <= abajo) px(x + i, y + j, q); } };
-const GOLPE = en('tesoro', 0.1200), planchas = en('tesoro', 0.1734), clavado = en('tesoro', 0.2818);
+// Atom, al doble (está en primer término), girado ang radianes alrededor de su centro (x, y); no se pinta por debajo de abajo
+const atomGirado = (x, y, t, ang, abajo) => { x = ri(x); y = ri(y); const prev = R.usar(APARTE); APARTE.fill(VAC); const a = T.AT.atom(R, 160, 120, t, { dir: 1, pose: 'brazos', cara: 'sonrisa' }), cx = ri(a.centro[0]), cy = ri(a.centro[1]); R.usar(prev); const c = Math.cos(ang), n = Math.sin(ang); for (let j = -36; j <= 36; j++) for (let i = -36; i <= 36; i++) { const X = Math.floor(cx + (i * c + j * n) / 2 + 0.01), Y = Math.floor(cy + (-i * n + j * c) / 2 + 0.01), q = Y > 90 && Y < 130 ? APARTE[Y * 320 + X] : VAC; if (q !== VAC && y + j <= abajo) px(x + i, y + j, q); } };
+// los pies de Atom, boca abajo y al doble, que asoman de la copa y pedalean: (x, y), el centro del borde; f, el ritmo; h 0–1, cuánto asoman
+const ZAPATO = ['kkkkkkk.', 'kLZZZZZk', 'kZZZZZZk', '.kkkkZZk', '....kkkk'], ZPAL = { k: K, Z: hex('#d8404a'), L: hex('#ff9a8a') }, PIE_C = hex('#fff0d0'), PIE_S = hex('#d8b890');
+const piesArriba = (x, y, t, f, h) => { for (let j = -44; j < 1; j++) for (let i = -28; i <= 28; i++) { const d = Math.hypot(i / 28, (j + 16) / 28); if (d < 1 && by(x + i, y + j) < 1.7 * (1 - d)) mezcla(x + i, y + j, K, 0.58); }
+  T.AT.escalado(R, () => { for (const k of [1, 0]) { const e = 0.5 + 0.5 * Math.sin(t * f + k * Math.PI), d = k ? 1 : -1, hx = 20 + d * 3, hy = 37, rx = hx + d * (0.5 + (1 - e) * 4), ry = hy - 8 * h, fx = rx - d * (1 - e) * 2.5, fy = ry - (3 + e * 7) * h;
+    const trazo = (g, c, q = 0) => { for (const [a, b2] of [[[hx, hy], [rx, ry]], [[rx, ry], [fx, fy]]]) for (let u = 0; u <= 1; u += 0.05) { const X = ri(lerp(a[0], b2[0], u)) + q, Y = ri(lerp(a[1], b2[1], u)); if (Y <= 36) R.rect(X - g, Math.max(0, Y - g), X + 1 + g - q, Math.min(36, Y + g), c); } };
+    trazo(1, K); trazo(0, PIE_C); trazo(0, PIE_S, 1); R.dibujo(ZAPATO, ri(fx) - 5, ri(fy) - 5, 1, ZPAL); } }, 44, 38, x - 41, y - 73, 2);
+  // los electrones de Atom, que siguen girando alrededor
+  for (let k = 0; k < 2; k++) for (let q = 0; q < 7; q++) { const an = t * 7 + k * Math.PI - q * 0.16, X = x + Math.cos(an) * 21, Y = y - 13 + Math.sin(an + k) * 7; if (q === 0) { R.disco(X, Y, 1.9, hex('#4a6ae0')); px(X, Y, BL); } else if (q % 2) px(X, Y, hex('#8ab4ff')); } };
+const GOLPE = en('tesoro', 0.1200), planchas = en('tesoro', 0.1734), brinca12 = en('tesoro', 0.2404), clavado = en('tesoro', 0.2620), BOCA = [262, 149];
 const p12 = (t) => {
   const luz = t < GOLPE ? 0.05 : 0.05 + 0.95 * (1 - (1 - lin(t, GOLPE, GOLPE + 0.42)) ** 2), O = { encuadre: 'cuarto', luz }; T.tesoro(R, t, O);
   // el golpe de luz: una ola de oro que sube y chispas por todo el cuarto
@@ -332,14 +340,21 @@ const p12 = (t) => {
   if (e > 0) { act(EL.cortesMZ, cx, cy, t, { dir: 1, anda: e < 1 || (va > 0 && va < 1), brazos: h > 0.05 || t > en('tesoro', 0.2630), sorpresa: t < planchas, sonrisa: t >= planchas });
     if (h > 0) { const Y = lerp(cy - 10, cy - 38, h), w = 17; R.rect(cx + 7 - w, ri(Y) - 8, cx + 7 + w, ri(Y) + 8, K); for (let j = -7; j <= 7; j++) for (let i = -w + 1; i < w; i++) { const d = Math.hypot(i, j * 1.2), v = 0.5 - (i + j) * 0.012 + (Math.abs(d - 5) < 0.8 ? -0.3 : 0) + (Math.abs(i) > w - 4 && (j + 20) % 4 < 2 ? -0.25 : 0) + (Math.abs((i + j * 0.6 + 40 - (t * 40 % 90)) / 6) < 1 ? 0.4 : 0) + (by(i + 40, j + 40) - 0.5) * 0.2; px(cx + 7 + i, ri(Y) + j, v > 0.75 ? C.oroLL : v > 0.52 ? C.oroL : v > 0.3 ? C.oro : C.oroS); } } }
   // un soldado, a la derecha, se mide un collar; Bernal, a la izquierda, no cierra la boca
-  const s2 = su(t, en('tesoro', 0.1501), en('tesoro', 0.1877)); if (s2 > 0) { const x = lerp(196, 214, s2), c = act(EL.soldado2MZ, x, lerp(212, 163, s2), t, { dir: 1, anda: s2 < 1, sonrisa: true, brazos: t > en('tesoro', 0.2103) && t < en('tesoro', 0.2367), salto: bote(t, en('tesoro', 0.2367), 0.3, 4) + bote(t, en('tesoro', 0.2517), 0.3, 4) }); if (t > en('tesoro', 0.2028)) { const Y = lerp(c.cabeza[1] - 6, c.cabeza[1] + 13, su(t, en('tesoro', 0.2103), en('tesoro', 0.2291))); collar(x + 2, Y, x + 13, Y, 5); } }
+  const s2 = su(t, en('tesoro', 0.1501), en('tesoro', 0.1877)); if (s2 > 0) { const x = lerp(196, 206, s2), c = act(EL.soldado2MZ, x, lerp(212, 163, s2), t, { dir: 1, anda: s2 < 1, sonrisa: true, brazos: t > en('tesoro', 0.2103) && t < en('tesoro', 0.2367), salto: bote(t, en('tesoro', 0.2367), 0.3, 4) + bote(t, en('tesoro', 0.2517), 0.3, 4) }); if (t > en('tesoro', 0.2028)) { const Y = lerp(c.cabeza[1] - 6, c.cabeza[1] + 13, su(t, en('tesoro', 0.2103), en('tesoro', 0.2291))); collar(x + 2, Y, x + 13, Y, 5); } }
   const b = su(t, en('tesoro', 0.1614), en('tesoro', 0.2028)); if (b > 0) act(EL.bernalMZ, lerp(112, 104, b), lerp(216, 166, b), t, { dir: t > en('tesoro', 0.2404) ? 1 : -1, anda: b < 1, sorpresa: true, salto: bote(t, en('tesoro', 0.2065), 0.3, 3) });
-  // Atom entra corriendo y se tira de cabeza al cofre abierto: solo se le ven los pies, pataleando
-  const q = su(t, en('tesoro', 0.2404), clavado), z = lin(t, clavado, en('tesoro', 0.3025));
-  if (q > 0 && z === 0) atom(lerp(134, 126, q), lerp(214, 146, q), t, { dir: -1, pose: 'camina', cara: 'sonrisa' });
-  else if (z > 0) { atomGirado(lerp(126, 90, z), z < 1 ? lerp(136, 116, z) - Math.sin(z * Math.PI) * 26 : 115.5 + Math.sin(t * 14), t, -z * Math.PI + (z < 1 ? 0 : Math.sin(t * 11) * 0.3), z < 1 ? 180 : 114); const v = lin(t, clavado, en('tesoro', 0.3157)); sombrero(lerp(126, 107, v), lerp(128, 114, v) - Math.sin(v * Math.PI) * 34, 1, v * 6.2832); }
-  { const f = (t - en('tesoro', 0.3006)) / 0.75; if (f > 0 && f < 1) for (let k = 0; k < 26; k++) { const an = -0.3 - hs(k, 1, 71) * 2.5, l = (18 + hs(k, 2, 71) * 30) * f, X = 90 + Math.cos(an) * l, Y = 115 + Math.sin(an) * l * 1.3 + 60 * f * f, r = 1 + (k % 2); R.disco(X, Y, r + 0.7, K); R.disco(X, Y, r, k % 4 === 0 ? C.jade : k % 2 ? C.oroL : C.oro); } }
   T.tesoroDelante(R, t, O);
+  // GAG: en primer término, Atom entra de un salto y se clava de cabeza en la copa grande; solo se le ven los pies, pataleando
+  const z = lin(t, brinca12, clavado), hunde = lin(t, clavado, clavado + 0.12), fuera = t - clavado;
+  if (z > 0 && hunde < 1) atomGirado(lerp(202, BOCA[0], z), lerp(204, 138, z) - Math.sin(z * Math.PI) * 74 + hunde * 30, t, Math.PI * suave(z), z < 0.8 ? 180 : BOCA[1]);
+  if (hunde >= 1) { const cede = lin(t, en('tesoro', 0.3230), en('tesoro', 0.3420)); piesArriba(BOCA[0], BOCA[1] + 1 + ri(Math.abs(Math.sin(t * 9)) * 2), t, 21, Math.min(1, 0.6 + (fuera - 0.12) * 3) * (1 - cede * 0.12)); }
+  // el borde de la copa, por delante de las piernas
+  if (hunde > 0) { for (let i = -12; i <= 12; i++) { const y = BOCA[1] + 1 + Math.round(Math.sqrt(Math.max(0, 1 - (i / 12.5) ** 2)) * 1.4); px(BOCA[0] + i, y, C.oroL); px(BOCA[0] + i, y + 1, i % 5 ? C.oro : C.oroLL); } }
+  // el sombrero se le queda en el aire y baja planeando hasta el suelo
+  if (z > 0) { const v = lin(t, brinca12 + 0.15, clavado + 0.7); if (v <= 0) sombrero(lerp(202, BOCA[0], z), lerp(204, 138, z) - Math.sin(z * Math.PI) * 74 - 9, 2); else sombrero(lerp(217, 236, v) + Math.sin(v * 9) * 10 * (1 - v), lerp(125, 173, v) - Math.sin(Math.sqrt(v) * Math.PI) * 52, 2, Math.sin(v * 9 + 1.5) * 0.45 * (1 - v)); }
+  // las cuentas que saltan: muchas al clavarse y unas pocas con cada patada
+  const cuenta = (X, Y, k) => { const r = 1 + (k % 2); R.disco(X, Y, r + 0.7, K); R.disco(X, Y, r, k % 4 === 0 ? C.jade : k % 2 ? C.oroL : C.oro); };
+  { const f = fuera / 0.8; if (f > 0 && f < 1) for (let k = 0; k < 30; k++) { const an = -0.35 - hs(k, 1, 71) * 2.45, l = (22 + hs(k, 2, 71) * 40) * f; cuenta(BOCA[0] + Math.cos(an) * l, BOCA[1] + Math.sin(an) * l * 1.35 + 74 * f * f, k); } }
+  if (fuera > 0.5) for (let k = 0; k < 8; k++) { const q = (fuera * 1.5 + k / 8) % 1, d = k % 2 ? 1 : -1; cuenta(BOCA[0] + d * (8 + q * (10 + hs(k, 5, 71) * 12)), BOCA[1] - Math.sin(q * Math.PI) * (14 + hs(k, 6, 71) * 14) + q * 8, k); }
 };
 
 // ── 13 · Bernal se asoma ──
@@ -412,7 +427,7 @@ const p16 = (t) => {
 const efectos = [[1.5, 'publico'], [saluda, 'campana'], [cae + 0.15, 'golpecito'], [cae + 0.5, 'toc'], [P2 + 0.2, 'pasos'], [en('sol', 0.2857), 'toc'], [en('sol', 0.3219), 'toc'], [miles + 0.2, 'publico'], [en('sol', 0.3823), 'boing'],
   [P3 + 0.2, 'ola'], [da + 0.35, 'brillo'], [desdobla, 'papel'], [en('sol', 0.6277), 'cerrojo'], [tira, 'whoosh'], [en('sol', 0.7283), 'campana'], [encaja, 'brillo'], [suelta + 0.1, 'carro'], [salta, 'boing'], [plancha, 'sello'], [para, 'golpecito'], [despega, 'pop'], [seLoPone, 'boing'],
   [P6 + 0.2, 'pajaros'], [achis, 'chof'], [baja1, 'toc'], [baja2, 'toc'], [baja3, 'golpecito'], [golpes[0][0], 'toc'], [golpes[1][0], 'toc'], [golpes[2][0], 'golpecito'], [golpes[2][0] + 0.3, 'avalancha'], [golpes[3][0], 'golpecito'], [sola, 'brillo'], [en('pared', 0.7798), 'golpecito'],
-  [ultima, 'toc'], [en('pared', 0.8485), 'papel'], [en('pared', 0.8942), 'papel'], [van + 0.1, 'pasos'], [picos[0], 'toc'], [picos[1], 'toc'], [picos[2], 'golpecito'], [en('tesoro', 0.0597), 'avalancha'], [GOLPE, 'brillo'], [planchas + 0.2, 'whoosh'], [en('tesoro', 0.3006), 'avalancha'],
+  [ultima, 'toc'], [en('pared', 0.8485), 'papel'], [en('pared', 0.8942), 'papel'], [van + 0.1, 'pasos'], [picos[0], 'toc'], [picos[1], 'toc'], [picos[2], 'golpecito'], [en('tesoro', 0.0597), 'avalancha'], [GOLPE, 'brillo'], [planchas + 0.2, 'whoosh'], [brinca12 + 0.1, 'boing'], [clavado, 'avalancha'],
   [nombre, 'pop'], [resbala, 'golpecito'], [en('tesoro', 0.5209), 'burbujas'], [en('tesoro', 0.5416), 'lapiz'], [en('tesoro', 0.5943), 'lapiz'], [sale15, 'avalancha'], [en('tesoro', 0.7674), 'golpecito'], [en('tesoro', 0.8389), 'papel'], [seVa + 0.15, 'boing'], [silba, 'silbato'], [en('tesoro', 0.9744), 'boing']];
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10], [P11, p11], [P12, p12], [P13, p13], [P14, p14], [P15, p15], [P16, p16]],
   { cartela: '1519', efectos, año: (t) => ((t >= P10 && t < P11) || (t >= P14 && t < P15) ? null : 1519) });
