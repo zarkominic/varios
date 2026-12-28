@@ -21,7 +21,6 @@ capitulo(14, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(0,'las tuyas y las suyas',-.1); P(t,()=>c14_desdeDentro({cap:{lid:.1,mx:.75*Math.sin((tt-t)*2),my:-.5}}),[480,200,960],[530,230,860]); S(t+.4,'latido',{n:2,g:.5}); }
   { const t=en(0,'Y debajo de la mesa'); P(t,()=>{ const k=sv2(c01((tt-t-.3)/1.5)); return agujero({mx:li(.3,0,k),my:li(.3,.95,k),lr:li(760,680,k)}) },[420,200,1180],[540,430,860]); S(t+2.2,'latido',{n:1}); }
   // p1 · lo primero es el aire
-  { const t=fin(0,.35); if(ini(1)-t>1.25){ P(t,()=>{ const u=tt-t; return T({foco:[980,-420,620]},D=>cap(D,930,-8,2.33,{...Y,lid:u<1.3?.04:.3,susto:u<1.3,mx:.7,my:.2,gira:4,br:[[104,28],[76,28]]})) },[660,-800,800],[700,-775,720]); S(t+.9,'gota',{lejos:.5}); S(t+1.4,'latido',{n:2,g:.6}); } }
   { const t=ini(1,-.05); P(t,()=>{ const u=tt-t,q=.5+.5*Math.sin(u*7); return c14_desdeDentro({q:3.95+.1*q,aprieta:1,cap:{lid:.72,grita:.1+.1*q,gira:6*Math.sin(u*3.5)},tiembla:.12}) },[400,170,1120],[460,200,1000]); S(t+.1,'crujido',{dur:.6}); S(t+1,'roce',{dur:.4}); }
   { const t=en(1,'y las demás tablas'); P(t,()=>T({pala:null,luces:[[[[0,'#fff0d2'],[.35,'#d8ae8c'],[.7,'#75607a'],[1,'#2a2448']],2860,-480,1500]],post:D=>{ NO(D); c14_empuja(D,tt-t) }},D=>c14_tumba(D,X0-60,{lid:.24,mx:.9,my:-.6,cab:-4})),[1900,-960,1700],[2060,-890,1480]); S(t+.3,'tierra',{dur:.8,g:.5}); S(t+1.3,'crujido',{dur:.7}); }
   { const t=en(1,'así que si las arrancas'); P(t,hoja(D=>c14_encima(D,t,en(1,'se le viene',-.05))),[60,30,1800],[120,60,1680]); S(t,'papel'); S(t+.4,'lapiz'); S(en(1,'se le viene'),'tierra',{dur:.8}); }
@@ -60,7 +59,6 @@ capitulo(14, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=fin(3,.35); P(t,()=>{ const u=tt-t; return G2({luces:[[[[0,'#f6d9b0'],[.3,'#a98a86'],[.7,'#4b4164'],[1,'#1f1b38']],900,-420,900]]},D=>c14_gira(D,(u-u*u*.17)*1.4,{lid:.74,tor:10,cab:20})) },[300,-920,1500],[340,-900,1420]); S(t,'manivela',{vueltas:.5,dur:2,g:.7}); }
   // p4 · alguien tose
   const NEG=(o,g)=>G2({...o},g);
-  { const t=fin(3,3.1); if(ini(4)-t>1.25){ P(t,()=>{ const u=tt-t,q=c01(u/2); return manivelaC({...YC,sinCuenta:1,izq:1,a:1.1*(q-q*q*.5),aspas:90*(q-q*q*.5),aire:.12*(1-q),foco:[860,680,640]}) },[360,250,1180],[430,310,1060]); S(t+.9,'crujido',{dur:.4,g:.5}); } }
   { const t=ini(4,-.12); P(t,()=>{ const k=sv2(c01((tt-t-.7)/1.1)); return G2({luces:[[[[0,insMez('#f6d9b0','#cfae98',k)],[.35,'#8f7680'],[.75,'#3d3558'],[1,'#17142c']],980,-470,760]]},D=>c14_gira(D,-1.57,{lid:li(.7,1,k),apoya:k})) },[560,-790,960],[620,-740,820]); S(t+1.6,'golpecito',{g:.5}); S(t+1.9,'respira',{dur:1}); }
   { const t=en(4,'sin dar vueltas',-.1); P(t,()=>G2({somS:1,vent:0,luces:[[[[0,'#cdb09c'],[.16,'#84707e'],[.4,'#433b60'],[1,'#211d3c']],980,-450,2700]]},D=>c14_gira(D,-1.57,{lid:1,apoya:1})),[-150,-1830,4500],[60,-1620,4100]); S(t+1,'gota',{lejos:.6}); S(t+2.1,'respira',{dur:1,g:.4}); }
   { const t=en(4,'Y en ese silencio'), z=en(4,'tose',-.02); P(t,()=>G2({vib:tt>z&&tt<z+.5?1.6:0,vent:0,luces:[[[[0,'#4a4260'],[.5,'#262140'],[1,'#0c0a18']],2500,-330,1100]],post:D=>c14_vuelve(D,tt-z,1)}),[2080,-680,1240],[1960,-690,1240]); S(z,'tos',{lejos:.45}); }
