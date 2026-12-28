@@ -10,6 +10,12 @@
    - Subtítulos: SRT en español y en inglés, con la norma de siempre.
    - **No se empieza hasta entregar el episodio 63.**
 
+5. **El patrón manda en todas las historias** (28/12/2026: «Siempre basándonos en el estilo del que tiene éxito en el canal»). La vara
+   es el vídeo del espectacular (1,1 M). Antes de enseñar un guion se repasa contra la tabla de abajo y contra sus tres momentos más
+   fuertes: la paradoja (lo que te salva es lo que te falta), alguien lejos que contesta, y el sacrificio seguido de un revés.
+   Se evitan sus tres más flojos: tramos sin peligro. No se copian sus frases sueltas (lo rechazó el usuario el 25/12/2026).
+   En pantalla caben tres etiquetas si la tercera es MUERTOS, como en la referencia; suben y bajan, y nada más.
+
 ## El patrón de la referencia y qué hacemos con cada cosa
 
 | Referencia (Saw, 40:39, 1,1 M) | Aquí |

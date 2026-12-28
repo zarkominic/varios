@@ -26,3 +26,16 @@
 2. Me mordieron el día 1. Hay páginas que yo no escribí.
 3. Mi camión de helados no se calla. Los zombis lo siguen.
 4. Subo el puente y nadie pasa. Hoy uno me ha saludado.
+
+## Decisión (28/12/2026)
+
+- El usuario: «Ok unidos. Y el tercer video de un desastre natural o de una invasion aliengiena». Los temas 2 y 1 van en un solo vídeo:
+  `02-mordido-guion.md`.
+
+## Tercer vídeo: datos (búsquedas en YouTube del 28/12/2026; favorecen lo más visto)
+
+- **Extraterrestres, español:** Primeros, 84.061 (39:48); «210 días de invasión alienígena», 5.228 (1:06:45).
+  Inglés: Undead Survived, 34.585 (16:21); otros, 56, 241 y 395.
+- **Calor:** «Boiling Point: 52 Days», 874.873 (43:31, inglés). **Asteroide:** 298.220, 40.001, 16.232, 6.224.
+- **Inundación:** 104.025; velero, 60.205 en 2 días; 27.589; 1.062. **Volcán:** 97.604 y 122. **Tsunami:** 69.052. **Tormenta solar:** 33.355, 35, 33.
+- Sin resultados de 15 minutos o más: terremoto y tornado.
