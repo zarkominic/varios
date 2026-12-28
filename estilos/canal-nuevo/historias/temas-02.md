@@ -13,3 +13,16 @@
 3. 60 °C afuera. Vivo en una fábrica de hielo (30 días).
 4. El sol no salió. Enciendo el faro y alguien contesta.
 5. El agua sube un piso al día. El ascensor sigue subiendo.
+
+## El usuario pide «Algo de zombies» (28/12/2026): 26 búsquedas más
+
+- [Seguro] Suben la casa que se mueve y el papel raro: paciente cero 2.868.093 (6qIJI38aTmE), camión 717.339 en 1 día (PBX6Xk5hVxY),
+  caravana 654.189 (Q3jwbXHu-P8), soldado del puente 643.640 (YD6g0b6WLFg).
+- [Seguro] Se gastan «construí un refugio en X» (valla 1.120.464; silo 25.425; presa 5.010) y, en español, «día 1 al 100» (hotel 8.377).
+- Ya existen: deshielo, «Mi pueblo está lleno de zombis congelados y quedan 30 días para el deshielo» (El Superviviente, 532 en 4 días);
+  mordido el día 1 (Days Survived TV, 4.405); camión de helados seguido por muertos (Beyond Day One, 30). Puente levadizo con operador: no sale ninguno.
+
+1. (recomendado) Zombis congelados en mi calle. Mi horno los despierta.
+2. Me mordieron el día 1. Hay páginas que yo no escribí.
+3. Mi camión de helados no se calla. Los zombis lo siguen.
+4. Subo el puente y nadie pasa. Hoy uno me ha saludado.
