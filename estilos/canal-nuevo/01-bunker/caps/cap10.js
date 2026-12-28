@@ -13,7 +13,7 @@ capitulo(10, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(0,'Hacia el lado'), z=en(0,'te faltan cuatro',.2); P(t,()=>tizaC({...YC,que:'mapa',k:.62+.38*c01((tt-t)/(z-t))}),[420,330,1240],[540,330,1300]); S(t+.1,'tiza',{dur:1.8}); S(t+2.5,'tiza',{dur:.8}); }
   { const t=en(0,'te faltan cuatro'); P(t,()=>mundo({...A,vec:0,t2:1,resto2:1,luces:ceniza(),extra:D=>c10_mapa(D,1),post:D=>{ nevada(D,tt); c10_cota(D,1330,-245,2940,-245,'4 m',c01((tt-t)/.6)); c10_cota(D,1545,-800,2230,-1365,'2 m',c01((tt-t-.25)/.6)) }}),[-120,-2150,3900],[120,-2060,3600]); S(t+.05,'tiza',{dur:.6}); S(t+.6,'viento',{dur:1.6}); }
   { const t=en(0,'Borras el mapa'); P(t,()=>tizaC({...YC,que:'mapa',borra:.04+.96*c01((tt-t)/.85)}),[60,60,1720],[60,60,1720]); S(t,'roce',{dur:.8,ritmo:3}); }
-  { const t=en(0,'lo dibujas otra vez'), z=en(0,'y sigue siendo'); P(t,()=>tizaC({...YC,que:'mapa',k:.66+.3*c01((tt-t)/(z-t))}),[620,420,1080],[700,440,980]); S(t+.1,'tiza',{dur:1.5}); }
+  { const t=en(0,'lo dibujas otra vez',.3), z=en(0,'y sigue siendo'); P(t,()=>tizaC({...YC,que:'mapa',k:.66+.3*c01((tt-t)/(z-t))}),[620,420,1080],[700,440,980]); S(t+.1,'tiza',{dur:1.5}); }
   { const t=en(0,'y sigue siendo'); P(t,()=>mundo({...A,foco:[720,-560,560],extra:D=>c10_mapa(D,1),gente:D=>cap(D,800,-8,2.33,{...Y,lid:.52,mx:tt>t+1.1?.05:-.9,my:tt>t+1.1?.1:.4,gira:tt>t+1.1?0:-5,br:[[104,28],[76,28]]})}),[330,-780,760],[345,-775,730]); S(t+1.15,'gota'); }
   // p1 · que las cuentas te den la razón
   { const t=ini(1,-.12); P(t,hoja(D=>c10_cuentas(D,t)),[60,30,1800],[140,70,1640]); S(t,'papel'); [.05,.62,1.22,1.75].forEach(x=>S(t+x,'lapiz')); }
