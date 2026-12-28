@@ -6,7 +6,7 @@
 4. **Aprobado producir la historia 1 entera** (28/12/2026): «Sigue el patrón de narración e historia del canal que analizamos? Si sí, haz el
    vídeo completo con voz principal español y siguiendo los estándares de audio y subtítulos.. hazlo al terminar el 63».
    - Voz principal en español (ZONOS3 `Rodrigo_es_M_1`, la de la prueba); el inglés, de pista extra.
-   - Audio: los estándares de ASK Atom (−14 LUFS, mezcla «B», música apartada por la voz, efectos sincronizados).
+   - Audio: los estándares de ASK Atom (−14 LUFS, mezcla «G», la de ASK Atom desde el 54, música apartada por la voz, efectos sincronizados).
    - Subtítulos: SRT en español y en inglés, con la norma de siempre.
    - **No se empieza hasta entregar el episodio 63.**
 
