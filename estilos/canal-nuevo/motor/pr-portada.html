@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><style>@font-face{font-family:Cav;font-weight:700;src:url(vendor/caveat-latin-700-normal.woff2)}</style><canvas id="c"></canvas><script src="vendor/rough.js"></script><script src="motor.js"></script><script src="figuras.js"></script><script src="personajes.js"></script><script src="viejo-bunker.js"></script><script src="viejo-dia1.js"></script><script src="mundo.js"></script><script src="insertos.js"></script>
 <script>escala(1);window.FIN=9;
-// la portada: t = 0 «14 DÍAS» · 1 «TOC TOC TOC» · 2 sin texto. 1920×1080; se guarda a 1280×720
+// la portada: t = 0 «14 DÍAS» · 1 «TOC TOC TOC» · 2 sin texto · 3 «14 DAYS». 1920×1080; se guarda a 1280×720
 const rot=(x,y,q,s,g,c='#fff6df')=>{ C.save(); C.translate(x,y); C.rotate(g*Math.PI/180); C.font=`700 ${s}px Cav`; C.lineJoin='round'; C.strokeStyle='#120d14'; C.lineWidth=s*.2; C.strokeText(q,0,0); C.fillStyle=c; C.fillText(q,0,0); C.lineWidth=s*.022; C.strokeStyle=c; C.strokeText(q,0,0); C.restore() };
 const ojo0=ojo; window.ojo=(D,x,y,r,o)=>ojo0(D,x+(x<0?-2:2),y+2.5,r*1.42,o);   // solo en la portada: los ojos, más abiertos
 window.pinta1=t=>{ const ver=Math.floor(t); tt=3.3; _id=0; C.setTransform(1,0,0,1,0,0);
@@ -22,6 +22,6 @@ window.pinta1=t=>{ const ver=Math.floor(t); tt=3.3; _id=0; C.setTransform(1,0,0,
   D.gros=1.1; cap(D,500,2230,7.1,{susto:1,lid:0,mx:1,my:.1,gira:-5,sudor:1,ropa:'camiseta',br:[[104,28],null]});
   C.save(); C.globalCompositeOperation='screen'; const g=C.createRadialGradient(760,560,80,760,560,900); g.addColorStop(0,'rgba(255,196,110,.26)'); g.addColorStop(1,'rgba(255,196,110,0)'); C.fillStyle=g; C.fillRect(0,0,1920,1080); C.restore();
   C.save(); C.globalCompositeOperation='multiply'; const h=C.createRadialGradient(820,540,520,900,540,1250); h.addColorStop(0,'#fff'); h.addColorStop(1,'#4a3f66'); C.fillStyle=h; C.fillRect(0,0,1920,1080); C.restore();
-  if(ver===0){ rot(1035,232,'14 DÍAS',262,-4,'#ffd84a') } if(ver===1){ rot(1010,205,'TOC',205,-7,'#ffd84a'); rot(1300,250,'TOC',205,3,'#ffd84a'); rot(1590,205,'TOC',205,-4,'#ffd84a') }
+  if(ver===0||ver===3){ rot(1050,262,ver?'14 DAYS':'14 DÍAS',ver?240:246,-4,'#ffd84a') } if(ver===1){ rot(1010,205,'TOC',205,-7,'#ffd84a'); rot(1300,250,'TOC',205,3,'#ffd84a'); rot(1590,205,'TOC',205,-4,'#ffd84a') }
   grano(.1) };
 document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{document.title='listo'});</script>

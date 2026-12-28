@@ -12,7 +12,23 @@ Te pasaste dos años cavando un búnker en el jardín. Es para una persona: una 
 Una historia de supervivencia contada día a día: el aire, el agua, las latas sin abrelatas, un túnel hecho con un cucharón y una partida de tres en raya con alguien a quien no puedes ver.
 
 CAPÍTULOS
-{CAPITULOS_ES}
+0:00 Tres golpes
+0:14 Día 1: La sirena
+3:00 Día 1: Veintiocho latas
+5:32 Día 1: La manivela
+7:49 Día 2: Detrás solo hay tierra
+10:05 Día 2: El charco
+12:47 Día 3: Cuatro minutos
+15:37 Día 4: La puerta
+17:53 Día 5: Tres en raya
+20:25 Día 6: El sombrero
+22:49 Día 7: Dos metros o cuatro
+24:58 Día 8: Cuatro metros
+27:06 Día 9: El barro
+29:20 Día 10: Te toca a ti
+31:14 Día 11: Las tablas
+33:34 Día 12: Somos dos
+36:32 Día 14: La calle
 
 ¿QUÉ ES VERDAD?
 La historia y los personajes son inventados. Lo que hacen para sobrevivir sale de guías reales, contado de forma aproximada:
@@ -39,7 +55,23 @@ You spent two years digging a bunker in your backyard. It's built for one person
 A survival story told day by day: the air, the water, cans with no can opener, a tunnel dug with a ladle, and a game of tic-tac-toe with someone you can't see.
 
 CHAPTERS
-{CAPITULOS_EN}
+0:00 Three Knocks
+0:14 Day 1: The Siren
+3:00 Day 1: Twenty-Eight Cans
+5:32 Day 1: The Crank
+7:49 Day 2: Nothing But Dirt
+10:05 Day 2: The Puddle
+12:47 Day 3: Four Minutes
+15:37 Day 4: The Door
+17:53 Day 5: Tic-Tac-Toe
+20:25 Day 6: The Hat
+22:49 Day 7: Two Meters or Four
+24:58 Day 8: Four Meters
+27:06 Day 9: The Mud
+29:20 Day 10: Your Turn
+31:14 Day 11: The Boards
+33:34 Day 12: Two of Us
+36:32 Day 14: The Street
 
 WHAT'S TRUE?
 The story and the characters are made up. What they do to survive comes from real guides, told in round numbers:
