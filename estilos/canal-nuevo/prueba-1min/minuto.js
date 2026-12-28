@@ -8,7 +8,7 @@ const rotulo=(dia,sitio,ag,la,t0,t1,o={})=>{ if(tt<t0||tt>t1)return ''; const q=
 const papel=(f)=>()=>{ X=null; const D=pagina(); f(D); return cierra(D) };
 window.planos=T=>{ const g=T.golpes, A=T.a, B=T.b, a=x=>A+x, b=x=>B+x, L=[]; const P=(t,f,c0,c1)=>L.push({t,f,c0:c0??[0,0,1920],c1:c1??c0??[0,0,1920]});
   // ── el gancho, la noche del día 2
-  P(0,()=>{TIN=true;X={dibuja:1,latas:24,notas:D=>{ escribe(D,600,140,112,'Día 2',D.T,-2,.1,.4); if(tt>.5)trazo(D,'M602 162Q700 150 840 154',6,R,.5,.3); escribe(D,900,112,58,'Búnker para 1.',D.T,-1.5,1.9,.55); }};const h=jardin();TIN=false;return h},[0,0,1920],[60,40,1800]);
+  P(0,()=>{TIN=true;X={dibuja:1,latas:24,notas:D=>{ escribe(D,600,140,112,'Día 2',D.T,-2,-.15,.4); if(tt>.3)trazo(D,'M602 162Q700 150 840 154',6,R,.3,.3); escribe(D,900,112,58,'Búnker para 1.',D.T,-1.5,1.5,.6); }};const h=jardin();TIN=false;return h},[0,0,1920],[60,40,1800]);
   P(T.luz,()=>{ const k=(tt-T.luz)/.7; X={dibuja:1,latas:24}; let h=''; if(k<1){TIN=true;h=jardin()} TIN=false; X={latas:24}; const c=jardin(),r=1500*sv2(c01(k)); return k<1?h+`<clipPath id="fl"><circle cx="880" cy="620" r="${r}"/></clipPath><g clip-path="url(#fl)">${c}</g><circle cx="880" cy="620" r="${r}" fill="none" stroke="#ffe2a0" stroke-width="${30*(1-k)+4}" opacity="${.7*(1-k)}"/>`:c },[60,40,1800],[600,470,620]);
   P(T.mesa,()=>{X={reparte:T.mesa};return mesa()},[0,0,1920],[60,30,1800]);
   P(T.latas,()=>{X={reparte:T.mesa};return mesa()},[60,600,840],[90,650,760]);

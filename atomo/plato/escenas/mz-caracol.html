@@ -10,8 +10,9 @@
 <canvas id="lienzo"></canvas>
 <script type="module">
 // MZ-CARACOL (frase 20). Siete planos (barra: 1990; 2021 desde «In 2021»):
-//  1. la yema de un dedo: el caracol sale de la concha en «snail» y camina hasta la uña; Atom, pequeñito, lo mide y le pone la medida
-//     encima de la uña: es igual («fingernail»);
+//  1. la bióloga, junto al estanque, enseña el caracolito en la punta del índice: es enano; Atom, de luciérnaga, baja con la lupa y por el
+//     cristal se ve enorme: saca los cuernos («snail») y echa a andar; la lupa se aparta y se posa en la laja («fingernail»): vuelve a ser
+//     enano, y ella sonríe orgullosa;
 //  2. GAG 5: el caracol cruza la manguera despacísimo; Atom, con el pie en el aire sobre el pedal, tiembla; le cae una gota de sudor y
 //     todos se quedan helados;
 //  3. la bióloga le enseña el papel a Child; en «cost» empiezan a caer fajos sobre el cofre y suben hasta más arriba de su sombrero;
@@ -61,16 +62,12 @@ const s = (x) => en('caracol', (x - 0.2) / 32.941);
 const P2 = s(4.37), P3 = s(7.9), P4 = s(13.0), P5 = s(18.0), P6 = s(23.5), P7 = s(29.5);
 
 // ── 1 · del tamaño de una uña ──
-// la medida: una regla de latón con dos topes, de ancho w, inclinada como el dedo
-const LATON = H('#6a3e10', '#c8862a', '#f8d060', '#fff4b8');
-const medida = (x, y, w, an, u = 1) => { const c = Math.cos(an), q = Math.sin(an), P = (a, b) => [x + a * c - b * q, y + a * q + b * c]; for (const bo of [1, 0]) { for (let a = -w / 2 * u; a <= w / 2 * u; a += 0.5) for (let b = -bo; b <= 2 + bo; b++) { const [X, Y] = P(a, b); pon(X, Y, bo ? K : LATON[b === 0 ? 3 : b === 1 ? 2 : 1]); } for (const e of [-1, 1]) for (let b = -1 - bo; b <= 9 + bo; b++) for (let a = -1 - bo; a <= 1 + bo; a++) { const [X, Y] = P(e * w / 2 * u + a, b); pon(X, Y, bo ? K : LATON[a < 0 ? 3 : a > 0 ? 1 : 2]); } } };
+const POSA = s(3.05);
 const p1 = (t) => {
-  const sale = su(t, s(0.7), s(1.75)), av = su(t, s(1.9), s(3.6)), g = T.inserto(R, t, { encuadre: 'caracol', sale, avanza: av });
-  // Atom, pequeño, con su medida: se la pone al caracol y luego a la uña
-  const lle = su(t, s(1.0), s(1.9)), pa = su(t, s(2.55), s(3.05)), An = -0.22, U = g.una, cx = g.concha?.[0] ?? g.caracol[0], cy = (g.concha?.[1] ?? g.caracol[1]) - 24;
-  const mx = lerp(cx + 8, U[0], pa), my = lerp(cy, U[1] - 21, pa) - bum(t, s(2.55), 0.5) * 12, x0 = lerp(330, mx, lle), y0 = lerp(40, my, lle), enc = t > s(3.05);
-  medida(x0, y0, 47, An, 1); if (enc) { const q = li(t, s(3.05), s(3.6)); if (q < 1) { chispa(U[0] - 23, U[1] - 8, 5 * (1 - q)); chispa(U[0] + 23, U[1] - 18, 5 * (1 - q)); } }
-  T.AT.luciernaga(R, x0 + 2, y0 - 14 + Math.sin(t * 4) * 1.5, t, { dir: -1, cara: enc ? 'guino' : t > s(1.6) ? 'sonrisa' : 'normal', brillo: 0.8 });
+  // el caracolito, enano, en la punta del dedo; Atom baja con la lupa y por el cristal se asoma, enorme, y echa a andar; con «fingernail» la lupa se aparta y se posa en la laja («golpecito»): vuelve a ser enano
+  const posa = li(t, s(2.6), POSA), listo = t > POSA, g = T.inserto(R, t, { encuadre: 'caracol', sale: su(t, s(1.0), s(1.75)), avanza: li(t, s(1.75), s(2.9)), lupa: su(t, s(0.55), s(1.2)), posa, quien: { sonrisa: t > s(2.55), sorpresa: t > s(1.6) && t < s(1.95) } });
+  if (listo) { const q = li(t, POSA, POSA + 0.5); if (q < 1) { chispa(g.lupa[0] - 20, 143, 5 * (1 - q)); chispa(g.lupa[0] + 22, 143, 5 * (1 - q)); } }
+  T.AT.luciernaga(R, g.mango[0] + 5, g.mango[1] - 5 + Math.sin(t * 4) * (listo ? 1.5 : 0.6), t, { dir: -1, cara: listo ? 'guino' : t > s(1.6) ? 'sonrisa' : 'normal', brillo: 0.8 });
 };
 
 // ── 2 · la manguera ──
@@ -164,7 +161,7 @@ const p7 = (t) => {
 
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7]], {
   año: (t) => (t < P5 ? 1990 : 2021),
-  efectos: [[s(1.6), 'pop'], [s(3.05), 'golpecito'],
+  efectos: [[s(1.6), 'pop'], [POSA, 'golpecito'],
     [s(5.75) + 0.42, 'chof'], [s(8.4), 'papel'], [s(9.95), 'toc'], [s(10.65), 'toc'], [s(11.35), 'toc'], [s(11.85), 'papel'],
     [s(16.25), 'golpecito'], [s(16.73), 'chof'], [s(16.95), 'brillo'],
     [s(19.4), 'tic'], [s(20.4), 'tic'], [s(21.64), 'brillo'],

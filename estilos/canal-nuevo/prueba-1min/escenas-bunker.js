@@ -7,7 +7,7 @@ const espiral=()=>{let h='';for(let y=60;y<1080;y+=96)h+=`<circle cx="34" cy="${
 const lineas=()=>{let h='';for(let y=94;y<1080;y+=58)h+=`<path d="M0 ${y}H1920" stroke="#8a9aa3" stroke-width="1.5" opacity=".32"/>`;return h};
 
 const CN={}, abre=(D,n,t0,dur)=>{ if(D.tinta&&X&&X.dibuja)D.sec={n:0,nom:n,t0,dur,N:CN[n]||1e9} }, fin=D=>{ if(D.sec){CN[D.sec.nom]=D.sec.n;D.sec=null} };
-const golpe=()=>{ if(!X||!X.golpes)return 0; let g=0; for(const q of X.golpes){const d=tt-q;if(d>=0&&d<.5)g=Math.max(g,Math.exp(-d*9))} return g }, trasGolpe=()=>X&&X.golpes&&tt>=X.golpes[0]+.22;
+const golpe=()=>{ if(!X||!X.golpes)return 0; let g=0; for(const q of X.golpes){const d=tt-q;if(d>=0&&d<.5)g=Math.max(g,Math.exp(-d*9))} return g }, trasGolpe=()=>X&&X.golpes&&tt>=X.golpes[0]+.06;
 const GR='#8f897b', GR2='#6f6a62', TI='#5b4032';
 function tubo(D,x,y0,y1,m=1,f='#8d938f'){ const h=y0; D.v(`M${x-11} ${y1}V${h+52}a${41} ${41} 0 0 ${m>0?1:0} ${m*82} 0v24h${-m*22}v-22a19 19 0 0 0 ${-m*38} 0V${y1}z`.replace(`M${x-11}`,`M${x-m*11}`),f,5,5,3) }
 function lata(D,x,y,c='#8c2f28',s=1){ D.v(rr(x-13*s,y-34*s,26*s,34*s,4*s),'#a8a398',3.6*s+.6,6*s,3*s); D.f(`M${x-12*s} ${y-26*s}h${24*s}v${17*s}h${-24*s}z`,c); D.l(`M${x-12*s} ${y-26*s}h${24*s}M${x-12*s} ${y-9*s}h${24*s}`,2*s+.4) }
@@ -18,7 +18,7 @@ function casa(D,x,f,te,luz){ // fachada con el tejado; ventanas rotas
 function jardin(){ const D=Pintor(TIN?'tinta':'color'),t=D.tinta,g=golpe(); D.rug=.8; D.gros=.56;
   if(t){ D.h+=`<rect width="1920" height="1080" fill="${D.papel}"/>`+lineas() } else { D.h+=`<defs><linearGradient id="cj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101c2a"/><stop offset=".2" stop-color="#2a4650"/><stop offset=".32" stop-color="#a06c47"/></linearGradient>${G('lj',[[0,'#f2e3b8',.5],[.4,'#f2e3b8',.12],[1,'#f2e3b8',0]],1020,96,330)}${G('lg',[[0,'#ffffff'],[.5,'#f3e6da'],[.85,'#8d7f9e'],[1,'#5f5580']],880,640,1150)}${G('cu1',[[0,'#ffd891'],[.4,'#c08a52'],[1,'#3b2c30']],930,610,430)}</defs><rect width="1920" height="1080" fill="url(#cj)"/><rect width="1920" height="600" fill="url(#lj)"/>`; D.k(1020,96,50,50,'#efe2bd'); D.k(1006,84,10,8,'#d8c89d'); D.k(1036,112,12,9,'#d8c89d'); let s=11; for(let i=0;i<70;i++){s=s*16807%2147483647;const x=s%1920;s=s*16807%2147483647;D.k(x,s%230,1.1+(s%3)*.5,1.1+(s%3)*.5,'#e6dcc0')} D.f('M0 400Q300 320 700 366T1320 344T1920 366V440H0z','#3d3a3c') }
   // todo a escala: 104 px = 1 m. La calle queda en y 400; el búnker se dibuja a 149 px = 1 m dentro de un grupo al 70 %
-  abre(D,'suelo',.1,1.3); D.v('M-30 400H1950V1110H-30z',t?'#cfa67c':TI,7,0,-20,.6); if(!t){D.f('M-30 500Q500 480 1000 504T1950 490V1110H-30z','#4a3329');D.f('M-30 820Q500 790 1000 822T1950 800V1110H-30z','#38272a')} D.l('M-30 500Q500 480 1000 504T1950 490M-30 820Q500 790 1000 822T1950 800',3);
+  abre(D,'suelo',-.75,.8); D.v('M-30 400H1950V1110H-30z',t?'#cfa67c':TI,7,0,-20,.6); if(!t){D.f('M-30 500Q500 480 1000 504T1950 490V1110H-30z','#4a3329');D.f('M-30 820Q500 790 1000 822T1950 800V1110H-30z','#38272a')} D.l('M-30 500Q500 480 1000 504T1950 490M-30 820Q500 790 1000 822T1950 800',3);
   {let s=5;for(let i=0;i<46;i++){s=s*16807%2147483647;const x=s%1920;s=s*16807%2147483647;const y=440+s%620,a=6+s%13;if((x>390&&x<1180&&y<800)||(x>1160&&x<1600&&y>540&&y<760))continue;D.p(el(x,y,a,a*.66),t?'#b9a58c':'#7a6353',3)}}
   // casas de verdad: puerta de 2 m, se salen del cuadro; valla de 1,8 m
   D.esc=.62; D.g('translate(-285 -180.8) scale(1.76)',()=>casa(D,40,'#b09a78','#5a3540')); D.g('translate(-1130 -180.8) scale(1.76)',()=>casa(D,1540,'#8fa09a','#3f4a5c')); D.esc=1;
@@ -26,13 +26,13 @@ function jardin(){ const D=Pintor(TIN?'tinta':'color'),t=D.tinta,g=golpe(); D.ru
   D.f('M-30 392Q300 384 620 391T1300 388T1950 391V409H-30z',t?'#e6dcc0':'#d6cba6'); D.l('M-30 392Q300 384 620 391T1300 388T1950 391',4); if(!t){let s=3;for(let i=0;i<60;i++){s=s*16807%2147483647;const x=s%1920;s=s*16807%2147483647;const y=(s%370+tt*22)%380;D.k(x+8*Math.sin(tt+i),y,1.8,1.8,'#d6cba6')}}
   D.h+='<g transform="translate(231 122.8) scale(.7)">'; D.esc=1.2;
   // hormigón de 24 cm, 90 cm de tierra encima; pozo de 85 cm con escalera, codo y puerta de acero
-  abre(D,'caja',1.1,1.7); D.v('M263 396H462V700H560V530H1300V930H263z',GR,8,18,8); D.f('M299 390H426V740H596V566H1264V894H299z',t?'#d8c39c':'#2f2830'); if(!t){D.f('M596 566H1264V894H596z','url(#cu1)');D.f('M426 740H596V894H426z','#4c3b38')} D.l('M299 396V894H1264V566H596V740H426V396',7); {let e='M332 402V884M393 402V884';for(let y=424;y<884;y+=45)e+=`M332 ${y}h61`;D.l(e,5,t?D.T:'#8d938f')} D.v(rr(246,366,232,30,7),'#59636f',7,8,8); D.k(362,381,8,8,'#c9a24a');
+  abre(D,'caja',-.15,1.25); D.v('M263 396H462V700H560V530H1300V930H263z',GR,8,18,8); D.f('M299 390H426V740H596V566H1264V894H299z',t?'#d8c39c':'#2f2830'); if(!t){D.f('M596 566H1264V894H596z','url(#cu1)');D.f('M426 740H596V894H426z','#4c3b38')} D.l('M299 396V894H1264V566H596V740H426V396',7); {let e='M332 402V884M393 402V884';for(let y=424;y<884;y+=45)e+=`M332 ${y}h61`;D.l(e,5,t?D.T:'#8d938f')} D.v(rr(246,366,232,30,7),'#59636f',7,8,8); D.k(362,381,8,8,'#c9a24a');
   tubo(D,1230,244,566,-1); tubo(D,1816,244,396,1,'#a08d78');
   // 28 latas de 12 cm en dos baldas, bidones, lámpara
   D.l('M616 640H852M616 712H852',6); for(let r=0;r<2;r++)for(let i=0;i<(X&&X.latas?X.latas/2:14);i++)lata(D,632+i*15.8,637+r*72,['#8c2f28','#3c5f5e','#b8762f','#5d6543'][(i*3+r)%4],.56); D.l('M912 566v20',3.4); D.k(912,598,11,14,'#ffefbf'); D.l(el(912,598,11,14),3);
   D.v(rr(1132,574,124,74,8),'#59636f',6,12,8); D.v(el(1218,611,26,26),'#3a3740',4.5,4,3); D.g(`rotate(${tt*140} 1218 611)`,()=>D.p('M1218 611q-16 -8 -8 -22q14 2 8 22q16 -8 22 4q-8 12 -22 -4q0 18 -14 18q-6 -14 14 -18z','#c9a24a',2.4)); D.l('M1146 592v38M1158 592v38M1170 592v38',4,t?D.T:'#cfc4a4'); D.l('M1150 648v26h-26v18',6);
   for(const x of[614,672])D.v(rr(x,820,50,72,8),'#4f7480',5.5,12,6); D.l('M624 842h30M682 842h30',3,t?D.T:'#cfd8d4');
-  abre(D,'gente',2.4,1.5); // catre de 2 m, mesa de 72 cm con la radio, y el capitán, de 1,72 m
+  abre(D,'gente',1.0,1.3); // catre de 2 m, mesa de 72 cm con la radio, y el capitán, de 1,72 m
   D.v(rr(946,836,308,24,8),'#8b8375',6,6,6); D.v('M942 856H1258V872H942z','#6e4c33',5,6,4); D.l('M958 872V892M1242 872V892',8); D.v('M1170 836q0 -28 34 -28h26q18 0 18 28z','#cfc4a4',5,8,5); D.v('M1050 836h112v28q-56 10 -112 0z','#7a4a45',5,8,5);
   D.v('M744 787H872V799H744z','#6e4c33',5,5,4); D.l('M756 799V892M860 799V892',7); D.v(rr(756,752,40,34,4),'#9a9a94',4.5,8,3); D.l('M762 761h26M762 770h26',2.4); D.l('M762 752l-8 -26',2.6); lata(D,818,787,'#8c2f28',.56); lata(D,836,787,'#b8762f',.56);
   const q=trasGolpe()?{mx:.95,my:0,lid:.05,susto:1}:null,re=sn(1.6)*1.4; D.f('M880 892q70 -10 140 0q-70 10 -140 0z',t?'#b79f78':'#241a22');

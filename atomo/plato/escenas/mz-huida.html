@@ -30,7 +30,8 @@
 //     una más grande que él y se le doblan las rodillas;
 // 10. la mano de Moctezuma baja la cuenta de jade por su cordón hasta el cojín; en «worth two loads» el jade se enciende y las
 //     dos cargas de oro se apagan;
-// 11. las cuatro piedritas verdes, una por palabra, pasan de la palma al algodón, y un golpecito encima.
+// 11. Bernal, en el cuarto del oro, mira de reojo a los lados y se mete por el cuello de la armadura las cuatro piedritas verdes, una por palabra;
+//     cada una se queda brillando debajo del algodón; dos palmaditas encima y a disimular.
 import * as T from '/atomo/plato/escenas/mz-comun.js';
 import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
 import { figura } from '/atomo/plato/escenas/mini-chibi.js';
@@ -299,9 +300,12 @@ const p10 = (t) => {
 };
 
 // ── 11 ── las cuatro piedritas
+const METE = [55.2, 55.7, 56.2, 56.7].map(b), PALMAS = [57.24, 57.5].map(b);
 const p11 = (t) => {
-  const g = tramo(t, b(54.12), b(57.35)); T.inserto(R, t, { encuadre: 'piedras', guarda: g });
-  for (const [k, t0] of [[0, 57.3], [1, 57.36], [2, 57.42], [3, 57.48]]) destello([190, 226, 188, 224][k], [116, 116, 142, 138][k], t, b(t0), 6, C.jadeL);
+  // mira de reojo a los lados; cada piedrita tarda medio segundo del paño al cuello de la armadura, y cae dentro justo en su «pop»; al final, dos palmaditas y a silbar
+  const pal = PALMAS.map((p) => tramo(t, p - 0.1, p + 0.12)).find((u) => u > 0 && u < 1) ?? 0, mira = t < b(54.5) ? -1 : t < b(54.78) ? 1 : t < b(55.24) ? -1 : t < b(55.42) ? 1 : t < b(56.22) ? -1 : t < b(56.4) ? 1 : t < b(56.8) ? -1 : t < b(57.08) ? 1 : -1;
+  const g = T.inserto(R, t, { encuadre: 'piedras', guarda: METE.map((p) => tramo(t, p - 0.42, p + 0.07)), palmada: pal, baja: tramo(t, METE[3] + 0.1, METE[3] + 0.4), suelta: tramo(t, PALMAS[1] + 0.14, PALMAS[1] + 0.32), mira, quien: { reojo: t < b(57.1), sonrisa: t > b(57.1) } });
+  g.bultos.forEach(([x, y], k) => destello(x, y, t, PALMAS[1] + 0.02 + k * 0.05, 6, C.jadeL));
 };
 
 T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10], [P11, p11]], {
@@ -314,7 +318,7 @@ T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p
     [b(34.85), 'chof'], [b(36.15), 'chof'], [EMP, 'carro'], [TOPE, 'toc'],
     [ABRE, 'palmada'], [CORRE, 'pasos'], [b(42.3), 'publico'], [b(43.35), 'brillo'],
     [BOTA, 'toc'], [GORRO, 'golpecito'], [PASO + 0.05, 'cerrojo'], [b(46.98), 'toc'], [b(47.25), 'cerrojo'],
-    [POSA, 'toc'], [GANA + 0.1, 'brillo'], [b(55.2), 'pop'], [b(55.7), 'pop'], [b(56.2), 'pop'], [b(56.7), 'pop'], [b(57.4), 'golpecito']],
+    [POSA, 'toc'], [GANA + 0.1, 'brillo'], [b(55.2), 'pop'], [b(55.7), 'pop'], [b(56.2), 'pop'], [b(56.7), 'pop'], [PALMAS[0], 'golpecito'], [PALMAS[1], 'golpecito']],
 });
 </script>
 </body>

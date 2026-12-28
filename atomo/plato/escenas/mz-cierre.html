@@ -28,8 +28,8 @@
 //     se encienden luces; Atom no sabe a cuál seguir («without anyone knowing it») y se le ocurre algo;
 //  9. (2026) «Ever since I started»: GAG 6: Atom le da la mano a todo el que pasa y no la suelta hasta mirarle el anillo con la lupa; la tercera se va
 //     de espaldas y se lo lleva a rastras («can't stop looking»); la cuarta lo ve, esconde la mano y se da media vuelta;
-// 10. (2026) «at people's rings»: la lupa sube buscando por los dedos y se planta en el anillo («because»); dentro del destello gira el sol de oro
-//     («Montezuma's gold»);
+// 10. (2026) «at people's rings»: en la mesa de un café, una chica tiende la mano con su anillo; Atom llega corriendo con la lupa, se pasa, ella se echa
+//     atrás, vuelve y se planta en el anillo («because»); dentro del destello gira el sol de oro («Montezuma's gold»);
 // 11. (2026) «on anybody's hand right now»: Atom mira a cámara, baja los ojos a nuestra mano («hand»), le llega el brillo de nuestro anillo, lo mira con
 //     la lupa y se la pone en el ojo, que se ve enorme y nos busca («So where do you think»);
 // 12. (sin año) «under the city, in Utah, or in a ring like yours?»: una chispa enciende la ciudad («city»), la laguna («Utah») y el anillo («ring»);
@@ -273,10 +273,11 @@ const p9 = (t) => {
 // ── 10 · el sol dentro del anillo ──
 const pizca = z(46.55), oro10 = z(47.75), halla10 = z(46.05);
 const p10 = (t) => {
-  // la lupa busca: sube por los dedos, se pasa, vuelve atrás y se planta en el anillo con «because»
-  const g = T.inserto(R, t, { encuadre: 'anillo', lupa: tramos(t, [[P10 + 0.28, 0], [P10 + 0.66, 0.6], [P10 + 0.82, 0.5], [halla10, 1]]), destello: lin(t, pizca, oro10) });
-  T.AT.atom(R, g.atom[0], g.atom[1], t, { s: 2, dir: 1, pose: 'sostiene', cara: t > pizca + 0.1 ? 'sorpresa' : t > halla10 ? 'sonrisa' : 'normal' });
-  if (t > pizca) { const f = lin(t, pizca, oro10) * 0.4; luz(g.atom[0] + 8, g.atom[1] - 26, 26, 24, C.oroL, f); }
+  // ella tiende la mano; la lupa busca: llega corriendo, se pasa (ella echa la cabeza atrás), vuelve y se planta en el anillo con «because»
+  const corre = (a, b, v0, v1) => lerp(v0, v1, suave(lin(t, a, b))), q = t < P10 + 0.74 ? corre(P10 + 0.24, P10 + 0.72, 0, 1.09) : corre(P10 + 0.84, halla10, 1.09, 1), anda = t < P10 + 0.72 || (t > P10 + 0.8 && t < halla10 - 0.05);
+  const g = T.inserto(R, t, { encuadre: 'anillo', lupa: q, destello: lin(t, pizca, oro10), tiende: lin(t, P10 - 0.1, P10 + 0.4), aparta: 5 * suave(lin(t, P10 + 0.4, P10 + 0.6)) * (1 - suave(lin(t, P10 + 0.85, halla10))), quien: { sorpresa: (t > P10 + 0.42 && t < P10 + 0.95) || (t > pizca && t < pizca + 0.75), sonrisa: true } });
+  if (t > pizca) luz(g.atom[0] + 8, g.atom[1] - 26, 26, 24, C.oroL, lin(t, pizca, oro10) * 0.4);
+  atom(g.atom[0], g.atom[1], t, { s: 2, dir: 1, pose: 'sostiene', salto: anda ? Math.abs(Math.sin(t * 17)) * 2.4 : 0, cara: t > pizca + 0.1 ? 'sorpresa' : t > halla10 ? 'sonrisa' : 'normal' });
 };
 
 // ── 11 · nuestra mano ──

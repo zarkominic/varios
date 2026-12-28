@@ -8650,23 +8650,25 @@ const l_BASES = {
 };
 
 // inserto(R, t, o): LOS OBJETOS DE CERCA, cada uno sobre su sitio, con cosas alrededor y el fondo desenfocado y vivo. Todos llenan el cuadro (suelo 180, salvo 'botella'). Lo que se mueve solo (gente, hojas, agua, vapor) va con t; la acción, con las opciones 0–1.
-//   Las manos de la escena, con T.brazo (la canónica, 14 px), DESPUÉS de inserto, en los puntos que devuelve. La mano de 'piedras', el dedo de 'caracol' y la mano de 'anillo' ya las dibuja la función: no se les pone otra al lado. o.encuadre:
+//   Las manos de la escena, con T.brazo (la canónica, 14 px), DESPUÉS de inserto, en los puntos que devuelve. En 'piedras', 'caracol' y 'anillo' el personaje (un chibi ×3, de cintura para arriba) y su brazo canónico ya los dibuja la función: no se les pone otro. En los tres, o.quien son opciones de R.actor para ese personaje (sonrisa, sorpresa…) y o.quien.reojo, la mirada hacia atrás. o.encuadre:
 //   'jade': UNA MESA BAJA DEL PALACIO con petate, jarrón de cempasúchil, cojín, cuenco de cacao y flores; detrás, borroso, el vano que da al patio (pasa gente), la cortina y un escudo; un colibrí visita las flores. A la izquierda, DOS CARGAS DE ORO en redes (62 × 56 px, en x 56 y 125) sobre un tronco que se comba; a la derecha, en
 //     el cojín rojo, LA CUENTA DE JADE (r 18, en 238, 98) con su cordón rojo. o.gana 0–1 (0): la estancia se oscurece, el jade se enciende y echa rayos, y el oro se apaga y se hace menos (el tronco se endereza). o.cuenta (sin nada, en su sitio): false la quita, con su cordón, su sombra y su luz; { x, y } la pone ahí, y su sombra se queda en el cojín o en el petate, más floja cuanto más alta;
 //     y dentro de { x, y }, mano: [x, y], el cordón sube tirante hasta ese punto (la mano que la lleva), y cordon: false, sin cordón. Devuelve jade [x, y, r], cargas [[x, y] × 2], tronco [x, y] y mano (donde coge o señala el jade una mano que entra por la derecha, dir −1).
-//   'piedras': LA PALMA DE BERNAL (manga verde) delante de su escaupil de algodón acolchado, con cintas y cinturón; detrás, a la izquierda, borrosos, la antorcha, el montón de oro y los que se llevan barras. o.guarda 0–1 (0): la mano se acerca, vuelca una a una las CUATRO PIEDRITAS VERDES (unos 18 px, cada una con su talla, su veta y su silueta: una flor de cuatro pétalos con agujero, un canuto de anillos, un colmillo curvo y una mascarita) en la abertura
-//     del pecho y se retira; quedan cuatro bultitos bajo el algodón. Pide unos 3,5–4,5 s. Devuelve palma [x, y], hueco [x, y], piedra (la que va por el aire, o null) y bultos. Sin manos de la escena.
+//   'piedras': BERNAL (×3) EN EL CUARTO DEL ORO, A MEDIANOCHE, detrás de la tapa de un cajón; detrás de él, borrosos, la antorcha, los montones y los que se llevan barras; en la tapa, a la izquierda, unas barras y un collar que ni mira, a la derecha una vela que lo alumbra, y en medio, en un paño rojo con greca, las CUATRO PIEDRITAS VERDES (unos 18 px, cada una con su talla, su veta y su silueta:
+//     un colmillo curvo, un canuto de anillos, una mascarita y una flor de cuatro pétalos con agujero). o.guarda: [u, u, u, u], cada una de 0 a 1 (unos 0,5 s): se inclina, coge esa piedra, se la mete por el cuello del escaupil (cae dentro en 0,86) y se queda brillando en verde debajo del algodón. o.mira 1/−1 (−1): hacia dónde vuelve la cabeza. Con las cuatro dentro: o.baja 0–1 (1), la mano baja al vientre;
+//     o.palmada 0–1 (0), una palmadita (toca en 0,5), y o.suelta 0–1 (0), la mano se va a la tapa. Devuelve mano, hueco [x, y] (el cuello), piedras [[x, y] × 4] y bultos [[x, y] × 4] (los brillos, ya en su sitio).
 //   'botella': UNA COCINA DE HOY (ventana con cortinas y nubes, azulejos, repisa, cazos, tetera, un gato, refrigerador, silla): en la mesa, frutero, trapo, planta y LA BOTELLA DE AGUA de un cuarto (52 px de alto, en x 160). o.llena 0–1 (0): se llena desde abajo de oro líquido que se arremolina y alumbra; o.pesa 0–1 (0): LA MESA se comba,
 //     baja 34 px, las patas se meten en el suelo, saltan las baldosas, rueda una naranja y el gato se asusta. ATOM VA DE PIE ENCIMA DE LA MESA y baja con ella: T.AT.atom(R, ...g.pies, t, { s: 2, dir: 1, pose: 'sostiene' }) en cada fotograma. Devuelve botella { x, y0, y1, cuello, lado }, mesa { x0, x1, y, borde } y pies [x, y].
 //   'hoja' (por omisión): LA MESA DE CAMPO DE 1981, de tablones, con las sombras de los árboles que se mueven; detrás, borrosa, la obra. LA BARRA (T.barraOro, 138 px, en 160, 98) sobre una hoja de papel de 148 px, casi igual de larga; casco, café, paleta de albañil, cuaderno, lupa, trapo con lodo y una escala de cuadros sin números.
 //     o.lodo 0–1 (1): cuánto lodo trae la barra; o.brocha 0–1 (0): LA BROCHA sale de la mesa, la limpia de izquierda a derecha (saltan los terrones) y vuelve a su sitio; con o.brocha se deja o.lodo quieto en su valor. o.bx, o.by: mueven el centro de la barra (si alguien la pone o se la lleva). Mientras limpia devuelve mano, codo y hombro
 //     para T.brazo(R, ...g.hombro, ...g.mano, manga, -1, { codo: g.codo }); si no, null. Además barra [x, y, w], hoja [x0, y0, x1, y1] y brocha [x, y] (la punta).
-//   'caracol': LA PUNTA DE UN DEDO enorme, que entra por la izquierda, con su uña (46 px, en 187, 104), con la laguna y la pared roja borrosas detrás, y encima, junto a la uña, EL CARACOL ÁMBAR (T.o_ambar: concha de 28 px y unos 45 de punta a punta; con 12 px no se leía en el móvil y la voz dice «del tamaño de una uña»; o.L cambia el largo de la concha).
-//     o.sale 0–1 (1): de estar metido en la concha a sacar la cabeza y los cuernos; o.avanza 0–1 (0): camina 14 px hacia la uña. Una gota cae de una hoja cada 3,4 s (toca el dedo a los 2,4 s) y el caracol encoge los cuernos. Devuelve caracol [x, y] (el pie), cabeza, concha, una, dedo y gota.
+//   'caracol': LA BIÓLOGA (×3) JUNTO AL ESTANQUE, detrás de una laja con un frasco y su cuaderno, con el brazo tendido y el índice levantado, y en la punta EL CARACOLITO, enano (T.o_ambar con L 7,6: unos 12 px de punta a punta); detrás, borrosas, la laguna y la pared roja; delante, juncos y una hoja. o.lupa 0–1 (1): LA LUPA (r 38) baja desde arriba a la derecha y se planta delante del dedo: por el cristal se ve
+//     el mismo caracol, enorme (concha de 38 px); o.posa 0–1 (0): la lupa se aparta y se posa en la laja, y el caracol vuelve a verse enano. o.sale 0–1 (1): saca la cabeza y los cuernos; o.avanza 0–1 (0): camina. Una gota cae de la hoja cada 3,4 s (le da a ella en la manga a los 2,4 s) y el caracol encoge los cuernos. Devuelve caracol [x, y] (el pie), lupa [x, y, r], mango [x, y] (ahí va Atom, de luciérnaga) y mano.
 //   'conchas': EL LABORATORIO: una bandeja negra con tres filas de nueve CARACOLITOS IGUALES, cada uno con un punto de otro color (de otro sitio), y UNA LUPA redonda (r 50): o.pasa 0–1 (0): recorre cinco de la fila de en medio y se para en cada uno, donde la concha (54 px, el mismo dibujo) encaja en la misma silueta, que se pone verde. Cuaderno con
 //     dibujos, lápiz, caja de Petri, pinzas y tubos; detrás, borroso, alguien con bata. Devuelve lupa [x, y, r], mango [x, y] para T.brazo(R, mango x + 34, 190, mango x + 8, mango y + 4, manga, -1), concha, vista (0–4, en cuál va) y bandeja.
-//   'anillo': UNA MANO CON UN ANILLO DE ORO liso, que entra por la derecha con manga de mezclilla (la dibuja la función: redonda y simple, como la canónica), con la calle de tarde muy borrosa detrás (jacarandas, coches, gente, luces redondas). o.lupa 0–1 (1): LA LUPA (r 40) entra desde abajo a la izquierda y agranda el anillo; o.destello 0–1 (0): del anillo sale
-//     un círculo de luz que crece y dentro, sobre la noche del lago, gira EL SOL DE ORO (T.solOro, r 32). Devuelve anillo [x, y], lupa [x, y, r], mango [x, y], sol [x, y, r] y atom: dónde plantar a Atom para que tenga el mango: T.AT.atom(R, ...g.atom, t, { s: 2, dir: 1, pose: 'sostiene' }).
+//   'anillo': UNA CHICA DE LA CALLE (×3, chaqueta roja) EN LA MESA DE UN CAFÉ, que tiende el brazo con un ANILLO DE ORO puesto; detrás, muy borrosa, la calle de tarde (jacarandas, coches, gente, luces redondas); en la mesa, pintada de azul, un camino de sarape, un jarrito que humea, una concha, un vaso de jamaica y un gorrión que picotea. o.tiende 0–1 (1): alarga la mano; o.aparta (0): px que se echa atrás.
+//     o.lupa 0–1 (1; hasta 1,1 si se pasa): LA LUPA (r 40) llega por la mesa desde la izquierda y por el cristal se ve SOLO EL ANILLO, enorme (o_aro), con el brillo del oro detrás; o.destello 0–1 (0): del anillo sale un círculo de luz que crece y dentro, sobre la noche del lago, gira EL SOL DE ORO (T.solOro, r 32), que los alumbra a todos. Devuelve anillo [x, y], lupa [x, y, r], mango [x, y], sol [x, y, r]
+//     y atom: dónde plantar a Atom, de pie en la mesa, para que tenga el mango: T.AT.atom(R, ...g.atom, t, { s: 2, dir: 1, pose: 'sostiene' }).
 // Pieza suelta: o_ambar(R, x, y, t, { L, sale, ang, dir, encoge }), el caracol ámbar entero.
 const O_VISTAS = { hoja: (R, t, o) => o_hoja(R, t, o), jade: (R, t, o) => o_jade(R, t, o), piedras: (R, t, o) => o_piedras(R, t, o), botella: (R, t, o) => o_botella(R, t, o), caracol: (R, t, o) => o_caracol(R, t, o), conchas: (R, t, o) => o_conchas(R, t, o), anillo: (R, t, o) => o_anillo(R, t, o) };
 // lo que se apoya en el suelo de cada vista, para el aviso PIES (los demás insertos no tienen suelo; la mesa de 'botella' no se apunta porque Atom va encima)
@@ -8839,6 +8841,46 @@ function o_hoja(R, t, o) {
   return { suelo: 180, libre: [84, 236], barra: [bx, by, w], hoja: [84, 48, 236, 152], brocha: [Math.round(tx), Math.round(ty)], mano: en ? mano : null, codo: en ? [mano[0] + 30, mano[1] + 34] : null, hombro: en ? [mano[0] + 46, 196] : null };
 }
 
+// o_persona(R, def, x, y, t, op, s): UN CHIBI GRANDE (×3) de los insertos, con los pies en (x, y) (como R.actor, x es su esquina izquierda); op, lo de R.actor y además cara (1/−1: adónde mira la cabeza, si no es adonde el cuerpo),
+//   reojo (la pupila se va hacia atrás), sube (px que levanta la barbilla) y luz(X, Y, c) → c, que lo alumbra. Va sin el brazo de delante si def pasa por o_manco: ese lo pone o_brazo
+function o_persona(R, def, x, y, t, op = {}, s = 3) {
+  const d = op.dir ?? 1, f = op.cara ?? d, A = i_aparte(R, def, t, { ...op, dir: d }).px, B = f === d ? A : i_aparte(R, def, t, { ...op, dir: f }).px, yc = -def.altoCuerpo, ye = yc - def.altoCab + def.ojosY, sube = Math.round(op.sube ?? 0), dy = (Math.sin(t * 2.4 + x) > 0.4 && !sube ? 1 : 0) - sube, S = op.pal?.S ?? def.pal.S;
+  const pon = (i, j, c, q) => { const X = Math.round(x) + i * s, Y = Math.round(y) + j * s + q; for (let v = 0; v < s; v++) for (let u = 0; u < s; u++) R.pset(X + u, Y + v, op.luz ? op.luz(X + u, Y + v, c) : c); };
+  for (const [i, j, c] of A) if (j >= yc) pon(i, j, c, 0);
+  if (sube > 0) for (let i = 4; i < 11; i++) for (let q = -sube; q < 0; q += s) pon(i, yc, i < 5 || i > 9 ? O_K : def.pal.s ?? S, q);   // el cuello, que se ve al levantar la barbilla
+  for (const [i, j, c] of B) if (j < yc) pon(i, j, c, dy);
+  if (op.reojo) for (const e of [8, 12]) for (const v of [0, 1]) { pon(f > 0 ? e : 14 - e, ye + v, S, dy); pon(f > 0 ? e - 1 : 15 - e, ye + v, O_K, dy); }
+}
+
+// o_manco(def): el mismo personaje sin el brazo de delante (se guarda, para no rehacerlo en cada fotograma)
+const O_MANCOS = new Map();
+function o_manco(def) { if (!O_MANCOS.has(def)) O_MANCOS.set(def, { ...def, cuerpo: CHIBI.sinBrazo(def.cuerpo, def.brazoCol ?? 11) }); return O_MANCOS.get(def); }
+
+// o_codo([x0, y0], [x1, y1], L, lado): dónde se dobla un brazo de dos tramos de L px entre el hombro y la muñeca; lado, 1 o −1, hacia dónde va el codo
+function o_codo([x0, y0], [x1, y1], L, lado = 1) { const dx = x1 - x0, dy = y1 - y0, d = Math.max(1, Math.hypot(dx, dy)), a = Math.sqrt(Math.max(0, L * L - d * d / 4)); return [(x0 + x1) / 2 + lado * dy / d * a, (y0 + y1) / 2 - lado * dx / d * a]; }
+
+// o_brazo(R, hombro, codo, muneca, manga, o): EL BRAZO CANÓNICO (T.brazo, con su mano de 14 px) para un chibi ×3: con el contorno de 2 px, que casa con el de la figura, y la luz siempre por arriba. o.dir (hacia dónde van los dedos), o.piel [luz, sombra], o.puno,
+//   o.lleva(R, x, y): lo que va en la mano, encima del brazo (se pinta con los dedos hacia la derecha; x, y, la muñeca), y o.luz(X, Y, c) → c
+let O_TMP = null;
+function o_brazo(R, [x0, y0], [xc, yc], [x1, y1], manga, o = {}) {
+  O_TMP ??= R.nuevo(); O_TMP.fill(0); const d = o.dir ?? 1, m = (x) => (d > 0 ? x : 319 - x), prev = R.usar(O_TMP), B = O_TMP, S = hex('#f6c290'), s = hex('#d48a5a'), [P, p] = o.piel ?? [S, s];
+  brazo(R, m(x0), y0, m(x1), y1, manga, 1, { codo: [m(xc), yc], sombra: false, puno: o.puno }); R.usar(prev);
+  const X = [m(x0), m(xc), m(x1)], Y = [y0, yc, y1], a0 = o_lim(Math.floor(Math.min(...X)) - 20, 1, 318), a1 = o_lim(Math.ceil(Math.max(...X)) + 24, 1, 318), b0 = o_lim(Math.floor(Math.min(...Y)) - 20, 1, 178), b1 = o_lim(Math.ceil(Math.max(...Y)) + 20, 1, 178);
+  const pega = (luz) => { for (let y = b0; y <= b1; y++) for (let x = a0; x <= a1; x++) { const i = y * 320 + x; let c = B[i]; if (!c) { if (luz && (B[i - 1] || B[i + 1] || B[i - 320] || B[i + 320])) R.pset(m(x), y, O_K); continue; } c = c === S ? P : c === s ? p : c; R.pset(m(x), y, luz && o.luz ? o.luz(m(x), y, c) : c); } };
+  pega(true); if (o.lleva) { B.fill(0); const q = R.usar(B); o.lleva(R, Math.round(m(x1)), Math.round(y1)); R.usar(q); pega(false); }   // lo que lleva va encima, con sus colores de siempre
+}
+
+// o_cristal(R, x, y, r, pinta): lo que se ve por una lupa: pinta() dibuja y fuera del círculo se devuelve lo que había
+function o_cristal(R, x, y, r, pinta) { const v = R.buf.slice(); pinta(); for (let j = Math.max(0, y - r - 60); j < Math.min(180, y + r + 60); j++) for (let i = 0; i < 320; i++) if (Math.hypot(i - x, j - y) > r) R.pset(i, j, v[j * 320 + i]); }
+
+// o_lupaMarco(R, x, y, r, t, [mx, my], k): LA LUPA DE LATÓN de Atom: el aro, el mango de madera hasta (mx, my) y los reflejos del cristal (k 0–1, cuánto se ven)
+function o_lupaMarco(R, x, y, r, t, [mx, my], k = 1) {
+  if (k > 0) for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const q = Math.hypot(i, j) / r; if (q > 1) continue; const a = Math.atan2(j, i); if (q > 0.93) o_osc(R, x + i, y + j, hex('#3a1a20'), 0.3 * k); if (q > 0.8 && q < 0.88 && a > -2.8 && a < -1.8) o_osc(R, x + i, y + j, C.blanco, 0.7 * k); if (q > 0.82 && q < 0.87 && a > 0.4 && a < 0.8) o_osc(R, x + i, y + j, C.blanco, 0.45 * k); if (Math.abs(i * 0.7 + j + 22 + Math.sin(t * 0.8) * 5) < 2.6) o_osc(R, x + i, y + j, C.blanco, 0.16 * k); }
+  const D = Math.hypot(mx - x, my - y) || 1, ux = (mx - x) / D, uy = (my - y) / D, n = Math.max(10, D - r - 4);
+  for (let i = 0; i < n; i += 0.7) { const w = i < 7 ? 2.6 : 3.6 + Math.sin((i - 7) / Math.max(1, n - 7) * 3.14); for (let s = -w - 1; s <= w + 1; s += 0.5) { const X = Math.round(x + ux * (r + 4 + i) - uy * s), Y = Math.round(y + uy * (r + 4 + i) + ux * s), l = ux < 0 ? s : -s; R.pset(X, Y, Math.abs(s) > w || i > n - 1.5 ? O_K : i < 7 ? o_tono(O_P.oro, 3 + l * 0.6, X, Y) : o_tono(o_hx('#2a100e', '#4e1e18', '#7a3222', '#a84e30', '#d88452'), 2.2 + l * 0.5 + (Math.floor(i) % 9 === 0 ? -1.4 : 0), X, Y, 0.6)); } }
+  for (let j = -r - 6; j <= r + 6; j++) for (let i = -r - 6; i <= r + 6; i++) { const q = Math.hypot(i, j) - r; if (q > 0 && q <= 5) R.pset(x + i, y + j, q < 1 || q > 4.1 ? O_K : o_tono(O_P.oro, 2.9 - (i * 0.6 + j * 0.8) / r * 1.5 + (q < 2 ? 0.9 : 0), x + i, y + j, 0.7)); }
+}
+
 // o_barra(R, x, y, w, t, lodo): la barra de oro (T.barraOro); limpia del todo, brilla más
 const o_barra = (R, x, y, w, t, lodo) => barraOro(R, x, y, w, t, { lodo, brillo: lodo < 0.02 ? 1 : 0.4 });
 
@@ -8879,10 +8921,6 @@ export function o_ambar(R, x, y, t, o = {}) {
   const [cx, cy] = tr(hx, hy); return { cabeza: [Math.round(cx), Math.round(cy)], concha: [Math.round(kx), Math.round(ky)] };
 }
 
-const O_EJE = (x) => 182 - (x + 20) * 0.277, O_DEDO = -0.27;   // el eje del dedo y su cuesta
-
-const o_lomo = (x) => O_EJE(x) - lerp(42, 34, o_lim((x + 20) / 224)) * 1.037;   // por dónde va el borde de arriba del dedo en la columna x
-
 // la laguna y la pared roja, desenfocadas
 function o_caracolFijo(R) {
   // la laguna: la pared roja con sus franjas crema, el agua verde con el reflejo de la pared, los juncos y la orilla de arena
@@ -8894,39 +8932,67 @@ function o_caracolFijo(R) {
   o_desenfoca(R, 0, 0, 319, 179, 4);
 }
 
-// el dedo con su uña y sus pliegues
-function o_dedoFijo(R) {
-  const T = { c: O_P.piel, esp: 0.1, tex: (x, y) => { let f = (o_ruido(x / 9, y / 7, 864) - 0.5) * 0.7; const u = (x + 20) * 0.964 - (y - 182) * 0.267, v = (x + 20) * 0.267 + (y - 182) * 0.964; if (v > 4 && u > 150) { const r = Math.hypot(u - 196, v * 1.1 - 2); if (Math.sin(r * 1.25) > 0.55 && r < 44) f -= 0.42; } for (const [q, w, v1] of [[62, 1, 8], [67, 0.8, 16], [73, 0.55, 2]]) if (Math.abs(u - q + v * v * 0.006) < 0.7 && v < v1 && v > -34) f -= 0.95 * w; return f; } };
-  o_vol(R, [[T, -20, 182, 42, 110, 146, 38.6], [T, 110, 146, 38.6, 204, 120, 34]], {});
-  // la uña: la media luna de la base, el borde blanco, el brillo a lo largo y la cutícula
-  const U = o_hx('#b8685a', '#dc9684', '#f0b8a4', '#f8d0be', '#fde4d8', '#ffffff'), ux = 187, uy = 104, c = Math.cos(O_DEDO), e = Math.sin(O_DEDO);
-  for (let j = -30; j <= 30; j++) for (let i = -32; i <= 32; i++) { const u = i * c + j * e, v = -i * e + j * c, d = Math.pow(Math.abs(u) / 23, 2.7) + Math.pow(Math.abs(v) / 12.4, 2.3), X = ux + i, Y = uy + j; if (d > 1.34) continue; if (d > 1) { if (u < 17) o_osc(R, X, Y, hex(v > 3 ? '#8a4630' : '#a85c40'), d < 1.18 ? 0.8 : 0.34); else if (d < 1.18) R.pset(X, Y, v > 0 ? hex('#8a4630') : O_K); continue; }
-    let f = 2.9 - v * 0.085 - Math.abs(u) * 0.012; const lib = 16.5 - (v * v) * 0.03; if (u > lib) f = 4.5 - v * 0.06; else if (u > lib - 1.4) f -= 0.9; if (Math.hypot((u + 21) / 8, v / 8) < 1) f += 0.95; if (Math.abs(v + 5.4 + u * 0.03) < 1.7 && u > -15 && u < 12) f = 5; if (Math.abs(v + 1.6) < 0.7 && u > -9 && u < 2) f += 0.8; R.pset(X, Y, o_tono(U, f, X, Y, 0.7)); }
-  // gotitas de la laguna sobre la piel
-  for (const [x, y, r] of [[64, 128, 3.4], [73, 134, 2], [214, 141, 2.6]]) { o_sombra(R, x + 1.4, y + r, r + 1.6, 1.8, 0.5, hex('#8a4630')); for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) { const d = Math.hypot(i, j) / r; if (d > 1) continue; o_osc(R, x + i, y + j, i + j > 0 ? hex('#d4f4f0') : hex('#58a0a8'), d > 0.7 ? 0.75 : 0.5); } R.pset(x - 1, y - 1, C.blanco); }
+function o_hojaGota(R, t, dx = 0, dy = 0) {   // la hoja del berro que asoma por la izquierda, con su nervio; devuelve la punta
+  const m = Math.sin(t * 1.2) * 1.4; for (let i = 0; i <= 98; i++) { const u = i / 98, x = -2 + i + dx, y = 34 + dy + Math.sin(u * 2.3) * 15 + u * u * 8 + m * u, w = 8.4 * Math.pow(Math.sin(Math.min(1, u * 0.9 + 0.12) * Math.PI), 0.7) * (u > 0.93 ? (1 - u) / 0.07 : 1); for (let j = -Math.round(w) - 1; j <= Math.round(w) + 1; j++) { const Y = Math.round(y + j); if (Math.abs(j) > w) { R.pset(x, Y, O_K); continue; } let f = 3.1 - j / Math.max(1, w) * 1.4 + (o_ruido(i / 9, j / 3, 866) - 0.5); if (Math.abs(j) < 0.8) f = 4.8; else if ((i + Math.abs(j) * 1.6) % 11 < 1.2) f += 1; R.pset(x, Y, o_tono(O_P.hoja, f, x, Y, 0.7)); } }
+  return [95 + dx, Math.round(34 + dy + Math.sin(2.23) * 15 + 7.5 + m)];
 }
 
-function o_hojaGota(R, t) {   // la hoja del berro que asoma por la izquierda, con su nervio
-  const m = Math.sin(t * 1.2) * 1.4; for (let i = 0; i <= 98; i++) { const u = i / 98, x = -2 + i, y = 34 + Math.sin(u * 2.3) * 15 + u * u * 8 + m * u, w = 8.4 * Math.pow(Math.sin(Math.min(1, u * 0.9 + 0.12) * Math.PI), 0.7) * (u > 0.93 ? (1 - u) / 0.07 : 1); for (let j = -Math.round(w) - 1; j <= Math.round(w) + 1; j++) { const Y = Math.round(y + j); if (Math.abs(j) > w) { R.pset(x, Y, O_K); continue; } let f = 3.1 - j / Math.max(1, w) * 1.4 + (o_ruido(i / 9, j / 3, 866) - 0.5); if (Math.abs(j) < 0.8) f = 4.8; else if ((i + Math.abs(j) * 1.6) % 11 < 1.2) f += 1; R.pset(x, Y, o_tono(O_P.hoja, f, x, Y, 0.7)); } }
-  return [95, Math.round(34 + Math.sin(2.23) * 15 + 7.5 + m)];
+// la orilla del encuadre 'caracol': la laja roja con sus vetas y su arena, el frasco de las muestras y el cuaderno de campo con el caracol dibujado (en una capa vacía por arriba)
+const o_laja = (x) => 138 + Math.sin(x * 0.031 + 1) * 2.2 + (o_ruido(x / 9, 3, 880) - 0.5) * 3;
+function o_orillaCaracol(R) {
+  for (let x = 0; x < 320; x++) { const y0 = Math.round(o_laja(x)); for (let y = y0; y < 180; y++) { const v = (y - y0) / 40, cara = y > 169 + Math.sin(x * 0.05) * 2, r1 = Math.sin((y + Math.sin(x * 0.04) * 3 + (o_ruido(x / 16, y / 6, 881) - 0.5) * 6) * 0.7);
+    let f = 3.5 - v * 1.1 + (o_ruido(x / 15, y / 5, 882) - 0.5) * 1.8 + (r1 > 0.86 ? -0.8 : r1 < -0.9 ? 0.5 : 0); if (y === y0) { R.pset(x, y, O_K); continue; } if (y < y0 + 3) f += 1; if (cara) f = 1.4 - (y - 169) * 0.06 + (o_ruido(x / 6, y / 9, 883) - 0.5);
+    const ar = o_ruido(x / 24, y / 7, 884); let c = o_tono(O_P.roca, f, x, y); if (ar > 0.62 && !cara && y > y0 + 3) c = o_tono(o_hx('#b8703a', '#d89a58', '#eebf80', '#f8dca8'), 1.8 + (o_ruido(x / 3, y / 2, 885) - 0.5) * 1.6, x, y); if (Math.abs(y - (169 + Math.sin(x * 0.05) * 2)) < 0.8) c = O_P.roca[0]; R.pset(x, y, c); } }
+  for (const [x0, y0, d] of [[58, 141, 1], [206, 140, -1], [282, 141, 1]]) { let x = x0; for (let y = y0; y < 168; y++) { x += d * (h(y, x0, 886) * 1.6 - 0.35); R.pset(Math.round(x), y, O_P.roca[0]); R.pset(Math.round(x) + 1, y, O_P.roca[4]); } }   // las grietas
+  for (const [x, y, r] of [[196, 163, 4], [266, 160, 3], [88, 166, 3], [150, 174, 5], [306, 166, 6]]) { o_sombra(R, x + 2, y + r * 0.6, r + 2, 1.8, 0.5); o_bola(R, x, y, r, r * 0.7, O_P.roca); }
+  // el frasco con agua, una ramita y su tapa verde
+  { const x = 21, y = 161; o_sombra(R, x + 5, y, 18, 4, 0.5); for (let j = 0; j <= 34; j++) { const w = j > 29 ? 10.5 : j > 26 ? 9 + (j - 26) * 0.4 : 12; for (let i = -Math.ceil(w); i <= w; i++) { const X = x + i, Y = y - j, u = i / w; if (Math.abs(i) > w - 1 || j === 0 || j === 34 || j === 29) { R.pset(X, Y, O_K); continue; } if (j > 29) { R.pset(X, Y, o_tono(o_hx('#24502a', '#3a7034', '#5a963e', '#86bc50'), 2 - u * 1.6 + (i % 3 === 0 ? -0.9 : 0), X, Y)); continue; } let c = j < 21 ? o_tono(o_hx('#1a5a62', '#2a828a', '#4aa8a8', '#8cd4cc', '#dcf8f0'), 1.9 - u * 1.1 + (Math.abs(u + 0.6) < 0.1 ? 2.2 : 0), X, Y) : o_tono(o_hx('#6a8a90', '#a0c0c0', '#d4ecea'), 1.2 - u + (Math.abs(u + 0.6) < 0.1 ? 1.4 : 0), X, Y); if (j === 21) c = hex('#c8f4ec'); R.pset(X, Y, c); } }
+    for (let j = 2; j < 18; j++) { const X = Math.round(x + 2 + Math.sin(j * 0.4) * 2); R.pset(X, y - j, O_P.hoja[2]); if (j % 4 === 0) for (let i = 1; i < 4; i++) { R.pset(X + i, y - j - 1, O_P.hoja[4]); R.pset(X - i, y - j - 2, O_P.hoja[3]); } } }
+  // el cuaderno abierto, con el caracol dibujado y su lápiz
+  { const T = (u, v) => [Math.round(104 + u * 58 + v * -9), Math.round(146 + v * 19 + Math.sin(u * 6.28) * -1.2)]; for (let v = 0; v <= 1; v += 0.02) for (let u = -0.03; u <= 1.03; u += 0.008) { const [X, Y] = T(u, v); o_osc(R, X + 3, Y + 4, O_K, 0.12); }
+    for (let v = -0.06; v <= 1.08; v += 0.02) for (let u = -0.03; u <= 1.03; u += 0.006) { const [X, Y] = T(u, v), b = u < 0 || u > 1 || v < 0 || v > 1; R.pset(X, Y, b ? O_K : Math.abs(u - 0.5) < 0.02 ? hex('#a89470') : o_tono(o_hx('#c8b48a', '#e8dcbc', '#f8f0dc', '#fffcf0'), 2.4 - Math.max(0, 0.12 - Math.abs(u - 0.5)) * 10, X, Y, 0.5)); }
+    for (let a = 0; a < 13; a += 0.06) { const r = 0.7 + a * 0.5, [X, Y] = T(0.25, 0.46); R.pset(Math.round(X + Math.cos(a) * r), Math.round(Y + Math.sin(a) * r * 0.62), a > 11 ? O_P.ambar[1] : O_P.ambar[2]); } for (let k = 0; k < 9; k++) { const [X, Y] = T(0.33 + k * 0.011, 0.76 - (k > 6 ? (k - 6) * 0.14 : 0)); R.pset(X, Y, O_P.ambar[0]); }
+    for (let k = 0; k < 5; k++) for (let u = 0.58; u < 0.92 - (k === 4 ? 0.15 : (k % 2) * 0.06); u += 0.012) { const [X, Y] = T(u, 0.16 + k * 0.16); if (Math.sin(u * 90 + k * 7) > -0.7) R.pset(X, Y, hex('#8a8aa0')); }
+    for (let i = 0; i <= 30; i++) for (let w = -1; w <= 1; w++) R.pset(132 + i, 170 - Math.round(i * 0.2) + w, i < 3 ? (w ? O_K : hex('#3a2a20')) : i < 6 ? hex('#ecc890') : i > 27 ? hex('#e88a8a') : w < 0 ? hex('#ffd860') : w ? hex('#a87018') : hex('#f0b030')); }
 }
+
+// los juncos de delante, con sus espadañas, que se mecen
+function o_juncos(R, t) { for (const [x, y, a, k] of [[290, 176, 92, 0], [299, 178, 116, 1], [309, 178, 84, 2], [317, 180, 104, 3], [282, 178, 40, 4], [3, 180, 74, 5]]) { const me = (j) => Math.sin(t * 0.9 + k * 1.3) * 2.6 * (j / a) ** 2 + (k % 2 ? 1 : -1) * 5 * (j / a) ** 2; for (let j = 0; j <= a; j++) { const X = Math.round(x + me(j)), Y = y - j, w = j < a * 0.6 ? 1 : 0; R.rect(X - 1 - w, Y, X + 1 + w, Y, O_K); R.rect(X - w, Y, X + w, Y, O_P.hoja[2]); R.pset(X - w, Y, O_P.hoja[4]); }
+  if (a > 80) { const X = x + me(a), Y = y - a; for (let j = -9; j <= 9; j++) for (let i = -3; i <= 3; i++) { const q = Math.hypot(i / 3.6, j / 9.4); if (q < 1) R.pset(Math.round(X) + i, Y + j, q > 0.74 ? O_K : o_tono(o_hx('#3a1c10', '#6a3a1e', '#94562c', '#c08048'), 1.8 - i * 0.6 + (h(i, j, 888) - 0.5), X + i, Y + j)); } for (let j = 9; j < 15; j++) R.pset(Math.round(X), Y - j, O_P.petate[4]); } } }
 
 // o_caracol(R, t, o): el encuadre 'caracol' entero
 function o_caracol(R, t, o) {
-  R.buf.set(o_capa(R, 'caracol', o_caracolFijo));
+  const fondo = o_capa(R, 'caracol', o_caracolFijo), ll = o_lim(o.lupa ?? 1), po = o_lim(o.posa ?? 0), r = 38, m = Math.round(Math.sin(t * 0.9) * 0.8); R.buf.set(fondo);
   // los brillos redondos del agua, las ondas y un caballito del diablo que ronda
   for (let k = 0; k < 30; k++) { const x = (h(k, 1, 870) * 330 + t * (2 + k % 3)) % 330 - 5, y = 70 + h(k, 2, 870) * 106, b = Math.sin(t * (0.8 + h(k, 3, 870)) + k * 2); if (b > -0.2) o_borron(R, x, y, 3 + h(k, 4, 870) * 6, 2 + h(k, 4, 870) * 3, C.poza3, 0.16 + b * 0.26); }
-  for (let k = 0; k < 3; k++) { const u = (t * 0.22 + k / 3) % 1; for (let a = 0; a < 6.283; a += 0.02) { const X = 262 + Math.cos(a) * (8 + u * 60), Y = 96 + Math.sin(a) * (3 + u * 17); if (Y > 66) { o_osc(R, X, Y, C.poza3, 0.4 * (1 - u)); o_osc(R, X, Y + 1, C.poza3, 0.24 * (1 - u)); } } }
-  const lx = 250 + Math.sin(t * 0.8) * 30 + Math.sin(t * 2.1) * 6, ly = 62 + Math.sin(t * 1.3) * 8, al = Math.sin(t * 38) > 0; for (let i = 0; i < 17; i++) { R.pset(lx + i, ly + (i > 10 ? 1 : 0), i < 2 ? hex('#1a4a30') : i % 4 ? hex('#38b8d8') : hex('#14506c')); if (i < 6) R.pset(lx + i, ly + 1, hex('#14506c')); } for (let i = 1; i < 9; i++) { o_osc(R, lx + 2 + i * 0.4, ly - (al ? i : i * 0.35), hex('#e8fcf8'), 0.75); o_osc(R, lx + 4 + i * 0.8, ly - (al ? i * 0.8 : 1), hex('#c8ecec'), 0.6); }
-  // el dedo, que casi no se mueve, y la gota que cae de la hoja
-  const m = Math.round(Math.sin(t * 0.9) * 0.8), T = 3.4, p = (t % T) / T, cae = 0.6, toca = 0.7; o_pega(R, o_capa(R, 'dedo', o_dedoFijo), 0, 80, 244, 179, 0, m);
-  const gy = o_lomo(96) + 3 + m, sus = p > toca && p < 0.94 ? 1 - o_sua(toca + 0.06, 0.94, p) : 0, sx = 138 + (o.avanza ?? 0) * 14, sy = Math.round(o_lomo(sx) + 3.4 + m);
-  for (let i = 0; i < 34; i++) { const X = Math.round(sx - 52 + i), Y = Math.round(o_lomo(X) + 4 + m); if ((i + Math.floor(t * 3)) % 7 < 5) o_osc(R, X, Y, hex('#fff4e0'), 0.5); }   // el rastro de baba
-  const g = o_ambar(R, sx, sy, t, { sale: o.sale ?? 1, ang: O_DEDO, L: o.L ?? 28, encoge: sus });
-  if (p > toca) { const u = (p - toca) / (1 - toca); for (let k = 0; k < 7; k++) { const v = (k - 3) * 4.4, x = 96 + v * u * 1.9, a = 5 + (k * 5) % 13, y = gy - v * u * 0.5 - Math.sin(Math.min(1, u * (2.6 - a * 0.05)) * Math.PI) * a; if (u < 0.4 + a * 0.012) { R.pset(x, y, hex('#e8fcfc')); R.pset(x, y + 1, hex('#8ed0d8')); } } for (let i = -9 * u; i <= 9 * u; i++) o_osc(R, 96 + i, gy + 1 - i * 0.277, hex('#fff0dc'), 0.7 * (1 - u)); }
-  const [px, py] = o_hojaGota(R, t), gr = p < cae ? 1 + 2.6 * o_sua(0, 0.5, p) : 3.4, Y = p < cae ? py + gr : py + gr + (gy - py - 4) * ((p - cae) / (toca - cae)) ** 2;
+  for (let k = 0; k < 3; k++) { const u = (t * 0.22 + k / 3) % 1; for (let a = 0; a < 6.283; a += 0.02) { const X = 214 + Math.cos(a) * (8 + u * 60), Y = 106 + Math.sin(a) * (3 + u * 17); if (Y > 66) { o_osc(R, X, Y, C.poza3, 0.4 * (1 - u)); o_osc(R, X, Y + 1, C.poza3, 0.24 * (1 - u)); } } }
+  const lx = 222 + Math.sin(t * 0.8) * 30 + Math.sin(t * 2.1) * 6, ly = 74 + Math.sin(t * 1.3) * 8, al = Math.sin(t * 38) > 0; for (let i = 0; i < 17; i++) { R.pset(lx + i, ly + (i > 10 ? 1 : 0), i < 2 ? hex('#1a4a30') : i % 4 ? hex('#38b8d8') : hex('#14506c')); if (i < 6) R.pset(lx + i, ly + 1, hex('#14506c')); } for (let i = 1; i < 9; i++) { o_osc(R, lx + 2 + i * 0.4, ly - (al ? i : i * 0.35), hex('#e8fcf8'), 0.75); o_osc(R, lx + 4 + i * 0.8, ly - (al ? i * 0.8 : 1), hex('#c8ecec'), 0.6); }
+  // la bióloga, detrás de la laja, y la orilla con sus cosas
+  const bx = 38, su = 148, yc = su - 39; o_persona(R, o_manco(ELENCO_CHIBI.biologaMZ), bx, su, t, { dir: 1, ...(o.quien ?? {}) });
+  o_pega(R, o_capa(R, 'orillaCaracol', o_orillaCaracol), 0, 130, 319, 179);
+  // el brazo tendido, con el índice levantado, y en la punta EL CARACOLITO, del tamaño de una uña
+  const ho = [bx + 37, yc + 6], mu = [122, 111 + m], tx = mu[0] + 10, ty = mu[1] - 13, T = 3.4, p = (t % T) / T, cae = 0.6, toca = 0.7, sus = p > toca && p < 0.94 ? 1 - o_sua(toca + 0.06, 0.94, p) : 0; o_sombra(R, 126, 146, 24, 4, 0.3);
+  o_brazo(R, ho, o_codo(ho, mu, 26, -1), mu, '#d8c890', { dir: 1, puno: '#f0e8d0', lleva: (Q, x, y) => { const P = o_hx('#d48a5a', '#f6c290', '#fcd8ac'); for (let j = -12; j <= -3; j++) for (let i = -3; i <= 3; i++) { const w = j === -12 ? 1 : j === -11 ? 2 : 3; if (Math.abs(i) > w || (j > -5 && Math.abs(i) === 3)) continue; Q.pset(x + 10 + i, y + j, Math.abs(i) === w || j === -12 ? O_K : P[i > 1 ? 0 : i < 0 ? 2 : 1]); } } });
+  o_ambar(R, tx + 1, ty + 1, t, { sale: o.sale ?? 1, L: 7.6, encoge: sus });
+  if (ll < 0.4 || po > 0.5) { const q = (t * 0.8) % 1; if (q < 0.5) o_destello(R, tx - 2, ty - 6, Math.round(1 + Math.sin(q / 0.5 * 3.14) * 5), C.oroLL); }
+  // la gota que cae de la hoja y le da en la manga: el caracolito recoge los cuernos
+  const [px, py] = o_hojaGota(R, t, -12, -12), gy = yc + 5, gr = p < cae ? 1 + 2.6 * o_sua(0, 0.5, p) : 3.4, Y = p < cae ? py + gr : py + gr + (gy - py - 4) * ((p - cae) / (toca - cae)) ** 2;
+  if (p > toca) { const u = (p - toca) / (1 - toca); for (let k = 0; k < 7; k++) { const v = (k - 3) * 4.4, a = 5 + (k * 5) % 13, y = gy - Math.sin(Math.min(1, u * (2.6 - a * 0.05)) * Math.PI) * a; if (u < 0.4 + a * 0.012) { R.pset(px + v * u * 1.9, y, hex('#e8fcfc')); R.pset(px + v * u * 1.9, y + 1, hex('#8ed0d8')); } } }
   if (p < toca) { for (let j = -5; j <= 4; j++) for (let i = -4; i <= 4; i++) { const w = j < 0 ? gr * (1 + j / 6) : Math.sqrt(Math.max(0, gr * gr - j * j)); if (Math.abs(i) > w) { if (Math.abs(i) <= w + 1 && j > -4) o_osc(R, px + i, Y + j, hex('#1c5a6a'), 0.8); continue; } R.pset(px + i, Y + j, i < 0 && j < 0 ? hex('#ffffff') : j > 1 ? hex('#c8f4f0') : hex('#7cc4cc')); } }
-  return { suelo: 180, libre: [40, 260], caracol: [sx, sy], cabeza: g.cabeza, concha: g.concha, una: [187, 104], dedo: [0, 84, 238, 179], gota: [96, Math.round(gy)] };
+  // LA LUPA que baja con Atom: se planta delante de la punta del dedo y luego se posa en la laja, y el caracolito vuelve a ser enano
+  const bo = po > 0 && po < 1 ? Math.sin(po * 3.14) * 9 : 0, x = Math.round(lerp(lerp(372, tx + 2, ll), 226, o_sua(0, 1, po)) + Math.sin(t * 1.1) * 0.8 * (1 - po)), y = Math.round(lerp(lerp(26, ty - 1, ll), 101, po * po) - bo + Math.cos(t * 1.4) * (1 - po)), gx = Math.round(x + (tx + 2 - x) * 3), gy2 = Math.round(y + (ty - 1 - y) * 3);
+  if (po > 0) o_sombra(R, x + 5, 147, 30 * po, 4, 0.5 * po);
+  o_cristal(R, x, y, r, () => {
+    const v = R.buf.slice(); for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { if (Math.hypot(i, j) > r) continue; const q = 1 - Math.hypot(i, j) / r, cerca = o_lim(1.5 - Math.hypot(tx - x, ty - y) / 26), X = x + Math.round(i * 0.62), Yy = y + Math.round(j * 0.62), a = v[o_lim(Yy, 0, 179) * 320 + o_lim(X, 0, 319)], b = fondo[o_lim(70 + j, 0, 179) * 320 + o_lim(170 + i, 0, 319)], c = cerca > 0 ? z_mez(a, z_mez(b, C.poza3, 0.18 + q * 0.2), cerca) : a; R.pset(x + i, y + j, z_mez(c, hex('#eafcf4'), 0.08 + q * 0.06)); }
+    if (Math.hypot(tx - x, ty - y) < 34) { const av = (o.avanza ?? 0) * 11 - 7, su2 = gy2 + 17, cae2 = (i) => 32 - 32 * Math.sqrt(Math.max(0, 1 - (i / 92) ** 2));
+      for (let k = 0; k < 7; k++) { const X = gx - 34 + h(k, 1, 889) * 68, Y2 = gy2 - 30 + ((h(k, 2, 889) * 50 - t * 6) % 50 + 50) % 50, z = 2 + h(k, 3, 889) * 3; for (let j = -z; j <= z; j++) for (let i = -z; i <= z; i++) { const q = Math.hypot(i, j) / z; if (q <= 1) o_osc(R, X + i, Y2 + j, C.poza3, q > 0.75 ? 0.5 : 0.24); } }
+      for (let i = -46; i <= 46; i++) for (let j = 0; j < 30; j++) { const q = j - cae2(i); if (q >= 0) R.pset(gx + i, su2 + j, q < 1 ? O_K : o_tono(O_P.piel, 5.2 - q * 0.17 - i * 0.012 + (o_ruido(i / 11, j / 8, 890) - 0.5) * 0.7, gx + i, su2 + j)); }   // por dónde pisa: la punta del dedo, sin más señas
+      for (let i = -46; i < av - 10; i++) if ((i + 80 + Math.floor(t * 4)) % 7 < 5) { o_osc(R, gx + i, su2 + cae2(i) + 2, C.blanco, 0.7); o_osc(R, gx + i, su2 + cae2(i) + 3, C.blanco, 0.35); }   // el rastro de baba
+      o_ambar(R, gx + av, su2 + cae2(av) - 1, t, { sale: o.sale ?? 1, L: 38, ang: av * 0.004, encoge: sus }); }
+  });
+  const ma = [x + 47, y - 45]; o_lupaMarco(R, x, y, r, t, ma, 1);
+  o_juncos(R, t);
+  return { suelo: 180, libre: [20, 280], caracol: [tx, ty], lupa: [x, y, r], mango: ma, mano: mu };
 }
 
 const O_FILAS = [68, 92, 116], O_COL = (k) => 52 + k * 27, O_PUNTOS = o_hx('#e8503a', '#3a8ee0', '#f2b830', '#48b85c', '#b25ad0', '#f08030', '#38c0c0', '#e86aa0', '#b8e04a');
@@ -9072,64 +9138,75 @@ function o_piedra(R, x, y, k, o = {}) {
     const f = a_tallaJade(k, (i * c + j * e) / z, (-i * e + j * c) / z); R.pset(x + i, y + j, f < 0 ? A_HUECO[k] : o_tono(P, f, x + i, y + j, 0.4)); }
   if (o.b) o_destello(R, x - 2, y - 3, o.b, hex('#dcfcec'));
 }
-const o_costado = (y) => 134 + 46 * Math.pow(o_lim((46 - y) / 46), 1.6) - Math.sin(o_lim((y - 30) / 130) * 3.14) * 11 + Math.max(0, y - 150) * 0.24;   // el borde del pecho, a la izquierda
-
-const O_BULTOS = [[196, 124], [231, 121], [187, 143], [226, 141]];   // donde se queda cada piedrita, debajo del algodón
-
 // la sala del tesoro, borrosa y a la luz de la antorcha
 function o_piedrasFondo(R) {
   // el cuarto del oro a medianoche, desenfocado: la cal en penumbra, las vigas, la antorcha y los montones que brillan
-  for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const l = Math.max(0, 1 - Math.hypot((x - 74) / 1.2, y - 56) / 120); let c = o_tono(o_hx('#160e14', '#2a1a1a', '#46291e', '#6e4226', '#a06634', '#d09650'), 0.6 + l * 3.3 + (o_ruido(x / 18, y / 14, 951) - 0.5) * 1.3 - (y < 18 ? 1.3 : 0), x, y); if (y > 128) c = o_tono(o_hx('#1e1210', '#3a2216', '#5e3a20', '#8a5a30'), 0.8 + l * 2 + (o_ruido(x / 20, y / 5, 952) - 0.5), x, y); R.pset(x, y, c); }
+  for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const l = Math.max(0, 1 - Math.hypot((x - 74) / 1.2, y - 56) / 120, 0.62 - Math.hypot((x - 292) / 1.2, y - 116) / 150); let c = o_tono(o_hx('#160e14', '#2a1a1a', '#46291e', '#6e4226', '#a06634', '#d09650'), 0.6 + l * 3.3 + (o_ruido(x / 18, y / 14, 951) - 0.5) * 1.3 - (y < 18 ? 1.3 : 0), x, y); if (y > 128) c = o_tono(o_hx('#1e1210', '#3a2216', '#5e3a20', '#8a5a30'), 0.8 + l * 2 + (o_ruido(x / 20, y / 5, 952) - 0.5), x, y); R.pset(x, y, c); }
   for (let x = 0; x < 150; x++) { const a = 26 * Math.exp(-(((x - 24) / 26) ** 2)) + 20 * Math.exp(-(((x - 112) / 24) ** 2)) + 7; for (let j = 0; j < a; j++) R.pset(x, 136 - j, h(x >> 2, j >> 2, 953) > 0.5 ? C.oro : h(x >> 2, j >> 2, 954) > 0.6 ? C.oroL : C.oroS); } R.rect(72, 52, 76, 82, hex('#3a2416'));
-  o_desenfoca(R, 0, 0, 200, 179, 4);
+  o_desenfoca(R, 0, 0, 319, 179, 4);
 }
 
-function o_pechoFijo(R) {   // el escaupil: rombos acolchados con sus puntadas, la abertura de delante con su vista y sus cintas, el cuello de la camisa y el cinturón
-  const P = O_P.algodon; for (let y = 0; y < 180; y++) { const x0 = o_costado(y); for (let x = Math.floor(x0) - 1; x < 320; x++) { if (x < x0) { R.pset(x, y, O_K); continue; }
-    const e = o_lim((x - x0) / 60), S = 1 - (1 - e) ** 2, ux = (x - x0 + S * 14 - 80) / 21, uy = y / 25, a = ux + uy, b = ux - uy, fa = a - Math.floor(a), fb = b - Math.floor(b), da = Math.min(fa, 1 - fa), db = Math.min(fb, 1 - fb), m = Math.min(da, db);
-    let f = 3.5 - e * e * 0.7 + (1 - e) * 0.5 - (x - 200) * 0.0085 - y * 0.0045 + Math.pow(Math.min(0.5, m) * 2, 0.6) * 1.7 - 1.2 + ((0.5 - fa) * 0.9 + (fb - 0.5) * 0.2) + (o_ruido(x / 11, y / 9, 955) - 0.5) * 0.9 + ((x + y * 2) % 5 === 0 ? -0.2 : 0); if (e < 0.05) f -= 0.8;
-    if (m < 0.055) f -= 1.5; const k = Math.floor((da < db ? b : a) * 7); if (m < 0.03) f = k % 2 ? 1 : 3.2; if (y > 156) f -= (y - 156) * 0.05;
-    if (y < 26 && Math.hypot((x - 226) / 52, (y + 21) / 33) < 1) { const d = Math.hypot((x - 226) / 52, (y + 21) / 33); f = 0; R.pset(x, y, d > 0.95 ? O_K : d > 0.86 ? hex('#3a7a5a') : d > 0.3 ? o_tono(o_hx('#8a98a8', '#c4ccd4', '#eef0ee', '#ffffff'), 2.4 - Math.abs(x - 214) * 0.03 + Math.sin(x * 0.5) * 0.5, x, y) : hex('#3a2a34')); continue; }
-    R.pset(x, y, o_tono(P, f, x, y, 0.85)); } }
-  // la vista de la abertura, de arriba abajo, con su bies verde y las dos cintas atadas
-  for (let y = 12; y < 180; y++) { const x = 214 + Math.sin(y * 0.05) * 1.2; for (let i = 0; i < 11; i++) R.pset(x + i, y, i === 0 ? O_K : i < 3 ? hex('#3a7a5a') : i === 3 ? hex('#28543e') : o_tono(P, 4.2 - i * 0.16 - (i > 8 ? 1.2 : 0) + (o_ruido(i / 3, y / 8, 956) - 0.5), x + i | 0, y)); for (let i = 1; i < 6; i++) o_osc(R, x - i, y, O_K, 0.34 - i * 0.05); if (y % 5 < 2) R.pset(x + 7, y, P[1]); }
-  for (const y of [48, 150]) { for (const [d, L, q] of [[-1, 17, 0.5], [1, 19, 0.42], [-1, 13, 1.5], [1, 15, 1.35]]) for (const b of [1, 0]) for (let i = 0; i < L; i += 0.5) { const X = 219 + d * i * (q > 1 ? 0.62 : 1), Y = y + (q > 1 ? i * 1.1 : Math.sin(i / L * 3) * 5 * q * 2 - i * 0.16); if (b) R.rect(X - 1, Y - 1, X + 2, Y + 2, O_K); else { R.rect(X, Y, X + 1, Y + 1, hex('#3a7a5a')); if (Math.floor(i) % 3 === 0) R.pset(X, Y, hex('#6ab08a')); } } o_bola(R, 219, y, 4, 3.4, o_hx('#1c3c2c', '#28543e', '#3a7a5a', '#6ab08a')); }
-  // el cinturón de cuero con su hebilla
-  for (let x = Math.floor(o_costado(168)) - 1; x < 320; x++) { const y0 = 162 + Math.sin((x - 130) / 190 * 3.14) * 7; for (let j = -1; j <= 14; j++) { const Y = y0 + j; if (x < o_costado(Y)) { R.pset(x, Y, O_K); continue; } R.pset(x, Y, j < 0 || j > 13 ? O_K : j === 2 || j === 11 ? (x % 4 < 2 ? hex('#d8a860') : hex('#3a200e')) : o_tono(o_hx('#2a160a', '#4a2c14', '#6a4020', '#8e5c34', '#b8804c'), 3 - j * 0.16 - (x - 200) * 0.008 + (o_ruido(x / 7, j / 2, 957) - 0.5) * 1.2, x, Y | 0)); } }
-  for (let j = -10; j <= 10; j++) for (let i = -13; i <= 13; i++) { const m = Math.max(Math.abs(i) - 3, Math.abs(j)); if (m > 10) continue; R.pset(248 + i, 175 + j, m === 10 || m === 6 ? O_K : m > 6 ? o_tono(O_P.oro, 3 - (i + j) * 0.1, 248 + i, 175 + j) : hex('#4a2c14')); } }
+// la tapa del cajón que hace de mesa: las tablas claveteadas, el paño rojo con su greca y su fleco, las barras y el collar que él ni mira, y la vela en su candelero (en una capa vacía por arriba)
+const O_PANO = [118, 248], O_VELA = [292, 151];
+function o_cajonPiedras(R) {
+  const P = o_hx('#2a1510', '#4a2616', '#6e3c1e', '#94582c', '#ba7c40', '#dca85e');
+  o_tabla(R, 135, 169, { P, n: 3, k: 71, f: 2.5 }); for (let x = 0; x < 320; x++) { R.pset(x, 135, O_K); R.pset(x, 136, P[5]); R.pset(x, 169, O_K); R.pset(x, 170, P[4]); }
+  for (let y = 171; y < 180; y++) for (let x = 0; x < 320; x++) R.pset(x, y, o_tono(P, 1.6 - (y - 171) * 0.08 + (o_ruido(x / 26, y / 2, 966) - 0.5) * 1.6, x, y));
+  for (const x of [10, 102, 262, 312]) for (const y of [141, 164]) { R.disco(x, y, 1.6, O_K); R.pset(x, y - 1, hex('#c8b8a8')); }   // las cabezas de los clavos
+  for (const x of [84, 268]) for (let y = 170; y < 180; y++) for (let i = 0; i < 9; i++) R.pset(x + i, y, i === 0 || i === 8 ? O_K : o_tono(O_P.acero, 1.8 - i * 0.14 + (y === 170 ? 1.6 : 0), x + i, y));   // los flejes
+  // el paño: rojo de grana, con sus pliegues, la greca de escalones en la orilla y el fleco, que cuelga por delante
+  const [a, b] = O_PANO, RO = o_hx('#3a0c18', '#5e1420', '#861e2a', '#ae2c34', '#cc4a44', '#e4746a');
+  for (let y = 139; y < 178; y++) { const v = (y - 139) / 30, x0 = a + 9 - v * 9, x1 = b - 9 + v * 9; for (let x = Math.ceil(x0); x <= x1; x++) { const u = x - x0, w = x1 - x, borde = Math.min(u, w), pl = Math.sin(x * 0.11 + y * 0.05) * 0.5 + Math.sin(x * 0.043 - y * 0.13 + 2) * 0.6; let f = 2.9 + pl * 0.7 - (x - a) * 0.002 + (((x + y) & 1) ? -0.25 : 0), c = null;
+    if (borde < 1 || y === 139) c = O_K; else if (y > 170) { f -= 1.4 + (y - 170) * 0.1; if (y > 172) { if ((x + (y > 175 ? 1 : 0)) % 3 === 0) continue; c = o_tono(o_hx('#7a5a2a', '#b88c3c', '#e8c868', '#fcecb0'), 2 - (y - 172) * 0.3, x, y); } }
+    if (c === null && (y === 143 || y === 164)) c = o_tono(o_hx('#b88c3c', '#e8c868', '#fcecb0'), 1.3 + pl * 0.5, x, y);
+    if (c === null && y > 164 && y < 171) { const m = ((x - a) % 12 + 12) % 12, j = 170 - y, esc = m < 6 ? j <= m : j <= 11 - m; c = o_tono(o_hx('#c8b48a', '#efe0b8', '#fff6da'), 1.2 + pl * 0.5, x, y); if (!esc) c = o_tono(RO, f - 1.6, x, y); }
+    R.pset(x, y, c ?? o_tono(RO, f, x, y, 0.8)); } for (let i = 1; i < 5; i++) if (y < 170) o_osc(R, x1 + i, y + 1, O_K, 0.34 - i * 0.06); }
+  // el oro, amontonado a la izquierda: a esas cargas no les hace caso
+  o_sombra(R, 56, 163, 54, 7, 0.5); for (const [x, y, w, g] of [[34, 158, 52, 0.03], [80, 160, 44, -0.05], [60, 150, 50, -0.02], [28, 148, 36, 0.06], [54, 141, 42, 0.03]]) barraOro(R, x, y, w, 0, { ang: g, brillo: 0, alto: 10 });
+  for (let k = 0; k < 15; k++) { const u = k / 14, x = Math.round(20 + u * 70), y = Math.round(139 + Math.sin(u * 3.14) * 14 + (u > 0.8 ? 6 : 0)); o_bola(R, x, y, 2.7, 2.7, O_P.oro); } o_bola(R, 55, 158, 5, 5.4, O_P.oro); R.rect(54, 156, 56, 158, C.oroSS); R.pset(53, 155, C.oroLL);
+  for (const [x, y] of [[104, 162], [110, 155], [99, 154], [8, 166]]) o_bola(R, x, y, 3, 2.4, O_P.oro);
+  // la vela, en su candelero de barro, con la cera que chorrea
+  { const [x, y] = O_VELA; o_sombra(R, x + 3, y + 8, 18, 4.6, 0.5); o_bola(R, x, y + 7, 16, 5, O_P.barro); o_bola(R, x, y + 4, 11.5, 3, O_P.barro.slice(0, 4), { borde: null }); for (let j = 0; j < 26; j++) for (let i = -5; i <= 5; i++) { const ch = i === -4 && j < 13 ? 1 : i === 3 && j < 8 ? 1 : 0; if (Math.abs(i) === 5 && !ch) { R.pset(x + i, y + 4 - j, O_K); continue; } R.pset(x + i, y + 4 - j, j === 25 ? O_K : o_tono(o_hx('#a8703a', '#d8a860', '#f4d898', '#fff2cc', '#fffbe8'), 1.2 + j * 0.1 - Math.abs(i + 1) * 0.3 + (ch ? 1 : 0), x + i, y + 4 - j)); } R.rect(x, y - 24, x + 1, y - 21, O_K); }
+}
 
-function o_palma(R, x, y, dentro) {   // la mano abierta, hacia arriba, con la manga verde de Bernal: por detrás, la palma y los dedos; delante, el canto y el pulgar, que tapan lo que lleva
-  const T = { c: O_P.piel, esp: 0.08, tex: (u, v) => (o_ruido(u / 6, v / 5, 958) - 0.5) * 0.5 }, M = { c: o_hx('#143024', '#20483a', '#2c6248', '#3a7a5a', '#58a07a', '#8cc8a4'), tex: (u, v) => Math.sin(u * 0.34 + v * 0.2 + Math.sin(v * 0.3)) * 0.5 + (Math.sin(u * 0.16 - v * 0.09) > 0.9 ? -1 : 0) };
-  if (!dentro) { o_vol(R, [[M, -104, 82, 24, -44, 26, 18.5]], { x, y }); o_vol(R, [[T, -38, 18, 15, -20, 10, 15.5], [T, -18, 6, 14, 14, 6, 11, -3], [T, 10, -3, 7, 40, -17, 5.6, -4], [T, 14, 1, 7, 46, -9, 5.8, -2], [T, 15, 6, 7, 47, 0, 5.8, 0]], { x, y }); o_vol(R, [[{ c: o_hx('#8a98a8', '#b8c4cc', '#dfe6e8', '#fbfaf4') }, -47, 26, 17, -41, 20.5, 16.4]], { x, y });
-    for (const [a, b, c, d] of [[-14, 0, 8, 4], [-8, 12, 2, -2]]) for (let i = 0; i <= 22; i++) { const u = i / 22; o_osc(R, x + lerp(a, c, u), y + lerp(b, d, u) - Math.sin(u * 3.14) * 4, O_P.piel[1], 0.6); } }
-  else o_vol(R, [[T, -24, 22, 9, 12, 21, 8], [T, 12, 21, 8, 42, 12, 6]], { x, y }), o_vol(R, [[T, -30, 16, 9, -31, 1, 7.6, 2], [T, -31, 1, 7.6, -23, -14, 5.8, 2]], { x, y }); }
-
+// los bultitos del algodón, al lado del cuello y encima del cinturón: dónde se queda cada piedrita (desde la esquina de Bernal y desde su hombro), y con su forma
+const O_BULTOS = [[12, 9], [25, 8], [15, 18], [28, 17]];
 // o_piedras(R, t, o): el encuadre 'piedras' entero
 function o_piedras(R, t, o) {
-  const g = o_lim(o.guarda ?? 0); R.buf.set(o_capa(R, 'piedrasFondo', o_piedrasFondo));
+  const G = [0, 1, 2, 3].map((q) => o_lim(Array.isArray(o.guarda) ? o.guarda[q] ?? 0 : (o.guarda ?? 0) * 4 - q)), pal = o_lim(o.palmada ?? 0), va = G.findIndex((u) => u > 0 && u < 1), hechas = G.filter((u) => u >= 1).length; R.buf.set(o_capa(R, 'piedrasFondo', o_piedrasFondo));
   // al fondo, borrosos: la antorcha, el brillo del montón y los que se llevan barras
-  const ll = 0.8 + 0.12 * Math.sin(t * 11) + 0.08 * Math.sin(t * 23); o_luz(R, 74, 50, 46 * ll, C.fuego, 0.75); o_borron(R, 74, 48 + Math.sin(t * 13), 6, 11 * ll, C.fuego, 0.95); o_borron(R, 74, 51, 3.4, 6, C.fuegoL, 1); R.recorte([0, 0, 190, 179]);
-  for (let k = 0; k < 4; k++) { const d = k % 2 ? -1 : 1, x = ((h(k, 1, 960) * 230 + d * t * (15 + k * 4)) % 230 + 230) % 230 - 40, s = 132 + k * 5, al = 58 + k * 6; o_alguien(R, x, s, al, t * 0.8, o_hx('#a86a44', '#5a6070', ['#5e2a24', '#c8b080', '#34405a', '#6a4a2a'][k], '#2a2028'), k * 2); const y = s - al * 0.6 + Math.sin(t * 5.6 + k) * 1.5; o_borron(R, x + d * 6, y, 14, 4.4, C.oroS, 0.95); o_borron(R, x + d * 6, y - 1, 12, 3, C.oro, 0.95); o_borron(R, x + d * 3, y - 2, 6 + 2 * Math.sin(t * 3 + k), 1.8, C.oroLL, 0.95); }
-  for (let k = 0; k < 12; k++) { const b = Math.sin(t * (1.4 + h(k, 1, 961)) + k * 2); if (b > 0) o_borron(R, h(k, 2, 961) * 140, 104 + h(k, 3, 961) * 30, 2 + b * 2.4, 2 + b * 2.4, C.oroLL, b * 0.7); } R.recorte(null);
-  // el pecho, que respira, y la abertura por donde entran las piedritas
-  const re = Math.round(Math.sin(t * 1.5) * 0.7), pasa = (k) => o_lim((g - 0.2 - k * 0.155) / 0.2), ab = o_sua(0.06, 0.18, g) * (1 - o_sua(0.86, 0.97, g)); o_pega(R, o_capa(R, 'pecho', o_pechoFijo), 116, 0, 319, 179, 0, re);
-  for (let y = 92; y < 180; y++) for (let x = 118; x < 200; x++) { const d = (x - o_costado(y)) / 60; if (d > 0 && d < 1 && z_bay(x, y) < (1 - d) * 0.3 * ll) o_osc(R, x, y, C.fuego, 0.16); } for (let y = 20; y < 110; y++) for (let x = 126; x < 190; x++) { const d = (x - o_costado(y)) / 34; if (d > 0 && d < 1 && z_bay(x, y) < (1 - d) * 0.5 * ll) o_osc(R, x, y, C.fuego, 0.2); }
-  if (ab > 0.02) for (let y = 74; y <= 122; y++) { const w = 17 * ab * Math.sin((y - 74) / 48 * 3.14) ** 0.8, x1 = 214 + Math.sin(y * 0.05) * 1.2; for (let i = 0; i <= w + 1; i++) { const X = Math.round(x1 - i), Y = y + re; R.pset(X, Y, i > w ? O_K : i > w - 2 ? O_P.algodon[5] : i > w - 3 ? O_P.algodon[2] : i < 3 ? hex('#f0ece4') : o_tono(o_hx('#1a1018', '#2e1c22', '#4a3030'), 1.4 - i * 0.12, X, Y)); } for (let i = 1; i < 5; i++) o_osc(R, x1 - w - 1 - i, y + re, O_K, 0.22); }
-  // los bultitos: cada piedrita se queda marcada en el algodón con su propia silueta, redondeada por el acolchado
-  for (let k = 0; k < 4; k++) { const p = pasa(k); if (p <= 0.62) continue; const u = o_sua(0.62, 1, p), [bx, by] = O_BULTOS[k], x = lerp(213, bx, u), y = lerp(106, by, u) + re, F = o_capa(R, 'pecho', o_pechoFijo), n = A_ORDEN[k], fo = (i, j) => a_bultoJade(n, i, j);
-    for (let j = -17; j <= 17; j++) for (let i = -18; i <= 18; i++) { const d = fo(i, j); if (d > 1.45) continue; const X = Math.round(x + i), Y = Math.round(y + j), a = fo(i + 1.5, j) - fo(i - 1.5, j), b = fo(i, j + 1.5) - fo(i, j - 1.5), L = Math.hypot(a, b) || 1, gx = a / L, gy = b / L;   // hacia dónde cae la tela
-      if (d > 1) { const q = (1.45 - d) * 2.2, l = (gx + gy) / 1.6; if (l > 0.1) o_osc(R, X, Y, hex('#3a2a2a'), q * l * 0.85); continue; }   // el hoyo que hace alrededor
-      const m = 0.5 + 0.5 * d * d, c = F[o_lim(Math.round(y - re + j * m), 0, 179) * 320 + o_lim(Math.round(x + i * m), 0, 319)], l = (-gx * 0.62 - gy * 0.7) * d + Math.sqrt(1 - d * d) * 0.3; if (c) R.pset(X, Y, l > 0.12 ? z_mez(c, hex('#fffbea'), o_lim((l - 0.12) * 0.8 * (1.25 - d * d * 0.7) + (z_bay(X, Y) - 0.5) * 0.12, 0, 0.7)) : z_mez(c, hex('#3a2a2a'), o_lim((0.12 - l) * 0.62 + (z_bay(X, Y) - 0.5) * 0.12, 0, 0.5))); if (d < 0.6) o_osc(R, X, Y, C.jade, 0.3 * (1 - d * 1.6) * (1 + 0.4 * Math.sin(t * 2.4 + k))); } }
-  // la mano que se acerca, vuelca las piedritas una a una y se retira
-  const va = o_sua(0.02, 0.18, g) * (1 - o_sua(0.86, 1, g)), hx = Math.round(lerp(96, 144, va) + Math.sin(t * 1.3) * 0.8), hy = Math.round(lerp(116, 112, va) + Math.sin(t * 1.7) * 0.8), S = [[-12, -2], [5, -7], [21, 0], [4, 8]], orden = A_ORDEN;
-  for (let j = 0; j < 40; j++) for (let i = -30; i < 60; i++) { const X = hx + i + 10, Y = hy + j + 14; if (X > o_costado(Y) + 2 && Math.hypot(i / 46, (j - 6) / 18) < 1 && ((X + Y) & 1)) o_osc(R, X, Y, hex('#2a1a20'), 0.42); }   // la sombra de la mano en el pecho
-  o_palma(R, hx, hy, false); const vuela = []; let en = null;
-  const posa = (q) => { const qu = q > 0 && pasa(q - 1) > 0 ? o_sua(0.3, 1, pasa(q - 1)) * 5 : 0, [a, b] = S[orden[q]]; return [hx + a + qu, hy + b - (qu ? 1 : 0)]; }; for (let q = 0; q < 4; q++) if (pasa(q) <= 0) o_piedra(R, ...posa(q), orden[q], { sombra: true });
-  for (let q = 0; q < 4; q++) { const k = orden[q], p = pasa(q), b = Math.sin(t * 1.7 + k * 1.9) > 0.9 ? 3 : 0; if (p <= 0) o_piedra(R, ...posa(q), k, { b }); else if (p < 0.62) { const u = p / 0.62, x0 = hx + S[k][0] + 5, y0 = hy + S[k][1] - 1, x1 = 207, y1 = 98; vuela.push([k, u < 0.5 ? lerp(x0, hx + 48, u * 2) : lerp(hx + 48, x1, u * 2 - 1), u < 0.5 ? lerp(y0, hy - 12, u * 2) : lerp(hy - 12, y1, u * 2 - 1) - Math.sin((u * 2 - 1) * 3.14) * 9, u * 5]); } }
-  for (const [k, x, y, a] of vuela) if (x < hx + 26) o_piedra(R, Math.round(x), Math.round(y), k, { ang: a, b: 3 }); o_palma(R, hx, hy, true); for (const [k, x, y, a] of vuela) { if (x >= hx + 26) o_piedra(R, Math.round(x), Math.round(y), k, { ang: a, b: 3 }); en = [Math.round(x), Math.round(y)]; }
-  if (vuela.some((v) => v[1] > 200)) { for (let y = 84; y < 116; y++) { const x1 = Math.round(214 + Math.sin(y * 0.05) * 1.2); for (let i = 0; i < 12; i++) { const c = o_capa(R, 'pecho', o_pechoFijo)[y * 320 + x1 + i]; if (c) R.pset(x1 + i, y + re, c); } } }
-  return { suelo: 180, libre: [20, 130], palma: [hx, hy], hueco: [208, 98 + re], piedra: en, bultos: O_BULTOS };
+  const ll = 0.8 + 0.12 * Math.sin(t * 11) + 0.08 * Math.sin(t * 23), lv = 0.84 + 0.1 * Math.sin(t * 13 + 1) + 0.06 * Math.sin(t * 29), [vx, vy] = O_VELA; o_luz(R, 74, 50, 46 * ll, C.fuego, 0.75); o_borron(R, 74, 48 + Math.sin(t * 13), 6, 11 * ll, C.fuego, 0.95); o_borron(R, 74, 51, 3.4, 6, C.fuegoL, 1);
+  for (let k = 0; k < 4; k++) { const d = k % 2 ? -1 : 1, x = ((h(k, 1, 960) * 400 + d * t * (17 + k * 4)) % 400 + 400) % 400 - 40, s = 132 + k * 3, al = 44 + k * 3; o_alguien(R, x, s, al, t * 0.8, o_hx('#a86a44', '#5a6070', ['#5e2a24', '#c8b080', '#34405a', '#6a4a2a'][k], '#2a2028'), k * 2); const y = s - al * 0.6 + Math.sin(t * 5.6 + k) * 1.5; o_borron(R, x + d * 6, y, 12, 4, C.oroS, 0.95); o_borron(R, x + d * 6, y - 1, 10, 2.6, C.oro, 0.95); o_borron(R, x + d * 3, y - 2, 5 + 2 * Math.sin(t * 3 + k), 1.6, C.oroLL, 0.95); }
+  const F = o_capa(R, 'piedrasFondo', o_piedrasFondo); for (let y = 70; y < 136; y++) for (let x = 180; x < 320; x++) { const i = y * 320 + x; R.buf[i] = z_mez(R.buf[i], F[i], 0.7 * o_sua(180, 212, x)); }   // detrás de Bernal, la gente se pierde en la penumbra
+  for (let k = 0; k < 12; k++) { const b = Math.sin(t * (1.4 + h(k, 1, 961)) + k * 2); if (b > 0) o_borron(R, h(k, 2, 961) * 140, 104 + h(k, 3, 961) * 30, 2 + b * 2.4, 2 + b * 2.4, C.oroLL, b * 0.7); }
+  o_luz(R, vx, vy - 30, 74 * lv, C.fuego, 0.62); o_luz(R, vx, vy - 30, 30 * lv, C.fuegoL, 0.7);
+  // Bernal, de cintura para arriba: se inclina hacia la piedra que coge y se endereza para metérsela
+  const orden = A_ORDEN, S = [[143, 151], [171, 153], [199, 151], [226, 153]], ida = (u) => o_sua(0, 0.36, u) * (1 - o_sua(0.44, 0.76, u)), lej = va >= 0 ? ida(G[va]) : 0, bx = Math.round(212 + (va >= 0 ? lerp(0, (S[va][0] - 214) * 0.32, lej) : 0)), su = 145, yc = su - 39;
+  const mete = va >= 0 ? o_sua(0.62, 0.8, G[va]) * (1 - o_sua(0.95, 1, G[va])) : 0;
+  const noche = (X, Y, c) => { if (c === O_K) return c; const v = o_lim(1.1 - Math.hypot(X - vx, Y - vy + 24) / 92) * lv, a = o_lim(1 - (X - bx + 4) / 26) * 0.5 * ll; return z_mez(z_mez(c, hex('#1c1030'), 0.3 * (1 - v) + (z_bay(X, Y) - 0.5) * 0.08), C.fuego, o_lim((v * 0.3 + a * 0.24) * (0.8 + z_bay(X, Y) * 0.4))); };
+  o_persona(R, o_manco(ELENCO_CHIBI.bernalMZ), bx, su, t, { dir: -1, cara: o.mira ?? -1, sube: 3 * mete, luz: noche, ...(o.quien ?? {}) });
+  // los bultitos: cada piedrita que entra baja del cuello a su sitio, se marca en el algodón con su silueta y brilla en verde debajo de la tela
+  const bul = O_BULTOS.map(([i, j]) => [bx + i, yc + j]);
+  for (let q = 0; q < 4; q++) { const u = o_sua(0.86, 1, G[q]); if (u <= 0) continue; const x = Math.round(lerp(bx + 17, bul[q][0], u)), y = Math.round(lerp(yc + 2, bul[q][1], u)), b = 0.72 + 0.28 * Math.sin(t * 3 + q * 1.6), n = orden[q], z = 0.4, fo = (i, j) => a_bultoJade(n, i / z, j / z);
+    for (let j = -9; j <= 9; j++) for (let i = -9; i <= 9; i++) { const d = fo(i, j), X = x + i, Y = y + j; if (d > 1.6 || R.pget(X, Y) === O_K || X < bx + 6 || X > bx + 37 || Y < yc + 2 || Y > yc + 24) continue; const l = -(i + j) / 9; if (d > 1) o_osc(R, X, Y, l < -0.15 && d < 1.35 ? hex('#1e4a34') : C.jade, (l < -0.15 && d < 1.35 ? 0.62 : 0.42) * (1.6 - d) / 0.6 * u); else o_osc(R, X, Y, l > 0.22 && d > 0.3 ? hex('#f0fff4') : d < 0.62 ? C.jadeL : C.jade, u * (d < 0.62 ? 0.66 + 0.3 * b : 0.72)); } }
+  // el cajón, con la luz de la vela encima, y lo que hay en él
+  const M = o_capa(R, 'cajonPiedras', o_cajonPiedras); for (let y = 112; y < 180; y++) for (let x = 0; x < 320; x++) { const c = M[y * 320 + x]; if (!c) continue; const v = Math.max(o_lim(1.15 - Math.hypot((x - vx) / 1.5, y - vy + 6) / 110) * lv, o_lim(1.3 - Math.hypot((x - 58) / 1.4, y - 136) / 62) * ll); R.buf[y * 320 + x] = c === O_K || (x > vx - 6 && x < vx + 6 && y < vy + 2) ? c : z_mez(z_mez(c, hex('#1c1030'), 0.36 * (1 - v)), C.fuego, o_lim(v * (x < 116 && y < 168 ? 0.1 : 0.26) * (0.7 + z_bay(x, y) * 0.6))); }
+  for (let k = 0; k < 5; k++) { const u = (t * 0.5 + k * 0.21) % 1; if (u < 0.4) o_destello(R, [30, 72, 52, 92, 55][k], [146, 158, 139, 157, 155][k], Math.round(1 + Math.sin(u / 0.4 * 3.14) * 4), C.oroLL, 0.9); }
+  { const w = Math.sin(t * 9) * 0.9 + Math.sin(t * 17) * 0.5, fy = vy - 26; for (let j = 0; j < 15; j++) { const q = j / 14, a = 3.6 * Math.sin(Math.min(1, q * 1.5 + 0.22) * 3.14 * 0.62) * (1 - q ** 2.2) * (0.9 + 0.1 * lv); for (let i = -Math.ceil(a); i <= a; i++) R.pset(vx + 0.5 + i + w * q * q * 2, fy + 3 - j, Math.abs(i) > a - 1 ? C.fuego : j < 3 ? hex('#8ab0e0') : Math.abs(i) < a * 0.5 && j < 10 ? C.blanco : C.fuegoL); } }
+  // las piedras que quedan en el paño; brillan por turnos
+  for (let q = 0; q < 4; q++) if (G[q] < 0.42) o_piedra(R, S[q][0], S[q][1], orden[q], { sombra: true });
+  for (let q = 0; q < 4; q++) if (G[q] < 0.42) o_piedra(R, S[q][0], S[q][1], orden[q], { b: Math.sin(t * 2.2 - q * 1.2) > 0.72 ? 3 : 0 });
+  // el brazo: al principio tamborilea en el borde; va a la piedra, la coge, la sube al cuello y la suelta dentro; al final, dos palmaditas y se queda abajo
+  const ho = [bx + 7, yc + 6], cue = [bx + 1, yc + 2], rep = [bx - 20, 134 + (va < 0 && hechas === 0 && Math.sin(t * 16) > 0 ? -1 : 0)]; let mu = rep, d = -1, trae = null, co = null; const dobla = (H, Q) => o_codo(H, Q, o_lim(Math.hypot(Q[0] - H[0], Q[1] - H[1]) * 0.56, 17, 40), Q[0] > H[0] ? -1 : 1);
+  if (va >= 0) { const u = G[va], P = [S[va][0] + 13, S[va][1] - 2], de = va === 0 ? rep : cue; if (u < 0.42) { const e = o_sua(0, 0.36, u); mu = [lerp(de[0], P[0], e), lerp(de[1], P[1], e) - Math.sin(e * 3.14) * 6]; d = va > 0 && e < 0.3 ? 1 : -1; } else { const e = o_sua(0.46, 0.78, u); mu = [lerp(P[0], cue[0], e) - Math.sin(e * 3.14) * 9, lerp(P[1], cue[1], e)]; d = e > 0.56 ? 1 : -1; if (u < 0.86) trae = orden[va]; if (u > 0.78 && u < 0.93) mu[1] += Math.sin((u - 0.78) / 0.15 * 3.14) * 3; } }
+  else if (hechas === 4) { const e = o_sua(0, 1, o.baja ?? 1), g2 = Math.sin(o_lim(pal) * 3.14), s = o_sua(0, 1, o.suelta ?? 0), m0 = [bx - 7 + g2 * 13, yc + 20 - g2 * 2], c0 = [bx - 13, yc + 9 + g2 * 3], c1 = dobla(ho, rep); d = s > 0.4 ? -1 : 1; mu = [0, 1].map((i) => lerp(lerp(cue[i], m0[i], e), rep[i], s)); co = [0, 1].map((i) => lerp(lerp(dobla(ho, cue)[i], c0[i], e), c1[i], s)); }
+  else if (hechas > 0) { mu = cue; d = 1; }
+  if (mu[1] > 128) o_sombra(R, mu[0] - 4, Math.min(166, mu[1] + 10), 15, 3.6, 0.42);
+  o_brazo(R, ho, co ?? dobla(ho, mu), mu, '#3a7a5a', { dir: d, puno: '#fbf8f0', luz: noche, lleva: trae === null ? null : (Q, x, y) => o_piedra(Q, x + 14, y + (d > 0 ? -1 : 2), trae, {}) });
+  if (va >= 0 && G[va] > 0.8 && G[va] < 1) o_destello(R, bx + 15, yc + 1, Math.round(2 + Math.sin((G[va] - 0.8) / 0.2 * 3.14) * 5), C.jadeL);
+  return { suelo: 180, libre: [20, 180], mano: mu, hueco: [bx + 15, yc + 1], piedras: S, bultos: bul };
 }
+
 const O_MADM = o_hx('#4a2412', '#74401c', '#a0602c', '#c88440', '#e4a860', '#f8d08c');
 
 // la cocina con todo lo que no se mueve
@@ -9210,8 +9287,6 @@ function o_botella(R, t, o) {
   return { suelo: 168, libre: [64, 256], botella: { x: 160, y0: by - 52, y1: by, cuello: [160, by - 42], lado: [149, by - 22] }, mesa: { x0: X0, x1: X1, y: Math.round(tab(160)), borde: Math.round(tab(X0)) }, pies: [132, Math.round(tab(132)) - 1] };
 }
 
-const O_ANI = [170, 126], O_AANG = 0.06;   // el centro del anillo en la pantalla y la inclinación del dedo que lo lleva
-
 // la calle de tarde, muy desenfocada
 function o_calleFijo(R) {
   // la calle a media tarde, muy desenfocada: el cielo dorado, las fachadas de cantera, las jacarandas, los coches y la banqueta
@@ -9220,51 +9295,85 @@ function o_calleFijo(R) {
   for (const [x, c] of [[16, '#c83a34'], [112, '#e8e0d0'], [258, '#3a7a9a']]) { R.rect(x, 108, x + 54, 126, hex(c)); R.rect(x + 10, 98, x + 42, 110, hex('#5a6a80')); R.disco(x + 12, 126, 6, hex('#2a2430')); R.disco(x + 42, 126, 6, hex('#2a2430')); } o_desenfoca(R, 0, 0, 319, 179, 5);
 }
 
-// o_manoAnillo(R, x, y, s): la mano del dorso, con cuatro dedos y el pulgar, redonda y simple como la canónica; (x, y) cae el anillo; s, la escala (1, entera; 2,2, lo que se ve por la lupa)
-function o_manoAnillo(R, x, y, s) { const T = { c: O_P.piel, esp: 0.1, tex: (u, v) => (o_ruido(u / 7, v / 6, 1004) - 0.5) * 0.6 + (s > 1.5 ? (o_ruido(u * 1.1, v * 2.6, 1005) - 0.5) * 0.6 : 0) }, M = { c: o_hx('#16284a', '#22406e', '#305a94', '#4a7cba', '#7aa8d8', '#b8d4ee'), tex: (u, v) => Math.sin(u * 0.3 + Math.sin(v * 0.2) * 1.5) * 0.45 + ((Math.round(u * 1.4) + Math.round(v * 1.4)) % 2 ? 0.16 : -0.16) }, p = { x, y, s }, D = (L) => L.map(([a, b, r, c, d, q]) => [T, a, b, r, c, d, q]);
-  o_vol(R, [...D([[108, 28, 23, 66, 6, 28], [66, 4, 27, 44, -12, 14], [66, 6, 27, 34, 2, 13], [66, 10, 27, 40, 20, 12]]), [T, 78, -20, 14, 44, -46, 11.4], [T, 44, -46, 11.4, 16, -55, 9.6]], p);   // el dorso y el pulgar
-  o_vol(R, D([[48, -22, 12, -4, -38, 10.6], [-4, -38, 10.6, -40, -45, 9.4]]), p); o_vol(R, D([[42, 22, 11, 2, 28, 9.4], [2, 28, 9.4, -30, 30, 8]]), p); o_vol(R, D([[38, -10, 12, -12, -20, 10.8], [-12, -20, 10.8, -58, -25, 9.6]]), p); o_vol(R, D([[40, 3, 11.4, -4, 0, 10.2], [-4, 0, 10.2, -52, -3, 9]]), p);
-  const F = [[48, -22, 12, -4, -38, 10.6], [42, 22, 11, 2, 28, 9.4], [38, -10, 12, -12, -20, 10.8], [40, 3, 11.4, -4, 0, 10.2]], A = R.buf.slice(), K0 = (() => { const q = R.pget(0, 0); R.pset(0, 0, O_K); const k = R.pget(0, 0); R.pset(0, 0, q); return k; })();   // el dorso, fundido con los dedos: se cambia de uno a otro con una trama
-  o_vol(R, D([[108, 28, 23, 66, 6, 28], [66, 4, 27, 48, -22, 12], [66, 6, 27, 38, -10, 12], [66, 8, 27, 40, 3, 11.4], [66, 10, 27, 42, 22, 11], ...F]), { ...p, borde: null }); for (let Y = 0; Y < 180; Y++) for (let X = 0; X < 320; X++) { const u = (X - x) / s, v = (Y - y) / s; const c0 = A[Y * 320 + X]; if ((o_sua(34, 56, u) <= z_bay(X, Y) && !(c0 === K0 && u > 43 && v > -27 && v < 32)) || (v < -30 && u < 72)) R.pset(X, Y, c0); }
-  o_vol(R, [[M, 118, 35, 26, 182, 66, 34]], p); o_vol(R, [[M, 112, 32, 26.6, 118, 35, 27]], p); for (const q of [-0.5, 7.5]) for (let i = -23; i <= 23; i += 0.4 / s) { const k = Math.cos(i / 25) * 8; R.pset(x + (90 + q + k + i * -0.44 + 6) * s, y + (32 + i * 0.94 - 4) * s, Math.floor(i * 0.7 + 50) % 2 ? hex('#e8c070') : M.c[1]); }   // la manga de mezclilla, con su pespunte
-  const nudo = (a, b) => { for (let i = -5; i <= 5; i += 0.5) for (const q of [-1.6, 1.4]) o_osc(R, x + (a + q + i * i * 0.05 * Math.sign(q)) * s, y + (b + i) * s, O_P.piel[1], 0.5); }; nudo(-6, -39); nudo(-15, -20.6); nudo(-10, -0.4); nudo(0, 28);
-  for (const [a, b, g, rr] of [[-42, -47.4, 0.2, 5], [-60, -27.4, 0.12, 5], [-54, -5.4, 0.06, 4.8], [-31, 28, -0.06, 4.2], [14, -57, 0.32, 5]]) { const c = Math.cos(g), e = Math.sin(g), L = rr * 1.35; for (let v = -rr - 1; v <= rr + 1; v += 0.5 / s) for (let u = -L - 1; u <= L + 1; u += 0.5 / s) { const d = (Math.abs(u) / L) ** 2.6 + (Math.abs(v) / (rr * 0.8)) ** 2.4; if (d > 1.5) continue; const X = Math.round(x + (a + u * c - v * e) * s), Y = Math.round(y + (b + u * e + v * c) * s); R.pset(X, Y, d > 1 ? O_P.piel[1] : u < -L * 0.55 ? hex('#fff6ee') : v < -rr * 0.25 ? hex('#fde0d2') : hex('#f2bca8')); } }
+// o_aro(R, x, y, r, t, b): EL ANILLO DE ORO entero, liso y grueso, con su cordoncillo en los cantos: un aro visto un poco desde arriba y ladeado, con el hueco por el que se ve lo de detrás; (x, y), su centro; r, su radio; b, cuánto brilla
+function o_aro(R, x, y, r, t, b = 0) {
+  const an = -0.24, c = Math.cos(an), e = Math.sin(an), si = 0.44, H = r * 0.31, ri = r * 0.87, L = O_P.oro, br = ((t * 0.55) % 1.7) * 2.6 - 2, m = Math.ceil(r * 1.12) + 2;
+  const que = (i, j) => { const u = i * c + j * e, v = -i * e + j * c, k = Math.abs(u) <= r ? Math.sqrt(r * r - u * u) * si : -1; if (k >= 0 && v > k - H && v < k + H) return [1, u, (v - k) / H]; const w = v + H, d0 = Math.hypot(u / r, w / (r * si)), d1 = Math.hypot(u / ri, w / (ri * si)); if (d0 <= 1 && d1 > 1) return [2, u, w]; if (d1 <= 1) { return [3, u, Math.min(1.6, (v + Math.sqrt(ri * ri - u * u) * si) / H)]; } return null; };
+  for (let j = -m; j <= m; j++) for (let i = -m; i <= m; i++) {
+    const X = x + i, Y = y + j, p = que(i, j); if (!p) { if (que(i - 1, j) || que(i + 1, j) || que(i, j - 1) || que(i, j + 1)) R.pset(X, Y, O_K); else if (que(i - 2, j) || que(i + 2, j) || que(i, j - 2) || que(i, j + 2)) R.pset(X, Y, O_K); continue; }
+    const [k, u, q] = p, th = Math.asin(o_lim(u / r, -1, 1)), g = (a, w) => Math.exp(-(((th - a) / w) ** 2)); let f;
+    if (k === 1) { const s = Math.abs(q);   // por fuera: las franjas de luz del metal pulido, el surco, y el cordoncillo de los cantos
+      f = 2.9 + 2.3 * g(-0.62, 0.2) - 1.2 * g(0.18, 0.4) + 1.3 * g(0.86, 0.17) - 1.5 * g(1.5, 0.22) - 1.2 * g(-1.5, 0.26) - q * 0.5;
+      if (s > 0.68) f = (((th * r + q * 4) * 0.36) % 1 + 1) % 1 < 0.5 ? f + 1 : f - 1.1; else if (s > 0.56) f -= 1.7; else { if (h(Math.round(u * 1.3), Math.round(q * 9), 1006) > 0.95) f -= 0.7; if (Math.abs(th + q * 0.12 - br) < 0.11) f += 2.2; } }
+    else if (k === 2) f = 4.3 - (q > 0 ? 0.9 : 0) - Math.abs(u) / r * 0.7 + 0.8 * g(-0.5, 0.25);   // el canto de arriba
+    else f = 1.5 + 1.5 * g(0.5, 0.3) - 0.8 * g(-0.7, 0.4) + (q > 0.3 ? 0.9 : 0) + (Math.abs(q + 0.3) < 0.08 ? -0.8 : 0);   // por dentro, donde rebota la luz
+    R.pset(X, Y, o_tono(L, f + b * 1.3, X, Y, 0.6)); }
 }
 
-// o_aro(R, x, y, s, t, b): EL ANILLO de oro liso y grueso que abraza el dedo, con su cordoncillo en los cantos; b, cuánto brilla
-function o_aro(R, x, y, s, t, b = 0) { const W = 4.8, H = 11.2, c = Math.cos(O_AANG), e = Math.sin(O_AANG), br = ((t * 0.5) % 1.6) * 2.4 - 1.4;
-  for (let v = -H - 1; v <= H + 1; v += 0.45 / s) for (let u = -W - 5; u <= W + 5; u += 0.45 / s) { const q = v / H, cu = u + (1 - q * q) * 3.4 - 1.6, m = Math.abs(cu) - W, X = Math.round(x + (u * c - v * e) * s), Y = Math.round(y + (u * e + v * c) * s); if (Math.abs(q) > 1.06 || m > 1.2 / s) { if (m < 3.4 && m > 0 && Math.abs(q) < 0.94) o_osc(R, X, Y, O_P.piel[0], 0.1); continue; } if (m > 0 || Math.abs(q) > 1) { R.pset(X, Y, O_P.oro[0]); continue; }
-    let f = 3.1 - q * 1.9 - Math.abs(q + 0.45) * 0.8 + (Math.abs(cu) > W * 0.7 ? (Math.floor((v + 40) * (s > 1.5 ? 0.9 : 0.6)) % 2 ? 0.9 : -1) : Math.abs(cu) > W * 0.56 ? -1.3 : 0); if (Math.abs(q + 0.42) < 0.13 && Math.abs(cu) < W * 0.5) f = 5; if (Math.abs(q - 0.62) < 0.06 && Math.abs(cu) < W * 0.5) f += 1.2; if (Math.abs(q + cu * 0.04 - br) < 0.14) f += 1.6; if (s > 1.5 && h(Math.round(u * 3), Math.round(v * 1.4), 1006) > 0.94) f -= 0.8; R.pset(X, Y, o_tono(O_P.oro, f + b * 1.4, X, Y, 0.6)); } }
+// la chica de la calle del encuadre 'anillo': la chaqueta roja, el pelo negro y su arracada
+let O_CHICA = null;
+const o_chica = () => (O_CHICA ??= o_manco({ ...ELENCO_CHIBI.visitanteVG, ceja: hex('#1c1424'), detras: null, delante: (c) => { c.cab.px(4, 10, C.oroL); c.cab.px(4, 11, C.oro); c.cab.px(3, 2, hex('#5a4a68')); c.cab.px(4, 2, hex('#5a4a68')); }, pal: { ...ELENCO_CHIBI.visitanteVG.pal, S: hex('#dcae84'), s: hex('#b08058'), H: hex('#1c1424'), h: hex('#3a3046'), C: hex('#d23a3e'), c: hex('#8e2230'), u: hex('#d23a3e'), o: hex('#ffd8c0') } }));
+
+// la mesa del café de la banqueta, pintada de azul, con lo suyo: el camino de sarape, el jarrito, la concha en su plato y el vaso de jamaica (en una capa vacía por arriba)
+const O_AZUL = o_hx('#143a4a', '#1c5464', '#2a7282', '#3e8e98', '#62aeb0', '#96d0cc', '#d0f0e8');
+function o_mesaCalle(R) {
+  o_tabla(R, 129, 172, { P: O_AZUL, n: 4, k: 63, f: 3 });
+  for (let y = 129; y < 172; y++) for (let x = 0; x < 320; x++) { if (h(x >> 2, y >> 1, 1011) > 0.975) R.pset(x, y, O_P.madera[3]); if (y < 131) R.pset(x, y, y < 130 ? O_K : O_AZUL[6]); }   // la pintura saltada y el filo de atrás
+  // el camino de mesa, un sarape de rayas que cruza en diagonal, con su fleco
+  const RA = o_hx('#c8303a', '#f0b830', '#f6ecd6', '#d8508a', '#2a7a50', '#f6ecd6', '#e87a2a', '#6a3a8a');
+  for (let y = 131; y < 172; y++) { const x0 = 6 - (y - 131) * 0.5, x1 = 92 - (y - 131) * 0.36; for (let x = Math.ceil(x0); x <= x1; x++) { const u = (x - x0) / (x1 - x0), q = u * 28, k = Math.floor(q), z = q - k; let c = RA[k % 8]; if (u < 0.02 || u > 0.98) c = O_K; else { if (k % 8 === 2 || k % 8 === 5) c = ((y >> 1) + k) % 3 === 0 ? RA[0] : c; if ((x + y) & 1) c = z_mez(c, O_K, 0.14); if (z < 0.3) c = z_mez(c, C.blanco, 0.2); } R.pset(x, y, c); } for (let i = 1; i < 5; i++) o_osc(R, x1 + i, y, O_K, 0.3 - i * 0.05); }
+  // el jarrito de barro, con su asa y sus flores blancas
+  { const x = 27, y = 146; o_sombra(R, x + 7, y, 20, 4, 0.5); for (let a = -1.5; a < 1.7; a += 0.03) for (let w = -3; w <= 3; w++) { const X = x - 12 - Math.cos(a) * (8 + w * 0.7), Y = y - 15 + Math.sin(a) * (8 + w * 0.7); R.pset(X, Y, Math.abs(w) > 2 ? O_K : O_P.barro[w > 0 ? 4 : 2]); }
+    for (let j = 0; j <= 30; j++) { const v = j / 30, w = v < 0.12 ? 9 + v * 30 : v < 0.62 ? 12.6 + 1.6 * Math.sin((v - 0.12) / 0.5 * 3.14) : v < 0.76 ? 12.6 - (v - 0.62) * 18 : 10 + (v - 0.76) * 13; for (let i = -Math.ceil(w); i <= w; i++) { const X = x + i, Y = y - j; if (Math.abs(i) > w - 1 || j === 0) { R.pset(X, Y, O_K); continue; } let f = 3.4 - i / w * 1.7 - (Math.abs(i / w + 0.45) < 0.12 ? -1.3 : 0) + (o_ruido(i / 4, j / 3, 1012) - 0.5) * 0.8; if (v > 0.93) f = 4.6; if (v > 0.6 && v < 0.65) f -= 1.5; R.pset(X, Y, o_tono(O_P.barro, f, X, Y, 0.8)); } }
+    for (const [i, j] of [[-5, 11], [3, 13], [-1, 6], [8, 8]]) { for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) R.pset(x + i + a, y - j + b, hex('#fbf4e4')); R.pset(x + i, y - j, C.oro); } for (let i = -10; i <= 10; i++) if (i % 4 === 0) R.pset(x + i, y - 24, hex('#fbf4e4'));
+    for (let j = -2; j <= 2; j++) for (let i = -10; i <= 10; i++) if (Math.hypot(i / 10.4, j / 2.6) < 1) R.pset(x + i, y - 30 + j, Math.hypot(i / 8.6, j / 1.7) < 1 ? hex(j < 0 ? '#2a120c' : '#5a2c18') : O_P.barro[j < 0 ? 5 : 3]); }
+  // la concha en su plato de talavera
+  { const x = 66, y = 150; o_sombra(R, x + 4, y + 3, 27, 7, 0.45); for (let j = -8; j <= 8; j++) for (let i = -26; i <= 26; i++) { const d = Math.hypot(i / 26, j / 8); if (d > 1) continue; const a = Math.atan2(j * 3.2, i); R.pset(x + i, y + j, d > 0.955 ? O_K : d > 0.72 ? (Math.floor((a + 7) * 5.1) % 2 ? hex('#2e5ea8') : hex('#f6f2ea')) : d > 0.66 ? hex('#d8a030') : j < 0 ? hex('#d2dce6') : hex('#f4f6fa')); }
+    for (let j = -13; j <= 5; j++) for (let i = -17; i <= 17; i++) { const v = (j + 4 < 0 ? (j + 4) / 9.4 : (j + 4) / 7.4), d = Math.hypot(i / 16.4, v); if (d > 1.09) continue; if (d > 1) { R.pset(x + i, y - 2 + j, O_K); continue; } const az = j < 1 - (i / 9) ** 2 * 0.8, l = 3.5 - i * 0.06 - (j + 4) * 0.13, a = Math.atan2(i, 8 - j) * 7.4, raya = Math.abs(a - Math.round(a)) < 0.17 || Math.abs(d - 0.62) < 0.045; R.pset(x + i, y - 2 + j, az ? o_tono(o_hx('#a84a62', '#d0708a', '#ec98ac', '#f8bcc8', '#ffe0e4'), raya ? 0.6 : l, x + i, y + j) : o_tono(o_hx('#7a4218', '#a8642a', '#d09048', '#ecbc78'), l - 1.2, x + i, y + j)); }
+    for (let k = 0; k < 9; k++) R.pset(x + 20 + h(k, 1, 1013) * 26 | 0, y + 6 + h(k, 2, 1013) * 8 | 0, k % 2 ? hex('#ecbc78') : hex('#f8bcc8')); }
+  // el vaso de agua de jamaica, con su popote y su limón
+  { const x = 306, y = 156; o_sombra(R, x + 3, y, 13, 3.4, 0.5); for (let k = 0; k < 2; k++) R.linea(x + 3 + k, y - 24, x + 8 + k, y - 46, hex(k ? '#f6ecd6' : '#e8503a')); for (let j = 0; j <= 34; j++) { const w = 8 + j * 0.09; for (let i = -Math.ceil(w); i <= w; i++) { const X = x + i, Y = y - j, u = i / w; if (Math.abs(i) > w - 1 || j === 0) { R.pset(X, Y, O_K); continue; } if (j > 28) { o_osc(R, X, Y, hex('#e8f6f8'), j === 34 ? 0.8 : 0.35); continue; } let f = 2.2 - u * 1.4 + (j > 26 ? 1.6 : 0) + (Math.abs(u + 0.5) < 0.14 ? 1.6 : 0); if (j > 14 && Math.max(Math.abs(((i + 11) % 8) - 4), Math.abs((j % 8) - 4)) < 3) f += 0.9; R.pset(X, Y, o_tono(o_hx('#4a0a22', '#80122e', '#b81e3e', '#dc4458', '#f48a90'), f, X, Y, 0.7)); } }
+    R.disco(x - 8, y - 34, 6, O_K); R.disco(x - 8, y - 34, 5, hex('#5a9a34')); R.disco(x - 8, y - 34, 4, hex('#d8ec9a')); for (let a = 0; a < 6.28; a += 1.047) R.linea(x - 8, y - 34, Math.round(x - 8 + Math.cos(a) * 3.4), Math.round(y - 34 + Math.sin(a) * 3.4), hex('#8ac050')); }
+  // el canto de la mesa y, debajo, la sombra con la silla de hierro
+  for (let y = 172; y < 180; y++) for (let x = 0; x < 320; x++) R.pset(x, y, y === 172 || y === 177 ? O_K : y < 177 ? o_tono(O_AZUL, (y === 173 ? 5 : 2.6) + (o_ruido(x / 20, y, 1014) - 0.5) * 1.4, x, y) : (x + y * 2) % 9 < 2 ? hex('#3a2a3a') : hex('#241a28'));
+}
+
+// o_gorrion(R, x, y, t, dir): un gorrión que picotea las migas, con las patas en (x, y); da un saltito de vez en cuando
+const O_GORR = [['.....kkk..', '....kCCck.', '....kNkCkk', '.kkkCWWWyy', 'kDCDCWWNk.', 'kDDCDWWWk.', '.kkDDWWk..', '...kkkk...', '...y..y...'], ['..........', '..........', '.kkkkkk...', 'kDCDCCCkk.', 'kDDCDCCCck', '.kkDWWNkCk', '...kWWWWNk', '...kkkkkyy', '...y..y..y']];
+const o_gorrion = (R, x, y, t, dir = 1) => { const u = (t * 0.62) % 1, pica = u > 0.45 && u < 0.86 && Math.sin(t * 17) > -0.1, salta = u < 0.16 ? Math.round(Math.sin(u / 0.16 * 3.14) * 5) : 0; o_sombra(R, x, y, 7, 1.6, 0.4); O_GORR[pica ? 1 : 0].forEach((f, j) => { for (let i = 0; i < 10; i++) { const c = { k: O_K, C: hex('#a8683a'), c: hex('#6e3c20'), D: hex('#6a4a34'), W: hex('#efe2cc'), N: hex('#3a2820'), y: hex('#e8a83a') }[f[i]]; if (c) R.rect(x + (dir > 0 ? i - 5 : 4 - i) * 2, y - 17 + j * 2 - salta, x + (dir > 0 ? i - 5 : 4 - i) * 2 + 1, y - 16 + j * 2 - salta, c); } }); };
 
 // o_anillo(R, t, o): el encuadre 'anillo' entero
 function o_anillo(R, t, o) {
-  const d = o_lim(o.destello ?? 0), en = o_sua(0, 1, o.lupa ?? 1), [ax, ay] = O_ANI; R.buf.set(o_capa(R, 'calle', o_calleFijo));
-  // la calle, borrosa y viva: la gente que cruza, los coches que pasan y las luces redondas
-  R.recorte([0, 70, 319, 179]); for (let k = 0; k < 2; k++) { const x = ((k * 200 + t * (26 + k * 9)) % 460) - 70; o_borron(R, x, 116, 34, 11, k ? hex('#e8b030') : hex('#3a9a8a'), 0.85); o_borron(R, x, 107, 18, 8, hex('#5a6a80'), 0.85); o_borron(R, x + 30, 116, 4, 4, hex('#fff0b0'), 0.95); } R.recorte(null);
-  for (let k = 0; k < 5; k++) { const e = k % 2 ? -1 : 1, x = ((h(k, 1, 1007) * 420 + e * t * (20 + k * 5)) % 420 + 420) % 420 - 50; o_alguien(R, x, 196 + k * 3, 104 + (k % 3) * 8, t * 0.62, [o_hx('#c8845a', '#2a1a20', '#c84a3a', '#3a3a5a'), o_hx('#a86a44', '#4a2a1a', '#e8c050', '#4a3a3a'), o_hx('#d89a70', '#7a6a6a', '#3a6a9a', '#5a4a3a'), o_hx('#a86a44', '#1a1420', '#e8e0d0', '#2a4a5a'), o_hx('#c8845a', '#5a2a1a', '#5a963e', '#3a3040')][k], k * 1.7); }
-  for (let k = 0; k < 20; k++) { const x = (h(k, 1, 1008) * 340 + Math.sin(t * 0.3 + k) * 8) % 340 - 10, y = 26 + h(k, 2, 1008) * 100, r = 4 + h(k, 3, 1008) * 7, b = 0.5 + 0.5 * Math.sin(t * (0.9 + h(k, 4, 1008)) + k * 2); if ((x > 262 && y < 60) || (x < 74 && y < 34)) continue; const c = [hex('#ffe6a0'), hex('#ffb070'), hex('#fff6dc'), hex('#ff8a80')][k % 4]; for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const q = Math.hypot(i, j) / r; if (q <= 1) o_osc(R, x + i, y + j, c, (q > 0.84 ? 0.42 : 0.24) * (0.45 + b * 0.55)); } }
-  // la mano, que respira un poco, y el anillo
-  const my = Math.round(Math.sin(t * 1.4) * 1), mx = Math.round(Math.sin(t * 0.9) * 0.7); o_pega(R, o_capa(R, 'mano', (Q) => { o_manoAnillo(Q, ax, ay, 1); }), 90, 40, 319, 179, mx, my); o_aro(R, ax + mx, ay + my, 1, t, d);
-  { const p = (t * 0.8) % 1; if (en < 1 && p < 0.5) o_destello(R, ax + mx - 2, ay + my - 6, Math.round(1 + Math.sin(p / 0.5 * 3.1) * 6)); }
-  // LA LUPA de Atom: entra desde abajo a la izquierda y se queda encima del anillo
-  const lx = Math.round(lerp(60, ax - 3, en) + Math.sin(t * 1.1) * 1.4), ly = Math.round(lerp(232, ay - 4, en) + Math.cos(t * 1.3) * 1.2), r = 40, S = 2.3, ux = -0.72, uy = 0.694;
-  if (en > 0) {
-    for (let j = -r - 5; j <= r + 5; j++) for (let i = -r - 5; i <= r + 5; i++) { const q = Math.hypot(i, j); if (q > r && q < r + 6) o_osc(R, lx + i + 5, ly + j + 7, hex('#2a1420'), 0.34); }
-    const L = o_capa(R, 'manoLupa', (Q) => { o_manoAnillo(Q, 160, 90, S); }), antes = R.buf.slice(), qx = ax + mx, qy = ay + my, gx = Math.round(lx + (qx - lx) * S), gy = Math.round(ly + (qy - ly) * S);
-    for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { if (Math.hypot(i, j) > r) continue; const X = lx + i, Y = ly + j, sx = X - gx + 160, sy = Y - gy + 90, c = sx >= 0 && sx < 320 && sy >= 0 && sy < 180 ? L[sy * 320 + sx] : 0; R.pset(X, Y, c || z_mez(antes[o_lim(Math.round(ly + j / S), 0, 179) * 320 + o_lim(Math.round(lx + i / S - 26), 0, 319)], hex('#ffe0a8'), 0.2)); }
-    const pre = R.buf.slice(); o_aro(R, gx, gy, S, t, d); for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) if (Math.hypot(x - lx, y - ly) > r) R.pset(x, y, pre[y * 320 + x]);
-  }
-  // el destello: del brillo del anillo sale un círculo de luz que crece; dentro, la noche del lago y EL SOL DE ORO, que gira
-  const ce = o_sua(0.05, 0.6, d), k0 = en > 0 ? 2.3 : 1, bx = en > 0 ? lx : ax + mx, by = en > 0 ? ly : ay + my, cx = Math.round(lerp(bx + (ax + mx - bx) * k0, bx, ce)), cy = Math.round(lerp(by + (ay + my - by) * k0 - 8, by, ce)), re = 44 * (1 - (1 - o_lim(d / 0.8)) ** 3), rs = Math.round(Math.min(32, re * 0.74) * o_sua(0.02, 0.4, d));
-  if (d > 0) { o_luz(R, cx, cy, re * 2.1 + 14, C.oroL, 0.75 * o_lim(d * 1.6)); for (let k = 0; k < 16; k++) { const a = k / 16 * 6.283 + t * 0.16, l = (k % 2 ? 24 : 40) * o_lim(d * 1.5) + Math.sin(t * 3 + k) * 3; for (let i = re; i < re + l; i++) { const w = 2.4 * (1 - (i - re) / l); for (let v = -w; v <= w; v += 0.7) { const X = cx + Math.cos(a) * i - Math.sin(a) * v, Y = cy + Math.sin(a) * i + Math.cos(a) * v; if (!(X > 276 && Y < 46)) o_osc(R, X, Y, C.oroLL, 0.62 * (1 - (i - re) / l)); } } }
-    for (let j = -46; j <= 46; j++) for (let i = -46; i <= 46; i++) { const q = Math.hypot(i, j); if (q > re) continue; const X = cx + i, Y = cy + j; if (q > re - 3) R.pset(X, Y, q > re - 1.4 ? C.oroLL : C.blanco); else { const f = (q / re) * 2.2 + (o_ruido(i / 9 + t * 0.4, j / 9, 1009) - 0.5) * 1.2; R.pset(X, Y, o_tono(o_hx('#0a1222', '#0c1626', '#16243c', '#223a5c', '#4a5a7a', '#c88a4a', '#ffe07a'), f + Math.max(0, (q / re - 0.86) * 9) + (1 - o_sua(0.05, 0.5, d)) * 7, X, Y, 1)); } } for (let k = 0; k < 14; k++) { const a = k * 2.4 + t * 0.3, q = re * (0.5 + 0.42 * h(k, 1, 1010)); if (Math.sin(t * 3 + k * 2) > 0) o_osc(R, cx + Math.cos(a) * q, cy + Math.sin(a) * q, C.oroL, 0.9); }
-    if (rs > 4) solOro(R, cx, cy, rs, t, { gira: t * 0.5, brillo: 0.8, luz: 0.3 }); }
-  if (en > 0) {   // el cristal, el aro de latón y el mango
-    if (d < 0.5) for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const q = Math.hypot(i, j) / r; if (q > 1) continue; const a = Math.atan2(j, i), k = 1 - d * 2; if (q > 0.93) o_osc(R, lx + i, ly + j, hex('#3a1a20'), 0.3 * k); if (q > 0.8 && q < 0.88 && a > -2.8 && a < -1.8) o_osc(R, lx + i, ly + j, C.blanco, 0.7 * k); if (q > 0.82 && q < 0.87 && a > 0.4 && a < 0.8) o_osc(R, lx + i, ly + j, C.blanco, 0.45 * k); if (Math.abs(i * 0.7 + j + 22 + Math.sin(t * 0.8) * 5) < 2.6) o_osc(R, lx + i, ly + j, C.blanco, 0.16 * k); }
-    for (let i = 0; i < 44; i++) { const w = i < 8 ? 3 : 4.6 + Math.sin((i - 8) / 36 * 3.14) * 1; for (let s = -w - 1; s <= w + 1; s += 0.5) { const X = lx + ux * (r + 4 + i) - uy * s, Y = ly + uy * (r + 4 + i) + ux * s; R.pset(X, Y, Math.abs(s) > w || i > 42 ? O_K : i < 8 ? o_tono(O_P.oro, 3 + s * 0.5, X | 0, Y | 0) : o_tono(o_hx('#2a100e', '#4e1e18', '#7a3222', '#a84e30', '#d88452'), 2.2 + s * 0.42 + (i % 11 === 0 ? -1.4 : 0), X | 0, Y | 0, 0.6)); } }
-    if (d < 0.55 || re < r) for (let j = -r - 6; j <= r + 6; j++) for (let i = -r - 6; i <= r + 6; i++) { const q = Math.hypot(i, j) - r; if (q <= 0 || q > 5) continue; R.pset(lx + i, ly + j, q < 1 || q > 4.1 ? O_K : o_tono(O_P.oro, 2.9 - (i * 0.6 + j * 0.8) / r * 1.5 + (q < 2 ? 0.9 : 0), lx + i, ly + j, 0.7)); }
-  }
-  return { suelo: 180, libre: [16, 110], anillo: [ax + mx, ay + my], lupa: [lx, ly, r], mango: [Math.round(lx + ux * 64), Math.round(ly + uy * 64)], atom: [Math.round(lx + ux * 64) - 17, Math.round(ly + uy * 64) + 13], sol: [cx, cy, rs] };
+  const d = o_lim(o.destello ?? 0), q = o.lupa ?? 1, ti = o_sua(0, 1, o.tiende ?? 1), calle = o_capa(R, 'calle', o_calleFijo), r = 40; R.buf.set(calle);
+  // la calle, borrosa y viva: los coches que pasan, la gente que cruza y las luces redondas
+  R.recorte([0, 70, 319, 140]); for (let k = 0; k < 2; k++) { const x = ((k * 200 + t * (26 + k * 9)) % 460) - 70; o_borron(R, x, 116, 34, 11, k ? hex('#e8b030') : hex('#3a9a8a'), 0.85); o_borron(R, x, 107, 18, 8, hex('#5a6a80'), 0.85); o_borron(R, x + 30, 116, 4, 4, hex('#fff0b0'), 0.95); }
+  for (let k = 0; k < 5; k++) { const e = k % 2 ? -1 : 1, x = ((h(k, 1, 1007) * 420 + e * t * (15 + k * 4)) % 420 + 420) % 420 - 50; o_alguien(R, x, 138 + k * 2, 50 + (k % 3) * 4, t, [o_hx('#c8845a', '#2a1a20', '#c84a3a', '#3a3a5a'), o_hx('#a86a44', '#4a2a1a', '#e8c050', '#4a3a3a'), o_hx('#d89a70', '#7a6a6a', '#3a6a9a', '#5a4a3a'), o_hx('#a86a44', '#1a1420', '#e8e0d0', '#2a4a5a'), o_hx('#c8845a', '#5a2a1a', '#5a963e', '#3a3040')][k], k * 1.7); } R.recorte(null);
+  for (let y = 70; y < 129; y++) for (let x = 205; x < 320; x++) { const i = y * 320 + x; R.buf[i] = z_mez(R.buf[i], calle[i], 0.62 * o_sua(205, 236, x)); }   // detrás de ella, la gente se pierde en el calor de la calle: su silueta queda limpia
+  for (let k = 0; k < 20; k++) { const x = (h(k, 1, 1008) * 340 + Math.sin(t * 0.3 + k) * 8) % 340 - 10, y = 26 + h(k, 2, 1008) * 100, rr = 4 + h(k, 3, 1008) * 7, b = 0.5 + 0.5 * Math.sin(t * (0.9 + h(k, 4, 1008)) + k * 2); if ((x > 262 && y < 60) || (x < 74 && y < 34)) continue; const c = [hex('#ffe6a0'), hex('#ffb070'), hex('#fff6dc'), hex('#ff8a80')][k % 4]; for (let j = -rr; j <= rr; j++) for (let i = -rr; i <= rr; i++) { const p = Math.hypot(i, j) / rr; if (p <= 1) o_osc(R, x + i, y + j, c, (p > 0.84 ? 0.42 : 0.24) * (0.45 + b * 0.55)); } }
+  // dónde está todo: la muñeca y el anillo de ella, la lupa, y el sitio del que sale la luz
+  const mu = [lerp(236, 196, ti) + Math.sin(t * 0.9) * 0.7, lerp(126, 108, ti) + Math.sin(t * 1.4) * 0.8].map(Math.round), ax = mu[0] - 8, ay = mu[1], lx = Math.round(lerp(70, 185, q) + Math.sin(t * 1.1)), ly = Math.round(lerp(112, 107, q) + Math.cos(t * 1.3)), gx = Math.round(lx + (ax - lx) * 3), gy = Math.round(ly + (ay - ly) * 3);
+  const ce = o_sua(0.05, 0.6, d), cx = Math.round(lerp(gx, lx, ce)), cy = Math.round(lerp(gy, ly, ce)), re = 41 * (1 - (1 - o_lim(d / 0.8)) ** 3), rs = Math.round(Math.min(32, re * 0.78) * o_sua(0.02, 0.4, d));
+  const cal = d > 0 ? (X, Y, c) => { const g = o_lim(1.15 - Math.hypot(X - cx, Y - cy) / 118) * o_lim(d * 1.7); return g <= 0 || c === O_K || (c & 0xffffff) < 0x302a28 ? c : z_mez(c, C.oroL, 0.5 * g + (z_bay(X, Y) - 0.5) * 0.12 * g); } : null;   // la luz del sol sobre ella y la mesa: aclara el color, no el contorno
+  if (d > 0) { o_luz(R, cx, cy, 100, C.oroL, 0.75 * o_lim(d * 1.6)); for (let k = 0; k < 16; k++) { const a = k / 16 * 6.283 + t * 0.16, l = (k % 2 ? 34 : 54) * o_lim(d * 1.5) + Math.sin(t * 3 + k) * 3; for (let i = re; i < re + l; i++) { const w = 4 * (1 - (i - re) / l); for (let v = -w; v <= w; v += 0.7) { const X = cx + Math.cos(a) * i - Math.sin(a) * v, Y = cy + Math.sin(a) * i + Math.cos(a) * v; if (Y > 26 && !(X > 276 && Y < 46)) o_osc(R, X, Y, C.oroLL, 0.62 * (1 - (i - re) / l)); } } } }
+  // ella, sentada a la mesa de la banqueta, y la mesa por delante
+  o_persona(R, o_chica(), 250 + Math.round(o.aparta ?? 0), 149, t, { dir: -1, ...(o.quien ?? {}), luz: cal });
+  const M = o_capa(R, 'mesaCalle', o_mesaCalle), B = R.buf; for (let y = 98; y < 180; y++) for (let x = 0; x < 320; x++) { const c = M[y * 320 + x]; if (c) B[y * 320 + x] = cal ? cal(x, y, c) : c; }
+  for (let k = 0; k < 9; k++) { const u = (t * 0.36 + k / 9) % 1; o_borron(R, 27 + Math.sin(u * 5 + t * 0.9 + k) * (2 + u * 5), 113 - u * 40, 2 + u * 5, 2.4 + u * 5, hex('#fff6ea'), 0.5 * (1 - u) * o_lim(u * 6)); }   // el vapor del café
+  o_gorrion(R, 262, 167, t, -1);
+  o_sombra(R, mu[0] + 6, 146, 24, 4, 0.34); o_sombra(R, lx + 4, 158, 30, 5, 0.3);
+  // el brazo, tendido por encima de la mesa, con el anillo puesto
+  const ho = [258 + Math.round(o.aparta ?? 0), 119]; o_brazo(R, ho, o_codo(ho, mu, 33, 1), mu, '#d23a3e', { dir: -1, piel: [hex('#dcae84'), hex('#b08058')], puno: '#ffd8c0', luz: cal, lleva: (Q, x, y) => { for (let j = -3; j <= 3; j++) { Q.pset(x + 6, y + j, C.oroSS); Q.pset(x + 7, y + j, j < 0 ? C.oroLL : C.oro); Q.pset(x + 8, y + j, j < -1 ? C.oroLL : j < 1 ? C.oroL : C.oroS); Q.pset(x + 9, y + j, C.oroSS); } } });
+  { const p = (t * 0.9 + 0.2) % 1; if (ti > 0.8 && p < 0.55 && Math.hypot(ax - lx, ay - ly) > r - 6) o_destello(R, ax, ay - 2, Math.round(2 + Math.sin(p / 0.55 * 3.1) * 7)); }
+  // LA LUPA de Atom: por el cristal, la calle de colores, el brillo del oro y EL ANILLO, enorme
+  o_cristal(R, lx, ly, r, () => {
+    for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { if (Math.hypot(i, j) > r) continue; const X = lx + i, Y = ly + j, a = Math.atan2(Y - gy, X - gx), D = Math.hypot(X - gx, Y - gy), l = o_lim(1.25 - D / 52) * (0.7 + 0.3 * Math.sin(a * 11 + t * 0.7)) + (z_bay(X, Y) - 0.5) * 0.16, c = z_mez(calle[o_lim(Math.round(ly - 30 + j * 0.5), 0, 179) * 320 + o_lim(Math.round(lx + 50 + i * 0.5), 0, 319)], hex('#f0962c'), 0.34); R.pset(X, Y, l > 0.55 ? z_mez(z_mez(c, C.oroL, 0.75), C.oroLL, o_lim((l - 0.55) * 1.6, 0, 0.8)) : z_mez(c, C.oroL, o_lim(l * 1.36, 0, 0.75))); }
+    if (Math.abs(gx - lx) < r + 32) { o_aro(R, gx, gy, 29, t, d); const p = (t * 0.8) % 1; if (p < 0.5) o_destello(R, gx - 14, gy + 1, Math.round(2 + Math.sin(p / 0.5 * 3.1) * 7)); }
+    // el destello: del brillo del anillo sale un círculo de luz que crece; dentro, la noche del lago y EL SOL DE ORO, que gira
+    if (d > 0) { for (let j = -42; j <= 42; j++) for (let i = -42; i <= 42; i++) { const p = Math.hypot(i, j); if (p > re) continue; const X = cx + i, Y = cy + j; if (p > re - 3) R.pset(X, Y, p > re - 1.4 ? C.oroLL : C.blanco); else { const f = (p / re) * 2.2 + (o_ruido(i / 9 + t * 0.4, j / 9, 1009) - 0.5) * 1.2; R.pset(X, Y, o_tono(o_hx('#0a1222', '#0c1626', '#16243c', '#223a5c', '#4a5a7a', '#c88a4a', '#ffe07a'), f + Math.max(0, (p / re - 0.86) * 9) + (1 - o_sua(0.05, 0.5, d)) * 7, X, Y, 1)); } }
+      for (let k = 0; k < 14; k++) { const a = k * 2.4 + t * 0.3, p = re * (0.5 + 0.42 * h(k, 1, 1010)); if (Math.sin(t * 3 + k * 2) > 0) o_osc(R, cx + Math.cos(a) * p, cy + Math.sin(a) * p, C.oroL, 0.9); } if (rs > 4) solOro(R, cx, cy, rs, t, { gira: t * 0.5, brillo: 0.8, luz: 0.3 }); }
+  });
+  const at = [lx - 84, 166]; o_lupaMarco(R, lx, ly, r, t, [at[0] + 17, at[1] - 12], 1 - d * 1.6);
+  return { suelo: 172, libre: [16, 230], anillo: [ax, ay], lupa: [lx, ly, r], mango: [at[0] + 17, at[1] - 12], atom: at, sol: [cx, cy, rs] };
 }
 
 // lo que está de pie en cada decorado: [x0, y0, x1, y1 (la fila donde apoya), nombre]
