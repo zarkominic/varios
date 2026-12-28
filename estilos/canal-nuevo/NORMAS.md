@@ -13,15 +13,20 @@
 5. **El patrón manda en todas las historias** (28/12/2026: «Siempre basándonos en el estilo del que tiene éxito en el canal»). La vara
    es el vídeo del espectacular (1,1 M). Antes de enseñar un guion se repasa contra la tabla de abajo y contra sus tres momentos más
    fuertes: la paradoja (lo que te salva es lo que te falta), alguien lejos que contesta, y el sacrificio seguido de un revés.
-   Se evitan sus tres más flojos: tramos sin peligro. No se copian sus frases sueltas (lo rechazó el usuario el 25/12/2026).
+   Se evitan sus tres más flojos: tramos sin peligro. **El ritmo también es el de la referencia** (ver el punto 6).
    En pantalla caben tres etiquetas si la tercera es MUERTOS, como en la referencia; suben y bajan, y nada más.
+
+6. **Frases cortas, como la referencia** (28/12/2026). La queja del 25/12/2026 («frases cortas, concatenadas… suenan a ia») era de ASK
+   Atom; aplicarla aquí fue una decisión de Claude, no del usuario. Al aclararlo contestó «Ok pero el bunker tambien entonces»: el guion 2
+   y el búnker se reescriben con este ritmo. Muestra del arranque del búnker: `historias/ritmo-corto/bunker-arranque.txt`.
+   Al reescribir el búnker se conservan los trozos de frase a los que van enganchados los planos (`en(k,'…')` en `01-bunker/caps`).
 
 ## El patrón de la referencia y qué hacemos con cada cosa
 
 | Referencia (Saw, 40:39, 1,1 M) | Aquí |
 |---|---|
 | «Tú», en presente; el pasado, solo en recuerdos cortos | Igual |
-| Frases cortas y sueltas | NO: presente, pero frases enlazadas («frases cortas, concatenadas» le suena a IA, 25/12/2026) |
+| Frases cortas | Sí, desde el 28/12/2026 (punto 6). El búnker v1 salió con frases largas |
 | El desastre llega en el primer minuto | Igual: «Día 1: La sirena» |
 | 16 capítulos «Día N: título», cada uno con problema, arreglo y gancho al final | Igual |
 | Una regla que manda en todo (los muertos temen al agua) | La regla del siete: siete veces más tiempo, diez veces menos peligro |
