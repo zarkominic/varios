@@ -27,3 +27,13 @@
 | Alguien a quien no quieres perder | El vecino |
 | Final con una amenaza nueva sin resolver | Igual: tres golpes, esta vez desde abajo |
 | Portada: texto grande con plazo, cara asustada, refugio cálido en corte | Igual; el texto en portada aquí sí vale |
+
+## Cifras de producción del búnker (28/12/2026), para presupuestar el siguiente
+
+- 39:31, 56.914 fotogramas a 2560×1440 y 24 fps, 990 planos, 1.889 efectos, 69 golpes de pared.
+- Render con 4 procesos: 79 min. Música: 9 min. Mezcla de las dos pistas: 14 min.
+- El maestro pesa 2,9 GB y el chat admite 400 MB: la copia va en HEVC (x265 medium, dos pasadas, 1.180 kb/s, `hvc1`,
+  `hqdn3d=1.5:1.5:4:4`). Conserva las líneas y los 1440p; pierde el grano. AV1 queda algo mejor, pero no se ve en
+  muchos iPhone y Mac.
+- Disco: hacen falta unos 8 GB libres antes de renderizar.
+- Los revisores buscan siempre pistas adelantadas: en este, el vecino asomaba en cinco planos antes de tiempo.
