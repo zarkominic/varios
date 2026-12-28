@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Cav;font-weight:700;src:url(vendor/caveat-latin-700-normal.woff2)}</style><canvas id="c"></canvas><script src="vendor/rough.js"></script><script src="motor.js"></script><script src="figuras.js"></script><script src="personajes.js"></script><script src="viejo-bunker.js"></script><script src="viejo-dia1.js"></script><script src="mundo.js"></script><script src="insertos.js"></script>
+<script>escala(1);window.FIN=9;
+// la portada: t = 0 «14 DÍAS» · 1 «TOC TOC TOC» · 2 sin texto. 1920×1080; se guarda a 1280×720
+const rot=(x,y,q,s,g,c='#fff6df')=>{ C.save(); C.translate(x,y); C.rotate(g*Math.PI/180); C.font=`700 ${s}px Cav`; C.lineJoin='round'; C.strokeStyle='#120d14'; C.lineWidth=s*.2; C.strokeText(q,0,0); C.fillStyle=c; C.fillText(q,0,0); C.lineWidth=s*.022; C.strokeStyle=c; C.strokeText(q,0,0); C.restore() };
+window.pinta1=t=>{ const ver=Math.floor(t); tt=3.3; _id=0; C.setTransform(1,0,0,1,0,0);
+  // el cuarto, detrás
+  V=[300,-905,1500,844]; let k=LIENZO.width/V[2]; C.setTransform(k,0,0,k,-V[0]*k,-V[1]*k); C.save(); mundo({luz:'linterna',foco:[900,-520,900],latas:26,regla:0,rayas:5,lin:14,tun:0,man:null,cosas:0,mesa:0,cama:null,agua1:0,agua2:0,bidX:'fuera'}); C.restore();
+  V=[0,0,1920,1080]; k=LIENZO.width/1920; C.setTransform(k,0,0,k,0,0); const D=Pintor('color'); D.gros=1.5;
+  // la tierra a la derecha y el muro en corte
+  C.fillStyle=grad(1180,0,1920,0,[[0,'#3a2422'],[1,'#120c18']]); C.fillRect(1180,0,740,1080);
+  const r=rnd(5); for(let i=0;i<70;i++){const x=1250+r()*680,y=r()*1080,a=5+r()*13;D.k(x,y,a,a*.7,r()>.5?'#4d302a':'#24161c')} for(const [x,y,a,b] of[[1850,120,64,44],[1780,930,80,52],[1420,1010,60,36],[1330,110,40,28]])D.v(el(x,y,a,b),'#5b4a4c',8,10,8);
+  D.l('M1920 250Q1760 300 1690 210Q1600 120 1470 150M1690 210Q1640 90 1660 0M1920 800Q1800 790 1720 850Q1640 910 1560 900',20); D.l('M1920 250Q1760 300 1690 210Q1600 120 1470 150M1690 210Q1640 90 1660 0M1920 800Q1800 790 1720 850Q1640 910 1560 900',10,'#7a5138');
+  // el hueco oscuro de donde sale el puño
+  D.f('M1290 330Q1420 280 1600 316Q1780 350 1920 320V820Q1760 850 1600 800Q1420 850 1290 790z','#0c0811'); D.l('M1290 330Q1420 280 1600 316Q1780 350 1920 320M1290 790Q1420 850 1600 800Q1760 850 1920 820',10);
+  for(let i=0;i<4;i++){const y=-40+i*290;D.v(rr(1150,y,150,276,6),'#8f8a94',10,14,10);D.l(`M1175 ${y+60}h60M1200 ${y+200}h70`,4,'#6c6674')} D.l('M1300 420l-46 30l22 40l-60 24M1300 620l-40 -14l-10 -44',8,'#1a141c');
+  // el puño: solo se ve lo que le da la luz
+  manoC(D,1425,560,180,1.85,{ropa:'fermin',agarra:'puno',sucio:1,carbon:1});
+  C.save(); C.globalCompositeOperation='multiply'; C.fillStyle=grad(1330,0,1900,0,[[0,'#fff0dc'],[.5,'#b58a86'],[1,'#1a1226']]); C.beginPath(); C.rect(1302,300,640,520); C.fill(); C.restore();
+  for(const [a,b] of[[70,.95],[125,.7],[185,.42]]){ C.save(); C.globalAlpha=b; D.l(`M${1145-a} ${620-a*1.15}Q${1145-a*1.75} 620 ${1145-a} ${620+a*1.15}`,17,'#fff0c0'); C.restore() }
+  // el capitán, con los ojos en la pared
+  D.gros=1.1; cap(D,500,2230,7.1,{susto:1,lid:0,mx:1,my:.1,gira:-5,sudor:1,ropa:'camiseta',br:[[104,28],null]});
+  C.save(); C.globalCompositeOperation='screen'; const g=C.createRadialGradient(760,560,80,760,560,900); g.addColorStop(0,'rgba(255,196,110,.26)'); g.addColorStop(1,'rgba(255,196,110,0)'); C.fillStyle=g; C.fillRect(0,0,1920,1080); C.restore();
+  C.save(); C.globalCompositeOperation='multiply'; const h=C.createRadialGradient(820,540,520,900,540,1250); h.addColorStop(0,'#fff'); h.addColorStop(1,'#4a3f66'); C.fillStyle=h; C.fillRect(0,0,1920,1080); C.restore();
+  if(ver===0){ rot(1035,232,'14 DÍAS',262,-4,'#ffd84a') } if(ver===1){ rot(1010,205,'TOC',205,-7,'#ffd84a'); rot(1300,250,'TOC',205,3,'#ffd84a'); rot(1590,205,'TOC',205,-4,'#ffd84a') }
+  grano(.1) };
+document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{document.title='listo'});</script>
