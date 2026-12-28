@@ -1,0 +1,19 @@
+# Canal «Saw» (@1millionand5) y su vídeo del espectacular · 28/12/2026
+
+Pedido por el usuario: `youtu.be/yDvd-W_5wbc`, gráficos, miniaturas, descripciones y canal. Método: páginas públicas de YouTube, 13
+portadas y 13 fotogramas mirados, y Gemini para el vídeo por dentro (ve ~1 fotograma/s: los cortes son aproximados).
+
+- [Seguro] 1.108.547 visualizaciones desde el 06/12/2026, 40:39. El canal: 9.920 suscriptores; en los 30 vídeos de la página
+  suma 3,2 M, este es el 34 % y la mediana es 49.000. Largos (>30 min) 77.000 de mediana (17); de ~9 min, 37.000 (12); sin
+  corregir por antigüedad.
+- [Seguro] La misma idea, con el mismo título en inglés, la publicó ZSurvive (7.740 suscriptores) el 30/11/2026: 315.778.
+- [Seguro] La forma sola no basta: «Trapped in Walmart 1 year» 5,9 M (One Year Inside); sus imitaciones de IKEA, Asda y Mall,
+  de 11 a 155. Encierros reales en canales pequeños: Biosphere 2, 9 de 9 por debajo de 351; museo, 9 de 9 por debajo de 30.
+- [Seguro] Dibujo por dentro: vector plano, cabezas redondas, piernas de palo, fondos quietos. La portada es otro dibujo, mucho más
+  rico ([Probable] hecho con IA de imagen).
+- [Probable] Planos en el primer minuto: 35; en el minuto 20: 24. Nosotros, 11–12. Unos 13–14 sitios en 40 min; 7 llevan casi todo.
+- Interfaz: nota del día y el lugar, recursos que bajan (agua, personas, muertos), pulso en rojo solo en peligro, fichas de papel
+  con cinta para explicar, mapa de ruta y subtítulo de una palabra.
+- Portadas (13 de 13): texto grande (plazo + 2–3 palabras), cara asustada, refugio con luz cálida y amenaza fuera; tres, en corte.
+- Descripción: cuento corto en segunda persona, una regla, capítulos «Día 45: Los saguaros», pregunta final y 5 etiquetas.
+- Narración: segunda persona, presente y frases cortas: lo que el usuario rechazó el 25/12/2026. No se copia.
