@@ -1,0 +1,11 @@
+// Dibuja capítulos. node vista.mjs --ver <salida> <cap> t1 t2 …   (fotogramas sueltos)  |  node vista.mjs --clip <salida.mp4> <cap> i/n [escala]
+import {createRequire} from 'module'; const {chromium}=createRequire('/opt/node22/lib/node_modules/')('playwright'); import {spawn} from 'child_process'; import fs from 'fs'; import path from 'path'; import {pathToFileURL,fileURLToPath} from 'url';
+const A=path.dirname(fileURLToPath(import.meta.url)), [,,modo,sal,cap,...ts]=process.argv, R=24, pag=process.env.PAG??'index.html';
+const b=await chromium.launch(), p=await b.newPage({viewport:{width:640,height:360}}); p.on('pageerror',e=>console.log('ERR',e.message)); p.on('console',m=>console.log(m.text()));
+await p.goto(pathToFileURL(A+'/'+pag).href+'?cap='+cap); await p.waitForFunction(()=>document.title==='listo',{timeout:60000});
+const foto=async(t,q=.93)=>Buffer.from(await p.evaluate(async([t,q])=>{pinta1(t);const c=document.getElementById('c'),l=await new Promise(r=>c.toBlob(r,'image/jpeg',q)),u=new Uint8Array(await l.arrayBuffer());let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)},[t,q]),'base64');
+if(modo==='--ver'){ await p.evaluate(k=>{escala(k)},+(process.env.ESC??1)); for(const t of ts){const t0=Date.now();fs.writeFileSync(`${sal}-${(+t).toFixed(2)}.jpg`,await foto(+t,.88));if(process.env.MS)console.log(t,Date.now()-t0,'ms')} await b.close(); process.exit(0) }
+const [i,n]=ts[0].split('/').map(Number), k=+(ts[1]??1); const dur=await p.evaluate(k=>{escala(k);return window.FIN},k), N=Math.round(dur*R), a=Math.floor(N*i/n), z=Math.floor(N*(i+1)/n);
+const f=spawn('ffmpeg',['-v','error','-y','-threads','2','-f','image2pipe','-c:v','mjpeg','-r',''+R,'-i','-','-c:v','libx264','-crf',process.env.CRF??'16','-preset',process.env.PRE??'veryfast','-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',sal],{stdio:['pipe','inherit','inherit']}); const t0=Date.now();
+for(let j=a;j<z;j++){ if(!f.stdin.write(await foto(j/R)))await new Promise(r=>f.stdin.once('drain',r)) }
+f.stdin.end(); await new Promise(r=>f.on('close',r)); console.log(sal,z-a,'imágenes',((Date.now()-t0)/(z-a)).toFixed(0),'ms'); await b.close();

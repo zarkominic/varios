@@ -585,14 +585,14 @@ if os.environ.get('COMO'):
 escenas_col = []   # (colocados, muestras) de cada escena: las pistas se montan al final (la G cambia clips del otro idioma)
 par_g = []         # con la G: cada párrafo, con dónde está su clip del otro idioma en colocados, palabras, subtítulos e informe
 if adelantar:
-    assert VOCES[adelantar].get('motor') == 'ming', '--adelantar es para las voces lentas (ming)'
+    assert VOCES[adelantar].get('motor') in ('ming', 'zonos3'), '--adelantar es para las voces lentas (ming, zonos3)'
     for e in escenas:
         for f in e['frases']:
             a_, _, v_, prob_, av_ = frase_voz(f.get(f'{adelantar}_voz', f[adelantar]), adelantar, [0, 1, 2] if adelantar == OTRO else [0, 1, 2, 3])
             print(f"{adelantar} frase {f['n']}: {len(a_) / SR:.1f} s, toma {v_} {'; '.join(prob_ + av_)}", flush=True)
     sys.exit()
 for e in escenas:
-    entrada = ENTRADA_CARTELA if e.get('cartela') else ENTRADA
+    entrada = e.get('entrada', ENTRADA_CARTELA if e.get('cartela') else ENTRADA)   # 'entrada' y 'salida' propias de una escena: el canal nuevo
     if e['frases'][0].get('acto'):
         entrada = max(entrada, ENTRADA_ACTO)
     colocados, t = [], entrada
@@ -656,7 +656,7 @@ for e in escenas:
                 print(f"  {'⚠' if prob else '·'} {e['id']} frase {f['n']} {l}: {'; '.join(prob + av)}", flush=True)
         t += hueco + (pausa_tras(f) if k + 1 < len(e['frases']) else 0)
     fin_voz = t
-    duracion = round(fin_voz + SALIDA, 3)
+    duracion = round(fin_voz + e.get('salida', SALIDA), 3)
     n = int(round(duracion * SR))
     escenas_col.append((colocados, n))
     linea = {'id': e['id'], 'estilo': e['estilo'], 'inicio': round(t_global, 3), 'duracion': duracion,
