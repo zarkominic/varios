@@ -1,0 +1,5 @@
+import {createRequire} from 'module'; const {chromium}=createRequire(import.meta.url)('playwright'); import {spawn} from 'child_process'; import {pathToFileURL} from 'url';
+const [,,m,sal,R]=process.argv; const b=await chromium.launch(); const f=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-c:v','mjpeg','-r',R,'-i','-','-c:v','libx264','-crf','19','-r','24','-pix_fmt','yuv420p','-movflags','+faststart',sal],{stdio:['pipe','inherit','inherit']});
+const p=await b.newPage({viewport:{width:1920,height:1080}}); p.on('pageerror',e=>console.log('ERR',e.message)); await p.goto(pathToFileURL(process.cwd()+'/noche.html').href+(m==='tinta'?'?tinta':'')); await p.waitForFunction(()=>document.title==='listo'); const t0=Date.now(); let N=0;
+for(const [q,d] of [['general',3.5],['cerca',3.5]]) for(let i=0;i<d*R;i++){ await p.evaluate(([t,q])=>cuadro(t,q==='cerca'?cerca:general),[i/R,q]); const im=await p.screenshot({type:'jpeg',quality:95}); N++; if(!f.stdin.write(im)) await new Promise(r=>f.stdin.once('drain',r)) }
+console.log(m,N,'imágenes',((Date.now()-t0)/N).toFixed(0),'ms cada una'); f.stdin.end(); await new Promise(r=>f.on('close',r)); await b.close();
