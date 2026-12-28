@@ -5,6 +5,8 @@ const Q=[
  [T0,()=>cocinaC({estado:'ceniza'})], [T0,()=>cocinaC({desdeFuera:1})], [T0,()=>cocinaC({estado:'tarde'})], [T0,u=>cocinaC({estado:'tarde',mano:1,golpe:[tt-.06]})], [T0,()=>cocinaC({estado:'tarde',nadie:1})], [c16(440,380,560),()=>cocinaC({estado:'ceniza'})], [T0,()=>cajon({ab:1})], [T0,()=>cajon({ab:.55})],
  [T0,()=>hoyoLluvia({fase:'viernes'})], [T0,()=>hoyoLluvia({fase:'noche'})], [T0,()=>hoyoLluvia({fase:'noche',rayo:1,agua:.8})], [T0,()=>hoyoLluvia({fase:'manana'})], [T0,()=>patioC({})], [T0,()=>patioC({rama:1})], [T0,()=>patioC({ventana:1})], [T0,()=>patioC({estado:'limpio'})],
  [T0,()=>ferreteria({})], [T0,()=>ferreteria({sacos:0,carro:1,som:1})], [T0,()=>ferreteria({sacos:8,carro:.5})], [T0,()=>ferreteria({sacos:0,manivela:1})],
+ [T0,()=>cabinaNoche({})], [T0,()=>cabinaNoche({dice:'c',n:'5'})], [T0,()=>cabinaNoche({dice:'r',n:'1',r3:'x5'})], [T0,()=>cabinaNoche({nieve:1})], [T0,()=>cabinaNoche({nieve:2})], [T0,()=>cabinaNoche({pasaje:1})],
+ [T0,()=>aeropuerto({frota:1})], [T0,()=>aeropuerto({abre:1})], [T0,()=>garaje({})], [T0,()=>garaje({inc:1,manga:1,agua:1})], [T0,()=>garaje({inc:.2,manga:1,cap:0})],
 ];
 window.FIN=Q.length; window.pinta1=t=>{ tt=t;_id=0;X=null;TIN=false; const q=Q[Math.min(Q.length-1,Math.floor(t))]; V=q[0]; C.setTransform(1,0,0,1,0,0); const k=LIENZO.width/V[2]; C.setTransform(k,0,0,k,-V[0]*k,-V[1]*k); C.fillStyle='#f0f'; C.fillRect(V[0],V[1],V[2],V[3]); C.save(); q[1](t%1); C.restore(); grano(.12); if(CAPAS.length)console.log('CAPA SIN CERRAR',t) };
 document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{document.title='listo'});</script>

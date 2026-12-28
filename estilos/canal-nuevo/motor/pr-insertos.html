@@ -10,6 +10,14 @@ const Q=[
  [u=>cucharon({golpes:[18.5]}),N0], [u=>cucharon({golpes:[19.62],luz:'linterna'}),N0], [u=>cucharon({roto:.4,ropa:'camiseta',luz:'linterna'}),N0], [u=>cucharon({roto:1,ropa:'camiseta',luz:'linterna'}),N0], [u=>cucharon({orejaC:1,ropa:'camiseta',luz:'linterna',resp:[22.4]}),N0],
  [u=>manivelaC({a:.4}),N0], [u=>manivelaC({a:3.8,ropa:'camiseta',sucio:1,luz:'linterna'}),N0], [u=>manivelaC({a:1.8,aire:0,izq:1,luz:'linterna',ropa:'camiseta'}),N0],
  [u=>tizaC({que:'regla',k:.3}),N0], [u=>tizaC({que:'cuenta',k:.75,luz:'linterna'}),N0], [u=>tizaC({que:'cinco',k:.62,luz:'linterna',ropa:'camiseta'}),N0], [u=>tizaC({que:'gato',k:.9,luz:'linterna',ropa:'camiseta'}),N0], [u=>tizaC({que:'gato',jug:'x5o1x9o7x4',ya:4,trampa:1,k:1,luz:'linterna',ropa:'camiseta',vieja:9}),N0], [u=>tizaC({que:'rayas',k:.7}),N0], [u=>tizaC({que:'rayas',n:4,k:.6,luz:'linterna',ropa:'camiseta'}),N0], [u=>tizaC({que:'mapa',k:.62,luz:'linterna',ropa:'camiseta'}),N0], [u=>tizaC({que:'mapa',k:1,borra:.5,luz:'linterna',ropa:'camiseta'}),N0],
+ [u=>bidones({luz:'linterna',charco:.9,raja:1}),N0], [u=>bidones({raja:.55,dedo:1}),N0], [u=>bidones({acostado:1,charco:.6,luz:'linterna'}),N0],
+ [u=>escurre({k:.3,luz:'linterna'}),N0], [u=>escurre({k:.9}),N0], [u=>llaveAgua({eng:.3}),N0], [u=>llaveAgua({eng:1,abre:0}),N0], [u=>llaveAgua({eng:1,abre:1}),N0],
+ [u=>llena({que:'bidon',k:.5}),N0], [u=>llena({que:'olla',k:.6}),N0], [u=>llena({que:'termo',k:1}),N0], [u=>llena({que:'latas',k:.6}),N0], [u=>llena({que:'florero',k:.8}),N0],
+ [u=>gorraC({lava:1,luz:'linterna'}),N0], [u=>gorraC({tierra:1,k:.9,luz:'linterna'}),N0], [u=>gorraC({limpia:1,k:.4,luz:'linterna'}),N0], [u=>gorraC({almohada:1,luz:'linterna'}),N0], [u=>papelito({}),N0], [u=>radioC({}),N0], [u=>radioC({on:0,mano:1,luz:'linterna'}),N0],
+ [u=>viste({paso:'calcetines',k:.55}),N0], [u=>viste({paso:'guantes',k:.45}),N0], [u=>viste({paso:'toalla',k:.45}),N0], [u=>viste({paso:'toalla',k:1}),N0], [u=>viste({paso:'gorra',k:.35}),N0],
+ [u=>rayoSol({ab:0,dobla:.15}),N0], [u=>rayoSol({ab:1,dobla:1}),N0], [u=>charcoPie({k:.25}),N0], [u=>charcoPie({k:.65}),N0], [u=>charcoPie({k:1}),N0],
+ [u=>clavoTabla({k:.4}),N0], [u=>clavoTabla({k:1}),N0], [u=>abrelatasC({k:.1}),N0], [u=>abrelatasC({k:.5}),N0], [u=>abrelatasC({k:1}),N0], [u=>manosSaludo({k:.2}),N0], [u=>manosSaludo({k:.7}),N0],
+ [u=>tostadas({}),N0], [u=>tostadas({plato:1,golpe:[72.45]}),N0],
 ];
 window.pinta1=t=>{ tt=t;_id=0; const q=Q[Math.floor(t)]; if(!q)return; const c=q[1]??N0; V=[c[0],c[1],c[2],c[2]*.5625]; C.setTransform(1,0,0,1,0,0); const k=LIENZO.width/V[2]; C.setTransform(k,0,0,k,-V[0]*k,-V[1]*k); C.fillStyle='#f0f'; C.fillRect(V[0],V[1],V[2],V[3]); C.save(); q[0](t-Math.floor(t)); C.restore(); grano(.12) };
 document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{document.title='listo'});</script>
