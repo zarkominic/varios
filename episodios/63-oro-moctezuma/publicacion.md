@@ -130,7 +130,27 @@ sintéticas (IA).
 
 ## Shorts
 
-{SHORTS}
+### Short 1 · El gancho
+
+{S1} s. Archivos: `ep63-short1.mp4`, `ep63-short1-es.m4a`, `ep63-short1-miniatura.jpg`, `ep63-short1-en.srt`, `ep63-short1-es.srt`.
+Cuenta la noche en que se perdió el oro y acaba con el caracol que paró la búsqueda en Utah.
+
+- **Título EN:** Montezuma's Gold Was Lost in One Rainy Night #Shorts
+- **Título ES:** El oro de Moctezuma se perdió en una noche #Shorts
+- **Descripción EN:** Spanish soldiers tried to sneak out of the Aztec capital with all the gold they could carry, and most of it never made it across the canals. How people ended up looking for it in a pond in Utah is in the full episode (linked as Related video).
+- **Descripción ES:** Unos soldados españoles intentaron salir a escondidas de la capital azteca con todo el oro que podían cargar, y muchos no llegaron al otro lado de los canales. Cómo acabó la gente buscándolo en un estanque de Utah está en el episodio completo (enlazado como vídeo relacionado).
+- **Hashtags:** #Montezuma #Aztecs #LostTreasure #History #AskAtom
+
+### Short 2 · Félix y la barra de oro
+
+{S2} s. Archivos: `ep63-short2.mp4`, `ep63-short2-es.m4a`, `ep63-short2-miniatura.jpg`, `ep63-short2-en.srt`, `ep63-short2-es.srt`.
+Cuenta cómo apareció la barra en 1981 y que Félix Bautista no la soltó hasta dársela a sus jefes, los arqueólogos.
+
+- **Título EN:** He Found Aztec Gold and Wouldn't Let Go #Shorts
+- **Título ES:** Encontró oro azteca y no quiso soltarlo #Shorts
+- **Descripción EN:** In 1981 a machine digging in downtown Mexico City turned up a curved bar of gold, and the worker who climbed down for it wouldn't hand it to just anyone. What the X-rays said about that bar is in the full episode (linked as Related video).
+- **Descripción ES:** En 1981 una máquina que excavaba en el centro de la Ciudad de México sacó una barra curva de oro, y el trabajador que bajó por ella no se la dio a cualquiera. Lo que dijeron los rayos X de esa barra está en el episodio completo (enlazado como vídeo relacionado).
+- **Hashtags:** #Aztecs #Gold #MexicoCity #Archaeology #AskAtom
 
 ## Avisos
 
