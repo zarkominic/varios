@@ -170,12 +170,14 @@
    "estilo": "pixel",
    "cartela": "1521",
    "frase_ini": 14,
-   "frase_fin": 14,
+   "frase_fin": 15,
    "marcas": [
+    "lago",
     "buzos"
    ],
    "guion_visual": [
-    "B y G: el ejército de muchos pueblos, con sus estandartes, llega a la orilla; la ciudad callada, con humo a lo lejos; Cuauhtémoc, joven y de pie, señala el lago; los soldados se tiran al agua uno detrás de otro; Bernal Díaz sale, escupe agua y enseña una joyita minúscula; vuelve a bajar."
+    "F, B y G: al amanecer, los aztecas sacan barras de los canales con redes y canastas; el ejército de muchos pueblos, con sus estandartes, llega a la orilla; la ciudad callada, con humo a lo lejos; Cuauhtémoc, joven y de pie entre dos guardias, señala el lago (nada más).",
+    "G y H: los soldados se tiran al agua uno detrás de otro; Bernal Díaz sale, escupe agua y enseña una joyita minúscula; en el estanque de un patio, dos soldados levantan un sol de oro lleno de algas; amanece: la casa blanca de Cortés llena de garabatos de carbón (no se leen); sale en camisa de dormir, se pone rojo, y tres soldados silban con las manos negras."
    ],
    "animo": "aventura",
    "golpes": [],
@@ -184,52 +186,16 @@
    "produccion": ""
   },
   {
-   "id": "mz-blanca",
-   "estilo": "pixel",
-   "cartela": null,
-   "frase_ini": 15,
-   "frase_fin": 15,
-   "marcas": [
-    "blanca"
-   ],
-   "guion_visual": [
-    "H: amanece; la casa blanca de Cortés llena de garabatos de carbón (no se leen) y dibujitos suyos abrazando un saco; Cortés sale en camisa de dormir, lee, se pone rojo y contesta debajo con mucha floritura; anochece y amanece otra vez, y otra; tres soldados silban mirando al cielo con las manos negras; Cortés, al ver la última, cierra la puerta."
-   ],
-   "animo": "curiosidad",
-   "golpes": [],
-   "empieza_con": "corte desde la escena anterior",
-   "termina_con": "",
-   "produccion": ""
-  },
-  {
-   "id": "mz-corsario",
-   "estilo": "pixel",
-   "cartela": null,
-   "frase_ini": 16,
-   "frase_fin": 16,
-   "marcas": [
-    "corsario"
-   ],
-   "guion_visual": [
-    "I: el barco español con las arcas y tres jaguares en jaulas; en el horizonte, otra vela; el corsario Fleury (chibi, sombrero, sable en el cinto) sube a bordo y destapa un arca; corte al rey de Francia, muy divertido, que mira un globo del mundo partido en dos y tiende la mano como quien pide un papel."
-   ],
-   "animo": "aventura",
-   "golpes": [],
-   "empieza_con": "corte desde la escena anterior",
-   "termina_con": "",
-   "produccion": ""
-  },
-  {
    "id": "mz-barra",
    "estilo": "pixel",
    "cartela": "1981",
-   "frase_ini": 17,
-   "frase_fin": 17,
+   "frase_ini": 16,
+   "frase_fin": 16,
    "marcas": [
     "barra"
    ],
    "guion_visual": [
-    "B y J: el tiempo pasa sobre el lago: baja el agua, los canales se vuelven calles y crecen los edificios; la obra junto a la Alameda, en corte, con las capas de tierra y el canal antiguo abajo; Félix (chibi, casco, camisa de trabajo) mete la mano en el lodo y saca una barra curva; la limpia con el pulgar y brilla."
+    "B y J: el tiempo pasa sobre el lago: baja el agua, los canales se vuelven calles y crecen los edificios; la obra junto a la Alameda, en corte, con las capas de tierra y el canal antiguo abajo; la pala de la máquina levanta lodo y algo brilla; Félix (chibi, casco, camisa de trabajo) baja a la fosa, saca una barra curva, la limpia con el pulgar y le alumbra la cara."
    ],
    "animo": "asombro",
    "golpes": [
@@ -243,8 +209,8 @@
    "id": "mz-rayos",
    "estilo": "pixel",
    "cartela": "2020",
-   "frase_ini": 18,
-   "frase_fin": 18,
+   "frase_ini": 17,
+   "frase_fin": 17,
    "marcas": [
     "rayos"
    ],
@@ -261,8 +227,8 @@
    "id": "mz-kanab",
    "estilo": "pixel",
    "cartela": "1914",
-   "frase_ini": 19,
-   "frase_fin": 20,
+   "frase_ini": 18,
+   "frase_fin": 19,
    "marcas": [
     "leyenda",
     "pueblo"
@@ -280,18 +246,18 @@
   {
    "id": "mz-estanque",
    "estilo": "pixel",
-   "cartela": "1989",
-   "frase_ini": 21,
-   "frase_fin": 21,
+   "cartela": null,
+   "frase_ini": 20,
+   "frase_fin": 20,
    "marcas": [
     "estanque"
    ],
    "guion_visual": [
-    "L: Brandt Child (chibi, sombrero vaquero, bigote) levanta la vista del agua y ve el símbolo en la roca; clava un cartel de su terreno; debajo del agua, un buzo con linterna entra en un túnel; con borde de sueño, figuras de luz que lo miran; el detector se pone a pitar y a brillar; el buzo sale disparado; Child mira el estanque y saca una manguera enorme."
+    "L: Brandt Child (chibi, sombrero vaquero, bigote) levanta la vista del agua y ve el símbolo en la roca; lo cuenta en el porche a los vecinos; con borde de sueño, lo que él contaba: debajo del agua, un buzo con linterna entra en un túnel y unas figuras de luz lo miran; el detector se pone a pitar y a brillar; el buzo sale disparado; de vuelta al día, Child clava la cerca de su terreno y saca una manguera enorme."
    ],
    "animo": "misterio",
    "golpes": [],
-   "empieza_con": "cartela 1989",
+   "empieza_con": "corte desde la escena anterior",
    "termina_con": "",
    "produccion": ""
   },
@@ -299,13 +265,13 @@
    "id": "mz-caracol",
    "estilo": "pixel",
    "cartela": null,
-   "frase_ini": 22,
-   "frase_fin": 22,
+   "frase_ini": 21,
+   "frase_fin": 21,
    "marcas": [
     "caracol"
    ],
    "guion_visual": [
-    "L: GAG 5: Atom tiene el pie en el arranque de la bomba; una bióloga levanta la mano y señala el borde: un caracol pequeñísimo, de color ámbar, cruza despacio por encima de la manguera; todos esperan y esperan; Child se echa a reír; corte a años después (2021): se quita la cerca del caracol y Atom corre a la bomba, pero el terreno ya tiene perros y caballos rescatados bebiendo del estanque, y uno se le sienta encima de la manguera."
+    "L: GAG 5: Atom tiene el pie en el arranque de la bomba; una bióloga levanta la mano y señala el borde: un caracol pequeñísimo, de color ámbar, cruza despacio por encima de la manguera; todos esperan y esperan; Child se quita el sombrero y se rasca la cabeza; corte a años después (2021): se quita la cerca del caracol y Atom corre a la bomba, pero los perros del refugio se tiran al estanque, y uno, empapado, se le sienta encima de la manguera."
    ],
    "animo": "curiosidad",
    "golpes": [],
@@ -317,14 +283,14 @@
    "id": "mz-cierre",
    "estilo": "pixel",
    "cartela": null,
-   "frase_ini": 23,
-   "frase_fin": 24,
+   "frase_ini": 22,
+   "frase_fin": 23,
    "marcas": [
     "fundido",
     "anillo"
    ],
    "guion_visual": [
-    "D y M: una barra se vuelve moneda, la moneda cadena, la cadena un broche, el broche un diente de oro, y pasan por manos de épocas distintas en un solo movimiento; al fondo, el desierto de Utah se queda sin oro y sin cargadores.",
+    "I y D: el desierto de Utah se queda sin cargadores; en el mar, el corsario francés (chibi, sombrero) destapa un arca del barco del rey y le brilla la cara; corte: una barra se vuelve moneda, la moneda cadena, la cadena un broche, y pasan por manos de épocas distintas en un solo movimiento.",
     "J, B y A: debajo de la calle de hoy, en corte, brilla algo entre el lodo mientras arriba pasa la gente; GAG 6: Atom le da la mano a todo el que pasa para mirarle el anillo con una lupa; un anillo echa un destello redondo, y en el destello se ve el sol de Moctezuma; Atom se mira su propia mano y después mira a cámara."
    ],
    "animo": "cierre",
