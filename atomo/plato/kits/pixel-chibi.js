@@ -15106,3 +15106,346 @@ export const ELENCO_LB = {
   turistaHoyLB: { ...ELENCO_GZ.turista1 },
 };
 Object.assign(ELENCO_CHIBI, ELENCO_LB);
+
+// ── Episodio 63 · El oro de Moctezuma (pref. mz) ─────────────────────────────────────────────────────────────────
+// Cuatro épocas: 1519–1521 (los mexicas y los soldados de Cortés), 1520 en Bruselas (Durero), 1981 y 2020 en la Ciudad de
+// México, y Utah (1914–1922, los años de Brandt Child y 2021). Personas reales con lo que se sabe de ellas; las de hace poco
+// (Félix Bautista, Child, Crystal), un dibujo neutro. Nada de sacrificios, heridas ni armas en uso: el guerrero lleva escudo.
+Object.assign(TOCADOS, {
+  // el capacete de hierro del soldado (X, la luz w, la sombra x): copa en almendra y ala corta
+  capaceteMZ: [[
+    '......kk.......',
+    '....kkXXkk.....',
+    '...kXwXXXXk....',
+    '..kXwXXXXXxk...',
+    '..kXXXXXXXxk...',
+    'kkkXxxxxxxxkkk.',
+    'kXXXXXXXXXXXXXk',
+    '.kkkkkkkkkkkkk.',
+  ], -4],
+  // la gorra negra de terciopelo de Cortés, con su medalla de oro (O) y la pluma blanca (W) hacia atrás
+  gorraCortesMZ: [[
+    'kkk............',
+    'kWWkkkkkk......',
+    '.kWWJJJJJkk....',
+    '.kkJJjJJJJJk...',
+    'kJJJJJJJJOJJk..',
+    'kkkkkkkkkkkkk..',
+  ], -3],
+  // la diadema de turquesa de los señores mexicas (Q, la luz q), en punta sobre la frente, con el nudo rojo detrás
+  copilliMZ: [[
+    '...........kk..',
+    '..........kQk..',
+    '........kkqQk..',
+    '......kkQqQQk..',
+    'kkkkkkQqQQqQk..',
+    'kRRkQqQQqQQQQk.',
+    '.kkkkkkkkkkkkk.',
+  ], -3],
+  // el casco de águila (P plumas pardas, p la sombra, W el blanco, Y el pico): el pico abierto por encima de la frente
+  aguilaMZ: [[
+    '..kkkkkkkk.....',
+    '.kPpPPPPPPkk...',
+    'kPPpPPPPWkWPkk.',
+    'kPpPPPPPWWWYYYk',
+    'kPPpPPPPkkkkYYk',
+    'kPpPkkkk....kk.',
+    'kPPk...........',
+    'kpPk...........',
+    '.kkk...........',
+  ], -3],
+  // el casco de jaguar (J la piel, m las manchas, j el morro claro, W los colmillos, R la nariz)
+  jaguarMZ: [[
+    '..kk....kk.....',
+    '.kJJkkkkJJk....',
+    'kJmJJmJJJmkkk..',
+    'kJJmJJJkkJjjRk.',
+    'kmJJJmJJJjjjjk.',
+    'kJJmkkkkkWkWkk.',
+    'kJmk...........',
+    'kJJk...........',
+    '.kkk...........',
+  ], -4],
+});
+// el jubón acuchillado (C, los cortes c) con el peto de hierro (X, la luz w, la sombra x), los calzones de rayas (F/f) y las calzas (n)
+const CUERPO_PETO_MZ = [
+  '...kkWWWWWkk...',
+  '..kCcXXwXXcCk..',
+  '.kCkXwXXXXxkCk.',
+  '.kckXwXXXXxkck.',
+  '.kCkXXXXXxxkCk.',
+  '.kSkxxxxxxxkSk.',
+  '..kkGGGGGGGkk..',
+  '...kFfFkFfFk...',
+  '...kFfFkFfFk...',
+  '...knnnknnnk...',
+  '...knnnknnnk...',
+  '...kLLLkLLLk...',
+  '..kkkkk.kkkkk..',
+];
+// el escaupil: el chaleco de algodón acolchado (C, las costuras c) que los soldados copiaron de los mexicas
+const CUERPO_ESCAUPIL_MZ = [
+  '...kkWWWWWkk...',
+  '..kACCcCcCCAk..',
+  '.kAkCcCcCcCkAk.',
+  '.kAkcCcCcCckAk.',
+  '.kAkCcCcCcCkAk.',
+  '.kSkcCcCcCckSk.',
+  '..kkGGGGGGGkk..',
+  '...kCcCkCcCk...',
+  '...kFFFkFFFk...',
+  '...knnnknnnk...',
+  '...knnnknnnk...',
+  '...kLLLkLLLk...',
+  '..kkkkk.kkkkk..',
+];
+// el manto largo del señor de México (M turquesa, la red m con sus puntos O), anudado en el hombro (N), la cenefa roja (R) y
+// el collar de oro (O) sobre el pecho
+const CUERPO_MANTO_MZ = [
+  '..kkOOOOOOOkk..',
+  '.kMMMOQOQONNNk.',
+  'kMkMmMOOONmMkMk',
+  'kMkMMmMMMmMMkMk',
+  'kmkMOMmMmMOMkmk',
+  'kSkMMmMMMmMMkSk',
+  '.kkMmMOMOMmMkk.',
+  '..kMMmMMMmMMk..',
+  '..kMmMOMOMmMk..',
+  '..kRRRRRRRRRk..',
+  '..kkkkkkkkkkk..',
+  '...kSk...kSk...',
+  '...kOLk..kOLk..',
+];
+// el traje de jaguar (J con manchas m) con el cinturón blanco (T) y sandalias
+const CUERPO_JAGUAR_MZ = [
+  '...kkJJJJJkk...',
+  '..kJJmJJJmJJk..',
+  '.kJkJJmJJJJkJk.',
+  '.kmkmJJJmJJkmk.',
+  '.kJkJJmJJJmkJk.',
+  '.kSkmJJJmJJkSk.',
+  '..kkTTTTTTTkk..',
+  '...kJmTTTJmk...',
+  '...kJJkTkmJk...',
+  '...kmJkkkJJk...',
+  '...kJmk.kJmk...',
+  '...kSSk.kSSk...',
+  '..kkLLk.kLLkk..',
+];
+// el traje de águila: las plumas pardas (P/p) en hileras, el pecho de algodón (W) y las sandalias
+const CUERPO_AGUILA_MZ = [
+  '...kkWWWWWkk...',
+  '..kPPPWWWPPPk..',
+  '.kPkPpPWPpPkPk.',
+  '.kpkpPpPpPpkpk.',
+  '.kPkPpPpPpPkPk.',
+  '.kSkWWWWWWWkSk.',
+  '..kkTTTTTTTkk..',
+  '...kPpTTTpPk...',
+  '...kpPkTkPpk...',
+  '...kYYkkkYYk...',
+  '....kSk.kSk....',
+  '...kSSk.kSSk...',
+  '..kkLLk.kLLkk..',
+];
+// el penacho de Moctezuma: el abanico de plumas largas de quetzal (V, el raquis claro l, la sombra v, las puntas Y) con las bandas de la base (azul Q,
+// oro O, rojo R), por detrás de la cabeza: 35 de ancho
+const PENACHO_MZ = [
+  '...........kk.kkk.kkk.kk...........',
+  '........kkkYYkYYYkYYYkYYkkk........',
+  '......kkYYkYVYkVlVkYVYkYYYkkk......',
+  '.....kYYkVVYkVlVkVlVkYVVkYYkYk.....',
+  '....kYVVkVlVkVlVkVlVkVlVkVVYkYk....',
+  '..kkkVVlVkVlVkVlvvlVkVlVkVlVVkkk...',
+  '.kYYVkVVlVvVlvVlvvlVvlVvVlVVkVYYk..',
+  '.kVVlVkvVlvVlvVlvvlvVlvVlVvkVlVVk..',
+  '..kvVlVvvVlvVlvvvvlvVlvVvvVlVvkk...',
+  '.kkkvVlVvvVlvvOOOOOvvVlvVlVvkkYYk..',
+  'kYYVVvVlvvvvOOQQQQQOOvvvVlVvVVVYk..',
+  'kVVlllvvvvOOQQRRRRRQQOOvvvvlllVVk..',
+  '.kkvvvvvOOQQRRRRRRRRRQQOOvvvvvkk...',
+  '..kvvvvOQQRRRRRRRRRRRRRQQOvvvvk....',
+  '.kYVllOQRRRRRRRRRRRRRRRRRQOllVYk...',
+  '.kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk...',
+];
+const penachoMZ = (c) => c.cab.rej(PENACHO_MZ, -9, -12, { ...c.pal, ...COLORES({ V: '#2fa457', v: '#17683a', l: '#7ee070', Y: '#58e0b4', Q: '#2aa0c8', R: '#c8303a', O: '#f6c842' }) });
+// las orejeras de oro y el bezote de los señores mexicas; con el collar de cuentas verdes para los demás
+const orejeraMZ = (c) => { const o = hex('#f6c842'); c.cab.px(4, 8, o); c.cab.px(4, 9, hex('#b8842a')); };
+// el escudo redondo de plumas (chimalli): R el campo, O la greca, y los flecos de plumas abajo
+const CHIMALLI_MZ = ['..kkkkk..', '.kRRORRk.', 'kRROOORRk', 'kROORROOk', 'kOORRRRRk', 'kRRROORRk', '.kRRORRk.', '..kkkkk..', '.kWkYkWk.', '.kwkYkwk.', '..k.k.k..'];
+const chimalliMZ = (a, b, d) => (c) => { if (manoLibre(c)) c.cuerpo.rej(CHIMALLI_MZ, 9, 0, { ...c.pal, ...COLORES({ R: a, O: b, W: d ?? '#f4ead0', w: '#c8b890', Y: '#3aa85a' }) }); };
+// las barras de oro que asoman por la camisa y las botas de los hombres de Cuba
+const barrasMZ = (c) => { const O = hex('#f6c842'), L = hex('#fff0a0'), o = hex('#b07a1e'), k = c.pal.k ?? hex('#14101a'); for (const [i, j, n] of [[4, -1, 3], [8, -2, 4], [1, 9, 3], [10, 9, 3]]) { for (let q = 0; q < n; q++) { c.cuerpo.px(i - 1, j + q, k); c.cuerpo.px(i, j + q, q ? O : L); c.cuerpo.px(i + 1, j + q, q ? o : O); c.cuerpo.px(i + 2, j + q, k); } c.cuerpo.px(i, j - 1, k); c.cuerpo.px(i + 1, j - 1, k); } };
+// lo que llevan en la mano: el cántaro de la mujer, el martillo de Yáñez, la libreta de Durero, el abanico de los enviados, la multa, el aparato
+const cantaroMZ = enMano(['.kkkk.', 'kDddDk', '.kDDk.', 'kDDDdk', 'kDRRdk', 'kDDDdk', '.kddk.', '..kk..'], 11, 0, COLORES({ D: '#c8703a', d: '#8e4420', R: '#f2e2c0' }));
+const martilloMZ = enMano(['.kkkkk.', 'kZZZzzk', '.kkBkk.', '..kBk..', '..kBk..', '..kbk..', '...k...'], 11, -2, COLORES({ Z: '#aab2c0', z: '#6a7282', B: '#a8743c', b: '#6e4820' }));
+const libretaMZ = enMano(['kkkkkkkk', 'kXXgXgXk', 'kXgggXXk', 'kXXgXgXk', 'kbbbbbbk', '.kkkkkk.'], 10, 1, COLORES({ X: '#f6eed8', g: '#8a7a6a', b: '#7a4a24' }));
+const abanicoMZ = enMano(['..kkk..', '.kVYVk.', 'kVYRYVk', 'kYRORYk', '.kVRVk.', '..kBk..', '..kBk..', '...k...'], 11, -4, COLORES({ V: '#2fa457', Y: '#58e0b4', R: '#c8303a', O: '#f6c842', B: '#8a5a34' }));
+const multaMZ = enMano(['kkkkkk', 'kXXXXk', 'kXggXk', 'kXXXXk', 'kXgXrk', 'kkkkkk'], 11, 1, COLORES({ X: '#fbf6e0', g: '#8a8a9a', r: '#c8303a' }));
+const detectorMZ = (c) => { if (!manoLibre(c)) return; const p = { ...c.pal, ...COLORES({ Z: '#c8ccd8', z: '#6a7282', E: '#56f07a', J: '#2a2a34' }) }; c.cuerpo.rej(['kkk......', 'kEk......', 'kJZk.....', '.kZZk....', '..kZZk...', '...kZZk..', '....kZZk.', '..kkkkkkk', '.kzzzzzzk', '..kkkkkkk'], 11, 2, p); };
+const plumaVejezMZ = (c) => { if (manoLibre(c)) c.cuerpo.rej(['...kk', '..kXk', '.kXxk', '.kXk.', 'kXk..', 'kk...'], 13, 0, { ...c.pal, ...COLORES({ X: '#fbf8f0', x: '#c8c0b0' }) }); };
+// la barba corta y rubia de Durero, de la mejilla a la barbilla, con el bigote
+const barbaDureroMZ = (c) => { const { H, h } = c.pal; for (let x = 6; x <= 11; x++) c.cab.px(x, 10, x % 3 ? H : h); for (let x = 7; x <= 10; x++) c.cab.px(x, 11, H); for (let x = 9; x <= 12; x++) c.cab.px(x, 8, H); c.cab.px(6, 9, H); };
+export const ELENCO_MZ = {
+  // ── los mexicas (1519–1521) ──
+  // Moctezuma: el penacho de quetzal, el manto turquesa de red con puntos de oro, las orejeras; y preso, con la diadema de turquesa
+  moctezumaMZ: { ...B20, cab: CAB_MEDIA_TR, cuerpo: CUERPO_MANTO_MZ, ceja: hex('#14101a'), detras: penachoMZ, delante: orejeraMZ,
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', M: '#22a6b0', m: '#147082', N: '#58d6d0', O: '#f6c842', Q: '#3ad07a', R: '#c8303a', L: '#c89a3a' }) },
+  moctezumaDiademaMZ: { ...B20, cab: CAB_MEDIA_TR, cuerpo: CUERPO_MANTO_MZ, tocado: 'copilliMZ', ceja: hex('#14101a'), delante: orejeraMZ,
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', M: '#22a6b0', m: '#147082', N: '#58d6d0', O: '#f6c842', Q: '#2ac0c8', q: '#90f0e8', R: '#c8303a', L: '#c89a3a' }) },
+  // Cuauhtémoc: muy joven, la diadema y el manto rojo
+  cuauhtemocMZ: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_TILMA_IN, tocado: 'copilliMZ', ceja: hex('#14101a'), delante: varios(orejeraMZ, collarAA('#3ab07a')),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', M: '#c8453a', m: '#8e2a28', N: '#f0c050', T: '#f4ead0', Q: '#2ac0c8', q: '#90f0e8', R: '#f0c050', L: '#8a5a30' }) },
+  // los dos enviados que llevan los regalos, con el abanico de plumas
+  enviado1MZ: { ...B20, cab: CAB_TAZON_TR, cuerpo: CUERPO_TILMA_IN, ceja: hex('#14101a'), delante: varios(orejeraMZ, abanicoMZ),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', M: '#e8883a', m: '#a8541c', N: '#f8d8a0', T: '#f4ead0', Q: '#c8303a', L: '#8a5a30' }) },
+  enviado2MZ: { ...B20, cab: CAB_MEDIA_TR, cuerpo: CUERPO_TILMA_IN, ceja: hex('#14101a'), delante: orejeraMZ,
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', M: '#f4ead0', m: '#c84a7a', N: '#c84a7a', T: '#f0c050', Q: '#c84a7a', L: '#6a4020' }) },
+  // los orfebres: el torso con el delantal de cuero y la cinta en la frente
+  orfebre1MZ: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_EG, ceja: hex('#14101a'), delante: (c) => { for (let x = 4; x <= 11; x++) c.cab.px(x, 3, hex('#c8303a')); for (let x = 5; x <= 9; x++) for (let y = 2; y <= 8; y++) c.cuerpo.px(x, y, hex(y === 2 ? '#6e4824' : '#9a6a3a')); },
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', T: '#f0e4c8', t: '#c0b08c', L: '#8a5a30' }) },
+  orfebre2MZ: { ...B20, cab: CAB_CALVO, cuerpo: CUERPO_EG, ceja: hex('#6a6470'), delante: varios(arrugasDC, (c) => { for (let x = 5; x <= 9; x++) for (let y = 2; y <= 8; y++) c.cuerpo.px(x, y, hex(y === 2 ? '#5a3a1a' : '#8a5a34')); }),
+    pal: OSCURA({ T: '#d8c8a0', t: '#a8986c', L: '#6a4020' }) },
+  // los guerreros águila y jaguar, con su escudo de plumas
+  guerreroAguilaMZ: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_AGUILA_MZ, tocado: 'aguilaMZ', ceja: hex('#14101a'), delante: chimalliMZ('#2a7ac0', '#f6c842'),
+    pal: MORENA({ H: '#6a4a2a', h: '#8a6438', P: '#8a6238', p: '#5c3e20', W: '#f4ead0', Y: '#f0b838', T: '#f4ead0', L: '#c89a3a' }) },
+  guerreroJaguarMZ: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_JAGUAR_MZ, tocado: 'jaguarMZ', ceja: hex('#14101a'), delante: chimalliMZ('#c8303a', '#f6e8b0'),
+    pal: OSCURA({ H: '#d89a3a', h: '#e8b860', J: '#e8a840', m: '#5a3418', j: '#f8e8c0', R: '#2a1c24', W: '#fbf8f0', T: '#f4ead0', L: '#c89a3a' }) },
+  // la mujer que salió por agua, con su cántaro
+  aguadoraMZ: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_HUIPIL_IN, ceja: hex('#14101a'), mejillas: [[6, 8], [12, 8]], delante: cantaroMZ,
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#f6f0e0', c: '#c8bc9c', D: '#c8303a', F: '#2a7a9a', f: '#1c5670', L: '#8a5a30' }) },
+  // la gente de la ciudad del lago
+  vecino1MZ: { ...B20, cab: CAB_TAZON_TR, cuerpo: CUERPO_TILMA_IN, ceja: hex('#14101a'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', M: '#f0e4c8', m: '#c0b08c', N: '#d8c8a0', T: '#d8c8a0', Q: '#3aa85a', L: '#8a5a30' }) },
+  vecina2MZ: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_HUIPIL_IN, ceja: hex('#14101a'), mejillas: [[6, 8], [12, 8]], detras: coletaCortaCS,
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', C: '#f0d8a8', c: '#c0a470', D: '#3a7a4a', F: '#c86a3a', f: '#944a22', L: '#6a4020' }) },
+  ninoMZ: { ...B20N, cab: CAB_TAZON_TR, cuerpo: CUERPO_TUNICA_NINO_NV, ceja: hex('#14101a'), mejillas: [[6, 8], [12, 8]],
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#f4ead0', c: '#c8b890', G: '#c8303a', A: '#c8303a', a: '#8e2028', W: '#f6f2e8', L: '#8a5a30' }) },
+  // los aliados de Cortés (los pueblos hartos de los mexicas): la cinta roja y blanca trenzada y el escudo blanco
+  aliado1MZ: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_TILMA_IN, ceja: hex('#14101a'), delante: varios((c) => { for (let x = 1; x <= 12; x++) c.cab.px(x, 3, hex(x % 3 ? '#f6f2e8' : '#c8303a')); }, chimalliMZ('#f6f2e8', '#c8303a', '#c8303a')),
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', M: '#f6f2e8', m: '#c8303a', N: '#c8303a', T: '#f4ead0', Q: '#c8303a', L: '#6a4020' }) },
+  aliado2MZ: { ...B20, cab: CAB_MEDIA_TR, cuerpo: CUERPO_TILMA_IN, ceja: hex('#14101a'), delante: (c) => { for (let x = 1; x <= 12; x++) c.cab.px(x, 3, hex(x % 3 ? '#f6f2e8' : '#c8303a')); },
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', M: '#e8c060', m: '#a8842a', N: '#f6f2e8', T: '#f4ead0', Q: '#c8303a', L: '#8a5a30' }) },
+  // ── los de Cortés ──
+  // Cortés: la gorra negra con pluma y medalla, la barba oscura, el peto y las mangas rojas; en camisa, para la pared blanca
+  cortesMZ: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_PETO_MZ, tocado: 'gorraCortesMZ', ceja: hex('#2a1810'),
+    pal: CLT({ H: '#3e2418', h: '#6a4230', J: '#262230', j: '#4a4460', O: '#f6c842', W: '#fbf8f0', C: '#b8302e', c: '#f0c050', X: '#b4bccc', x: '#747e92', w: '#f2f6fc', G: '#3a2a1a', F: '#7a1e24', f: '#e0a83a', n: '#2a2430', L: '#4a3020' }) },
+  cortesCamisaMZ: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_MANGA, ceja: hex('#2a1810'),
+    pal: CLT({ H: '#3e2418', h: '#6a4230', C: '#fbf8f0', c: '#ccc4b4', W: '#fbf8f0', o: '#ccc4b4', G: '#3a2a1a', F: '#7a1e24', f: '#5a141a', n: '#2a2430', L: '#4a3020' }) },
+  // Bernal Díaz: joven, el pelo castaño, la barba corta, el escaupil de algodón y el capacete; sin casco; y viejo, con la barba blanca y la pluma
+  bernalMZ: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_ESCAUPIL_MZ, tocado: 'capaceteMZ', ceja: hex('#5a3418'),
+    pal: CLT({ H: '#8a5428', h: '#b47a40', X: '#a8b0c0', x: '#6a7488', w: '#eef4fc', A: '#3a7a5a', C: '#f0e2bc', c: '#c0a870', W: '#fbf8f0', G: '#6a4020', F: '#3a7a5a', f: '#28543e', n: '#5a4a3a', L: '#4a3020' }) },
+  bernalSinCascoMZ: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_ESCAUPIL_MZ, ceja: hex('#5a3418'),
+    pal: CLT({ H: '#8a5428', h: '#b47a40', A: '#3a7a5a', C: '#f0e2bc', c: '#c0a870', W: '#fbf8f0', G: '#6a4020', F: '#3a7a5a', f: '#28543e', n: '#5a4a3a', L: '#4a3020' }) },
+  bernalViejoMZ: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_JUBON_TR, ceja: hex('#c8c8d0'), delante: varios(arrugasDC, plumaVejezMZ),
+    pal: CLT({ H: '#e4e2e8', h: '#ffffff', C: '#3a4a5a', c: '#26323e', o: '#c8a860', G: '#3a2a1a', F: '#3a4a5a', n: '#2a2430', L: '#2a2430' }) },
+  // Yáñez, el carpintero: el pelo rizado, el mandil de cuero y el martillo
+  yanezMZ: { ...B20, cab: CAB_RIZOS, cuerpo: CUERPO_MANDIL, ceja: hex('#4a2a18'), delante: martilloMZ,
+    pal: CLT({ H: '#6a3a20', h: '#945a34', C: '#d8c8a4', c: '#a89870', W: '#f2ead6', o: '#a89870', A: '#7a4e28', D: '#7a4e28', F: '#6a5a4a', f: '#4e4236', G: '#5a3a1a', L: '#4a3020' }) },
+  // tres soldados con su capacete, cada uno de un color
+  soldado1MZ: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_PETO_MZ, tocado: 'capaceteMZ', ceja: hex('#1c1424'),
+    pal: OLIVA({ H: '#2a1c24', h: '#4a3640', X: '#a8b0c0', x: '#6a7488', w: '#eef4fc', W: '#f2ead6', C: '#3a5aa0', c: '#e8c060', G: '#4a3020', F: '#3a5aa0', f: '#e8c060', n: '#e0d4b8', L: '#4a3020' }) },
+  soldado2MZ: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_ESCAUPIL_MZ, tocado: 'capaceteMZ', ceja: hex('#a8602a'), delante: bigoteTR,
+    pal: CLT({ H: '#c8703a', h: '#e89a5a', X: '#a8b0c0', x: '#6a7488', w: '#eef4fc', A: '#c87a2a', C: '#f0e2bc', c: '#c0a870', W: '#f2ead6', G: '#6a4020', F: '#c87a2a', f: '#8e5418', n: '#5a4a3a', L: '#4a3020' }) },
+  soldado3MZ: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_PETO_MZ, tocado: 'capaceteMZ', ceja: hex('#3a2418'),
+    pal: CLT({ H: '#5a3a24', h: '#84583a', X: '#a8b0c0', x: '#6a7488', w: '#eef4fc', W: '#f2ead6', C: '#5a8a4a', c: '#f0e4c0', G: '#4a3020', F: '#5a8a4a', f: '#f0e4c0', n: '#5a4a3a', L: '#4a3020' }) },
+  // los hombres de Cuba: sin casco, con sombrero de paja, y luego cargados de barras
+  cubano1MZ: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_JUBON_TR, tocado: 'sombreroPaja', ceja: hex('#2a1810'),
+    pal: OLIVA({ H: '#4a2a1c', h: '#74482e', T: '#f0d080', t: '#c09a48', D: '#c8303a', C: '#d8643a', c: '#a04420', o: '#f6e0b0', G: '#5a3a1a', F: '#8a4a6a', n: '#e0d4b8', L: '#4a3020' }) },
+  cubanoCargado1MZ: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_JUBON_TR, tocado: 'sombreroPaja', ceja: hex('#2a1810'), delante: barrasMZ,
+    pal: OLIVA({ H: '#4a2a1c', h: '#74482e', T: '#f0d080', t: '#c09a48', D: '#c8303a', C: '#d8643a', c: '#a04420', o: '#f6e0b0', G: '#5a3a1a', F: '#8a4a6a', n: '#e0d4b8', L: '#4a3020' }) },
+  cubano2MZ: { ...B20, cab: CAB_RIZOS, cuerpo: CUERPO_JUBON_TR, tocado: 'panueloAtadoCS', ceja: hex('#7a4a20'), delante: bigoteTR,
+    pal: CLT({ H: '#a8702e', h: '#d09a50', J: '#e0b83a', j: '#a8842a', C: '#6a4a9a', c: '#4a326e', o: '#f0d8a0', G: '#5a3a1a', F: '#4a6a7a', n: '#e0d4b8', L: '#4a3020' }) },
+  cubanoCargado2MZ: { ...B20, cab: CAB_RIZOS, cuerpo: CUERPO_JUBON_TR, tocado: 'panueloAtadoCS', ceja: hex('#7a4a20'), delante: varios(bigoteTR, barrasMZ),
+    pal: CLT({ H: '#a8702e', h: '#d09a50', J: '#e0b83a', j: '#a8842a', C: '#6a4a9a', c: '#4a326e', o: '#f0d8a0', G: '#5a3a1a', F: '#4a6a7a', n: '#e0d4b8', L: '#4a3020' }) },
+  // ── Bruselas, 1520 ──
+  // Durero: la melena rizada rubia oscura hasta los hombros, la barba y la ropa negra con piel; y con su libreta; de niño, la misma melena
+  dureroMZ: { ...B20, cab: CAB_MELENA_H, cuerpo: CUERPO_RENAC_TR, ceja: hex('#7a4a20'), delante: barbaDureroMZ,
+    pal: CLT({ H: '#b07a34', h: '#dcaa58', U: '#b07a34', C: '#3a2e3e', c: '#241c2a', W: '#fbf8f0', w: '#c8c0b0', o: '#c89a5a', P: '#a8743c', p: '#7a4e24', G: '#a8743c', F: '#3a2e3e', f: '#241c2a', L: '#2a2430' }) },
+  dureroLibretaMZ: { ...B20, cab: CAB_MELENA_H, cuerpo: CUERPO_RENAC_TR, ceja: hex('#7a4a20'), delante: varios(barbaDureroMZ, libretaMZ),
+    pal: CLT({ H: '#b07a34', h: '#dcaa58', U: '#b07a34', C: '#3a2e3e', c: '#241c2a', W: '#fbf8f0', w: '#c8c0b0', o: '#c89a5a', P: '#a8743c', p: '#7a4e24', G: '#a8743c', F: '#3a2e3e', f: '#241c2a', L: '#2a2430' }) },
+  dureroNinoMZ: { ...B20N, cab: CAB_MELENA_H, cuerpo: CUERPO_TUNICA_NINO_NV, ceja: hex('#7a4a20'), mejillas: [[6, 8], [12, 8]],
+    pal: CLT({ H: '#d8a050', h: '#f0c880', C: '#7a9ac8', c: '#54709c', G: '#5a3a1a', A: '#7a9ac8', a: '#54709c', W: '#fbf8f0', L: '#4a3020' }) },
+  // su padre, el orfebre de Núremberg: la gorra negra, el pelo gris y el mandil
+  padreDureroMZ: { ...B20, cab: CAB_MEDIA_TR, cuerpo: CUERPO_MANDIL, tocado: 'boina', ceja: hex('#8a8490'), delante: arrugasDC,
+    pal: CLT({ H: '#a8a2ac', h: '#ccc6d0', J: '#2a2430', j: '#4a4460', C: '#8a3a3a', c: '#642626', W: '#f2ead6', o: '#642626', A: '#6a4424', D: '#6a4424', F: '#4a3a3a', f: '#362a2a', G: '#5a3a1a', L: '#2a2430' }) },
+  // la gente elegante de Bruselas: él y ella
+  bruselas1MZ: { ...B20, cab: CAB_TAZON_TR, cuerpo: CUERPO_JUBON_TR, tocado: 'gorraCortesMZ', ceja: hex('#5a3418'),
+    pal: CLT({ H: '#7a4a24', h: '#a0683a', J: '#7a2a3a', j: '#a84a5a', O: '#f6c842', W: '#f6eed8', C: '#2a5a4a', c: '#1c3e34', o: '#e8c060', G: '#3a2a1a', F: '#2a5a4a', n: '#c8303a', L: '#2a2430' }) },
+  bruselas2MZ: { ...B20M, cuerpo: CUERPO_VESTIDO, tocado: 'manto', ceja: hex('#a8783a'), mejillas: [[6, 8], [12, 8]],
+    pal: CLT({ H: '#d8a850', h: '#f0cc80', A: '#fbf8f0', a: '#ccc4b4', W: '#f6d8a0', C: '#a83a5a', c: '#7a263e', L: '#4a3020' }) },
+  // el corsario francés: el sombrero con pluma, la barba y la casaca azul con la banda roja; y un marinero del rey
+  corsarioMZ: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_JUBON_TR, tocado: 'sombreroPlumaPR', ceja: hex('#1c1424'),
+    pal: CLT({ H: '#2a1c24', h: '#4a3640', J: '#2a3a6a', j: '#4a5e9a', W: '#fbf8f0', C: '#2a3a6a', c: '#1c284c', o: '#f0c050', G: '#c8303a', F: '#8a2a2a', n: '#2a2430', L: '#2a2430' }) },
+  marineroMZ: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_GALERA_PR, tocado: 'panueloAtadoCS', ceja: hex('#5a3418'),
+    pal: OLIVA({ H: '#7a4a24', h: '#a0683a', J: '#c8303a', j: '#8e2028', C: '#f0e4c8', c: '#c0b08c', G: '#c8303a', B: '#f0e4c8', b: '#c0b08c', F: '#4a5a7a', f: '#36445e', L: '#4a3020' }) },
+  // ── 1981 y 2020, Ciudad de México ──
+  // Félix Bautista (dibujo neutro): el casco amarillo, la camisa azul arremangada llena de lodo; después, con el casco blanco nuevo
+  felixMZ: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_CAMPO_GZ, tocado: 'cascoObra', ceja: hex('#1c1424'), delante: (c) => { const q = hex('#5a4a34'); for (const [i, j] of [[5, 4], [6, 5], [9, 3], [10, 8], [5, 9]]) c.cuerpo.px(i, j, q); },
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', J: '#f6c030', j: '#fff0a0', C: '#4a7ab8', c: '#345a8c', o: '#e8eef6', u: '#345a8c', G: '#4a3020', F: '#5a5a62', f: '#44444c', L: '#4a3020' }) },
+  felixNuevoMZ: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_CAMPO_GZ, tocado: 'cascoObra', ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', J: '#f6f6f6', j: '#ffffff', C: '#4a7ab8', c: '#345a8c', o: '#e8eef6', u: '#345a8c', G: '#4a3020', F: '#5a5a62', f: '#44444c', L: '#4a3020' }) },
+  // el de la máquina, con el chaleco; los dos ingenieros, de camisa y corbata con casco blanco
+  maquinistaMZ: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_REFLECTANTE_AT, tocado: 'cascoObra', ceja: hex('#1c1424'), delante: bigoteTR,
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', J: '#e8782a', j: '#ffb070', C: '#c8bca0', c: '#988c70', V: '#e8782a', Y: '#f0ecd0', G: '#3a2a1a', F: '#4a5a7a', f: '#36445e', L: '#4a3020' }) },
+  ingeniero1MZ: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_CAMISA_DC, tocado: 'cascoObra', ceja: hex('#1c1424'), delante: gafasPastaDC,
+    pal: MORENA({ H: '#2a2028', h: '#4a3a46', J: '#f6f6f6', j: '#ffffff', C: '#f2eee2', c: '#c8c0ac', W: '#f2eee2', D: '#8a3a2a', o: '#c8c0ac', G: '#3a2a1a', F: '#6a5a4a', f: '#4e4236', L: '#2a2430' }) },
+  ingeniero2MZ: { ...B20, cab: CAB_SIENES, cuerpo: CUERPO_CAMISA_DC, tocado: 'cascoObra', ceja: hex('#3a3046'), delante: bigoteTR,
+    pal: OLIVA({ H: '#3a3046', h: '#8a8490', J: '#f6f6f6', j: '#ffffff', C: '#e8d8a0', c: '#b8a870', W: '#e8d8a0', D: '#2a5a4a', o: '#b8a870', G: '#3a2a1a', F: '#4a4a56', f: '#36363e', L: '#2a2430' }) },
+  // la arqueóloga y el arqueólogo jefe de 1981
+  arqueologaMZ: { ...B20, cab: CAB_MEDIA_TR, cuerpo: CUERPO_CAMPO_GZ, ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]],
+    pal: MORENA({ H: '#2a1c14', h: '#4a3424', C: '#e8dcc0', c: '#b8a884', o: '#b8a884', u: '#b8a884', G: '#6a4020', F: '#5a6a8a', f: '#40506a', L: '#6a4020' }) },
+  arqueologoMZ: { ...B20, cab: CAB_BARBA_CORTA_DC, cuerpo: CUERPO_CAMPO_GZ, ceja: hex('#4a4450'), delante: arrugasDC,
+    pal: OLIVA({ H: '#6a6470', h: '#9a94a0', C: '#a8743c', c: '#7a5028', o: '#f0e4d0', u: '#7a5028', G: '#4a3020', F: '#4a4a56', f: '#36363e', L: '#4a3020' }) },
+  // la científica y el científico del laboratorio de 2020
+  cientificaMZ: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_BATA_DC, ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]], detras: coleta, delante: gafasPastaDC,
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#f8fafc', c: '#c8d0dc', W: '#7ac0c8', D: '#7ac0c8', o: '#c8d0dc', G: '#c8d0dc', F: '#3a4a6a', f: '#28344c', L: '#2a2430' }) },
+  cientificoMZ: { ...B20, cab: CAB_RIZOS, cuerpo: CUERPO_BATA_DC, ceja: hex('#1c1424'),
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', C: '#f8fafc', c: '#c8d0dc', W: '#c87a4a', D: '#c87a4a', o: '#c8d0dc', G: '#c8d0dc', F: '#4a4a56', f: '#36363e', L: '#2a2430' }) },
+  // ── Utah ──
+  // Freddy Crystal: en 1914, la gorra plana, los tirantes y la camisa con polvo; hacia 1922, el sombrero y el chaleco
+  crystalMZ: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_TIRANTES, tocado: 'gorraPlana', ceja: hex('#5a3a20'),
+    pal: CLT({ H: '#8a5a30', h: '#b48048', J: '#8a7a5a', j: '#b0a07c', C: '#f0e4c8', W: '#f0e4c8', c: '#c0b08c', G: '#6a3a24', F: '#6a5a4a', f: '#4e4236', L: '#4a3020' }) },
+  crystal22MZ: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_CHALECO_NV, tocado: 'fedora', ceja: hex('#5a3a20'), delante: bigoteTR,
+    pal: CLT({ H: '#8a5a30', h: '#b48048', C: '#6a4a34', c: '#4a3222', W: '#f0e4c8', w: '#c0b08c', V: '#6a4a34', v: '#4a3222', G: '#3a2a1a', o: '#e8c060', F: '#8a6a48', f: '#62492e', L: '#4a3020' }) },
+  // los vecinos de Kanab en los años veinte: la señora, el del peto, el viejo, la muchacha y el niño
+  kanab1MZ: { ...B20M, cab: CAB_VICTORIA_NV, cuerpo: CUERPO_VESTIDO, tocado: 'sombreroPaja', ceja: hex('#7a4a24'), mejillas: [[6, 8], [12, 8]],
+    pal: CLT({ H: '#a8683a', h: '#cc9058', T: '#f0dca0', t: '#c0a460', D: '#4a7ab0', W: '#fbf6ea', C: '#4a7ab0', c: '#34588a', L: '#4a3020' }) },
+  kanab2MZ: { ...B20, cuerpo: CUERPO_TIRANTES, tocado: 'vaquero', ceja: hex('#6a4a2a'), delante: bigoteTR,
+    pal: CLT({ H: '#7a5030', h: '#9a6c44', V: '#c89a5a', v: '#94683a', C: '#c84a3a', W: '#c84a3a', c: '#943028', G: '#3a5a8a', F: '#3a5a8a', f: '#28406a', L: '#4a3020' }) },
+  kanab3MZ: { ...B20, cab: CAB_BARBA, cuerpo: CUERPO_CHALECO_NV, tocado: 'vaquero', ceja: hex('#c8c8d0'), delante: arrugasDC,
+    pal: CLT({ H: '#dcdae0', h: '#ffffff', V: '#6a4a34', v: '#4a3222', C: '#4a5a4a', c: '#344034', W: '#f0e4c8', w: '#c0b08c', G: '#3a2a1a', o: '#c8a040', F: '#6a5a4a', f: '#4e4236', L: '#4a3020' }) },
+  kanab4MZ: { ...B20M, cab: CAB_MEDIA_TR, cuerpo: CUERPO_VESTIDO, ceja: hex('#3a2418'), mejillas: [[6, 8], [12, 8]],
+    pal: CLT({ H: '#4a2a1c', h: '#74482e', W: '#fbf6ea', C: '#c8904a', c: '#946428', L: '#4a3020' }) },
+  kanabNinoMZ: { ...B20N, cuerpo: CUERPO_TIRANTES_NINO_JM, tocado: 'gorraPlana', ceja: hex('#a8743c'), mejillas: [[6, 8], [12, 8]],
+    pal: CLT({ H: '#d09a50', h: '#ecc078', J: '#6a7a8a', j: '#8a9aac', C: '#f0e4c8', W: '#f0e4c8', c: '#c0b08c', G: '#6a4a34', F: '#6a4a34', f: '#4a3222', L: '#4a3020' }) },
+  // quien pone la multa: el chaleco oscuro con la estrella y el papel
+  multadorMZ: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_CHALECO_NV, tocado: 'vaquero', ceja: hex('#4a3020'), delante: varios(bigoteTR, multaMZ, (c) => { c.cuerpo.px(5, 3, hex('#fff0a0')); c.cuerpo.px(5, 4, hex('#f0c040')); }),
+    pal: CLT({ H: '#5a3a24', h: '#84583a', V: '#3a2e34', v: '#241c22', C: '#3a2e34', c: '#241c22', W: '#f0e4c8', w: '#c0b08c', G: '#5a3a1a', o: '#f0c040', F: '#5a4a3a', f: '#40342a', L: '#2a2430' }) },
+  // Brandt Child (dibujo neutro): el sombrero vaquero claro, la camisa de cuadros y los pantalones de mezclilla
+  childMZ: { ...B20, cab: CAB_SIENES, cuerpo: CUERPO_CUADROS_AT, tocado: 'vaquero', ceja: hex('#8a8490'), delante: arrugasDC,
+    pal: CLT({ H: '#8a7a6a', h: '#c8c0b4', V: '#e8d8b0', v: '#b8a478', C: '#3a7a8a', c: '#28586a', p: '#e8e0c8', W: '#f0e4c8', G: '#6a4020', o: '#e8c060', F: '#4a6a9a', f: '#345078', L: '#6a4020' }) },
+  // los buzos que él contrató: el traje negro con la raya amarilla, las gafas, la botella; uno, con el detector
+  buzo1MZ: { ...B20, cuerpo: CUERPO_NEOPRENO_BANDAS_AF, tocado: 'mascaraAF', ceja: hex('#3a2418'), detras: botellaAF,
+    pal: CLT({ H: '#5a3a24', h: '#84583a', J: '#2a2a34', j: '#4a4a5a', Y: '#a0e8f0', y: '#e8fcff', C: '#2a3040', c: '#1c2030', B: '#f0c030', G: '#f0c030', Z: '#c8ccd8', N: '#f0c030', n: '#2a3040', L: '#2a3040' }) },
+  buzo2MZ: { ...B20, cuerpo: CUERPO_NEOPRENO_BANDAS_AF, tocado: 'mascaraAF', ceja: hex('#1c1424'), detras: botellaAF, delante: detectorMZ,
+    pal: OLIVA({ H: '#1c1424', h: '#3a3046', J: '#2a2a34', j: '#4a4a5a', Y: '#a0e8f0', y: '#e8fcff', C: '#2a3a5a', c: '#1c2840', B: '#e8583a', G: '#e8583a', Z: '#c8ccd8', N: '#e8583a', n: '#2a3a5a', L: '#2a3a5a' }) },
+  // la bióloga del caracol: la gorra verde, el chaleco caqui y la coleta
+  biologaMZ: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_CAMPO_GZ, tocado: 'beisbol', ceja: hex('#7a4a24'), mejillas: [[6, 8], [12, 8]], detras: coleta,
+    pal: CLT({ H: '#a8683a', h: '#cc9058', J: '#4a8a4a', j: '#7ab86a', C: '#d8c890', c: '#a89860', o: '#f0e8d0', u: '#a89860', G: '#6a4020', F: '#5a6a4a', f: '#40502f', L: '#6a4020' }) },
+  // quien cuida a los perros del refugio en 2021
+  cuidadorMZ: { ...B20, cab: CAB_MEDIA_TR, cuerpo: CUERPO_MANGA, ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]],
+    pal: MORENA({ H: '#2a1c24', h: '#4a3640', C: '#e86a4a', c: '#b04628', W: '#e86a4a', o: '#b04628', G: '#5a3a1a', F: '#4a5a7a', f: '#36445e', n: '#f2f2f2', L: '#f2f2f2' }) },
+  // ── las manos por las que pasa el oro, y la gente de la calle de hoy ──
+  virreinalMZ: { ...B20M, cab: CAB_VICTORIA_NV, cuerpo: CUERPO_VESTIDO, tocado: 'mantilla', ceja: hex('#2a1c14'), mejillas: [[6, 8], [12, 8]],
+    pal: OLIVA({ H: '#2a1c14', h: '#4a3424', X: '#2a2430', x: '#4a4460', W: '#f6e8c8', C: '#6a2a4a', c: '#4a1c34', A: '#2a2430', a: '#4a4460', L: '#2a2430' }) },
+  hoy1MZ: { ...B20, cab: CAB_CORTO, cuerpo: CUERPO_CHAQUETA_DC, ceja: hex('#1c1424'),
+    pal: MORENA({ H: '#1c1424', h: '#3a3046', C: '#3a4a6a', c: '#28344c', W: '#f2f2f2', J: '#3a4a6a', D: '#c8303a', o: '#c8ccd8', G: '#2a2430', F: '#3a4a6a', f: '#28344c', L: '#2a2430' }) },
+  hoy2MZ: { ...B20, cab: CAB_LARGO, cuerpo: CUERPO_JERSEY_GT, ceja: hex('#3a2418'), mejillas: [[6, 8], [12, 8]],
+    pal: OLIVA({ H: '#6a3a20', h: '#945a34', C: '#f0b83a', c: '#b8842a', W: '#fbf6ea', o: '#b8842a', G: '#b8842a', F: '#4a6a9a', f: '#345078', n: '#f2f2f2', L: '#f2f2f2' }) },
+  hoy3MZ: { ...B20, cab: CAB_ENTRADAS, cuerpo: CUERPO_MANGA, ceja: hex('#8a8490'), delante: varios(arrugasDC, gafasPastaDC),
+    pal: OSCURA({ H: '#a8a2ac', h: '#ccc6d0', C: '#5aa07a', c: '#3e7458', W: '#5aa07a', o: '#3e7458', G: '#4a3020', F: '#8a7a5e', f: '#6a5c44', n: '#4a3020', L: '#4a3020' }) },
+  hoy4MZ: { ...B20, cab: CAB_RIZOS, cuerpo: CUERPO_SUDADERA_TS, ceja: hex('#1c1424'), mejillas: [[6, 8], [12, 8]],
+    pal: OSCURA({ H: '#1c1424', h: '#3a3046', C: '#c85a8a', c: '#944064', W: '#fbf6ea', o: '#fbf6ea', G: '#944064', F: '#3a3a4a', f: '#282834', n: '#f2f2f2', L: '#f2f2f2' }) },
+};
+Object.assign(ELENCO_CHIBI, ELENCO_MZ);

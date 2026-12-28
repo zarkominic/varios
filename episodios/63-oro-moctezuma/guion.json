@@ -1,0 +1,374 @@
+{
+ "serie": "ASK Atom",
+ "numero": 63,
+ "estado": "v2 aprobado por el usuario el 28/12/2026",
+ "formato": "16:9",
+ "rotulos": false,
+ "titulo": {
+  "en": "Montezuma's Gold: The Trail From Mexico to a Utah Pond",
+  "es": "El oro de Moctezuma: el rastro llega a un estanque de Utah"
+ },
+ "principal": "en",
+ "narracion": "cuento",
+ "parrafo_entero": true,
+ "pausas": {
+  "respiro": 0.15,
+  "parrafo": 0.4,
+  "acto": 0.5,
+  "entrada": 0.2,
+  "salida": 0.25
+ },
+ "voces": {
+  "en": {
+   "motor": "supertonic",
+   "voz": "M1",
+   "lang": "en",
+   "velocidad": 0.95
+  },
+  "es": {
+   "motor": "zonos3",
+   "voz": "Rodrigo_es_M_1",
+   "lang": "es",
+   "controles": {
+    "mood.valence": 0.4,
+    "mood.arousal": 0.3
+   },
+   "headroom": 3
+  }
+ },
+ "lotes": [],
+ "escenas": [
+  {
+   "id": "mz-gancho",
+   "estilo": "pixel",
+   "animo": "suspense",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 1,
+     "marca": "promesa",
+     "es": "El oro de Moctezuma se perdió en una sola noche de lluvia, y hay gente que lo ha buscado hasta en Utah.",
+     "en": "Montezuma's gold was lost in one rainy night, and people have chased it to Utah.",
+     "visual": "A: PRIMER PLANO = la miniatura: Moctezuma enorme (chibi, penacho verde, manto) delante de una montaña de joyas y barras de oro que se va hundiendo en el agua oscura, con lluvia; el brillo del oro le alumbra la cara desde abajo; una barra resbala, cae y deja un aro de luz.",
+     "es_voz": "El oro de Moctezuma se perdió en una sola noche de lluvia, y hay gente que lo ha buscado hasta en Yúta."
+    },
+    {
+     "n": 2,
+     "marca": "huida",
+     "es": "Moctezuma gobernaba a los aztecas desde una ciudad en medio de un lago, justo donde hoy está la Ciudad de México, y en el verano de 1520 los soldados españoles que él mismo había hospedado trataron de escaparse de noche con todo el oro que podían cargar. Tuvieron que cruzar varios canales con los guerreros aztecas encima, y el oro pesa tanto que muchos no llegaron al otro lado.",
+     "en": "Montezuma ruled the Aztecs from a city in the middle of a lake, right where Mexico City is today, and in the summer of 1520 the Spanish soldiers he had taken in as guests tried to sneak away at night with all the gold they could carry. They had to cross several canals with Aztec warriors right on top of them, and gold is so heavy that many never made it across.",
+     "visual": "B y F: la ciudad blanca en medio del lago, de día, con sus calzadas y sus canoas; corte a la noche: soldados con barras asomando de la ropa salen de puntitas por un portón; corte al canal: una barra cae al agua y se va al fondo dejando burbujas, y el dueño se queda mirando el hueco.",
+     "es_voz": "Moctezuma gobernaba a los aztecas desde una ciudad en medio de un lago, justo donde hoy está la Ciudad de México, y en el verano de mil quinientos veinte los soldados españoles que él mismo había hospedado trataron de escaparse de noche con todo el oro que podían cargar. Tuvieron que cruzar varios canales con los guerreros aztecas encima, y el oro pesa tanto que muchos no llegaron al otro lado.",
+     "en_voz": "Montezuma ruled the Aztecs from a city in the middle of a lake, right where Mexico City is today, and in the summer of fifteen twenty the Spanish soldiers he had taken in as guests tried to sneak away at night with all the gold they could carry. They had to cross several canals with Aztec warriors right on top of them, and gold is so heavy that many never made it across."
+    },
+    {
+     "n": 3,
+     "marca": "utah",
+     "es": "Desde entonces lo han buscado en el fondo del lago, debajo de las calles y hasta en un estanque de Utah, que ya iban a vaciar cuando apareció un caracol y hubo que dejarlo. ¿Cuánto de ese oro se ha encontrado de verdad, y cómo acabaron buscándolo tan lejos?",
+     "en": "Ever since, people have looked for it at the bottom of the lake, under the streets, and even in a pond in Utah, which they were about to drain when a snail turned up and they had to stop. How much of that gold has really been found, and how did anyone end up looking so far away?",
+     "visual": "G, J y L: la misma cámara baja por capas: el lago con un buzo, la calle con obreros y, al final, un estanque entre rocas rojas con una bomba lista; Atom, con la mano en el arranque, va a jalar de la cuerda; por el borde aparece un caracol diminuto y todos levantan las manos a la vez.",
+     "es_voz": "Desde entonces lo han buscado en el fondo del lago, debajo de las calles y hasta en un estanque de Yúta, que ya iban a vaciar cuando apareció un caracol y hubo que dejarlo. ¿Cuánto de ese oro se ha encontrado de verdad, y cómo acabaron buscándolo tan lejos?"
+    }
+   ]
+  },
+  {
+   "id": "mz-puerta",
+   "estilo": "pixel",
+   "animo": "asombro",
+   "golpes": [
+    "tesoro+2.6"
+   ],
+   "empieza_con": "cartela 1519",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 4,
+     "marca": "sol",
+     "es": "Casi ocho meses antes, Hernán Cortés había llegado a esa ciudad, que se llamaba Tenochtitlan, con unos cuatrocientos soldados y miles de aliados indígenas. Moctezuma llevaba meses mandándole regalos para que se volviera a su casa, pero uno de ellos era un sol de oro del tamaño de una rueda de carreta, y después de ver eso, volverse a casa era lo último que quería Cortés.",
+     "en": "Nearly eight months earlier, Hernán Cortés had arrived in that city, which was called Tenochtitlan, with around four hundred soldiers and thousands of native allies. Montezuma had spent months sending him presents so he would go home, but one of them was a gold sun the size of a wagon wheel, and after seeing that, going home was the last thing Cortés wanted.",
+     "visual": "B y C: Cortés y sus soldados entran por la calzada entre la gente que mira desde las canoas; corte atrás: dos enviados descubren un sol de oro tan grande como una rueda; los de Moctezuma señalan el mar («váyanse»), Cortés no aparta los ojos del sol; GAG 1: Atom firma la entrega, el sol echa a rodar y le plancha el sombrero.",
+     "acto": true,
+     "en_voz": "Nearly eight months earlier, Hernán Cortés had arrived in that city, which was called Tenoch-teet-lahn, with around four hundred soldiers and thousands of native allies. Montezuma had spent months sending him presents so he would go home, but one of them was a gold sun the size of a wagon wheel, and after seeing that, going home was the last thing Cortés wanted."
+    },
+    {
+     "n": 5,
+     "marca": "pared",
+     "es": "Moctezuma los hospedó en el palacio que había sido de su padre, y a los pocos días andaban buscando dónde poner un altar cuando un carpintero que se llamaba Yáñez notó algo raro en una pared. Ahí antes había una puerta, y alguien la había tapado y emparejado con mucho cuidado para que nadie se diera cuenta.",
+     "en": "Montezuma put them up in the palace that had been his father's, and a few days later they were looking for a place to set up an altar when a carpenter named Yáñez noticed something odd about a wall. There used to be a door there, and somebody had closed it up and smoothed it over very carefully so nobody would notice.",
+     "visual": "C: Moctezuma les enseña el palacio de su padre; unos soldados miden una pared con un altar en brazos; Yáñez, el carpintero, pasa la mano, da unos golpecitos y suena hueco; con el dedo sigue el borde de una puerta que ya no está.",
+     "en_voz": "Montezuma put them up in the palace that had been his father's, and a few days later they were looking for a place to set up an altar when a carpenter named Yahn-yez noticed something odd about a wall. There used to be a door there, and somebody had closed it up and smoothed it over very carefully so nobody would notice."
+    },
+    {
+     "n": 6,
+     "marca": "tesoro",
+     "es": "Cortés mandó abrirla en secreto, y detrás había un cuarto lleno de joyas y de planchas de oro, el tesoro del padre de Moctezuma. Uno de los que se asomaron fue Bernal Díaz del Castillo, un soldado joven que ya de viejo escribió todo lo que había visto, y pensó que en el resto del mundo no podía haber tanta riqueza junta. Volvieron a tapar la puerta y quedaron en no decirle nada a Moctezuma.",
+     "en": "Cortés had it opened in secret, and behind it was a room full of jewels and sheets of gold, the treasure of Montezuma's father. One of the men who looked in was Bernal Díaz del Castillo, a young soldier who wrote it all down when he was old, and he thought the rest of the world put together couldn't hold that much wealth. They closed the door up again and agreed not to tell Montezuma.",
+     "visual": "C: de noche, con una antorcha, quitan las piedras; la luz entra primero y rebota en oro: collares, escudos, planchas hasta el techo; Bernal Díaz (chibi, joven, casco) se asoma y se le cae la mandíbula; corte: vuelven a tapar con mezcla; GAG 2: al apartarse, el sombrero de Atom se ha quedado dentro de la pared."
+    }
+   ],
+   "cartela": "1519"
+  },
+  {
+   "id": "mz-fundir",
+   "estilo": "pixel",
+   "animo": "intriga",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 7,
+     "marca": "fundir",
+     "es": "Al poco tiempo lo tenían preso, y cuando por fin les entregó el tesoro para el rey de España, les soltó que ya sabía que habían abierto esa puerta. Pasaron tres días arrancando el oro de los adornos, y entonces hicieron algo que todavía duele, porque derritieron la mayor parte para hacer barras, que se repartían más fácil, y solo dejaron enteras las joyas más finas.",
+     "en": "Before long they were holding him prisoner, and when he finally handed over the treasure for the king of Spain, he let them know he was well aware they had opened that door. They spent three days stripping the gold off the ornaments, and then they did something that still hurts, because they melted most of it down into bars, which were easier to divide, and left only the finest jewels whole.",
+     "visual": "C y D: Moctezuma, con un guardia a cada lado, señala la pared y sonríe un poco: ya lo sabía; los soldados se miran los zapatos; pasan los tres días sacando canastas; corte al patio: los orfebres, serios, ven entrar en el crisol un pájaro de oro con las alas abiertas y salir una barra lisa; el montón de joyas baja y el de barras sube.",
+     "acto": true
+    }
+   ]
+  },
+  {
+   "id": "mz-durero",
+   "estilo": "pixel",
+   "animo": "ternura",
+   "golpes": [],
+   "empieza_con": "cartela 1520",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 8,
+     "marca": "durero",
+     "es": "El sol de oro se salvó de esa, porque ya lo habían mandado a Europa, y en agosto de 1520 lo vio en Bruselas Alberto Durero, el pintor más famoso de Alemania. Durero era hijo de un orfebre, y aun así escribió que en toda su vida no había visto nada que le alegrara tanto el corazón como aquellas cosas. De ese sol tampoco se volvió a saber, y lo más seguro es que también acabara derretido.",
+     "en": "The gold sun was spared, because it had already been sent to Europe, and in August of 1520 it was seen in Brussels by Albrecht Dürer, the most famous painter in Germany. Dürer was a goldsmith's son, and even so he wrote that in all his life he had never seen anything that made his heart so glad as those things. That sun was never heard of again either, and most likely it was melted too.",
+     "visual": "E: un salón de Bruselas con ventanales; el sol de oro, más ancho que una persona, colgado entre escudos de plumas; Durero (chibi, melena rizada, barba) deja caer el sombrero, se acerca, casi lo toca y saca el cuaderno; corte al niño Durero en el taller de su padre, con el mismo gesto; corte al salón vacío, con la marca redonda del sol en la pared.",
+     "es_voz": "El sol de oro se salvó de esa, porque ya lo habían mandado a Europa, y en agosto de mil quinientos veinte lo vio en Bruselas Alberto Durero, el pintor más famoso de Alemania. Durero era hijo de un orfebre, y aun así escribió que en toda su vida no había visto nada que le alegrara tanto el corazón como aquellas cosas. De ese sol tampoco se volvió a saber, y lo más seguro es que también acabara derretido.",
+     "en_voz": "The gold sun was spared, because it had already been sent to Europe, and in August of fifteen twenty it was seen in Brussels by Ahl-brekt Durer, the most famous painter in Germany. Durer was a goldsmith's son, and even so he wrote that in all his life he had never seen anything that made his heart so glad as those things. That sun was never heard of again either, and most likely it was melted too."
+    }
+   ],
+   "cartela": "1520"
+  },
+  {
+   "id": "mz-huida",
+   "estilo": "pixel",
+   "animo": "suspense",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 9,
+     "marca": "encierro",
+     "es": "Cuando Durero vio aquel oro, en Tenochtitlan ya se había echado todo a perder, porque Cortés se había ido a la costa a ganarse a unos soldados que acababan de llegar de Cuba, y uno de los capitanes que dejó en la ciudad atacó a la gente en plena fiesta religiosa. La ciudad entera se levantó contra los españoles, y cuando Cortés volvió, se quedaron todos encerrados en el palacio, sin casi nada que comer. En esos días murió Moctezuma, y cada bando le echó la culpa al otro.",
+     "en": "By the time Dürer saw that gold, everything had already gone wrong in Tenochtitlan, because Cortés had left for the coast to win over some soldiers who had just arrived from Cuba, and one of the captains he left in the city attacked people in the middle of a religious festival. The whole city rose up against the Spaniards, and when Cortés got back, they were all trapped in the palace with almost nothing to eat. Montezuma died in those days, and each side blamed the other for it.",
+     "visual": "B y C: Cortés, en la playa, reparte cadenas de oro a unos soldados que bajan de un barco; en la ciudad, una fiesta con flores y tambores se queda en silencio cuando los soldados cierran las puertas (nada más); corte a la ciudad entera rodeando el palacio con antorchas; el trono de Moctezuma vacío, con su penacho encima; dentro, soldados que rascan el fondo de una olla.",
+     "acto": true,
+     "en_voz": "By the time Durer saw that gold, everything had already gone wrong in Tenoch-teet-lahn, because Cortés had left for the coast to win over some soldiers who had just arrived from Cuba, and one of the captains he left in the city attacked people in the middle of a religious festival. The whole city rose up against the Spaniards, and when Cortés got back, they were all trapped in the palace with almost nothing to eat. Montezuma died in those days, and each side blamed the other for it."
+    },
+    {
+     "n": 10,
+     "marca": "medianoche",
+     "es": "Decidieron escaparse a medianoche, y antes de salir Cortés apartó el oro del rey y les dijo a los soldados que del resto agarraran lo que quisieran. Los de Cuba se metieron barras hasta donde les cupieron, pero Bernal Díaz le había oído decir a Moctezuma que una buena piedra de jade valía dos cargas de oro, y se guardó debajo de la armadura cuatro piedritas verdes.",
+     "en": "They decided to escape at midnight, and before they left, Cortés set the king's gold aside and told the soldiers to take whatever they wanted from the rest. The men from Cuba stuffed bars wherever they would fit, but Bernal Díaz had heard Montezuma say that one good piece of jade was worth two loads of gold, and he tucked four little green stones under his armor.",
+     "visual": "C: el cuarto del oro a medianoche; unos caballos cargados; Cortés abre los brazos ante el montón y los soldados se lanzan: barras en las botas, en el casco, debajo de la camisa, y uno camina como un pato; Bernal Díaz, en un rincón, abre una cajita, saca cuatro piedras verdes, las mira a la luz de la vela y se las guarda debajo de la armadura."
+    }
+   ]
+  },
+  {
+   "id": "mz-canales",
+   "estilo": "pixel",
+   "animo": "epico",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 11,
+     "marca": "alarma",
+     "es": "Esa noche lloviznaba, y como los aztecas habían quitado los puentes, llevaban uno de madera para irlo poniendo en cada canal. Iban cruzando cuando una mujer que había salido por agua los vio pasar y gritó que sus enemigos se estaban escapando, y en un momento el lago se llenó de canoas. El puente se les perdió en la confusión, y de ahí en adelante cruzaron como pudieron.",
+     "en": "It was drizzling that night, and since the Aztecs had taken away the bridges, they carried a wooden one to lay across each canal. They were on their way across when a woman who had gone out for water saw them and shouted that their enemies were getting away, and in no time the lake filled up with canoes. The bridge was lost in the confusion, and after that they crossed any way they could.",
+     "visual": "F: la calzada bajo la llovizna, con neblina; la fila pasa de puntitas sobre el puente de madera; una mujer con un cántaro los ve, suelta el cántaro y grita; se encienden antorchas en las azoteas y el lago se llena de canoas; el puente se ladea y se va al agua; los de atrás empujan a los de adelante."
+    },
+    {
+     "n": 12,
+     "marca": "fondo",
+     "es": "Y ahí el oro hizo lo que hace siempre, que es irse derechito al fondo. Si llenaras de oro una botella de agua de un litro, tendrías en la mano más de diecinueve kilos, y así no hay quien nade. Bernal Díaz contó que a los de Cuba les fue peor que a nadie por ir tan cargados, y que a él sus cuatro piedritas le sirvieron después para curarse y para comer.",
+     "en": "And there the gold did what it always does, which is go straight to the bottom. If you filled a one-quart water bottle with gold, you'd be holding about forty pounds, and nobody can swim like that. Bernal Díaz said the men from Cuba had it worse than anyone because they were so loaded down, and that his four little stones later paid for his food and his medicine.",
+     "visual": "F: el agua en corte: las barras bajan derechas, brillando, y se clavan en el lodo una detrás de otra; GAG 3: Atom, en un aparte, llena de oro una botella de agua, la quiere levantar y lo que baja es la mesa, con él; corte al amanecer en la otra orilla: Bernal Díaz, empapado, abre la mano con las cuatro piedras y cambia una por un plato de comida."
+    }
+   ]
+  },
+  {
+   "id": "mz-buzos",
+   "estilo": "pixel",
+   "animo": "aventura",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 13,
+     "marca": "lago",
+     "es": "Al otro día los aztecas sacaron de los canales todo el oro que pudieron, y cuando Cortés volvió al año siguiente, con un ejército enorme de pueblos que estaban hartos de ellos, y tomó la ciudad, quiso que se lo devolvieran. El último emperador, Cuauhtémoc, dijo bajo tortura que lo había mandado tirar al lago.",
+     "en": "The next day the Aztecs pulled all the gold they could out of the canals, and when Cortés came back a year later with a huge army of peoples who were fed up with them, and took the city, he wanted it back. The last emperor, Cuauhtémoc, said under torture that he had ordered it thrown into the lake.",
+     "visual": "F, B y G: al amanecer, los aztecas sacan barras de los canales con redes y canastas; el ejército de muchos pueblos, con sus estandartes, llega a la orilla; la ciudad callada, con humo a lo lejos; Cuauhtémoc, joven y de pie entre dos guardias, señala el lago (nada más).",
+     "acto": true,
+     "en_voz": "The next day the Aztecs pulled all the gold they could out of the canals, and when Cortés came back a year later with a huge army of peoples who were fed up with them, and took the city, he wanted it back. The last emperor, Kwow-teh-mock, said under torture that he had ordered it thrown into the lake."
+    },
+    {
+     "n": 14,
+     "marca": "buzos",
+     "es": "Bernal Díaz fue de los que bucearon para buscarlo, y lo único que sacaba era alguna joyita, aunque en el estanque de la casa de Cuauhtémoc sí encontraron otro sol de oro. Los soldados acabaron pensando que el que escondía el tesoro era Cortés, y todas las mañanas las paredes blancas de su casa amanecían llenas de burlas escritas con carbón.",
+     "en": "Bernal Díaz was one of the men who dived for it, and all he ever brought up was a little trinket or two, although in the pool at Cuauhtémoc's house they did find another gold sun. The soldiers ended up thinking the one hiding the treasure was Cortés, and every morning the white walls of his house turned up covered in jokes about him written in charcoal.",
+     "visual": "G y H: los soldados se tiran al agua uno detrás de otro; Bernal Díaz sale, escupe agua y enseña una joyita minúscula; en el estanque de un patio, dos soldados levantan un sol de oro lleno de algas; amanece: la casa blanca de Cortés llena de garabatos de carbón (no se leen); sale en camisa de dormir, se pone rojo, y tres soldados silban con las manos negras.",
+     "en_voz": "Bernal Díaz was one of the men who dived for it, and all he ever brought up was a little trinket or two, although in the pool at Kwow-teh-mock's house they did find another gold sun. The soldiers ended up thinking the one hiding the treasure was Cortés, and every morning the white walls of his house turned up covered in jokes about him written in charcoal."
+    }
+   ]
+  },
+  {
+   "id": "mz-barra",
+   "estilo": "pixel",
+   "animo": "asombro",
+   "golpes": [
+    "barra+13.0"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 15,
+     "marca": "barra",
+     "es": "Con los siglos fueron vaciando el lago para que la ciudad no se inundara, y los canales se volvieron calles. En marzo de 1981 estaban excavando junto al parque de la Alameda, en el centro de la Ciudad de México, y a casi cinco metros de profundidad, en el lodo de un antiguo canal, la máquina sacó una barra de oro curva, casi del largo de una hoja de papel, que pesaba cerca de dos kilos.",
+     "en": "Over the centuries the lake was drained to keep the city from flooding, and the canals turned into streets. In March of 1981 they were digging next to Alameda park, in downtown Mexico City, and almost sixteen feet down, in the mud of an old canal, the machine turned up a curved bar of gold, nearly as long as a sheet of paper, that weighed a little over four pounds.",
+     "visual": "B y J: el tiempo pasa sobre el lago: baja el agua, los canales se vuelven calles y crecen los edificios; la obra junto a la Alameda, en corte, con las capas de tierra y el canal antiguo abajo; la pala de la máquina levanta lodo y algo brilla; Félix (chibi, casco, camisa de trabajo) baja a la fosa, saca una barra curva, la limpia con el pulgar y le alumbra la cara.",
+     "acto": true,
+     "es_voz": "Con los siglos fueron vaciando el lago para que la ciudad no se inundara, y los canales se volvieron calles. En marzo de mil novecientos ochenta y uno estaban excavando junto al parque de la Alameda, en el centro de la Ciudad de México, y a casi cinco metros de profundidad, en el lodo de un antiguo canal, la máquina sacó una barra de oro curva, casi del largo de una hoja de papel, que pesaba cerca de dos kilos.",
+     "en_voz": "Over the centuries the lake was drained to keep the city from flooding, and the canals turned into streets. In March of nineteen eighty-one they were digging next to Alameda park, in downtown Mexico City, and almost sixteen feet down, in the mud of an old canal, the machine turned up a curved bar of gold, nearly as long as a sheet of paper, that weighed a little over four pounds."
+    }
+   ]
+  },
+  {
+   "id": "mz-rayos",
+   "estilo": "pixel",
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 16,
+     "marca": "rayos",
+     "es": "El que bajó por ella fue Félix Bautista, que trabajaba para los arqueólogos, y cuando los ingenieros se la quisieron quitar, no la soltó hasta que pudo entregársela a sus jefes, que se lo agradecieron con un trabajo fijo. Años después la estudiaron con rayos equis, que hacen que cada metal conteste con su propio brillo, y la mezcla era casi la misma que la de unas joyas del gran templo azteca. Como además estaba en el camino de la huida, están casi seguros de que se hundió aquella noche.",
+     "en": "The one who climbed down to get it was Félix Bautista, who worked for the archaeologists, and when the engineers tried to take it from him, he wouldn't let go until he could hand it to his bosses, who thanked him with a permanent job. Years later they studied it with X-rays, which make each metal answer with its own glow, and the mix was almost the same as in some jewels from the great Aztec temple. Since it was also on the escape route, they're nearly certain it sank that night.",
+     "visual": "J: dos ingenieros jalan de la barra y Félix la abraza y niega con la cabeza; se la entrega a una arqueóloga y le ponen un casco nuevo; corte al laboratorio: un aparato lanza rayos equis a la barra y le salen tres brillos de colores; al lado, una joya del gran templo da los mismos tres; corte al mapa de la huida, con un puntito que se enciende."
+    }
+   ]
+  },
+  {
+   "id": "mz-kanab",
+   "estilo": "pixel",
+   "animo": "aventura",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 17,
+     "marca": "leyenda",
+     "es": "Esa barra es lo único de aquella noche que se ha podido identificar, y para lo demás hay una leyenda, que dice que los aztecas sacaron el tesoro antes de que volviera Cortés y se lo llevaron cargando hacia el norte. Con esa idea llegó en 1914 un tal Freddy Crystal, montado en una bicicleta, a Kanab, un pueblito del sur de Utah que está a más de dos mil kilómetros del palacio de Moctezuma.",
+     "en": "That bar is the only thing from that night anyone has been able to identify, and for the rest there's a legend, which says the Aztecs got the treasure out before Cortés came back and carried it north. With that idea in his head, a man named Freddy Crystal rode a bicycle in 1914 into Kanab, a little town in southern Utah more than fourteen hundred miles from Montezuma's palace.",
+     "visual": "B y K: con borde de sueño, una fila de cargadores se aleja de la ciudad hacia el norte, con el sol de oro a cuestas; el dibujo se deshace en polvo y del polvo sale un hombre en bicicleta (Freddy Crystal, chibi, gorra) por un camino de rocas rojas; entra en Kanab y la gente sale a las puertas a mirarlo.",
+     "acto": true,
+     "es_voz": "Esa barra es lo único de aquella noche que se ha podido identificar, y para lo demás hay una leyenda, que dice que los aztecas sacaron el tesoro antes de que volviera Cortés y se lo llevaron cargando hacia el norte. Con esa idea llegó en mil novecientos catorce un tal Frédi Crístal, montado en una bicicleta, a Kanáb, un pueblito del sur de Yúta que está a más de dos mil kilómetros del palacio de Moctezuma.",
+     "en_voz": "That bar is the only thing from that night anyone has been able to identify, and for the rest there's a legend, which says the Aztecs got the treasure out before Cortés came back and carried it north. With that idea in his head, a man named Freddy Crystal rode a bicycle in nineteen fourteen into Kanab, a little town in southern Utah more than fourteen hundred miles from Montezuma's palace."
+    },
+    {
+     "n": 18,
+     "marca": "pueblo",
+     "es": "Volvió años después con un mapa que, según él, venía de un monasterio de México, y hacia 1922 encontró en un cañón un túnel cerrado con piedras y lodo. Kanab se quedó casi vacío, porque la gente se fue a excavar y a vivir en tiendas de campaña junto al cerro, y al que dijera la palabra tesoro le ponían una multa. En unos dos años no salió nada de oro, y Crystal se fue y no volvió nunca.",
+     "en": "He came back years later with a map that, according to him, came from a monastery in Mexico, and around 1922 he found a tunnel in a canyon, sealed up with rocks and mud. Kanab was left almost empty, because people went off to dig and live in tents next to the mountain, and anyone who said the word treasure had to pay a fine. In about two years no gold came out, and Crystal left for good.",
+     "visual": "K: Crystal extiende su mapa sobre una roca y da con una pared de piedras y lodo; corte al pueblo vacío, con una mecedora que se mueve sola; las tiendas junto al cerro, vigías con catalejo, todos con el dedo en los labios; GAG 4: Atom abre la boca para decir la palabra y ya le están escribiendo la multa; pasan las estaciones, el túnel vacío; la bicicleta se va por donde vino.",
+     "es_voz": "Volvió años después con un mapa que, según él, venía de un monasterio de México, y hacia mil novecientos veintidós encontró en un cañón un túnel cerrado con piedras y lodo. Kanáb se quedó casi vacío, porque la gente se fue a excavar y a vivir en tiendas de campaña junto al cerro, y al que dijera la palabra tesoro le ponían una multa. En unos dos años no salió nada de oro, y Crístal se fue y no volvió nunca.",
+     "en_voz": "He came back years later with a map that, according to him, came from a monastery in Mexico, and around nineteen twenty-two he found a tunnel in a canyon, sealed up with rocks and mud. Kanab was left almost empty, because people went off to dig and live in tents next to the mountain, and anyone who said the word treasure had to pay a fine. In about two years no gold came out, and Crystal left for good."
+    }
+   ]
+  },
+  {
+   "id": "mz-estanque",
+   "estilo": "pixel",
+   "animo": "misterio",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 19,
+     "marca": "estanque",
+     "es": "Mucho después, Brandt Child, que vivía en Kanab, vio un símbolo en la roca que hay encima de un estanque y pensó que los aztecas habían escondido el oro debajo del agua. Según él, los buzos salían hablando de un túnel que los jalaba y de unas figuras muy raras, y a uno hasta le sonó el detector de metales, así que Child, que acabó comprando el terreno, decidió vaciar el estanque y salir de dudas.",
+     "en": "Much later Brandt Child, who lived in Kanab, saw a symbol on the rock above a pond and figured the Aztecs had hidden the gold under the water. According to him, the divers came up talking about a tunnel that pulled them in and some very strange figures, and one even had his metal detector go off, so Child, who ended up buying the land, decided to drain the pond and find out once and for all.",
+     "visual": "L: Brandt Child (chibi, sombrero vaquero, bigote) levanta la vista del agua y ve el símbolo en la roca; lo cuenta en el porche a los vecinos; con borde de sueño, lo que él contaba: debajo del agua, un buzo con linterna entra en un túnel y unas figuras de luz lo miran; el detector se pone a pitar y a brillar; el buzo sale disparado; de vuelta al día, Child clava la cerca de su terreno y saca una manguera enorme.",
+     "es_voz": "Mucho después, Brant Cháild, que vivía en Kanáb, vio un símbolo en la roca que hay encima de un estanque y pensó que los aztecas habían escondido el oro debajo del agua. Según él, los buzos salían hablando de un túnel que los jalaba y de unas figuras muy raras, y a uno hasta le sonó el detector de metales, así que Cháild, que acabó comprando el terreno, decidió vaciar el estanque y salir de dudas."
+    }
+   ]
+  },
+  {
+   "id": "mz-caracol",
+   "estilo": "pixel",
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 20,
+     "marca": "caracol",
+     "es": "Entonces le avisaron de que ahí vivía un caracol del tamaño de una uña, que solo se conocía en un par de lugares del mundo, y que matar uno le podía costar hasta cincuenta mil dólares. Child dijo que a lo mejor los aztecas se iban a quedar con su tesoro. En 2021 resultó que el caracol era igual que otros que viven en otras partes, y lo quitaron de la lista de especies en peligro, pero para entonces el estanque ya era de un refugio de animales, y los que se meten al agua son los perros.",
+     "en": "Then he was told that a snail the size of a fingernail lived there, one known from only a couple of places in the world, and that killing one could cost him up to fifty thousand dollars. Child said that maybe the Aztecs would get to keep their treasure. In 2021 it turned out the snail was the same as others that live elsewhere, and it came off the endangered list, but by then the pond belonged to an animal sanctuary, and the ones who go in the water are the dogs.",
+     "visual": "L: GAG 5: Atom tiene el pie en el arranque de la bomba; una bióloga levanta la mano y señala el borde: un caracol pequeñísimo, de color ámbar, cruza despacio por encima de la manguera; todos esperan y esperan; Child se quita el sombrero y se rasca la cabeza; corte a años después (2021): se quita la cerca del caracol y Atom corre a la bomba, pero los perros del refugio se tiran al estanque, y uno, empapado, se le sienta encima de la manguera.",
+     "es_voz": "Entonces le avisaron de que ahí vivía un caracol del tamaño de una uña, que solo se conocía en un par de lugares del mundo, y que matar uno le podía costar hasta cincuenta mil dólares. Cháild dijo que a lo mejor los aztecas se iban a quedar con su tesoro. En dos mil veintiuno resultó que el caracol era igual que otros que viven en otras partes, y lo quitaron de la lista de especies en peligro, pero para entonces el estanque ya era de un refugio de animales, y los que se meten al agua son los perros.",
+     "en_voz": "Then he was told that a snail the size of a fingernail lived there, one known from only a couple of places in the world, and that killing one could cost him up to fifty thousand dollars. Child said that maybe the Aztecs would get to keep their treasure. In twenty twenty-one it turned out the snail was the same as others that live elsewhere, and it came off the endangered list, but by then the pond belonged to an animal sanctuary, and the ones who go in the water are the dogs."
+    }
+   ]
+  },
+  {
+   "id": "mz-cierre",
+   "estilo": "pixel",
+   "animo": "cierre",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 21,
+     "marca": "fundido",
+     "es": "Hasta hoy nadie ha encontrado una prueba de que los aztecas llevaran nada a Utah, y tampoco hace falta un escondite para explicar dónde quedó el oro. Una parte se la robó un corsario francés que asaltó el barco del rey, y el resto, como no se oxida ni se pudre, la gente lo fue derritiendo para volver a usarlo. Lo más probable es que las barras de Cortés acabaran en monedas, y las monedas en cadenas, y a estas alturas ya casi no hay manera de reconocerlo.",
+     "en": "To this day nobody has found any proof that the Aztecs took anything to Utah, and you don't need a hiding place to explain where the gold went. A French privateer stole some of it when he attacked the king's ship, and since gold doesn't rust or rot, people kept melting down the rest to use it again. Most likely Cortés's bars ended up as coins, and the coins as chains, and by now there's hardly any way to recognize it.",
+     "visual": "I y D: el desierto de Utah se queda sin cargadores; en el mar, el corsario francés (chibi, sombrero) destapa un arca del barco del rey y le brilla la cara; corte: una barra se vuelve moneda, la moneda cadena, la cadena un broche, y pasan por manos de épocas distintas en un solo movimiento.",
+     "acto": true,
+     "es_voz": "Hasta hoy nadie ha encontrado una prueba de que los aztecas llevaran nada a Yúta, y tampoco hace falta un escondite para explicar dónde quedó el oro. Una parte se la robó un corsario francés que asaltó el barco del rey, y el resto, como no se oxida ni se pudre, la gente lo fue derritiendo para volver a usarlo. Lo más probable es que las barras de Cortés acabaran en monedas, y las monedas en cadenas, y a estas alturas ya casi no hay manera de reconocerlo."
+    },
+    {
+     "n": 22,
+     "marca": "anillo",
+     "es": "Una parte debe de seguir debajo de las calles de la Ciudad de México, esperando a alguien tan honrado como Félix, y el resto debe de andar repartido por el mundo sin que nadie lo sepa. Yo, desde que lo pienso, no dejo de mirarle los anillos a la gente, porque un poquito del oro de Moctezuma podría estar ahora mismo en la mano de cualquiera. ¿Tú dónde crees que está la mayor parte, debajo de la ciudad, en Utah o en un anillo como el tuyo?",
+     "en": "Some of it is probably still under the streets of Mexico City, waiting for someone as honest as Félix, and the rest must be scattered around the world without anyone knowing it. Ever since I started thinking about that, I can't stop looking at people's rings, because a little bit of Montezuma's gold could be on anybody's hand right now. So where do you think most of it is, under the city, in Utah, or in a ring like yours?",
+     "visual": "J, B y A: debajo de la calle de hoy, en corte, brilla algo entre el lodo mientras arriba pasa la gente; GAG 6: Atom le da la mano a todo el que pasa para mirarle el anillo con una lupa; un anillo echa un destello redondo, y en el destello se ve el sol de Moctezuma; Atom se mira su propia mano y después mira a cámara.",
+     "es_voz": "Una parte debe de seguir debajo de las calles de la Ciudad de México, esperando a alguien tan honrado como Félix, y el resto debe de andar repartido por el mundo sin que nadie lo sepa. Yo, desde que lo pienso, no dejo de mirarle los anillos a la gente, porque un poquito del oro de Moctezuma podría estar ahora mismo en la mano de cualquiera. ¿Tú dónde crees que está la mayor parte, debajo de la ciudad, en Yúta o en un anillo como el tuyo?"
+    }
+   ]
+  }
+ ]
+}

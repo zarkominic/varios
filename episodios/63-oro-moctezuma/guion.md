@@ -1,6 +1,6 @@
 # Episodio 63 · El oro de Moctezuma: el rastro que llega hasta un estanque de Utah
 
-**Estado:** v2, 28/12/2026, con las correcciones de los tres escépticos; pendiente de la aprobación del usuario.
+**Estado:** v2, 28/12/2026, con las correcciones de los tres escépticos; aprobado por el usuario el 28/12/2026, con su banda.
 
 **Por qué este tema:** lo eligió el usuario el 28/12/2026 («moctezuma»). No hay CSV de Trends [Seguro]. En los canales de menos de
 150.000 suscriptores hay pocos vídeos del tema (tres, de dos canales), y rinden ×12,0, ×10,6 y ×3,8 de la mediana del canal.

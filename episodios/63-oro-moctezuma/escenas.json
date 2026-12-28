@@ -150,7 +150,7 @@
   {
    "id": "mz-buzos",
    "estilo": "pixel",
-   "cartela": "1521",
+   "cartela": null,
    "frase_ini": 13,
    "frase_fin": 14,
    "marcas": [
@@ -163,14 +163,14 @@
    ],
    "animo": "aventura",
    "golpes": [],
-   "empieza_con": "cartela 1521",
+   "empieza_con": "corte desde la escena anterior",
    "termina_con": "",
    "produccion": ""
   },
   {
    "id": "mz-barra",
    "estilo": "pixel",
-   "cartela": "1981",
+   "cartela": null,
    "frase_ini": 15,
    "frase_fin": 15,
    "marcas": [
@@ -183,14 +183,14 @@
    "golpes": [
     "barra+13.0"
    ],
-   "empieza_con": "cartela 1981",
+   "empieza_con": "corte desde la escena anterior",
    "termina_con": "",
    "produccion": ""
   },
   {
    "id": "mz-rayos",
    "estilo": "pixel",
-   "cartela": "2020",
+   "cartela": null,
    "frase_ini": 16,
    "frase_fin": 16,
    "marcas": [
@@ -201,14 +201,14 @@
    ],
    "animo": "curiosidad",
    "golpes": [],
-   "empieza_con": "cartela 2020",
+   "empieza_con": "corte desde la escena anterior",
    "termina_con": "",
    "produccion": ""
   },
   {
    "id": "mz-kanab",
    "estilo": "pixel",
-   "cartela": "1914",
+   "cartela": null,
    "frase_ini": 17,
    "frase_fin": 18,
    "marcas": [
@@ -221,7 +221,7 @@
    ],
    "animo": "aventura",
    "golpes": [],
-   "empieza_con": "cartela 1914",
+   "empieza_con": "corte desde la escena anterior",
    "termina_con": "",
    "produccion": ""
   },
