@@ -1579,6 +1579,8 @@ usuario):**
 - **Lo que funcionó:** las marcas y la línea de tiempo se sacaron de los clips ya hechos sin esperar al final de la locución,
   así que las escenas se escribieron con la voz real; las miniaturas de los Shorts reutilizan las piezas de la principal
   (`lb-puerta.js`).
+- **Los nombres en español** (Hawara «Jawára», Amenemhat «Amenemját», Flinders Petrie «Flínders Pítri», Louis De Cordier «Luí De
+  Cordié») quedaron aprobados por el usuario tras la entrega; están en `pronuncia.json`.
 - **Pendiente para el próximo:** (1) que las escenas apunten también la base de lo que pintan ellas (`R.base` desde la escena), que
   es donde se escaparon los dos; (2) contar los avisos PIES del borrador, no solo los del final; (3) 0,5 s de silencio común al
   final del gancho, comprobado en cuanto esté la voz; (4) `short.py`, que avise si un tramo empieza o acaba dentro de un fundido

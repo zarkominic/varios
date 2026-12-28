@@ -153,7 +153,7 @@ Cuenta que el cocodrilo sagrado llevaba aretes de oro y que los sacerdotes corri
 
 ## Avisos
 
-- **Los cuatro nombres en español** van escritos como se dicen y son los que hay que oír una vez: Hawara en 0:47 y 3:26,
+- **Los cuatro nombres en español**, aprobados por el usuario el 28/12/2026 («Nombres bien»): Hawara en 0:47 y 3:26,
   Amenemhat en 0:57, Flinders Petrie en 3:27 (luego «Petrie» solo en 3:39, 5:34, 5:52, 6:07, 6:46 y 7:03) y Louis De Cordier en
   6:54 y 7:16. El control oye «Yahuara», «a Menemjad», «Pitri» y «Decordier».
 - **En español, 0:42:** en «no le enseñaron a Heródoto» el control junta las dos aes y oye «aeródoto».
