@@ -1,0 +1,29 @@
+# Canal nuevo: lo que ha decidido el usuario (28/12/2026)
+
+1. Canal APARTE de ASK Atom, «con este tipo de historia y narración» (la referencia es Saw: `episodios/estadisticas/2026-12-28-canal-saw/resumen.md`).
+2. Arte: «Noche y diario». Cada día abre con una página del diario en tinta y sigue en «Noche». Escala fija: `prueba-bunker/LEEME.md`.
+3. Un solo protagonista por historia; en la primera, «el personaje que sea el capitán».
+4. **Aprobado producir la historia 1 entera** (28/12/2026): «Sigue el patrón de narración e historia del canal que analizamos? Si sí, haz el
+   vídeo completo con voz principal español y siguiendo los estándares de audio y subtítulos.. hazlo al terminar el 63».
+   - Voz principal en español (ZONOS3 `Rodrigo_es_M_1`, la de la prueba); el inglés, de pista extra.
+   - Audio: los estándares de ASK Atom (−14 LUFS, mezcla «B», música apartada por la voz, efectos sincronizados).
+   - Subtítulos: SRT en español y en inglés, con la norma de siempre.
+   - **No se empieza hasta entregar el episodio 63.**
+
+## El patrón de la referencia y qué hacemos con cada cosa
+
+| Referencia (Saw, 40:39, 1,1 M) | Aquí |
+|---|---|
+| «Tú», en presente; el pasado, solo en recuerdos cortos | Igual |
+| Frases cortas y sueltas | NO: presente, pero frases enlazadas («frases cortas, concatenadas» le suena a IA, 25/12/2026) |
+| El desastre llega en el primer minuto | Igual: «Día 1: La sirena» |
+| 16 capítulos «Día N: título», cada uno con problema, arreglo y gancho al final | Igual |
+| Una regla que manda en todo (los muertos temen al agua) | La regla del siete: siete veces más tiempo, diez veces menos peligro |
+| Recursos que bajan en pantalla | Nota del día y dos etiquetas: AGUA y LATAS. Nada más |
+| Fichas de papel con cinta para explicar | Páginas del diario |
+| Unos 14 sitios; 7 llevan casi todo el vídeo | Igual: pocos decorados, con objetos que se acumulan y luz que cambia |
+| 35 planos en el primer minuto, 24 en el minuto 20 | Objetivo: 25–30 en el primero y 15–20 después |
+| Objetos y frases que vuelven | Igual |
+| Alguien a quien no quieres perder | El vecino |
+| Final con una amenaza nueva sin resolver | Igual: tres golpes, esta vez desde abajo |
+| Portada: texto grande con plazo, cara asustada, refugio cálido en corte | Igual; el texto en portada aquí sí vale |

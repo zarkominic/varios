@@ -1,82 +1,68 @@
 # Canal nuevo · Historia 1 · Un búnker para uno
 
-**Estado:** propuesta v3, 28/12/2026. Falta que el usuario la apruebe.
-**Norma del usuario (28/12/2026):** «no necesitas meter a los 5 personajes, deja solo a uno o creas uno dependiendo de la
-historia». Y después: «el personaje que sea el capitán». Un protagonista por historia. En esta, «tú» eres el capitán: piloto jubilado, que
-sigue poniéndose la gorra para desayunar y hablando por megafonía a quien haya, aunque sean latas.
-**De dónde sale:** un vídeo de 2:20 que mandó el usuario (TikTok, @ozzienews): un hoyo con tablas se convierte en búnker, y cada
-arreglo trae el problema siguiente. De ahí se toman el mecanismo y los datos, que son públicos; el texto, los dibujos y la
+**Estado:** v4, 28/12/2026. **Aprobada para producir entera al terminar el episodio 63** (ver `../NORMAS.md`).
+**Cambio de la v3 a la v4:** todo en presente y por días, como la referencia. La construcción ya no ocupa cinco capítulos al
+principio: se cuenta en recuerdos cortos, cuando hace falta.
+**De dónde sale:** el mecanismo y los datos, de un vídeo de 2:20 que mandó el usuario (@ozzienews); el texto, los dibujos y la
 historia son nuestros.
-**Duración:** 40–45 min, unas 6.500 palabras en 15 capítulos.
-**Imagen:** cada capítulo abre con una página del diario en tinta y sigue en «Noche».
-**Voz del relato:** «tú». La primera escena, en presente; desde el capítulo 1, en pasado (al usuario el presente le suena a IA).
-**Títulos:** «Construí un búnker para uno. Alguien golpea la pared» / «I Built a Bunker for One. Someone Is Knocking»
+**Duración:** 40 min, unas 6.500 palabras en español. **Título:** «Construí un búnker para 1. Alguien golpea la pared (14 días)»
 
 ## Las piezas
 
-- **El capitán:** da avisos de vuelo a nadie («Les habla el capitán. Turbulencias a las siete»). Empieza como un chiste, en el
-  capítulo 11 es lo que oye el vecino a través de la tierra, y al final se lo dice a la calle entera.
-- **La regla:** cada vez que pasa siete veces más tiempo, lo de fuera es diez veces más débil. Siete horas, dos días, dos semanas.
-- **El otro:** el vecino del sombrero de paja. Solo se le ve el sombrero por encima de la valla; después, solo se le oye.
-- **El corazón:** el vecino tiene una puerta que se abre y no sabe cuándo abrirla. Tú sabes cuándo, y no tienes puerta.
-- **Lo que se siembra y se recoge:** la mano con barro; la otra pala; los últimos sacos de cemento, que te los llevaste tú (por
-  eso su pared es de tablas); el tubo doblado al otro lado de la valla; el ventilador sin manivela; las tablas de la cama; el
-  tres en raya; la tostada.
+- **Tú:** el capitán, piloto jubilado. Desayuna con la gorra y da avisos de vuelo a las latas.
+- **El vecino:** en doce años solo le has visto el sombrero de paja. No sabes ni cómo se llama; el nombre llega en el último capítulo.
+- **La regla del siete:** a las siete horas, diez veces menos peligro; a los dos días, cien; a las dos semanas, mil.
+- **El corazón:** él tiene una puerta que se abre y no sabe cuándo abrirla. Tú sabes cuándo, y no tienes puerta.
+- **Vuelven:** la mano con barro, los sacos de cemento, el tubo doblado tras la valla, el ventilador sin manivela, las tablas de la
+  cama, el tres en raya, el abrelatas, la tostada, los avisos del capitán.
 
-## Capítulos
+## Capítulos (problema → arreglo → gancho)
 
-0. **Tres golpes.** Día 2, tres y diez de la madrugada. Golpes en una pared que solo tiene tierra detrás.
-1. **Un hoyo con tablas.** Llueve y las paredes de barro se vienen abajo. Esa noche te parece oír otra pala.
-2. **La caja.** Hormigón y noventa centímetros de tierra. Te llevas los últimos sacos de cemento; el del sombrero llega tarde y
-   dice que eran para una piscina.
-3. **El aire.** Pruebas una noche y sales a gatas, con dolor de cabeza. El tubo, la lluvia por el tubo, el tubo doblado, el
-   ventilador. Pagas de más por la manivela; el del sombrero dice que eso es tirar el dinero.
-4. **La puerta.** Se abre hacia fuera para que la onda la apriete. Si le cae algo encima, no abre: hace falta un segundo túnel. Lo
-   dejas a dos metros de la superficie, para terminarlo en primavera.
-5. **La sirena.** Un martes, con la gorra puesta y el pan en la tostadora. Gritas por encima de la valla y no aparece el sombrero.
-6. **Veintiocho latas.** Hora 1. Todo está calculado para catorce días, menos el abrelatas, que se quedó en la cocina.
-7. **Siete horas.** Diez veces más débil. Se va la luz y toca girar la manivela. A las tres y diez, tres golpes.
-8. **El agua.** La onda rajó un bidón y queda para una semana. En el garaje hay ciento cincuenta litros dentro del calentador.
-   Esperas al segundo día, cien veces más débil: cuatro minutos fuera, de uniforme, con una manguera.
-9. **El garaje.** Entra el agua y el garaje se cae sobre la puerta. Al segundo túnel le faltan dos metros.
-10. **Contestar.** Devuelves los golpes con un cucharón. Contestan. Solo se pueden decir números, así que juegan al tres en raya.
-11. **El sombrero.** Atas cabos: el barro, el cemento, el tubo, el ventilador sin manivela. No le entra aire, y cada noche tarda
-    más en contestar. Se duerme escuchando tus avisos de vuelo, que le llegan por el tubo.
-12. **Dos metros o cuatro.** Dos hacia arriba y sales tú. Cuatro de lado y llegas a él.
-13. **Cuatro metros.** La tierra no cabe, cavando el aire dura la tercera parte y las paredes de barro vuelven a caer. Las sujetan
-    las tablas de la cama del primer día.
-14. **Se callan.** Dos noches mandando tu jugada sin respuesta. Llegas a una pared de tablas. Metes el tubo por el agujero y giras
-    la manivela hasta que no sientes el brazo. Al rato alguien tose y dice: «Te tocaba a ti».
-15. **Día quince.** Su puerta sí abre. Las noches de los tres golpes te estaba preguntando si ya se podía salir. En la calle se
-    abre otra trampilla, y otra, y otra: todos llevaban meses cavando y nadie había dicho nada.
-    Alguien pregunta qué hacemos ahora y te miran a ti, por la gorra. La tostada sigue en la tostadora.
+0. **Tres golpes.** La entrada: los 15 segundos de la prueba.
+1. **Día 1: La sirena.** Doce minutos. Gritas por encima de la valla y el sombrero no aparece → cierras la escotilla → la regla del
+   siete: hay que aguantar catorce días.
+2. **Día 1: Veintiocho latas.** Dos al día, justas, y ningún abrelatas → frotas la tapa contra el cemento. Recuerdo: el hoyo con
+   tablas que se tragó la lluvia → se va la luz, y el ventilador se para.
+3. **Día 1: La manivela.** Sin ventilador, el aire se gasta en un día → a mano, veinte minutos cada hora. Recuerdo: la noche que
+   saliste a gatas → a las tres y diez, tres golpes.
+4. **Día 2: Detrás solo hay tierra.** ¿Tubería, animal, alguien? → contestas con un cucharón, y te contestan → pisas un charco.
+5. **Día 2: El charco.** La onda rajó un bidón: queda agua para una semana → en el garaje está el calentador, con ciento cincuenta
+   litros → hay que esperar a la hora cuarenta y nueve.
+6. **Día 3: Cuatro minutos.** Sales de uniforme con una manguera → llenas los bidones y hasta las latas vacías. Por la ventana se ve la
+   tostada → al cerrar, el garaje se cae encima de la escotilla.
+7. **Día 4: La puerta.** Se abre hacia fuera y ya no abre → al segundo túnel le faltan dos metros: lo dejaste para la primavera → los
+   golpes no son golpes, son números.
+8. **Día 5: Tres en raya.** Nueve casillas, nueve golpes → juegas toda la noche y hace trampas → cada vez tarda más en contestar.
+9. **Día 6: El sombrero.** Atas cabos: la mano con barro, la «piscina», el tubo doblado. Los últimos sacos de cemento te los llevaste
+   tú, y su ventilador no tiene manivela porque dijo que era tirar el dinero → no le entra aire → esa noche contesta una sola vez.
+10. **Día 7: Dos metros o cuatro.** Dos hacia arriba y sales. Cuatro de lado y llegas a él → coges la pala y te pones de lado.
+11. **Día 8: Cuatro metros.** La tierra no cabe en ninguna parte, comes el doble y el aire dura la tercera parte → la metes en la cama, en
+    los estantes, en la gorra → empieza a llover.
+12. **Día 9: El barro.** El túnel se te cae encima, como el primer hoyo → lo sujetas con las tablas de la cama → ya no contesta.
+13. **Día 10: Te toca a ti.** Juegas tu partida y la suya para no parar → la pala da en madera.
+14. **Día 11: Las tablas.** Metes el tubo por el agujero y giras la manivela hasta que no sientes el brazo → nada, nada, y al rato alguien
+    tose y dice: «Te tocaba a ti».
+15. **Día 12: Somos dos.** Seis latas para dos → él no tiene ni una, pero saca del bolsillo un abrelatas → quiere salir ya: cada noche
+    preguntaba con tres golpes si se podía.
+16. **Día 14: La calle.** Su puerta sí abre. Os decís el nombre. Se abre otra trampilla, y otra: la calle entera llevaba meses cavando y
+    nadie había dicho nada. Te miran a ti, por la gorra, y das el último aviso → tres golpes. Esta vez vienen de abajo.
 
-## Texto: la entrada y el capítulo 1
+## Texto: la entrada y el principio del día 1
 
-Construiste un búnker para una sola persona, y llevas dos días ahí abajo sin hablar con nadie. Tienes una cama, un ventilador que
-funciona a manivela y veintiocho latas que has contado ya tantas veces que las de melocotón tienen nombre. Arriba, el polvo
-cubre el jardín entero, y hasta dentro de doce días no se puede salir.
+Construiste un búnker para una sola persona, y llevas dos días ahí abajo sin hablar con nadie. Esta noche estabas contando las latas,
+cuando sonaron tres golpes en la pared. Y detrás de esa pared solo hay tierra.
 
-Son las tres y diez de la madrugada cuando suenan tres golpes. Lo normal sería que vinieran de la puerta, pero vienen de la pared
-del fondo, y te quedas con la lata en la mano mirando el cemento, porque detrás de esa pared solo hay tierra.
+Pero volvamos al martes. Tienes la gorra puesta y el pan en la tostadora, porque te has pasado treinta años pilotando aviones y,
+desde que te jubilaste, sin la gorra no sabes muy bien qué hacer con la mañana. Entonces suena la sirena. No es la de los bomberos,
+que esa la conoces, sino la otra, la que la radio llevaba semanas explicando con una voz demasiado tranquila, y que te da doce
+minutos.
 
-Todo esto empezó en abril, al mes de jubilarte. Habías pasado treinta años pilotando aviones y seguías poniéndote la gorra para
-desayunar, porque sin ella no sabías muy bien qué hacer con la mañana. Una de esas mañanas viste un vídeo de dos minutos que
-decía que, para tener un búnker, bastaba con cavar un hoyo y ponerle unas tablas encima. Te pareció razonable, así que pediste
-una pala, cavaste el hoyo al fondo del jardín, lo tapaste con las tablas de una cama vieja y pasaste la tarde sentado ahí abajo
-con una linterna, bastante orgulloso, escuchando cómo no pasaba nada.
+Llegas a la escotilla en dos, porque esto lo has ensayado más veces de las que le contarías a nadie. Pero en vez de bajar te das la
+vuelta y gritas por encima de la valla. Ahí vive un vecino del que en doce años solo has visto el sombrero, uno de paja que va y
+viene por encima de las tablas, y con el que has hablado sobre todo de lo mal que cavas. Gritas otra vez, y el sombrero no aparece.
 
-Esa noche llovió, y ni siquiera fue una tormenta de las que te despiertan. Lo que el vídeo contaba muy deprisa es que un bloque
-de barro del tamaño de una mesa de comedor pesa lo mismo que un coche, y tu hoyo tenía varios coches empujando hacia dentro a
-la vez. Por la mañana ya no había búnker: había un charco, la punta de una tabla y tu linterna, que seguía encendida debajo del
-barro.
-
-Al otro lado de la valla se oyó una risa. Del vecino nunca se veía más que el sombrero, uno de paja que iba y venía por encima de
-las tablas, y aquella mañana el sombrero se paró, se asomó un poco y dijo que eso se veía venir. Te dio tanta vergüenza que no te
-fijaste en la mano que apoyó en la valla, que estaba llena de barro hasta la muñeca.
-
-Aquella noche volviste a cavar cuando se apagaron las luces de la calle. Al rato te pareció oír otra pala, no muy lejos, y
-cuando paraste para escuchar, la otra tardó un poco más en parar. Pensaste que era el eco.
+La sirena sigue sonando y tú construiste esto para uno, así que bajas, tiras de la puerta y le das las dos vueltas a la rueda. Y ahí
+abajo, a oscuras, sin nadie que te escuche, te sale solo: «Les habla el capitán. Vamos a tener un poco de retraso».
 
 ## Datos
 
