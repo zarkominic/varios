@@ -1,12 +1,14 @@
 # Búsquedas en tendencia en EE. UU.
 
-Registro diario del RSS de Google Trends (13 días: 2026-10-26 → 2026-12-27; 140 búsquedas distintas).
+Registro diario del RSS de Google Trends (14 días: 2026-10-26 → 2026-12-28; 150 búsquedas distintas).
 Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 
 | Días | Tráfico máx. | Búsqueda | Noticia que la explica |
 |---:|---:|---|---|
 | 1 | 50.000 | jj mccarthy new york giants debut | [The Third-String Castoff Quarterback Sparking a Giant Turnaround](https://www.wsj.com/sports/football/jj-mccarthy-giants-0c041275) (WSJ) |
 | 1 | 20.000 | czechia vs spain | [Czech Republic vs Spain: UEFA Nations League stats & head-to-head](https://www.bbc.com/sport/football/live/cwg5jrzyqzdnt) (BBC) |
+| 1 | 20.000 | raiders nfl standings | [Updated 2026-27 NFL Playoffs Bracket Picture and Standings After Bo Nix. Broncos Clinch Berth](https://bleacherreport.com/articles/25545753-updated-2026-27-nfl-playoffs-bracket-picture-and-standings-after-bo-nix-broncos-clinch-berth) (Bleacher Report) |
+| 1 | 20.000 | titans nfl standings | [NFL Week 16: Big takeaways. questions and fantasy spin from every weekend game](https://www.espn.com/nfl/story/_/id/50867730/week-16-games-takeaways-questions-2026) (ESPN) |
 | 1 | 10.000 | rex ryan | [ESPN analyst Rex Ryan arrested after allegedly striking 2 pedestrians with his truck. running over their feet](https://sports.yahoo.com/nfl/article/espn-analyst-rex-ryan-arrested-after-allegedly-striking-2-pedestrians-with-his-truck-running-over-their-feet-170156903.html) (Yahoo Sports) |
 | 1 | 10.000 | chequia - españa | [¿A qué hora es el partido República Checa vs España y cómo verlo en TV y streaming online?](https://www.si.com/es-us/a-que-hora-es-el-partido-republica-checa-vs-espana-y-como-verlo-en-tv-y-streaming-online-12-11-2026) (Sports Illustrated) |
 | 1 | 10.000 | italia - francia | [¿A qué hora es el partido Italia vs Francia y cómo verlo en TV y streaming online?](https://www.si.com/es-us/a-que-hora-es-el-partido-italia-vs-francia-y-como-verlo-en-tv-y-streaming-online-12-11-2026) (Sports Illustrated) |
@@ -16,6 +18,8 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 5.000 | georgia tech vs clemson | [Hours from a career milestone. Dabo Swinney will put on the headset for the 250th time as a head coach](https://www.wltx.com/article/sports/football/hours-from-a-career-milestone-dabo-swinney-will-put-on-the-headset-for-the-250th-time-as-a-head-coach/101-7adfc7d8-423d-4d4c-8104-ff5f4e50e7c1) (WLTX) |
 | 1 | 5.000 | nebraska vs rutgers | [Game 10: Football vs. Nebraska](https://scarletknights.com/news/2026/11/9/game-10-football-vs-nebraska) (Rutgers University Athletics) |
 | 1 | 5.000 | 2027 prime-time tv lineup changes | [NBC. CBS and ABC Announce Major Prime-Time Changes for 2027](https://www.newsweek.com/nbc-cbs-and-abc-announce-major-prime-time-changes-for-2027-12858500) (Newsweek) |
+| 1 | 5.000 | timberwolves vs warriors | [Live: Wolves take on Warriors looking to rebound from Christmas Day loss](https://www.startribune.com/minnesota-timberwolves-golden-state-warrio-score-today-nba-western-conference-lamelo-ball-stats/601946211) (Star Tribune) |
+| 1 | 5.000 | super bowl 2027 | [ABC Debuts First Look at ‘High Potential’ Season 3 After Cliffhanger](https://collider.com/abc-high-potential-season-3-new-look/) (Collider) |
 | 1 | 2.000 | pga tour | [Seamus Power. Austin Smotherman head to Monday playoff as Butterfield Bermuda Championship shortened to 54 holes](https://www.pgatour.com/article/news/latest/2026/10/25/seamus-power-austin-smotherman-head-to-monday-playoff-after-weather-delay-tournament-shortened-to-54-holes-butterfield-bermuda-championship) (PGA Tour) |
 | 1 | 2.000 | sophia bush | [Sophia Bush Speaks Out About Rumors She and Wife Ashlyn Harris Started Off as an ‘Affair’](https://ca.news.yahoo.com/sophia-bush-speaks-rumors-she-160640814.html) (Yahoo News Canada) |
 | 1 | 2.000 | dameon pierce | [Eagles place Dameon Pierce on injured reserve](https://www.nbcsports.com/fantasy/football/player-news/2026-10-28/eagles-place-dameon-pierce-on-injured-reserve) (NBC Sports) |
@@ -32,6 +36,7 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 2.000 | new covid variants | [A ‘Bewildering’ New COVID Variant Has Emerged. How Worried Should You Be About P.J.2.1?](https://time.com/article/2026/12/10/new-covid-variant-pj21/) (Time Magazine) |
 | 1 | 2.000 | pce report | [Core inflation accelerated to a three-year high. Fed’s preferred measure shows](https://www.cnbc.com/2026/12/23/pce-inflation-november.html) (CNBC) |
 | 1 | 2.000 | subway | [Brooklyn subway punch victim's death ruled homicide](https://abc7ny.com/post/brooklyn-subway-punch-victims-death-ruled-homicide/20192938/) (ABC7 New York) |
+| 1 | 2.000 | old farmer's almanac | [Old Farmer’s Almanac Predicts January Weather Across US](https://www.newsweek.com/old-farmers-almanac-predicts-january-weather-across-us-12875371) (Newsweek) |
 | 1 | 1.000 | anthony rivers iii | [15-year-old arrested in connection to weekend mass shooting on Perry Street](https://www.wctv.tv/2026/10/26/tallahassee-police-provide-update-weekend-mass-shooting-perry-street/) (WCTV) |
 | 1 | 1.000 | the walking dead | [The Walking Dead franchise is on the verge of making its biggest mistake](https://undeadwalking.com/the-walking-dead-franchise-verge-making-biggest-twd-mistake) (Undead Walking) |
 | 1 | 1.000 | new dwarf planet | [‘It’s big’: Astronomers make startling discovery of a possible dwarf planet beyond Pluto](https://www.cnn.com/2026/10/28/science/ed138-dwarf-planet-candidate-beyond-pluto) (CNN) |
@@ -57,6 +62,7 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 1.000 | al-nassr - al wasl | [Al-Nassr leave out all but two foreign players for Asian clash with Al-Wasl](https://www.goal.com/en/news/al-nassr-leave-out-all-but-two-foreign-players-for-asian-clash-with-al-wasl/blt007443df978a92d1) (Goal.com) |
 | 1 | 1.000 | maldives christmas ban | [Maldives reassures tourists over Christmas celebrations after ban drew criticism](https://www.reuters.com/world/asia-pacific/maldives-reassures-tourists-over-christmas-celebrations-after-ban-drew-criticism-2026-12-26/) (Reuters) |
 | 1 | 1.000 | rhamondre stevenson | [Patriots looking to lighten Rhamondre Stevenson's workload](https://www.espn.com/video/clip/_/id/50879573/patriots-looking-lighten-rhamondre-stevenson-workload) (ESPN) |
+| 1 | 1.000 | byd stock | [China's lookalike cars are forcing Western automakers into a fight on two fronts](https://www.cnbc.com/2026/12/27/autos-china-copycat-cars-byd-jlr-evs.html) (CNBC) |
 | 1 | 500 | matthew perry | [“The One About Matthew Perry” Docuseries Comes to Netflix](https://www.nytimes.com/2026/10/26/arts/television/matthew-perry-netflix-documentary.html) (The New York Times) |
 | 1 | 500 | santos vs palmeiras | [Santos x Palmeiras: onde assistir ao vivo. horário e escalações](https://ge.globo.com/sp/santos-e-regiao/futebol/brasileirao-serie-a/noticia/2026/10/28/santos-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml) (ge) |
 | 1 | 500 | jaydon blue | [Eagles sign RB Jaydon Blue to the active roster. add three to the practice squad](https://www.philadelphiaeagles.com/news/eagles-sign-rb-jaydon-blue-to-the-active-roster-add-three-to-the-practice-squad-dameon-pierce) (Philadelphia Eagles) |
@@ -98,6 +104,9 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 500 | openai rogue ai story debunked | [A Sonnet for Another Machine](https://openai.com/index/surprising-agent-behavior-in-eim1/) (OpenAI) |
 | 1 | 500 | apple emergency iphone security update | [Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks](https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html) (The Hacker News) |
 | 1 | 500 | ted turner | [In 2000. Jane Fonda fell in love with a 2.300-acre New Mexico ranch at first sight and began a new chapte](https://timesofindia.indiatimes.com/entertainment/english/hollywood/news/in-2000-jane-fonda-fell-in-love-with-a-2300-acre-new-mexico-ranch-at-first-sight-and-began-a-new-chapter-after-her-split-from-ted-turner/articleshow/137061861.cms) (The Times of India) |
+| 1 | 500 | anthony hill jr | [Titans' Anthony Hill Jr. having impressive rookie campaign](https://www.espn.com/nfl/story/_/id/50866874/titans-anthony-hill-impressive-rookie-season-2026) (ESPN) |
+| 1 | 500 | spacex investment news | [Fantastic News for SpaceX Stock Investors](https://finance.yahoo.com/markets/stocks/articles/fantastic-news-spacex-stock-investors-223202781.html) (Yahoo Finance) |
+| 1 | 500 | ryan fitzpatrick | [“They’ve Almost Been Unwatchable”](https://www.joebucsfan.com/2026/12/theyve-almost-been-unwatchable/) (JoeBucsFan.com) |
 | 1 | 200 | world | [Russia to stage World Weightlifting Championships. first major hosting since full-scale Ukraine invasion](https://www.nytimes.com/athletic/7726237/2026/10/26/russia-world-championship-olympic-moscow/) (The New York Times) |
 | 1 | 200 | racing sausages world series milwaukee | [Column: Sausage race controversy erupts as Fox Sports ignores Milwaukee’s finest tradition during World Series](https://www.chicagotribune.com/2026/10/26/world-series-milwaukee-brewers-sausage-race/) (Chicago Tribune) |
 | 1 | 200 | vegemite | [Murderer’s bid to eat Vegemite in Australian prison rejected by judge](https://www.cnn.com/2026/10/26/australia/prisoner-vegemite-rejected-judge-scli-intl) (CNN) |
@@ -138,6 +147,7 @@ Generado por `atomo/herramientas/tendencias.py`; no se edita a mano.
 | 1 | 200 | kate o'flynn | [Mike Leigh’s ‘Tender Loving Care’ is one of the year’s best movies](https://www.bostonglobe.com/2026/12/23/arts/kate-oflynn-tender-loving-care/) (The Boston Globe) |
 | 1 | 200 | princess charlotte christmas walkabout | [Princess Charlotte Wore a Burgundy Coat and Bow to the 2026 Royal Family Christmas Service](https://www.elle.com/culture/celebrities/a74655885/princess-charlotte-outfit-photos-royal-family-christmas-service-2026/) (ELLE) |
 | 1 | 200 | sam leavitt | [LSU QB Sam Leavitt Under Fire After Leaving Future College Decision Entirely on Money](https://sports.yahoo.com/college-football/articles/lsu-qb-sam-leavitt-under-113000024.html) (Yahoo Sports) |
+| 1 | 200 | somalia | [Trump says he plans to ban money transfers to Somalia](https://www.cnn.com/2026/12/27/politics/trump-ban-wire-transfers-somalia) (CNN) |
 | 1 | 100 | rockstar | [New GTA VI Footage Looks So Stunning Fans Can’t Believe It](https://rockstarintel.com/new-gta-vi-footage-looks-so-stunning-fans-cant-believe-it/) (RockstarINTEL) |
 | 1 | 100 | jennifer aniston | [Jennifer Aniston Says ‘The Rachel’ Was Anything But Effortless](https://www.elle.com/beauty/hair/a74347544/jennifer-aniston-hair-routine-lolavie-hairspray/) (ELLE) |
 | 1 | 100 | mstr stock | [MSTR Stock Jumps In Premarket As Bitcoin Reclaims $61K After Brutal Nasdaq Sell-Off](https://finance.yahoo.com/markets/crypto/articles/mstr-stock-jumps-premarket-bitcoin-094438906.html) (Yahoo Finance) |

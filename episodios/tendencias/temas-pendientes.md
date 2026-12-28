@@ -28,3 +28,16 @@ otras, del estilo de las que pide.
   de Zuane Pizzigano de 1424 (la isla de Antilia).
 - **Estilo de temas que pide:** misterios históricos con un objeto y un mito que se puede comprobar (mapas, documentos,
   inventos), con personas y giros.
+
+## Propuestos para el 63 (28/12/2026)
+
+Medida: visualizaciones de cada vídeo entre la mediana de su canal, en los canales de menos de 150.000 suscriptores del estudio
+del 25/12/2026 (`episodios/estadisticas/2026-12-25-canales/`). Muestras muy pequeñas: orientan, no demuestran.
+
+| Tema | Medida | Lo que cuenta |
+|---|---|---|
+| Monstruo del lago Ness | ×11,1 (7 vídeos, 4 por encima de ×5) | Las huellas de hipopótamo de 1933 y la foto falsa de 1934 |
+| Oro de Moctezuma | ×12,0, ×10,6 y ×3,8 (3 vídeos, 2 canales) | La Noche Triste, la barra de 1981 y la laguna de Kanab (Utah) |
+| Khaemwaset y el Libro de Thot | ×11,5, ×6,3 y ×0,6 (3 vídeos del hallazgo) | Sarcófagos anunciados el 21/12/2026; sería el tercer Egipto seguido |
+| Tumba del rey Arturo | ×14,7 y ×5,1 (2 vídeos) | Los monjes de Glastonbury, 1191 |
+| Tumba de Gengis Kan | ×1,3 (4 vídeos, 1 por encima de ×5) | Sigue sin aparecer; se parece al 61 |
