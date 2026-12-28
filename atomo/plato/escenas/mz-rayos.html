@@ -118,9 +118,9 @@ const p2 = (t) => {
   act(libre ? ING2_SIN : EL.ingeniero2MZ, x2, 161, t, { dir: -1, anda: llega < 1 || pies, sostiene: !libre && llega > 0.7 ? [ri(x2) - 7, 150] : null, brazos: libre && sale < 1, salto: al, enfado: lucha, sorpresa: libre, habla: lucha && Math.sin(t * 9) < -0.3 });
   // Félix: aguanta, da el tirón y la abraza; que no
   const no = t > TIRON + 0.3, dir = no ? (Math.floor((t - TIRON - 0.3) / 0.2) % 2 ? 1 : -1) : 1, F = ri(fx);
-  act(EL.felixMZ, F, 163, t, { dir, anda: pies, enfado: true, salto: libre ? brinco(t, TIRON, 4) : 0 });
-  if (!libre) { const a = llega < 1 ? F - 10 : ri(x1) + 20, b = llega < 1 ? F + 25 : ri(x2) - 5; barra((a + b) / 2, 151, b - a, t, { alto: 7, ang: Math.sin(w * 6.2) * 0.05 * (lucha ? 1 : 0), brillo: 0.8 }); puno(F + 2, 151); puno(F + 12, 151); if (llega >= 1) { puno(x1 + 21, 151, '#d8a070'); puno(x2 - 6, 151, '#e0ac7c'); } }
-  else { barra(F + 7, 154, 36, t, { alto: 7, ang: -0.22, brillo: 1 }); puno(F + 2, 156); puno(F + 12, 153); }
+  act(FELIX_ALZA, F, 163, t, { dir, anda: pies, enfado: true, salto: libre ? brinco(t, TIRON, 4) : 0 });
+  if (!libre) { const a = llega < 1 ? F - 10 : ri(x1) + 20, b = llega < 1 ? F + 25 : ri(x2) - 5; barra((a + b) / 2, 151, b - a, t, { alto: 7, ang: Math.sin(w * 6.2) * 0.05 * (lucha ? 1 : 0), brillo: 0.8 }); brazoF(F, 163, t, [F - 2, 153], -1); brazoF(F, 163, t, [F + 17, 153], 1); if (llega >= 1) { puno(x1 + 21, 151, '#d8a070'); puno(x2 - 6, 151, '#e0ac7c'); } }
+  else { barra(F + 7, 154, 36, t, { alto: 7, ang: -0.22, brillo: 1 }); const sb = brinco(t, TIRON, 4); brazoF(F, 163 - sb, t, [F - 2, 158], -1); brazoF(F, 163 - sb, t, [F + 17, 153], 1); }
   // el sudor del esfuerzo, el polvo de los pies y los dos cascos blancos por el aire
   if (lucha) for (const [q, X] of [[0, x1 + 7], [1, F + 7], [2, x2 + 7]]) { const u = (t * 1.7 + q * 0.33) % 1; if (u < 0.6) for (const e of [-1, 1]) { const a = ri(X + e * (7 + u * 9)), b = ri(134 - Math.sin(u * 4) * 5 + u * 8); R.rect(a, b, a, b + 1, hex('#8ad0f0')); R.pset(a, b, 0xffffffff); } }
   if (lucha && pies) for (const X of [x1 + 2, x2 + 12]) polvo(X, 161, 5, 0.5, hex('#d8c09a'));
