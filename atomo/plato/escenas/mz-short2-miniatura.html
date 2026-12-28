@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ep63 · short 2 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// MZ-SHORT2-MINIATURA · ep63, vertical (cuenta la columna central, x 110–210): Félix, el trabajador del casco amarillo, abraza la
+// barra de oro curva que acaba de salir del lodo y no la suelta.
+import * as T from '/atomo/plato/escenas/mz-comun.js';
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, sinBrazo, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { figura, grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+import { fondoZoom, grande, conCanto, rayos, hx, mez } from '/atomo/plato/escenas/mini-grande.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+R.recorteTodo?.(true);
+const FELIX_ALZA = { ...EL.felixMZ, cuerpo: sinBrazo(EL.felixMZ.cuerpo, EL.felixMZ.brazoCol).map((f, j) => (j >= 2 && j <= 5 ? '...k' + f.slice(4) : f)) };
+const BRAZO_F = { ...EL.felixMZ, cab: ['.'.repeat(15)], cuerpo: EL.felixMZ.cuerpo.map((f, j) => (j === 2 ? '............C..' : '.'.repeat(15))), brazoCol: 12, brazoFilas: [2, 2], tocado: undefined, sinCara: true, delante: null };
+const dibujar = (t) => {
+  fondoZoom(R, () => { T.alameda(R, t, { encuadre: 'fosa', camara: 'cerca' }); }, { cx: 160, cy: 110, s: 1.6, tinte: '#2a1408', f: 0.4, oscuro: 0.3 });
+  halo(R, 160, 118, 88, 80, '#ffb838', 0.75);
+  rayos(R, 160, 112, '#ffd060', 0.42, 16, 0.12, 190);
+  // Félix, su barra y sus dos brazos por delante (los de la escena mz-rayos, a escala 4)
+  const X = 130, Y = 182, S = 4, brazoF = (hx, hy, dir) => figura(R, BRAZO_F, X, Y, t, { dir, sostiene: [60 + hx, 90 + hy] }, S);
+  grande(R, FELIX_ALZA, X, Y, t, { dir: 1, sorpresa: true, parpadea: false }, S, { canto: '#fff0c8', luz: '#ffc040', dirLuz: 1, f: 0.3 });
+  conCanto(R, () => { T.barraOro(R, 159, 143, 96, 0.9, { alto: 24, ang: -0.2, brillo: 1 }); }, { canto: '#fff6c8' });
+  brazoF(-1, -6, -1); brazoF(15, -10, 1);
+  grado(R, { cx: 160, cy: 84, rx: 130, ry: 130, desde: 0.72, max: 0.4 });
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>
