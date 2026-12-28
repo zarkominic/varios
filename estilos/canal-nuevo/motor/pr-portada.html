@@ -2,6 +2,7 @@
 <script>escala(1);window.FIN=9;
 // la portada: t = 0 «14 DÍAS» · 1 «TOC TOC TOC» · 2 sin texto. 1920×1080; se guarda a 1280×720
 const rot=(x,y,q,s,g,c='#fff6df')=>{ C.save(); C.translate(x,y); C.rotate(g*Math.PI/180); C.font=`700 ${s}px Cav`; C.lineJoin='round'; C.strokeStyle='#120d14'; C.lineWidth=s*.2; C.strokeText(q,0,0); C.fillStyle=c; C.fillText(q,0,0); C.lineWidth=s*.022; C.strokeStyle=c; C.strokeText(q,0,0); C.restore() };
+const ojo0=ojo; window.ojo=(D,x,y,r,o)=>ojo0(D,x+(x<0?-2:2),y+2.5,r*1.42,o);   // solo en la portada: los ojos, más abiertos
 window.pinta1=t=>{ const ver=Math.floor(t); tt=3.3; _id=0; C.setTransform(1,0,0,1,0,0);
   // el cuarto, detrás
   V=[300,-905,1500,844]; let k=LIENZO.width/V[2]; C.setTransform(k,0,0,k,-V[0]*k,-V[1]*k); C.save(); mundo({luz:'linterna',foco:[900,-520,900],latas:26,regla:0,rayas:5,lin:14,tun:0,man:null,cosas:0,mesa:0,cama:null,agua1:0,agua2:0,bidX:'fuera'}); C.restore();
@@ -15,7 +16,7 @@ window.pinta1=t=>{ const ver=Math.floor(t); tt=3.3; _id=0; C.setTransform(1,0,0,
   for(let i=0;i<4;i++){const y=-40+i*290;D.v(rr(1150,y,150,276,6),'#8f8a94',10,14,10);D.l(`M1175 ${y+60}h60M1200 ${y+200}h70`,4,'#6c6674')} D.l('M1300 420l-46 30l22 40l-60 24M1300 620l-40 -14l-10 -44',8,'#1a141c');
   // el puño: solo se ve lo que le da la luz
   manoC(D,1425,560,180,1.85,{ropa:'fermin',agarra:'puno',sucio:1,carbon:1});
-  C.save(); C.globalCompositeOperation='multiply'; C.fillStyle=grad(1330,0,1900,0,[[0,'#fff0dc'],[.5,'#b58a86'],[1,'#1a1226']]); C.beginPath(); C.rect(1302,300,640,520); C.fill(); C.restore();
+  C.save(); C.globalCompositeOperation='multiply'; C.fillStyle=grad(1330,0,1900,0,[[0,'#fff0dc'],[.5,'#b58a86'],[1,'#1a1226']]); C.fill(new Path2D('M1296 330Q1420 286 1600 322Q1780 356 1920 326V814Q1760 844 1600 794Q1420 844 1296 784z')); C.restore();
   for(const [a,b] of[[70,.95],[125,.7],[185,.42]]){ C.save(); C.globalAlpha=b; D.l(`M${1145-a} ${620-a*1.15}Q${1145-a*1.75} 620 ${1145-a} ${620+a*1.15}`,17,'#fff0c0'); C.restore() }
   // el capitán, con los ojos en la pared
   D.gros=1.1; cap(D,500,2230,7.1,{susto:1,lid:0,mx:1,my:.1,gira:-5,sudor:1,ropa:'camiseta',br:[[104,28],null]});
