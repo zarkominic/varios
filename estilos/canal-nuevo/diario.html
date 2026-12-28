@@ -1,0 +1,79 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Cav;src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}@font-face{font-family:Cav;font-weight:400;src:url(node_modules/@fontsource/caveat/files/caveat-latin-400-normal.woff2)}
+body{margin:0;background:#f2e8cf}svg{display:block}text{font-family:Cav;fill:#23262d}</style>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><defs>
+<filter id="acu" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="4" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="46" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="3" seed="8" result="m"/><feColorMatrix in="m" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 -.05" result="mm"/><feComposite in="d" in2="mm" operator="in" result="lav"/><feMorphology in="d" operator="erode" radius="5" result="e"/><feComposite in="d" in2="e" operator="out" result="b"/><feGaussianBlur in="b" stdDeviation="1.4" result="bb"/><feMerge><feMergeNode in="lav"/><feMergeNode in="bb"/></feMerge></filter>
+<filter id="pap"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 .28 .28 0 0 -.2"/></filter>
+<radialGradient id="vj" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#8a6a34" stop-opacity="0"/><stop offset="1" stop-color="#6b4a1c" stop-opacity=".42"/></radialGradient>
+<filter id="som"><feDropShadow dx="3" dy="6" stdDeviation="6" flood-opacity=".35"/></filter></defs></svg>
+<script src="node_modules/roughjs/bundled/rough.js"></script><script>
+const S=document.getElementById('s'),NS=S.namespaceURI,rc=rough.svg(S),T='#23262d',ROJO='#d6352b',AZ='#2f7fa8'; let semilla=1;
+const el=(t,a,p=S)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const B={roughness:1.5,bowing:1.4,stroke:T,strokeWidth:3.2,hachureGap:9,fillWeight:1.5};
+const op=o=>({...B,seed:++semilla,...o}); const add=n=>(S.appendChild(n),n);
+const p=(d,o={})=>add(rc.path(d,op(o))), r=(x,y,w,h,o={})=>add(rc.rectangle(x,y,w,h,op(o))), c=(x,y,d,o={})=>add(rc.circle(x,y,d,op(o))), e2=(x,y,w,h,o={})=>add(rc.ellipse(x,y,w,h,op(o))), L=(a,b,x,y,o={})=>add(rc.line(a,b,x,y,op(o)));
+const acu=(d,col,o)=>el('path',{d,fill:col,opacity:o,filter:'url(#acu)',style:'mix-blend-mode:multiply'}); const blanco=(d)=>el('path',{d,fill:'#f7f0dc'});
+const t=(x,y,s,tx,o={})=>{const e=el('text',{x,y,'font-size':s,'font-weight':o.w||700,transform:`rotate(${o.g??-2} ${x} ${y})`,...(o.c?{style:`fill:${o.c}`}:{})});e.textContent=tx};
+const flecha=(d,x,y,a)=>{p(d,{strokeWidth:2.6,roughness:.9});const q=26;L(x,y,x-q*Math.cos(a-.45),y-q*Math.sin(a-.45),{strokeWidth:2.6});L(x,y,x-q*Math.cos(a+.45),y-q*Math.sin(a+.45),{strokeWidth:2.6})};
+function hoja(){ el('rect',{width:1920,height:1080,fill:'#f2e8cf'}); for(let y=92;y<1080;y+=52) el('path',{d:`M0 ${y}H1920`,stroke:'#7fa8bf','stroke-width':1.6,opacity:.38}); el('path',{d:'M176 0V1080',stroke:'#cf5a50','stroke-width':2.4,opacity:.5});
+  for(let y=60;y<1080;y+=96){ el('circle',{cx:52,cy:y,r:15,fill:'#3a2b1c'}); el('path',{d:`M52 ${y}q-46 -30 -80 4`,stroke:'#8d939b','stroke-width':9,fill:'none','stroke-linecap':'round'}); el('path',{d:`M50 ${y-3}q-46 -30 -80 4`,stroke:'#dfe3e7','stroke-width':3,fill:'none'}); } }
+function fin(){ el('rect',{width:1920,height:1080,filter:'url(#pap)',opacity:.55,style:'mix-blend-mode:multiply'}); el('circle',{cx:1720,cy:150,r:96,fill:'none',stroke:'#8a5a2a','stroke-width':13,opacity:.17,filter:'url(#acu)'}); el('rect',{width:1920,height:1080,fill:'url(#vj)',style:'mix-blend-mode:multiply'}); }
+function general(){ hoja();
+  acu('M190 830Q600 800 1000 836T1900 820V1100H190z',AZ,.55); acu('M190 900Q700 880 1200 906T1900 890V1100H190z','#1f5f86',.5);
+  // lo que hay debajo
+  p('M330 990Q560 902 880 930Q1080 950 1190 1000Q1290 950 1360 930Q1330 1010 1380 1062Q1260 1050 1180 1030Q900 1100 560 1066Q400 1050 330 990z',{fill:T,fillStyle:'cross-hatch',hachureGap:8,fillWeight:2.1,strokeWidth:3.5,roughness:2}); el('circle',{cx:452,cy:978,r:21,fill:'#f7f0dc'}); c(452,978,44,{strokeWidth:3}); el('circle',{cx:456,cy:978,r:8,fill:ROJO});
+  // torre del reloj
+  blanco('M780 860V230H1320V860z'); r(780,230,540,640,{strokeWidth:4}); blanco('M750 230L1050 -60L1350 230z'); p('M750 232H1350L1120 20H980z',{fill:T,hachureGap:10,hachureAngle:62});  for(const x of [850,950,1050,1150,1250]) p(`M${x-20} 230v-34q20 -26 40 0v34`,{strokeWidth:2.4});
+  for(const x of [780,1300]) { r(x-14,214,48,656,{strokeWidth:3}); for(let y=250;y<840;y+=46) L(x-14,y,x+34,y,{strokeWidth:1.8}); }
+  for(let i=0;i<9;i++) L(840+i*8,300+((i*71)%50),840+i*8+40,300+((i*71)%50),{strokeWidth:1.3});
+  // esfera, mitad cerrada
+  blanco('M1050 250a290 290 0 1 0 .1 0z'); c(1050,540,580,{strokeWidth:5}); c(1050,540,540,{strokeWidth:2.4}); p('M1050 270A270 270 0 0 0 1050 810z',{fill:T,hachureGap:22,fillWeight:1,strokeWidth:2});
+  ['XI','X','IX','VIII','VII'].forEach((n,i)=>{const a=(-120-30*i)*Math.PI/180;const x=1050+232*Math.cos(a),y=540+232*Math.sin(a);el('circle',{cx:x,cy:y,r:30,fill:'#f7f0dc'});t(x-n.length*10,y+16,50,n,{g:0})});
+  p('M1050 540L880 420',{strokeWidth:9,roughness:1}); p('M1050 540L960 712',{strokeWidth:12,roughness:1}); 
+  // por dentro
+  el('path',{d:'M1050 270A270 270 0 0 1 1050 810z',fill:'#f9d58a',opacity:.75,filter:'url(#acu)',style:'mix-blend-mode:multiply'}); L(1050,268,1050,812,{strokeWidth:5}); L(1050,446,1302,446,{strokeWidth:5}); L(1050,628,1306,628,{strokeWidth:5});
+  // engranajes arriba
+  for(const [x,y,q,n] of [[1120,374,38,10],[1186,404,28,8]]){ c(x,y,q*2,{fill:T,hachureGap:7,strokeWidth:3}); for(let i=0;i<n;i++){const a=i/n*6.283;L(x+q*Math.cos(a),y+q*Math.sin(a),x+(q+13)*Math.cos(a),y+(q+13)*Math.sin(a),{strokeWidth:8,roughness:.6})} el('circle',{cx:x,cy:y,r:7,fill:'#f7f0dc'}) }
+  // en medio: yo, la mesa y la estufa
+  r(1076,574,96,10,{fill:T,fillStyle:'solid'}); L(1086,584,1086,626); L(1162,584,1162,626); r(1100,546,40,26,{fill:'#f7f0dc',fillStyle:'solid',strokeWidth:2.4}); L(1130,546,1146,506,{strokeWidth:2.4}); L(1062,500,1168,500,{strokeWidth:4}); for(let i=0;i<4;i++) r(1068+i*24,472,18,27,{strokeWidth:2.2,fill:i%2?T:undefined,hachureGap:5});
+  p('M1212 626v-52q-4 -26 22 -26t24 26v52z',{fill:T,hachureGap:6}); el('circle',{cx:1234,cy:528,r:21,fill:'#f7f0dc'}); c(1234,528,42,{strokeWidth:3}); p('M1210 522q4 -32 26 -31t23 31q-24 -9 -49 0z',{fill:ROJO,fillStyle:'solid',strokeWidth:3}); el('circle',{cx:1227,cy:530,r:3,fill:T}); el('circle',{cx:1242,cy:530,r:3,fill:T}); p('M1230 541q5 -5 10 0',{strokeWidth:2}); L(1256,574,1284,552,{strokeWidth:4}); 
+  // abajo: cama y cubos de lluvia
+  p('M1076 742h130v-26q-60 -20 -130 0z',{fill:ROJO,hachureGap:7,fillWeight:2.4}); L(1080,742,1080,768); L(1200,742,1200,768); L(1050,768,1190,768,{strokeWidth:4}); p('M1080 716v-26h34v24',{strokeWidth:2.6}); p('M1214 700h44l-6 50h-32z',{strokeWidth:3,fill:AZ,hachureGap:6});
+  // agua, barca y autobús
+  for(let i=0;i<15;i++){const x=200+i*118,y=856+((i*37)%30);p(`M${x} ${y}q26 -16 52 0t52 0`,{strokeWidth:2.6,stroke:'#1d4f70'})}
+  blanco('M560 838h190l-34 54h-124z'); p('M556 836h198l-36 56h-126z',{fill:T,hachureGap:12}); p('M750 842Q770 800 790 790',{strokeWidth:2.4}); L(620,836,592,776,{strokeWidth:4});
+  el('g',{}); const bus='M1480 880L1520 700L1800 762L1762 930z'; blanco(bus); acu(bus,ROJO,.85); p(bus,{strokeWidth:4}); for(let i=0;i<4;i++) p(`M${1540+i*62} ${726+i*14}l48 11l-10 42l-48 -11z`,{strokeWidth:2.6,fill:T,hachureGap:7}); p('M1500 812L1780 872',{strokeWidth:2.6});
+  // lluvia
+  for(let i=0;i<46;i++){const x=220+(i*173)%1660,y=30+(i*97)%700;if(x>740&&x<1360)continue;L(x,y,x-9,y+36,{strokeWidth:1.7,stroke:'#3b6e8c',roughness:.6})}
+  t(236,190,170,'Día 112'); p('M236 220Q420 196 640 214',{stroke:ROJO,strokeWidth:8}); t(240,320,62,'El agua ya llega al reloj.',{w:700}); t(240,392,62,'Y no ha dejado de llover.',{w:700});
+  t(1440,350,58,'los engranajes'); flecha('M1430 340Q1330 330 1232 384',1232,384,2.5); t(1440,520,58,'¡este soy yo!',{c:ROJO}); flecha('M1430 506Q1360 490 1290 526',1290,526,2.6); t(1420,670,54,'lluvia para beber'); flecha('M1412 660Q1350 660 1268 716',1268,716,2.5);
+  t(232,760,64,'¿qué es ESO?',{c:ROJO,g:-4}); flecha('M400 786Q430 850 448 930',448,930,1.4); fin(); }
+function cerca(){ hoja();
+  // yo, asustado, de frente
+  const x=1290,y=560; acu(`M${x-430} 1100Q${x-380} 900 ${x-150} 860H${x+150}Q${x+390} 900 ${x+450} 1100z`,'#5d6f7d',.55);
+  p(`M${x-430} 1100Q${x-390} 890 ${x-140} 850M${x+140} 850Q${x+400} 890 ${x+450} 1100`,{strokeWidth:5}); for(let i=0;i<11;i++) L(x-390+i*30,1090,x-330+i*30,960-i*6,{strokeWidth:2}); for(let i=0;i<9;i++) L(x+180+i*28,1090,x+130+i*26,950+i*4,{strokeWidth:2});
+  p(`M${x-150} 860Q${x} 960 ${x+150} 856L${x+176} 930Q${x} 1040 ${x-176} 934z`,{fill:T,hachureGap:12,strokeWidth:4});
+  const cab=`M${x-236} ${y-90}Q${x-258} ${y+80} ${x-190} ${y+190}Q${x-110} ${y+318} ${x} ${y+322}Q${x+112} ${y+316} ${x+192} ${y+188}Q${x+258} ${y+80} ${x+236} ${y-90}z`; blanco(cab); acu(cab,'#e9b98f',.55); p(cab,{strokeWidth:5.5,roughness:1.1});
+  for(const q of [-1,1]) p(`M${x+q*240} ${y-10}q${q*54} -20 ${q*46} 54q${-q*8} 60 ${-q*54} 50`,{strokeWidth:4.5});
+  // sombra a rayas
+  p(`M${x+120} ${y-90}Q${x+190} ${y+80} ${x+70} ${y+306}Q${x+260} ${y+220} ${x+236} ${y-90}z`,{stroke:'none',fill:T,hachureGap:12,hachureAngle:-52,fillWeight:2}); 
+  // pelo que asoma
+  for(let i=0;i<13;i++) p(`M${x-232+i*9} ${y-92}q${-20+i*3} 60 ${-14+i*2} ${120-i*7}`,{strokeWidth:3.4}); for(let i=0;i<13;i++) p(`M${x+232-i*9} ${y-92}q${20-i*3} 60 ${14-i*2} ${130-i*7}`,{strokeWidth:3.4});
+  // ojos
+  for(const q of [-1,1]){ const ex=x+q*98,ey=y+14; el('ellipse',{cx:ex,cy:ey,rx:66,ry:60,fill:'#fffaf0'}); e2(ex,ey,132,120,{strokeWidth:5,roughness:1}); e2(ex,ey,124,112,{strokeWidth:2}); e2(ex,ey+4,52,52,{fill:AZ,fillStyle:'zigzag',hachureGap:5,strokeWidth:3.4}); el('circle',{cx:ex,cy:ey+4,r:12,fill:T}); el('circle',{cx:ex-9,cy:ey-6,r:6,fill:'#fff'});
+    p(`M${ex-50} ${ey+76}q50 24 98 -2`,{strokeWidth:2.6}); p(`M${ex-40} ${ey+90}q40 16 78 -2`,{strokeWidth:2}); p(q<0?`M${ex-70} ${ey-80}Q${ex-10} ${ey-122} ${ex+62} ${ey-112}`:`M${ex-62} ${ey-112}Q${ex+10} ${ey-122} ${ex+70} ${ey-80}`,{strokeWidth:15,roughness:2.2}); }
+  p(`M${x-6} ${y+50}q-34 70 -14 88q22 14 48 -2`,{strokeWidth:4.5}); el('ellipse',{cx:x+4,cy:y+218,rx:40,ry:30,fill:T}); e2(x+4,y+218,88,66,{strokeWidth:5}); p(`M${x-22} ${y+202}h50v11h-50z`,{fill:'#fffaf0',fillStyle:'solid',strokeWidth:2});
+  p(`M${x-186} ${y-40}q-26 40 -4 58q26 -10 4 -58z`,{stroke:AZ,fill:AZ,hachureGap:5,strokeWidth:3.4});
+  // gorro
+  const Y=y-46;
+  const g=`M${x-252} ${Y-96}Q${x-262} ${Y-390} ${x} ${Y-404}Q${x+262} ${Y-390} ${x+252} ${Y-96}Q${x} ${Y-170} ${x-252} ${Y-96}z`; blanco(g); acu(g,ROJO,.95); p(g,{strokeWidth:5.5}); for(let i=0;i<9;i++) p(`M${x-212+i*53} ${Y-160+Math.abs(i-4)*7}Q${x-170+i*42} ${Y-300} ${x-70+i*18} ${Y-394}`,{strokeWidth:3});
+  const v=`M${x-272} ${Y-66}Q${x} ${Y-160} ${x+272} ${Y-66}L${x+264} ${Y-150}Q${x} ${Y-248} ${x-264} ${Y-150}z`; blanco(v); p(v,{strokeWidth:5}); for(let i=0;i<19;i++){const k=(i-9)/9.5;L(x+k*262,Y-150-(1-k*k)*48,x+k*266,Y-72-(1-k*k)*44,{strokeWidth:2.6})} for(let i=0;i<26;i++){const a=i/26*6.283;L(x,Y-436,x+58*Math.cos(a),Y-436+52*Math.sin(a),{strokeWidth:3.6,stroke:i%3?T:ROJO})}
+  t(230,170,150,'Día 113'); p('M232 200Q400 178 600 194',{stroke:ROJO,strokeWidth:8});
+  t(232,300,70,'Anoche algo golpeó'); t(232,378,70,'la puerta de abajo.'); t(232,508,70,'La que está bajo el agua.',{c:ROJO});
+  // tres golpes
+  for(let i=0;i<3;i++){ const X=300+i*170,Y=650+i*8; c(X,Y,46,{fill:T,hachureGap:6,strokeWidth:4}); for(let k=0;k<7;k++){const a=k/7*6.283+i*.3;L(X+42*Math.cos(a),Y+42*Math.sin(a),X+(66+((k*13)%16))*Math.cos(a),Y+(66+((k*13)%16))*Math.sin(a),{strokeWidth:4.4,stroke:ROJO})} t(X-34,Y+128,56,'toc',{g:-6+i*6}); }
+  // foto pegada con cinta: la puerta
+  const G=el('g',{transform:'rotate(-5 420 930)',filter:'url(#som)'}); el('rect',{x:270,y:832,width:330,height:220,fill:'#fbf7ea'},G); el('rect',{x:288,y:848,width:294,height:170,fill:'#1d3b4d'},G); const n=rc.path('M392 1016V900q42 -44 84 0v116z',op({stroke:'#e9dcc0',strokeWidth:3.4,fill:'#e9dcc0',hachureGap:12})); G.appendChild(n); G.appendChild(rc.path('M296 900q40 -18 80 0t80 0t80 0M296 940q40 -18 80 0t80 0t80 0M296 980q40 -18 80 0t80 0t80 0',op({stroke:'#6fb3d1',strokeWidth:2.6}))); el('rect',{x:374,y:812,width:124,height:40,fill:'#e8cf86',opacity:.8,transform:'rotate(3 430 830)'},G);
+  fin(); }
+(location.hash==='#cerca'?cerca:general)(); document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>document.title='listo');
+</script>
