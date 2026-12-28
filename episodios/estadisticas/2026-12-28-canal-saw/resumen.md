@@ -25,3 +25,16 @@ portadas y 13 fotogramas mirados, y Gemini para el vídeo por dentro (ve ~1 foto
   agua, 2 semanas); Dia Cero Animado de 5.939 a 97.786; Último Refugio de 214 a 5.711, casi un vídeo al día. Hundidos: 2, 7, 10, 34, 82, 134.
 - [Seguro] Regla de YouTube (support.google.com/youtube/answer/1311392): no monetiza «Videos where characters are put in the same
   situation over and over again with the same outcome». Sí, una serie con personajes fijos si cada vídeo tiene su propia historia.
+
+### Duración (el usuario: «Mira la duración de los vídeos»; corrige mi propuesta de 20 minutos)
+
+218 vídeos del formato (16 búsquedas en español e inglés, de 2 a 95 días). [Seguro] las cifras; las búsquedas favorecen lo más visto.
+
+| Último mes | Vídeos | Mediana | Con 100.000 o más | Con menos de 1.000 |
+|---|---|---|---|---|
+| Menos de 12 min | 37 | 206 | 2 | 26 |
+| 12–25 min | 67 | 16.431 | 14 | 17 |
+| 25–35 min | 9 | 29.884 | 3 | 2 |
+| 35 min o más | 45 | 77.815 | 21 | 6 |
+
+Hace 2–3 meses ganaban los cortos (mediana 560.982 en los de menos de 12 min). Un vídeo de 40 min a nuestro paso son ~6.600 palabras.
