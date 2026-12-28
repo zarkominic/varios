@@ -1,6 +1,6 @@
 # Episodio 63 · Material para publicar
 
-**Duración:** {DURACION}. 2560×1440, BT.709.
+**Duración:** 9:26. 2560×1440, BT.709.
 - Un solo vídeo: audio principal en inglés (Supertonic 3, voz `M1`, a 0,95, la de siempre) y pista de audio en español (ZONOS3-Mini,
   voz `Rodrigo`), las dos a 44,1 kHz.
 - Subtítulos en inglés y en español.
@@ -154,4 +154,9 @@ Cuenta cómo apareció la barra en 1981 y que Félix Bautista no la soltó hasta
 
 ## Avisos
 
-{AVISOS}
+- **Míralo y escúchalo entero antes de publicarlo:** el control es automático y no oye el vídeo.
+- **Nombres en inglés que el control oyó distintos:** «Tenochtitlan» (0:56 y, el más dudoso, 3:05), «Yáñez» (1:26), «Albrecht» Dürer
+  (2:41) y «Cuauhtémoc» (5:05 y 5:20).
+- **En español:** en «El puente se les perdió en la confusión» (4:20) el «se» casi no se oye. No se ha rehecho.
+- **Los nombres en español** van como en la muestra de voz del 28/12, que sigue sin respuesta: si alguno suena mal, se corrige.
+- La leyenda de Utah y lo que contaban los buzos se cuentan como ideas, no como hechos.

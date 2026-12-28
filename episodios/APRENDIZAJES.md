@@ -1585,3 +1585,27 @@ usuario):**
   es donde se escaparon los dos; (2) contar los avisos PIES del borrador, no solo los del final; (3) 0,5 s de silencio común al
   final del gancho, comprobado en cuanto esté la voz; (4) `short.py`, que avise si un tramo empieza o acaba dentro de un fundido
   entre planos; (5) falta la exportación de Studio posterior al 25/11.
+
+## Episodio 63 · El oro de Moctezuma (28/12/2026)
+
+- **Control final [Seguro]:** 9:26 a 2560×1440; −14,0 LUFS las dos pistas, pico −2,6 (EN) y −3,1 (ES) dBTP; efectos el 58 %
+  del tiempo, voz − efectos mediana 15,8 (EN) y 15,7 (ES) dB; peor caída de la música en una cartela 5,6 dB (1520; tope 7,5).
+  13 escenas, 115 planos.
+- **Tokens de subagentes [Seguro, sin los escépticos del guion ni el reparto]:** 14,2 M: decorados 3,02 + 1,35 en su pasada,
+  escenas 3,00, movimiento 1,06, manos 0,31 y calidad 5,42. El 62: 10,9 M; por plano, 0,123 M frente a 0,101 M. Casi 1 M
+  fue de dos workflows que cortó el límite de uso y hubo que repetir.
+- **Calidad:** 39 de 115 suspendidos (34 %; el 62, 31 %; el 61, 44 %), 5 tras el primer pulido, 0 al final, en 1 h 57. Por tipo
+  (62 → 63): orden de dibujo 18 → 21, brazo o mano 12 → 19, algo no se lee 6 → 11, zona de Atom o barra 6 → 3, composición
+  repetida 1 → 2, liso 1 → 1, quieto 3 → 1. Las peores, puerta (12) y cierre (11).
+- **Se escapó un plano a revisor, escéptico y verificador:** Félix tirando de la barra (rayos 2) tenía los puños duplicados y
+  sueltos en el aire. Lo vi yo en las hojas de la cámara, no la pasada de calidad.
+- **Los pendientes del 62:** (1) hecho: las escenas apuntan sus bases con `R.base` (78 de 115 planos); (2) contado: el borrador dio
+  12 sospechas de `--orden` y ninguna era un fallo real, mientras la calidad encontró 21 de orden: el aviso no los
+  ve; (3) hecho: 0,5 s de silencio al final del gancho; (4) hecho: `short.py` avisa si un tramo empieza o acaba dentro de
+  un fundido; (5) sigue faltando la exportación de Studio posterior al 25/11 con la curva de retención.
+- **Lo que se rompió o se repitió:** (1) lancé `producir.sh` con 60 minutos de límite aunque la guía pide 120, y se cortó en la copia para el chat, casi al
+  final. El vídeo, el sonido y los subtítulos ya estaban; se repitió solo la segunda pasada de esa copia; (2) el límite de uso
+  cortó decorados y movimiento; (3) la miniatura del Short 2 necesitó tres intentos (la barra flotaba).
+- **Pendiente para el próximo:** (1) antes de lanzar `producir.sh`, copiar su `timeout` (7200000) de la guía; (2) brazos y manos: el fallo que más sube (19);
+  probar que el borrador use una pieza ya hecha para «dos manos sujetan un objeto» en vez de que cada escena la dibuje;
+  (3) decidir si `--orden` se queda: en dos episodios no ha cazado ningún fallo real; (4) la exportación de Studio.
