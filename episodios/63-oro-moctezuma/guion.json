@@ -79,7 +79,7 @@
    "estilo": "pixel",
    "animo": "asombro",
    "golpes": [
-    "tesoro+2.6"
+    "tesoro+3.2"
    ],
    "empieza_con": "cartela 1519",
    "termina_con": "",
@@ -237,7 +237,7 @@
    "estilo": "pixel",
    "animo": "asombro",
    "golpes": [
-    "barra+13.0"
+    "barra+19.4"
    ],
    "empieza_con": "corte desde la escena anterior",
    "termina_con": "",

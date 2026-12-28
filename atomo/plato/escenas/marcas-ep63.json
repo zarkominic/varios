@@ -1,291 +1,291 @@
 {
  "mz-gancho": {
-  "duracion": 50.026,
+  "duracion": 49.3,
   "marcas": {
-   "promesa": 0.5,
-   "promesa_fin": 5.661,
-   "huida": 6.461,
-   "huida_fin": 30.526,
-   "utah": 31.326,
-   "utah_fin": 49.326
+   "promesa": 0.2,
+   "promesa_fin": 5.01,
+   "huida": 6.183,
+   "huida_fin": 31.586,
+   "utah": 31.986,
+   "utah_fin": 49.05
   },
   "voz": [
-   0.5,
-   49.326
+   0.2,
+   49.05
   ],
   "fps": 30,
   "frases": [
    [
-    0.5,
-    5.661
+    0.2,
+    5.783
    ],
    [
-    6.461,
-    30.526
+    6.183,
+    31.586
    ],
    [
-    31.326,
-    49.326
+    31.986,
+    49.05
    ]
   ]
  },
  "mz-puerta": {
-  "duracion": 73.026,
+  "duracion": 75.829,
   "marcas": {
    "sol": 1.5,
-   "sol_fin": 24.984,
-   "pared": 25.784,
-   "pared_fin": 46.558,
-   "tesoro": 47.358,
-   "tesoro_fin": 72.326
+   "sol_fin": 26.352,
+   "pared": 26.752,
+   "pared_fin": 48.613,
+   "tesoro": 49.013,
+   "tesoro_fin": 75.579
   },
   "voz": [
    1.5,
-   72.326
+   75.579
   ],
   "fps": 30,
   "frases": [
    [
     1.5,
-    24.984
+    26.352
    ],
    [
-    25.784,
-    46.558
+    26.752,
+    48.613
    ],
    [
-    47.358,
-    72.326
+    49.013,
+    75.579
    ]
   ],
   "cartela": "1519"
  },
  "mz-fundir": {
-  "duracion": 27.519,
+  "duracion": 27.029,
   "marcas": {
-   "fundir": 1.4,
-   "fundir_fin": 26.819
+   "fundir": 0.5,
+   "fundir_fin": 26.779
   },
   "voz": [
-   1.4,
-   26.819
+   0.5,
+   26.779
   ],
   "fps": 30,
   "frases": [
    [
-    1.4,
-    26.819
+    0.5,
+    26.779
    ]
   ]
  },
  "mz-durero": {
-  "duracion": 28.006,
+  "duracion": 29.268,
   "marcas": {
    "durero": 1.5,
-   "durero_fin": 27.306
+   "durero_fin": 29.018
   },
   "voz": [
    1.5,
-   27.306
+   29.018
   ],
   "fps": 30,
   "frases": [
    [
     1.5,
-    27.306
+    29.018
    ]
   ],
   "cartela": "1520"
  },
  "mz-huida": {
-  "duracion": 57.868,
+  "duracion": 57.893,
   "marcas": {
-   "encierro": 1.4,
-   "encierro_fin": 32.819,
-   "medianoche": 33.619,
-   "medianoche_fin": 57.168
+   "encierro": 0.5,
+   "encierro_fin": 33.233,
+   "medianoche": 33.633,
+   "medianoche_fin": 57.643
   },
   "voz": [
-   1.4,
-   57.168
+   0.5,
+   57.643
   ],
   "fps": 30,
   "frases": [
    [
-    1.4,
-    32.819
+    0.5,
+    33.233
    ],
    [
-    33.619,
-    57.168
+    33.633,
+    57.643
    ]
   ]
  },
  "mz-canales": {
-  "duracion": 50.774,
+  "duracion": 51.123,
   "marcas": {
-   "alarma": 0.5,
-   "alarma_fin": 25.726,
-   "fondo": 26.526,
-   "fondo_fin": 50.074
+   "alarma": 0.2,
+   "alarma_fin": 26.398,
+   "fondo": 26.798,
+   "fondo_fin": 50.873
   },
   "voz": [
-   0.5,
-   50.074
+   0.2,
+   50.873
   ],
   "fps": 30,
   "frases": [
    [
-    0.5,
-    25.726
+    0.2,
+    26.398
    ],
    [
-    26.526,
-    50.074
+    26.798,
+    50.873
    ]
   ]
  },
  "mz-buzos": {
-  "duracion": 45.481,
+  "duracion": 44.67,
   "marcas": {
-   "lago": 1.4,
-   "lago_fin": 20.884,
-   "buzos": 21.684,
-   "buzos_fin": 44.781
+   "lago": 0.5,
+   "lago_fin": 20.419,
+   "buzos": 20.819,
+   "buzos_fin": 44.42
   },
   "voz": [
-   1.4,
-   44.781
+   0.5,
+   44.42
   ],
   "fps": 30,
   "frases": [
    [
-    1.4,
-    20.884
+    0.5,
+    20.419
    ],
    [
-    21.684,
-    44.781
+    20.819,
+    44.42
    ]
   ]
  },
  "mz-barra": {
-  "duracion": 26.745,
+  "duracion": 26.572,
   "marcas": {
-   "barra": 1.4,
-   "barra_fin": 26.045
+   "barra": 0.5,
+   "barra_fin": 26.322
   },
   "voz": [
-   1.4,
-   26.045
+   0.5,
+   26.322
   ],
   "fps": 30,
   "frases": [
    [
-    1.4,
-    26.045
+    0.5,
+    26.322
    ]
   ]
  },
  "mz-rayos": {
-  "duracion": 32.426,
+  "duracion": 32.394,
   "marcas": {
-   "rayos": 0.5,
-   "rayos_fin": 31.726
+   "rayos": 0.2,
+   "rayos_fin": 32.144
   },
   "voz": [
-   0.5,
-   31.726
+   0.2,
+   32.144
   ],
   "fps": 30,
   "frases": [
    [
-    0.5,
-    31.726
+    0.2,
+    32.144
    ]
   ]
  },
  "mz-kanab": {
-  "duracion": 54.319,
+  "duracion": 55.094,
   "marcas": {
-   "leyenda": 1.4,
-   "leyenda_fin": 26.69,
-   "pueblo": 27.49,
-   "pueblo_fin": 53.619
+   "leyenda": 0.5,
+   "leyenda_fin": 26.519,
+   "pueblo": 26.919,
+   "pueblo_fin": 54.844
   },
   "voz": [
-   1.4,
-   53.619
+   0.5,
+   54.844
   ],
   "fps": 30,
   "frases": [
    [
-    1.4,
-    26.69
+    0.5,
+    26.519
    ],
    [
-    27.49,
-    53.619
+    26.919,
+    54.844
    ]
   ]
  },
  "mz-estanque": {
-  "duracion": 26.619,
+  "duracion": 27.471,
   "marcas": {
-   "estanque": 0.5,
-   "estanque_fin": 25.919
+   "estanque": 0.2,
+   "estanque_fin": 27.221
   },
   "voz": [
-   0.5,
-   25.919
+   0.2,
+   27.221
   ],
   "fps": 30,
   "frases": [
    [
-    0.5,
-    25.919
+    0.2,
+    27.221
    ]
   ]
  },
  "mz-caracol": {
-  "duracion": 32.168,
+  "duracion": 33.391,
   "marcas": {
-   "caracol": 0.5,
-   "caracol_fin": 31.468
+   "caracol": 0.2,
+   "caracol_fin": 33.141
+  },
+  "voz": [
+   0.2,
+   33.141
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    33.141
+   ]
+  ]
+ },
+ "mz-cierre": {
+  "duracion": 56.689,
+  "marcas": {
+   "fundido": 0.5,
+   "fundido_fin": 28.12,
+   "anillo": 28.52,
+   "anillo_fin": 56.439
   },
   "voz": [
    0.5,
-   31.468
+   56.439
   ],
   "fps": 30,
   "frases": [
    [
     0.5,
-    31.468
-   ]
-  ]
- },
- "mz-cierre": {
-  "duracion": 57.481,
-  "marcas": {
-   "fundido": 1.4,
-   "fundido_fin": 28.561,
-   "anillo": 29.361,
-   "anillo_fin": 56.781
-  },
-  "voz": [
-   1.4,
-   56.781
-  ],
-  "fps": 30,
-  "frases": [
-   [
-    1.4,
-    28.561
+    28.12
    ],
    [
-    29.361,
-    56.781
+    28.52,
+    56.439
    ]
   ]
  }

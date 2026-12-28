@@ -1,6 +1,7 @@
 # Encuadres y cámara del ep63: el reparto de los planos (115)
 Regla: dentro de una escena un encuadre + cámara no se repite nunca; en el episodio, dos veces como mucho y nunca en escenas vecinas. Los planos se cortan
-por ORACIONES y comas de la voz inglesa real; ninguno pasa de 7,2 s ni baja de 3,5 s (si la voz real deja uno fuera, mueve el corte a la palabra de al lado).
+por ORACIONES y comas de la voz inglesa real. La línea TIEMPOS REALES de cada escena ya trae el corte de cada plano medido en la voz: úsala tal cual (como mucho
+±0,3 s); ninguno pasa de 7,2 s.
 Notación: función/encuadre/cámara · qué pasa · año de la barra (null = sin barra) · → CÁMARA (la pone camara.py después, zoom 1,1–1,3: TÚ NO LA PROGRAMAS,
 pero deja aire hacia donde va y pon ahí la acción).
 ORDEN DE DIBUJO: fondo → actores (de lejos a cerca: quien pisa más abajo, después) → <x>Delante con LAS MISMAS opciones → lo que está delante de todo
@@ -23,6 +24,7 @@ bernalViejoMZ. Félix con casco amarillo felixMZ y, contratado, felixNuevoMZ. Cr
 cargados de barras, cubanoCargado1MZ y cubanoCargado2MZ.
 
 ## mz-gancho (filas 1–3; marcas promesa, huida, utah)
+TIEMPOS REALES de la voz (segundos de la escena, dura 49.3): 1 en 0.00 (6.1 s) · 2 en 6.06 (6.6 s) · 3 en 12.64 (5.6 s) · 4 en 18.28 (4.8 s) · 5 en 23.12 (4.8 s) · 6 en 27.88 (4.0 s) · 7 en 31.87 (4.6 s) · 8 en 36.50 (3.6 s) · 9 en 40.10 (3.5 s) · 10 en 43.60 (5.7 s)
 1 «Montezuma's gold was lost» oro/montana · LA MINIATURA EN MOVIMIENTO: Moctezuma ENORME (figura ×4, x 6, suelo 196) mira cómo se hunde la montaña de oro; con «lost in one rainy night» baja de golpe y una barra cae al agua; T.lluvia · null · → alejar desde el sol de oro
 2 «Montezuma ruled the Aztecs» ciudad/lago/dia · Moctezuma, de espaldas en el cerro, mira su ciudad; con «right where Mexico City is» aparece en líneas de luz la ciudad de hoy (o.hoy) y se va · 1520 · → recorrer a la derecha
 3 «and in the summer of 1520» aposentos/porton · la puerta se entreabre, un casco se asoma a los dos lados, sale el primero de puntitas y le siguen dos con bultos; el perro levanta una oreja · 1520 · → acercar a la puerta
@@ -35,6 +37,7 @@ cargados de barras, cubanoCargado1MZ y cubanoCargado2MZ.
 10 «How much of that gold» mapa/norte · la línea de puntos sale de la ciudad del lago; Atom la sigue a pie, cuesta arriba, y se para a secarse la frente con «so far away» · null · → recorrer hacia arriba
 
 ## mz-puerta (filas 4–6; marcas sol, pared, tesoro; cartela 1519)
+TIEMPOS REALES de la voz (segundos de la escena, dura 75.8): 1 en 0.00 (6.8 s) · 2 en 6.75 (7.2 s) · 3 en 13.98 (4.4 s) · 4 en 18.35 (3.5 s) · 5 en 21.88 (4.8 s) · 6 en 26.63 (3.5 s) · 7 en 30.15 (4.1 s) · 8 en 34.21 (6.1 s) · 9 en 40.33 (3.8 s) · 10 en 44.13 (4.5 s) · 11 en 48.60 (3.5 s) · 12 en 52.15 (5.9 s) · 13 en 58.03 (4.4 s) · 14 en 62.39 (3.9 s) · 15 en 66.25 (4.7 s) · 16 en 70.95 (4.9 s)
 1 «Nearly eight months earlier» llegada/calzada/general · Cortés avanza por la calzada, la gente de las canoas saluda, un soldado tropieza de tanto mirar arriba · 1519 · → recorrer hacia el templo
 2 «with around four hundred soldiers» llegada/calzada/cerca · la columna de lado: soldados, un caballo y, detrás, sin que se acabe la fila, los aliados con sus banderas · 1519 · → recorrer a la izquierda
 3 «Montezuma had spent months» costa/regalos/general · los enviados extienden mantas y collares y señalan el mar con mucha educación; Cortés asiente y se queda con todo · 1519 · → acercar a los regalos
@@ -53,6 +56,7 @@ cargados de barras, cubanoCargado1MZ y cubanoCargado2MZ.
 16 «They closed the door up again» palacio/tapia/cerca · los soldados tapan y alisan de prisa y silban; GAG 2: el sombrero de Atom se queda dentro de la pared con el ala fuera; él tira · 1519 · → acercar al sombrero
 
 ## mz-fundir (fila 7; marca fundir)
+TIEMPOS REALES de la voz (segundos de la escena, dura 27.0): 1 en 0.00 (5.3 s) · 2 en 5.32 (6.9 s) · 3 en 12.20 (3.8 s) · 4 en 15.98 (6.0 s) · 5 en 22.00 (5.0 s)
 1 «Before long they were holding him prisoner» aposentos/aposento/general · Moctezuma sentado entre dos guardias; un sirviente le trae chocolate y un guardia lo prueba antes · 1520 · → acercar al rey
 2 «for the king of Spain» aposentos/aposento/cerca · con «he let them know» Moctezuma señala la pared tapada, tan tranquilo; los soldados se miran los zapatos y Cortés tose · 1520 · → recorrer del rey a los soldados
 3 «They spent three days» orfebres/patio · los orfebres despegan plumas y piedras; el montón de oro crece y la sombra del toldo gira tres veces · 1520 · → recorrer a la derecha
@@ -60,6 +64,7 @@ cargados de barras, cubanoCargado1MZ y cubanoCargado2MZ.
 5 «which were easier to divide» orfebres/barras · las joyas bajan, las barras suben; un soldado mete cuatro joyas en una caja y la cierra · 1520 · → recorrer a la derecha
 
 ## mz-durero (fila 8; marca durero; cartela 1520)
+TIEMPOS REALES de la voz (segundos de la escena, dura 29.3): 1 en 0.00 (5.4 s) · 2 en 5.38 (5.6 s) · 3 en 11.00 (6.7 s) · 4 en 17.68 (6.1 s) · 5 en 23.80 (5.5 s)
 1 «The gold sun was spared» mar/barco · la nao cabecea con el sol atado en la cubierta; Atom, mareado, se agarra a él · 1520 · → recorrer con el barco
 2 «and in August of 1520» bruselas/salon/general · Durero entra, ve el sol, y se le cae el sombrero; un galgo lo huele · 1520 · → acercar al sol
 3 «Dürer was a goldsmith's son» bruselas/taller · el niño, subido al cajón, mira cómo su padre levanta una copa que brilla · null · → acercar al niño
@@ -67,6 +72,7 @@ cargados de barras, cubanoCargado1MZ y cubanoCargado2MZ.
 5 «That sun was never heard of again» bruselas/vacio · el salón vacío, la marca redonda en la pared; Atom pone la mano en ella y se apaga el aro de luz del suelo · null · → alejar despacio
 
 ## mz-huida (filas 9–10; marcas encierro, medianoche)
+TIEMPOS REALES de la voz (segundos de la escena, dura 57.9): 1 en 0.00 (6.5 s) · 2 en 6.50 (6.4 s) · 3 en 12.94 (6.7 s) · 4 en 19.64 (4.9 s) · 5 en 24.52 (4.3 s) · 6 en 28.82 (4.7 s) · 7 en 33.51 (5.8 s) · 8 en 39.31 (4.9 s) · 9 en 44.25 (3.4 s) · 10 en 47.63 (6.6 s) · 11 en 54.27 (3.6 s)
 1 «By the time Dürer saw that gold» ciudad/lago/tarde · humo sobre la ciudad, antorchas que se encienden, las canoas se dan la vuelta · 1520 · → acercar a la ciudad
 2 «because Cortés had left for the coast» costa/cuba · Cortés cuelga una cadena de oro a cada uno de los que llegan de Cuba; el segundo se la prueba en el casco · 1520 · → recorrer por la fila
 3 «and one of the captains» llegada/fiesta · las danzas se paran, las puertas se cierran, el tambor cae y rueda hasta la sombra. Nada más · 1520 · → acercar a la puerta que se cierra
@@ -80,6 +86,7 @@ cargados de barras, cubanoCargado1MZ y cubanoCargado2MZ.
 11 «and he tucked four little green stones» inserto/piedras · cuatro piedritas pasan de la palma al hueco del algodón y dejan cuatro bultitos; un golpecito encima · 1520 · → acercar al hueco
 
 ## mz-canales (filas 11–12; marcas alarma, fondo)
+TIEMPOS REALES de la voz (segundos de la escena, dura 51.1): 1 en 0.00 (4.9 s) · 2 en 4.90 (4.5 s) · 3 en 9.36 (3.7 s) · 4 en 13.06 (4.1 s) · 5 en 17.12 (4.0 s) · 6 en 21.12 (5.6 s) · 7 en 26.68 (4.9 s) · 8 en 31.54 (3.8 s) · 9 en 35.30 (4.7 s) · 10 en 40.00 (6.2 s) · 11 en 46.24 (4.9 s)
 1 «It was drizzling that night» calzada/fila/general · la fila cruza de puntitas sobre el agua negra; cuatro llevan el puente al hombro; T.lluvia · 1520 · → recorrer con la fila
 2 «they carried a wooden one» calzada/puente/general · bajan las vigas, encajan, y cruza el primer caballo; T.lluvia · 1520 · → acercar al puente
 3 «They were on their way across» calzada/aguadora/general · la mujer llena el cántaro, oye algo y levanta la cabeza · 1520 · → recorrer de la mujer a la calzada
@@ -93,6 +100,7 @@ cargados de barras, cubanoCargado1MZ y cubanoCargado2MZ.
 11 «and that his four little stones» orilla/puesto · deja una piedrita verde en la mesa; la curandera la mira al trasluz y le sirve un tazón · 1520 · → acercar a la piedra
 
 ## mz-buzos (filas 13–14; marcas lago, buzos)
+TIEMPOS REALES de la voz (segundos de la escena, dura 44.7): 1 en 0.00 (4.4 s) · 2 en 4.36 (4.7 s) · 3 en 9.02 (5.5 s) · 4 en 14.56 (5.8 s) · 5 en 20.35 (3.5 s) · 6 en 23.85 (3.5 s) · 7 en 27.35 (5.9 s) · 8 en 33.24 (4.5 s) · 9 en 37.76 (6.9 s)
 1 «The next day the Aztecs» orilla/rescate · sacan redes con barras y collares; una mujer prueba un casco como olla · 1520 · → recorrer de la canoa al montón
 2 «and when Cortés came back» orilla/ejercito · el ejército de muchos pueblos llena la orilla; Cortés mira la ciudad desde el cerro · 1521 · → recorrer a la derecha
 3 «who were fed up with them» ciudad/caida · la ciudad callada; Cortés extiende la mano abierta y un soldado le deja en ella… un collarcito · 1521 · → acercar a la mano
@@ -104,6 +112,7 @@ cargados de barras, cubanoCargado1MZ y cubanoCargado2MZ.
 9 «and every morning the white walls» casa/manana · Cortés abre la ventana en camisa, mira la pared llena y todos silban; Atom encala una franja y sale otro dibujo · 1521 · → alejar desde la ventana
 
 ## mz-barra (fila 15; marca barra; golpe cuando sale la barra, plano 4)
+TIEMPOS REALES de la voz (segundos de la escena, dura 26.6): 1 en 0.00 (7.1 s) · 2 en 7.10 (5.7 s) · 3 en 12.80 (5.6 s) · 4 en 18.40 (3.6 s) · 5 en 21.95 (4.6 s)
 1 «Over the centuries the lake» ciudad/siglos · el lago se seca, los canales se vuelven calles, crece la ciudad · null · → recorrer a la derecha
 2 «In March of 1981» alameda/obra · la excavadora trabaja; Atom mira por el hueco de la valla y el globero también · 1981 · → acercar a la máquina
 3 «and almost sixteen feet down» alameda/corte · la zanja baja por las capas hasta el lodo del canal; algo brilla · 1981 · → bajar con la pala
@@ -111,6 +120,7 @@ cargados de barras, cubanoCargado1MZ y cubanoCargado2MZ.
 5 «nearly as long as a sheet of paper» inserto/hoja · la barra cae sobre la hoja y casi la tapa; una brocha le quita el lodo · 1981 · → recorrer a lo largo de la barra
 
 ## mz-rayos (fila 16; marca rayos)
+TIEMPOS REALES de la voz (segundos de la escena, dura 32.4): 1 en 0.00 (5.9 s) · 2 en 5.94 (3.9 s) · 3 en 9.82 (6.1 s) · 4 en 15.96 (6.3 s) · 5 en 22.24 (4.3 s) · 6 en 26.50 (5.9 s)
 1 «The one who climbed down» alameda/fosa/general · Félix baja la escalera, se mete en el lodo y limpia la barra con la manga · 1981 · → bajar con Félix
 2 «and when the engineers tried» alameda/fosa/cerca · dos ingenieros jalan, uno de cada lado; Félix la abraza y no la suelta · 1981 · → acercar a Félix
 3 «until he could hand it» alameda/caseta · Félix deja la barra en la mesa; la arqueóloga le da la mano y le pone el casco blanco nuevo (felixNuevoMZ) · 1981 · → acercar al casco
@@ -119,6 +129,7 @@ cargados de barras, cubanoCargado1MZ y cubanoCargado2MZ.
 6 «Since it was also on the escape route» mapa/huida · las huellitas cruzan el lago pintado y en su camino se enciende el punto de oro · null · → recorrer con las huellas
 
 ## mz-kanab (filas 17–18; marcas leyenda, pueblo)
+TIEMPOS REALES de la voz (segundos de la escena, dura 55.1): 1 en 0.00 (5.0 s) · 2 en 4.98 (6.4 s) · 3 en 11.36 (5.8 s) · 4 en 17.20 (4.5 s) · 5 en 21.68 (5.1 s) · 6 en 26.80 (5.6 s) · 7 en 32.38 (7.1 s) · 8 en 39.50 (3.4 s) · 9 en 42.90 (3.5 s) · 10 en 46.40 (4.1 s) · 11 en 50.54 (4.6 s)
 1 «That bar is the only thing» laboratorio/museo · gente que pasa de largo por la vitrina; un niño y Atom, con la nariz en el cristal · 2026 · → acercar a la barra
 2 «and for the rest there's a legend» norte/cargadores · la fila de cargadores sube la loma con el sol en andas; Atom, el último, con un bultito; T.sueno_ · null · → recorrer con la fila
 3 «and carried it north» norte/polvo · los cargadores se deshacen en polvo dorado y del polvo sale un hombre en bicicleta (T.j_bici, crystalMZ) · 1914 · → recorrer a la izquierda
@@ -132,6 +143,7 @@ cargados de barras, cubanoCargado1MZ y cubanoCargado2MZ.
 11 «In about two years» canon/partida · Crystal cierra la maleta y se va; detrás, alguien vuelca la última carretilla de piedras · 1924 · → alejar desde Crystal
 
 ## mz-estanque (fila 19; marca estanque)
+TIEMPOS REALES de la voz (segundos de la escena, dura 27.5): 1 en 0.00 (5.4 s) · 2 en 5.44 (4.7 s) · 3 en 10.10 (3.5 s) · 4 en 13.60 (3.5 s) · 5 en 17.05 (3.2 s) · 6 en 20.30 (3.6 s) · 7 en 23.85 (3.6 s)
 1 «Much later Brandt Child» estanque/roca/cerca · Child (figura ×2) levanta la vista y el símbolo se enciende para él · 1990 · → recorrer de Child al símbolo
 2 «and figured the Aztecs» estanque/corte · sentado en su silla, imagina debajo del agua el tesoro entero; T.sueno_ en la mitad de abajo · 1990 · → bajar de la silla al tesoro
 3 «According to him, the divers» estanque/orilla · los buzos, envueltos en mantas, cuentan con los brazos abiertos; el cuervo ladea la cabeza · 1990 · → acercar a los buzos
@@ -141,6 +153,7 @@ cargados de barras, cubanoCargado1MZ y cubanoCargado2MZ.
 7 «to drain the pond» estanque/bomba/general · Child mete la manguera y Atom se remanga delante de la palanca · 1990 · → acercar a la palanca
 
 ## mz-caracol (fila 20; marca caracol)
+TIEMPOS REALES de la voz (segundos de la escena, dura 33.4): 1 en 0.00 (4.4 s) · 2 en 4.40 (3.5 s) · 3 en 7.90 (5.1 s) · 4 en 13.00 (5.0 s) · 5 en 18.00 (5.5 s) · 6 en 23.50 (6.0 s) · 7 en 29.50 (3.9 s)
 1 «Then he was told that a snail» inserto/caracol · el caracol sale de la concha sobre la yema de un dedo · 1990 · → acercar al caracol
 2 «one known from only a couple of places» estanque/bomba/cerca · GAG 5: el caracol cruza la manguera, despacísimo; Atom, con el pie en el aire sobre la palanca, tiembla · 1990 · → recorrer con el caracol
 3 «and that killing one» refugio/papel · la bióloga le enseña el papel; Child se palpa los bolsillos vacíos · 1990 · → acercar al papel
@@ -150,6 +163,7 @@ cargados de barras, cubanoCargado1MZ y cubanoCargado2MZ.
 7 «and the ones who go in the water» refugio/perros · los perros entran al agua a la vez; uno enorme salta y moja a Atom y al cuidador · 2021 · → alejar desde el salto
 
 ## mz-cierre (filas 21–22; marcas fundido, anillo)
+TIEMPOS REALES de la voz (segundos de la escena, dura 56.7): 1 en 0.00 (4.9 s) · 2 en 4.94 (4.9 s) · 3 en 9.84 (3.6 s) · 4 en 13.40 (6.9 s) · 5 en 20.34 (4.4 s) · 6 en 24.76 (3.6 s) · 7 en 28.40 (7.0 s) · 8 en 35.36 (5.8 s) · 9 en 41.12 (4.6 s) · 10 en 45.76 (3.1 s) · 11 en 48.90 (3.9 s) · 12 en 52.75 (3.9 s)
 1 «To this day nobody has found» norte/desierto/general · los cargadores se apagan uno a uno sobre el desierto vacío; pasa un coyote · 2026 · → alejar despacio
 2 «and you don't need a hiding place» norte/desierto/cerca · Atom levanta la piedra: una lagartija lo mira; la vuelve a bajar con cuidado · 2026 · → acercar a la piedra
 3 «A French privateer stole» mar/abordaje · el corsario abre el arca y la luz le da en la cara; los marineros levantan las manos · null · → acercar al arca
