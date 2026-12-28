@@ -132,7 +132,7 @@ sintéticas (IA).
 
 ### Short 1 · El gancho
 
-{S1} s. Archivos: `ep63-short1.mp4`, `ep63-short1-es.m4a`, `ep63-short1-miniatura.jpg`, `ep63-short1-en.srt`, `ep63-short1-es.srt`.
+49 s. Archivos: `ep63-short1.mp4`, `ep63-short1-es.m4a`, `ep63-short1-miniatura.jpg`, `ep63-short1-en.srt`, `ep63-short1-es.srt`.
 Cuenta la noche en que se perdió el oro y acaba con el caracol que paró la búsqueda en Utah.
 
 - **Título EN:** Montezuma's Gold Was Lost in One Rainy Night #Shorts
@@ -143,13 +143,14 @@ Cuenta la noche en que se perdió el oro y acaba con el caracol que paró la bú
 
 ### Short 2 · Félix y la barra de oro
 
-{S2} s. Archivos: `ep63-short2.mp4`, `ep63-short2-es.m4a`, `ep63-short2-miniatura.jpg`, `ep63-short2-en.srt`, `ep63-short2-es.srt`.
-Cuenta cómo apareció la barra en 1981 y que Félix Bautista no la soltó hasta dársela a sus jefes, los arqueólogos.
+57 s. Archivos: `ep63-short2.mp4`, `ep63-short2-es.m4a`, `ep63-short2-miniatura.jpg`, `ep63-short2-en.srt`, `ep63-short2-es.srt`.
+Cuenta cómo apareció la barra en 1981, que Félix Bautista no la soltó hasta dársela a sus jefes, los arqueólogos, y por qué se cree
+que se hundió la noche de la huida.
 
 - **Título EN:** He Found Aztec Gold and Wouldn't Let Go #Shorts
 - **Título ES:** Encontró oro azteca y no quiso soltarlo #Shorts
-- **Descripción EN:** In 1981 a machine digging in downtown Mexico City turned up a curved bar of gold, and the worker who climbed down for it wouldn't hand it to just anyone. What the X-rays said about that bar is in the full episode (linked as Related video).
-- **Descripción ES:** En 1981 una máquina que excavaba en el centro de la Ciudad de México sacó una barra curva de oro, y el trabajador que bajó por ella no se la dio a cualquiera. Lo que dijeron los rayos X de esa barra está en el episodio completo (enlazado como vídeo relacionado).
+- **Descripción EN:** In 1981 a machine digging in downtown Mexico City turned up a curved bar of gold, and the worker who climbed down for it wouldn't hand it to just anyone. How the search for the rest of that gold got all the way to a pond in Utah is in the full episode (linked as Related video).
+- **Descripción ES:** En 1981 una máquina que excavaba en el centro de la Ciudad de México sacó una barra curva de oro, y el trabajador que bajó por ella no se la dio a cualquiera. Cómo llegó la búsqueda del resto de aquel oro hasta un estanque de Utah está en el episodio completo (enlazado como vídeo relacionado).
 - **Hashtags:** #Aztecs #Gold #MexicoCity #Archaeology #AskAtom
 
 ## Avisos

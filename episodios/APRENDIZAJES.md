@@ -1590,7 +1590,10 @@ usuario):**
 
 - **Control final [Seguro]:** 9:26 a 2560×1440; −14,0 LUFS las dos pistas, pico −2,6 (EN) y −3,1 (ES) dBTP; efectos el 58 %
   del tiempo, voz − efectos mediana 15,8 (EN) y 15,7 (ES) dB; peor caída de la música en una cartela 5,6 dB (1520; tope 7,5).
-  13 escenas, 115 planos.
+  subtítulos 145 y 146, 0 fuera de norma. 13 escenas, 115 planos. Dos Shorts (49 s y 57 s).
+- **Horas [Seguro]:** 9 h 25 desde la aprobación (01:40 UTC) hasta los Shorts (11:05); el presupuesto decía 5–6 h. En medio van las
+  muestras del canal nuevo (cinco estilos, la prueba de 15 s y el minuto del búnker), el corte por límite de uso y la hora del
+  límite de `producir.sh`. El 62, 4 h 33.
 - **Tokens de subagentes [Seguro, sin los escépticos del guion ni el reparto]:** 14,2 M: decorados 3,02 + 1,35 en su pasada,
   escenas 3,00, movimiento 1,06, manos 0,31 y calidad 5,42. El 62: 10,9 M; por plano, 0,123 M frente a 0,101 M. Casi 1 M
   fue de dos workflows que cortó el límite de uso y hubo que repetir.
@@ -1605,7 +1608,10 @@ usuario):**
   un fundido; (5) sigue faltando la exportación de Studio posterior al 25/11 con la curva de retención.
 - **Lo que se rompió o se repitió:** (1) lancé `producir.sh` con 60 minutos de límite aunque la guía pide 120, y se cortó en la copia para el chat, casi al
   final. El vídeo, el sonido y los subtítulos ya estaban; se repitió solo la segunda pasada de esa copia; (2) el límite de uso
-  cortó decorados y movimiento; (3) la miniatura del Short 2 necesitó tres intentos (la barra flotaba).
+  cortó decorados y movimiento; (3) la miniatura del Short 2 necesitó tres intentos (la barra flotaba) y el Short 2,
+  dos: el corte pensado para el inglés partía una frase española («Años después…» empieza 0,6 s antes de que acabe la inglesa), así que
+  termina en los rayos X, y se colaba 0,3 s el subtítulo de la frase anterior: arreglado en `short.py`.
 - **Pendiente para el próximo:** (1) antes de lanzar `producir.sh`, copiar su `timeout` (7200000) de la guía; (2) brazos y manos: el fallo que más sube (19);
   probar que el borrador use una pieza ya hecha para «dos manos sujetan un objeto» en vez de que cada escena la dibuje;
-  (3) decidir si `--orden` se queda: en dos episodios no ha cazado ningún fallo real; (4) la exportación de Studio.
+  (3) decidir si `--orden` se queda: en dos episodios no ha cazado ningún fallo real; (4) la exportación de Studio; (5) elegir los cortes de los Shorts con
+  las palabras de los dos idiomas a la vez.

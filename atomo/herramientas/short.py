@@ -195,6 +195,7 @@ for l in ('en', 'es'):
     for t0, t1 in tramos:
         for a_, b_, txt in lee(f'{D}/subtitulos-{l}.srt'):
             if b_ <= t0 + 0.2 or a_ >= t1 - 0.2: continue
+            if min(b_, t1) - max(a_, t0) < (b_ - a_) / 2: continue   # la cola de la frase de antes del corte (o el principio de la de después): en el 63 salía 0,2 s
             cues.append(f'{n}\n{ts(base + max(a_, t0) - t0)} --> {ts(base + min(b_, t1) - t0)}\n{txt}\n'); n += 1
         base += t1 - t0
     open(f'{salida}-{l}.srt', 'w', encoding='utf-8').write('\n'.join(cues))
