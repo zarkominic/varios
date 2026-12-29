@@ -2,7 +2,7 @@
 
 **Estado:** v1, APROBADO por el usuario el 29/12/2026, con su música («Aprobar el hotel»). Se produce al acabar el de zombis. Prosa del búnker (norma 6). Cada párrafo es una toma de voz.
 **Protagonista (cambio del usuario, 29/12/2026):** un muchacho joven, de veintipocos, con tres años en el puesto.
-**Los clientes:** «La sombra» queda DESCARTADA (el usuario, 29/12/2026: «que no parezca fantasma, unos con tentáculos»). Propuestas con tentáculos en `03-hotel/clientes-tentaculos.js` y `.jpg` (medusa, pulpo, abismo): falta que elija. Lo que se elija puede pedir retocar cómo se describen el día 1.
+**Los clientes:** «La sombra» queda DESCARTADA (el usuario, 29/12/2026: «que no parezca fantasma, unos con tentáculos»). Propuesta tras la referencia de Gemini (siluetas distintas): el grupo de `03-hotel/clientes-grupo.jpg` (`gLargo, gNudo, gMedusa` = la 205, `gJefe` = la 101, en `clientes-tentaculos.js`): falta que lo apruebe. Lo que se elija puede pedir retocar cómo se describen el día 1.
 **La regla:** mientras los atiendas bien, eres del hotel, y lo del hotel no se toca. **En pantalla:** HABITACIONES y QUEJAS.
 
 ## 0 · Una habitación libre
