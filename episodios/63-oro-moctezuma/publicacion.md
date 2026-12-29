@@ -8,7 +8,11 @@
   en escena. Pixel chibi con el detalle de siempre y cámara en cada plano. El primer plano es el de la miniatura.
 - **Tono:** nada morboso; la leyenda de Utah y lo que contaban los buzos salen siempre como idea.
 
-**Publicar:** cuando quieras, después del 62.
+**Publicado el 28/12/2026** (subido con el Chrome del usuario), los tres en público:
+- vídeo: https://youtu.be/zUssBzAX3PY · Short 1: https://youtu.be/bbNQvZHPtow · Short 2: https://youtu.be/YMipnrEXYm8 (los dos enlazados al largo);
+- en español, en los tres: título, descripción y pista de audio;
+- **falta:** los subtítulos EN y ES de los tres (el editor de YouTube no carga el vídeo con la pantalla del Mac bloqueada y lee el archivo como
+  vacío; se repite con la pantalla desbloqueada) y las miniaturas de los Shorts, que se ponen desde el móvil.
 
 ## Títulos
 
