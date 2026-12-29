@@ -76,3 +76,4 @@ Por capítulo: planos y duración; fallos de los dibujos ajenos (qué función, 
 - Rápido de comprobar: `HISTORIA=03-hotel node vista.mjs --mover x NN` avisa de lo que aparece de golpe dentro de un plano y de los planos quietos.
 - **La ropa de los cinco de la quinta:** hasta el 14 van con lo suyo (Robles de traje, doña Carmen con su rebeca, Leo en pijama de cohetes, Nuria con bata, Iván en pijama); Leo lleva la gorra roja solo cuando la historia se la pone (desde el 8). **Los uniformes hechos con la cortina (`ropa:'camareros'`, `'cocinera'`, `'director'`, `'botones'`) no existen hasta el final del 15, cuando se abre la puerta: verlos antes estropea la sorpresa.** `quinta()` ya los viste así por defecto; en el 15 (tras la puerta) y el 16, pásales la ropa.
 - Los números de habitación van del 101 al 110, 201–210, 301–310 y 401–410: ningún otro.
+- `comedorH`: los rayos del ventanal ya nacen en el cristal (antes cortaban las caras en y 452): no hace falta ningún parche.

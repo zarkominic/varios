@@ -1,7 +1,7 @@
 // 5 · Día 5: La voz de Elías (el teléfono a las dos, «¿es usted una persona?», la risa en los dos lados, el jabón y las burbujas)
 capitulo(5, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   const NO={hora:'noche',luz:'apagado',dia:5,quejas:1}, REC=(o={})=>recepcion({...E,...NO,reloj:[2,0],...(o.cam?{}:{foco:[800,560,1380]}),...o}), TEL=(o={})=>({tel:1,...o});
-  const DES={hora:'dia',jefe:7}, COM=(o={})=>comedorH({...DES,...o,post:D=>{ if(o.cam!=='mesa')c05_haz(); o.post?.(D) }}), tieso={br:'reposo',fijo:1};
+  const DES={hora:'dia',jefe:7}, COM=(o={})=>comedorH({...DES,...o}), tieso={br:'reposo',fijo:1};
   const RING=en(0,'suena el teléfono'), BOCADO=en(3,'la muerde',.12);
 
   P(0,portadilla('Día 5','La voz de Elías',0,D=>c05_portada(D),70),[0,0,1920],[60,30,1800]);
@@ -74,8 +74,6 @@ capitulo(5, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
 const c05_med='text-anchor="middle"';
 // tacita en la mano (unidades de la figura)
 function c05_tacita(D){ D.g('translate(4 -6)',()=>{ D.v('M-13 -16H13L10 12H-10z','#efe4c9',4,4,3); D.l('M13 -10q12 2 8 12t-10 4',4); D.v(el(0,-16,13,4),'#4a2c1e',3,0,0) }) }
-// los rayos del ventanal, desde el cristal: sin esto empiezan de golpe en y 452 y cortan las caras
-function c05_haz(){ C.save(); C.globalCompositeOperation='screen'; const g=C.createLinearGradient(0,150,0,452); g.addColorStop(0,'rgba(255,240,205,0)'); g.addColorStop(1,'rgba(255,240,205,.24)'); C.fillStyle=g; for(const [a,b] of[[600,820],[850,1070],[1100,1320]]){ C.beginPath(); C.moveTo(a+159,150); C.lineTo(b+91,150); C.lineTo(b,452); C.lineTo(a,452); C.fill() } C.restore() }
 // de espaldas, riéndose con la mano delante de la boca (la mano se pierde detrás de la cabeza)
 function c05_rie(){ const [x,y,s0]=bellavista.p('elias'),s=s0??2.33,q=Math.abs(Math.sin(tt*10)),dx=3*Math.sin(tt*21),gira=-7+2*Math.sin(tt*10); return {habla:1,dx,gente:D=>{ const E=D.esc,G=D.gros; genE(D,'elias',x+dx,y,s,{chaqueta:1,gira,br:[aBr('elias',x,y,s,x-8*s,y-(214+3*q)*s,0,46),null]}); D.esc=E; D.gros=G },eliasO:{gira,br:[null,aBr('elias',x,y,s,x+47*s,y-248*s,1,1)]}} }
 function c05_ganga(D,t){ const k=sv(t,t+.3); D.g(`translate(860 ${560-60*(1-k)}) rotate(-3)`,()=>{ D.v('M-360 -420L-300 -396L-240 -420L-180 -396L-120 -420L-60 -396L0 -420L60 -396L120 -420L180 -396L240 -420L300 -396L360 -420V420H-360z','#fbf6e6',8,16,14); D.t(0,-290,64,'Mayorista de Jabones','#1f1b1d',0,c05_med); D.l('M-300 -250H300',5); D.t(-300,-160,56,'lavanda, pastilla','#1f1b1d',0); D.t(300,-160,56,'x 2.000','#1f1b1d',0,'text-anchor="end"'); D.t(-300,-70,56,'champú, garrafa','#1f1b1d',0); D.t(300,-70,56,'regalo','#1f1b1d',0,'text-anchor="end"'); D.l('M-300 0H300',5); D.t(-300,110,84,'TOTAL','#1f1b1d',0); D.t(300,110,84,'19,95 €','#b3261e',0,'text-anchor="end"'); D.t(0,330,50,'no se admiten devoluciones','#6a6a78',0,c05_med) }); if(tt>t+.75){ const s=1+.8*(1-sv(t+.75,t+.9)); D.g(`translate(1420 430) rotate(12) scale(${s})`,()=>{ D.l(el(0,0,190,190),16,R_); D.t(0,24,96,'¡GANGA!',R_,0,c05_med+' textLength="310"') }) } }
