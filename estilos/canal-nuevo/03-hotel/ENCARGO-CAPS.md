@@ -57,10 +57,16 @@ Por capítulo: planos y duración; fallos de los dibujos ajenos (qué función, 
 
 ## Avisos de quien dibujó los sitios
 - La última llave en irse es la 106 (antes, 410, 409 y 408): `ordenLlaves`. `HT.fijo(clave,fn)` guarda un fondo fijo (lento sin ella).
-- Ascensor: las mismas puertas de latón en `hotel()` y en `ascensor()`; con `ascD` se ven la cabina y su gente.
+- Ascensor: las mismas puertas de latón en `hotel()` y en `ascensorC()`; con `ascD` se ven la cabina y su gente.
 - En `hotel()` los pasillos tienen las puertas 1–6 a la izquierda y 7–10 a la derecha: `HOTEL.puerta(205)`. Quien sube la escalera va en `enEsc` con `HOTEL.sube(n,u)`.
 - En los cuartos 7–10 el tabique corta en recto los tentáculos del nudo: ningún plano se para ahí.
 - En la bañera los altos ya van encogidos; en pasillos y vestíbulo pon tú `alto:.92`/`inclina` al largo y `techo:500` al jefe.
 - Fachada con fila: para lucirla, `cam:'bus'`. En `cam:'tras'` con la fila llena los clientes tapan la puerta. En `cam:'frente'`, `cliS`/`cliY` para que no se corte la cabeza del largo.
 - `doblado` cambia de golpe de la cara de frente al cuerpo de perfil hacia `k`≈.16: tápalo con un corte, una mano o el fogonazo.
 - El armario del pasillo queda al fondo: acércate con la cámara o usa `armarioC`.
+- Los sitios, por su nombre: `recepcion fachadaH estacion pasillo ascensorC comedorH` (lugares-a) y `habitacion bano quinta telev lavanderia centralita bellavista jardin` (lugares-b). `HB.luzCli(...)` para la luz de un cliente cercano.
+- Quinta: la piedra solo sale si se pide; «todos mirando al suelo» es `cada:{leo:{my:1,cab:…}}`; de pie los cinco, con `labor:0`. Con la piedra como única luz el suelo tira a verdoso: añade algo de azul o de ámbar.
+- Estante de la lavandería: para sacar a una persona y desdoblarla, `vivo:i=>false` y `doblado` encima.
+- Jardín: con 3 o 4 clientes, no más.
+- Bellavista: Elías no enseña la cara sin `cara:1` (hasta el 15, nunca).
+- El hotel se llama Miramar; el Bellavista es el de Elías.

@@ -64,6 +64,13 @@
  [[700,420,760],()=>habitacion({num:206,cama:'cisne',lamp:1})],
  [[60,480,800],()=>lavanderia({vahoGral:1})],
  [T,()=>habitacion({cam:'cama',num:305,hora:'alba',lamp:0,cama:'revuelta',enCama:D=>doblado(D,'cartero3',960,700,2.2,{vista:'frente'})})],
+ // 52– más pruebas
+ [T,()=>habitacion({num:102,cama:'revuelta',hora:'tarde',enCama:D=>doblado(D,'gaso',...habitacion.p('cama'),{k:1})})],
+ [T,()=>habitacion({num:207,lamp:0,cama:'hecha',cortinas:.8,puerta:.4,delante:D=>{cliE(D,'largo',420,1240,2.3,{luz:1})},luces:[HB.luzCli('E','largo',420,1240,2.3)]})],
+ [[420,380,900],()=>centralita({llama:204,tapa:1})],
+ [T,()=>quinta({cam:'puerta',puerta:.5,parpa:1,gente:D=>['leo','nuria','robles'].forEach((q,i)=>{const [x,y,s]=quinta.p('escalon','puerta')(3+i*3);fig(D,q,x-60+i*60,y,s,{...POSE.andar(i*.3)})})})],
+ [T,()=>quinta({cam:'rincon',piedra:1,bombilla:0,tabla:1})],
+ [T,()=>lavanderia({cam:'mesa',hora:'dia',hotel:'bellavista',montones:0})],
 ];
 let CASO=0; window.pinta1=t=>{ CASO=Math.min(Q.length-1,Math.floor(t+1e-6)); tt=(t%1)*10; _id=0; const q=Q[CASO],z=q[0]; V=[z[0],z[1],z[2],z[2]*.5625]; C.setTransform(1,0,0,1,0,0); const k=LIENZO.width/V[2]; C.setTransform(k,0,0,k,-V[0]*k,-V[1]*k); C.save(); q[1](); C.restore(); C.save(); grano(.12); C.restore() };
 document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{ document.title='listo'; if(location.hash)pinta1(+location.hash.slice(1)) });
