@@ -61,5 +61,9 @@ Los capítulos duran de 2 a 2,7 min: de 40 a 60 planos cada uno (unos 22–25 po
 - Los falsos cayendo (`cae`), mejor de frente que de perfil; el cartero, en primer plano, desde `cae:.58`. No congeles un plano en `cae`≈.42.
 - Sentados de frente, detrás de una mesa o con `busto:1`.
 
+- `lugares-b.js` (la calle): `campeonato` y `carretera({cam:'fila'})` necesitan que algo avance (`n` creciendo; con `n` fijo la fila se congela a medio paso). `patioA({cam:'cara'})` no llueve si no pides `lluvia:1`. En el patio, los diez van apretados: para verles la cara, plano corto. La trampilla está en x 885–1035, y 772–838.
+- `carretera({cam:'jefe',frente:1})`: la sonrisa del capitán bajo el bigote es SOLO para el último plano del vídeo; en ningún otro.
+- En el corte general los dormidos se ven muy pequeños: detrás, siempre, un acercamiento.
+
 ## Qué devuelves
 Por capítulo: planos y duración; fallos de los dibujos ajenos (qué función, qué pasa); planos de los que no estás seguro. Sin notas largas.

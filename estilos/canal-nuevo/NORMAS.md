@@ -68,3 +68,10 @@
 - Ojo: la licencia de Supertonic 3 (la voz inglesa; OpenRAIL-M, anexo A, e) pide avisar de que el contenido está
   generado por máquina, sin decir dónde. En la entrega se recuerda marcar «contenido alterado o sintético» en YouTube
   Studio; la descripción del canal (`marca/LEEME.md`) conserva el aviso.
+
+## Cifras de producción del hotel, los extraterrestres (29/12/2026)
+- 46:46 de vídeo, 67.332 fotogramas, 1.280 planos, 2.801 efectos.
+- Render con 4 procesos: 110 min. Maestro: 4,05 GB. Música: 9,5 min. Mezcla de las dos pistas: 16 min.
+- Copia para el chat con `motor/comprimir.py`: CRF 33,6 → 940 kb/s, 398,6 MB. Con agentes trabajando a la vez.
+- Las dos pistas, a −14,0 LUFS; picos de −2,6 dB (es) y −2,8 dB (en).
+- El plano final se sostiene hasta el final con `m.FIN`, nunca con una hora escrita a mano: con los tiempos reales, el vídeo acababa 5 s en negro.
