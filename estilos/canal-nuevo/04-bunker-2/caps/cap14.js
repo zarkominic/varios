@@ -131,7 +131,7 @@ function c14_voz(D,k){ const w=V[2]/1920; for(let i=5;i>=0;i--){ const q=k-i*.02
 // la cadena que sube por el pozo del corte: n personas, tú el último
 function c14_cadena(D,n,u=0){ const Q=['anselmo','dama','cartero','pocero','padre'].slice(5-Math.min(5,n)), y0=1180-u*95; Q.forEach((q,i)=>{ const y=y0-420-(Q.length-1-i)*330; if(y<-20)return; fig(D,q,3560,y-5*Math.abs(Math.sin(tt*3+i)),1.55,{...POSE.escalera(tt*3.2+i*1.7),sucio:.6,lid:.2,cab:-8}) }); fig(D,'capitan',3548,y0+40,1.7,{...POSE.escalera(tt*3.2+4),...c14_U,lid:.1,my:-.7,sudor:1,m1:[24,-232],m2:[44,-236]}) }
 // de uno en uno y a gatas: el atasco
-function c14_gatas(D,t){ const u=tt-t; ['padre','cartero','dama'].forEach((q,i)=>{ const x=1900+i*440-26*u; fig(D,q,x,-46,2.33,{...POSE.gatas(u*3+i*1.4),mira:-1,sucio:.7,susto:i?1:0,lid:.15}) }) }
+function c14_gatas(D,t){ const u=tt-t; ['padre','cartero','dama'].forEach((q,i)=>{ const x=1825+i*470-26*u; gateaV(D,q,x,-46,2.33,{f:u*26/16.3+i*1.4,zan:.5,mira:-1,sucio:.7,susto:i?1:0,lid:.15}) }) }
 // cruzan el búnker de Anselmo, del agujero a la escalera
 function c14_cruzan(t){ const u=tt-t; bunkerA({mesa:'aparte',tablas:1,tubo:1,luz:'linterna',foco:[1050,700,900],cap:0,dentro:D=>fig(D,'capitan',930,1290-150*sv2(u/1.6),2.33,{...POSE.escalera(u*4),...c14_U,lid:.12,mira:1}),gente:D=>{ ['dama','cartero','pocero'].forEach((q,i)=>{ const x=1130+i*175+75*u; fig(D,q,Math.min(x,1500+i*40),1004-i*7,2.33,{...POSE.andar(u*6+i),tor:8,sucio:.7,lid:.2,susto:i===0?1:0}) }); const x=620+85*sv2(u/1.4); fig(D,'anselmo',x,1010,2.33,{...POSE.andar(x/18,u<1.4?1:.2),mira:-1,sucio:.7,lid:.25}) }}) }
 // su mesa no estaba ahí

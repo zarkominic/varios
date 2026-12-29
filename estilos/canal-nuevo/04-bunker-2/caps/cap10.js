@@ -89,7 +89,7 @@ function c10_tapa(D,L,u){ C.save(); C.beginPath(); C.rect(560,130,810,800); C.cl
 // el tablero visto desde la puerta, tumbado en la mesa
 function c10_tablero(D,j){ C.save(); C.transform(1,0,0,.32,960,826); tresRaya(D,-78,0,52,j,99); C.restore() }
 // sacándolo por el túnel (día 13 del primer vídeo)
-function c10_recuerdo(t){ const u=tt-t,x=2600-u*80; mundo({...HIST.estado[10].mundo,luz:'linterna',foco:[x+260,-250,900],gente:D=>{ fig(D,'fermin',x+550,-62,2.33,{...POSE.gatas(u*4+1),mira:-1,carbon:1,lid:.4}); gateaC(D,x,-62,2.33,{f:u*80/33,mira:-1,ropa:'camiseta',sucio:1,lid:.2}); if(u<0)D.k(0,0,1,1) },post:D=>D.brillo('M-3000 -3000H6000V2000H-3000z','#c98a4a',.12)}) }
+function c10_recuerdo(t){ const u=tt-t,x=2600-u*80; mundo({...HIST.estado[10].mundo,luz:'linterna',foco:[x+260,-250,900],gente:D=>{ gateaV(D,'fermin',x+560,-62,2.33,{f:u*80/28.7+1,mira:-1,carbon:1,lid:.4}); gateaC(D,x,-62,2.33,{f:u*80/33,mira:-1,ropa:'camiseta',sucio:1,lid:.2}); if(u<0)D.k(0,0,1,1) },post:D=>D.brillo('M-3000 -3000H6000V2000H-3000z','#c98a4a',.12)}) }
 // los refugios de la calle, en corte: todos de cemento
 function c10_refugios(D,t,a,b){ const L=[[t,170,'la señora'],[a,690,'el del pozo'],[b,1210,'todos los demás']]; trazo(D,'M110 330Q500 320 960 332T1810 326',9,D.T,t-.2,.5); for(let i=0;i<22;i++)trazo(D,`M${130+i*78} 328l${-8+i%3*6} -24`,4,D.T,t-.1,.3);
   L.forEach(([z,x,n],i)=>{ if(tt<z)return; const w=i===2?500:420; dibuja(D,z,.5,26,()=>{ D.v(`M${x} 440H${x+w}V820H${x}z`,'#c9c4b6',9,16,14); D.f(`M${x+44} 484H${x+w-44}V776H${x+44}z`,D.papel); D.l(`M${x+44} 484H${x+w-44}V776H${x+44}z`,6); D.l(`M${x+w*.42} 440V334M${x+w*.58} 440V334`,8);
