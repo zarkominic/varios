@@ -68,6 +68,11 @@ def crujido(o):
     return eco(banda(pon(L, d + .1), 160, 2400), CUARTO)
 def derrumbe(o):
     d = o.get('dur', 2.8); t = T(d); x = banda(ruido(d), 28, 160) * 4 * exp(t, 1.6) * np.clip(t / .03, 0, 1) + banda(ruido(d), 200, 2400) * exp(t, 1.9) * .7; L = [(R.uniform(0, .9) ** 1.5 * d * .6, golpe(.3) * R.uniform(.2, .8)) for _ in range(9)]; return x + pon(L, d)[:len(x)]
+def cristal(o):  # un vidrio que revienta y los trozos que caen
+    d = o.get('dur', 1.8); t = T(d); L = [(0, golpe(.2)[:N(.5)] * .5)]
+    for i in range(int(46 * d)):
+        q = R.uniform(.08, .32); u = T(q); f = R.uniform(2100, 7600); L.append((R.uniform(0, 1) ** 2.2 * (d - .35), (np.sin(2 * np.pi * f * u) + .5 * np.sin(2 * np.pi * f * 1.47 * u) + .3 * np.sin(2 * np.pi * f * 2.09 * u)) * exp(u, R.uniform(14, 40)) * R.uniform(.08, .5)))
+    x = banda(ruido(d), 2500, 11000) * exp(t, 11) * .9 + banda(ruido(d), 900, 3200) * exp(t, 24) * .8; return eco(x + pon(L, d)[:len(x)], CUARTO[:3])
 def latido(o):
     n = int(o.get('n', 3)); L = []
     for i in range(n):
@@ -92,7 +97,7 @@ def respira(o):
 def lluviaB(o):
     d = o.get('dur', 5.); l = o.get('lejos', 0); x = banda(ruido(d), 900, 7000) * .5 + banda(ruido(d), 200, 900) * .3; L = [(R.uniform(0, d - .05), np.sin(2 * np.pi * R.uniform(700, 2400) * T(.03)) * exp(T(.03), 130) * R.uniform(.1, .5)) for _ in range(int(d * 40))]; return banda((x + pon(L, d)[:len(x)]) * env(d, .5, .6), None, 9000 - 8300 * l)
 MIAS = dict(golpes3=(golpes3, 'pico', .72), cucharon=(cucharon, 'pico', .5), manivela=(manivela, -32, 0), sirena=(sirena, -29, 0), retumbo=(retumbo, -25, 0), agua=(agua, -32, 0), gota=(gota, -31, .1), metal=(metal, -31, .1), roce=(roce, -31, 0), tiza=(tiza, -33, -.15), pala=(pala, -29, 0), tierra=(tierra, -31, 0),
-            crujido=(crujido, -29, 0), derrumbe=(derrumbe, -22, 0), latido=(latido, -28, 0), tos=(tos, -25, .2), risa=(risa, -28, .25), radio=(radio, -34, .1), rueda=(rueda, -30, -.1), raya=(raya, -34, 0), respira=(respira, -33, 0), lluvia=(lluviaB, -34, 0))
+            crujido=(crujido, -29, 0), derrumbe=(derrumbe, -22, 0), latido=(latido, -28, 0), cristal=(cristal, -24, .1), tos=(tos, -25, .2), risa=(risa, -28, .25), radio=(radio, -34, .1), rueda=(rueda, -30, -.1), raya=(raya, -34, 0), respira=(respira, -33, 0), lluvia=(lluviaB, -34, 0))
 def nivel(x, r, o):
     _, v, _p = MIAS[r]
     if v == 'pico': return x / np.max(np.abs(x)) * _p * (1 - .45 * o.get('lejos', 0)) * o.get('g', 1)

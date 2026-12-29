@@ -31,7 +31,7 @@ capitulo(15, m=>{ const {P,E,en,tras,ini,fin,S,R}=m, d=CASA.dibuja, NE='#1f1b1d'
   { const t=en(0,'treinta ladrillos y'); P(t,()=>{ const u=tt-t; ladrillosC({ladr:Math.round(30*c01(u/.95)),panes:Math.round(40*c01((u-.85)/1.1)),tapa:sv(t+2,t+2.8)}) },[120,120,1680],[200,190,1500]); [0,.25,.5,.75].forEach(x=>S(t+x,'toc')); S(t+2.1,'roce',{dur:.6}) }
   { const t=en(0,'son un horno que'); P(t,hoja(D=>c15_hornoTrineo(D,t)),[60,30,1800],[60,30,1800]); S(t+.1,'roce',{dur:1.4}); S(t+.5,'risa',{lejos:1}) }
   // ── p1 · los muebles ──
-  { const t=en(1,'Para calentarlos',-.05); P(t,()=>H({...TAR,lena:1,fila:FI0,gente:D=>{ const q=sv(t+.9,t+1.4); pn(D,610,-6,{lid:.2,cab:li(2,17,q),mx:.3,my:.6,m1:al(610,-6,556,-300),m2:al(610,-6,690,-290),ceja:-6}) }}),[300,-740,1240],[380,-690,1130]); S(t+.4,'respira',{dur:1}) }
+  { const t=en(1,'Para calentarlos',-.05); P(t,()=>H({...TAR,lena:1,fila:FI0,gente:D=>{ const q=sv(t+.9,t+1.4); pn(D,610,-6,{lid:.2,cab:li(2,17,q),mx:.3,my:.6,m1:al(610,-6,556,-300),m2:al(610,-6,690,-290),ceja:-6}) }}),[200,-800,1450],[270,-790,1410]); S(t+.4,'respira',{dur:1}) }
   { const t=en(1,'como el de las'); P(t,hoja(D=>c15_visperas(D,t)),[60,30,1800],[120,60,1680]); S(t,'papel'); S(t+.4,'rafaga') }
   { const t=en(1,'desde que anochece'); P(t,()=>{ const h=18.3+9.7*sv(t+.1,t+2.6); relojC({que:'cocina',hora:[Math.floor(h)%12,(h%1)*60]}) },[200,60,1520],[330,110,1280]); [.2,.6,1,1.4,1.8,2.2].forEach(x=>S(t+x,'tic')) }
   { const t=en(1,'y queda un atado',-.05); P(t,()=>lenaC({n:1}),[60,40,1800],[300,320,1340]); S(t+.5,'viento',{dur:1.2,lejos:1}) }
