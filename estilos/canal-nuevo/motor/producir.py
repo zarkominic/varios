@@ -35,7 +35,7 @@ def trozos():
         T += [(n, a + (z - a) * i // k, a + (z - a) * (i + 1) // k) for i in range(k)]
     return T
 def render():
-    C = B + '/clips-v'; os.makedirs(C, exist_ok=True); T = trozos(); t0 = time.time(); motor = max(os.path.getmtime(f) for f in glob.glob(A + '/*.js') + [D + '/datos.js']); hechos = [0]
+    C = B + '/clips-v'; os.makedirs(C, exist_ok=True); T = trozos(); t0 = time.time(); motor = max(os.path.getmtime(f) for f in glob.glob(A + '/*.js') + glob.glob(D + '/*.js')); hechos = [0]
     def f(x):
         n, a, z = x; s = f'{C}/{a:06d}-{z:06d}.mp4'
         if not (os.path.exists(s) and os.path.getmtime(s) > max(motor, os.path.getmtime(f'{D}/caps/cap{n:02d}.js'))):
