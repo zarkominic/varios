@@ -66,7 +66,7 @@ Los capítulos duran de 2 a 2,7 min: de 40 a 60 planos cada uno (unos 22–25 po
 - En el corte general los dormidos se ven muy pequeños: detrás, siempre, un acercamiento.
 
 - `entrada`: la luz de la rendija se pinta por encima de `gente` (con alguien delante de la puerta, `rendija:0`); `quien:null` pinta al capitán (para la silla vacía, `cuartoG({cam:'fila',silla:null})`); `corteS:1` desde el principio del plano. `cuartoG({cam:'mio'})` trae `detras:'pocero'` (pon `detras:0` si no toca). `cucharonR`: encima de las rodillas es `k`≈0. `calleM({cam:'hombro'})` siempre pinta al padre.
-- Cuenta los planos: como mucho 60 por capítulo y ninguno de menos de 0,8 s salvo que sea un golpe a propósito. Efectos: 8–14 por minuto; si dudas, quita `tic`, `golpecito` y `crujido`. Los tiempos son provisionales: la voz de verdad suele durar algo más.
+- Cuenta los planos: como mucho 60 por capítulo y ninguno de menos de 0,8 s salvo que sea un golpe a propósito. Efectos: unos 35 por minuto (la medida de la primera parte), sin apilar dos en el mismo instante; si dudas, quita `tic`, `golpecito` y `crujido`. Los tiempos son provisionales: la voz de verdad suele durar algo más.
 
 ## Qué devuelves
 Por capítulo: planos y duración; fallos de los dibujos ajenos (qué función, qué pasa); planos de los que no estás seguro. Sin notas largas.
