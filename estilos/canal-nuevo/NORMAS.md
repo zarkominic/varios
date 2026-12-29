@@ -60,3 +60,11 @@
 - Render con 4 procesos: 109 min. Maestro: 3,8 GB.
 - Copia para el chat con `motor/comprimir.py` (HEVC por trozos, calidad constante): CRF 33,2 → 1.069 kb/s, 403 MB y
   1 h 40 min. Las dos pasadas sobre el maestro entero iban a tardar unas 4 h. El límite del chat son 419 MB.
+
+## Descripciones (el usuario, 29/12/2026, desde el hotel)
+
+- No llevan la línea «La narración está hecha con voces sintéticas (IA). Guion, dibujos y animación propios.» ni su
+  versión inglesa («The narration is AI-generated…»).
+- Ojo: la licencia de Supertonic 3 (la voz inglesa; OpenRAIL-M, anexo A, e) pide avisar de que el contenido está
+  generado por máquina, sin decir dónde. En la entrega se recuerda marcar «contenido alterado o sintético» en YouTube
+  Studio; la descripción del canal (`marca/LEEME.md`) conserva el aviso.

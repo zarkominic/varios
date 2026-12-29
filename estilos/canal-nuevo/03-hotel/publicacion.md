@@ -33,7 +33,6 @@ CAPÍTULOS
 43:08 Día 30: Cinco estrellas
 
 Es una historia de ficción: el hotel, los personajes y los clientes son inventados.
-La narración está hecha con voces sintéticas (IA). Guion, dibujos y animación propios.
 
 #extraterrestres #supervivencia #historias
 
@@ -64,7 +63,6 @@ CHAPTERS
 43:08 Day 30: Five Stars
 
 This is fiction: the hotel, the characters and the guests are made up.
-The narration is AI-generated (synthetic voices). Original script, drawings and animation.
 
 #aliens #survival #storytime
 
