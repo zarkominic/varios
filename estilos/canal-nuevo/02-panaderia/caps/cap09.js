@@ -1,6 +1,6 @@
 // 9 · Día 10: La última de la fila (el recuento cantado y el vaho)
 capitulo(9, m=>{ const {P,E,en,tras,ini,fin,S,R}=m; const F={ropa:'capas',frio:.27};
-  const VE=['vera',{quieta:1,helado:.55,lid:.42}], FV=[...E.fila,VE], CAN=en(1,'Los cuentas'), SOL=en(4,'El sol sale'), FA=[...E.fila,['vera',{quieta:1,helado:.2,lid:.32}]];
+  const VE=['vera',{quieta:1,helado:.55,lid:.42}], FV=[...E.fila,VE], CAN=en(1,'Los cuentas'), SOL=en(4,'El sol sale'), PL=[...E.fila.map(q=>Array.isArray(q)?q[0]:q),'vera'], FA=[...E.fila,['vera',{quieta:1,helado:.2,lid:.32}]];
   const H=(o={})=>casa({...E,escarcha:.8,reloj:tt<CAN?[10,40]:tt<ini(2)?[11,20]:tt<ini(3)?[11,35]:[12,5],fila:tt<ini(2)?E.fila:FV,...o}), pan=(D,x,o={},y=-8)=>fig(D,'panadero',x,y,2.33,{...F,...o}), mb=(x,X,Y,mi=1,y=-8)=>aMano('panadero',x,y,2.33,X,Y,mi);
   const PF=(o={})=>plaza({fila:E.fila,hora:'dia',vahito:0,...o});
   P(0,portadilla('Día 10','La última de la fila',0,D=>c09_zapatos(D),110),[0,0,1920],[60,30,1800]);
@@ -37,9 +37,9 @@ capitulo(9, m=>{ const {P,E,en,tras,ini,fin,S,R}=m; const F={ropa:'capas',frio:.
   { const t=en(2,'No la reconoces'); P(t,hoja(D=>c09_madre(D,t,en(2,'aunque con ese'))),[60,30,1800],[260,90,1460]); S(t,'papel'); S(en(2,'aunque con ese',.3),'pop') }
   { const t=en(2,'Ayer no estaba'); P(t,()=>H({hora:'tarde',fila:E.fila}),[-3830,-760,1160],[-3810,-750,1130]); S(t+.1,'whoosh') }
   { const t=en(2,'Repasas si ayer'); P(t,()=>H({hornoP:.9,fuego:0,brasas:0,pala:1,gente:D=>pan(D,850,{mira:-1,lid:.22,tor:24,cab:16,m1:mb(850,520,-250,-1),m2:mb(850,760,-330,-1),mx:.6})}),[120,-820,1100],[180,-760,920]); S(t+.5,'metal'); S(t+1.2,'roce',{dur:.4}) }
-  { const t=en(2,'así que por ahí'); P(t,()=>PF({fila:11,roja:1}),[0,0,1920],[330,300,1300]); S(t+.4,'viento',{dur:2,lejos:1}) }
+  { const t=en(2,'así que por ahí'); P(t,()=>PF({fila:PL,roja:1}),[0,0,1920],[330,300,1300]); S(t+.4,'viento',{dur:2,lejos:1}) }
   // ── p3 · la espera
-  { const t=en(3,'Acercas la silla'); P(t,()=>H({gente:D=>{ const k=sv(t+.05,t+.9), x=li(620,235,k); c09_silla(D,x+60,-8); pan(D,x+235,{...POSE.andar(-k*7,.6*(1-k)),mira:-1,lid:.25,tor:10,m1:mb(x+235,x+140,-404,-1),m2:mb(x+235,x+140,-396,-1)}) }}),[-330,-800,1400],[-280,-770,1330]); S(t,'roce',{dur:.9}) }
+  { const t=en(3,'Acercas la silla'); P(t,()=>H({gente:D=>{ const k=sv(t+.05,t+.9), x=li(620,235,k); pan(D,x+235,{...POSE.andar(-k*7,.6*(1-k)),mira:-1,lid:.25,tor:10,m1:mb(x+235,x+118,-500,-1),m2:mb(x+235,x+118,-490,-1)}); c09_silla(D,x+10,-8) }}),[-330,-800,1400],[-280,-770,1330]); S(t,'roce',{dur:.9}) }
   { const t=en(3,'Pones una mano'); P(t,()=>c09_vidrio({t,lid:.2,mx:.1,manos:sv(t+.15,t+.95),limpia:sv(t+.8,t+1.6)}),[100,40,1720],[250,110,1420]); S(t+.5,'toc'); S(t+.8,'toc') }
   { const t=en(3,'y te dedicas'); P(t,()=>c09_vera({t,ang:-.75,tubo:1}),[60,40,1800],[300,150,1330]); S(t+.4,'viento',{dur:2.4,lejos:1}) }
   { const t=en(3,'que es un trabajo'); P(t,()=>c09_ojos(t),[60,40,1800],[190,110,1540]); S(t+.3,'latido',{n:2}); S(t+1.5,'gota') }
@@ -50,7 +50,7 @@ capitulo(9, m=>{ const {P,E,en,tras,ini,fin,S,R}=m; const F={ropa:'capas',frio:.
   { const t=en(3,'el médico de'); P(t,()=>radioP({on:1,dial:.62,luz:'dia'}),[60,30,1800],[220,90,1460]); S(t,'radio',{dur:2}) }
   // ── p4 · el sol y el vaho
   { const t=SOL; P(t,()=>c09_tejados(t),[60,60,1800],[180,100,1560]); S(t+.3,'brillo'); S(t+.6,'pajaros') }
-  { const t=en(4,'y le da a la'); P(t,()=>PF({fila:11,roja:1,hora:'alba',sol:sv(t-.2,t+1.2)}),[0,0,1920],[130,150,1640]); S(t,'whoosh') }
+  { const t=en(4,'y le da a la'); P(t,()=>PF({fila:PL,roja:1,hora:'alba',sol:sv(t-.2,t+1.2)}),[0,0,1920],[130,150,1640]); S(t,'whoosh') }
   { const t=en(4,'y la escarcha'), z=en(4,'abrigos'); P(t,()=>casa({...E,hora:'alba',escarcha:.9,fila:FA,post:D=>c09_chispas(D,t)}),[-1060,-880,1360],[-2300,-860,1360],{lin:1}); [.2,.6,1,1.4,1.8].forEach(x=>S(t+x,'brillo')) }
   { const t=en(4,'Y entonces lo'); P(t,()=>c09_vidrio({t,hora:'alba',lid:li(.3,.02,sv(t+.25,t+.4)),susto:tt>t+.3,mx:.1,manos:1,limpia:1,cerca:1}),[330,130,1260],[440,190,1040]); S(t+.35,'latido',{n:1}) }
   const v1=en(4,'aparece una'), v2=en(4,'aparece otra');
@@ -61,12 +61,12 @@ capitulo(9, m=>{ const {P,E,en,tras,ini,fin,S,R}=m; const F={ropa:'capas',frio:.
   { const t=en(4,'y a las hermanas'); P(t,()=>c09_limpio('merce1',t),[120,40,1640],[180,70,1540]); S(t,'tic') }
   { const t=en(4,'y delante de ellos'); P(t,()=>casa({...E,hora:'alba',escarcha:.9,fila:FA,post:D=>c09_chispas(D,t-9)}),[-880,-720,860],[-1560,-740,860],{lin:1}); S(t+.3,'viento',{dur:1.6,lejos:1}) }
   { const t=en(4,'porque los muertos'); P(t,()=>c09_vidrio({t,hora:'alba',lid:.05,mx:.1,my:.05,manos:1,limpia:1,susto:.4,nube:t+.45}),[300,120,1320],[360,160,1200]); S(t+.4,'respira',{dur:1.4}) }
-  { const t=fin(4,.15); P(t,()=>PF({fila:11,roja:1,hora:'alba',sol:1,vahito:1,vahitoU:c01((tt-t-.05)/1.7)}),[780,540,860],[800,590,760]); S(t,'respira',{dur:1.2,lejos:1}) } });
+  { const t=fin(4,.15); P(t,()=>PF({fila:PL,roja:1,hora:'alba',sol:1,vahito:1,vahitoU:c01((tt-t-.05)/3)}),[780,540,860],[800,590,760]); S(t,'respira',{dur:1.2,lejos:1}) } });
 
 // ── dibujos propios ──
 // diez pares de zapatos y uno pequeño
 function c09_zapatos(D){ D.l('M150 930H1800',7); const c=['#7a4a6a','#2f3f66','#3a3038','#6a4a30','#3f6f4f','#3f6f4f','#7a5232','#3f7f86','#6a5a40']; c.forEach((q,i)=>{ const x=1720-i*150; D.v(`M${x-40} 610Q${x-54} 760 ${x-46} 868H${x+44}Q${x+52} 760 ${x+36} 610z`,q,5,9,6); for(const s of[-1,1])D.v(`M${x+s*22-22} 926q-4 -48 18 -50q14 2 22 22q24 4 26 28z`,'#3a3034',4,4,4) }); D.v('M330 700Q306 830 312 900H424Q430 820 404 700z','#8d9098',5,9,6); for(const s of[-1,1])D.v(`M${368+s*20-14} 926q-2 -26 10 -28q10 2 16 12q14 2 16 16z`,'#7a4a30',4,3,3); trazo(D,'M260 640Q366 560 470 640Q520 800 470 960Q366 1010 262 950Q214 800 268 632',8,R_,1.5,.4) }
-function c09_nota(D){ D.g('rotate(62) translate(6 -4)',()=>{ D.v('M-34 -22L34 -26L36 20L-32 24z','#f4e6c0',3.6,3,3); D.g('scale(-1 1)',()=>D.t(-28,8,22,'tiene frío','#2a2630',-3)) }) }
+function c09_nota(D){ D.g('rotate(62) translate(4 -25)',()=>{ D.v('M-34 -22L34 -26L36 20L-32 24z','#f4e6c0',3.6,3,3); D.g('scale(-1 1)',()=>D.t(-28,8,22,'tiene frío','#2a2630',-3)) }) }
 // casas, nieve y cielo, para los planos de cerca de la plaza
 function c09_fondo(D,h='dia',sol){ const A=h==='alba'; C.fillStyle=A?grad(0,-160,0,900,[[0,'#7f7ab4'],[.45,'#e8a69a'],[.8,'#ffd9a4']]):grad(0,-160,0,900,[[0,'#7fa6dc'],[1,'#dfeaf6']]); C.fillRect(-200,-200,2320,1500);
   if(sol){ const [x,y,r]=sol; for(const [q,a] of[[3.4,.14],[2.3,.2],[1.5,.34]])D.brillo(el(x,y,r*q,r*q),'#fff0c0',a); D.k(x,y,r,r,'#fff6d8') }
@@ -76,7 +76,7 @@ function c09_fondo(D,h='dia',sol){ const A=h==='alba'; C.fillStyle=A?grad(0,-160
 const pc09=(a,b,k)=>{ const f=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),x=f(a),y=f(b); return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*k).toString(16).padStart(2,'0')).join('') };
 const c09_copos=(n=30,a=1)=>{ for(let i=0;i<n;i++){ const u=(tt*(.11+i%4*.03)+i*.173)%1; C.save(); C.globalAlpha=a; C.fillStyle='#fff'; C.beginPath(); C.arc(((i*311)%1980)-30+sn(1,i)*18,-60+u*1200,4+i%3*2,0,7); C.fill(); C.restore() } };
 // la postal: foto de la plaza, sello y saludo
-function c09_postal(D,t){ foto(D,960,520,1240,740,-3,t-.05,D=>{ D.g('translate(-660 -390) scale(.688)',()=>{ const v=V; V=[0,0,1920,1080]; plaza({hora:'dia',fila:10,vahito:0,nieve:.6}); V=v }); D.t(-530,-190,120,'Saludos desde la plaza','#ffffff',-3); D.t(-534,-194,120,'Saludos desde la plaza','#b3261e',-3) }); if(tt>t+.45){ const k=sv(t+.45,t+.6); D.g(`translate(1440 760) rotate(9) scale(${li(1.5,1,k)})`,()=>{ D.l(el(0,0,104,104),7,'#35507a'); D.l(el(0,0,78,78),4,'#35507a'); D.t(0,-8,44,'DÍA 10','#35507a',0,'anchor="middle"'); D.t(0,34,34,'−26 °C','#35507a',0,'anchor="middle"'); D.l('M110 -40q40 -20 80 0t80 0M110 0q40 -20 80 0t80 0M110 40q40 -20 80 0t80 0',5,'#35507a') }) } }
+function c09_postal(D,t){ foto(D,960,520,1240,740,-3,t-.05,D=>{ D.g('translate(-660 -390) scale(.688)',()=>{ const v=V; V=[0,0,1920,1080]; plaza({hora:'dia',fila:10,vahito:0,nieve:.6}); V=v }); D.t(-530,-190,120,'Saludos desde la plaza','#ffffff',-3); D.t(-534,-194,120,'Saludos desde la plaza','#b3261e',-3) }); if(tt>t+.45){ const k=sv(t+.45,t+.6); D.g(`translate(500 800) rotate(-9) scale(${li(1.4,.9,k)})`,()=>{ D.l(el(0,0,104,104),7,'#35507a'); D.l(el(0,0,78,78),4,'#35507a'); D.t(0,-8,44,'DÍA 10','#35507a',0,'anchor="middle"'); D.t(0,34,34,'−26 °C','#35507a',0,'anchor="middle"'); D.l('M110 -40q40 -20 80 0t80 0M110 0q40 -20 80 0t80 0M110 40q40 -20 80 0t80 0',5,'#35507a') }) } }
 // destellos sueltos de escarcha en el mundo de la casa
 function c09_brillos(D,L,t){ L.forEach(([x,y],i)=>{ const k=Math.max(0,Math.sin(tt*2.6+i*1.9)); c09_estrella(D,x,y,34*k,.9*k) }) }
 function c09_estrella(D,x,y,r,a=1){ if(r<2)return; D.brillo(`M${x} ${y-r}Q${x+r*.12} ${y-r*.12} ${x+r} ${y}Q${x+r*.12} ${y+r*.12} ${x} ${y+r}Q${x-r*.12} ${y+r*.12} ${x-r} ${y}Q${x-r*.12} ${y-r*.12} ${x} ${y-r}z`,'#ffffff',a) }
@@ -132,7 +132,7 @@ function c09_ficha(D,t,a,b){ D.l('M120 960H1800',6); dibuja(D,t-.3,.7,40,()=>{ v
 // ni a tu madre
 function c09_madre(D,t,z){ foto(D,860,500,760,800,-3,t-.05,D=>{ D.f('M-900 -900H900V900H-900z','#d8b27a'); for(let i=0;i<8;i++)D.l(`M${-330+i*96} -500V500`,3,'#b98a58'); for(let i=0;i<6;i++)for(let j=0;j<4;j++)D.k(-300+i*120+(j%2)*50,-330+j*190,9,9,'#c48a5a'); D.v('M-460 300H460V500H-460z','#7a4a30',6,0,10); vecF(D,'elvira',0,760,4,{lid:.3,boca:'risa',tinte:2,caram:0,monedero:0}); const k=sv(z+.2,z+.4),y=li(-640,-96,k); if(k>0)D.g(`translate(0 ${y})`,()=>{ D.v(el(0,-214,42,40),'#c9382e',7,8,8); D.v('M-168 40Q-176 -190 0 -196Q176 -190 168 40z','#c9382e',8,18,14); for(let i=-3;i<4;i++)D.l(`M${i*44} -180Q${i*50} -80 ${i*48} 0`,5,'#8a2420'); D.v('M-182 0H182V74H-182z','#d9483c',8,10,10); for(let i=0;i<8;i++)D.l(`M${-156+i*44} 6v62`,5,'#8a2420') }) }); escribe(D,1330,470,150,'mamá',D.T,-4,t+.3,.3); escribe(D,1330,640,130,'¿mamá?',R_,-4,z+.7,.3) }
 // la silla
-function c09_silla(D,x,y){ D.g(`translate(${x} ${y})`,()=>{ D.l('M-66 -196L-78 0M62 -196L74 0',17); D.l('M-66 -196L-78 0M62 -196L74 0',8,'#a8763f'); D.v('M54 -196L66 -430H90L80 -196z','#a8763f',6,6,6); D.v('M44 -424H104V-392H44z','#b98654',5,5,5); D.v('M-84 -214H92V-190H-84z','#b98654',6,6,6); D.l('M-72 -92H68',9) }) }
+function c09_silla(D,x,y){ D.g(`translate(${x} ${y}) scale(1.25)`,()=>{ D.l('M-66 -196L-78 0M62 -196L74 0',17); D.l('M-66 -196L-78 0M62 -196L74 0',8,'#a8763f'); D.v('M54 -196L66 -430H90L80 -196z','#a8763f',6,6,6); D.v('M44 -424H104V-392H44z','#b98654',5,5,5); D.v('M-84 -214H92V-190H-84z','#b98654',6,6,6); D.l('M-72 -92H68',9) }) }
 // las cuentas de estos días, corregidas
 function c09_tachones(D,t,a){ escribe(D,230,190,104,'recuento',D.T,-2,t-.3,.3); [['día 7',11],['día 8',11],['día 9',11]].forEach(([m,n],i)=>{ const y=340+i*150,z=t+.1+i*.4; escribe(D,240,y,92,m,'#38507a',-1,t-.2+i*.1,.2); escribe(D,520,y,100,''+n,D.T,-1,t-.1+i*.1,.2); trazo(D,`M500 ${y-30}L630 ${y-40}`,10,R_,z+.4,.12); escribe(D,680,y,100,'¿12?',R_,-3,z+.55,.2) }); if(tt>a-1){ D.l('M1010 880H1850',6); dibuja(D,a-.3,.5,30,()=>fig(D,'alcalde',1610,876,2.05,{helado:.6,mira:-1,lid:.2})); [[1090,'4.º'],[1260,'9.º'],[1400,'10.º']].forEach(([x,m],i)=>escribe(D,x-30,970,72,m,i?'#8a8490':R_,-1,a+.1*(2-i),.2)); trazo(D,'M1540 420Q1480 330 1430 430M1430 430Q1360 330 1290 430M1290 430Q1200 300 1110 430M1110 430l40 -14M1110 430l-6 -42',9,R_,a+.1,.7) } }
 // carámbanos en la visera de su gorra
