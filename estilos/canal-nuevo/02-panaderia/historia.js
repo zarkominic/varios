@@ -11,6 +11,6 @@
       16:f({frase:3,lena:0,muebles:0,escap:'tablas',puerta:1,tranca:0,pAtras:1,harina:.3,tomas:{helado:1,palma:1},amontonados:1,filaX:-240,fila:fila(F12)}), 17:f({}), 18:f({deshielo:1,hora:'alba',luz:'fuego',escarcha:0,muebles:0,fuego:1,humo:1,fila:fila(F12,0),tomas:null}) },
     // R(t0,t1,'SITIO',leña,muertos,deshielo): las que no se pasan, no salen
     etiquetas(D,r,pin){ let x=1900; const p=(w,ic,n,v)=>{ if(v==null)return; x-=w+14; pin(x,w,ic,n,v) };
-      p(286,(x,y)=>{ D.l(`M${x-19} ${y-17}V${y+19}H${x+19}V${y-17}z`,4); D.f(`M${x-19} ${y-17}h38v12h-38z`,'#b3261e'); D.l(`M${x-10} ${y-24}v12M${x+10} ${y-24}v12`,5); D.k(x,y+8,7,7,'#6f9fae') },'DESHIELO',r.de);
-      p(290,(x,y)=>{ D.v(`M${x-15} ${y+22}V${y-8}q0 -20 15 -20t15 20V${y+22}z`,'#8fa3a0',3.6,4,4); D.l(`M${x-7} ${y-6}h4M${x+3} ${y-6}h5M${x-6} ${y+4}h12`,3) },'MUERTOS',r.la);
-      p(236,(x,y)=>{ for(const [a,b] of[[-10,8],[11,8],[0,-9]]){ D.v(el(x+a,y+b,12,12),'#a8763f',3.6,3,3); D.l(el(x+a,y+b,5,5),2) } },'LEÑA',r.ag) } } }
+      p(r.de>9?352:322,(x,y)=>{ D.l(`M${x-19} ${y-17}V${y+19}H${x+19}V${y-17}z`,4); D.f(`M${x-19} ${y-17}h38v12h-38z`,'#b3261e'); D.l(`M${x-10} ${y-24}v12M${x+10} ${y-24}v12`,5); D.k(x,y+8,7,7,'#6f9fae') },'DESHIELO',r.de);
+      p(String(r.la).length>3?392:r.la>9?338:304,(x,y)=>{ D.v(`M${x-15} ${y+22}V${y-8}q0 -20 15 -20t15 20V${y+22}z`,'#8fa3a0',3.6,4,4); D.l(`M${x-7} ${y-6}h4M${x+3} ${y-6}h5M${x-6} ${y+4}h12`,3) },'MUERTOS',r.la);
+      p(r.ag>9?250:226,(x,y)=>{ for(const [a,b] of[[-10,8],[11,8],[0,-9]]){ D.v(el(x+a,y+b,12,12),'#a8763f',3.6,3,3); D.l(el(x+a,y+b,5,5),2) } },'LEÑA',r.ag) } } }
