@@ -513,7 +513,7 @@ const paqueteF=(D,q,o)=>{ const Q=PERFIL[q],F=Q.fr,P=pielDe(o,Q),co=cara({...o,d
         // la raya de la plancha: dos dobleces y el vuelto
         for(const x of[-40,40]){ D.brillo(`M${x} -120V-10`,'#170b2b',.3,2.4); D.brillo(`M${x+2.4} -120V-10`,'#ffffff',.34,2) } D.brillo('M-70 -21Q0 -16 70 -21V-8H-70z','#170b2b',.22) }); D.l('M-63 -21Q0 -16 63 -21',2.4); D.l(PACA,6.2); D.l('M-60 -101L-47 -114M60 -101L47 -114',2.4) } });
   // la cabeza, encima, como quien ha encontrado la postura
-  const cz=(F.hd??0)+(q==='leo'?2:0); D.brillo(el(3,-88,46,34),'#170b2b',.3); D.g(`translate(0 ${n1(-59+cz-re*1.3)}) rotate(${n1((o.gira??5)+re*.6)})`,()=>{ F.cab(D,co,W,P,0); if(o.ronca)pompa(D,7,-14,Q.fase) }); if(o.ronca)zetas(D,48,-128);
+  const cz=(F.hd??0)+(q==='leo'?2:0); D.clip(PACA,()=>D.brillo(el(11,-80,37,33),'#170b2b',.26)); D.g(`translate(0 ${n1(-59+cz-re*1.3)}) rotate(${n1((o.gira??5)+re*.6)})`,()=>{ F.cab(D,co,W,P,0); if(o.ronca)pompa(D,7,-14,Q.fase) }); if(o.ronca)zetas(D,48,-128);
   if(o.pinza){ pinzaR(D,63,-36,88); if(o.pinza!==1)etiqueta(D,72,-32,String(o.pinza),-3) } };
 const paqueteC=(D,q,o)=>{ const Q=PERFIL[q],F=Q.fr,P=pielDe(o,Q),co=cara({...o,dormido:1},Q,P),W=Q.viste(co,P); co._W=W; const B=W.b1??W.b,re=(sn(1.7,Q.fase??0)+1)*.5,t=W.tela??F.tela,bajo=W.regazo??W.pant,man=B.manga??W.col;
   const tira=(y,h,c,tl,lado)=>{ const d=lado>0?`M-54 ${n1(y-h)}H60Q64 ${n1(y-h/2)} 60 ${n1(y)}H-54Q-65 ${n1(y)} -65 ${n1(y-h/2)}Q-65 ${n1(y-h)} -54 ${n1(y-h)}z`:`M54 ${n1(y-h)}H-60Q-64 ${n1(y-h/2)} -60 ${n1(y)}H54Q65 ${n1(y)} 65 ${n1(y-h/2)}Q65 ${n1(y-h)} 54 ${n1(y-h)}z`; D.v(d,c,5,4,3); if(tl){D.clip(d,()=>tl(D));D.l(d,5)} D.l(lado>0?`M-50 ${n1(y-h/2)}H60`:`M50 ${n1(y-h/2)}H-60`,2) };
