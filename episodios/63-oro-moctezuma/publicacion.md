@@ -10,9 +10,9 @@
 
 **Publicado el 28/12/2026** (subido con el Chrome del usuario), los tres en público:
 - vídeo: https://youtu.be/zUssBzAX3PY · Short 1: https://youtu.be/bbNQvZHPtow · Short 2: https://youtu.be/YMipnrEXYm8 (los dos enlazados al largo);
-- en español, en los tres: título, descripción y pista de audio;
-- **falta:** los subtítulos EN y ES de los tres (el editor de YouTube no carga el vídeo con la pantalla del Mac bloqueada y lee el archivo como
-  vacío; se repite con la pantalla desbloqueada) y las miniaturas de los Shorts, que se ponen desde el móvil.
+- en los tres: título, descripción, pista de audio en español y subtítulos EN y ES con tiempos (29/12/2026);
+- **falta:** las miniaturas de los Shorts, que se ponen desde el móvil.
+- Nota para otra vez: el editor de subtítulos de YouTube solo carga con la pantalla del Mac desbloqueada.
 
 ## Títulos
 
