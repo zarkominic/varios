@@ -57,7 +57,7 @@ capitulo(1, m=>{ const {P,E,en,tras,ini,fin,S,R}=m, RO={ropa:'camiseta',sucio:1}
   { const t=en(3,'y la verdad',-.05); P(t,()=>cara({lid:.3,mx:-.2,my:li(0,.9,sv(t+.6,t+.9)),gira:li(0,-6,sv(t+.6,t+.9))}),[400,130,1140],[440,170,1060]); S(t+.7,'roce',{dur:.3}) }
   { const t=en(3,'y que en esta',-.05); P(t,()=>CA(),[400,320,1200],[500,350,1000]); S(t+.4,'pajaros',{dur:1.4,g:.5}); S(t+1.6,'risa',{lejos:.6,g:.7}) }
   // ── p4 · las tres y diez
-  { const t=ini(4,-.4), z=en(4,'diez',-.05); P(t,()=>relojLata({hora:[3,tt<z?9:9+sv(z,z+.12)],luz:'nada',foco:[960,470,900]}),[330,100,1260],[470,180,980],{fundido:.35}); S(t+.3,'tic'); S(t+.8,'tic'); S(z,'toc'); S(z+.7,'tic'); R(t+.5,t+4.2,'TU COCINA',10) }
+  { const t=ini(4,-.4), z=en(4,'diez',-.05); P(t,()=>relojCasa({fondo:'azulejo',hora:[3,tt<z?9:9+sv(z,z+.12)],luz:'nada',foco:[960,470,900]}),[330,100,1260],[470,180,980],{fundido:.35}); S(t+.3,'tic'); S(t+.8,'tic'); S(z,'toc'); S(z+.7,'tic'); R(t+.5,t+4.2,'TU COCINA',10) }
   { const t=en(4,'te despiertas solo',-.05); P(t,()=>K({cap:{ojos:sv(t+.35,t+.5)},reloj:[3,10]}),[40,430,1200],[60,480,1080]); S(t+.4,'respira',{dur:.6}) }
   { const t=en(4,'y te quedas',-.05); P(t,()=>K({reloj:[3,10]}),[30,40,1880],[90,110,1720]); S(t+.3,'tic',{g:.6}); S(t+1.3,'tic',{g:.6}); S(t+2.3,'tic',{g:.6}) }
   { const t=en(4,'Llegan tres',-.05), g=[0,1,2].map(i=>t+.25+i*.42); P(t,()=>K({reloj:[3,10],golpes:g,golpesX:1290,golpesY:1005,golpesE:1.1}),[620,430,1200],[620,430,1200]); S(g[0],'golpes3',{n:3,paso:.42,lejos:.6}); g.forEach(x=>S(x,'retumbo',{dur:.3,g:.4})) }

@@ -43,7 +43,7 @@ capitulo(11, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   // ── p3 · la última noche
   { const t=en(3,'La última noche',-.1); P(t,()=>corte({...W,cielo:'noche',luz:'vela',cuarto:[null,null,null,null,null,null,null,null,null]}),[6300,-3750,4800],[7000,-3300,3500]); R(t+.2,en(3,'Han vuelto',-.1),'LA FAMILIA',10,5); S(t+.2,'viento',{dur:2,g:.4}) }
   { const t=en(3,'porque hay que',-.05); P(t,()=>mesaG({cam:'frente',hora:'noche',turno:0,miran:1,sonrie:1,foco:[960,520,1100,'#ffd9a0',.75]}),[60,140,1780],[230,210,1460]); S(t+.4,'latido',{n:2}) }
-  { const t=en(3,'Han vuelto a',-.05); P(t,()=>listaG({k:1,hoy:''}),[160,120,1500],[470,480,1000]); S(t+.5,'papel') }
+  { const t=en(3,'Han vuelto a',-.05); P(t,()=>listaG({k:1,hoy:'',previas:['el cartero','Fermín']}),[160,120,1500],[470,480,1000]); S(t+.5,'papel') }
   { const t=en(3,'Ya no les hace',-.05); P(t,()=>mesaG({cam:'frente',hora:'noche',turno:0,miran:1,sonrie:1-k_(t,.5,.75),cada:{padre:{grieta:.25}},foco:[1300,540,900,'#ffd9a0',.8]}),[980,280,860],[1090,330,760]); S(t+.55,'boom',{g:.35}) }
   { const t=en(3,'Se acuestan los',-.05); P(t,()=>N({llama:1-k_(t,.9,1.2)}),[-60,60,1840],[500,170,900]); S(t+.95,'whoosh',{g:.4}) }
   { const t=en(3,'a la madre en',-.05); P(t,()=>N(),[-60,190,840],[1010,190,840]); S(t+.2,'whoosh',{g:.35}) }
@@ -52,7 +52,7 @@ capitulo(11, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(3,'Le dices que está',-.05); P(t,hoja(D=>c11_ovejas(D,t)),[60,30,1800],[110,60,1700]); S(t+.2,'lapiz'); [.6,1.2].forEach(x=>S(t+x,'pop',{g:.4})) }
   { const t=en(3,'y que son muchísimas',-.05); P(t,()=>c11_rebano(t),[260,130,1400],[60,20,1800]); S(t+.4,'latido',{n:3}) }
   // ── p4 · el ruidito
-  { const t=en(4,'A las tres y diez',-.35); P(t,()=>relojLata({hora:[3,10],suena:0,luz:'luna'}),[480,180,1100],[620,250,760]); [.1,.9].forEach(x=>S(t+x,'tic')) }
+  { const t=en(4,'A las tres y diez',-.35); P(t,()=>relojCasa({fondo:'papel',hora:[3,10],suena:0,luz:'luna'}),[480,180,1100],[620,250,760]); [.1,.9].forEach(x=>S(t+x,'tic')) }
   { const t=en(4,'llaman debajo',-.05), g=[.1,.55,1].map(x=>t+x); P(t,()=>corte({...W,cielo:'noche',luz:'nada',cuarto:['nina','nino','falDama','madre','falPocero','falCartero','falPadre','falFermin','capitan'],golpesH:[8900,-1300,g.map(x=>x-1.15),8900,1100]}),[6900,-3000,3700],[7250,-2700,3000]); S(g[0],'golpes3',{n:3,paso:.45}) }
   { const t=en(4,'y nadie contesta',-.05); P(t,()=>N({capOjos:1}),[840,170,860],[880,190,780]); S(t+.5,'latido',{n:1}) }
   { const t=en(4,'Tú estás mirando',-.05), z=en(4,'A tu lado',-.05); P(t,()=>{ const q=k_(z,.3,.5); c11_almohada({lid:.05-.05*q,my:-.5*(1-q),mx:-q,susto:q>.5?1:0}) },[330,110,1260],[540,250,840]); S(t+.4,'respira',{dur:1.2,g:.5}); S(z+.4,'latido',{n:1}) }
