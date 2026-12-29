@@ -16,7 +16,37 @@ function mirilla(D,cx,cy,w,h){ const x=cx-w/2,y=cy-h/2,R=rr(x,y,w,h,70);
   C.globalCompositeOperation='multiply'; const s=C.createLinearGradient(0,y,0,y+h); s.addColorStop(0,'#6a4a66'); s.addColorStop(.22,'#fff'); s.addColorStop(.85,'#fff'); s.addColorStop(1,'#a9728a'); C.fillStyle=s; C.fillRect(x,y,w,h); C.restore();
   D.l(R,18) }
 function rayas(cx,y,h,w,g){ for(let i=0;i<4;i++){const x=cx+(i-1.5)*g; raya(`M${x-6+i*3} ${y}Q${x+9} ${y+h*.5} ${x-3} ${y+h}`,w,'#ffd84a')} raya(`M${cx-g*2.15} ${y+h*.8}Q${cx} ${y+h*.42} ${cx+g*2.15} ${y+h*.14}`,w,'#ff5a3c') }
-window.pinta1=t=>{ tt=1.2; _id=0; C.setTransform(1,0,0,1,0,0); V=[0,0,1920,1080]; const k=LIENZO.width/1920; C.setTransform(k,0,0,k,0,0); const D=Pintor('color'); D.gros=1; D.esc=1; puerta(D,0,1920); const cx=960;
+// ── banner: 2560×1440 (ESC=1.3333). t = 1 con el nombre · 2 sin texto. Teléfono: solo x 380–1540, y 381–699; ordenador: todo el ancho de esa franja; tele: entero
+const TIPOS={ persona:{piel:'#cf9468',nariz:'#b8674a',luz:['#ff9d3c','#ffc261','#e8772e']}, zombi:{piel:'#8fa86a',nariz:'#6b8450',luz:['#5f7a3a','#a9c25a','#4c6a34']}, alien:{piel:'#9a93c4',nariz:null,luz:['#2fb7a6','#8ff0d0','#1f8f8c']} };
+function miron(D,cx,cy,s,q){ const T=TIPOS[q]; C.save(); C.translate(cx,cy); C.scale(s,s); const w=690,h=370,x=-w/2,y=-h/2,R=rr(x,y,w,h,70);
+  D.v(rr(x-46,y-46,w+92,h+92,104),'#77829a',18,-16,-14); for(const [a,b] of[[x-6,y-6],[x+w+6,y-6],[x-6,y+h+6],[x+w+6,y+h+6]])D.k(a,b,14,14,'#39415a');
+  C.save(); C.clip(new Path2D(R)); C.fillStyle=grad(0,y,0,y+h,T.luz.map((c,i)=>[i/2,c])); C.fillRect(x,y,w,h);
+  if(q==='alien'){ D.v(`M-300 ${y+h+60}Q-392 ${y-10} -150 ${y-70}Q0 ${y-110} 150 ${y-70}Q392 ${y-10} 300 ${y+h+60}z`,T.piel,16,-18,8);
+    for(const m of[-1,1]){ D.v(`M${m*44} 74Q${m*20} -20 ${m*120} -78Q${m*262} -132 ${m*268} -30Q${m*262} 92 ${m*130} 112Q${m*70} 116 ${m*44} 74z`,'#17121f',14,0,0); D.k(m*150+36,-34,30,22,'#fff'); D.k(m*150-8,34,13,10,'#8ff0d0') } D.l('M-16 128l4 16M16 128l-4 16',9,'#4a4470') }
+  else { D.v(`M-316 ${y+h+60}V${y+70}Q-306 ${y-80} 0 ${y-84}Q306 ${y-80} 316 ${y+70}V${y+h+60}z`,T.piel,16,-18,8);
+    if(q==='persona'){ ojoG(D,-134,22,124); ojoG(D,134,22,124); D.l('M-262 -92Q-190 -140 -64 -152M64 -152Q190 -140 262 -92',30,'#2a1a1e'); D.v('M280 -62q-42 64 0 82q42 -18 0 -82z','#a9d6e6',12,4,4) }
+    else { const o=(a,b,r,px,py)=>{ D.k(a,b,r+8,r+8,'#1a141c'); D.k(a,b,r-7,r-7,'#eef0c4'); D.l(`M${a-r*.8} ${b+r*.2}l${r*.34} ${-r*.1}M${a+r*.82} ${b-r*.2}l${-r*.3} ${r*.16}M${a+r*.2} ${b+r*.84}l${-r*.06} ${-r*.3}`,6,'#c4574a'); D.k(a+px,b+py,r*.24,r*.26,'#1a141c') };
+      o(-134,20,128,22,26); o(136,34,96,-30,-22); D.v('M30 -46Q136 -108 244 -40L240 14Q136 -34 34 12z',T.piel,12,-6,4); D.l('M-262 -112Q-170 -150 -58 -122',28,'#3d4a2c'); D.l('M70 -128L236 -96',28,'#3d4a2c'); D.l('M196 -168l44 34M214 -172l-14 26M238 -156l-14 26',8,'#4c5c34') }
+    D.v('M-34 40Q-86 170 0 190Q86 170 34 40Q0 10 -34 40z',T.nariz,14,-10,8) }
+  C.globalCompositeOperation='multiply'; const g=C.createLinearGradient(0,y,0,y+h); g.addColorStop(0,'#6a4a66'); g.addColorStop(.22,'#fff'); g.addColorStop(.85,'#fff'); g.addColorStop(1,'#a9728a'); C.fillStyle=g; C.fillRect(x,y,w,h); C.restore(); D.l(R,20); C.restore() }
+function tablon(D,cx,cy,w,h,g,c='#a9713f'){ C.save(); C.translate(cx,cy); C.rotate(g*Math.PI/180); const a=w/2,b=h/2; C.save(); C.globalAlpha=.4; C.fillStyle='#0d0a14'; C.fill(new Path2D(`M${-a+10} ${-b+22}H${a+14}V${b+24}H${-a+8}z`)); C.restore();
+  D.v(`M${-a} ${-b+6}L${-a+14} ${-b}H${a-8}L${a} ${-b+h*.3}L${a-12} ${-b+h*.55}L${a} ${b}H${-a+8}L${-a-6} ${b-h*.35}z`,c,11,-8,-10); const r=rnd(Math.round(w+cx+cy)); C.save(); C.globalAlpha=.5; for(let i=0;i<Math.round(w*h/9000);i++){const x=-a+40+r()*(w-190),y=-b+16+r()*(h-32),l=50+r()*90; D.l(`M${x} ${y}q${l*.5} ${(r()-.5)*9} ${l} 0`,4,'#6e4424')} C.restore();
+  for(const m of[-1,1])for(const v of h>150?[-1,1]:[0]){ D.k(m*(a-34),v*(b-34),12,12,'#2a2230'); D.k(m*(a-34)-3,v*(b-34)-4,4,4,'#cfd4de') } C.restore() }
+function lataB(D,x,y,c,e){ D.v(`M${x-46} ${y-112}V${y}Q${x} ${y+16} ${x+46} ${y}V${y-112}z`,'#aeb4bd',10,-10,0); D.v(`M${x-46} ${y-92}V${y-20}Q${x} ${y-4} ${x+46} ${y-20}V${y-92}Q${x} ${y-76} ${x-46} ${y-92}z`,c,8,-10,0); D.v(`M${x-46} ${y-112}a46 14 0 1 0 92 0a46 14 0 1 0 -92 0z`,'#d6dae0',8,0,0); if(e)D.k(x,y-48,17,17,'#fbf3dc') }
+const letra=(x,y,q,s,g,c)=>{ C.save(); C.translate(x,y); C.rotate(g*Math.PI/180); C.textAlign='center'; C.font=`700 ${s}px Cav`; C.lineJoin='round'; C.strokeStyle='#120d14'; C.lineWidth=s*.2; C.strokeText(q,0,0); C.fillStyle=c; C.fillText(q,0,0); C.lineWidth=s*.024; C.strokeStyle=c; C.strokeText(q,0,0); C.restore() };
+function banner(D,texto){ puerta(D,0,1920); for(const x of[352,1568]){ D.l(`M${x} -20V1100`,16); D.l(`M${x} -20V1100`,7,'#6b7690'); for(let y=30;y<1080;y+=104){D.k(x-34,y,9,9,'#2a2f47');D.k(x+34,y,9,9,'#2a2f47')} }
+  // arriba, solo en la tele: el cable, la bombilla y los días tachados
+  for(const [x,y] of[[190,120],[590,120],[1330,120],[1740,120]])rayas(x,y,130,24,56);
+  tablon(D,520,322,1000,84,-3.2,'#8f5d34'); tablon(D,1420,318,980,84,2.6,'#9b683a'); D.l('M960 -20V96',9); D.v('M932 92h56v46h-56z','#3a3f4c',9,-6,0); D.k(960,186,54,58,'#120d14'); D.k(960,186,45,49,'#ffe9a8');
+  tablon(D,480,768,1060,84,2.4,'#9b683a'); tablon(D,1450,770,1000,84,-2.8,'#8f5d34');
+  // abajo, solo en la tele: el estante con lo que queda
+  D.v('M-30 1010H1950V1046H-30z','#7a4e2c',11,0,-8); [[150,'#c2503a',1],[262,'#4f7f6a',0],[374,'#d99a3a',1],[640,'#4f7f6a',1],[752,'#c2503a',0],[1130,'#d99a3a',0],[1242,'#c2503a',1],[1500,'#4f7f6a',1],[1612,'#d99a3a',0],[1724,'#c2503a',1]].forEach(q=>lataB(D,q[0],1008,q[1],q[2]));
+  miron(D,178,540,.43,'zombi'); miron(D,1742,540,.43,'alien');
+  if(texto){ miron(D,556,540,.42,'persona'); tablon(D,1138,540,784,250,-1.2,'#b57a45'); letra(1128,556,'QUE NO ENTREN',110,-1.6,'#ffd84a'); letra(1130,628,'Historias de supervivencia, día a día',50,-1.2,'#fff6df') }
+  else { miron(D,960,540,.6,'persona'); rayas(546,456,168,30,66); rayas(1374,456,168,30,66) }
+  C.save(); C.globalCompositeOperation='screen'; let g=C.createRadialGradient(960,186,30,960,186,900); g.addColorStop(0,'rgba(255,200,110,.42)'); g.addColorStop(.35,'rgba(255,180,90,.14)'); g.addColorStop(1,'rgba(255,180,90,0)'); C.fillStyle=g; C.fillRect(0,0,1920,1080); C.restore();
+  C.save(); C.globalCompositeOperation='multiply'; g=C.createRadialGradient(960,500,560,960,520,1240); g.addColorStop(0,'#fff'); g.addColorStop(1,'#4a4068'); C.fillStyle=g; C.fillRect(0,0,1920,1080); C.restore(); grano(.08) }
+window.pinta1=t=>{ tt=1.2; _id=0; C.setTransform(1,0,0,1,0,0); V=[0,0,1920,1080]; const k=LIENZO.width/1920; C.setTransform(k,0,0,k,0,0); const D=Pintor('color'); D.gros=1; D.esc=1; if(t>=1)return banner(D,t<2); puerta(D,0,1920); const cx=960;
   mirilla(D,cx,410,690,370); rayas(cx,718,216,40,96);
   C.save(); C.globalCompositeOperation='screen'; const g=C.createRadialGradient(cx,400,60,cx,400,640); g.addColorStop(0,'rgba(255,180,90,.20)'); g.addColorStop(1,'rgba(255,180,90,0)'); C.fillStyle=g; C.fillRect(0,0,1920,1080); C.restore();
   C.save(); C.globalCompositeOperation='multiply'; const h=C.createRadialGradient(cx,500,360,cx,540,640); h.addColorStop(0,'#fff'); h.addColorStop(1,'#4a4068'); C.fillStyle=h; C.fillRect(0,0,1920,1080); C.restore(); grano(.08) };
