@@ -20,7 +20,6 @@ capitulo(16, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(0,'si don Ernesto',-.05); P(t,()=>placaC({t:'Ernesto',donde:'pecho',k:1}),[260,110,1460],[620,300,900]); S(t+.9,'latido',{n:1}) }
   // ── p1 · «Es del hotel»
   { const t=en(1,'Nadie contesta',-.05); P(t,()=>LAV({gente:D=>{ gen(D,'nuria',620,1330,3.2,{ropa:'camareros',animo:['pena',.4],mx:li(.7,-.7,sv(t+.4,t+.8)),my:.3}); gen(D,'ivan',1010,1330,3.2,{ropa:'camareros',animo:['pena',.4],mx:li(-.7,.6,sv(t+.6,t+1)),my:.2}); gen(D,'carmen',1390,1330,3.2,{ropa:'cocinera',animo:['pena',.5],mx:-.3,my:.7}) }}),[260,230,1400],[380,260,1300]); S(t+.7,'gota') }
-  { const t=en(1,'Tú piensas',-.05); P(t,()=>LAV({gente:D=>yoF(D,960,1560,4.6,{animo:['cansado',.4],mx:.35,my:-.6,boca:'seria'})}),[430,130,1060],[500,170,920]) }
   { const t=en(1,'en tres años',-.05); P(t,hoja(D=>c16_anos(D,t)),[60,30,1800],[140,80,1660]); S(t,'papel'); [.1,.6,1.1].forEach(x=>S(t+x,'sello',{g:.6})) }
   { const t=en(1,'y en la vez',-.05); P(t,hoja(D=>c16_paraguas(D,t)),[80,40,1760],[190,120,1520]); S(t,'papel'); S(t+1,'raya',{dur:.4}); S(t+2.1,'golpecito') }
   { const t=en(1,'Y luego piensas',-.05), z=en(1,'para siempre',-.1); P(t,()=>c16_repisa(t,0),[500,130,980],[330,60,1300]); S(t+.3,'viento',{dur:2.4,g:.6}); S(t+1.9,'cristal',{g:.3});
@@ -69,7 +68,7 @@ capitulo(16, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   // ── p4 · la cortina
   { const t=en(4,'Metes las toallas',-.05); P(t,()=>c16_mete(t,0),[120,60,1680],[180,90,1560]); [.1,.5,1.1].forEach(x=>S(t+x,'golpecito',{g:.7})) }
   { const t=en(4,'metes la bolsa',-.05); P(t,()=>c16_mete(t,1),[330,170,1260],[380,210,1160]); S(t+.35,'golpecito'); S(t+.95,'metal',{g:.4}) }
-  { const t=en(4,'cierras',-.05); P(t,()=>maletaC({donde:'bano',quien:'goma',dentro:'cisne',reloj:1,k:li(.86,.36,Math.pow(c01((tt-t-.06)/.26),1.5)),tiembla:tt>t+.32&&tt<t+.5?1:0}),[160,90,1600],[200,110,1520]); S(t+.32,'boom',{g:.7}); S(t+.42,'cerrojo') }
+  { const t=en(4,'cierras',-.4); P(t,()=>maletaC({donde:'bano',quien:'goma',dentro:'cisne',reloj:1,k:li(.86,.36,Math.pow(c01((tt-t-.06)/.26),1.5)),tiembla:tt>t+.32&&tt<t+.5?1:0}),[160,90,1600],[200,110,1520]); S(t+.32,'boom',{g:.7}); S(t+.42,'cerrojo') }
   { const t=en(4,'y no da tiempo',-.05); P(t,()=>B({cliente:0,luces:[{x:800,y:560,r:620,c:'255,206,140',k:.8,halo:.08},{x:0,y:700,r:300,c:'255,196,110',k:.6,halo:.3}],delante:D=>yoF(D,900,1640,4.4,{...G1,susto:1,fijo:1,sudor:1,mx:-1,my:.1,gira:-6})}),[330,180,1140],[430,240,940]); S(t+.8,'cerrojo',{g:.7}) }
   const CON={silueta:D=>c16_sil(D)}, LUZ=(o={})=>B({lamp:1,cliente:0,cortina:1,mueve:.12,gotea:1,...CON,...o});
   const JD=(D,x,o={})=>cliP(D,'jefe',x,1046,1.72,{br:'reposo',techo:470,cara:'sospecha',...o});
@@ -80,7 +79,7 @@ capitulo(16, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
     P(z,()=>c16_detras(z,{}),[500,440,960],[420,120,1110]); S(z+.4,'respira',{dur:1}) }
   { const t=en(4,'«Una fuga»',-.05); P(t,()=>LUZ({delante:D=>yoF(D,960,1610,4.5,{...G1,sonrie:1,habla:tt<t+.75?1:0,susto:.5,sudor:1,fijo:1,mx:-.7,my:-.15,gira:3,cejaY:3,br:[[78,60],[102,60]]})}),[420,130,1080],[520,190,880]); S(t+.1,'gota') }
   { const t=en(4,'y señalas',-.05); P(t,()=>LUZ({cliente:0,gente:D=>{ JD(D,330,{mira:[.8,.1]}); yo(D,560,1046,1.85,{...G1,sonrie:1,susto:.5,sudor:1,m1:[li(60,112,sv(t,t+.25)),li(-120,-196,sv(t,t+.25))],mano1:'senala',m2:[20,-120],mx:-.4}) }}),[60,60,1640],[150,100,1480]); S(t+.2,'whoosh',{g:.4}); S(t+.7,'gota') }
-  { const t=en(4,'que gotea',-.05); P(t,()=>grifoC({gota:1}),[330,220,1240],[430,300,1060]); S(t+.3,'gota') }
+  { const t=en(4,'que gotea',-.45); P(t,()=>grifoC({gota:1}),[330,220,1240],[430,300,1060]); S(t+.3,'gota') }
   { const t=en(4,'porque tú',-.05); P(t,()=>grifoC({gota:1,afloja:1,quien:'goma',k:c01((tt-t)/1.4)}),[140,40,1640],[200,70,1500]); S(t+.4,'crujido',{dur:.4}); S(t+.9,'agua',{dur:.6,g:.5}) }
   const JC=(D,o={})=>cli(D,'jefe',960,1740,3.5,{br:'reposo',techo:500,cara:'sospecha',...o}), JL=[HB.luzCli('F','jefe',960,1740,3.5)];
   { const t=en(4,'Él mira',-.05); P(t,()=>LUZ({luces:JL,delante:D=>JC(D,{mira:[li(0,.95,sv(t+.1,t+.35)),li(0,.5,sv(t+.1,t+.35))],boca:0})}),[430,30,1060],[470,50,980]); S(t+.2,'tic') }

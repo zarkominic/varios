@@ -14,12 +14,13 @@ for a, b in (('voz-en.wav', 'voz-en-0.wav'), ('voz-es.wav', 'voz-es-0.wav'), ('l
     if not os.path.exists(f'{B}/{b}'): shutil.copy(f'{B}/{a}', f'{B}/{b}')
 L = json.load(open(B + '/linea-0.json')); X = {}
 for l in ('es', 'en'): X[l], SR = sf.read(f'{B}/voz-{l}-0.wav')
-ORA = re.compile(r'[.!?…]+[»"”’)]*$'); GAP, GAPP, MAXP, PARR = .28, .4, 1.5, G['pausas'].get('parrafo', .45) + .1
+ABR = re.compile(r'(^|\W)(Mr|Mrs|Ms|Dr|St|Sr|Sra)\.$'); ORA = re.compile(r'[.!?…]+[»"”’)]*$'); GAP, GAPP, MAXP, PARR = .28, .4, 1.5, G['pausas'].get('parrafo', .45) + .1
 oid = {l: [(nor(w['p']), w['i'], w['f']) for w in L['palabras'][l]] for l in X}
 def oraciones(w):
     S, s = [], 0
     for i, q in enumerate(w):
-        if ORA.search(q[0]) or i == len(w) - 1: S.append((s, i + 1)); s = i + 1
+        # «Mr.» no acaba la oración, ni «…?» si sigue en minúscula («he asks»)
+        if i == len(w) - 1 or (ORA.search(q[0]) and not ABR.search(q[0]) and not w[i + 1][0].lstrip('«"“¿¡(')[:1].islower()): S.append((s, i + 1)); s = i + 1
     return S
 def callado(a, b):   # centro del silencio más largo entre a y b en el inglés; None si no hay 0,1 s
     x = X['en']; m = np.arange(a, b, .01); r = np.array([np.sqrt(np.mean(x[int(t * SR):int(t * SR) + int(.01 * SR)] ** 2) + 1e-12) for t in m]) < .004; mej, i = (0, 0), 0
