@@ -2,14 +2,7 @@
 <script>escala(1); const N0=[0,0,1920], Q=[
  [()=>{ const D=Pintor('color'); C.fillStyle='#a08a6c'; C.fillRect(-200,-200,2400,1500); ['puno','lata','tapa','pinza','palma','dedo','rasca','cuenco','abierta'].forEach((p,i)=>{const x=300+(i%5)*370,y=230+Math.floor(i/5)*480;manoP(D,x,y,0,.95,{agarra:p,ropa:['faena','capas','camisa','trineo','vera','veraJ','elvira','cartero','tomas'][i],la:320})}) }],
  [()=>{ const D=Pintor('color'); C.fillStyle='#a08a6c'; C.fillRect(-200,-200,2400,1500); manoP(D,300,220,0,1,{agarra:'cuenco',ropa:'vera',s:1}); manoP(D,860,220,0,1,{agarra:'cuenco',cierra:1,ropa:'capas',noche:1}); manoP(D,1500,220,0,1,{agarra:'lata',ropa:'faena',mordida:1,raya:.4,frio:.5}); window.pzPrueba(D) }],
- [()=>huellasC({pie:.5})],[()=>huellasC({pie:1})],[()=>ventanillaC({quien:'vera',moneda:1})],[()=>ventanillaC({quien:'mano',cierra:1})],[()=>termoC({de:-4,k:.6})],
- [()=>amasaC({k:.17,n:12})],[()=>amasaC({k:.33,n:20,ropa:'camisa',mordida:1,raya:1})],[()=>amasaC({k:.1,quien:'vera',n:4})],
- [()=>envuelveC({k:0})],[()=>envuelveC({k:.3})],[()=>envuelveC({k:.55})],[()=>envuelveC({k:.7})],[()=>envuelveC({k:.92,quien:'noche'})],[()=>envuelveC({k:1})],
- [()=>monederoC({k:0})],[()=>monederoC({k:.4})],[()=>monederoC({k:1})],
- [()=>relojC({})],[()=>relojC({tenso:1,hora:[12,5]})],[()=>relojC({que:'cocina'})],
- [()=>lenaC({n:50})],[()=>lenaC({n:20})],[()=>lenaC({n:3,k:.5})],[()=>lenaC({n:1})],
- [()=>ladrillosC({k:.3})],[()=>ladrillosC({k:.6})],[()=>ladrillosC({k:.8})],[()=>ladrillosC({k:1})],
- [()=>papelitoC({k:0})],[()=>papelitoC({k:.6})],[()=>papelitoC({k:1})],
+ [()=>palmaC({})],[()=>goteoC({k:.4})],[()=>ventanillaC({quien:'vera'}),[500,330,900]],[()=>termoC({donde:'masa'})],[()=>termoC({donde:'frente'})],[()=>medidorC({quien:'tu'})],[()=>medidorC({})],[()=>monedaC({donde:'diente'})],[()=>brazoC({raya:.45,k:.5,lapiz:0})],[()=>termoC({})],[()=>papelitoC({ropa:'trineo',guante:1,frio:0})],[()=>monederoC({k:.7})],
 ];
 // un cuadro: pinta1(i,t) · una hoja: hoja([i…], columnas, ancho) → jpg en base64
 const cuadro=(i,t)=>{ tt=t??i*1.37+3;_id=0; const q=Q[i],c=q[1]??N0; V=[c[0],c[1],c[2],c[2]*.5625]; C.setTransform(1,0,0,1,0,0); const k=LIENZO.width/V[2]; C.setTransform(k,0,0,k,-V[0]*k,-V[1]*k); C.fillStyle='#f0f'; C.fillRect(V[0],V[1],V[2],V[3]); C.save(); q[0](); C.restore(); grano(.12) };
