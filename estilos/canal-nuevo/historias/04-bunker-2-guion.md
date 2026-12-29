@@ -1,6 +1,6 @@
 # Rescaté a mi vecino del búnker. No era él (16 días) · Guion entero (español, voz principal)
 
-**Estado:** v1, 29/12/2026, pendiente de que el usuario lo apruebe. Historia aprobada («Ok con esta segunda parte») y falso Fermín elegido: versión B, «La cara prestada» (`04-bunker-2/falso-fermin.jpg`). Cada párrafo es una toma de voz.
+**Estado:** v1, APROBADO por el usuario el 29/12/2026, con su música («Apruebo.»). Historia aprobada («Ok con esta segunda parte») y falso Fermín elegido: versión B, «La cara prestada» (`04-bunker-2/falso-fermin.jpg`). Cada párrafo es una toma de voz.
 **La regla:** cada noche se llevan abajo al que duerme solo, y otro sube en su lugar con su cara puesta.
 **En pantalla:** ARRIBA (siempre 10, hasta la lluvia: 15) y ABAJO (1, 2, 3, 4, 5). Son diez y no doce como decía la sinopsis: diez se cuentan en la calle de la primera parte (capitán, Fermín, señora del perro, el del pozo, cartero y familia de cinco).
 **Quién cae y cuándo:** el vecino (Anselmo), día 8 · el cartero, noche del 15 · la señora del perro, noche del 16 · el del pozo, noche del 18 · el padre, noche del 19.
