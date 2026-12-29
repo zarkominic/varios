@@ -52,6 +52,9 @@ def gota(o):
     t = T(.22); f = 620 + 900 * (t / .22) ** 1.5; return eco(np.sin(2 * np.pi * np.cumsum(f) / SR) * exp(t, 26) * np.clip(t / .004, 0, 1), ((.06, .35), (.13, .22), (.22, .12)), .5)
 def metal(o):
     t = T(.6); k = o.get('tono', R.uniform(.9, 1.15)); return eco(sum(np.sin(2 * np.pi * h * k * t) * exp(t, q) * g for h, q, g in ((880, 14, .5), (1725, 18, .45), (2610, 24, .3), (4120, 34, .2))) + banda(ruido(.6), 2000, 8000) * exp(t, 180) * .5, CUARTO[:3])
+def lata(o):  # una lata hueca que toca otra: más fina, más aguda y más corta que «metal»
+    r = np.random.default_rng(int(o.get('n', 0)) + 23); t = T(.42); f0 = r.uniform(760, 980); x = sum(a * np.sin(2 * np.pi * f0 * k * t + r.uniform(0, 6)) * np.exp(-t * d) for k, a, d in ((1, .8, 26), (1.83, .7, 19), (2.94, .5, 24), (4.27, .3, 34)))
+    c = r.normal(size=len(t)) * np.exp(-t * 190) * .5; return eco((x + c) * np.clip(t / .0012, 0, 1), CUARTO, .35)
 def roce(o):
     d = o.get('dur', 2.); t = T(d); f = o.get('ritmo', 2.6); a = np.abs(np.sin(np.pi * f * t)) ** .7; return (banda(ruido(d), 1300, 5200) * .8 + banda(ruido(d), 300, 900) * .6) * (.15 + .85 * a) * (1 + .5 * banda(ruido(d), None, 60) * 6) * env(d, .04, .12)
 def tiza(o):
@@ -96,7 +99,7 @@ def respira(o):
     d = o.get('dur', 2.4); t = T(d); return banda(ruido(d), 350, 2200) * np.sin(np.pi * np.clip(t / (d * .42), 0, 1)) ** 2 + banda(ruido(d), 250, 1300) * np.sin(np.pi * np.clip((t - d * .5) / (d * .5), 0, 1)) ** 2
 def lluviaB(o):
     d = o.get('dur', 5.); l = o.get('lejos', 0); x = banda(ruido(d), 900, 7000) * .5 + banda(ruido(d), 200, 900) * .3; L = [(R.uniform(0, d - .05), np.sin(2 * np.pi * R.uniform(700, 2400) * T(.03)) * exp(T(.03), 130) * R.uniform(.1, .5)) for _ in range(int(d * 40))]; return banda((x + pon(L, d)[:len(x)]) * env(d, .5, .6), None, 9000 - 8300 * l)
-MIAS = dict(golpes3=(golpes3, 'pico', .72), cucharon=(cucharon, 'pico', .5), manivela=(manivela, -32, 0), sirena=(sirena, -29, 0), retumbo=(retumbo, -25, 0), agua=(agua, -32, 0), gota=(gota, -31, .1), metal=(metal, -31, .1), roce=(roce, -31, 0), tiza=(tiza, -33, -.15), pala=(pala, -29, 0), tierra=(tierra, -31, 0),
+MIAS = dict(golpes3=(golpes3, 'pico', .72), cucharon=(cucharon, 'pico', .5), manivela=(manivela, -32, 0), sirena=(sirena, -29, 0), retumbo=(retumbo, -25, 0), agua=(agua, -32, 0), gota=(gota, -31, .1), metal=(metal, -31, .1), lata=(lata, -32, .1), roce=(roce, -31, 0), tiza=(tiza, -33, -.15), pala=(pala, -29, 0), tierra=(tierra, -31, 0),
             crujido=(crujido, -29, 0), derrumbe=(derrumbe, -22, 0), latido=(latido, -28, 0), cristal=(cristal, -24, .1), tos=(tos, -25, .2), risa=(risa, -28, .25), radio=(radio, -34, .1), rueda=(rueda, -30, -.1), raya=(raya, -34, 0), respira=(respira, -33, 0), lluvia=(lluviaB, -34, 0))
 def nivel(x, r, o):
     _, v, _p = MIAS[r]
