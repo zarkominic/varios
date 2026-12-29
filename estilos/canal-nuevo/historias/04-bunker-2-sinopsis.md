@@ -1,6 +1,6 @@
 # El búnker, segunda parte: ese no es Fermín · Sinopsis v2 (29/12/2026)
 
-**Estado:** propuesta, sin aprobar. La v1 (un gigante escondido bajo la calle, commit anterior) la rechazó el usuario: «algo más de terror suspenso».
+**Estado:** historia aprobada por el usuario el 29/12/2026 («Ok con esta segunda parte»); falta enseñar al falso Fermín y el guion. La v1 (un gigante escondido bajo la calle, commit anterior) la rechazó el usuario: «algo más de terror suspenso».
 **La regla (una frase, en el primer minuto):** cada noche se llevan abajo al que duerme solo, y otro sube en su lugar.
 **En pantalla:** ARRIBA (siempre doce) y ABAJO (uno, dos, tres…). Nada más.
 **Días:** del 14 al 30. **Protagonista:** el capitán.

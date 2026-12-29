@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Cav;font-weight:700;src:url(../motor/vendor/caveat-latin-700-normal.woff2)}body{margin:0}</style><canvas id="c"></canvas><script src="../motor/vendor/rough.js"></script><script src="../motor/motor.js"></script><script src="../motor/figuras.js"></script><script src="../motor/personajes.js"></script><script src="../motor/viejo-bunker.js"></script><script src="../motor/viejo-dia1.js"></script><script src="falso.js"></script>
+<script>
+window.hoja=(esc)=>{ escala(esc); tt=1; C.setTransform(esc,0,0,esc,0,0); V=[0,0,1920,1080]; const D=Pintor('color'); D.gros=.6; D.f('M0 0H1920V1080H0z','#ece1c8');
+ const Q=[['A','Sin terminar'],['B','La cara prestada'],['C','La boca']], W=580,H=430;
+ Q.forEach(([v,n],i)=>[0,1].forEach(j=>{ const x=50+i*620,y=96+j*(H+36); C.save(); C.beginPath(); C.rect(x,y,W,H); C.clip();
+   D.f(`M${x} ${y}h${W}v${H}h${-W}z`,j?'#3b4a58':'#7a5b3f'); if(j){ const r=rnd(5+i); for(let k=0;k<46;k++){const a=x+r()*(W+60),b=y+r()*H;D.brillo(`M${a} ${b}l-9 44`,'#c9d8e0',.32,2)} } else for(let k=0;k<7;k++)D.l(`M${x+k*88+10} ${y}V${y+H}`,4,'#4d3624');
+   D.esc=.62; D.g(`translate(${x+W/2} ${y+(j?1262:1105)}) scale(${j?4.75:3.75})`,()=>falso(D,v,j,{gira:j?-4:0,somA:-3,sinSom:j})); D.esc=1;
+   const V0=V; V=[x,y,W,H]; if(j)luz([[0,'#dfe8ee'],[.45,'#a9b9c4'],[1,'#1c2634']],x+W/2-40,y+170,440); else luz([[0,'#ffe6b0'],[.42,'#c98a4a'],[1,'#120a12']],x+W/2,y+H+10,470); V=V0; C.restore(); D.l(`M${x} ${y}h${W}v${H}h${-W}z`,5);
+   if(!j)D.t(x+W/2,74,62,`${v} · ${n}`,D.T,0,'text-anchor="middle"') }));
+ D.t(960,1052,46,'Arriba, como lo ve el capitán. Abajo, cuando la lluvia le lava la cara.',D.T,0,'text-anchor="middle"'); grano(.1) };
+document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{document.title='listo'});</script>
