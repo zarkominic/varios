@@ -44,3 +44,12 @@ Los capítulos son largos (2–2,8 min): de 35 a 50 planos cada uno. Nada de rep
 
 ## Qué devuelves
 Por capítulo: planos y duración; fallos de los dibujos ajenos (qué función, qué pasa); planos de los que no estás seguro. Sin notas largas.
+
+## Lo que ya se sabe de los dibujos (29/12)
+- `lugares.js` lleva **dos cabeceras**: los lugares 1–5 al principio y los 6–11 a mitad (`grep -n "camino(o)" lugares.js`). `fachada.p`, `tienda.p`, `tienda.pan(i)` y `plaza.sitio(i)` pasan coordenadas a pantalla. Las hojas: `<SC>/pan-luga/hoja-final.jpg` y `<SC>/pan-lugb/hoja-final-{1,2}.jpg`; las de `casa`, `insertos` y `figuras` están en sus carpetas (`<SC>` = `/tmp/claude-0/s/781917167846/scratchpad`).
+- La panadería se llama **«Panadería Molina»**. La ventanilla está junto a la puerta en `fachada` y `tienda`, y en el cuarterón de la puerta en `casa()`: no las pongas en dos planos seguidos con la ventanilla de protagonista.
+- `casa()`: el mostrador tapa las piernas; lo de detrás va en `pre`; `enEsc` pide `corteEsc:1,pBod:1`; `foco` solo con `luz:'vela'|'linterna'`; `filaX:-430` separa a doña Elvira de Tomás.
+- Cortes que hay que tapar con un golpe de cámara o un parpadeo: `prismas({que:'miran'})` gira en seco en `k` .5. `hornoDentro({alcalde:1})` es un susto breve. En `plaza` general las caras no se ven: para caras, `cam:'cerca'`.
+- Vera tumbada de perfil: `grita` ≤ .15 y sin bufanda; el ojo cerrado de cerca parece una gafa, así que dormida, mejor a media distancia.
+- Las voces de `datos.js` son provisionales y los tiempos cambiarán un poco: todo colgado de `en(p,'…')`, y ningún plano que se rompa si dura un 20 % más o menos.
+- La máquina va cargada (4 núcleos, con la voz en marcha): lanza **una sola** orden de `vista.mjs` a la vez, y `--hoja` de 0-24, 25-49… si tarda.
