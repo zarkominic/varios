@@ -20,7 +20,7 @@ capitulo(3, m=>{ const {P,E,en,tras,ini,fin,S,R}=m, RO={ropa:E.ropa,sucio:E.suci
   { const t=en(0,'justo debajo',-.05); P(t,()=>CO(),[-4900,-2500,2500],[-4900,-350,2500]); S(t+.2,'retumbo',{dur:1.6,g:.4}) }
   { const t=en(0,'Cinco golpes',-.05); P(t,()=>K({cap:{ojos:1},reloj:[3,12]}),[40,60,1840],[90,140,1700]); S(t+.9,'tic',{g:.5}); S(t+1.7,'tic',{g:.5}); S(t+2.5,'tic',{g:.5}) }
   { const t=en(0,'Y a ti se te',-.05), z=en(0,'pone la piel',0); P(t,()=>c03_piel(c01((tt-z)/1.3)),[260,180,1400],[420,260,1080]); S(z+.1,'roce',{dur:.9,g:.5}); S(t+.2,'latido',{n:2}) }
-  { const t=en(0,'porque cinco golpes',-.05), g=[0,1,2,3,4].map(i=>t+.35+i*.36); P(t,()=>BU({foco:[1040,-460,620],gente:D=>c03_oye(D,{}),post:D=>ondas(D,1400,-440,g,-1)}),[620,-820,900],[680,-790,780]); S(g[0],'golpes3',{n:5,paso:.36,lejos:.1}) }
+  { const t=en(0,'porque cinco golpes',-.05), g=[0,1,2,3,4].map(i=>t+.35+i*.36); P(t,()=>BU({foco:[1040,-460,620],gente:D=>c03_oye(D,{}),post:D=>ondas(D,1590,-440,g,-1)}),[620,-820,900],[680,-790,780]); S(g[0],'golpes3',{n:5,paso:.36,lejos:.1}) }
   { const t=en(0,'y sabes exactamente',-.05), z=en(0,'quieren decir',0); P(t,()=>cara(()=>({lid:li(.3,.02,sv(t+.4,t+.7)),mx:.1,my:li(.8,-.05,sv(z-.1,z+.2)),susto:tt>z+.1,br:[[104,28],[76,28]]})),[250,130,1040],[400,220,740]); S(z+.1,'latido',{n:3}) }
   // ── p1 · del uno al nueve
   { const t=ini(1,-.05); P(t,()=>BU({foco:[1050,-430,900],gente:D=>c03_oye(D,{lid:.3}),lim:0}),[-100,-1500,3000],[260,-1180,2300]); S(t+.3,'gota'); S(t+1.6,'gota',{g:.6}) }
