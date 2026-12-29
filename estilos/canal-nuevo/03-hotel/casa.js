@@ -30,19 +30,19 @@
 //
 // ── OPCIONES ──
 //   hora 'noche'|'dia'|'alba'|'tarde' · luz 'vestibulo'|'apagado'|'dia' (sin decirla, sale de la hora) · apaga:[plantas a oscuras] · lamps:{planta:0–1} cada planta con su fuerza (−1 lavandería, 0 baja, 1–4) · bomb:0–1 bombillas de la quinta, parpa5:1 parpadean
-//   neon 0–1 (de día se apaga solo; neonD:1 lo deja) · neonF:i letra que parpadea (0–11; 10 por defecto) · farola 0–1 · cieloL 0–1 luces raras en el cielo · humo:0
+//   neon 0–1 (de día se apaga solo; neonD:1 lo deja) · neonF:i letra que parpadea (0–11; 10 por defecto) · farola 0–1 · cieloL 0–1 luces raras en el cielo · humo:0 · lleno 1 el cartel dice COMPLETO, 0 HAY HABITACIÓN (sin decirlo, según las llaves)
 //   llaves 0–40 cuántas cuelgan (la última en irse es la 410) · sinLlave:[n] · quejas 0–2 (con libro:'abierto', dos círculos; cerrado, cintas) · libro:0 no está · percha 0|1 · perchaA grados · gorra 0|1 · dia:n número gordo en el calendario · reloj:[h,m]
 //   timbre 0–1 pulsado · suena:1 el teléfono tiembla · descuelga:1 sin auricular · gira grados de la puerta giratoria · menu:['…','…','…'] · vajilla:0 · jabon:1 jabones en los platos · sillas:0 · cafe:0
 //   bus 0–1 llega volando y se posa (HOTEL.bus(k) → [x,y de la panza]) · busP 0–1 puerta y rampa · busG cabezas en las ventanillas · buses n al fondo (hasta 6), busesA 0–1 se van volando, busesN cabezas · coche:0 · cocheX · cocheL:1 encendido
 //   asc y del suelo de la cabina (0, −1300 …) · ascP 0–1 reja abierta en la planta donde está · ascD:D=>… lo de dentro · ascV ±1 flecha (1 sube) · ascL '#color' luz de la cabina · ascBot 1–4 botón encendido · llama planta con el botón encendido · reja:0
-//   ab:{205:0–1} puerta abierta: se ve el cuarto con luz · habD:{205:(D,x,y)=>…} quien está en el hueco · luzP:{205:'#color'|1} raya de luz por debajo · cuadros:[[planta,nº de cuadro,grados]] torcidos
+//   ab:{205:0–1} puerta abierta: se ve el cuarto con luz · habD:{205:(D,x,y)=>…} quien está en el hueco · luzP:{205:'#color'|1} raya de luz por debajo · cuadros:[[planta,nº de cuadro,grados]] torcidos · miraC:x hacia qué x miran los ojos de los retratos (sin decirlo, se mueven solos) · extras:0 sin lo que hay delante de las puertas (zapatos, bandejas, la queja de la 304)
 //   corte 1 o [plantas] · hab:{205:{c:'medusa',luz,m,…}}: c quién · luz 0–1 su cabeza · lamp 0–1 la lámpara del cuarto · m 1 maleta, 'p' se ve la persona doblada dentro (quien) · pesa moja · cortina 0–1 corrida por delante · x otro sitio · d(D,x,y) en la bañera · delante(D,x,y)
 //                y cualquier opción de cli (br, tinte, extra, mojado, burbujas, mira, lid…). Los altos ya van encogidos para no pasar del techo: largo .9, medusa .96, jefe .98 con techo 500
 //       hab:HOTEL.todos({luz:0,m:1}, [410])   los 41 fijos (cliN) en su cuarto; o todos((n,i)=>({…})) para darle a cada uno lo suyo. 101 el jefe, 205 la del sombrero
-//   gotea:[n] · arm 0–1 armario corrido · enEstrecha:D=>… por la escalera estrecha · puerta5 0–1 la de arriba · piedra 0–1 · tele 1 o D=>… (pantalla 1566–1704, −6860…−6724) · desp n despertadores en la caja
+//   gotea:[n] · arm 0–1 armario corrido (rayasA:0 sin las marcas del suelo) · enEstrecha:D=>… por la escalera estrecha · puerta5 0–1 la de arriba · piedra 0–1 · tele 1 o D=>… (pantalla 1566–1704, −6860…−6724) · desp n despertadores en la caja
 //   sabanas 0–40 personas entre las pilas · suspira:[i,0–1] una se hincha · lavan 0–4 lavadoras en marcha · carro:0 · carroX · mesaL:0 mesa vacía · enMesa:D=>… sobre ella · cartelS:0
 //   ACTORES  pre · gente · comedor · enEsc · enEstrecha · ascD · fondoF (delante de la carretera, detrás de la farola) · post (encima de la luz)
-//   LUZ      luces:[luz(…)] como en la panadería (vale brillaCli) · luzN:[[x,y,r,'r,g,b',fuerza 0–1,[x,y,w,h] recorte]] luz sumada que tiñe el sitio · flash:[[x,y,r,fuerza]] destello de cámara
+//   LUZ      luces:[luz(…)] como en la panadería (vale brillaCli; con lucesSolo:1 mandan solo las tuyas) · luzN:[[x,y,r,'r,g,b',fuerza 0–1,[x,y,w,h] recorte]] luz sumada que tiñe el sitio · flash:[[x,y,r,fuerza]] destello de cámara
 //            fogonazo 0–1 todo blanco con los actores en silueta (flashEn:[x,y]) · tiembla 0–1 · motas
 //   gl grosor de línea (sale solo del tamaño del cuadro)
 //
