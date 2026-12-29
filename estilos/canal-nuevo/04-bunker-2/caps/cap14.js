@@ -27,7 +27,7 @@ capitulo(14, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(1,'se acerca a la',-.05), z=en(1,'agarra la tiza',-.05); P(t,()=>{ const a=sv2((tt-t)/(z-t)), k=sv(z,z+.3); mesaG({...H,nina:{x:li(1240,1496,a),k,gira:8*k+(a<1?3*Math.sin(tt*9):0),salta:a<1?6*Math.abs(Math.sin(tt*9)):0}}) },[800,300,1200],[980,370,1000]); S(t+.15,'pasos',{n:3,g:.5}); S(z+.25,'golpecito',{g:.6}) }
   { const t=en(1,'y pone un círculo',-.05); P(t,()=>tableroC({jug:'o1x5o7x4o6',k:c01((tt-t-.15)/1.35),mano:'nina',luz:'dia'}),[270,70,1520],[350,110,1390]); S(t+.3,'tiza',{dur:1}) }
   // ── p2 · se levantan
-  { const t=en(2,'El padre baja',-.05); P(t,()=>tableroC({jug:JP,k:c01((tt-t-.35)/1.2),mano:'padre',luz:'dia'}),[420,190,1260],[480,240,1150]); S(t+.5,'tiza',{dur:.25}); S(t+.95,'tiza',{dur:.25}) }
+  { const t=en(2,'El padre baja',-.05); P(t,()=>tableroC({jug:JP,k:c01((tt-t-.35)/1.2),mano:'padre',luz:'dia'}),[420,230,1260],[480,280,1150]); S(t+.5,'tiza',{dur:.25}); S(t+.95,'tiza',{dur:.25}) }
   { const t=en(2,'Luego levanta la',-.05); P(t,()=>mesaG({...H,tableros:TB,cada:{padre:c14_alza(t+.35)}}),[1270,330,640],[1290,350,600]); S(t+.4,'crujido',{dur:.5,g:.4}) }
   { const t=en(2,'Fermín levanta',-.05); P(t,()=>mesaG({...H,tableros:TB,cada:{padre:c14_alza(0),fermin:c14_alza(t+.3)}}),[640,320,640],[660,340,600]); S(t+.35,'crujido',{dur:.5,g:.4}) }
   { const t=en(2,'y la levantan también',-.05); P(t,()=>mesaG({...H,tableros:TB,cada:{padre:c14_alza(0),fermin:c14_alza(0),cartero:c14_alza(t+.3),dama:c14_alza(t+.75),pocero:c14_alza(t+1.2)}}),[100,130,1680],[160,170,1560]); for(let i=0;i<3;i++)S(t+.3+i*.45,'crujido',{dur:.3,g:.4}) }
@@ -57,8 +57,8 @@ capitulo(14, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(4,'que al pasar se',-.05), z=en(4,'y no dice nada',-.05); P(t,()=>c14_suMesa(t,z),[230,140,1300],[300,180,1160]); S(t+.9,'crujido',{dur:.3,g:.5}); S(z+.4,'gota',{g:.5}) }
   { const t=en(4,'y llegan a la',-.05); P(t,()=>bunkerA({cam:'escalera',trampa:0,tubo:0,luz:'linterna',foco:[960,760,640],cap:{y:li(1500,1010,sv2((tt-t)/1.3)),f:(tt-t)*7,empuja:.2,ropa:'uniforme',sucio:.8}}),[180,40,1560],[260,60,1400]); S(t+.3,'crujido',{dur:.3}); S(t+.9,'crujido',{dur:.3}) }
   { const t=en(4,'Pones la palma',-.05); P(t,()=>c14_palma(t),[330,60,1300],[430,110,1130]); S(t+.65,'golpecito',{g:.6}); S(t+1.4,'latido',{n:2}) }
-  { const t=en(4,'Por la rendija se',-.05), z=en(4,'y luego otros al',-.05); P(t,()=>zapatosR({n:tt<z+.15?1:tt<z+.65?2:3,ab:li(.1,.62,sv2((tt-t)/.8)),mano:0}),[40,150,1180],[120,170,1180]); S(t+.1,'crujido',{dur:.6}); S(z+.15,'golpecito',{g:.7}); S(z+.65,'golpecito',{g:.7}) }
-  { const t=en(4,'Son diez zapatos',-.05); P(t,()=>zapatosR({n:5,ab:.66,mano:0}),[0,40,1860],[170,150,1560]); S(t+.2,'latido',{n:3}) }
+  { const t=en(4,'Por la rendija se',-.05); P(t,()=>zapatosR({n:1,ab:li(.1,.62,sv2((tt-t)/.8)),mano:0}),[260,120,1300],[420,190,1040]); S(t+.1,'crujido',{dur:.6}) }
+  { const t=en(4,'y luego otros al',-.05); P(t,()=>zapatosR({n:5,ab:.66,mano:0}),[30,220,860],[0,40,1900]); S(t+.1,'golpecito',{g:.7}); S(en(4,'Son diez zapatos',0),'latido',{n:3}) }
   { const t=en(4,'esperando a que',-.05); P(t,()=>c14_rendija(t),[430,190,1060],[490,240,930]); S(t+.4,'respira',{dur:.6}) }
   { const t=fin(4)+.1; P(t,()=>bunkerA({cam:'escalera',trampa:.26,zapatos:10,tubo:0,luz:'nada',cap:{y:1010,f:0,empuja:1,ropa:'uniforme',sucio:.8}}),[180,30,1560],[140,20,1640]); S(t+.4,'latido',{n:2}) }
 });
