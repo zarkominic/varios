@@ -15,6 +15,14 @@
 [()=>jabonC({k:.3})],[()=>jabonC({})],[()=>jabonC({que:'rebanada',k:.4})],[()=>jabonC({que:'rebanada',k:1})],[()=>jabonC({que:'copa',k:.2})],[()=>jabonC({que:'copa',k:1})],[()=>jabonC({que:'almacen',k:.4})],[()=>jabonC({que:'almacen',k:1})],
 [()=>telefonoC({suena:1})],[()=>telefonoC({mano:1,k:.36})],[()=>telefonoC({mano:1,k:1})],[()=>telefonoC({cuelga:1,k:.4,fondo:'vestibulo'})],[()=>telefonoC({cuelga:1,k:1})],
 [()=>fichaC({k:.45})],[()=>fichaC({})],[()=>fichaC({escribe:1,k:.3})],[()=>calendarioC({dia:12,k:.4})],[()=>calendarioC({dia:30,marca30:1})],
+[()=>maletaC({k:.26})],[()=>maletaC({k:.34})],[()=>maletaC({k:.6})],[()=>maletaC({k:.75})],[()=>maletaC({})],[()=>maletaC({quien:'101',k:.7,moja:1,dentro:'cisne'})],[()=>maletaC({dentro:'gaso',donde:'bano'})],[()=>maletaC({dentro:'cisne',moja:1})],
+[()=>etiquetaC({k:.3})],[()=>etiquetaC({})],[()=>etiquetaC({nombre:'elias',k:.7})],[()=>billeteC({k:.3})],[()=>billeteC({})],
+[()=>polvoC({k:.3})],[()=>polvoC({})],[()=>polvoC({k:.3,moja:1})],[()=>polvoC({moja:1})],
+[()=>ascNumC({n:4,k:.5})],[()=>ascNumC({n:3,boton:'parar',k:.5})],[()=>ascNumC({n:2,boton:4,k:.5})],
+[()=>piedraC({k:.25})],[()=>piedraC({})],[()=>piedraC({donde:'suelo',k:.4})],[()=>piedraC({donde:'suelo'})],
+[()=>gorraC({k:.3})],[()=>gorraC({k:.62})],
+[()=>relojD({k:.1})],[()=>relojD({k:.45})],[()=>relojD({})],[()=>relojD({que:'cuerda',k:.4})],[()=>relojD({que:'bolsa',k:.3})],[()=>relojD({que:'bolsa',k:.9})],
+[()=>rendijaC({k:.1})],[()=>rendijaC({k:.4})],[()=>rendijaC({k:.9})],
 ];
 // un cuadro: pinta1(i,t) · una hoja: hojaC([i…], columnas, ancho) → jpg en base64
 const cuadro=(i,t)=>{ tt=t??i*1.37+3;_id=0; const q=Q[i],c=q[1]??N0; V=[c[0],c[1],c[2],c[2]*.5625]; C.setTransform(1,0,0,1,0,0); const k=LIENZO.width/V[2]; C.setTransform(k,0,0,k,-V[0]*k,-V[1]*k); C.fillStyle='#f0f'; C.fillRect(V[0],V[1],V[2],V[3]); C.save(); q[0](); C.restore(); grano(.12) };
