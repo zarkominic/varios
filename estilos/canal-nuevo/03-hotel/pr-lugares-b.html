@@ -3,15 +3,67 @@
 <script>
 // Prueba de lugares-b.js. t entero = el caso; los decimales, el tiempo (t .0–.99 → 0–9,9 s).  PAG=../03-hotel/pr-lugares-b.html node vista.mjs --ver <salida> 0 0.2 1.2 …
 { escala(1); window.FIN??=9; const T=[0,0,1920], M=[-100,-56.25,2120], Q=[
+ // 0–4 habitación
  [T,()=>habitacion({num:204,cama:'cisne'})],
- [T,()=>habitacion({num:108,cama:'revuelta',puerta:.7,bano:.5,tibia:1,gente:D=>fig(D,'recep',560,985,1.85,{...POSE.andar(.2),m1:aMano('recep',560,985,1.85,900,680,1),animo:'susto'})})],
+ [T,()=>habitacion({num:108,cama:'revuelta',puerta:.7,bano:.5,tibia:1,gente:D=>fig(D,'recep',500,985,1.85,{...POSE.andar(.2),m1:aMano('recep',500,985,1.85,830,660,1),animo:'susto'})})],
  [T,()=>habitacion({num:304,hora:'dia',cama:'hecha',tuerce:1,gente:D=>{cliP(D,'largo',1560,990,1.7,{br:'foto'});gen(D,'recep',480,990,1.8,{sonrie:1})},luces:[brillaCli(1560,990,'largo',1,1.7)]})],
- [T,()=>habitacion({cam:'cama',num:205,enCama:D=>cli(D,'medusa',960,1240,1.55,{br:'jabon'}),luces:[brillaCli(960,1240,'medusa',1,1.55)]})],
+ [T,()=>habitacion({cam:'cama',num:205,tapa:760,enCama:D=>cli(D,'medusa',...habitacion.p('cama','cama'),{br:'jabon'}),luces:[HB.luzCli('F','medusa',960,1130,2.1)]})],
  [T,()=>habitacion({cam:'cama',num:410,cama:'cisne',hora:'dia'})],
+ // 5–8 baño
  [T,()=>bano({num:110,cliente:'nudo',luz:0,maleta:1,gotea:1})],
- [T,()=>bano({num:101,cliente:'largo',luz:1,lamp:0,maleta:{respira:1},gente:D=>fig(D,'recep',520,1010,1.75,{...POSE.andar(.1),animo:'susto',mira:1})})],
+ [T,()=>bano({num:101,cliente:'largo',luz:1,lamp:0,maleta:{respira:1},gente:D=>fig(D,'recep',520,1010,1.75,{...POSE.andar(.1),animo:'susto'})})],
  [T,()=>bano({num:103,cortina:1,silueta:1,gotea:1,gente:D=>fig(D,'recep',560,1020,1.75,{animo:'panico'})})],
- [M,()=>bano({num:106,hora:'dia',agua:1,cortina:.0,puerta:.6,dentro:D=>gen(D,'ernesto',1060,930,1.7,{animo:'sonrie'})})],
+ [M,()=>bano({num:106,hora:'dia',agua:1,puerta:.6,dentro:D=>gen(D,'ernesto',1060,930,1.7,{animo:'sonrie'})})],
+ // 9–15 quinta
+ [T,()=>quinta({cinco:['robles','carmen','leo','nuria','ivan'],tele:'piramides'})],
+ [T,()=>quinta({cinco:1,piedra:1,bombilla:0,animo:'llora'})],
+ [M,()=>quinta({hora:'dia',bombilla:0,puerta:1,tabla:.8,cartas:1})],
+ [T,()=>quinta({cam:'puerta',puerta:.9,enPuerta:D=>gen(D,'robles',960,470,.98,{ropa:'director',br:[[60,50,1],[120,50,-1]],animo:'enfado'})})],
+ [M,()=>quinta({cam:'puerta',puerta:0,rendija:1,piedra:1,aplique:0,gente:D=>genE(D,'recep',960,1040,1.9,{})})],
+ [T,()=>quinta({cam:'rincon',tele:'venecia',piedra:1,gente:D=>{const b=.3;fig(D,'nuria',860,842,2.1,{...POSE.baila(b),ropa:'camareros'});fig(D,'ivan',1070,842,2.1,{...POSE.baila(b+.5),mira:-1,ropa:'camareros'})}})],
+ [M,()=>quinta({cam:'rincon',hora:'dia',esquina:.8,tele:'apagada',tabla:.7,gente:D=>fig(D,'robles',1700,900,2.2,{mira:-1,ropa:'director',m1:aMano('robles',1700,900,2.2,1440,640,-1)})})],
+ // 16–19 tele
+ [T,()=>telev({que:'piramides',flash:1})],
+ [T,()=>telev({que:'venecia'})],
+ [T,()=>telev({que:'super',publico:1})],
+ [M,()=>telev({que:'noticias',hora:'dia'})],
+ // 20–27 lavandería
+ [T,()=>lavanderia({})],
+ [T,()=>lavanderia({hora:'dia',n:40,gente:D=>{fig(D,'carmen',560,1000,1.75,{...POSE.andar(.2)});gen(D,'recep',1200,1010,1.75,{})}})],
+ [M,()=>lavanderia({bombilla:0,puerta:.5})],
+ [T,()=>lavanderia({cam:'estante',n:14})],
+ [T,()=>lavanderia({cam:'estante',n:14,mira:1})],
+ [T,()=>lavanderia({cam:'mesa',sobre:D=>{if(window.doblado)doblado(D,'delantal',...lavanderia.p('doblado','mesa'),{vista:'frente',ronca:1,pinza:1})}})],
+ [M,()=>lavanderia({cam:'estante',n:40,mira:.5,hora:'dia'})],
+ [M,()=>lavanderia({hotel:'bellavista',gente:D=>genE(D,'elias',960,1010,1.75,{chaqueta:1})})],
+ // 28–31 centralita
+ [T,()=>centralita({})],
+ [T,()=>centralita({boton:1,suena:1,lista:6,silla:0,gente:D=>genE(D,'recep',800,1060,1.9,{br:[[80,60],aBr('recep',800,1060,1.9,915,600,1,1)]})})],
+ [M,()=>centralita({hora:'dia',llama:410,lista:18})],
+ [T,()=>centralita({hora:'tarde',lamp:0})],
+ // 32–37 bellavista
+ [T,()=>bellavista({habla:1})],
+ [T,()=>bellavista({luz:0})],
+ [T,()=>bellavista({cam:'frente'})],
+ [M,()=>bellavista({cara:1,habla:1,llaves:6,hora:'dia'})],
+ [M,()=>bellavista({hora:'alba',luz:0,buses:3,elias:0})],
+ [T,()=>bellavista({cliente:'largo'})],
+ // 38–41 jardín
+ [T,()=>jardin({clientes:6,jefe:1})],
+ [T,()=>jardin({hora:'noche',clientes:3})],
+ [M,()=>jardin({hora:'dia'})],
+ [M,()=>jardin({hora:'noche'})],
+ // 42– de cerca, con gente y estados
+ [[620,330,760],()=>quinta({cinco:1,piedra:1,bombilla:.25,animo:'llora'})],
+ [T,()=>quinta({cosas:1,gente:D=>['robles','carmen','leo','nuria','ivan'].forEach((q,i)=>gen(D,q,440+i*260,1000,1.75,{sonrie:1,...(q==='robles'?{ropa:'traje'}:q==='leo'?{ropa:'botones'}:{ropa:'camareros'})}))})],
+ [T,()=>bano({num:101,cliente:{quien:'jefe',br:'abraza',luz:.1},luz:.1,lamp:0})],
+ [[300,400,1100],()=>bano({num:410,espuma:0,maleta:0,gente:D=>{fig(D,'recep',560,1040,1.8,{...POSE.suelo()})}})],
+ [T,()=>lavanderia({cam:'estante',n:1})],
+ [T,()=>lavanderia({cam:'estante',n:1,mira:1})],
+ [T,()=>habitacion({num:110,tiembla:.3,fogonazo:.5,ventana:1})],
+ [[700,420,760],()=>habitacion({num:206,cama:'cisne',lamp:1})],
+ [[60,480,800],()=>lavanderia({vahoGral:1})],
+ [T,()=>habitacion({cam:'cama',num:305,hora:'alba',lamp:0,cama:'revuelta',enCama:D=>doblado(D,'cartero3',960,700,2.2,{vista:'frente'})})],
 ];
 let CASO=0; window.pinta1=t=>{ CASO=Math.min(Q.length-1,Math.floor(t+1e-6)); tt=(t%1)*10; _id=0; const q=Q[CASO],z=q[0]; V=[z[0],z[1],z[2],z[2]*.5625]; C.setTransform(1,0,0,1,0,0); const k=LIENZO.width/V[2]; C.setTransform(k,0,0,k,-V[0]*k,-V[1]*k); C.save(); q[1](); C.restore(); C.save(); grano(.12); C.restore() };
 document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{ document.title='listo'; if(location.hash)pinta1(+location.hash.slice(1)) });

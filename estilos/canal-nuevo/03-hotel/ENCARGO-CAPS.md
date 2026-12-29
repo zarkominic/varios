@@ -4,7 +4,7 @@ Escribes `caps/capNN.js` de esta carpeta (solo tus capítulos; ningún otro arch
 
 ## Antes de escribir
 1. `../motor/GUIA.md` (normas, Pintor, `P/en/R/S`, ritmo y sonidos; lo que dice del búnker, del capitán y de `mundo` no vale aquí) y las secciones «Cómo se monta» y «Comprobar» de `../motor/ENCARGO.md`.
-2. `PLANO.md`, y las **cabeceras** de `figuras.js`, `clientes.js`, `casa.js`, `lugares.js` e `insertos.js`: mandan sobre el PLANO en opciones y coordenadas. `historia.js`: el estado de cada día (`m.E`), que va en `hotel({...E,…})`.
+2. `PLANO.md`, y las **cabeceras** de `figuras.js`, `clientes.js`, `casa.js`, `lugares-a.js`, `lugares-b.js` e `insertos.js`: mandan sobre el PLANO en opciones y coordenadas. `historia.js`: el estado de cada día (`m.E`), que va en `hotel({...E,…})`.
 3. Modelo de código: `../02-panaderia/caps/cap06.js` y `cap12.js`. Nivel: `../motor/ejemplos/*.jpg`.
 4. Tu capítulo, el anterior y el siguiente en `../historias/03-hotel-guion.md`: `en(p,'…')` busca esas palabras.
 Comprobar, desde `../motor`: `HISTORIA=03-hotel node vista.mjs --planos x NN`, `--barrer x NN` y `--hoja <carpeta> NN 0-24 2` (luego 25-49…), y mirar todas las hojas.
@@ -54,3 +54,13 @@ Los capítulos duran de 2 a 3,5 min: de 40 a 60 planos cada uno (unos 22–25 po
 
 ## Qué devuelves
 Por capítulo: planos y duración; fallos de los dibujos ajenos (qué función, qué pasa); planos de los que no estás seguro. Sin notas largas.
+
+## Avisos de quien dibujó los sitios
+- La última llave en irse es la 106 (antes, 410, 409 y 408): `ordenLlaves`. `HT.fijo(clave,fn)` guarda un fondo fijo (lento sin ella).
+- Ascensor: las mismas puertas de latón en `hotel()` y en `ascensor()`; con `ascD` se ven la cabina y su gente.
+- En `hotel()` los pasillos tienen las puertas 1–6 a la izquierda y 7–10 a la derecha: `HOTEL.puerta(205)`. Quien sube la escalera va en `enEsc` con `HOTEL.sube(n,u)`.
+- En los cuartos 7–10 el tabique corta en recto los tentáculos del nudo: ningún plano se para ahí.
+- En la bañera los altos ya van encogidos; en pasillos y vestíbulo pon tú `alto:.92`/`inclina` al largo y `techo:500` al jefe.
+- Fachada con fila: para lucirla, `cam:'bus'`. En `cam:'tras'` con la fila llena los clientes tapan la puerta. En `cam:'frente'`, `cliS`/`cliY` para que no se corte la cabeza del largo.
+- `doblado` cambia de golpe de la cara de frente al cuerpo de perfil hacia `k`≈.16: tápalo con un corte, una mano o el fogonazo.
+- El armario del pasillo queda al fondo: acércate con la cámara o usa `armarioC`.

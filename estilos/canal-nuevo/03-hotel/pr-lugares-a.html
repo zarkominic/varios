@@ -14,7 +14,16 @@ const Q={
  aFuera:[()=>ascensorC({cam:'fuera',num:3.6})], aAbre:[()=>ascensorC({cam:'fuera',num:0,ab:1,cliente:'jefe',leo:1})], aMedio:[()=>ascensorC({cam:'fuera',num:0,ab:.45,cliente:'jefe',leo:1})],
  // el pasillo
  pVacio:[()=>pasillo({})], pRendija:[()=>pasillo({luz:'apagado',luzP:{'105':['#ffffff',1],'102':'#ff9a50','108':'#9a7aff'}})], pAb:[()=>pasillo({ab:{'108':1},planta:1,cliente:'medusa',cliS:1.05,cliO:{br:'caja'}})], pArm:[()=>pasillo({planta:4})], pCorre:[()=>pasillo({planta:4,arm:1,quinta:1,cliente:'jefe',cliV:'E',cliS:1.25,cliX:-40})], pFog:[()=>pasillo({fogonazo:.7,fogo:[960,420],cliente:'largo',cliO:{br:'foto'}})], pBorde:[()=>pasillo({carro:1,hora:'dia'}),B0],
+ p2:[()=>pasillo({planta:2,hora:'dia'})], p3:[()=>pasillo({planta:3})], q2:[()=>pasillo({cam:'pared',planta:2})],
  qPared:[()=>pasillo({cam:'pared'})], qJefe:[()=>pasillo({cam:'pared',tuerce:[0,0,9],cliente:'jefe',cliX:900,cliO:{br:'senala',ang:-20},gente:D=>fig(D,'ivan',1330,1000,2.33,{ropa:'camareros',m1:[-10,-262]})})], qLuz:[()=>pasillo({cam:'pared',luz:'apagado',luzP:['#ffffff','#ff9a50']})],
+ // la fachada
+ fNoche:[()=>fachadaH({...E(2)})], fBaja:[()=>fachadaH({...E(2),bus:.6})], fFila:[()=>fachadaH({...E(2),bus:1,puertaB:1,fila:12})], fDia:[()=>fachadaH({...E(17)})], fFin:[()=>fachadaH({...E(18),hora:'noche',luz:null,vent:40,cielo:1})], fTarde:[()=>fachadaH({...E(15)})], fBorde:[()=>fachadaH({}),B0], fCartel:[()=>fachadaH({cam:'cartel'})],
+ bBaja:[()=>fachadaH({cam:'bus',bus:.72})], bPosa:[()=>fachadaH({cam:'bus',bus:.9})], bFila:[()=>fachadaH({cam:'bus',bus:1,puertaB:1,fila:5,filaU:.72})], bBorde:[()=>fachadaH({cam:'bus',bus:1}),B0], wFin:[()=>fachadaH({cam:'ventana',cielo:1})], wNada:[()=>fachadaH({cam:'ventana',cielo:0,yo:0}),B0],
+ // el estacionamiento
+ eGen:[()=>estacion({yo:{},...E(6)})], eVacia:[()=>estacion({cliente:0}),B0], eCli:[()=>estacion({cam:'cliente'})], eVuelve:[()=>estacion({cam:'cliente',vuelve:1})], eMedio:[()=>estacion({cam:'cliente',vuelve:.7})], eContra:[()=>estacion({cam:'contra',yo:{susto:1,abre:0}})], eAbre:[()=>estacion({cam:'contra',yo:{sonrie:1,susto:1,abre:1},cliente:'largo'})], eBorde:[()=>estacion({cam:'cliente',cliente:0,hora:'dia'}),B0],
+ // el comedor
+ dVacio:[()=>comedorH({clientes:0,hora:'dia'})], dDia:[()=>comedorH({hora:'alba',jefe:7})], dBur:[()=>comedorH({hora:'dia',burbujas:1,jefe:7,mordida:1})], dNoche:[()=>comedorH({burbujas:.4,clientes:6})], dBorde:[()=>comedorH({clientes:0,luz:'apagado'}),B0],
+ mQuieto:[()=>comedorH({cam:'mesa',hora:'alba'})], mMuerde:[()=>comedorH({cam:'mesa',hora:'alba',muerde:.48})], mBur:[()=>comedorH({cam:'mesa',hora:'dia',muerde:1,burbujas:1})], mVacia:[()=>comedorH({cam:'mesa',cliente:0,rebanada:0}),B0],
 };
 window.CASOS=Q; window.pinta1=(n,t)=>{ let q=n; if(typeof n==='number')q=Object.keys(Q)[Math.floor(n)]; tt=t??1.3; _id=0; const w=Q[q],c=w[1]??N0; V=[c[0],c[1],c[2],c[2]*.5625]; const k=LIENZO.width/V[2]; C.setTransform(k,0,0,k,-V[0]*k,-V[1]*k); C.fillStyle='#f0f'; C.fillRect(V[0],V[1],V[2],V[3]); C.save(); w[0](); C.restore(); C.save(); grano(.12); C.restore() };
 document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{document.title='listo'});
