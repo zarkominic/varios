@@ -70,3 +70,9 @@ Por capítulo: planos y duración; fallos de los dibujos ajenos (qué función, 
 - Jardín: con 3 o 4 clientes, no más.
 - Bellavista: Elías no enseña la cara sin `cara:1` (hasta el 15, nunca).
 - El hotel se llama Miramar; el Bellavista es el de Elías.
+- `pasillo()` sin `cliente:null` dibuja un cliente. `luzN`, `flash` y `brillaCli` casi no se notan en escenas iluminadas: añade luz propia en `post`.
+- Don Ernesto en camisa va sin corbata (se la quitan en el 2); con `corbata:'#8a2f34'` la lleva.
+- Los capítulos ya montados (`caps/`) son también modelo: mira el 1 y el 2 para no repetir sus encuadres y para copiar trucos.
+- Rápido de comprobar: `HISTORIA=03-hotel node vista.mjs --mover x NN` avisa de lo que aparece de golpe dentro de un plano y de los planos quietos.
+- **La ropa de los cinco de la quinta:** hasta el 14 van con lo suyo (Robles de traje, doña Carmen con su rebeca, Leo en pijama de cohetes, Nuria con bata, Iván en pijama); Leo lleva la gorra roja solo cuando la historia se la pone (desde el 8). **Los uniformes hechos con la cortina (`ropa:'camareros'`, `'cocinera'`, `'director'`, `'botones'`) no existen hasta el final del 15, cuando se abre la puerta: verlos antes estropea la sorpresa.** `quinta()` ya los viste así por defecto; en el 15 (tras la puerta) y el 16, pásales la ropa.
+- Los números de habitación van del 101 al 110, 201–210, 301–310 y 401–410: ningún otro.

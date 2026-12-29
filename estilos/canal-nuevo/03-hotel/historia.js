@@ -8,4 +8,4 @@
     // R(t0,t1,'SITIO',habitaciones,quejas): las que no se pasan, no salen
     etiquetas(D,r,pin){ let x=1900; const p=(w,ic,n,v)=>{ if(v==null)return; x-=w+14; pin(x,w,ic,n,v) };
       p(272,(x,y)=>{ D.p(el(x,y,17,17),'#efe4c9',0); D.l(el(x,y,17,17),5,'#b3261e'); D.l(`M${x-7} ${y+7}L${x+8} ${y-8}M${x-3} ${y-9}q12 2 11 14`,3.4,'#b3261e') },'QUEJAS',r.la);
-      p(r.ag>9?414:388,(x,y)=>{ D.l(`M${x} ${y-4}V${y+22}M${x} ${y+12}h9M${x} ${y+20}h11`,6); D.l(`M${x} ${y-2}V${y+21}`,3,'#c79a3e'); D.v(el(x,y-11,11,11),'#c79a3e',3.6,3,3); D.k(x,y-11,3.6,3.6) },'HABITACIONES',r.ag) } } }
+      p(r.ag>9?440:414,(x,y)=>{ D.l(`M${x} ${y-4}V${y+22}M${x} ${y+12}h9M${x} ${y+20}h11`,6); D.l(`M${x} ${y-2}V${y+21}`,3,'#c79a3e'); D.v(el(x,y-11,11,11),'#c79a3e',3.6,3,3); D.k(x,y-11,3.6,3.6) },'HABITACIONES',r.ag) } } }

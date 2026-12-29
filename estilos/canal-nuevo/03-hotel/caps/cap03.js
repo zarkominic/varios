@@ -63,7 +63,7 @@ capitulo(3, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(3,'Los hay en un'); P(t,()=>c03_super(F,t),[60,40,1800],[180,100,1540]); S(t+.2,'zumbido',{dur:1.2}) }
   { const t=en(3,'fotografiando a',-.05); P(t,()=>c03_super(F,t),[560,250,1000],[640,300,860]); S(t+.4,'tic'); S(t+1,'tic') }
   { const t=F[0]-.1; P(t,()=>c03_super(F,t),[240,120,1440],[200,100,1500]); F.forEach(x=>S(x,'interruptor')); F.forEach(x=>S(x+.04,'whoosh')) }
-  { const t=VACIO; P(t,()=>c03_super(F,t,1),[260,110,1420],[120,50,1700]); S(t+.3,'rueda',{g:.4}); S(t+.9,'zumbido',{dur:.8}) }
+  { const t=VACIO; P(t,()=>c03_super(F,t,1),[260,110,1420],[120,50,1700]); S(t+.3,'roce',{dur:1,g:.6}); S(t+.9,'zumbido',{dur:.8}) }
   { const t=en(3,'No han venido'); P(t,()=>Q({hora:'noche',bombilla:0,cinco:[],labor:0,caja:0,amb:'#3a4488',luces:[{x:960,y:900,r:1100,c:'186,216,255',k:.95+.12*sn(11)+.08*sn(23)}],gente:D=>gen(D,'recep',960,1540,4.3,{lid:.1,susto:.5*(1-sv(t+.6,t+1.2)),mx:-.1,my:.25*(1-sv(t+.8,t+1.3)),cejaD:-6*sv(t+.7,t+1.2),gira:3*sv(t+.7,t+1.3)}) }),[480,150,1000],[560,190,840]) }
   { const t=en(3,'Llevan mapas'); P(t,()=>c03_mapa(t),[60,30,1800],[180,80,1580]); S(t+.05,'papel'); S(en(3,'llevan guías'),'papel') }
   { const t=en(3,'van con sus maletas'); P(t,()=>{ const u=tt-t; H({hora:'dia',extras:0,gente:D=>{ fila(D,1480+u*170,-2608,7,{s:2.2,paso:300,desde:9,anda:u*5,br:'maleta',cada:(i,c)=>({alto:c.quien==='largo'?.86:.94})}) }}) },[120,-3880,2400],[260,-3850,2240]); S(t,'roce',{dur:1.6}); S(t+.5,'papel') }
