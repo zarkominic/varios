@@ -55,5 +55,11 @@ Los capítulos duran de 2 a 2,7 min: de 40 a 60 planos cada uno (unos 22–25 po
 - `luzN`, `flash` y brillos casi no se notan en escenas iluminadas: añade luz propia en `post`.
 - Cada plano, en su bloque con su propia constante (los dibujos se ejecutan mucho después).
 
+## Avisos de quien dibujó los sitios
+- `hueco` por defecto: 0 en `cocinaN`, .6 en `cuartoG` y `entrada`, 1 en `mesaG` y `cocinaM`: pásalo tú según `PLANO.md` («Pistas»).
+- `mesaG({cam:'lado'})`: la mano con tiza de cada uno roza la cabeza del siguiente; en planos cortos no se nota. `cocinaM({papa:1})`: el capitán tapa a dos de la ventana (muévelo con `cap:{x}`). `cuartoG({cam:'fila'})`: los del fondo, amontonados; para contarlos, `'cenital'`.
+- Los falsos cayendo (`cae`), mejor de frente que de perfil; el cartero, en primer plano, desde `cae:.58`. No congeles un plano en `cae`≈.42.
+- Sentados de frente, detrás de una mesa o con `busto:1`.
+
 ## Qué devuelves
 Por capítulo: planos y duración; fallos de los dibujos ajenos (qué función, qué pasa); planos de los que no estás seguro. Sin notas largas.
