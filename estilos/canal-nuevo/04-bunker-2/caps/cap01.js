@@ -61,7 +61,7 @@ capitulo(1, m=>{ const {P,E,en,tras,ini,fin,S,R}=m, RO={ropa:'camiseta',sucio:1}
   { const t=en(4,'te despiertas solo',-.05); P(t,()=>K({cap:{ojos:sv(t+.35,t+.5)},reloj:[3,10]}),[40,430,1200],[60,480,1080]); S(t+.4,'respira',{dur:.6}) }
   { const t=en(4,'y te quedas',-.05); P(t,()=>K({reloj:[3,10]}),[30,40,1880],[90,110,1720]); S(t+.3,'tic',{g:.6}); S(t+1.3,'tic',{g:.6}); S(t+2.3,'tic',{g:.6}) }
   { const t=en(4,'Llegan tres',-.05), g=[0,1,2].map(i=>t+.25+i*.42); P(t,()=>K({reloj:[3,10],golpes:g,golpesX:1290,golpesY:1005,golpesE:1.1}),[620,430,1200],[620,430,1200]); S(g[0],'golpes3',{n:3,paso:.42,lejos:.6}); g.forEach(x=>S(x,'retumbo',{dur:.3,g:.4})) }
-  { const t=en(4,'Vienen del lado',-.05), g=[0,1,2].map(i=>t+.45+i*.35); P(t,()=>CO({golpesH:[-3050,SUELO-10,sube(g),-2300,-300]}),[-5500,-3000,4300],[-4100,-700,3300]); S(t+1.4,'retumbo',{dur:1.1,g:.5}); S(g[0],'golpes3',{n:3,paso:.35,lejos:.65}) }
+  { const t=en(4,'Vienen del lado',-.05), g=[0,1,2].map(i=>t+.45+i*.35); P(t,()=>CO({golpesH:[-3050,SUELO-10,sube(g),-2300,-300],post:D=>c01_ondas(D,tt-t-1.1,-2450,900)}),[-5500,-3000,4300],[-4100,-700,3300]); S(t+1.4,'retumbo',{dur:1.1,g:.5}); S(g[0],'golpes3',{n:3,paso:.35,lejos:.65}) }
   { const t=en(4,'Pones los nudillos',-.05); P(t,()=>K({cap:{pose:'nudillos'},duda:1-.7*sv(t+.4,t+1.2),reloj:[3,11]}),[30,520,1000],[60,560,880]); S(t+.4,'roce',{dur:.5}) }
   { const t=en(4,'por pura costumbre',-.05), g=[0,1,2].map(i=>t+.25+i*.28); P(t,()=>cucharon({luz:'linterna',...RO,golpes:g}),[260,90,1500],[340,140,1360]); S(g[0],'golpes3',{n:3,paso:.28,g:.7}) }
   { const t=en(4,'y antes de hacerlo',-.05), z=en(4,'miras',0); P(t,()=>noche({lid:.1,mx:li(-.3,.9,sv(z,z+.25)),my:li(.7,.15,sv(z,z+.25)),gira:li(-4,7,sv(z,z+.35))},{fermin:{pose:'arriba',ojos:0}}),[170,110,1360],[240,150,1230]); S(z+.1,'roce',{dur:.3}) }
@@ -121,3 +121,5 @@ function trazoJ(D,t){ const k=c01((tt-t-.6)/.4); if(!k)return; D.g(`translate(96
 function c01_guapos(D,t){ dibuja(D,t-.1,.8,26,()=>{ D.v('M250 250H790V900H250z','#dfe8e6',12,14,14); D.l('M290 290H750V860H290z',6); D.g('translate(0 0)',()=>D.clip('M290 290H750V860H290z',()=>cap(D,520,1130,2.5,{busto:1,ropa:'uniforme',lid:.4,br:[[104,28],[76,28]]}))) }); D.sec=null; escribe(D,900,420,130,'guapos:',D.T,-3,t+.2,.3); escribe(D,900,590,130,'otro día',R_,-3,t+.6,.4); trazo(D,'M900 640Q1160 620 1400 636',9,R_,t+1,.2); dibuja(D,t+.6,.5,8,()=>{ D.v('M1420 700H1620V820H1420z','#e6b8a8',8,8,8); D.l(el(1460,670,20,20)+el(1520,650,30,30)+el(1590,676,16,16),6) }) }
 // él, quieto. Lo que se mueve es la llama
 function c01_quieto(K,t){ K({primer:0,cap:0,velaX:1330,velaY:975,velaR:420,llama:1}) }
+// los golpes, desde muy hondo, en la tierra
+function c01_ondas(D,u,x,y){ for(let i=0;i<8;i++){ const q=(u-i*.27)/1.6; if(q<=0||q>=1)continue; const r=220+q*1500; C.save(); C.globalAlpha=Math.sin(Math.PI*q)*.5; D.l(`M${x-r} ${y-r*.1}Q${x} ${y-r*1.25} ${x+r} ${y-r*.1}`,20-q*9,'#e8b36a'); C.restore() } }

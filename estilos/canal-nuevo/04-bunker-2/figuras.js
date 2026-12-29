@@ -286,7 +286,7 @@ function tumba(D,q,x,y,s,o={},e=.72){ const f=o.falso||NOMP[q]||q==='fermin', n=
         if(o.manta){ const t=-W*2.05; D.v(`M54 2Q62 ${f1(t*.5)} 40 ${f1(t*.98)}Q10 ${f1(t*1.08)} -40 ${f1(t*.96)}Q-84 ${f1(t*.86)} -106 ${f1(t*.5)}Q-128 -14 -132 2z`,o.manta,6,-10,10); D.v(`M54 2Q62 ${f1(t*.5)} 40 ${f1(t*.98)}L26 ${f1(t*1.02)}Q46 ${f1(t*.5)} 36 2z`,mc(o.manta,'#efe4c9',.45),4.5,-4,4); D.l(`M18 ${f1(t*.86)}Q32 ${f1(t*.5)} 14 -12M-20 ${f1(t*.6)}Q0 ${f1(t*.48)} 14 ${f1(t*.56)}M-70 ${f1(t*.72)}Q-54 ${f1(t*.4)} -70 -10M-98 ${f1(t*.42)}q10 12 4 26`,2.4); mantaR(D,o.manta,-88,8,t) } }) } }); [D.esc,D.gros]=a }
 // un remiendo y dos rayas, para que la manta tenga vida
 const mantaR=(D,c,x0,x1,t)=>{ const m=(x0+x1)/2; D.g(`translate(${f1(m)} ${f1(t*.3)}) rotate(-7)`,()=>{ D.p('M-11 -10H11V10H-11z',mc(c,'#15101a',.25),2.6); D.l('M-14 -5h5M-14 4h5M10 -5h5M10 4h5M-5 -13v5M5 -13v5M-5 8v5M5 8v5',1.8,'#e0c9a0') }) };
-window.tumba=tumba; window.gentePor=q=>GENTE[NOMP[q]??q]??{};
+window.tumba=tumba; window.madreConBebe=(q,x,y,s,o,e)=>vecF(Pintor('color'),x,y,s,q,{...o,cuna:1,bebe:1},e); window.gentePor=q=>GENTE[NOMP[q]??q]??{};
 // sube la luz de todo el cuadro k veces de más (.5 = un 50 %) sin lavar los negros: se llama en el post de los planos nocturnos que no se entendían en un móvil
 window.aclaraN=(k=.4)=>{ const g=Math.round(255*(1-1/(1+k))); C.save(); C.setTransform(1,0,0,1,0,0); C.globalAlpha=1; C.globalCompositeOperation='color-dodge'; C.fillStyle=`rgb(${g},${g},${g})`; C.fillRect(0,0,C.canvas.width,C.canvas.height); C.restore() };
 
