@@ -23,8 +23,10 @@ capitulo(0, m=>{ const {P,E,en,tras,ini,fin,S,R}=m, RO={ropa:E.ropa,sucio:E.suci
 // ═══ LO SUYO ═══
 // el primer fotograma: su cara tiesa, con los ojos abiertos, llenando el cuadro; tú, detrás, que te acabas de enterar
 function c00_velatorio(t){ const k=sv2(c01((t-.5)/.22)); cocinaN({cam:'suelo',hora:'noche',hueco:0,cap:0,fermin:0,llama:0,primer:0,foco:[1080,640,760,'#c3d2ff',1],gente:D=>{
-    cap(D,li(1010,996,k),1310,3.7,{busto:1,ropa:'camisa',sucio:.4,lid:li(.14,0,k),susto:k>.5,mx:li(.45,.6,k),my:li(.6,.78,k),cab:0,br:[[104,28],[76,28]]});
-    D.brillo(el(1000,1060,1200,80),'#170b2b',.55); D.g('translate(720 1080) scale(-1 1)',()=>tumba(D,'fermin',0,0,6,{falso:1,pose:'arriba',ojos:1,respira:0,hueco:0,sombrero:1,m1:[-20,-66],m2:[-34,-62]})) } }) }
+    cap(D,li(1100,1090,k),1270,3.7,{busto:1,ropa:'camisa',sucio:.4,lid:li(.14,0,k),susto:k>.5,mx:li(.45,.6,k),my:li(.6,.78,k),cab:0,br:[[104,28],[76,28]]});
+    D.brillo(el(1000,1060,1200,80),'#170b2b',.55); D.v('M900 905Q990 800 1300 826Q1690 806 1790 900Q1830 1010 1740 1050Q1360 1080 1010 1050Q880 1010 900 905z','#8d8494',8,14,12);
+    D.g('translate(300 800) rotate(86)',()=>fal(D,'fermin',0,0,5,{busto:1,sombrero:1,somA:-3,hueco:.45,lid:0,mx:0,my:0,sonrie:0,br:[null,null]}));
+    D.g('translate(195 60)',()=>{ D.v('M-300 330Q200 270 520 310Q740 350 840 480Q900 700 870 1000Q840 1120 -300 1120z','#3f7a6c',9,20,14); D.v('M716 330Q840 400 870 520Q925 740 890 1010L820 1030Q855 740 800 545Q764 430 666 368z','#a9c4b0',7,8,6); D.l('M300 340Q420 600 360 1040M560 345Q690 580 640 1040',4.5,'#2b5a50') }) } }) }
 // tumbado en el túnel, cavando
 function c00_cava(D,x,f){ const s=Math.sin(f); fig(D,'capitan',x,-60,2.33,{...POSE.tumbado(f*.5),ropa:'camiseta',sucio:1,zap2:'calcetin',lid:.4,mx:.7,m1:[104+12*s,-34-3*s],m2:[92+12*s,-28-3*s],codo:1,objGira:1,obj1:D=>{ D.l('M-60 0H46',9); D.l('M-60 0H46',4,'#a8743f'); D.v('M42 -13H74L92 0L74 13H42z','#8d938f',4,4,4) }}); for(let i=0;i<14;i++){ const z=(tt*1.6+i*.19)%1; D.k(x+440+((i*37)%50)-40-z*70,-240+z*z*180+((i*29)%60),5+(i*5)%9,4+(i*5)%7,i%2?'#6d4934':'#8a6146') } }
 // tiras de él, tierra arriba
