@@ -61,8 +61,8 @@ capitulo(7, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(3,'y mientras lo dice',-.05), z=en(3,'por encima de su hombro',-.05); P(t,()=>calleM({cam:'voto',quien:[],gente:D=>c07_sobre(D,t,z)}),[330,230,1260],[640,250,1020]); S(z,'zumbido',{dur:1.1,g:.6}); S(z+.05,'boom',{g:.5}) }
   // los cuatro sitios, en un barrido
   { const t=en(3,'desde cuatro sitios',-.05), z=en(3,'los están mirando',-.05), p=(z-t)/3;
-    P(t,()=>calleM({cam:'hombro',cap:0,x:-2600,quien:['fermin','falDama','falCartero','falPocero'],hueco:1}),[-60,240,760],[1210,270,760],{lin:1}); S(t+.05,'whoosh',{g:.4});
-    P(z,()=>calleM({cam:'hombro',hueco:1}),[-60,20,1960],[20,70,1800]); S(z+.02,'boom',{g:.7}); S(z+.5,'viento',{dur:1,g:.5}) }
+    P(t,()=>calleM({cam:'hombro',cap:0,x:-2600,quien:['fermin','falDama','falCartero','falPocero'],en:C07V,hueco:1}),[-30,215,880],[1050,235,880],{lin:1}); S(t+.05,'whoosh',{g:.4});
+    P(z,()=>calleM({cam:'hombro',en:C07V,hueco:1}),[-60,20,1960],[20,70,1800]); S(z+.02,'boom',{g:.7}); S(z+.5,'viento',{dur:1,g:.5}) }
 
   // ── p4 · la silla vacía
   { const t=ini(4,-.05); P(t,()=>cuartoG({cam:'cenital',hora:'noche',camas:N10,capOjos:1,ropa:'camisa',hueco:1}),[40,20,1840],[640,190,880]); S(t+.2,'respira',{dur:1.4,g:.6}) }
@@ -83,6 +83,8 @@ capitulo(7, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
 });
 
 // ── lo propio del capítulo ──
+// la señora, más adentro que en su sitio de siempre: así el barrido nunca pasa por la calle sin nadie
+const C07V={falDama:[700,556,.81]};
 // el despertador en su lata, pero en casa de la familia: papel de flores en vez de la pared del búnker
 const c07_papel=(D,y)=>{ D.f(`M-200 -200H2120V${y+4}H-200z`,'#bfa884'); for(let i=-2;i<13;i++){ const X=i*168; if(i&1)D.brillo(`M${X} -200H${X+168}V${y}H${X}z`,'#a8906c',.5); D.l(`M${X} -200V${y}`,4,'#a08763'); for(let j=-1;j<5;j++)D.g(`translate(${X+84} ${j*200+(i&1)*100+40}) scale(1.5)`,()=>{ D.l('M0 14Q2 34 -4 50',2.4,'#7e8a66'); D.f('M-2 34Q-18 34 -22 22Q-8 20 -2 34zM0 42Q16 40 20 28Q6 28 0 42z','#7e8a66'); D.p('M0 -26a11 11 0 0 1 14 14a11 11 0 0 1 -4 20a11 11 0 0 1 -20 0a11 11 0 0 1 -4 -20a11 11 0 0 1 14 -14z','#8a6a4a',2.6); D.f(el(0,-6,5,5),'#d8b48c') }) } };
 const c07_reloj=o=>{ const p=window.insPared, q=window.insMesa; window.insPared=()=>{}; window.insMesa=(D,y,...r)=>{ c07_papel(D,y); q(D,y,...r) }; try{ relojLata(o) }finally{ window.insPared=p; window.insMesa=q } };
