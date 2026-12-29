@@ -52,7 +52,8 @@ capitulo(9, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(2,'y es del tamaño',-.05); P(t,()=>{ const b=sn(3)*4; AS({num:3.5,para:1,carro:0,yoX:640,yoY:1020,yo:{...POSE.rodillas(),mira:1,animo:'susto',my:.4,mx:.8,m1:[82,-150+b*.3],m2:[88,-96],mano1:'plana',mano2:'plana'},gente:D=>{ maletaM(D,1170,1016,2.33,{pesa:0,ab:1,dentro:D=>doblado(D,'gaso',0,-16,.62,{})}) },post:D=>c09_medida(D,t)}) },[330,250,1290],[430,310,1080]); S(t+.4,'roce',{dur:.3}); S(t+1.1,'pop',{g:.5}) }
   { const t=en(2,'No está herido',-.05); P(t,()=>c09_cara(t,0),[330,380,1260],[400,450,1120]); S(t+.2,'roce',{dur:.3}) }
   { const t=en(2,'Tiene la boca',-.05); P(t,()=>c09_cara(t,1),[500,600,920],[560,640,800]); S(t+.3,'respira',{dur:1.2}); S(t+1.7,'respira',{dur:1}) }
-  { const t=en(2,'Al lado, en un',-.05); P(t,()=>etiquetaC({nombre:'gaso',k:c01((tt-t-.3)/3),luz:'ascensor'}),[170,60,1580],[330,120,1260]); S(t+.9,'papel'); S(t+1.6,'roce',{dur:.4}); S(t+3,'boom',{g:.5}) }
+  { const t=en(2,'Al lado, en un',-.05); P(t,()=>etiquetaC({nombre:'gaso',k:c01((tt-t-.3)/3),luz:'ascensor'}),[170,60,1580],[560,180,1280]); S(t+.9,'papel'); S(t+1.6,'roce',{dur:.4}); S(t+3,'crujido',{dur:.3,g:.5}) }
+  { const t=en(2,'y su foto',-.05), a=en(2,'Al lado, en un',-.05); P(t,()=>etiquetaC({nombre:'gaso',k:c01((tt-a-.3)/3),luz:'ascensor'}),[330,40,1040],[430,80,820]); S(t+.05,'boom',{g:.5}) }
   // ── p3 · hacia atrás
   { const t=en(3,'Entonces lo entiendes',-.05); P(t,()=>AS({num:3.5,para:1,carro:0,yoX:960,yo:{frente:1,lid:.25*(1-sv(t+.6,t+.9)),mx:0,my:.5*(1-sv(t+.6,t+.9)),susto:sv(t+.6,t+1),fijo:1,brilla:1,cejaY:4*sv(t+.6,t+1)}}),[600,190,760],[770,300,400]); S(t+.6,'boom',{g:.8}) }
   { const t=en(3,'y lo entiendes hacia',-.05); P(t,()=>{ const u=tt-t,d=Math.max(1,Math.round(12-11*sv2(c01((u-.15)/1.8)))); c09_atras(d,c01(u/.3)*(1-c01((u-1.9)/.3))) },[300,250,1320],[400,330,1080]); for(let i=0;i<9;i++)S(t+.25+i*.18,'papel',{g:.5}); S(t+.1,'manivela',{dur:1.7}) }
