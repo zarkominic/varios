@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>…</title><style>@font-face{font-family:Cav;font-weight:700;src:url(../motor/vendor/caveat-latin-700-normal.woff2)}body{margin:0;background:#222}canvas{width:100%}</style><canvas id="c"></canvas>
+<script src="../motor/vendor/rough.js"></script><script src="../motor/motor.js"></script><script src="../motor/figuras.js"></script><script src="../motor/personajes.js"></script><script src="../motor/viejo-bunker.js"></script><script src="../motor/viejo-dia1.js"></script><script src="../motor/mundo.js"></script><script src="../motor/lugares.js"></script><script src="../motor/insertos.js"></script><script src="figuras.js"></script><script src="clientes.js"></script><script src="insertos.js"></script><script src="lugares-b.js"></script>
+<script>
+// Prueba de lugares-b.js. t entero = el caso; los decimales, el tiempo (t .0–.99 → 0–9,9 s).  PAG=../03-hotel/pr-lugares-b.html node vista.mjs --ver <salida> 0 0.2 1.2 …
+{ escala(1); window.FIN??=9; const T=[0,0,1920], M=[-100,-56.25,2120], Q=[
+ [T,()=>habitacion({num:204,cama:'cisne'})],
+ [T,()=>habitacion({num:108,cama:'revuelta',puerta:.7,bano:.5,tibia:1,gente:D=>fig(D,'recep',560,985,1.85,{...POSE.andar(.2),m1:aMano('recep',560,985,1.85,900,680,1),animo:'susto'})})],
+ [T,()=>habitacion({num:304,hora:'dia',cama:'hecha',tuerce:1,gente:D=>{cliP(D,'largo',1560,990,1.7,{br:'foto'});gen(D,'recep',480,990,1.8,{sonrie:1})},luces:[brillaCli(1560,990,'largo',1,1.7)]})],
+ [T,()=>habitacion({cam:'cama',num:205,enCama:D=>cli(D,'medusa',960,1240,1.55,{br:'jabon'}),luces:[brillaCli(960,1240,'medusa',1,1.55)]})],
+ [T,()=>habitacion({cam:'cama',num:410,cama:'cisne',hora:'dia'})],
+ [T,()=>bano({num:110,cliente:'nudo',luz:0,maleta:1,gotea:1})],
+ [T,()=>bano({num:101,cliente:'largo',luz:1,lamp:0,maleta:{respira:1},gente:D=>fig(D,'recep',520,1010,1.75,{...POSE.andar(.1),animo:'susto',mira:1})})],
+ [T,()=>bano({num:103,cortina:1,silueta:1,gotea:1,gente:D=>fig(D,'recep',560,1020,1.75,{animo:'panico'})})],
+ [M,()=>bano({num:106,hora:'dia',agua:1,cortina:.0,puerta:.6,dentro:D=>gen(D,'ernesto',1060,930,1.7,{animo:'sonrie'})})],
+];
+let CASO=0; window.pinta1=t=>{ CASO=Math.min(Q.length-1,Math.floor(t+1e-6)); tt=(t%1)*10; _id=0; const q=Q[CASO],z=q[0]; V=[z[0],z[1],z[2],z[2]*.5625]; C.setTransform(1,0,0,1,0,0); const k=LIENZO.width/V[2]; C.setTransform(k,0,0,k,-V[0]*k,-V[1]*k); C.save(); q[1](); C.restore(); C.save(); grano(.12); C.restore() };
+document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{ document.title='listo'; if(location.hash)pinta1(+location.hash.slice(1)) });
+}
+</script>

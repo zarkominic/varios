@@ -7,7 +7,7 @@ G = json.load(open(H + '/guion.json')); s = open(H + '/datos.js').read()
 D = json.JSONDecoder().raw_decode(s[s.index('{'):])[0]
 t, L = 0, {'es': [], 'en': []}
 for i, e in enumerate(G['escenas']):
-    m = int(t + .5)
+    m = int(t + .999)
     for l in L: L[l].append(f"{m // 60}:{m % 60:02d} {e['titulo'][l]}")
     t += D[str(i)]['dur']
 if '--ver' in sys.argv: print('\n'.join(L['es'] + ['', *L['en'], '', f'total {t:.1f} s'])); sys.exit()
