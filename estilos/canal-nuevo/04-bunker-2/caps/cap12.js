@@ -62,11 +62,11 @@ capitulo(12, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(4,'El último es de',-.05); P(t,()=>{ const u=tt-t; c12_lado(8.35,{gorra:0,foco:[1000,820,680],gente:D=>c12_anda(D,1530-30*sv2(u/.6),1010,1.63,3.3*c01(u/.6),{cab:6,my:.7,mx:.3}),haz:[1410,850,176,560,15,.3]}) },[420,300,1340],[620,450,1020]); S(t+.3,'golpecito',{g:.5}) }
   { const t=en(4,'donde iría la',-.05); P(t,()=>gorraT({k:.12+.88*c01((tt-t)/1.35)}),[180,80,1560],[330,170,1260]); S(t+.5,'roce',{dur:.7,g:.5}); S(t+1.7,'brillo',{g:.4}) }
   { const t=en(4,'de piloto',-.08); P(t,()=>c12_cara(t,{susto:1,lid:.05,mx:-.2,my:.4-1.1*sv(t+.35,t+.55),gira:0,br:[[104,34],null],gx:0},{foco:[900,900,950],mas:D=>c12_manoGorra(D,t)}),[380,170,1160],[400,180,1120]); S(t+.35,'roce',{dur:.2,g:.5}) }
-  { const t=en(4,'Y en el primer',.24); P(t,()=>c12_lado(li(1.6,-.9,sv2((tt-t)/1.6)),{foco:[1000,840,620],tubo:1}),[420,380,1230],[520,430,1130]); S(t+.1,'roce',{dur:.8,g:.5}); S(t+1.4,'metal',{g:.3}) }
-  { const t=en(4,'con la mejilla',-.05); P(t,()=>pasadizo({cam:'hueco',i:0,tubo:1,foco:[760,820,560]}),[620,560,900],[370,700,540]); S(t+.5,'respira',{dur:1.2,g:.7}); S(t+2.6,'gota',{g:.6}) }
-  { const t=en(4,'hay un hombre bajito',-.05); P(t,()=>pasadizo({cam:'hueco',i:0,tubo:1,foco:[900,620,820],gente:D=>c12_rodilla(D,t)}),[200,20,1720],[260,60,1600]); S(t+.5,'crujido',{dur:.3,g:.4}) }
+  { const t=en(4,'Y en el primer',.24); P(t,()=>c12_lado(li(1.6,-.9,sv2((tt-t)/1.6)),{foco:[1000,840,620],tubo:.9}),[420,380,1230],[520,430,1130]); S(t+.1,'roce',{dur:.8,g:.5}); S(t+1.4,'metal',{g:.3}) }
+  { const t=en(4,'con la mejilla',-.05); P(t,()=>pasadizo({cam:'hueco',i:0,tubo:.9,foco:[760,820,560]}),[620,560,900],[370,700,540]); S(t+.5,'respira',{dur:1.2,g:.7}); S(t+2.6,'gota',{g:.6}) }
+  { const t=en(4,'hay un hombre bajito',-.05); P(t,()=>pasadizo({cam:'hueco',i:0,tubo:.9,foco:[900,620,820],gente:D=>c12_rodilla(D,t)}),[200,20,1720],[260,60,1600]); S(t+.5,'crujido',{dur:.3,g:.4}) }
   { const t=en(4,'al que no habías',-.05); P(t,()=>c12_cara(t,{lid:.12-.1*sv(t+.6,t+1),mx:-.3,my:.5,gira:-5,susto:tt>t+.8?1:0},{foco:[760,860,950]}),[390,150,1140],[450,200,1000]); S(t+.9,'latido',{n:1}) }
-  { const t=fin(4)+.12; P(t,()=>pasadizo({cam:'hueco',i:0,tubo:1,foco:[620,820,520]}),[300,600,820],[340,650,690]); S(t+.3,'respira',{dur:1.2,g:.8}) }
+  { const t=fin(4)+.12; P(t,()=>pasadizo({cam:'hueco',i:0,tubo:.9,foco:[620,820,520]}),[300,600,820],[340,650,690]); S(t+.3,'respira',{dur:1.2,g:.8}) }
 });
 // ── lo de este capítulo ──
 const c12_U={ropa:'uniforme',sucio:.5}, c12_RC=(a,b,c,d)=>`M${a} ${b}H${c}V${d}H${a}z`, c12_med='text-anchor="middle"';
