@@ -10,10 +10,10 @@ capitulo(13, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   P(0,portadilla('Día 18','El mejor empleado',0,D=>c13_portada(D),100),[0,0,1920],[60,34,1800]);
   // ── p0 · el señor de la puerta
   { const t=en(0,'En la puerta hay',-.1); P(t,()=>quinta({cam:'puerta',puerta:1,color:'255,210,150',luzP:1,amb:'#3a3a70',enPuerta:D=>HB.silueta('#1c1028',1,()=>roF(D,...quinta.p('umbral','puerta'),{br:[[100,60],[80,60]]})),gente:D=>{ const [x,y,s]=quinta.p('escalon','puerta')(5.4); cliE(D,'jefe',x+330,y+50,s*.95,{br:'caja',cam:1,dobla:.42}) },post:D=>HT.halo(960,300,620,'255,214,150',.5)}),[250,30,1440],[430,40,1080]); S(t+.2,'zumbido',{dur:1.6,g:.5}); S(t+1.4,'latido',{n:2}); R(t+.15,en(0,'le queda grande',.6),'LA QUINTA PLANTA',6,2) }
-  { const t=en(0,'La lleva abrochada',-.05); P(t,()=>c13_heroe({s:6.4,y:1960,abrocha:tt-t}),[420,600,1040],[470,560,960]); S(t+.75,'tic'); S(t+1.3,'roce',{dur:.3}) }
+  { const t=en(0,'La lleva abrochada',-.05); P(t,()=>c13_abrocha(tt-t),[130,250,1660],[190,300,1500]); S(t+.75,'tic'); S(t+1.3,'roce',{dur:.3}) }
   { const t=en(0,'le queda grande',-.05); P(t,()=>c13_heroe({s:5.4,y:1800,anda:0,hombro:Math.sin((tt-t)*5)*4}),[340,500,1220],[390,540,1110]); S(t+.3,'roce',{dur:.4}) }
   { const t=en(0,'y corta de mangas',-.05); P(t,()=>c13_heroe({s:6.4,y:1700,tira:sv(t+.15,t+.6)-sv(t+.75,t+.95)}),[230,560,1060],[300,590,960]); S(t+.3,'roce',{dur:.4}) }
-  { const t=en(0,'y en el pecho tiene',-.05); P(t,()=>placaC({t:'Ernesto'}),[660,290,1040],[690,310,980]); P(t+1.2,()=>{ const k=c01((tt-t-1.25)/1.5); placaC({t:'Ernesto',lupa:1,k:Math.min(.499,k<.5?k:1-k)}) },[560,170,1300],[620,220,1180]); S(t+.6,'brillo'); S(t+1.4,'zumbido',{dur:.7,g:.5}) }
+  { const t=en(0,'y en el pecho tiene',-.05); P(t,()=>placaC({corbata:'#2f6b45',t:'Ernesto'}),[660,290,1040],[690,310,980]); P(t+1.2,()=>{ const k=c01((tt-t-1.25)/1.5); placaC({corbata:'#2f6b45',t:'Ernesto',lupa:1,k:Math.min(.499,k<.5?k:1-k)}) },[560,170,1300],[620,220,1180]); S(t+.6,'brillo'); S(t+1.4,'zumbido',{dur:.7,g:.5}) }
   { const t=en(0,'Estaba colgada',-.05); P(t,()=>H({hora:'noche',percha:tt<t+.9?1:0,perchaA:tt<t+.9?4*sn(5):0,luzN:[[272,-700,600,'255,200,130',.4]],gente:D=>{ if(tt>=t+.9)c13_brazoRoba(D,sv(t+.9,t+1.6)); else c13_brazoRoba(D,sv(t+.2,t+.8)-1) }}),[-150,-1080,1300],[-60,-1040,1120]); S(t+.7,'roce',{dur:.4}); S(t+1,'whoosh',{g:.6}) }
   { const t=en(0,'y no sabes cuándo',-.05); P(t,()=>c13_asoma(t,{duda:1}),[420,120,1120],[500,170,960]); S(t+.8,'tic') }
   { const t=en(0,'Es el señor Robles',-.08); P(t,()=>c13_heroe({s:4,y:1500,haz:1,sube:sv(t,t+.35)}),[260,170,1400],[380,150,1180]); S(t+.02,'boom'); S(t+.15,'brillo') }
@@ -167,3 +167,7 @@ function c13_plano(D,t){ dibuja(D,t-.1,.9,30,()=>{ D.v(c13_RC(560,170,1360,960),
   dibuja(D,t+1.2,.5,16,()=>{ if(tt<t+1.2)return; D.g('translate(1560 880) rotate(-6)',()=>{ D.v(c13_RC(-120,-150,120,20),'#7d2636',8,14,10); D.l(c13_RC(-98,-130,98,0),4,'#d9b25a'); D.t(0,-46,54,'Quejas','#f0d890',0,c13_med) }) }); trazo(D,'M1440 840Q1380 780 1210 460',8,R_,t+1.7,.4); trazo(D,'M1440 860Q1200 900 800 780',8,R_,t+1.8,.4); trazo(D,'M1450 820Q1300 500 900 300',8,R_,t+1.9,.4); escribe(D,1390,985,64,'uno para todos',R_,-3,t+1.3,.5) }
 // el sitio del tercer sello
 function c13_tercera(t){ libroC({n:2,luz:'apagado',foco:[900,640,1200],antes:D=>{ const b=.5+.5*Math.sin((tt-t)*5); D.brillo(el(640,956,70+6*b,66+6*b),'#c8443a',.12+.2*b); C.save(); C.setLineDash([22,18]); C.lineDashOffset=-(tt-t)*30; D.l(el(640,956,70,66),8,`rgba(200,58,40,${.45+.45*b})`); C.restore() }}) }
+
+// abrocharse la chaqueta de cerca: el botón entra en el ojal cuando las dos manos se juntan
+function c13_abrocha(u){ const a=c01((u-.15)/.6), e=a*a*(3-2*a), z=c01((u-1.1)/.6), d=170*(1-e)+z*150, tira=Math.sin(u*9)*5*(1-z);
+  placaC({corbata:'#2f6b45',t:'Ernesto',antes:D=>{ manoH(D,690-d,850+tira+z*60,14,1.75,{quien:'director',agarra:'pinza',esp:1}); manoH(D,912+d,858-tira+z*60,166,1.75,{quien:'director',agarra:'pinza',esp:-1}) }}) }
