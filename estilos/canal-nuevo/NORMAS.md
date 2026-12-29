@@ -53,3 +53,10 @@
   muchos iPhone y Mac.
 - Disco: hacen falta unos 8 GB libres antes de renderizar.
 - Los revisores buscan siempre pistas adelantadas: en este, el vecino asomaba en cinco planos antes de tiempo.
+
+## Cifras de producción de los zombis (29/12/2026)
+
+- 42:28, 61.151 fotogramas a 2560×1440 y 24 fps, 1.069 planos, 1.768 efectos.
+- Render con 4 procesos: 109 min. Maestro: 3,8 GB.
+- Copia para el chat con `motor/comprimir.py` (HEVC por trozos, calidad constante): CRF 33,2 → 1.069 kb/s, 403 MB y
+  1 h 40 min. Las dos pasadas sobre el maestro entero iban a tardar unas 4 h. El límite del chat son 419 MB.
