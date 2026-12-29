@@ -7,72 +7,72 @@ capitulo(17, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   const ELLOS=(fn,o={})=>()=>carretera({cam:'jefe',jefe:0,cap:0,anselmo:0,...LEJOS,gente:fn,...o});
   const YO=(D,o={},s=5,y=1690)=>{ cap(D,960,y,s,{...U,lid:.12,br:[[104,34],[76,34]],...o}) };
 
-  P(0,portadilla('Día 30','Cuarenta',0,D=>c17_portada(D),70),[0,0,1920],[60,34,1800]); S(.15,'lapiz'); S(.7,'lapiz'); S(1.4,'papel',{g:.5});
+  P(0,portadilla('Día 30','Cuarenta',0,D=>c17_portada(D),70),[0,0,1920],[60,34,1800]); S(.15,'lapiz');
 
   // ── p0 · una calle
   { const t=en(0,'Durante cinco noches',-.08); P(t,()=>patioA({obra:1,saco:0,anselmo:0,cap:0,cielo:'gris',post:D=>c17_noche(D,t)}),[260,170,1400],[420,270,1080]); S(t+.2,'viento',{dur:1.8,g:.5}) }
-  { const t=en(0,'La calle ha empezado',-.05); P(t,()=>carretera({cam:'grupo',quien:['madre','nino','nina','cartero'],p:{cartero:{gira:4*sn(1.5)}},en:{nino:[1180+40*sn(2),985,1.98],nina:[1010+40*sn(2.3),990,1.98],cartero:[640,930,1.75]}}),[0,20,1900],[170,110,1580]); S(t+.2,'pajaros',{dur:1.6,g:.7}); S(t+1.2,'risa',{g:.4}); R(t+.2,en(0,'han levantado',-.1),'LA CALLE',10) }
-  { const t=en(0,'Han puesto plásticos',-.05); P(t,()=>c17_ventana(t,0),[230,60,1460],[420,150,1100]); S(t+.35,'papel',{g:.7}); S(t+1.2,'roce',{dur:.5}) }
+  { const t=en(0,'La calle ha empezado',-.05); P(t,()=>carretera({cam:'grupo',quien:['madre','nino','nina','cartero'],p:{cartero:{gira:4*sn(1.5)}},en:{nino:[1180+40*sn(2),985,1.98],nina:[1010+40*sn(2.3),990,1.98],cartero:[640,930,1.75]}}),[0,20,1900],[170,110,1580]); S(t+.2,'pajaros',{dur:1.6,g:.7}); R(t+.2,en(0,'han levantado',-.1),'LA CALLE',10) }
+  { const t=en(0,'Han puesto plásticos',-.05); P(t,()=>c17_ventana(t,0),[230,60,1460],[420,150,1100]); S(t+.35,'papel',{g:.7}) }
   { const t=en(0,'han levantado la valla',-.05), g=[t+.35,t+.75,t+1.15]; P(t,CALLE(D=>c17_valla(D,t,g)),[1010,360,990],[1100,400,880]); g.forEach(x=>S(x,'toc',{g:.8})) }
-  { const t=en(0,'y tú y Anselmo',-.05), z=en(0,'hacerle una puerta',-.05); P(t,CALLE(D=>c17_puerta(D,t,z)),[440,330,1080],[510,360,940]); S(t+.4,'crujido',{dur:.5}); S(z+.5,'tierra',{dur:.3,g:.6}) }
-  { const t=en(0,'El perro duerme',-.05); P(t,CALLE(D=>c17_perro(D,t)),[500,330,1040],[600,440,800]); S(t+.4,'respira',{dur:1.2,g:.5}); S(t+1.6,'pajaros',{dur:.8,g:.4}) }
-  { const t=en(0,'Y a media mañana',-.05); P(t,hoja(D=>c17_dias(D,t)),[60,30,1800],[180,100,1560]); S(t+.05,'papel'); S(t+1,'lapiz'); S(t+1.3,'raya',{dur:.3}) }
-  { const t=en(0,'la radio',-.05), z=en(0,'carraspea',-.05); P(t,()=>radioC({on:1,dial:.3+.22*Math.sin((tt-t)*2.1)+.03*sn(17),mano:0}),[300,90,1400],[460,180,1100]); S(t+.1,'radio',{dur:z-t}); }
+  { const t=en(0,'y tú y Anselmo',-.05), z=en(0,'hacerle una puerta',-.05); P(t,CALLE(D=>c17_puerta(D,t,z)),[440,330,1080],[510,360,940]) }
+  { const t=en(0,'El perro duerme',-.05); P(t,CALLE(D=>c17_perro(D,t)),[500,330,1040],[600,440,800]) }
+  { const t=en(0,'Y a media mañana',-.05); P(t,hoja(D=>c17_dias(D,t)),[60,30,1800],[180,100,1560]) }
+  { const t=en(0,'la radio',-.05), z=en(0,'carraspea',-.05); P(t,()=>radioC({on:1,dial:.3+.22*Math.sin((tt-t)*2.1)+.03*sn(17),mano:0}),[300,90,1400],[460,180,1100]); S(t+.1,'radio',{dur:z-t}) }
   { const t=en(0,'carraspea',-.05); P(t,()=>c17_cocina(D=>{ const k=sv(t+.2,t+.45); cap(D,1180,1330,3.9,{...U,lid:.25-.2*k,mx:-.8*k,my:.5,gira:-5*k+sn(1)*1.2,busto:1,br:[[104,30],[76,30]]}); ansel(D,560,1330,3.9,{busto:1,pelea:.4,lid:.2-.15*k,mx:.7*k,my:.5,gira:5*k,br:[[104,30],[76,30]]}) },t),[240,140,1340],[320,170,1180]); S(t+.05,'tos',{g:.5}); S(t+.7,'radio',{dur:.9,g:.6}) }
-  { const t=en(0,'Dice que todo ha',-.05); P(t,()=>radioC({on:1,dial:.62+.004*sn(20)}),[560,200,900],[620,240,780]); S(t+.05,'interruptor',{g:.6}); S(t+.15,'radio',{dur:1.3,g:.4}) }
-  { const t=en(0,'Dice que ya van',-.05); P(t,()=>c17_cocina(D=>c17_oyen(D,t),t),[80,130,1700],[240,210,1400]); S(t+.5,'brillo',{g:.4}); S(t+1.1,'risa',{g:.4}) }
+  { const t=en(0,'Dice que todo ha',-.05); P(t,()=>radioC({on:1,dial:.62+.004*sn(20)}),[560,200,900],[620,240,780]) }
+  { const t=en(0,'Dice que ya van',-.05); P(t,()=>c17_cocina(D=>c17_oyen(D,t),t),[80,130,1700],[240,210,1400]); S(t+1.1,'risa',{g:.4}) }
 
   // ── p1 · los camiones
-  { const t=ini(1,-.05); P(t,CALLE(D=>c17_salen(D,t)),[200,220,1500],[270,260,1360]); S(t+.05,'pasos',{dur:1.2,g:.6}) }
-  { const t=en(1,'Por la carretera',-.05); P(t,()=>carretera({cam:'lejos',cap:{gira:6},llega:.02+.12*c01((tt-t)/2)}),[0,40,1900],[190,130,1560]); S(t+.3,'viento',{dur:1.3,g:.4}); S(t+.9,'carro',{dur:1,g:.3,lejos:1}) }
+  { const t=ini(1,-.05); P(t,CALLE(D=>c17_salen(D,t)),[200,220,1500],[270,260,1360]) }
+  { const t=en(1,'Por la carretera',-.05); P(t,()=>carretera({cam:'lejos',cap:{gira:6},llega:.02+.12*c01((tt-t)/2)}),[0,40,1900],[190,130,1560]) }
   { const t=en(1,'vienen dos camiones',-.05); P(t,()=>carretera({cam:'lejos',llega:.3+.34*c01((tt-t)/2.1)}),[620,170,900],[720,250,700]); S(t+.05,'carro',{dur:1.8,g:.5}) }
-  { const t=en(1,'y se detienen',-.05); P(t,()=>carretera({cam:'lejos',llega:.74+.26*sv(t-.2,t+1.2)}),[330,90,1400],[470,170,1180]); S(t+.05,'carro',{dur:1.1,g:.8}); S(t+1.15,'metal',{g:.6}); S(t+1.5,'respira',{dur:.5,g:.5}) }
-  { const t=en(1,'Es la ayuda',-.05); P(t,CALLE(D=>{ ansel(D,590,1400,4.1,{pelea:.8,lid:.25,mx:.3,gira:4+sn(1.1)*2,br:[[104,30],[76,30]]}); cap(D,1170,1440,4.1,{...U,lid:.1,mx:sn(.9)*.3,gira:-2+sn(.8)*1.5,br:[[104,30],[76,30]]}) }),[240,190,1320],[310,220,1180]); S(t+.5,'pajaros',{dur:.9,g:.4}) }
+  { const t=en(1,'y se detienen',-.05); P(t,()=>carretera({cam:'lejos',llega:.74+.26*sv(t-.2,t+1.2)}),[330,90,1400],[470,170,1180]); S(t+.05,'carro',{dur:1.1,g:.8}) }
+  { const t=en(1,'Es la ayuda',-.05); P(t,CALLE(D=>{ ansel(D,590,1400,4.1,{pelea:.8,lid:.25,mx:.3,gira:4+sn(1.1)*2,br:[[104,30],[76,30]]}); cap(D,1170,1440,4.1,{...U,lid:.1,mx:sn(.9)*.3,gira:-2+sn(.8)*1.5,br:[[104,30],[76,30]]}) }),[240,190,1320],[310,220,1180]) }
   { const t=en(1,'Empiezan a bajar',-.05); P(t,()=>carretera({cam:'fila',n:5+(tt-t)*1.5}),[60,40,1840],[330,200,1480]); S(t+.1,'pasos',{dur:2,g:.6}) }
-  { const t=en(1,'y traen mantas',-.05); P(t,ELLOS(D=>c17_traen(D)),[0,700,680],[1240,700,680],{lin:1}); S(t+.35,'papel',{g:.4}); S(t+1.4,'burbujas',{dur:.5,g:.4}) }
-  { const t=en(1,'Los niños corren',-.05); P(t,CALLE(D=>c17_corren(D,t)),[230,370,1240],[470,420,1120]); S(t+.05,'pasos',{dur:1.5,g:.8}); S(t+.3,'risa',{g:.6}) }
-  { const t=en(1,'La señora se ha',-.05); P(t,CALLE(D=>c17_llora(D,t)),[490,260,1000],[570,310,840]); S(t+.5,'respira',{dur:.8,g:.6}); S(t+1.2,'gota',{g:.4}) }
-  { const t=en(1,'Tú te pones derecho',-.05), z=en(1,'te ajustas la gorra',-.05); P(t,CALLE(D=>c17_gorra(D,t,z)),[430,200,1080],[500,240,940]); S(t+.35,'roce',{dur:.3}); S(z+.45,'golpecito',{g:.6}) }
-  { const t=en(1,'y vas contando',-.05); P(t,()=>carretera({cam:'fila',n:20+(tt-t)*1.6,cap:0,gente:D=>{ c17_nuca(D,t) }}),[20,90,1780],[120,150,1560]); [.4,.85,1.3].forEach(x=>S(t+x,'tic',{g:.6})) }
-  { const t=en(1,'a medida que bajan',-.05); P(t,CALLE(D=>{ const u=tt-t; YO(D,{mx:-.8+1.6*((u*1.7)%1),lid:.15,gira:-3+6*((u*1.7)%1)}) }),[520,240,900],[560,270,820]); [.15,.6,1.05].forEach(x=>S(t+x,'tic',{g:.6})) }
+  { const t=en(1,'y traen mantas',-.05); P(t,ELLOS(D=>c17_traen(D)),[0,700,680],[1240,700,680],{lin:1}) }
+  { const t=en(1,'Los niños corren',-.05); P(t,CALLE(D=>c17_corren(D,t)),[230,370,1240],[470,420,1120]); S(t+.3,'risa',{g:.6}) }
+  { const t=en(1,'La señora se ha',-.05); P(t,CALLE(D=>c17_llora(D,t)),[490,260,1000],[570,310,840]) }
+  { const t=en(1,'Tú te pones derecho',-.05), z=en(1,'te ajustas la gorra',-.05); P(t,CALLE(D=>c17_gorra(D,t,z)),[430,200,1080],[500,240,940]) }
+  { const t=en(1,'y vas contando',-.05); P(t,()=>carretera({cam:'fila',n:20+(tt-t)*1.6,cap:0,gente:D=>{ c17_nuca(D,t) }}),[20,90,1780],[120,150,1560]) }
+  { const t=en(1,'a medida que bajan',-.05); P(t,CALLE(D=>{ const u=tt-t; YO(D,{mx:-.8+1.6*((u*1.7)%1),lid:.15,gira:-3+6*((u*1.7)%1)}) }),[520,240,900],[560,270,820]) }
   { const t=en(1,'Son cuarenta',-.05); P(t,()=>carretera({cam:'tras',jefe:0}),[0,20,1900],[110,80,1700]); S(t+.05,'boom',{g:.4}); R(t+.1,en(2,'y dicen que qué',-.1),'LA CALLE',50) }
 
   // ── p2 · amabilísimos
-  { const t=ini(2,-.05); P(t,CALLE(D=>c17_manos(D,t)),[60,220,1800],[150,270,1620]); [.5,1.2,1.9].forEach(x=>S(t+x,'palmada',{g:.35})) }
-  { const t=en(2,'sonríen a todo',-.05); P(t,()=>carretera({cam:'tras',jefe:0,quien:[],cap:0}),[180,190,1260],[500,190,1260],{lin:1}); S(t+.3,'zumbido',{dur:1,g:.35}) }
-  { const t=en(2,'y dicen que qué',-.05); P(t,CALLE(D=>c17_mejilla(D,t)),[430,310,1060],[500,340,920]); S(t+.45,'golpecito',{g:.5}); S(t+.9,'roce',{dur:.3,g:.5}) }
-  { const t=en(2,'y que qué calle',-.05); P(t,CALLE(D=>c17_miran(D,t)),[180,90,1560],[280,150,1360]); S(t+.4,'pajaros',{dur:.9,g:.5}) }
+  { const t=ini(2,-.05); P(t,CALLE(D=>c17_manos(D,t)),[60,112,1800],[150,205,1620]); S(t+.5,'palmada',{g:.35}) }
+  { const t=en(2,'sonríen a todo',-.05); P(t,()=>carretera({cam:'tras',jefe:0,quien:[],cap:0}),[180,190,1260],[500,190,1260],{lin:1}) }
+  { const t=en(2,'y dicen que qué',-.05); P(t,CALLE(D=>c17_mejilla(D,t)),[430,310,1060],[500,340,920]) }
+  { const t=en(2,'y que qué calle',-.05); P(t,CALLE(D=>c17_miran(D,t)),[180,90,1560],[280,150,1360]) }
   { const t=en(2,'Hace un día',-.05); P(t,()=>carretera({cam:'lejos',llega:0}),[1080,-40,900],[1060,-56,960]); S(t+.2,'pajaros',{dur:1.5,g:.8}) }
-  { const t=en(2,'y traen agua para',-.05); P(t,()=>aguaC({k:c01((tt-t)/2)}),[20,30,1860],[180,120,1560]); S(t+.4,'burbujas',{dur:.8,g:.5}); S(t+1,'brillo',{g:.5}) }
-  { const t=en(2,'Y tú sigues con',-.05); P(t,CALLE(D=>c17_saludo(D,t)),[380,170,1160],[440,210,1020]); S(t+.4,'viento',{dur:1.8,g:.4}) }
-  { const t=en(2,'porque acabas de',-.05); P(t,CALLE(D=>{ const k=sv(t+.3,t+.6); YO(D,{lid:.12-.12*k,mx:li(0,.75,k)-1.4*sv(t+1.1,t+1.35),my:li(-.1,.15,k),gira:sn(.9),br:[[104,34],[-62,40]]}) }),[590,300,760],[640,330,640]); S(t+.4,'latido',{n:2}) }
-  { const t=en(2,'En esos camiones',-.05); P(t,()=>aguaC({k:.1+.6*c01((tt-t)/3),mano:0}),[60,280,1000],[860,300,1000],{lin:1}); S(t+1,'burbujas',{dur:1,g:.4}) }
-  { const t=en(2,'y ninguno de los',-.05); P(t,ELLOS(null),[60,130,1860],[180,190,1640]); S(t+.05,'zumbido',{dur:.9,g:.5}) }
-  { const t=en(2,'se ha lavado la cara',-.45); P(t,ELLOS(D=>c17_sin_lavar(D),{cuarenta:0}),[110,170,1700],[250,230,1420]); S(t+.4,'boom',{g:.5}); S(t+1.2,'latido',{n:2}) }
+  { const t=en(2,'y traen agua para',-.05); P(t,()=>aguaC({k:c01((tt-t)/2)}),[20,30,1860],[180,120,1560]); S(t+.4,'burbujas',{dur:.8,g:.5}) }
+  { const t=en(2,'Y tú sigues con',-.05); P(t,CALLE(D=>c17_saludo(D,t)),[380,170,1160],[440,210,1020]) }
+  { const t=en(2,'porque acabas de',-.05); P(t,CALLE(D=>{ const k=sv(t+.3,t+.6); YO(D,{lid:.12-.12*k,mx:li(0,.75,k)-1.4*sv(t+1.1,t+1.35),my:li(-.1,.15,k),gira:sn(.9),br:[[104,34],[-62,40]]}) }),[590,300,760],[640,330,640]) }
+  { const t=en(2,'En esos camiones',-.05); P(t,()=>aguaC({k:.1+.6*c01((tt-t)/3),mano:0}),[60,280,1000],[860,300,1000],{lin:1}) }
+  { const t=en(2,'y ninguno de los',-.05); P(t,ELLOS(null),[60,130,1860],[180,190,1640]) }
+  { const t=en(2,'se ha lavado la cara',-.45); P(t,ELLOS(D=>c17_sin_lavar(D),{cuarenta:0}),[110,170,1700],[250,230,1420]); S(t+.4,'boom',{g:.5}) }
 
   // ── p3 · el jefe
   { const t=ini(3,-.05); P(t,ELLOS(D=>{ const u=tt-t,k=sv2(u/2.8),p=Math.abs(Math.sin(u*5))*(1-sv(t+2.3,t+2.8)); c17_som(D,960,li(900,1230,k),li(90,190,k)); jefeP(D,960,li(900,1230,k)-p*8,li(1.5,2.75,k),{lid:.05,mx:0,gira:0}) }),[160,60,1600],[330,200,1260]); S(t+.1,'pasos',{dur:2.3,g:.6}) }
   const JE=(D,o={},s=4.6,y=1700)=>jefeP(D,960,y,s,{lid:.05,mx:0,my:0,br:[[104,30],[76,30]],...o});
-  { const t=en(3,'Es un hombre alto',-.05); P(t,ELLOS(D=>JE(D)),[560,650,800],[540,480,840]); S(t+1.1,'roce',{dur:.5,g:.5}) }
-  { const t=en(3,'tiznado de carbón',-.05); P(t,ELLOS(D=>JE(D,{},5.4,1880)),[650,160,620],[640,400,640]); S(t+.4,'zumbido',{dur:1.8,g:.5}) }
+  { const t=en(3,'Es un hombre alto',-.05); P(t,ELLOS(D=>JE(D)),[560,650,800],[540,480,840]) }
+  { const t=en(3,'tiznado de carbón',-.05); P(t,ELLOS(D=>JE(D,{},5.4,1880)),[650,160,620],[640,400,640]) }
   { const t=en(3,'Te estrecha la mano',-.05), z=en(3,'y no te la suelta',-.05); P(t,()=>apretonJ({k:tt<z?.74*c01((tt-t)/(z-t)):.74+.26*c01((tt-z)/.7)}),[200,60,1560],[360,190,1220]); S(t+.5,'palmada',{g:.6}); S(z+.25,'crujido',{dur:.4,g:.7}) }
-  { const t=en(3,'Mira hacia la calle',-.05); P(t,()=>carretera({cam:'jefe',jefe:{cab:-7*tarde(t+.3,t+.6),my:-.6*tarde(t+.3,t+.6),mx:.6},cap:{lid:.05,cab:-10+sn(.8)}}),[330,330,1100],[430,390,900]); S(t+.4,'viento',{dur:1.4,g:.4}); S(t+1,'latido',{n:1}) }
-  { const t=en(3,'casa por casa',-.05); P(t,CALLE(null),[380,-50,760],[880,-50,760],{lin:1}); S(t+.1,'tic',{g:.5}); S(t+.5,'tic',{g:.5}) }
-  { const t=en(3,'ventana por ventana',-.05); P(t,()=>c17_ventana(t,1),[440,150,1060],[500,190,940]); S(t+.3,'latido',{n:1}) }
-  { const t=en(3,'con muchísimo interés',-.05); P(t,ELLOS(D=>JE(D,{mx:-.7+1.4*tarde(t+.35,t+.6),my:-.2,sonrie:.9},5.8,1980)),[610,220,700],[650,260,600]); S(t+.4,'tic',{g:.5}) }
-  { const t=en(3,'Qué alegría encontrarlos',-.05), z=tras(3,'alegría encontrarlos',0); P(t,()=>carretera({cam:'jefe',capX:-3000,jefeX:-3000,jefe:0,cap:0,anselmo:0,gente:D=>{ JE(D,{habla:hab(t+.1,z,.8),sonrie:tarde(z+.3,z+.6)},3.3,1330); esp(D,470,1560,4.6,{...U,gira:6+sn(.9),br:[[104,30],[76,30]]}) }}),[260,190,1300],[380,240,1120]); S(z+.45,'brillo',{g:.4}) }
-  { const t=en(3,'¿Y cuántos son',-.05), z=tras(3,'cuántos son ustedes',0); P(t,ELLOS(D=>JE(D,{habla:hab(t+.15,z,.8),sonrie:tarde(z+.4,z+.7)},4.6,1640)),[340,140,1240],[560,250,800]); S(z+.55,'boom',{g:.5}); S(z+1,'latido',{n:1}) }
+  { const t=en(3,'Mira hacia la calle',-.05); P(t,()=>carretera({cam:'jefe',jefe:{cab:-7*tarde(t+.3,t+.6),my:-.6*tarde(t+.3,t+.6),mx:.6},cap:{lid:.05,cab:-10+sn(.8)}}),[330,330,1100],[430,390,900]) }
+  { const t=en(3,'casa por casa',-.05); P(t,CALLE(null),[380,-50,760],[880,-50,760],{lin:1}) }
+  { const t=en(3,'ventana por ventana',-.05); P(t,()=>c17_ventana(t,1),[440,150,1060],[500,190,940]) }
+  { const t=en(3,'con muchísimo interés',-.05); P(t,ELLOS(D=>JE(D,{mx:-.7+1.4*tarde(t+.35,t+.6),my:-.2,sonrie:.9},5.8,1980)),[610,220,700],[650,260,600]) }
+  { const t=en(3,'Qué alegría encontrarlos',-.05), z=tras(3,'alegría encontrarlos',0); P(t,()=>carretera({cam:'jefe',capX:-3000,jefeX:-3000,jefe:0,cap:0,anselmo:0,gente:D=>{ JE(D,{habla:hab(t+.1,z,.8),sonrie:tarde(z+.3,z+.6)},3.3,1330); esp(D,470,1560,4.6,{...U,gira:6+sn(.9),br:[[104,30],[76,30]]}) }}),[260,190,1300],[380,240,1120]) }
+  { const t=en(3,'¿Y cuántos son',-.05), z=tras(3,'cuántos son ustedes',0); P(t,ELLOS(D=>JE(D,{habla:hab(t+.15,z,.8),sonrie:tarde(z+.4,z+.7)},4.6,1640)),[340,140,1240],[560,250,800]); S(z+.55,'boom',{g:.5}) }
 
   // ── p4 · trescientos
   { const t=ini(4,-.05), q=['madre','padre','nino','nina','cartero','pocero','dama','anselmo']; P(t,()=>carretera({cam:'grupo',quien:q,cap:0,mx:-.2,gente:D=>c17_marca(D,1392,980,1.98),p:Object.fromEntries(q.map(x=>[x,{lid:0,...(x==='dama'?{cuna:1,perro:1}:{})}]))}),[150,180,1660],[300,270,1380]); S(t+.3,'viento',{dur:1.7,g:.5}) }
-  { const t=en(4,'porque los diez',-.05); P(t,CALLE(D=>c17_saben(D,t)),[150,280,900],[830,280,900],{lin:1}); S(t+.5,'latido',{n:2}) }
-  { const t=en(4,'Notas que Anselmo',-.05); P(t,CALLE(D=>c17_codo(D,t,[])),[150,130,1580],[270,190,1360]); S(t+.4,'pasos',{dur:.8,g:.5}); S(t+1.7,'roce',{dur:.3,g:.5}) }
+  { const t=en(4,'porque los diez',-.05); P(t,CALLE(D=>c17_saben(D,t)),[150,280,900],[830,280,900],{lin:1}) }
+  { const t=en(4,'Notas que Anselmo',-.05); P(t,CALLE(D=>c17_codo(D,t,[])),[150,130,1580],[270,190,1360]) }
   { const t=en(4,'y que te da un',-.05), g=[en(4,'golpecito con el',.15),en(4,'y luego otro',.2)]; P(t,CALLE(D=>c17_codo(D,-9,g)),[420,280,1180],[480,320,1040]); g.forEach(x=>S(x,'golpecito',{g:1})) }
-  { const t=en(4,'Tú llevas treinta',-.05); P(t,hoja(D=>c17_avion(D,t)),[60,30,1800],[140,70,1640]); S(t+.05,'papel'); S(t+.4,'lapiz'); S(t+1.6,'raya',{dur:.4}); S(t+2.6,'lapiz') }
-  { const t=en(4,'Te aclaras la garganta',-.05); P(t,CALLE(D=>c17_garganta(D,t)),[470,210,1000],[530,250,880]); S(t+.4,'tos',{g:.7}); S(t+.85,'tos',{g:.5}) }
-  { const t=en(4,'y le aprietas la mano',-.05); P(t,()=>c17_aprieta(t),[330,170,1260],[480,270,960]); S(t+.4,'crujido',{dur:.5,g:.8}); S(t+1.3,'crujido',{dur:.4,g:.6}) }
-  { const t=en(4,'de lo que él te la',-.05); P(t,ELLOS(D=>JE(D,{sonrie:.95-.6*tarde(t+.7,t+1.1),my:.7*tarde(t+.5,t+.7),mx:-.3*tarde(t+.5,t+.7)},5,1760)),[560,200,820],[600,240,720]); S(t+.7,'latido',{n:2}) }
-  { const t=en(4,'Trescientos',-.1), W=m.FIN-t; P(t,()=>carretera({cam:'jefe',frente:1,sonrisa:sv(t+.05,t+.7),sacude:3,anselmo:1,cap:{lid:.08},jefe:{sonrie:.9*tarde(t+1.2,t+1.6),lid:0},post:D=>{ const k=c01((tt-(m.FIN-2))/1.8); if(k>0){ C.save(); C.globalAlpha=k; C.fillStyle='#000'; C.fillRect(V[0]-40,V[1]-40,V[2]+80,V[3]+80); C.restore() } }}),[230,280,1380],[330,360,1000],{lin:1}); S(t+1.4,'latido',{n:2}); S(tras(4,'Y dormimos todos juntos',.8),'viento',{dur:6,g:.5}); S(tras(4,'Y dormimos todos juntos',2.4),'pajaros',{dur:1.6,g:.5}); S(tras(4,'Y dormimos todos juntos',6),'pajaros',{dur:1.4,g:.35}); S(m.FIN-4.2,'latido',{n:3}) }
+  { const t=en(4,'Tú llevas treinta',-.05); P(t,hoja(D=>c17_avion(D,t)),[60,30,1800],[140,70,1640]) }
+  { const t=en(4,'Te aclaras la garganta',-.05); P(t,CALLE(D=>c17_garganta(D,t)),[470,210,1000],[530,250,880]); S(t+.4,'tos',{g:.7}) }
+  { const t=en(4,'y le aprietas la mano',-.05); P(t,()=>c17_aprieta(t),[330,170,1260],[480,270,960]); S(t+.4,'crujido',{dur:.5,g:.8}) }
+  { const t=en(4,'de lo que él te la',-.05); P(t,ELLOS(D=>JE(D,{sonrie:.95-.6*tarde(t+.7,t+1.1),my:.7*tarde(t+.5,t+.7),mx:-.3*tarde(t+.5,t+.7)},5,1760)),[560,200,820],[600,240,720]) }
+  { const t=en(4,'Trescientos',-.1), W=m.FIN-t; P(t,()=>carretera({cam:'jefe',frente:1,sonrisa:sv(t+.05,t+.7),sacude:3,anselmo:1,cap:{lid:.08},jefe:{sonrie:.9*tarde(t+1.2,t+1.6),lid:0},post:D=>{ const k=c01((tt-(m.FIN-2))/1.8); if(k>0){ C.save(); C.globalAlpha=k; C.fillStyle='#000'; C.fillRect(V[0]-40,V[1]-40,V[2]+80,V[3]+80); C.restore() } }}),[230,280,1380],[330,360,1000],{lin:1}); S(tras(4,'Y dormimos todos juntos',.8),'viento',{dur:6,g:.5}) }
 });
 
 // ── lo propio del capítulo ──
