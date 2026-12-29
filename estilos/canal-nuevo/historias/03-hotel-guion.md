@@ -2,7 +2,7 @@
 
 **Estado:** v1, APROBADO por el usuario el 29/12/2026, con su música («Aprobar el hotel»). Se produce al acabar el de zombis. Prosa del búnker (norma 6). Cada párrafo es una toma de voz.
 **Protagonista (cambio del usuario, 29/12/2026):** un muchacho joven, de veintipocos, con tres años en el puesto.
-**Los clientes (elegido por el usuario, 29/12/2026: «La sombra»):** altísimos y flacos, brazos hasta las rodillas, guantes de dedos largos, abrigo sin pies; la cabeza, una pantalla lisa y pálida. De lejos es solo una lámpara; la cara de detrás se adivina cuando se acercan, apuntan con la cámara o se enfadan. Se distinguen por el abrigo y lo que llevan (cámara, librito, sombrero rojo la de la 205). Boceto: `03-hotel/clientes-boceto.js` (`alA`) y `clientes-abc.jpg`; el 101 y la 205 de `reparto-boceto.js` ya no valen.
+**Los clientes:** «La sombra» queda DESCARTADA (el usuario, 29/12/2026: «que no parezca fantasma, unos con tentáculos»). Propuestas con tentáculos en `03-hotel/clientes-tentaculos.js` y `.jpg` (medusa, pulpo, abismo): falta que elija. Lo que se elija puede pedir retocar cómo se describen el día 1.
 **La regla:** mientras los atiendas bien, eres del hotel, y lo del hotel no se toca. **En pantalla:** HABITACIONES y QUEJAS.
 
 ## 0 · Una habitación libre
