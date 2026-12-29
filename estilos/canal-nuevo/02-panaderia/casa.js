@@ -1,4 +1,36 @@
-// LA PANADERÍA EN CORTE Y SU PLAZA, de una sola pieza: casa(o)
+// LA PANADERÍA EN CORTE Y SU PLAZA, de una pieza: casa(o). Vale de V=[-6200,-3300,11600] a un detalle de 320.
+// 407 px = 1 m · y=0 suelo de tienda y plaza · personas a escala 2.33 (700 px) · pies en y -8 (tienda), -6 (plaza), 994 (bodega)
+//
+// COORDENADAS DE LO QUE SE TOCA
+//  Horno x 40–780: boca centro (410,-330) 300×230, base de la boca y -215. Puerta con bisagra en x 260; cerrada, tirador ~(533,-330)
+//  Tiro: eje (690,-760). Abierto (tiro:1) el puño rojo cuelga en (690,-657); cerrado (0) queda en (793,-760)
+//  Pala: mango x 890, y -770…0, hoja y -980…-752 · Leña x 791–990, tres atados por fila, 53 px por fila
+//  Mostrador x 990–1570, tapa y -400: balanza 1048, bote de monedas 1130, vela 1288; panes CASA.pan(k)=1186+67k (k 0–5), y -402
+//  La abuela (tarro) (959,-650), su balda y -620 · Normas x 1620–1980, y -880…-560 · Radio de la tienda según `radio`
+//  Banco x 1658–1972, y -182 · Cubo 1607 · Escoba x 1994, y -560…0 · Reloj (2150,-820) · Amasadora: cuba (2100,-240)
+//  Puerta de la bodega x 2330–2560, alto 800, tirador (2531,-404), bisagra a la izquierda: abre hacia la amasadora
+//  Tabique x 2620–2660, hueco y -800…0 · Cama x 2900–3300, colchón y -142 · Caja con libreta y vela x 3308–3404, tapa y -120
+//  Ventana de la harina: centro (3100,-690) · Puerta de atrás en el muro x 3560–3658, hueco y -818…0; tranca en (3556,-423)
+//  Puerta de la plaza: hueco x -98…0, y -846…0; hoja de canto x -82…-46, cristal y -800…-360, trampilla (`vent`) y -330…-210
+//  Escalera: CASA.escalon(k)=[2460+78(k-.5), 76.92k], k 1–12; suelo de la bodega y 1000
+//  Trampilla de los sacos x 3640–3860 · cerrojo: anilla colgante en (3700,254) · Barril de la vela (2406,700)
+//  Plaza: Tomás x -200, fila desde filaX (-330) hacia la izquierda cada 300; banco -5300, fuente -4600, perro -3900, torre -5600
+//  Patio: trineo 4300, leñera 4730–5150, tocón y hacha ~5290, palo del río 5410
+//
+// OPCIONES (entre paréntesis lo que vale si no se dice)
+//  hora 'dia'|'noche'|'alba'|'tarde' · luz 'dia'|'fuego'|'vela'|'linterna'|'nada' · foco [x,y,r] de la vela o la linterna · luces [[…luz()]] sustituye a todo
+//  luzN [[x,y,r,'r,g,b',fuerza]] luces de más · bodLuz color de base de la bodega · velas {m,h,b}: mostrador, harina, bodega (sola, según foco)
+//  fuego 0–1 · brasas 0–1 · tibio · hornoP puerta 0–1 (1 si hay fuego) · hornoPan nº · crudo · ceniza · tiro 0–1 (1) · humo 0–1
+//  lena nº de atados · pala (1) · panes 0–6 · monedas · muebles 1→0 (1) · frase 0–3 · letreros · abuela · escoba · amasa · masa 0–1 · pesa
+//  puerta, pBod, pHar, pAtras, tramp, vent 0–1 · tranca (1) · cencerros · escap 'entero'|'roto'|'tablas' (+cristales) · cruje nº de escalón
+//  escarcha 0–1 (.3) · deshielo 0–1 (sin nieve) · nieve 0–1 (.4) · grados · harina 0–1 · huellas 0–1 (avanzan) · rafaga 0–1 · tiembla · viento
+//  vaho [[x,y,±1]] · motas · radio 'altillo'|'tienda' · radioOn · reloj [h,m] · palo 0–1 (se tumba) · trineo (1), trineoX (4300)
+//  libreta 0|1|2 · cordones · manta 1|0|'doblada' · enCama D=>… · jergon · masas · gotea · gl grueso de línea
+//  fila [[nombre,{opts de fig}],…] · filaX, filaP (300) · tomas {opts} · alcaldeB | alcalde {x,…} · amontonados
+//
+// ORDEN: fondo → enEsc → pre → mostrador, saco y caja → fila → gente → luz → brillos, nieve, vaho → post
+//  pre D=>…   quien está DETRÁS del mostrador (de pie en x 1100–1440) o tras la caja de la cama · gente D=>… todos los demás · post D=>… sobre la luz
+//  enEsc D=>… quien va por la escalera; sale tapado por el forjado. Para verle entero: corteEsc:1 y pBod:1, y entonces va en `gente`
 (()=>{ // todo va dentro de una función: fuera solo salen casa() y CASA, y no se pisa ningún nombre
 // ───────── ayudas ─────────
 const cl=(a,b,v)=>Math.max(a,Math.min(b,v)), TI='#15101a', NV='#eef3f8', NV2='#b4c6dc', PI='#8e867e', MA='#8a5f3c', MO='#6b452b', HI='#4a4d55';
@@ -372,7 +404,7 @@ function fachadaC(D,o){ if(!vz(-520,-1300,420,60))return; const p=o.puerta;
   if(p<.03){ D.v(caja(-82,-846,36,832),'#7a4632',5.5,6,3); D.f(caja(-78,-800,28,440),'#a9cbe0'); D.l('M-76 -560L-54 -700M-76 -430L-54 -570',4,'#eaf5fb'); D.l(caja(-78,-800,28,440),4); if(o.escarcha>.05)A(o.escarcha,()=>F(`M-78 -360V-430Q-66 -400 -50 -392V-360zM-78 -800V-740Q-60 -760 -50 -752V-800z`,'#f2f8fc')); if(o.vent>.05){ const q=o.vent; F(caja(-86,-330,44,120),o.hora==='noche'?'#33486f':'#c4d8e8'); D.l('M-82 -330h36M-82 -210h36',5); D.g(`translate(-46 -330) rotate(${-80*q})`,()=>D.v(caja(0,0,12,118),'#a4683f',4.5,3,2)); D.v(caja(-120,-216,112,13),'#a4774a',4.5,4,4) } else { D.l('M-82 -330h36M-82 -210h36',4); D.v(caja(-48,-282,10,24),'#c9a24a',3.4,2,2); D.v(caja(-104,-214,24,10),'#8a5f3c',4,2,2) } D.v(caja(-46,-306,20,12),'#c9a24a',4,3,2); D.l('M-26 -312v24',7); D.v(caja(-46,-640,16,44),HI,4,3,3); if(o.letreros)D.p('M-47 -470l12 3v66l-12 2z','#f4ecd6',2.6) } else hoja_(-46,320,90-90*p,()=>hojaT(D,o),'#5c3324',-846,-14);
   // el cartel de roble y su hierro; el termómetro
   C.save(); C.translate(-46,0); D.l('M-60 -1046H0',12); D.l('M-60 -1046H0',5,HI);
-  D.l('M-98 -1046H-440M-52 -1110Q-150 -1110 -196 -1046',12); D.l('M-98 -1046H-440M-52 -1110Q-150 -1110 -196 -1046',5,HI); D.l('M-440 -1046q-22 0 -22 -18q0 -14 14 -12',6); if(o.muebles>.05){ D.l('M-400 -1046v30M-140 -1046v30',5); D.g(`rotate(${sn(.8)*(o.rafaga?5:1)} -270 -1040)`,()=>{ D.v('M-428 -1018H-112V-906Q-270 -872 -428 -906z','#a4774a',6.5,10,9); if(ME)D.l('M-410 -996h80M-250 -1004h110M-400 -916Q-270 -890 -140 -914',2.4,'#6b452b'); D.l('M-416 -1006H-124V-914Q-270 -884 -416 -914z',3,'#f0dcae'); D.t(-270,-942,66,'Panadería','#f6e6bc',0,'anchor="middle" textLength="232"'); nieveEn(D,'car',[[-430,-1016],[-110,-1016]],34,2,4) }); caramb(D,-420,-120,-896,7,46,3,NQ*Math.max(.4,o.escarcha)) } else D.l('M-400 -1046v36l8 10M-140 -1046v30',5); C.restore();
+  D.l('M-98 -1046H-440M-52 -1110Q-150 -1110 -196 -1046',12); D.l('M-98 -1046H-440M-52 -1110Q-150 -1110 -196 -1046',5,HI); D.l('M-440 -1046q-22 0 -22 -18q0 -14 14 -12',6); if(o.muebles>.05){ D.l('M-400 -1046v30M-140 -1046v30',5); D.g(`rotate(${sn(.8)*(o.rafaga?5:1)} -270 -1040)`,()=>{ D.v('M-428 -1018H-112V-906Q-270 -872 -428 -906z','#a4774a',6.5,10,9); if(ME)D.l('M-410 -996h80M-250 -1004h110M-400 -916Q-270 -890 -140 -914',2.4,'#6b452b'); D.l('M-416 -1006H-124V-914Q-270 -884 -416 -914z',3,'#f0dcae'); D.t(-270,-946,44,'Panadería Molina','#f6e6bc',0,'anchor="middle" textLength="232"'); nieveEn(D,'car',[[-430,-1016],[-110,-1016]],34,2,4) }); caramb(D,-420,-120,-896,7,46,3,NQ*Math.max(.4,o.escarcha)) } else D.l('M-400 -1046v36l8 10M-140 -1046v30',5); C.restore();
   { const g=cl(-32,22,o.grados),y=-742-(g+32)*1.75; C.save(); C.translate(0,-128); D.v(rr(-146,-880,40,168,10),'#efe6cf',4.5,5,4); D.l('M-106 -850h10M-106 -740h10',6); D.l('M-134 -858V-740',9); D.l('M-134 -858V-740',4.4,'#fff'); D.l(`M-134 ${y}V-736`,4.4,'#c0392b'); D.k(-134,-732,9,9,'#c0392b'); D.l(el(-134,-732,9,9),3); let d=''; for(let i=0;i<8;i++)d+=`M-122 ${-752-i*13}h${i%2?7:11}`; D.l(d,2.4); C.restore() }
   nieveEn(D,'fa1',[[-250,4],[-150,0],[-100,-10]],62,5) }
 const pie=(x,y,m)=>{ C.save(); C.translate(x,y); C.scale(m,1); F('M-46 0Q-48 -7 -34 -7Q-14 -8 4 -6Q24 -9 32 -2Q30 6 14 6Q-6 3 -20 5Q-44 7 -46 0z','#5c463d'); for(let i=0;i<5;i++)F(el(37+[2,6,6,4,0][i],-6+i*3.2,[5.4,4.2,4,3.6,3.2][i],2.2),'#5c463d'); C.restore() };
@@ -383,11 +415,11 @@ const LMAP=nuevo(480,270), CAS=new Path2D('M-49 98V-1206L1780 -1866L3609 -1206V9
 const LUF={ dia:['#eef3fb','#ffffff'], noche:['#8494cc','#98a9dd'], alba:['#a6a2cf','#f2c8b4'], tarde:['#a58fb6','#ffcf9e'] };
 function alumbra(D,o){ if(o.luces){ for(const l of o.luces)luz(...l); return } const x=LMAP,W=480,k=W/V[2],h=o.hora,f=o.fuego*(.93+.07*Math.sin(tt*9)+.05*Math.sin(tt*14.3)),sol=o.luz==='dia'; x.setTransform(1,0,0,1,0,0); x.globalCompositeOperation='source-over'; x.globalAlpha=1; x.setTransform(k,0,0,k,-V[0]*k,-V[1]*k); const T=(c,...p)=>{ const g=x.createLinearGradient(0,p[0],0,p[1]); c.forEach(([a,b])=>g.addColorStop(a,b)); return g }, R0=()=>x.fillRect(V[0]-9,V[1]-9,V[2]+18,V[3]+18);
   const n=h==='noche'; x.fillStyle=T(n?[[0,'#8a8cbe'],[.4,'#7476aa'],[1,'#5c5c94']]:[[0,'#d8c8c0'],[.4,'#c0aeb2'],[1,'#8f82a4']],0,2600); R0(); x.save(); x.clip(FUE_,'evenodd'); x.fillStyle=T([[0,LUF[h][0]],[1,LUF[h][1]]],-2600,0); R0(); x.restore();
-  const base=o.luz==='fuego'?mz('#5d68a4','#a47058',o.fuego*1.05):{dia:h==='alba'?'#a99cb0':h==='tarde'?'#b09a94':'#b9b4bc',vela:'#6470aa',linterna:'#5560a0',nada:'#6b77b2'}[o.luz]??'#6470aa';
+  const base=o.luz==='fuego'?mz('#5d68a4','#a46a58',Math.min(.85,o.fuego)):{dia:h==='alba'?'#a99cb0':h==='tarde'?'#b09a94':'#b9b4bc',vela:'#6470aa',linterna:'#5560a0',nada:'#6b77b2'}[o.luz]??'#6470aa';
   x.fillStyle=base; x.fill(CAS); x.fillStyle=o.bodLuz??(sol?'#8a8cb0':'#6b76b0'); x.fill(BOZ);
   const add=(z,X,Y,r,st,a=1,w)=>{ if(a<=.01||r<2)return; x.save(); if(z)x.clip(z,z===FUE_?'evenodd':'nonzero'); if(w){x.beginPath();x.rect(...w);x.clip()} x.globalCompositeOperation='lighter'; x.globalAlpha=Math.min(1,a); const g=x.createRadialGradient(X,Y,0,X,Y,r); st.forEach(([p,c])=>g.addColorStop(p,`rgba(${c},1)`)); x.fillStyle=g; x.fillRect(X-r,Y-r,2*r,2*r); x.restore() };
-  const FU=[[0,'255,180,104'],[.16,'232,128,54'],[.42,'152,78,22'],[.75,'62,28,6'],[1,'0,0,0']], ab=.4+.6*o.hornoP, TI2=[-60,-1000,2700,1100], HA=[2640,-1000,1000,1100], AL=[-60,-1900,3700,900];
-  add(CAS,410,-320,1100+1900*o.fuego,FU,f*ab*1.15,TI2); add(CAS,410,-320,1100+2200*o.fuego,FU,f*ab*(.25+.5*o.pHar),HA); add(CAS,660,-1040,1500,FU,f*.34,AL); add(CAS,410,-300,1000,[[0,'230,96,40'],[.3,'130,50,20'],[1,'0,0,0']],o.brasas*(.5+.5*o.hornoP)*(.9+.1*Math.sin(tt*3)),TI2); if(o.tibio)add(CAS,410,-320,620,[[0,'110,60,34'],[1,'0,0,0']],.8,TI2);
+  const FU=[[0,'255,180,104'],[.16,'234,120,54'],[.42,'152,78,22'],[.75,'62,28,6'],[1,'0,0,0']], ab=.4+.6*o.hornoP, TI2=[-60,-1000,2700,1100], HA=[2640,-1000,1000,1100], AL=[-60,-1900,3700,900];
+  add(CAS,410,-320,1100+1900*o.fuego,FU,Math.min(.86,f*ab*1.1),TI2); add(CAS,410,-320,1100+2200*o.fuego,FU,f*ab*(.25+.5*o.pHar),HA); add(CAS,660,-1040,1500,FU,f*.34,AL); add(CAS,410,-300,1000,[[0,'230,96,40'],[.3,'130,50,20'],[1,'0,0,0']],o.brasas*(.5+.5*o.hornoP)*(.9+.1*Math.sin(tt*3)),TI2); if(o.tibio)add(CAS,410,-320,620,[[0,'110,60,34'],[1,'0,0,0']],.8,TI2);
   add(FUE_,-60,-560,1200,FU,f*.55*(.4+.6*o.puerta)); add(BOZ,2440,98,1100,FU,f*.5*Math.max(o.pBod,o.corteEsc?1:0));
   if(sol){ const q=h==='dia'?1:.8,c=h==='dia'?'150,146,140':h==='alba'?'170,120,96':'190,120,66'; add(CAS,20,-560,1900,[[0,c],[.4,'74,66,62'],[1,'0,0,0']],q,TI2); add(CAS,3100,-690,900,[[0,c],[.5,'60,56,56'],[1,'0,0,0']],q,HA); add(CAS,1780,-1600,900,[[0,c],[.5,'50,46,50'],[1,'0,0,0']],q,AL) } else if(o.luz!=='fuego'){ add(CAS,3100,-690,560,[[0,'70,86,130'],[1,'0,0,0']],n?.8:1,HA); add(CAS,1780,-1600,560,[[0,'60,76,120'],[1,'0,0,0']],n?.8:1,AL); add(CAS,0,-600,760,[[0,'66,82,126'],[1,'0,0,0']],n?.8:1,TI2) }
   if(o.luz==='vela'||o.luz==='linterna'){ const [X,Y,r]=o.foco,v=o.luz==='linterna'?[[0,'210,206,186'],[.35,'150,144,120'],[.7,'44,40,34'],[1,'0,0,0']]:[[0,'226,176,104'],[.3,'166,116,58'],[.65,'60,38,18'],[1,'0,0,0']],p=o.luz==='vela'?1+.05*sn(9)+.03*sn(17):1; add(Y>98&&X>1450&&X<4050?BOZ:Y>98||X<-49||X>3609?FUE_:CAS,X,Y,r*1.45*p,v) }
