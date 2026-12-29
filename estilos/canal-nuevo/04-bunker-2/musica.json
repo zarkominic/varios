@@ -12,5 +12,17 @@
   "12": ["intriga", "misterio", "misterio", "suspense", "suspense"], "13": ["aventura", "suspense", "suspense", "misterio", "ternura"], "14": ["ternura", "calma", "suspense", "aventura", "suspense"],
   "15": ["suspense", "misterio", "suspense", "misterio", "epico"], "16": ["ternura", "aventura", "ternura", "misterio", "ternura"], "17": ["calma", "ternura", "misterio", "suspense", "suspense"]
  },
- "callar": []
+ "callar": [
+  [1, 4, "Llevas un rato mirándolo", 0.0, "que respire", 1.0],
+  [5, 0, "No ha dormido", 0.0, "Te tocaba a ti", 1.2],
+  [6, 4, "Lo que te despierta", 0.0, "es que ha parado", 1.2],
+  [8, 4, "Y entonces, a tu espalda", 0.0, "Ahí fuera eres uno", 0.8],
+  [11, 4, "oyes un ruidito seco", 0.0, "Giras la cabeza muy despacio", 1.0],
+  [13, 1, "la linterna se apaga", 0.0, "con la mano en la pared", 0.6],
+  [13, 2, "Los ojos se quedan mirándote", 0.0, "cinco golpes, muy despacio", 1.8],
+  [14, 4, "Por la rendija", 0.0, "esperando a que abras", 1.0],
+  [15, 1, "Y en ese momento", 0.0, "Está lloviendo", 1.4],
+  [17, 2, "En esos camiones", 0.0, "se ha lavado la cara", 1.2],
+  [17, 4, "Detrás de ti", -1.2, "conocen esa pregunta", 0.4]
+ ]
 }
