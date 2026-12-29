@@ -7,27 +7,26 @@
    vídeo completo con voz principal español y siguiendo los estándares de audio y subtítulos.. hazlo al terminar el 63».
    - Voz principal en español (ZONOS3 `Rodrigo_es_M_1`, la de la prueba); el inglés, de pista extra.
    - Audio: los estándares de ASK Atom (−14 LUFS, mezcla «G», la de ASK Atom desde el 54, música apartada por la voz, efectos sincronizados).
-   - La voz no cambia: toda locución pasa `atomo/herramientas/control-voz.sh` antes de montar (el usuario oyó dos cambios en el búnker, 29/12/2026).
+   - La voz no cambia: el guion lleva `'misma_voz': True` (el locutor rehace la toma que acaba con otra voz) y toda locución pasa `atomo/herramientas/control-voz.sh` antes de montar (el usuario oyó dos cambios en el búnker, 29/12/2026).
    - Subtítulos: SRT en español y en inglés, con la norma de siempre.
    - **No se empieza hasta entregar el episodio 63.**
 
 5. **El patrón manda en todas las historias** (28/12/2026: «Siempre basándonos en el estilo del que tiene éxito en el canal»). La vara
    es el vídeo del espectacular (1,1 M). Antes de enseñar un guion se repasa contra la tabla de abajo y contra sus tres momentos más
    fuertes: la paradoja (lo que te salva es lo que te falta), alguien lejos que contesta, y el sacrificio seguido de un revés.
-   Se evitan sus tres más flojos: tramos sin peligro. **El ritmo también es el de la referencia** (ver el punto 6).
+   Se evitan sus tres más flojos: tramos sin peligro. El ritmo de la prosa, en cambio, es el nuestro (punto 6).
    En pantalla caben tres etiquetas si la tercera es MUERTOS, como en la referencia; suben y bajan, y nada más.
 
-6. **Frases cortas, como la referencia** (28/12/2026). La queja del 25/12/2026 («frases cortas, concatenadas… suenan a ia») era de ASK
-   Atom; aplicarla aquí fue una decisión de Claude, no del usuario. El guion 2 va con frases cortas. **El búnker se queda como
-   está, con frases largas**: «Deja el del bunquer coml está asi podemos evaluar que narracion gusta mas». Muestra del ritmo corto con el
-   arranque del búnker: `historias/ritmo-corto/bunker-arranque.txt`.
+6. **La prosa del búnker se queda** (29/12/2026: «Le gustó la forma de narrar del primero a Novak, así que mantenlo»): segunda persona,
+   presente, oraciones largas que encadenan causa y efecto, humor seco, un momento por párrafo (de 60 a 115 palabras). Vale para todas
+   las historias. La prueba de frases cortas del 28/12/2026 (`historias/ritmo-corto/`, y la v2 del guion 2 en el commit `8c95107`) queda descartada.
 
 ## El patrón de la referencia y qué hacemos con cada cosa
 
 | Referencia (Saw, 40:39, 1,1 M) | Aquí |
 |---|---|
 | «Tú», en presente; el pasado, solo en recuerdos cortos | Igual |
-| Frases cortas | Sí, desde el 28/12/2026 (punto 6). El búnker v1 salió con frases largas |
+| Frases cortas | No: oraciones largas, como el búnker (punto 6) |
 | El desastre llega en el primer minuto | Igual: «Día 1: La sirena» |
 | 16 capítulos «Día N: título», cada uno con problema, arreglo y gancho al final | Igual |
 | Una regla que manda en todo (los muertos temen al agua) | La regla del siete: siete veces más tiempo, diez veces menos peligro |

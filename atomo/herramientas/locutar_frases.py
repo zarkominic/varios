@@ -383,12 +383,24 @@ def problemas(texto, a, oidas):
         out.append('acaba en seco (final cortado)')
     return out, avisos
 
+def otra_voz(f, l):
+    """Con «misma_voz» en el guion (canal nuevo, desde el 02): las oraciones del clip que suenan a otro narrador (misma-voz.py).
+    ZONOS3 cambia a veces de voz en la última oración de un párrafo largo y Whisper no lo nota (el búnker, 29/12/2026)."""
+    if not g.get('misma_voz') or VOCES[l].get('motor') != 'zonos3': return []
+    C = os.path.join(os.path.dirname(os.path.abspath(modelos)), 'hablante'); c = f[:-4] + '.voz.json'
+    if not os.path.exists(c):
+        s = subprocess.run([C + '/venv/bin/python', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'misma-voz.py'), C + '/wespeaker_en_voxceleb_resnet34_LM.onnx',
+                            f"{C}/{VOCES[l]['voz']}.npy", f, f[:-4] + '.whisper2.json'], check=True, capture_output=True, text=True).stdout
+        open(c, 'w').write(s)
+    return [f"otra voz ({q:.2f}) en «{t[:50]}»" for q, _, t in json.load(open(c)) if q < .55 and len(t.split()) > 2]
+
 def clip_limpio(texto, l, velocidades):
     """El primer clip sin problemas entre las velocidades dadas; si no hay, el que menos tenga."""
     mejor = None
     for vel in velocidades:
         a, f = sintetizar(texto, l, vel)
         p, av = problemas(texto, a, oir(f, l))
+        p += [x for x in otra_voz(f, l) for _ in range(3)]   # pesa más que una palabra mal oída
         if mejor is None or len(p) < len(mejor[3]):
             mejor = (a, f, vel, p, av)
         if not p:
@@ -577,6 +589,7 @@ palabras = {l: [] for l in IDIOMAS}
 subtitulos = {l: [] for l in IDIOMAS}
 lineas, informe, t_global = [], [], 0.0
 v0 = {l: VOCES[l].get('velocidad', 1.0) for l in IDIOMAS}
+TOMAS_P = list(range(8 if g.get('misma_voz') else 4))   # tomas de la voz principal lenta antes de quedarse con la menos mala
 COMO = {}
 if os.environ.get('COMO'):
     _v = {i['frase']: i['velocidad'] for i in json.load(open(os.environ['COMO'] + '/informe.json')) if i['idioma'] == PRINCIPAL}
@@ -588,7 +601,7 @@ if adelantar:
     assert VOCES[adelantar].get('motor') in ('ming', 'zonos3'), '--adelantar es para las voces lentas (ming, zonos3)'
     for e in escenas:
         for f in e['frases']:
-            a_, _, v_, prob_, av_ = frase_voz(f.get(f'{adelantar}_voz', f[adelantar]), adelantar, [0, 1, 2] if adelantar == OTRO else [0, 1, 2, 3])
+            a_, _, v_, prob_, av_ = frase_voz(f.get(f'{adelantar}_voz', f[adelantar]), adelantar, [0, 1, 2] if adelantar == OTRO else TOMAS_P)
             print(f"{adelantar} frase {f['n']}: {len(a_) / SR:.1f} s, toma {v_} {'; '.join(prob_ + av_)}", flush=True)
     sys.exit()
 for e in escenas:
@@ -601,7 +614,7 @@ for e in escenas:
         if k and f.get('acto'):
             t += ENTRADA_ACTO - pausa_tras(e['frases'][k - 1])
         texto = {l: f.get(f'{l}_voz', f[l]) for l in IDIOMAS}
-        intentos_p = [0, 1, 2, 3] if VOCES[PRINCIPAL].get('motor') in TOMAS else [v0[PRINCIPAL], v0[PRINCIPAL] - 0.03, v0[PRINCIPAL] + 0.03, v0[PRINCIPAL] + 0.05]
+        intentos_p = TOMAS_P if VOCES[PRINCIPAL].get('motor') in TOMAS else [v0[PRINCIPAL], v0[PRINCIPAL] - 0.03, v0[PRINCIPAL] + 0.03, v0[PRINCIPAL] + 0.05]
         # COMO=<carpeta de una locución anterior>: la misma toma del idioma principal y su misma duración, para rehacer la
         # voz (p. ej. con SR_VOZ=44100) de un episodio con las escenas ya hechas sin mover ni un fotograma
         if COMO:
