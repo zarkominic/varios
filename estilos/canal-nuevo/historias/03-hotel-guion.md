@@ -2,6 +2,7 @@
 
 **Estado:** v1, APROBADO por el usuario el 29/12/2026, con su música («Aprobar el hotel»). Se produce al acabar el de zombis. Prosa del búnker (norma 6). Cada párrafo es una toma de voz.
 **Protagonista (cambio del usuario, 29/12/2026):** un muchacho joven, de veintipocos, con tres años en el puesto.
+**Los clientes (elegido por el usuario, 29/12/2026: «La sombra»):** altísimos y flacos, brazos hasta las rodillas, guantes de dedos largos, abrigo sin pies; la cabeza, una pantalla lisa y pálida. De lejos es solo una lámpara; la cara de detrás se adivina cuando se acercan, apuntan con la cámara o se enfadan. Se distinguen por el abrigo y lo que llevan (cámara, librito, sombrero rojo la de la 205). Boceto: `03-hotel/clientes-boceto.js` (`alA`) y `clientes-abc.jpg`; el 101 y la 205 de `reparto-boceto.js` ya no valen.
 **La regla:** mientras los atiendas bien, eres del hotel, y lo del hotel no se toca. **En pantalla:** HABITACIONES y QUEJAS.
 
 ## 0 · Una habitación libre
@@ -178,15 +179,15 @@ Le dices que no, que esta vez lo vas a despertar tú. Que el día treinta, a las
 
 Te quedas con el teléfono en la oreja hasta que se hace de día. Cuando cuelgas, el señor Robles está al otro lado del mostrador, con su chaqueta corta, y no se queja de nada. Te pone delante una hoja. Es la lista de todos los hoteles de la zona, con su número, copiada a mano de la guía. «Habrá más gente contestando teléfonos», dice. Y tiene razón, porque a la noche siguiente, a las dos en punto, eres tú el que marca. En el cuarto intento alguien contesta. «Buenas noches», le dices. «¿Tiene usted toallas?»
 
-Un hotel sin personal no es un hotel. Los clientes del Bellavista lo entienden enseguida, y hacen las maletas. El tablero está casi lleno, te quedan cuatro llaves colgando, y a la hora de la cena ves aparecer por el horizonte unas luces, y detrás otras, y otras más. Vienen todos para acá.
+Un hotel sin personal no es un hotel. Los clientes del Bellavista lo entienden enseguida, y hacen las maletas. El tablero está casi vacío, te quedan cuatro llaves colgando, y a la hora de la cena ves aparecer por el horizonte unas luces, y detrás otras, y otras más. Vienen todos para acá.
 
 ## 15 · Día 21: La última habitación
 
-Llegan al anochecer, en cinco autobuses, y como no caben tienen que repartirse por los hoteles de alrededor. Tú das la 408, la 409 y la 410. Te queda una, la 106, que tiene el grifo flojo. Y cuando cuelgas la penúltima llave, y levantas la vista, siguen en la fila dos clientes con su equipaje. El primero se lleva la 106. El tablero está vacío. El segundo se acerca al mostrador, abre el librito, y toca el timbre.
+Llegan al anochecer, en cinco autobuses, y como no caben tienen que repartirse por los hoteles de alrededor. Tú das la 408, la 409 y la 410. Te queda una, la 106, que tiene el grifo flojo. Y cuando entregas la penúltima llave, y levantas la vista, siguen en la fila dos clientes con su equipaje. El primero se lleva la 106. El tablero está vacío. El segundo se acerca al mostrador, abre el librito, y toca el timbre.
 
 «¿Tienen habitación?» Son las dos palabras que llevas veinte días temiendo. Le dices que el hotel está completo. Busca la palabra «completo», la encuentra, y no se mueve. A su lado ha aparecido el de la 101, que con estas cosas disfruta, y sin decir nada levanta la mano y le enseña los cinco dedos. Luego apoya esa misma mano en el libro de quejas. Miras a Robles. Robles mira la escalera. Y tú oyes a tu propia voz decir que le van a preparar la suite.
 
-Tienes un cuarto de hora. Subes corriendo a la quinta y les dices que hay que desaparecer, y no hay dónde, porque detrás de la quinta planta ya solo está el tejado. Doña Carmen deja la labor. «¿Y no nos dijo usted que lo mejor era un uniforme?», pregunta. No quedan uniformes. Quedan una cortina granate, una caja de botones dorados y una señora que lleva veintiún días tejiendo. De la bolsa saca cuatro gorritos, cuatro chalecos, y una sonrisa de lo más tranquila. Los tenía hechos desde el día once.
+Tienes un cuarto de hora. Subes corriendo a la quinta y les dices que hay que desaparecer, y no hay dónde, porque encima de la quinta planta ya solo está el tejado. Doña Carmen deja la labor. «¿Y no nos dijo usted que lo mejor era un uniforme?», pregunta. No quedan uniformes. Quedan una cortina granate, una caja de botones dorados y una señora que lleva veintiún días tejiendo. De la bolsa saca cuatro gorritos, cuatro chalecos, y una sonrisa de lo más tranquila. Los tenía hechos desde el día once.
 
 Cuando se abre la puerta, en el pasillo de la quinta están los cinco en fila, con los brazos pegados al cuerpo. Está Robles, director. Está doña Carmen, cocinera. Están Nuria e Iván, camareros de pisos, agarrados de la mano por detrás. Y está Leo, con su gorra roja, que da un paso adelante y le quita la maleta al cliente. La cámara pasa de uno a otro, y se detiene en cada chaleco. Tú no respiras. Y el cliente busca en su libro, y lee: «Qué personal tan amable».
 
