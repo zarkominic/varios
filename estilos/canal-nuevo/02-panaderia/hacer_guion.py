@@ -18,7 +18,7 @@ PAUSA = {(1, 4): 1.0, (4, 3): 1.2, (5, 1): 1.8, (5, 2): .9, (6, 2): 2.2, (6, 4):
 SALIDA = {0: 1.0, 4: 1.6, 7: 1.8, 8: 1.4, 9: 1.8, 14: 1.6, 16: 2.4, 18: 14}
 ENTRADA = {0: .25, 1: .3}
 voz = lambda t: re.sub(r'[«»“”]', '', t)
-vozen = lambda t: voz(t).replace('Tomás', 'Tomas').replace('Doña', 'Donya')
+vozen = lambda t: re.sub(r'\bdough\b', 'doe', voz(t)).replace('Tomás', 'Tomas').replace('Doña', 'Donya')   # «dough» sale «dove»; «doe» suena igual que dough
 E, n = [], 0
 for i, (a, b) in enumerate(zip(es, en)):
     fr = []

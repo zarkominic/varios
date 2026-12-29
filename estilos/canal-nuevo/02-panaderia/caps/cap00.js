@@ -5,7 +5,7 @@ capitulo(0, m=>{ const {P,E,en,tras,ini,fin,S,R}=m; const F={ropa:'capas',mordid
   P(0,()=>tienda({cam:'cerca',hora:'alba',siluetas:0,fila:E.fila,escarcha:.8,delante:D=>panF(D,1360,1330,3.5,{...F,lid:.16,mx:-.55,my:-.15,gira:-4+sn(2)*1.5,br:[[-112+sn(3)*1.5,66,14],[84,70]],obj1:c00_muerde}),post:boca(1290,492,1.9,-1)}),[560,60,1240],[640,90,1080]);
   { const t=en(0,'hace dos días',-.05); P(t,()=>brazoC({ropa:'capas',luz:'dia',raya:.48,marcas:2,manga:.66}),[420,230,1160],[520,300,860]) }
   // 2 · a un palmo: el que echa vaho y el que no
-  { const t=en(0,'y todavía eres'); P(t,()=>casa({...E,escarcha:.8,fila:[],gente:D=>fig(D,'panadero',150,-8,2.33,{...F,remanga:0,mira:-1,lid:.12,mx:.3,cab:2+sn(1.6)*2}),post:boca(62,-556,1.5,-1)}),[-560,-900,1060],[-430,-840,860]) }
+  { const t=en(0,'todavía eres'); P(t,()=>casa({...E,escarcha:.8,fila:[],gente:D=>fig(D,'panadero',150,-8,2.33,{...F,remanga:0,mira:-1,lid:.12,mx:.3,cab:2+sn(1.6)*2}),post:boca(62,-556,1.5,-1)}),[-560,-900,1060],[-430,-840,860]) }
   { const t=en(0,'y lo único'); P(t,()=>plaza({hora:'alba',cam:'cerca',fila:10,nieve:1.2,viento:.5}),[60,40,1700],[180,70,1560]) }
   { const t=en(0,'es el frío',-.15); P(t,()=>termoC({donde:'fachada',grados:-24,de:-16,k:sv2((tt-t)/.8),luz:'alba'}),[430,150,1100],[560,330,820]); S(t,'viento',{dur:1.6}) }
   { const t=en(0,'Por eso vives'); P(t,()=>casa({...E,luz:'nada',brasas:.35,hornoP:1,escarcha:.9,vaho:[[560,-470,-1]],gente:D=>fig(D,'panadero',690,-8,2.33,{ropa:'capas',mira:-1,lid:.3,tor:6,cab:8,...((a,b)=>({m1:a,m2:b}))(aMano('panadero',690,-8,2.33,540,-395+sn(9)*5,-1),aMano('panadero',690,-8,2.33,520,-372+sn(9,1)*5,-1))})}),[40,-900,1300],[130,-820,1080]) }

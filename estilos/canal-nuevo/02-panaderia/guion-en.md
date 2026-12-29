@@ -20,7 +20,7 @@ A living person heats himself, because he carries his own stove around, and a de
 
 The bite is two purple half-moons, very neat, as if they'd been made with a cookie cutter. Out of them comes a thin dark line, like a pencil line, that climbs under the skin and stops before it gets halfway up your forearm. The radio has explained many times what comes next. First you get hot, then you get sleepy, and nobody has ever made it to breakfast the next day as the same person.
 
-Since you can't think what a person is supposed to do with his last afternoon, you take inventory, which is what you do every Saturday. You have fifty bundles of firewood, flour for half a year, salt, and Grandma, which is the jar of sourdough starter your grandmother began ninety years ago and which has to be fed every day like a cat. You have water, because the pipe runs behind the oven. And you have the oven, which takes up half the house and is a brick cave so big that a man can lie down inside, something your grandfather did for an entire winter when they were left without a roof.
+Since you can't think what a person is supposed to do with his last afternoon, you take inventory, which is what you do every Saturday. You have fifty bundles of firewood, flour for half a year, salt, and Grandma, which is the jar of bread starter your grandmother began ninety years ago and which has to be fed every day like a cat. You have water, because the pipe runs behind the oven. And you have the oven, which takes up half the house and is a brick cave so big that a man can lie down inside, something your grandfather did for an entire winter when they were left without a roof.
 
 On the wall, above the cash register, are the rules he had painted there. The first one says that bread gets paid for, and he applied it to everybody, his own children included, so you've spent your whole life dropping a coin in the can every time you eat one of your own rolls. Today you eat two with butter and drop in two coins, because you're not going to start stealing at this point.
 
@@ -84,7 +84,7 @@ You open your eyes and it's daytime. You're lying on the floor of the shop, by t
 
 Somebody got up, crossed the shop, opened the damper, and then dragged you twenty feet across the floor to where a person could breathe. You weigh two hundred pounds with the newspapers on. You ask out loud who's there, and you say thank you, because one thing doesn't cancel out the other, and nobody answers.
 
-You wash your face in the bucket, and the water turns black. You've got soot on your forehead, in your ears, and most of all on your hands, right up under the fingernails, and you scrub at it while you think that today, no matter what, you have to find out how he's getting in.
+You wash your face in the bucket, and the water turns black. You've got chimney grime on your forehead, in your ears, and most of all on your hands, right up under the fingernails, and you scrub at it while you think that today, no matter what, you have to find out how he's getting in.
 
 ## 7 · Day 7: Flour on the Floor
 

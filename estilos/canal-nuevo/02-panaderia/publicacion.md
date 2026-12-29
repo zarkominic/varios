@@ -12,7 +12,25 @@ Eres el panadero del pueblo y una madrugada tu aprendiz, que en once años no ha
 Así que hay que vivir un mes casi sin fuego, con cincuenta atados de leña, hasta que llegue el deshielo. Dejas seis panes en el mostrador con la puerta cerrada por dentro. Por la mañana hay cinco y una moneda.
 
 CAPÍTULOS
-{CAPITULOS_ES}
+0:00 La moneda
+0:17 Día 1: La fila
+2:59 Día 1: Hasta mañana
+5:22 Día 2: Como la masa
+7:38 Día 3: Cinco panes
+9:54 Día 4: La pared caliente
+12:09 Día 5: El humo
+14:23 Día 7: Harina en el suelo
+16:13 Día 8: La otra letra
+18:18 Día 10: La última de la fila
+20:22 Día 11: Vera
+22:54 Día 13: Dos temperaturas
+25:08 Día 15: El alcalde se cuela
+27:55 Día 17: Los letreros
+30:06 Día 19: El palo del río
+32:16 Día 22: La última hornada
+35:19 Día 23: El trineo
+37:50 Día 23: La barrera
+39:47 Día 30: El deshielo
 
 ¿QUÉ ES VERDAD?
 Los zombis, la mordida y el pueblo son inventados. Esto otro existe, contado de forma aproximada:
@@ -40,7 +58,25 @@ You're the town baker, and early one morning your apprentice, who hasn't been la
 So you've got to live a month with almost no fire, on fifty bundles of wood, until the thaw. You leave six loaves on the counter with the door locked from the inside. In the morning there are five, and a coin.
 
 CHAPTERS
-{CAPITULOS_EN}
+0:00 The Coin
+0:17 Day 1: The Line
+2:59 Day 1: Until Tomorrow
+5:22 Day 2: Just Like Dough
+7:38 Day 3: Five Loaves
+9:54 Day 4: The Warm Wall
+12:09 Day 5: The Smoke
+14:23 Day 7: Flour on the Floor
+16:13 Day 8: The Other Handwriting
+18:18 Day 10: The Last One in Line
+20:22 Day 11: Vera
+22:54 Day 13: Two Temperatures
+25:08 Day 15: The Mayor Cuts the Line
+27:55 Day 17: The Labels
+30:06 Day 19: The Pole in the River
+32:16 Day 22: The Last Batch
+35:19 Day 23: The Sled
+37:50 Day 23: The Barrier
+39:47 Day 30: The Thaw
 
 WHAT'S TRUE?
 The zombies, the bite and the town are made up. These things are real, told in round numbers:

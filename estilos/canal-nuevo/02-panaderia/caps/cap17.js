@@ -18,8 +18,8 @@ capitulo(17, m=>{ const {P,E,en,tras,ini,fin,S,R}=m; const F={ropa:'trineo',mord
   { const t=en(1,'Una doctora'); P(t,()=>{ const k=c01((tt-t)/1.7); B({cam:'cerca',quien:'vera',docX:li(1720,1130,sv2(k)),apunta:0,soldado:0,doctora:k<1?{...POSE.andar(k*9,.6),m2:[60,-150]}:{}}) },[330,60,1500],[520,170,1200]); S(t+.1,'pasos',{dur:1.5}) }
   { const t=en(1,'con un aparatito'); P(t,()=>c17_aparato(t),[60,40,1800],[240,130,1460]); S(t+.4,'interruptor'); S(t+.7,'brillo') }
   { const t=en(1,'Le apunta a ella'); P(t,()=>B({cam:'cerca',quien:'vera',apunta:c01((tt-t)/.5),soldado:0,veraO:{lid:.05,cab:-10,mx:.6}}),[560,330,820],[620,360,720]); S(t+.5,'pop') }
-  { const t=en(1,'treinta y seis'); P(t,()=>medidorC({quien:'vera',valor:36.5,k:sv(t-.1,t+.3)}),[120,60,1640],[260,150,1360]); S(t+.15,'timbre',{lejos:1}) }
-  { const t=en(1,'y sonríe',-.45); P(t,()=>DF({lid:.3,boca:'risa',gira:-4+sn(1.5)*2,mx:-.4,my:.3,br:[[98,66,7],[66,56,16]]}),[660,290,660],[700,320,560]); S(t+.1,'brillo') }
+  { const t=en(1,'treinta y seis',-.12); P(t,()=>medidorC({quien:'vera',valor:36.5,k:sv(t-.1,t+.3)}),[120,60,1640],[260,150,1360]); S(t+.15,'timbre',{lejos:1}) }
+  { const t=en(1,'y sonríe',-.12); P(t,()=>DF({lid:.3,boca:'risa',gira:-4+sn(1.5)*2,mx:-.4,my:.3,br:[[98,66,7],[66,56,16]]}),[660,290,660],[700,320,560]); S(t+.1,'brillo') }
   { const t=en(1,'Luego te apunta'); P(t,()=>B({cam:'cerca',quien:'tu',apunta:c01((tt-t-.1)/.6),sold:'baja',pan:{lid:.16,cab:sv(t+.3,t+.8)*-5}}),[430,100,1200],[540,160,1000]); S(t+.65,'pop') }
   { const t=en(1,'No dice el número'); P(t,()=>medidorC({quien:'tu',k:1,frio:1}),[120,60,1640],[420,220,1040]); S(t+.2,'latido',{n:2}) }
   { const t=en(1,'Mira el aparato'), z=en(1,'te mira el cuello'); P(t,()=>{ const k=sv(z-.05,z+.15); DF({lid:li(.42,.1,k),boca:'seria',ceja:-6,my:li(.9,.1,k),mx:li(.1,-.85,k),gira:li(5,-5,k),br:[[98,66,7],[60,52,18]]}) },[640,280,700],[720,330,520]) }
