@@ -50,7 +50,7 @@ capitulo(18, m=>{ const {P,E,en,tras,ini,fin,S,R,FIN}=m; const F={ropa:'trineo',
   { const t=en(4,'Al rato se'); P(t,()=>PR('ventana',{k:sv(t+.5,t+1),zoom:.8,hora:'noche'}),[0,0,1920],[160,80,1640]); S(t+.6,'interruptor',{lejos:1}) }
   { const t=en(4,'y en la plaza'); P(t,()=>PR('fila',{k:.08+.92*c01((tt-t)/5.4),hora:'noche',luz:1}),[0,0,1920],[60,30,1800]); S(t+.4,'pasos',{dur:4,lejos:1}) }
   { const t=en(4,'La primera es'); P(t,()=>PR('ventana',{k:1,fila:1,n:1,hora:'noche',zoom:1.15,dx:80,dy:110}),[60,30,1800],[280,150,1360]); S(t+.3,'tic'); S(t+.7,'tic') }
-  { const t=en(4,'porque el alcalde'); P(t,()=>c18_alcalde(t,H,E),[520,-930,1500],[590,-880,1300]); S(t+.4,'pop') }
+  { const t=en(4,'porque el alcalde'); P(t,()=>c18_alcalde(t,H,E),[520,-930,1500],[560,-905,1430]); S(t+.4,'pop') }
   // ── p5 · la fila avanza
   { const t=en(5,'A las seis'); P(t,()=>PR('fila',{k:1,abre:tt>t+.9?1:0,hora:'alba',zoom:1.35,dx:250,dy:50}),[0,0,1920],[120,70,1680]); S(t+.9,'puerta',{lejos:1}); S(t+1.2,'campana',{lejos:1}); R(t+.2,t+6.5,'LA PANADERÍA') }
   { const t=en(5,'y la fila, por'); P(t,()=>PR('fila',{k:1,abre:1,avanza:c01((tt-t-.7)/2.2),hora:'alba'}),[60,30,1800],[160,90,1600]); S(t+.7,'pasos',{dur:2.2,lejos:1}) }
