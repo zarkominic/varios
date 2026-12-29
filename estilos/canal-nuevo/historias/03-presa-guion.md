@@ -1,6 +1,6 @@
 # Ellos me oyen. Vivo dentro de una presa · Guion entero (español, voz principal)
 
-**Estado:** v1, 29/12/2026, pendiente de que el usuario lo apruebe. Prosa del búnker (norma 6). Cada párrafo es una toma de voz.
+**Estado:** DESCARTADO por el usuario el 29/12/2026 («esa historia ya es una película»: Un lugar tranquilo). No se produce. Prosa del búnker (norma 6). Cada párrafo es una toma de voz.
 **La regla:** mientras algo suene más que tú, no estás. **En pantalla:** AGUA (metros), PILAS y ELLOS.
 
 ## 0 · Una luz

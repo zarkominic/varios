@@ -21,6 +21,11 @@
    presente, oraciones largas que encadenan causa y efecto, humor seco, un momento por párrafo (de 60 a 115 palabras). Vale para todas
    las historias. La prueba de frases cortas del 28/12/2026 (`historias/ritmo-corto/`, y la v2 del guion 2 en el commit `8c95107`) queda descartada.
 
+**Antes de proponer un tema y antes de escribir un guion** (29/12/2026, tras descartar la presa: «esa historia ya es una película»; «leí el guion y no entiendo»):
+- se busca si ya existe una película, serie o libro con la misma idea, y se le dice al usuario cuál es la más parecida;
+- se le manda la historia en unas diez líneas, y el guion entero se escribe cuando la ha entendido y le gusta;
+- una sola regla, dicha en una frase en el primer minuto; una o dos cuentas en pantalla; sin explicaciones técnicas; un final que se entiende a la primera. En el chat, los vídeos se llaman por su tema (zombis, extraterrestres), no por el sitio.
+
 ## El patrón de la referencia y qué hacemos con cada cosa
 
 | Referencia (Saw, 40:39, 1,1 M) | Aquí |
