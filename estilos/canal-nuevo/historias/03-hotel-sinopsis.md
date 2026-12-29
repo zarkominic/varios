@@ -1,6 +1,6 @@
 # Los extraterrestres se alojan en mi hotel (30 días) · Sinopsis (29/12/2026)
 
-**Estado:** el usuario eligió la idea («ok»); sinopsis enviada, pendiente de su visto bueno antes del guion entero.
+**Estado:** aprobada; el guion entero, en `03-hotel-guion.md` (aprobado el 29/12/2026).
 **La regla (una frase, en el primer minuto):** mientras los atiendas bien, eres del hotel, y lo del hotel no se toca.
 **En pantalla:** HABITACIONES (libres) y QUEJAS (a la tercera, estás fuera). Nada más.
 **Una sola protagonista:** la recepcionista de noche. Era su último turno: tenía la carta de renuncia en el bolsillo.

@@ -1,6 +1,6 @@
 # Los extraterrestres se alojan en mi hotel (30 días) · Guion entero (español, voz principal)
 
-**Estado:** v1, 29/12/2026, pendiente de que el usuario lo apruebe. Prosa del búnker (norma 6). Cada párrafo es una toma de voz.
+**Estado:** v1, APROBADO por el usuario el 29/12/2026, con su música («Aprobar el hotel»). Se produce al acabar el de zombis. Prosa del búnker (norma 6). Cada párrafo es una toma de voz.
 **La regla:** mientras los atiendas bien, eres del hotel, y lo del hotel no se toca. **En pantalla:** HABITACIONES y QUEJAS.
 
 ## 0 · Una habitación libre
