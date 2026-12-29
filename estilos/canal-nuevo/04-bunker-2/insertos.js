@@ -33,6 +33,7 @@
 // 29 mismaC({k,jug,en:casilla,cap:ropa})                 la trampa (1207,534) · k .1–.62 pinta la equis, .66–.88 aparta la mano
 // 30 aguaC({k,mano:0–1})                                 las botellas (960,480) · k: el sol las recorre · mano: la tiznada ofrece una (1500,560)
 // 31 apretonJ({k,carbon,aprieta:0–1})                                las manos (960,540) · k 0–.4 se juntan, .4–.75 se sacuden, .76–1 la tuya tira y él no suelta
+//    apretonM(D,{x,y,s,j,g,sep,A:{ropa,sucio,carbon},B:{…}}) el mismo apretón suelto, para pintarlo sobre cualquier fondo (dentro de un inserto)
 // 32 perroF({k,ropa})                                    el hocico bajo la gorra (1000,360) · k: se mete
 // 33 comidaP({mano:0–1,ropa})                            galletas (535,620), arroz (980,600), aceitunas y etiqueta (1450,620)
 // 34 lataV({k,mano:1})                                   la boca (1090,540), las ondas (650,540) · k: lo fuerte que habla
@@ -438,6 +439,13 @@ function apretonJ(o={}){ const k=c01(o.k??1),j=sv2(k/.4),sa=k>.4&&k<.75?Math.sin
         const c=[-52-ti*8+ap*7,-52-ap*6]; v(D,tuboG([104,-78],[30,-128],c,30,27,24),p,8,.9); nu(c,140,24); tiznar(D,24,-104,26,11,.5); tiznar(D,70,-88,18,11,.4) });
       if(k>.4&&k<.75)for(const q of[-1,1])D.l(`M${960+q*30-140} ${Y+q*270}q140 ${q*36} 280 0`,10,'#fff6dc'); if(ti>.2)for(let i=0;i<3;i++)D.l(`M${xc-330-i*36} ${Y-160+i*20}q-16 -20 -6 -44`,9,'#fff6dc') } for(let i=0;i<9;i++){ const z=(tt*.6+az(i))%1; if(j>=1)D.k(860+az(i,1)*240,Y+190+z*z*420,4+i%3,4+i%2,'#2b2b30') } },940,500,1500) }
 
+// el mismo apretón, suelto, para otros fondos y otras mangas: apretonM(D,{x,y,s,j:0–1 (se juntan),g:giro,sep:lo lejos que empiezan,A:{ropa,sucio,carbon} la de la izquierda,B:{…} la de la derecha})
+// con j 1: la de la izquierda agarra, los cuatro dedos de la otra asoman por debajo y su pulgar cruza por encima
+const apretonM=(D,o)=>{ const j=c01(o.j??1),s=o.s??1.6,d=(1-j)*(o.sep??460),A=o.A??{},B=o.B??{},ac=li(-13,-4,j),ag=j<1?'palma':'lata',W=insROPA[ropaDe(B.ropa??'camisa')],br=B.ropa==='uniforme'?['#c08c68','#dfb08c']:[W.p,W.u],p=B.carbon?MZ(br[0],PZ,.26):br[0],u=B.carbon?MZ(br[1],PZ,.24):br[1];
+  D.g(`translate(${o.x??960} ${o.y??540}) rotate(${o.g??0}) scale(${s})`,()=>{ M(D,31+d/s,-7.5,li(184,193,j),1.06,{...B,agarra:ag,esp:-1,abre:104,sep:1.02}); D.g(`translate(${-19-d/s} 0)`,()=>{ M(D,0,0,ac,1,{...A,agarra:ag,esp:1,abre:104,sep:1.02}); D.g(`rotate(${ac})`,()=>{
+    if(!insROPA[ropaDe(A.ropa??'camisa')].m){ D.v('M-560 -150Q-548 0 -560 150H-1000V-170z','#cfc4a4',9,10,24); D.l('M-584 -146Q-572 0 -584 146',4,'#a89c7c') } if(j<1)return;
+    const v=insS(0),nu=(c,q,r)=>D.g(`translate(${c[0]} ${c[1]}) rotate(${q})`,()=>D.p(`M${-r*.2} ${-r*.5}Q${r*.72} ${-r*.6} ${r*.74} 0Q${r*.72} ${r*.6} ${-r*.2} ${r*.5}Q${-r*.42} 0 ${-r*.2} ${-r*.5}z`,u,3.4)),ti=(x,y,a,b)=>B.carbon?tiznar(D,x,y,a,b,.45*B.carbon):B.sucio&&D.brillo(el(x,y,a,b),'#5b4032',.32*B.sucio);
+    [-134,-92,-50,-9].forEach((x,i)=>{ const c=[x+8,[60,46,42,50][i]]; v(D,tuboG([x-4,112],[x,86],c,23,22,20),p,8,.75); nu(c,-76,20); ti(x-1,96,12,8) }); const c=[-52,-52]; v(D,tuboG([104,-78],[30,-128],c,30,27,24),p,8,.9); nu(c,140,24); ti(24,-104,24,11); ti(70,-88,16,10) }) }) }) };
 // 32 · EL PERRO DEBAJO DE LA GORRA. k 0–1: del hombro a esconderse del todo. Gorra (1090,330), perro (700,480)
 function perroF(o={}){ const k=c01(o.k??1),u=sv2(k),tb=Math.sin(tt*52)*(3+3*k),Z=8.2,cx=1130,cy=960,E1='#a8763f',OS='#6e4a26'; E(o,o.luz??'dia',D=>{ insJardin(D,760); D.brillo(RC(-160,-160,2080,1240),'#cfd2c4',.22); D.g('translate(1840 900) scale(.7)',()=>{ D.v('M-240 0V-900L0 -1080L240 -900V0z','#9a928a',9,0,0); D.v(RC(-70,-420,90,0),'#8a5f38',9,10,0) });
     const g=D.gros,e=D.esc,sc=fn=>{ D.esc=e*.42; D.g(`translate(${cx} ${cy}) scale(${Z})`,fn); D.esc=e; D.gros=g }; // el hombro y el cuello
@@ -468,5 +476,5 @@ function comidaP(o={}){ const m=o.mano==null?0:c01(o.mano); E(o,'dia',D=>{ insJa
 
 // 34 · LA VOZ QUE SALE DEL TUBO. k 0–1 lo fuerte que habla. Boca (1090,540); las ondas van a la izquierda
 function lataV(o={}){ const k=c01(o.k??1); E(o,'linterna',D=>{ tierraL(D,{osc:.28,sem:23}); insSomb(D,1420,930,640,70,.45); const b=.45+.55*Math.abs(Math.sin(tt*7.3)*Math.sin(tt*2.9+1)),X=1090,Y=540; for(let i=0;i<5;i++){ const u=(tt*.62+i/5)%1,R=190+u*760,al=Math.sin(Math.min(1,u*1.15)*3.14)*k; if(al<=.02)continue; C.save(); C.globalAlpha=al; const d=`M${X-40-R*.72} ${Y-R*.52}Q${X-60-R*1.02} ${Y} ${X-40-R*.72} ${Y+R*.52}`; D.l(d,30*(1-u*.4)*(.6+.4*b)+8); D.l(d,30*(1-u*.4)*(.6+.4*b),'#ffe2a0'); C.restore() } bocaT(D,X,Y,1.35,{vib:.25+k*b}); for(let i=0;i<18;i++){ const u=(tt*1.2+az(i))%1; D.k(X-100-u*520*k,Y+(az(i,1)-.5)*(260+u*480),5+i%3,4+i%2,k>.05?'#b58a66':'#6b4937') } for(let i=0;i<8;i++){ const u=(tt*.9+az(i,5))%1; D.v(el(1240+az(i,6)*640,790+u*u*260,9,8),'#6b4937',4,2,2) } if(o.mano)M(D,1390,800,-118,1.75,{ropa:o.ropa??'uniforme',sucio:.8,agarra:'lata',esp:1}) },960,540,1250) }
-Object.assign(window,{ sobreC,gorraS,mangoC,trapoC,nudillos,polvoR,tableroC,tizaAlta,velaC,cucharonR,listaG,manoBrazo,sacudeR,aceiteC,tuboC,caraC,carasF,gorraT,barroC,zapatosR,gotaV,dedosM,bigoteB,taconC,sacosC,cementoC,nombresC,palmaS,mismaC,aguaC,apretonJ,perroF,comidaP,lataV });
+Object.assign(window,{ sobreC,gorraS,mangoC,trapoC,nudillos,polvoR,tableroC,tizaAlta,velaC,cucharonR,listaG,manoBrazo,sacudeR,aceiteC,tuboC,caraC,carasF,gorraT,barroC,zapatosR,gotaV,dedosM,bigoteB,taconC,sacosC,cementoC,nombresC,palmaS,mismaC,aguaC,apretonJ,apretonM,perroF,comidaP,lataV });
 }

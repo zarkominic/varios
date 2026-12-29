@@ -17,7 +17,7 @@
 //   'hombro' (de más) la mano del padre en tu hombro y los cuatro mirando desde lejos: fermin (236,700) falDama (500,548) falCartero (1420,560) falPocero (1716,742)
 //
 // portales({que, cap, hueco, …})
-//   'buzon'    buzón en x (1240), pie y 1016, tapa y ~664; cartero (x+232,1020) con la mano encima, cap en capX (700). Tu puerta x 60–300, y 250–850. cartero:0|{…} · sonrie · cartas
+//   'buzon'    buzón en x (1240), pie y 1016, tapa y ~664; cartero (x+232,1020) con la mano encima, cap en capX (700). Tu puerta x 60–300, y 250–850. cartero:0|{…} · sonrie · cartas · noche:1 (cielo con luna y estrellas, ventanas apagadas)
 //   'felpudo'  felpudo x 536–1384, y 890–1004; perro en perroX (930), perro:0; puerta:0–1 se abre y sales tú (capX 1040). Puerta x 650–1270, umbral y 800
 //   'senora'   puerta x 980–1280, y 276–884; ella (1130,886), brazos en cuna vacía; tú de espaldas en capX (500) con el perro al hombro (perro:0) · senora:0|{…} · sonrie
 //   'pocero'   puerta x 740–1120, y 200–884; sentado (930,870) s 2.02, pocero:0|{…}; cap:1 te pone de espaldas en capX (330)
@@ -123,8 +123,11 @@ const cespedC=(D,y0=420)=>{ D.v(`M-200 ${y0}H2240V1300H-200z`,'#86a04a',6,0,-10)
 const suelto=(D)=>{ // lo que dejó la explosión y nadie ha recogido
   for(const [x,y,a,w,c] of[[640,560,-14,120,0],[1560,640,20,150,1],[120,770,8,190,2],[1770,880,-12,220,0],[1010,520,6,90,1]])D.g(`translate(${x} ${y}) rotate(${a})`,()=>{ const s=SC(y); D.v(RC(-w/2,-9*s,w/2,9*s),MAD[c],3.6*Math.max(.8,s),3,4); D.k(-w/2+10,0,2.4,2.4); D.k(w/2-12,0,2.4,2.4) });
   for(const [x,y,s] of[[520,620,1],[1390,560,.8],[1690,1000,1.8],[60,930,1.6]]){ D.v(`M${x-16*s} ${y}q${2*s} ${-14*s} ${14*s} ${-15*s}q${17*s} ${-1*s} ${19*s} ${13*s}q${-14*s} ${7*s} ${-33*s} ${2*s}z`,'#a9a59a',3.6,4,4); D.v(`M${x+16*s} ${y+4*s}q${2*s} ${-8*s} ${8*s} ${-8*s}q${9*s} 0 ${9*s} ${8*s}z`,'#8f8b82',3,2,2) } };
-const fondoC=(D,o)=>{ const ar=o.arreglada; fijo('calle'+(ar?1:0),D=>{ cielo([[0,'#5fa9c6'],[.7,'#bfe0d8'],[1,'#f6ecc6']],-160,420); D.k(1560,60,46,46,'#fff6d4') }); if(!ar)nubes(D,NUB,'#fffaf0',50);
-  fijo('calleL'+(ar?1:0),D=>{ lejosC(D,ar?'plast':'mezcla'); cespedC(D); if(ar){ valPie(D,SC,-200,2200,492) } else { valPie(D,SC,-200,60,490); valCae(D,SC,90,420,496,54,20); valPie(D,SC,440,560,488,1); valCae(D,SC,980,1230,492,50,-18); valPie(D,SC,1260,1440,488); valPie(D,SC,1700,2200,492); valCae(D,SC,1470,1680,500,60,30) }
+// el cielo de noche de la calle (los colores van claros: encima cae la luz de luna, luzN)
+const cieloN=D=>{ cielo([[0,'#2b3560'],[.6,'#4d6090'],[1,'#8296b4']],-160,420); const r=azar(61); for(let i=0;i<90;i++){ const x=-160+r()*2240,y=-140+r()*440,a=1.6+r()*2.4,q=.65+.35*Math.sin(tt*(1.4+r()*2)+i); D.k(x,y,a*q,a*q,'#fffbe6') } D.brillo(el(692,142,88,88),'#e6ecff',.16); D.k(692,142,44,44,'#fffbe8'); D.brillo(el(679,130,10,8),'#a9aecb',.8); D.brillo(el(706,154,13,10),'#a9aecb',.8); nubes(D,[[-60,70,300,8],[980,30,340,6],[1700,110,260,9]],'#3d4a74',50) };
+const luzN=(x,y,r)=>luz([[0,'#b9c4f2'],[.4,'#7f8dd0'],[1,'#4a57a0']],x,y,r);
+const fondoC=(D,o)=>{ const ar=o.arreglada, no=o.noche; if(no){ cieloN(D) } else fijo('calle'+(ar?1:0),D=>{ cielo([[0,'#5fa9c6'],[.7,'#bfe0d8'],[1,'#f6ecc6']],-160,420); D.k(1560,60,46,46,'#fff6d4') }); if(!ar&&!no)nubes(D,NUB,'#fffaf0',50);
+  fijo('calleL'+(ar?1:no?2:0),D=>{ lejosC(D,ar?'plast':no?'noche':'mezcla'); cespedC(D); if(ar){ valPie(D,SC,-200,2200,492) } else { valPie(D,SC,-200,60,490); valCae(D,SC,90,420,496,54,20); valPie(D,SC,440,560,488,1); valCae(D,SC,980,1230,492,50,-18); valPie(D,SC,1260,1440,488); valPie(D,SC,1700,2200,492); valCae(D,SC,1470,1680,500,60,30) }
     // la caseta del perro, el pozo, la caseta torcida del cartero, el tubo de la madre: donde estaban
     { const y=640,x=170,s=.9; Gs(D,x,y,s,D=>{ D.v('M-70 0V-70L0 -124L70 -70V0z','#a83a30',5,14,6); D.f('M-30 0V-44a30 30 0 0 1 60 0V0z','#1d1214'); D.l('M-84 -62L0 -128L84 -62',13); D.l('M-84 -62L0 -128L84 -62',6,'#5d4a3a') }) }
     Gs(D,1130,612,.8,D=>{ const a=108,b=30,yb=-104; D.v(`M${-a} ${yb}V0A${a} ${b} 0 0 0 ${a} 0V${yb}z`,'#9a978f',6,26,8); let d=''; for(let j=0;j<4;j++){const yy=yb+14+j*26;d+=`M${-a} ${yy}A${a} ${b} 0 0 0 ${a} ${yy}`;for(let i=0;i<6;i++){const u=-.8+i*.32+(j%2)*.16;d+=`M${n1(u*a)} ${n1(yy+Math.sqrt(1-u*u)*b)}v${j<3?26:12}`}} D.l(d,3,'#6f6c66'); D.v(el(0,yb,a+6,b+3),'#b3b0a6',5.5,5,5); D.f(el(0,yb+2,a-16,b-8),'#1d1214'); D.l(`M${-a+4} ${yb}V${yb-170}M${a-4} ${yb}V${yb-170}`,15); D.l(`M${-a+4} ${yb}V${yb-170}M${a-4} ${yb}V${yb-170}`,8,'#8a6a48'); D.v(`M${-a-34} ${yb-150}L-30 ${yb-226}H30L${a+34} ${yb-150}z`,'#6e4437',5.5,12,10); D.l(`M${-a+6} ${yb-172}H${a-6}M-72 ${yb-196}H72`,3) });
@@ -133,7 +136,7 @@ const fondoC=(D,o)=>{ const ar=o.arreglada; fijo('calle'+(ar?1:0),D=>{ cielo([[0
     if(!ar)suelto(D) });
   soga(D,1395,1640,440,.72); if(o.soga2!==0)soga(D,470,690,452,.66,['toa','cam2','sab','cal']);
   vaho(D,582,136,.62,3,'#e9e4d8',.6); vaho(D,1212,144,.62,3,'#e9e4d8',.6,.36); if(ar)vaho(D,-60,150,.6);
-  charco(D,840,540,104,9); if(!ar){ charco(D,30,770,130,14); charco(D,1500,790,140,17) } matas(D,HC); for(let i=0;i<3;i++){const u=(tt*.045+i*.31)%1;pajaro(D,2050-u*2300,150+i*46-Math.sin(u*7+i)*40,1,i)} };
+  charco(D,840,540,104,9); if(!ar){ charco(D,30,770,130,14); charco(D,1500,790,140,17) } matas(D,HC); if(!no)for(let i=0;i<3;i++){const u=(tt*.045+i*.31)%1;pajaro(D,2050-u*2300,150+i*46-Math.sin(u*7+i)*40,1,i)} };
 const HC=siembra(46,-140,2060,520,1070,y=>SC(y)*.66);
 
 // ── LA PUERTA DE MESA ── sobre dos caballetes. Tablero x 590–1345 (delante) y 640–1290 (detrás), y 652–742; patas hasta y 985
@@ -187,8 +190,8 @@ const perroM=(D,x,y,s,o={})=>{ const t=o.tiembla??1, a=t*(Math.sin(tt*47)*1.1+Ma
 
 const AVION='M-60 0Q-50 -12 -20 -12H34Q58 -10 66 -1Q58 8 34 9H-20Q-50 9 -60 0zM-4 -11L-30 -46H-16L24 -11zM-4 8L-26 34H-12L22 8zM-50 -6L-66 -28H-54L-36 -10z';
 function portales(o={}){ const D=Pintor('color'), q=o.que??'buzon'; D.gros=.6; C.save(); (PORTAL[q]??PORTAL.buzon)(D,o); if(o.gente)o.gente(D); C.restore(); PORTAL.luz[q]?.(o); fin(D,o) }
-const PORTAL={ luz:{ buzon:()=>{luzDia(1200,340,1600);halo(1560,40,560,'#fff0b8',.35)}, felpudo:()=>{ luz([[0,'#fff6e4'],[.5,'#f0dcc4'],[1,'#8f82a4']],960,760,1250); halo(1720,200,700,'#ffe2b0',.22) }, senora:()=>{ luz([[0,'#fff8ea'],[.5,'#f3dfca'],[1,'#8a7fa2']],1120,560,1350); halo(1760,60,620,'#ffe8b8',.3) }, pocero:()=>{ luz([[0,'#fff2d8'],[.45,'#f2d3b4'],[1,'#7f739c']],930,640,1300); halo(300,-60,900,'#ffdca0',.4) } },
-  buzon(D,o){ const X=o.x??1240, Y=1016; fondoC(D,{soga2:0}); fijo('pbuz',D=>{ C.fillStyle=grad(0,640,0,1080,[[0,'#86a04a'],[1,'#6f8c40']]); 
+const PORTAL={ luz:{ buzon:o=>{ if(o.noche){ luzN(1400,640,1350); halo(692,142,420,'#aebcff',.3); return } luzDia(1200,340,1600);halo(1560,40,560,'#fff0b8',.35)}, felpudo:()=>{ luz([[0,'#fff6e4'],[.5,'#f0dcc4'],[1,'#8f82a4']],960,760,1250); halo(1720,200,700,'#ffe2b0',.22) }, senora:()=>{ luz([[0,'#fff8ea'],[.5,'#f3dfca'],[1,'#8a7fa2']],1120,560,1350); halo(1760,60,620,'#ffe8b8',.3) }, pocero:()=>{ luz([[0,'#fff2d8'],[.45,'#f2d3b4'],[1,'#7f739c']],930,640,1300); halo(300,-60,900,'#ffdca0',.4) } },
+  buzon(D,o){ const X=o.x??1240, Y=1016; fondoC(D,{soga2:0,noche:o.noche}); fijo('pbuz',D=>{ C.fillStyle=grad(0,640,0,1080,[[0,'#86a04a'],[1,'#6f8c40']]); 
       // la acera y la entrada de tu casa
       D.v('M-200 1010Q600 976 1200 990T2240 980V1300H-200z','#a7a293',6.5,0,-8); D.l('M-200 1046Q600 1012 1200 1026T2240 1016M620 998l-30 120M1060 990l10 120M1520 990l60 120M1960 984l70 120',3.4,'#7f7a6e'); valPie(D,y=>1.35,1420,2240,900); D.v('M1330 902V690l16 -14l18 14V902z',MAD[1],5.5,6,3); D.g('rotate(-9 700 900)',()=>{ valPie(D,y=>1.35,690,900,900) });
       baldosaJ(D,[[470,930,110,18],[600,968,120,18]]); fachada(D,-200,392,880,'#b59d86',{zo:84}); raja(D,330,60,1.2,14); D.v('M-200 -200H430V-96H-200z','#6e4437',7,0,12); D.v('M-200 -98H448V-70H-200z','#8d938f',5.5,0,8); D.v(RC(392,-70,424,880),'#c4ac94',7,8,0); 

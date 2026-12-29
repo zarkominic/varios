@@ -30,7 +30,7 @@ function c00_velatorio(t){ const k=sv2(c01((t-.5)/.22)); cocinaN({cam:'suelo',ho
 // tumbado en el túnel, cavando
 function c00_cava(D,x,f){ const s=Math.sin(f); fig(D,'capitan',x,-60,2.33,{...POSE.tumbado(f*.5),ropa:'camiseta',sucio:1,zap2:'calcetin',lid:.4,mx:.7,m1:[104+12*s,-34-3*s],m2:[92+12*s,-28-3*s],codo:1,objGira:1,obj1:D=>{ D.l('M-60 0H46',9); D.l('M-60 0H46',4,'#a8743f'); D.v('M42 -13H74L92 0L74 13H42z','#8d938f',4,4,4) }}); for(let i=0;i<14;i++){ const z=(tt*1.6+i*.19)%1; D.k(x+440+((i*37)%50)-40-z*70,-240+z*z*180+((i*29)%60),5+(i*5)%9,4+(i*5)%7,i%2?'#6d4934':'#8a6146') } }
 // tiras de él, tierra arriba
-function c00_saca(u){ const k=sv2(c01(u/1.5)); boca({cap:0,marcos:2,cerca:.2,f:0,gente:D=>{ fig(D,'fermin',960,950,2.33,{...POSE.gatas(u*6),carbon:1,lid:.6}); fig(D,'capitan',700-60*k,950,2.33,{...POSE.gatas(u*6),mira:-1,ropa:'camiseta',sucio:1}) }}) }
+function c00_saca(u){ boca({cap:0,marcos:2,cerca:.2,f:0,gente:D=>{ fig(D,'fermin',1400-80*u,868,2.33,{...POSE.gatas(u*4+1),mira:-1,carbon:1,lid:.6}); gateaC(D,850-90*u,872,2.33,{f:u*90/33,mira:-1,ropa:'camiseta',sucio:1,lid:.2}) }}) }
 // tu cara
 function c00_tu(u){ cocinaN({cam:'suelo',hora:'noche',hueco:0,cap:0,fermin:0,velaX:-300,llama:0,foco:[700,600,900,'#ffc182',.95],gente:D=>cap(D,700,1530,4.2,{busto:1,ropa:'camisa',sucio:.4,lid:.05,mx:li(.1,.85,sv2(c01((u-.35)/.2))),my:.15,br:[[104,28],[76,28]]})}) }
 // tres golpes desde abajo: la imagen quieta; solo saltan el polvo, el reloj y la luz
