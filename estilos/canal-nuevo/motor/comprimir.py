@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""La copia para el chat (HEVC, menos de 400 MiB), por trozos y con calidad constante.
+
+  python3 comprimir.py <build> <salida.mp4> muestra 28 30     # kb/s de uno de cada diez trozos con cada CRF
+  python3 comprimir.py <build> <salida.mp4> todo 29.3         # los trozos que falten, la unión y el audio del maestro
+
+Un proceso por núcleo, cada uno con su trozo de <build>/clips-v: aprovecha la máquina mucho mejor que dos pasadas sobre
+el maestro entero, y si se corta sigue por donde iba (<build>/clips-h/<crf>). Mismos ajustes de siempre: x265 medium,
+hqdn3d=1.5:1.5:4:4, hvc1 y el audio del maestro tal cual."""
+import subprocess, sys, os
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+B, SAL, MODO, CRF = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), sys.argv[3], sys.argv[4:]
+TODOS = sorted((B / 'clips-v').glob('*.mp4')); LIM = 419_430_400
+fot = lambda p: int(p.stem.split('-')[1]) - int(p.stem.split('-')[0])
+def uno(p, crf):
+    d = B / 'clips-h' / crf; d.mkdir(parents=True, exist_ok=True); s = d / p.name
+    if not s.exists():
+        t = d / f'_{p.name}'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', p, '-an', '-vf', 'hqdn3d=1.5:1.5:4:4', '-c:v', 'libx265', '-preset', 'medium',
+            '-crf', crf, '-x265-params', 'pools=1:frame-threads=1:log-level=error', '-pix_fmt', 'yuv420p', '-tag:v', 'hvc1', t], check=True)
+        os.replace(t, s)
+    return s
+def pase(lista, crf):
+    with ThreadPoolExecutor(os.cpu_count()) as ex: r = list(ex.map(lambda p: uno(p, crf), lista))
+    b = sum(x.stat().st_size for x in r); f = sum(map(fot, lista)); print(f'CRF {crf}: {len(r)} trozos, {b*8*24/f/1000:.0f} kb/s', flush=True); return r
+if MODO == 'muestra':
+    for c in CRF: pase(TODOS[4::10], c)
+else:
+    r = pase(TODOS, CRF[0]); l = B / 'clips-h' / 'lista.txt'; l.write_text(''.join(f"file '{x}'\n" for x in r))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', l, '-i', B / 'maestro.mp4', '-map', '0:v', '-map', '1:a',
+        '-c', 'copy', '-tag:v', 'hvc1', '-movflags', '+faststart', SAL], check=True)
+    n = SAL.stat().st_size; print(f'{SAL.name}: {n/1e6:.1f} MB', 'cabe en el chat' if n < LIM else 'NO CABE: sube el CRF')
