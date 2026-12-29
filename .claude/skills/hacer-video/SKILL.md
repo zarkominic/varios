@@ -357,6 +357,9 @@ tiempo deja el hueco. Las descripciones llevan la línea de voz sintética (paso
    nombres escritos a la española es normal. Apunta las frases dudosas para que el usuario las escuche. Cuando la voz
    quede bien, guarda las pronunciaciones nuevas para los siguientes:
    `python3 atomo/herramientas/pronuncia.py episodios/<carpeta>/guion.md --anadir`.
+   **Que la voz no cambie (desde el 29/12/2026):** `bash atomo/herramientas/control-voz.sh atomo/build/largo/<ep>` (~1 min). ZONOS3 a veces
+   termina un párrafo largo con otra voz, y Whisper no lo nota porque las palabras están bien; en el búnker lo oyó el usuario. Lo que salga
+   como «OTRA VOZ» se graba con otra toma antes de montar.
 6. **Con la G (desde el 54)**, el log trae una línea `G <escena> frase <n>: natural → elegida s (inglés …; B/s …, pedido
    …, toma …)` por párrafo y `retiempo de la voz es: …`; `informe.json` lleva en cada clip español la clave `g` (natural,
    inglés, rondas y la elegida) y `retiempo-es.json` los huecos antes y después. Mira tres cosas: que ninguna elegida
