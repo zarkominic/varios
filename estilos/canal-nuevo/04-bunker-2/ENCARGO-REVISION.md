@@ -17,7 +17,7 @@ Tus hojas, en `/tmp/claude-0/s/781917167846/scratchpad/b2/rev/capNN/`. Borra las
 4. **Sincronía**: la acción cae en su palabra; los golpes que se oyen se ven; nada pasa antes de que se diga (salvo la amenaza del fondo).
 5. **Ritmo**: 22–25 planos por minuto. Por encima de 26, quita o une planos flojos (los repetidos, los que solo rellenan). Un plano de menos de 0,95 s solo vale si es un golpe a propósito. Entre 5 y 6 s, solo si dentro pasa algo.
 6. **Miedo y humor**: los falsos quietos de verdad (`respira:0`), la sonrisa tarde; su cara cada 3–4 planos. Encuadres casi iguales a menos de 5 planos: cambia uno.
-7. **Efectos**: unos 35 por minuto; si pasas de 38, quita primero `tic`, `golpecito`, `crujido`. Cada efecto, a la vez que lo que se ve.
+7. **Efectos** (medida corregida): la primera parte lleva 48 por minuto contados con `node vista.mjs --montaje <archivo.json> NN` (campo `son` ÷ `dur` × 60). Entre 38 y 50 está bien y no se toca. Por encima de 52, quita primero `tic`, `golpecito`, `crujido` que no se correspondan con nada que se vea. Cada efecto, a la vez que lo que se ve.
 8. **Los números** solo los de contar gente (ARRIBA/ABAJO), los días, la hora en un reloj y lo que el guion pide.
 
 Arregla hasta que no te quede nada que tú mismo señalarías. Al acabar: `--barrer` limpio, `--mover` sin saltos nuevos, y vuelve a mirar cada plano tocado y sus dos vecinos.
