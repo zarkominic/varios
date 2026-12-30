@@ -37,6 +37,7 @@ def trozos():
         T += [(n, a + (z - a) * i // k, a + (z - a) * (i + 1) // k) for i in range(k)]
     return T
 def render():
+    os.nice(19)      # cede el paso a la voz: juntos y con la misma prioridad, cada toma de ZONOS3 pasa de 40 s a 12 min
     C = B + '/clips-v'; os.makedirs(C, exist_ok=True); T = trozos(); t0 = time.time(); motor = max(os.path.getmtime(f) for f in glob.glob(A + '/*.js') + glob.glob(D + '/*.js')); hechos = [0]
     def f(x):
         n, a, z = x; s = f'{C}/{a:06d}-{z:06d}.mp4'
