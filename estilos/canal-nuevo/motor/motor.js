@@ -17,8 +17,8 @@ function capa(op,fn,modo){ if(op<=.003)return; if(op>=.997&&!modo){fn();return} 
 function abreCapa(){ const m=C.getTransform(), x=LIBRES.pop()??nuevo(C.canvas.width,C.canvas.height); if(x.canvas.width!==C.canvas.width||x.canvas.height!==C.canvas.height){x.canvas.width=C.canvas.width;x.canvas.height=C.canvas.height;x.lineCap=x.lineJoin='round'} x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,x.canvas.width,x.canvas.height); x.setTransform(m); CAPAS.push(C); C=x; C.save() }
 function cierraCapa(op,modo){ C.restore(); const x=C; C=CAPAS.pop(); C.save(); C.setTransform(1,0,0,1,0,0); C.globalAlpha*=op; if(modo)C.globalCompositeOperation=modo; C.drawImage(x.canvas,0,0); C.restore(); LIBRES.push(x) }
 // luz: multiplica todo el cuadro por un degradado radial [[parada,color]…]
-const luz=(p,x,y,r,modo='multiply',a=1)=>{ const g=C.createRadialGradient(x,y,0,x,y,r); for(const [o,c,q] of p)g.addColorStop(o,q==null?c:HEX(c,q)); C.save(); C.globalCompositeOperation=modo; C.globalAlpha=a; C.fillStyle=g; C.fillRect(V[0]-60,V[1]-60,V[2]+120,V[3]+120); C.restore() };
-const grad=(x0,y0,x1,y1,p)=>{ const g=C.createLinearGradient(x0,y0,x1,y1); for(const [o,c,q] of p)g.addColorStop(o,q==null?c:HEX(c,q)); return g };
+const luz=(p,x,y,r,modo='multiply',a=1)=>{ if(window.NEGRO)return; const g=C.createRadialGradient(x,y,0,x,y,r); for(const [o,c,q] of p)g.addColorStop(o,q==null?c:HEX(c,q)); C.save(); C.globalCompositeOperation=modo; C.globalAlpha=a; C.fillStyle=g; C.fillRect(V[0]-60,V[1]-60,V[2]+120,V[3]+120); C.restore() };
+const grad=(x0,y0,x1,y1,p)=>{ if(window.NEGRO)return '#07060c'; const g=C.createLinearGradient(x0,y0,x1,y1); for(const [o,c,q] of p)g.addColorStop(o,q==null?c:HEX(c,q)); return g };
 const grano=(a=.12)=>{ C.save(); C.globalCompositeOperation='overlay'; C.globalAlpha=a; C.fillStyle=C.createPattern(TRAMA.gr,'repeat'); C.fillRect(V[0]-60,V[1]-60,V[2]+120,V[3]+120); C.restore() };
 // ── el intérprete de los trozos de SVG ──
 const ATR=/([\w:-]+)="([^"]*)"/g, PARTES=new Map(), PILA=[]; let CLIP=null, EN_CLIP=0, EN_DEF=0, GRAD=null, TEXTO=null;
@@ -62,5 +62,5 @@ function Pintor(modo){ const tin=modo==='tinta'; let n=0; const o={T:tin?'#1f1b1
   brillo(d,f,a,w){ C.save(); C.globalAlpha*=a; if(w){C.strokeStyle=f;C.lineWidth=w;C.stroke(P2(d))}else{C.fillStyle=f;C.fill(P2(d))} C.restore() } }; return o }
 // fondo quieto de un plano: se pinta una vez al tamaño máximo que pide la cámara y se reutiliza
 const FONDOS=new Map(); let REGION=null, NP=-1; const limpiaFondos=()=>{FONDOS.clear()};
-function fondo(clave,fn){ if(!REGION||window.SIN_FONDO){fn();return} let q=FONDOS.get(clave); if(!q){ const [x,y,w,h,k]=REGION, x2=nuevo(Math.ceil(w*k),Math.ceil(h*k)); const C0=C,V0=V; C=x2; V=[x,y,w,h]; C.setTransform(k,0,0,k,-x*k,-y*k); fn(); C=C0; V=V0; FONDOS.set(clave,q={c:x2.canvas,x,y,w,h}) } C.imageSmoothingEnabled=true; C.imageSmoothingQuality='high'; C.drawImage(q.c,q.x,q.y,q.c.width/REGION[4],q.c.height/REGION[4]) }
+function fondo(clave,fn){ if(window.NEGRO)clave='negro:'+clave; if(!REGION||window.SIN_FONDO){fn();return} let q=FONDOS.get(clave); if(!q){ const [x,y,w,h,k]=REGION, x2=nuevo(Math.ceil(w*k),Math.ceil(h*k)); const C0=C,V0=V; C=x2; V=[x,y,w,h]; C.setTransform(k,0,0,k,-x*k,-y*k); fn(); C=C0; V=V0; FONDOS.set(clave,q={c:x2.canvas,x,y,w,h}) } C.imageSmoothingEnabled=true; C.imageSmoothingQuality='high'; C.drawImage(q.c,q.x,q.y,q.c.width/REGION[4],q.c.height/REGION[4]) }
 const camara=(a,b,k)=>{const q=sv2(k);V=[li(a[0],b[0],q),li(a[1],b[1],q),li(a[2],b[2],q),li(a[2],b[2],q)*.5625]};
