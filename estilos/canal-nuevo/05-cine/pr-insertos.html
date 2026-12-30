@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>Cine: objetos de cerca</title><style>@font-face{font-family:Cav;font-weight:700;src:url(../motor/vendor/caveat-latin-700-normal.woff2)}</style><canvas id="c"></canvas><script src="../motor/vendor/rough.js"></script><script src="../motor/motor.js"></script><script src="../motor/figuras.js"></script><script src="../motor/personajes.js"></script><script src="../motor/viejo-bunker.js"></script><script src="../motor/viejo-dia1.js"></script><script src="../motor/mundo.js"></script><script src="../motor/lugares.js"></script><script src="../motor/insertos.js"></script><script src="figuras.js"></script><script src="cine.js"></script><script src="insertos.js"></script>
+<script>escala(1); const N0=[0,0,1920], M1=[-100,-56,2120], Q=[
+ // cada fila, una hoja de cuatro: [dibujo, cámara?, segundo?]
+ [()=>manosPuerta5({k:.1})],[()=>manosPuerta5({k:.36})],[()=>manosPuerta5({k:.62})],[()=>manosPuerta5({k:.8})],
+ [()=>peli(()=>manosPuerta5({k:.36}))],[()=>negro(()=>manosPuerta5({k:.36,hora:'negro'}))],[()=>manosPuerta5({empuja:.3,quedan:0})],[()=>manosPuerta5({empuja:.8})],
+ [()=>espejoC5({k:.05})],[()=>espejoC5({k:.3})],[()=>espejoC5({k:.5})],[()=>espejoC5({k:.62})],
+ [()=>espejoC5({k:1})],[()=>peli(()=>espejoC5({k:1}))],[()=>encendC5({clics:[3,4,5]}),,3.02],[()=>encendC5({clics:[3,4,5],prende:1}),,6],
+ [()=>velaB5({})],[()=>velaB5({soplo:.3})],[()=>velaB5({soplo:.6,k:.5})],[()=>velaB5({n:4})],
+ [()=>nudosC5({n:7})],[()=>nudosC5({n:4,tira:1})],[()=>manosC5({suelta:0})],[()=>manosC5({suelta:1})],
+ [()=>entradaC5({})],[()=>entradaC5({cara:'detras'})],[()=>entradaC5({cara:'detras',txt:'La próxima película la elijo yo',lee:.5})],[()=>entradaC5({quien:'teo',cara:'delante',garabato:.7})],
+ [()=>cuadernoC5({que:'sonido',k:.7})],[()=>cuadernoC5({que:'norma'})],[()=>cuadernoC5({que:'plano',k:.9})],[()=>cuadernoC5({que:'peliculas',k:.6})],
+ [()=>cuadernoC5({que:'abuela'})],[()=>proyC5({})],[()=>proyC5({anda:0,sin:0,hora:'verde'})],[()=>entradaC5({quien:'hugo',garabato:1})],
+ [()=>velaB5({n:4,soplo:.5})],[()=>velaB5({n:5,k:.3})],[()=>muelleC5({k:.3})],[()=>muelleC5({k:.95})],
+ [()=>cableC5({k:.4})],[()=>cableC5({k:1})],[()=>manoC5({cicatriz:1})],[()=>manoC5({dedos:.55,venda:1})],
+ [()=>manoC5({gira:1})],[()=>llaveC5({k:.3})],[()=>llaveC5({k:.58})],[()=>llaveC5({k:.95})],
+ [()=>vendaC5({k:.3})],[()=>vendaC5({k:.86})],[()=>clavosC5({nuevos:1})],[()=>clavosC5({quita:.7})],
+ [()=>clavosC5({cae:.5})],[()=>martilloC5({golpes:[5]}),,4.8],[()=>martilloC5({golpes:[5]}),,5.02],[()=>barraC5({dobla:.1})],
+ [()=>barraC5({dobla:.9})],[()=>linternaC5({rueda:.35})],[()=>linternaC5({rueda:1})],[()=>nudosC5({n:4,tira:1})],
+];
+ // pinta1(i) un cuadro · pinta1(1000+n) la hoja n de cuatro · pinta1(2000+n) la hoja n de nueve
+ const L2=document.createElement('canvas');
+ const cuadro=i=>{ const q=Q[i],c=q[1]??N0; tt=q[2]??i*1.37+3;_id=0; V=[c[0],c[1],c[2],c[2]*.5625]; C.setTransform(1,0,0,1,0,0); const k=LIENZO.width/V[2]; C.setTransform(k,0,0,k,-V[0]*k,-V[1]*k); C.fillStyle='#f0f'; C.fillRect(V[0],V[1],V[2],V[3]); const t=performance.now(); C.save(); q[0](); C.restore(); grano(.12); const d=performance.now()-t; if(d>150)console.log('lento',i,Math.round(d),'ms') };
+ window.pinta1=t=>{ if(t<1000)return cuadro(Math.floor(t)); const m=t<2000?2:3,n=Math.round(t%1000)*m*m,W=LIENZO.width,H=LIENZO.height; L2.width=W; L2.height=H; const x=L2.getContext('2d'); x.imageSmoothingQuality='high'; for(let j=0;j<m*m&&n+j<Q.length;j++){ try{cuadro(n+j)}catch(z){ console.log('ERROR',n+j,z.stack.split('\n').slice(0,3).join(' | ')); for(let i=0;i<60;i++)C.restore(); window.NEGRO=0 } const a=(j%m)*W/m,b=Math.floor(j/m)*H/m; x.drawImage(LIENZO,a,b,W/m-3,H/m-3); x.fillStyle='#000'; x.fillRect(a,b,40,22); x.fillStyle='#fff'; x.font='17px sans-serif'; x.fillText(n+j,a+6,b+17) } C.setTransform(1,0,0,1,0,0); C.globalAlpha=1; C.globalCompositeOperation='source-over'; C.drawImage(L2,0,0) };
+ window.FIN=Q.length; document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{document.title='listo'});</script>

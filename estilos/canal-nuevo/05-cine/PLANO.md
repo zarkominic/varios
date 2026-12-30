@@ -3,7 +3,7 @@
 Historia 5 del canal. Mismo motor y mismo nivel (`../motor/GUIA.md`, `../motor/ejemplos/*.jpg`). El guion: `../historias/05-cine-guion.md` (**léelo entero antes de dibujar**).
 **Nada de editar `../motor/` ni las otras historias.** `index.html` carga detrás del motor, en este orden: `figuras.js`, `cine.js`, `casa.js`, `lugares-a.js`, `lugares-b.js`, `insertos.js`, `pantalla.js`, `historia.js`. Cada agente escribe solo su archivo y su hoja de prueba `pr-<archivo>.html` (modelo: `../04-bunker-2/pr-lugares-a.html`; añade `cine.js`). Un solo bloque `{ … }` por archivo; de `window` cuelga solo lo que se usa fuera, y sin pisar nombres del motor (`cabina`, `calle`, `cocina`, `pared`, `gente`, `patio`, `mesa`, `vela`, `luz`, `corte`… están cogidos).
 
-**Tono: terror con humor seco.** Lo que asusta es la gente quieta, lo que no cuadra y lo que hay al borde de la luz. Nada de sangre, vísceras ni dientes. Se ve en un móvil: lo importante, dentro de la luz. Escala: 300 unidades = 1,72 m, a **2.33** en los interiores (407 px = 1 m).
+**Tono: terror con humor seco.** Lo que asusta es la gente quieta, lo que no cuadra y lo que hay al borde de la luz. Nada de sangre ni vísceras. La sonrisa con dientes de Hugo (`dientes:1`, la de `espejo.jpg`, aprobada por el usuario) se guarda para el cap. 13: el espejo y la pantalla; antes, boca cerrada. Se ve en un móvil: lo importante, dentro de la luz. Escala: 300 unidades = 1,72 m, a **2.33** en los interiores (407 px = 1 m).
 
 ## Las cuatro luces (`cine.js`, ya hecho: lee su cabecera)
 | Cuándo | Luz | Con qué |

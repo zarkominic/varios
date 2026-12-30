@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>Cine: la sala</title><style>@font-face{font-family:Cav;font-weight:700;src:url(../motor/vendor/caveat-latin-700-normal.woff2)}</style><canvas id="c"></canvas><script src="../motor/vendor/rough.js"></script><script src="../motor/motor.js"></script><script src="../motor/figuras.js"></script><script src="../motor/personajes.js"></script><script src="../motor/viejo-bunker.js"></script><script src="../motor/viejo-dia1.js"></script><script src="../motor/mundo.js"></script><script src="../motor/lugares.js"></script><script src="../motor/insertos.js"></script><script src="figuras.js"></script><script src="cine.js"></script><script src="lugares-a.js"></script>
+<script>
+// cd ../motor && HISTORIA=05-cine PAG=../05-cine/pr-lugares-a.html node vista.mjs --ver <salida> x 3 7.24 100 201 …
+//   n = el caso n en t 1,3 s · n.24 = el caso n en t 2,4 s · 100+k = hoja k de nueve casos · 200+k = hoja k de cuatro. La consola dice nombre y ms
+const N0=[0,0,1920], B0=[-100,-56,2120];
+const liso=(c='#5a2434')=>{ const D=Pintor('color'); D.f('M-300 -300H2300V1400H-300z',c); D.v('M-300 940H2300V1400H-300z','#6b4632',6,0,0); return D };
+const Q={
+ // piezas: 0–3
+ butacas:[()=>{ const D=liso(); butaca5(D,200,1000,2.33,{num:31,som:1}); butaca5(D,520,1000,2.33,{num:32,pliega:0,som:1,cinta:1}); butaca5(D,840,1000,2.33,{v:'espalda',num:33,som:1}); butaca5(D,1160,1000,2.33,{v:'perfil',num:34,som:1}); butaca5(D,1460,1000,2.33,{v:'perfil',num:35,pliega:0,som:1,mira:-1}); butaca5(D,1740,940,2.33,{v:'frente',num:36,arr:1,g:-24,pliega:.5}); cojin5(D,300,460,2.33,{num:112}); cojin5(D,620,460,2.33,{num:87,cinta:1}); relojR5(D,960,300,120,11,50); relojR5(D,1300,300,60,3,0) }],
+ sentados:[()=>{ const D=liso(),s=2.33; butaca5(D,240,1000,s,{pliega:0,parte:'sinBrazos'}); gen(D,'teo',240,1000,s,{sentado:66}); butaca5(D,240,1000,s,{parte:'brazos'}); genE(D,'bruno',620,1000,s,{sentado:66}); butaca5(D,620,1000,s,{v:'espalda',num:41}); genE(D,'noa',910,1000,s,{sentado:66}); butaca5(D,910,1000,s,{v:'espalda',num:42}); butaca5(D,1240,1000,s,{v:'perfil',pliega:0,parte:'sinBrazos'}); fig(D,'marta',1240,1000,s,{...POSE.silla(66)}); butaca5(D,1240,1000,s,{v:'perfil',parte:'brazos'}); genE(D,'dani',1650,1000,s,{}) }],
+ puertas0:[()=>{ const D=liso(); puertasR5(D,500,1000,1.6,{reloj:[8,0]}); puertasR5(D,1420,1000,1.6,{comba:1,dobla:1,letrero:1}) }],
+ puertas1:[()=>{ const D=liso(); puertasR5(D,500,1000,1.6,{reloj:[11,50],barric:7.5}); puertasR5(D,1420,1000,1.6,{abre:1,reloj:[11,50]}) }],
+ puertas2:[()=>{ const D=liso(); puertasR5(D,500,1000,1.6,{reloj:[11,50],barric:12}); puertasR5(D,1420,1000,1.6,{abre:.45,detras:'vestibulo'}) }],
+ // sala5: 5–
+ pFuncion:[()=>sala5({hora:'funcion'})], pVerde:[()=>sala5({hora:'verde',E:{filas:1,barric:12}})], pVela:[()=>sala5({hora:'vela',E:{filas:10,tienda:1,altavoz:1}})],
+ pPeli:[()=>sala5({hora:'vela',E:{filas:10,tienda:1},gorros:1,peli:()=>sala5({cam:'puertas',barric:8,velas:[[960,980,1,1.6]]})})],
+ aFuncion:[()=>sala5({cam:'alto',hora:'funcion'})], aVela:[()=>sala5({cam:'alto',E:{filas:10,tienda:1}})],
+ uFuncion:[()=>sala5({cam:'publico',hora:'funcion',luzP:1})], uVerde:[()=>sala5({cam:'publico',hora:'verde',E:{barric:12}})], uVela:[()=>sala5({cam:'publico',haz:1,luzP:1,gorros:1,E:{filas:10}})],
+ sVerde:[()=>sala5({cam:'pasillo',hora:'verde'})], sVela:[()=>sala5({cam:'pasillo',E:{filas:10,tienda:1,barric:12,cruces:3},velas:[[960,700,1,1.6]]})],
+ gCerr:[()=>sala5({cam:'puertas',hora:'verde',E:{hora5:[8,0],comba:.7}})], gBarr:[()=>sala5({cam:'puertas',E:{barric:12,hora5:[11,50]}})], gAbre:[()=>sala5({cam:'puertas',E:{abre:1,hora5:[11,50]},quitadas:12})], gFarola:[()=>sala5({cam:'puertas',hora:'farola',E:{abre:1,detras:'vestibulo'},quitadas:12})],
+ lFuncion:[()=>sala5({cam:'lado',hora:'funcion'})], lVela:[()=>sala5({cam:'lado',haz:1,E:{filas:10,tienda:1}})],
+ wLetras:[()=>sala5({cam:'pared',hora:'vela',E:{letras:1,dias:9}})], wMedio:[()=>sala5({cam:'pared',hora:'verde',E:{letras:.55}})],
+//%%CASOS%%
+};
+window.CASOS=Q; const uno=(q,t,x,y,w)=>{ tt=t; _id=0; const v=Q[q],c=v[1]??N0,e=LIENZO.width/1920; V=[c[0],c[1],c[2],c[2]*.5625]; const k=e*w/V[2]; C.save(); C.setTransform(1,0,0,1,0,0); C.beginPath(); C.rect(x*e,y*e,w*e,w*.5625*e); C.clip(); C.setTransform(k,0,0,k,x*e-V[0]*k,y*e-V[1]*k); C.fillStyle='#f0f'; C.fillRect(V[0],V[1],V[2],V[3]); C.save(); try{v[0]()}catch(er){ console.log('ERR',q,er.message,(er.stack??'').split('\n')[1]) } C.restore(); C.restore() };
+window.pinta1=n=>{ const L=Object.keys(Q); C.setTransform(1,0,0,1,0,0); C.globalAlpha=1; C.globalCompositeOperation='source-over'; C.fillStyle='#000'; C.fillRect(0,0,LIENZO.width,LIENZO.height); if(n>=100){ const m=n>=200?2:3,p=Math.floor(n%100)*m*m; for(let i=0;i<m*m&&p+i<L.length;i++){ const t0=performance.now(); uno(L[p+i],1.3,(i%m)*1920/m,Math.floor(i/m)*1080/m,1920/m); console.log(p+i,L[p+i],Math.round(performance.now()-t0),'ms') } } else { const i=Math.floor(n+1e-6),f=n-i,t0=performance.now(); uno(L[i],f>.001?f*10:1.3,0,0,1920); console.log(i,L[i],Math.round(performance.now()-t0),'ms'); C.setTransform(LIENZO.width/1920,0,0,LIENZO.width/1920,0,0); V=[0,0,1920,1080]; grano(.12) } };
+document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{document.title='listo'});
+</script>
