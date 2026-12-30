@@ -154,7 +154,7 @@ Since he doesn't have to pretend anymore, at night you see yourselves from new p
 
 ## 15 · Day 28: Your Hands
 
-Out of two hundred and forty candles there are five left. Alma, who hardly talks anymore, sent the last ones in a capsule that weighed so little you thought it was empty. A week without sleep has a sound to it, like a thin little buzz, and at twelve o'clock at night it takes you a moment to tell it apart from the hum of the projector. You look up. There are red doors, padded, with the seats nailed in front of them. Above them is a clock, and it says ten to twelve. And into the picture come two hands.
+Out of two hundred and forty candles there are two left. Alma, who hardly talks anymore, sent you the next to last one in a capsule that weighed so little you thought it was empty, and by now it's a stub. A week without sleep has a sound to it, like a thin little buzz, and at twelve o'clock at night it takes you a moment to tell it apart from the hum of the projector. You look up. There are red doors, padded, with the seats nailed in front of them. Above them is a clock, and it says ten to twelve. And into the picture come two hands.
 
 They take the seats away in no hurry at all. One, and they put it on the floor. Another one. You can't see the face, you can't see anything except three feet of candlelight and those hands working. The left one has a scar right across the palm, a pretty ugly one, because the bandage got wet. They take away the last seat. They push, and both doors swing wide open, and behind them everything is black. The picture trembles a little. It's the first time it's ever trembled. It takes you a while to realize what that is. It's happy.
 

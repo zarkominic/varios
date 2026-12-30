@@ -1,0 +1,415 @@
+{
+ "partes": [
+  {
+   "desde": [
+    0,
+    0
+   ],
+   "banda": {
+    "tono": "mi",
+    "modo": "menor",
+    "tempo": 66,
+    "motivo": [
+     0,
+     0,
+     7,
+     8,
+     7,
+     3,
+     2,
+     0
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "oboe",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "clarinete",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    19,
+    0
+   ],
+   "banda": {
+    "tono": "mi",
+    "modo": "mayor",
+    "tempo": 72,
+    "motivo": [
+     0,
+     0,
+     7,
+     8,
+     7,
+     3,
+     2,
+     0
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "oboe",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "clarinete",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    20,
+    1
+   ],
+   "banda": {
+    "tono": "mi",
+    "modo": "menor",
+    "tempo": 66,
+    "motivo": [
+     0,
+     0,
+     7,
+     8,
+     7,
+     3,
+     2,
+     0
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "oboe",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "clarinete",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  }
+ ],
+ "animos": {
+  "0": [
+   "suspense",
+   "suspense"
+  ],
+  "1": [
+   "curiosidad",
+   "misterio",
+   "misterio",
+   "suspense",
+   "misterio"
+  ],
+  "2": [
+   "curiosidad",
+   "misterio",
+   "misterio",
+   "suspense",
+   "misterio"
+  ],
+  "3": [
+   "misterio",
+   "curiosidad",
+   "suspense",
+   "suspense",
+   "curiosidad"
+  ],
+  "4": [
+   "suspense",
+   "curiosidad",
+   "curiosidad",
+   "ternura",
+   "suspense"
+  ],
+  "5": [
+   "intriga",
+   "suspense",
+   "epico",
+   "curiosidad"
+  ],
+  "6": [
+   "ternura",
+   "curiosidad",
+   "ternura",
+   "suspense"
+  ],
+  "7": [
+   "intriga",
+   "ternura",
+   "suspense",
+   "suspense"
+  ],
+  "8": [
+   "intriga",
+   "misterio",
+   "misterio",
+   "suspense"
+  ],
+  "9": [
+   "intriga",
+   "suspense",
+   "misterio",
+   "ternura"
+  ],
+  "10": [
+   "misterio",
+   "intriga",
+   "suspense",
+   "suspense"
+  ],
+  "11": [
+   "ternura",
+   "curiosidad",
+   "suspense",
+   "suspense"
+  ],
+  "12": [
+   "intriga",
+   "ternura",
+   "misterio",
+   "intriga"
+  ],
+  "13": [
+   "suspense",
+   "suspense",
+   "suspense",
+   "misterio"
+  ],
+  "14": [
+   "intriga",
+   "misterio",
+   "intriga",
+   "suspense"
+  ],
+  "15": [
+   "misterio",
+   "suspense",
+   "intriga",
+   "misterio"
+  ],
+  "16": [
+   "intriga",
+   "intriga",
+   "suspense",
+   "suspense",
+   "ternura"
+  ],
+  "17": [
+   "suspense",
+   "suspense",
+   "suspense",
+   "epico",
+   "ternura"
+  ],
+  "18": [
+   "ternura",
+   "ternura",
+   "intriga",
+   "suspense"
+  ],
+  "19": [
+   "ternura",
+   "epico",
+   "ternura",
+   "ternura"
+  ],
+  "20": [
+   "ternura",
+   "suspense",
+   "misterio",
+   "suspense"
+  ]
+ },
+ "callar": [
+  [
+   1,
+   2,
+   "Grita una sola vez",
+   -0.3,
+   "contra el felpudo",
+   1.2
+  ],
+  [
+   2,
+   2,
+   "Sigues el cable",
+   0,
+   "puesta",
+   0.8
+  ],
+  [
+   2,
+   4,
+   "Le das la vuelta",
+   0,
+   "No tiene nada",
+   0.8
+  ],
+  [
+   6,
+   3,
+   "Después el pasillo se queda vacío",
+   0,
+   "Nadie se atreve",
+   0
+  ],
+  [
+   7,
+   2,
+   "A las tres se apagan las velas",
+   0,
+   "a la cuarta prende",
+   0.3
+  ],
+  [
+   7,
+   2,
+   "Dentro del cable no hay nadie",
+   -0.4,
+   "no hay nadie",
+   1.6
+  ],
+  [
+   8,
+   3,
+   "No es una cámara",
+   0,
+   "Eso es alguien que respira",
+   0.8
+  ],
+  [
+   10,
+   2,
+   "A las tres se apagan las velas",
+   0,
+   "aquí está",
+   0
+  ],
+  [
+   10,
+   2,
+   "Y los dos miran el hueco",
+   -0.3,
+   "entre ellos",
+   1.5
+  ],
+  [
+   11,
+   1,
+   "La entrada vale siete",
+   -1.6,
+   "siete",
+   1.2
+  ],
+  [
+   11,
+   3,
+   "Y los dos",
+   0,
+   "con la mano",
+   1.2
+  ],
+  [
+   13,
+   1,
+   "Aparece una boca",
+   -0.2,
+   "Está sonriendo",
+   1.6
+  ],
+  [
+   13,
+   3,
+   "Nadie dice nada",
+   0,
+   "todas las velas",
+   2.2
+  ],
+  [
+   14,
+   3,
+   "Buenas noches",
+   -0.6,
+   "te dice",
+   2.0
+  ],
+  [
+   15,
+   3,
+   "Te agachas",
+   0,
+   "apagas tú",
+   1.6
+  ],
+  [
+   16,
+   2,
+   "Los pasos llegan",
+   0,
+   "muy contento",
+   1.6
+  ],
+  [
+   17,
+   1,
+   "Empujas",
+   0,
+   "de par en par",
+   1.6
+  ],
+  [
+   17,
+   2,
+   "Hugo olfatea",
+   0,
+   "palomitas",
+   0.6
+  ],
+  [
+   18,
+   1,
+   "Hincha los cachetes",
+   0,
+   "La pantalla se queda negra",
+   0.8
+  ],
+  [
+   18,
+   3,
+   "Y sopla",
+   -0.4,
+   "nada más",
+   2.4
+  ],
+  [
+   19,
+   0,
+   "Dan las doce y no zumba",
+   0,
+   "El hierro está frío",
+   0.3
+  ],
+  [
+   20,
+   0,
+   "Son las doce",
+   0,
+   "se enciende",
+   1.2
+  ],
+  [
+   20,
+   3,
+   "aparece una mano",
+   -0.2,
+   "Todavía no la notas",
+   1.0
+  ]
+ ]
+}

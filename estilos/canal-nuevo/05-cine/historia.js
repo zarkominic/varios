@@ -1,0 +1,9 @@
+// EL ESTADO AL EMPEZAR cada capítulo (m.E), los días y las etiquetas DENTRO · VELAS.
+// m.E se pasa entero a los lugares: sala5({...E, cam:'puertas', …}). hora: la luz del capítulo · barric · filas · tienda · altavoz · letras · dias · cruces (PLANO.md)
+{ const f=(hora,o={})=>({hora,barric:0,filas:0,tienda:0,altavoz:0,letras:0,dias:0,cruces:0,...o}), D2={barric:12,filas:1}, D4={...D2,altavoz:1,letras:1}, D8={...D4,filas:10,tienda:1};
+  window.HIST={ dias:[28,1,1,2,3,4,8,9,10,13,16,19,20,21,22,28,28,28,29,30,51],
+    estado:{ 0:f('vela',{...D8,dias:15}), 1:f('funcion'), 2:f('verde'), 3:f('verde'), 4:f('negro',D2), 5:f('vela',D2), 6:f('vela',{...D8,dias:8}), 7:f('vela',{...D8,dias:9}), 8:f('vela',{...D8,dias:10}), 9:f('vela',{...D8,dias:13}), 10:f('vela',{...D8,dias:16,cruces:3}), 11:f('vela',{...D8,dias:16,cruces:3}), 12:f('vela',{...D8,dias:16,cruces:3}), 13:f('vela',{...D8,dias:16,cruces:3}), 14:f('vela',{...D8,dias:16,cruces:3}), 15:f('vela',{...D8,dias:16,cruces:3}), 16:f('negro',{...D8,dias:16,cruces:3}), 17:f('vela',{...D8,dias:16,cruces:3}), 18:f('vela',{...D8,dias:16,cruces:3}), 19:f('vela',{...D8,dias:16,cruces:3}), 20:f('tele') },
+    // R(t0,t1,'SITIO',dentro,velas): la que no se pasa, no sale. VELAS se estrena en el 4, cuando llegan por el tubo.
+    etiquetas(D,r,pin){ let x=1900; const p=(w,ic,n,v)=>{ if(v==null)return; x-=w+14; pin(x,w,ic,n,v) };
+      p(272,(x,y)=>{ D.v(`M${x-6} ${y+27}V${y-12}h12V${y+27}z`,'#f3eee1',3.4,3,1); D.l(`M${x-5} ${y+2}l10 -6M${x-5} ${y+14}l10 -6`,3.4,'#d8482f'); D.l(`M${x} ${y-12}v-4`,2.6); D.v(`M${x} ${y-36}q10 12 0 20q-10 -8 0 -20z`,'#ffb53a',2.8,0,0) },'VELAS',r.la);
+      p(290,(x,y)=>{ D.v(`M${x-22} ${y+27}V${y-30}h44V${y+27}z`,'#a32a34',4,4,3); D.l(`M${x} ${y-30}V${y+27}`,3); D.k(x-5,y,2.4,4,'#d8b45a'); D.k(x+5,y,2.4,4,'#d8b45a') },'DENTRO',r.ag) } } }

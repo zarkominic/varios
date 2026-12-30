@@ -159,7 +159,7 @@ Como ya no tiene que disimular, por las noches ustedes se ven desde sitios nuevo
 
 ## 15 · Día 28: Tus manos
 
-De las doscientas cuarenta velas quedan cinco. Alma, que ya habla muy poco, ha mandado las últimas en una cápsula que pesaba tan poco que pensaste que venía vacía. Una semana sin dormir tiene un sonido, como un zumbido finito, y a las doce de la noche tardas un momento en separarlo del zumbido del proyector. Levantas la vista. Hay unas puertas rojas, tapizadas, con las butacas clavadas delante. Encima hay un reloj, que marca las doce menos diez. Y entran en la imagen dos manos.
+De las doscientas cuarenta velas quedan dos. La penúltima te la mandó Alma, que ya habla muy poco, en una cápsula que pesaba tan poco que pensaste que venía vacía, y ya es un cabo. Una semana sin dormir tiene un sonido, como un zumbido finito, y a las doce de la noche tardas un momento en separarlo del zumbido del proyector. Levantas la vista. Hay unas puertas rojas, tapizadas, con las butacas clavadas delante. Encima hay un reloj, que marca las doce menos diez. Y entran en la imagen dos manos.
 
 Van quitando las butacas sin ninguna prisa. Una, y la dejan en el suelo. Otra. No se ve la cara, no se ve nada más que un metro de luz de vela y esas manos trabajando. La izquierda tiene una cicatriz que cruza la palma, bastante fea, porque la venda se mojó. Quitan la última. Empujan, y las dos hojas se abren de par en par, y detrás está todo negro. La imagen tiembla un poco. Es la primera vez que tiembla. Tardas en darte cuenta de lo que es. Está contento.
 
