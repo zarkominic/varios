@@ -10,7 +10,7 @@ Sin spoiler: ni título, ni descripción, ni capítulos, ni miniatura cuentan qu
 - EN, alternativa B: `Trapped 30 Days in a Theater. The Movie Is Tomorrow`
 
 ## Descripción ES
-Entraste a trabajar un martes de lluvia, a la última sesión del cine Astoria: trescientas butacas y cinco espectadores. A mitad de la película se fue la luz, y cuando abrieron la puerta de la calle, la calle ya no estaba.
+Entraste a trabajar un jueves de lluvia, a la última sesión del cine Astoria: trescientas butacas y cinco espectadores. A mitad de la película se fue la luz, y cuando abrieron la puerta de la calle, la calle ya no estaba.
 
 Desde entonces, cada noche a las doce, un proyector viejo que no está enchufado se enciende solo y pone una película corta. Sale el cine. Salen ustedes. Y lo que sale en la pantalla, pasa al día siguiente. Hay palomitas para un mes, doscientas cuarenta velas de cumpleaños y unas puertas rojas que no se pueden abrir.
 
@@ -22,7 +22,7 @@ Es una historia de ficción: el cine, los personajes y lo que hay fuera son inve
 #supervivencia #terror #historias
 
 ## Descripción EN
-You came in to work one rainy Tuesday for the last show at the Astoria: three hundred seats and five people watching. Halfway through the movie the lights went out, and when somebody opened the street door, the street wasn't there anymore.
+You came in to work one rainy Thursday for the last show at the Astoria: three hundred seats and five people watching. Halfway through the movie the lights went out, and when somebody opened the street door, the street wasn't there anymore.
 
 Ever since, every night at midnight, an old projector that isn't plugged in turns itself on and plays a short movie. The theater is in it. You're in it. And whatever shows up on that screen happens the next day. There's popcorn for a month, two hundred and forty birthday candles, and a pair of red doors nobody can open.
 

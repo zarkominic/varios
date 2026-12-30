@@ -1,0 +1,11 @@
+# Arreglos pendientes de los dibujos (para la revisión)
+- Linterna de don Julián: tres aspectos (`linternaC5` amarilla, `acera5` gris, `figuras` roja). Una sola: la de `linternaC5`.
+- `telC5`: de mesa; los de `cabina5` y `taquilla5` son de pared. Hacerlo de pared.
+- `cabina5` con hora 'verde' sale beige; tiene que ser verde como la sala. Su reloj, por defecto a las 12.
+- `taquilla5` hora 'negro': el vestíbulo se ve encendido por la ventana; y `fuera:n` no se ve por ella.
+- `PELI.primera` a cuadro completo: sepia; la sala de esa noche es verde. Teñirla un poco de verde.
+- `sala5 'puertas'` con `abre` y `detras:'negro'`: el negro tapa a la `gente` de delante.
+- `sala5` con la luz blanca de la bengala (cap. 17, ~101 y 112 s): rosa lavado.
+- `trastienda5({cam:'puertas',disfraz:1})`: pared de la sala en vez de ladrillo al abrirse la luz.
+- `entradaC5` en `negro`: el texto se lee entero. `animo:'llora'` en `negro`: lágrimas como barras negras.
+- `corteA` hora 'verde': muy oscuro.
