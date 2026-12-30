@@ -8,8 +8,8 @@ capitulo(1, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
 
   // ── p0 · el Astoria
   { const t=en(0,'y llevas dos semanas',-.05); P(t,()=>cabina5({...E,cam:'ventana',dani:{mx:.75,lid:.16,animo:'normal'}}),[560,230,1120],[500,200,1240]); S(t+.1,'zumbido',{dur:1.6,g:.4}) }
-  { const t=en(0,'en el cine Astoria',-.05); P(t,()=>acera5({...E,cam:'fuera'}),[330,60,1300],[60,30,1800]); S(t,'lluvia',{dur:3,g:.8}); S(t+.9,'carro',{g:.3}); R(t+.7,t+7.2,'EL ASTORIA',6) }
-  { const t=en(0,'que tiene una sola',-.05); P(t,()=>sala5({...E,cam:'pasillo',gente:D=>c01_barre(D)}),[600,350,800],[670,410,640]); S(t+.3,'roce',{dur:.5,g:.5}); S(t+1.1,'roce',{dur:.5,g:.5}); S(t+1.9,'roce',{dur:.4,g:.4}) }
+  { const t=en(0,'en el cine Astoria',-.05); P(t,()=>acera5({...E,cam:'fuera'}),[330,60,1300],[60,30,1800]); S(t,'lluvia',{dur:3,g:.8});  R(t+.7,t+7.2,'EL ASTORIA',6) }
+  { const t=en(0,'que tiene una sola',-.05); P(t,()=>sala5({...E,cam:'pasillo',gente:D=>c01_barre(D)}),[600,350,800],[670,410,640]); S(t+.3,'roce',{dur:.5,g:.5}); S(t+1.1,'roce',{dur:.5,g:.5});  }
   { const t=en(0,'y un dueño',-.05); P(t,()=>c01_hall(E,D=>c01_julB(D,1010,1190,2.95,{sonrie:.8,mx:.15,gira:sn(1.1)*2})),[330,170,1300],[440,230,1120]); S(t+.3,'roce',{dur:.4,g:.4}); S(t+.9,'golpecito',{g:.6}) }
   { const t=en(0,'cobrando siete',-.05); P(t,()=>entradaC5({quien:'alma',cara:'delante',hora:'funcion'}),[1150,190,740],[1230,250,600]); S(t+.05,'papel'); S(t+.6,'sello') }
   { const t=en(0,'porque le da pena',-.05); P(t,()=>c01_hall(E,D=>c01_julB(D,900,1470,4.4,{animo:'pena',mx:-.5,my:.35,gira:-5+sn(1.3)*1.5})),[330,200,1120],[390,250,980]); S(t+.4,'respira',{dur:.7,g:.5}) }
@@ -19,43 +19,43 @@ capitulo(1, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(0,'una comedia romántica',-.05); P(t,()=>sala5({...E,cam:'pantalla'}),[360,60,1200],[430,90,1060]); S(t+.4,'campana',{g:.3}); S(t+1.1,'risa',{lejos:1,g:.4}) }
   { const t=en(0,'Desde la ventanita',-.05); P(t,()=>sala5({...E,cam:'alto'}),[420,130,1160],[60,30,1800]); S(t+.2,'zumbido',{dur:1.6,g:.35}); S(t+2.6,'risa',{lejos:1,g:.4}) }
   { const t=en(0,'como si se hubieran',-.05); P(t,()=>sala5({...E,cam:'publico',luzP:.9}),[60,120,1780],[300,210,1420]); S(t+.4,'masca',{g:.5}); S(t+1,'papel',{g:.4}) }
-  { const t=en(0,'cinco cabezas',-.3); P(t,hoja(D=>c01_cinco(D,t)),[60,30,1800],[110,60,1700]); for(let i=0;i<5;i++)S(t+.25+i*.22,i%2?'toc':'lapiz',{g:.6}) }
+  { const t=en(0,'cinco cabezas',-.3); P(t,hoja(D=>c01_cinco(D,t)),[60,30,1800],[110,60,1700]); for(let i=0;i<3;i++)S(t+.25+i*.4,i%2?'toc':'lapiz',{g:.6}) }
 
   // ── p1 · se va la luz
   { const t=ini(1,-.12); P(t,()=>reloj5C({h:10,m:50,s0:0,hora:'funcion'}),[500,160,920],[570,200,780]); S(t+.2,'tic'); S(t+.7,'tic'); S(t+1.2,'tic') }
-  { const t=en(1,'se apaga la película',-.05), z=en(1,'se apaga la sala',.35); P(t,()=>{ const a=tt<t+.42, b=tt<z; sala5({...E,cam:'alto',hora:b?'funcion':'negro',...(a?{}:{peli:0,lum:0}),...(b?{}:{velas:[]}),post:D=>{ if(!a){ C.fillStyle=`rgba(8,4,18,${b?.62:.25})`; C.fillRect(-150,-150,2220,1380) } }}) },[60,30,1800],[110,58,1700]); S(t+.42,'interruptor'); S(t+.5,'retumbo',{dur:.6,g:.4}); S(z,'boom',{g:.8}) }
+  { const t=en(1,'se apaga la película',-.05), z=en(1,'se apaga la sala',.35); P(t,()=>{ const a=tt<t+.42, b=tt<z; sala5({...E,cam:'alto',hora:b?'funcion':'negro',...(a?{}:{peli:0,lum:0}),...(b?{}:{velas:[]}),post:D=>{ if(!a){ C.fillStyle=`rgba(8,4,18,${b?.62:.25})`; C.fillRect(-150,-150,2220,1380) } }}) },[60,30,1800],[110,58,1700]); S(t+.42,'interruptor');  S(z,'boom',{g:.8}) }
   { const t=en(1,'y suena el teléfono',-.05); P(t,()=>cabina5({...VE,cam:'telefono',suena:1,dani:0,verdeEn:[620,460,1.1]}),[60,110,1160],[110,190,880]); S(t+.05,'ring'); S(t+1.05,'ring') }
-  { const t=en(1,'que es un aparato',-.05); P(t,()=>cabina5({...VE,cam:'telefono',suena:1,verdeEn:[1000,420,1.1],dani:{animo:'susto',mx:-.8,my:.2}}),[60,40,1700],[180,90,1420]); S(t+.35,'ring',{g:.7}); S(t+1.3,'ring',{g:.7}) }
-  { const t=en(1,'y sirve para una',-.05); P(t,()=>cabina5({...VE,cam:'telefono',suena:tt<t+2.05?1:0,desc:tt<t+2.05?0:1,dani:tt<t+2.05?0:{habla:0,mx:-.7,my:-.1,lid:.12},verdeEn:[620,560,1.2]}),[190,750,430],[200,170,1360]); S(t+.1,'papel',{g:.5}); S(t+1.1,'ring',{g:.6}); S(t+2.05,'cerrojo',{g:.6}) }
-  { const t=en(1,'Allí está Alma',-.05); P(t,()=>c01_aburre(E,t),[200,110,1520],[430,240,980]); S(t+.3,'crujido',{dur:.3,g:.4}); S(t+2.4,'sello',{g:.6}); for(let i=0;i<4;i++)S(t+3+i*.42,'golpecito',{g:.5}); R(t+.2,t+5,'LA TAQUILLA',6) }
+  { const t=en(1,'que es un aparato',-.05); P(t,()=>cabina5({...VE,cam:'telefono',suena:1,verdeEn:[1000,420,1.1],dani:{animo:'susto',mx:-.8,my:.2}}),[60,40,1700],[180,90,1420]); S(t+.35,'ring',{g:.7});  }
+  { const t=en(1,'y sirve para una',-.05); P(t,()=>cabina5({...VE,cam:'telefono',suena:tt<t+2.05?1:0,desc:tt<t+2.05?0:1,dani:tt<t+2.05?0:{habla:0,mx:-.7,my:-.1,lid:.12},verdeEn:[620,560,1.2]}),[190,750,430],[190,130,1400]); S(t+.1,'papel',{g:.5}); S(t+1.1,'ring',{g:.6}); S(t+2.05,'cerrojo',{g:.6}) }
+  { const t=en(1,'Allí está Alma',-.05); P(t,()=>c01_aburre(E,t),[200,110,1520],[430,240,980]); S(t+.3,'crujido',{dur:.3,g:.4}); S(t+2.4,'sello',{g:.6}); for(let i=0;i<2;i++)S(t+3+i*.42,'golpecito',{g:.5}); R(t+.2,t+5,'LA TAQUILLA',6) }
   { const t=en(1,'Dani, te dice',-.05); P(t,()=>TAQ({mx:-.55,my:-.1,lid:.12,habla:1}),[470,300,820],[500,320,740]); S(t+.1,'radio',{dur:.5,g:.3}) }
   { const t=en(1,'Le contestas que será',-.05); P(t,()=>TEL({habla:1,mx:-.3,my:-.2,lid:.25,ceja:-4}),[620,240,1080],[680,280,960]); S(t+.3,'gota',{g:.4}) }
   { const t=en(1,'Tarda un poco',-.05), z=en(1,'No, dice',-.05); P(t,()=>{ const k=sv(z-.35,z-.1); TAQ({mx:li(.85,-.3,k),my:li(-.35,0,k),lid:.02,gira:li(5,-1,k),habla:tt>z&&tt<z+.35?1:0,animo:'susto'}) },[400,60,1260],[570,300,640]); S(t+.5,'latido',{n:2,g:.7}) }
   { const t=en(1,'En un apagón se ve',-.05); P(t,()=>acera5({...E,hora:'vela',cam:'dentro',negra:1}),[60,20,1800],[150,56,1620]); S(t+.05,'boom',{g:.7}); S(t+1.3,'viento',{dur:1.3,g:.3}) }
 
   // ── p2 · tres pasos
-  { const t=ini(2,-.1); P(t,()=>c01_cruza(E,t),[60,60,1780],[330,120,1500]); S(t+.1,'interruptor',{g:.7}); S(t+.35,'pasos',{dur:1.4}) }
+  { const t=ini(2,-.1); P(t,()=>c01_cruza(E,t),[60,60,1780],[330,120,1500]); S(t+.1,'interruptor',{g:.7}); S(t+.6,'pasos',{dur:1.4}) }
   { const t=en(2,'porque es su cine',-.05); P(t,()=>c01_linternaJ(E,t),[420,90,1120],[480,130,980]); S(t+.6,'roce',{dur:.5,g:.4}); S(t+1.6,'crujido',{dur:.3,g:.3}) }
   { const t=en(2,'Por el teléfono',-.05); P(t,()=>TEL({mx:-.6,my:.15,lid:.04,ceja:-6,gira:-3}),[660,260,940],[720,300,800]); S(t+.3,'radio',{dur:.8,g:.3}) }
   { const t=en(2,'Ha abierto la puerta',-.05); P(t,()=>c01_abre(E,t),[330,120,1260],[430,170,1060]); S(t+.35,'puerta'); S(t+.9,'viento',{dur:1,g:.4}) }
   { const t=en(2,'Ha dicho buenas noches',-.05); P(t,()=>acera5({...E,hora:'vela',cam:'lado',julian:.06,quienJ:{habla:tt<t+1?1:0}}),[60,60,1780],[560,270,1100]); S(t+1.2,'gota',{lejos:1,g:.5}); S(t+1.9,'latido',{n:1,g:.6}) }
-  { const t=en(2,'Ha dado un paso',-.1), b=en(2,'ha dado otro',.05), c=en(2,'y al tercero',.1); P(t,()=>acera5({...E,hora:'vela',cam:'dentro',negra:1,julian:.08+.3*sv(t+.1,t+.6)+.3*sv(b,b+.5)+.62*sv(c,c+.8)}),[180,130,1560],[330,240,1260]); S(t+.4,'pasos',{dur:.35}); S(b+.3,'pasos',{dur:.35}); S(c+.3,'pasos',{dur:.35,g:.6}) }
+  { const t=en(2,'Ha dado un paso',-.1), b=en(2,'ha dado otro',.05), c=en(2,'y al tercero',.1); P(t,()=>{ const u=.08+.3*sv(t+.1,t+.6)+.3*sv(b,b+.5)+.62*sv(c,c+.8), y=1010-282*Math.pow(u,.85), s=2.28*(y-400)/610, x=900+52*u; acera5({...E,hora:'vela',cam:'dentro',negra:1,julian:u,post:()=>{ const k=1-sv(c+.2,c+.6); if(k>0){ halo(x+70*s,y-104*s,190,'255,232,176',.42*k); halo(x+70*s,y-104*s,46,'255,246,214',.8*k) } }}) },[180,130,1560],[330,240,1260]); S(t+.4,'pasos',{dur:.35}); S(b+.3,'pasos',{dur:.35}); S(c+.3,'pasos',{dur:.35,g:.6}) }
   { const t=en(2,'y eso que lleva',-.05); P(t,()=>acera5({...E,hora:'vela',cam:'dentro',negra:1}),[430,300,1060],[520,350,880]); S(t+.7,'latido',{n:2,g:.8}) }
   { const t=en(2,'Entonces lo oyes',-.05); P(t,()=>c01_oye(VE,t),[230,280,1340],[330,300,1140]); S(t+.4,'crujido',{dur:.3,g:.4}); S(t+2.4,'latido',{n:1,g:.7}) }
-  { const t=en(2,'Grita una sola vez',-.05), o={animo:'susto',lid:0}; P(t,()=>sala5({...VE,cam:'publico',velas:[[960,520,1,1.9]],quien:[['bruno',11,3,o],['noa',8,-2,{...o,mx:-.5}],['marta',8,-3,{...o,mx:.6}],['teo',3,2,{...o,gira:5}],['hugo',12,-6,{mx:.3}]]}),[330,180,1380],[380,210,1280],{temblor:2}); S(t+.05,'boom'); S(t+.12,'raya',{dur:.4,g:.6}) }
-  { const t=en(2,'Y después la linterna',-.12); P(t,()=>acera5({...E,hora:'vela',cam:'lado',linterna:.02+.93*c01((tt-t)/3)}),[640,330,1160],[120,280,1200]); S(t+.05,'metal',{g:.4}); S(t+.35,'rueda',{g:.6}); S(t+1.3,'rueda',{g:.45}); S(t+2.3,'rueda',{g:.3}) }
-  { const t=en(2,'y se para contra',-.05); P(t,()=>linternaC5({rueda:.72+.28*sv2(c01((tt-t)/.8)),velas:[[960,700,1]],hora:'vela'}),[230,150,1460],[330,215,1260]); S(t+.7,'golpecito'); S(t+1.6,'gota',{g:.4,lejos:1}) }
+  { const t=en(2,'Grita una sola vez',-.05), o={animo:'susto',lid:0}; P(t,()=>sala5({...VE,cam:'publico',velas:[[960,520,1,1.9]],quien:[['bruno',11,3,o],['noa',8,-2,{...o,mx:-.5}],['marta',8,-3,{...o,mx:.6}],['teo',3,2,{...o,gira:5}],['hugo',12,-6,{mx:.3}]]}),[240,150,1580],[290,180,1480],{temblor:2}); S(t+.05,'boom');  }
+  { const t=en(2,'Y después la linterna',-.12); P(t,()=>acera5({...E,hora:'vela',cam:'lado',linterna:.02+.93*c01((tt-t)/3)}),[640,330,1160],[120,280,1200]); S(t+.05,'metal',{g:.4}); S(t+.35,'rueda',{g:.6}); S(t+1.3,'rueda',{g:.45});  }
+  { const t=en(2,'y se para contra',-.05); P(t,()=>linternaC5({rueda:.72+.28*sv2(c01((tt-t)/.8)),velas:[[960,700,1]],hora:'vela'}),[230,150,1460],[330,215,1260]); S(t+.7,'golpecito');  }
 
   // ── p3 · lo que viene detrás
   { const t=ini(3,-.1); P(t,()=>c01_orilla(E,t),[380,430,1040],[430,455,940]); S(t+.4,'viento',{dur:1.2,g:.4}); S(t+1,'latido',{n:2,g:.6}) }
-  { const t=en(3,'Se oyen uñas',-.05); P(t,()=>vestibulo5({...E,cam:'ancho',hora:'vela',negra:1,velas:[[1300,560,1,1.3]],cristal:.1+.28*c01((tt-t)/3),persiana:0,alma:{tel:1,animo:'susto',lid:.02,mx:.8}}),[1010,200,760],[1060,250,620]); S(t+.3,'raya',{dur:.5,g:.5}); S(t+1.1,'raya',{dur:.5,g:.5}) }
+  { const t=en(3,'Se oyen uñas',-.05); P(t,()=>vestibulo5({...E,cam:'ancho',hora:'vela',negra:1,velas:[[1300,560,1,1.3]],cristal:.1+.28*c01((tt-t)/3),persiana:0,alma:{tel:1,animo:'susto',lid:.02,mx:.8}}),[1010,200,760],[1060,250,620]); S(t+.3,'raya',{dur:.5,g:.5});  }
   { const t=en(3,'luego en todos a la vez',-.05); P(t,()=>vestibulo5({...E,cam:'ancho',hora:'vela',negra:1,velas:[[960,560,1,1.9]],cristal:.38+.62*c01((tt-t)/1.1),persiana:0,alma:{tel:1,animo:'susto',lid:.02,mx:-.7}}),[330,90,1260],[120,40,1680]); S(t+.1,'roce',{dur:1,ritmo:9,g:.9}); S(t+.5,'raya',{dur:.6,g:.8}) }
-  { const t=en(3,'y tú bajas la escalera',-.05); const z=en(3,'cruzas la sala',-.05), d=(z-t)/6; P(t,()=>c01_escalera(t,d),[-140,-150,1290],[790,430,1260],{lin:1}); for(let i=0;i<6;i++)S(t+(i+.93)*d,'golpecito',{g:.9}) }
+  { const t=en(3,'y tú bajas la escalera',-.05); const z=en(3,'cruzas la sala',-.05), d=(z-t)/6; P(t,()=>c01_escalera(t,d),[-140,-290,1330],[770,385,1300],{lin:1}); for(let i=0;i<5;i++)S(t+(i+.93)*d,'golpecito',{g:.9}) }
   { const t=en(3,'cruzas la sala',-.05); P(t,()=>c01_corre(VE,t),[230,120,1460],[330,170,1260]); S(t,'pasos',{dur:1.2}) }
   { const t=en(3,'y empujas las puertas',-.05); P(t,()=>c01_empuja(VE,t),[330,150,1260],[400,190,1120]); S(t+.3,'puerta'); S(t+.9,'crujido',{dur:.6}) }
   { const t=en(3,'y pesan como un',-.05); P(t,()=>c01_piano(VE,t),[430,250,1080],[500,290,960],{temblor:1.5}); S(t+.1,'crujido',{dur:.8,g:.8}) }
-  { const t=en(3,'Cuando dejas caer',-.05), z=en(3,'dejas caer',.45); P(t,()=>sala5({...VE,cam:'puertas',hora5:[11,2],barra:sv2(c01((tt-z+.25)/.25)),velas:[[960,620,1,1.1]]}),[560,430,800],[600,460,720]); S(z,'cerrojo'); S(z+.05,'boom',{g:.6}) }
-  { const t=en(3,'al otro lado se rompe',-.05), z=en(3,'se rompe',.1); P(t,()=>vestibulo5({...E,cam:'ancho',hora:'vela',negra:1,velas:[[960,560,1,1.9]],cristal:1,roto:sv(z,z+.35),persiana:0,alma:{tel:1,animo:'susto',lid:.02,mx:tt<z?-.7:.7,grita:sv(z,z+.15)*.5}}),[230,90,1460],[300,130,1320],{temblor:3}); S(z,'cristal',{dur:.9}); S(z+.6,'roce',{dur:.6,ritmo:9,g:.7}) }
+  { const t=en(3,'Cuando dejas caer',-.05), z=en(3,'dejas caer',.45); P(t,()=>sala5({...VE,cam:'puertas',hora5:[11,2],barra:sv2(c01((tt-z+.25)/.25)),velas:[[960,620,1,1.1]]}),[560,430,800],[600,460,720]);  S(z+.05,'boom',{g:.6}) }
+  { const t=en(3,'al otro lado se rompe',-.05), z=en(3,'se rompe',.1); P(t,()=>vestibulo5({...E,cam:'ancho',hora:'vela',negra:1,velas:[[960,560,1,1.9]],cristal:1,roto:sv(z,z+.35),persiana:0,alma:{tel:1,animo:'susto',lid:.02,mx:tt<z?-.7:.7,grita:sv(z,z+.15)*.5}}),[230,90,1460],[300,130,1320],{temblor:3}); S(z,'cristal',{dur:.9});  }
   { const t=en(3,'Dentro se han quedado',-.05); P(t,()=>CO({fuera:9,amb:2.6,filo:1.8,lam:[{x:3900,y:-300,r:2700,c:'90,235,150',k:.8,en:'M1730 -1380H5860V200H1730z'}],quien:[['teo','f3'],['bruno','f11'],['marta','f8'],['noa','f9'],['hugo','f17'],['dani','puertas',{mira:-1,...POSE.empujaPuerta(0,40)}]]}),[1650,-1500,4300],[-150,-1900,6400]); S(t+.2,'whoosh',{g:.5}); S(t+1.2,'retumbo',{dur:1,g:.4}); R(t+.1,en(3,'Alma no cuenta')-.1,'LA SALA',6) }
   { const t=en(3,'los cinco de las butacas',-.05); P(t,()=>c01_seis(VE,t),[230,120,1460],[320,170,1280]); S(t+.4,'respira',{dur:.8,g:.6}) }
   { const t=en(3,'Alma no cuenta',-.05); P(t,()=>CO({alma:{tel:1,desp:0,mx:.6}}),[500,-560,760],[540,-540,680]); S(t+.4,'golpecito',{g:.5}) }
@@ -64,11 +64,11 @@ capitulo(1, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   // ── p4 · la ranura
   { const t=ini(4,-.1); P(t,()=>c01_sube(VE,t),[60,60,1780],[330,170,1180]); S(t+.05,'pasos',{dur:.9}); S(t+1.3,'cerrojo',{g:.4}) }
   { const t=en(4,'Contesta al primer',-.05); P(t,()=>{ const s=tt<t+.75; TAQ(s?{mx:-.8}:{mx:.5,my:-.1,lid:.05,habla:.5,gira:4,desp:.3},{persiana:1,suena:s?1:0}) },[260,150,1200],[480,290,800]); S(t+.05,'ring',{g:.7}); S(t+.75,'cerrojo',{g:.5}); S(t+1.6,'respira',{dur:.8,g:.6}) }
-  { const t=en(4,'que esto es una caja',-.05); P(t,()=>TAQ({habla:.5,mx:-.3,desp:.3},{persiana:1}),[330,130,1300],[60,30,1800]); S(t+.2,'metal',{g:.5}); S(t+.75,'metal',{g:.35}) }
+  { const t=en(4,'que esto es una caja',-.05); P(t,()=>TAQ({habla:.5,mx:-.3,desp:.3},{persiana:1}),[330,130,1300],[60,30,1800]); S(t+.2,'metal',{g:.5});  }
   { const t=en(4,'y que en su día',-.05); P(t,hoja(D=>c01_atracoH(D,t)),[60,30,1800],[130,70,1660]); S(t+.2,'whoosh',{g:.4}); S(t+1,'tic'); S(t+1.6,'golpecito',{g:.5}) }
   { const t=en(4,'Ha echado la persiana',-.05); P(t,()=>TAQ({mx:.8,my:-.4,lid:.02,desp:.3,br:[null,[li(-62,60,sv(t+.15,t+.65)),li(96,60,sv(t+.15,t+.65)),20]],mano2:'puno'},{persiana:.1+.9*sv(t+.15,t+.65)}),[430,90,1200],[520,150,960]); S(t+.2,'raya',{dur:.3,g:.6}); S(t+.6,'metal',{g:.7}) }
   { const t=en(4,'y está mirando por',-.05); P(t,()=>ranuraC5({ojo:c01((tt-t)/.8),mx:.7*sn(1.3),my:.1,fijo:tt<t+1.4?1:0}),[330,190,1260],[480,280,960]); S(t+.3,'roce',{dur:.3,g:.4}); S(t+1.3,'latido',{n:1,g:.6}) }
-  { const t=en(4,'En la caja hay',-.05); P(t,()=>TAQ({habla:.6,mx:.8,my:.35,desp:.3},{persiana:1}),[960,280,720],[1010,320,600]); S(t+.4,'campana',{g:.4}); S(t+1,'metal',{g:.3}) }
+  { const t=en(4,'En la caja hay',-.05); P(t,()=>TAQ({habla:.6,mx:.8,my:.35,desp:.3},{persiana:1}),[960,280,720],[1010,320,600]); S(t+.4,'campana',{g:.4});  }
   { const t=en(4,'y no se los va a',-.05); P(t,()=>TAQ({habla:.6,mx:-.2,my:0,lid:.3,ceja:8,desp:.3},{persiana:1}),[530,320,680],[545,330,640]); S(t+.5,'golpecito',{g:.4}) }
   { const t=en(4,'Intentas reírte',-.05); P(t,()=>TEL({sonrie:tt<t+.9?.8:.15,lid:.1,ceja:-8,mx:.2,my:.3}),[700,300,860],[730,320,780]); S(t+.3,'respira',{dur:.5,g:.5}) }
   { const t=en(4,'Le preguntas qué',-.05); P(t,()=>taquilla5({cam:'ojo',alma:{animo:'susto',lid:.02,desp:.3,habla:tt>en(4,'Nada, dice',-.05)&&tt<en(4,'Nada, dice',.4)?.6:0}}),[330,130,1100],[560,180,1240]); S(t+.3,'latido',{n:2,g:.7}) }
