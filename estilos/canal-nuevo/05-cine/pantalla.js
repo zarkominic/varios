@@ -78,12 +78,14 @@ const daniB=(D,x,y,s,m,u,T,o={})=>{ const lle=me(u,.0,.55),po=me(u,.58,.86),X=x-
 const martaC=(D,x,y,s,u,o={})=>{ const cae=tr(u,.34,.62),b=me(u,.12,.3)*(1-me(u,.62,.8)); gen(D,'marta',x,y,s,{br:[aBr('marta',x,y,s,x-34*s,y-118*s,0,30),b>.02?aBr('marta',x,y,s,x+li(52,20,b)*s,y+li(-120,-196,b)*s,1,34):aBr('marta',x,y,s,x+52*s,y-120*s,1,24)],mano1:'puno',mano2:'puno',lid:.12,mx:cae>0?.3:-.4,my:cae>0?.9*Math.min(1,cae*2):.1,ceja:cae>0&&cae<1?-12:-3,boca:'seria',gira:cae>0?li(0,7,me(u,.34,.6)):0,obj1:D=>D.g('translate(6 4)',()=>{ for(let i=0;i<4;i++)clavo(D,i*4-6,-4+i%2*4,40+i*20,.9) }),encima:D=>clavosBoca(D,'marta',cae>0?3:4),...o});
   if(cae>0){ const h=PERFIL.marta.esc??1, y0=y-(98+PERFIL.marta.cuello[1]*-1)*s*h+20*s, yy=li(y0,y-4,cae*cae), bo=tr(u,.62,.7); clavo(D,x+(14+22*cae+bo*16)*s,cae<1?yy:y-6-Math.sin(bo*3.14)*26*s,cae*560+bo*80,s*1.15) } };
 const T2={hora:'verde'};
+// el verde de la sala de esa primera noche, para que la película no salga sepia
+const verdea=()=>{ if(window.NEGRO)return; C.save(); C.globalCompositeOperation='multiply'; C.fillStyle='#a9e6bd'; C.fillRect(V[0]-60,V[1]-60,V[2]+120,V[3]+120); C.globalCompositeOperation='screen'; C.fillStyle='rgba(20,66,42,.34)'; C.fillRect(V[0]-60,V[1]-60,V[2]+120,V[3]+120); C.restore() };
 const puP=(c,u,T,o={})=>cam5(c,()=>sala5({cam:'puertas',...T2,E:{barric:o.n??6,hora5:o.h??[4,20]},velas:o.velas??[[900,600,1,1.05]],gente:o.gente,post:o.post}));
-P.primera=(u,o={})=>corta(u,o,[
+P.primera=(u,o={})=>{ corta(u,o,[
   [6,(k,d)=>{ const T=k*d,c=va([330,268,1270],[350,276,1240],k); puP(c,k,T,{gente:D=>{ martaC(D,452,1052,1.8,c01(k*1.15-.1)); teoB(D,602,992,1.72,1,T); brunoM(D,846,1016,1.74,1,T) },post:()=>borde(c,['M1760 -200H2200V1300H1830Q1800 700 1760 -200z'])}) }],
   [4,(k,d)=>{ const T=k*d+.3,c=va([640,470,640],[660,486,610],k); puP(c,k,T,{velas:[[960,640,1,1]],gente:D=>brunoM(D,846,1016,1.74,1,T)}) }],
   [4,(k,d)=>{ const T=k*d,c=va([190,420,1120],[206,432,1090],k); puP(c,k,T,{velas:[[600,700,1,1]],gente:D=>{ teoB(D,690,992,1.72,1,T); martaC(D,470,1010,1.72,k) },post:()=>borde(c,['M-200 -200H150Q120 500 190 1300H-200z'])}) }],
-  [7,(k,d)=>{ const T=k*d,c=va([640,300,1180],[650,310,1150],k),n=k>.86?7:6; puP(c,k,T,{n,velas:[[1000,600,1,1.1]],gente:D=>{ brunoM(D,846,1016,1.74,1,T+.2); daniB(D,1330,1010,1.74,-1,k,T,{tx:115,ty:-196,fija:k>.86}) }}) }]]);
+  [7,(k,d)=>{ const T=k*d,c=va([640,300,1180],[650,310,1150],k),n=k>.86?7:6; puP(c,k,T,{n,velas:[[1000,600,1,1.1]],gente:D=>{ brunoM(D,846,1016,1.74,1,T+.2); daniB(D,1330,1010,1.74,-1,k,T,{tx:115,ty:-196,fija:k>.86}) }}) }]]); verdea() };
 P.primera.dur=21; P.sube.primera=[.5,.2];
 // al día siguiente: 0 el general, derecho, con los seis; 1–3 desde las puertas, viéndoles la cara
 const salaV=(c,gente,o={})=>cam5(c,()=>sala5({cam:'pantalla',...T2,E:{filas:1},quien:[],peli:0,velas:o.velas??[[900,620,1,1.2]],gente:D=>{ const [x,y,w]=SALA5.pantalla; D.brillo(RC(x,y,x+w,y+630),'#07150f',.62); gente(D) },post:o.post}));
@@ -120,7 +122,7 @@ P.teo=(u,o={})=>corta(u,o,[[4,(k,d)=>{ const c=[770,270,1200],x=li(910,1560,k),q
   [10,k=>{ const c=va([200,30,1540],[270,58,1410],k); cam5(c,()=>emergencia5({teo:k,post:()=>borde(c,['M-200 -200H140Q110 600 90 1300H-200z'])})) }],[5,k=>{ const c=va([270,58,1410],[274,60,1402],k); cam5(c,()=>emergencia5({teo:1,post:()=>borde(c,['M-200 -200H140Q110 600 90 1300H-200z'])})) }]]);
 P.teo.dur=19; P.sube.teo=[.5,.2];
 // la verdad: los pies, que nadie oyó, y luego lo que tú te encuentras
-R.teo=(u,o={})=>corta(u,o,[[4,(k,d)=>{ const c=[1010,560,900],x=li(1230,1610,k); luzLat(c,x+150,820,D=>{ D.brillo(el(x+30,1052,190,20),NEG,.5); teoAnda(D,x,1046,3.5,k*d) }) }],[6,k=>{ const c=va([330,120,1260],[430,318,1060],sv2(k)); cam5(c,()=>emergencia5({clavada:1,brillan:1,cuaderno:1,velas:[[1010,740,1,1.25]]})) }]]);
+R.teo=(u,o={})=>corta(u,o,[[4,(k,d)=>{ const c=[1010,560,900],x=li(1230,1610,k); luzLat(c,x+150,820,D=>{ D.brillo(el(x+30,1052,190,20),NEG,.5); teoAnda(D,x,1046,3.5,k*d) }) }],[6,k=>{ const c=va([330,120,1260],[430,318,1060],sv2(k)); cam5(c,()=>emergencia5({clavada:1,brillan:o.brillan,cuaderno:1,velas:[[1010,740,1,1.25]]})) }]]);
 
 // ═══ LAS QUE TEO VA A HACER ═══ no son los ojos de nadie: sin respirar y sin torcer (PELI.op las pone derechas)
 const mar=(D,y0,o={})=>{ C.fillStyle=grad(0,y0,0,1200,[[0,'#24455a'],[1,'#0f2233']]); C.fillRect(-300,y0,2600,1100); for(let j=0;j<7;j++){ const y=y0+14+j*j*12+j*18,a=5+j*4,p=90+j*26,v=tt*(18+j*12)*(j%2?1:-1); let d=''; for(let x=-300-((v%p)+p)%p;x<2200;x+=p)d+=`M${n1(x)} ${n1(y)}q${p/4} ${-a} ${p/2} 0t${p/2} 0`; D.l(d,3+j*.8,j%2?'#5f8ea0':'#15101a') } };

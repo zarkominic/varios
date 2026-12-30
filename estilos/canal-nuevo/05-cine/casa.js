@@ -21,7 +21,7 @@
 //        opciones: las de fig y además v:'gen'|'genE' (de frente | de espaldas), pose:'silla'|'rodillas'|{…}, dx, dy. Quien esté en `gente` lleva la luz en `velas`. Sin quien ni velas y con hora 'vela' hay tres charcos de serie
 //   negra 0–1 (1) lo de fuera es negro absoluto; 0 la ciudad con lluvia (lluvia:0) · vuelve 0–1 lo contrario, para el 19 · alma:0|{…} · fuera:0–12 altos · giran −1…1 sus cabezas · quitadas 0–12 butacas por el suelo · raya 0–1
 //   capsula 0–1 baja de la cabina (0) a la taquilla (1); el tubo se ve abierto · huecoP:()=>… película en la pantalla (peliC, peliO), haz 0–1 (sola, con huecoP) · blanca 0–1 · con hora 'funcion', película de serie (huecoP:0 la quita)
-//   bengala:[x,y,k] · disfraz 0–1, barric2 0–12, abre2 0–1 (las otras puertas) · r 560 radio de vela · amb 1 lo que se intuye a oscuras (1.4 aclara) · filo 1 línea azul de los muros · luces:1 apliques encendidos · lam:[{x,y,r,c,k}] más luces · cabina:{…}, almacen:{…} opciones de cabina5 y almacen5
+//   bengala:[x,y,k] · disfraz 0–1, barric2 0–12, abre2 0–1 (las otras puertas) · r 560 radio de vela · amb 1 lo que se intuye a oscuras (0–1: menos de 1 oscurece; más de 1 no cambia nada, para aclarar un sitio, lam) · filo 1 línea azul de los muros · luces:1 apliques encendidos · lam:[{x,y,r,c,k}] más luces · cabina:{…}, almacen:{…} opciones de cabina5 y almacen5
 //
 // ═══ piso5(o) ═══ LA CASA DE DANI. Por defecto hora 'tele'
 //   'frente'   detrás del sofá: Dani (900,1196) s 2.75; tele [650,150,500,281]; cuaderno (246,914); enchufe suelto (1456,804); pared con la toma x 1262; ventana [1420,130,400,400]
@@ -215,7 +215,7 @@ window.corteA=(o={})=>{ const E={...(o.E??{})}; for(const k of['barric','filas',
   for(const q of o.quien??[])persona(D,q,luces); o.gente?.(D);
   // ── la luz ──
   const VL=[...(o.velas??(o.quien?[]:h==='vela'&&!any?[[4330,20,1,1.15],[2080,-60,.9],[1040,-900,.8]]:[])),...luces], r=o.r??560, k5=o.amb??1;
-  const mu=(c,a=1)=>M('#000000',c,Math.min(1,a*k5)), AM={ funcion:['#c9b6a6','#d8c0a0','#8f8096','#9a8a8a'], verde:['#2c3a48','#3a4a4c','#2a4440','#2c3a44'], vela:['#403a5e','#443c56','#453f6c','#3d365a'], negro:['#1b1a30','#1f1c2c','#1d1b34','#1a182c'], farola:['#6a5a62','#7a6860','#5a5270','#4a4460'], tele:['#2c3450','#2c3450','#2c3450','#2c3450'] }[h]??['#35304f','#3a3348','#39345a','#322c4a'];
+  const mu=(c,a=1)=>M('#000000',c,Math.min(1,a*k5)), AM={ funcion:['#c9b6a6','#d8c0a0','#8f8096','#9a8a8a'], verde:['#465a6a','#5c7672','#437068','#465c66'], vela:['#403a5e','#443c56','#453f6c','#3d365a'], negro:['#1b1a30','#1f1c2c','#1d1b34','#1a182c'], farola:['#6a5a62','#7a6860','#5a5270','#4a4460'], tele:['#2c3450','#2c3450','#2c3450','#2c3450'] }[h]??['#35304f','#3a3348','#39345a','#322c4a'];
   mapaLuz(c=>{ const R=(d,f)=>{ c.fillStyle=f; c.fill(P2(d)) }; const fu=ng<1?M('#2a2844',fun||h==='farola'?'#a8a4c0':'#5a5a80',1-ng):'#2a2844'; c.fillStyle=fu; c.fillRect(V[0]-300,V[1]-300,V[2]+600,V[3]+600); R(EDI,mu('#4a4468')); R(VEST,mu(AM[0])); R(CAB,mu(AM[1])); R(SALA,mu(AM[2])); R(TRAS,mu(AM[3])); R(ALMA,mu(AM[3])) },
     [ ...VL.map(([x,y,k=1,q=1])=>({x,y:y-30,r:r*q*temb(x)*(.6+.4*k),k:k,c:'255,204,132',en:cuartoDe(x,y)})),
       (o.fuera||h==='vela'||h==='negro')&&!fun&&{x:1240,y:-330,r:980,c:'168,64,70',k:(h==='negro'?.5:.8)*(o.fuera?1:.45),en:VEST},

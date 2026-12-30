@@ -12,21 +12,21 @@
 //   'ancho'     EL VIEJO en x 1150: anda 0–1 (lámpara, engranajes y chorro), lente (1424,356), ojo redondo (1002,410) · el nuevo en x 1530 (encendido solo con hora 'funcion')
 //               Dani dx (600), dani:0|{…}, mano:[676,858] a la manivela o al cable · cable:1 Dani de rodillas (x 560) con el enchufe en la mano · teléfono (738,446) desc, suena
 //               tubo x 842, boca (842,620): ab 0–1 compuerta, capsula, pisa 0–1 el fuelle (pedal a la izquierda) · estante de latas x 226–490
-//               trampilla del techo x 500–690: trampa 0–1; torre 0–1 sube la torre de 12 latas (x 595, arriba y ~732), marta 0–1 trepa por ella · escalera x < 176 · reloj (358,300)
+//               trampilla del techo x 500–690: trampa 0–1; torre 0–1 sube la torre de 12 latas (x 595, arriba y ~732), marta 0–1 trepa por ella · escalera x < 176 · reloj (358,300), a las 12:00 si no se da (10:30 con 'funcion')
 //   'ventana'   el muro en corte x 1120–1250, cristal x 1184, y 212–800; Dani (850,1500) s 4.9, mano al cristal manoY (690); cuenta: mueve los labios
 //   'telefono'  teléfono (390,470) s 2.5; Dani x 1130, o 935 con suena (la mano en el auricular); desc: hablando
 //   'proyector' primer plano del viejo; Dani solo sale si se pasa dani
 //
 // taquilla5({cam, gasta, persiana, tel, …})   la caja blindada. Caja x 330–1590, techo y 70, suelo y 1010 (pies y 1032). hora: 'negro', con la luz de la ranura
 //   'ancho'     Alma sentada ax (776), alma:0|{…} · teléfono (520,330), tel:0 colgado, suena · ranura x 880–1040, y 500–522
-//               ventana x 714–1206, y 174–462, persiana 0–1 bajada (1); si está subida se ve el vestíbulo: fuera:n altos, giran
+//               ventana x 714–1206, y 174–462, persiana 0–1 bajada (1); si está subida se ve el vestíbulo, a oscuras si no es 'funcion': fuera:n altos (hasta 5 en la ventana), giran
 //               mostrador y 556–594 · caja registradora x 1296 · tubo x 1512 (ab, capsula, pisa) · bolsas en x 438 y 566 · gasta 0–1 los días encima
 //   'ojo'       ALMA POR LA RANURA, de perfil: muro x 1210–1330, ranura y 424–466, Alma (905,1640) s 5.4, mano en el muro manoY (840); fuera, los altos en fila
 //   'mascando'  Alma de frente con el teléfono y el chocolate, (940,1560) s 5.2
 //
 // vestibulo5({cam, …})
 //   'ranura'    (de serie) LOS ALTOS ante las puertas rojas, vistos por la ranura: marco x 110–1810, y 58–940; puertas (960,862) s 1.5
-//               n 0–12 cuántos (9) · giran −1..1 vuelven la cabeza · fila 0–1 se ponen en fila · comba 0–1 las puertas ceden · hora: 'rojo'
+//               n 0–12 cuántos (9) · giran −1..1 vuelven la cabeza · fila 0–1 cada alto anda hasta su sitio en la fila · comba 0–1 las puertas ceden · hora: 'rojo'
 //   'ancho'     cristales a la calle x 440–1482, y 180–760 (seis hojas de 173): cristal, roto 0–1, abiertas 0–1, negra (la calle en negro), lluvia:0
 //               quiosco-taquilla x 800–1120 hasta y 946, ranura y 638–650, persiana 0–1 · suelo desde y 762 · alma, tel
 //               sale 0–1: Alma fuera, (1286,1010) s 1.92, con el brazo en los ojos · aplastada: la caja hundida, y hora:'negra' la calle sin nada · hora 'farola': visto de lejos
@@ -40,7 +40,7 @@
 //   'lado'      de perfil: suelo y 898, felpudo x 186–454, negro desde xn (1290) · julian 0–1 · linterna 0–1 sale sola del negro y para en x ~492 · negra
 //
 // emergencia5({teo, butacas, …})   el pasillo de la salida. Fuga (960,440), pared del fondo x 660–1260, y 170–770; suelo y = 440 + 330·z, tamaño ∝ z
-//   puerta x 846–1074, y 310–770, barra y ~567 · reloj (760,282) [3,0] · butacas 0–5 delante (5) · clavada: tablas · brillan: los números lucen · cuaderno en el suelo · abre 0–1
+//   puerta x 846–1074, y 310–770, barra y ~567 · reloj (760,282) [3,0] · butacas 0–5 delante (5) · clavada: tablas · brillan:1 lucen los clavos (sin él, no) · cuaderno en el suelo · abre 0–1
 //   teo 0–1: anda 0–.3 · aparta las butacas .32–.72 · barra .72–.78 · abre y sale .78–.9 · la puerta se cierra sola .9–.97.
 //   Teo DEJA LA VELA en el suelo, en (1150,860): sigue alumbrando el pasillo vacío · quienT:{…} · velaS:0 sin vela
 //
@@ -49,10 +49,10 @@
 //   altavoz 0–1: de x 1440 a x 960 (mide 320×595), altavozNo · vibra · empujan:1 o {quien:{…}}, quien:[…] los seis que empujan · reloj [6,0] o 0 · velaS:0
 //
 // trastienda5({cam, disfraz, barric, …})   DETRÁS DE LA PANTALLA. Suelo y 905, puertas (1120,905) s 1.3, la pantalla por detrás x −160…560
-//   disfraz 0–1: butacas, reloj y alfombra copiados de la sala · barric n · quitadas n · barra 0–1 · brillan · abre, comba, detras:'negro'|'almacen'|fn · reloj [11,50]
+//   disfraz 0–1: butacas, reloj y alfombra copiados de la sala · barric n · quitadas n · barra 0–1 · brillan · abre, comba, detras:'negro'|'almacen'|fn · reloj [11,50] · sin disfraz no hay butacas clavadas (barric 0 si no se da)
 //   tela 0–1: la luz del proyector a través de la pantalla · velaS:0
 //   'puertas'   EL TRUCO. Con disfraz:1 llama a sala5({cam:'puertas'}): es el mismo dibujo, con las mismas opciones. Con menos, el mismo encuadre en ladrillo visto.
-//               La pared de la sala lleva zócalo y papel y la trastienda es de ladrillo: en ese plano, en las DOS, luz corta: velas:[[960,980,1,.95]]
+//               Alrededor de las puertas se ve el ladrillo de la trastienda; con detras:'vestibulo' son las de verdad y vuelve el papel rojo. Para que no se note todavía, muro:'papel'
 //
 // almacen5({cam, bruno, sopla, …})   el almacén del maíz. Suelo y 935, rincón x 1330
 //   'ancho'     bruno:1|{…} sentado con su cabo de vela en (1240,1005) · bruno:'saco' de pie, la mano en el maíz (1312,846) · quienB otro
@@ -91,10 +91,13 @@ const alumbra=(o,d)=>{ const H=o.hora??d.hora??'vela'; if(window.NEGRO)return; c
   if(o.bengala){ const [x,y,k=1]=o.bengala; luz([[0,'#ffffff'],[.45,M('#5a5470','#dfe4f4',k)],[1,M('#2a2440','#8088ac',k)]],x,y,1700); return }
   if(H==='funcion'){ d.fun?d.fun():luz([[0,'#fff3d8'],[.55,'#b88a7c'],[1,'#3a2a48']],960,420,1300); return }
   if(H==='farola'){ d.far?d.far():luz([[0,'#ffe9bd'],[.4,'#a58a86'],[1,'#1f2140']],960,420,1250); if(o.velas)for(const [x,y,k=1] of o.velas)halo(x,y,420,'255,170,80',.3*k); return }
-  if(H==='verde'){ const v=o.verdeEn??d.verde??[960,340]; luzVerde(v[0],v[1],{r:d.rV??1080,k:v[2]??1,neg:.84}); if(o.velas)for(const [x,y,k=1] of o.velas)halo(x,y,420,'255,170,80',.3*k); return }
+  if(H==='verde'){ if(d.tin){ C.save(); C.globalCompositeOperation='multiply'; C.fillStyle=d.tin; C.fillRect(V[0]-160,V[1]-160,V[2]+320,V[3]+320); C.restore() } const v=o.verdeEn??d.verde??[960,340]; luzVerde(v[0],v[1],{r:d.rV??1080,k:v[2]??1,neg:.84}); if(o.velas)for(const [x,y,k=1] of o.velas)halo(x,y,420,'255,170,80',.3*k); return }
   if(H==='negro'){ luzVela(d.aire??[],{r:o.r??d.r??600,neg:.95,a:.05}); return }
   luzVela(L,{r:o.r??d.r??600,neg:d.neg??.92,a:d.a??.26}) };
-const escena=(o,fondo_,d={})=>{ const D=Pintor('color'); D.gros=.6; fondo_(D); o.gente?.(D); d.delante?.(D); alumbra(o,d); d.post?.(D); if(o.bengala)chorroB(D,...o.bengala); o.post?.(D) };
+const fnc=f=>typeof f==='function'?f:null; // gente:0 y post:0 valen, y no pintan nada
+// una luz que se suma, pero por detrás de alguien: no le tapa la cara. luz_ la pinta; quien repite a los que están delante
+const tras_=(luz_,quien,k=.88)=>{ if(window.NEGRO)return; abreCapa(); luz_(); abreCapa(); quien(); cierraCapa(k,'destination-out'); cierraCapa(1,'screen') };
+const escena=(o,fondo_,d={})=>{ const D=Pintor('color'); D.gros=.6; fondo_(D); fnc(o.gente)?.(D); d.delante?.(D); alumbra(o,d); d.post?.(D); if(o.bengala)chorroB(D,...o.bengala); fnc(o.post)?.(D) };
 // la bengala de volcán: un surtidor de chispas blancas que sale de (x,y)
 const chorroB=(D,x,y,k=1)=>{ halo(x,y-60,620,'236,242,255',.75*k); halo(x,y-30,190,'255,255,255',.95*k); if(window.NEGRO)return; const r=azar(71); for(const [w,c,n] of[[7,'#fff3c8',26],[3.4,'#ffffff',46]]){ let d=''; for(let i=0;i<n;i++){ const a=-90+(r()-.5)*84,v=420+r()*420,u=(tt*(1.1+r())+r())%1,px=u=>x+Math.cos(a*Math.PI/180)*v*u,py=u=>y+Math.sin(a*Math.PI/180)*v*u+620*u*u; const u1=u*.8*k; d+=`M${n1(px(u1))} ${n1(py(u1))}L${n1(px(u1+.045))} ${n1(py(u1+.045))}` } D.brillo(d,c,.9*k,w) } };
 // gente: gen de frente, fig de perfil; con sombra en el suelo. q=0 no sale. Las opciones del que llama mandan
@@ -118,7 +121,7 @@ const cartel=(D,x,y,w,h,t=0,o={})=>{ const [a,b,c,e]=CART[t%5]; D.v(RC(x-w*.06,y
 const aFs=(q,x,y,s,X,Y,i,c,h=24)=>aBr(q,x,y,s,X,Y-(98-h)*s*(PERFIL[q].esc??1),i,c);
 
 // ═══ LA CABINA ═══ suelo y 1040, techo y 110; el muro de la sala, en corte, x 1740–1840
-const YC=1040, TE=110;
+const YC=1040, TE=110, VTIN='#b2dfc2'; // VTIN: el mismo verde con que se tiñe la sala
 const lataP=(D,x,y,w=120,c='#8d929c',t='')=>{ D.v(rr(x-w/2,y-26,w,26,5),c,4,5,5); D.l(`M${x-w/2} ${y-15}h${w}`,2.2); D.brillo(`M${x-w*.38} ${y-21}h${w*.3}`,'#ffffff',.55,3); if(t){ D.p(RC(x-w*.05,y-22,x+w*.36,y-6),CRE,1.8); D.t(x+w*.15,y-8,14,t,TI,0,'text-anchor="middle"') } };
 const NLAT=['Rollo 1','Rollo 2','Fin','Avances','1974','No tocar','Rollo 4','El farero','???','Rollo 3','Navidad','Isla'];
 // EL VIEJO: (x,y) el centro del pedestal en el suelo, mira a la derecha. A escala 1 mide 930 de alto. Lente (+262,−694)
@@ -193,11 +196,11 @@ const cabinaF=(D)=>{ // paredes, techo, estante, pósters
   cartel(D,1420,196,150,212,1); D.g('rotate(2.5 1660 300)',()=>{ D.p(RC(1606,210,1700,350),CRE,3); D.t(1653,236,21,'SESIONES',R,0,'text-anchor="middle"'); D.t(1614,264,20,'J  20:00',TI); D.t(1614,288,20,'J  22:00',TI); D.t(1614,312,20,'S  fiesta',TI); D.t(1614,336,20,'D  cerrado',TI); D.k(1653,214,5,5,ROJ) }) };
 const barandaC=D=>{ D.v(RC(178,YC-300,194,YC),MAD,5,4,0); D.v(el(186,YC-306,14,12),DOR,4,4,3); D.l(`M186 ${YC-282}L-140 ${YC-110}`,17); D.l(`M186 ${YC-282}L-140 ${YC-110}`,9,'#8a5a34'); for(let i=1;i<5;i++)D.l(`M${186-i*66} ${YC-282+i*35}V${YC-20+i*36}`,8),D.l(`M${186-i*66} ${YC-282+i*35}V${YC-20+i*36}`,3.4,'#8a5a34') };
 // la trampilla: hueco x 500–690 en el techo; ab 0–1
-const trampaC=(D,ab)=>{ const a=Kc(ab); D.p(RC(494,20,696,TE+4),'#0b0810',5); if(a>.05){ D.brillo('M510 24h170v30h-170z','#3a3450',.6) } D.v(RC(480,TE-14,500,TE+16),MAD,4.6,3,4); D.v(RC(690,TE-14,710,TE+16),MAD,4.6,3,4); D.g(`translate(500 ${TE+10}) rotate(${n1(-62*a)})`,()=>{ D.v(RC(0,-22,190,0),'#7d5638',5.4,6,7); D.l('M64 -21V-1M126 -21V-1',2.8,'#3a2418'); D.l('M150 0q8 18 16 0',5,LAT); D.k(8,-10,5,5,LAT) }) };
+const trampaC=(D,ab)=>{ const a=Kc(ab); if(a>.02)D.p(RC(494,20,696,TE+4),'#0b0810',5); if(a>.05){ D.brillo('M510 24h170v30h-170z','#3a3450',.6) } D.v(RC(480,TE-14,500,TE+16),MAD,4.6,3,4); D.v(RC(690,TE-14,710,TE+16),MAD,4.6,3,4); D.g(`translate(500 ${TE+10}) rotate(${n1(-62*a)})`,()=>{ D.v(RC(0,-22,190,0),'#7d5638',5.4,6,7); D.l('M64 -21V-1M126 -21V-1',2.8,'#3a2418'); D.l('M150 0q8 18 16 0',5,LAT); D.k(8,-10,5,5,LAT) }) };
 const torreL=(D,n)=>{ const N=12*Kc(n); for(let i=0;i<Math.floor(N+.001);i++)lataP(D,595+[0,3,-4,2,-2,4,-3,1,3,-2,2,0][i],YC-i*26+4,150-(i%3)*4,['#8d929c','#a8743a','#7a8a8f','#9a5a4a'][(i*7)%4],NLAT[i]); const f=N%1; if(f>.02&&N<12)Al(Math.min(1,f*3),()=>lataP(D,595,YC-Math.floor(N)*26+4-(1-sv2(f))*90,150,'#8d929c','Rollo')); return YC-Math.floor(N)*26+4 };
 window.cabina5=(o={})=>{ const cam=o.cam??'ancho', k=Kc(o.anda), H=o.hora??(cam==='ventana'?'vela':'verde'); if(cam==='ventana')return cabVent({...o,hora:H}); if(cam==='telefono')return cabTel({...o,hora:H});
   const T=Kc(o.torre), pro=cam==='proyector', fn_=()=>escena({...o,hora:H},D=>{
-    fijo('cab',cabinaF); relojR5(D,358,300,58,...(o.reloj??[H==='funcion'?10:3,H==='funcion'?30:0])); trampaC(D,o.trampa??(o.marta?.42:0)); telefono(D,738,446,.86,{suena:o.suena,desc:o.desc,cable:0}); tuboB(D,842,YC,{m:-1,pisa:o.pisa,ab:o.ab,capsula:o.capsula});
+    fijo('cab',cabinaF); relojR5(D,358,300,58,...(o.reloj??(H==='funcion'?[10,30]:[12,0]))); trampaC(D,o.trampa??(o.marta?.42:0)); telefono(D,738,446,.86,{suena:o.suena,desc:o.desc,cable:0}); tuboB(D,842,YC,{m:-1,pisa:o.pisa,ab:o.ab,capsula:o.capsula});
     nuevoP(D,1530,YC,H==='funcion'); viejo(D,1150,YC,.985,{anda:k}); barandaC(D);
     if(T)torreL(D,T);
     if(o.marta)G(D,'marta',595,YC-12*26+4,S,{som:0,dormido:1,boca:'seria',objGira:1,obj2:velaM(),br:[[84,70,12],[24,58,20]]},o.marta);
@@ -206,28 +209,28 @@ window.cabina5=(o={})=>{ const cam=o.cam??'ancho', k=Kc(o.anda), H=o.hora??(cam=
     if(!o.cable)enchufe(D,762,YC+66,178);
     if(o.cable){ const x=o.dx??560,[hx,hy]=o.mano??[676,858]; G(D,'dani',x,YC+34,S,{perfil:1,...POSE.rodillas(),susto:.7,mira:1,m1:aP('dani',x,YC+34,S,hx,hy),mano1:'cinco',vuelta1:1,m2:[34,-46],cab:16,venda:o.venda},o.dani); enchufe(D,hx+4,hy-2,-74) }
     else if(!T&&(!pro||o.dani))G(D,'dani',pro?1640:o.dx??600,pro?1140:YC+34,pro?2.5:S,pro?{gira:-6,mx:-1,my:-.5,susto:k?.6:0}:{gira:4,mx:1,my:-.4,susto:k?.7:0,lid:.05},o.dani)
-  },{ fun:()=>{ luz([[0,'#fff2d4'],[.5,'#c09a80'],[1,'#4a3448']],1250,560,1250) }, vela:T&&o.marta!=null?[[690,610,1]]:[[760,640,1]], r:640, verde:[300,900,1], rV:1300,
+  },{ fun:()=>{ luz([[0,'#fff2d4'],[.5,'#c09a80'],[1,'#4a3448']],1250,560,1250) }, vela:T&&o.marta!=null?[[690,610,1]]:[[760,640,1]], r:640, verde:[300,900,1], rV:1300, tin:VTIN,
     aire:k?[[1000,430,k,1.35],[1640,350,k,.9]]:[], post:D=>{ if(H==='funcion')chorro(1732,694,2060,716,26,80,1); if(H==='verde')halo(150,1010,420,'70,230,140',.3);
       if(k){ chorro(1424,356,1990,388,20,64,k,'#fff3d0',44); halo(1424,356,150,'255,240,200',.7*k); halo(1002,410,230,'255,196,110',.5*k); halo(985,540,150,'255,196,110',.3*k) } } });
   return pro?acerca(1.5,1200,530,960,540,fn_):fn_() };
 const enchufe=(D,x,y,a,s=1)=>Gs(D,x,y,s,D=>{ D.v('M-6 -13H16Q24 -13 24 -6V6Q24 13 16 13H-6Q-18 9 -20 4V-4Q-18 -9 -6 -13z','#2a2630',4.4,4,4); D.v('M24 -9h17v5h-17zM24 4h17v5h-17z','#d9d3c4',2.8,1,1) },a);
 // de perfil, la cara en el cristal: el muro en corte x 1120–1250, cristal x 1180, y 210–800; a la derecha la sala, con el chorro y la pantalla al fondo
-const cabVent=o=>{ const k=o.anda==null?1:Kc(o.anda), T=.86+.1*Math.sin(tt*9.7)+.05*Math.sin(tt*23), y=o.dy??1500, x=o.dx??850, s=4.9;
+const cabVent=o=>{ const k=o.anda==null?1:Kc(o.anda), T=.86+.1*Math.sin(tt*9.7)+.05*Math.sin(tt*23), go=o.dani?.gorro&&o.dani.y==null&&o.dy==null, y=o.dy??(go?1700:1500), x=o.dx??850, s=go?4.4:4.9;
   escena(o,D=>{ fijo('cabV',D=>{ rellena(-140,-140,1130,1240,[[0,'#8a6d5c'],[.7,'#a3826a'],[1,'#7d6156']]); manchas(D,-60,0,1000,1000,9,'#5a3c38',.14,12); grietas(D,[[180,80,2.6],[860,620,2,-1]],'#5a4038',4); cartel(D,90,120,300,430,3);
       // la sala vista de lado: techo con escayola, filas, tarima y la pantalla de canto al fondo
       D.f(RC(1240,-140,2060,1240),'#1d1220'); C.fillStyle=grad(1240,0,2060,0,[[0,'#0d0914'],[1,'#3a1c2a']]); C.fillRect(1240,-140,820,1380); D.l('M1240 60Q1600 96 2060 100',5,'#0a0710'); D.l('M1240 90Q1600 122 2060 124',3,'#5a2434'); for(let i=0;i<9;i++){ const u=i/9,X=1270+u*640,Y=1130-u*170,z=1-u*.55; D.v(`M${n1(X)} ${n1(Y+60*z)}V${n1(Y-66*z)}Q${n1(X+8*z)} ${n1(Y-92*z)} ${n1(X+34*z)} ${n1(Y-84*z)}L${n1(X+44*z)} ${n1(Y)}H${n1(X+92*z)}v${n1(60*z)}z`,'#6a2430',4.4*z+1,6*z,5*z) } D.f('M1240 1190L2060 960V1240H1240z','#170d18'); });
     D.p('M1790 330L1868 300V880L1790 850z',k?'#fff6dc':'#4a4450',5); for(const q of[0,1])D.v(q?'M1862 280h26v620h-26z':'M1776 318h16v546h-16z','#7a2a36',4.4,4,3);
     fijo('cabVm',D=>{ D.v(RC(1120,-140,1250,1240),'#7d6a60',9,18,0); for(let y=-120,i=0;y<1240;y+=92,i++){ D.l(`M1120 ${y}H1250`,3.4,'#54453f'); D.l(`M${i%2?1164:1206} ${y}v92`,3.4,'#54453f') } D.l('M1120 -140V1240M1250 -140V1240',9); D.v(RC(1096,180,1274,830),MAD,8,10,10); D.v(RC(1090,800,1280,840),'#7d5638',7,8,8); D.v(RC(1100,30,1270,130),MAD,7,8,8) });
     D.p(RC(1092,212,1278,800),'#241828',7); D.p(RC(1092,52,1278,110),'#1a1420',5); D.brillo(RC(1176,214,1192,798),'#bfe0e6',.5); D.l('M1176 212V800M1192 212V800',4.4); D.brillo('M1198 250L1270 320V420L1198 330z','#ffffff',.12);
-    G(D,'dani',x,y,s,{perfil:1,busto:1,susto:.35,mx:.9,lid:.02,cab:4,tor:9,m1:aP('dani',x,y,s,1168,o.manoY??690),mano1:'cinco',muneca1:-38,m2:null,venda:o.venda,...(o.cuenta?{m2:[24,-150]}:{})},o.dani)
-  },{ vela:[[760,1180,.5]], r:900, verde:[300,1180,.55], rV:1100, aire:k?[[1230,480,.95*k,1.05],[1700,420,.7*k,.9],[1830,590,k,.66],[1500,1040,.45*k,.7]]:[[1200,480,.4,1]], fun:()=>luz([[0,'#fff0cf'],[.45,'#a98a7a'],[1,'#2a1f36']],1180,520,1050),
+    G(D,'dani',x,y,s,{perfil:1,busto:1,susto:.35,mx:.9,lid:.02,cab:4,tor:9,m1:aP('dani',x,y,s,1168,o.manoY??(go?830:690)),mano1:'cinco',muneca1:-38,m2:null,venda:o.venda,...(o.cuenta?{m2:[24,-150]}:{})},o.dani)
+  },{ vela:[[760,1180,.5]], r:900, verde:[300,1180,.55], rV:1100, tin:VTIN, aire:k?[[1230,480,.95*k,1.05],[1700,420,.7*k,.9],[1830,590,k,.66],[1500,1040,.45*k,.7]]:[[1200,480,.4,1]], fun:()=>luz([[0,'#fff0cf'],[.45,'#a98a7a'],[1,'#2a1f36']],1180,520,1050),
     post:D=>{ chorro(1100,80,1832,590,20,250,k,'#fff3d0',70); if(k){ halo(1832,590,420*T,'255,246,220',.42*k); velo([[1180,220],[1180,790],[700,960],[700,260]],1180,0,700,0,'#cfe0ea',.26*T*k,0) } } }) };
 // el teléfono: el aparato a la izquierda (330,430), tú de frente con el auricular
 const cabTel=o=>escena(o,D=>{ fijo('cabT',D=>{ rellena(-140,-140,2060,1240,[[0,'#8a6d5c'],[.7,'#a3826a'],[1,'#7d6156']]); D.f(RC(-140,900,2060,1240),'#5f3b42'); D.l('M-140 900H2060',8); D.l('M-140 880H2060',4,'#3e2430'); manchas(D,-60,0,1900,800,14,'#5a3c38',.14,5); grietas(D,[[820,40,1.6],[1880,560,2.4,-1]],'#5a4038',4); cartel(D,1560,120,280,400,4); D.v(RC(90,-140,190,1240),LAT,8,18,0); D.brillo('M116 -140V1240','#fff3c4',.55,9); for(const y of[60,700])D.v(RC(72,y,208,y+40),'#8a6426',6,8,7);
       D.g('translate(-270 622) rotate(-3 660 260)',()=>{ D.p(RC(560,150,760,360),CRE,4); D.k(660,164,9,9,ROJ); D.t(660,212,40,'TAQUILLA',R,0,'text-anchor="middle"'); D.t(660,262,40,'marcar 1',TI,0,'text-anchor="middle"'); D.t(660,306,30,'(no hay más)',TI,0,'text-anchor="middle"') }) });
     telefono(D,390,470,2.5,{desc:!o.suena,suena:o.suena,cable:0}); const x=o.dx??(o.suena?935:1130),y=o.dy??1560,s=4.7;
     if(o.suena)G(D,'dani',x,y,s,{busto:1,mx:-1,susto:.5,br:[aF('dani',x,y,s,528,276,0,16),[92,74,8]],mano1:'puno'},o.dani); else G(D,'dani',x,y,s,{busto:1,tel:1,cable:[(420-x)/s/.94,(690-y)/s/.94],mx:-.35,lid:.12,venda:o.venda},o.dani)
-  },{ vela:[[1560,900,1]], aire:[[420,480,.5,.8]], r:1050, verde:[1100,640,1.1], rV:1500, fun:()=>luz([[0,'#fff2d4'],[.5,'#c09a80'],[1,'#4a3448']],1100,480,1300), post:D=>{ if((o.hora==='vela'||!o.hora)&&!o.velas&&o.vela!==0)velaC5(D,1560,1100,2.6,{}) } });
+  },{ vela:[[1560,900,1]], aire:[[420,480,.5,.8]], r:1050, verde:[1100,640,1.1], rV:1500, tin:VTIN, fun:()=>luz([[0,'#fff2d4'],[.5,'#c09a80'],[1,'#4a3448']],1100,480,1300), post:D=>{ if((o.hora==='vela'||!o.hora)&&!o.velas&&o.vela!==0)velaC5(D,1560,1100,2.6,{}) } });
 
 // ═══ LA TAQUILLA ═══ por dentro: una caja de acero con una silla. Caja x 330–1590, techo y 70, suelo y 1010
 const YT=1010, ACE='#69747f';
@@ -242,12 +245,12 @@ const cajaAcero=D=>{ // la caja en corte: planchas, remaches y costuras
   manchas(D,340,200,620,900,5,'#8a4a2a',.22,6); manchas(D,1290,120,1580,500,4,'#8a4a2a',.2,16); D.brillo('M372 120L420 120L352 420V300z','#ffffff',.1);
   D.f(RC(333,YT-4,1587,YT+28),'#3a2a34'); D.v(RC(290,YT,1630,1070),'#4b545f',7,10,6); for(let x=320;x<1620;x+=60)D.k(x,1042,6,6,'#7c8390');
   D.g('rotate(-4 540 220)',()=>{ D.p(RC(452,574,572,716),CRE,3.4); D.t(512,606,24,'TURNOS',R,0,'text-anchor="middle"'); D.l('M464 620h96M464 644h96M464 668h96M464 692h96M496 612v94M528 612v94',2,'#8a7f78'); D.t(470,641,18,'yo   yo   yo',TI); D.t(470,665,18,'yo   yo   yo',TI) }) };
-const marcoVent=(D,per)=>{ // la ventanilla: cristal o persiana, y debajo la ranura de las monedas
-  D.v(RC(690,150,1230,486),'#4b545f',6,9,8); if(per<.98){ D.p(RC(714,174,1206,462),'#6a4a44',4); D.clip(RC(714,174,1206,462),()=>{ rellena(714,174,1206,462,[[0,'#c98a5a'],[.7,'#8a4a44'],[1,'#5a2434']]); puertasR5(D,960,470,.6,{letrero:1,barra:0}); for(const q of[-1,1])cartel(D,960+q*190-34,250,68,104,q>0?2:0) }); D.brillo('M740 174h80L720 400V230z','#ffffff',.2) }
+const marcoVent=(D,per,no=0,fu=0,gi=0)=>{ // la ventanilla: cristal o persiana, y debajo la ranura de las monedas
+  D.v(RC(690,150,1230,486),'#4b545f',6,9,8); if(per<.98){ D.p(RC(714,174,1206,462),'#6a4a44',4); D.clip(RC(714,174,1206,462),()=>{ rellena(714,174,1206,462,[[0,'#c98a5a'],[.7,'#8a4a44'],[1,'#5a2434']]); puertasR5(D,960,470,.6,{letrero:1,barra:0}); for(const q of[-1,1])cartel(D,960+q*190-34,250,68,104,q>0?2:0); if(no&&!window.NEGRO)rellena(714,174,1206,462,[[0,'#050208',.9],[.7,'#050208',.76],[1,'#050208',.5]]); for(let i=Math.min(fu,5)-1;i>=0;i--){ const [x,y,z]=[[1010,640,1.14],[806,622,1.06],[1140,618,1.02],[900,600,.96],[1070,592,.92]][i]; alto(D,x,y,z,{i:i*2+1,frente:1,gira:gi?-1:0}) } }); D.brillo('M740 174h80L720 400V230z','#ffffff',.2) }
   const h=288*Math.min(1,per); if(per>.01)D.clip(RC(714,174,1206,462),()=>{ D.f(RC(714,174,1206,174+h),'#8b95a0'); for(let y=174+h;y>150;y-=24){ D.v(RC(710,y-24,1210,y),'#8b95a0',3,2,5); D.brillo(`M714 ${n1(y-19)}H1206`,'#ffffff',.25,2.4) } D.v(RC(914,174+h-20,1006,174+h-6),'#3b434d',4,2,2) }); D.l(RC(714,174,1206,462),5) };
 const RAN=[880,500,1040,522];
-window.taquilla5=(o={})=>{ const cam=o.cam??'ancho', g=Kc(o.gasta), H=o.hora??'negro', kL=1-.7*g; if(cam==='ojo')return taqOjo({...o,hora:H}); if(cam==='mascando')return taqMas({...o,hora:H});
-  escena({...o,hora:H},D=>{ fijo('taq',cajaAcero); marcoVent(D,o.persiana??1); telefono(D,520,330,1,{desc:o.alma!==0&&!o.suena&&o.tel!==0,suena:o.suena,cable:0});
+window.taquilla5=(o={})=>{ const cam=o.cam??'ancho', g=Kc(o.gasta), H=o.hora??'negro', kL=1-.7*g, almaT=D=>{ const x=o.ax??776; G(D,'alma',x,YT+22,S,{sentado:78,...(o.tel===0||o.suena?{mx:.6,susto:o.suena?.5:0}:{tel:1,cable:[(510-x)/S/.86,(430-YT-22)/S/.86],mx:-.2}),lid:.1+.12*g,cansada:g,ojeras:g,desp:g,pajarita:g>.3?0:1},o.alma) }; if(cam==='ojo')return taqOjo({...o,hora:H}); if(cam==='mascando')return taqMas({...o,hora:H});
+  escena({...o,hora:H},D=>{ fijo('taq',cajaAcero); marcoVent(D,o.persiana??1,H!=='funcion',Math.ceil(o.fuera??0),o.giran); telefono(D,520,330,1,{desc:o.alma!==0&&!o.suena&&o.tel!==0,suena:o.suena,cable:0});
       tuboB(D,1512,YT,{m:-1,pisa:o.pisa,ab:o.ab,capsula:o.capsula});
       // el mostrador, con lo que tiene encima y lo que guarda debajo
       D.f(RC(640,592,1420,900),'#39323e'); D.v(RC(630,592,654,YT),'#4b545f',4.6,4,0); D.v(RC(1396,592,1420,YT),'#4b545f',4.6,4,0); D.v(RC(1180,592,1396,846),'#5a646f',5,8,6); for(const y of[606,686,766]){ D.v(RC(1194,y,1382,y+68),ACE,4,5,4); D.v(RC(1262,y+24,1314,y+36),LAT,3,2,2) } D.t(1288,672,20,'cambio',TI,0,'text-anchor="middle"');
@@ -257,10 +260,10 @@ window.taquilla5=(o={})=>{ const cam=o.cam??'ancho', g=Kc(o.gasta), H=o.hora??'n
       // las bolsas de las fiestas, a la izquierda; y lo que se va acumulando
       bolsaF(D,438,YT+4,1.02,'FIESTAS',D=>{ if(g<.9)gorroF(D,-30,-140,.9,'#4f8f9a',CRE); if(g<.7)gorroF(D,22,-146,.95,'#e8b83a','#c8423a'); D.v('M44 -196h16v52h-16z',CRE,3.4,2,2); D.l('M44 -186l16 -8M44 -172l16 -8M44 -158l16 -8',3.4,'#d8482f') }); if(g<.85)bolsaF(D,566,YT+14,.8,'VELAS',D=>{ for(let i=0;i<7;i++){ D.v(`M${-48+i*15} -196h9v60h-9z`,CRE,2.6,1,1); D.l(`M${-48+i*15} -180l9 -6M${-48+i*15} -164l9 -6`,2.8,'#d8482f') } });
       const N=Math.round(g*9), r=azar(8); for(let i=0;i<N;i++){ const x=680+r()*640,y=YT+6+r()*14; D.v(`M${n1(x)} ${n1(y)}l12 -12l16 6l14 -8l8 14l-20 6z`,i%2?'#8a4a9a':'#c9ccd2',3,2,2) }
-      if(o.alma!==0){ const x=o.ax??776; sillaA(D,x,YT+18); G(D,'alma',x,YT+22,S,{sentado:78,...(o.tel===0||o.suena?{mx:.6,susto:o.suena?.5:0}:{tel:1,cable:[(510-x)/S/.86,(430-YT-22)/S/.86],mx:-.2}),lid:.1+.12*g,cansada:g,ojeras:g,desp:g,pajarita:g>.3?0:1},o.alma) }
+      if(o.alma!==0){ sillaA(D,o.ax??776,YT+18); almaT(D) }
     },{ aire:[[960,560,.95*kL+.1,1.06],[820,800,.62*kL,.9],[520,340,.4*kL,.6]], r:640, vela:[[860,560,1]], verde:[960,500,1], fun:()=>luz([[0,'#fff6dc'],[.5,'#b09a90'],[.8,'#4a3a50'],[1,'#17101f']],960,420,1120),
       delante:D=>{ if(o.fuera)for(let i=0;i<o.fuera;i++){ const [x,y,z]=[[150,960,1.7],[1770,966,1.8],[30,930,1.5],[1890,930,1.55]][i%4]; alto(D,x,y,z,{i:i+3,gira:o.giran?-1:0}) } },
-      post:D=>{ if(H!=='funcion'){ velo([[RAN[0],RAN[1]],[RAN[2],RAN[1]],[1230,YT],[640,YT]],0,RAN[1],0,YT,'#ffd2b8',.42*kL,.03); velo([[RAN[0]+10,RAN[1]],[RAN[2]-10,RAN[1]],[1080,YT],[800,YT]],0,RAN[1],0,YT,'#ffe6d2',.2*kL,0); polvo([[RAN[0],RAN[1]],[RAN[2],RAN[1]],[1230,YT],[640,YT]],34,'#fff0e0',.75*kL,7); halo(960,511,150,'255,210,184',.75*kL) } } }) };
+      post:D=>{ if(H!=='funcion')tras_(()=>{ velo([[RAN[0],RAN[1]],[RAN[2],RAN[1]],[1230,YT],[640,YT]],0,RAN[1],0,YT,'#ffd2b8',.42*kL,.03); velo([[RAN[0]+10,RAN[1]],[RAN[2]-10,RAN[1]],[1080,YT],[800,YT]],0,RAN[1],0,YT,'#ffe6d2',.2*kL,0); polvo([[RAN[0],RAN[1]],[RAN[2],RAN[1]],[1230,YT],[640,YT]],34,'#fff0e0',.75*kL,7); halo(960,511,150,'255,210,184',.75*kL) },()=>{ if(o.alma!==0)almaT(D); fnc(o.gente)?.(D) }) } }) };
 // de perfil: la pared de acero en corte x 1210–1330, la ranura a la altura del ojo (y 420–466); fuera, los altos en fila india, de perfil
 const taqOjo=o=>{ const g=Kc(o.gasta), kL=1-.5*g, x=o.ax??905,y=o.ay??1640,s=5.4; escena(o,D=>{ fijo('taqO',D=>{ rellena(-140,-140,1230,1240,[[0,'#525c68'],[.5,'#76818c'],[1,'#525c68']]); for(const X of[130,760])D.l(`M${X} -140V1240`,7,'#3b434d'); const L=[]; for(let Y=-60;Y<1240;Y+=120)L.push([90,Y],[170,Y],[720,Y],[800,Y]); roblon(D,L,12); manchas(D,-40,100,1100,1000,8,'#8a4a2a',.22,14); D.g('rotate(-5 420 300)',()=>{ D.p(RC(270,130,560,430),CRE,5); D.k(415,150,10,10,ROJ); D.t(415,210,54,'ASTORIA',R,0,'text-anchor="middle"'); D.t(415,270,42,'Entrada',TI,0,'text-anchor="middle"'); D.t(415,360,100,'7',TI,0,'text-anchor="middle"') });
         rellena(1320,-140,2060,1240,[[0,'#170a14'],[.6,'#4a1c26'],[1,'#2a0f18']]); D.f(RC(1320,800,2060,1240),'#260e18'); D.l('M1320 800H2060',4,'#0d0710'); for(let i=0;i<5;i++)D.l(`M1330 ${840+i*60}H2060`,3,'#3c1822') });
@@ -288,8 +291,11 @@ const vesRan=o=>{ const n=o.n??9, gi=o.giran??0, f=Kc(o.fila), D=Pintor('color')
     puertasR5(D,960,862,T0,{letrero:'SALA',barra:0,comba:o.comba});
     if(!window.NEGRO){ C.save(); C.globalCompositeOperation='multiply'; const g=C.createRadialGradient(960,480,200,960,480,820); g.addColorStop(0,'#fff'); g.addColorStop(.42,'#e8c4bc'); g.addColorStop(1,'#2e2030'); C.fillStyle=g; C.fillRect(100,50,1720,900); C.restore() }
     o.gente?.(D);
-    if(f<1)Al(1-f,()=>{ const L=ALTOS.map((p,i)=>[...p,i]).filter(p=>[8,6,7,5,4,2,3,0,1,9,10,11].indexOf(p[3])<n); for(const [x,y,z,i] of L)alto(D,x,y,z*TA,{i,frente:Math.abs(x-960)<300?1:0,gira:gi}) });
-    if(f>0)Al(f,()=>{ for(let i=Math.min(n,8)-1;i>=0;i--)alto(D,905+i*118,872+i*7,(1.02+i*.028)*TA,{i:(i*5+2)%12,fila:1,mira:-1,gira:gi}) }) });
+    if(f<=0){ const L=ALTOS.map((p,i)=>[...p,i]).filter(p=>[8,6,7,5,4,2,3,0,1,9,10,11].indexOf(p[3])<n); for(const [x,y,z,i] of L)alto(D,x,y,z*TA,{i,frente:Math.abs(x-960)<300?1:0,gira:gi}) }
+    else if(f>=1){ for(let i=Math.min(n,8)-1;i>=0;i--)alto(D,905+i*118,872+i*7,(1.02+i*.028)*TA,{i:(i*5+2)%12,fila:1,mira:-1,gira:gi}) }
+    else { // van de donde estaban a su sitio en la fila, cada uno a su paso; los que no caben salen por la derecha
+      const ids=[8,6,7,5,4,2,3,0,1,9,10,11].slice(0,Math.ceil(n)), sit={}, lib=[]; for(let k=0;k<12;k++){ const id=(k*5+2)%12; if(ids.includes(id)&&k<8)sit[id]=k; else lib.push(k) } for(const id of ids)sit[id]??=lib.shift();
+      ids.map(id=>{ const [x,y,z]=ALTOS[id],k=sit[id],X=905+k*118,u=sv2(c01(f*1.4-.4*((id*5)%12)/11)); return {id,u,x:li(x,X,u),y:li(y,872+k*7,u)-(u>0&&u<1?Math.abs(Math.sin(u*9+id))*5:0),z:li(z,1.02+k*.028,u),m:X>x&&u<.93?1:-1,o:li(ALTOS.length-ids.indexOf(id)*.1,20-k,u)} }).sort((a,b)=>a.u<=0&&b.u<=0?a.id-b.id:a.o-b.o).forEach(a=>alto(D,a.x,a.y,a.z*TA,a.u>.02?{i:a.id,fila:1,mira:a.m,gira:gi}:{i:a.id,frente:Math.abs(a.x-960)<300?1:0,gira:gi})) } });
   // el borde de la ranura: acero gastado, y el dedo de latón de abajo
   D.l(rr(110,58,1700,882,40),30,'#15131b'); D.l(rr(110,58,1700,882,40),18,'#4a4854'); D.brillo('M156 52H1764','#ffffff',.22,4); D.brillo('M300 948H820M980 948H1180M1500 948H1560','#c79a4a',.5,4); D.brillo('M430 46l60 8M1240 44l90 10M1700 950l-70 -8','#ffffff',.3,3);
   if(!window.NEGRO){ C.save(); const g=C.createRadialGradient(960,500,700,960,500,1160); g.addColorStop(0,'rgba(3,2,6,0)'); g.addColorStop(1,'rgba(3,2,6,.8)'); C.fillStyle=g; C.fillRect(V[0]-60,V[1]-60,V[2]+120,V[3]+120); C.restore() } o.post?.(D) };
@@ -342,7 +348,9 @@ const NG='#010103';
 // el borde del negro: una orilla que respira. L: puntos de una línea horizontal (y) entre x0 y x1
 const orilla=(x0,x1,y,am,sem=1,paso=60)=>{ let d=`M${x0} ${n1(y)}`,s=1; for(let x=x0+paso;x<=x1+1;x+=paso){ const i=(x-x0)/paso, q=am*(.35+.65*Math.abs(Math.sin(i*2.13+sem)))*(1+.18*Math.sin(tt*.7+i*1.7)); d+=`Q${n1(x-paso*.5)} ${n1(y+q*(i%2?1:-.35))} ${x} ${n1(y+am*.12*Math.sin(i+sem))}`; s=-s } return d };
 const JUL=()=>typeof PERFIL!=='undefined'&&PERFIL.julian?'julian':'robles';
-const linterna=(D,x,y,s,a,on=1)=>D.g(`translate(${n1(x)} ${n1(y)}) rotate(${n1(a)}) scale(${s})`,()=>{ D.v(rr(-60,-14,82,28,8),'#3f4a58',5,5,5); D.l('M-46 -13v26M-34 -13v26M-22 -13v26',3); D.v('M20 -15L46 -27V27L20 15z','#8d929c',5,4,4); D.f(el(46,0,7,26),on?'#fff6d0':'#4a4e58'); D.l(el(46,0,7,26),4); D.v(rr(-8,-19,16,8,3),'#c8423a',3,1,1) });
+// la linterna de don Julián es una sola en toda la historia: amarilla, como en linternaC5
+const LIN='#c9a02e', LINr='#6e5212';
+const linterna=(D,x,y,s,a,on=1)=>D.g(`translate(${n1(x)} ${n1(y)}) rotate(${n1(a)}) scale(${s})`,()=>{ D.v(rr(-60,-14,82,28,8),LIN,5,5,5); D.l('M-46 -13v26M-34 -13v26M-22 -13v26',3,LINr); D.v('M20 -15L46 -27V27L20 15z',LIN,5,4,4); D.f(el(46,0,7,26),on?'#fff6d6':'#4a4e58'); D.l(el(46,0,7,26),4); D.v(rr(-8,-19,16,8,3),'#b03a2e',3,1,1) });
 const felpudoP=(D,x0,y0,x1,y1,m=40)=>{ const h=y1-y0; D.v(`M${x0+m} ${y0}H${x1-m}L${x1} ${y1}H${x0}z`,'#8a6438',6,10,8); D.l(`M${x0+m*.8+16} ${y0+h*.16}H${x1-m*.8-16}L${x1-22} ${y1-h*.14}H${x0+22}z`,3.4,'#4a3220'); const r=azar(4); let d=''; for(let i=0;i<60;i++){ const x=x0+30+r()*(x1-x0-60),y=y0+8+r()*(h-16); d+=`M${n1(x)} ${n1(y)}l3 -8` } D.l(d,2,'#5a4028'); D.g(`translate(${(x0+x1)/2} ${y0+h*.7}) scale(1 ${Math.min(1,h/110)})`,()=>D.t(0,0,(x1-x0)*.125,'BIENVENIDOS','#2a1a10',0,`text-anchor="middle" textLength="${(x1-x0)*.72}"`)); let e=''; for(let x=x0+6;x<x1;x+=16)e+=`M${x} ${y1}v9`; D.l(e,3,'#5a4028') };
 // (1) desde dentro del cristal. Perspectiva con fuga en (960,400). Los pasos: y 868, 790, 734 (el tercero) · bordillo y 640 · farola x 1390 · banco x 1150–1330
 const VY=400, px=(x,y,y0=1080)=>960+(x-960)*(y-VY)/(y0-VY);
@@ -398,7 +406,7 @@ const aceLado=o=>{ const ng=Kc(o.negra??1), XN=li(2200,o.xn??1290,ng), J=o.julia
       rellena(-140,898,2060,1240,[[0,'#8a8690'],[1,'#5f5c6a']]); D.l('M-140 898H2060',8); D.f(RC(-140,960,2060,1240),'#4a4656'); D.l('M-140 960H2060',5); for(let x=-90;x<2060;x+=285)D.l(`M${x} 898l-26 62v240`,5,'#3a3644'); D.brillo('M520 926h170M800 938h110M1030 924h150','#dfeaf6',.4,6); D.v('M186 898V880H454V898z','#8a6438',6,6,4); let e=''; for(let x=192;x<452;x+=12)e+=`M${x} 880v-9`; D.l(e,3.4,'#5a4028') });
       D.v(RC(84,170,104,892),'#a9c4cc',5,4,0); D.brillo(RC(88,180,94,880),'#ffffff',.5); D.v(RC(104,470,128,620),LAT,5,4,4);
       if(J!=null){ const u=c01(J),x=li(330,XN+130,u),f=u*17; D.clip(borde(0)+`L-300 1300V-200z`,()=>G(D,q,x,898,S,{perfil:1,...POSE.andar(f),m1:[74,-128],mano1:'puno',m2:[-20,-110],obj1:D=>linterna(D,10,0,.8,-8),objGira:1,cab:-2},o.quienJ)); }
-      if(L!=null){ const u=1-Math.pow(1-c01(L),1.8),x=li(XN-10,492,u),y=884; D.clip(borde(0)+`L-300 1300V-200z`,()=>{ sombra(D,x,902,70,9,.5); D.g(`translate(${n1(x)} ${n1(y-6)}) scale(1.25)`,()=>{ const a=-u*900; D.v(rr(-58,-15,80,30,8),'#3f4a58',5,4,5); const b=((a%60)+60)%60; for(let i=0;i<3;i++){ const yy=-15+((b/60*30+i*10)%30); D.l(`M-52 ${n1(yy)}h70`,2.2,'#26303c') } D.v('M20 -16L46 -29V29L20 16z','#8d929c',5,4,4); D.f(el(46,0,8,28),'#fff6d0'); D.l(el(46,0,8,28),4) }) }) }
+      if(L!=null){ const u=1-Math.pow(1-c01(L),1.8),x=li(XN-10,492,u),y=884; D.clip(borde(0)+`L-300 1300V-200z`,()=>{ sombra(D,x,902,70,9,.5); D.g(`translate(${n1(x)} ${n1(y-6)}) scale(1.25)`,()=>{ const a=-u*900; D.v(rr(-58,-15,80,30,8),LIN,5,4,5); const b=((a%60)+60)%60; for(let i=0;i<3;i++){ const yy=-15+((b/60*30+i*10)%30); D.l(`M-52 ${n1(yy)}h70`,2.2,LINr) } D.v('M20 -16L46 -29V29L20 16z',LIN,5,4,4); D.f(el(46,0,8,28),'#fff6d6'); D.l(el(46,0,8,28),4) }) }) }
     },{ vela:J!=null&&J<1?[[li(330,XN+130,c01(J))+60,560,1]]:[[960,760,.0]], aire:[[340,560,.7,1.1],...(L!=null?[[li(XN-10,492,1-Math.pow(1-c01(L),1.8))+60,820,1,.8]]:[]),[Math.min(XN-240,1050),700,.6,.9]], r:640, neg:.86, fun:()=>luz([[0,'#fff6dc'],[.5,'#b89a94'],[1,'#3a3050']],600,560,1300),
       post:D=>{ if(J!=null&&J<.98&&!window.NEGRO){ const x=li(330,XN+130,c01(J))+235,y=594; if(x<XN)velo([[x,y-10],[XN+14,y-10-(XN-x)*.24],[XN+14,y+20+(XN-x)*.34],[x,y+24]],x,0,XN,0,'#fff0c0',.62,.5) } if(L!=null&&!window.NEGRO){ const u=1-Math.pow(1-c01(L),1.8),x=li(XN-10,492,u)+62; velo([[x,866],[Math.min(XN+14,x+560),780],[Math.min(XN+14,x+560),930],[x,898]],x,0,x+560,0,'#fff0c0',.6,x+560>XN?.25:0) }
         if(ng>0){ if(!window.NEGRO){ C.fillStyle=grad(XN-150,0,XN+6,0,[[0,NG,0],[.7,NG,.5],[1,NG,1]]); C.fillRect(XN-150,-200,160,1500) } D.f(borde(0)+'L2300 1300V-200z',NG) } } }) };
@@ -428,7 +436,7 @@ const hojaE=(D,k)=>{ // la puerta de barra. Bisagra a la izquierda; se abre haci
   const w=k<.03?228:228*Math.cos(k*1.25),h=k<.03?0:16*Math.sin(k*1.25),X=u=>846+w*u,Y=(v,u)=>li(310,770,v)+(v<.5?h*u*(1-2*v):-h*1.6*u*(2*v-1)); const L=(u0,v0,u1,v1)=>`M${n1(X(u0))} ${n1(Y(v0,u0))}L${n1(X(u1))} ${n1(Y(v1,u1))}`; D.l(L(.12,.06,.88,.06)+L(.88,.06,.88,.42)+L(.88,.42,.12,.42)+L(.12,.42,.12,.06),3.4,'#3a4a54'); D.p(`M${n1(X(.12))} ${n1(Y(.9,.12))}L${n1(X(.88))} ${n1(Y(.9,.88))}V${n1(Y(.985,.88))}L${n1(X(.12))} ${n1(Y(.985,.12))}z`,'#8d8a92',3);
   return {X,Y} };
 const barraE=(D,F,l=0)=>{ const u=F.X, y=v=>F.Y(.56,v)-l*16; D.l(`M${n1(u(.08))} ${n1(y(.08))}L${n1(u(.92))} ${n1(y(.92))}`,21); D.l(`M${n1(u(.08))} ${n1(y(.08))}L${n1(u(.92))} ${n1(y(.92))}`,13,'#c8423a'); D.brillo(`M${n1(u(.14))} ${n1(y(.14)-4)}L${n1(u(.86))} ${n1(y(.86)-4)}`,'#ffd9c0',.5,3); for(const v of[.08,.92])D.v(RC(u(v)-8,F.Y(.56,v)-20,u(v)+8,F.Y(.56,v)+20),'#3b434d',4,3,3) };
-window.emergencia5=(o={})=>{ const T=o.teo!=null?c01(o.teo):null, cl=o.clavada, n0=o.butacas??5, tr=(a,b)=>T==null?0:sv2(c01((T-a)/(b-a)));
+window.emergencia5=(o={})=>{ const T=o.teo!=null?c01(o.teo):null, n0=o.butacas??5, tr=(a,b)=>T==null?0:sv2(c01((T-a)/(b-a)));
   // tiempos de Teo: anda 0–.3 · aparta .3–.72 · levanta la barra .72–.78 · abre y sale .78–.9 · la puerta se cierra sola .9–.97
   const quit=T==null?0:c01((T-.32)/.4)*5, bar=tr(.72,.78), abre=T==null?Kc(o.abre):T>.985?0:tr(.78,.84)*(1-tr(.9,.97)), sale=tr(.82,.9); const H=o.hora??'vela';
   escena({...o,hora:H},D=>{ fijo('emeF',pasilloF); D.v(RC(826,290,1094,772),'#3b2230',7,10,8); const F=hojaE(D,abre);
@@ -438,7 +446,7 @@ window.emergencia5=(o={})=>{ const T=o.teo!=null?c01(o.teo):null, cl=o.clavada, 
       const teoA=(X,Y,s,ex,k)=>G(D,'teo',X,Y,s,{esp:1,descalzo:1,sonambulo:1,vela:1,...ex},o.quienT);
       if(T!=null&&sale>0&&sale<1)D.clip(RC(846,310,1074,770),()=>{ const s=li(s1,.98,sale); Al(1-sale*sale,()=>teoA(960,li(772,742,sale),s,{paso:sale*9,vela:0})) });
       if(T==null||T<.78||T>.9||1)barraE(D,F,bar*(T!=null&&T<.8?1:0));
-      const B=i=>{ const [x,y,g,v,s,k]=cB(i); butaca5(D,x,y,s*1.02,{v,g,arr:1,som:k>.9,pliega:1,num:118+i*9,cinta:i===2}); if(k<.05)for(const [a,b] of[[-44,-146],[44,-146],[-42,-64],[42,-64]]){ const r=g*Math.PI/180,q=s*1.02,X=x+(a*Math.cos(r)-b*Math.sin(r))*q,Y=y+(a*Math.sin(r)+b*Math.cos(r))*q; D.k(X,Y,5.4,5.4,cl||o.brillan?'#f4f1ff':'#a7a0b2',2.4); D.l(el(X,Y,5.4,5.4),2.4); if(cl||o.brillan){ const t=.5+.5*Math.sin(tt*2.4+a+i*1.9); if(!window.NEGRO&&t>.55)D.brillo(`M${n1(X-13*t)} ${n1(Y)}H${n1(X+13*t)}M${n1(X)} ${n1(Y-13*t)}V${n1(Y+13*t)}`,'#ffffff',.95,2.6) } } };
+      const B=i=>{ const [x,y,g,v,s,k]=cB(i); butaca5(D,x,y,s*1.02,{v,g,arr:1,som:k>.9,pliega:1,num:118+i*9,cinta:i===2}); if(k<.05)for(const [a,b] of[[-44,-146],[44,-146],[-42,-64],[42,-64]]){ const r=g*Math.PI/180,q=s*1.02,X=x+(a*Math.cos(r)-b*Math.sin(r))*q,Y=y+(a*Math.sin(r)+b*Math.cos(r))*q; D.k(X,Y,5.4,5.4,o.brillan?'#f4f1ff':'#a7a0b2',2.4); D.l(el(X,Y,5.4,5.4),2.4); if(o.brillan){ const t=.5+.5*Math.sin(tt*2.4+a+i*1.9); if(!window.NEGRO&&t>.55)D.brillo(`M${n1(X-13*t)} ${n1(Y)}H${n1(X+13*t)}M${n1(X)} ${n1(Y-13*t)}V${n1(Y+13*t)}`,'#ffffff',.95,2.6) } } };
       if(T==null){ for(const i of[0,1,2,3,4])if(i<n0)B(i) } else for(const i of[4,3,2,1,0])if(cB(i)[5]<=0||cB(i)[5]>=1)B(i); 
       if(o.cuaderno){ D.brillo(el(962,858,120,16),NEG,.4); D.g('translate(960 846) rotate(-7)',()=>{ D.v('M-96 12L-74 -36H4L0 14z',CRE,5,3,4); D.v('M96 12L82 -36H4L0 14z','#f6efdc',5,3,4); D.l('M-66 -24h56M-70 -12h60M-76 0h58M18 -24h50M18 -12h34',3,'#6a5f70'); D.l('M-100 16Q-50 20 0 18Q50 20 100 16',6,'#2a2f3c'); D.v('M64 -4l54 -22l5 8l-52 26l-12 2z','#e8b83a',3.4,2,2) }) }
       // Teo por el pasillo: primero anda, luego va y viene con cada butaca
@@ -467,7 +475,7 @@ window.lateral5=(o={})=>{ const ab=Kc(o.abre), al=Kc(o.altavoz), tb=Kc(o.tabla),
       if(!o.sinTablas){ tab(752,-3,1); tab(592,4,2); const y=420; if(tb<.7){ const k=tb/.7,d=k*46*(1+.06*Math.sin(tt*31)*k); const p=(s)=>`M404 ${y-24*s}Q520 ${n1(y-24*s-d*.1)} 612 ${n1(y-24*s-d)}Q710 ${n1(y-24*s-d*.1)} 836 ${y-24*s}`; D.v(`${p(1)}L836 ${y+24}Q710 ${n1(y+24-d*.1)} 612 ${n1(y+24-d)}Q520 ${n1(y+24-d*.1)} 404 ${y+24}z`,'#b98654',5.4,6,6); D.l(`M430 ${y-8}Q520 ${n1(y-8-d*.1)} 612 ${n1(y-8-d)}M650 ${n1(y+6-d*.8)}Q710 ${n1(y+6-d*.1)} 806 ${y+6}`,2.4,'#6d4524'); if(k>.35){ const q=(k-.35)/.65; D.l(`M606 ${n1(y-24-d)}l${n1(8*q)} ${n1(20*q)}l-12 ${n1(8*q)}l${n1(12*q)} ${n1(14*q)}M620 ${n1(y-20-d)}l-5 ${n1(16*q)}`,3.4) } for(const x of[424,446,794,816])D.v(el(x,y+(x%4?-8:9),5,5),'#a39cab',2.6,2,2) }
         else { const k=(tb-.7)/.3, cae=k*k, half=(m)=>{ const x=m<0?404:836; D.g(`translate(${n1((m<0?-1:1)*(k*120+(m>0?al*0:0)))} ${n1(cae*(m<0?500:486)-Math.sin(Math.min(1,k*1.6)*3.14)*60)}) rotate(${n1(m*(k*(m<0?82:-68)))} ${x-m*100} ${y})`,()=>{ D.v(m<0?`M404 ${y-24}H596l22 8l-16 10l26 8l-20 12l12 10H404z`:`M836 ${y-24}H640l-16 12l20 6l-28 12l22 8l-10 10H836z`,'#b98654',5.4,6,6); vetas(D,m<0?410:660,y-20,m<0?590:830,y+20,'#b98654',5); for(const q of m<0?[424,446]:[794,816])D.v(el(q,y,5,5),'#a39cab',2.6,2,2) }) }; half(-1); half(1); const r=azar(6); if(k<1)for(let i=0;i<16;i++){ const a=r()*6.28,v=80+r()*260; D.g(`translate(${n1(612+Math.cos(a)*v*k)} ${n1(400+Math.sin(a)*v*k+300*k*k)}) rotate(${n1(r()*360+k*500)})`,()=>D.p('M-12 -2L10 -4L13 2L-10 3z','#d8a870',2.4)) } } }
       if(o.reloj!==0)relojR5(D,612,160,54,...(o.reloj??[6,0]));
-      const X=AX+(em&&al<.98&&al>0?Math.sin(tt*9)*1.6:0); if(em){ const Q=o.quien??['bruno','marta','hugo','noa','dani','teo'], P=[[72,944,14],[138,962,12],[206,948,15],[272,966,12],[338,950,14],[404,968,13]]; P.map((p,i)=>[p,Q[i],i]).filter(a=>a[1]).sort((a,b)=>a[0][1]-b[0][1]).forEach(([[dx,y,t],q,i])=>{ const f=tt*2.2+i*1.7,k=.5+.5*Math.sin(f); const s=SL,x=X+162+dx; G(D,q,x,y,s,{perfil:1,cad:[-10,-84-2*k],tor:-t-3*k,cab:t*.4,p1:[26+6*k,0,-4],p2:[56-6*k,0,0],m1:[-34,-70],m2:[34,-104],mano1:'plana',mano2:'puno',lid:q==='hugo'?.05:.5,susto:q==='hugo'?0:0,boca:q==='hugo'?undefined:'seria',sudor:q==='hugo'?0:1},typeof em==='object'?em[q]:undefined) }); }
+      const X=AX+(em&&al<.98&&al>0?Math.sin(tt*9)*1.6:0); if(em){ const Q=o.quien??['bruno','marta','hugo','noa','dani','teo'], P=[[72,944,14],[138,962,12],[206,948,15],[272,966,12],[338,950,14],[404,968,13]]; P.map((p,i)=>[p,Q[i],i]).filter(a=>a[1]).sort((a,b)=>a[0][1]-b[0][1]).forEach(([[dx,y,t],q,i])=>{ const f=tt*2.2+i*1.7,k=.5+.5*Math.sin(f); const s=SL,cb=Math.min(1,(1735-X)/404),x=X+162+dx*cb; G(D,q,x,y+(i%2?14:-52)*Math.min(1,(1-cb)*3.4),s,{perfil:1,cad:[-10,-84-2*k],tor:-t-3*k,cab:t*.4,p1:[26+6*k,0,-4],p2:[56-6*k,0,0],m1:[-34,-70],m2:[34,-104],mano1:'plana',mano2:'puno',lid:q==='hugo'?.05:.5,susto:q==='hugo'?0:0,boca:q==='hugo'?undefined:'seria',sudor:q==='hugo'?0:1},typeof em==='object'?em[q]:undefined) }); }
       if(o.altavozNo!==1)altavozD(D,X,LY5+22,1,o.vibra); if(al>0&&al<1)for(const q of[-1,1])D.brillo(`M${n1(X+q*150)} ${LY5+22}H1610`,'#c8a07a',.35,4)
     },{ a:.13, r:640, vela:em?[[1180,900,1,1.2],[1600,560,.7,1.1]]:[[al>.5?1260:900,930,1,1.25]], aire:[[640,480,.8,1.1]], verde:[860,300,1], rV:1250, fun:()=>luz([[0,'#fff0d0'],[.4,'#c09a8c'],[1,'#33263f']],960,440,1300),
       delante:D=>{ if(!o.velas&&H==='vela'&&!em&&o.velaS!==0){ const x=al>.5?1260:900; sombra(D,x+4,1022,34,8); velaC5(D,x,1020,1.05,{k:.3}) } } }) };
@@ -493,8 +501,8 @@ const telaD=(D,k)=>{ // la pantalla por detrás, en escorzo a la izquierda: bast
   D.v(`M250 ${TY+58}V560H430V${TY+36}z`,'#3a2c2a',6,12,8); D.v('M236 420H444L412 556H268z','#59636f',6,9,8); D.p('M256 432H424L402 540H278z','#26222e',4); for(const x of[298,340,382])D.l(`M${x} 432V540`,3,'#59636f'); D.v(el(340,690,70,70),'#26222e',5.4,-7,-7); D.v(el(340,690,26,26),'#6a6070',4.4,5,5); D.v(el(340,TY-60,58,58),'#26222e',5.4,-7,-7); D.v(el(340,TY-60,20,20),'#6a6070',4.4,5,5) };
 const huelloD=(D,d)=>{ // lo mismo que hay detrás de la puerta: el almacén a oscuras, o negro
   return d==='almacen'?almD:d };
-window.trastienda5=(o={})=>{ const df=Kc(o.disfraz), H=o.hora??'vela', E={barric:o.barric??12*df,hora5:Array.isArray(o.reloj)?o.reloj:[11,50],abre:o.abre??0,detras:huelloD(0,o.detras)??'negro',comba:o.comba??0};
-  if(o.cam==='puertas'&&df>=1)return sala5({...o,...E,cam:'puertas',hora:H});
+window.trastienda5=(o={})=>{ const df=Kc(o.disfraz), H=o.hora??'vela', E={barric:df>0?o.barric??12*df:0,hora5:Array.isArray(o.reloj)?o.reloj:[11,50],abre:o.abre??0,detras:huelloD(0,o.detras)??'negro',comba:o.comba??0};
+  if(o.cam==='puertas'&&df>=1)return sala5({...o,...E,cam:'puertas',hora:H,muro:o.muro??(o.detras==='vestibulo'?undefined:'ladrillo')}); // con el vestíbulo detrás son las de verdad, las de la sala
   const cer=o.cam==='puertas'; // el plano cerrado sin acabar de disfrazar: las mismas puertas en el mismo sitio (960,904 a 1.6), y la pared pelada
   const k=cer?1.6/TS:1, pinta=()=>escena({...o,hora:H,velas:o.velas&&cer?o.velas.map(([x,y,...r])=>[(x-960)/k+TX,(y-904)/k+TY,...r]):o.velas},D=>{ fijo('trasF',trasF); if(df>.02)Al(df*4,()=>{ const p=(x,z)=>{ const s=900/(900-z); return `${n1(TX+x*TS*s)} ${n1(300+(TY-300)*s)}` }, q=(a,b,c,d)=>`M${p(a,c)}L${p(b,c)}L${p(b,d)}L${p(a,d)}z`; D.p(q(-190,190,0,330),'#8f2c38',5); D.l(q(-172,172,6,326),4,DOR); for(let i=0;i<3;i++){ const a=14+i*104,m=a+50,b=a+100; D.l(`M${p(0,a)}L${p(110,m)}L${p(0,b)}L${p(-110,m)}z`,4,DOR); D.brillo(`M${p(0,a+30)}L${p(44,m)}L${p(0,b-30)}L${p(-44,m)}z`,DOR,.5) } }); telaD(D,Kc(o.tela)*(1+.05*Math.sin(tt*17)*Kc(o.tela)));
       puertasR5(D,TX,TY,TS,{...E,barra:o.barra??0,brillan:o.brillan,...(o.reloj!==0&&(o.reloj||df>.02)?{reloj:E.hora5}:{})}); const nq=o.quitadas??0; if(nq)[[800,968,-6,'frente'],[1440,972,8,'espalda'],[700,1000,12,'espalda'],[1556,1010,-9,'frente'],[800,1050,-86,'frente'],[1452,1062,84,'frente'],[590,1034,-14,'frente'],[1670,1044,12,'espalda'],[640,1104,5,'espalda'],[1600,1112,-6,'frente'],[500,1120,-18,'frente'],[1760,1120,16,'espalda']].forEach(([x,y,g,v],i)=>{ const q=sv2(c01(nq-i)); if(q>0)Al(q*3,()=>butaca5(D,li(TX+(x-TX)*.7,x,q),y-(1-q)*40,TS*1.06,{v,g,arr:1,som:1,num:112+((11-i)*7)%40})) });

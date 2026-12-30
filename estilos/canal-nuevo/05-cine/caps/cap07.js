@@ -15,7 +15,7 @@ capitulo(7, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(0,'y presume de no',-.05); P(t,()=>c07_cara(E,'bruno',{lid:.35,ceja:3,sonrie:1,mx:-.3,my:-.15,gira:-3+Math.sin((tt-t)*5)*2,br:[[100,46],aBr('bruno',960,1240,3.3,990,770,1,46)],mano2:'senala'}),[430,200,1060],[480,230,960]); S(t+.5,'golpecito',{g:.5}); S(t+1.1,'pop',{g:.3}) }
   { const t=en(0,'Usa el cable del',-.05); P(t,()=>c07_digital(E,t),[880,350,1000],[820,330,1080]); S(t+.3,'roce',{dur:.4,g:.7}); S(t+.95,'chof',{g:.5}) }
   { const t=en(0,'Le da siete vueltas',-.05), z=en(0,'y hace siete nudos',-.05), L=z-t; P(t,()=>c07_vueltas(K,t,c01((tt-t)/(L-.1))),[60,400,1060],[130,440,920]); for(let i=0;i<5;i++)S(t+.1+i*(L-.2)/5,'roce',{dur:.25,g:.6});
-    const y=en(0,'y tira de cada uno',-.05); P(z,()=>nudosC5({n:Math.ceil(7*c01((tt-z)/(y-z-.2)))}),[330,30,1240],[380,310,1120]); for(let i=0;i<4;i++)S(z+.1+i*(y-z-.2)/4,'crujido',{dur:.12,g:.6});
+    const y=en(0,'y tira de cada uno',-.05); P(z,()=>nudosC5({teo:1,n:Math.ceil(7*c01((tt-z)/(y-z-.2)))}),[330,30,1240],[380,310,1120]); for(let i=0;i<4;i++)S(z+.1+i*(y-z-.2)/4,'crujido',{dur:.12,g:.6});
     P(y,()=>c07_pie(E,y),[330,330,1240],[400,370,1120]); S(y+.35,'crujido',{dur:.35,g:.8}); S(y+1.05,'crujido',{dur:.35,g:.8}); S(y+1.75,'crujido',{dur:.35,g:.6}) }
   { const t=en(0,'Teo pide que',-.05); P(t,()=>c07_gafas(E,t),[430,170,1060],[490,210,940]); S(t+1.05,'golpecito',{g:.5}); S(t+1.5,'pop',{g:.3}) }
   { const t=en(0,'Luego pide su',-.05); P(t,()=>K({teo:{my:.8,lid:.35,gira:3},cuad:sv(t+.5,t+1),llama:.9}),[260,560,620],[300,600,540]); S(t+1,'papel',{g:.7}); S(t+1.5,'golpecito',{g:.3}) }

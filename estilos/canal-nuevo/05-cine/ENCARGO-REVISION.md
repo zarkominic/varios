@@ -43,3 +43,8 @@ Arregla hasta que no te quede nada que tú mismo señalarías. Al acabar: `--bar
 
 ## Qué devuelves (corto)
 Por capítulo: planos y efectos por minuto (antes → después); lo arreglado, una línea por plano; fallos de dibujos comunes (función, qué pasa, en qué plano se ve); lo que no te convence y no has podido arreglar.
+
+## Apaños que ya sobran (los dibujos están arreglados)
+- **1:** línea 6, el degradado negro sobre la ventana de la taquilla (ahora oscurece de más: quítalo) y línea 131 (Dani puede volver de `post` a `gente`). **4:** línea 35 `barric:0`; línea 76 `y:1700,s:4.4,manoY:830`. **9:** 82–84, el párpado pintado: usa `guino:1|2`. **10:** `c10_tapa`. **18:** los clics dentro del almacén pueden verse con `encendC5({fondo:'almacen'})`.
+- `amb` por encima de 1 en `corteA` no hace nada: para aclarar un sitio, `lam`.
+- **17:** `c17_frio` es nueva (blanco frío) y `PU` lleva `muro:'papel'` hasta que se descubre el ladrillo: mira que en «Pero este cine tiene dos» sí salga el ladrillo.
