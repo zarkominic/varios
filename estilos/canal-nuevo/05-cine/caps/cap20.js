@@ -71,7 +71,7 @@ capitulo(20, m=>{ const {P,E,en,tras,ini,fin,S,R,FIN}=m;
 });
 // ── lo de este capítulo ──
 // los dedos de verdad asoman por el borde de abajo en los últimos segundos. 0 = no asoma nada
-const c20_DEDOS=.24;
+const c20_DEDOS=0;
 const c20_D=()=>{ const D=Pintor('color'); D.gros=.6; return D };
 const c20_tv=()=>1+.05*sn(5.3)+.04*sn(11.7);
 const c20_azul=(x,y,r=1200)=>{ const k=c20_tv(); luz([[0,'#dce8ff'],[.32,'#8aa4e0'],[.7,'#3a4a82'],[1,'#161c3c']],x,y,r*k); halo(x,y,r*.6,'120,170,255',.3*k) };

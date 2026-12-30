@@ -9,3 +9,4 @@
 - `trastienda5({cam:'puertas',disfraz:1})`: pared de la sala en vez de ladrillo al abrirse la luz.
 - `entradaC5` en `negro`: el texto se lee entero. `animo:'llora'` en `negro`: lágrimas como barras negras.
 - `corteA` hora 'verde': muy oscuro.
+- `enchufeC5({donde:'piso'})`: enchufe negro; en `piso5` es blanco. Blanco los dos.
