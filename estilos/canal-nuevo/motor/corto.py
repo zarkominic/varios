@@ -43,6 +43,7 @@ for a, b in zip(bordes, bordes[1:]):
 print('tapados', ini, fin)
 cortes = [0]
 for i in range(1, N):
+    if any(a < i <= a + g for a, g in ini.items()) or any(b - g <= i < b for b, g in fin.items()): continue
     v = np.median(d[max(1, i - 6):i + 7])
     if (i in juntas or (d[i] > 11 and d[i] > 3.2 * v + 2) or (dh[i] > .32 and d[i] > 5)) and i - cortes[-1] >= 8: cortes.append(i)
 planos = list(zip(cortes, cortes[1:] + [N])); xs = []
