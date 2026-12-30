@@ -3,10 +3,10 @@
 Sin spoiler (el usuario, 30/12/2026): ni el título, ni la descripción, ni los capítulos, ni las miniaturas cuentan que el vecino no es él.
 
 ## Títulos
-- ES: `Saqué a mi vecino del búnker y algo sigue llamando (16 días)`
-- ES, alternativa B: `Algo llama cada noche debajo de mi búnker (16 días)`
-- EN: `I Got My Neighbor Out. Something Is Still Knocking (16 Days)`
-- EN, alternativa B: `Something Knocks Under My Bunker Every Night (16 Days)`
+- ES: `Saqué a mi vecino del búnker y algo sigue llamando (Parte 2)`
+- ES, alternativa B: `Algo llama cada noche debajo de mi búnker (Parte 2)`
+- EN: `I Got My Neighbor Out. Something Is Still Knocking (Part 2)`
+- EN, alternativa B: `Something Knocks Under My Bunker Every Night (Part 2)`
 
 ## Miniaturas
 A y B (caras) y C (el sitio entero, 30/12/2026, tras ver las estadísticas: `pr-portada-c.html`). La que vale desde el 30/12/2026 es la G (`miniaturas/`, ilustración de Gemini y letras nuestras).

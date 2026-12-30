@@ -7,6 +7,7 @@ T={'bunker':('14 DÍAS','EN UN BÚNKER','14 DAYS','IN A BUNKER',N,56,34,640,None
    'zombis':('30 DÍAS','MORDIDO','30 DAYS','BITTEN',R,56,34,600,None),
    'hotel':('30 DÍAS','CON ALIENS','30 DAYS','WITH ALIENS',R,56,24,570,None),
    'bunker2':('16 DÍAS','¿QUIÉN LLAMA?','16 DAYS',"WHO'S THERE?",R,56,34,600,None)}
+PARTE={'bunker2':2}
 B={'hotel':'aliens'}
 Z={'hotel':(170,76,1310,717)}  # encuadre más cerrado
 def ajusta(t,w,mx):
@@ -25,4 +26,7 @@ for k,(a,b,c,d,col,x,y,w,xb) in T.items():
         f2=ajusta(t2,an-44,150); q2=D.textbbox((0,0),t2,font=f2); h=q2[3]-q2[1]+40; tw=q2[2]-q2[0]+44
         D.rectangle((x0-9,yb-9,x0+tw+9,yb+h+9),fill=(13,10,18)); D.rectangle((x0,yb,x0+tw,yb+h),fill=col)
         D.text((x0+22-q2[0],yb+20-q2[1]),t2,font=f2,fill='white')
+        if k in PARTE:   # segunda parte: etiqueta arriba a la derecha (abajo YouTube pone la duración)
+            t=('PART ' if suf else 'PARTE ')+str(PARTE[k]); f3=ImageFont.truetype(F,104); q3=D.textbbox((0,0),t,font=f3); w3,h3=q3[2]-q3[0]+56,q3[3]-q3[1]+44; x3,y3=1920-44-w3,44
+            D.rectangle((x3-9,y3-9,x3+w3+9,y3+h3+9),fill=(13,10,18)); D.rectangle((x3,y3,x3+w3,y3+h3),fill=(255,205,40)); D.text((x3+28-q3[0],y3+22-q3[1]),t,font=f3,fill=(13,10,18))
         o.save(f'{sys.argv[1]}/{k}-miniatura-G{suf}.jpg',quality=92,subsampling=0)
