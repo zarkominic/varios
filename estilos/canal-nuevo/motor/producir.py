@@ -27,7 +27,9 @@ def montaje():
     json.dump(M, open(B + '/montaje.json', 'w')); print(sum(len(m['son']) for m in M), 'sonidos,', sum(len(m['planos']) for m in M), 'planos', [a for m in M for a in m['avisos']])
 def efectos(): os.makedirs(B + '/ef', exist_ok=True); print(sh(sys.executable, 'sonido.py', B + '/montaje.json', B + '/ef', B + '/efectos.wav')[-900:])
 def musica(): os.makedirs(B + '/mus', exist_ok=True); print(sh(sys.executable, 'musica.py', D + '/musica.json', D + '/guion.json', B + '/linea.json', B + '/mus', B + '/musica.wav', B + '/montaje.json'))
-def audio(): print(sh('bash', 'herramientas/montar-largo.sh', B, B + '/audio', cwd=RAIZ + '/atomo', env={**os.environ, 'PRINCIPAL': 'es', 'SOLO_AUDIO': '1', 'SONIDO': 'G', 'PYTHON': sys.executable}))
+def audio():   # antes de mezclar, la voz sin subidas de tono (el usuario, 30/12/2026); si alguna frase sigue aguda, no se mezcla
+    for x in ([], ['--mide']): print(sh('bash', 'herramientas/nivelar-tono.sh', B, *x, cwd=RAIZ + '/atomo'))
+    print(sh('bash', 'herramientas/montar-largo.sh', B, B + '/audio', cwd=RAIZ + '/atomo', env={**os.environ, 'PRINCIPAL': 'es', 'SOLO_AUDIO': '1', 'SONIDO': 'G', 'PYTHON': sys.executable}))
 def trozos():
     T = []
     for n, e in enumerate(E):
