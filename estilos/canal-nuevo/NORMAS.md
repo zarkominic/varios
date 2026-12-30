@@ -79,3 +79,5 @@
 - Copia para el chat con `motor/comprimir.py`: CRF 33,6 → 940 kb/s, 398,6 MB. Con agentes trabajando a la vez.
 - Las dos pistas, a −14,0 LUFS; picos de −2,6 dB (es) y −2,8 dB (en).
 - El plano final se sostiene hasta el final con `m.FIN`, nunca con una hora escrita a mano: con los tiempos reales, el vídeo acababa 5 s en negro.
+
+- **Protagonistas jóvenes** (el usuario, 30/12/2026, al rechazar a una proyeccionista de 62 años y a un jubilado de 68: «no me gusta, pon personajes jovenes»): de 18 a 25 años, y la historia se piensa para esa edad, no solo se cambia el número.
