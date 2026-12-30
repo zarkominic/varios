@@ -36,6 +36,7 @@ Arregla hasta que no te quede nada que tú mismo señalarías. Al acabar: `--bar
 - **6:** el corte del edificio de noche, muy oscuro. **7:** la mano de Bruno y el mechero; la butaca 37 repetida al fondo. **8:** la palma de Bruno, demasiado clara; hacia dónde miran los altos frente al corte que sigue; los rótulos TRÍPODE y A MANO.
 - **10:** plano 47 (la palma de Noa); quién enciende la vela si todos van de la mano. **11:** planos 5, 33 y 35, muy justos.
 - **16–17:** demasiados planos; la mano grande con la manga, casi sin fondo; la vela que rueda, pequeña; por dónde corre Bruno.
+- **15:** 57 s la negrura que se ríe (en movimiento); 103,6 s la mano tapa la llama. **18:** 106,8 s el ojo que se llena de agua; el final a oscuras, corto. **15 y 18** van a 28–29 planos por minuto: demasiado.
 - **19:** plano 47 (las manos parecen un apretón), 54 (el abrazo). **20:** planos 17–20, lentos.
 
 ## Qué devuelves (corto)
