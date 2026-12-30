@@ -1,0 +1,101 @@
+"""Un Short vertical (1080×1920) cortado de un vídeo terminado del canal nuevo. No dibuja nada.
+
+    python3 estilos/canal-nuevo/motor/corto.py <video: bunker|zombis|hotel|bunker2|cine> <ini-fin[,ini-fin]> <salida sin extensión> [--x k=x,k=x] [--sin k,k] [--solo-hoja]
+
+Lee atomo/build/salida/<video>.mp4 (voz española), <video>-audio-en.mp3 y los dos .srt. Escribe <salida>.mp4,
+<salida>-en.m4a, <salida>-es.srt, <salida>-en.srt y <salida>-hoja.jpg (un fotograma por plano, con su número y su x).
+La imagen: el plano, recortado en cuadrado (el 56 % del ancho) donde está lo que cuenta, sobre el mismo plano ampliado y
+difuminado, como los de ASK Atom (elegido por el usuario el 12/11/2026). x va de 0 a 1120, en píxeles del vídeo.
+"""
+import os, re, shutil, subprocess, sys
+import numpy as np
+from PIL import Image, ImageDraw
+V, TR, SAL = sys.argv[1:4]; S = 'atomo/build/salida/'
+tr = [tuple(map(float, t.split('-'))) for t in TR.split(',')]; dur = sum(b - a for a, b in tr)
+fijas = dict((int(a), int(b)) for a, b in (p.split('=') for p in sys.argv[sys.argv.index('--x') + 1].split(','))) if '--x' in sys.argv else {}
+# --sin k,k: planos con las etiquetas de arriba (DÍA, cuentas) a la vista: el cuadrado empieza por debajo de ellas
+sin = set(map(int, sys.argv[sys.argv.index('--sin') + 1].split(','))) if '--sin' in sys.argv else set()
+vid = f'{S}{V}.mp4'; W, H, L = 320, 180, 1440
+
+def corre(c): r = subprocess.run(c, capture_output=True, text=True); assert r.returncode == 0, r.stderr[-1500:]; return r.stderr
+entra = [x for a, b in tr for x in ('-ss', f'{a:.3f}', '-t', f'{b-a:.3f}', '-i', vid)]
+n = len(tr); une = ''.join(f'[{i}:v]' for i in range(n)) + f'concat=n={n}:v=1:a=0'
+
+# 1. planos y recorte: el movimiento y el dibujo (bordes y color) dicen dónde mirar
+raw = subprocess.run(['ffmpeg', '-v', 'error', *entra, '-filter_complex', f'{une},scale={W}:{H}[v]', '-map', '[v]', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+F = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3).astype(np.float32); N = len(F); G = F.mean(3)
+h = np.array([np.concatenate([np.histogram(F[i, :, :, c], 24, (0, 256))[0] for c in range(3)]) for i in range(N)]) / (H * W * 3)
+d = np.r_[0, np.abs(np.diff(G, axis=0)).mean((1, 2))]; dh = np.r_[0, np.abs(np.diff(h, axis=0)).sum(1)]
+juntas = set(np.cumsum([round((b - a) * 24) for a, b in tr])[:-1].tolist())
+cortes = [0]
+for i in range(1, N):
+    v = np.median(d[max(1, i - 6):i + 7])
+    if (i in juntas or (d[i] > 11 and d[i] > 3.2 * v + 2) or (dh[i] > .32 and d[i] > 5)) and i - cortes[-1] >= 8: cortes.append(i)
+planos = list(zip(cortes, cortes[1:] + [N])); xs = []
+for k, (a, b) in enumerate(planos):
+    g = G[a:b]; m = np.abs(np.diff(g, axis=0)).mean(0) if b - a > 2 else np.zeros((H, W)); q = g[len(g) // 2]
+    e = np.abs(np.diff(q, axis=1, prepend=q[:, :1])) + np.abs(np.diff(q, axis=0, prepend=q[:1])); sat = np.ptp(F[(a + b) // 2], axis=2)
+    col = lambda z: z.sum(0) / (z.sum() + 1e-6)
+    p = .4 * col(np.minimum(m, 40)) + .35 * col(e * (q + 20)) + .25 * col(sat * (q + 20)); w = 180
+    s = np.convolve(p, np.ones(w), 'valid'); c = np.arange(len(s)); s = s * (1 - .16 * ((c - 70) / 70) ** 2)
+    xs.append(fijas.get(k, int(round(float(s.argmax()) * 8))))
+print(len(planos), 'planos', round(dur, 2), 's', ' '.join(f'{k}:{x}' for k, x in enumerate(xs)))
+
+# 2. la hoja: el plano entero con el cuadrado marcado
+cel = []
+for k, (a, b) in enumerate(planos):
+    im = Image.fromarray(F[(a + b) // 2].astype(np.uint8)).resize((480, 270)); D = ImageDraw.Draw(im); x = xs[k] * 480 / 2560
+    D.rectangle((x, 1, x + 269, 268) if k not in sin else (x + 20, 39, x + 250, 269), outline=(255, 220, 0), width=4); D.rectangle((0, 0, 150, 18), fill=0); D.text((4, 3), f'{k} x{xs[k]} {a/24:.1f}s {(b-a)/24:.1f}', fill='white'); cel.append(im)
+ho = Image.new('RGB', (480 * 5, 270 * ((len(cel) + 4) // 5)))
+for i, im in enumerate(cel): ho.paste(im, (480 * (i % 5), 270 * (i // 5)))
+ho.save(SAL + '-hoja.jpg', quality=88)
+if '--solo-hoja' in sys.argv: sys.exit()
+
+# 3. el sonido: cada idioma a −14 LUFS y −2 dBTP
+def pista(f, sal, vol=0., lim=False):
+    ent = [x for a, b in tr for x in ('-ss', f'{a:.3f}', '-t', f'{b-a:.3f}', '-i', f)]
+    fc = ''.join(f'[{i}:a]aresample=48000,afade=t=in:d=0.1,afade=t=out:st={b-a-(.35 if i==n-1 else .12):.3f}:d={0.35 if i==n-1 else 0.12}[a{i}];' for i, (a, b) in enumerate(tr))
+    fc += ''.join(f'[a{i}]' for i in range(n)) + f'concat=n={n}:v=0:a=1,volume={vol:.2f}dB' + (',aresample=192000,alimiter=limit=0.72:level=0,aresample=48000' if lim else '') + '[o]'
+    corre(['ffmpeg', '-y', '-v', 'error', *ent, '-filter_complex', fc, '-map', '[o]', '-c:a', 'pcm_s24le', sal])
+def mide(f):
+    e = corre(['ffmpeg', '-hide_banner', '-i', f, '-af', 'ebur128=peak=true', '-f', 'null', '-']).split('Summary:')[1]
+    return float(re.search(r'I:\s+(-?[\d.]+)', e)[1]), float(re.search(r'Peak:\s+(-?[\d.]+)', e)[1])
+for idi, f in (('es', vid), ('en', f'{S}{V}-audio-en.mp3')):
+    w = f'{SAL}-{idi}.wav'; pista(f, w); vol = -14 - mide(w)[0]
+    for _ in range(3): pista(f, w, vol, True); i, p = mide(w); vol += -14 - i
+    print(idi, i, 'LUFS', p, 'dBTP', '' if abs(i + 14) <= .5 and p <= -2 else 'MAL')
+
+# 4. la imagen
+def tramo_de(f):
+    for a, b in tr:
+        q = round((b - a) * 24)
+        if f < q: return a + f / 24
+        f -= q
+tmp = SAL + '-t'; os.makedirs(tmp, exist_ok=True)
+def plano(k):
+    (a, b), x = planos[k], xs[k]; l, y = (1230, 210) if k in sin else (L, 0); x = min(x + (105 if k in sin else 0), 2560 - l)
+    fc = (f"[0:v]split[p][q];[p]crop={l}:{l}:{x}:{y},scale=1080:1080:flags=lanczos[c];[q]crop={l*9//16//2*2}:{l}:{x+l*7//32}:{y},scale=108:192,gblur=sigma=5,"
+          "scale=1080:1920:flags=bicubic,eq=brightness=-.10:saturation=.9[f];[f][c]overlay=0:300,format=yuv420p[v]")
+    corre(['ffmpeg', '-y', '-v', 'error', '-ss', f'{tramo_de(a)+.004:.4f}', '-i', vid, '-filter_complex', fc, '-map', '[v]', '-frames:v', str(b - a), '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-r', '24', '-threads', '2', f'{tmp}/{k:03d}.mp4'])
+from concurrent.futures import ThreadPoolExecutor
+with ThreadPoolExecutor(2) as ex: list(ex.map(plano, range(len(planos))))
+open(tmp + '/l.txt', 'w').write(''.join(f"file '{k:03d}.mp4'\n" for k in range(len(planos))))
+corre(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', tmp + '/l.txt', '-i', f'{SAL}-es.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', SAL + '.mp4'])
+r = subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', SAL + '.mp4'], capture_output=True, text=True).stdout.strip(' ,\n')
+print('fotogramas', r, 'de', N, '' if int(r) == N else 'MAL'); shutil.rmtree(tmp)
+corre(['ffmpeg', '-y', '-v', 'error', '-i', f'{SAL}-en.wav', '-c:a', 'aac', '-b:a', '256k', SAL + '-en.m4a'])
+print('mp4', mide(SAL + '.mp4'), 'm4a', mide(SAL + '-en.m4a')); os.remove(f'{SAL}-es.wav'); os.remove(f'{SAL}-en.wav')
+
+# 5. subtítulos con los tiempos del Short
+sg = lambda t: sum(float(x.replace(',', '.')) * k for x, k in zip(t.split(':'), (3600, 60, 1)))
+ts = lambda s: '%02d:%02d:%02d,%03d' % (s // 3600, s // 60 % 60, s % 60, round(s % 1 * 1000) % 1000)
+for idi in ('es', 'en'):
+    o = []; base = 0
+    B = [b.split('\n') for b in open(f'{S}{V}-subtitulos-{idi}.srt').read().strip().split('\n\n')]
+    for a, b in tr:
+        for x in B:
+            t0, t1 = map(sg, x[1].split(' --> ')); m = (t0 + t1) / 2
+            if a <= m <= b: o.append((max(t0, a) - a + base, min(t1, b) - a + base, '\n'.join(x[2:])))
+            elif t0 < b and t1 > a and min(t1, b) - max(t0, a) > .15: print('MAL', idi, 'subtítulo cortado:', x[2:])
+        base += b - a
+    open(f'{SAL}-{idi}.srt', 'w').write('\n\n'.join(f'{i+1}\n{ts(p)} --> {ts(q)}\n{t}' for i, (p, q, t) in enumerate(o)) + '\n'); print(idi, len(o), 'subtítulos ·', o[0][2].replace('\n', ' ')[:60], '…', o[-1][2].replace('\n', ' ')[-60:])
