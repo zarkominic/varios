@@ -22,6 +22,11 @@ def oraciones(w):
         # «Mr.» no acaba la oración, ni «…?» si sigue en minúscula («he asks»)
         if i == len(w) - 1 or (ORA.search(q[0]) and not ABR.search(q[0]) and not w[i + 1][0].lstrip('«"“¿¡(')[:1].islower()): S.append((s, i + 1)); s = i + 1
     return S
+def casar(A, B):   # si un idioma parte en dos una oración del otro, se unen las dos que mejor cuadran por longitud
+    while len(A) != len(B):
+        L, M = (A, B) if len(A) > len(B) else (B, A); mal = lambda Q: sum(abs(x[1] / Q[-1][1] - y[1] / M[-1][1]) for x, y in zip(Q, M))
+        ops = [L[:i] + [(L[i][0], L[i + 1][1])] + L[i + 2:] for i in range(len(L) - 1)]; L[:] = min(ops, key=mal) if len(L) - 1 == len(M) else min(ops, key=lambda Q: mal(Q[:len(M)]))
+    return A, B
 def callado(a, b):   # centro del silencio más largo entre a y b en el inglés; None si no hay 0,1 s
     x = X['en']; m = np.arange(a, b, .01); r = np.array([np.sqrt(np.mean(x[int(t * SR):int(t * SR) + int(.01 * SR)] ** 2) + 1e-12) for t in m]) < .004; mej, i = (0, 0), 0
     while i < len(r):
@@ -34,7 +39,7 @@ for n, (e, g) in enumerate(zip(L['escenas'], G['escenas'])):
     P = []; F = g['frases']; fin0 = e['inicio'] + e['duracion']
     for k, f in enumerate(F):   # las oraciones de cada párrafo, en los tiempos de antes
         a, b = (e['inicio'] + e['marcas'][f['marca'] + q] for q in ('', '_fin')); sig = e['inicio'] + e['marcas'][F[k + 1]['marca']] if k + 1 < len(F) else fin0
-        es, en = (alinear(f[l], oid[l], a, max(w[2] for w in oid[l] if a - .1 <= w[1] < sig - .05) + .05) for l in ('es', 'en')); Se, Si = oraciones(es), oraciones(en); assert len(Se) == len(Si), (n, k)
+        es, en = (alinear(f[l], oid[l], a, max(w[2] for w in oid[l] if a - .1 <= w[1] < sig - .05) + .05) for l in ('es', 'en')); Se, Si = casar(oraciones(es), oraciones(en)); assert len(Se) == len(Si), (n, k)
         U, izq = [], a - .1
         for s, (p, q) in enumerate(Si):
             c = callado(max(en[q - 1][2] - .25, en[p][1]), en[q][1] + .1) if q < len(en) else sig - .02
