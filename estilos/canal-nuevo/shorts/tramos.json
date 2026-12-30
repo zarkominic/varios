@@ -198,6 +198,18 @@
      "ini": 1172.0,
      "fin": 1173.65,
      "texto": "Le das al botón de parar."
+    },
+    {
+     "idioma": "es",
+     "ini": 941.12,
+     "fin": 943.07,
+     "texto": "Cuando los clientes se retiran a su habitación,"
+    },
+    {
+     "idioma": "en",
+     "ini": 941.12,
+     "fin": 943.32,
+     "texto": "When the guests go back to their rooms,"
     }
    ],
    "duracion": 43.3,
