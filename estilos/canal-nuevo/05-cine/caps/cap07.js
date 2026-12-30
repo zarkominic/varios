@@ -114,8 +114,8 @@ const c07_farero=(D,t,a)=>{ const T=D.T; escribe(D,300,190,92,'1. La del farero'
 const c07_ascensor=(D,t)=>{ const T=D.T; escribe(D,300,190,92,'2. La del ascensor',T,-2,t-.1,.35); c07_cuadro(D,420,260,960,()=>PELI.ascensor(c01(.1+(tt-t)/3)),[60,34,1800]); escribe(D,1430,760,66,'(no llega)',"#b3261e",-4,t+1.3,.3); trazo(D,'M1440 790L1660 776',6,'#b3261e',t+1.6,.2) };
 const c07_manitas=(E,t)=>{ const f=(tt-t)*8; c07_teo(E,{lid:.1,habla:.9,br:[[92,70,6+22*Math.sin(f)],[88,70,6-22*Math.sin(f+1.2)]],mano1:'cinco',mano2:'cinco'},960,1150,3.3) };
 // ── diez segundos ──
-// la llama prende; lejos de ella, la mano de Bruno con su piel (el dibujo común la deja muy clara)
-const c07_prende=(C5,d)=>{ encendC5({clics:C5,prende:sv(d,d+.18)}); const g=C.createRadialGradient(975,330,110,975,330,760); g.addColorStop(0,'#ffffff'); g.addColorStop(.3,'#d8b098'); g.addColorStop(1,'#a87a66'); C.save(); C.globalCompositeOperation='multiply'; C.fillStyle=g; C.fillRect(-300,-300,2600,1700); C.restore() };
+// la llama prende
+const c07_prende=(C5,d)=>encendC5({clics:C5,prende:sv(d,d+.18)});
 const c07_dos=(E,t)=>sala5({...E,teoB:0,cam:'pantalla',peli:0,quien:[],gente:D=>{ for(const [q,x,a] of[['noa',470,-.7],['marta',1450,.7],['dani',960,-.5]])gen(D,q,x,1230,3,{...(q==='dani'?{cicatriz:1,desp:.15}:{}),lid:.02,ceja:-9,boca:'o',mx:a*Math.sin((tt-t)*2.6+1),my:0,gira:sn(1.4,x)*2}) }});
 const c07_tarta=(D,t)=>{ const T=D.T,R='#b3261e',ap=tt>t+.75; dibuja(D,t,.35,9,()=>{ D.l('M620 560H1300V800H620zM620 640q42 50 85 0t85 0t85 0t85 0t85 0t85 0t85 0t85 0M560 800H1360',8); for(let i=0;i<4;i++)D.l(`M${740+i*146} 560V440h28V560`,7) }); if(!ap)dibuja(D,t+.3,.2,4,()=>{ for(let i=0;i<4;i++)D.l(`M${754+i*146} 424q-26 -30 0 -70q26 40 0 70`,6,R) }); else for(let i=0;i<4;i++)trazo(D,`M${754+i*146} 420q-22 -40 0 -74t0 -78`,4,T,t+.8,.35); escribe(D,1420,420,150,'¡fuuu!',T,-6,t+.7,.25); escribe(D,620,930,72,'(¿y quién ha soplado?)',R,-2,t+.82,.3) };
 // las caras alrededor de la llama: todos los que quedan
