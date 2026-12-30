@@ -105,10 +105,15 @@ def aprieta(y, sr, d):      # quita d segundos de las pausas de dentro (nunca me
     for a, b in P:
         q = int((b - a - 9) * .01 * d / s_ * sr); c = (a + b) * h // 2; i, j = c - q // 2, c - q // 2 + q; A_ = y[u:i].copy(); A_[-w:] *= np.linspace(1, 0, w); y = y.copy(); y[j:j + w] *= np.linspace(0, 1, w); o.append(A_); u = j
     return np.concatenate(o + [y[u:]])
+def suena(i, j):      # casillas de 10 ms con voz entre i y j segundos
+    q = x[int(i * SR):int(j * SR)]; h = SR // 100; return np.sqrt(np.mean(q[:len(q) // h * h].reshape(-1, h) ** 2, 1)) > .004
 def vecinas(k): return [q for q in (k - 2, k - 1, k + 1, k + 2) if 0 <= q < N and str(q) not in RE and D_[q] >= 1 and abs(ini[q] - ini[k]) < 20]
 for K, S in RE.items():
     k = int(K); i, j = ini[k], fin[k]; e = np.sqrt(np.convolve(x[int(i * SR):int(j * SR)] ** 2, np.ones(882) / 882, 'same')); q = np.where(e > .06 * e.max())[0][0] / SR
     if q > .25: i += q - .03      # Whisper cuenta el silencio de antes como parte de la primera palabra
+    elif k and i - fin[k - 1] < .05:      # la cola de la oración de antes, metida en la primera palabra de esta: se respeta
+        v = suena(i, min(i + 1, j)); c0 = next((n_ for n_ in range(min(35, len(v))) if not v[n_:n_ + 8].any()), None)
+        if c0 is not None and v[c0:].any(): i += (c0 + int(np.argmax(v[c0:]))) * .01 - .03
     sig = ini[k + 1] if k + 1 < N else j + 1; hueco = max(sig - max(.1, min(.3, (sig - j) * .5)), j) - i; ve = vecinas(k); cv = V[ve].mean(0) if ve else c; cv = cv / np.linalg.norm(cv); sv = np.nanmedian([st(f[en(ini[q], fin[q])]) for q in ve]) if ve else 0
     def nota(v, h, ff, sub): return v @ c + .7 * (v @ cv) - .05 * max(0, abs(h - sv) - 1) - .08 * max(0, abs(h) - 1.5) - .01 * max(0, sub - 25)
     n0 = nota(V[k] if D_[k] >= .5 else huella(tr(i, j)), st(f[en(i, j)]), None, SB[k]); C = []; no = []
@@ -123,7 +128,9 @@ for K, S in RE.items():
     no += [f'sube {q[4]:.0f}' if q[4] > 28 else f'z {q[1]:.1f}' if q[1] <= -2 else f'tono {q[3] - sv:+.1f}' for q in C if q[4] > 28 or q[1] <= -2 or abs(q[3] - sv) >= 3]
     C = [q for q in C if q[4] <= 28 and q[1] > -2 and abs(q[3] - sv) < 3]; C.sort(key=lambda q: -q[0])
     if not C or C[0][0] < n0 + .03: H.append((k, Z[k], None, f'{len(C)}; hueco {hueco:.2f}, nota {n0:.2f} → ' + (f'{C[0][0]:.2f}' if C else '—') + '; ' + ', '.join(no))); continue
-    q = C[0]; y = q[5]; a, b = int((i - .03) * SR), int(min(sig - .02, max(j, i + len(y) / SR) + .06) * SR); viejo[f'{a}'] = x[a:b].astype('float32'); y = y * min(nivel(x[int(i * SR):int(j * SR)], SR) / nivel(y, SR), .9 / np.abs(y).max()) if D_[k] > .4 else y
+    q = C[0]; y = q[5]; a, b = int((i - .03) * SR), int(min(sig - .02, max(j, i + len(y) / SR) + .06) * SR)
+    v = suena(b / SR, sig - .02); c0 = next((n_ for n_ in range(len(v)) if not v[n_:n_ + 6].any()), len(v)); b += c0 * SR // 100      # si la frase vieja acababa después de lo que dice Whisper, no queda ni un resto
+    viejo[f'{a}'] = x[a:b].astype('float32'); y = y * min(nivel(x[int(i * SR):int(j * SR)], SR) / nivel(y, SR), .9 / np.abs(y).max()) if D_[k] > .4 else y
     seg = np.zeros(b - a); w = int(.008 * SR); seg[:w] = x[a:a + w] * np.linspace(1, 0, w); seg[-w:] = x[b - w:b] * np.linspace(0, 1, w); o = int(.01 * SR); y = y[:len(seg) - o]; seg[o:o + len(y)] += y; x[a:b] = seg; n += 1
     r = (len(y) / SR - .05) / (j - i); A, Bf = T[k]; W[A]['i'] = max(W[A]['i'], i)
     for w_ in W[A:Bf + 1]: w_['i'], w_['f'] = round(i + (w_['i'] - i) * r, 3), round(i + (w_['f'] - i) * r, 3)
