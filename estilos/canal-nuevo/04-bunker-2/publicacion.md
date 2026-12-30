@@ -9,14 +9,14 @@ Sin spoiler (el usuario, 30/12/2026): ni el título, ni la descripción, ni los 
 - EN, alternativa B: `Something Knocks Under My Bunker Every Night (16 Days)`
 
 ## Miniaturas
-A y B (caras) y C (el sitio entero, 30/12/2026, tras ver las estadísticas: `pr-portada-c.html`). Propuesta: probar C contra A en «Probar y comparar».
+A y B (caras) y C (el sitio entero, 30/12/2026, tras ver las estadísticas: `pr-portada-c.html`). La que vale desde el 30/12/2026 es la G (`miniaturas/`, ilustración de Gemini y letras nuestras).
 
 ## Descripción ES
 Cavaste cuatro metros de tierra para sacar a tu vecino Fermín de su búnker. Ahora están los dos arriba, toda la calle ha salido de sus agujeros y no falta nadie. Pero a las tres y diez de la madrugada, alguien sigue llamando desde debajo del suelo.
 
 Son tres golpes, y vienen de mucho más abajo de lo que cavó ninguno de ustedes. Tienes una calle en ruinas, unos vecinos que apenas se conocen y dieciséis días por delante para averiguar quién llama. Y una norma nueva: esta noche no duerme solo nadie.
 
-Segunda parte de «Construí un búnker para 1»: {ENLACE PRIMERA PARTE}
+Segunda parte de «Construí un búnker para 1»: https://youtu.be/4CaTnzYpqyI
 
 CAPÍTULOS
 0:00 Tres golpes
