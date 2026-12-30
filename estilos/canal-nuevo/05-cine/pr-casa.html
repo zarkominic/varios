@@ -2,17 +2,30 @@
 <script>
 // cd ../motor && HISTORIA=05-cine PAG=../05-cine/pr-casa.html node vista.mjs --ver <salida> x 3 7.24 100 201 …
 //   n = el caso n en t 1,3 s · n.24 = el caso n en t 2,4 s · 100+k = hoja k de nueve casos · 200+k = hoja k de cuatro
-const N0=[0,0,1920], B0=[-100,-56,2120], GEN=[-760,-3180,9000], S5=(n,o={})=>({...HIST_(n),...o});
+const N0=[0,0,1920], B0=[-100,-56,2120], GRAL=[-520,-2820,8300], S5=(n,o={})=>({...HIST_(n),...o});
 const HIST_=n=>({4:{barric:12,filas:1},8:{barric:12,filas:10,tienda:1,altavoz:1,letras:1,dias:10},16:{barric:12,filas:10,tienda:1,altavoz:1,letras:1,dias:16,cruces:3}}[n]??{});
 const V8=[['marta','cama1'],['noa','cama2'],['dani','tienda',{vela:1,v:'gen',dx:40}],['hugo','puertas',{vela:1,mira:-1}],['bruno','cabina',{vela:1,mira:1,dx:-120}]];
 const Q={
  // corteA 0–17
- gVela:[()=>corteA({E:S5(8),fuera:9,quien:V8}),GEN], gFun:[()=>corteA({hora:'funcion',negra:0}),GEN], gVerde:[()=>corteA({hora:'verde',quien:[['dani','cabina'],['marta','f8'],['noa','f9'],['bruno','f13'],['teo','f3']],fuera:5}),GEN], gNegro:[()=>negro(()=>corteA({hora:'negro',E:S5(16),fuera:9})),GEN],
- gFar:[()=>corteA({hora:'farola',E:{...S5(16),barric:0,abre:1},negra:0,alma:0}),GEN], gBen:[()=>corteA({E:S5(16),disfraz:1,barric2:0,abre2:1,bengala:[6250,-300,1],quien:[['dani','trastienda',{mira:1}],['bruno','trastienda',{dx:-120}]],fuera:9}),GEN], gPeli:[()=>corteA({E:S5(8),fuera:9,huecoP:()=>sala5({cam:'puertas',E:S5(8)}),quien:[['dani','f12'],['noa','f13'],['bruno','f14'],['hugo','f15'],['marta','f16']]}),GEN],
+ gVela:[()=>corteA({E:S5(8),fuera:9,quien:V8}),GRAL], gFun:[()=>corteA({hora:'funcion',negra:0}),GRAL], gVerde:[()=>corteA({hora:'verde',quien:[['dani','cabina'],['marta','f8'],['noa','f9'],['bruno','f13'],['teo','f3']],fuera:5}),GRAL], gNegro:[()=>negro(()=>corteA({hora:'negro',E:S5(16),fuera:9})),GRAL],
+ gFar:[()=>corteA({hora:'farola',E:{...S5(16),barric:0,abre:1},quitadas:12,negra:0,alma:0}),GRAL], gBen:[()=>corteA({E:S5(16),disfraz:1,barric2:0,abre2:1,bengala:[6250,-300,1],quien:[['dani','trastienda',{mira:1}],['bruno','trastienda',{dx:-120}]],fuera:9}),GRAL], gPeli:[()=>corteA({E:S5(8),fuera:9,huecoP:()=>sala5({cam:'puertas',E:S5(8)}),quien:[['dani','f12'],['noa','f13'],['bruno','f14'],['hugo','f15'],['marta','f16']]}),GRAL],
  gTubo:[()=>corteA({E:S5(4),fuera:9,capsula:.55}),[300,-1420,2100]], gVest:[()=>corteA({fuera:9}),[-420,-940,2300]],
- cVest:[()=>corteA({fuera:12,giran:-1}),[900,-640,1000]], cTaq:[()=>corteA({}),[470,-590,640]], cCab:[()=>corteA({quien:[['dani','cabina',{vela:1}]]}),[700,-1360,1040]], cPuer:[()=>corteA({E:S5(8),fuera:9,quien:[['hugo','puertas',{vela:1,mira:-1}]]}),[1330,-790,1300]],
+ cVest:[()=>corteA({fuera:12,giran:-1}),[900,-640,1000]], cTaq:[()=>corteA({}),[460,-570,960]], cCab:[()=>corteA({quien:[['dani','cabina',{vela:1}]]}),[700,-1360,1040]], cPuer:[()=>corteA({E:S5(8),fuera:9,quien:[['hugo','puertas',{vela:1,mira:-1}]]}),[1330,-790,1300]],
  cTie:[()=>corteA({E:S5(16),quien:V8}),[3600,-640,1500]], cFil:[()=>corteA({E:S5(8),quien:[['marta','f12'],['bruno','f15',{vela:1}]]}),[2400,-560,1400]], cPan:[()=>corteA({E:S5(4),haz:1,huecoP:()=>sala5({cam:'puertas',E:S5(4)})}),[4300,-1300,2000]],
  cTras:[()=>corteA({disfraz:1,quien:[['dani','trastienda',{vela:1}]]}),[5700,-900,1700]], cAlm:[()=>corteA({quien:[['bruno','almacen',{vela:1}]]}),[6480,-600,1000]],
+ // piso5 18–26
+ pFre:[()=>piso5({})], pTel:[()=>piso5({cam:'tele'})], pNuc:[()=>peli(()=>piso5({cam:'nuca'}))], pMan:[()=>peli(()=>piso5({cam:'nuca',mano:.6,k:.5}))], pPosa:[()=>peli(()=>piso5({cam:'nuca',mano:1,k:1}))], pVen:[()=>piso5({cam:'ventana',luces:.3})],
+ pVen2:[()=>piso5({cam:'ventana',luces:1})], pTelM:[()=>piso5({cam:'tele',mano:1,k:1})], pOff:[()=>piso5({on:0,hora:'farola'})],
+ // edificio5 27–35
+ e0:[()=>edificio5({})], e1:[()=>edificio5({luces:.12})], e2:[()=>edificio5({luces:.33})], e3:[()=>edificio5({luces:.6})], e4:[()=>edificio5({luces:1})], eC:[()=>edificio5({cerca:1})], eC3:[()=>edificio5({cerca:1,fam:4})], eZ:[()=>edificio5({luces:.33}),[-60,380,800]], eB:[()=>edificio5({luces:1}),B0],
+ // reparto5 36–44
+ rDos:[()=>reparto5({})], rPiz:[()=>reparto5({cam:'pizzas'})], rDa:[()=>reparto5({cam:'pizzas',da:1})], rCla:[()=>reparto5({cam:'clase'})], rMir:[()=>reparto5({cam:'clase',mira:1})], pB:[()=>piso5({}),B0], pTB:[()=>piso5({cam:'tele'}),B0], rPB:[()=>reparto5({cam:'pizzas'}),B0], rCB:[()=>reparto5({cam:'clase'}),B0],
+ // a oscuras, otras horas y piezas del corte 45–62
+ nPiso:[()=>negro(()=>piso5({}))], nEdi:[()=>negro(()=>edificio5({luces:.4}))], nCer:[()=>negro(()=>edificio5({cerca:1}))], nRep:[()=>negro(()=>reparto5({}))], nTaq:[()=>negro(()=>corteA({hora:'negro',fuera:9}),{foco:[770,-300,900]}),[300,-760,1500]], nTie:[()=>negro(()=>corteA({hora:'negro',E:S5(16),quien:[['dani','tienda'],['noa','pasillo']]})),[2400,-700,2600]],
+ cFar:[()=>corteA({hora:'farola',E:{...S5(16),barric:0,abre:1},quitadas:12,alma:0,negra:0,quien:[['alma',[1240,-20],{mira:1}],['dani','pasillo',{mira:-1}],['noa',[2720,14],{mira:-1}],['bruno',[3080,34],{mira:-1}]]}),[300,-960,3100]], cAce:[()=>corteA({negra:.5}),[-1100,-900,2000]], cVue:[()=>corteA({vuelve:1}),[-1100,-900,2000]],
+ cEsc:[()=>corteA({E:S5(8),bengala:[6250,-260,1],disfraz:1}),[5300,-900,2300]], cCin:[()=>corteA({E:{...S5(4),barric:5.5},quien:[['bruno',[2130,-10],{mira:-1}],['dani',[2320,4],{mira:-1,vela:1}],['hugo',[2430,8],{mira:-1}]]}),[1500,-700,1300]], gB:[()=>corteA({E:S5(8),fuera:9,quien:V8}),[-880,-3000,8900]],
+ pMed:[()=>piso5({cam:'nuca',mano:.35})], pLle:[()=>piso5({cam:'nuca',mano:1})], pLl2:[()=>peli(()=>piso5({cam:'nuca',mano:1,k:1}))],
+ lAsi:[()=>corteA({E:S5(8),quien:[['dani','f14',{vela:1}]]}),[2600,-440,900]], lCam:[()=>corteA({E:S5(8),quien:V8}),[4000,-240,720]], lPu:[()=>corteA({E:S5(8),fuera:9,comba:.8}),[1300,-700,900]],
 //@CASOS
 };
 window.CASOS=Q; const uno=(q,t,x,y,w)=>{ tt=t; _id=0; const v=Q[q],c=v[1]??N0,e=LIENZO.width/1920; V=[c[0],c[1],c[2],c[2]*.5625]; const k=e*w/V[2]; C.save(); C.setTransform(1,0,0,1,0,0); C.beginPath(); C.rect(x*e,y*e,w*e,w*.5625*e); C.clip(); C.setTransform(k,0,0,k,x*e-V[0]*k,y*e-V[1]*k); C.fillStyle='#f0f'; C.fillRect(V[0],V[1],V[2],V[3]); C.save(); try{v[0]()}catch(er){ window.NEGRO=0; console.log('ERR',q,er.message,(er.stack??'').split('\n').slice(1,4).join('|')) } C.restore(); C.restore() };

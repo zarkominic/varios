@@ -28,6 +28,11 @@ La máquina va cargada (4 núcleos): **una sola** orden de `vista.mjs` a la vez,
 - La mano izquierda de Dani es la 2 de frente y de perfil a la derecha; la 1 de espaldas o con `mira:-1`. La cicatriz solo se ve con esa mano en `'cinco'`, `'abierta'` o `'plana'`.
 - Noa sentada con la chaqueta de Marta, de perfil: `regazo:1`. Para dormir, `POSE.bocaArriba` o `tumba5`.
 
+- `corteA`: la gente, por nombre de sitio (`quien:[['dani','tienda',{vela:1}]…]`); el plano entero, corto y acercándose a un charco de vela; `disfraz` no se usa en el 15 ni en el 16; la puerta lateral no se ve ahí. `negra:0` pone la ciudad con lluvia; `vuelve` 0–1 la trae en el 19.
+- Dentro de `negro()`, siempre `hora:'negro'` también en los insertos; las llamas salen negras: se sale de `negro()` justo al prender.
+- `encendC5` y `martilloC5` van en segundos (`clics:[a,b,c,d]`, `golpes:[…]`), no en `k`.
+- `clavosC5({nuevos:1})`, solo en el 7 y sin `quien:'hugo'`.
+
 ## Lo que se mantiene en todo el vídeo
 - **Terror de gente quieta y de borde de la luz.** El plano se queda medio segundo más de lo cómodo. Nunca un susto gratuito, nunca sangre.
 - **Tu cara (Dani) cada 3 o 4 planos.** El humor es suyo: muy serio en situaciones ridículas (el gorro de fiesta).
