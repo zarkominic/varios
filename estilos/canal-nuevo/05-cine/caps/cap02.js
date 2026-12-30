@@ -3,17 +3,17 @@ capitulo(2, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   const VE={...E,hora:'verde'}, ABAJO=['marta','noa','bruno','teo','hugo'];
   const CAB=(o={})=>cabina5({...VE,cam:'ancho',reloj:[12,0],verdeEn:[520,560,1.2],...o});
   // la primera película: a cuadro completo y en la sala
-  const PF=(n,u)=>peli(()=>PELI.primera(0,{plano:n,u:c01(u)}),{sube:PELI.sube.primera[1]});
+  const PF=(n,u)=>{ peli(()=>PELI.primera(0,{plano:n,u:c01(u)}),{sube:PELI.sube.primera[1]}); c02_tinte() };
   const PS=(n,u,o={})=>sala5({...VE,cam:'pantalla',quien:ABAJO,peli:()=>PELI.primera(0,{plano:n,u:c01(u)}),peliO:{sube:PELI.sube.primera[0]},...o});
   const T3=(q,x,o,s=3.3,y=1240)=>c02_pie(VE,q,x,y,s,o);
   P(0,portadilla('Día 1','El proyector viejo',0,D=>c02_portada(D),70),[0,0,1920],[60,34,1800]); S(.1,'papel'); S(.5,'lapiz'); S(1.2,'lapiz'); S(1.9,'gota',{lejos:1,g:.5});
 
   // ── p0 · como en un ascensor
-  { const t=en(0,'la gente se presenta',-.05); P(t,()=>c02_ascensor(VE,t),[230,230,1460],[330,280,1260]); S(t+.3,'respira',{dur:.7,g:.5}); S(t+1.5,'crujido',{dur:.3,g:.4}); R(t+.05,t+4.6,'LA SALA',6) }
+  { const t=en(0,'la gente se presenta',-.05); P(t,()=>c02_ascensor(VE,t),[200,210,1520],[240,235,1430]); S(t+.3,'respira',{dur:.7,g:.5}); S(t+1.5,'crujido',{dur:.3,g:.4}); R(t+.05,t+4.6,'LA SALA',6) }
   { const t=en(0,'Bruno tiene',-.05); P(t,()=>T3('bruno',960,{pizzas:1,mx:.35*sn(1.2),my:-.35,lid:.12,habla:tt<t+1?.6:0}),[470,200,1000],[520,235,900]); S(t+.3,'roce',{dur:.3,g:.4}); S(t+1.1,'golpecito',{g:.5}) }
   { const t=en(0,'reparte comida en moto',-.05); P(t,()=>c02_moto(E,t),[430,340,1300],[330,300,1420]); S(t+.05,'lluvia',{dur:2.6}); S(t+.15,'carro',{g:.6}); S(t+1.3,'pasos',{dur:.8}) }
-  { const t=en(0,'Lleva el casco puesto',-.05); P(t,()=>T3('bruno',960,{pizzas:1,mx:.1,my:.75*sv(t+.7,t+1),lid:.15,gira:5*sv(t+.7,t+1)},4.3,1600),[430,470,1060],[470,560,980]); S(t+.4,'toc',{g:.5}); S(t+1.2,'vapor',{g:.3}) }
-  { const t=en(0,'que alguien sigue',-.05); P(t,()=>c02_espera(t),[280,240,1440],[400,310,1220]); S(t+.2,'tic'); S(t+.75,'tic'); S(t+1.2,'metal',{g:.3}) }
+  { const t=en(0,'Lleva el casco puesto',-.05); P(t,()=>T3('bruno',960,{pizzas:1,mx:.1,my:.75*sv(t+.7,t+1),lid:.15,gira:5*sv(t+.7,t+1)},4.3,1600),[380,200,1160],[470,560,980]); S(t+.4,'toc',{g:.5}); S(t+1.2,'vapor',{g:.3}) }
+  { const t=en(0,'que alguien sigue',-.32); P(t,()=>c02_espera(t),[280,240,1440],[400,310,1220]); S(t+.2,'tic'); S(t+.75,'tic'); S(t+1.2,'metal',{g:.3}) }
   { const t=en(0,'Noa y Marta',-.05); P(t,()=>c02_ellas(VE,t),[430,230,1100],[480,260,1000]); S(t+.4,'roce',{dur:.3,g:.4}); S(t+1.6,'golpecito',{g:.4}) }
   { const t=en(0,'y son amigas desde',-.05); P(t,hoja(D=>c02_guarderia(D,t)),[230,90,1460],[290,125,1360]); S(t+.05,'papel'); S(t+.3,'flash',{g:.4}); S(t+.8,'lapiz',{g:.6}) }
   { const t=en(0,'Teo estudia cine',-.05); P(t,()=>T3('teo',960,{cuaderno:1,mx:.5*sn(.9),my:-.1,lid:.2,ceja:4,habla:tt<t+.7?.5:0}),[500,250,940],[540,280,840]); S(t+.3,'papel',{g:.5}) }
@@ -21,7 +21,10 @@ capitulo(2, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(0,'y toma notas',-.05); P(t,()=>entradaC5({quien:'teo',cara:'delante',garabato:.05+.95*c01((tt-t)/1.6),hora:'verde'}),[60,60,1240],[90,90,1060]); S(t+.05,'lapiz'); S(t+.55,'lapiz'); S(t+1.05,'raya',{dur:.3,g:.4}) }
   { const t=en(0,'Y luego está Hugo',-.05); P(t,()=>sala5({...VE,hora5:c02_h(),cam:'publico',velas:[[960,560,1,1.9]],quien:[['bruno',11,3,{}],['noa',8,-2,{mx:-.4}],['marta',8,-3,{mx:.4}],['teo',3,2,{}],],gente:D=>c02_levanta(D,t)}),[60,60,1780],[430,150,1300]); S(t+1.4,'crujido',{dur:.3,g:.5}); S(t+2.2,'pasos',{dur:.6,g:.4}) }
   { const t=en(0,'fue el primero en levantarse',-.05); P(t,()=>T3('hugo',960,{mx:-.15,my:-.05,sonrie:1}),[480,250,980],[520,275,900]); S(t+.5,'roce',{dur:.3,g:.3}) }
-  { const t=en(0,'y que antes de decir',-.05), z=en(0,'si te has hecho',-.05); P(t,()=>c02_dano(VE,t,z),[330,250,1260],[420,290,1100]); S(t+.3,'pasos',{dur:.4,g:.4}); S(z+.2,'gota',{lejos:1,g:.4}) }
+  { const t=en(0,'y que antes de decir',-.05), z=en(0,'si te has hecho',-.05); P(t,()=>c02_dano(VE,t,z),[330,250,1260],[420,290,1100]); S(t+.3,'pasos',{dur:.4,g:.4}) }
+  // la pausa: te miras las manos (nada) · y alguien se acuerda de las pizzas
+  { const t=fin(0)+.1; P(t,()=>c02_nada(VE,t),[420,250,1140],[470,280,1020]); S(t+.35,'roce',{dur:.35,g:.4}); S(t+1.3,'gota',{lejos:1,g:.4}) }
+  { const t=fin(0)+2.05; P(t,()=>c02_hambre(VE,t),[430,300,1240],[545,345,1120]); S(t+.35,'retumbo',{dur:.7,g:.35}); S(t+1.55,'golpecito',{g:.4}) }
 
   // ── p1 · las pizzas
   { const t=ini(1,-.12); P(t,()=>c02_corro(VE,{}),[130,220,1660],[230,300,1460]); S(t+.3,'masca'); S(t+1,'papel',{g:.4}); S(t+1.6,'masca',{g:.7}) }
@@ -40,13 +43,12 @@ capitulo(2, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=ini(2,-.12); P(t,()=>reloj5C({h:tt<t+.55?11:12,m:tt<t+.55?59:0,s0:0,hora:'verde'}),[460,130,1000],[530,170,860]); S(t+.55,'campana',{g:.8}); }
   { const t=en(2,'empieza a zumbar',-.05); P(t,()=>c02_arriba(VE,t),[330,30,1260],[660,-50,600]); S(t+.05,'zumbido',{dur:1.8,lejos:1,g:.6}) }
   { const t=en(2,'Subes pensando',-.05), z=en(2,'y no ha vuelto',-.15), d=(z-t)/5; P(t,()=>c02_escalera(t,d),[760,380,1300],[140,20,1300],{lin:1}); for(let i=0;i<5;i++)S(t+(i+.9)*d,'golpecito',{g:.7}) }
-  { const t=en(2,'y no ha vuelto',-.15); P(t,()=>CAB({dani:0,anda:.0,gente:D=>c02_llave(D,t)}),[150,330,1060],[210,360,940]); S(t+.25,'interruptor'); S(t+.6,'interruptor'); S(t+.9,'interruptor',{g:.7}) }
+  { const t=en(2,'y no ha vuelto',-.15); P(t,()=>CAB({dani:0,anda:.0,gente:D=>c02_llave(D,t)}),[130,360,810],[190,395,700]); S(t+.25,'interruptor'); S(t+.6,'interruptor'); S(t+.9,'interruptor',{g:.7}) }
   { const t=en(2,'En la cabina hay',.1); P(t,()=>CAB({anda:.28,dani:{mx:.9,my:-.3,lid:.05}}),[180,90,1600],[60,30,1800]); S(t+.05,'zumbido',{dur:1.6}) }
   { const t=en(2,'El nuevo está muerto',-.05); P(t,()=>CAB({anda:.28,dani:0,verdeEn:[1500,700,1.2]}),[1130,470,760],[1170,500,680]); S(t+.05,'zumbido',{dur:1,g:.7}) }
   { const t=en(2,'El que zumba',-.05); P(t,()=>cabina5({...VE,cam:'proyector',anda:.28,dani:0,verdeEn:[900,620,1.2]}),[330,130,1200],[230,90,1460]); S(t+.05,'zumbido',{dur:2}) }
-  { const t=en(2,'más alta que tú',-.05); P(t,()=>CAB({anda:.28,dani:{x:800,mx:.8,my:-.9,gira:4,lid:0}}),[420,60,1260],[330,20,1500]); S(t+.3,'crujido',{dur:.3,g:.5}) }
-  { const t=en(2,'tenía ahí de adorno',-.05); P(t,()=>c02_adorno(E,t),[430,90,1360],[520,130,1200]); S(t+.3,'roce',{dur:.6,g:.6}); S(t+1.1,'brillo',{g:.6}) }
-  { const t=en(2,'desde antes de que',-.05); P(t,()=>proyC5({anda:c01(.35+(tt-t)*.3),sin:1,hora:'verde'}),[60,130,1100],[230,230,1060]); S(t+.05,'zumbido',{dur:1.4}); S(t+.3,'metal',{g:.4}) }
+  { const t=en(2,'más alta que tú',-.05); P(t,()=>CAB({anda:.28,dani:0,verdeEn:[760,520,1.3],gente:D=>{ c02_som(D,790,1074,2.33); genE(D,'dani',790,1074,2.33,{gira:li(3,-5,sv(t+.2,t+.7))}) }}),[520,330,900],[380,50,1700]); S(t+.3,'crujido',{dur:.3,g:.5}) }
+  { const t=en(2,'tenía ahí de adorno',-.05); P(t,()=>c02_adorno(E,t),[430,90,1360],[520,130,1200]); S(t+.3,'roce',{dur:.6,g:.6}); S(t+1.1,'brillo',{g:.6}); S(t+2.1,'roce',{dur:.6,g:.5}) }
   { const t=en(2,'Sigues el cable',-.05), z=en(2,'y llegas al final',-.05); P(t,()=>cableC5({k:.02+.7*c01((tt-t)/(z-t)),hora:'verde'}),[660,190,1160],[180,210,1220]); S(t+.2,'roce',{dur:.8}); S(t+1.4,'roce',{dur:.8,g:.8}); S(t+2.5,'latido',{n:1,g:.7}) }
   { const t=en(2,'y llegas al final',-.05), z=en(2,'El enchufe lo tienes',.1); P(t,()=>cableC5({k:tt<z?.74:.78+.22*c01((tt-z)/.9),hora:'verde'}),[230,150,1400],[460,260,1000]); S(z+.05,'whoosh',{g:.4}); S(z+.75,'boom',{g:.7}) }
   { const t=en(2,'en la palma',-.55); P(t,()=>CAB({cable:1,anda:.55,verdeEn:[640,760,1.1],dani:{animo:'susto',lid:0,mx:.7,my:-.5*sv(t+.5,t+.8)}}),[330,430,1080],[230,120,1660]); S(t+.55,'latido',{n:2,g:.8}) }
@@ -59,7 +61,7 @@ capitulo(2, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(3,'Se ve a Bruno',-.05); P(t,()=>PF(1,(tt-t)/4),[120,66,1680],[180,100,1560]); S(t+.05,'zumbido',{dur:1.6,g:.6}) }
   { const t=en(3,'con un martillo',-.05); P(t,()=>c02_mira(VE,'bruno',{lid:0,mx:0,my:-.35,boca:'o'},t),[480,220,960],[530,250,860]); S(t+.4,'toc',{g:.4}) }
   { const t=en(3,'Se ve a Marta',-.05); P(t,()=>PF(2,(tt-t)/4),[100,56,1720],[60,34,1560]); S(t+.05,'zumbido',{dur:2,g:.6}) }
-  { const t=en(3,'y a Teo sujetando',-.05); P(t,()=>PS(0,.35+(tt-t)/9),[330,40,1260],[390,90,800]); S(t+.05,'zumbido',{dur:2.4,g:.5}) }
+  { const t=en(3,'y a Teo sujetando',-.05); P(t,()=>PS(0,.35+(tt-t)/9),[330,40,1260],[300,70,820]); S(t+.05,'zumbido',{dur:2.4,g:.5}) }
   { const t=en(3,'No hay sonido',-.35); P(t,()=>sala5({...VE,hora5:c02_h(),cam:'publico',quien:ABAJO.map(q=>[q,...c02_sitio[q],q==='hugo'?{my:-.3}:{lid:0,my:-.5,boca:'o'}]),haz:1,luzP:1}),[130,110,1660],[250,170,1450]); S(t+.05,'zumbido',{dur:1.4,lejos:1,g:.35}) }
   { const t=en(3,'El encuadre es',-.05), z=en(3,'murmura Teo',-.05); P(t,()=>c02_mira(VE,'teo',{cuaderno:1,lid:.3,ceja:8,mx:0,my:-.3,gira:-9*sv(t+.5,t+1),habla:tt<z?.7:0},t),[500,240,920],[540,270,820]); S(t+.6,'lapiz',{g:.6}) }
   { const t=en(3,'y es verdad',-.05); P(t,()=>PS(0,.6+(tt-t)/12),[130,20,1660],[240,30,1440]); S(t+.05,'zumbido',{dur:2.6,g:.5}) }
@@ -70,7 +72,7 @@ capitulo(2, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=ini(4,-.15), z=en(4,'y se apaga sola',.35); P(t,()=>tt<z?PS(3,.8+(tt-t)/20):sala5({...VE,cam:'pantalla',quien:ABAJO,peli:0}),[330,40,1260],[60,30,1800]); S(t+.05,'zumbido',{dur:1.6,g:.5}); S(z,'interruptor'); S(z+.5,'retumbo',{dur:.6,g:.3}) }
   { const t=en(4,'Nadie habla',-.3); P(t,()=>sala5({...VE,hora5:c02_h(),cam:'publico',velas:[[960,560,1,1.9]],quien:ABAJO.map(q=>[q,...c02_sitio[q],q==='hugo'?{}:{lid:.04,boca:'seria'}])}),[240,150,1580],[290,180,1480]); S(t+.5,'gota',{lejos:1,g:.5}) }
   { const t=en(4,'Bruno pregunta si',.12); P(t,()=>c02_mira(VE,'bruno',{lid:.05,mx:.7,my:.1,habla:tt>t+.4&&tt<t+1.7?.7:0,gira:5},t,0),[460,210,1000],[500,240,900]); S(t+.3,'crujido',{dur:.3,g:.4}) }
-  { const t=en(4,'y el único que se ríe',-.05); P(t,()=>c02_unico(VE,t),[330,180,1360],[430,230,1180]); S(t+.8,'risa',{n:2,g:.35}) }
+  { const t=en(4,'y el único que se ríe',-.05); P(t,()=>c02_unico(VE,t),[330,180,1360],[520,215,1210]); S(t+.8,'risa',{n:2,g:.35}) }
   { const t=en(4,'Tú estás arriba',-.1); P(t,()=>sala5({...VE,hora5:c02_h(),cam:'publico',quien:[],cara:{lid:0,animo:'susto'},velas:[[SALA5.ventanita[0],SALA5.ventanita[1]+30,1,.55],[960,620,.6,1.2]]}),[SALA5.ventanita[0]-420,Math.max(-60,SALA5.ventanita[1]-190),840],[SALA5.ventanita[0]-250,Math.max(-60,SALA5.ventanita[1]-120),500]); S(t+.4,'crujido',{dur:.3,g:.3}) }
   { const t=en(4,'con la cara pegada',.2); P(t,()=>cabina5({...VE,cam:'ventana',anda:0,verdeEn:[960,560,1.2],dani:{lid:.05,susto:.3,mx:li(.9,.3,sv(t+1.1,t+1.5)),my:.35*sv(t+1.1,t+1.5)}}),[430,170,1300],[540,190,1060]); S(t+.5,'viento',{dur:1,g:.25}) }
   { const t=en(4,'es levantar',-.1); P(t,()=>c02_alza(VE,t),[330,240,1300],[400,330,1040]); S(t+.3,'roce',{dur:.6,g:.5}) }
@@ -85,6 +87,12 @@ const c02_som=(D,x,y,s)=>D.brillo(el(x,y,58*s,9*s),'#170b2b',.45);
 const c02_pie=(VE,q,x,y,s,o)=>sala5({...VE,hora5:c02_h(),cam:'publico',quien:[],velas:[[x,y-215*s,1,1.25],[960,420,.6,1.3]],gente:D=>{ c02_som(D,x,y,s); gen(D,q,x,y,s,{gira:sn(1.1)*1.3,...o}) }});
 // los seis, hombro con hombro, mirando el numerito del piso que no hay
 const c02_ascensor=(VE,t)=>sala5({...VE,hora5:c02_h(),cam:'publico',quien:[],velas:[[960,520,1,2]],gente:D=>{ const u=tt-t, ojo=(a,b,x)=>u>a&&u<b?{mx:x,my:0}:{mx:0,my:-.85}; [['bruno',1110,1190,2.3,{pizzas:1,...ojo(1.5,2.1,-.8)}],['hugo',1530,1190,2.3,{mx:-.1,my:-.5}],['teo',420,1190,2.3,{cuaderno:1,...ojo(.6,1.1,.8)}],['noa',650,1230,2.38,ojo(1.9,2.4,.8)],['marta',855,1240,2.38,ojo(1.1,1.6,.8)],['dani',1330,1240,2.4,ojo(2.2,2.7,-.8)]].forEach(([q,x,y,s,o])=>{ c02_som(D,x,y,s); gen(D,q,x,y,s,{lid:.12,boca:q==='hugo'?undefined:'seria',...o}) }) }});
+// lo que preguntaba Hugo: te miras las manos, por un lado y por el otro, y no hay nada
+const c02_nada=(VE,t)=>sala5({...VE,hora5:c02_h(),cam:'publico',quien:[],velas:[[960,560,1,1.5]],gente:D=>{ const u=tt-t,x=960,y=1290,s=3.3,k=sv(t+.1,t+.5)*(1-sv(t+1.35,t+1.75)),b=sn(1.6)*2; c02_som(D,x,y,s); gen(D,'dani',x,y,s,{mx:li(.75,.45*Math.sin(u*4.4),k),my:li(-.05,.75,k),lid:.1,ceja:-6,boca:'seria',gira:li(3,-1,k),br:[aBr('dani',x,y,s,x-li(60,92,k)*s,y-(li(100,168,k)+b)*s,0,li(16,26,k)),aBr('dani',x,y,s,x+li(60,92,k)*s,y-(li(100,168,k)-b)*s,1,li(16,26,k))],mano1:'abierta',mano2:'abierta'}) }});
+// uno a uno, todos miran las pizzas; el último, el que las lleva
+const c02_hambre=(VE,t)=>sala5({...VE,hora5:c02_h(),cam:'publico',quien:[],velas:[[1000,560,1,1.7]],gente:D=>{ const u=tt-t, mira=(a,x)=>{ const k=c01((u-a)/.18); return {mx:x*k,my:.75*k-.1,gira:(x>0?4:x<0?-4:0)*k} }; [['bruno',1110,1190,2.3,{pizzas:1,...mira(1.5,0)}],['hugo',1530,1190,2.3,{mx:-.6,my:.1}],['teo',420,1190,2.3,{cuaderno:1,...mira(.4,.9)}],['noa',650,1230,2.38,mira(.95,.9)],['marta',855,1240,2.38,mira(.65,.9)],['dani',1330,1240,2.4,mira(1.2,-.9)]].forEach(([q,x,y,s,o])=>{ c02_som(D,x,y,s); gen(D,q,x,y,s,{lid:.1,boca:q==='hugo'?undefined:'seria',...o}) }) }});
+// la película a cuadro completo, con la luz verde de la sala: es esta sala, con esta luz
+const c02_tinte=()=>{ C.save(); C.globalCompositeOperation='color'; C.globalAlpha=.4; C.fillStyle='#4f9f78'; C.fillRect(V[0]-60,V[1]-60,V[2]+120,V[3]+120); C.globalCompositeOperation='screen'; C.globalAlpha=1; const x=V[0]+V[2]/2,y=V[1]+V[3]/2,g=C.createRadialGradient(x,y,V[2]*.05,x,y,V[2]*.6); g.addColorStop(0,'rgba(70,150,110,.2)'); g.addColorStop(1,'rgba(30,90,60,0)'); C.fillStyle=g; C.fillRect(V[0]-60,V[1]-60,V[2]+120,V[3]+120); C.restore() };
 // ── páginas de Teo ──
 const c02_portada=D=>{ const T=D.T,R='#b3261e'; D.l('M1180 900L1240 640H1500L1560 900M1210 770H1530',7); D.l('M1160 640H1580V600H1160z',6); D.l('M1220 600V330H1470V600',7); D.l('M1250 330V270H1340V330M1262 270V220H1328V270',5); D.l(el(1310,450,58,58),6); D.l(el(1310,450,34,34),4); D.l('M1470 420H1600V500H1470M1600 436H1650V484H1600',6); D.l(el(1420,230,78,78),6); D.l(el(1420,230,18,18),5); for(let i=0;i<5;i++){ const a=i*1.2566; D.l(el(1420+Math.cos(a)*46,230+Math.sin(a)*46,15,15),4) } D.l('M1386 300L1440 400M1470 380Q1540 330 1500 240',4); for(let i=0;i<4;i++)D.l(`M1246 ${520+i*18}h90`,4); D.l('M1650 446L1830 392M1650 474L1830 530',5,'#d9a521'); D.l('M1650 460H1840',4,'#d9a521');
   D.l('M1200 640Q1120 700 1090 860T900 940T640 900T300 960T-60 900',6); D.l('M560 800Q610 810 616 868M616 868l-22 -20M616 868l14 -26',5,R);
@@ -121,7 +129,7 @@ const c02_cenado=(VE,t)=>sala5({...VE,hora5:c02_h(),cam:'publico',quien:[],velas
 // vistos desde la cabina: seis en el suelo y una luz del tamaño de una uña
 const c02_lejos=D=>{ const L=[['bruno',-150,.4],['teo',-66,.1],['noa',66,.1],['marta',150,.4],['hugo',96,1.3],['dani',-90,1.3]]; const [lx,ly,ls]=SALA5.sueloAlto(0,.75); L.slice(0,4).forEach(([q,X,f],i)=>{ const [x,y,s]=SALA5.sueloAlto(X,f); gen(D,q,x,y,s,{sentado:'suelo',lid:.2,my:.4,gira:sn(1,i)*3}) }); c02_lamp(D,lx,ly,ls*.6); L.slice(4).forEach(([q,X,f],i)=>{ const [x,y,s]=SALA5.sueloAlto(X,f); genE(D,q,x,y,s,{sentado:'suelo',gira:sn(1.1,i)*3}) }) };
 // ── las doce: algo zumba ahí arriba ──
-const c02_arriba=(VE,t)=>sala5({...VE,hora5:c02_h(),cam:'publico',quien:[],cabLuz:.8*sv(t+.1,t+.3)*(.75+.25*sn(13)),velas:[[960,300,1,1.5]]});
+const c02_arriba=(VE,t)=>sala5({...VE,hora5:c02_h(),cam:'publico',quien:[],cabLuz:.8*sv(t+.1,t+.3)*(.75+.25*sn(13)),velas:[[960,300,1,1.5]],post:()=>{ const [x,y]=SALA5.ventanita; halo(x,y,230,'255,206,120',.42*sv(t+.1,t+.3)*(.8+.2*sn(13))) }});
 const c02_escalera=(t,d)=>{ const D=Pintor('color'); D.gros=.6; const SX=96,SY=60,X0=-220,Y0=150,N=26, X=i=>X0+i*SX, Y=i=>Y0+i*SY;
   fondo('c02esc',()=>{ D.f('M-200 -200H2200V1400H-200z','#4a2c40'); let q=''; for(let y=-160,j=0;y<1300;y+=62,j++){ q+=`M-200 ${y}H2200`; for(let x=-200+(j%2)*64;x<2200;x+=128)q+=`M${x} ${y}v62` } D.l(q,2.6,'#331c30'); for(const [x,y] of[[420,120],[1010,300],[1500,250],[1300,560]])D.v(`M${x} ${y}h122v56h-122z`,'#5c3648',3,4,3); D.v('M1500 -200h26V640h-26z','#79808c',5,6,0); D.v('M1512 300h500v26h-500z','#79808c',5,0,6);
     for(const [x,y,g] of[[640,330,-3],[1090,120,2]])D.g(`translate(${x} ${y}) rotate(${g})`,()=>{ D.v('M-74 -108H74V108H-74z','#e8d8b0',5,6,6); D.p('M-60 -92H60V30H-60z',g<0?'#3f6a78':'#a3463c',3); D.k(-8,-28,20,24,'#f0c8a8'); D.f('M-44 30Q-40 -4 -8 -4Q24 -4 30 30z',g<0?'#e8b83a':'#efe4c9'); D.t(0,74,34,g<0?'EL FARERO':'AY, CARMEN','#2a1a20',0,'text-anchor="middle" textLength="120"') });

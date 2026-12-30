@@ -4,32 +4,33 @@ capitulo(0, m=>{ const {P,E,en,ini,fin,S,FIN}=m;
   const DA=c00_DA, ZZ=[0,0,1920], MA=(p,u)=>PELI.manos(0,{plano:p,u}), OP=p=>({sube:p===0?.2:.12,tiembla:p===4?1:.3});
 
   // ── p0 · el proyector
-  { const t=0, a=en(0,'a las doce',0), z=en(0,'en punto',-.05); P(t,()=>c00_cabina(E,t,z),[190,152,400],[700,170,1040]); S(.05,'tic',{g:.9}); S(a-.35>0?a-.35:.6,'tic',{g:.9}); S(z,'campana',{g:.55}) }
+  { const t=0, a=en(0,'a las doce',0), z=en(0,'en punto',-.05); P(t,()=>c00_cabina(E,t,z),[190,152,400],[700,170,1040]); S(a-.35>0?a-.35:.6,'tic',{g:.9}); S(z,'campana',{g:.55}) }
   { const t=en(0,'se enciende',-.06); P(t,()=>c00_prende(E,t),[300,30,1340],[390,90,1130]); S(t+.12,'interruptor',{g:1}); S(t+.22,'boom',{g:.5}); S(t+.3,'zumbido',{dur:3.2,g:.7}) }
-  { const t=en(0,'que no está',-.06); P(t,()=>c00_enchufe(t),[150,190,1620],[120,250,1460]) }
-  { const t=en(0,'No tiene película',-.06); P(t,()=>proyC5({anda:1,sin:1,hora:'vela',velas:[[840,520,1,1.6],[1450,600,.8,1]]}),[430,10,760],[330,40,1160]); S(t+.1,'rueda',{g:.5}) }
-  { const t=en(0,'y no la necesita',-.06); P(t,()=>sala5({...E,cam:'publico',f0:12,hora5:[12,0],quien:[],haz:sv(t,t+.18),velas:[]}),[640,-40,640],[330,20,1260]); S(t+.05,'whoosh',{g:.7}) }
-  { const t=en(0,'porque lo que',-.06); P(t,()=>sala5({...E,cam:'pantalla',quien:[['dani',12,-1,{...DA,gira:-1+sn(.9)}]],velas:[[640,900,.6,.8]],peli:()=>c00_tu(E,(tt-t)*.75),peliO:{sube:.3}}),[60,40,1800],[210,50,1500]); S(t+.2,'zumbido',{dur:2.4,g:.45}) }
-  { const t=en(0,'eres tú',-.06); P(t,()=>c00_cara(E,t),[430,150,1080],[520,190,920]); S(t+.35,'respira',{dur:.6,g:.7}) }
-  { const t=en(0,'Llevas veintiocho',-.06); P(t,()=>c00_corte(E),[4120,-420,1000],[-560,-2780,8250]); S(t+.15,'viento',{dur:2.4,g:.5}) }
-  { const t=en(0,'hay algo al',-.06), z=en(0,'que quiere entrar',-.06); P(t,()=>c00_puertas(E,t,{sombra:sv2(c01((tt-t-.15)/(z-t))),comba:.12*sv(t+.9,z)+.03*sn(5),huye:sv(t+.7,z)}),[545,672,830],[590,706,740]); S(t+.35,'roce',{dur:1.3,g:.8}); S(t+1.2,'crujido',{dur:.6,g:.5}) }
-  { const t=en(0,'que quiere entrar',-.06), g=[t+.12,t+.68]; P(t,()=>{ const q=Math.max(...g.map(x=>c00_golpe(tt-x))); c00_puertas(E,t,{sombra:1,comba:.5+Math.max(sv(g[0]-.06,g[0]+.05)*1.25,sv(g[1]-.06,g[1]+.06)*2.1)*(.8+.2*q),sacude:q,huye:1}) },[430,40,1060],[545,130,830],{temblor:5}); g.forEach((x,i)=>{ S(x,'boom',{g:1+.2*i}); S(x+.04,'metal',{g:.55}) }); S(t+.2,'crujido',{dur:.9,g:.9}) }
-  { const t=en(0,'y aquí dentro',-.06); P(t,()=>c00_vela(E,t),[330,130,1280],[430,190,1090]); S(t+.4,'respira',{dur:.8,g:.7}) }
+  { const t=en(0,'que no está',-.06); P(t,()=>c00_enchufe(t),[130,50,1700],[180,90,1540]) }
+  { const t=en(0,'No tiene película',-.06); P(t,()=>proyC5({anda:1,sin:1,hora:'vela',velas:[[840,520,1,1.6],[1450,600,.8,1]]}),[430,10,760],[800,120,1060]); S(t+.1,'rueda',{g:.5}); S(en(0,'y no la necesita'),'whoosh',{g:.4}) }
+  { const t=en(0,'porque lo que',-.06); P(t,()=>sala5({...E,cam:'pantalla',quien:[['dani',12,-1,{...DA,gira:-1+sn(.9)}]],velas:[[640,900,.6,.8]],peli:()=>c00_tu(E,(tt-t)*.75),peliO:{sube:.3}}),[60,40,1800],[320,80,1260]); S(t+.2,'zumbido',{dur:2.4,g:.45}) }
+  { const t=en(0,'Llevas veintiocho',-.06); P(t,()=>c00_corte(E),[4120,-420,1000],[2350,-1560,3700]); S(t+.15,'viento',{dur:2.4,g:.5}) }
+  { const t=en(0,'hay algo al',-.06), z=en(0,'que quiere entrar',-.06); P(t,()=>c00_puertas(E,t,{sombra:sv2(c01((tt-t-.15)/(z-t))),comba:.12*sv(t+.9,z)+.03*sn(5),huye:sv(t+.7,z)}),[545,672,830],[590,706,740]); S(t+.35,'roce',{dur:1.3,g:.8}) }
+  { const t=en(0,'que quiere entrar',-.06), g=[t+.12,t+.68]; P(t,()=>{ const q=Math.max(...g.map(x=>c00_golpe(tt-x))); c00_puertas(E,t,{sombra:1,comba:.5+Math.max(sv(g[0]-.06,g[0]+.05)*1.25,sv(g[1]-.06,g[1]+.06)*2.1)*(.8+.2*q),sacude:q,huye:1}) },[430,40,1060],[545,130,830],{temblor:5}); g.forEach((x,i)=>{ S(x,'boom',{g:1+.2*i}) }); S(g[1]+.04,'metal',{g:.6}) }
+  { const t=en(0,'y aquí dentro',-.06); P(t,()=>c00_vela(E,t),[250,130,1460],[320,170,1310]); S(t+.4,'respira',{dur:.8,g:.7}) }
   // la norma, sin decirla: cae en la pantalla y cae de verdad
-  { const t=en(0,'lo que sale en',-.06); P(t,()=>peli(()=>c00_puertas(E,t,{cae:tt-t-.12}),{sube:.2}),[440,370,1200],[460,380,1160]); S(t+.05,'zumbido',{dur:1.5,g:.6}); S(t+.3,'crujido',{dur:.4,g:.3}) }
+  { const t=en(0,'lo que sale en',-.06); P(t,()=>peli(()=>c00_puertas(E,t,{cae:tt-t-.12}),{sube:.2}),[440,370,1200],[460,380,1160]); S(t+.05,'zumbido',{dur:1.5,g:.6}) }
   { const t=en(0,'pasa',-.04); P(t,()=>c00_puertas(E,t,{cae:tt-t+.86}),[440,370,1200],[560,440,1060]); S(t+.34,'boom',{g:1.1}); S(t+.36,'metal',{g:1}); S(t+.62,'toc',{g:.7}) }
 
   // ── p1 · las manos
-  { const t=ini(1,-.08); P(t,()=>sala5({...E,cam:'pantalla',quien:[['dani',12,-1,{...DA}]],velas:[[640,900,.55,.8]],peli:()=>MA(0,li(.2,.95,c01((tt-t)/1.25))),peliO:{sube:.45,tiembla:.3}}),[60,20,1800],[230,40,1460]); S(t+.05,'zumbido',{dur:3,g:.7}); S(t+.5,'roce',{dur:.5,g:.4}) }
-  { const t=en(1,'unas manos que',-.06), z=en(1,'de la puerta',-.06); P(t,()=>peli(()=>MA(1,li(.06,.8,c01((tt-t)/(z-t)))),OP(1)),[60,20,1800],[230,120,1460]); S(t+.35,'crujido',{dur:.6,g:.7}); S(t+1.1,'metal',{g:.5}) }
-  { const t=en(1,'de la puerta',-.06), z=en(1,'hasta que',-.06); P(t,()=>peli(()=>MA(3,li(.12,.93,c01((tt-t)/(z-t)))),OP(3)),[190,60,1540],[120,40,1660]); S(t+.3,'crujido',{dur:.4,g:.8}); S(t+1,'toc',{g:.8}) }
+  { const t=ini(1,-.08); P(t,()=>sala5({...E,cam:'pantalla',quien:[['dani',12,-1,{...DA}]],velas:[[640,900,.55,.8]],peli:()=>MA(0,li(.2,.95,c01((tt-t)/1.2))),peliO:{sube:.45,tiembla:.3}}),[60,20,1800],[300,60,1300]); S(t+.05,'zumbido',{dur:3,g:.7}) }
+  { const t=en(1,'que van quitando',-.06), z=en(1,'de la puerta',-.06); P(t,()=>peli(()=>MA(1,li(.06,.8,c01((tt-t)/(z-t)))),OP(1)),[60,20,1800],[230,120,1460]); S(t+.35,'crujido',{dur:.6,g:.7}); S(t+1,'metal',{g:.5}) }
+  { const t=en(1,'de la puerta',-.06), z=en(1,'hasta que',-.06); P(t,()=>peli(()=>c00_otra(li(.2,.95,c01((tt-t)/(z-t)))),OP(3)),[190,60,1540],[120,40,1660]); S(t+.3,'crujido',{dur:.4,g:.8}) }
   { const t=en(1,'hasta que',-.06), z=en(1,'Y las manos',-.06); P(t,()=>peli(()=>MA(4,li(.12,1,c01((tt-t)/(z-t-.1)))),OP(4)),[330,160,1260],[60,30,1800]); S(t+.15,'crujido',{dur:.9,g:1}); S(z-.45,'viento',{dur:1.2,g:.6}) }
-  { const t=en(1,'Y las manos',-.06); P(t,()=>c00_sube(E,t),[360,90,1240],[430,130,1100]); S(t+.35,'respira',{dur:.6,g:.8}) }
+  { const t=en(1,'Y las manos',-.06); P(t,()=>c00_sube(E,t),[360,90,1240],[430,130,1100]) }
   { const t=en(1,'tuyas',-.08); P(t,(u,k)=>c00_tuyas(E,k),[110,40,1700],[220,96,1500]); S(t,'boom',{g:.9}); S(t+.7,'latido',{n:2,g:1.1}) }
 });
 
 const c00_DA={descalzo:1,cicatriz:1,ojeras:1,desp:1,llave:1,sucio:.6};
 const c00_golpe=u=>u<0?0:Math.exp(-u*6)*(.55+.45*Math.cos(u*55));
+// la última butaca de la película (la 24): el inserto de la portada con otro número cosido encima, que se mueve con ella
+function c00_otra(k){ const me=(a,b)=>sv2(c01((k-a)/(b-a))), t=c01((k-.17)/.27), su=me(.44,.58), ba=me(.6,.97), ti=t>0?Math.sin(tt*10.5)*(3+6*t)*(1-su):0, S=1.24*(1+.09*su), g=ti*.22-3.4*su-7*ba, X=960-26*su-90*ba+ti, Y=890-t*8+26*su+1240*ba;
+  manosPuerta5({k,quedan:0,gente:D=>D.g(`translate(${X} ${Y}) rotate(${g}) scale(${S})`,()=>{ D.f(rr(-46,-611,92,50,6),'#efe4c9'); D.t(0,-565,62,'24','#5a1c22',0,'text-anchor="middle"') })}) }
 // la cabina a oscuras: las doce en el reloj de pared, y al lado, el viejo, apagado
 function c00_cabina(E,t,z){ const on=tt>=z; cabina5({...E,cam:'ancho',dani:0,anda:0,reloj:on?[12,0]:[11,59],velas:[[358,300,1,.44],[1010,430,.62*sv(t+1,t+2.3),.75]]}) }
 function c00_prende(E,t){ const u=tt-t, a=u<.12?0:u<.2?.7:u<.27?.15:c01(.4+(u-.27)*3); cabina5({...E,cam:'proyector',anda:a,velas:[[660,360,.3+.7*a,1.35],[1290,270,.9*a,1.5]],post:()=>{ const q=c01(1-(u-.27)/.35)*(u>.27?1:0); if(a>0){ halo(660,360,330,'255,226,150',.5*a); halo(1290,256,460,'255,244,214',.4*a) } if(q>0){ C.fillStyle=`rgba(255,246,220,${.55*q})`; C.fillRect(V[0]-60,V[1]-60,V[2]+120,V[3]+120) } }}) }
@@ -39,11 +40,10 @@ function c00_enchufe(t){ const f=.82+.12*sn(17)+.06*sn(29); enchufeC5({donde:'ci
 const c00_gesto=u=>{ const k=sv(.15,1), q=sv2(c01((u-.25)/.6)); return {lid:li(.5,.06,q),my:li(.7,0,q),mx:li(-.5,0,q),gira:li(-5,1,q),ceja:li(0,-6,q),boca:'seria'} };
 function c00_tu(E,u){ sala5({...E,cam:'publico',f0:12,quien:[],velas:[[1180,700,1,1.9]],gente:D=>gen(D,'dani',940,1490,4.1,{...c00_DA,vela:1,...c00_gesto(u)})}) }
 const c00_fondo=(E,velas,gente,o={})=>sala5({...E,cam:'publico',f0:12,hora5:[12,0],quien:[],neg:.96,velas,gente,...o});
-function c00_cara(E,t){ c00_fondo(E,[[960,600,1,1.35]],D=>gen(D,'dani',960,1700,5,{...c00_DA,...c00_gesto(tt-t+.1),fijo:1}),{post:()=>c00_luzP()}) }
 // la luz de la pantalla en la cara: pálida, viva
 function c00_luzP(k=1){ C.save(); C.globalCompositeOperation='screen'; const f=(.13+.03*sn(11)+.02*sn(19))*k, g=C.createRadialGradient(960,640,60,960,640,900); g.addColorStop(0,`rgba(196,206,255,${f})`); g.addColorStop(1,'rgba(196,206,255,0)'); C.fillStyle=g; C.fillRect(V[0]-60,V[1]-60,V[2]+120,V[3]+120); C.restore() }
 // el Astoria entero, solo, en mitad de nada; y dentro, tú
-function c00_corte(E){ const x=4640,y=CORTE5.suelo(4640); corteA({E:{...E,hora5:[12,0]},alma:0,hora:'vela',amb:3,filo:2,velas:[[x+30,y-190,1,1.6],[4300,-160,.55,1.8],[5300,-620,.8,2.6],[1500,-1100,.8,1.3]],huecoP:()=>PELI.manos(0,{plano:0,u:.05}),haz:1,gente:D=>fig(D,'dani',x,y,1.2,{...c00_DA,vela:1,lid:.1,cab:-8})}) }
+function c00_corte(E){ const x=4640,y=CORTE5.suelo(4640); corteA({E:{...E,hora5:[12,0]},alma:0,hora:'vela',filo:2,lam:[{x:4000,y:-420,r:2300,c:'255,150,110',k:.75,en:'M1730 -1380H5860V200H1730z'}],velas:[[x+30,y-190,1,1.6],[4300,-160,.55,1.8],[5300,-620,.8,2.6]],huecoP:()=>PELI.manos(0,{plano:0,u:.05}),haz:1,gente:D=>fig(D,'dani',x,y,1.2,{...c00_DA,vela:1,lid:.1,cab:-8})}) }
 // ── las puertas rojas, con la barricada pieza a pieza (se sacude) ──
 // comba 0–1 · sacude 0–1 el golpe · sombra 0–1 lo que entra por debajo · huye 0–1 la llama se aparta · cae: segundos desde que la última butaca empieza a soltarse
 function c00_puertas(E,t,o={}){ const cb=Math.max(0,o.comba??0), sc=o.sacude??0, so=o.sombra??0, hu=o.huye??0, u=o.cae, X0=960,Y0=906,S0=1.52;
@@ -75,4 +75,4 @@ function c00_vela(E,t){ c00_fondo(E,[[1150,840,1,1.75],[960,330,.35,.6]],D=>{ co
 // te miras las manos (se ven por el dorso: la palma, para ti)
 function c00_sube(E,t){ const k=sv2((tt-t-.02)/.55), q=sn(23)*3; c00_fondo(E,[[960,680,1,1.6]],D=>{ gen(D,'dani',960,1610,4.5,{...c00_DA,fijo:1,lid:li(.02,.12,k),my:li(-.1,.6,k),mx:.42*Math.sin((tt-t)*7)*k,ceja:-8,boca:'o',gira:-2*k,br:[null,null]}); for(const m of[-1,1])manoAb5(D,960+m*330,li(1500,770,k)+q*m,1.12,{q:'dani',izq:m>0?1:0,pal:0,dobla:[.1,.06,.04,.06,.1].map(v=>v+.08*Math.abs(sn(5,m))),g:m*5}) },{post:()=>c00_luzP()}) }
 // tus dos manos, a color, delante de la pantalla donde esas mismas manos acaban de abrir
-function c00_tuyas(E,k){ PELI.cara(li(.1,.985,k),{fondo:()=>sala5({...E,cam:'pantalla',quien:[],velas:[],peli:()=>PELI.manos(0,{plano:4,u:1}),peliO:{sube:.3,tiembla:1}})}) }
+function c00_tuyas(E,k){ PELI.cara(li(.09,.33,1-(1-k)**2.2),{fondo:()=>sala5({...E,cam:'pantalla',quien:[],velas:[],peli:()=>PELI.manos(0,{plano:4,u:1}),peliO:{sube:.3,tiembla:1}})}) }
