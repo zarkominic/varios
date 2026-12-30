@@ -29,6 +29,9 @@ Arregla hasta que no te quede nada que tú mismo señalarías. Al acabar: `--bar
 - **Fondos planos:** una cara sobre un color liso, sin sala detrás, se ve vacía. Que se vea algo del sitio.
 - **Butacas repetidas:** dos con el mismo número a la vista (la 37 de Teo) es un fallo.
 
+## La miniatura tiene que ser verdad
+La portada (`../miniaturas/base-cine.jpg`) enseña, en la pantalla del cine, a Dani sentado con su vela y tres altos inclinados sobre su butaca. Quien revise el 9 mete un plano de 1,5–3 s que lo cumpla, como lo que Dani teme ver (en la frase que hable de su miedo o de su cama, sin contradecir la norma: que se lea como imaginado, con el borde de la pantalla, blanco y negro). Quien revise el 0 mira si cabe otro.
+
 ## Dudas ya apuntadas (míralas primero)
 - **0:** plano 7, el corte del cine queda diminuto y oscuro (acercarlo a la tienda); plano 18, los meñiques doblados parecen rotos: que se cierren un poco todos los dedos o ninguno (igual en `PELI/VERDAD.manos`).
 - **1:** 41,9 s Alma con la barbilla en la mano · 85,4 s los altos en la orilla, que no adelanten nada · 104,9 s el corte del edificio, oscuro.
