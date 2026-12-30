@@ -6,7 +6,7 @@ capitulo(9, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   const SA=(g,velas,o={})=>sala5({...E,cam:'publico',hora5:[11,30],quien:[],velas:velas??[[960,620,1,1.6]],gente:g,...o});
   const TI=(g,velas,o={})=>tienda5({...E,cam:'ancho',quien:[],velas:velas??[[960,820,1,1.7]],gente:g,...o});
   const PC=(n,u)=>peli(()=>PELI.cruces(0,{plano:n,u:c01(u)}),{sube:PELI.sube.cruces[1]});
-  const PS=(n,u,o={})=>sala5({...E,cam:'pantalla',quien:[['marta',12,-3,MA],['noa',12,-2,NO],['dani',12,-1,DA],['hugo',12,1],['bruno',12,2,BR]],peli:()=>PELI.cruces(0,{plano:n,u:c01(u)}),peliO:{sube:PELI.sube.cruces[0]},...o});
+  const PS=(n,u,o={})=>sala5({...E,cam:'pantalla',quien:[['noa',12,-2,NO],['dani',12,-1,DA],['hugo',12,1],['marta',12,2,MA],['bruno',12,3,BR]],peli:()=>PELI.cruces(0,{plano:n,u:c01(u)}),peliO:{sube:PELI.sube.cruces[0]},...o});
   const VC=(n,u)=>VERDAD.cruces(0,{plano:n,u:c01(u)});
 
   P(0,portadilla('Día 13','Cruces de tiza',0,D=>c09_portada(D),44),ZZ,[60,34,1800]); S(.1,'papel'); S(.5,'lapiz'); S(1.2,'tiza',{dur:.4,g:.6}); S(1.8,'tiza',{dur:.3,g:.5});
@@ -27,7 +27,6 @@ capitulo(9, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   // ── p1 · por turnos
   { const t=ini(1,-.15); P(t,hoja(D=>c09_turnos(D,t)),[60,34,1800],[200,90,1540]); S(t,'papel'); [.35,.8,1.25,1.65].forEach(x=>S(t+x,'lapiz',{g:.7})) }
   { const t=en(1,'y los demás esperan',-.05), z=en(1,'apagadas',-.05); P(t,()=>PA(1,{velas:[[330,700,.6*(1-sv(z,z+.12)),.9],[973,540,.6,1.05]],tiendaLuz:1-sv(z,z+.12)}),[130,290,1160],[200,310,1040]); S(t+.4,'roce',{dur:.4,g:.4}); S(z,'vapor',{g:.6}) }
-  { const t=en(1,'apagadas',.5); P(t,()=>paquetesC5({n:7,sueltas:10}),[360,150,1260],[460,240,1060]); S(t+.3,'roce',{dur:.3,g:.5}) }
   { const t=en(1,'A las cuatro y diez',-.05); P(t,()=>{ const f=5.4+(tt-t)*1.75,[x,y,s]=SALA5.pasillo(.05*Math.sin(tt*2),f),o={...BR,vela:1,velaM:2,paso:(tt-t)*6.4,mano1:'puno',obj1:D=>_PAN.martillo(D,100)}; PA(1,{velas:[[x+36*s,y-150*s,1,1.15]],gente:D=>genE(D,'bruno',x,y,s*1.08,o)}) },[470,270,980],[620,320,680]); for(let i=0;i<5;i++)S(t+.2+i*.49,'golpecito',{g:.45-.06*i}) }
   { const t=en(1,'con el martillo',-.05); P(t,()=>SA(D=>{ const x=960,y=1560,s=4.2,q=Math.sin((tt-t)*8)*3; gen(D,'bruno',x,y,s,{...BR,mx:.75*Math.sin((tt-t)*4),my:0,lid:.03,ceja:-8,boca:'tiembla',br:[[100,60],aBr('bruno',x,y,s,x+60*s,y-(176+q)*s,1,30)],mano2:'puno',recto2:1,obj2:D=>_PAN.martillo(D,-78)}) },[[880,900,1,1.8]],{hora5:[4,10]}),[410,130,1120],[470,170,1000]); S(t+.3,'latido',{n:2,g:.8}) }
   { const t=en(1,'Vuelve a las',-.05); P(t,()=>TI(D=>{ const k=sv(t+.1,t+.55); gen(D,'bruno',960,880,1.78,{...BR,vela:1,velaM:2,mx:-.3,lid:.05,ceja:-5,boca:'seria',gira:-3,busto:0}); for(const [q,x,y,s,o] of[['noa',560,1240,2.7,NO],['marta',900,1290,2.7,MA],['hugo',1290,1250,2.7,{}],['dani',1600,1290,2.7,DA]])genE(D,q,x,y,s,{sentado:'suelo',...o}) },[[1010,650,1,1.15]]),[330,190,1260],[420,260,1080]); S(t+.05,'roce',{dur:.4,g:.6}); S(t+.7,'respira',{dur:.6,g:.6}) }
@@ -41,7 +40,7 @@ capitulo(9, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(1,'y te quedas mirando',-.05), z=en(1,'hasta que se te',-.05), f=ini(2,-.1); P(t,()=>VC(2,tt<z?.62*(tt-t)/(z-t):.62+.38*c01((tt-z)/(f-z-.45))),[200,60,1520],[520,190,1060]); S(t+1,'gota',{lejos:1,g:.4}); S(f-1,'vapor',{g:.6}) }
 
   // ── p2 · las cruces se mueven
-  { const t=ini(2,-.1); P(t,()=>PS(1,(tt-t)/4),[60,34,1800],[230,40,1460]); S(t,'zumbido',{dur:2.4,g:.5}); S(t+.05,'interruptor',{g:.6}) }
+  { const t=ini(2,-.1); P(t,()=>PS(1,(tt-t)/4),[60,34,1800],[190,40,1560]); S(t,'zumbido',{dur:2.4,g:.5}); S(t+.05,'interruptor',{g:.6}) }
   { const t=en(2,'y las cruces se mueven',-.05); P(t,()=>PC(2,(tt-t)/3),[120,66,1680],[230,120,1460]); S(t,'zumbido',{dur:1.6,g:.6}); S(t+.5,'boom',{g:.6}) }
   const CR=(t,i)=>PA(i+1,{velas:[[SALA5.cruz(i)[0]+70,SALA5.cruz(i)[1]-60,.6+.4*sv(t,t+.3),.72]],gente:D=>velaC5(D,SALA5.cruz(i)[0]+104*SALA5.cruz(i)[2],SALA5.cruz(i)[1]+6,1.1*SALA5.cruz(i)[2],{k:.3+.2*i})});
   { const t=en(2,'La primera estaba',-.05); P(t,()=>CR(t,0),[720,410,560],[760,450,460]); S(t+.05,'toc',{g:.5}) }
@@ -52,8 +51,7 @@ capitulo(9, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(2,'y Bruno le dice',-.05); P(t,()=>PA(3,{raya:1,velas:[[900,640,1,1.7]],gente:D=>{ const x=1240,y=1150,s=2.7,u=tt-t; fig(D,'marta',730,1060,2.6,{...MA,...POSE.rodillas(),tor:16,m1:[78,-6],m2:[40,-30],mano1:'puno',cab:-26,mx:.6,my:-.8}); gen(D,'bruno',x,y,s,{...BR,mx:-.8,my:.4,ceja:9,lid:.1,habla:Math.sin(u*10)>-.2?.7:0,br:[aBr('bruno',x,y,s,x-(86+8*Math.sin(u*9))*s,y-(104+8*Math.sin(u*9))*s,0,20),[84,64]],mano1:'plana'}) }}),[290,240,1420],[350,280,1300]); S(t+.4,'roce',{dur:.3,g:.4}) }
   { const t=en(2,'y ella no la borra',-.05); P(t,()=>PA(3,{raya:1,velas:[[880,760,1,1.8]],gente:D=>gen(D,'marta',960,1640,4.6,{...MA,mx:.1,my:-.2,lid:.12,ceja:-3,boca:'seria',gira:5*Math.sin((tt-t)*5)*(1-sv(t+.9,t+1.2)),br:[[96,60],aBr('marta',960,1640,4.6,960+40*4.6,1640-130*4.6,1,40)],mano2:'puno'})}),[420,200,1100],[480,240,980]); S(t+.4,'tiza',{dur:.2,g:.3}) }
   { const t=en(2,'porque todos la',-.05); P(t,()=>SA(D=>{ [['noa',400,NO],['bruno',690,BR],['dani',985,DA],['marta',1250,MA],['hugo',1530,{}]].forEach(([q,x,o])=>gen(D,q,x,1290,2.75,{...o,mx:(960-x)/700,my:.75,...(q==='hugo'?{}:{lid:.24,boca:'seria'}),gira:sn(1.1,x)})) },[[960,1060,1,2.4]]),[140,200,1660],[200,240,1540]); S(t+.4,'gota',{lejos:1,g:.4}) }
-  { const t=en(2,'Es una línea',-.05), z=en(2,'a razón de',-.05); P(t,()=>PA(3,{raya:c01((tt-t-.1)/(z-t-.4)),velas:[[960,600+190*sv(t,z),1,1.35],[840,740,.6,.9]]}),[690,360,540],[330,300,1240]); S(t+.1,'raya',{dur:1.5,g:.6}); S(z-1,'boom',{g:.35}) }
-  { const t=en(2,'a razón de',-.05); P(t,hoja(D=>c09_metros(D,t)),[60,34,1800],[260,120,1500]); S(t,'papel'); S(t+.3,'lapiz'); S(t+.75,'lapiz'); S(t+1.2,'lapiz') }
+  { const t=en(2,'Es una línea',-.05), z=en(2,'por noche',-.05), CZ=[[t+.1,0],[en(2,'que va bajando',.1),1],[en(2,'a razón de',.1),2]]; P(t,()=>{ const k=c01((tt-t-.15)/(z-t-.3)), [a,b,c]=[0,1,2].map(i=>SALA5.cruz(i)), q=k*2, f=q<1?[li(a[0],b[0],q),li(a[1],b[1],q)]:[li(b[0],c[0],q-1),li(b[1],c[1],q-1)]; PA(3,{raya:2*k,velas:[[f[0]+40,f[1]-40,1,1.25],[700,740,.5,.9]]}) },[690,330,560],[250,330,1240]); S(t+.1,'raya',{dur:1.7,g:.6}); CZ.slice(1).forEach(([x])=>S(x,'toc',{g:.5})); S(z-.3,'boom',{g:.4}) }
   { const t=en(2,'Termina en',-.05); P(t,()=>tienda5({...E,cam:'cama',cruz:c01((tt-t)/.7),dani:0,hugo:0,velas:[[1500,840,1,1.7],[900,900,.8,1.2]]}),[690,640,760],[380,325,1360]); S(t+.05,'tiza',{dur:.6}); S(t+1.1,'boom',{g:.8}); }
 
   // ── p3 · «que ya miro yo»
@@ -62,8 +60,9 @@ capitulo(9, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=ini(3,-.1); P(t,()=>CAMA({hugo:{lid:0}},SENT(t,{mx:.3,my:.4})),[60,40,1800],[190,215,1520]); S(t+.3,'roce',{dur:.6,g:.5}) }
   { const t=en(3,'con la espalda',-.05); P(t,()=>c09_ovillo(E,t),[210,190,1480],[290,250,1300]); S(t+.4,'roce',{dur:.5,g:.5}); S(t+1.5,'respira',{dur:.8,g:.5}) }
   { const t=en(3,'y una vela en',-.05); P(t,()=>TI(D=>gen(D,'dani',960,1400,3.7,{...DA,ojeras:.5,vela:'dos',gasta:.5,lid:.08,fijo:1,mx:0,my:.55,ceja:-5,boca:'seria',gira:sn(1)}),[[740,860,1,1.3],[1180,860,1,1.3]]),[340,330,1260],[400,355,1140]); S(t+.3,'pop',{g:.3}) }
-  { const t=en(3,'mirando la cruz',-.05); P(t,()=>CAMA({},null,[[880,900,1,1.1],[1240,1000,.6,.8]]),[600,560,900],[750,740,520]); S(t+.6,'crujido',{dur:.4,g:.4}) }
-  { const t=en(3,'y ahí no hay nada',-.05); P(t,()=>tizaC5({que:'cruz',k:1,mano:0}),[330,170,1240],[420,230,1080]); S(t+.5,'gota',{lejos:1,g:.4}) }
+  // LA MINIATURA: lo que teme ver. En la pantalla, en blanco y negro, él con su vela y tres altos encima… y en «no hay nada» ya no están
+  { const t=en(3,'mirando la cruz',-.05), z=en(3,'ahí no hay',.05); P(t,()=>c09_temor(E,t,z),[250,0,1620],[330,16,1500]); S(t,'zumbido',{dur:2.4,g:.5}); S(t+.15,'boom',{g:.7}); S(t+1.3,'latido',{n:2}); S(z,'interruptor',{g:.5}) }
+  { const t=en(3,'Son unas tablas',-.05); P(t,()=>tizaC5({que:'cruz',k:1,mano:0}),[330,170,1240],[400,215,1120]); S(t+.4,'gota',{lejos:1,g:.4}) }
   { const t=en(3,'Las miras hasta',-.05); P(t,()=>TI(D=>gen(D,'dani',960,2060,7,{...DA,ojeras:.6,fijo:1,lid:.03,mx:.05*sn(7),my:.35,agua:sv(t+.6,t+1.8),brilla:1,ceja:4,boca:'seria'}),[[620,1000,1,1.6],[1300,1000,1,1.6]]),[500,150,920],[560,200,800]); S(t+.6,'respira',{dur:1,g:.4}) }
   { const t=en(3,'Los demás se han',-.05); P(t,()=>c09_duermen(E,t),[90,300,1560],[190,360,1400]); S(t+.5,'respira',{dur:.8,g:.5}); S(t+1.3,'respira',{dur:.8,g:.5}) }
   { const t=en(3,'y a tu lado',-.05); P(t,()=>CAMA({hugo:{lid:0}},SENT(t,{lid:.42,my:.5,mx:.2,gira:sn(.9)*3})),[250,170,1440],[400,220,1220]); S(t+.5,'roce',{dur:.4,g:.3}) }
@@ -79,11 +78,9 @@ function c09_portada(D){ const R='#b3261e'; D.l('M1150 300H1500M1130 380H1520M11
 // el gorro de Teo, en el respaldo de su butaca (la 37, la única que sigue en su sitio)
 function gorroTeo(D){ const [x,y,s]=SALA5.pasillo(-281,3); D.g(`translate(${x+4} ${y-180*s}) rotate(-7) scale(${s*1.15})`,()=>{ D.brillo(el(3,3,27,6),'#170b2b',.4); D.v('M-24 0Q-27 -27 0 -29Q27 -27 24 0Q0 6 -24 0z','#8a2f3c',4.4,5,4); D.v('M-27 -8Q0 0 27 -8V4Q0 11 -27 4z','#6e2636',4,2,2); D.l('M-14 -3v8M-5 -1v9M5 -1v9M14 -3v8',2,'#4a1622') }) }
 // guiñando el ojo: cada uno, lo mejor que sabe
-function c09_guinan(E,t){ sala5({...E,cam:'publico',hora5:[11,30],quien:[],velas:[[700,900,1,1.6],[1290,900,1,1.6]],gente:D=>{ const s=2.95,y=1370, pul=D=>{ D.v('M-8 10V-20Q-8 -30 0 -30Q8 -30 8 -20V10z','#c98d66',3,2,1) };
-  const L=[['noa',440,c09_NO,1],['dani',775,c09_DA,1],['bruno',1190,c09_BR,0],['hugo',1530,{},0]];
-  L.forEach(([q,x,o,g],i)=>{ const b=sn(2,i)*2; gen(D,q,x,y,s,{...o,mx:0,my:-.05,boca:q==='bruno'?'tiembla':undefined,...(q==='bruno'?{lid:1,ceja:-10,fijo:1}:q==='hugo'?{}:{lid:.05,fijo:1}),gira:q==='dani'?-5:q==='bruno'?4:0,br:[[(q==='bruno'?-100:-112)+b,q==='bruno'?56:50],[84,62]],mano1:'senala',encima:g?D=>c09_parpado(D,q):undefined}) }) }}) }
-const c09_OJ={dani:[13.5,-261,9.2,'#d8a07c'],noa:[13.5,-261,8.8,'#8f5f43']};
-function c09_parpado(D,q){ const [ox,y,r,p]=c09_OJ[q],x=q==='dani'?ox:-ox; D.f(el(x,y,r+2.2,r+1),p); D.l(`M${x-r} ${y+1}Q${x} ${y+r} ${x+r} ${y+1}`,3.8); for(const t of[-.6,0,.6])D.l(`M${x+t*r} ${y+6.5-Math.abs(t)*3}l${t*4} 4.4`,2.2); D.l(`M${x-r} ${y-5}Q${x} ${y-1} ${x+r} ${y-5}`,2) }
+function c09_guinan(E,t){ sala5({...E,cam:'publico',hora5:[11,30],quien:[],velas:[[700,900,1,1.6],[1290,900,1,1.6]],gente:D=>{ const s=2.95,y=1370;
+  const L=[['noa',440,c09_NO],['dani',775,c09_DA],['bruno',1190,c09_BR],['hugo',1530,{}]];
+  L.forEach(([q,x,o],i)=>{ const b=sn(2,i)*2; gen(D,q,x,y,s,{...o,mx:0,my:-.05,boca:q==='bruno'?'tiembla':undefined,...(q==='bruno'?{lid:1,ceja:-10,fijo:1}:q==='hugo'?{}:{lid:.05,fijo:1,guino:q==='dani'?2:1}),gira:q==='dani'?-5:q==='bruno'?4:0,br:[[(q==='bruno'?-100:-112)+b,q==='bruno'?56:50],[84,62]],mano1:'senala'}) }) }}) }
 // ── páginas del cuaderno (antes de Teo, ahora tuyo) ──
 // la sala desde arriba: lo que se ve en la película, y de dónde salen las dos rayas
 function c09_plano(D,t){ const T=D.T,R='#b3261e'; dibuja(D,t+.05,.8,26,()=>{ D.l('M420 160H1500V930H420z',7); D.v('M660 176H1260V198H660z','#efe6cf',5); for(let f=0;f<5;f++)for(const q of[-1,1])D.l(`M${960+q*70} ${560+f*72}h${q*380}`,13,'#c9a0a0'); D.l('M905 505V920M1015 505V920',3); D.l('M560 300L700 262L840 300V420H560z',6); D.l('M700 262V420',3) }); escribe(D,1290,250,46,'pantalla',T,-2,t+.3,.3); escribe(D,610,478,46,'tienda',T,-2,t+.5,.3);
@@ -91,8 +88,6 @@ function c09_plano(D,t){ const T=D.T,R='#b3261e'; dibuja(D,t+.05,.8,26,()=>{ D.l
 // los turnos
 function c09_turnos(D,t){ const T=D.T,R='#b3261e'; escribe(D,360,300,120,'Las cuatro y diez',T,-3,t+.05,.4); trazo(D,'M362 338Q640 316 1130 326',8,R,t+.4,.2); [['Bruno',.6,1],['Hugo',1.0,0],['yo',1.4,0]].forEach(([n,d,x],i)=>{ escribe(D,480,490+i*150,104,n,T,-2,t+d,.25); trazo(D,`M380 ${430+i*150}h56v56h-56z`,6,T,t+d-.05,.15) }); 
   dibuja(D,t+.7,1,14,()=>{ D.l('M1160 860H1500',5); D.l('M1290 860V700Q1290 684 1310 684Q1330 684 1330 700V860',6); D.l('M1290 730L1330 716M1290 772L1330 758M1290 814L1330 800',4,R); D.l('M1310 684V664M1310 660Q1282 630 1310 590Q1338 630 1310 660z',6); D.l('M1310 560V530M1370 590L1396 570M1250 590L1224 570',5,'#d9a521') }) }
-// los metros por noche
-function c09_metros(D,t){ const T=D.T,R='#b3261e'; dibuja(D,t+.02,.5,14,()=>{ D.l('M330 640H1660',6); D.l('M330 760H1660',6); D.l('M1290 640L1430 400L1570 640',7); D.l('M1430 400V640',4); for(let i=0;i<4;i++)D.l(`M${322+i*38} 566v62M${322+i*38} 772v62`,10,'#c9a0a0') }); const X=[560,840,1130]; X.forEach((x,i)=>{ const a=t+.35+i*.42; trazo(D,`M${x-40} 664L${x+40} 736`,15,R,a,.13); trazo(D,`M${x+40} 664L${x-40} 736`,15,R,a+.13,.13); escribe(D,x-72,560,62,['fila 12','fila 9','cortina'][i],T,-3,a+.1,.25); if(i<2)trazo(D,`M${x+60} 700L${X[i+1]-60} 700`,5,R,a+.24,.2) }); trazo(D,'M1190 700L1400 700M1400 700l-34 -24M1400 700l-34 24',6,R,t+1.6,.3); escribe(D,1410,740,110,'?',R,4,t+1.8,.15) }
 // ── escenas ──
 // alguien de pie encima de la cruz: solo su contorno, a tiza
 function c09_silueta(D,k){ const [x,y,s]=SALA5.cruz(0), S=s*1.1, d='M-20 0V-96Q-46 -110 -44 -196Q-42 -224 -22 -228Q-32 -300 0 -304Q32 -300 22 -228Q42 -224 44 -196Q46 -110 20 -96V0'; if(k<=0)return; D.g(`translate(${x} ${y+6}) scale(${S})`,()=>{ C.save(); C.strokeStyle='#f3efe4'; C.globalAlpha=.92; C.lineWidth=6; C.lineCap='round'; C.beginPath(); C.setLineDash([13,11]); C.rect(-90,-330*k,180,330*k+10); C.clip(); C.beginPath(); C.stroke(P2(d)); C.restore() }) }
@@ -103,7 +98,23 @@ function c09_botas(t){ const D=c09_D(),u=tt-t; C.fillStyle=grad(0,-200,0,1200,[[
 // el frío en la nuca
 function c09_nuca(E,t){ sala5({...E,cam:'pasillo',hora5:[4,12],raya:0,cruces:1,velas:[[1330,1000,1,1.75],[700,780,.75,1]],gente:D=>{ const u=tt-t; fig(D,'bruno',1060,1760,4.9,{...c09_BR,busto:1,fijo:1,lid:.02,mx:-.85*sv(t+.9,t+1.2),ceja:-12,boca:'tiembla',tor:4,cab:3-5*sv(t+.6,t+.8)}); for(let j=0;j<4;j++){ const q=((u*.55+j*.19)%1), x=520+q*240, y=700+j*40+Math.sin(j*2)*10, a=Math.sin(q*3.14)*sv(t+.3,t+.7); D.brillo(`M${x} ${y}q22 -13 44 0t44 0t40 -4`,'#dfe8f6',.85*a,8-j) } }}) }
 // sentado en la cama, con la espalda en la tela y las rodillas en el pecho
-function c09_ovillo(E,t){ tienda5({...E,cam:'cama',cruz:1,dani:0,hugo:0,velas:[[1010,560,1,1.6]],gente:D=>{ fig(D,'dani',780,985,2.7,{...c09_DA,...POSE.abrazaRodillas(),ojeras:.5,vela:1,gasta:.45,fijo:1,lid:.06,mx:.6,my:.35,ceja:-5}) }}) }
+function c09_ovillo(E,t){ tienda5({...E,cam:'cama',cruz:1,dani:0,hugo:0,velas:[[1010,560,1,1.6]],gente:D=>{ c09_tela(D,648); fig(D,'dani',780,985,2.7,{...c09_DA,...POSE.abrazaRodillas(),ojeras:.5,vela:'dos',gasta:.45,fijo:1,lid:.06,mx:.6,my:.35,ceja:-5}) }}) }
+// la tela de la tienda que tiene a la espalda, de canto
+function c09_tela(D,x){ D.brillo(`M${x-20} 1000H${x+70}L${x+20} 940z`,'#170b2b',.45); D.v(`M-200 -200H${x-24}Q${x+6} 300 ${x-6} 640Q${x+4} 860 ${x-14} 1004H-200z`,'#94262f',8,16,0); D.clip(`M-200 -200H${x-24}Q${x+6} 300 ${x-6} 640Q${x+4} 860 ${x-14} 1004H-200z`,()=>{ for(let i=0;i<9;i++){ const a=x-40-i*78; D.brillo(`M${a} -200Q${a+22} 400 ${a-6} 1010`,'#4d1220',.75,20); D.brillo(`M${a-30} -200Q${a-8} 400 ${a-34} 1010`,'#d8565c',.28,12) } D.f(`M-200 962H${x+20}V1010H-200z`,'#c9a13e'); for(let i=0;i<60;i++)D.l(`M${x-i*13} 964v42`,2.4,'#7d5a1e') }) }
+// lo que teme: una película que nadie ha proyectado (gris del todo, no como las de verdad)
+function c09_temor(E,t,z){ const u=tt-t, a=1-sv(z,z+.16), x=1640,y=1262,s=3.65,o={...c09_DA,ojeras:.5,sentado:66,vela:1,velaM:1,gasta:.4,fijo:1,lid:0,mx:-.85,my:-.1,ceja:-15,boca:'tiembla',sudor:1,gira:-3+sn(1.3)}, L=llama5('gen','dani',x,y,s,o); sala5({...E,cam:'pantalla',quien:[],velas:[[L[0]+120,L[1]-60,1,1.35]],peli:()=>c09_pesadilla(u,a),peliO:{gira:-1.2,sube:.12},gente:D=>{ butaca5(D,x,y,s,{pliega:0,parte:'sinBrazos',num:112}); gen(D,'dani',x,y,s,o) }}) }
+function c09_pesadilla(u,a){ const D=Pintor('color'), X=960,Y=1035,s=2.5,o={...c09_DA,sentado:66,vela:1,velaM:1,gasta:.35,fijo:1,lid:0,mx:.75*Math.sin(u*2.4),my:-.5,ceja:-15,boca:'tiembla',sudor:1}; D.gros=.7; C.fillStyle=grad(0,-100,0,1200,[[0,'#8a979e'],[.6,'#bcc6ca'],[1,'#87929a']]); C.fillRect(-300,-300,2600,1800); C.fillStyle=grad(0,880,0,1200,[[0,'#6d787e'],[1,'#454d52']]); C.fillRect(-300,900,2600,700); D.l('M-300 900H2300',5,'#3a4146'); D.l('M640 960L1280 1066M1280 960L640 1066',22,'#f4f4f0');
+  capa(.86*a,()=>alto5(D,X+6,985,2.12,{i:0,borde:'#3a4146'}));
+  butaca5(D,X,Y,s,{pliega:0,parte:'sinBrazos'}); gen(D,'dani',X,Y,s,o); butaca5(D,X,Y,s,{pliega:0,parte:'brazos'});
+  // los dos de los lados, doblados sobre él, con una mano en cada hombro
+  const N='#08090b', B='#3a4146', incl=1+.02*sn(.9);
+  capa(a,()=>{ for(const [x,q,g] of[[545,1,0],[1375,-1,1.5]])D.g(`translate(${x} 1050) scale(${q} 1) rotate(${g*incl})`,()=>{
+    const P=['M-64 0L-46 -400Q-84 -620 10 -700Q90 -738 132 -662Q140 -520 74 -392L92 0H46L16 -350L-18 0z','M62 -690Q84 -760 128 -800L168 -770Q134 -730 126 -664z','M150 -770Q104 -826 134 -898Q168 -958 224 -930Q270 -900 246 -816Q226 -750 188 -746Q164 -748 150 -770z'],
+      col='M4 -660Q-104 -560 -116 -400Q-104 -310 -96 -236', br='M108 -634Q132 -520 172 -474Q216 -444 276 -452', uC='M-114 -250L-128 -150L-110 -196L-104 -134L-92 -190L-78 -140L-76 -250z', uB='M262 -476Q306 -492 330 -462L350 -386L326 -430L322 -368L304 -428L290 -376L284 -430L262 -408z';
+    for(const d of P)D.l(d,14,B); D.l(col,58,B); D.l(br,54,B); D.l(uC,14,B); D.l(uB,14,B); for(const d of P)D.f(d,N); D.l(col,46,N); D.l(br,42,N); D.f(uC,N); D.f(uB,N) }) });
+  C.save(); C.globalCompositeOperation='saturation'; C.fillStyle='#808080'; C.fillRect(-400,-400,2800,2000); C.restore();
+  // rayas de celuloide y la llama, lo único con color
+  for(const x of[230,1640])D.brillo(`M${x+3*sn(3,x)} -200L${x+8} 1400`,'#f6fbff',.45,4); const [lx,ly]=llama5('gen','dani',X,Y,s,o); halo(lx,ly,240,'255,176,80',.75); D.f(`M${lx} ${ly-34}Q${lx+20} ${ly} ${lx} ${ly+14}Q${lx-20} ${ly} ${lx} ${ly-34}z`,'#ff9a2a') }
 // se van durmiendo, uno detrás de otro
 function c09_duermen(E,t){ const a=sv(t+.35,t+.7), b=sv(t+1.1,t+1.5); tienda5({...E,cam:'ancho',quien:[],velas:[[1270,880,1,1.5],[620,820,.7,1.2]],gente:D=>{ tumba5(D,'noa',600,880,1.95,{...c09_NO,manta:'#4a5a7a',fijo:1,lid:li(.35,1,a),...(a>=1?{dormido:1}:{})}); tumba5(D,'marta',1200,900,1.95,{...c09_MA,manta:1,dormido:1}); tumba5(D,'bruno',900,1060,2.2,{...c09_BR,manta:'#5a6a4a',fijo:1,lid:li(.3,1,b),...(b>=1?{dormido:1}:{})}); velaC5(D,1500,1040,1.7,{k:.6}) }}) }
 // «que ya miro yo»: se le ve amable, nada más
