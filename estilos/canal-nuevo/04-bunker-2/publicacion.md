@@ -1,20 +1,22 @@
-# Publicación · Rescaté a mi vecino del búnker. No era él
+# Publicación · Saqué a mi vecino del búnker y algo sigue llamando
+
+Sin spoiler (el usuario, 30/12/2026): ni el título, ni la descripción, ni los capítulos, ni las miniaturas cuentan que el vecino no es él.
 
 ## Títulos
-- ES: `Rescaté a mi vecino del búnker. No era él (16 días)`
-- ES, alternativa B: `El vecino que rescaté del búnker no es mi vecino`
-- EN: `I Rescued My Neighbor. It Wasn't Him (16 Days)`
-- EN, alternativa B: `The Neighbor I Dug Out of the Bunker Isn't My Neighbor`
+- ES: `Saqué a mi vecino del búnker y algo sigue llamando (16 días)`
+- ES, alternativa B: `Algo llama cada noche debajo de mi búnker (16 días)`
+- EN: `I Got My Neighbor Out. Something Is Still Knocking (16 Days)`
+- EN, alternativa B: `Something Knocks Under My Bunker Every Night (16 Days)`
 
 ## Descripción ES
-Cavaste cuatro metros de tierra para sacar a tu vecino de su búnker, y en doce años no le habías visto la cara. Ahora duerme en tu cocina, no se quiere lavar la suya, y a las tres y diez de la madrugada alguien sigue llamando desde debajo del suelo.
+Cavaste cuatro metros de tierra para sacar a tu vecino Fermín de su búnker. Ahora están los dos arriba, toda la calle ha salido de sus agujeros y no falta nadie. Pero a las tres y diez de la madrugada, alguien sigue llamando desde debajo del suelo.
 
-El cartero dice que en esa casa nunca ha vivido ningún Fermín. En tu calle, cada noche se llevan abajo al que duerme solo, y otro sube en su lugar con su cara puesta. Los que vuelven sonríen siempre un poco tarde.
+Son tres golpes, y vienen de mucho más abajo de lo que cavó ninguno de ustedes. Tienes una calle en ruinas, unos vecinos que apenas se conocen y dieciséis días por delante para averiguar quién llama. Y una norma nueva: esta noche no duerme solo nadie.
 
 Segunda parte de «Construí un búnker para 1»: {ENLACE PRIMERA PARTE}
 
 CAPÍTULOS
-0:00 La cara prestada
+0:00 Tres golpes
 0:21 Día 14: Diez arriba
 2:32 Día 15: El cartero
 4:52 Día 15: La partida
@@ -38,14 +40,14 @@ Es una historia de ficción: la calle, los personajes y lo que vive debajo son i
 #supervivencia #terror #historias
 
 ## Descripción EN
-You dug through four meters of dirt to get your neighbor out of his bunker, and in twelve years you had never seen his face. Now he's sleeping in your kitchen, he won't wash it, and at ten past three in the morning somebody is still knocking from under the floor.
+You dug through four meters of dirt to get your neighbor Fermín out of his bunker. Now you're both above ground, the whole street has climbed out of its holes, and nobody's missing. But at ten past three in the morning, somebody is still knocking from under the floor.
 
-The mailman says no one called Fermín has ever lived in that house. On your street, every night, whoever sleeps alone gets taken down below, and something else comes up in their place, wearing their face. The ones who come back always smile a little late.
+It's three knocks, and they're coming from a lot deeper than any of you ever dug. You've got a street in ruins, neighbors who barely know each other, and sixteen days ahead of you to find out who's knocking. And one new rule: nobody sleeps alone tonight.
 
 Part 2 of "I Built a Bunker for 1": {LINK TO PART 1}
 
 CHAPTERS
-0:00 The Borrowed Face
+0:00 Three Knocks
 0:21 Day 14: Ten Up Here
 2:32 Day 15: The Mailman
 4:52 Day 15: The Game
@@ -69,4 +71,4 @@ This is fiction: the street, the characters and what lives underneath are made u
 #survival #scarystories #storytime
 
 ## Etiquetas
-búnker, segunda parte, historia de terror, supervivencia, vecino, impostor, historia animada, suspenso, bunker, bunker part 2, scary story, survival story, animated story, storytime, doppelganger
+búnker, segunda parte, historia de terror, supervivencia, vecino, sótano, historia animada, suspenso, bunker, bunker part 2, scary story, survival story, animated story, storytime, underground
