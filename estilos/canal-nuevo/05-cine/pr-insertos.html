@@ -19,6 +19,28 @@
  [()=>telC5({suena:1})],[()=>telC5({quien:'alma',mano:1})],[()=>ranuraC5({})],[()=>cajaC5({k:.5})],
  [()=>cajaC5({})],[()=>capsulaC5({})],[()=>capsulaC5({que:'velas'})],[()=>capsulaC5({que:'durazno'})],
  [()=>capsulaC5({que:'bengala'})],[()=>capsulaC5({pisa:.6})],[()=>capsulaC5({que:'vela',ab:.6})],[()=>telC5({mano:.2})],
+ [()=>paquetesC5({})],[()=>paquetesC5({n:2,sueltas:3,coge:.7})],[()=>gorrosC5({k:.5})],[()=>gorrosC5({})],
+ [()=>duraznoC5({k:.3})],[()=>duraznoC5({k:.95})],[()=>fotoC5({k:.3})],[()=>fotoC5({k:.9})],
+ [()=>fotoC5({k:1,apaga:.4})],[()=>tizaC5({k:.55})],[()=>tizaC5({k:1})],[()=>tizaC5({que:'cruz',k:.7})],
+ [()=>tizaC5({que:'raya',k:.5})],[()=>tizaC5({que:'dias',k:.6})],[()=>llaveCu5({k:.1})],[()=>llaveCu5({k:.6})],
+ [()=>llaveCu5({k:.85})],[()=>llaveCu5({donde:'cerradura',k:.1})],[()=>llaveCu5({donde:'cerradura',k:.9})],[()=>paquetesC5({n:0,sueltas:2})],
+ [()=>cartasC5({k:.35})],[()=>cartasC5({quien:'hugo',k:.65})],[()=>pizzaC5({n:8,k:.6})],[()=>pizzaC5({da:1,k:.5})],
+ [()=>reloj5C({h:4,m:10})],[()=>reloj5C({h:11,m:30,cuerda:1})],[()=>tornilloC5({cae:.42})],[()=>tornilloC5({cae:1})],
+ [()=>monedaC5({k:.15})],[()=>monedaC5({k:.55})],[()=>monedaC5({k:.85})],[()=>monedaC5({k:1})],
+ [()=>hombroC5({k:.45})],[()=>hombroC5({golpes:2,k:.55,quien:'noa'})],[()=>bengalaC5({k:.4})],[()=>bengalaC5({k:.9})],
+ [()=>cerraduraC5({})],[()=>cerraduraC5({asoma:.3})],[()=>maizC5({k:0})],[()=>maizC5({k:.8})],
+ [()=>enchufeC5({})],[()=>enchufeC5({donde:'piso',brilla:1})],[()=>tuboC5({k:.35})],[()=>tuboC5({sigue:1})],
+ // los mismos dentro de la película, a oscuras y con otras luces; la última fila, con la cámara más ancha
+ [()=>negro(()=>hombroC5({hora:'negro',golpes:2,k:.32}))],[()=>negro(()=>monedaC5({hora:'negro',k:.8}))],[()=>negro(()=>tornilloC5({hora:'negro',cae:.4}))],[()=>negro(()=>manoC5({hora:'negro'}))],
+ [()=>peli(()=>barraC5({dobla:.9}))],[()=>peli(()=>telC5({mano:1}))],[()=>peli(()=>reloj5C({h:3,m:0}))],[()=>peli(()=>clavosC5({quita:.7}))],
+ [()=>cuadernoC5({que:'norma',hora:'verde'})],[()=>cartasC5({hora:'vela',k:.3})],[()=>telC5({hora:'funcion'})],[()=>manosPuerta5({k:.36,hora:'vela'})],
+ [()=>negro(()=>cajaC5({hora:'negro',k:.5}))],[()=>negro(()=>entradaC5({hora:'negro',cara:'detras',lee:.5}))],[()=>pizzaC5({hora:'verde',n:6})],[()=>linternaC5({hora:'farola'})],
+ [()=>telC5({}),M1],[()=>fotoC5({k:.3}),M1],[()=>bengalaC5({k:.9}),M1],[()=>cerraduraC5({}),M1],
+ // momentos de paso
+ [()=>capsulaC5({pisa:.15})],[()=>capsulaC5({que:'vacia'})],[()=>bengalaC5({k:.55})],[()=>duraznoC5({k:.55})],
+ [()=>gorrosC5({k:.05})],[()=>paquetesC5({n:12,coge:.2})],[()=>cartasC5({k:.92})],[()=>pizzaC5({da:1,k:.95})],
+ [()=>fotoC5({k:.53})],[()=>fotoC5({apaga:1})],[()=>maizC5({k:.45})],[()=>llaveCu5({k:.99})],
+ [()=>espejoC5({k:.4})],[()=>espejoC5({k:.8})],[()=>negro(()=>encendC5({hora:'negro',clics:[3],prende:1})),,3.02],[()=>hombroC5({golpes:2,k:.64})],
 ];
  // pinta1(i) un cuadro · pinta1(1000+n) la hoja n de cuatro · pinta1(2000+n) la hoja n de nueve
  const L2=document.createElement('canvas');
