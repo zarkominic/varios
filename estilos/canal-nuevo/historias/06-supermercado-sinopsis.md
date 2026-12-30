@@ -1,12 +1,11 @@
-# 06 · Supermercado («30 días encerrado en un supermercado que se rellena solo»), v2
-Elegido el 30/12/2026, después del cine. La v1 (Eusebio, 68 años) no gustó: «pon personajes jovenes». Pendiente de aprobar.
+# 06 · Supermercado («30 días encerrado en un supermercado»), v3
+Elegido el 30/12/2026, después del cine. v1 y v2 rechazadas (ver 05). Pendiente de aprobar.
 
-- Tú: Marcos, 20. Lola, 19, a la que te encuentras en el pasillo cinco.
-- Norma: todo lo que coges se cobra, y se cobra en recuerdos.
-- Cuenta en pantalla: TIQUES.
-- Primer tique: «1 tarta: 1 novia». Te ríes, porque nunca has tenido novia.
-- Amenaza: los reponedores de noche, sonrientes, con la placa sin nombre. Son clientes que lo gastaron todo.
-- Giro: en el abrigo de Lola hay una foto de los dos. Entrasteis juntos, de la mano, a por una tarta. Calló para ver si volvías a enamorarte de ella.
-- Al dorso del tique: «Devoluciones: 30 días». Devolvéis lo que queda y salís. La tarta, comida, no se puede devolver: ese recuerdo no vuelve.
-- Final: en casa, la nevera está llena y debajo de la puerta hay un tique: «2 salidas. Pendiente de cobro».
-- Se parece a: SCP-3008; El viaje de Chihiro; Olvídate de mí (2004).
+- Tú: Marcos, 20, reponedor, tercera noche. Lejos: Lola, 22, camionera, encerrada en su camión, en medio del aparcamiento.
+- Norma: los zombis van a la luz.
+- Cuentas en pantalla: AGUA y PILAS.
+- Paradoja: él tiene comida y no tiene agua; ella lleva un camión de agua y no tiene comida. Solo pueden hablarse con linternas, y la luz los atrae.
+- Refugio: una casa encima de las estanterías, con laberinto de carritos.
+- Sacrificio: enciende el cartel entero para que vayan a por él y ella cruce. Revés: el cartel no se apaga.
+- Final: se van en el camión, a oscuras. En un monte alguien hace señales con las mismas ráfagas que ellos se inventaron.
+- Se parece a: #Alive (2020), dos jóvenes incomunicados que se hablan con luz.
