@@ -15,3 +15,6 @@
 - `lateral5({altavoz:0,empujan:1})`: los últimos se salen por la derecha.
 - `trastienda5` con el estado de la sala: que no herede `barric` si no hay `disfraz`.
 - `cabina5({cam:'ventana'})` con `gorro:1`: el gorro se sale por arriba.
+- `cabina5 'ancho'` con `trampa:0`: la trampilla cerrada enseña un hueco negro encima y parece abierta (caps. 10 y otros).
+- Guiño de un solo ojo en `figuras.js` (`guino:1|2`): no existe.
+- `linternaC5`, `acera5`, `figuras`: ver arriba, una sola linterna.
