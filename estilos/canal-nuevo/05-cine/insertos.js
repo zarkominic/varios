@@ -57,7 +57,7 @@ const somb=(D,x,y,a,b,k=.42)=>D.brillo(el(x,y,a,b),NG,k);
 // golpe seco: 1 en el instante t de la lista y se apaga
 const pega=(ts,d=.6,q=9)=>insG([].concat(ts??[]),d,q);
 // ── LAS MANGAS Y LA PIEL DE CADA UNO ──
-const GE={ dani:{p:'#d8a07c',u:'#f0c8a8',m:'#d79a34',pu:'#b47a22'}, alma:{p:'#efc0a2',u:'#fbe0cc',m:'#f3eee1',pu:'#fff9ee',ra:'#c8423a'}, hugo:{p:'#f0cdb2',u:'#fdebdc',m:'#e6e0d0',pu:'#8fb3cc'}, bruno:{p:'#b98460',u:'#dfb594',m:'#d8482f',pu:'#b53a26'}, noa:{p:'#8f5f43',u:'#c99a7c',m:'#3f7a68',pu:'#326355'}, marta:{p:'#ecbb9a',u:'#fbdcc6',m:'#efca78',pu:'#f7e2a8'}, teo:{p:'#e6b698',u:'#f8dac6',m:'#6a6458',pu:'#33323c'}, julian:{p:'#dcab8c',u:'#f3cfb6',m:'#5a4a40',pu:'#f3eee1'} };
+const GE={ dani:{p:'#d8a07c',u:'#f0c8a8',m:'#d79a34',pu:'#b47a22'}, alma:{p:'#efc0a2',u:'#fbe0cc',m:'#f3eee1',pu:'#fff9ee',ra:'#c8423a'}, hugo:{p:'#f0cdb2',u:'#fdebdc',m:'#e6e0d0',pu:'#8fb3cc'}, bruno:{p:'#b98460',u:'#dfb594',m:'#d8482f',pu:'#b53a26'}, noa:{p:'#8f5f43',u:'#c99a7c',m:'#3f7a68',pu:'#326355'}, marta:{p:'#ecbb9a',u:'#fbdcc6',m:'#efca78',pu:'#f7e2a8'}, teo:{p:'#e6b698',u:'#f8dac6',m:'#6a6458',pu:'#33323c'}, julian:{p:'#dcab8c',u:'#f3cfb6',m:'#5a4a40',pu:'#f3eee1'}, sombra:{p:'#403c4c',u:'#4c4858',m:'#2c2834',pu:'#2c2834'} }; // sombra: la mano que no se sabe de quién es
 for(const q in GE)insROPA['c5_'+q]={m:null,p:GE[q].p,u:GE[q].u};
 const oscP=(q,k=.45)=>MZ(GE[q].p,'#3a1a1c',k);
 // la manga en las coordenadas de la mano (la muñeca en x −180; el brazo hacia −x)
