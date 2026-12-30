@@ -12,6 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 B, SAL, MODO, CRF = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), sys.argv[3], sys.argv[4:]
 TODOS = sorted((B / 'clips-v').glob('*.mp4')); LIM = 419_430_400
+if not TODOS: sys.exit(f'No hay trozos en {B}/clips-v: no se borran hasta tener la copia del chat')
 fot = lambda p: int(p.stem.split('-')[1]) - int(p.stem.split('-')[0])
 def uno(p, crf):
     d = B / 'clips-h' / crf; d.mkdir(parents=True, exist_ok=True); s = d / p.name
