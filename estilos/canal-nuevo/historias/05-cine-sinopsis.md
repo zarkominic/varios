@@ -1,19 +1,19 @@
-# 05 · Cine («30 días encerrado en un cine lleno de zombis»), v3
-Elegido el 30/12/2026. v1 (Amparo, 62 años) y v2 (romance y pantalla que adivina) rechazadas: «pon personajes jovenes»; «quiero que no pierdan la escencia de lo que hacemos en este canal...lo que funciona». Pendiente de aprobar.
+# 05 · Cine («30 días encerrado en un cine: si lo oyes, te vas»), v4
+v1–v3 rechazadas: «pon personajes jovenes»; «que no pierdan la escencia»; «no quiero zombies, hay que ser originales» (30/12/2026). Pendiente de aprobar.
 
-- Tú: Dani, 20, proyeccionista, segunda semana. Lejos: Vera, 19, encerrada en la taquilla, por el teléfono interno.
-- Norma: mientras haya película, los zombis no se levantan.
-- Cuentas en pantalla: GASOLINA (baja) y BUTACAS (libres, baja).
-- Refugio: la cabina de proyección. La única salida cruza la sala.
-- Paradoja: la película los calma, pero su sonido trae a más de la calle.
-1. Estreno lleno. Se transforman a mitad de película y siguen sentados, mirando.
-2. Acaba la película y se giran todos. Pone otra y se sientan.
-3. Vive en la cabina: palomitas, cama de carteles, barricada en la escalera.
-4. Para comer cruza la sala agachado, por debajo del haz. Si hace sombra, se giran.
-5. Se va la luz: generador, gasolina contada.
-6. Vera tiene la gasolina al lado y no tiene comida; Dani, al revés. En medio, la sala.
-7. Se rompe el proyector: dos horas de sombras chinescas con las manos.
-8. No quedan butacas; los nuevos se sientan en la escalera de la cabina.
-9. Plan: película más larga y salir los dos entre las filas. La gasolina se acaba antes que la película.
-10. Final: desde la azotea, un cine de verano se enciende al otro lado de la ciudad y todos los muertos caminan hacia él. La película es la que dejaron en la cabina. Alguien ha entrado a cogerla.
-- Se parece a: Gremlins (1984, los bichos viendo Blancanieves); Dead at the Box Office (2009). En YouTube, zombis en un cine hay muchos; con esta norma, ninguno en la búsqueda.
+- Tú: Dani, 20, proyeccionista. Lejos: Vera, 19, sorda de nacimiento.
+- Desastre: empieza un sonido en toda la ciudad. Norma: quien lo oye, se va andando y no para.
+- Refugio: la sala 3, sin ventanas y con las paredes forradas para que no salga ni entre ruido.
+- Cuentas en pantalla: COMIDA y ALTAVOCES.
+- Paradoja: a ella la salva no oír; él oye por ella los peligros que ella no puede oír.
+1. Película de explosiones a todo volumen. Al salir, el vestíbulo vacío y la ciudad entera andando hacia el mismo lado.
+2. Abre un segundo: suena bonito, como alguien tarareando en casa, y los pies echan a andar solos. La puerta tiene muelle y se cierra.
+3. Vive en la sala. El sonido se cuela por la ventilación; si la tapa, no hay aire. Laberinto de espuma de butacas.
+4. Va al bar con cera en los oídos y una cuerda atada a la butaca.
+5. Día 8: alguien camina al revés que todos. Vera. Se hablan con carteles por el cristal.
+6. Ella trae comida de la ciudad vacía; él vigila desde la azotea y la avisa con la luz del proyector.
+7. Día 12: los que se fueron vuelven. No atacan. Cada uno deja un altavoz apoyado en la pared.
+8. Cada mañana hay más. Las paredes tiemblan y la espuma se cae.
+9. Vera encuentra de dónde sale. Apagarlo pide dos personas: él sale atado a ella. A mitad de camino se le cae la cera, y ella lo arrastra.
+10. Día 30: silencio. La gente despierta. Vera deja de reír, se toca la oreja y le pregunta por señas: «¿Qué es eso que suena?».
+- Se parece a: El flautista de Hamelín; A Quiet Place y The Silence (chica sorda y sonido, pero allí los monstruos cazan por el ruido); A ciegas (lo mismo con la vista).

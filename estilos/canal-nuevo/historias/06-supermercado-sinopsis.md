@@ -1,11 +1,9 @@
-# 06 · Supermercado («30 días encerrado en un supermercado»), v3
-Elegido el 30/12/2026, después del cine. v1 y v2 rechazadas (ver 05). Pendiente de aprobar.
+# 06 · Supermercado («30 días en un supermercado sin tocar el suelo»), v4
+v1–v3 rechazadas (ver 05). Pendiente de aprobar.
 
-- Tú: Marcos, 20, reponedor, tercera noche. Lejos: Lola, 22, camionera, encerrada en su camión, en medio del aparcamiento.
-- Norma: los zombis van a la luz.
-- Cuentas en pantalla: AGUA y PILAS.
-- Paradoja: él tiene comida y no tiene agua; ella lleva un camión de agua y no tiene comida. Solo pueden hablarse con linternas, y la luz los atrae.
-- Refugio: una casa encima de las estanterías, con laberinto de carritos.
-- Sacrificio: enciende el cartel entero para que vayan a por él y ella cruce. Revés: el cartel no se apaga.
-- Final: se van en el camión, a oscuras. En un monte alguien hace señales con las mismas ráfagas que ellos se inventaron.
-- Se parece a: #Alive (2020), dos jóvenes incomunicados que se hablan con luz.
+- Tú: Marcos, 20, reponedor. Lejos: Lola, 19, en el techo de un autobús, en el aparcamiento.
+- Desastre: el suelo se ha vuelto blando. Norma: lo que toca el suelo se hunde.
+- Cuentas en pantalla: ESTANTERÍAS y METROS.
+- Paradoja: las estanterías lo sostienen y también son el puente hasta ella: cada metro que avanza es una menos para él.
+- Final: el suelo se endurece y vienen a buscarlos. En mitad del aparcamiento hay huellas de pies descalzos, cientos. Empiezan ahí, y se alejan.
+- Se parece a: Temblores (1990), por no poder pisar el suelo; el juego «el suelo es lava».
