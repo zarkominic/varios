@@ -12,10 +12,21 @@ La máquina va cargada (4 núcleos): **una sola** orden de `vista.mjs` a la vez,
 `R(t0,t1,'SITIO',dentro,velas)`: 5–8 s al empezar el capítulo y cuando cambia un número (el que no se pasa, no sale). VELAS se estrena en el 4.
 
 ## La película (lo más importante de este vídeo)
-- Cada noche, a las doce, **la pantalla enseña lo que ALGUIEN verá mañana**. Las películas están hechas en `pantalla.js`: `PELI.nombre(u,k)`. Se enseñan de dos maneras y se alternan: a cuadro completo (`peli`) y dentro de la sala (`sala5({cam:'pantalla',peli:()=>PELI.x(u)})`), con las caras del público (`cam:'publico'`) entre medias.
+- Cada noche, a las doce, **la pantalla enseña lo que ALGUIEN verá mañana**. Las películas están hechas en `pantalla.js`: `PELI.nombre(u,o)`, y su copia real del día siguiente, `VERDAD.nombre(u,o)`. Se enseñan de dos maneras y se alternan: a cuadro completo (`peli`) y dentro de la sala (`sala5({cam:'pantalla',peli:()=>PELI.x(u)})`), con las caras del público (`cam:'publico'`) entre medias.
 - Cuando al día siguiente pasa de verdad, **es el mismo gesto, desde otro sitio y con color**: el espectador tiene que reconocerlo. Si la voz lo pide, corta de la película a la verdad en el mismo gesto.
 - La película respira (15 veces por minuto), no parpadea y está torcida: `peli` ya lo hace. No se explica hasta el 8.
 - **Hugo no sale en ninguna película** y nadie lo dice.
+
+## Avisos de quien dibujó los sitios
+- `velas:[[x,y,k]…]` solo pone LUZ y sustituye a las velas de serie: la vela que se ve la pinta quien coloca a la persona (`vela:1` en la figura y `llama5(vista,quien,x,y,s,o)` → el punto de luz; o `velaC5`).
+- `quien` en `sala5`: `'dani'`, `['dani',fila,butaca,{opciones}]` o `{q,f,b,…}`; `corro5({que:'manos'})` va con `o:{noa:{…}}`. En `cam:'publico'` se mira desde la pantalla: las butacas negativas salen a la derecha.
+- Quitar la barricada: `barric:12-n, quitadas:n`. Las doce del 28 no son las de la sala.
+- `trastienda5({cam:'puertas',disfraz:1})` es el mismo dibujo que `sala5({cam:'puertas'})`: luz corta e igual en las dos, `velas:[[960,980,1,.95]]`, para que no se vea la pared antes de abrir el plano.
+- Acercarse a una escena entera, con la cámara del plano; nunca con `D.g` (el fondo guardado se corta).
+- `corro5({llama:0})` y `almacen5({sopla:1})` quedan casi negros: solo un instante.
+- Hugo, antes del 13, boca cerrada; en el espejo y en la pantalla del 13, `sonrie:1, dientes:1`.
+- La mano izquierda de Dani es la 2 de frente y de perfil a la derecha; la 1 de espaldas o con `mira:-1`. La cicatriz solo se ve con esa mano en `'cinco'`, `'abierta'` o `'plana'`.
+- Noa sentada con la chaqueta de Marta, de perfil: `regazo:1`. Para dormir, `POSE.bocaArriba` o `tumba5`.
 
 ## Lo que se mantiene en todo el vídeo
 - **Terror de gente quieta y de borde de la luz.** El plano se queda medio segundo más de lo cómodo. Nunca un susto gratuito, nunca sangre.
