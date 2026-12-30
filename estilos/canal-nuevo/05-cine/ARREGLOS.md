@@ -10,3 +10,8 @@
 - `entradaC5` en `negro`: el texto se lee entero. `animo:'llora'` en `negro`: lágrimas como barras negras.
 - `corteA` hora 'verde': muy oscuro.
 - `enchufeC5({donde:'piso'})`: enchufe negro; en `piso5` es blanco. Blanco los dos.
+- `tizaC5({que:'letras'})`: escribe sobre ladrillo; la pared de la sala lleva papel rojo.
+- `capsulaC5({pisa})`: zapato blanco; las zapatillas de Dani son rojas.
+- `lateral5({altavoz:0,empujan:1})`: los últimos se salen por la derecha.
+- `trastienda5` con el estado de la sala: que no herede `barric` si no hay `disfraz`.
+- `cabina5({cam:'ventana'})` con `gorro:1`: el gorro se sale por arriba.
