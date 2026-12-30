@@ -16,7 +16,7 @@ assert [len(c) for c in es] == [len(c) for c in en], [(i, len(a), len(b)) for i,
 # el capítulo 0 se parte: entre las dos frases suenan los tres golpes
 def parte0(c, corte):
     x = c[0][0]; i = x.index(corte); c[0] = [x[:i].strip(), x[i:]]
-parte0(es, 'En tu calle, cada noche'); parte0(en, 'On your street,')
+parte0(es, 'En esta calle hay'); parte0(en, "There's one rule")
 PAUSA = {(0, 0): 1.5, (1, 0): 1.7, (1, 3): .7, (3, 0): 1.0, (3, 1): 1.0, (3, 2): 1.4, (4, 1): .9, (4, 3): .9, (5, 0): 1.1, (5, 3): .7, (7, 0): .9, (7, 1): .7, (8, 1): .8, (8, 2): 1.5, (8, 3): .7,
          (9, 2): .7, (9, 4): .9, (10, 0): .8, (10, 3): 1.0, (11, 3): .9, (12, 3): 1.2, (13, 0): .8, (13, 1): 1.8, (13, 2): 1.8, (13, 3): 1.4, (14, 1): 1.1, (14, 2): .9, (14, 3): .8,
          (15, 0): 1.0, (15, 1): 1.5, (15, 2): 1.2, (15, 3): 1.1, (16, 0): 1.0, (16, 3): 1.5, (17, 0): .8, (17, 2): 1.4, (17, 3): 1.2}

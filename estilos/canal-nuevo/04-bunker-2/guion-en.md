@@ -1,8 +1,8 @@
 # I Rescued My Neighbor. It Wasn't Him (16 Days) · Full script (English, extra audio track). Same paragraphs as the Spanish one.
 
-## 0 · The Borrowed Face
+## 0 · Three Knocks
 
-You dug through four meters of dirt to get your neighbor out of his bunker, and in twelve years you had never seen his face. Now he's sleeping in your kitchen, and somebody under the floor is trying to tell you that isn't him. On your street, every night, whoever sleeps alone gets taken down below, and something else comes up in their place, wearing their face.
+You dug through four meters of dirt to get your neighbor out, and now he's sleeping in your kitchen. All ten people on your street are up here. But at ten past three in the morning, somebody is knocking from under the floor. There's one rule on this street, and you're going to learn it too late: don't sleep alone.
 
 ## 1 · Day 14: Ten Up Here
 

@@ -35,8 +35,8 @@
    "id": "c00",
    "estilo": "noche",
    "titulo": {
-    "es": "La cara prestada",
-    "en": "The Borrowed Face"
+    "es": "Tres golpes",
+    "en": "Three Knocks"
    },
    "entrada": 0.25,
    "salida": 1.4,
@@ -44,19 +44,19 @@
     {
      "n": 1,
      "marca": "p0",
-     "es": "Cavaste cuatro metros de tierra para sacar a tu vecino de su búnker, y en doce años no le habías visto la cara. Ahora duerme en tu cocina, y desde debajo del suelo alguien te está avisando de que ese no es él.",
-     "en": "You dug through four meters of dirt to get your neighbor out of his bunker, and in twelve years you had never seen his face. Now he's sleeping in your kitchen, and somebody under the floor is trying to tell you that isn't him.",
-     "es_voz": "Cavaste cuatro metros de tierra para sacar a tu vecino de su búnker, y en doce años no le habías visto la cara. Ahora duerme en tu cocina, y desde debajo del suelo alguien te está avisando de que ese no es él.",
-     "en_voz": "You dug through four meters of dirt to get your neighbor out of his bunker, and in twelve years you had never seen his face. Now he's sleeping in your kitchen, and somebody under the floor is trying to tell you that isn't him.",
+     "es": "Cavaste cuatro metros de tierra para sacar a tu vecino de su búnker, y ahora duerme en tu cocina. En tu calle son diez, y los diez están arriba. Pero a las tres y diez de la madrugada, alguien llama desde debajo del suelo.",
+     "en": "You dug through four meters of dirt to get your neighbor out, and now he's sleeping in your kitchen. All ten people on your street are up here. But at ten past three in the morning, somebody is knocking from under the floor.",
+     "es_voz": "Cavaste cuatro metros de tierra para sacar a tu vecino de su búnker, y ahora duerme en tu cocina. En tu calle son diez, y los diez están arriba. Pero a las tres y diez de la madrugada, alguien llama desde debajo del suelo.",
+     "en_voz": "You dug through four meters of dirt to get your neighbor out, and now he's sleeping in your kitchen. All ten people on your street are up here. But at ten past three in the morning, somebody is knocking from under the floor.",
      "pausa": 1.5
     },
     {
      "n": 2,
      "marca": "p1",
-     "es": "En tu calle, cada noche se llevan abajo al que duerme solo, y otro sube en su lugar con su cara puesta.",
-     "en": "On your street, every night, whoever sleeps alone gets taken down below, and something else comes up in their place, wearing their face.",
-     "es_voz": "En tu calle, cada noche se llevan abajo al que duerme solo, y otro sube en su lugar con su cara puesta.",
-     "en_voz": "On your street, every night, whoever sleeps alone gets taken down below, and something else comes up in their place, wearing their face."
+     "es": "En esta calle hay una sola norma, y la vas a aprender tarde: de noche, no duermas solo.",
+     "en": "There's one rule on this street, and you're going to learn it too late: don't sleep alone.",
+     "es_voz": "En esta calle hay una sola norma, y la vas a aprender tarde: de noche, no duermas solo.",
+     "en_voz": "There's one rule on this street, and you're going to learn it too late: don't sleep alone."
     }
    ]
   },

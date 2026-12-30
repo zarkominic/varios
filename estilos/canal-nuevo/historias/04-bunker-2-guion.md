@@ -6,9 +6,9 @@
 **Quién cae y cuándo:** el vecino (Anselmo), día 8 · el cartero, noche del 15 · la señora del perro, noche del 16 · el del pozo, noche del 18 · el padre, noche del 19.
 **Pistas de la primera parte que se cobran:** nunca le había visto la cara; la cara negra de carbón; el sombrero en el suelo debajo de la mesa; «Te tocaba a ti»; los tres golpes de las 3:10 y el golpe suelto del día 6; «si le dabas uno, era que sí»; los dieciocho sacos de cemento; el abrelatas; el tubo de latas; la manivela.
 
-## 0 · La cara prestada
+## 0 · Tres golpes
 
-Cavaste cuatro metros de tierra para sacar a tu vecino de su búnker, y en doce años no le habías visto la cara. Ahora duerme en tu cocina, y desde debajo del suelo alguien te está avisando de que ese no es él. En tu calle, cada noche se llevan abajo al que duerme solo, y otro sube en su lugar con su cara puesta.
+Cavaste cuatro metros de tierra para sacar a tu vecino de su búnker, y ahora duerme en tu cocina. En tu calle son diez, y los diez están arriba. Pero a las tres y diez de la madrugada, alguien llama desde debajo del suelo. En esta calle hay una sola norma, y la vas a aprender tarde: de noche, no duermas solo.
 
 ## 1 · Día 14: Diez arriba
 

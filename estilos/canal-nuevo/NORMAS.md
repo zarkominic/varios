@@ -26,6 +26,8 @@
 - se busca si ya existe una película, serie o libro con la misma idea, y se le dice al usuario cuál es la más parecida;
 - se le manda la historia en unas diez líneas, y el guion entero se escribe cuando la ha entendido y le gusta;
 - una sola regla, dicha en una frase en el primer minuto; una o dos cuentas en pantalla; sin explicaciones técnicas; un final que se entiende a la primera. En el chat, los vídeos se llaman por su tema (zombis, extraterrestres), no por el sitio.
+- **El arranque tampoco cuenta el giro** (el usuario, 30/12/2026, sobre el búnker 2: «dices todo al inicio»): ni la voz ni las imágenes de los primeros segundos. El gancho plantea la pregunta (qué pasa, qué falta, qué norma hay) y la norma se dice sin explicar por qué. Antes de grabar, se compara el gancho con el capítulo donde se descubre el giro: si lo adelanta, se reescribe.
+- **Lo que dicen las cifras** está en `ESTADISTICAS.md`: se lee antes de proponer tema, título o miniatura.
 
 ## El patrón de la referencia y qué hacemos con cada cosa
 

@@ -8,6 +8,9 @@ Sin spoiler (el usuario, 30/12/2026): ni el título, ni la descripción, ni los 
 - EN: `I Got My Neighbor Out. Something Is Still Knocking (16 Days)`
 - EN, alternativa B: `Something Knocks Under My Bunker Every Night (16 Days)`
 
+## Miniaturas
+A y B (caras) y C (el sitio entero, 30/12/2026, tras ver las estadísticas: `pr-portada-c.html`). Propuesta: probar C contra A en «Probar y comparar».
+
 ## Descripción ES
 Cavaste cuatro metros de tierra para sacar a tu vecino Fermín de su búnker. Ahora están los dos arriba, toda la calle ha salido de sus agujeros y no falta nadie. Pero a las tres y diez de la madrugada, alguien sigue llamando desde debajo del suelo.
 
