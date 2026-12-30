@@ -9,7 +9,7 @@ T={'bunker':('14 DÍAS','EN UN BÚNKER','14 DAYS','IN A BUNKER',N,56,34,640,None
    'bunker2':('16 DÍAS','¿QUIÉN LLAMA?','16 DAYS',"WHO'S THERE?",R,56,34,600,None)}
 PARTE={'bunker2':2}
 B={'hotel':'aliens'}
-Z={'hotel':(170,76,1310,717)}  # encuadre más cerrado
+Z={'hotel':(170,76,1310,717),'bunker2':(452,243,1312,727)}  # encuadre más cerrado
 def ajusta(t,w,mx):
     s=mx
     while ImageFont.truetype(F,s).getlength(t)>w: s-=1
