@@ -47,7 +47,7 @@ You dug through four meters of dirt to get your neighbor Fermín out of his bunk
 
 It's three knocks, and they're coming from a lot deeper than any of you ever dug. You've got a street in ruins, neighbors who barely know each other, and sixteen days ahead of you to find out who's knocking. And one new rule: nobody sleeps alone tonight.
 
-Part 2 of "I Built a Bunker for 1": {LINK TO PART 1}
+Part 2 of "I Built a Bunker for 1": https://youtu.be/4CaTnzYpqyI
 
 CHAPTERS
 0:00 Three Knocks
