@@ -32,19 +32,23 @@ if paso == 'tomas':
     if V['motor'] == 'supertonic':
         from supertonic import TTS
         st = TTS(model='supertonic-3', model_dir=f'{M}/supertonic3', auto_download=False)
-    def toma(t, s):
+    VE = {i['frase']: i['velocidad'] for i in json.load(open(B + '/informe.json')) if i['idioma'] == l}      # a la velocidad con la que se dijo su párrafo
+    def toma(t, s, ve, n0=9):
         if st:
-            np.random.seed(9000 + s); y, _ = st.synthesize(t, voice_style=st.get_voice_style(voice_name=V['voz']), lang='en', total_steps=V.get('pasos', 8), speed=V['velocidad'] * (1, .97, 1.03)[s % 3]); return np.asarray(y, float).squeeze(), st.sample_rate
+            np.random.seed(9000 + s); y, _ = st.synthesize(t, voice_style=st.get_voice_style(voice_name=V['voz']), lang='en', total_steps=V.get('pasos', 8), speed=ve * (1, 1.04, 1.08)[s % 3]); return np.asarray(y, float).squeeze(), st.sample_rate
         with tempfile.TemporaryDirectory() as d:
             o = [f'{VOZ}/zonos3/repo/servers/ggml/build/zonos3-cli', f'{M}/zonos3/backbone-ptq.gguf', '--cpu', '--tts', t, f'{d}/z.wav', '--speaker-embedding', f"{M}/zonos3/voces/{V['voz']}.embedding.npy", '--seed', str(9000 + s), '--headroom-db', str(V.get('headroom', 3)), '--max', '1500']
+            if s >= n0 and s % 2: o += ['--speaking-rate', f'{min(22, len(t.encode()) / ve):.1f}']      # segunda vuelta: la mitad, un poco más deprisa, para que quepa
             for c, x in sorted(V.get('controles', {}).items()): o += ['--control', f'{c}={x}']
             r = subprocess.run(o, check=True, capture_output=True, text=True); y, sr = sf.read(f'{d}/z.wav'); return (y if y.ndim == 1 else y.mean(1)), sr
     X = json.load(open(f'{B}/raras-{l}.json')); RE = json.load(open(D + '/tomas.json')) if os.path.exists(D + '/tomas.json') else {}
     for r in X:
         k = r['k']; S = RE.setdefault(str(k), []); antes = k > 0 and par.get(k - 1) == par[k]; otra = k - 1 if antes else k + 1 if par.get(k + 1) == par[k] else None
+        if os.environ.get('SOLO') and k not in json.load(open(f'{B}/quedan-{l}.json')): continue
         for s in range(len(S), n):
             solo = otra is None or (s % 4 == 3 and len(dicho[k]) > 25); t = dicho[k] if solo else f'{dicho[k - 1]} {dicho[k]}' if antes else f'{dicho[k]} {dicho[k + 1]}'
-            y, sr = toma(t, s); q = resample_poly(np.r_[np.zeros(int(.3 * sr)), y, np.zeros(int(.3 * sr))], 160, sr // 100) if sr % 100 == 0 else None
+            if t.endswith(('!', '!"', '!»')) and s % 2: t = t.replace('!', '.')      # la exclamación es lo que la dispara
+            y, sr = toma(t, s, VE.get(par[k], 1) if st else (fin[k] - ini[k]) * len(t.encode()) / len(dicho[k].encode()) + .3 * (not solo)); q = resample_poly(np.r_[np.zeros(int(.3 * sr)), y, np.zeros(int(.3 * sr))], 160, sr // 100) if sr % 100 == 0 else None
             sg, _ = wh.transcribe(q.astype('float32'), language=l, beam_size=5, word_timestamps=True); P = [(w.word, w.start - .3, w.end - .3) for z in sg for w in z.words]; c0, c1 = 0, len(P); m = norm(dicho[k])
             if not solo and len(P) > 1:      # el corte entre las dos oraciones que mejor deja la de aquí
                 f = lambda c: difflib.SequenceMatcher(None, norm(''.join(p[0] for p in (P[c:] if antes else P[:c]))), m, False).ratio() + difflib.SequenceMatcher(None, norm(''.join(p[0] for p in (P[:c] if antes else P[c:]))), norm(dicho[otra]), False).ratio()
@@ -88,23 +92,43 @@ if paso == 'mide':
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from nivelar_voz import AJUSTE, nivelar
 RE = json.load(open(D + '/tomas.json')); viejo = {}; n = 0; H = []
 def nivel(y, sr): h = int(.02 * sr); e = np.sqrt(np.mean(y[:len(y) // h * h].reshape(-1, h) ** 2, 1)); return np.median(e[e > .1 * e.max()])
+def aprieta(y, sr, d):      # quita d segundos de las pausas de dentro (nunca menos de 0,09 s cada una); si no llega, la deja como está
+    h = int(.01 * sr); e = np.sqrt(np.mean(y[:len(y) // h * h].reshape(-1, h) ** 2, 1)); m = e < .035 * np.percentile(e, 95); P = []; a = None
+    for n_, q in enumerate(np.r_[m, False]):
+        if q and a is None: a = n_
+        if not q and a is not None:
+            if n_ - a > 9 and a > 3 and n_ < len(m) - 3: P.append((a, n_))
+            a = None
+    s_ = sum(b - a - 9 for a, b in P) * .01
+    if s_ < d: return None
+    o = []; u = 0; w = int(.004 * sr)
+    for a, b in P:
+        q = int((b - a - 9) * .01 * d / s_ * sr); c = (a + b) * h // 2; i, j = c - q // 2, c - q // 2 + q; A_ = y[u:i].copy(); A_[-w:] *= np.linspace(1, 0, w); y = y.copy(); y[j:j + w] *= np.linspace(0, 1, w); o.append(A_); u = j
+    return np.concatenate(o + [y[u:]])
 def vecinas(k): return [q for q in (k - 2, k - 1, k + 1, k + 2) if 0 <= q < N and str(q) not in RE and D_[q] >= 1 and abs(ini[q] - ini[k]) < 20]
 for K, S in RE.items():
-    k = int(K); i, j = ini[k], fin[k]; sig = ini[k + 1] if k + 1 < N else j + 1; hueco = max(sig - max(.12, min(.3, (sig - j) * .6)), j) - i; ve = vecinas(k); cv = V[ve].mean(0) if ve else c; cv = cv / np.linalg.norm(cv); sv = np.nanmedian([st(f[en(ini[q], fin[q])]) for q in ve]) if ve else 0
+    k = int(K); i, j = ini[k], fin[k]; e = np.sqrt(np.convolve(x[int(i * SR):int(j * SR)] ** 2, np.ones(882) / 882, 'same')); q = np.where(e > .06 * e.max())[0][0] / SR
+    if q > .25: i += q - .03      # Whisper cuenta el silencio de antes como parte de la primera palabra
+    sig = ini[k + 1] if k + 1 < N else j + 1; hueco = max(sig - max(.1, min(.3, (sig - j) * .5)), j) - i; ve = vecinas(k); cv = V[ve].mean(0) if ve else c; cv = cv / np.linalg.norm(cv); sv = np.nanmedian([st(f[en(ini[q], fin[q])]) for q in ve]) if ve else 0
     def nota(v, h, ff, sub): return v @ c + .7 * (v @ cv) - .05 * max(0, abs(h - sv) - 1) - .08 * max(0, abs(h) - 1.5) - .01 * max(0, sub - 25)
-    n0 = nota(V[k] if D_[k] >= .5 else huella(tr(i, j)), st(f[en(i, j)]), None, SB[k]); C = []
+    n0 = nota(V[k] if D_[k] >= .5 else huella(tr(i, j)), st(f[en(i, j)]), None, SB[k]); C = []; no = []
     for s in S:
-        if s['bien'] < .9 and not re.search(r'\d', s['oye']) or s['dur'] - .05 > hueco or s['dur'] < .72 * (j - i): continue
-        y, sr = sf.read(f'{D}/{k}-{s["s"]}.wav'); y = nivelar(y, sr, *AJUSTE[l]); g = np.gcd(sr, SR); y = resample_poly(y, SR // g, sr // g); q = a16(y, SR); tt, ff = tono(q); h = st(ff)
+        m_ = 'palabras' if s['bien'] < .85 and not re.search(r'\d', s['oye']) else 'corta' if s['dur'] < (.72 if j - i > 2 else .5) * (j - i) else ''
+        if m_: no.append(m_); continue
+        y, sr = sf.read(f'{D}/{k}-{s["s"]}.wav'); de = s['dur'] - .05 - hueco; y = aprieta(y, sr, de + .01) if de > 0 else y
+        if y is None: no.append(f'larga {de:+.2f}'); continue
+        y = nivelar(y, sr, *AJUSTE[l]); g = np.gcd(sr, SR); y = resample_poly(y, SR // g, sr // g); q = a16(y, SR); tt, ff = tono(q); h = st(ff)
         if not np.isfinite(h): continue
         v = huella(q); C.append((nota(v, h, ff, subida(tt, ff, 0, len(q) / 16000)), z_de(v @ c, len(q) / 16000), v @ c, h, subida(tt, ff, 0, len(q) / 16000), y, s))
+    no += [f'sube {q[4]:.0f}' if q[4] > 28 else f'z {q[1]:.1f}' if q[1] <= -2 else f'tono {q[3] - sv:+.1f}' for q in C if q[4] > 28 or q[1] <= -2 or abs(q[3] - sv) >= 3]
     C = [q for q in C if q[4] <= 28 and q[1] > -2 and abs(q[3] - sv) < 3]; C.sort(key=lambda q: -q[0])
-    if not C or C[0][0] < n0 + .03: H.append((k, Z[k], None, len(C))); continue
+    if not C or C[0][0] < n0 + .03: H.append((k, Z[k], None, f'{len(C)}; hueco {hueco:.2f}, nota {n0:.2f} → ' + (f'{C[0][0]:.2f}' if C else '—') + '; ' + ', '.join(no))); continue
     q = C[0]; y = q[5]; a, b = int((i - .03) * SR), int(min(sig - .02, max(j, i + len(y) / SR) + .06) * SR); viejo[f'{a}'] = x[a:b].astype('float32'); y = y * min(nivel(x[int(i * SR):int(j * SR)], SR) / nivel(y, SR), .9 / np.abs(y).max()) if D_[k] > .4 else y
     seg = np.zeros(b - a); w = int(.008 * SR); seg[:w] = x[a:a + w] * np.linspace(1, 0, w); seg[-w:] = x[b - w:b] * np.linspace(0, 1, w); o = int(.01 * SR); y = y[:len(seg) - o]; seg[o:o + len(y)] += y; x[a:b] = seg; n += 1
-    r = (len(y) / SR - .05) / (j - i); A, Bf = T[k]
+    r = (len(y) / SR - .05) / (j - i); A, Bf = T[k]; W[A]['i'] = max(W[A]['i'], i)
     for w_ in W[A:Bf + 1]: w_['i'], w_['f'] = round(i + (w_['i'] - i) * r, 3), round(i + (w_['f'] - i) * r, 3)
     H.append((k, Z[k], q, len(C)))
-np.savez_compressed(f'{B}/rehechas-{l}.npz', **viejo); json.dump(L, open(f'{B}/linea-{l}.json', 'w'), ensure_ascii=False); sf.write(FW, x, SR, subtype='PCM_16')
+json.dump([h[0] for h in H if h[2] is None], open(f'{B}/quedan-{l}.json', 'w'))
+if 'ensayo' not in R: np.savez_compressed(f'{B}/rehechas-{l}.npz', **viejo); json.dump(L, open(f'{B}/linea-{l}.json', 'w'), ensure_ascii=False); sf.write(FW, x, SR, subtype='PCM_16')
 print(f'{l}: {n} de {len(RE)} oraciones rehechas')
 for k, z, q, m in H: print(f'  {hm(ini[k])} z {z:+.1f} → ' + (f'{q[1]:+.1f}, parecido {p[k]:.2f} → {q[2]:.2f}, tono {q[3]:+.1f} st, {D_[k]:.2f} → {len(q[5]) / SR:.2f} s' if q else 'se queda la que hay') + f' ({m} válidas) «{txt[k][:45]}»')

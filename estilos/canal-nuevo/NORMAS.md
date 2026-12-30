@@ -9,7 +9,7 @@
    - Audio: los estándares de ASK Atom (−14 LUFS, mezcla «G», la de ASK Atom desde el 54, música apartada por la voz, efectos sincronizados).
    - La voz no cambia: el guion lleva `'misma_voz': True` (el locutor rehace la toma que acaba con otra voz) y toda locución pasa `atomo/herramientas/control-voz.sh` antes de montar (el usuario oyó dos cambios en el búnker, 29/12/2026).
    - Subtítulos: SRT en español y en inglés, con la norma de siempre.
-   - La voz no se vuelve aguda por ratos (el usuario, 30/12/2026: «eso no debería pasar más»): el paso `audio` de `producir.py` nivela el tono con `atomo/herramientas/nivelar-tono.sh` y no mezcla si alguna oración se va más de 3,5 semitonos. `control-voz.sh` no lo ve: solo mira que sea el mismo narrador.
+   - La voz no se vuelve aguda por ratos (el usuario, 30/12/2026: «eso no debería pasar más»): el paso `audio` de `producir.py` nivela el tono con `atomo/herramientas/nivelar-tono.sh` y no mezcla si alguna oración se va más de 3,5 semitonos. `control-voz.sh` no lo ve: solo mira que sea el mismo narrador. Bajar el tono no quita el timbre tenso (el usuario: «se escucha ligeramente diferente»), así que después `rehacer-frases.sh` compara cada oración con las de su misma duración y vuelve a grabar las que suenan distintas; deja la de antes si ninguna toma es mejor.
    - **No se empieza hasta entregar el episodio 63.**
 
 5. **El patrón manda en todas las historias** (28/12/2026: «Siempre basándonos en el estilo del que tiene éxito en el canal»). La vara
