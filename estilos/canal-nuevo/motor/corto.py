@@ -11,10 +11,18 @@ import os, re, shutil, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw
 V, TR, SAL = sys.argv[1:4]; S = 'atomo/build/salida/'
+AJ = []   # con «1» o «2» en vez de tramos, los de shorts/tramos.json, con su recorte (x, sin) y sus subtítulos corregidos
+if '-' not in TR:
+    import json
+    q = next(z for z in json.load(open('estilos/canal-nuevo/shorts/tramos.json'))[V] if z['n'] == int(TR)); TR = ','.join(f'{a}-{b}' for a, b in q['tramos']); AJ = q.get('srt_ajustes') or []
+    for k in ('x', 'sin', 'ancho'):
+        if q.get(k) and '--' + k not in sys.argv: sys.argv += ['--' + k, q[k]]
 tr = [tuple(map(float, t.split('-'))) for t in TR.split(',')]; dur = sum(b - a for a, b in tr)
 fijas = dict((int(a), int(b)) for a, b in (p.split('=') for p in sys.argv[sys.argv.index('--x') + 1].split(','))) if '--x' in sys.argv else {}
 # --sin k,k: planos con las etiquetas de arriba (DÍA, cuentas) a la vista: el cuadrado empieza por debajo de ellas
 sin = set(map(int, sys.argv[sys.argv.index('--sin') + 1].split(','))) if '--sin' in sys.argv else set()
+# --ancho k,k: planos que se enseñan enteros, a lo ancho (hojas del cuaderno, cuentas: recortados se pierde un dato)
+ancho = set(map(int, sys.argv[sys.argv.index('--ancho') + 1].split(','))) if '--ancho' in sys.argv else set()
 vid = f'{S}{V}.mp4'; W, H, L = 320, 180, 1440
 
 def corre(c): r = subprocess.run(c, capture_output=True, text=True); assert r.returncode == 0, r.stderr[-1500:]; return r.stderr
@@ -27,6 +35,12 @@ F = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3).astype(np.float32); N = le
 h = np.array([np.concatenate([np.histogram(F[i, :, :, c], 24, (0, 256))[0] for c in range(3)]) for i in range(N)]) / (H * W * 3)
 d = np.r_[0, np.abs(np.diff(G, axis=0)).mean((1, 2))]; dh = np.r_[0, np.abs(np.diff(h, axis=0)).sum(1)]
 juntas = set(np.cumsum([round((b - a) * 24) for a, b in tr])[:-1].tolist())
+# un corte pegado al borde de un tramo deja unos fotogramas de otro plano: se tapan con el vecino quieto (ini: por delante; fin: por detrás)
+bordes = [0] + sorted(juntas) + [N]; ini, fin = {}, {}
+for a, b in zip(bordes, bordes[1:]):
+    salto = lambda i: d[i] > 20 and d[i] > 3 * max(d[min(i + 1, N - 1)], d[min(i + 2, N - 1)], 2)
+    ini[a] = max([i - a for i in range(a + 1, a + 9) if salto(i)] or [0]); fin[b] = max([b - i for i in range(b - 8, b) if salto(i)] or [0])
+print('tapados', ini, fin)
 cortes = [0]
 for i in range(1, N):
     v = np.median(d[max(1, i - 6):i + 7])
@@ -45,7 +59,7 @@ print(len(planos), 'planos', round(dur, 2), 's', ' '.join(f'{k}:{x}' for k, x in
 cel = []
 for k, (a, b) in enumerate(planos):
     im = Image.fromarray(F[(a + b) // 2].astype(np.uint8)).resize((480, 270)); D = ImageDraw.Draw(im); x = xs[k] * 480 / 2560
-    D.rectangle((x, 1, x + 269, 268) if k not in sin else (x + 20, 39, x + 250, 269), outline=(255, 220, 0), width=4); D.rectangle((0, 0, 150, 18), fill=0); D.text((4, 3), f'{k} x{xs[k]} {a/24:.1f}s {(b-a)/24:.1f}', fill='white'); cel.append(im)
+    D.rectangle((1, 1, 478, 268) if k in ancho else (x, 1, x + 269, 268) if k not in sin else (x + 20, 39, x + 250, 269), outline=(255, 220, 0), width=4); D.rectangle((0, 0, 150, 18), fill=0); D.text((4, 3), f'{k} x{xs[k]} {a/24:.1f}s {(b-a)/24:.1f}', fill='white'); cel.append(im)
 ho = Image.new('RGB', (480 * 5, 270 * ((len(cel) + 4) // 5)))
 for i, im in enumerate(cel): ho.paste(im, (480 * (i % 5), 270 * (i // 5)))
 ho.save(SAL + '-hoja.jpg', quality=88)
@@ -73,10 +87,13 @@ def tramo_de(f):
         f -= q
 tmp = SAL + '-t'; os.makedirs(tmp, exist_ok=True)
 def plano(k):
-    (a, b), x = planos[k], xs[k]; l, y = (1230, 210) if k in sin else (L, 0); x = min(x + (105 if k in sin else 0), 2560 - l)
+    (a, b), x = planos[k], xs[k]; g, z = ini.get(a, 0), fin.get(b, 0); l, y = (1230, 210) if k in sin else (L, 0); x = min(x + (105 if k in sin else 0), 2560 - l)
     fc = (f"[0:v]split[p][q];[p]crop={l}:{l}:{x}:{y},scale=1080:1080:flags=lanczos[c];[q]crop={l*9//16//2*2}:{l}:{x+l*7//32}:{y},scale=108:192,gblur=sigma=5,"
           "scale=1080:1920:flags=bicubic,eq=brightness=-.10:saturation=.9[f];[f][c]overlay=0:300,format=yuv420p[v]")
-    corre(['ffmpeg', '-y', '-v', 'error', '-ss', f'{tramo_de(a)+.004:.4f}', '-i', vid, '-filter_complex', fc, '-map', '[v]', '-frames:v', str(b - a), '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-r', '24', '-threads', '2', f'{tmp}/{k:03d}.mp4'])
+    if k in ancho:
+        fc = ("[0:v]split[p][q];[p]scale=1080:608:flags=lanczos[c];[q]crop=810:1440:875:0,scale=108:192,gblur=sigma=5,scale=1080:1920:flags=bicubic,"
+              "eq=brightness=-.14:saturation=.9[f];[f][c]overlay=0:536,format=yuv420p[v]")
+    corre(['ffmpeg', '-y', '-v', 'error', '-ss', f'{tramo_de(a+g)+.004:.4f}', '-i', vid, '-filter_complex', fc.replace('[0:v]', f'[0:v]trim=end_frame={b-a-g-z},tpad=start={g}:stop={z}:start_mode=clone:stop_mode=clone,'), '-map', '[v]', '-frames:v', str(b - a), '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-r', '24', '-threads', '2', f'{tmp}/{k:03d}.mp4'])
 from concurrent.futures import ThreadPoolExecutor
 with ThreadPoolExecutor(2) as ex: list(ex.map(plano, range(len(planos))))
 open(tmp + '/l.txt', 'w').write(''.join(f"file '{k:03d}.mp4'\n" for k in range(len(planos))))
@@ -92,6 +109,10 @@ ts = lambda s: '%02d:%02d:%02d,%03d' % (s // 3600, s // 60 % 60, s % 60, round(s
 for idi in ('es', 'en'):
     o = []; base = 0
     B = [b.split('\n') for b in open(f'{S}{V}-subtitulos-{idi}.srt').read().strip().split('\n\n')]
+    for z in AJ:
+        if z['idioma'] == idi:
+            B = [x for x in B if min(sg(x[1].split(' --> ')[1]), z['fin']) - max(sg(x[1].split(' --> ')[0]), z['ini']) < .15] + [['', ts(z['ini']) + ' --> ' + ts(z['fin']), z['texto']]]
+    B.sort(key=lambda x: x[1])
     for a, b in tr:
         for x in B:
             t0, t1 = map(sg, x[1].split(' --> ')); m = (t0 + t1) / 2
