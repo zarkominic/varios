@@ -42,7 +42,7 @@
 | Objetos y frases que vuelven | Igual |
 | Alguien a quien no quieres perder | El vecino |
 | Final con una amenaza nueva sin resolver | Igual: tres golpes, esta vez desde abajo |
-| Portada: texto grande con plazo, cara asustada, refugio cálido en corte | Igual; el texto en portada aquí sí vale |
+| Portada: texto grande con plazo, cara asustada, refugio cálido en corte | Igual; el texto en portada aquí sí vale. **Sin spoiler** (el usuario, 30/12/2026: «que las miniaturas no hagan spoiler»): enseña la pregunta, nunca la respuesta; en una segunda parte, solo lo que ya se sabe al acabar la primera |
 
 ## Cifras de producción del búnker (28/12/2026), para presupuestar el siguiente
 
