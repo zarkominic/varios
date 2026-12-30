@@ -1,4 +1,52 @@
-// CABECERA
+// ═══════════════ LAS PELÍCULAS DE CADA NOCHE Y SU COPIA DEL DÍA SIGUIENTE · «El cine» (Que No Entren, historia 5) ═══════════════
+// Se carga la última: figuras · cine · casa · lugares-a · lugares-b · insertos · pantalla. Saca a window PELI, VERDAD y cam5. Hoja de prueba: pr-pantalla.html
+//
+// USO
+//   A cuadro completo     peli(()=>PELI.tabla(u),{sube:PELI.sube.tabla[1],...PELI.op.tabla?.(u,{},1)})
+//   Dentro de la sala     sala5({cam:'pantalla',…,peli:()=>PELI.tabla(u),peliO:{sube:PELI.sube.tabla[0],...PELI.op.tabla?.(u,{},0)}})
+//   Al día siguiente      VERDAD.tabla(u)            (sin peli: se pinta sola, a cuadro completo y a todo color)
+//   u = 0–1, el avance. Película y verdad llevan los mismos u: en un corte se sigue con el mismo número. La duración natural, en segundos, es PELI.x.dur.
+//   Con varios planos, u los pasa con corte seco. Para montar uno suelto: PELI.x(0,{plano:2,u:.4}) y lo mismo en VERDAD (en las que tienen varios).
+//   PELI.op.x(u,o,s) da lo que cambia dentro de la película (tiembla, ladea, sube, quieta); s: 0 en la sala, 1 a cuadro completo. Solo la tienen
+//   farero, ascensor, abuela, espejo y manos: ahí manda sobre PELI.sube, así que se pone DETRÁS en el objeto, como arriba.
+//   cam5([x,y,ancho],fn): pinta fn con otro encuadre moviendo la cámara de verdad (los fondos guardados no se cortan). Sirve para cualquier lugar.
+//   Los relojes de pared y los días salen ya puestos. La cámara está siempre a la altura de unos ojos; lo negro de un lado es el borde del que se asoma.
+//
+// SUBE (lo que aclara la película): PELI.sube.x = [en la sala, a cuadro completo]
+//   primera .5 .2 · tabla .3 .12 · ultima .26 .12 · durazno .35 .12 · teo .5 .2 · farero .4 .12 · ascensor .3 .06 · abuela .25 .04 · peinado .45 .18 · cruces .5 .2
+//   marta .32 .14 · dormido .45 .15 · techo .35 .1 · tela .5 .22 · patas .5 .22 · cara .06 .03 · bruno .28 .12 · nuca .3 .1
+//   por momentos (PELI.op): espejo  la cama .45 .18 → el cristal .22 .08 → la cara de ocho metros .08 .03 · manos  las puertas .5 .2 → las manos de cerca .16 .1
+//
+// PELÍCULA    seg   cap.→se cumple   PLANOS Y TRAMOS DE u
+// primera     21    2 → 3 (día 2)    0 general (u 0–.29): Teo sujeta, Bruno clava, a Marta se le cae un clavo · 1 el martillo (–.48) · 2 Marta con los clavos en la boca y el que
+//                                    se cae hasta el suelo (–.67) · 3 tú traes una butaca con la mano vendada y la subes (–1). VERDAD, plano por plano: 0 el general con los seis; 1–3 desde
+//                                    las puertas, viéndoles la cara. El clavo cae en plano.u .34–.62
+// tabla        9    4 → 5            la tabla se comba .06–.28 · cruje .32–.56 · salta .56–.72 · la puerta se abre a lo negro .70–.94. VERDAD: lo mismo con el altavoz detrás, que la para en .9;
+//                                    o.marco:1 dibuja encima el encuadre de la película (acaba justo donde empieza el altavoz)
+// ultima       6    5 → 5            Marta enseña la caja vacía .04–.4 · pregunta quién se ha comido la última .4–.86 · se cruza .86–1. VERDAD: Bruno y Teo delante
+// durazno      7    6 → 6            Bruno mete los dedos 0–.12 · saca medio .12–.34 · mastica .36–.54 · se ríe con la boca llena .54–1. VERDAD: los demás también, uno no come
+// teo         19    6 → 7            0 descalzo por el pasillo con la vela (0–.21) · 1 aparta las butacas, abre y sale (–.74; el {teo:k} de emergencia5) · 2 el pasillo vacío, quieto (–1).
+//                                    VERDAD, 2 planos: 0 los pies · 1 el pasillo cerrado, los clavos que brillan y el cuaderno
+// farero       6    7, las cuenta    el farero enciende .24–.34 · la luz da vueltas · el barco contesta desde .5       ┐ no son los ojos de nadie: derechas y quietas (PELI.op).
+// ascensor     6    7, las cuenta    la aguja baja 0–.52, se para en el 1 y medio, y vuelve a subir .62–1              │ Sin VERDAD: no se cumplen
+// abuela       7    7, las cuenta    cucharón a la olla 0–.2 · al plato .26–.44 · la mano en la cabeza .62–1           ┘
+// peinado      8    8 → 8 (día 11)   tres pasadas de peine; de pie en la fila doce. VERDAD: del otro lado, en espejo
+// cruces     10,4   9 → 9            0 desde la fila doce (0–.33) · 1 desde la nueve (–.65) · 2 pegado a la cortina (–1). Las cuatro y diez.
+//                                    VERDAD: 0 Bruno sobre la primera cruz · 1 Hugo en la segunda · 2 la tercera, la tuya: no hay nadie y la vela se apaga en plano.u .86–.97
+// marta        9    10 → 10          en lo alto de la torre, dormida · habla .3–.52 · empuja la trampilla con la cabeza .56–.84 · sube .8–1. VERDAD: la torre y la trampilla cerrada
+//   VERDAD.corro  9 no es una película, es esa noche: el corro de las manos · se apagan en .3 · negro · prende la de en medio .6–.66 · falta Marta. o.corro pasa opciones a corro5
+// dormido      9    12 → 12          0, 1, 2: tú, dormido, cada noche más cerca (un tercio cada uno). VERDAD: la cruz de tiza en la almohada, .05–.7
+// espejo      24    13 → 14          0 la tienda por dentro (0–.125) · 1 tu cama y el espejo en la almohada; se para (–.29) · 2 se ladea y baja: techo, hombro, barbilla, boca (–.75) ·
+//                                    3 la cara, ocho metros, sin parpadear (–1). VERDAD: 0 tus manos dejan el espejo · 1 los tres fuera, alguien respira dentro
+// techo        4    14 → 14          los tres atados por la cintura, cinco velas. VERDAD: abajo, tú de guardia, y miras arriba .2–.45
+// tela         4    14 → 14          a través de la tela, por detrás. VERDAD: la sala desde las butacas, con el bulto detrás de la pantalla
+// patas        4    14 → 14          entre las patas, los tobillos de Noa. VERDAD: Noa entera, que se frota el tobillo .4–.66
+// manos       14    15 → 17 (0: tráiler)  0 las puertas con las butacas, las 11:50, entran tus manos (0–.23) · 1, 2, 3 quitan una butaca cada uno (–.41, –.56, –.71; la cicatriz en la palma) ·
+//                                    4 empujas y las hojas se abren a negro (–1). VERDAD (u seguido, sin planos): una butaca cada .24, abre .8–.97; él, detrás. o.hugo:0 sin él; o.dia:30 la mañana del 30
+// cara         5    15 y 0           tus dos manos delante de la cara; suben 0–.22, los dedos se cierran y se abren .34–.98. VERDAD: lo mismo, en color
+// bruno       24    18 → 18          0 los sacos, las cajas y el rincón (0–.17) · 1 habla, mira la vela, hincha los cachetes (.7–.8), sopla (.84–.93) (–.79) · 2 negro, pero encendido: el polvo (–1).
+//                                    VERDAD: el mismo plano 1 por el ojo de la cerradura (VERDAD.bruno(k) = PELI.bruno(0,{plano:1,u:k}))
+// nuca         8    20               tu nuca en la tele, y la mano que se acerca .5–.95 (piso5 de casa.js; o.mano la mueve a mano). Sin VERDAD
 { // todo va en un bloque: fuera solo salen PELI, VERDAD y cam5
 const RC=insRect, NEG='#170b2b', CRE='#efe4c9', ROJ='#a32a34', ROM='#6f1a26', DOR='#d8b45a', MAD='#6b4632', TI='#15101a', G2=Math.PI/180, n1=v=>v.toFixed(1);
 const tr=(u,a,b)=>c01((u-a)/(b-a)), me=(u,a,b)=>sv2(tr(u,a,b)), D0=()=>{ const D=Pintor('color'); D.gros=.6; return D };
@@ -19,7 +67,7 @@ const peine=(D,g=0)=>D.g(`rotate(${n1(g)})`,()=>{ D.v('M-8 -5H40V4H-8z','#e8c85a
 const cajaV=(D,g=0)=>D.g(`rotate(${n1(g)})`,()=>{ D.v('M-34 -20H34V20H-34z','#5a2f22',4.4,5,4); D.p('M-28 -14H28V14H-28z','#d8b45a',2.4); D.t(0,6,17,'CHOCOLATE','#5a1c22',0,'text-anchor="middle" textLength="50"'); D.v('M34 -20L52 -30V8L34 20z','#3a1c14',4,3,3) });
 // los carrillos llenos o hinchados, encima de la cara de frente (k 0–1): b separación, y la boca
 const carrillos=(D,q,k,o={})=>{ if(k<.03)return; const P=PERFIL[q],cy=P.cuello[1]-98+(o.dy??-15); for(const m of[-1,1]){ const x=m*(o.x??25),r=(o.r??13)*(.55+.45*k); D.v(el(x,cy,r*1.02,r*.92),P.piel,0,3*m,3); D.l(`M${n1(x+m*r*.2)} ${n1(cy-r*.92)}Q${n1(x+m*r*1.25)} ${n1(cy-r*.5)} ${n1(x+m*r*.95)} ${n1(cy+r*.5)}Q${n1(x+m*r*.5)} ${n1(cy+r*1.05)} ${n1(x-m*r*.3)} ${n1(cy+r*.8)}`,4.4); D.brillo(el(x,cy,r*.55,r*.42),'#d2543f',.3*k) } };
-const clavosBoca=(D,q,n=4)=>{ const cy=PERFIL[q].cuello[1]-98-13; for(let i=0;i<n;i++){ const a=[-34,-12,14,36][i]; D.g(`translate(${[-6,-2,3,7][i]} ${cy+3}) rotate(${-a})`,()=>{ D.p('M-1.9 0H1.9V19H-1.9z','#c9ced8',2.2); D.p('M-5 17H5V21H-5z','#e9edf2',2.2) }) } };
+const clavosBoca=(D,q,n=4)=>{ const cy=PERFIL[q].cuello[1]-98-5; for(let i=0;i<n;i++){ const a=[-62,58,-18,20][i]; D.g(`translate(${[-7,7,-3,3][i]} ${cy}) rotate(${-a})`,()=>{ D.l('M0 0V20',4.6); D.l('M0 0V20',2.2,'#dfe4ea'); D.p(el(0,21,4.2,2),'#f2f5f8',1.8) }) } };
 const P={sube:{}, op:{}}, R={}; // PELI y VERDAD
 
 // ═══ LA PRIMERA ═══ día 2, luz verde. Los papeles son los mismos en la película y en la verdad; m −1 los mira desde el otro lado
@@ -32,13 +80,13 @@ const martaC=(D,x,y,s,u,o={})=>{ const cae=tr(u,.34,.62),b=me(u,.12,.3)*(1-me(u,
 const T2={hora:'verde'};
 const puP=(c,u,T,o={})=>cam5(c,()=>sala5({cam:'puertas',...T2,E:{barric:o.n??6,hora5:o.h??[4,20]},velas:o.velas??[[900,600,1,1.05]],gente:o.gente,post:o.post}));
 P.primera=(u,o={})=>corta(u,o,[
-  [6,(k,d)=>{ const T=k*d,c=va([330,268,1270],[350,276,1240],k); puP(c,k,T,{gente:D=>{ martaC(D,452,1052,1.8,c01(k*1.15-.1)); teoB(D,602,992,1.72,1,T); brunoM(D,846,1016,1.74,1,T) },post:()=>borde(c,['M1640 -200H2200V1300H1740Q1700 700 1640 -200z'])}) }],
+  [6,(k,d)=>{ const T=k*d,c=va([330,268,1270],[350,276,1240],k); puP(c,k,T,{gente:D=>{ martaC(D,452,1052,1.8,c01(k*1.15-.1)); teoB(D,602,992,1.72,1,T); brunoM(D,846,1016,1.74,1,T) },post:()=>borde(c,['M1760 -200H2200V1300H1830Q1800 700 1760 -200z'])}) }],
   [4,(k,d)=>{ const T=k*d+.3,c=va([640,470,640],[660,486,610],k); puP(c,k,T,{velas:[[960,640,1,1]],gente:D=>brunoM(D,846,1016,1.74,1,T)}) }],
   [4,(k,d)=>{ const T=k*d,c=va([190,420,1120],[206,432,1090],k); puP(c,k,T,{velas:[[600,700,1,1]],gente:D=>{ teoB(D,690,992,1.72,1,T); martaC(D,470,1010,1.72,k) },post:()=>borde(c,['M-200 -200H150Q120 500 190 1300H-200z'])}) }],
   [7,(k,d)=>{ const T=k*d,c=va([640,300,1180],[650,310,1150],k),n=k>.86?7:6; puP(c,k,T,{n,velas:[[1000,600,1,1.1]],gente:D=>{ brunoM(D,846,1016,1.74,1,T+.2); daniB(D,1330,1010,1.74,-1,k,T,{tx:115,ty:-196,fija:k>.86}) }}) }]]);
 P.primera.dur=21; P.sube.primera=[.5,.2];
 // al día siguiente: 0 el general, derecho, con los seis; 1–3 desde las puertas, viéndoles la cara
-const salaV=(c,gente,o={})=>cam5(c,()=>sala5({cam:'pantalla',...T2,E:{filas:1},quien:[],peli:0,velas:o.velas??[[900,620,1,1.2]],gente,post:o.post}));
+const salaV=(c,gente,o={})=>cam5(c,()=>sala5({cam:'pantalla',...T2,E:{filas:1},quien:[],peli:0,velas:o.velas??[[900,620,1,1.2]],gente:D=>{ const [x,y,w]=SALA5.pantalla; D.brillo(RC(x,y,x+w,y+630),'#07150f',.62); gente(D) },post:o.post}));
 R.primera=(u,o={})=>corta(u,o,[
   [6,(k,d)=>{ const T=k*d,c=[150,176,1610]; puP(c,k,T,{velas:[[940,640,1,1.45]],gente:D=>{ gen(D,'hugo',1310,1000,1.7,{br:[aBr('hugo',1310,1000,1.7,1262,806,0,26),aBr('hugo',1310,1000,1.7,1358,806,1,26)],mano1:'puno',mano2:'puno',sonrie:1,mx:-.6,encima:D=>D.g('translate(0 -112)',()=>{ D.v('M-40 -22H40V22H-40z','#c8432f',4.6,6,5); D.l('M-14 -22V-34H14V-22',5); D.k(0,0,5,5,DOR) })}); teoB(D,602,992,1.72,1,T); brunoM(D,846,1016,1.74,1,T); gen(D,'noa',1500,1030,1.78,{mira:-1,mx:.4,lid:.2,boca:'seria',br:[aBr('noa',1500,1030,1.78,1470,840,0,30),aBr('noa',1500,1030,1.78,1530,848,1,30)]}); martaC(D,420,1052,1.8,c01(k*1.15-.1)) }}) }],
   [4,(k,d)=>{ const T=k*d+.3,c=[860,480,760]; salaV(c,D=>{ butaca5(D,1040,1040,2.3,{v:'espalda',arr:1,num:44}); brunoM(D,1330,1060,2.3,-1,T) },{velas:[[1200,760,1,1.1]]}) }],
@@ -55,7 +103,7 @@ R.tabla=(u,o={})=>{ const k=c01(o.u??u),q=tablaU(k),c=o.marco?[60,20,1500]:[250,
 // ═══ «QUIÉN SE HA COMIDO LA ÚLTIMA» ═══ Marta, muy digna, con la caja vacía
 const ultima=(D,x,y,s,u,m=1,o={})=>{ const sac=me(u,.04,.2)*(1-me(u,.34,.44)),hab=u>.4&&u<.86,g=sac>.4?Math.sin(u*70)*7:0,ja=me(u,.86,.97); const X1=x-li(30,8,sac)*s,Y1=y-li(128,172,sac)*s; gen(D,'marta',x,y,s,{mira:1,br:[aBr('marta',x,y,s,X1-18*s,Y1,0,30),aBr('marta',x,y,s,li(x+30*s,x+60*s,ja),li(Y1+4*s,y-108*s,ja),1,li(30,44,ja))],mano1:'puno',mano2:'puno',habla:hab?1:0,mx:hab?Math.sin(u*22)*.8:0,my:sac>.3?.7:0,ceja:hab?-6:6,lid:.16,boca:hab?undefined:'seria',gira:hab?Math.sin(u*22)*6:sac*5,encima:D=>{ const h=PERFIL.marta.esc??1; D.g(`translate(${n1((X1-x)/s/h+4)} ${n1((Y1-y)/s/h-4)})`,()=>cajaV(D,li(0,152,sac)+g)) },...o}); if(sac>.6){ const f=(u*9)%1; D.k(x+16*s,Y1+(30+f*120)*s,2.6*s,2*s,'#5a2f22') } };
 P.ultima=(u,o={})=>{ const k=c01(o.u??u),c=va([480,330,1000],[496,342,966],k); cam5(c,()=>sala5({cam:'pasillo',hora:'vela',E:{barric:12,filas:1,altavoz:1,letras:1},velas:[[900,640,1,1.3]],gente:D=>ultima(D,960,1130,2.5,k),post:()=>borde(c,['M-200 860Q160 760 420 830Q520 860 520 1300H-200z'])})) };
-P.ultima.dur=6; P.sube.ultima=[.4,.15];
+P.ultima.dur=6; P.sube.ultima=[.26,.12];
 R.ultima=(u,o={})=>{ const k=c01(o.u??u); cam5([300,330,1330],()=>sala5({cam:'pantalla',hora:'vela',E:{barric:12,filas:1,altavoz:1},quien:[],peli:0,velas:[[960,660,1,1.6]],gente:D=>{ fig(D,'bruno',1390,1070,2.2,{mira:-1,...(k<.5?{}:{cab:-14}),m1:[34,-196],m2:[10,-120],mano1:'puno',lid:.1,mx:k>.45?-.9:.4,boca:'seria',...(k>.45?{susto:.5}:{habla:1})}); fig(D,'teo',560,1060,2.15,{lid:.3,cuaderno:1,m1:null,m2:null}); ultima(D,980,1080,2.2,k) }})) };
 
 // ═══ EL DURAZNO ═══ Bruno, de cerca: saca medio, se lo come y se ríe con la boca llena
@@ -68,7 +116,7 @@ R.durazno=(u,o={})=>{ const k=c01(o.u??u),pic=(i,l)=>c01(Math.sin((k*3.1+i*.37)*
 // ═══ TEO, DESCALZO ═══ y el pasillo que se queda vacío (el último tercio, sin nadie)
 const teoAnda=(D,x,y,s,T,o={})=>fig(D,'teo',x,y,s,{...POSE.andar(T*3.6,.62),cad:[0,-97],tor:1,cab:-2,descalzo:1,sonambulo:1,vela:1,m2:[-4,-122],...o});
 const luzLat=(c,x,y,fn,o={})=>cam5(c,()=>lateral5({altavozNo:1,reloj:0,velaS:0,hora:'vela',velas:[[x,y,1,1.15]],gente:fn,...o}));
-P.teo=(u,o={})=>corta(u,o,[[4,(k,d)=>{ const c=[860,270,1240],x=li(1010,1640,k),q=llama5('fig','teo',0,0,2,{...POSE.andar(0,.62),cad:[0,-97],tor:1,descalzo:1,sonambulo:1,vela:1}); luzLat(c,x+q[0],985+q[1],D=>teoAnda(D,x,985,2,k*d),{post:()=>borde(c,['M-200 -200H120Q90 600 70 1300H-200z'])}) }],
+P.teo=(u,o={})=>corta(u,o,[[4,(k,d)=>{ const c=[770,270,1200],x=li(910,1560,k),q=llama5('fig','teo',0,0,2,{...POSE.andar(0,.62),cad:[0,-97],tor:1,descalzo:1,sonambulo:1,vela:1}); luzLat(c,x+q[0],985+q[1],D=>teoAnda(D,x,985,2,k*d),{post:()=>borde(c,['M-200 -200H120Q90 600 70 1300H-200z'])}) }],
   [10,k=>{ const c=va([200,30,1540],[270,58,1410],k); cam5(c,()=>emergencia5({teo:k,post:()=>borde(c,['M-200 -200H140Q110 600 90 1300H-200z'])})) }],[5,k=>{ const c=va([270,58,1410],[274,60,1402],k); cam5(c,()=>emergencia5({teo:1,post:()=>borde(c,['M-200 -200H140Q110 600 90 1300H-200z'])})) }]]);
 P.teo.dur=19; P.sube.teo=[.5,.2];
 // la verdad: los pies, que nadie oyó, y luego lo que tú te encuentras
@@ -103,9 +151,9 @@ P.abuela=(u,o={})=>{ const k=c01(o.u??u); cam5([150,60,1660],()=>{ const D=D0();
 P.abuela.dur=7; P.sube.abuela=[.25,.04]; for(const n of['farero','ascensor','abuela'])P.op[n]=()=>({gira:0,quieta:1});
 
 // ═══ NOA PEINA A MARTA ═══ a la luz de una vela, vista desde el pasillo de la fila doce
-const peina=(D,x,y,s,m,u,o={})=>{ const T=u*3.1,p=T%1,ba=p<.62?sv2(p/.62):1-sv2((p-.62)/.38),lev=p<.62?0:Math.sin((p-.62)/.38*3.14)*18, nx=x-m*88*s; cojin5(D,x,y+2,s,{num:52}); butaca5(D,nx,y-4,s*.98,{v:'perfil',mira:m,pliega:0,arr:1,som:1});
+const peina=(D,x,y,s,m,u,o={})=>{ const T=u*3.1+.2,p=T%1,ba=p<.62?sv2(p/.62):1-sv2((p-.62)/.38),lev=p<.62?0:Math.sin((p-.62)/.38*3.14)*18, nx=x-m*88*s; cojin5(D,x,y+2,s,{num:52}); butaca5(D,nx,y-4,s*.98,{v:'perfil',mira:m,pliega:0,arr:1,som:1});
   fig(D,'marta',x,y,s,{...POSE.suelo(),tor:-4,cab:-3-ba*5,mira:m,lid:1,fijo:1,boca:'risa',m1:[56,-52],m2:[64,-50],mano1:'plana',...(o.marta??{})});
-  const h=PERFIL.noa.esc, X=x+m*li(-26,-38,ba)*s-m*lev*s, Y=y-li(160,74,ba)*s; fig(D,'noa',nx,y-4,s,{...POSE.silla(66),mira:m,tor:9,cab:16,lid:.3,my:.7,mx:.3,boca:'risa',m2:aMano('noa',nx,y-4,s,x-m*10*s,y-150*s,m),mano2:'plana',m1:aMano('noa',nx,y-4,s,X,Y,m),mano1:'puno',recto1:1,obj1:D=>D.g('translate(8 -4)',()=>peine(D,70)),...(o.noa??{})}) };
+  const h=PERFIL.noa.esc, X=x+m*li(-37,-42,ba)*s-m*lev*s, Y=y-li(204,104,ba)*s; fig(D,'noa',nx,y-4,s,{...POSE.silla(66),mira:m,tor:9,cab:16,lid:.3,my:.7,mx:.3,boca:'risa',m2:aMano('noa',nx,y-4,s,x+m*2*s,y-112*s,m),mano2:'plana',m1:aMano('noa',nx,y-4,s,X,Y,m),mano1:'puno',recto1:1,obj1:D=>D.g('translate(4 -4)',()=>peine(D,14)),...(o.noa??{})}) };
 P.peinado=(u,o={})=>{ const k=c01(o.u??u),[X,Y]=SALA5.suelo(-10,7.4),c=va([500,560,900],[516,570,868],k); cam5(c,()=>sala5({cam:'pantalla',hora:'vela',E:{filas:10,tienda:1,altavoz:1},quien:[],peli:0,velas:[[X+150,Y-90,1,.95]],gente:D=>{ peina(D,X-10,Y+40,1.5,1,k); velaC5(D,X+190,Y+46,1.1,{k:.2}) },post:()=>borde(c,['M-200 780Q80 700 330 760Q470 800 480 1300H-200z','M2120 800Q1900 730 1700 770Q1560 800 1550 1300H2120z'])})) };
 P.peinado.dur=8; P.sube.peinado=[.45,.18];
 R.peinado=(u,o={})=>{ const k=c01(o.u??u); cam5([470,330,1180],()=>sala5({cam:'pasillo',hora:'vela',E:{barric:12,filas:10,letras:1,altavoz:1,tienda:1},velas:[[830,760,1,1.6]],gente:D=>{ peina(D,1120,1010,2.05,-1,k); velaC5(D,760,1016,1.5,{k:.2}) }})) };
@@ -113,21 +161,24 @@ R.peinado=(u,o={})=>{ const k=c01(o.u??u); cam5([470,330,1180],()=>sala5({cam:'p
 // ═══ DORMIDOS ═══ cada noche desde más cerca: la fila doce, la nueve, la cortina de la tienda. Las cuatro y diez
 const desper=(D,x,y,r)=>{ D.v(RC(x-r*1.5,y+r*1.1,x+r*1.5,y+r*2.4),'#8a5a3a',4.6,5,5); for(const m of[-1,1]){ D.v(el(x+m*r*.72,y-r*.95,r*.42,r*.36),DOR,4,3,3); D.l(`M${x+m*r*.6} ${y+r*.8}l${m*r*.3} ${r*.34}`,6) } relojR5(D,x,y,r,4,10) };
 const duermen=(D,x,y,s,n=3)=>{ tumba5(D,'noa',x-150*s,y-34*s,s*.9,{dormido:1,manta:'#4a5a7a'}); if(n>1)tumba5(D,'marta',x+170*s,y-26*s,s*.92,{dormido:1,manta:1}); if(n>2)tumba5(D,'bruno',x+10*s,y+26*s,s,{dormido:1,manta:'#5a6a4a'}) };
+const filaE=(D,y,g,X,n)=>X.forEach((x,i)=>butaca5(D,x,y,g,{v:'espalda',num:n+i,arr:0,som:0}));
+const espiaT=(c0,c1,k,s,y,filas)=>cam5(va(c0,c1,k),()=>tienda5({cam:'ancho',quien:[],velas:[[1010+230*s,y-70*s,1,1.45],[600,y-60*s,.7,1.1]],gente:D=>{ duermen(D,930,y,s); velaC5(D,1010+250*s,y+26*s,.85*s,{k:.4}); desper(D,1010+300*s,y-30*s,24*s); filas(D) },post:()=>luz([[0,'#ffffff'],[.62,'#e8dcd8'],[1,'#4a3a48']],960,600,1250)}));
 P.cruces=(u,o={})=>corta(u,o,[
-  [3.4,k=>{ const c=va([20,390,1240],[36,402,1206],k),[X,Y]=SALA5.suelo(-330,8.6); cam5(c,()=>sala5({cam:'pantalla',hora:'vela',E:{filas:10,tienda:1,altavoz:1},quien:[],peli:0,velas:[[X+230,Y-60,1,.95]],gente:D=>{ duermen(D,X-40,Y+30,1); velaC5(D,X+262,Y+30,.9,{k:.4}); desper(D,X+330,Y-8,26) },post:()=>borde(c,['M-200 860Q-40 800 60 850Q180 880 190 1300H-200z','M2120 700Q1700 660 1480 720Q1330 760 1330 1300H2120z'])})) }],
-  [3.4,k=>{ const c=va([120,470,900],[136,482,866],k),[X,Y]=SALA5.suelo(-330,8.6); cam5(c,()=>sala5({cam:'pantalla',hora:'vela',E:{filas:10,tienda:1,altavoz:1},quien:[],peli:0,velas:[[X+230,Y-60,1,.95]],gente:D=>{ duermen(D,X-40,Y+30,1); velaC5(D,X+262,Y+30,.9,{k:.6}); desper(D,X+330,Y-8,26) },post:()=>borde(c,['M2120 830Q1800 780 1640 860Q1560 900 1560 1300H2120z'])})) }],
+  [3.4,k=>espiaT([0,0,1920],[24,14,1870],k,1.12,830,D=>{ filaE(D,1050,1.3,[80,320,560,1400,1640,1880],143); filaE(D,1330,2.1,[60,430,1530,1900],159) })],
+  [3.4,k=>espiaT([90,70,1700],[116,86,1650],k,1.42,880,D=>filaE(D,1290,2,[150,510,1480,1840],120))],
   [3.6,k=>{ const c=va([330,300,1290],[350,316,1250],k); cam5(c,()=>tienda5({cam:'ancho',quien:[],velas:[[1290,850,1,1.35]],gente:D=>{ duermen(D,930,960,1.72); velaC5(D,1420,1010,1.4,{k:.75}); desper(D,1500,890,38) },post:()=>borde(c,['M-200 -200H470Q330 300 360 700Q380 1000 330 1300H-200z'])})) }]]);
 P.cruces.dur=10.4; P.sube.cruces=[.5,.2];
 // la verdad: la misma hora, el mismo sitio, la cruz de tiza y quien está encima. No hay nadie más
 R.cruces=(u,o={})=>corta(u,o,[0,1,2].map(i=>[3.4,k=>{ const [x,y,s]=SALA5.cruz(i),W=i===2?760:940,z=[2.05,2.05,0][i], ap=i===2?1-me(k,.86,.97):1, c=[x-W/2+[0,0,-20][i],y-W*[.42,.42,.36][i],W]; cam5(c,()=>sala5({cam:'pasillo',hora:'vela',E:{barric:12,filas:10,letras:1,altavoz:1,tienda:1,cruces:i+1},raya:0,neg:.95,velas:i===2?[[x-150,y-60,ap,1]]:[[x+40,y-170*s,1,1.05]],
     gente:D=>{ if(i===0)gen(D,'bruno',x,y+16,s*1.12,{vela:1,velaM:2,casco:1,lid:.05,mx:Math.sin(k*9)*.9,gira:Math.sin(k*9)*9,ceja:-8,boca:'tiembla',br:[aBr('bruno',x,y+16,s*1.12,x-70*s,y-206*s,0,30),undefined],mano1:'puno',recto1:1,obj1:D=>martillo(D,-82)}); if(i===1)gen(D,'hugo',x,y+16,s*1.12,{vela:1,sonrie:1,gira:k>.45?Math.sin((k-.45)*24)*8:0}); if(i===2)velaC5(D,x-150,y+14,1.9*s/1.2,{k:li(.62,.96,k),llama:ap,humo:ap<.1?1:0}) }})) }]));
 
+const TE5=110; // el techo de la cabina
 // ═══ MARTA, EN LA CABINA ═══ habla (.3–.52), empuja la trampilla con la cabeza (.56–.78) y sale (.82–1)
 const martaT=(D,k,o={})=>{ const sube=me(k,.56,.76)*26+me(k,.8,1)*330; const hab=k>.3&&k<.52; return {y:732-sube,habla:hab?1:0,boca:hab?undefined:'seria',cab:0,...o} };
-P.marta=(u,o={})=>{ const k=c01(o.u??u),c=va([190,90,1060],[270,60,820],me(k,.1,.7)); cam5(c,()=>cabina5({cam:'ancho',hora:'vela',torre:1,trampa:li(.05,1,me(k,.58,.84)),marta:martaT(0,k),dani:0,reloj:[3,0],velaS:0,velas:[[700,610-me(k,.8,1)*330,1-.55*me(k,.86,1),1.1]],post:()=>borde(c,['M2120 -200H1800Q1850 500 1760 1300H2120z'])})) };
-P.marta.dur=9; P.sube.marta=[.5,.2];
+P.marta=(u,o={})=>{ const k=c01(o.u??u),c=va([20,-16,1720],[130,-8,1330],me(k,.1,.7)); cam5(c,()=>cabina5({cam:'ancho',hora:'vela',torre:1,trampa:li(.05,1,me(k,.58,.84)),marta:martaT(0,k),dani:0,reloj:[3,0],velaS:0,velas:[[700,610-me(k,.8,1)*330,1-.55*me(k,.86,1),1.1]],post:()=>{ const a=me(k,.78,.86); if(a>0&&!window.NEGRO){ C.save(); const g=C.createLinearGradient(0,14,0,TE5+6); g.addColorStop(0,`rgba(7,5,12,${a})`); g.addColorStop(.45,`rgba(7,5,12,${.8*a})`); g.addColorStop(1,'rgba(7,5,12,0)'); C.fillStyle=g; C.fillRect(498,-300,194,TE5+306); C.restore() } borde(c,['M2120 -200H1810Q1850 500 1790 1300H2120z']) }})) };
+P.marta.dur=9; P.sube.marta=[.32,.14];
 // lo que hay al subir: la torre, perfecta, y la trampilla cerrada
-R.marta=(u,o={})=>{ const k=c01(o.u??u),c=va([150,60,1500],[290,80,900],sv2(k)); cam5(c,()=>cabina5({cam:'ancho',hora:'vela',torre:1,trampa:0,marta:0,reloj:[3,2],dani:0,velas:[[li(1240,900,sv2(k)),640,1,1.4]]})) };
+R.marta=(u,o={})=>{ const k=c01(o.u??u),c=va([70,20,1740],[90,20,1560],sv2(k)); cam5(c,()=>cabina5({cam:'ancho',hora:'vela',torre:1,trampa:0,marta:0,reloj:[3,2],dani:0,velas:[[li(1100,780,sv2(k)),620,1,1.7]]})) };
 // la verdad de esa noche: el corro. Encendidas · se apagan (.3) · negro · la del medio prende (.62) y falta una
 R.corro=(u,o={})=>{ const k=c01(o.u??u),ap=1-me(k,.28,.31),en=me(k,.6,.66); if(k<.6)corro5({que:'manos',llama:ap,humo:ap<.5?1:0,...o.corro}); else corro5({que:'manos',falta:1,llama:en,o:k>.74?{noa:{animo:'susto',mx:.8}}:{},...o.corro}) };
 R.corro.dur=9;
@@ -148,7 +199,7 @@ P.espejo.dur=24; P.sube.espejo=[.3,.1];
 P.op.espejo=(u,o={},s)=>{ const T=u*24,p=o.plano??(T<3?0:T<7?1:T<18?2:3),k=o.plano!=null?(o.u??u):p===2?(T-7)/11:p===1?(T-3)/4:0; return {ladea:p===2?me(k,.02,.12)*(1-me(k,.5,.75)):p===1?me(k,.9,1)*.0:0,sube:[[.45,.18],[.45,.18],[.22,.08],[.08,.03]][p][s?1:0]} };
 // la verdad, a las tres: tú lo dejas en la almohada (0) · los tres, fuera de la tienda, oyen respirar (1)
 R.espejo=(u,o={})=>corta(u,o,[[5,k=>{ const y=(1-sv2(c01(k/.62)))*620,su=me(k,.72,1); cam5([150,30,1620],()=>tienda5({cam:'almohada',que:'espejo',k:c01(k/.62),gente:D=>{ if(su<1&&window.manoQ5)for(const m of[-1,1])manoQ5(D,950+m*(330+su*160),440-y-su*420,m<0?66:114,.95,{q:'dani',agarra:'lata',esp:m<0?-1:1,cicatriz:0}) }})) }],
-  [6,k=>{ const c=[80,200,1500],[X,Y]=SALA5.suelo(-610,6); cam5(c,()=>sala5({cam:'pantalla',hora:'vela',E:{filas:10,tienda:1,altavoz:1},quien:[],peli:0,tiendaLuz:1,velas:[[980,850,1,1]],gente:D=>{ fig(D,'dani',900,1060,1.75,{mira:-1,vela:1,susto:.6,llave:1}); fig(D,'noa',1050,1050,1.7,{mira:-1,susto:.7,m1:aMano('noa',1050,1050,1.7,930,820,-1)}); fig(D,'bruno',1230,1066,1.75,{mira:-1,susto:.6,m1:[60,-170],recto1:1,obj1:D=>martillo(D,-70)}) }})) }]]);
+  [6,k=>{ const c=[80,200,1500],[X,Y]=SALA5.suelo(-610,6); cam5(c,()=>sala5({cam:'pantalla',hora:'vela',E:{filas:10,tienda:1,altavoz:1},quien:[],peli:0,tiendaLuz:1,velas:[[980,850,1,1]],gente:D=>{ const q=Math.sin(tt*2.1)*3; for(const [a,w] of[[.25,30],[.72,0]]){ D.brillo(`M160 1010Q150 830 ${222+q} ${778-q}Q${286+q} ${752-q} 318 826Q350 920 366 1010z`,'#1c0208',a,w||undefined); D.brillo(el(300+q*1.4,722-q,42,50),'#1c0208',a,w||undefined) } fig(D,'dani',900,1060,1.75,{mira:-1,vela:1,susto:.6,llave:1}); fig(D,'noa',1050,1050,1.7,{mira:-1,susto:.7,m1:aMano('noa',1050,1050,1.7,930,820,-1)}); fig(D,'bruno',1230,1066,1.75,{mira:-1,susto:.6,m1:[60,-170],recto1:1,obj1:D=>martillo(D,-70)}) }})) }]]);
 
 // ═══ DESDE SITIOS NUEVOS ═══ 0 el techo · 1 detrás de la tela · 2 entre las patas
 const cenital=(D,q,x,y,s,g,o={})=>D.g(`translate(${x} ${y}) rotate(${g})`,()=>{ D.brillo('M-120 -330H130V30H-120z',NEG,.0); gen(D,q,0,150*s,s,{dormido:1,gira:3,br:[[100,62,20],[52,58,-46]],mano2:'plana',...o}) });
@@ -157,7 +208,7 @@ P.techo=(u,o={})=>{ const k=c01(o.u??u); cam5(va([0,0,1920],[60,30,1800],k),()=>
   for(const [x,y,w,h,g] of[[560,560,300,560,-14],[960,520,300,560,3],[1370,560,310,570,15]])D.g(`translate(${x} ${y}) rotate(${g})`,()=>{ D.brillo(rr(-w/2+16,-h/2+16,w,h,40),NEG,.4); D.v(rr(-w/2,-h/2,w,h,40),ROJ,7,12,12); D.l(`M${-w/2+8} -20H${w/2-8}M${-w/2+8} 170H${w/2-8}`,5,ROM) });
   const r=Math.sin(tt*1.57)*4; cenital(D,'bruno',545,560,1.55,-14,{casco:1}); cenital(D,'dani',960,520,1.6,3,{cicatriz:1,llave:1,gira:4+r}); cenital(D,'noa',1390,560,1.6,15,{chaqMarta:0});
   for(const [w,c] of[[17,TI],[10,'#c9ac78']])D.l('M430 560Q540 610 660 566Q780 510 850 560Q960 612 1070 558Q1160 500 1260 552Q1380 610 1500 566',w,c); for(const [x,y] of[[760,545],[1165,528]]){ D.v(el(x,y,17,14),'#c9ac78',5,3,3); D.l(`M${x-8} ${y+6}l-18 34M${x+8} ${y+6}l16 32`,7,'#c9ac78') }
-  const VS=[[210,300],[330,1000],[960,1010],[1600,1000],[1710,300]]; for(const [x,y] of VS){ D.v(el(x,y,38,38),'#cfcad6',5,5,5); D.v(el(x,y,11,11),'#f3eee1',3.4,2,2); D.f(`M${x} ${y-24+sn(9,x)*2}Q${x+13} ${y-6} ${x} ${y+4}Q${x-13} ${y-6} ${x} ${y-24+sn(9,x)*2}z`,'#ffb53a') } luzVela(VS.map(([x,y])=>[x,y,1,1]),{r:640,neg:.86}); motas(D,{}) }) };
+  const VS=[[210,300],[330,1000],[960,1010],[1600,1000],[1710,300]]; for(const [x,y] of VS){ D.v(el(x,y,38,38),'#cfcad6',5,5,5); D.v(el(x,y,11,11),'#f3eee1',3.4,2,2); { const f=sn(9,x)*3,a=x<960?-14:14; D.v(`M${x+a} ${y-46+f}Q${x+22} ${y-12} ${x} ${y+8}Q${x-22} ${y-12} ${x+a} ${y-46+f}z`,'#ffb53a',4,2,2); D.f(`M${x+a*.5} ${y-26+f}Q${x+10} ${y-6} ${x} ${y+4}Q${x-10} ${y-6} ${x+a*.5} ${y-26+f}z`,'#fff0b0') } halo(x,y-10,150,'255,190,90',.5) } luzVela([...VS.map(([x,y])=>[x,y,1,1]),[960,430,.85,.8]],{r:640,neg:.84}); motas(D,{}) }) };
 P.techo.dur=4; P.sube.techo=[.35,.1];
 const juntos=(D,x,y,s,o={})=>{ const V5=[[-300,18],[-160,46],[0,56],[160,46],[300,18]]; tumba5(D,'bruno',x-170*s,y-30*s,s,{dormido:1,manta:'#5a6a4a'}); tumba5(D,'noa',x+190*s,y-26*s,s,{dormido:1,manta:'#4a5a7a',mira:-1}); gen(D,'dani',x+20*s,y+4*s,s,{sentado:'suelo',manta:1,mantaBr:1,cicatriz:1,llave:1,ojeras:.8,lid:.12,...(o.dani??{})}); for(const [w,c] of[[7*s,TI],[4*s,'#c9ac78']])D.l(`M${x-120*s} ${y-30*s}Q${x-60*s} ${y+4*s} ${x-14*s} ${y-40*s}M${x+52*s} ${y-40*s}Q${x+110*s} ${y+6*s} ${x+150*s} ${y-30*s}`,w,c); V5.forEach(([a,b],i)=>velaC5(D,x+a*s,y+b*s,s*.52,{k:.2+i*.1})) };
 P.tela=(u,o={})=>{ const k=c01(o.u??u),c=va([420,390,1080],[440,400,1040],k); cam5(c,()=>sala5({cam:'publico',hora:'vela',E:{filas:10,barric:12},quien:[],velas:[[960,960,1,1.25]],gente:D=>juntos(D,960,1010,1.15,{dani:{mx:Math.sin(k*8)*.8}}),post:D=>{ if(window.NEGRO)return; const [x,y,w,h]=V; C.save(); C.globalAlpha=.3; C.fillStyle='#b8b2a8'; C.fillRect(x-60,y-60,w+120,h+120); C.globalAlpha=.42; C.strokeStyle='#1a1216'; C.lineWidth=1.5; C.beginPath(); for(let a=Math.floor((x-60)/9)*9;a<x+w+60;a+=9){ C.moveTo(a,y-60); C.lineTo(a,y+h+60) } for(let b=Math.floor((y-60)/9)*9;b<y+h+60;b+=9){ C.moveTo(x-60,b); C.lineTo(x+w+60,b) } C.stroke(); C.restore(); const q=(d,w,a)=>D.brillo(d,'#120a10',a,w); q(`M${c[0]+c[2]*.17} -300Q${c[0]+c[2]*.2} 600 ${c[0]+c[2]*.16} 1500`,54,.75); q(`M${c[0]+c[2]*.86} -300V1500`,40,.6); q(`M-300 ${c[1]+c[2]*.09}H2300`,30,.6); D.l(`M${c[0]+c[2]*.5} -300V1500`,3,'#3a2c30') }})) };
@@ -169,35 +220,38 @@ P.patas.dur=4; P.sube.patas=[.5,.22];
 // la verdad de cada uno, desde donde están ellos
 R.techo=(u,o={})=>{ const k=c01(o.u??u); cam5([250,330,1330],()=>sala5({cam:'pantalla',hora:'vela',E:{filas:10,tienda:1,altavoz:1},quien:[],peli:0,velas:[[940,860,1,1.5]],gente:D=>juntos(D,940,1020,1.75,{dani:{my:-1*me(k,.2,.45),gira:me(k,.2,.45)*-7,ceja:-10*me(k,.3,.5)}})})) };
 R.tela=(u,o={})=>{ const k=c01(o.u??u); sala5({cam:'pantalla',hora:'vela',E:{filas:10,tienda:1,altavoz:1},quien:[],peli:0,velas:[[960,900,1,1.2]],gente:D=>juntos(D,960,1000,1.1),post:D=>{ if(!window.NEGRO){ const [x,y,w]=SALA5.pantalla,a=.32+.08*sn(1.57); D.clip(RC(x,y,x+w,y+630),()=>{ C.fillStyle=`rgba(4,2,8,${a})`; C.beginPath(); const X=x+w*.66+Math.sin(k*3)*16; C.ellipse(X,y+300,62,78,0,0,7); C.fill(); C.beginPath(); C.moveTo(X-140,y+660); C.quadraticCurveTo(X-150,y+400,X,y+380); C.quadraticCurveTo(X+150,y+400,X+140,y+660); C.fill() }) } }}) };
-R.patas=(u,o={})=>{ const k=c01(o.u??u),ag=me(k,.4,.66); cam5([420,330,1130],()=>sala5({cam:'pasillo',hora:'vela',E:{filas:10,barric:12,cruces:3},velas:[[900,800,1,1.35]],gente:D=>{ fig(D,'noa',980,1010,2.05,{...(k<.35?POSE.andar(k*18,.6):ag>0?POSE.agachado(ag):{cad:[0,-97]}),mira:-1,vela:0,lid:.05,ceja:-10*ag,boca:ag>.5?'tiembla':'seria',...(ag>.02?{m1:[li(9,34,ag),li(-124,-22,ag)],m2:[li(20,60,ag),li(-124,-80,ag)],mano1:'plana'}:{})}); velaC5(D,790,1016,1.6,{k:.3}) }})) };
+R.patas=(u,o={})=>{ const k=c01(o.u??u),ag=me(k,.4,.66); cam5([330,340,1290],()=>sala5({cam:'pasillo',hora:'vela',E:{filas:10,barric:12,cruces:3},velas:[[900,860,1,1.6]],gente:D=>{ fig(D,'noa',980,1010,2.05,{...(k<.35?POSE.andar(k*18,.6):ag>0?POSE.agachado(ag):{cad:[0,-97]}),mira:-1,vela:0,lid:.05,ceja:-10*ag,boca:ag>.5?'tiembla':'seria',...(ag>.02?{m1:[li(9,34,ag),li(-124,-22,ag)],m2:[li(20,60,ag),li(-124,-80,ag)],mano1:'plana'}:{})}); velaC5(D,790,1016,1.6,{k:.3}) }})) };
 
 // ═══ LAS MANOS ═══ la portada
-const manoAbajo=(D,m,k,o={})=>{ if(!window.manoQ5)return; manoQ5(D,960+m*li(640,350,k),li(1500,1010,k),m<0?-58:-122,.92,{q:'dani',agarra:'palma',esp:m<0?-1:1,abre:112,...o}) };
+const manoAbajo=(D,m,k,o={})=>{ if(!window.manoQ5)return; manoQ5(D,960+m*li(620,330,k),li(1400,800,k),m<0?-58:-122,.92,{q:'dani',agarra:'palma',esp:m<0?-1:1,abre:112,...o}) };
 P.manos=(u,o={})=>corta(u,o,[
-  [3.2,k=>cam5(va([120,0,1680],[250,60,1420],sv2(k)),()=>sala5({cam:'puertas',hora:'vela',E:{barric:12,hora5:[11,50]},sinVelas:1,velas:[[960,980,1,1.15],[960,300,.5,.9]],gente:D=>{ for(const m of[-1,1])manoAbajo(D,m,me(k,.25,.85)) }}))],
+  [3.2,k=>cam5(va([90,-10,1740],[200,60,1520],sv2(k)),()=>sala5({cam:'puertas',hora:'vela',E:{barric:12,hora5:[11,50]},sinVelas:1,velas:[[960,900,1,1.5],[960,330,.8,1.2]],gente:D=>{ for(const m of[-1,1])manoAbajo(D,m,me(k,.12,.7)) }}))],
   [2.6,k=>manosPuerta5({k,quedan:2})],[2.1,k=>manosPuerta5({k:li(.12,1,k),quedan:1})],[2.1,k=>manosPuerta5({k:li(.12,1,k),quedan:0})],
   [4,k=>manosPuerta5({empuja:k})]]);
-P.manos.dur=14; P.sube.manos=[.4,.12];
-P.op.manos=(u,o={})=>({tiembla:o.plano!=null?(o.plano===4?1:.5):li(.3,1,u)});
+P.manos.dur=14; P.sube.manos=[.16,.1];
+P.op.manos=(u,o={},s)=>{ const p=o.plano??(u<3.2/14?0:u<10/14?1:4); return {tiembla:p===4?1:p?.6:.35,sube:s?(p?.1:.2):(p?.16:.5)} };
 // la verdad del 28, desde un lado: tú trabajas, la vela en el suelo, y él te mira por encima del hombro. o.hugo:0 sin él · o.dia:30 la mañana de la calle
-R.manos=(u,o={})=>{ const k=c01(o.u??u),t30=o.dia===30,f=k<.72?k/.72*3:3,i=Math.min(2,Math.floor(f)),q=f-i,ab=me(k,.8,.97),re=Math.sin(tt*3.2)*3; const c=va([250,170,1420],[330,190,1260],k), tx=[60,-60,172][i], ty=[-204,-200,-110][i], bx=960+tx*1.52, by=906+ty*1.52-40;
-  const col=me(q,.06,.24),sac=me(q,.42,.55),dej=me(q,.6,.94), X0=1100,Y0=1015,S0_=1.78; const fin=k>=.72;
-  cam5(c,()=>trastienda5({cam:'puertas',disfraz:1,hora:t30?'farola':'vela',...(t30?{E:{barric:fin?0:3-i-(sac>0?1:0),abre:ab,detras:'vestibulo',hora5:[10,30]}}:{}),barric:fin?0:3-i-(sac>0?1:0),quitadas:fin?12:9+i+(dej>=1?1:0),hora5:[11,50],reloj:[11,50],abre:ab,detras:t30?'vestibulo':'negro',sinVelas:1,...(t30?{}:{velas:[[960,980,1,1.05]]}),
-    gente:D=>{ if(!t30)velaC5(D,960,1050,1.15,{k:.35}); const m=-1,cx=li(bx,1010,sac)-dej*0,cy=li(by,800,sac)+dej*150; const hx=fin?960+70*(1+ab*1.2):li(1040,cx,col),hy=fin?700:li(860,cy,col);
-      if(!fin&&sac>0&&dej<1)butaca5(D,cx,cy+92*1.6,1.6,{v:'frente',arr:1,g:Math.sin(sac*6)*4-4,num:112+i});
-      if(!t30&&o.hugo!==0){ const s=1.86,HX=1290+Math.sin(k*5)*8; fig(D,'hugo',HX,1028,s,{mira:-1,tor:9+me(k,.05,.3)*5,cab:8,serio:0,sonrie:1,cad:[0,-97+Math.abs(re)*.3],m1:[14,-120],m2:[26,-122]}) }
-      fig(D,'dani',X0+60,Y0,S0_,{mira:-1,cicatriz:1,llave:1,ojeras:.8,lid:.18,boca:'seria',tor:fin?14:6+8*col-6*sac,cab:2,cad:[-6,-95],p1:[-24,0,0],p2:[22,0,0],m1:aMano('dani',X0+60,Y0,S0_,hx+30,hy+46,-1),m2:aMano('dani',X0+60,Y0,S0_,hx-40,hy+30,-1),mano1:fin?'plana':'puno',mano2:fin?'plana':'puno'}) }})) };
+R.manos=(u,o={})=>{ const k=c01(o.u??u),t30=o.dia===30,fin=k>=.72,f=fin?2.999:k/.72*3,i=Math.floor(f),q=f-i,ab=me(k,.8,.97),re=Math.sin(tt*3.2)*3; const c=va([250,170,1420],[330,190,1260],k);
+  const BX=j=>960+[56,-54,-160][j]*1.52, col=me(q,.04,.22),suel=me(q,.34,.48),dej=me(q,.56,.84),vue=me(q,.86,1), n=fin?0:3-i-(suel>0?1:0), px=j=>BX(j)+236; // se acerca a cada una
+  const an=i<2?vue:me(k,.72,.78), X=fin?li(px(2),1218+ab*150,me(k,.72,.8)):li(px(i),i<2?px(i+1):px(2),vue), Y=1015,S=1.78, bx=BX(i)+suel*44, by=759-Math.sin(suel*3.14)*18-suel*24+dej*360, asx=fin?0:Math.sin(col*(1-suel)*20)*3*(q>.2&&suel<.05?1:0);
+  const hx=fin?li(X-150,972+ab*158,me(k,.76,.8)):li(X-96,bx+34,col*(1-me(q,.74,.86))), hy=fin?li(860,690,me(k,.74,.8)):li(850,by-8,col*(1-me(q,.72,.82)));
+  cam5(c,()=>trastienda5({cam:'puertas',disfraz:1,hora:t30?'farola':'vela',...(t30?{E:{barric:n,abre:ab,detras:'vestibulo',hora5:[10,30]}}:{}),barric:n,quitadas:fin?12:9+i+(dej>=1?1:0),hora5:[11,50],reloj:[11,50],abre:ab,detras:t30?'vestibulo':'negro',sinVelas:1,...(t30?{}:{velas:[[960,960,1,1.35],[1060,620,.8,1.1]]}),
+    gente:D=>{ if(!t30&&ab<.02)velaC5(D,880,1050,1.15,{k:.35});
+      if(!t30&&o.hugo!==0)fig(D,'hugo',X+118+Math.sin(k*5)*6,1028,1.86,{mira:-1,...(an>0&&an<1?POSE.andar(tt*6,.35):{}),tor:9+me(k,.05,.3)*5,cab:8,sonrie:1,cad:[0,-97+Math.abs(re)*.3],m1:[14,-120],m2:[26,-122]});
+      const cuerpo={mira:-1,cicatriz:1,llave:1,ojeras:.8,lid:.18,boca:'seria',tor:fin?10:8+6*col+10*dej*(1-vue),cab:4+6*dej*(1-vue),...(an>0&&an<1?POSE.andar(tt*6,.4):{cad:[-6,-95],p1:[-24,0,0],p2:[22,0,0]})};
+      if(!fin&&suel>0&&dej<1)D.g(`translate(${n1(bx+asx)} ${n1(by+147)}) rotate(${n1(-5*suel+Math.sin(suel*6)*3)})`,()=>butaca5(D,0,0,1.52,{v:i===1?'espalda':'frente',arr:1,num:[124,117,112][i]}));
+      fig(D,'dani',X,Y,S,{...cuerpo,m1:aMano('dani',X,Y,S,hx+(fin?26:22),hy+(fin?34:18),-1),m2:aMano('dani',X,Y,S,hx-(fin?0:46),hy,-1),mano1:fin?'plana':'puno',mano2:fin?'plana':'puno'}) }})) };
 R.manos.dur=14;
 // tus dos manos delante de tu cara: la cicatriz de la izquierda; los dedos se cierran y se abren
-const cara2=(u,o={})=>{ const k=c01(o.u??u),D=D0(),en=me(k,0,.22),ce=i=>c01(Math.sin(c01((k-.36-i*.06)/.42)*3.14)*1.3); const f=o.fondo??(()=>sala5({cam:'puertas',hora:'vela',E:{barric:2,hora5:[11,50]},quitadas:10,sinVelas:1,velas:[[960,980,1,1.1]]})); f(); if(!window.NEGRO){ C.save(); C.globalAlpha=.42; C.fillStyle='#0a0510'; C.fillRect(V[0]-60,V[1]-60,V[2]+120,V[3]+120); C.restore() } for(const m of[-1,1])manoAb5?.(D,960+m*380,li(1500,600,en)+sn(1.4,m)*6,1.75,{q:'dani',izq:m<0?1:0,pal:1,dobla:[0,1,2,3,4].map(ce),cicatriz:m<0?1:0,g:m*7}); if(!window.NEGRO)halo(960,1080,760,'255,176,84',.3) };
-P.cara=cara2; P.cara.dur=5; P.sube.cara=[.3,.08]; R.cara=(u,o={})=>cam5([0,0,1920],()=>cara2(u,{fondo:()=>trastienda5({cam:'puertas',disfraz:1,barric:2,quitadas:10,reloj:[11,50],sinVelas:1,velas:[[960,980,1,1.2]]}),...o}));
+const cara2=(u,o={})=>{ const k=c01(o.u??u),D=D0(),en=me(k,0,.22),ce=i=>i?c01(Math.sin(c01((k-.34-(4-i)*.05)/.44)*3.14)*1.5):0; const f=o.fondo??(()=>sala5({cam:'puertas',hora:'vela',E:{barric:2,hora5:[11,50]},quitadas:10,sinVelas:1,velas:[[960,980,1,1.1]]})); f(); if(!window.NEGRO){ C.save(); C.globalAlpha=.42; C.fillStyle='#0a0510'; C.fillRect(V[0]-60,V[1]-60,V[2]+120,V[3]+120); C.restore() } for(const m of[-1,1])manoAb5?.(D,960+m*380,li(1500,600,en)+sn(1.4,m)*6,1.75,{q:'dani',izq:m<0?1:0,pal:1,dobla:[0,1,2,3,4].map(ce),cicatriz:m<0?1:0,g:m*7}); if(!window.NEGRO)halo(960,1080,760,'255,176,84',.3) };
+P.cara=cara2; P.cara.dur=5; P.sube.cara=[.06,.03]; R.cara=(u,o={})=>cam5([0,0,1920],()=>cara2(u,{fondo:()=>trastienda5({cam:'puertas',disfraz:1,barric:2,quitadas:10,reloj:[11,50],sinVelas:1,velas:[[960,980,1,1.2]]}),...o}));
 
 // ═══ BRUNO ═══ 0 los sacos, las cajas y el rincón · 1 habla, mira la vela, hincha los cachetes, sopla · 2 negro, pero encendido
 const brunoS=(k,o={})=>{ const hab=(k>.06&&k<.34)||(k>.46&&k<.56),mira=k>.36&&k<.45,su=me(k,.6,.72),inf=me(k,.7,.8)*(1-me(k,.84,.9)),so=k<.6?0:k<.84?li(0,.41,me(k,.6,.74)):li(.42,1,tr(k,.84,.93)); return almacen5({cam:'rincon',pecho:mira||k>.36?li(0,.35,me(k,.34,.4)):0,gasta:.55,sopla:so,reloj:0,...o,bruno:{habla:hab&&!mira?1:0,lid:mira?.3:.1,my:mira||k>.62?.9:0,mx:mira||k>.62?.45:0,boca:hab?undefined:k>.6?(k>.84?'o':'seria'):'risa',ceja:inf>.3?-8:0,encima:D=>carrillos(D,'bruno',inf,{x:26,r:15,dy:-16}),...(o.bruno??{})}}) };
 P.bruno=(u,o={})=>corta(u,o,[[4,k=>cam5(va([120,190,1560],[620,330,1130],sv2(k)),()=>almacen5({cam:'ancho',bruno:{lid:.1,boca:'seria'},gasta:.55,velas:[[1500,740,1,1.45],[760,640,.75,1.6]]}))],[15,k=>k<.93?brunoS(k):oscuro5(1)],[5,k=>oscuro5(k)]]);
 // la pantalla negra y encendida: el chorro de luz lleno de polvo enseñando la nada
 const oscuro5=k=>{ const D=D0(); C.fillStyle='#0b090d'; C.fillRect(V[0]-200,V[1]-200,V[2]+400,V[3]+400); const r=rnd(9); for(let i=0;i<60;i++){ const x=r()*2100-90+Math.sin(tt*.5+i)*30,y=((r()*1200+tt*(8+r()*14))%1200)-60; D.k(x,y,1.6+r()*2.4,1.4+r()*2,`rgba(214,204,190,${n1(.25+r()*.5)})`) } };
-P.bruno.dur=24; P.sube.bruno=[.4,.15];
+P.bruno.dur=24; P.sube.bruno=[.28,.12];
 R.bruno=(u,o={})=>{ const k=c01(o.u??u); brunoS(k,{cam:'cerradura',cerca:1}) };
 
 // ═══ LA NUCA ═══ la tele, tres semanas después (casa.js)

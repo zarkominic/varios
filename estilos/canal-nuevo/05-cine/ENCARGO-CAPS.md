@@ -33,6 +33,10 @@ La máquina va cargada (4 núcleos): **una sola** orden de `vista.mjs` a la vez,
 - `encendC5` y `martilloC5` van en segundos (`clics:[a,b,c,d]`, `golpes:[…]`), no en `k`.
 - `clavosC5({nuevos:1})`, solo en el 7 y sin `quien:'hugo'`.
 
+- **`pantalla.js`**: pasa siempre `sube` y las opciones. Sala: `peliO:{sube:PELI.sube.x[0],...PELI.op.x?.(u,{},0)}`. Cuadro completo: `peli(()=>PELI.x(u),{sube:PELI.sube.x[1],...PELI.op.x?.(u,{},1)})`. Un plano suelto: `PELI.x(0,{plano:2,u:.4})` (y a `op`, lo mismo).
+- `marta`: cortar hacia `u` .9. `primera`: los clavos de la boca de Marta, solo a cuadro completo. `peinado`: que se vea grande. `VERDAD.manos` con `dia:30`: mírala antes de usarla. `VERDAD.tabla` con `marco:1` explica el encuadre (cap. 5).
+- Lo que esos dibujos añaden y el guion no dice (las verdades de `techo`, `tela` y `patas`), solo si ayuda.
+
 ## Lo que se mantiene en todo el vídeo
 - **Terror de gente quieta y de borde de la luz.** El plano se queda medio segundo más de lo cómodo. Nunca un susto gratuito, nunca sangre.
 - **Tu cara (Dani) cada 3 o 4 planos.** El humor es suyo: muy serio en situaciones ridículas (el gorro de fiesta).
