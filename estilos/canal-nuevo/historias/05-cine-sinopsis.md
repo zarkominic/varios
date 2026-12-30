@@ -1,19 +1,19 @@
-# 05 · Cine («30 días encerrado en un cine: si lo oyes, te vas»), v4
-v1–v3 rechazadas: «pon personajes jovenes»; «que no pierdan la escencia»; «no quiero zombies, hay que ser originales» (30/12/2026). Pendiente de aprobar.
+# 05 · Cine («30 días encerrado en un cine que proyecta el día siguiente»), v5 (terror)
+El usuario, 30/12/2026: «me gustaba la idea del cine que se proyectaba el dia siguiente, solo que hay que hacerlo mas "terror"». Rechazadas: v1 (62 años), v2 (romance), v3 (zombis). La v4 (el sonido) queda guardada en el commit 'v4 sin zombis' para otro vídeo. Pendiente de aprobar.
 
-- Tú: Dani, 20, proyeccionista. Lejos: Vera, 19, sorda de nacimiento.
-- Desastre: empieza un sonido en toda la ciudad. Norma: quien lo oye, se va andando y no para.
-- Refugio: la sala 3, sin ventanas y con las paredes forradas para que no salga ni entre ruido.
-- Cuentas en pantalla: COMIDA y ALTAVOCES.
-- Paradoja: a ella la salva no oír; él oye por ella los peligros que ella no puede oír.
-1. Película de explosiones a todo volumen. Al salir, el vestíbulo vacío y la ciudad entera andando hacia el mismo lado.
-2. Abre un segundo: suena bonito, como alguien tarareando en casa, y los pies echan a andar solos. La puerta tiene muelle y se cierra.
-3. Vive en la sala. El sonido se cuela por la ventilación; si la tapa, no hay aire. Laberinto de espuma de butacas.
-4. Va al bar con cera en los oídos y una cuerda atada a la butaca.
-5. Día 8: alguien camina al revés que todos. Vera. Se hablan con carteles por el cristal.
-6. Ella trae comida de la ciudad vacía; él vigila desde la azotea y la avisa con la luz del proyector.
-7. Día 12: los que se fueron vuelven. No atacan. Cada uno deja un altavoz apoyado en la pared.
-8. Cada mañana hay más. Las paredes tiemblan y la espuma se cae.
-9. Vera encuentra de dónde sale. Apagarlo pide dos personas: él sale atado a ella. A mitad de camino se le cae la cera, y ella lo arrastra.
-10. Día 30: silencio. La gente despierta. Vera deja de reír, se toca la oreja y le pregunta por señas: «¿Qué es eso que suena?».
-- Se parece a: El flautista de Hamelín; A Quiet Place y The Silence (chica sorda y sonido, pero allí los monstruos cazan por el ruido); A ciegas (lo mismo con la vista).
+- Tú: Dani, 20, proyeccionista. Lejos: Vera, 19, encerrada en la taquilla blindada, por el teléfono interno.
+- Norma: lo que sale en la pantalla, pasa mañana.
+- Cuentas en pantalla: DENTRO (6, y baja) y VELAS.
+- Desastre: se apaga la calle entera. Algo araña las puertas. Lo oscuro no entra donde hay luz.
+1. Última sesión, cinco personas en la sala. Se apaga la calle; quien sale grita una vez.
+2. A medianoche el proyector se enciende solo, sin película. Se ven a sí mismos clavando butacas en las puertas. Al día siguiente lo hacen, gesto por gesto.
+3. Lo usan para aguantar: qué puerta va a ceder, dónde quedan velas y comida.
+4. La pantalla enseña a uno abriendo la salida de emergencia a las tres. Lo atan. A las tres, la puerta está abierta y las cuerdas siguen anudadas.
+5. Dani se fija en que la imagen respira. No es una cámara: son los ojos de alguien, y ese alguien está dentro. Se han encerrado con ello.
+6. Cada noche mira desde más cerca: el pasillo, la escalera, los pies de la cama.
+7. Vera pregunta cuántos son. «Cinco y yo». Ella vendió cuatro entradas.
+8. Dani deja un espejo donde va a estar mirando mañana. A medianoche, en la pantalla, sale el espejo y la cara de Leo. Todos se giran: su butaca está vacía.
+9. Lo que no ve no está escrito: un día entero a oscuras, escondidos bajo las butacas, mientras los busca. Le enciende el proyector en los ojos. Esa noche la pantalla sale en blanco: mañana no hay nada escrito y pueden salir.
+10. Final: vuelve la luz. Semanas después, a medianoche, se encienden solas las teles de toda la ciudad. En cada una sale esa casa, vista desde dentro.
+- Pista a la vista: DENTRO marca 6 desde el primer día. Ojo: ni el arranque ni la miniatura lo cuentan.
+- Se parece a: Time Lapse (2014), Carretera perdida (1997), Demons (1985); «Eran once» (uno de más a bordo). Parentesco con el búnker 2 (alguien que no es quien dice): aquí no suplanta a nadie conocido.
