@@ -1,0 +1,5 @@
+{
+ "banda": {"tono": "mi", "modo": "menor", "tempo": 66, "motivo": [0, 0, 7, 8, 7, 3, 2, 0], "sampleado": true, "biblioteca": "real",
+  "paleta": {"solista": "oboe", "punteo": "guitarra", "metal": "trompa", "madera": "clarinete", "aire": "flauta", "color": "arpa"}},
+ "escenas": [{"id": "m0", "animo": "misterio"}, {"id": "m1", "animo": "suspense"}, {"id": "m2", "animo": "curiosidad"}, {"id": "m3", "animo": "ternura"}, {"id": "m4", "animo": "intriga"}, {"id": "m5", "animo": "epico"}]
+}

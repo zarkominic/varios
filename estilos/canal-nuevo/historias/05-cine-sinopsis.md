@@ -1,5 +1,5 @@
 # 05 · Cine («30 días encerrado en un cine que proyecta el día siguiente»), v5 (terror)
-El usuario, 30/12/2026: «me gustaba la idea del cine que se proyectaba el dia siguiente, solo que hay que hacerlo mas "terror"». Rechazadas: v1 (62 años), v2 (romance), v3 (zombis). La v4 (el sonido) queda guardada en el commit 'v4 sin zombis' para otro vídeo. Pendiente de aprobar.
+El usuario, 30/12/2026: «me gustaba la idea del cine que se proyectaba el dia siguiente, solo que hay que hacerlo mas "terror"». Rechazadas: v1 (62 años), v2 (romance), v3 (zombis). La v4 (el sonido) queda guardada en el commit 'v4 sin zombis' para otro vídeo. APROBADA el 30/12/2026 («si dale con la historia»). Guion entero: `05-cine-guion.md` (allí Vera se llama Alma y Leo se llama Hugo).
 
 - Tú: Dani, 20, proyeccionista. Lejos: Vera, 19, encerrada en la taquilla blindada, por el teléfono interno.
 - Norma: lo que sale en la pantalla, pasa mañana.
