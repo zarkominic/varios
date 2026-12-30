@@ -30,6 +30,7 @@ Arregla hasta que no te quede nada que tú mismo señalarías. Al acabar: `--bar
 - **Butacas repetidas:** dos con el mismo número a la vista (la 37 de Teo) es un fallo.
 
 ## Dudas ya apuntadas (míralas primero)
+- **0:** plano 7, el corte del cine queda diminuto y oscuro (acercarlo a la tienda); plano 18, los meñiques doblados parecen rotos: que se cierren un poco todos los dedos o ninguno (igual en `PELI/VERDAD.manos`).
 - **1:** 41,9 s Alma con la barbilla en la mano · 85,4 s los altos en la orilla, que no adelanten nada · 104,9 s el corte del edificio, oscuro.
 - **2:** el rótulo «LA SALA» · 94–98 y 112–118 s, la película a cuadro completo casi sepia frente a la sala verde.
 - **3:** planos 29 y 30, muy cortos. **4:** plano 15 (niños), 52 (muy corto), la luz del teléfono apaga el mostaza. **5:** plano 26 (manos en alto), 34 (muy oscuro).
