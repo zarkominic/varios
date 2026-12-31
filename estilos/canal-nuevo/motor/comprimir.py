@@ -16,7 +16,7 @@ if not TODOS: sys.exit(f'No hay trozos en {B}/clips-v: no se borran hasta tener 
 fot = lambda p: int(p.stem.split('-')[1]) - int(p.stem.split('-')[0])
 def uno(p, crf):
     d = B / 'clips-h' / crf; d.mkdir(parents=True, exist_ok=True); s = d / p.name
-    if not s.exists():
+    if not s.exists() or s.stat().st_mtime < p.stat().st_mtime:      # si el trozo se rehízo después, su copia ya no vale
         t = d / f'_{p.name}'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', p, '-an', '-vf', 'hqdn3d=1.5:1.5:4:4', '-c:v', 'libx265', '-preset', 'medium',
             '-crf', crf, '-x265-params', 'pools=1:frame-threads=1:log-level=error', '-pix_fmt', 'yuv420p', '-tag:v', 'hvc1', t], check=True)
