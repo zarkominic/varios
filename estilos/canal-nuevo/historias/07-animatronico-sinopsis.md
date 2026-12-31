@@ -10,3 +10,14 @@ El usuario (31/12/2026): «Sí quiero peluches animados pero no los mismos, en u
 - Salida: apagar la feria. A oscuras nadie ve, y lo cosido se afloja.
 - Final: en casa, sin traje, alguien te ve entrar en la cocina y notas el pinchazo en la comisura.
 - Diseños: `../07-peluches/figuras.js` y `pr-figuras.html`.
+
+## v3 «Más terrorífico» (el usuario, 31/12/2026), sin aprobar
+Diseños: `../07-peluches/terror.js` y `pr-terror.html` (los de `figuras.js`, demasiado simpáticos). Terror sin sangre.
+- La norma, igual: cada mirada que te ve moverte, una puntada.
+- El público no se ríe ni aplaude: mira en silencio y cuenta las puntadas en voz alta, a coro.
+- Con la boca cosida no mueres: el traje sigue andando solo y tú vas dentro, despierto. Son los Cosidos: de día cuelgan en la caseta de los premios; de noche bajan, y sus botones también cuentan como ojos.
+- El forro aprieta un poco más cada noche; en la 7 tu mano se mueve sin ti.
+- «¡Dame un abrazo!» es lo único que sale de tu boca… y una noche lo oyes detrás, a oscuras, y no has sido tú.
+- El Cazador: sin cara, 2,3 m, una aguja como una lanza. Nunca corre y nunca te coge: canta la musiquilla del tiovivo para que corras. El Guardia: sonríe y no abre nunca los ojos; cuando los abre, son botones.
+- Nora deja de contestar. Al rato vuelve la radio: «¡Dame un abrazo!». A la noche siguiente hay un peluche nuevo en la caseta.
+- Final: en casa quieres decir «mamá» y te sale «¡Dame un abrazo!».
