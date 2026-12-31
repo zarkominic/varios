@@ -30,10 +30,10 @@ capitulo(11, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(1,'ha rellenado la hoja',-.05), z=en(1,'Veintiocho',-.05); P(t,()=>c11_caja({k:li(.04,.3,c01((tt-t)/(z-t)))}),[560,280,1240],[760,380,1000]); S(t+.4,'lapiz'); S(t+1.2,'lapiz') }
   { const t=en(1,'Veintiocho',-.05); P(t,()=>c11_caja({k:li(.36,1,c01((tt-t)/2))}),[840,400,1000],[1040,510,680]); S(t+.1,'lapiz'); S(t+.5,'lapiz'); S(t+1.6,'raya',{dur:.35}) }
   { const t=en(1,'Don Julián estaría',-.05); P(t,()=>TE({lid:.15,mx:-.35,my:-.1,habla:tt<en(1,'dices',0)?.7:0,boca:tt<en(1,'dices',0)?undefined:'risa'}),[430,60,1340],[520,100,1200]); S(t+1.1,'risa',{g:.25}) }
-  { const t=en(1,'Ella se ríe',-.05), z=en(1,'y después se queda',-.05); P(t,()=>AL(tt<z?{animo:'risa',habla:0}:{lid:.28,mx:.7*sv(z,z+.4),my:-.5*sv(z,z+.4),boca:'seria',gira:5*sv(z,z+.5)}),[250,110,1420],[350,150,1240]); S(t+.15,'risa',{g:.4}); S(z+.4,'gota',{lejos:1,g:.35}) }
+  { const t=en(1,'Ella suelta una',-.05), z=en(1,'y después se queda',-.05); P(t,()=>AL(tt<z?{animo:'risa',habla:0}:{lid:.28,mx:.7*sv(z,z+.4),my:-.5*sv(z,z+.4),boca:'seria',gira:5*sv(z,z+.5)}),[250,110,1420],[350,150,1240]); S(t+.15,'risa',{g:.4}); S(z+.4,'gota',{lejos:1,g:.35}) }
   { const t=en(1,'Oye te pregunta',-.05); P(t,()=>AL({masca:0,habla:tt>tras(1,'te pregunta',0)||tt<t+.5?.7:0,mx:-.2,lid:.08,ceja:-5,gira:3}),[470,110,1000],[520,140,880]); }
   { const t=en(1,'Le dices que cinco',-.05); P(t,hoja(D=>c11_cinco(D,t,en(1,'Cinco y tú',.12))),[60,34,1800],[100,60,1720]); S(t,'papel'); for(let i=0;i<5;i++)S(t+.2+i*.2,'lapiz',{g:.55}); S(en(1,'Cinco y tú',.17),'lapiz') }
-  { const t=en(1,'Al otro lado se acaba',-.05); P(t,()=>taquilla5({...E,cam:'ancho',hora:'negro',persiana:1,gasta:.6,tel:0,alma:{cansada:.65,tel:1,fijo:1,lid:.02,mx:0,my:0,boca:tt<t+.7?'risa':'seria',ceja:tt<t+.7?0:-6}}),[480,180,1060],[540,220,900]); S(t+.7,'boom',{g:.35}) }
+  { const t=en(1,'Al otro lado ya no',-.05); P(t,()=>taquilla5({...E,cam:'ancho',hora:'negro',persiana:1,gasta:.6,tel:0,alma:{cansada:.65,tel:1,fijo:1,lid:.02,mx:0,my:0,boca:tt<t+.7?'risa':'seria',ceja:tt<t+.7?0:-6}}),[480,180,1060],[540,220,900]); S(t+.7,'boom',{g:.35}) }
   { const t=en(1,'Dani dice Alma',-.05); P(t,()=>TE({fijo:1,lid:.05,mx:-.2,my:0,boca:'seria',ceja:-5}),[740,150,860],[770,170,780]); S(t+.3,'latido',{n:2}) }
   { const t=en(1,'La entrada vale',-.1); P(t,()=>entradaC5({quien:'noa',cara:'delante'}),[60,34,1800],[1190,360,640]); S(t,'papel'); S(tras(1,'vale siete',-.35),'boom') }
 

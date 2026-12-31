@@ -63,7 +63,7 @@ capitulo(1, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
 
   // ── p4 · la ranura
   { const t=ini(4,-.1); P(t,()=>c01_sube(VE,t),[60,60,1780],[330,170,1180]); S(t+.05,'pasos',{dur:.9}); S(t+1.3,'cerrojo',{g:.4}) }
-  { const t=en(4,'Contesta al primer',-.05); P(t,()=>{ const s=tt<t+.75; TAQ(s?{mx:-.8}:{mx:.5,my:-.1,lid:.05,habla:.5,gira:4,desp:.3},{persiana:1,suena:s?1:0}) },[260,150,1200],[480,290,800]); S(t+.05,'ring',{g:.7}); S(t+.75,'cerrojo',{g:.5}); S(t+1.6,'respira',{dur:.8,g:.6}) }
+  { const t=en(4,'Tarda un solo',-.05); P(t,()=>{ const s=tt<t+.75; TAQ(s?{mx:-.8}:{mx:.5,my:-.1,lid:.05,habla:.5,gira:4,desp:.3},{persiana:1,suena:s?1:0}) },[260,150,1200],[480,290,800]); S(t+.05,'ring',{g:.7}); S(t+.75,'cerrojo',{g:.5}); S(t+1.6,'respira',{dur:.8,g:.6}) }
   { const t=en(4,'que esto es una caja',-.05); P(t,()=>TAQ({habla:.5,mx:-.3,desp:.3},{persiana:1}),[330,130,1300],[60,30,1800]); S(t+.2,'metal',{g:.5});  }
   { const t=en(4,'y que en su día',-.05); P(t,hoja(D=>c01_atracoH(D,t)),[60,30,1800],[130,70,1660]); S(t+.2,'whoosh',{g:.4}); S(t+1,'tic'); S(t+1.6,'golpecito',{g:.5}) }
   { const t=en(4,'Ha echado la persiana',-.05); P(t,()=>TAQ({mx:.8,my:-.4,lid:.02,desp:.3,br:[null,[li(-62,60,sv(t+.15,t+.65)),li(96,60,sv(t+.15,t+.65)),20]],mano2:'puno'},{persiana:.1+.9*sv(t+.15,t+.65)}),[430,90,1200],[520,150,960]); S(t+.2,'raya',{dur:.3,g:.6}); S(t+.6,'metal',{g:.7}) }

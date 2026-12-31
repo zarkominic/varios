@@ -23,9 +23,9 @@ capitulo(5, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   // ── p1 · el altavoz
   { const t=ini(1,-.1); P(t,()=>c05_marco(1,sv(t+.4,t+1.3),0,1),[40,23,1840],[230,120,1600]); S(t+.4,'interruptor',{g:.6}); }
   { const t=en(1,'el de los graves',-.05); P(t,()=>lateral5({altavoz:0,vibra:.4*Math.max(0,sn(5)),reloj:[0,31],velaS:0,velas:[[1330,700,1,1.6]],gente:D=>{ c05_som(D,1185,980,1.75); fig(D,'marta',1185,980,1.75,{lid:.05,cab:-14,my:-.4,mx:.6,boca:'o',m1:[70,-150-8*sv(t+.8,t+1.1)],mano1:'abierta'}) }}),[990,280,880],[930,240,960]); S(t+.3,'retumbo',{dur:.9,g:.6}); S(t+1.1,'toc',{g:.7}) }
-  { const t=en(1,'Lo mueven',-.05), d=en(1,'empujando los seis')-t; P(t,()=>{ const k=c01((tt-t)/d),h=.6+3.4*k; lateral5({altavoz:li(.3,.62,k),empujan:{dani:{venda:1}},reloj:[Math.floor(h),(h%1)*60]}) },[330,90,1560],[260,60,1640]); S(t+.05,'raya',{dur:1.2,g:.8}); S(t+.2,'crujido',{dur:1,g:.6}) }
-  { const t=en(1,'empujando los seis',-.05), d=en(1,'y lo dejan pegado')-t; P(t,()=>{ const k=c01((tt-t)/d); lateral5({altavoz:li(.62,.8,k),empujan:{dani:{venda:1}},reloj:[4,30]}) },[1110,430,840],[1070,420,860]); S(t+.05,'raya',{dur:1,g:.9}); S(t+.5,'respira',{dur:.8,g:.8}) }
-  { const t=en(1,'y lo dejan pegado',-.05), z=t+.85; P(t,()=>lateral5({altavoz:li(.86,1,c01((tt-t)/.85)),vibra:tt>z?.6*(1-c01((tt-z)/.4)):0,empujan:{dani:{venda:1}},reloj:[5,34]}),[560,200,1180],[600,250,1080]); S(t+.05,'raya',{dur:.8,g:.8}); S(z,'golpecito',{g:1.1}); S(z+.03,'boom',{g:.5}) }
+  { const t=en(1,'Lo mueven',-.05), d=en(1,'empujando con la')-t; P(t,()=>{ const k=c01((tt-t)/d),h=.6+3.4*k; lateral5({altavoz:li(.3,.62,k),empujan:{dani:{venda:1}},reloj:[Math.floor(h),(h%1)*60]}) },[330,90,1560],[260,60,1640]); S(t+.05,'raya',{dur:1.2,g:.8}); S(t+.2,'crujido',{dur:1,g:.6}) }
+  { const t=en(1,'empujando con la',-.05), d=en(1,'en dejarlo pegado')-t; P(t,()=>{ const k=c01((tt-t)/d); lateral5({altavoz:li(.62,.8,k),empujan:{dani:{venda:1}},reloj:[4,30]}) },[1110,430,840],[1070,420,860]); S(t+.05,'raya',{dur:1,g:.9}); S(t+.5,'respira',{dur:.8,g:.8}) }
+  { const t=en(1,'en dejarlo pegado',-.05), z=t+.85; P(t,()=>lateral5({altavoz:li(.86,1,c01((tt-t)/.85)),vibra:tt>z?.6*(1-c01((tt-z)/.4)):0,empujan:{dani:{venda:1}},reloj:[5,34]}),[560,200,1180],[600,250,1080]); S(t+.05,'raya',{dur:.8,g:.8}); S(z,'golpecito',{g:1.1}); S(z+.03,'boom',{g:.5}) }
   { const t=en(1,'un poco a la derecha',-.05); P(t,()=>c05_marco2(t),[60,40,1500],[130,70,1400]); S(t+.35,'tiza',{g:.7}); }
   { const t=en(1,'A las seis en punto',-.22); P(t,()=>reloj5C({h:6,m:0,s0:0}),[430,120,1060],[500,170,920]); S(t+.15,'tic',{g:1.2}); S(t+.7,'campana',{g:.4}) }
   // anoche y ahora, el mismo encuadre
@@ -52,8 +52,8 @@ capitulo(5, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   // ── p3 · al cine, a trabajar
   { const t=ini(3,-.1); P(t,()=>c05_sala(V2,SIT,.02+(tt-t)/40),[60,30,1800],[260,60,1400]); S(t+.05,'zumbido',{dur:2,g:.6}); }
   { const t=en(3,'Teo dibuja',-.05); P(t,()=>c05_lapiz(V2,'teo',t),[390,270,1230],[440,300,1120]); [.1,.6].forEach(x=>S(t+x,'lapiz')) }
-  { const t=en(3,'y Bruno apunta',-.05); P(t,()=>c05_lapiz(V2,'bruno',t),[400,230,1230],[470,270,1090]); S(t+.8,'lapiz'); S(t+1.2,'lapiz') }
-  { const t=en(3,'Noa resulta ser',-.05), z=en(3,'así que se sienta',-.05); P(t,hoja(D=>c05_hermano(D,t)),[60,30,1800],[150,90,1620]); S(t+.05,'papel'); S(t+.9,'lapiz'); S(t+1.5,'lapiz');
+  { const t=en(3,'y Bruno va apuntando',-.05); P(t,()=>c05_lapiz(V2,'bruno',t),[400,230,1230],[470,270,1090]); S(t+.8,'lapiz'); S(t+1.2,'lapiz') }
+  { const t=en(3,'La más útil resulta',-.05), z=en(3,'así que se sienta',-.05); P(t,hoja(D=>c05_hermano(D,t)),[60,30,1800],[150,90,1620]); S(t+.05,'papel'); S(t+.9,'lapiz'); S(t+1.5,'lapiz');
     P(z,()=>sala5({...V2,cam:'publico',f0:1,haz:1,luzP:1,velas:[[960,900,.8,1]],quien:[['noa',1,-1,{lid:.05,my:-.35,mx:-.1,boca:'seria',ceja:-4}],['teo',3,-2,{lid:.1,my:-.3}],['marta',3,-3,{lid:.1,my:-.3}],['hugo',3,2,{my:-.2}],['bruno',2,2,{lid:.1,my:-.3}]]}),[130,120,1660],[560,300,1100]); }
   { const t=en(3,'y va diciendo',-.05); P(t,()=>PU(.4+(tt-t)/9),[60,34,1800],[330,150,1300]); S(t+.05,'zumbido',{dur:2.2,g:.7}) }
   { const t=en(3,'lo que ustedes van',-.05); P(t,()=>c05_noa(V2,t,1),[500,230,940],[540,250,860]); }

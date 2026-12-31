@@ -61,7 +61,7 @@ capitulo(4, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(3,'Bruno saca',-.05); P(t,()=>gorrosC5({k:.05+.95*c01((tt-t)/1.35)}),[260,160,1500],[440,240,1330]); S(t+.2,'papel'); S(t+1.2,'golpecito',{g:.5}) }
   { const t=en(3,'y nadie dice que no',-.05); P(t,()=>c04_gorros(VL,t),[270,170,1380],[330,210,1260]); [.15,.4,.65].forEach(x=>S(t+x,'pop',{g:.5})) }
   { const t=en(3,'cuando a medianoche',-.4); P(t,()=>cabina5({...VL,cam:'ancho',reloj:[12,0],anda:sv(t+.5,t+1.1),velas:[[600,560,1,1.1]],dani:{venda:1,gorro:1,mx:.5,lid:.2,boca:'seria',vela:1}}),[230,170,1440],[330,230,1260]); S(t+.45,'interruptor'); S(t+.6,'zumbido',{dur:1.6,g:.8}) }
-  { const t=en(3,'el público del Astoria',-.05); P(t,()=>PUB(),[60,60,1800],[200,170,1500]); S(t+.2,'zumbido',{dur:2,g:.5}) }
+  { const t=en(3,'el público de esta',-.05); P(t,()=>PUB(),[60,60,1800],[200,170,1500]); S(t+.2,'zumbido',{dur:2,g:.5}) }
   { const t=en(3,'cinco personas muertas',-.05); P(t,()=>PUB(),[90,430,860],[1010,430,860],{lin:1}); S(t+.3,'latido',{n:4,g:.8}); }
 
   // ── p4 · la tabla
@@ -74,7 +74,7 @@ capitulo(4, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(4,'Ahí se corta',-.05); P(t,()=>tt<t+.18?PAN(.97):PAN(null,{velas:[[1000,860,1,1.7]]}),[130,40,1660],[60,20,1800]); S(t+.18,'interruptor'); S(t+.4,'rueda',{g:.4}) }
   { const t=en(4,'Te quedas mirando',-.05); P(t,()=>cabina5({...VL,cam:'ventana',anda:0,venda:1,velas:[[820,860,.9,1.4]],dani:{gorro:1,lid:.05,mx:.8,my:.1,boca:'seria',susto:.2}}),[340,120,1480],[400,140,1360]); S(t+.4,'respira',{dur:.8,g:.5}) }
   { const t=en(4,'dice con mucha calma',-.35); P(t,()=>PUB({haz:0,luzP:0,velas:[[1040,760,1,1.5],[430,800,.9,1.2]]},Object.fromEntries(CINCO.map(q=>[q,{my:0,mx:0,boca:'seria'}]))),[60,60,1800],[150,110,1620]); }
-  { const t=en(4,'Pues tenemos',-.1); P(t,()=>c04_seis(PUB,CINCO,SIT,t),[400,415,690],[428,440,625]); S(t+1.9,'tic'); S(t+2.6,'tic',{g:.7}) }
+  { const t=en(4,'que entonces tienen',-.1); P(t,()=>c04_seis(PUB,CINCO,SIT,t),[400,415,690],[428,440,625]); S(t+1.9,'tic'); S(t+2.6,'tic',{g:.7}) }
 });
 // ── lo de este capítulo ──
 const c04_D=()=>{ const D=Pintor('color'); D.gros=.6; return D }, c04_n=v=>v.toFixed(1);
