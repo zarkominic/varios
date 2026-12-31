@@ -17,7 +17,8 @@ los cuatro vídeos largos (el usuario: «públicos y sin IA»).
 - Hecho y comprobado: título, descripción, vídeo relacionado, título, descripción y audio en inglés («Publicada»).
 - Subtítulos propios es/en en los ocho, publicados (solo con la pantalla del Mac desbloqueada: bloqueada, el editor de
   YouTube no carga el vídeo).
-- Falta: las miniaturas verticales, que solo se ponen desde el móvil.
+- Miniaturas verticales: desde el 31/12/2026 Studio también las acepta en el ordenador (página de edición, «Subir
+  archivo»). Puestas las dos del cine; faltan las de los otros ocho Shorts.
 - Defecto conocido: el audio inglés de zombis 2 empieza a mitad de frase («staring straight ahead…»), porque se cortó
   por la frase española. En los próximos, comprobar que el tramo empiece en frase entera en los DOS idiomas.
 - **Cine, publicado el 31/12/2026:** vídeo largo `o-i__UBfLf4`, Short 1 `UGEzNRZaQL0`, Short 2 `axX2DDflMn8`, con
