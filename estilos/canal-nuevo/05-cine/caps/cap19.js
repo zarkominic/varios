@@ -67,7 +67,7 @@ capitulo(19, m=>{ const {P,E,en,tras,ini,fin,S,R,FIN}=m;
   { const t=en(3,'se pone a contar',-.05); P(t,()=>c19_cuenta(t),[100,150,1700],[160,190,1580]); [.2,.5,.8,1.15].forEach(x=>S(t+x,'golpecito',{g:.5})) }
   { const t=en(3,'En el felpudo sigue',-.05); P(t,()=>acera5({hora:'farola',vuelve:1,linterna:1}),[260,180,1500],[660,600,780]); S(t+.6,'viento',{dur:1.6,g:.3}); S(en(3,'A él no lo encuentran',.1),'latido',{n:1,g:.5});  }
   { const t=en(3,'Tampoco a Teo',-.05); P(t,()=>c19_sillas(t),[330,170,1260],[420,230,1080]); S(t+.3,'latido',{n:1,g:.6}) }
-  { const t=en(3,'En la pared del Astoria',-.05); P(t,()=>sala5({...H,cam:'pared',velas:[[620,400,1,2.1],[1300,420,.8,1.9]],gente:D=>c19_cuatro(D)}),[110,130,1240],[0,0,1920]); S(t+.4,'tiza',{dur:.6,g:.35}); S(t+3.4,'respira',{dur:1.2,g:.4}) }
+  { const t=en(3,'En la pared del cine',-.05); P(t,()=>sala5({...H,cam:'pared',velas:[[620,400,1,2.1],[1300,420,.8,1.9]],gente:D=>c19_cuatro(D)}),[110,130,1240],[0,0,1920]); S(t+.4,'tiza',{dur:.6,g:.35}); S(t+3.4,'respira',{dur:1.2,g:.4}) }
 });
 // ── lo de este capítulo ──
 const c19_DA={cicatriz:1,ojeras:.8,desp:.9,llave:1}, c19_NO={ojeras:.8,desp:.9}, c19_BR={casco:1,torcido:1,ojeras:.8,desp:1,sucio:.5}, c19_AL={cansada:1,desp:1,ojeras:.8,pajarita:0,sucio:.5,tel:0};

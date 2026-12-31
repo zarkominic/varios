@@ -15,10 +15,10 @@ capitulo(5, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(0,'Dice que en el cine',-.05); P(t,()=>c05_encuadra(VL,t),[430,190,1120],[500,240,980]); S(t+.6,'pop',{g:.4}); }
   { const t=en(0,'sino lo que se queda fuera',-.05); P(t,()=>c05_encuadra(VL,t-9,1),[60,40,1800],[60,40,1800],{lin:1}); S(t+.1,'whoosh',{g:.4}) }
   { const t=en(0,'y Bruno le pide',-.05); P(t,()=>CARA('bruno',{animo:'pena',mx:-.5,my:-.1,lid:.1,habla:tt<t+1.4?.7:0,gira:-4+sn(3)*2,br:[aBr('bruno',960,1240,3.3,938,820,0,26),aBr('bruno',960,1240,3.3,982,820,1,26)],mano1:'plana',mano2:'plana'}),[385,205,1170],[425,235,1085]); S(t+.3,'palmada',{g:.4}); }
-  { const t=en(0,'Escúchame',-.05); P(t,()=>CARA('teo',{cuaderno:1,lid:.02,ceja:-7,habla:1,mx:.3,gira:3*Math.sin((tt-t)*6)},VL,null,960,1330,3.8),[520,220,880],[570,250,780]); }
-  { const t=en(0,'Hemos visto la tabla',-.05), z=en(0,'un palmo',-.1); P(t,hoja(D=>c05_visto(D,t,z)),[60,30,1800],[110,58,1700]); S(t+.05,'lapiz'); S(t+.6,'lapiz'); S(z,'lapiz') }
+  { const t=en(0,'Teo le contesta',-.05); P(t,()=>CARA('teo',{cuaderno:1,lid:.02,ceja:-7,habla:1,mx:.3,gira:3*Math.sin((tt-t)*6)},VL,null,960,1330,3.8),[520,220,880],[570,250,780]); }
+  { const t=en(0,'han visto la tabla',-.05), z=en(0,'un palmo',-.1); P(t,hoja(D=>c05_visto(D,t,z)),[60,30,1800],[110,58,1700]); S(t+.05,'lapiz'); S(t+.6,'lapiz'); S(z,'lapiz') }
   { const t=en(0,'¿Qué había detrás',-.05), z=en(0,'¿Qué había a los lados',-.05); P(t,()=>c05_marco(sv2(c01((tt-t)/(z-t))),0,z),[60,34,1800],[20,11,1880]); S(t+.1,'whoosh',{dur:1,g:.6}); S(z+.25,'pop',{g:.6}); S(z+.6,'pop',{g:.6}) }
-  { const t=en(0,'Nadie lo sabe',-.05); P(t,()=>c05_miran(VL,t),[130,250,1640],[230,300,1440]); S(t+.5,'tos',{g:.5}); }
+  { const t=en(0,'porque eso no salía',-.05); P(t,()=>c05_miran(VL,t),[130,250,1640],[230,300,1440]); S(t+.5,'tos',{g:.5}); }
 
   // ── p1 · el altavoz
   { const t=ini(1,-.1); P(t,()=>c05_marco(1,sv(t+.4,t+1.3),0,1),[40,23,1840],[230,120,1600]); S(t+.4,'interruptor',{g:.6}); }
@@ -35,7 +35,7 @@ capitulo(5, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
     P(z,()=>c05_igual(li(.7,.9,c01((tt-z)/(y-z)))),[640,300,1240],[720,360,1140]); S(z+.05,'puerta',{dur:.9}) }
   { const t=en(1,'Da contra',-.05); P(t,()=>VERDAD.tabla(li(.88,.99,c01((tt-t)/.9)),{marco:1}),[230,90,1500],[60,34,1800],{temblor:1.2}); S(t+.12,'boom',{g:1.2}); S(t+.15,'metal',{g:.7}); S(t+.5,'retumbo',{dur:.9,g:.7}) }
   { const t=en(1,'Se oye un quejido',-.05); P(t,()=>lateral5({tabla:1,abre:.8,altavoz:1,vibra:.35+.3*sn(7),velaS:0,velas:[[900,560,1,1.1]],reloj:[6,0]}),[440,230,700],[500,270,540]); S(t+.05,'crujido',{dur:1.7,g:.9}); S(t+.1,'retumbo',{dur:1.6,g:.6}); S(t+.3,'latido',{n:2,g:.7}) }
-  { const t=en(1,'y la vuelven a cerrar',-.05); P(t,()=>c05_cierran(t),[250,250,960],[300,290,860]); S(t+.2,'roce',{dur:.6,g:.7}); S(t+1.05,'golpecito',{g:1.1}); S(t+1.1,'cerrojo',{g:.7}) }
+  { const t=en(1,'mientras la vuelven a cerrar',-.05); P(t,()=>c05_cierran(t),[250,250,960],[300,290,860]); S(t+.2,'roce',{dur:.6,g:.7}); S(t+1.05,'golpecito',{g:1.1}); S(t+1.1,'cerrojo',{g:.7}) }
 
   // ── p2 · lo que no sale, es nuestro
   { const t=ini(2,-.1); P(t,()=>c05_abrazo(V1,t),[130,130,1660],[260,210,1400]); S(t+.1,'palmada'); S(t+.5,'risa',{g:.6}); }

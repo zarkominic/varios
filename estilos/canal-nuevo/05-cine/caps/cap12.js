@@ -32,7 +32,7 @@ capitulo(12, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(1,'y él recoge',-.05); P(t,()=>c12_manta(E,t),[330,280,1280],[380,320,1180]); S(t+.4,'roce',{dur:.6,g:.6}) }
   { const t=en(1,'Es peor que',-.05); P(t,()=>c12_seva(E,t),[60,40,1700],[260,180,1360]); [.2,.65,1.1].forEach((x,i)=>S(t+x,'pasos',{dur:.3,g:.5-.12*i})) }
   { const t=en(1,'Cuando ya está',-.05), h=en(1,'Una cosa nada más',-.05); P(t,()=>c12_oscuro(E,h),[60,40,1800],[960,500,760]); S(h+1.3,'respira',{dur:.5,g:.4}) }
-  { const t=en(1,'Si yo fuera',-.05); P(t,()=>c12_oyen(E,t),[200,170,1520],[260,210,1400]) }
+  { const t=en(1,'que si él fuera',-.05); P(t,()=>c12_oyen(E,t),[200,170,1520],[260,210,1400]) }
   { const t=en(1,'para qué iba',-.05), z=tras(1,'tres pizzas'); P(t,()=>c12_boca(E,t,tt<z?.75:0,1),[550,390,820],[590,410,740]); S(z+.35,'latido',{n:1,g:.4}) }
 
   // ── p2 · un argumento bastante bueno

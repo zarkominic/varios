@@ -21,8 +21,8 @@ capitulo(20, m=>{ const {P,E,en,tras,ini,fin,S,R,FIN}=m;
   { const t=en(0,'desenchufar la',-.05); P(t,()=>c20_tira(sv2((tt-t-.25)/.35)),[260,150,1400],[380,210,1180]); S(t+.3,'pop'); S(t+.36,'interruptor',{g:.7}) }
   { const t=en(0,'Lo llamas una manía',-.05); P(t,()=>c20_mania(t),[400,90,1240],[460,120,1120]); S(t+.7,'golpecito',{g:.4}) }
   { const t=en(0,'El cable está ahí',-.05); P(t,()=>piso5({cam:'tele',...CA}),[860,420,1060],[960,700,640]); S(t+.3,'roce',{dur:.6,g:.4}); S(t+1.5,'tic'); S(t+2.5,'tic') }
-  { const t=en(0,'Son las doce en',-.05); P(t,()=>c20_reloj(tt>t+.4),[330,200,1260],[430,250,1060]); S(t+.4,'tic') }
-  { const t=en(0,'y la televisión se',-.05), z=en(0,'se enciende',-.05); P(t,()=>piso5({cam:'tele',hora:tt<z?'farola':'tele',on:tt<z?0:1,k:0}),[170,86,1760],[210,98,1720]); S(z,'interruptor'); S(z+.3,'latido',{n:2}) }
+  { const t=en(0,'cuando dan las doce',-.05); P(t,()=>c20_reloj(tt>t+.4),[330,200,1260],[430,250,1060]); S(t+.4,'tic') }
+  { const t=en(0,'la televisión se',-.05), z=en(0,'se enciende',-.05); P(t,()=>piso5({cam:'tele',hora:tt<z?'farola':'tele',on:tt<z?0:1,k:0}),[170,86,1760],[210,98,1720]); S(z,'interruptor'); S(z+.3,'latido',{n:2}) }
 
   // ── p1 · es la tuya
   { const t=ini(1,-.05); P(t,()=>c20_cara(t,{boca:'o',lid:0}),[340,60,1240],[400,90,1120]); S(t+.5,'respira',{dur:1,g:.5}) }

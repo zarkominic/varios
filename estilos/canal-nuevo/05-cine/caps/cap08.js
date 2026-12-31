@@ -30,8 +30,8 @@ capitulo(8, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(1,'Pues bien',-.05); P(t,()=>ranuraC5({lid:li(.5,.0,sv(t+1,t+1.15)),mx:.1,my:0,fijo:1}),[430,240,1060],[520,310,880]); S(t+.2,'campana',{g:.35}); S(t+1.05,'pop',{g:.5}) }
   { const t=en(1,'giraron la cabeza',-.05), g=en(1,'todos a la vez',-.02); P(t,()=>c08_giran(t,g),[300,60,1320],[420,110,1080]); S(g,'crujido',{dur:.3,g:1}); S(g+.05,'boom',{g:.6}) }
   { const t=en(1,'hacia el lado del',-.05); P(t,()=>corteA({E,hora:'vela',negra:1,fuera:9,giran:1,alma:{},filo:1.7,lam:[{x:1900,y:-420,r:1300,c:'255,176,112',k:.34},{x:3400,y:-420,r:1500,c:'255,176,112',k:.34},{x:5060,y:-380,r:1000,c:'255,186,130',k:.5}],velas:[[1330,-250,.9,1.1],[5080,-120,1,1.3]],quien:[]}),[1000,-900,1900],[4000,-1000,2100]); S(t+.05,'whoosh',{g:.6}) }
-  { const t=en(1,'Te pregunta si has',-.1); P(t,()=>taquilla5({cam:'mascando',gasta:.35}),[430,60,1100],[500,100,980]); S(t+.1,'masca',{g:.6}); S(t+1.2,'masca',{g:.4}) }
-  { const t=en(1,'hicieron lo que',-.1), z=en(1,'abre la nevera',-.05); P(t,hoja(D=>c08_perro(D,t,z)),[60,30,1800],[130,74,1660]); S(t+.05,'lapiz'); S(t+.7,'lapiz'); S(z-.15,'puerta',{dur:.3,g:.5}); S(z+.1,'pop',{g:.6});
+  { const t=en(1,'Dice que hicieron',-.1); P(t,()=>taquilla5({cam:'mascando',gasta:.35}),[430,60,1100],[500,100,980]); S(t+.1,'masca',{g:.6}); S(t+1.2,'masca',{g:.4}) }
+  { const t=en(1,'cuando está dormido',-.1), z=en(1,'abre la nevera',-.05); P(t,hoja(D=>c08_perro(D,t,z)),[60,30,1800],[130,74,1660]); S(t+.05,'lapiz'); S(t+.7,'lapiz'); S(z-.15,'puerta',{dur:.3,g:.5}); S(z+.1,'pop',{g:.6});
     P(z+.42,()=>c08_giran(0,1),[700,130,620],[780,150,520]); S(z+.45,'boom',{g:.5}); S(z+.9,'latido',{n:2}) }
 
   // ── p2 · ni trípode ni mano
@@ -45,7 +45,7 @@ capitulo(8, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(2,'Sabes cómo se ve',-.05); P(t,()=>c08_camara(t,0),[60,34,1800],[60,34,1800]); S(t+.15,'golpecito'); S(t+1.2,'tic') }
   { const t=en(2,'y cómo se ve una',-.05); P(t,()=>c08_camara(t,1),[60,34,1800],[60,34,1800]); S(t+.1,'roce',{dur:.5,g:.6}); S(t+.8,'pasos',{dur:.7,g:.5}); S(t+1.6,'roce',{dur:.4,g:.5}) }
   { const t=en(2,'Esta no hace',-.05); P(t,()=>PF(pu(t)),[150,90,1620],[300,170,1320]); S(t+.05,'zumbido',{dur:1.8,g:.4}) }
-  { const t=en(2,'Sube un poco y',-.05), z=en(2,'sube y baja',-.05,0); P(t,()=>W(t),[60,34,1800],[130,76,1660]); S(t+.3,'respira',{dur:1.4,g:.5}); S(t+2,'respira',{dur:1.4,g:.45});
+  { const t=en(2,'Sube un poco y',-.05), z=en(2,'todo el tiempo',-.05,0); P(t,()=>W(t),[60,34,1800],[130,76,1660]); S(t+.3,'respira',{dur:1.4,g:.5}); S(t+2,'respira',{dur:1.4,g:.45});
     P(z,()=>W(z,{A:26,flecha:1}),[950,480,900],[930,455,940]); S(z+.1,'respira',{dur:1.3,g:.6}); S(z+1.4,'latido',{n:1,g:.6}) }
 
   // ── p3 · alguien que respira

@@ -45,7 +45,7 @@ capitulo(18, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(2,'hablando con Bruno',-.06); P(t,()=>N(()=>c18_corte({})),[330,240,1260],[230,140,1500]); S(t+.4,'golpecito',{g:.4}); S(t+1.3,'golpecito',{g:.3,lejos:1}) }
   { const t=en(2,'Le cuentan lo que',-.06); P(t,()=>N(()=>c18_madera(D=>fig(D,'dani',1230,1760,5,{...DA,mira:-1,tor:6,habla:1,lid:.15}))),[330,110,1260],[380,150,1140]); S(t+.3,'respira',{dur:.8,g:.45}) }
   { const t=en(2,'Le cuentan que va',-.06), z=en(2,'que va a decir',0), w=en(2,'y que la va',0); P(t,()=>c18_tres(t+.35,z,w,z,1),[60,30,1800],[110,60,1700]); S(t+.35,'lapiz',{g:.5}); S(z,'lapiz',{g:.5}); S(w,'lapiz',{g:.5}); S(w+.75,'respira',{dur:.4,g:.6}) }
-  { const t=en(2,'Él escucha',-.06), z=en(2,'y pregunta',.4); P(t,()=>c18_oye(t,z),[210,120,1360],[270,160,1220]); S(t+.5,'respira',{dur:1,g:.5}) }
+  { const t=en(2,'Él los oye',-.06), z=en(2,'y pregunta',.4); P(t,()=>c18_oye(t,z),[210,120,1360],[270,160,1220]); S(t+.5,'respira',{dur:1,g:.5}) }
   { const t=en(2,'Nada',-.06); P(t,()=>N(()=>gen(c18_D(),'dani',960,1690,5,{...DA,habla:tt<t+.5||(tt>t+1&&tt<t+1.6)?1:0,boca:'triste',lid:.25,my:.35,ceja:9}),[960,560,950]),[430,120,1100],[490,160,980]); S(t+.7,'latido',{n:1}) }
   { const t=en(2,'Ni mañana',-.06); P(t,()=>c18_vacias(t),[110,60,1700],[60,30,1800]); S(t+.35,'tic',{g:.5}); S(en(2,'ni pasado',.2),'tic',{g:.5}) }
   { const t=en(2,'Hay un silencio',-.06); P(t,()=>N(()=>c18_corte({mudo:1}),[960,640,1100]),[180,120,1560],[430,270,1060]); S(t+1.4,'crujido',{dur:.4,g:.3}); S(t+2.4,'gota',{g:.25}) }
@@ -56,7 +56,7 @@ capitulo(18, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   // ── p3 · que no vea
   { const t=ini(3,-.06); P(t,()=>N(()=>c18_palmas(t),[960,540,1050]),[330,150,1260],[240,90,1440]); S(t+.2,'golpecito',{g:.9}); S(t+.5,'golpecito',{g:.9}) }
   { const t=en(3,'Dice que esto',-.06); P(t,()=>N(()=>c18_corte({espalda:1}),[960,640,1100]),[60,30,1800],[250,180,1420]); S(t+.6,'toc',{g:.4}) }
-  { const t=en(3,'Lo que ve este',-.06), z=en(3,'Pues que no vea',-.02); P(t,()=>N(()=>{ const D=c18_D(), k=sv(t+.25,t+.55), v=sv(z,z+.22); gen(D,'hugo',1320,1580,4.4,{sonrie:.7,mx:-.7,my:0,gira:-3}); gen(D,'bruno',700,1690,4.7,{...BR,habla:1,mx:.7*k*(1-v),ceja:-4,lid:.12}); if(v<.02)D.clip('M700 0H2200V1500H700z',()=>manoQ5(D,li(860,1010,k),li(1200,735,k),-20,1,{q:'bruno',agarra:'dedo'})); else manoAb5(D,li(980,1190,v),li(780,610,v),1.05,{q:'bruno',izq:1,pal:0,g:52}) },[1000,560,1100]),[280,120,1380],[340,150,1240]); S(t+.4,'roce',{dur:.25,g:.5}); S(z+.15,'golpecito',{g:.4}) }
+  { const t=en(3,'Lo que ve este',-.06), z=en(3,'es que no vea',-.02); P(t,()=>N(()=>{ const D=c18_D(), k=sv(t+.25,t+.55), v=sv(z,z+.22); gen(D,'hugo',1320,1580,4.4,{sonrie:.7,mx:-.7,my:0,gira:-3}); gen(D,'bruno',700,1690,4.7,{...BR,habla:1,mx:.7*k*(1-v),ceja:-4,lid:.12}); if(v<.02)D.clip('M700 0H2200V1500H700z',()=>manoQ5(D,li(860,1010,k),li(1200,735,k),-20,1,{q:'bruno',agarra:'dedo'})); else manoAb5(D,li(980,1190,v),li(780,610,v),1.05,{q:'bruno',izq:1,pal:0,g:52}) },[1000,560,1100]),[280,120,1380],[340,150,1240]); S(t+.4,'roce',{dur:.25,g:.5}); S(z+.15,'golpecito',{g:.4}) }
   // el encendedor, desde fuera: tres chispazos por el ojo de la cerradura, y a la cuarta se queda
   { const t=en(3,'Pegas el ojo',-.06), c=c18_clics(en); S(t+.4,'roce',{dur:.4,g:.6}); P(t,()=>c18_ojoP(t,()=>tt>=c[3]?li(.5,1,sv(c[3],c[3]+.3)):Math.max(0,...c.slice(0,3).map(x=>tt>x&&tt<x+.13?.6*(1-(tt-x)/.13):0))),[330,130,1300],[430,250,780]); for(const x of c)S(x,'tic',{g:1}); S(c[3]+.05,'pop',{g:.7}); S(c[3]+.4,'latido',{n:1}) }
   // el mismo gesto, ahora de verdad
@@ -68,7 +68,7 @@ capitulo(18, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(3,'Y sopla',-.06); P(t,()=>c18_B(li(.74,1,c01((tt-t)/.95)),{cam:'cerradura',cerca:1}),[560,200,800],[600,230,720]); S(t+.05,'respira',{dur:.35,g:.8}); S(t+.4,'whoosh',{g:.6}); S(t+.82,'interruptor',{g:.6}); R(t+1.5,en(3,'Y después ya',.3),'EL ALMACÉN',4,0) }
   { const t=Math.max(en(3,'Dentro se oye',-.06),en(3,'Y sopla',1)); P(t,()=>c18_ojos(t),[60,30,1800],[330,160,1260]); S(t+.5,'roce',{dur:.4,g:.4}) }
   { const t=en(3,'sin sonreír',-.5); P(t,()=>N(()=>gen(c18_D(),'hugo',960,1600,5,{serio:1,fijo:1,mx:.55*sn(1.9),my:.1}),[960,560,li(500,950,sv(t,t+.8))]),[430,130,1100],[510,170,940]); S(t+.4,'latido',{n:1}) }
-  { const t=en(3,'Hola',-.06), z=en(3,'No veo nada',0); P(t,()=>c18_solo(t,z),[560,310,800],[260,150,1400]); S(t+.05,'golpecito',{g:.3,lejos:1}); S(t+.5,'viento',{dur:1.4,g:.3}); S(z+.5,'roce',{dur:.4,g:.3}) }
+  { const t=en(3,'que pregunta si hay',-.06), z=en(3,'que no ve nada',0); P(t,()=>c18_solo(t,z),[560,310,800],[260,150,1400]); S(t+.05,'golpecito',{g:.3,lejos:1}); S(t+.5,'viento',{dur:1.4,g:.3}); S(z+.5,'roce',{dur:.4,g:.3}) }
   { const t=en(3,'Y después ya',.45), z=tras(3,'no se oye nada más',.5); P(t,()=>N(()=>c18_madera(D=>fig(D,'dani',1180,1760,5,{...DA,mira:-1,tor:12,cab:6,lid:li(.15,.97,sv(t+.6,t+1.1)),boca:'seria',ceja:9,fijo:1}))),[360,120,1240],[420,170,1100]); S(t+.7,'latido',{n:1});
     P(z,()=>N(()=>TR(D=>c18_sentados(D,{h:1})),[1120,820,li(900,560,c01((tt-z)/3.4))]),[560,330,1080],[330,190,1420]); S(z+.6,'respira',{dur:.9,g:.4}) }
 });
