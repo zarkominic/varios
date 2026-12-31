@@ -8,7 +8,7 @@ un vídeo no entra en el paso 3 mientras otro tenga la voz abierta («esperemos 
 |---|---|---|---|
 | 1 · Idea | Se buscan obras parecidas; la historia en ~10 líneas; los personajes, dibujados y enviados | Le gustan la historia y los personajes | El usuario |
 | 2 · Guion | Español entero, pegado en el chat. Se relee buscando contradicciones: quién sabe qué, quién está dónde, las cuentas de pantalla y que el gancho no destripe | Lo aprueba | El usuario |
-| 3 · Voz | Ver abajo | `cerrar-voz.py --cerrar` | Los controles y un oído |
+| 3 · Voz | Ver abajo | `cerrar-voz.py --cerrar` | Los controles, Gemini y **el usuario, que oye la voz sola** |
 | 4 · Dibujo | Capítulos sobre los tiempos reales de la voz. Revisión de todos los planos por agentes: objetos y personas iguales de un plano a otro, lo que se dice se ve, nada adelanta un giro | `producir.py … comprobar` sin avisos sin explicar y ningún fallo abierto | Yo |
 | 5 · Montaje | Efectos, música, mezcla «G», render | −14 LUFS y pico ≤ −2 dB en las dos pistas; fotogramas contados; el último plano llega al final | Yo |
 | 6 · Escucha y vista final | El vídeo MONTADO, entero. Audio: Gemini, en trozos de 2 minutos, en los dos idiomas. Imagen: hoja de control de cada capítulo | Cada aviso, comprobado aquí y arreglado o descartado con su motivo | Yo |
@@ -26,7 +26,9 @@ un vídeo no entra en el paso 3 mientras otro tenga la voz abierta («esperemos 
 5. **Controlar la pista entera:** `cerrar-voz.py <build>` (letra, misma voz y cortes, en los dos idiomas).
 6. **Oír:** Gemini escucha la voz sola, por trozos y sin decirle dónde sospechamos. Cada cosa que diga se comprueba aquí: no se arregla nada solo
    porque lo diga Gemini, ni se da nada por bueno solo porque Gemini no lo oiga.
-7. **Cerrar:** `cerrar-voz.py <build> --cerrar «qué se hizo con cada aviso»`. Sin eso, `producir.py` no monta, ni mezcla, ni renderiza. Si la voz
+7. **El usuario la oye** (31/12/2026, «Ok»): se le manda la voz sola en el chat, un audio por idioma, con los minutos dudosos apuntados, y se espera
+   su respuesta. No se monta antes.
+8. **Cerrar:** `cerrar-voz.py <build> --cerrar «qué se hizo con cada aviso»`. Sin eso, `producir.py` no monta, ni mezcla, ni renderiza. Si la voz
    cambia después, se vuelve a abrir sola.
 
 ## Para qué sirve Gemini y para qué no
