@@ -59,3 +59,7 @@ Son los que salen en la búsqueda, es decir, los que funcionaron: los que fracas
 **Qué tienen en común y las nuestras no:** el sitio entero (en corte o de lejos) con un personaje de cuerpo entero dentro; la amenaza rodeándolo; frío contra cálido; letra gruesa blanca con el plazo y una segunda línea que dice DÓNDE. El título: plazo + encerrado/dentro de + un sitio que todo el mundo conoce + la amenaza. Las nuestras: dos caras llenando el cuadro, letra de cuaderno, sin sitio reconocible.
 
 **Se aplica desde el búnker 2** (propuesto al usuario; la miniatura C es la primera prueba, `04-bunker-2/pr-portada-c.html`): miniatura con el sitio entero; primer minuto sin presentación larga; la norma del juego antes del 1:00.
+
+## 31/12/2026, 6:55 (hora de Studio): vuelven las miniaturas dibujadas aquí
+
+Se cambiaron las cuatro publicadas, en español y en inglés (búnker 1, zombis, aliens, búnker 2), por las de cerca de `miniaturas/finales/`. Punto de partida para comparar, con las de Gemini: CTR búnker 1,1 %, zombis 2,3 %, aliens 1,4 %, búnker 2 1,2 %. Las pruebas A/B de títulos de zombis, aliens y búnker 2 siguen en marcha: su resultado mezcla dos miniaturas. Mirar hacia el 7/01/2027.

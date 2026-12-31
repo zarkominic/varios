@@ -9,7 +9,7 @@ Sin spoiler (el usuario, 30/12/2026): ni el título, ni la descripción, ni los 
 - EN, alternativa B: `Something Knocks Under My Bunker Every Night (Part 2)`
 
 ## Miniaturas
-A y B (caras) y C (el sitio entero, 30/12/2026, tras ver las estadísticas: `pr-portada-c.html`). La que vale desde el 30/12/2026 es la G (`miniaturas/`, ilustración de Gemini y letras nuestras).
+A y B (caras) y C (el sitio entero, 30/12/2026, tras ver las estadísticas: `pr-portada-c.html`). La que vale desde el 31/12/2026 es `miniaturas/finales/bunker2.jpg`. Antes, la G (`miniaturas/`, ilustración de Gemini y letras nuestras).
 
 ## Descripción ES
 Cavaste cuatro metros de tierra para sacar a tu vecino Fermín de su búnker. Ahora están los dos arriba, toda la calle ha salido de sus agujeros y no falta nadie. Pero a las tres y diez de la madrugada, alguien sigue llamando desde debajo del suelo.
