@@ -15,7 +15,10 @@ los cuatro vídeos largos (el usuario: «públicos y sin IA»).
 | búnker parte 2, 2 | `fus2KtXdSyM` | 1 |
 
 - Hecho y comprobado: título, descripción, vídeo relacionado, título, descripción y audio en inglés («Publicada»).
-- Falta: los subtítulos propios es/en (con la pantalla del Mac bloqueada, el editor de YouTube no carga; mientras, están
-  los automáticos) y las miniaturas verticales (solo desde el móvil).
+- Subtítulos propios es/en en los ocho, publicados (solo con la pantalla del Mac desbloqueada: bloqueada, el editor de
+  YouTube no carga el vídeo).
+- Falta: las miniaturas verticales, que solo se ponen desde el móvil.
+- Defecto conocido: el audio inglés de zombis 2 empieza a mitad de frase («staring straight ahead…»), porque se cortó
+  por la frase española. En los próximos, comprobar que el tramo empiece en frase entera en los DOS idiomas.
 - Los dos del cine, sin subir hasta que se publique su vídeo.
 - **El repositorio de GitHub es público:** no pasar por él archivos sin publicar.
