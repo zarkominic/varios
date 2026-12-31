@@ -1,0 +1,59 @@
+// Las cinco miniaturas. 1920×1080. Abajo a la derecha (x>1650, y>940) YouTube pone la duración: nada importante ahí.
+{ escala(1); window.FIN=9;
+const ROJO='#d3202a', NAR='#ef6a10', NEG='#0d0a12';
+const halo=(x,y,r,c,a,m)=>{ C.save(); if(m)C.globalCompositeOperation=m; const g=C.createRadialGradient(x,y,10,x,y,r); g.addColorStop(0,`rgba(${c},${a})`); g.addColorStop(1,`rgba(${c},0)`); C.fillStyle=g; C.fillRect(0,0,1920,1080); C.restore() };
+const vin=(x,y,c='#5a4a78',r0=640,r1=1300)=>{ C.save(); C.globalCompositeOperation='multiply'; const h=C.createRadialGradient(x,y,r0,x,y,r1); h.addColorStop(0,'#fff'); h.addColorStop(1,c); C.fillStyle=h; C.fillRect(0,0,1920,1080); C.restore() };
+const caja=(x0,y0,x1,y1,f)=>{ C.save(); C.beginPath(); C.rect(x0,y0,x1-x0,y1-y0); C.clip(); f(); C.restore() };
+// el plazo, en blanco, y debajo la banda con el sitio; (x,y) = esquina de arriba, w = ancho de los dos, g = giro
+const titulo=(x,y,w,a,b,col,g=-2.5)=>{ C.save(); C.translate(x,y); C.rotate(g*Math.PI/180); C.lineJoin='round'; C.textBaseline='alphabetic';
+  const mide=(t,an)=>{ C.font='100px Ant'; return an/C.measureText(t).width*100 }, s=Math.min(330,mide(a,w)), h1=s*.93; C.font=`${s}px Ant`; C.shadowColor='rgba(0,0,0,.55)'; C.shadowBlur=40; C.shadowOffsetY=10; C.strokeStyle=NEG; C.lineWidth=s*.17; C.strokeText(a,0,h1); C.shadowColor='transparent'; C.fillStyle='#fff'; C.fillText(a,0,h1);
+  const an=C.measureText(a).width, s2=Math.min(165,mide(b,an-44)), h2=s2*1.2, yb=h1+30; C.fillStyle=NEG; C.fillRect(-22,yb-12,an+44,h2+24); C.fillStyle=col; C.fillRect(-10,yb,an+20,h2); C.font=`${s2}px Ant`; C.fillStyle='#fff'; const q=C.measureText(b); C.fillText(b,(an-q.width)/2,yb+h2/2+(q.actualBoundingBoxAscent-q.actualBoundingBoxDescent)/2); C.restore() };
+const ojo0=window.ojo; const ojosGrandes=(k=1.42)=>{ window.ojo=(D,x,y,r,o)=>ojo0(D,x+(x<0?-2:2),y+2.5,r*k,o) };
+const golpe=(D,x,y,L,c='#ffe45e')=>{ for(const [a,r0,r1,w] of L){ const q=a*Math.PI/180,p=(a+90)*Math.PI/180; const P=(r,d)=>`${(x+Math.cos(q)*r+Math.cos(p)*d).toFixed(1)} ${(y+Math.sin(q)*r+Math.sin(p)*d).toFixed(1)}`; D.v(`M${P(r0,-w)}L${P(r1,0)}L${P(r0,w)}z`,c,9,0,0) } };
+const base=()=>{ _id=0; tt=3.3; V=[0,0,1920,1080]; const k=LIENZO.width/1920; C.setTransform(k,0,0,k,0,0); return Pintor('color') };
+const Q={
+bunker:ver=>{ ojosGrandes(1.5); let k=LIENZO.width/1500; V=[300,-905,1500,844]; C.setTransform(k,0,0,k,-V[0]*k,-V[1]*k); C.save(); mundo({luz:'linterna',foco:[900,-520,1100],latas:26,regla:0,rayas:5,lin:14,tun:0,man:null,cosas:0,mesa:0,cama:null,agua1:0,agua2:0,bidX:'fuera'}); C.restore();
+  const D=base(); halo(620,380,1000,'255,150,40',.75,'overlay'); halo(760,300,900,'255,170,70',.42,'screen');
+  C.fillStyle=grad(1180,0,1920,0,[[0,'#24407a'],[1,'#0e1638']]); C.fillRect(1180,0,740,1080); const r=rnd(5); for(let i=0;i<70;i++){const x=1250+r()*680,y=r()*1080,a=5+r()*13;D.k(x,y,a,a*.7,r()>.5?'#2f5296':'#0f1a40')} D.gros=1.5; for(const [x,y,a,b] of[[1860,600,64,44],[1420,1010,60,36],[1700,1030,70,40]])D.v(el(x,y,a,b),'#48689e',8,10,8);
+  for(let i=0;i<4;i++){const y=-40+i*290;D.v(rr(1130,y,170,276,6),'#aab0c0',10,14,10);D.l(`M1155 ${y+60}h60M1200 ${y+200}h70`,4,'#7d8496')}
+  // el boquete en el muro, y el puño que entra
+  D.v('M1118 470L1190 430L1170 500L1330 440L1330 960L1200 930L1180 1000L1130 900L1090 860L1130 780L1080 690L1130 600z','#141f4c',12,0,0); D.l('M1180 440l-30 -110l44 -80l-30 -100M1160 990l30 60M1200 430l70 -90',9,'#1a141c');
+  halo(1420,720,620,'120,200,255',.5,'screen'); manoC(D,1335,705,180,2.45,{ropa:'fermin',agarra:'puno',sucio:.6,carbon:.6});
+  D.gros=1.3; golpe(D,1190,700,[[188,130,330,26],[212,140,330,26],[236,170,380,26],[164,130,300,24]]); for(const [x,y,s] of[[1010,420,34],[900,520,22],[1040,930,34],[1060,330,20]])D.v(`M${x-s} ${y}l${s*.7} ${-s}l${s*1.1} ${s*.6}l${-s*.4} ${s}z`,'#aab0c0',7,4,4);
+  D.gros=1.15; cap(D,440,2225,7.1,{susto:1,grita:.9,lid:0,mx:1,my:.2,gira:-6,sudor:1,ropa:'camiseta',br:[[104,28],null]});
+  vin(820,560); if(ver<2)titulo(1140,36,700,ver?'14 DAYS':'14 DÍAS',ver?'IN A BUNKER':'EN UN BÚNKER',NAR,2) },
+zombis:ver=>{ const D=base(), X=1010, q=rnd(4); C.fillStyle=grad(0,0,0,1080,[[0,'#8a3018'],[1,'#f08030']]); C.fillRect(0,0,X,1080); D.gros=1.5; for(let j=0;j<10;j++)for(let i=-1;i<6;i++)D.v(rr(i*220+(j%2?110:0)+4,j*112+4,210,102,8),['#c2552c','#d26234','#b54a26'][Math.floor(q()*3)],5,8,7);
+  halo(200,760,1100,'255,190,70',.6,'screen'); C.fillStyle=grad(0,0,0,1080,[[0,'#14307a'],[1,'#58a0e0']]); C.fillRect(X,0,1920-X,1080);
+  caja(X,0,1920,1080,()=>{ D.gros=1.25; for(let i=0;i<70;i++)D.k(X+q()*(1920-X),q()*1080,3+q()*8,3+q()*8,'#eef7ff'); vecF(D,'farma',1420,1290,4.1,{helado:.8,lid:0,mx:-1,grita:.6}); vecF(D,'elvira',1880,1600,5,{helado:.8,lid:0,mx:-1,grita:.7}); vecF(D,'cartero2',1660,1800,5.4,{helado:.8,lid:0,mx:-1,grita:1,br:[[-110,62,8],[80,60]],palma1:1}); halo(1600,300,900,'90,190,255',.12,'screen') });
+  D.gros=1.15; const Y=2120,S=6.2,b={gira:0,mx:0,my:0,harina:0,boca:'seria'}; ojosGrandes(1.3);
+  caja(0,0,X,1080,()=>panF(D,X,Y,S,{...b,ropa:'faena',susto:1,grita:.8,lid:0,sudor:1,br:[[-128,74,-14],[80,60]],palma1:1})); caja(X,0,1920,1080,()=>panF(D,X,Y,S,{...b,ropa:'faena',noche:1,frio:1,grita:.8,lid:0,br:[[100,60],[64,74]]}));
+  { const g=C.createLinearGradient(X-30,0,X+30,0); g.addColorStop(0,'rgba(255,214,130,0)'); g.addColorStop(.5,'rgba(235,245,255,1)'); g.addColorStop(1,'rgba(150,200,255,0)'); C.fillStyle=g; C.fillRect(X-30,0,60,1080) }
+  MORD(D,342,520); vin(X,480,'#6a5a88'); if(ver<2)titulo(56,660,560,ver?'30 DAYS':'30 DÍAS',ver?'BITTEN':'MORDIDO',ROJO) },
+hotel:ver=>{ const D=base(); C.fillStyle=grad(0,0,0,1080,[[0,'#0f5a52'],[1,'#1f8a70']]); C.fillRect(0,0,1920,1080); D.gros=1.4; for(let i=0;i<14;i++)D.f(`M${i*150-20} 0h64v1080h-64z`,'#157063'); halo(1560,190,1000,'255,226,110',.6,'screen'); halo(170,330,600,'255,120,80',.45,'screen');
+  D.v('M560 -40H1120V300H560z','#8a5230',10,10,14); for(let i=0;i<10;i++){ const x=612+i%5*113,y=50+Math.floor(i/5)*150; D.f(`M${x-40} ${y-46}h80v128h-80z`,'#5f351f'); D.k(x,y-30,7,7,'#ffd060'); D.l(`M${x} ${y-26}v30`,5,'#f0dca0'); D.v(`M${x-17} ${y+2}h34l5 58h-44z`,'#e0483a',6,4,4) }
+  D.gros=1.1; cli(D,'medusa',285,1560,3.5,{br:'cinco',fijo:1,mira:[.9,.1],f:2}); cli(D,'jefe',1530,2380,5.1,{br:'reposo',boca:.6,fijo:1,mira:[-.9,.35],techo:478});
+  D.gros=1.15; gen(D,'recep',905,2230,6.6,{sonrie:1,sudor:1,susto:.6,fijo:1,mx:.95,my:-.12,br:[[98,60],[82,60]]});
+  D.v('M-60 970H1980V1160H-60z','#a85a34',12,0,22); D.v('M-60 945H1980V1008H-60z','#d87c44',12,0,10); D.l('M-20 966H1940',7,'#ffb878');
+  vin(1000,480,'#4e4678',680,1350); if(ver<2)titulo(50,700,590,ver?'30 DAYS':'30 DÍAS',ver?'ALIEN HOTEL':'HOTEL DE ALIENS',ROJO) },
+bunker2:ver=>{ ojosGrandes(1.5); const D=base(), S=650; C.fillStyle=grad(0,0,0,S,[[0,'#e08a34'],[1,'#ffc060']]); C.fillRect(0,0,1920,S); D.gros=1.4; for(let i=0;i<13;i++)D.f(`M${i*160} 0h74v${S}h-74z`,'#e89a40');
+  D.v('M-40 330H1960V700H-40z','#b9622c',10,8,12); for(let i=0;i<8;i++)D.v(rr(20+i*250,370,215,330,10),'#cf7434',7,8,8); halo(560,260,1000,'255,235,150',.55,'screen');
+  D.gros=1.15; caja(0,0,1920,S+20,()=>cap(D,520,1955,6.7,{susto:1,grita:.7,lid:0,mx:.75,my:1,gira:8,sudor:1,ropa:'camisa',sucio:.4,br:[[104,28],null]}));
+  // el suelo en corte y la tierra azul
+  C.fillStyle=grad(0,S,0,1080,[[0,'#26488e'],[1,'#0c1438']]); C.fillRect(0,S,1920,440); const r=rnd(9); for(let i=0;i<90;i++){const x=r()*1920,y=S+90+r()*360,a=5+r()*13;D.k(x,y,a,a*.7,r()>.5?'#3560ae':'#101c48')} D.gros=1.5; for(const [x,y,a,b] of[[1780,860,70,46],[930,980,60,38]])D.v(el(x,y,a,b),'#48689e',8,10,8);
+  for(let i=0;i<8;i++)D.v(rr(-30+i*250,S,244,84,6),'#b9bfcc',10,10,10);
+  const FX=1330; D.v(`M${FX-250} ${S-6}L${FX-150} ${S+36}L${FX-200} ${S+100}L${FX+200} ${S+100}L${FX+160} ${S+40}L${FX+260} ${S-6}L${FX+90} ${S-46}L${FX} ${S-14}L${FX-110} ${S-54}z`,'#16275c',11,0,0); halo(FX,S+130,520,'120,200,255',.6,'screen');
+  C.save(); C.filter='hue-rotate(188deg) saturate(.75) brightness(.95)'; manoC(D,FX,S+75,-90,2.35,{ropa:'fermin',agarra:'puno',sucio:.6,carbon:.6}); C.filter='none'; C.restore();
+  D.gros=1.3; golpe(D,FX,S+60,[[-168,250,450,30],[-12,250,450,30],[-146,250,430,28],[-34,250,430,28]]); for(const [x,y,s] of[[FX-300,S-90,24],[FX+300,S-70,28],[FX+210,S-150,16]])D.v(`M${x-s} ${y}l${s*.7} ${-s}l${s*1.1} ${s*.6}l${-s*.4} ${s}z`,'#b9bfcc',7,4,4);
+  vin(900,520); if(ver<2){ titulo(1060,30,640,ver?'16 DAYS':'16 DÍAS',ver?"WHO'S THERE?":'¿QUIÉN LLAMA?',ROJO,2); C.save(); C.translate(60,860); C.rotate(-.045); C.font='130px Ant'; const t=ver?'PART 2':'PARTE 2',w=C.measureText(t).width; C.fillStyle=NEG; C.fillRect(-12,-12,w+84,184); C.fillStyle='#ffd028'; C.fillRect(0,0,w+60,160); C.fillStyle=NEG; C.fillText(t,30,130); C.restore() } },
+cine:ver=>{ const D=base(); C.fillStyle=grad(0,0,0,1080,[[0,'#7a1424'],[1,'#c02a3a']]); C.fillRect(0,0,1920,1080); D.gros=1.4; for(const x of[-30,50,1700,1790,1880])D.v(`M${x} -20h84q-16 500 6 1120h-90z`,'#b0202e',8,12,8);
+  // la pantalla: tú, y los de fuera detrás
+  const P=rr(150,50,1500,900,10); D.v('M120 20H1680V980H120z','#20131c',12,0,0); C.save(); C.clip(P2(P)); C.fillStyle=grad(0,50,0,950,[[0,'#dfe9f2'],[1,'#8fa6bd']]); C.fillRect(0,0,1920,1080); halo(560,300,800,'255,255,255',.8);
+  D.gros=1.1; for(const [i,x,y,s] of[[0,230,1290,3.05],[7,850,1290,3.05]])alto5(D,x,y,s,{i});
+  C.filter='grayscale(1) contrast(1.1) brightness(1.08)'; gen(D,'dani',540,1500,4.5,{susto:1,animo:'panico',grita:1,lid:0,mx:0}); C.filter='none'; C.restore(); D.l(P,12);
+  halo(1500,520,520,'255,190,90',.3,'screen');
+  D.v('M880 1120V760Q890 640 1010 640H1720Q1830 640 1840 760V1120z','#a8222e',13,14,20); 
+  D.gros=1.15; const o={animo:'panico',grita:1,susto:1,sudor:1,lid:0,mx:-1,my:-.05,vela:1,velaM:1}; gen(D,'dani',1370,2010,6.6,o); { const p=llama5('gen','dani',1370,2010,6.6,o); window.LL=p; halo(p[0],p[1],330,'255,200,90',.5,'screen') }
+  vin(1000,500,'#4e3a68',700,1350); if(ver<2)titulo(50,680,600,ver?'30 DAYS':'30 DÍAS',ver?'IN A THEATER':'EN UN CINE',ROJO) } };
+const MORD=(D,x,y)=>{ C.save(); C.translate(x,y); C.rotate(.62); D.brillo(el(0,0,125,92),'#c040ff',.5); for(const q of[-1,1])for(let i=0;i<6;i++){ const a=(-62+i*24.8)*Math.PI/180,x=q*Math.cos(a)*84,y=Math.sin(a)*70; C.save(); C.translate(x,y); C.rotate(q*a); D.p(el(0,0,20,13),'#8a20c0',6); C.restore() } C.restore() };
+window.pinta1=t=>{ C.setTransform(1,0,0,1,0,0); window.ojo=ojo0; Q[new URLSearchParams(location.search).get('historia')](Math.floor(t)); grano(.05) };
+Promise.all([document.fonts.load('60px Ant'),document.fonts.load('700 60px Cav')]).then(()=>document.fonts.ready).then(()=>{document.title='listo'}) }
