@@ -1,5 +1,26 @@
 # Estadísticas del canal «Que No Entren»
 
+## 31/12/2026, 6:40 · 21,5 h después de cambiar las miniaturas (30/12, hacia las 9:00)
+
+| | Antes | Después |
+|---|---|---|
+| Búnker: de cada 100, la pincharon | 1,0 (8.900 veces enseñada) | 1,1 (5.100) |
+| Zombis: ídem | 1,8 (3.400) | 2,3 (2.100) |
+| Búnker: veces enseñada por hora, 21,7 h antes y 21,7 h después | 313 | 233 |
+| Zombis: ídem | 133 | 87 |
+| Búnker: visualizaciones por hora | 5,9 | 4,9 |
+| Zombis: ídem | 5,6 | 4,8 |
+
+Aliens (1.400 veces, 1,4 %) y búnker 2 (993, 1,2 %) han tenido casi siempre la miniatura nueva: no hay antes con el que comparar.
+
+**Lectura**
+1. No se pincha menos; tampoco se demuestra que se pinche más: las dos subidas caben en el azar (56 y 48 clics).
+2. Las visitas bajan porque YouTube las enseña menos (−26 % y −35 %). Puede ser la edad de los vídeos o el cambio: antes/después no lo separa. Solo lo separa «Probar y comparar» con la vieja y la nueva a la vez.
+3. Las cuatro nuevas siguen entre el 1 y el 2 %: el dibujo de Gemini no era la palanca. No repetir la receta sin una prueba.
+4. Quien entra por la miniatura se queda: 11:12 en el búnker, 13:09 en los aliens.
+5. Siguen a los 30 s en el búnker: 62 % (el 30/12, 69,7 %).
+6. Las pruebas A/B de títulos siguen en zombis (51,4 / 48,6), aliens y búnker 2. No hay ningún Short subido.
+
 ## 30/12/2026 · búnker (35 h publicado) y zombis (21 h)
 
 | | Búnker | Zombis |
