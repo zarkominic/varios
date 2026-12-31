@@ -5,6 +5,7 @@ El listón sale de Atom (ep59–63, de los que el usuario no se queja): la oraci
 primera voz del cine, 5,5 y 5,4. Escribe una lista de fallos; los graves salen repetidos, para que pesen más al elegir la menos mala."""
 import difflib, glob, json, os, re, sys, unicodedata
 import numpy as np, soundfile as sf
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from nivelar_voz import nivelar_idioma
 from scipy.signal import resample_poly
 que, l, f, w, hz, texto = sys.argv[1:7]; P = json.load(open(w)); x, sr = sf.read(f, dtype='float32'); x = x if x.ndim == 1 else x[:, 0]
 g = np.gcd(sr, 16000); y = resample_poly(x, 16000 // g, sr // g).astype('float32'); O, a = [], 0
@@ -15,8 +16,9 @@ if que == 'tono':
     import parselmouth
     p = parselmouth.Sound(y.astype(float), 16000).to_pitch_ac(time_step=.01, pitch_floor=60, pitch_ceiling=300, voicing_threshold=.5, octave_cost=.003, octave_jump_cost=.8); t = p.xs(); h = p.selected_array['frequency']; h[h <= 0] = np.nan
     c = np.array([np.nanmedian(h[max(0, i - 60):i + 61]) if np.isfinite(h[i]) else np.nan for i in range(len(h))]); h[h > c * 1.65] /= 2; s = 12 * np.log2(h / float(hz)); R = []
+    yn = nivelar_idioma(y, 16000, l)   # el volumen se mide como se va a oír: el nivelador del final quita casi todos los saltos (de 40 tomas rechazadas, quedan 2)
     for i, j, q in O:
-        k = (t >= i) & (t <= j) & np.isfinite(s); u = y[int(i * 16000):int(j * 16000)]; e = np.sqrt(np.mean(u[:len(u) // 320 * 320].reshape(-1, 320) ** 2, 1)) if j - i > .3 and len(u) >= 320 else np.array([1e-6])
+        k = (t >= i) & (t <= j) & np.isfinite(s); u = yn[int(i * 16000):int(j * 16000)]; e = np.sqrt(np.mean(u[:len(u) // 320 * 320].reshape(-1, 320) ** 2, 1)) if j - i > .3 and len(u) >= 320 else np.array([1e-6])
         if k.sum() >= 30: R.append((np.median(s[k]), 20 * np.log10(np.median(e[e > .1 * e.max()]) + 1e-6), q))
     # palabras que acaban en seco, casi siempre la última del párrafo: ZONOS3 corta la grabación a mitad de sílaba («las tuya|», 14 en el cine; en Atom, 0 o 1 por vídeo)
     v = np.concatenate([y, np.zeros(3200, 'float32')]); v = 20 * np.log10(np.sqrt(np.mean(v[:len(v) // 80 * 80].reshape(-1, 80) ** 2, 1)) + 1e-6); r = np.percentile(v[:-40], 80)

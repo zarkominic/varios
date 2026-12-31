@@ -405,7 +405,9 @@ def pareja(texto, f, l, ya):
     """Con «tono_parejo» en el guion (canal nuevo, desde la voz nueva del cine, 31/12/2026): el párrafo entero se vuelve a decir si una oración se dispara
     de tono, si salta frente a la de al lado o si se oye una sílaba de más («esperando… ando»). Así no hay que retocar ni pegar nada después, como en Atom."""
     if not g.get('tono_parejo'): return []
-    C = os.path.join(os.path.dirname(os.path.abspath(modelos)), 'hablante'); c = f[:-4] + '.pareja3.json'; r = json.load(open(c)) if os.path.exists(c) else {}
+    C = os.path.join(os.path.dirname(os.path.abspath(modelos)), 'hablante'); c = f[:-4] + '.pareja4.json'; v = f[:-4] + '.pareja3.json'; r = json.load(open(c)) if os.path.exists(c) else {}
+    if not r and os.path.exists(v):      # las medidas de antes siguen valiendo, menos el volumen, que ahora se mide ya nivelado
+        r = json.load(open(v)); r = {} if any('salto de volumen' in x for x in r['tono']) else r
     for q in ['tono'] + (['letra'] if not ya else []):
         if q == 'letra' and r['tono']: break      # escribir letra a letra es lo lento: solo si lo demás está bien
         if q not in r:

@@ -22,6 +22,9 @@ un vídeo no entra en el paso 3 mientras otro tenga la voz abierta («esperemos 
    finales cortados). Si falla, se repite el párrafo ENTERO. **Prohibido** pegar frases de otra toma, corregir el tono, estirar o acelerar.
    **Como mucho 6 tomas** (`TOMAS`): en el cine, de 46 párrafos que no salieron en 6 tomas solo 7 salieron con las 10 siguientes, y en eso se
    fue el 42 % del tiempo. El listón es el mismo; lo que no sale en 6 se reescribe, mientras se sigue grabando lo demás.
+   **Por qué la voz de Atom sale a la primera y la del cine no (medido el 31/12/2026):** con el mismo control, la voz de Atom (60 y 63) pasa en más
+   de 8 de cada 10 tomas y la del cine en unas 2. Es el guion: Atom lleva 30 palabras por oración y casi ninguna de 5 o menos; el búnker 1, 18,5 y
+   un 8 %; el cine, 12 y un 24 %, con diálogo en el 45 % de los párrafos. El guion se mide antes de darlo a aprobar.
    **Antes de grabar** se repasa el guion y se cambian las frases que casi nunca salen: diálogos sueltos de menos de cinco palabras al final del
    párrafo («No salía.», «Who told her?»), preguntas cortas sueltas, y la misma palabra repetida en frases seguidas («se enfada, y cuanto más se enfada»).
 3. **Si ninguna toma sale limpia:** se cambia el texto (unir frases cortas, otra palabra) sin cambiar lo que cuenta, y se graba otra vez. Si aun
