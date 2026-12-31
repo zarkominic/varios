@@ -9,7 +9,7 @@ capitulo(12, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   P(0,portadilla('Día 20','Tres pizzas',0,D=>c12_portada(D),60),ZZ,[60,34,1800]); S(.1,'papel'); S(.5,'lapiz'); S(1.2,'lapiz'); S(1.75,'golpecito',{g:.4});
 
   // ── p0 · las entradas
-  { const t=ini(0,-.1); P(t,()=>c12_desayuno(E,t),[130,70,1700],[400,250,1000]); S(t+.35,'masca',{g:.7}); S(t+2.1,'masca'); R(t+.2,en(0,'Hugo se mete')-.15,'LA TIENDA',4,86) }
+  { const t=ini(0,-.1); P(t,()=>c12_desayuno(E,t),[130,70,1700],[400,250,1000]); S(t+.35,'masca',{g:.7}); S(t+2.1,'masca'); R(t+.2,t+3.54,'LA TIENDA',4,86) }
   { const t=en(0,'Dices que Alma',-.05); P(t,()=>taquilla5({cam:'ancho',gasta:.62,alma:{tel:0,cansada:.7,lid:.4,my:.5,mx:.7}}),[380,230,1180],[470,290,1020]); S(t+.3,'metal',{g:.4}) }
   { const t=en(0,'y necesita las entradas',-.05); P(t,()=>c12_esperan(E,t),[200,220,1520],[270,270,1380]) }
   { const t=en(0,'Hugo se mete',-.05); P(t,()=>c12_bolsillo(E,t),[400,350,1140],[430,370,1080]); S(t+.5,'roce',{dur:.5,g:.5}); S(t+1.5,'papel',{g:.4}) }

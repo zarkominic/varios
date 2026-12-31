@@ -12,7 +12,7 @@ capitulo(10, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   P(0,portadilla('Día 16','La cabina',0,D=>c10_portada(D),40),ZZ,[60,34,1800]); S(.1,'papel'); S(.5,'lapiz'); S(1.3,'lapiz',{g:.7});
 
   // ── p0 · la siguiente es Marta
-  { const t=ini(0,-.1); P(t,()=>sala5({...EA,cam:'pantalla',quien:[['noa',12,-2,NO],['marta',12,-1,{...MA}],['dani',12,1,DA],['hugo',12,2],['bruno',12,3,BR]],peli:()=>PELI.marta(.02+.05*c01((tt-t)/2)),peliO:{sube:PELI.sube.marta[0]}}),[60,34,1800],[260,60,1400]); S(t,'zumbido',{dur:1.8,g:.5}); R(t+.2,t+6.4,'LA SALA',5,122) }
+  { const t=ini(0,-.1); P(t,()=>sala5({...EA,cam:'pantalla',quien:[['noa',12,-2,NO],['marta',12,-1,{...MA}],['dani',12,1,DA],['hugo',12,2],['bruno',12,3,BR]],peli:()=>PELI.marta(.02+.05*c01((tt-t)/2)),peliO:{sube:PELI.sube.marta[0]}}),[60,34,1800],[260,60,1400]); S(t,'zumbido',{dur:1.8,g:.5}); R(t+.2,t+3.54,'LA SALA',5,122) }
   { const t=en(0,'En la pantalla está',-.05); P(t,()=>SA(D=>gen(D,'marta',960,1680,4.7,{...MA,fijo:1,lid:.02,mx:0,my:-.35,boca:sv(t+.7,t+1)>.5?'o':'seria',ceja:-9,gira:sn(1)*1.2}),[[960,420,1,2.2]]),[380,130,1180],[450,180,1040]); S(t+.1,'zumbido',{dur:1.2,g:.35}); S(t+.7,'respira',{dur:.5,g:.8}) }
   { const t=en(0,'de pie encima',-.05); P(t,()=>PM(.05,.2,t,3),[90,66,1700],[330,100,1300]); S(t,'zumbido',{dur:2.6,g:.6}); S(t+1.2,'metal',{g:.25}) }
   { const t=en(0,'con una vela',-.05); P(t,()=>PM(.2,.27,t,2),[470,120,760],[500,140,640]); S(t,'zumbido',{dur:1.6,g:.5}); S(t+1.1,'respira',{dur:.8,g:.4}) }
