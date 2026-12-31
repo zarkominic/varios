@@ -1,5 +1,7 @@
 # Canal nuevo: lo que ha decidido el usuario (28/12/2026)
 
+**El orden de trabajo y las puertas entre pasos están en `PROTOCOLO.md`: se lee antes de empezar o retomar cualquier vídeo.**
+
 1. **Se llama «Que No Entren»** (elegido el 29/12/2026; marca en `marca/`). Canal APARTE de ASK Atom, «con este tipo de historia y narración» (la referencia es Saw: `episodios/estadisticas/2026-12-28-canal-saw/resumen.md`).
 2. Arte: «Noche y diario». Cada día abre con una página del diario en tinta y sigue en «Noche». Escala fija: `prueba-bunker/LEEME.md`.
 3. Un solo protagonista por historia; en la primera, «el personaje que sea el capitán».

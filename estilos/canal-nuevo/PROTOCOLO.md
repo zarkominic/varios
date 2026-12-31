@@ -1,0 +1,42 @@
+# Protocolo: de la idea al vídeo publicado (31/12/2026)
+
+Pedido por el usuario: «Debemos establecer un protocolo de elaboración del video y audio». Las reglas de estilo están en `NORMAS.md`;
+aquí va el orden y qué tiene que estar cumplido para pasar de un paso al siguiente. **No se empieza un paso sin cerrar el anterior**, y
+un vídeo no entra en el paso 3 mientras otro tenga la voz abierta («esperemos a terminar audios»).
+
+| Paso | Qué se hace | Se cierra cuando | Quién lo cierra |
+|---|---|---|---|
+| 1 · Idea | Se buscan obras parecidas; la historia en ~10 líneas; los personajes, dibujados y enviados | Le gustan la historia y los personajes | El usuario |
+| 2 · Guion | Español entero, pegado en el chat. Se relee buscando contradicciones: quién sabe qué, quién está dónde, las cuentas de pantalla y que el gancho no destripe | Lo aprueba | El usuario |
+| 3 · Voz | Ver abajo | `cerrar-voz.py --cerrar` | Los controles y un oído |
+| 4 · Dibujo | Capítulos sobre los tiempos reales de la voz. Revisión de todos los planos por agentes: objetos y personas iguales de un plano a otro, lo que se dice se ve, nada adelanta un giro | `producir.py … comprobar` sin avisos sin explicar y ningún fallo abierto | Yo |
+| 5 · Montaje | Efectos, música, mezcla «G», render | −14 LUFS y pico ≤ −2 dB en las dos pistas; fotogramas contados; el último plano llega al final | Yo |
+| 6 · Escucha y vista final | El vídeo MONTADO, entero. Audio: Gemini, en trozos de 2 minutos, en los dos idiomas. Imagen: hoja de control de cada capítulo | Cada aviso, comprobado aquí y arreglado o descartado con su motivo | Yo |
+| 7 · Entrega | Vídeo, pista inglesa, SRT, miniatura (también a 168×94), títulos, descripciones y 2 Shorts, todo en el chat | El usuario lo ve y lo oye | El usuario |
+| 8 · Publicar | Solo cuando lo pide. **Después el audio principal ya no se puede cambiar**, solo subir otro vídeo | Enlace, idiomas, pistas y Shorts comprobados en la página pública | Yo, con su sí |
+
+## Paso 3: la voz
+
+1. **Antes de grabar:** los nombres propios se prueban en los dos idiomas. Se marcan los diálogos de frases muy cortas, que es donde más falla el inglés.
+2. **Grabar:** párrafo entero de una vez. `medir-toma.py` mide cada toma (tono, volumen, entonación, pronunciación, sílabas de más o comidas y
+   finales cortados). Si falla, se repite el párrafo ENTERO. **Prohibido** pegar frases de otra toma, corregir el tono, estirar o acelerar.
+3. **Si ninguna toma sale limpia:** se cambia el texto (unir frases cortas, otra palabra) sin cambiar lo que cuenta, y se graba otra vez. Si aun
+   así falla, se queda la menos mala y se dice en la entrega el minuto y qué se oye.
+4. **Colocar:** `tiempos.py`. Solo mueve silencios.
+5. **Controlar la pista entera:** `cerrar-voz.py <build>` (letra, misma voz y cortes, en los dos idiomas).
+6. **Oír:** Gemini escucha la voz sola, por trozos y sin decirle dónde sospechamos. Cada cosa que diga se comprueba aquí: no se arregla nada solo
+   porque lo diga Gemini, ni se da nada por bueno solo porque Gemini no lo oiga.
+7. **Cerrar:** `cerrar-voz.py <build> --cerrar «qué se hizo con cada aviso»`. Sin eso, `producir.py` no monta, ni mezcla, ni renderiza. Si la voz
+   cambia después, se vuelve a abrir sola.
+
+## Para qué sirve Gemini y para qué no
+
+- **Sí:** segundo oído en los pasos 3 y 6, y mirar por dentro vídeos de otros canales.
+- **No:** miniaturas («se veían lejos y muy IA»), ni juez único. Lo probado el 31/12/2026 son dos trozos de un minuto del cine: en uno encontró el
+  «ando» sin avisarle, pero también oyó «No hay Marta» donde dice «Noa y Marta»; el otro lo dio por limpio. No está probado con palabras cortadas
+  ni con cambios de tono, y sus minutos se desvían unos segundos.
+
+## Cuando el usuario oye o ve un fallo que los controles no vieron
+
+1. Se busca el sitio exacto y la causa. 2. Se crea o se afina un control que lo detecte, y se prueba **con ese mismo fallo**. 3. Se pasa a los vídeos
+aún sin publicar. 4. Se apunta aquí o en `NORMAS.md`. No vale arreglar solo ese punto.

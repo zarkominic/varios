@@ -1,6 +1,6 @@
 # 15 noches encerrado dentro de un peluche de feria · Guion entero (español, voz principal)
 
-**Estado:** v1, 31/12/2026, pendiente de que lo apruebe el usuario. Historia aprobada («Ok, pero que permita al final una segunda parte si fuera necesario»). Cada párrafo es una toma de voz.
+**Estado:** v1, **aprobado por el usuario el 31/12/2026** («Aprobado pero esperemos a terminar audios»): no se empieza hasta que estén cerradas las voces del cine y del laberinto. Cada párrafo es una toma de voz.
 **La regla:** cada vez que alguien te ve moverte, el traje te da una puntada en la boca.
 **En pantalla:** PUNTADAS (de 0 a 40) y BOCAS (5, 4, 3…: los que todavía pueden hablar).
 **Cambio de nombre:** Leo pasa a ser Nico: Leo ya sale en el hotel.

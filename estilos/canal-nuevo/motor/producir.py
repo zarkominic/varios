@@ -53,4 +53,8 @@ def render():
 def unir():
     sh('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', B + '/clips.txt', '-i', B + '/audio-es.m4a', '-map', '0:v', '-map', '1:a', '-c', 'copy', '-movflags', '+faststart', B + '/maestro.mp4')
     print(sh('ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name,width,height,nb_frames,duration:format=duration,size', '-of', 'compact', B + '/maestro.mp4'))
+# La puerta de la voz (PROTOCOLO.md, paso 3), desde los guiones con «tono_parejo»: todo lo de después cuelga de la voz, así que se cierra antes.
+if set(PASOS) - {'datos', 'comprobar'} and json.load(open(D + '/guion.json')).get('tono_parejo'):
+    r = subprocess.run([sys.executable, RAIZ + '/atomo/herramientas/cerrar-voz.py', B, '--mira'], capture_output=True, text=True)
+    if r.returncode: sys.exit(r.stdout + r.stderr)
 for p in PASOS: t = time.time(); globals()[p](); print(f'— {p}: {time.time() - t:.0f} s', flush=True)
