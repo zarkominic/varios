@@ -20,7 +20,7 @@ capitulo(13, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(0,'Arranca el',-.05); P(t,()=>cabina5({...E,cam:'ancho',dani:0,desc:0,reloj:[0,0],anda:sv(t+.15,t+.5),velas:[]}),[640,180,1180],[560,150,1320]); S(t+.12,'interruptor'); S(t+.3,'zumbido',{dur:en(1,'Se para',0)-t-.3,g:.7}) }
   { const t=en(0,'En la pantalla hay',-.05), z=en(0,'la tienda por dentro',-.35); P(t,()=>VA(0,.02+(tt-t)/9),[130,40,1660],[200,60,1520]); P(z,()=>PE(0,.3+(tt-z)/6),[60,34,1800],[110,62,1700]) }
   { const t=en(0,'Todo sube',-.05); P(t,()=>PU({dani:{lid:.08},noa:{lid:.12},bruno:{lid:.12}}),[720,250,1240],[790,290,1130]); S(t+.3,'respira',{dur:.8,g:.45}) }
-  { const t=en(0,'Se va acercando',-.05), y=en(0,'está el espejo',-.05); P(t,()=>PE(1,.45*c01((tt-t)/(y-t))),[60,34,1800],[110,60,1700]); S(t+.3,'respira',{dur:1,g:.4});
+  { const t=en(0,'Tu cama está cada',-.05), y=en(0,'está el espejo',-.05); P(t,()=>PE(1,.45*c01((tt-t)/(y-t))),[60,34,1800],[110,60,1700]); S(t+.3,'respira',{dur:1,g:.4});
     const w=en(0,'donde todavía',-.05); P(w,()=>tienda5({...E,cam:'almohada',que:'cruz',velas:[[1500,330,1,1.4],[760,420,.85,1.4]]}),[200,110,1540],[260,140,1420]); S(w+.3,'gota',{lejos:1,g:.3});
     P(y-.4,()=>PE(1,.45+.42*c01((tt-y+.4)/2)),[60,34,1800],[90,50,1740]); S(y+.1,'boom',{g:.45}) }
   { const t=ini(1,-1.15); P(t,()=>c13_mano(E,t),[450,420,1040],[480,440,980]); S(t+.2,'latido',{n:2,g:.7}) }

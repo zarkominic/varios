@@ -51,8 +51,8 @@ capitulo(12, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=ini(3,-.1); P(t,()=>bano5({...E,desc:0,dani:{...DA},reloj:[23,0]}),[330,40,1420],[430,110,1160]); S(t+.4,'gota',{g:.6}); S(t+1.5,'gota',{g:.5}); R(t+.2,en(3,'y te lo guardas')-.1,'EL BAÑO',4) }
   { const t=en(3,'Lo descuelgas',-.05); P(t,()=>bano5({...E,desc:c01((tt-t-.1)/1.9),dani:{...DA}}),[430,60,1240],[470,190,1160]); S(t+.3,'metal',{g:.5}); S(t+1.3,'roce',{dur:.4,g:.4}) }
   { const t=en(3,'y te lo guardas',-.05); P(t,()=>c12_camisa(E,t),[290,320,1400],[340,340,1300]); S(t+.25,'roce',{dur:.8,g:.7}); S(t+1.45,'toc',{g:.4}) }
-  { const t=en(3,'No se lo dices a Bruno',-.05); P(t,()=>c12_boca(E,t,0),[400,310,1120],[425,325,1070]) }
-  { const t=en(3,'no se lo dices a Noa',-.05); P(t,()=>TI(D=>{ gen(D,'noa',610,1250,3.4,{...NO,chaqMarta:1,sentado:'suelo',mx:.1,my:.7,lid:.3,boca:'seria',gira:sn(1)*1.4}); gen(D,'hugo',1310,1250,3.4,{sentado:'suelo',mx:-.6,my:.05}) },[[960,800,1,2]]),[230,280,1460],[270,300,1380]) }
+  { const t=en(3,'No se lo cuentas',-.05); P(t,()=>c12_boca(E,t,0),[400,310,1120],[425,325,1070]) }
+  { const t=en(3,'ni a Noa',-.05); P(t,()=>TI(D=>{ gen(D,'noa',610,1250,3.4,{...NO,chaqMarta:1,sentado:'suelo',mx:.1,my:.7,lid:.3,boca:'seria',gira:sn(1)*1.4}); gen(D,'hugo',1310,1250,3.4,{sentado:'suelo',mx:-.6,my:.05}) },[[960,800,1,2]]),[230,280,1460],[270,300,1380]) }
   { const t=en(3,'y a Alma le dices',-.05); P(t,()=>cabina5({...E,cam:'telefono',desc:1,velas:[[1000,700,1,1.35]],dani:{...DA,lid:.3,ceja:5,habla:tt<t+1.4?.6:0,mx:.4,my:.1}}),[560,130,1200],[610,180,1080]) }
   { const t=en(3,'Es muy sencillo',-.05); P(t,hoja(D=>c12_plan(D,t,en(3,'A las tres',-.05))),[60,34,1800],[150,90,1620]); S(t,'papel'); S(t+.35,'lapiz'); S(t+.8,'lapiz'); S(en(3,'A las tres',.1),'lapiz') }
   { const t=en(3,'cuando eso se incline',-.05); P(t,()=>PD(1,.4+(tt-t)/5),[60,40,1300],[110,130,900]); S(t,'zumbido',{dur:1.7,g:.6}); S(t+.6,'latido',{n:2,g:.7}) }

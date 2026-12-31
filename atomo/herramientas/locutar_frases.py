@@ -416,6 +416,9 @@ def pareja(texto, f, l, ya):
 def clip_limpio(texto, l, velocidades):
     """El primer clip sin problemas entre las velocidades dadas; si no hay, el que menos tenga."""
     mejor = None
+    # En la voz nueva del cine, de 46 párrafos que no salieron en 6 tomas solo 7 salieron con las 10 siguientes, y se fue el 42 % del tiempo
+    # (31/12/2026). Lo que no sale en 6 se reescribe; el listón es el mismo. TOMAS=16 para lo que no se pueda reescribir
+    if g.get('tono_parejo'): velocidades = velocidades[:int(os.environ.get('TOMAS', 6))]
     for vel in velocidades:
         a, f = sintetizar(texto, l, vel)
         p, av = problemas(texto, a, oir(f, l), l)
