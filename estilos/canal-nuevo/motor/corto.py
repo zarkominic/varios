@@ -76,6 +76,7 @@ def mide(f):
     e = corre(['ffmpeg', '-hide_banner', '-i', f, '-af', 'ebur128=peak=true', '-f', 'null', '-']).split('Summary:')[1]
     return float(re.search(r'I:\s+(-?[\d.]+)', e)[1]), float(re.search(r'Peak:\s+(-?[\d.]+)', e)[1])
 for idi, f in (('es', vid), ('en', f'{S}{V}-audio-en.mp3')):
+    c = f"{S}{V}-corto-{idi}.{'m4a' if idi == 'es' else 'mp3'}"; f = c if os.path.exists(c) else f      # con la voz callada donde el corte la pisa (mudos.py)
     w = f'{SAL}-{idi}.wav'; pista(f, w); vol = -14 - mide(w)[0]
     for _ in range(3): pista(f, w, vol, True); i, p = mide(w); vol += -14 - i
     print(idi, i, 'LUFS', p, 'dBTP', '' if abs(i + 14) <= .5 and p <= -2 else 'MAL')

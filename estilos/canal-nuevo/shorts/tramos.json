@@ -269,20 +269,34 @@
   {
    "n": 1,
    "cap": 1,
-   "duracion_estimada": 43,
+   "duracion_estimada": 42,
    "desde": "«Dani», te dice, «se ha ido la luz de la calle».",
-   "hasta": "muy despacio, y se para contra el felpudo.",
+   "hasta": "Lo que viene detrás no corre.",
    "desde_en": "\"Dani,\" she says, \"the light's gone out on the street.\"",
-   "hasta_en": "very slowly, and stops against the doormat.",
-   "porque": "Una llamada y un hombre que sale a mirar: tres pasos, un grito y la linterna que vuelve sola. Va de la mitad de la frase 4 de guion.json (después de presentar a Alma) al final de la 5, sin saltos. Se corta antes de decir qué hay fuera.",
+   "hasta_en": "and stops against the doormat.",
+   "porque": "Una llamada y un hombre que sale a mirar: tres pasos, un grito, la linterna que vuelve sola y «Lo que viene detrás no corre». Sin saltos. Se corta antes de decir qué hay fuera.",
    "titulo": "Se fue la luz y desapareció la calle #Shorts",
    "titulo_en": "The Power Went Out and the Street Disappeared #Shorts",
    "desc": "«En un apagón se ve la acera». El dueño del cine sale a mirar con una linterna, y la linterna vuelve sola. La historia completa está en el canal. #terror #supervivencia #historias",
-   "desc_en": "\"In a blackout you can see the sidewalk.\" The owner of the theater steps out with a flashlight, and only the flashlight comes back. The full story is on the channel. #horror #survival #scarystories"
+   "desc_en": "\"In a blackout you can see the sidewalk.\" The owner of the theater steps out with a flashlight, and only the flashlight comes back. The full story is on the channel. #horror #survival #scarystories",
+   "tramos": [
+    [
+     78.02,
+     120.12
+    ]
+   ],
+   "mudo": {
+    "en": [
+     [
+      77.5,
+      79.78
+     ]
+    ]
+   }
   },
   {
    "n": 2,
-   "duracion_estimada": 39,
+   "duracion_estimada": 41,
    "tramos_texto": [
     {
      "cap": 0,
@@ -299,11 +313,39 @@
      "hasta_en": "That's where it cuts off."
     }
    ],
-   "porque": "La regla y su prueba: lo que sale en la pantalla pasa mañana, y esta noche sale la puerta abriéndose. Acaba en «Ahí se corta», antes de que hable Hugo, para no nombrarlo. Falta comprobar en la imagen que no se le ve en primer plano.",
+   "porque": "La regla y su prueba: lo que sale en la pantalla pasa mañana, y esta noche sale la puerta abriéndose. Acaba en «Ahí se corta», antes de que hable Hugo, para no nombrarlo.",
    "titulo": "Lo que sale en esta pantalla pasa mañana #Shorts",
    "titulo_en": "Whatever This Screen Shows Happens Tomorrow #Shorts",
    "desc": "Un proyector sin enchufar enseña cada noche lo que va a pasar al día siguiente. Hoy enseña la puerta abriéndose. La historia completa está en el canal. #terror #supervivencia #historias",
-   "desc_en": "Every night, a projector that isn't plugged in shows what's going to happen the next day. Tonight it shows the door opening. The full story is on the channel. #horror #survival #scarystories"
+   "desc_en": "Every night, a projector that isn't plugged in shows what's going to happen the next day. Tonight it shows the door opening. The full story is on the channel. #horror #survival #scarystories",
+   "tramos": [
+    [
+     0.05,
+     22.64
+    ],
+    [
+     594.18,
+     612.43
+    ]
+   ],
+   "mudo": {
+    "es": [
+     [
+      21.8,
+      23
+     ],
+     [
+      611.8,
+      613
+     ]
+    ],
+    "en": [
+     [
+      593.9,
+      595.72
+     ]
+    ]
+   }
   }
  ]
 }
