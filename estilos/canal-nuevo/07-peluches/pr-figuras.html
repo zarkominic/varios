@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>Peluches: diseño</title><style>@font-face{font-family:Cav;font-weight:700;src:url(../motor/vendor/caveat-latin-700-normal.woff2)}</style><canvas id="c"></canvas><script src="../motor/vendor/rough.js"></script><script src="../motor/motor.js"></script><script src="../motor/figuras.js"></script><script src="../motor/personajes.js"></script><script src="../motor/viejo-bunker.js"></script><script src="../motor/viejo-dia1.js"></script><script src="../motor/mundo.js"></script><script src="../motor/lugares.js"></script><script src="../motor/insertos.js"></script><script src="figuras.js"></script>
+<script>
+{ // cd ../motor && HISTORIA=07-peluches PAG=../07-peluches/pr-figuras.html node vista.mjs --ver <salida> x 0 1
+const som=(D,x,y,w)=>D.brillo(el(x,y,w,w*.13),'#120a16',.45), nom=(D,x,y,a,b)=>{ const w=Math.max(a.length*21,b.length*12)+44; D.f(rr(x-w/2,y-40,w,82,12),'#120d14'); D.t(x,y-4,42,a,'#ffe08a',0,'text-anchor="middle"'); D.t(x,y+28,25,b,'#f3e6cf',0,'text-anchor="middle"') };
+const Q=[
+ ()=>{ const D=Pintor('color'); feria(D); for(const [x,w] of [[180,150],[455,115],[735,150],[1040,165],[1350,105],[1660,125]])som(D,x,952,w);
+   cazador(D,1660,945,1.04); guardia(D,1350,945,1.02,{lin:24}); jirafa(D,455,945,.98,{mx:1}); morsa(D,1050,945,1.0); pulpo(D,745,945,.98); mapache(D,180,945,1.14,{mx:1});
+   luz([[0,'#fff3da'],[.6,'#d9b9b4'],[1,'#6a5f92']],900,640,1250);
+   nom(D,172,1015,'TÚ · Leo, 19','noche 1: aún hay sitio'); nom(D,455,1015,'Iris, 20','no cabe en ningún lado'); nom(D,745,1015,'Tim y Beto, 18','hermanos, y se nota'); nom(D,1050,1015,'Gael, 23','el que lleva más tiempo'); nom(D,1350,1015,'El Guardia','te trae cacao'); nom(D,1660,1015,'El Cazador','la estrella de la feria') },
+ ()=>{ const D=Pintor('color'); feria(D,{}); D.f('M-10 -10H1930V1090H-10z','rgba(14,8,26,.55)'); [[330,0,'Noche 1','puedes hasta gritar'],[960,.5,'Noche 7','ya no te entra la cuchara'],[1590,.95,'Noche 15','si se cierra, ya no sales']].forEach(([x,c,a,b],i)=>{ D.g(`translate(0 0)`,()=>mapache(D,x,1180,2.05,{cierra:c,mx:[1,-1,0][i],br:[[-128,-60],[126,-70]],cab:[-4,3,0][i]})) });
+   luz([[0,'#fff3da'],[.55,'#e0b9a4'],[1,'#4a4278']],760,520,1300); [[330,'Noche 1','aún te cabe la cara entera'],[960,'Noche 7','ya casi no te cabe la cuchara'],[1590,'Noche 15','si se cierra, ya no sales']].forEach(([x,a,b])=>nom(D,x,1005,a,b)) },
+];
+window.CASOS=Q; window.FIN=Q.length;
+window.pinta1=n=>{ const i=Math.floor(n+1e-6); tt=1.3; _id=0; C.setTransform(1,0,0,1,0,0); C.globalAlpha=1; C.scale(LIENZO.width/1920,LIENZO.width/1920); V=[0,0,1920,1080]; Q[i]() };
+document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{document.title='listo'}); }
+</script>

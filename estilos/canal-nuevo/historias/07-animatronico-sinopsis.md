@@ -1,10 +1,12 @@
-# 07 · Animatrónico («12 noches dentro de un animatrónico»), v1, sin aprobar
-Idea del usuario (31/12/2026): «basado en 5 nights at freddys pero sin que se parezca, al revés, desde la perspectiva de los animatronics, o de uno en específico con sus colegas. De x días atrapado en un animatrónico y la gente que te quiere cazar».
-- Se parece a: la propia FNaF (niños muertos dentro de los muñecos; Afton encerrado en su traje; el Stitchwraith). Hay que huir de: pizzería, animales de peluche, banda, niños muertos, vigilante con cámaras. También: Willy's Wonderland; juegos de fans en los que se maneja al muñeco.
-- Tú: Leo, 19, de mantenimiento en el túnel del terror de una feria cerrada. Dentro del Buzo (escafandra con ventanilla). Colegas: el Minero, la Vidente, el Verdugo. Lejos: Nerea, 20, en la cabina de la noria; tiene el mando de la música.
-- Norma: solo te mueves mientras suena la música.
-- Cuentas: NOCHE y BATERÍA.
-- Paradoja: la música te deja moverte y les dice dónde estás.
-- Solo puede decir las seis frases grabadas del Buzo.
-- Giro (no va en gancho, título ni miniatura): los que os cazan son los muñecos, dentro de vuestros cuerpos; si os rompen, se los quedan.
-- Final: Leo recupera el cuerpo; la música lleva una hora parada y el Buzo levanta la mano.
+# 07 · Peluches («15 noches encerrado dentro de un peluche de feria»), v2, sin aprobar
+El usuario (31/12/2026): «Sí quiero peluches animados pero no los mismos, en una feria y no una pizzería, y como el que los busca y el guardia son parte del plan para atraparte para siempre». (v1, el Buzo y el cambio de cuerpos: descartada.)
+- Se parece a: FNaF (personas dentro de los muñecos); Poppy Playtime (gente convertida en juguetes); «La máscara encantada» de Pesadillas (no se puede quitar) y Clown (2014); Toy Story (que no te vean moverte). No usar: oso, conejo, pollo, zorro, lobo, gato, perro, cerdo, elefante, hipopótamo, rana ni cocodrilo; banda; pizzería; cámaras.
+- Tú: Leo, 19, mapache. Colegas: Iris, 20, jirafa; Tim y Beto, 18, pulpo de dos bocas; Gael, 23, morsa. Lejos: Nora, 20, trabajadora escondida en lo alto de la noria: solo puede ayudarte de espaldas, porque si te mira, te cose.
+- Norma: cada vez que alguien te ve moverte, el traje da una puntada. Con la boca cosida ya no sales. Entre peluches no cuenta.
+- Cuentas: NOCHE y PUNTADAS. Única frase: «¡Dame un abrazo!».
+- La Cacería: cada noche, clientes con linternas buscan al peluche que se mueve; creen que sois actores.
+- Giro (no va en gancho, título ni miniatura): el Cazador no quiere cogerte, quiere que corras; el Guardia, que te esconde, te manda siempre hacia él y te alumbra. Los descubre Nora desde arriba.
+- Sacrificio y revés: Gael sale a bailar para que lo miren a él; se abre la puerta y fuera hay una cola entera mirándote.
+- Salida: apagar la feria. A oscuras nadie ve, y lo cosido se afloja.
+- Final: en casa, sin traje, alguien te ve entrar en la cocina y notas el pinchazo en la comisura.
+- Diseños: `../07-peluches/figuras.js` y `pr-figuras.html`.
