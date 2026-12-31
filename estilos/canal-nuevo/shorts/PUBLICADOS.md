@@ -20,5 +20,6 @@ los cuatro vídeos largos (el usuario: «públicos y sin IA»).
 - Falta: las miniaturas verticales, que solo se ponen desde el móvil.
 - Defecto conocido: el audio inglés de zombis 2 empieza a mitad de frase («staring straight ahead…»), porque se cortó
   por la frase española. En los próximos, comprobar que el tramo empiece en frase entera en los DOS idiomas.
-- Los dos del cine, sin subir hasta que se publique su vídeo.
+- **Cine, publicado el 31/12/2026:** vídeo largo `o-i__UBfLf4`, Short 1 `UGEzNRZaQL0`, Short 2 `axX2DDflMn8`, con
+  inglés y subtítulos es/en. Se publicó sin que el usuario confirmara haberlo escuchado entero.
 - **El repositorio de GitHub es público:** no pasar por él archivos sin publicar.
