@@ -130,6 +130,9 @@ for K, S in RE.items():
     if not C or C[0][0] < n0 + .03: H.append((k, Z[k], None, f'{len(C)}; hueco {hueco:.2f}, nota {n0:.2f} → ' + (f'{C[0][0]:.2f}' if C else '—') + '; ' + ', '.join(no))); continue
     q = C[0]; y = q[5]; a, b = int((i - .03) * SR), int(min(sig - .02, max(j, i + len(y) / SR) + .06) * SR)
     v = suena(b / SR, sig - .02); c0 = next((n_ for n_ in range(len(v)) if not v[n_:n_ + 6].any()), len(v)); b += c0 * SR // 100      # si la frase vieja acababa después de lo que dice Whisper, no queda ni un resto
+    if k + 1 < N and suena(sig - .06, sig + .02).all():      # Whisper adelanta la palabra siguiente: la cola vieja sigue sonando en «sig» («esperando… ando», cine 3:16)
+        v = suena(sig, sig + .7); c0 = next((n_ for n_ in range(len(v)) if not v[n_:n_ + 6].any()), None)
+        if c0 is not None and v[c0:].any(): b = max(b, int((sig + c0 * .01) * SR))
     viejo[f'{a}'] = x[a:b].astype('float32'); y = y * min(nivel(x[int(i * SR):int(j * SR)], SR) / nivel(y, SR), .9 / np.abs(y).max()) if D_[k] > .4 else y
     seg = np.zeros(b - a); w = int(.008 * SR); seg[:w] = x[a:a + w] * np.linspace(1, 0, w); seg[-w:] = x[b - w:b] * np.linspace(0, 1, w); o = int(.01 * SR); y = y[:len(seg) - o]; seg[o:o + len(y)] += y; x[a:b] = seg; n += 1
     r = (len(y) / SR - .05) / (j - i); A, Bf = T[k]; W[A]['i'] = max(W[A]['i'], i)
