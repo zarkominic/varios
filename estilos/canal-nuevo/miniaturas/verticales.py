@@ -4,7 +4,8 @@ import subprocess, sys
 from PIL import Image, ImageEnhance, ImageFilter
 S = sys.argv[1]
 L = {('bunker', 1): ('base-bunker.jpg', 430), ('bunker', 2): (1069.9, 100), ('zombis', 1): ('base-zombis.jpg', 580), ('zombis', 2): (662.3, 560),
-     ('hotel', 1): ('base-aliens.jpg', 575), ('hotel', 2): (956.1, 512), ('bunker2', 1): ('base-bunker2.jpg', 505), ('bunker2', 2): (639.7, 816)}
+     ('hotel', 1): ('base-aliens.jpg', 575), ('hotel', 2): (956.1, 512), ('bunker2', 1): ('base-bunker2.jpg', 505), ('bunker2', 2): (639.7, 816),
+     ('cine', 1): (102.0, 552), ('cine', 2): (8.9, 560)}
 for (v, n), (q, x) in L.items():
     f = f'{S}/shorts/{v}-short{n}-miniatura.jpg'
     if isinstance(q, str): c = Image.open(q).convert('RGB').crop((x, 0, x + 756, 756))
