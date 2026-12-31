@@ -38,7 +38,7 @@ capitulo(15, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
 
   // ── p2 · te atamos
   { const t=ini(2,-.06); P(t,()=>c15_cable(E,t),[270,150,1400],[350,200,1240]); S(t+.35,'crujido',{dur:.25,g:.5}); S(t+.8,'roce',{dur:.2,g:.5}) }
-  { const t=en(2,'Te rompo los',-.06); P(t,()=>c15_carino(E,t),[230,130,1460],[330,190,1260]); S(t+.25,'palmada',{g:.5}); S(t+1.6,'palmada',{g:.35}) }
+  { const t=en(2,'Y yo me siento',-.06); P(t,()=>c15_carino(E,t),[230,130,1460],[330,190,1260]); S(t+.25,'palmada',{g:.5}); S(t+1.6,'palmada',{g:.35}) }
   { const t=en(2,'Noa dice que no',-.06); P(t,()=>c15_fondo(E,[[760,900,1,1.8]],D=>{ const q=Math.sin((tt-t)*7); gen(D,'noa',960+16*q,1640,5,{...NO,mx:-.55*q,my:.1,gira:-3*q,lid:.12,ceja:7,boca:'triste'}) },{b:'pantalla'}),[400,140,1140],[470,180,1000]); S(t+.4,'respira',{dur:.7,g:.5}) }
   { const t=en(2,'porque a Teo',-.06); P(t,()=>corro5({que:'butaca',vacia:1,quien:[],...E}),[590,520,740],[680,600,560]); S(t+.4,'crujido',{dur:.4,g:.5}) }
   { const t=en(2,'y a Marta la',-.06); P(t,()=>c15_vacia(E,t),[300,140,1320],[430,230,1060]); S(t+.7,'roce',{dur:.3,g:.4}) }

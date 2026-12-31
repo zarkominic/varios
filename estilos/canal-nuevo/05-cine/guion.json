@@ -5,6 +5,10 @@
  "narracion": "cuento",
  "parrafo_entero": true,
  "misma_voz": true,
+ "tono_parejo": {
+  "es": 121,
+  "en": 126
+ },
  "pausas": {
   "respiro": 0.15,
   "parrafo": 0.45,
@@ -772,10 +776,10 @@
     {
      "n": 65,
      "marca": "p2",
-     "es": "«Te atamos», dice Bruno. «Te rompo los brazos, si quieres, con cariño». Noa dice que no con la cabeza, porque a Teo lo ataron y a Marta la tenía ella de la mano. Hoy, a las doce menos diez, tus manos van a abrir unas puertas, y no lo puede cambiar nadie, igual que tú no pudiste rascarte la nariz el segundo día. Suena el teléfono. Alma habla tan bajo que casi lo tienes que adivinar. «Dani», dice. «Se están poniendo en fila».",
-     "en": "\"We'll tie you up,\" says Bruno. \"I'll break your arms if you want, with love.\" Noa shakes her head, because you tied Teo up, and she had Marta by the hand. Today, at ten to twelve, your hands are going to open some doors, and nobody can change that, just like you couldn't scratch your nose on the second day. The phone rings. Alma is talking so quietly that you almost have to guess. \"Dani,\" she says. \"They're lining up.\"",
-     "es_voz": "Te atamos, dice Bruno. Te rompo los brazos, si quieres, con cariño. Noa dice que no con la cabeza, porque a Teo lo ataron y a Marta la tenía ella de la mano. Hoy, a las doce menos diez, tus manos van a abrir unas puertas, y no lo puede cambiar nadie, igual que tú no pudiste rascarte la nariz el segundo día. Suena el teléfono. Alma habla tan bajo que casi lo tienes que adivinar. Dani, dice. Se están poniendo en fila.",
-     "en_voz": "\"We'll tie you up,\" says Bruno. \"I'll break your arms if you want, with love.\" Noah shakes her head, because you tied Teo up, and she had Marta by the hand. Today, at ten to twelve, your hands are going to open some doors, and nobody can change that, just like you couldn't scratch your nose on the second day. The phone rings. Alma is talking so quietly that you almost have to guess. \"Danny,\" she says. \"They're lining up.\"",
+     "es": "«Te atamos», dice Bruno. «Y yo me siento encima, si hace falta». Noa dice que no con la cabeza, porque a Teo lo ataron y a Marta la tenía ella de la mano. Hoy, a las doce menos diez, tus manos van a abrir unas puertas, y no lo puede cambiar nadie, igual que tú no pudiste rascarte la nariz el segundo día. Suena el teléfono. Alma habla tan bajo que casi lo tienes que adivinar. «Dani», dice. «Se están poniendo en fila».",
+     "en": "\"We'll tie you up,\" says Bruno. \"And I'll sit on you, if I have to.\" Noa shakes her head, because you tied Teo up, and she had Marta by the hand. Today, at ten to twelve, your hands are going to open some doors, and nobody can change that, just like you couldn't scratch your nose on the second day. The phone rings. Alma is talking so quietly that you almost have to guess. \"Dani,\" she says. \"They're lining up.\"",
+     "es_voz": "Te atamos, dice Bruno. Y yo me siento encima, si hace falta. Noa dice que no con la cabeza, porque a Teo lo ataron y a Marta la tenía ella de la mano. Hoy, a las doce menos diez, tus manos van a abrir unas puertas, y no lo puede cambiar nadie, igual que tú no pudiste rascarte la nariz el segundo día. Suena el teléfono. Alma habla tan bajo que casi lo tienes que adivinar. Dani, dice. Se están poniendo en fila.",
+     "en_voz": "\"We'll tie you up,\" says Bruno. \"And I'll sit on you, if I have to.\" Noah shakes her head, because you tied Teo up, and she had Marta by the hand. Today, at ten to twelve, your hands are going to open some doors, and nobody can change that, just like you couldn't scratch your nose on the second day. The phone rings. Alma is talking so quietly that you almost have to guess. \"Danny,\" she says. \"They're lining up.\"",
      "pausa": 1.0
     },
     {

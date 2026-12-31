@@ -33,7 +33,7 @@ for i, (a, b) in enumerate(zip(es, en)):
         if (i, k) in PAUSA: f['pausa'] = PAUSA[i, k]
         fr.append(f)
     E.append({'id': f'c{i:02d}', 'estilo': 'noche', 'titulo': {'es': te[i], 'en': tn[i]}, 'entrada': ENTRADA.get(i, 2.3), 'salida': SALIDA.get(i, 1.0), 'frases': fr})
-g = {'serie': 'Canal nuevo', 'numero': 105, 'principal': 'es', 'narracion': 'cuento', 'parrafo_entero': True, 'misma_voz': True, 'pausas': {'respiro': .15, 'parrafo': .45, 'acto': .5, 'entrada': .25, 'salida': .6},
+g = {'serie': 'Canal nuevo', 'numero': 105, 'principal': 'es', 'narracion': 'cuento', 'parrafo_entero': True, 'misma_voz': True, 'tono_parejo': {'es': 121, 'en': 126}, 'pausas': {'respiro': .15, 'parrafo': .45, 'acto': .5, 'entrada': .25, 'salida': .6},
      'voces': {'es': {'motor': 'zonos3', 'voz': 'Rodrigo_es_M_1', 'lang': 'es', 'controles': {'mood.valence': .4, 'mood.arousal': .3}, 'headroom': 3}, 'en': {'motor': 'supertonic', 'voz': 'M1', 'lang': 'en', 'velocidad': .95}}, 'escenas': E}
 json.dump(g, open(A + '/guion.json', 'w'), ensure_ascii=False, indent=1)
 print(len(E), 'capítulos', n, 'párrafos', sum(len(f['es'].split()) for e in E for f in e['frases']), 'palabras es', sum(len(f['en'].split()) for e in E for f in e['frases']), 'en')

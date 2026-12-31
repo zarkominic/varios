@@ -394,6 +394,18 @@ def otra_voz(f, l):
         open(c, 'w').write(s)
     return [f"otra voz ({q:.2f}) en «{t[:50]}»" for q, _, t in json.load(open(c)) if q < .55 and len(t.split()) > 2]
 
+def pareja(texto, f, l, ya):
+    """Con «tono_parejo» en el guion (canal nuevo, desde la voz nueva del cine, 31/12/2026): el párrafo entero se vuelve a decir si una oración se dispara
+    de tono, si salta frente a la de al lado o si se oye una sílaba de más («esperando… ando»). Así no hay que retocar ni pegar nada después, como en Atom."""
+    if not g.get('tono_parejo'): return []
+    C = os.path.join(os.path.dirname(os.path.abspath(modelos)), 'hablante'); c = f[:-4] + '.pareja2.json'; r = json.load(open(c)) if os.path.exists(c) else {}
+    for q in ['tono'] + (['letra'] if not ya else []):
+        if q == 'letra' and r['tono']: break      # escribir letra a letra es lo lento: solo si lo demás está bien
+        if q not in r:
+            r[q] = json.loads(subprocess.run([C + '/venv/bin/python', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'medir-toma.py'), q, l, f, f[:-4] + '.whisper2.json', str(g['tono_parejo'][l]), texto],
+                                             check=True, capture_output=True, text=True).stdout); json.dump(r, open(c, 'w'), ensure_ascii=False)
+    return r['tono'] + r.get('letra', [])
+
 def clip_limpio(texto, l, velocidades):
     """El primer clip sin problemas entre las velocidades dadas; si no hay, el que menos tenga."""
     mejor = None
@@ -401,6 +413,7 @@ def clip_limpio(texto, l, velocidades):
         a, f = sintetizar(texto, l, vel)
         p, av = problemas(texto, a, oir(f, l))
         p += [x for x in otra_voz(f, l) for _ in range(3)]   # pesa más que una palabra mal oída
+        p += pareja(texto, f, l, bool(p))
         if mejor is None or len(p) < len(mejor[3]):
             mejor = (a, f, vel, p, av)
         if not p:
@@ -589,7 +602,7 @@ palabras = {l: [] for l in IDIOMAS}
 subtitulos = {l: [] for l in IDIOMAS}
 lineas, informe, t_global = [], [], 0.0
 v0 = {l: VOCES[l].get('velocidad', 1.0) for l in IDIOMAS}
-TOMAS_P = list(range(8 if g.get('misma_voz') else 4))   # tomas de la voz principal lenta antes de quedarse con la menos mala
+TOMAS_P = list(range(16 if g.get('tono_parejo') else 8 if g.get('misma_voz') else 4))   # tomas de la voz principal lenta antes de quedarse con la menos mala
 COMO = {}
 if os.environ.get('COMO'):
     _v = {i['frase']: i['velocidad'] for i in json.load(open(os.environ['COMO'] + '/informe.json')) if i['idioma'] == PRINCIPAL}
@@ -641,7 +654,8 @@ for e in escenas:
             a_o = frase_voz(texto[OTRO], OTRO, [v0[OTRO]])[0]
             r = len(a_o) / SR / d_p
             vel = v0[OTRO] if 0.95 <= r <= 1.05 else float(np.clip(v0[OTRO] * r / (1.03 if r > 1 else 0.98), VEL_MIN, VEL_MAX))
-            a_o, oid_o, vel_o, prob_o, av_o = frase_voz(texto[OTRO], OTRO, [vel, max(VEL_MIN, vel - 0.04), min(VEL_MAX, vel + 0.04)])
+            # con Supertonic la semilla sale de la velocidad: una milésima arriba es otra toma al mismo paso
+            a_o, oid_o, vel_o, prob_o, av_o = frase_voz(texto[OTRO], OTRO, [vel, max(VEL_MIN, vel - 0.04), min(VEL_MAX, vel + 0.04)] + ([round(vel + k * .001, 3) for k in range(1, 13)] if g.get('tono_parejo') else []))
         tempo = 1.0 if ENTERA[OTRO] else float(np.clip(len(a_o) / SR / d_p, LENTO, RAPIDO))
         oidas = {PRINCIPAL: oid_p, OTRO: [(w, s / tempo, x / tempo) for w, s, x in oid_o]}
         a_o = estirar(a_o, tempo)
