@@ -327,7 +327,14 @@ def misma(e, o):
         return True
     return len(e) == len(o) and all(difflib.SequenceMatcher(a=x, b=y).ratio() >= 0.6 for x, y in zip(e, o))
 
-def problemas(texto, a, oidas):
+def suena_es(p):
+    """Cómo suena en español de México, sin espacios: «Noa ya» y «no allá» son el mismo sonido, y «tan bien» y «también»."""
+    s = ''.join(p)
+    for a, b in (('ch', '#'), ('h', ''), ('ll', 'y'), ('v', 'b'), ('nb', 'mb'), ('z', 's'), ('ce', 'se'), ('ci', 'si'), ('qu', 'k'), ('c', 'k'), ('w', 'u')):
+        s = s.replace(a, b)
+    return s
+
+def problemas(texto, a, oidas, l=''):
     """Lo que falla en un clip comparado con su texto: (fallos, avisos), listas de textos legibles."""
     out = []
     esp = [norm(w) for w in texto.replace('-', ' ').split() if norm(w)]
@@ -339,7 +346,7 @@ def problemas(texto, a, oidas):
         e, o = esp[a0:a1], oid[b0:b1]
         if any(re.search(r'\d', x) for x in o):          # cifras: Whisper escribe «12» por «twelve»
             continue
-        if op == 'replace' and misma(e, o):
+        if op == 'replace' and (misma(e, o) or (l == 'es' and g.get('tono_parejo') and suena_es(e) == suena_es(o))):
             continue
         if op == 'insert' and all(x in esp[max(0, a0 - 2):a0 + 2] for x in o):
             out.append(f"repite «{' '.join(o)}»")
@@ -411,7 +418,7 @@ def clip_limpio(texto, l, velocidades):
     mejor = None
     for vel in velocidades:
         a, f = sintetizar(texto, l, vel)
-        p, av = problemas(texto, a, oir(f, l))
+        p, av = problemas(texto, a, oir(f, l), l)
         p += [x for x in otra_voz(f, l) for _ in range(3)]   # pesa más que una palabra mal oída
         p += pareja(texto, f, l, bool(p))
         if mejor is None or len(p) < len(mejor[3]):
