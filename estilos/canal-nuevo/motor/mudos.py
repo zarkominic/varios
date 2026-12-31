@@ -10,9 +10,11 @@ V, B = sys.argv[1], os.path.abspath(sys.argv[2]); S = os.path.abspath('atomo/bui
 M = [q['mudo'] for q in json.load(open('estilos/canal-nuevo/shorts/tramos.json'))[V] if q.get('mudo')]
 if not M: sys.exit('no hace falta: ningún Short de este vídeo tiene «mudo»')
 shutil.rmtree(T, ignore_errors=True); os.makedirs(T)
-for f in ('linea.json', 'musica.wav', 'musica-banda.json', 'efectos.wav', 'subtitulos-es.srt', 'subtitulos-en.srt'): os.symlink(f'{B}/{f}', f'{T}/{f}')
+H = max(b for q in json.load(open('estilos/canal-nuevo/shorts/tramos.json'))[V] for t in ('tramos',) for a, b in q[t]) + 5      # hasta donde llega el último corte: lo de después no hace falta
+for f in ('linea.json', 'musica-banda.json', 'subtitulos-es.srt', 'subtitulos-en.srt'): os.symlink(f'{B}/{f}', f'{T}/{f}')
+for f in ('musica', 'efectos'): n = sf.info(f'{B}/{f}.wav').samplerate; y, _ = sf.read(f'{B}/{f}.wav', stop=int(H * n)); sf.write(f'{T}/{f}.wav', y, n, subtype='PCM_24')
 for l in ('es', 'en'):
-    y, sr = sf.read(f'{B}/voz-{l}.wav')
+    sr = sf.info(f'{B}/voz-{l}.wav').samplerate; y, _ = sf.read(f'{B}/voz-{l}.wav', stop=int(H * sr))
     for m in M:
         for a, b in m.get(l, []): y[int(a * sr):int(b * sr)] = 0
     sf.write(f'{T}/voz-{l}.wav', y, sr, subtype='FLOAT')

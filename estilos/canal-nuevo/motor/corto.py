@@ -15,8 +15,8 @@ AJ = []   # con «1» o «2» en vez de tramos, los de shorts/tramos.json, con s
 if '-' not in TR:
     import json
     q = next(z for z in json.load(open('estilos/canal-nuevo/shorts/tramos.json'))[V] if z['n'] == int(TR)); TR = ','.join(f'{a}-{b}' for a, b in q['tramos']); AJ = q.get('srt_ajustes') or []
-    for k in ('x', 'sin', 'ancho'):
-        if q.get(k) and '--' + k not in sys.argv: sys.argv += ['--' + k, q[k]]
+    for k in ('x', 'sin', 'ancho', 'congela'):
+        if q.get(k) and '--' + k not in sys.argv: sys.argv += ['--' + k, str(q[k])]
 tr = [tuple(map(float, t.split('-'))) for t in TR.split(',')]; dur = sum(b - a for a, b in tr)
 fijas = dict((int(a), int(b)) for a, b in (p.split('=') for p in sys.argv[sys.argv.index('--x') + 1].split(','))) if '--x' in sys.argv else {}
 # --sin k,k: planos con las etiquetas de arriba (DÍA, cuentas) a la vista: el cuadrado empieza por debajo de ellas
@@ -40,6 +40,7 @@ bordes = [0] + sorted(juntas) + [N]; ini, fin = {}, {}
 for a, b in zip(bordes, bordes[1:]):
     salto = lambda i: d[i] > 20 and d[i] > 3 * max(d[min(i + 1, N - 1)], d[min(i + 2, N - 1)], 2)
     ini[a] = max([i - a for i in range(a + 1, a + 9) if salto(i)] or [0]); fin[b] = max([b - i for i in range(b - 8, b) if salto(i)] or [0])
+if '--congela' in sys.argv: fin[N] = int(sys.argv[sys.argv.index('--congela') + 1])      # los últimos n fotogramas, quietos: el plano siguiente no asoma mientras acaba la voz
 print('tapados', ini, fin)
 cortes = [0]
 for i in range(1, N):
