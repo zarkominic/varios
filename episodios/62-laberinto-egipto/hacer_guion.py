@@ -105,7 +105,7 @@ PREVIO = {
 }
 # Los nombres, a prueba de oído con ZONOS3 antes de la locución entera (se rellena con lo que elija el usuario)
 PRONUNCIA = {
-    'en': [('Flinders Petrie', 'Flinders Peetree'), ("Petrie's", "Peetree's"), ('Petrie', 'Peetree'),
+    'en': [('stonecutters', 'stone cutters'), ('Flinders Petrie', 'Flinders Peetree'), ("Petrie's", "Peetree's"), ('Petrie', 'Peetree'),
            ('Amenemhat', 'Ahmen-em-hot')],
     'es': [('Flinders Petrie', 'Flínders Pítri'), ('Petrie', 'Pítri'), ('Louis De Cordier', 'Luí De Cordié'),
            ('De Cordier', 'De Cordié'), ('Hawara', 'Jawára'), ('Amenemhat', 'Amenemját')],
@@ -151,6 +151,8 @@ guion = {
     'narracion': 'cuento',
     # desde el 43, el relato hablado (GUIA-NARRATIVA): cada párrafo de una vez, sin silencios dentro
     'parrafo_entero': True,
+    # 31/12/2026 (el usuario: «Rehaz laberinto»): el párrafo que se dispara de tono, salta, sobra o se corta se vuelve a decir entero
+    'misma_voz': True, 'tono_parejo': {'es': 121, 'en': 126},
     # desde el 45 (el usuario, 21/11/2026, tras el final cortado del 44): «reduce la velocidad a como estaba antes, en
     # ambos idiomas»: inglés a 0,95 y español a su velocidad natural (sin 'ritmo'); las pausas cortas del 44 se quedan
     # desde el 54, la voz española de la G (pausada y retiempada) la pone locutar_frases.py sola por el `numero`; sin 'ritmo'

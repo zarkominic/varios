@@ -11,6 +11,11 @@
  "principal": "en",
  "narracion": "cuento",
  "parrafo_entero": true,
+ "misma_voz": true,
+ "tono_parejo": {
+  "es": 121,
+  "en": 126
+ },
  "pausas": {
   "respiro": 0.15,
   "parrafo": 0.4,
@@ -43,7 +48,7 @@
    "estilo": "pixel",
    "animo": "misterio",
    "golpes": [
-    "campo+3.2"
+    "campo+1.3"
    ],
    "empieza_con": "corte desde la escena anterior",
    "termina_con": "",
@@ -190,7 +195,7 @@
    "estilo": "pixel",
    "animo": "asombro",
    "golpes": [
-    "base+6.0"
+    "base+20.1"
    ],
    "empieza_con": "corte desde la escena anterior",
    "termina_con": "",
@@ -229,7 +234,8 @@
      "marca": "ferreteria",
      "es": "Pero su peor problema era que estaba hecho de piedra muy buena, ya cortada y lista para llevar. Durante siglos, el que necesitaba una columna o un bloque iba por ellos al laberinto, como quien va a la ferretería, y había tanto que sacar que los canteros se quedaron a vivir encima de las ruinas, en esas casitas de ladrillo que los alemanes habían confundido con el laberinto.",
      "en": "But its worst problem was being made of very good stone, already cut and ready to go. For centuries, anyone who needed a column or a block went to the labyrinth for it, the way you'd go to the hardware store, and there was so much to haul away that the stonecutters settled right on top of the ruins, in those little brick houses the Germans had mistaken for the labyrinth.",
-     "visual": "G: el laberinto a medio desmontar: una fila de gente con carretas; un cantero corta y despacha bloques como un ferretero en su mostrador; GAG 4: Atom hace fila con una carretilla, le ponen una columna y sale volando él; pasan los años: el edificio baja, las carretas siguen, y encima de las ruinas se levantan casitas de ladrillo con ropa tendida y humo; la última columna se va por el camino."
+     "visual": "G: el laberinto a medio desmontar: una fila de gente con carretas; un cantero corta y despacha bloques como un ferretero en su mostrador; GAG 4: Atom hace fila con una carretilla, le ponen una columna y sale volando él; pasan los años: el edificio baja, las carretas siguen, y encima de las ruinas se levantan casitas de ladrillo con ropa tendida y humo; la última columna se va por el camino.",
+     "en_voz": "But its worst problem was being made of very good stone, already cut and ready to go. For centuries, anyone who needed a column or a block went to the labyrinth for it, the way you'd go to the hardware store, and there was so much to haul away that the stone cutters settled right on top of the ruins, in those little brick houses the Germans had mistaken for the labyrinth."
     }
    ]
   },
@@ -238,7 +244,7 @@
    "estilo": "pixel",
    "animo": "suspense",
    "golpes": [
-    "vela+11.5"
+    "vela+14.7"
    ],
    "empieza_con": "corte desde la escena anterior",
    "termina_con": "",

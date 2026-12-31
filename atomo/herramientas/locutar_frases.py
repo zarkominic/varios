@@ -627,7 +627,7 @@ for e in escenas:
         if k and f.get('acto'):
             t += ENTRADA_ACTO - pausa_tras(e['frases'][k - 1])
         texto = {l: f.get(f'{l}_voz', f[l]) for l in IDIOMAS}
-        intentos_p = TOMAS_P if VOCES[PRINCIPAL].get('motor') in TOMAS else [v0[PRINCIPAL], v0[PRINCIPAL] - 0.03, v0[PRINCIPAL] + 0.03, v0[PRINCIPAL] + 0.05]
+        intentos_p = TOMAS_P if VOCES[PRINCIPAL].get('motor') in TOMAS else [v0[PRINCIPAL], v0[PRINCIPAL] - 0.03, v0[PRINCIPAL] + 0.03, v0[PRINCIPAL] + 0.05] + ([round(v0[PRINCIPAL] + k * .001, 3) for k in range(1, 15)] if g.get('tono_parejo') else [])
         # COMO=<carpeta de una locución anterior>: la misma toma del idioma principal y su misma duración, para rehacer la
         # voz (p. ej. con SR_VOZ=44100) de un episodio con las escenas ya hechas sin mover ni un fotograma
         if COMO:
@@ -648,7 +648,7 @@ for e in escenas:
             if VOCES[OTRO].get('ritmo_base') == 'igualar' or VOCES[OTRO].get('ritmo') == 'igualar':
                 VOCES[OTRO]['ritmo_base'] = 'igualar'
                 VOCES[OTRO]['ritmo'] = round(float(np.clip(len(texto[OTRO].encode()) / max(1.0, d_p - 0.15), 15.5, 21.0)), 1)
-            a_o, oid_o, vel_o, prob_o, av_o = frase_voz(texto[OTRO], OTRO, [0, 1, 2])
+            a_o, oid_o, vel_o, prob_o, av_o = frase_voz(texto[OTRO], OTRO, list(range(16 if g.get('tono_parejo') else 3)))
         else:
             # El otro idioma: primero a su velocidad; si queda lejos, a la que lo acerca.
             a_o = frase_voz(texto[OTRO], OTRO, [v0[OTRO]])[0]
@@ -699,6 +699,7 @@ def toma_g(texto, ritmo, vel, conocidos, mediana):
     a, f = sintetizar(texto, OTRO, vel, ritmo)
     ws = oir(f, OTRO)
     prob, av = problemas(texto, a, ws)
+    prob += [x for x in otra_voz(f, OTRO) for _ in range(3)]; prob += pareja(texto, f, OTRO, bool(prob))
     tot, por = balance_voz(a, oraciones_de(texto, ws))
     pv = [b for b in por if b is not None]
     return {'a': a, 'oid': [tuple(w) for w in ws], 'clip': os.path.basename(f), 'ritmo': ritmo, 'casilla': casilla(ritmo),
@@ -709,8 +710,9 @@ def toma_g(texto, ritmo, vel, conocidos, mediana):
 def ronda_g(texto, ritmo, conocidos, mediana):
     """Las tomas 0 y 1 de un ritmo, y la 2 si ninguna sale sin fallos nuevos (como la tercera de clip_limpio)."""
     tomas = {v: toma_g(texto, ritmo, v, conocidos, mediana) for v in (0, 1)}
-    if all(m['nuevos'] for m in tomas.values()):
-        tomas[2] = toma_g(texto, ritmo, 2, conocidos, mediana)
+    for v in range(2, 8 if g.get('tono_parejo') else 3):
+        if all(m['nuevos'] for m in tomas.values()):
+            tomas[v] = toma_g(texto, ritmo, v, conocidos, mediana)
     return tomas
 
 def escoger_g(tomas):
