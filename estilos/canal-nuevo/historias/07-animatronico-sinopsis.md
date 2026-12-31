@@ -1,7 +1,7 @@
 # 07 · Peluches («15 noches encerrado dentro de un peluche de feria»), v2, sin aprobar
 El usuario (31/12/2026): «Sí quiero peluches animados pero no los mismos, en una feria y no una pizzería, y como el que los busca y el guardia son parte del plan para atraparte para siempre». (v1, el Buzo y el cambio de cuerpos: descartada.)
 - Se parece a: FNaF (personas dentro de los muñecos); Poppy Playtime (gente convertida en juguetes); «La máscara encantada» de Pesadillas (no se puede quitar) y Clown (2014); Toy Story (que no te vean moverte). No usar: oso, conejo, pollo, zorro, lobo, gato, perro, cerdo, elefante, hipopótamo, rana ni cocodrilo; banda; pizzería; cámaras.
-- Tú: Leo, 19, mapache. Colegas: Iris, 20, jirafa; Tim y Beto, 18, pulpo de dos bocas; Gael, 23, morsa. Lejos: Nora, 20, trabajadora escondida en lo alto de la noria: solo puede ayudarte de espaldas, porque si te mira, te cose.
+- Tú: Nico, 19, mapache. Colegas: Iris, 20, jirafa; Tim y Beto, 18, pulpo de dos bocas; Gael, 23, morsa. Lejos: Nora, 20, trabajadora escondida en lo alto de la noria: solo puede ayudarte de espaldas, porque si te mira, te cose.
 - Norma: cada vez que alguien te ve moverte, el traje da una puntada. Con la boca cosida ya no sales. Entre peluches no cuenta.
 - Cuentas: NOCHE y PUNTADAS. Única frase: «¡Dame un abrazo!».
 - La Cacería: cada noche, clientes con linternas buscan al peluche que se mueve; creen que sois actores.
