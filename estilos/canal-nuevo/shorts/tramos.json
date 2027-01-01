@@ -378,5 +378,49 @@
     }
    ]
   }
+ ],
+ "peluches": [
+  {
+   "n": 1,
+   "tramos": [
+    [
+     0.0,
+     31.3
+    ]
+   ],
+   "porque": "El capítulo 0 entero: encerrado, buscado, colgado de un gancho, y el de al lado que habla. Ya es un Short: peligro en el primer segundo y corte en el susto.",
+   "titulo": "No te muevas: te están contando #Shorts",
+   "titulo_en": "Don't Move. They're Counting #Shorts",
+   "desc": "Llevas siete noches encerrado en este disfraz, y si alguien te ve moverte, la boca se cose un poco más. La historia entera está en el canal. #terror #supervivencia #historias",
+   "desc_en": "Seven nights locked inside this costume, and every time someone sees you move, the mouth sews itself a little more shut. The full story is on the channel. #horror #survival #scarystories"
+  },
+  {
+   "n": 2,
+   "tramos": [
+    [
+     1885.55,
+     1938.15
+    ]
+   ],
+   "porque": "Una sola escena que se entiende sola: la mano que se mueve sin él, y el traje que sale a saludar. Empieza con la mano en el pomo.",
+   "titulo": "Tu mano se ha movido sola #Shorts",
+   "titulo_en": "Your Hand Just Moved by Itself #Shorts",
+   "desc": "Estás escondido, a oscuras, y tu mano izquierda está encima del pomo. No la has movido tú. La historia entera está en el canal. #terror #supervivencia #historias",
+   "desc_en": "You're hiding in the dark, and your left hand is on the doorknob. You didn't move it. The full story is on the channel. #horror #survival #scarystories",
+   "mudo": {
+    "es": [
+     [
+      1937.7,
+      1938.9
+     ]
+    ],
+    "en": [
+     [
+      1938.0,
+      1938.9
+     ]
+    ]
+   }
+  }
  ]
 }
