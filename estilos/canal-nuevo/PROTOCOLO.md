@@ -49,6 +49,8 @@ audio inglés, etc. El audio en inglés puede ser luego de publicado.»
    título y descripción en inglés, y cada Short enlazado al vídeo entero. La pregunta de IA se deja sin contestar.
 3. **Público directamente**, cuando pasa la revisión del paso 6. El audio en inglés se añade después de publicar si no está listo.
 4. **Si sustituye a uno ya subido:** primero se publica y se comprueba el nuevo. Borrar el viejo se pregunta cada vez (no se puede deshacer).
+   Las herramientas: `motor/subir/pasar.py` (aquí) y, en el Mac, `baja.py` y `todo.py <video> privado | publico | subtitulos | audio`. Los
+   subtítulos solo se pueden poner con la pantalla del Mac abierta. Cada orden nueva en el Mac pide un permiso al usuario: pocas y largas.
 5. Se apuntan los enlaces en `shorts/PUBLICADOS.md` y en la ficha, y se le mandan en el chat.
 
 ## Para qué sirve Gemini y para qué no
