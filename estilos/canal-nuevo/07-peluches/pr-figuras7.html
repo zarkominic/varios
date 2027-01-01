@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><title>Peluches: las personas</title><style>@font-face{font-family:Cav;font-weight:700;src:url(../motor/vendor/caveat-latin-700-normal.woff2)}</style><canvas id="c"></canvas><script src="../motor/vendor/rough.js"></script><script src="../motor/motor.js"></script><script src="../motor/figuras.js"></script><script src="../motor/personajes.js"></script><script src="../motor/viejo-bunker.js"></script><script src="../motor/viejo-dia1.js"></script><script src="../motor/mundo.js"></script><script src="../motor/lugares.js"></script><script src="../motor/insertos.js"></script><script src="figuras.js"></script><script src="luz7.js"></script>
+<script>{ // n entero = caso; n.24 = el mismo caso 2,4 s más tarde (para ver el movimiento)
+const fondo=(c='#8d86a4',s='#6d6484')=>{ C.fillStyle=c; C.fillRect(0,0,1920,1080); C.fillStyle=s; C.fillRect(0,960,1920,120) };
+// rejilla: L=[[vista,quien,opciones,rótulo?]…] en f filas
+const rej=(L,nc,s,c)=>{ const D=Pintor('color'), nf=Math.ceil(L.length/nc), h=1080/nf, w=1920/nc; for(let f=0;f<nf;f++){ C.fillStyle=f%2?'#857ea0':(c??'#8d86a4'); C.fillRect(0,f*h,1920,h); C.fillStyle='#645c7c'; C.fillRect(0,(f+1)*h-26*s,1920,26*s) } L.forEach(([v,q,o,t],i)=>{ const bu=typeof o==='object'&&o.busto, x=(i%nc+.5)*w,y=(Math.floor(i/nc)+1)*h-20*s+(bu?72*s:0); if(typeof v==='function')v(D,x,y,s); else (v==='fig'?fig:v==='genE'?genE:gen)(D,q,x,y,s,typeof o==='function'?o():o??{}); D.t(x-(bu?w*.36:0),(Math.floor(i/nc))*h+24,22,t??q,'#1a1420',0,'text-anchor="middle"') }) };
+const tres=(qs,s,o={})=>rej(qs.flatMap(q=>[['gen',q,o],['fig',q,o],['genE',q,o]]),qs.length*3>9?qs.length*3/2:qs.length*3,s);
+const caras=(q,s=2.5)=>{ const A=['normal','sonrie','susto','panico','llora','pena','enfado','cansado','ternura','risa','duda','dormido']; rej(A.flatMap(a=>[['gen',q,{animo:a,busto:1},q+' '+a]]).concat(A.map(a=>['fig',q,{animo:a,busto:1},a])),8,1.6) };
+const noche=()=>{ const g=C.createLinearGradient(0,0,0,700); g.addColorStop(0,'#141a3c'); g.addColorStop(.6,'#33305e'); g.addColorStop(1,'#6a4660'); C.fillStyle=g; C.fillRect(0,0,1920,1080); C.fillStyle='#3a2f48'; C.fillRect(0,560,1920,520) };
+const D0=()=>Pintor('color');
+const Q=window.Q7=[
+ ()=>tres(['nico','iris','tim','beto'],1.5), // 0
+ ()=>tres(['nora','gael','marina','madre'],1.5), // 1
+ ()=>rej([['gen','guardia',{}],['fig','guardia',{}],['genE','guardia',{}],['gen','guardia',{taza:1,linterna:1}],['fig','guardia',{taza:1,linterna:1}],['gen','guardia',{carrete:1,pajita:1}],['gen','guardia',{enhebra:.3}],['gen','guardia',{enhebra:.9}],['fig','guardia',{enhebra:.3}],['fig','guardia',{enhebra:.9}],['gen','guardia',{sentado:66,cajon:1}],['fig','guardia',{...POSE.silla(66),cajon:1}],['genE','guardia',{sentado:66,cajon:1}],['gen','guardia',{sirve:.9}],['fig','guardia',{sirve:.9}],['gen','guardia',{habla:1,botones:1}]],8,1.5), // 2
+ ()=>{ fondo(); const D=D0(); [0,.35,.7,1].forEach((b,i)=>caraGuardia7(D,260+i*470,620,4,{botones:b,habla:i===1})); }, // 3
+ ()=>{ fondo(); const D=D0(),f=tt*6; fig(D,'nico',200+92*1.9,960,1.9,POSE.andar(f)); fig(D,'guardia',200,960,1.9,POSE.delCodo(f)); fig(D,'nora',780+118*1.9,960,1.9,{mira:-1}); fig(D,'guardia',780,960,1.9,{...POSE.secreto(),habla:1}); fig(D,'nico',1200+106*1.9,960,1.9,{mira:-1}); fig(D,'guardia',1200,960,1.9,POSE.cremallera(.8)); fig(D,'iris',1600+92*1.9,960,1.9,{}); fig(D,'guardia',1600,960,1.9,POSE.palmada(.5+.5*sn(6))) }, // 4
+ ()=>caras('nico'),()=>caras('iris'),()=>caras('tim'),()=>caras('nora'),()=>caras('marina'),()=>caras('madre'), // 5–10
+ ()=>rej([['gen','nora',{manta:1}],['fig','nora',{manta:1}],['genE','nora',{manta:1}],['gen','nora',{tapa:1}],['fig','nora',{tapa:1}],['genE','nora',{tapa:1}],['gen','nora',{radio:1,animo:'pena'}],['fig','nora',{radio:1}],['gen','nora',{sentado:66,cajon:1,manta:1,animo:'llora'}],['gen','nora',{sentado:66,cajon:1,tapa:1}],['gen','madre',{abrigo:0}],['fig','madre',{abrigo:0}],['genE','madre',{abrigo:0}],['gen','madre',{abrigo:0,animo:['ternura','llora',.5]}],['fig','nora',{...POSE.silla(66),cajon:1,manta:1}],['gen','gael',{foto:1}]],8,1.5), // 11
+ ()=>rej(['marina','pinguino','prado1','prado2','prado3'].flatMap(q=>[['gen',q,{}],['gen',q,{papel:1}],['fig',q,{papel:1}],['genE',q,{papel:1}]]),10,1.5), // 12
+ ()=>rej(Array.from({length:20},(_,i)=>['gen','pub'+i,{farol:i%2}]).concat([['gen','pubverde',{}],['gen','pubnino',{farol:1}]]),11,1.5), // 13
+ ()=>rej(Array.from({length:11},(_,i)=>['fig','pub'+i,{farol:i%2}]).concat(Array.from({length:11},(_,i)=>['genE','pub'+(i+9),{farol:i%2}])),11,1.5), // 14
+ ()=>rej([[(D,x,y,s)=>puesto7(D,0,x,y,s),'','','0'],[(D,x,y,s)=>puesto7(D,0,x,y,s,{pantalones:1,animo:'susto'}),'','','0 pantalones'],[(D,x,y,s)=>puesto7(D,1,x,y,s,{barre:1}),'','','1 barre'],[(D,x,y,s)=>puesto7(D,1,x,y,s,{barre:1,vista:'fig'}),'','','1 fig'],[(D,x,y,s)=>puesto7(D,2,x,y,s,{cajas:2}),'','','2 cajas'],[(D,x,y,s)=>puesto7(D,2,x,y,s,{cajas:2,vista:'fig',...POSE.andar(tt*6)}),'','','2 fig'],...[3,4,5].flatMap(i=>[[(D,x,y,s)=>puesto7(D,i,x,y,s),'','',''+i],[(D,x,y,s)=>puesto7(D,i,x,y,s,{vista:'fig'}),'','',i+' fig']]),['gen','panadera',{}],['fig','panadera',{}],[(D,x,y,s)=>manga7(D,x,y-60,s,{k:1}),'','','manga7'],[(D,x,y,s)=>manga7(D,x,y-60,s,{k:.5}),'','','manga7 .5']],8,1.5), // 15
+ ()=>{ noche(); filas7(D0(),{n:200,cuenta:1}) }, // 16
+ ()=>{ noche(); filas7(D0(),{n:200,pasillo:{x:960,w:420,k:1},mira:[960,500]}) }, // 17
+ ()=>{ noche(); filas7(D0(),{n:120,y0:640,y1:1060,s0:.8,s1:1.7,brazo:c01(tt/2.4),guardia:1,mira:[960,900]}) }, // 18
+ ()=>{ noche(); const D=D0(); corro7(D,960,820,1200,{parte:'atras',cuenta:1,s:1.1}); gen(D,'guardia',960,850,1.3,{}); corro7(D,960,820,1200,{parte:'delante',s:1.1}) }, // 19
+ ()=>{ noche(); filas7(D0(),{n:60,y0:700,y1:1000,s0:.9,s1:1.6,corre:1}) }, // 20
+ ()=>{ noche(); filas7(D0(),{n:70,y0:720,y1:1040,s0:.9,s1:1.7,sentado:1,mira:[960,300]}) }, // 21
+ ()=>{ noche(); filas7(D0(),{n:80,y0:680,y1:1030,s0:.8,s1:1.7,aplaude:1}) }, // 22
+ ()=>{ negro(()=>filas7(Pintor('color'),{n:60,y0:680,y1:1030,s0:.8,s1:1.7,mojado:1})) }, // 23
+ ()=>{ noche(); filas7(D0(),{n:110,y0:640,y1:1060,s0:.7,s1:1.9,vista:'genE'}) }, // 24
+ ()=>rej(['nico','iris','nora','tim','beto'].map(q=>['gen',q,{sentado:'suelo',manta:q==='iris'?1:0,hilo:1,animo:q==='nora'?'llora':'ternura',sucio:.4,desp:1},q+' suelo']).concat(['nico','iris','nora','tim','beto'].map(q=>['fig',q,{...POSE.abrazaRodillas(),hilo:1,marcas:1},q])),5,1.6), // 25
+ ()=>{ C.save(); C.scale(3.2,3.2); C.translate(-660,-610); V=[660,610,600,337]; noche(); filas7(D0(),{n:200,cuenta:1}); C.restore() }, // 26 acercado a 600
+ ()=>{ fondo(); const D=D0(); gen(D,'guardia',260,1500,4.6,{enhebra:.3}); gen(D,'guardia',760,1500,4.6,{enhebra:.95}); fig(D,'guardia',1160,1500,4.6,{enhebra:.3}); fig(D,'guardia',1620,1500,4.6,{botones:1,taza:1}) }, // 27 de cerca
+ ()=>{ fondo(); const D=D0(); gen(D,'guardia',260,1400,4.2,{sirve:.9}); fig(D,'guardia',760,1400,4.2,{sirve:.9}); gen(D,'gael',1260,1400,4.2,{}); gen(D,'marina',1680,1400,4.2,{papel:1,animo:'ternura',desp:1}) }, // 28
+];
+window.CASOS=Q; window.FIN=Q.length; window.pinta1=n=>{ const i=Math.floor(n+1e-6); tt=1.3+(n-i)*10; _id=0; C.setTransform(1,0,0,1,0,0); C.globalAlpha=1; C.scale(LIENZO.width/1920,LIENZO.width/1920); V=[0,0,1920,1080]; Q[i]() };
+document.fonts.load('700 60px Cav').then(()=>{document.title='listo'}); }</script>

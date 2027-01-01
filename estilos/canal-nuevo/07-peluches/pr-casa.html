@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><title>Peluches: lo de fuera</title><style>@font-face{font-family:Cav;font-weight:700;src:url(../motor/vendor/caveat-latin-700-normal.woff2)}</style><canvas id="c"></canvas><script src="../motor/vendor/rough.js"></script><script src="../motor/motor.js"></script><script src="../motor/figuras.js"></script><script src="../motor/personajes.js"></script><script src="../motor/viejo-bunker.js"></script><script src="../motor/viejo-dia1.js"></script><script src="../motor/mundo.js"></script><script src="../motor/lugares.js"></script><script src="../motor/insertos.js"></script><script src="figuras.js"></script><script src="luz7.js"></script><script src="casa.js"></script>
+<script>{ // n entero = caso; n.24 = el mismo 2,4 s más tarde. Lugares con la gente del guion, para copiar posiciones
+const con=(v,fn)=>{ const k=1920/v[2]; C.save(); C.scale(k,k); C.translate(-v[0],-v[1]); V=[v[0],v[1],v[2],v[2]*9/16]; fn(); C.restore(); V=[0,0,1920,1080] };
+const P=POSE, cinco=D=>{ gen(D,'iris',560,930,1.75,{sentado:'suelo',animo:'sonrie',mx:.7}); gen(D,'nora',790,965,1.75,{sentado:'suelo',manta:1,animo:'ternura',mx:.8}); gen(D,'nico',1000,985,1.8,{sentado:'suelo',animo:'risa',mx:-.8,desp:1}); gen(D,'tim',1200,955,1.75,{sentado:'suelo',animo:'sonrie',mx:-.5,desp:1}); gen(D,'beto',1390,935,1.75,{sentado:'suelo',animo:'cansado',mx:-.5,desp:1}) };
+const exc=D=>{ gen(D,'marina',300,800,1.15,{papel:1,animo:'ternura',mx:.5}); gen(D,'pinguino',170,830,1.2,{papel:1,animo:'duda'}); gen(D,'prado1',1560,800,1.15,{papel:1,animo:'cansado'}); gen(D,'prado2',1700,830,1.2,{papel:1,animo:'sonrie',mx:-.5}); genE(D,'prado3',1120,735,1,{papel:1}) };
+const Q=window.Q7=[
+ ()=>cocina7(), // 0
+ ()=>cocina7({gente:D=>{ const N={...P.silla(66),animo:'cansado'}; fig(D,'nico',716,1004,2.33,N); const M={abrigo:0,animo:['ternura','llora',.25],m2:aMano('madre',560,1012,2.33,690+sn(1.6)*8,400),my:.3}; fig(D,'madre',560,1012,2.33,M); },hilo:1}), // 1
+ ()=>cocina7({olla:{tapa:0},gente:D=>{ genE(D,'madre',1090,850,2.15,{abrigo:0}); fig(D,'nico',716,1004,2.33,{...P.silla(66),animo:'susto'}) },sombrero:1,hilo:1,sopa:.4}), // 2
+ ()=>cocina7({cam:'mesa',gente:D=>{ gen(D,'madre',590,1270,3.9,{abrigo:0,animo:'ternura',agua:.9,mx:.8,my:.4}); gen(D,'nico',960,1420,3.9,{sentado:66,busto:1,animo:'duda',desp:1}) },hilo:1}), // 3
+ ()=>cocina7({cam:'pasillo',hilo:1,sopa:.5,sombrero:1}), // 4
+ ()=>pasillo7({sombrero:1}), // 5
+ ()=>pasillo7({abre:.15,sombrero:1}), // 6
+ ()=>cuarto7({sombrero:1}), // 7
+ ()=>cuarto7({cam:'cama',sombrero:1}), // 8
+ ()=>prado7({de:'dia'}), // 9
+ ()=>prado7({de:'noche'}), // 10
+ ()=>prado7({de:'amanecer'}), // 11
+ ()=>prado7({de:'amanecer',gente:D=>{ exc(D); cinco(D) }}), // 12
+ ()=>prado7({de:'amanecer',by:850,bs:1.9,bx:880,vuelta:1}), // 13
+ ()=>carretera7({noche:1,lleva:{quien:'pubverde',que:'burro',x:900,y:985,s:2,f:tt*5}}), // 14
+ ()=>carretera7({noche:1,cam:'fondo',gente:D=>genE(D,'pubverde',1040,760,.9,{})}), // 15
+ ()=>carretera7({amanecer:1,gente:D=>{ gen(D,'iris',520,985,2,{animo:'sonrie',mx:.6}); gen(D,'nora',740,990,2,{animo:'ternura',mx:.7,manta:1}); gen(D,'nico',960,995,2,{animo:'sonrie',mx:-.5,desp:1}); gen(D,'tim',1180,990,2,{animo:'sonrie',mx:-.6}); gen(D,'beto',1400,985,2,{animo:'sonrie',mx:-.6}) }}), // 16
+ ()=>carretera7({amanecer:1,cam:'fondo',gente:D=>genE(D,'nico',980,790,1.1,{})}), // 17
+ ()=>barrio7({gente:D=>fig(D,'nico',500,940,2,P.andar(tt*5))}), // 18
+ ()=>con([960,-60,1920],()=>barrio7({mira:1,gente:D=>fig(D,'nico',1700,940,2,{...P.andar(1.2),mx:-.6,animo:'susto'})})), // 19
+ ()=>con([2000,-60,1920],()=>barrio7()), // 20
+ ()=>barrio7({cam:'puerta'}), // 21
+ ()=>barrio7({cam:'puerta',abre:1,gente:D=>abrazo7(D,'nico','madre',950,826,2.1,{a:{desp:1,animo:'pena'},b:{abrigo:0}})}), // 22
+ ()=>panaderia7({gente:D=>genE(D,'nico',800,960,2.2,{zapas:1})}), // 23
+ ()=>panaderia7(), // 24
+ ()=>con([1260,300,600],()=>cocina7()), // 25
+ ()=>con([250,180,620],()=>cocina7()), // 26
+ ()=>con([1150,540,640],()=>prado7({de:'amanecer'})), // 27
+ ()=>con([2000,300,700],()=>barrio7()), // 28
+ ()=>con([360,200,600],()=>panaderia7()), // 29
+ ()=>negro(()=>cocina7({luz:'negro'}),{foco:[900,500,600]}), // 30
+ ()=>porBoca(()=>prado7({de:'noche'}),12), // 31
+ ()=>con([560,300,700],()=>prado7({de:'dia'})), // 32
+ ()=>con([1250,320,640],()=>cocina7({abre:.66})), // 33
+ ()=>con([420,230,900],()=>cocina7({gente:D=>{ fig(D,'nico',716,1004,2.33,{...P.silla(66),animo:'pena'}); fig(D,'madre',560,1012,2.33,{abrigo:0,animo:'ternura',agua:.9,m2:aMano('madre',560,1012,2.33,690+sn(1.6)*8,400)}) }})), // 34
+ ()=>con([960,40,620],()=>barrio7({mira:tt>2?1:0})), // 35
+ ()=>con([420,420,1100],()=>prado7({de:'amanecer',gente:D=>{ exc(D); cinco(D) }})), // 36
+ ()=>con([1000,250,760],()=>cuarto7({cam:'cama'})), // 37
+ ()=>pasillo7({luz:'encendida',gente:D=>genE(D,'nico',700,1000,2.3,{})}), // 38
+ ()=>cocina7({luz:'noche'}), // 39
+ ()=>carretera7({noche:1,lleva:{quien:'madre',que:'morsa',x:960,f:tt*5,animo:'ternura'}}), // 40
+];
+window.CASOS=Q; window.FIN=Q.length; window.pinta1=n=>{ const i=Math.floor(n+1e-6); tt=1.3+(n-i)*10; _id=0; C.setTransform(1,0,0,1,0,0); C.globalAlpha=1; C.scale(LIENZO.width/1920,LIENZO.width/1920); V=[0,0,1920,1080]; Q[i]() };
+document.fonts.load('700 60px Cav').then(()=>{document.title='listo'}); }</script>
