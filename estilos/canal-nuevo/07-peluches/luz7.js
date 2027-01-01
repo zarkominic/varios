@@ -27,12 +27,14 @@ window.luzFeria=(k=1,o={})=>{ const x=o.x??V[0]+V[2]/2,y=o.y??V[1]+V[3]*.5,r=o.r
 window.luna7=()=>{ tinte('#7f8cc8',.86) };
 // la boca del mapache por dentro
 window.porBoca=(fn,n=0,o={})=>{ fn(); const [x,y,w,h]=V,s=w/1920,cx=x+w/2,cy=y+h/2; C.save(); C.translate(cx+(o.tiembla?(Math.sin(tt*41)+Math.sin(tt*57))*4*o.tiembla*s:0),cy+(o.resp===0?0:Math.sin(tt*1.9)*6*s)); C.scale(s,s);
-  const A=o.abre??1,W=890,H=(470-4.2*n)*A+6, b=`M${-W} -40Q-520 ${-H} 0 ${-H}Q520 ${-H} ${W} -40Q560 ${H} 0 ${H}Q-560 ${H} ${-W} -40z`;
-  const ySup=u=>-H+(H-40)*Math.pow(Math.abs(u),2.3), yInf=u=>H-(H+40)*Math.pow(Math.abs(u),2.3), D=Pintor('color');
+  const A=o.abre??1,W=890, N=n+(o.ultima!=null&&o.ultima<1?-1+o.ultima:0), fl=o.floja??0, D=Pintor('color');
+  // abierta por el centro; donde ya está cosida, la tela se junta. e = hasta dónde queda abierto
+  const e=Math.max(.02,.97-N*.0242), E=e+.07, base=Math.max(0,1-N/40), f=u=>{ const au=Math.abs(u), cos=Math.pow(Math.max(0,1-u*u),.6)*(62+260*fl)*A, ab=au<E?Math.pow(1-(au/E)**2,.62)*478*(.3+.7*Math.pow(base,.55))*A:0; return Math.hypot(cos,ab)*(1-.09*(N>0?1:0))+(au>.995?0:5) };
+  const ySup=u=>-f(u), yInf=u=>f(u); let b=''; for(let i=0;i<=80;i++){ const u=-1+i/40; b+=(i?'L':'M')+(u*W).toFixed(1)+' '+ySup(u).toFixed(1) } for(let i=80;i>=0;i--){ const u=-1+i/40; b+='L'+(u*W).toFixed(1)+' '+yInf(u).toFixed(1) } b+='z';
   const marco=new Path2D(`M-1300 -900H1300V900H-1300z`); marco.addPath(new Path2D(b)); C.fillStyle='#08050a'; C.fill(marco,'evenodd'); C.strokeStyle='#241a22'; C.lineWidth=26; C.stroke(new Path2D(b)); C.strokeStyle='#08050a'; C.lineWidth=9; C.stroke(new Path2D(b));
   const fib=rnd(3); C.strokeStyle='#33262f'; C.lineWidth=3; C.beginPath(); for(let i=0;i<90;i++){ const u=fib()*1.9-.95,z=fib()>.5,yy=z?ySup(u):yInf(u); C.moveTo(u*W,yy+(z?-8:8)); C.lineTo(u*W+fib()*18-9,yy+(z?14:-14)) } C.stroke();
-  if(A>.3)for(let i=0;i<9;i++){ const u=-.8+i*.2, t=92*(1-.45*Math.abs(u))*Math.min(1,H/300); for(const z of [1,-1]){ const yy=z>0?ySup(u):yInf(u), X=u*W+(z>0?0:60); if(Math.abs(X)>W*.84)continue; D.v(`M${X-44} ${yy-z*16}L${X+4} ${yy+z*t}L${X+46} ${yy-z*16}z`,'#453a40',6,6,5) } }
+  if(A>.3)for(const z of [1,-1])for(let i=0;i<8;i++){ const u=-.7+i*.2-(z<0?.1:0), t=84*(1-.5*u*u)*c01((e+.02-Math.abs(u))/.12); if(t<12||Math.abs(u)>.72)continue; const q=u=>z>0?ySup(u):yInf(u), x0=(u-.052)*W,x1=(u+.052)*W; D.v(`M${x0} ${q(u-.052)-z*12}L${u*W+5} ${q(u)+z*t}L${x1} ${q(u+.052)-z*12}z`,'#51454b',6,6,5) }
   // las puntadas: 40 agujeros, veinte por lado, de la comisura al centro
-  const N=n+(o.ultima!=null&&o.ultima<1?-1+o.ultima:0), fl=o.floja??0; for(let i=0;i<Math.ceil(N);i++){ const k=Math.min(1,N-i),z=i%2?1:-1,u=z*(.965-Math.floor(i/2)*.0483),X=u*W,a=ySup(u)-20,c=yInf(u)+20; D.k(X-5,a-4,7,7,'#000'); D.k(X+7,c+4,7,7,'#000'); const m=fl*(24+((i*37)%19)); D.l(`M${X-5} ${a-4}Q${X+z*m} ${(a+c)/2+m} ${X-5+12*k} ${a-4+(c-a+8)*k}`,13,'#3d0a10'); D.l(`M${X-5} ${a-4}Q${X+z*m} ${(a+c)/2+m} ${X-5+12*k} ${a-4+(c-a+8)*k}`,8,'#c8202c') }
+  for(let i=0;i<Math.ceil(N);i++){ const k=Math.min(1,N-i),z=i%2?1:-1,u=z*(.965-Math.floor(i/2)*.0483),X=u*W,a=ySup(u)-26,c=yInf(u)+26; D.k(X-5,a-4,7,7,'#000'); D.k(X+7,c+4,7,7,'#000'); const m=fl*(24+((i*37)%19)); D.l(`M${X-5} ${a-4}Q${X+z*m} ${(a+c)/2+m} ${X-5+12*k} ${a-4+(c-a+8)*k}`,13,'#3d0a10'); D.l(`M${X-5} ${a-4}Q${X+z*m} ${(a+c)/2+m} ${X-5+12*k} ${a-4+(c-a+8)*k}`,8,'#c8202c') }
   C.restore() };
 }

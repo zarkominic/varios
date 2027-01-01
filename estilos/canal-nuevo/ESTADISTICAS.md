@@ -63,3 +63,20 @@ Son los que salen en la búsqueda, es decir, los que funcionaron: los que fracas
 ## 31/12/2026, 6:55 (hora de Studio): vuelven las miniaturas dibujadas aquí
 
 Se cambiaron las cuatro publicadas, en español y en inglés (búnker 1, zombis, aliens, búnker 2), por las de cerca de `miniaturas/finales/`. Punto de partida para comparar, con las de Gemini: CTR búnker 1,1 %, zombis 2,3 %, aliens 1,4 %, búnker 2 1,2 %. Las pruebas A/B de títulos de zombis, aliens y búnker 2 siguen en marcha: su resultado mezcla dos miniaturas. Mirar hacia el 7/01/2027.
+
+## 1/01/2027, 11:10 (hora de Studio): una lectura al día siguiente del cambio
+
+Canal, 28 días: 3.700 visualizaciones, 94,5 h, 17 suscriptores (+13); últimas 48 h, 9.169 (Studio suma con retraso: los Shorts nuevos aún no están en los 28 días).
+
+| Vídeo | Veces enseñada | Pinchan de cada 100 | Visualizaciones | Tiempo medio | Siguen a los 30 s |
+|---|---|---|---|---|---|
+| Búnker 1 | 18.900 | 1,0 | 406 | 8:32 (21 %) | 64,6 % |
+| Zombis | 6.600 | 1,8 | 267 | 6:58 (16 %) | 64,5 % |
+| Aliens | 1.700 | 1,5 | 114 | 9:44 (20 %) | 58,3 % |
+| Búnker 2 | 1.100 | 1,3 | 46 | 5:52 (14 %) | – |
+| Cine (6 h) | 219 | 2,3 | 9 | 16:19 | – |
+
+Shorts (≈ 8.742 en total): pan 1.277, norma 1.230, maleta 1.228, perro 1.180, pared 1.121, gotear 945, director 827, golpes 449, pantalla 349 y luz 136 (estos dos, recién subidos). Se queda a verlos el 32,8 %; el 67,2 % pasa de largo.
+Televisión 49,8 % de las horas, móvil 33,3 %. Hombres 89,9 %; 13–17 años 41 %, 25–34 59 % (muestra pequeña). Sugeridos 54 %, inicio 27 %. Prueba de título de los zombis: 52,2 / 47,8.
+
+**Lectura:** el tapón sigue siendo la miniatura, pero aún no se puede juzgar el cambio del 31/12 (un día). Los Shorts dan casi todas las visualizaciones y pocas horas; dos de cada tres personas pasan de largo: el primer segundo tiene que enseñar el peligro. Próxima lectura: hacia el 7/01/2027, sin tocar miniaturas hasta entonces.
