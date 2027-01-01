@@ -25,6 +25,8 @@ if que == 'tono':
     for n in range(12, len(v) - 19):
         if v[n] > r - 18 and v[n + 3] < r - 48 and np.median(v[n - 8:n + 1]) > r - 24 and v[n + 3:n + 19].max() < r - 44:
             out += [f'acaba en seco a los {n * .005:.1f} s: «{" ".join([q[0] for q in P if q[1] <= n * .005 + .03][-3:])}»'] * 3
+    # y el párrafo se tiene que haber apagado al acabar el clip: en 395 tomas de dos idiomas, las buenas acaban 29 dB o más por debajo de la voz y las cortadas, 18 o menos (01/01/2027)
+    if (fin := np.median(v[len(y) // 80 - 4:len(y) // 80]) - r) > -24 and not any('en seco' in o for o in out): out += [f'acaba en seco, el clip termina con la voz puesta ({fin:+.0f} dB)'] * 3
     def malo(d, tope, t_): out.extend([t_] * int(np.ceil(d - tope)) if d > tope else [])
     # la entonación: una afirmación que acaba subiendo suena a pregunta, y una frase de más de 2 s casi sin moverse, a leída (Atom, p2–p98: es −6,9 a +1,6 y 3,9 de recorrido; en −12 a +5 y 7,4)
     for i, j, q in O:
