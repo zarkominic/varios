@@ -27,6 +27,6 @@ def sube(k,t,d,mini=None,tags=None,vis='PRIVATE',tope=900):
     return v
 if __name__=='__main__':      # python3 sube.py <video>: el largo y sus dos Shorts, en privado
     k=sys.argv[1]; print(nueva(CAN+'upload')); time.sleep(12); m=M['video']
-    print(sube(k,m['t'],m['d'],m['mini'],m['tags'],tope=1500))
+    print(sube(k,m['t'],m['d'],m['mini'],m['tags'],tope=6000))
     for s in M['m']: print(sube(s['k'],s['t'],s['d']))
-    print('FIN SUBE')
+    print('FIN SUBE',flush=True)
