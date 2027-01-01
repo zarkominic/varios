@@ -16,6 +16,15 @@ Comprobar, desde `../motor`: `HISTORIA=08-nieve node vista.mjs --planos x NN`, `
 - **La cabaña encoge:** 10 pasos (1–6) · 8 (7–10) · 5 (11–14) · sentado (15–17) · tumbado (18–20). Cada cambio, en un corte, y se nota en el techo y en las cabezas.
 - **La cara de Lucas cada 3 o 4 planos.** Él es «TÚ»: muchas veces se ve lo que él ve, desde el suelo, con su manga o su bufanda en el borde del cuadro.
 
+## Avisos de quien dibujó
+- **Cara de miedo:** `panico` pone gotas de sudor: solo para Lucas. Los demás (ni frío ni calor), `susto`.
+- **Gorro de Irene:** en el 18 y el 19 Lucas está tumbado y se le ha caído al lado (así están `frenteC8`, `trenzaC8`, `mejillaC8`): que se vea cerca de la cabeza, en los dos capítulos, y que se lo ponga en el 20 antes del nudo (`nudoC8` ya lo lleva).
+- **Irene** lleva guantes claros; sin guante (mano morena) en el pellizco del 13, el «no» tachado del 15 y la mano transparente del 16. **El micro** del 16 (`labios:1`) es el de mano, con cable: en los planos generales de ese rato, que lo tenga en la mano.
+- **Ladera y hospital de día** son muy claros (140–190): tras un plano oscuro, entrar con un fundido corto o por el gris.
+- Se llama siempre a `cabana8` con `verdad` (ella pasa a `funde8`/`hueco8`). `hunde:1` en `sentado`, solo de paso. En el 17, que se vea el volante antes de que Mateo se siente. `corte8` con `alud`, corto y en movimiento. En `carretera8('figura')`, `giro` ≤ 1 s y cortar a `furgo8`. `hospital8('dia')`: la bufanda de la manta pide un plano más cerca. `puesto8` y `pasillo`, con cámara en movimiento.
+- Los cuadros de `cabana8`/`hueco8` cuestan de 40 a 140 ms, y el primero de cada cámara y tamaño, más: no cambiar `pasos` en directo.
+- **Tiempos provisionales:** `datos.js` va por letras hasta que esté la voz; todo colgado de `en(p,'…')`, y nada a segundos fijos desde el principio del capítulo.
+
 ## Lo que se mantiene
 - **Terror con humor seco, y cariño por los seis.** Nada de sangre ni cuerpos, nada morboso. Los amigos se van con dignidad. El plano se queda medio segundo más de lo cómodo.
 - **Ada:** siempre gotea, junto a la puerta, con su charquito; no deja huella en nada; solo toca a Lucas y a la boca de Mateo (3). Nunca con cara de mala: miedo y ternura. El narrador la nombra en el 2 y en el 19; en medio es «la chica del suéter»: **ningún rótulo con su nombre** ni su nombre en la pared.
