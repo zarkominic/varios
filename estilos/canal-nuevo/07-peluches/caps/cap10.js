@@ -29,7 +29,7 @@ capitulo(10, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(1,'y aunque no',-.05); Q(t,()=>CA({notas:.25,gente:D=>genE(D,'nora',560,1010,2.33,{manta:1,incl:sn(1)*2})}),[260,180,760],[300,210,660],[.7,'roce',{dur:.4,g:.5}]) }
   { const t=en(1,'a los demás',-.05); Q(t,()=>B(28,()=>noria7({...E,cam:'vacia',nora:'vacia',gente:D=>c10_VN(D,{radio:1,habla:1,mx:.9,animo:'normal',gira:5})})),[560,400,780],[620,440,660],[.3,'radio',{dur:1,g:.5}]) }
   { const t=en(1,'La segunda noche',-.05); Q(t,u=>caseta7({...N2,cuelgan:['iris',null,'gael','pulpo'],gente:D=>{ c10_som(D,1010,1146,1.6); traje7(D,'nico',1010,1146,1.6,{punt:5,gira:-.25,ojos:{mx:-1,my:-.1}}); const k=sv2(u/.9),x=li(640,796,k); c10_som(D,x,1150,1.62); fig(D,'guardia',x,1150,1.62,k<1?{...POSE.andar(u*6),carrete:1}:{...POSE.secreto(),habla:1,carrete:1}) }}),[360,300,1300],[560,520,900],[.3,'pasos',{dur:.6,g:.5}],[1.5,'respira',{dur:.6,g:.55}]) }
-  { const t=en(1,'y a los cinco',-.05), z=en(1,'derecho',-.05); Q(t,u=>c10_recto(E,[2500,2130],[1990,2350],c01(u/(z-t+.1))),[1420,1500,1800],[1340,1620,1560],[.1,'tararea',{dur:1.8,lejos:.8}],[.3,'raya',{dur:1,g:.4}]);
+  { const t=en(1,'y a los cinco',-.05), z=en(1,'derecho',-.05); Q(t,u=>c10_recto(E,[2470,1850],[1985,2240],c01(u/(z-t+.1))),[1420,1340,1800],[1360,1480,1500],[.1,'tararea',{dur:1.8,lejos:.8}],[.3,'raya',{dur:1,g:.4}]);
     Q(z,u=>tiovivo7({...N2,luz:'feria',gente:D=>{ const x=1560-u*120; c10_som(D,x,1010,1.05); cazador7(D,x,1010,1.05,{pose:'anda',mira:-1,f:u*120/(paso7('cazador')*1.05)}) }}),[520,240,1400],[640,330,1160],[.05,'tararea',{dur:1.4,lejos:.3}],[.5,'blando',{g:.5}]) }
   { const t=en(1,'La quinta',-.05); Q(t,()=>c10_tunel(N5),[130,80,1620],[230,170,1360],[.5,'roce',{dur:.3,g:.4}],[1.1,'respira',{dur:.4,g:.45}]) }
   { const t=en(1,'y al rato',-.05); Q(t,(u,k)=>tunel7({...N5,luz:'feria',cam:'via',salida:sv2(u/.9),cortina:.9}),[300,170,1320],[520,300,880],[.25,'boom',{g:.45}],[.6,'tararea',{dur:1.5,lejos:.5}]) }
@@ -49,8 +49,8 @@ capitulo(10, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   const SE=(o={})=>({sentado:D=>fig(D,'guardia',1052,896,.56,{mira:-1,...o})});
   { const t=en(2,'y dentro ves',-.05); Q(t,()=>B(28,()=>REN({lona:1,...SE({sirve:.1})})),[400,490,1100],[540,570,820],[.6,'latido',{n:1,g:.7}]) }
   { const t=en(2,'A un lado',-.05); Q(t,()=>CAR({cazo:{cab:sn(.8)*3}}),[260,90,1300],[340,160,660],[.4,'zumbido',{dur:1.3,g:.3}],[1.1,'crujido',{dur:.3,g:.4}],[2.3,'tararea',{dur:1.3,lejos:.4}]) }
-  { const t=en(2,'y al otro lado',-.05), z=en(2,'sirviendo',-.35); Q(t,u=>CAR({aguja:0,gente:D=>GU(D,{sirve:.5*sv2((u-.3)/1.2)})}),[180,60,1640],[420,170,1240],[.3,'metal',{g:.35}]);
-    Q(z,u=>CAR({aguja:0,gente:D=>GU(D,{sirve:.5+.5*sv2(u/.7)})}),[860,340,880],[920,390,760],[.3,'agua',{dur:.9,g:.45}]) }
+  { const t=en(2,'y al otro lado',-.05), z=en(2,'sirviendo',-.35); Q(t,u=>CAR({aguja:0,gente:D=>GU(D,{sirve:.5*sv2((u-.3)/1.2)},1322)}),[180,60,1640],[420,170,1240],[.3,'metal',{g:.35}]);
+    Q(z,u=>CAR({aguja:0,gente:D=>GU(D,{sirve:.5+.5*sv2(u/.7)},1322)}),[860,340,880],[920,390,760],[.3,'agua',{dur:.9,g:.45}]) }
 
   // ── p3 · a la primera, sin abrir los suyos
   { const t=ini(3,-.1); Q(t,()=>c10_asoma(E,1,1),[200,100,1560],[330,200,1260],[.4,'latido',{n:2,g:.7}],[1.7,'masca',{g:.25}]) }
@@ -81,7 +81,7 @@ const c10_busca=(D,u)=>{ const k=sv2((u-.8)*2); c10_som(D,960,1040,2.2); traje7(
 // la muñeca de cerca: la garra saca la etiqueta cosida por dentro
 const c10_muneca=(E,k)=>{ caseta7({...E,cam:'gancho',cuelgan:[null],gente:D=>{ const s=4.3; traje7(D,'nico',960,1660,s,{punt:28,ojos:{my:.9,mx:.1},mano:[-58,-196+sn(1.6)],mano2:[20,-176],delante1:1,delante2:1}); const x=960+li(-6,-44,k), y=li(905,842,k); D.g(`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(li(-38,-9,k)+sn(1.4)*1.2).toFixed(1)})`,()=>{ D.v('M-92 -44H92V44H-92z','#e8dcc4',6,7,6); D.l('M-80 -33H80V33H-80z',2.6,'#a8987c'); D.l('M92 -44l20 -10M92 44l18 12M92 0h22',5,'#c8202c'); D.l('M-56 -8q14 -14 24 0t24 0t24 0M-50 14h96',4,'#a84a50') }) }}) };
 // Nora raya la pared con el cepillo
-const c10_raya=(D,k)=>{ const s=2.33,y=1010,w=li(0,330,k),X=880+w,Y=650+Math.sin(tt*17)*13,x=X-215, o={tor:9,cab:5,p1:[-14,0,0],p2:[20,0,0],m2:[34,-130],m1:aMano('nora',x,y,s,X-30,Y+14,1),mano1:'puno',animo:'enfado',mx:.5,my:.1}; D.clip(`M860 560H${X+4}V740H860z`,()=>D.t(880,676,78,'N2 · tiovivo','#e6d8c8')); c10_som(D,x,y,s); fig(D,'nora',x,y,s,o); D.g(`translate(${X} ${Y}) rotate(20) scale(1.25)`,()=>{ D.v(rr(-92,-9,80,18,7),'#8a6a4a',5,4,3); D.v(rr(-26,-24,24,48,4),'#5b6a72',5,3,3); for(let j=0;j<5;j++)D.l(`M-2 ${-18+j*9}h17`,4,'#d8c8a0') }); fig(D,'nora',x,y,s,{...o,soloBrazo:1}) };
+const c10_raya=(D,k)=>{ const s=2.33,y=1010,w=li(30,330,k),X=880+w,Y=650+Math.sin(tt*17)*13,x=X+225, o={mira:-1,tor:9,cab:5,p1:[-14,0,0],p2:[20,0,0],m2:[34,-130],m1:aMano('nora',x,y,s,X+30,Y+14,-1),mano1:'puno',animo:'enfado',mx:.5,my:.1}; D.clip(`M860 560H${X-4}V740H860z`,()=>D.t(880,676,78,'N2 · tiovivo','#e6d8c8')); c10_som(D,x,y,s); fig(D,'nora',x,y,s,o); D.g(`translate(${X} ${Y}) scale(-1.25 1.25) rotate(20)`,()=>{ D.v(rr(-92,-9,80,18,7),'#8a6a4a',5,4,3); D.v(rr(-26,-24,24,48,4),'#5b6a72',5,3,3); for(let j=0;j<5;j++)D.l(`M-2 ${-18+j*9}h17`,4,'#d8c8a0') }); fig(D,'nora',x,y,s,{...o,soloBrazo:1}) };
 // la feria de noche, y una línea recta
 const c10_recto=(E,a,b,k)=>arriba7({...E,luz:'feria',caz:[li(a[0],b[0],k),li(a[1],b[1],k)],gente7:[[2440,2080,2],[2560,2200,5],[2450,2500,8],[2600,2520,13],[2390,1900,3],[2630,1960,4]],post:()=>{ C.save(); C.lineWidth=V[2]/170; C.lineCap='round'; C.strokeStyle='#c8202c'; C.setLineDash([30,26]); C.beginPath(); C.moveTo(a[0],a[1]+26); C.lineTo(li(a[0],b[0],k),li(a[1],b[1],k)+26); C.stroke(); C.restore() }});
 // el Guardia, de espaldas y grande, señala el túnel; los cinco miran adonde señala
@@ -91,7 +91,7 @@ const c10_susurro=(E,u)=>calle7({...E,luz:'media',cam:'lado',gente:D=>{ const x=
 // desde la noria: todo apagado, menos la carpa pequeña
 const c10_luz=E=>arriba7({...E,luz:'luna',gente7:0,post:D=>{ const q=.7+.3*sn(1.6); halo(3700,2230,330,'255,170,80',.6*q); D.brillo('M3688 2160L3676 2306H3724L3712 2160z','#ffc878',.85) }});
 // Nico, de espaldas, con el ojo en la rendija (k 0 aparta · 1 pegado)
-const c10_asoma=(E,k,lona=0)=>caseta7({...E,cam:'rendija',lona,sentado:D=>fig(D,'guardia',1052,896,.56,{mira:-1}),gente:D=>{ const s=li(3.1,2.7,k), x=li(40,500,k), y=li(1560,1370,k); traje7(D,'nico',x,y,s,{pose:'espalda',punt:28,crem:'costura',cab:li(-10,7,k),mano:[li(-90,-60,k),li(-90,-196,k)],mano2:[li(96,82,k),li(-120,-205,k)]}) }});
+const c10_asoma=(E,k,lona=0)=>caseta7({...E,cam:'rendija',lona,sentado:D=>fig(D,'guardia',1052,896,.56,{mira:-1}),dentro:D=>{ const s=li(3.1,2.7,k), x=li(40,500,k), y=li(1560,1370,k); traje7(D,'nico',x,y,s,{pose:'espalda',punt:28,crem:'costura',cab:li(-10,7,k),mano:[li(-90,-60,k),li(-90,-196,k)],mano2:[li(96,82,k),li(-120,-205,k)]}) }});
 const c10_cerca=(E,o)=>carpita7({...E,luz:'luna',caz:0,aguja:0,delante:D=>fig(D,'guardia',1180,1420,3.9,{mira:-1,carrete:1,...o})});
 const c10_senala=(D,u)=>{ const x=1090,y=1010,s=2.1,k=sv2(u/.7),g=u>.8?Math.abs(Math.sin((u-.8)*7))*10*Math.max(0,1.5-u):0; gen(D,'guardia',x,y,s,{carrete:1,br:[aBr('guardia',x,y,s,li(980,868,k),li(720,672,k)-g,0),[76,52]],mano1:'senala',incl:-4*k}) };
 // uno asusta

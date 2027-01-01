@@ -36,7 +36,7 @@ un vídeo no entra en el paso 3 mientras otro tenga la voz abierta («esperemos 
 3. **Si ninguna toma sale limpia:** se cambia el texto (unir frases cortas, otra palabra) sin cambiar lo que cuenta, y se graba otra vez. Si aun
    así falla, se queda la menos mala y se dice en la entrega el minuto y qué se oye.
 4. **Colocar:** `tiempos.py`. Solo mueve silencios.
-5. **Controlar la pista entera:** `cerrar-voz.py <build>` (letra, misma voz y cortes, en los dos idiomas).
+5. **Controlar la pista entera:** `cerrar-voz.py <build>` (letra, misma voz, cortes y agudos, en los dos idiomas). Un corte en seco que salga aquí se busca primero en `tiempos.py` (en los peluches cortaba él la última sílaba, la grabación estaba entera).
 6. **Oír:** Gemini escucha la voz sola, por trozos y sin decirle dónde sospechamos. Cada cosa que diga se comprueba aquí: no se arregla nada solo
    porque lo diga Gemini, ni se da nada por bueno solo porque Gemini no lo oiga.
 7. **El usuario la oye** (31/12/2026, «Ok»): se le manda la voz sola en el chat, un audio por idioma, con los minutos dudosos apuntados, y se espera
