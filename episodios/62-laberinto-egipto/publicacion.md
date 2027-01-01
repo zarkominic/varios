@@ -1,6 +1,6 @@
 # Episodio 62 · Material para publicar
 
-**Duración:** 9:18 (558,3 s). 2560×1440, BT.709.
+**Duración:** 9:19 (559,4 s). 2560×1440, BT.709. Voz grabada otra vez entera el 01/01/2027, en los dos idiomas, y aprobada por el usuario.
 - Un solo vídeo: audio principal en inglés (Supertonic 3, voz `M1`, a 0,95, la de siempre) y pista de audio en español (ZONOS3-Mini,
   voz `Rodrigo`), las dos a 44,1 kHz.
 - Subtítulos en inglés y en español.
@@ -50,12 +50,12 @@ So what do you think is down there: the tombs of the kings, the crocodiles, or n
 Chapters:
 0:00 The floor they refused to show
 0:43 The Greek they said no to
-1:32 The crocodile with gold earrings
+1:33 The crocodile with gold earrings
 3:18 The Englishman and the little stones
-4:37 Carried off piece by piece
-5:27 The other labyrinth
-6:44 What's under the field
-8:13 What nobody has dug up yet
+4:39 Carried off piece by piece
+5:28 The other labyrinth
+6:45 What's under the field
+8:14 What nobody has dug up yet
 
 Sources: The ancient visitors: Herodotus, Histories 2.69 and 2.148; Strabo, Geography 17.1.37–39; Pliny, Natural History 36.19
 · The dig: Flinders Petrie, Ten Years' Digging in Egypt (1892) and Hawara, Biahmu, and Arsinoe (1889) · The 2008 radar and
@@ -96,12 +96,12 @@ probara los salones gigantes y el objeto de metal del que se habla en internet, 
 Capítulos:
 0:00 El piso que no dejaban ver
 0:43 El griego al que le dijeron que no
-1:32 El cocodrilo con aretes de oro
+1:33 El cocodrilo con aretes de oro
 3:18 El inglés de las piedritas
-4:37 Se lo llevaron a pedazos
-5:27 El otro laberinto
-6:44 Lo que hay debajo del campo
-8:13 Lo que nadie ha excavado
+4:39 Se lo llevaron a pedazos
+5:28 El otro laberinto
+6:45 Lo que hay debajo del campo
+8:14 Lo que nadie ha excavado
 
 Fuentes: las mismas que en la descripción en inglés.
 
@@ -153,11 +153,11 @@ Cuenta que el cocodrilo sagrado llevaba aretes de oro y que los sacerdotes corri
 
 ## Avisos
 
-- **Los cuatro nombres en español**, aprobados por el usuario el 28/12/2026 («Nombres bien»): Hawara en 0:47 y 3:26,
-  Amenemhat en 0:57, Flinders Petrie en 3:27 (luego «Petrie» solo en 3:39, 5:34, 5:52, 6:07, 6:46 y 7:03) y Louis De Cordier en
-  6:54 y 7:16. El control oye «Yahuara», «a Menemjad», «Pitri» y «Decordier».
+- **La voz, oída y aprobada por el usuario el 01/01/2027.** Gemini no la oyó (el Mac estaba ocupado con el cine).
+- **Los cuatro nombres en español**, aprobados el 28/12/2026 («Nombres bien»): Hawara en 0:47 y 3:25, Amenemhat en 0:56, Flinders
+  Petrie en 3:28 (luego «Petrie» solo) y Louis De Cordier en 6:56 y 7:17. El control oye «Jaguar a», «a Menemjad», «Pitri» y «Decordier».
 - **En español, 0:42:** en «no le enseñaron a Heródoto» el control junta las dos aes y oye «aeródoto».
-- **En inglés:** «Fayum» en 0:52, «Amenemhat the Third» en 0:55, «De Cordier» en 6:53 y 7:15, y el «wouldn't» de 1:43, donde
-  mide un hueco de dos décimas.
+- **En inglés:** «Fayum» en 0:51, «Amenemhat the Third» en 0:54, «De Cordier» en 6:55 y 7:16, el «wouldn't» de 1:43 (un hueco de
+  dos décimas), «milk» en 2:35 y «the mongoose» en 4:42, donde casi no se oye «the».
 - **Lo que el vídeo cuenta como idea y no como hecho:** los muros que vio el radar de 2008 y las salas profundas de 2025. Solo los
   han publicado sus promotores, y la narración lo dice («según él», «según explica»).
