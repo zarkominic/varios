@@ -13,7 +13,7 @@ un vídeo no entra en el paso 3 mientras otro tenga la voz abierta («esperemos 
 | 5 · Montaje | Efectos, música, mezcla «G», render | −14 LUFS y pico ≤ −2 dB en las dos pistas; fotogramas contados; el último plano llega al final | Yo |
 | 6 · Escucha y vista final | El vídeo MONTADO, entero. Audio: Gemini, en trozos de 2 minutos, en los dos idiomas. Imagen: hoja de control de cada capítulo | Cada aviso, comprobado aquí y arreglado o descartado con su motivo | Yo |
 | 7 · Entrega | Vídeo, pista inglesa, SRT, miniatura (también a 168×94), títulos, descripciones y 2 Shorts, todo en el chat | El usuario lo ve y lo oye | El usuario |
-| 8 · Publicar | Solo cuando lo pide. **Después el audio principal ya no se puede cambiar**, solo subir otro vídeo | Enlace, idiomas, pistas y Shorts comprobados en la página pública | Yo, con su sí |
+| 8 · Publicar | **Lo hago yo entero** (norma del usuario, 01/01/2027; ver «Paso 8»). **Después el audio principal ya no se puede cambiar**, solo subir otro vídeo | Enlace, idiomas, pistas, subtítulos, miniaturas y Shorts comprobados en la página pública | El usuario, al aprobar la voz y pedir el vídeo |
 
 ## Paso 3: la voz
 
@@ -37,6 +37,19 @@ un vídeo no entra en el paso 3 mientras otro tenga la voz abierta («esperemos 
    su respuesta. No se monta antes.
 8. **Cerrar:** `cerrar-voz.py <build> --cerrar «qué se hizo con cada aviso»`. Sin eso, `producir.py` no monta, ni mezcla, ni renderiza. Si la voz
    cambia después, se vuelve a abrir sola.
+
+## Paso 8: llevarlo al Mac y publicarlo (canónico desde el 01/01/2027)
+
+Palabras del usuario: «Cuando termines el video y los shorts haz canónico pasarlos por git y subirlos tú, con todo, miniaturas, subtítulos,
+audio inglés, etc. El audio en inglés puede ser luego de publicado.»
+
+1. **Pasarlo por GitHub, siempre cifrado** (el repositorio es público): `openssl enc -aes-256-cbc -pbkdf2`, en trozos, en una rama temporal;
+   se baja y se descifra en el Mac, se compara la suma de cada archivo y se borra la rama (desde el Mac; aquí el borrado está cerrado).
+2. **Subirlo con su Chrome**, en una ventana propia: vídeo y 2 Shorts con título, descripción, miniatura, subtítulos en español e inglés,
+   título y descripción en inglés, y cada Short enlazado al vídeo entero. La pregunta de IA se deja sin contestar.
+3. **Público directamente**, cuando pasa la revisión del paso 6. El audio en inglés se añade después de publicar si no está listo.
+4. **Si sustituye a uno ya subido:** primero se publica y se comprueba el nuevo. Borrar el viejo se pregunta cada vez (no se puede deshacer).
+5. Se apuntan los enlaces en `shorts/PUBLICADOS.md` y en la ficha, y se le mandan en el chat.
 
 ## Para qué sirve Gemini y para qué no
 
