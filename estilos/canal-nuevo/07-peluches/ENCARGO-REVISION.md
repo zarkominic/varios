@@ -35,6 +35,8 @@ Arregla hasta que no quede nada que tú mismo señalarías. Al acabar: `--barrer
 - **15:** 28 por minuto; 92–98,8 s, oscuro, y por la puerta aún se ve al público mirando mientras Gael se mueve: nadie puede verlo (`calle:c15_gente` en `c15_mete`); 69–71 s, el saludo de espaldas.
 - **16:** 27,5 por minuto. **17:** plano 50, los dedos del Cazador en la barbilla; plano 25, la zarpa que tapa ojo y boca.
 - **18:** planos 52 y 54, en lo negro se adivinan dos párpados cerrados: la voz es la de un viejo y no se ve a nadie; decide si con la frase que suena es miedo o es confusión, y si es confusión quita `c18_parpados`. Las puntadas a oscuras salen blancas: si se puede, el hilo rojo, aunque todo lo demás sea línea.
+- **16, 17 y 18:** 58, 70 y 67 efectos por minuto: demasiados; deja los que se corresponden con algo que se ve (bajar a 50–55, sin dejar mudo el clímax). **15:** 58.
+- **19 y 20:** 30 planos por minuto en los dos, y son los más tranquilos de la historia: une planos hasta 24–26 y deja respirar las caras. **19:** plano 13, el brazo de Nora tapa la cara. **20:** planos 2 y 3, la lágrima gruesa; 28, 30 y 41, madre e hijo en la mesa con encuadre parecido; 9, el policía de espaldas. El sombrerito de Gael es un bombín liso, sin bolita.
 - En cualquiera: `nudoC7` tiene siempre las tazas detrás; `perro` no se sienta ni se tumba.
 
 ## Qué devuelves (corto)
