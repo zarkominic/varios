@@ -5,7 +5,7 @@ Historia 8 del canal. Mismo motor y mismo nivel (`../motor/GUIA.md`, `../motor/e
 
 **Tono: terror de encierro con humor seco, y cariño por los seis.** Da miedo lo que se oye encima, la cabaña que encoge y la educación de las voces. Nada de sangre, cuerpos ni nada morboso. **Los de arriba NO se ven nunca antes del 21: son solo voces** (norma del usuario): un nombre escrito a mano que sale de lo oscuro, nieve que cae del techo, una sombra de pisada en las tablas; nada de siluetas. Se ve en un móvil: lo importante, dentro de la luz, grande y con contorno.
 
-**La pierna entablillada de Lucas es la IZQUIERDA (la suya), como dice el guion** (`disenos.js` la dibuja en la derecha: se corrige ahí).
+**La pierna entablillada de Lucas es la IZQUIERDA (la suya), como dice el guion** (de frente, la que queda a la derecha de la pantalla: así está ya en `disenos.js`).
 
 **Luz: se mide.** Las noches del vídeo anterior salieron a la mitad de luz que las del cine y en un móvil no se veían. Luz media de un plano, 0–255: entre 62 y 100 en lo oscuro (`node vista.mjs --brillo`); solo `negra` puede bajar.
 
