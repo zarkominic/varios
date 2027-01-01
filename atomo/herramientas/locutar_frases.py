@@ -244,7 +244,9 @@ def sintetizar(texto, l, vel, ritmo=None):
                 # --max: ZONOS3 genera como mucho 450 tramas (~29 s) por omisión y corta ahí SIN avisar (eos_frame=-1):
                 # así se perdió el «-to» de «a propósito» en el 44 y el final de 13 párrafos en la primera voz del 45.
                 # Con 1500 tramas (~100 s) los párrafos acaban solos; si aun así no llega al final, es un fallo
-                orden += ['--max', '1500']
+                # (desde la nieve, 01/01/2027: el tope sigue al largo del texto, 15,6 tramas/s y 14 letras/s, con un 70 % de
+                # margen; una toma que no encuentra el final gastaba las 1500 tramas, 15 minutos, antes de descartarse)
+                orden += ['--max', str(min(1500, max(450, int(len(texto) / 14 * 1.7 * 15.6))))]
                 r = subprocess.run(orden, check=True, capture_output=True, text=True)
                 if 'eos_frame=-1' in (r.stderr + r.stdout):
                     raise RuntimeError(f'ZONOS3 no llegó al final del texto (eos_frame=-1): {texto[:60]}…')
@@ -429,8 +431,15 @@ def clip_limpio(texto, l, velocidades):
     # En la voz nueva del cine, de 46 párrafos que no salieron en 6 tomas solo 7 salieron con las 10 siguientes, y se fue el 42 % del tiempo
     # (31/12/2026). Lo que no sale en 6 se reescribe; el listón es el mismo. TOMAS=16 para lo que no se pueda reescribir
     if g.get('tono_parejo'): velocidades = velocidades[:int(os.environ.get('TOMAS', 6))]
+    # una toma que no encuentra el final no para la locución: se apunta (para no repetirla al seguir) y se prueba la siguiente
+    sf_ = f'{salida}/clips/sin-final.json'; malas = json.load(open(sf_)) if os.path.exists(sf_) else []
     for vel in velocidades:
-        a, f = sintetizar(texto, l, vel)
+        if f'{l}|{vel}|{texto}' in malas: continue
+        try:
+            a, f = sintetizar(texto, l, vel)
+        except RuntimeError as e_:
+            if 'eos_frame' not in str(e_): raise
+            print(f'   sin final, toma {vel}: {texto[:50]}…', flush=True); malas.append(f'{l}|{vel}|{texto}'); json.dump(malas, open(sf_, 'w'), ensure_ascii=False); continue
         p, av = problemas(texto, a, oir(f, l), l)
         p += [x for x in otra_voz(f, l) for _ in range(3)]   # pesa más que una palabra mal oída
         p += pareja(texto, f, l, bool(p))
@@ -439,6 +448,7 @@ def clip_limpio(texto, l, velocidades):
             mejor = (a, f, vel, p, av)
         if not p:
             break
+    if mejor is None: raise RuntimeError(f'ninguna toma llega al final del texto: {texto[:60]}…')
     return mejor
 
 # Corte tras un signo seguido de espacio. No se corta tras una inicial con punto («B.C.», «a. C.»).
