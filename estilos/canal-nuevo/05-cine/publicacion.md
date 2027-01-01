@@ -1,5 +1,7 @@
 # Publicación · 30 días encerrado en un cine que proyecta lo que pasará mañana
 
+**Publicado el 01/01/2027:** vídeo https://youtu.be/Zg9LH0m9S6g · Shorts https://youtube.com/shorts/dmn9M6PwIew y https://youtube.com/shorts/TOXnYT9y_kw
+
 Sin spoiler: ni título, ni descripción, ni capítulos, ni miniatura cuentan que hay alguien de más, ni enseñan DENTRO 6 ni las cuatro entradas.
 **No colocarlo pegado al búnker 2** (los dos llevan a «alguien que no es quien dice»): mejor con otro en medio.
 

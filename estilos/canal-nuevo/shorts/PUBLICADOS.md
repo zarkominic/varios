@@ -21,6 +21,9 @@ los cuatro vídeos largos (el usuario: «públicos y sin IA»).
   archivo»). Puestas las dos del cine; faltan las de los otros ocho Shorts.
 - Defecto conocido: el audio inglés de zombis 2 empieza a mitad de frase («staring straight ahead…»), porque se cortó
   por la frase española. En los próximos, comprobar que el tramo empiece en frase entera en los DOS idiomas.
-- **Cine, publicado el 31/12/2026:** vídeo largo `o-i__UBfLf4`, Short 1 `UGEzNRZaQL0`, Short 2 `axX2DDflMn8`, con
-  inglés y subtítulos es/en. Se publicó sin que el usuario confirmara haberlo escuchado entero.
-- **El repositorio de GitHub es público:** no pasar por él archivos sin publicar.
+- **Cine, versión nueva (voz entera rehecha), pública desde el 01/01/2027:** vídeo largo `Zg9LH0m9S6g`, Short 1 `dmn9M6PwIew` («Se fue la
+  luz y desapareció la calle»), Short 2 `TOXnYT9y_kw` («Lo que sale en esta pantalla pasa mañana»). Visto desde fuera: público, 1440p y
+  subtítulos es/en en el largo. Sustituye a `o-i__UBfLf4` (borrado, comprobado), `UGEzNRZaQL0` y `axX2DDflMn8` (sus Shorts, mandados borrar;
+  falta comprobarlo en Studio).
+- **El repositorio de GitHub es público:** lo que pase por él va siempre cifrado, en una rama temporal que se borra al acabar (norma del
+  usuario, 01/01/2027).
