@@ -103,6 +103,10 @@ open(tmp + '/l.txt', 'w').write(''.join(f"file '{k:03d}.mp4'\n" for k in range(l
 corre(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', tmp + '/l.txt', '-i', f'{SAL}-es.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', SAL + '.mp4'])
 r = subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', SAL + '.mp4'], capture_output=True, text=True).stdout.strip(' ,\n')
 print('fotogramas', r, 'de', N, '' if int(r) == N else 'MAL'); shutil.rmtree(tmp)
+# el Short del disfraz acababa en un papel en blanco, el principio de la cartela siguiente (01/01/2027)
+for que, donde in (('primer', ['-ss', '0']), ('último', ['-sseof', '-0.09'])):
+    g = subprocess.run(['ffmpeg', '-v', 'error', *donde, '-i', SAL + '.mp4', '-frames:v', '1', '-vf', 'crop=1080:600:0:540,scale=90:50,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
+    m = sum(g) / len(g); dt = (sum((x - m) ** 2 for x in g) / len(g)) ** .5; print(que, 'fotograma: contraste', round(dt, 1), 'MAL: está vacío' if dt < 9 else '')
 corre(['ffmpeg', '-y', '-v', 'error', '-i', f'{SAL}-en.wav', '-c:a', 'aac', '-b:a', '256k', SAL + '-en.m4a'])
 print('mp4', mide(SAL + '.mp4'), 'm4a', mide(SAL + '-en.m4a')); os.remove(f'{SAL}-es.wav'); os.remove(f'{SAL}-en.wav')
 
