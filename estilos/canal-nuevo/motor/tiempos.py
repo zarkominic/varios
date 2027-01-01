@@ -75,14 +75,17 @@ TOT = sum(d for d, _, _ in nuevas); N = int(round(TOT * SR)); Y = {l: np.zeros((
 def pon(l, i, j, t):   # el trozo i–j de la voz de antes, en t, con los bordes suavizados
     q = X[l][max(0, int(i * SR)):int(j * SR)].copy(); r = int(.012 * SR); q[:r] = (q[:r].T * np.linspace(0, 1, r)).T; q[-r:] = (q[-r:].T * np.linspace(1, 0, r)).T
     z = int(round(t * SR)); m = min(len(q), N - z); assert z >= 0; Y[l][z:z + m] += q[:m]
+def calla(l, j, tope):   # la hora en que Whisper da por acabada la palabra puede adelantarse 0,4 s («treinta y nueve», peluches 15:42, 01/01/2027): se sigue hasta que la voz calla de verdad
+    while j < tope and np.sqrt(np.mean(X[l][int(j * SR):int((j + .02) * SR)] ** 2) + 1e-12) > .0025: j += .01
+    return min(j + .03, tope)
 T0 = 0.; esc = []
 for (dur, A1, P), e, g in zip(nuevas, L['escenas'], G['escenas']):
     M = {}
     for k, (p, f) in enumerate(zip(P, g['frases'])):
-        t = T0 + A1[k]; d = t - p['a']; cola = min(p['sig'] - .02, p['es'][-1][2] + .3); pon('es', p['a'] - .1, cola, t - .1)
+        t = T0 + A1[k]; d = t - p['a']; cola = calla('es', min(p['sig'] - .02, p['es'][-1][2] + .3), p['sig'] - .02); pon('es', p['a'] - .1, cola, t - .1)
         for w in p['es']: w[1] += d; w[2] += d
         for u in p['U']:
-            v = T0 + u['t'] - u['i']; pon('en', u['izq'], min(u['der'], u['f'] + .35), u['izq'] + v)
+            v = T0 + u['t'] - u['i']; pon('en', u['izq'], calla('en', min(u['der'], u['f'] + .35), u['der']), u['izq'] + v)
             for w in p['en'][u['p']:u['q']]: w[1] += v; w[2] += v
         M[f['marca']], M[f['marca'] + '_fin'] = round(A1[k], 3), round(A1[k] + p['dur'], 3)
         for l in ('es', 'en'):
