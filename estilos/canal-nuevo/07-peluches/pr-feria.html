@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>Peluches: la feria por fuera</title><style>@font-face{font-family:Cav;font-weight:700;src:url(../motor/vendor/caveat-latin-700-normal.woff2)}</style><canvas id="c"></canvas><script src="../motor/vendor/rough.js"></script><script src="../motor/motor.js"></script><script src="../motor/figuras.js"></script><script src="../motor/personajes.js"></script><script src="../motor/viejo-bunker.js"></script><script src="../motor/viejo-dia1.js"></script><script src="../motor/mundo.js"></script><script src="../motor/lugares.js"></script><script src="../motor/insertos.js"></script><script src="disenos-v1.js"></script><script src="terror.js"></script><script src="luz7.js"></script><script src="feria.js"></script>
+<script>{
+const Q=window.CASOSF=[]; const G=f=>({gente:f}), N=(x,y,s,o={})=>D=>mapacheT(D,x,y,s*.644,o), faroles=(L)=>D=>{ for(const [x,y,s] of L){ farol7(D,x,y-150*s,s) } };
+const q=(f,c)=>Q.push([f,c]);
+// 0–9 calle7
+q(()=>calle7({cam:'fondo',gente:D=>{ cazadorT(D,960,700,.42); mapacheT(D,900,1000,.9) }})); q(()=>calle7({cam:'fondo',luz:'luna'})); q(()=>calle7({cam:'fondo',luz:'dia'}));
+q(()=>calle7({cam:'entrada',puerta:1,cartel:1,gente:D=>{ for(const [x,y] of[[900,770],[1010,790],[960,850]])guardiaT(D,x,y,.52*(y-470)/270) }})); q(()=>calle7({cam:'entrada',fuera:1,luz:'dia'})); q(()=>calle7({cam:'entrada',luz:'luna'}));
+q(()=>calle7({cam:'lado',gente:D=>{ mapacheT(D,900,950,.97); cazadorT(D,420,950,.97) }})); q(()=>calle7({cam:'lado'}),[1500,0,1920]); q(()=>calle7({cam:'lado',cae:.6}),[2980,0,1920]); q(()=>calle7({cam:'lado'}),[-100,-700,4900]);
+// 10–13
+q(()=>calle7({cam:'canal'})); q(()=>calle7({cam:'canal',cae:.5})); q(()=>calle7({cam:'canal',luz:'luna'})); q(()=>calle7({cam:'fondo',cae:1,luz:'media',velas:[[960,900,1]]}));
+// 14–19 tiovivo7
+q(()=>tiovivo7({gente:D=>guardiaT(D,300,1000,.8)})); q(()=>tiovivo7({cam:'hueco',velas:[[1290,800,1]],gente:D=>{ mapacheT(D,640,1040,1.2); cazadorT(D,1450,1020,1.5) }})); q(()=>tiovivo7({cam:'poste',gente:D=>jirafaT(D,1020,1010,.84)})); q(()=>tiovivo7({luz:'luna',baja:1})); q(()=>tiovivo7({cam:'hueco',luz:'media'})); q(()=>negro(()=>tiovivo7({cam:'poste',luz:'negro',baja:1})));
+// 20–27 arriba7
+const GG=[]; for(let i=0;i<60;i++){ const y=1500+((i*137)%1000); GG.push([2500+((i*71)%220-110),y,i]) } for(let i=0;i<24;i++)GG.push([1500+((i*97)%500),2380+((i*53)%140),i]);
+q(()=>arriba7({gente7:GG,caz:[2480,2050],nico:[1500,2400]}),[0,0,5000]); q(()=>arriba7({luz:'luna'}),[0,0,5000]); q(()=>arriba7({luz:'dia'}),[0,0,5000]); q(()=>arriba7({apaga:.5,gente7:GG}),[0,0,5000]); q(()=>arriba7({desde:'noria',gente7:GG}),[0,0,5000]); q(()=>arriba7({luz:'tarde'}),[1400,1100,2200]); q(()=>arriba7({luz:'media',gente7:GG,caz:[2480,2050]}),[1500,1300,2000]); q(()=>negro(()=>arriba7({luz:'negro'}),{foco:[2500,1500,2800]}),[0,0,5000]);
+// 28–36 noria7
+q(()=>noria7({gira:1,gente:D=>guardiaT(D,700,1040,.37)})); q(()=>noria7({cam:'cabina',notas:1,espalda:1})); q(()=>noria7({cam:'cabina',luz:'luna',gente:D=>guardiaT(D,560,1010,1.55)})); q(()=>noria7({cam:'mandos',suena:1,gente:N(980,1030,1.9)})); q(()=>noria7({cam:'pie',gente:N(900,1010,1.9)})); q(()=>noria7({cam:'vacia'})); q(()=>noria7({luz:'dia'})); q(()=>noria7({cam:'pie',luz:'luna',cubo:.5})); q(()=>porBoca(()=>calle7({cam:'fondo'}),15));
+// 37–44 catarata7
+q(()=>catarata7({luz:'luna'})); q(()=>catarata7({cam:'valvula',gente:D=>{ mapacheT(D,660,1010,1.5); pulpoT(D,1330,1010,1.5) }})); q(()=>catarata7({cam:'agua',luz:'luna',cubo:[640,1060],gente:N(440,1040,2.2)})); q(()=>catarata7({cam:'corte',k:.6})); q(()=>catarata7({cam:'corte',k:1})); q(()=>catarata7({cae:1})); q(()=>catarata7({cam:'valvula',luz:'luna',hueco:0,gira:12,chorro:1})); q(()=>negro(()=>catarata7({cam:'valvula',luz:'negro'})));
+// 45–60 lo demás
+q(()=>tazas7({luz:'luna',gente:D=>jirafaT(D,110,1040,.84)})); q(()=>churreria7({gente:D=>guardiaT(D,1040,1060,1)})); q(()=>coches7({})); q(()=>coches7({cam:'debajo',gente:D=>cazadorT(D,940,1040,1.05),velas:[[860,880,1]]})); q(()=>lona7({gente:D=>{ for(const [x,f] of[[380,mapacheT],[760,pulpoT]])D.g(`translate(${x} ${LONA7(x)}) rotate(-90)`,()=>f(D,0,0,.8)) }})); q(()=>puestos7({gente:N(1000,1040,1.6)})); q(()=>puestos7({toldo:1,gente:D=>jirafaT(D,980,1000,1.0)})); q(()=>camiones7({}));
+q(()=>tazas7({})); q(()=>puestos7({luz:'dia'})); q(()=>lona7({luz:'luna'})); q(()=>camiones7({luz:'dia'})); q(()=>coches7({cam:'debajo',luz:'media',velas:[[860,880,1]]})); q(()=>negro(()=>lona7({luz:'negro'}))); q(()=>calle7({cam:'entrada',luz:'tarde',fuera:1,cartel:1})); q(()=>tiovivo7({luz:'dia'}));
+// 61–70: de cerca, márgenes y por la boca
+q(()=>calle7({cam:'entrada'}),[1100,500,600]); q(()=>coches7({cam:'debajo',gente:D=>cazadorT(D,940,1040,1.05),velas:[[860,880,1]]}),[620,560,600]); q(()=>camiones7({}),[300,700,600]); q(()=>catarata7({cam:'valvula'}),[-100,-56,2120]); q(()=>noria7({cam:'cabina',notas:1}),[-100,-56,2120]); q(()=>puestos7({toldo:1}),[-100,-56,2120]); q(()=>porBoca(()=>calle7({cam:'lado'}),30)); q(()=>porBoca(()=>tiovivo7({cam:'hueco'}),8)); q(()=>noria7({cam:'mandos'}),[-100,-56,2120]); q(()=>porBoca(()=>arriba7({}),20));
+// 71 por la boca, con la cámara ancha
+q(()=>porBoca(()=>arriba7({gente7:GG}),14),[0,0,5000]); q(()=>noria7({luz:'amanecer'})); q(()=>calle7({cam:'canal',cae:.15}));
+// 74–77 a oscuras
+const NG=(f,o={})=>q(()=>negro(()=>f({luz:'negro',...o}))); NG(noria7,{cam:'pie'}); NG(noria7,{cam:'cabina',notas:1}); NG(catarata7,{cam:'corte',k:1}); NG(calle7,{});
+// 78–89: la gente donde dice la cabecera (las de terror.js miden 1/.644 de las buenas)
+const PF=(f,o,...g)=>q(()=>f({...o,gente:D=>{ for(const [F,x,y,s] of g)F(D,x,y,s*.644) }}));
+PF(calle7,{},[guardiaT,960,1040,1.48],[guardiaT,800,800,.86],[guardiaT,1050,640,.44]); PF(tiovivo7,{},[guardiaT,320,1000,.83],[guardiaT,1640,1000,.83]); PF(tiovivo7,{cam:'poste',baja:.6},[guardiaT,960,1010,1.3]); PF(noria7,{cam:'pie'},[guardiaT,900,1010,1.9]);
+PF(noria7,{cam:'mandos'},[guardiaT,1750,1040,2.33]); PF(catarata7,{cam:'valvula',gira:10},[guardiaT,560,1000,2.33]); PF(catarata7,{cam:'corte',k:.2},[guardiaT,650,990,.8]); PF(churreria7,{},[guardiaT,1040,1050,1]); PF(coches7,{},[guardiaT,960,1000,.95]); PF(puestos7,{},[guardiaT,1000,1040,1.9]); PF(camiones7,{},[guardiaT,1300,1040,.85]); q(()=>calle7({cam:'fondo',luz:'luna',luces:1,cae:1}));
+window.pinta1=n=>{ const i=Math.floor(n+1e-6); tt=1.3+(n-i)*10; _id=0; C.setTransform(1,0,0,1,0,0); C.globalAlpha=1; const c=Q[i][1]??[0,0,1920]; V=[c[0],c[1],c[2],c[2]*.5625]; const k=LIENZO.width/V[2]; C.setTransform(k,0,0,k,-V[0]*k,-V[1]*k); C.fillStyle='#000'; C.fillRect(...V); Q[i][0]() };
+window.FIN=Q.length; document.fonts.load('700 60px Cav').then(()=>{document.title='listo'}); }</script>
