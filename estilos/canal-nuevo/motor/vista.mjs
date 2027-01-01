@@ -8,6 +8,8 @@
 //   node vista.mjs --montaje <salida.json> <cap>    sonidos y cortes, para sonido.py
 //   node vista.mjs --clip <salida.mp4> <cap> i/n [escala]   (o a-b: fotogramas del vídeo entero, con INI=segundo en que empieza el capítulo)
 import {createRequire} from 'module'; const {chromium}=createRequire('/opt/node22/lib/node_modules/')('playwright'); import {spawn} from 'child_process'; import fs from 'fs'; import path from 'path'; import {pathToFileURL,fileURLToPath} from 'url';
+import { setPriority } from 'os';
+if (!process.env.DEPRISA) setPriority(19);   // cede el paso a la voz: compitiendo con esto, cada toma de ZONOS3 pasa de 40 s a 12 min (01/01/2027)
 const A=path.dirname(fileURLToPath(import.meta.url)), [,,modo,sal,cap,...ts]=process.argv, R=24, pag=process.env.PAG??'index.html';
 const b=await chromium.launch(), p=await b.newPage({viewport:{width:640,height:360}}); p.on('pageerror',e=>console.log('ERR',e.message)); p.on('console',m=>console.log(m.text()));
 await p.goto(pathToFileURL(A+'/'+pag).href+'?cap='+cap+'&historia='+(process.env.HISTORIA??'01-bunker')+(process.env.SIN_LUZ?'&sinluz=1':'')); await p.waitForFunction(()=>document.title==='listo',{timeout:60000});
