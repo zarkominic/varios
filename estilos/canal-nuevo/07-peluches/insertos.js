@@ -384,7 +384,7 @@ window.golpesC7=(o={})=>E(o,D=>{ const quien=o.quien??'beto'; const a=Array.isAr
 
 // ═══ 14 · EL HILO DE PESCAR ═══ ata tres tentáculos, o las dos manos
 const sedal=(D,d,w=9)=>{ D.l(d,w*2,neg()?undefined:'#1b2a30'); if(neg())return; D.l(d,w,'#a9c9c4'); D.brillo(d,'#ffffff',.6,w*.28) };
-window.nudoC7=(o={})=>E(o,D=>{ const k=c01(o.k??1),su=c01(o.suelta??0),l=LP(o),T=o.que!=='manos',ap=medio(k,.55,.95)*(1-medio(su,.1,.5)),ab=medio(su,.35,1); lugar('nudo'+l,()=>tazas7({luz:l}),[900,330,900],.5); const Y=560;
+window.nudoC7=(o={})=>E(o,D=>{ const k=c01(o.k??1),su=c01(o.suelta??0),l=LP(o),T=o.que!=='manos',ap=medio(k,.55,.95)*(1-medio(su,.1,.5)),ab=medio(su,.35,1); lugar('nudo'+(o.sitio??'')+l,o.fondo??(()=>tazas7({luz:l})),o.camF??[900,330,900],.5); const Y=560;
   if(T){ const v=i=>sn(1.7,i*2)*(8+ab*36); const pie=[-1,0,1].map(i=>{ const x=960+i*li(150,128,ap); return [[960+i*230,-460],[960+i*190,60],[x,Y-60],[x+i*ab*130+v(i)*.3,Y+160],[x+i*(60+ab*250)+v(i),Y+380],[x+i*(30+ab*340)+v(i)*1.6+(i||.6)*60,Y+560-ab*190]] }); for(const i of[0,2,1])tent(D,pie[i],[104,96,80,62,40,20],{lado:i===0?1:i===2?-1:1,sem:61+i,vent:11}) }
   else { for(const z of[-1,1])guante(D,960+z*(104+ab*190),Y+150,z>0?100-ab*6:80+ab*6,1.75,{p:'aprieta',esp:-z,cae:0}) }
   const W=T?li(500,446,ap)+ab*60:li(560,500,ap)+ab*160, yy=T?Y-40:Y-200, n=6, hechas=su>.5?0:Math.min(n,tramo(k,.02,.56)*n), y0=T?Y-110:Y-270;

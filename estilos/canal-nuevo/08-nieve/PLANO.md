@@ -1,9 +1,13 @@
 # Nieve: reparto, sitios y encargos de dibujo
 
 Historia 8 del canal. Mismo motor y mismo nivel (`../motor/GUIA.md`, `../motor/ejemplos/*.jpg`). El guion: `../historias/08-nieve-guion.md` (**léelo entero antes de dibujar**: sin los dos giros no se entiende qué se dibuja).
-**Nada de editar `../motor/` ni las otras historias.** `index.html` carga detrás del motor, en este orden: `../07-peluches/figuras.js` (sus piezas), `disenos.js` (el reparto, **aprobado por el usuario: no se cambia**), `luz8.js`, `cabana.js`, `hueco.js`, `fuera.js`, `insertos.js`, `historia.js`. Cada agente escribe solo su archivo y su hoja de prueba `pr-<archivo>.html`. Un solo bloque `{ … }` por archivo; de `window` cuelga solo lo que se usa fuera, todo acabado en `8`. La cabecera de cada archivo lleva, función por función, opciones y coordenadas (suelo, caras, manos, agujeros del techo, luz): es lo único que van a leer quienes montan.
+**Nada de editar `../motor/` ni las otras historias.** `index.html` carga detrás del motor, en este orden: `../07-peluches/figuras.js` (sus piezas), `disenos.js` (el reparto, **aprobado por el usuario: no se cambia**), `luz8.js`, `gente8.js` (los personajes nuevos), `cabana.js`, `hueco.js`, `fuera.js`, `insertos.js`, `historia.js`. Cada agente escribe solo su archivo y su hoja de prueba `pr-<archivo>.html`. Un solo bloque `{ … }` por archivo; de `window` cuelga solo lo que se usa fuera, todo acabado en `8`. La cabecera de cada archivo lleva, función por función, opciones y coordenadas (suelo, caras, manos, agujeros del techo, luz): es lo único que van a leer quienes montan.
 
 **Tono: terror de encierro con humor seco, y cariño por los seis.** Da miedo lo que se oye encima, la cabaña que encoge y la educación de las voces. Nada de sangre, cuerpos ni nada morboso. **Los de arriba NO se ven nunca antes del 21: son solo voces** (norma del usuario): un nombre escrito a mano que sale de lo oscuro, nieve que cae del techo, una sombra de pisada en las tablas; nada de siluetas. Se ve en un móvil: lo importante, dentro de la luz, grande y con contorno.
+
+**La pierna entablillada de Lucas es la IZQUIERDA (la suya), como dice el guion** (`disenos.js` la dibuja en la derecha: se corrige ahí).
+
+**Luz: se mide.** Las noches del vídeo anterior salieron a la mitad de luz que las del cine y en un móvil no se veían. Luz media de un plano, 0–255: entre 62 y 100 en lo oscuro (`node vista.mjs --brillo`); solo `negra` puede bajar.
 
 **Escala:** 300 unidades = 1,72 m (`s` 2.33 = 407 px por metro).
 
