@@ -5,11 +5,11 @@ capitulo(7, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   P(0,portadilla('Noche 6','Los espejos',0,c07_portada,70),[0,0,1920],[60,34,1800]); S(.1,'papel'); S(.5,'lapiz'); S(1.5,'raya',{dur:.3,g:.5});
 
   // ── p0 · ahí se pierde hasta él
-  { const t=ini(0,-.1); Q(t,u=>c07_cacao(E,u),[110,60,1700],[500,200,920],[.3,'pasos',{dur:.9,g:.5}],[3,'respira',{dur:.4,g:.45}]); R(t+.15,t+5.8,'LA CASETA',5,15) }
+  { const t=ini(0,-.1); Q(t,u=>c07_cacao(E,u),[110,60,1700],[500,200,920],[.3,'pasos',{dur:.9,g:.5}]); R(t+.15,t+5.8,'LA CASETA',5,15) }
   { const t=en(0,'porque dice que',-.02); Q(t,u=>c07_busca(E,u),[1050,70,1500],[1620,90,1420],[.2,'tararea',{dur:2.8,lejos:.5,g:.6}],[2.3,'golpecito',{g:.5}]) }
   { const t=en(0,'y les susurra',-.05); Q(t,()=>c07_secreto(E),[30,110,1260],[80,140,1100],[.3,'respira',{dur:.5,g:.5}]) }
   { const t=en(0,'que ahí se pierde',-.05); P(t,hoja(D=>c07_perdido(D,t)),[60,30,1800],[130,70,1660]); S(t+.1,'lapiz'); S(t+.7,'raya',{dur:.6,g:.5}) }
-  { const t=en(0,'Suena bien',-.05); Q(t,u=>c07_van(E,u),[260,60,1560],[420,100,1440],[.7,'blando',{g:.45}],[1.1,'blando',{g:.45}]) }
+  { const t=en(0,'Suena bien',-.05); Q(t,u=>c07_van(E,u),[260,60,1560],[420,100,1440],[1.1,'blando',{g:.45}]) }
   { const t=en(0,'porque entran a',-.05); Q(t,u=>negro(()=>PA({luz:'negro',quien:'nico',n:6,solo:1,gente:D=>traje7(D,'nico',960,1060,1.75,{pose:'espalda',crem:'costura',cab:sn(2)*3,mano:[-120,-190+sn(3)*12],mano2:[118,-206+sn(2.6,1)*12]})}),{foco:[960,560,1100]}),[130,74,1660],[330,180,1260],[.9,'golpecito',{g:.6}],[2.3,'golpecito',{g:.7}]) }
   { const t=en(0,'y se sientan en',-.05); Q(t,u=>c07_cinco(E,u>2.3?{tim:{habla:1,animo:'pena',mx:-.6},beto:{mx:.5}}:{}),[0,0,1920],[560,420,1020],[.5,'blando',{g:.5}],[3,'roce',{dur:.3,g:.45}]); R(t+.15,t+6.6,'LOS ESPEJOS',5,15) }
   { const t=en(0,'y Beto le contesta',-.05); Q(t,()=>c07_dentro('pulpo',{tim:14,beto:17,b:{habla:1,animo:'sonrie',mx:.4},t:{animo:'duda',mx:-.5}}),[420,120,1080],[540,200,840],[.9,'risa',{g:.45}]) }
