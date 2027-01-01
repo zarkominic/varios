@@ -157,7 +157,7 @@ Solo falta decidir quién lleva a la gente debajo del agua. Tiene que ser alguie
 
 ## 15 · Noche 14: La mano
 
-La penúltima noche no tienen que hacer nada, solo no perder ni una puntada más. Se meten los seis en el cuarto de las escobas de la Catarata, cierran por dentro y ponen un cubo delante de la puerta, y se oye al público ir y venir por fuera, cada vez más lejos. Va todo tan bien que Iris se queda dormida. Tú estás sentado contra la pared, con las manos en las rodillas, contando los minutos, y entonces ves que tu mano izquierda está encima del pomo.
+La penúltima noche no tienen que hacer nada, solo no perder ni una puntada más. Se meten los seis en el cuarto de las escobas de la Catarata, cierran por dentro y ponen un cubo delante de la puerta, y se oye al público ir y venir por fuera, cada vez más lejos. Va todo tan bien que hasta Iris acaba durmiéndose. Tú estás sentado contra la pared, con las manos en las rodillas, contando los minutos, y entonces ves que tu mano izquierda está encima del pomo.
 
 No la has movido tú. La miras, y la mano se queda un momento quieta, como un perro al que han sorprendido encima del sofá, y cuando le dices que baje, no baja. La agarras con la otra y tiras, y notas por dentro del guante cómo el forro te va cerrando los dedos uno por uno, sin apretar, con muchísima paciencia, igual que se le enseña a un niño a sujetar un lápiz. Treinta y tres puntadas son muchas puntadas, y el traje ya se sabe casi todo de ti, y está probando a andar solo. Ahora entiendes por qué Gael no se mueve nunca, y es que no se está ahorrando puntadas, se está sujetando.
 

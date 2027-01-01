@@ -17,7 +17,8 @@ un vídeo no entra en el paso 3 mientras otro tenga la voz abierta («esperemos 
 
 ## Paso 3: la voz
 
-1. **Antes de grabar:** los nombres propios se prueban en los dos idiomas. Se marcan los diálogos de frases muy cortas, que es donde más falla el inglés.
+1. **Antes de grabar:** los nombres propios se prueban en los dos idiomas. Y con la pista hecha, `control-nombres.py` los mira uno por uno
+   (peluches: «Iris» sonaba «Airis» casi siempre; se escribe «Íris»). Se marcan los diálogos de frases muy cortas, que es donde más falla el inglés.
 2. **Grabar:** párrafo entero de una vez. `medir-toma.py` mide cada toma (tono, volumen, entonación, pronunciación, sílabas de más o comidas y
    finales cortados). Si falla, se repite el párrafo ENTERO. **Prohibido** pegar frases de otra toma, corregir el tono, estirar o acelerar.
    **Como mucho 6 tomas** (`TOMAS`): en el cine, de 46 párrafos que no salieron en 6 tomas solo 7 salieron con las 10 siguientes, y en eso se
