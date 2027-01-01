@@ -99,7 +99,36 @@ def respira(o):
     d = o.get('dur', 2.4); t = T(d); return banda(ruido(d), 350, 2200) * np.sin(np.pi * np.clip(t / (d * .42), 0, 1)) ** 2 + banda(ruido(d), 250, 1300) * np.sin(np.pi * np.clip((t - d * .5) / (d * .5), 0, 1)) ** 2
 def lluviaB(o):
     d = o.get('dur', 5.); l = o.get('lejos', 0); x = banda(ruido(d), 900, 7000) * .5 + banda(ruido(d), 200, 900) * .3; L = [(R.uniform(0, d - .05), np.sin(2 * np.pi * R.uniform(700, 2400) * T(.03)) * exp(T(.03), 130) * R.uniform(.1, .5)) for _ in range(int(d * 40))]; return banda((x + pon(L, d)[:len(x)]) * env(d, .5, .6), None, 9000 - 8300 * l)
-MIAS = dict(golpes3=(golpes3, 'pico', .72), cucharon=(cucharon, 'pico', .5), manivela=(manivela, -32, 0), sirena=(sirena, -29, 0), retumbo=(retumbo, -25, 0), agua=(agua, -32, 0), gota=(gota, -31, .1), metal=(metal, -31, .1), lata=(lata, -32, .1), roce=(roce, -31, 0), tiza=(tiza, -33, -.15), pala=(pala, -29, 0), tierra=(tierra, -31, 0),
+# Peluches: la musiquilla del tiovivo (melodía propia, vals en re menor). `tararea`: el Cazador, boca cerrada, grave y sin prisa; `organillo`: el tiovivo, tubos suaves, nada de campanitas
+VALS = ((62, 2), (65, 1), (69, 2), (67, 1), (65, 1), (64, 1), (65, 1), (62, 3), (58, 2), (62, 1), (65, 2), (64, 1), (61, 1), (64, 1), (67, 1), (62, 3))
+def tararea(o):
+    d = o.get('dur', 6.); p = o.get('paso', .46); k = int(o.get('nota', 0)); t0 = .05; f = []; a = []
+    while t0 < d:
+        m, n = VALS[k % len(VALS)]; k += 1; L = n * p; f.append((t0, L, 440 * 2 ** ((m - 12 - 69) / 12))); t0 += L
+    t = T(d); F = np.zeros(len(t)); A = np.zeros(len(t))
+    for a0, L, h in f: i, e = N(a0), min(len(t), N(a0 + L)); F[i:e] = h; u = np.arange(max(0, e - i)) / SR; A[i:e] = np.clip(u / .09, 0, 1) * (1 - .55 * np.clip(u / L, 0, 1)) * np.clip((L - u) / .07, 0, 1)
+    F[F == 0] = f[0][2]; g = N(.05); F = np.convolve(np.pad(F, g // 2, 'edge'), np.ones(g) / g, 'same')[g // 2:g // 2 + len(t)] * (1 + .006 * np.sin(2 * np.pi * 4.7 * t))
+    ph = 2 * np.pi * np.cumsum(F) / SR; x = sum(np.sin(h * ph) * w for h, w in ((1, 1), (2, .5), (3, .2), (4, .09), (5, .05))) * A + banda(ruido(d), 180, 900) * A * .1
+    return banda(eco(x * env(d, .1, .3), CUARTO), 70, 1500 - 1000 * o.get('lejos', 0))
+def organillo(o):
+    d = o.get('dur', 8.); p = o.get('paso', .3); L = []; t0 = 0; k = 0
+    def tubo(m, s, g): t = T(s); f = 440 * 2 ** ((m - 69) / 12); ph = 2 * np.pi * f * t + .05 * np.sin(2 * np.pi * 5.6 * t); return (np.sin(ph) + .28 * np.sin(2 * ph) + .22 * np.sin(3 * ph) + banda(ruido(s), f, f * 3) * .03) * env(s, .035, .06) * g
+    while t0 < d:
+        m, n = VALS[k % len(VALS)]; k += 1; L.append((t0, tubo(m, n * p * .96, .8))); t0 += n * p
+    for b, r in enumerate(range(int(d / (3 * p)) + 1)):
+        q = (38, 38, 34, 38, 34, 38, 33, 38)[b % 8]; L += [(r * 3 * p, tubo(q + 12, p * .9, .5))] + [(r * 3 * p + i * p, tubo(q + 24 + z, p * .5, .18)) for i in (1, 2) for z in (0, 3 if q in (38,) else 4, 7)]
+    return banda(eco(pon([(a, x) for a, x in L if a < d], d) * env(d + 1 / SR, .2, .6)[:N(d) + 1], CUARTO), 80, 3200 - 2500 * o.get('lejos', .4))
+def puntada(o):   # el hilo que entra en la tela y se aprieta solo: toque seco, roce que sube y tirón
+    a = T(.03); t = T(.26); z = banda(ruido(.26), 900, 3800) * np.sin(np.pi * t / .26) ** 2 * (.5 + .5 * np.sin(2 * np.pi * (60 + 260 * t) * t) ** 2); q = T(.12)
+    return pon([(0, banda(ruido(.03), 500, 2600) * exp(a, 140) * 2), (.03, z), (.27, np.sin(2 * np.pi * (190 - 500 * q) * q) * exp(q, 42) * .9)], .42)
+def gancho(o):   # un gancho de hierro que se suelta y la barra que cimbra; con cae:1, el golpe blando de algo grande de tela
+    t = T(.9); x = sum(np.sin(2 * np.pi * h * t) * exp(t, k) * g for h, k, g in ((410, 9, .5), (1030, 15, .35), (1710, 26, .2))) + np.concatenate([banda(ruido(.02), 800, 5000), np.zeros(N(.9) - N(.02))]); L = [(0, x * .7)]
+    if o.get('cae'): L.append((.42, blando({})))
+    return eco(pon(L, 1.5), CUARTO)
+def blando(o):   # un cuerpo de peluche que cae o pisa
+    t = T(.35); return np.sin(2 * np.pi * (74 - 60 * t) * t) * exp(t, 15) + banda(ruido(.35), 120, 900) * exp(t, 22) * .9
+MIAS = dict(tararea=(tararea, -27, .1), organillo=(organillo, -33, 0), puntada=(puntada, -26, 0), gancho=(gancho, -28, 0), blando=(blando, -27, 0),
+            golpes3=(golpes3, 'pico', .72), cucharon=(cucharon, 'pico', .5), manivela=(manivela, -32, 0), sirena=(sirena, -29, 0), retumbo=(retumbo, -25, 0), agua=(agua, -32, 0), gota=(gota, -31, .1), metal=(metal, -31, .1), lata=(lata, -32, .1), roce=(roce, -31, 0), tiza=(tiza, -33, -.15), pala=(pala, -29, 0), tierra=(tierra, -31, 0),
             crujido=(crujido, -29, 0), derrumbe=(derrumbe, -22, 0), latido=(latido, -28, 0), cristal=(cristal, -24, .1), tos=(tos, -25, .2), risa=(risa, -28, .25), radio=(radio, -34, .1), rueda=(rueda, -30, -.1), raya=(raya, -34, 0), respira=(respira, -33, 0), lluvia=(lluviaB, -34, 0))
 def nivel(x, r, o):
     _, v, _p = MIAS[r]
