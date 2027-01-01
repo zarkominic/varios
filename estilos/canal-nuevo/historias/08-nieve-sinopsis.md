@@ -1,5 +1,5 @@
 # 08 · Nieve («12 días atrapados en la nieve, y uno de nosotros está muerto»)
-Segunda propuesta inspirada en Sexto sentido (01/01/2027; la primera, Elvira, no elegida). Idea aceptada el 01/01/2027; personajes dibujados en `08-nieve/` (pendientes de aprobar; después, el guion).
+Segunda propuesta inspirada en Sexto sentido (01/01/2027; la primera, Elvira, no elegida). Idea y personajes aprobados el 01/01/2027 («Aprobar y escribir guion»); dibujos en `08-nieve/`, guion en `08-nieve-guion.md` (pendiente de aprobar).
 
 - Tú: Lucas, 20. Seis en una furgoneta, accidente en una tormenta, una cabaña. Mateo, Olga, Santi, Irene y Ada.
 - Ada ve muertos: «Uno de nosotros murió en la furgoneta, y no lo sabe».
