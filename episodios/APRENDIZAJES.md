@@ -1586,6 +1586,17 @@ usuario):**
   final del gancho, comprobado en cuanto esté la voz; (4) `short.py`, que avise si un tramo empieza o acaba dentro de un fundido
   entre planos; (5) falta la exportación de Studio posterior al 25/11.
 
+### 62 otra vez, con la voz grabada de nuevo (01/01/2027)
+
+- **Qué cambió:** solo la voz, en los dos idiomas y entera, con los controles de tono, de pronunciación y de final cortado. Dibujos,
+  música y mezcla, los mismos. 9:19; −14,0 LUFS las dos pistas, pico −2,6 (EN) y −3,1 (ES) dBTP; efectos el 51 % del tiempo.
+- **Al cambiar la voz de un episodio ya escrito, los cortes se van de su palabra** (hasta 1,04 s en `lb-base`): las escenas los ponen
+  por fracciones del párrafo de la voz vieja. Se arregla en un solo sitio, sin tocar las escenas: la tabla `AJ62` de `lb-comun.js`
+  lleva cada palabra de la voz vieja a la nueva.
+- **Lo que se repitió:** el render se paró al empezar por disco (6,6 GB libres; con la cámara pide unos 9,5). Mirarlo antes de lanzar.
+- **Control nuevo que sale de aquí:** un párrafo tiene que apagarse antes de que acabe su clip; «lo hacían pedazos» salía cortado y
+  pasaba por los pelos (`medir-toma.py`).
+
 ## Episodio 63 · El oro de Moctezuma (28/12/2026)
 
 - **Control final [Seguro]:** 9:26 a 2560×1440; −14,0 LUFS las dos pistas, pico −2,6 (EN) y −3,1 (ES) dBTP; efectos el 58 %
