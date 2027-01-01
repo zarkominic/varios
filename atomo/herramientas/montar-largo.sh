@@ -87,8 +87,14 @@ if [ "$SONIDO" = G ]; then
   }
   final_g "$PRINCIPAL"
   if [ -n "$SOLO_AUDIO" ]; then
-    ffmpeg -y -loglevel error -i "$T/fin-$PRINCIPAL.wav" -c:a aac -b:a 192k -ar 48000 -metadata:s:a:0 language=$(iso $PRINCIPAL) \
-      -movflags +faststart "$SALIDA-$PRINCIPAL.m4a"
+    # El AAC a 192k puede pasarse del techo en una consonante aunque el wav no lo haga (disfraz, 01/01/2027: wav −3,1, AAC −0,6):
+    # se mide, y si se pasa se codifica con más bits, que se pega más al wav. La mezcla no cambia.
+    for br in 192k 256k 320k; do
+      ffmpeg -y -loglevel error -i "$T/fin-$PRINCIPAL.wav" -c:a aac -b:a $br -ar 48000 -metadata:s:a:0 language=$(iso $PRINCIPAL) \
+        -movflags +faststart "$SALIDA-$PRINCIPAL.m4a"
+      "${PYTHON:-python3}" -c "import sys; sys.path.insert(0, 'herramientas'); from sonido_g import medir; t = medir(sys.argv[1])[1]; print('  AAC', sys.argv[2], 'pico', t); sys.exit(float(t) > -2)" "$SALIDA-$PRINCIPAL.m4a" $br && break
+    done
+    [ -n "${SOLO_PRINCIPAL:-}" ] && { echo "solo la pista $PRINCIPAL"; exit 0; }
   else
     ffmpeg -y -loglevel error -framerate 30 -i "$D/fotos/%05d.jpg" -i "$T/fin-$PRINCIPAL.wav" -map 0:v -map 1:a \
       -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -profile:v high -r 30 \
