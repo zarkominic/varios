@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><title>Nieve: el hueco</title><style>@font-face{font-family:Cav;font-weight:700;src:url(../motor/vendor/caveat-latin-700-normal.woff2)}</style><canvas id="c"></canvas><script src="../motor/vendor/rough.js"></script><script src="../motor/motor.js"></script><script src="../motor/figuras.js"></script><script src="../motor/personajes.js"></script><script src="../motor/viejo-bunker.js"></script><script src="../motor/viejo-dia1.js"></script><script src="../motor/mundo.js"></script><script src="../motor/lugares.js"></script><script src="../motor/insertos.js"></script><script src="../07-peluches/figuras.js"></script><script src="disenos.js"></script><script src="luz8.js"></script><script src="gente8.js"></script><script src="cabana.js"></script><script src="hueco.js"></script>
+<script>{ // n entero = caso; n.24 = el mismo 2,4 s más tarde. Con la gente del guion, para copiar posiciones
+const D8_={pasos:5,luz:'hueco',estufa:0,rayas:8,norma:1,queda:4,agujeros:9,cosas:['papel','orejeras'],mandarinas:6,brote:1,libros:1,puntal:1,vara:1}, D9={...D8_,norma:2,rayas:9,puntal:0,pasos:'sentado'};
+const tres=(E,s=1.58)=>D=>{ const q=sitio8(E); gen(D,'ada',q.ada[0],905,1.56,{sentado:'suelo',boca:'seria',mx:.8}); gen(D,'irene',860,915,s,{sentado:'suelo',animo:'pena',gorro:0}); gen(D,'mateo',1030,920,s,{sentado:'suelo',gorro:0,animo:'pena'}); gen(D,'lucas',1230,930,1.6,{sentado:'suelo',animo:'susto',mx:-.9}); vaho8(D,1206,705,1.1,-1) };
+const Q=window.Q8=[
+ ()=>hueco8({...D8_,gente:tres(D8_)}), // 0
+ ()=>hueco8({...D8_}), // 1
+ ()=>funde8(.3,{...D8_,gente:tres(D8_)}), // 2
+ ()=>funde8(.6,{...D8_,gente:tres(D8_)}), // 3
+ ()=>hueco8({...D8_,cam:'estufa',estufa:1}), // 4
+ ()=>hueco8({...D8_,cam:'puerta',gente:D=>gen(D,'ada',860,950,2.33,{sentado:'suelo',boca:'seria',mx:.3})}), // 5
+ ()=>hueco8({...D8_,cam:'pared'}), // 6
+ ()=>hueco8({...D8_,cam:'estante'}), // 7
+ ()=>hueco8({...D8_,cam:'techo'}), // 8
+ ()=>hueco8({...D9,cam:'sentado',gente:D=>{ gen(D,'ada',560,945,2.2,{sentado:'suelo',boca:'seria',mx:.8}); gen(D,'mateo',800,950,2.2,{sentado:'suelo',gorro:0,animo:'susto',mx:.6}); gen(D,'irene',1060,955,2.25,{sentado:'suelo',gorro:0,mx:.6}); gen(D,'lucas',1320,960,2.25,{sentado:'suelo',animo:'pena',mx:-.8}); vaho8(D,1290,650,1.6,-1) }}), // 9
+ ()=>hueco8({...D9,cam:'sentado',luz:'radio',luzO:{x:960,y:760},gente:D=>{ gen(D,'irene',900,955,2.25,{sentado:'suelo',gorro:0,mx:.6}); gen(D,'lucas',1190,960,2.25,{sentado:'suelo',animo:'pena',mx:-.8}); D.g('translate(1020 810) scale(2)',()=>radio8(D)) }}), // 10
+ ()=>hueco8({...D9,cam:'sentado',luz:'faros',faros:1,queda:3,boquete:1,varas:[[1420,1,{tiembla:1,cinta:1}]],gente:D=>gen(D,'lucas',1180,960,2.25,{sentado:'suelo',animo:'susto',mx:-.8})}), // 11
+ ()=>hueco8({cam:'tumbado',gente:D=>fig(D,'lucas',660,915,2.33,{...POSE.tumbado(0),mira:-1,animo:'pena'})}), // 12
+ ()=>hueco8({cam:'tumbado',hoyo:1,sube:.6,rayas:12,queda:2,mandarinas:3,gente:D=>{ gen(D,'ada',250,900,2.1,{sentado:'suelo',boca:'seria',mx:.8}); fig(D,'lucas',800,925,2.33,{...POSE.tumbado(0),mira:1,animo:'pena',cab:-22,mano1:[150,-60]}) }}), // 13
+ ()=>hueco8({cam:'parabrisas'}), // 14
+ ()=>hueco8({cam:'parabrisas',faros:1,gente:D=>genE(D,'mateo',520,1180,2.33,{})}), // 15
+ ()=>hueco8({...D9,cam:'sentado',luz:'negra',queda:2,rayas:10}), // 16
+ ()=>hueco8({...D8_,cam:'corte'}), // 17
+ ()=>corte8({luz:'noche'}), ()=>corte8({luz:'dia',gente:1}), ()=>corte8({luz:'noche',alud:.5,gente:0}), ()=>corte8({luz:'noche',alud:1,vara:1,bufanda:1,dentro:D=>gen(D,'lucas',960,905,.3,{sentado:'suelo'})}), ()=>corte8({luz:'noche',agujeros:9,estufa:1,faros:1}), // 18–22
+ ()=>funde8(.5,{...D8_,cam:'techo'}), // 23
+ // 24–33: la gente del 16 y del 18 en cada hundimiento, los fundidos del 14, de pie junto a la puerta, el tirón
+ ()=>hueco8({...D8_,hunde:.5,polvo:1,gente:tres(D8_)}), ()=>hueco8({...D9,cam:'sentado',hunde:1,luz:'negra'}), // 24 25
+ ()=>funde8(.45,{...D8_,cam:'ancha'}), ()=>funde8({ventana:1,puerta:.5},{...D8_}), ()=>funde8(.85,{...D8_,cam:'estufa',estufa:1}), // 26 27 28
+ ()=>hueco8({...D8_,pasos:8,cam:'corro',agujeros:3}), ()=>hueco8({...D8_,pasos:8,cam:'puerta',gente:D=>gen(D,'mateo',760,960,2.33,{gorro:0,animo:'pena'})}), // 29 30
+ ()=>hueco8({cam:'tumbado',hoyo:1,sube:1,tiron:1,rayas:12,queda:2,mandarinas:3,hunde:.5,mano:[1020,800]}), // 31
+ ()=>hueco8({cam:'tumbado',luz:'radio',luzO:{x:1630,y:840},radioV:1}), // 32
+ ()=>corte8({luz:'tormenta',vara:.4}), // 33
+ ()=>hueco8({...D8_,pasos:8,cam:'corro',luz:'hueco',mesa:0,gente:D=>{ fig(D,'lucas',250,960,1.9,{...POSE.andar(.9),mira:1}); fig(D,'lucas',640,960,1.9,{...POSE.andar(.9),mira:-1}); gen(D,'lucas',1000,960,1.9,{}); gen(D,'lucas',1340,960,1.9,{sentado:78}); gen(D,'lucas',1680,960,1.9,{sentado:'suelo'}) }}), // 34: la tablilla de Lucas en cada vista
+];
+window.CASOS=Q; window.FIN=Q.length; window.pinta1=n=>{ const i=Math.floor(n+1e-6); tt=1.75+(n-i)*10; _id=0; C.setTransform(1,0,0,1,0,0); C.globalAlpha=1; C.scale(LIENZO.width/1920,LIENZO.width/1920); V=[0,0,1920,1080]; if(Math.abs(n-i-.5)<.001){ /* n.5: con los 100 px de margen a la vista */ C.scale(1920/2120,1920/2120); C.translate(100,56); V=[-100,-56,2120,1192] } Q[i]() };
+document.fonts.load('700 60px Cav').then(()=>{document.title='listo'}); }</script>

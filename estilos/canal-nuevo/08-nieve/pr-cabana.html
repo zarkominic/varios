@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>Nieve: la cabaña</title><style>@font-face{font-family:Cav;font-weight:700;src:url(../motor/vendor/caveat-latin-700-normal.woff2)}</style><canvas id="c"></canvas><script src="../motor/vendor/rough.js"></script><script src="../motor/motor.js"></script><script src="../motor/figuras.js"></script><script src="../motor/personajes.js"></script><script src="../motor/viejo-bunker.js"></script><script src="../motor/viejo-dia1.js"></script><script src="../motor/mundo.js"></script><script src="../motor/lugares.js"></script><script src="../motor/insertos.js"></script><script src="../07-peluches/figuras.js"></script><script src="disenos.js"></script><script src="luz8.js"></script><script src="cabana.js"></script>
+<script>{ // n entero = caso; n.24 = el mismo 2,4 s más tarde. Con la gente del guion, para copiar posiciones
+const con=(v,fn)=>{ const k=1920/v[2]; C.save(); C.scale(k,k); C.translate(-v[0],-v[1]); V=[v[0],v[1],v[2],v[2]*9/16]; fn(); C.restore(); V=[0,0,1920,1080] };
+const seis=D=>{ gen(D,'ada',330,905,1.56,{sentado:'suelo',boca:'seria',mx:.8}); gen(D,'mateo',560,900,1.56,{animo:'sonrie',mx:.8}); gen(D,'santi',745,910,1.58,{animo:'duda',mx:-.5}); gen(D,'irene',1010,930,1.62,{mx:.6}); gen(D,'olga',1190,900,1.56,{animo:'sonrie',mx:.5}); gen(D,'lucas',1400,960,1.64,{sentado:'suelo',animo:'pena',mx:.9}); vaho8(D,1424,735,1.1) };
+const D1={pasos:10,luz:'brasa',estufa:1,rayas:1,mandarinas:24,cosas:['pan','chocolate','taza'],ventana:'tormenta'}, D3={...D1,ventana:0,rayas:3,norma:1,queda:6,agujeros:9,cosas:['chocolate','taza'],mandarinas:17,cascaras:7}, D4={...D3,pasos:8,rayas:4,mandarinas:13,cascaras:11,brote:.35,libros:1,puntal:1}, D5={...D4,rayas:5,queda:5,luz:'gris',estufa:0,nido:1,vara:1}, D7={...D5,pasos:5,rayas:7,queda:4,mandarinas:6,cascaras:18,brote:1,cosas:['papel','orejeras'],nido:0};
+const Q=window.Q8=[
+ ()=>cabana8({...D1,gente:seis}), // 0
+ ()=>cabana8({...D3,gente:seis}), // 1
+ ()=>cabana8({...D4,gente:D=>{ gen(D,'ada',sitio8(D4).ada[0],905,1.56,{sentado:'suelo',boca:'seria',mx:.8}); gen(D,'mateo',1090,900,1.56,{gorro:0,mx:-.8}); gen(D,'santi',700,910,1.58,{animo:'duda',mx:.5}); gen(D,'lucas',1330,960,1.64,{sentado:'suelo',animo:'pena',mx:-.9}) }}), // 2
+ ()=>cabana8({...D5,gente:D=>{ gen(D,'ada',sitio8(D5).ada[0],905,1.56,{sentado:'suelo',boca:'seria',mx:.8}); gen(D,'lucas',1210,930,1.6,{sentado:'suelo',animo:'pena',mx:-.9}) }}), // 3
+ ()=>cabana8({...D7,gente:D=>{ gen(D,'ada',sitio8(D7).ada[0],905,1.56,{sentado:'suelo',boca:'seria',mx:.8}); gen(D,'irene',900,910,1.58,{sentado:'suelo',animo:'susto'}); gen(D,'mateo',1040,915,1.58,{sentado:'suelo',gorro:0,animo:'susto'}); gen(D,'lucas',1190,930,1.6,{sentado:'suelo',animo:'pena',mx:-.9}) }}), // 4
+ ()=>cabana8({...D1,cam:'estufa',gente:D=>{ gen(D,'lucas',900,965,2.33,{sentado:'suelo',animo:'pena',mx:.9}); vaho8(D,940,640,1.7); gen(D,'mateo',480,930,2.33,{animo:'normal',mx:.7}) }}), // 5
+ ()=>cabana8({...D1,cam:'puerta',gente:D=>gen(D,'ada',860,950,2.33,{sentado:'suelo',boca:'seria',mx:-.6})}), // 6
+ ()=>cabana8({...D3,cam:'pared'}), // 7
+ ()=>cabana8({...D1,cam:'estante'}), // 8
+ ()=>cabana8({...D3,cam:'techo',pisa:[620,1380]}), // 9
+ ()=>cabana8({...D3,cam:'techo',rompe:.8}), // 10
+ ()=>cabana8({...D1,cam:'corro',gente:D=>{ gen(D,'mateo',250,985,2.05,{sentado:'suelo',mx:.8}); gen(D,'olga',520,940,1.98,{sentado:'suelo',mx:.6}); gen(D,'santi',800,920,1.95,{sentado:'suelo',mx:.6}); gen(D,'irene',1090,920,1.95,{sentado:'suelo',mx:-.6}); gen(D,'ada',1370,940,1.98,{sentado:'suelo',boca:'seria',mx:-.7}); gen(D,'lucas',1660,985,2.05,{sentado:'suelo',animo:'pena',mx:-.8}) }}), // 11
+ ()=>cabana8({...D3,cam:'corte',gente:D=>{ gen(D,'mateo',820,888,.66); gen(D,'olga',900,892,.66); gen(D,'santi',1000,888,.66); gen(D,'irene',1080,892,.66); gen(D,'lucas',1180,894,.66,{sentado:'suelo'}); gen(D,'ada',740,892,.66,{sentado:'suelo'}) }}), // 12
+ ()=>cabana8({...D4,jaula:1,jx:960,jy:940,gente:D=>gen(D,'santi',960,930,1.6,{animo:'susto'})}), // 13
+ ()=>cabana8({...D4,jaula:1,abre:.8,gente:D=>gen(D,'santi',960,930,1.6,{animo:'susto'})}), // 14
+ ()=>cabana8({...D3,varas:[[560,1],[790,.55,{tantea:1}],[1120,1,{cinta:1,tiembla:1}]],gente:D=>gen(D,'olga',860,940,1.6,{animo:'panico'})}), // 15
+ ()=>cabana8({...D7,cam:'techo'}), // 16
+ ()=>cabana8({...D7,cam:'pared',norma:2,escribe:{que:'tacha',k:1}}), // 17
+ ()=>cabana8({...D7,cam:'corte',gente:D=>gen(D,'lucas',1060,892,.66,{sentado:'suelo'})}), // 18
+ ()=>cabana8({...D4,cam:'techo',abre:.9}), // 19
+ // 20–27: las otras luces y los cambios a medias
+ ()=>cabana8({pasos:5,luz:'radio',radio:[960,760],norma:1,rayas:8,queda:4,agujeros:9,mandarinas:6,brote:.8}), ()=>cabana8({pasos:5,luz:'negra',norma:1,rayas:8,queda:4,agujeros:9,mandarinas:6,brote:.8}), // 20 21
+ ()=>cabana8({pasos:8,luz:'faros',norma:1,rayas:4,queda:6,agujeros:9,mandarinas:9,brote:.3}), ()=>cabana8({pasos:8,luz:'hueco',norma:1,rayas:4,queda:6,agujeros:9,mandarinas:9,brote:.3}), // 22 23
+ ()=>cabana8({pasos:10,cam:'pared',escribe:{que:'norma',k:.6},gente:D=>genE(D,'mateo',420,1420,3.9,{})}), ()=>cabana8({pasos:8,cam:'pared',norma:1,rayas:5,queda:6,borra:.5,agujeros:9}), ()=>cabana8({pasos:8,cam:'pared',norma:1,rayas:5,queda:0,escribe:{que:'numero',n:5,k:.6},agujeros:9}), // 24 25 26
+ ()=>cabana8({pasos:10,cam:'puerta',gente:D=>gen(D,'irene',1180,965,2.33,{})}), // 27
+];
+window.CASOS=Q; window.FIN=Q.length; window.pinta1=n=>{ const i=Math.floor(n+1e-6); tt=1.75+(n-i)*10; _id=0; C.setTransform(1,0,0,1,0,0); C.globalAlpha=1; C.scale(LIENZO.width/1920,LIENZO.width/1920); V=[0,0,1920,1080]; if(Math.abs(n-i-.5)<.001){ /* n.5: con los 100 px de margen a la vista */ C.scale(1920/2120,1920/2120); C.translate(100,56); V=[-100,-56,2120,1192] } Q[i]() };
+document.fonts.load('700 60px Cav').then(()=>{document.title='listo'}); }</script>

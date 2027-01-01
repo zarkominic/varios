@@ -6,48 +6,46 @@ capitulo(16, m=>{ const {P,E,en,tras,ini,fin,S,R,FIN}=m;
 
   // ── p0 · cada uno en su sitio
   { const t=ini(0,-.1); Q(t,u=>c16_cuelgan(E,u),[200,110,1520],[420,150,1080],[.3,'pasos',{dur:.5,g:.4}],[1.5,'crujido',{dur:.5,g:.5}]); R(t+.2,t+6,'LA ENTRADA',5,38) }
-  { const t=en(0,'que anuncia',-.05); Q(t,(u,k)=>carteles7({que:'caceria',k:.15+.85*sv2(k*1.25)}),[60,34,1800],[150,84,1620],[.1,'papel',{g:.8}],[.9,'golpecito',{g:.6}]) }
-  { const t=en(0,'y encienden hasta',-.05); Q(t,u=>CA(0,u>.9?{}:{luz:'luna',luces:Math.floor(u/.3)*.33}),[60,34,1800],[260,90,1400],[.3,'interruptor',{g:.6}],[.6,'interruptor',{g:.6}],[.9,'interruptor',{g:.7}],[1.2,'zumbido',{dur:.6,g:.35}]) }
+  { const t=en(0,'que anuncia',-.05); Q(t,(u,k)=>carteles7({que:'caceria',k:.15+.85*sv2(k*1.25)}),[60,34,1800],[150,84,1620],[.1,'papel',{g:.8}]) }
+  { const t=en(0,'y encienden hasta',-.05); Q(t,u=>CA(0,u>.9?{}:{luz:'luna',luces:Math.floor(u/.3)*.33}),[60,34,1800],[260,90,1400],[.3,'interruptor',{g:.6}],[.6,'interruptor',{g:.6}],[.9,'interruptor',{g:.7}]) }
   { const t=en(0,'que les habían',-.05); Q(t,u=>c16_enrosca(E,u),[500,120,1000],[590,150,820],[.3,'crujido',{dur:.3,g:.5}],[.95,'brillo',{g:.5}]) }
   { const t=en(0,'Los camiones ya',-.05), z=en(0,'con el motor',-.05); Q(t,()=>camiones7({...E,motor:1,faros:.15+.85*sv(z,z+.3)}),[0,40,1800],[330,440,1000],[.1,'carro',{dur:4.3,g:.6}],[z-t+.05,'interruptor',{g:.6}]) }
-  { const t=en(0,'A las doce menos',-.05); H(t,c16_sitios,[130,74,1660],[.5,'lapiz',{g:.6}],[1,'raya',{dur:.3,g:.5}],[1.5,'lapiz',{g:.6}]) }
-  { const t=en(0,'Iris tumbada',-.05), z=en(0,'y mirando al',-.05); Q(t,()=>c16_iris(E),[660,450,1080],[720,30,880],[.3,'roce',{dur:.5,g:.5}],[1.1,'organillo',{dur:3,lejos:.5,g:.4}],[z-t+.2,'zumbido',{dur:.7,g:.4}]) }
-  { const t=en(0,'Tim y Nora en',-.05); Q(t,()=>c16_valvula(E,0,0,{nico:0}),[200,0,1500],[330,30,1240],[.4,'crujido',{dur:.4,g:.5}],[1,'gota',{g:.4}]) }
-  { const t=en(0,'y tú con las manos',-.05), z=en(0,'para que no',-.05); Q(t,()=>c16_valvula(E,0,0,{m:{ojos:{animo:['normal','susto',sv2(tt-z)],mx:-.8,my:.5},giroM1:16*Math.sin(tt*13)*sv(z,z+.3),giroM2:-14*Math.sin(tt*11)*sv(z,z+.3)}}),[880,120,1040],[1050,260,780],[.3,'raya',{dur:.5,g:.5}],[1.2,'tic',{g:.6}],[z-t+.2,'roce',{dur:.6,g:.7}]) }
+  { const t=en(0,'A las doce menos',-.05); H(t,c16_sitios,[130,74,1660],[.8,'lapiz',{g:.6}],[1.5,'lapiz',{g:.6}]) }
+  { const t=en(0,'Iris tumbada',-.05), z=en(0,'y mirando al',-.05); Q(t,()=>c16_iris(E),[660,450,1080],[720,30,880],[.3,'roce',{dur:.5,g:.5}],[1.1,'organillo',{dur:3,lejos:.5,g:.4}]) }
+  { const t=en(0,'Tim y Nora en',-.05); Q(t,()=>c16_valvula(E,0,0,{nico:0}),[200,0,1500],[330,30,1240],[1,'gota',{g:.4}]) }
+  { const t=en(0,'y tú con las manos',-.05), z=en(0,'para que no',-.05); Q(t,()=>c16_valvula(E,0,0,{m:{ojos:{animo:['normal','susto',sv2(tt-z)],mx:-.8,my:.5},giroM1:16*Math.sin(tt*13)*sv(z,z+.3),giroM2:-14*Math.sin(tt*11)*sv(z,z+.3)}}),[880,120,1040],[1050,260,780],[.3,'raya',{dur:.5,g:.5}],[z-t+.2,'roce',{dur:.6,g:.7}]) }
   { const t=en(0,'Y en mitad',-.05); Q(t,()=>CA(D=>{ c16_som(D,960,690,.62); traje7(D,'gael',960,690,.62,{punt:38,pose:'quieto'}) }),[0,0,1920],[330,160,1260],[.3,'viento',{dur:1.5,g:.5}]) }
-  { const t=en(0,'justo debajo del',-.05); Q(t,()=>LA(D=>{ c16_som(D,4420,975,1.5,90); traje7(D,'gael',4420,975,1.5,{punt:38,pose:'quieto',ojos:{my:-.9*sv(t+.7,t+1)}}) }),[3340,60,1460],[3680,230,1100],[.5,'gota',{g:.5}],[1.5,'gota',{g:.5}]) }
-  { const t=en(0,'completamente solo',-.05); Q(t,()=>B(()=>c16_hueco(E,D=>{ c16_som(D,960,680,1,90); traje7(D,'gael',960,680,1.05,{punt:38,pose:'quieto'}) }),2.5),[130,74,1660],[300,170,1320],[.3,'viento',{dur:.9,g:.4}]) }
-  { const t=en(0,'hay una morsa',-.05); Q(t,u=>CA(D=>{ const k=sv2(u*2)*(1-sv2(u*2-2.6)); c16_som(D,960,1030,1.9,90); traje7(D,'gael',960,1030,1.9,{punt:38,pose:'quieto',mano:[li(-104,-44,k),li(-50,-318,k)],delante1:1,cab:4*k,ojos:{mx:0}}) }),[330,180,1260],[520,300,880],[.5,'roce',{dur:.3,g:.5}],[1.5,'latido',{n:1,g:.7}]) }
+  { const t=en(0,'justo debajo del',-.05); Q(t,()=>LA(D=>{ c16_som(D,4420,975,1.5,90); traje7(D,'gael',4420,975,1.5,{punt:38,pose:'quieto',ojos:{my:-.9*sv(t+.7,t+1)}}) }),[3340,60,1460],[3680,230,1100],[.8,'gota',{g:.5}]) }
+  { const t=en(0,'completamente solo',-.05); Q(t,()=>B(()=>c16_hueco(E,D=>{ c16_som(D,960,680,1,90); traje7(D,'gael',960,680,1.05,{punt:38,pose:'quieto'}) }),2.5),[130,74,1660],[300,170,1320]) }
+  { const t=en(0,'hay una morsa',-.05); Q(t,u=>CA(D=>{ const k=sv2(u*2)*(1-sv2(u*2-2.6)); c16_som(D,960,1030,1.9,90); traje7(D,'gael',960,1030,1.9,{punt:38,pose:'quieto',mano:[li(-104,-44,k),li(-50,-318,k)],delante1:1,cab:4*k,ojos:{mx:0}}) }),[330,180,1260],[520,300,880],[.5,'roce',{dur:.3,g:.5}]) }
 
   // ── p1 · el baile entero
   { const t=ini(1,-.1); Q(t,(u,k)=>c16_entran(E,sv2(u*1.1),u),[460,290,1000],[130,110,1660],[.05,'puerta',{dur:.7,g:.8}],[.8,'pasos',{dur:1.6,g:.7}]); }
   { const t=en(1,'y Gael empieza',-.05); Q(t,u=>c16_baila(E,u*3.2*sv2(u*2)),[260,130,1400],[330,160,1280],[.15,'organillo',{dur:12,lejos:.25,g:.8}],[.5,'blando',{g:.6}],[1.45,'blando',{g:.5}]) }
-  { const t=en(1,'es un baile',-.05); H(t,c16_verbena,[140,80,1640],[.6,'brillo',{g:.35}],[1.3,'raya',{dur:.3,g:.5}]) }
+  { const t=en(1,'es un baile',-.05); H(t,c16_verbena,[140,80,1640],[1.3,'raya',{dur:.3,g:.5}]) }
   { const t=en(1,'con vueltas',-.05); Q(t,u=>LA(D=>{ c16_som(D,4330,975,1.6,100); traje7(D,'gael',4330,975,1.6,{punt:38,pose:'baila',f:(3.9+u*.8)*Math.PI}) }),[3340,0,1460],[3540,70,1250],[.4,'whoosh',{g:.45}],[1,'blando',{g:.6}],[1.7,'blando',{g:.5}]) }
   { const t=en(1,'y esa barriga',-.05); Q(t,u=>c16_baila(E,(u+1)*3.2),[690,560,560],[650,540,620],[.25,'roce',{dur:.4,g:.6}],[1.2,'roce',{dur:.4,g:.6}]) }
   { const t=en(1,'con una elegancia',-.05); Q(t,u=>c16_forro(E,{animo:['susto','ternura',sv2(u*1.6-.5)],mx:-.2,my:.5}),[560,150,800],[640,200,640],[.7,'brillo',{g:.4}]) }
-  { const t=en(1,'La gente se para',-.05); Q(t,(u,k)=>c16_corro(E,u*3.2,{aprieta:.1+.5*sv2(k*1.2),w:1500-320*sv2(k*1.2)}),[60,34,1800],[200,120,1520],[.2,'pasos',{dur:1.9,g:.7}],[2.3,'blando',{g:.4}]) }
-  { const t=en(1,'con las velas',-.05), z=en(1,'y enseguida dicen',-.05); Q(t,u=>CA(D=>filas7(D,{n:60,x0:-200+30*sn(.8),x1:2120+30*sn(.8),y0:820,y1:1120,s0:1.3,s1:2.1,farol:1,luces:1,mira:[960,1500],cuenta:tt>z?1:0})),[300,420,1100],[700,370,660],[.2,'roce',{dur:.5,g:.5}],[1,'roce',{dur:.5,g:.5}],[z-t+.3,'respira',{dur:.5,g:.5}]) }
+  { const t=en(1,'La gente se para',-.05); Q(t,(u,k)=>c16_corro(E,u*3.2,{aprieta:.1+.5*sv2(k*1.2),w:1500-320*sv2(k*1.2)}),[60,34,1800],[200,120,1520],[.2,'pasos',{dur:1.9,g:.7}]) }
+  { const t=en(1,'con las velas',-.05), z=en(1,'y enseguida dicen',-.05); Q(t,u=>CA(D=>filas7(D,{n:60,x0:-200+30*sn(.8),x1:2120+30*sn(.8),y0:820,y1:1120,s0:1.3,s1:2.1,farol:1,luces:1,mira:[960,1500],cuenta:tt>z?1:0})),[300,420,1100],[700,370,660],[.6,'roce',{dur:.5,g:.5}],[z-t+.3,'respira',{dur:.5,g:.5}]) }
   { const z=en(1,'treinta y nueve',-.2); Q(z,u=>bocaC7({quien:'gael',punt:39,k:c01((u-.15)/.9),ojos:{animo:['normal','aprieta',sv2(u*4)*(1-sv2(u*2-2))]}}),[420,230,1080],[520,290,880],[.3,'puntada',{g:1}],[1,'tic',{g:.6}]) }
   { const t=en(1,'Y Gael sigue',-.05); Q(t,u=>c16_corro(G39,(u+.3)*3.2,{aprieta:.55,w:1200}),[420,250,1080],[480,290,960],[.05,'organillo',{dur:5.5,lejos:.3,g:.7}],[.5,'blando',{g:.6}]) }
   { const t=en(1,'porque las miradas',-.05); Q(t,u=>B(()=>c16_hueco(E,D=>{ corro7(D,960,540,1000,{ry:300,n:44,s:.9,parte:'atras',farol:1,luces:1}); traje7(D,'gael',960,720,1.05,{punt:39,pose:'baila',f:u*3.2+2}); corro7(D,960,540,1000,{ry:420,n:40,s:.9,parte:'delante',farol:1,luces:1}) }),2.9),[60,34,1800],[260,146,1400],[.4,'blando',{g:.5}],[1.5,'latido',{n:1,g:.6}]) }
   { const t=en(1,'y por el fondo',-.05), z=en(1,'viene la musiquilla',-.25); Q(t,u=>c16_llega(E,620+u*26),[460,250,1000],[640,360,640],[.05,'tararea',{dur:5.2,lejos:.6}],[1.2,'pasos',{dur:.4,g:.35}]);
-    Q(z,u=>c16_llega(E,800+u*56,0),[430,120,1080],[500,180,920],[.4,'pasos',{dur:.4,g:.5}],[1.2,'metal',{g:.25}]) }
+    Q(z,u=>c16_llega(E,800+u*56,0),[430,190,1080],[480,330,980],[.4,'pasos',{dur:.4,g:.5}]) }
 
   // ── p2 · con las ocho manos
-  { const t=ini(2,-.1); Q(t,()=>LA(D=>{ corro7(D,4250,955,1040,{ry:110,parte:'atras',s:1.25,farol:1,luces:1}); traje7(D,'gael',4250,960,1.5,{punt:39,pose:'baila',f:tt*3.2}); corro7(D,4250,975,1080,{ry:120,parte:'delante',abre:90,abierto:26,s:1.25,farol:1,luces:1}) }),[3060,150,1640],[3160,10,1600],[.4,'gota',{g:.5}],[1.3,'gota',{g:.5}],[.2,'pasos',{dur:1,g:.4}]) }
-  { const t=en(2,'Tim grita',-.05); Q(t,()=>c16_valvula(E,0,.2,{p:{ojos:{animo:'aprieta',habla:1,my:.8,mx:0}}}),[560,-60,800],[620,-40,680],[.55,'golpecito',{g:.6}]) }
-  { const t=en(2,'y tiran con las',-.05); Q(t,u=>c16_valvula(E,1.5*sn(9)*c01(u*2),1),[0,0,1920],[120,60,1680],[.1,'crujido',{dur:1,g:.9}]) }
+  { const t=ini(2,-.1); Q(t,()=>LA(D=>{ corro7(D,4250,955,1040,{ry:110,parte:'atras',s:1.25,farol:1,luces:1}); traje7(D,'gael',4250,960,1.5,{punt:39,pose:'baila',f:tt*3.2}); corro7(D,4250,975,1080,{ry:120,parte:'delante',abre:90,abierto:26,s:1.25,farol:1,luces:1}) }),[3060,150,1640],[3160,10,1600],[1.3,'gota',{g:.5}],[.2,'pasos',{dur:1,g:.4}]) }
+  { const t=en(2,'Tim grita',-.05), z=en(2,'y tiran con las',-.05); Q(t,()=>{ const k=sv(z,z+.35); return c16_valvula(E,1.5*sn(9)*k,.2+.8*k,k<1?{p:{ojos:{animo:'aprieta',habla:1,my:.8,mx:0}}}:{}) },[560,-60,780],[40,0,1840],[.55,'golpecito',{g:.6}],[z-t+.1,'crujido',{dur:1,g:.9}]) }
   { const t=en(2,'dos de ellas',-.05); Q(t,u=>c16_valvula(E,1.5*sn(9),1,{m:{giroM1:13*sn(12),giroM2:-13*sn(10),ojos:{animo:'aprieta',mx:-.6}}}),[1030,250,800],[1080,290,690],[.2,'roce',{dur:.5,g:.7}],[1,'crujido',{dur:.5,g:.6}]) }
   { const t=en(2,'y la rueda gira',-.05), a=en(2,'un dedo',0), b=en(2,'gira otro',.1), c=en(2,'se atasca',.1); Q(t,()=>c16_valvula(E,c16_gira(a,b,c),.8),[560,190,800],[600,210,720],[a-t,'rueda',{g:.7}],[b-t,'rueda',{g:.8}],[c-t,'metal',{g:1}],[c-t+.1,'boom',{g:.5}]) }
-  { const t=en(2,'y ya no hay',-.05); Q(t,u=>c16_valvula(E,15+.7*sn(31)*c01(1.3-u),1-.55*sv2(u-.9)),[60,34,1800],[230,120,1460],[.1,'crujido',{dur:.9,g:.9}],[1.2,'respira',{dur:.5,g:.7}]) }
-  { const t=en(2,'Por el hueco',-.05), z=en(2,'llegar hasta',-.05); Q(t,()=>c16_mira(E),[60,34,1800],[330,190,1260],[.3,'tararea',{dur:3.4,lejos:.3,nota:5}]);
-    Q(z,u=>B(()=>c16_abajo(E,u),2.7),[60,34,1800],[200,112,1520],[.3,'pasos',{dur:.4,g:.4}]) }
+  { const t=en(2,'y ya no hay',-.05); Q(t,u=>c16_valvula(E,15+.7*sn(31)*c01(1.3-u),1-.55*sv2(u-.9)),[60,34,1800],[230,120,1460],[.1,'crujido',{dur:.9,g:.9}]) }
+  { const t=en(2,'Por el hueco',-.05), z=en(2,'llegar hasta',-.05); Q(t,u=>B(()=>c16_abajo(E,u,z-t+.5),2.7),[60,34,1800],[230,130,1460],[.3,'tararea',{dur:3.4,lejos:.3,nota:5}],[.8,'pasos',{dur:1.6,g:.4}]) }
   { const t=en(2,'y quitarle el',-.05); Q(t,(u,k)=>sombreroC7({k:.08+.92*sv2(k*1.05),punt:39,ojos:{animo:'normal',my:-.7}}),[130,74,1660],[200,90,1520],[.6,'roce',{dur:.4,g:.6}],[1.5,'pop',{g:.3}]) }
-  { const t=en(2,'Gael deja de',-.05), z=en(2,'mira hacia arriba',-.05); Q(t,u=>c16_corro(G39,1.2,{w:1250,g:{pose:['baila','quieto',sv2(u*1.6)],sombrero:0,gy:-sv(z,z+.5),cab:-4*sv(z,z+.5),ojos:{my:-sv(z,z+.4),animo:'ternura'}},caz:D=>c16_con(D,1215,985,1.42)}),[330,180,1260],[690,460,560],[.3,'blando',{g:.7}],[.9,'viento',{dur:.9,g:.4}],[z-t+.3,'roce',{dur:.4,g:.5}]) }
+  { const t=en(2,'Gael deja de',-.05), z=en(2,'mira hacia arriba',-.05); Q(t,u=>c16_corro(G39,1.2,{w:1250,g:{pose:['baila','quieto',sv2(u*1.6)],sombrero:0,gy:-sv(z,z+.5),cab:-4*sv(z,z+.5),ojos:{my:-sv(z,z+.4),animo:'ternura'}},caz:D=>c16_con(D,1215,985,1.42)}),[330,180,1260],[690,460,560],[.3,'blando',{g:.7}],[z-t+.3,'roce',{dur:.4,g:.5}]) }
   { const t=en(2,'hacia donde',-.05); Q(t,()=>c16_asoma(E),[330,0,1260],[540,0,840],[.3,'gota',{g:.5}],[.8,'latido',{n:1,g:.7}]) }
   { const t=en(2,'y con la poca',-.05); Q(t,()=>bocaC7({quien:'gael',punt:39,ojos:{animo:'ternura',habla:1,my:-.5}}),[460,290,1000],[590,350,740],[.3,'roce',{dur:.3,g:.4}]) }
-  { const t=en(2,'que para la gente',-.05); Q(t,()=>CA(D=>filas7(D,{n:60,sem:12,x0:-200,x1:2120,y0:820,y1:1120,s0:1.3,s1:2.1,farol:1,luces:1,animo:'sonrie',cuantos:.5,mira:[960,1500]})),[980,330,860],[1060,360,740],[.4,'palmada',{g:.25}]) }
+  { const t=en(2,'que para la gente',-.05); Q(t,()=>CA(D=>filas7(D,{n:60,sem:12,x0:-200,x1:2120,y0:820,y1:1120,s0:1.3,s1:2.1,farol:1,luces:1,animo:'sonrie',cuantos:.5,mira:[960,1500]})),[980,330,860],[1060,360,740]) }
   { const t=en(2,'Lo que oyes',-.05); Q(t,u=>bocaC7({punt:38,ojos:{animo:['ternura','llora',sv2(u-.4)],my:.5}}),[500,285,920],[640,370,640],[.5,'latido',{n:1,g:.7}]) }
   { const t=en(2,'que ha dormido',-.05); H(t,c16_siesta,[130,74,1660],[.5,'respira',{dur:.7,g:.5}]) }
   { const t=en(2,'y entonces el',-.05), z=en(2,'le da la',-.05), y=en(2,'última puntada',0); Q(t,()=>c16_corro(G39,0,{w:1250,g:{pose:'quieto',sombrero:0,gy:-.1,ojos:{my:-.3,animo:'normal'}},cose:0}),[330,200,1260],[420,260,1080],[.4,'crujido',{dur:.4,g:.6}]);
@@ -59,15 +57,13 @@ capitulo(16, m=>{ const {P,E,en,tras,ini,fin,S,R,FIN}=m;
   { const t=en(3,'le ponen a',-.05); Q(t,u=>CA(D=>{ filas7(D,{n:50,x0:100,x1:1820,y0:760,y1:860,s0:.8,s1:1.05,farol:.7,luces:1}); c16_som(D,960,1030,1.9,90); traje7(D,'gael',960,1030,1.9,{punt:40,vacia:1,pose:'quieto',lazo:1,tiembla:.3*(1-sv2(u*2))}) }),[460,300,1000],[560,350,800],[.2,'papel',{g:.8}],[.7,'roce',{dur:.3,g:.7}]) }
   { const t=en(3,'y el corro se',-.05); Q(t,u=>CA(D=>{ for(const [d,x] of[[-1,0],[1,960]])filas7(D,{n:34,sem:7+d,x0:x+60+d*u*150,x1:x+840+d*u*150,y0:700,y1:1060,s0:.58,s1:1.5,anda:1,dir:d,farol:.9,luces:1}) }),[200,110,1520],[60,34,1800],[.1,'pasos',{dur:1.4,g:.8}]) }
   { const t=en(3,'porque ya han',-.05); Q(t,u=>B(()=>c16_hueco(E,D=>{ for(const [i,x,y,v] of[[2,820,520,-60],[7,1060,560,70],[11,930,650,-90],[4,1010,760,80],[14,870,860,-70],[9,1120,900,60]])pub7(D,i,x+u*v,y,1,{vista:'fig',farol:1,...POSE.andar(u*5+i),mira:v>0?1:-1}) }),2.6),[60,34,1800],[200,112,1520],[.2,'pasos',{dur:1.4,lejos:.5,g:.6}]) }
-  { const t=en(3,'En medio minuto',-.05); Q(t,()=>LA(0),[3300,60,1480],[3460,120,1320],[.3,'viento',{dur:1.6,g:.7}],[.9,'gota',{g:.6}],[1.8,'gota',{g:.5}]) }
+  { const t=en(3,'En medio minuto',-.05); Q(t,()=>LA(0),[3300,60,1480],[3460,120,1320],[.3,'viento',{dur:1.6,g:.7}],[.9,'gota',{g:.6}]) }
   { const t=en(3,'y los camiones',-.05); Q(t,u=>camiones7({...E,motor:1,faros:1,van:.16*sv2(u-.5)}),[260,420,1180],[140,380,1340],[.1,'carro',{dur:1.8,g:1}],[.7,'retumbo',{dur:1,g:.4}]) }
-  { const t=en(3,'Y como es',-.05); Q(t,u=>arriba7({...E,luz:'feria',camiones:1,puerta:0,gente7:c16_COLA(u)}),[1500,1500,2000],[1700,1800,1600],[.2,'organillo',{dur:3,lejos:.8,g:.5}]) }
-  { const t=en(3,'se abre otra',-.05); Q(t,u=>calle7({...E,cam:'entrada',cartel:1,puerta:sv2(u*.8),gente:D=>{ const k=sv2(u*.8); if(k>.05)D.clip(`M${960-210*k} 400H${960+210*k}V756H${960-210*k}z`,()=>filas7(D,{n:24,x0:700,x1:1220,y0:690,y1:750,s0:.5,s1:.62,farol:1,luces:1})) }}),[330,150,1260],[560,300,800],[.1,'puerta',{dur:1,g:.9}],[1.1,'latido',{n:1,g:.7}]) }
-  { const t=en(3,'y resulta que',-.05); Q(t,()=>c16_cola(E),[0,0,1920],[200,160,1500],[.4,'pasos',{dur:1.2,g:.5}],[1.6,'respira',{dur:.6,g:.4}]) }
+  { const t=en(3,'Y como es',-.05), z=en(3,'se abre otra',0)-t; Q(t,v=>{ const u=Math.max(0,v-z); return calle7({...E,cam:'entrada',cartel:1,puerta:sv2(u*.8),gente:D=>{ const k=sv2(u*.8); if(k>.05)D.clip(`M${960-210*k} 400H${960+210*k}V756H${960-210*k}z`,()=>filas7(D,{n:24,x0:700,x1:1220,y0:690,y1:750,s0:.5,s1:.62,farol:1,luces:1})) }}) },[60,20,1800],[560,300,800],[.2,'organillo',{dur:3,lejos:.8,g:.5}],[z+.1,'puerta',{dur:1,g:.9}]) }
+  { const t=en(3,'y resulta que',-.05); Q(t,()=>c16_cola(E),[0,0,1920],[200,160,1500],[.4,'pasos',{dur:1.2,g:.5}]) }
   { const t=en(3,'y entran otros',-.05); Q(t,u=>c16_entran(E,1,u+1.5,11),[130,74,1660],[330,260,1260],[.05,'pasos',{dur:1.5,g:.9}]) }
-  { const t=en(3,'con las velas',-.05); Q(t,(u,k)=>velasC7({apaga:0,luz:'feria'}),[330,150,1260],[480,230,960],[.15,'brillo',{g:.5}],[.6,'brillo',{g:.4}]) }
-  { const t=en(3,'Y en ese momento',-.05); Q(t,u=>c16_valvula(E,15,.25,{m:{ojos:{animo:['pena','susto',sv2(u*2-1.6)],mx:-.6,my:.5}},n:{ojos:{animo:['pena','susto',sv2(u*2-1.6)]}},p:{ojos:{animo:'pena',my:.6}}}),[330,120,1260],[420,160,1100],[1.1,'crujido',{dur:.7,g:.9}]) }
-  { const t=en(3,'con un ruido',-.05); Q(t,u=>c16_valvula(E,15+1.6*sn(37),1,{c:{chorro:.25+.5*c01(u/1.5)}}),[560,170,800],[640,240,640],[.1,'crujido',{dur:1.3,g:1}],[.5,'retumbo',{dur:1.4,g:.8}],[1,'metal',{g:.9}]) }
+  { const t=en(3,'con las velas',-.05); Q(t,(u,k)=>velasC7({apaga:0,luz:'feria'}),[330,150,1260],[480,230,960],[.15,'brillo',{g:.5}]) }
+  { const t=en(3,'Y en ese momento',-.05); const z=en(3,'con un ruido',-.05)-t; Q(t,v=>{ const u=v-z, k=c01(u*4), a=['pena','susto',sv2(u*2+.6)]; return c16_valvula(E,15+1.6*sn(37)*k,.25+.75*k,{m:{ojos:{animo:a,mx:-.6,my:.5}},n:{ojos:{animo:a}},p:{ojos:{animo:a,my:.6}},c:{chorro:k*(.25+.5*c01(u/1.5))}}) },[330,120,1260],[620,230,680],[z-.1,'crujido',{dur:1.3,g:1}],[z+.5,'retumbo',{dur:1.4,g:.8}],[z+1,'metal',{g:.9}]) }
   { const t=en(3,'la rueda cede',-.05), z=en(3,'a girar',.35); Q(t,u=>c16_valvula(E,15+30*sv2(u/1.6)+Math.max(0,u-.8)*16,.9,{c:{chorro:.9}}),[200,60,1520],[60,20,1800],[.05,'rueda',{g:1}],[.35,'boom',{g:.8}],[.6,'agua',{dur:4.3,g:.7}],[1.2,'rueda',{g:.7}]);
     Q(z,u=>c16_forro(E,{animo:['risa','panico',sv2(u*1.3-.9)],mx:-.2,my:.9*sv2(u*2-1)}),[480,110,960],[650,190,620],[1.1,'latido',{n:2,g:.9}]) }
 });
@@ -95,16 +91,13 @@ const c16_baila=(E,f)=>calle7({...E,cam:'fondo',gente:D=>{ c16_som(D,960,1030,1.
 // el corro en la calle, abierto hacia nosotros. o: w, aprieta, g (Gael), caz D=>{}, cose 0–1
 const c16_corro=(E,f,o)=>calle7({...E,cam:'fondo',gente:D=>{ const c={ry:150,n:60,s:1.05,farol:1,luces:1,aprieta:0}; corro7(D,960,880,o.w*(1-.2*(o.aprieta??0)),{...c,filas:3,parte:'atras'}); c16_som(D,960,985,1.4,100); const r=traje7(D,'gael',960,985,1.4,{punt:E.gael,pose:'baila',f,...o.g}); o.caz?.(D); if(o.cose!=null)cazador7(D,1290,985,1.42,{pose:'cose',mira:-1,punta:r.boca,abs:1,cose:o.cose}); corro7(D,960,960,(o.w+240)*(1-.2*(o.aprieta??0)),{...c,parte:'delante',ry:170,abre:90,abierto:42,s:1.15}) },velas:o.velas});
 // el Cazador, al fondo de la calle, entre la gente que se aparta
-const c16_llega=(E,y,lejos=1)=>calle7({...E,cam:'fondo',gente:D=>{ const s=1.59*(y-470)/610; filas7(D,{n:70,x0:60,x1:1860,y0:600,y1:y+(lejos?0:-40),s0:.36,s1:Math.max(.4,s*.9),farol:.9,luces:1,pasillo:{x:960,w:420,k:1}}); c16_som(D,960,y,s); cazador7(D,960,y,s,{pose:'anda',f:tt*3}); halo(960-52*s,y-130*s,420*s,'255,158,66',.55); filas7(D,{n:36,sem:9,x0:-40,x1:1960,y0:y+70,y1:1080,s0:s*1.25,s1:1.5,vista:'genE',farol:.8,luces:1,pasillo:{x:960,w:560,k:1}}) }});
+const c16_llega=(E,y,lejos=1)=>calle7({...E,cam:'fondo',gente:D=>{ const s=1.59*(y-470)/610; filas7(D,{n:70,x0:60,x1:1860,y0:600,y1:y+(lejos?0:-40),s0:.36,s1:Math.max(.4,s*.9),farol:.9,luces:1,pasillo:{x:960,w:420,k:1}}); c16_som(D,960,y,s); cazador7(D,960,y,s,{pose:'anda',f:tt*3}); halo(960-52*s,y-130*s,420*s,'255,158,66',lejos?.55:.34); filas7(D,{n:36,sem:9,x0:-40,x1:1960,y0:y+70,y1:1080,s0:s*1.25,s1:1.5,vista:'genE',farol:.8,luces:1,pasillo:{x:960,w:560,k:1}}) }});
 // lo que se ve desde arriba: llega hasta la morsa
-const c16_abajo=(E,u)=>c16_hueco(E,D=>{ corro7(D,960,520,1000,{ry:300,n:40,s:.9,parte:'atras',farol:1,luces:1}); const x=li(1130,1050,sv2(u/1.3)); traje7(D,'gael',900,720,1.05,{punt:39,pose:'baila',f:tt*3.2}); cazador7(D,x,700,1,{pose:u<1.3?'anda':['anda','quieto',sv2(u*3-3.9)],f:tt*3,mira:-1}); halo(x-50,600,240,'255,158,66',.5); corro7(D,960,540,1000,{ry:420,n:40,s:.9,parte:'delante',farol:1,luces:1}) });
-// Nico, atado a la rueda, asomado al hueco
-const c16_mira=E=>c16_valvula(E,15,.25,{m:{gira:-.5,gy:.7,cab:-8,ojos:{animo:'susto',mx:-.8,my:1}},n:{gy:.6,ojos:{animo:'susto',my:1}},p:{gy:.5,ojos:{animo:'susto',my:1}}});
+const c16_abajo=(E,u,T)=>c16_hueco(E,D=>{ corro7(D,960,520,1000,{ry:300,n:40,s:.9,parte:'atras',farol:1,luces:1}); const k=c01(u/T),x=li(1290,1050,k*(2-k)),q=c01((u-T)*3); traje7(D,'gael',900,720,1.05,{punt:39,pose:'baila',f:tt*3.2}); cazador7(D,x,700,1,{pose:q?['anda','quieto',sv2(q)]:'anda',f:Math.min(u,T)*3,mira:-1}); halo(x-50,600,240,'255,158,66',.5); corro7(D,960,540,1000,{ry:420,n:40,s:.9,parte:'delante',farol:1,luces:1}) });
 // con el sombrerito en la mano
 const c16_con=(D,x,y,s)=>{ c16_som(D,x,y,s); const r=cazador7(D,x,y,s,{pose:'quieto',mira:0,mano:[-70,-196],farol:0}), [a,b]=r.mano1; D.g(`translate(${c16_n(a)} ${c16_n(b-4)}) scale(${s})`,()=>{ D.v('M-27 0Q-28 -30 0 -32Q28 -30 27 0z','#d8202c',5,5,4); D.v('M-38 0Q0 -9 38 0Q36 9 0 9Q-36 9 -38 0z','#d8202c',5,4,3) }) };
 // desde la calle: la cabeza del mapache por encima del canal
 const c16_asoma=E=>calle7({...E,cam:'canal',gotea:1,gente:D=>D.clip('M-200 -300H2120V182H-200z',()=>{ traje7(D,'nora',840,385,1.05,{...E,gy:.8,ojos:{my:1}}); traje7(D,'nico',1072,400,1.1,{...E,gy:.9,ojos:{my:1,animo:'pena'}}) })});
-const c16_COLA=u=>[...Array(46)].map((_,i)=>[2500+((i*53)%150)-75+6*Math.sin(tt+i),2610+i*5,i]);
 const c16_cola=E=>calle7({...E,cam:'entrada',fuera:1,cartel:1,puerta:.9,gente:D=>filas7(D,{n:90,sem:11,x0:520,x1:1400,y0:770,y1:1060,s0:.8,s1:1.55,vista:'genE',farol:1,luces:1})});
 const c16_D=()=>Pintor('color'), c16_n=v=>v.toFixed(1), c16_som=(D,x,y,s,w=70)=>D.brillo(el(x,y+2,w*s,9*s),'#120a20',.5);
 // por la boca con treinta y ocho: el agujero que queda, a tamaño de móvil (z lo acerca)
