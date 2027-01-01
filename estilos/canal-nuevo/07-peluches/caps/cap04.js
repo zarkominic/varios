@@ -1,7 +1,7 @@
 // 4 · Noche 3: Churros · 9→10 · seis tentáculos descolgando y volviendo a colgar · el pino a oscuras · la cena en las tazas · el muchacho con los pantalones por los tobillos · el cacao del Guardia no cuesta puntadas
 capitulo(4, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   const L={...E,luz:'luna'}, L10={...L,punt:10}, A10={...E,luz:'amanecer',punt:10}, ZZ=[0,0,1920], GA=(e,o)=>caseta7({...e,cam:'gancho',...o}), LA=(o)=>calle7({cam:'lado',luz:'luna',...o});
-  P(0,portadilla('Día 3','Churros',0,c04_portada,34),ZZ,[60,34,1800]); S(.1,'papel'); S(.5,'lapiz');
+  P(0,portadilla('Noche 3','Churros',0,c04_portada,34),ZZ,[60,34,1800]); S(.1,'papel'); S(.5,'lapiz');
 
   // ── p0 · hambre, y seis tentáculos
   { const t=ini(0,-.1); P(t,()=>GA(E,{cuelgan:[null],gente:D=>dentro7(D,'nico',960,1030,2.45,{punt:9,tel:0,animo:'pena',mx:sn(1.1)*.3,my:.75,br:[[62,62,-88],[118,62,88]],gira:sn(2.2)*1.5,desp:.5})}),[330,100,1260],[480,230,960]); R(t+.3,t+6.3,'LA CASETA',5,9); S(t+.5,'retumbo',{dur:.9,g:.45}); S(t+1.6,'crujido',{dur:.6,g:.5}) }

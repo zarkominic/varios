@@ -2,7 +2,7 @@
 capitulo(3, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   const N={...E,luz:'feria'}, N9={...N,punt:9,arriba:10}, L9={...N9,luz:'luna'}, GA=(o)=>caseta7({...E,cam:'gancho',...o}), HU=(o)=>tiovivo7({cam:'hueco',...o}), ZZ=[0,0,1920];
   const NI=(D,o={},x=620,y=1010)=>traje7(D,'nico',x,y,2.33,{pose:'encogido',punt:5,...o});
-  P(0,portadilla('Día 2','El burro',0,c03_portada,40),ZZ,[60,34,1800]); S(.1,'papel'); S(.5,'lapiz'); S(1.6,'raya',{dur:.3,g:.4});
+  P(0,portadilla('Noche 2','El burro',0,c03_portada,40),ZZ,[60,34,1800]); S(.1,'papel'); S(.5,'lapiz'); S(1.6,'raya',{dur:.3,g:.4});
 
   // ── p0 · estar quieto
   { const t=ini(0,-.1); P(t,()=>caseta7({...E,gente:D=>{ const f=(tt-t)*4.2; puesto7(D,1,420+f*62,1150,1.55,{vista:'fig',...POSE.andar(f),barre:f}) }}),[-160,90,2200],[40,120,1800]); R(t+.3,t+6.5,'LA CASETA',5,5); S(t+.3,'roce',{dur:.5,g:.5}); S(t+1.3,'roce',{dur:.5,g:.5}); S(t+2.3,'roce',{dur:.5,g:.4}) }

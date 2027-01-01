@@ -3,7 +3,7 @@ capitulo(5, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   const ZZ=[0,0,1920], F={...E,luz:'feria',punt:10}, CA=(o)=>noria7({...F,cam:'cabina',...o}), MA=(n,o={})=>noria7({...F,cam:'mandos',nora:'mira',...o,gente:D=>{ traje7(D,'nico',n.x??980,1020,2.15,{pose:'encogido',punt:10,...n}) }}), NO=(D,o={},x=560,y=1010,s=2.33)=>gen(D,'nora',x,y,s,{animo:'cansado',...o});
   // Nora asomada en la cabina de 'vacia', detrás de la tabla; se mece con ella
   const VN=(D,o={})=>D.g(`rotate(${(Math.sin(tt*.9)*2.6).toFixed(2)} 960 262)`,()=>D.clip('M735 484H1185V691H735z',()=>gen(D,'nora',950,952,1.5,{animo:'cansado',...o}))), VA=(n,o={})=>noria7({...F,cam:'vacia',nora:'vacia',...o,gente:D=>VN(D,n)});
-  P(0,portadilla('Día 4','La muchacha de la noria',0,c05_portada,34),ZZ,[60,34,1800]); S(.1,'papel'); S(.5,'lapiz'); S(1.6,'raya',{dur:.3,g:.4});
+  P(0,portadilla('Noche 4','La muchacha de la noria',0,c05_portada,34),ZZ,[60,34,1800]); S(.1,'papel'); S(.5,'lapiz'); S(1.6,'raya',{dur:.3,g:.4});
 
   // ── p0 · once llamadas, y una radio
   { const t=ini(0,-.1); P(t,()=>noria7({...F,nora:'mira',gira:0}),[120,20,1680],[260,90,1400]); R(t+.3,t+6.4,'LA NORIA',5,10); S(t+.3,'viento',{dur:1.2,g:.4}) }

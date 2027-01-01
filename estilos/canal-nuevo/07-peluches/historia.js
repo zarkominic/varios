@@ -2,7 +2,8 @@
 // m.E se pasa entero a los lugares y figuras: caseta7({...E}). luz: 'feria' (abierta, de 12 a 3) | 'media' | 'luna' (cerrada, de madrugada) | 'dia' | 'tarde' | 'negro' | 'amanecer'
 // punt: puntadas de Nico · iris, tim, beto, gael: las de ellos · cuello 0 entero |1 partido |2 recosido · atado 1: los tres tentáculos de Beto · arriba: cosidos en la barra · buho 1: Nora ya está dentro
 { const f=(luz,punt,o={})=>({luz,punt,iris:12,tim:14,beto:17,gael:38,cuello:0,atado:0,arriba:11,buho:0,...o}), B={beto:40,arriba:10}, N8={...B,atado:1,arriba:4}, N9={...N8,iris:17,cuello:2};
-  window.HIST={ dias:[7,1,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,15,15,16,16],
+  window.HIST={ noche:n=>n<19,   // la historia cuenta por noches; el 19 y el 20, «Día 16»
+    dias:[7,1,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,15,15,16,16],
     estado:{ 0:f('feria',24,{...B,atado:1}), 1:f('dia',0), 2:f('luna',5), 3:f('dia',5), 4:f('dia',9,{arriba:10}), 5:f('feria',10,{arriba:10}), 6:f('luna',12,{arriba:10}), 7:f('feria',15,{arriba:10}), 8:f('dia',24,B), 9:f('feria',25,N8), 10:f('luna',28,N9), 11:f('tarde',29,N9), 12:f('feria',29,{...N9,tim:17}), 13:f('dia',32,{...N9,iris:20,tim:20,buho:1}), 14:f('luna',33,{...N9,iris:20,tim:20,buho:1}), 15:f('feria',33,{...N9,iris:20,tim:20,buho:1}), 16:f('feria',38,{...N9,iris:20,tim:20,buho:1,atado:0}), 17:f('feria',38,{...N9,iris:20,tim:20,buho:1,atado:0,gael:40}), 18:f('feria',39,{...N9,iris:20,tim:20,buho:1,atado:0,gael:40}), 19:f('amanecer',0,{arriba:0}), 20:f('dia',0,{arriba:0}) },
     // R(t0,t1,'SITIO',bocas,puntadas): la que no se pasa, no sale. BOCAS se estrena en el 2; en el 19 y el 20, ninguna
     etiquetas(D,r,pin){ let x=1900; const p=(w,ic,n,v)=>{ if(v==null)return; x-=w+14; pin(x,w,ic,n,v) };

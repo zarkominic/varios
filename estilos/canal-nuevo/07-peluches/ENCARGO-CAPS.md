@@ -11,6 +11,8 @@ Comprobar, desde `../motor`: `HISTORIA=07-peluches node vista.mjs --planos x NN`
 La máquina va cargada (4 núcleos): **una sola** orden de `vista.mjs` a la vez, nunca encadenada con `| head`, y siempre con `timeout 110`.
 `R(t0,t1,'SITIO',bocas,puntadas)`: 5–8 s al empezar el capítulo y cada vez que cambia un número (el que no se pasa, no sale). BOCAS se estrena en el 2. En el 0, el 19 y el 20, ninguna etiqueta de contar.
 
+**Se cuenta por NOCHES:** la portadilla dice `'Noche 4'` (del 1 al 18) y `'Día 16'` solo en el 19 y el 20, como los títulos del guion. La etiqueta de `R` ya lo hace sola.
+
 ## La imagen de este vídeo: dentro del mapache
 - **`porBoca(fn,n,o)`** es lo que ve Nico por la boca cosida. Cada capítulo lleva de 4 a 7 planos así, y se alternan con Nico visto desde fuera y con `dentro7` (él encogido en el forro, en corte). La boca se cierra de verdad: se ven los hilos de ESE momento (`punt`). En el 17 queda un hilo de aire.
 - **Cada puntada que dice la voz se ve entrar**: `bocaC7({punt,k})`, una de cada tres de muy cerca y el resto en plano medio; suena `tic` y un roce de hilo. El número lo dice la gente: bocas que se mueven a la vez, en voz baja, sin gesto. Ese coro quieto es lo que da miedo.
