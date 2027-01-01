@@ -45,10 +45,10 @@ capitulo(10, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(2,'y a tu izquierda',-.05); P(t,()=>negro(()=>manosC5({quien:'dani',a:'noa',hora:'negro',g:-3+Math.sin((tt-t)*14)}),{foco:[960,600,800]}),[380,230,1100],[440,270,980]); S(t+.4,'roce',{dur:.4,g:.6}); S(t+1.4,'crujido',{dur:.3,g:.5}) }
   { const t=en(2,'Están todos',-.1); P(t,()=>NE(D=>gen(D,'dani',960,1690,4.7,{...DA,fijo:1,lid:.02,mx:.7*Math.sin((tt-t)*3),my:0,habla:tt<t+1?.8:0,ceja:-7}),[960,640,760]),[380,140,1180],[440,190,1060]); S(t+.1,'latido',{n:2,g:.6}) }
   { const t=en(2,'Y van contestando',-.05); P(t,()=>negro(()=>CO({hora:'negro',llama:0}),{foco:[960,820,1400]}),[330,360,1260],[410,410,1120]); S(t+.3,'respira',{dur:.5,g:.4}) }
-  { const t=en(2,'primero Noa',-.05); P(t,()=>NE(D=>gen(D,'noa',960,1690,4.8,{...NO,fijo:1,lid:.03,mx:.3,habla:tt<t+.7?.8:0,ceja:-6}),[960,640,700]),[400,150,1120],[430,175,1060]); S(t+.05,'pop',{g:.25}) }
-  { const t=en(2,'luego Bruno',-.05); P(t,()=>NE(D=>gen(D,'bruno',960,1640,4.2,{...BR,fijo:1,lid:.03,mx:-.3,habla:tt<t+.7?.8:0,ceja:-6}),[960,640,740]),[430,170,1080],[460,195,1020]); S(t+.05,'pop',{g:.25}) }
-  { const t=en(2,'luego Hugo',-.05); P(t,()=>NE(D=>gen(D,'hugo',960,1690,4.7,{mx:0,my:0,habla:tt<t+.7?.8:0}),[960,640,700]),[400,150,1120],[430,175,1060]); S(t+.05,'pop',{g:.25}) }
-  { const t=en(2,'y Marta dice que',-.05); P(t,()=>c10_hueco(EA,t),[60,60,1780],[140,105,1620]); S(t+.4,'viento',{dur:1.2,g:.35}); S(t+1.7,'gota',{lejos:1,g:.4}) }
+  { const t=en(2,'primero Noa',-.3); P(t,()=>NE(D=>gen(D,'noa',960,1690,4.8,{...NO,fijo:1,lid:.03,mx:.3,habla:tt<t+.7?.8:0,ceja:-6}),[960,640,700]),[400,150,1120],[430,175,1060]); S(t+.05,'pop',{g:.25}) }
+  { const t=en(2,'luego Bruno',-.2); P(t,()=>NE(D=>gen(D,'bruno',960,1640,4.2,{...BR,fijo:1,lid:.03,mx:-.3,habla:tt<t+.7?.8:0,ceja:-6}),[960,640,740]),[430,170,1080],[460,195,1020]); S(t+.05,'pop',{g:.25}) }
+  { const t=en(2,'luego Hugo',-.1); P(t,()=>NE(D=>gen(D,'hugo',960,1690,4.7,{mx:0,my:0,habla:tt<t+.7?.8:0}),[960,640,700]),[400,150,1120],[430,175,1060]); S(t+.05,'pop',{g:.25}) }
+  { const t=en(2,'y Marta dice que',.2); P(t,()=>c10_hueco(EA,t),[60,60,1780],[140,105,1620]); S(t+.4,'viento',{dur:1.2,g:.35}); S(t+1.7,'gota',{lejos:1,g:.4}) }
   { const t=en(2,'El mechero falla',-.1), z=en(2,'y por fin se enciende',-.05), c=[t+.12,t+.55,t+.98,z]; P(t,()=>c10_clic(c,z),[330,60,1300],[420,130,1060]); c.forEach(x=>S(x,'interruptor')); S(z+.1,'vapor',{g:.6}) }
   { const t=en(2,'El corro sigue',-.05); P(t,()=>corro5({...EA,que:'manos',falta:1,sinGorro:1,hora5:[3,1],o:{...MO,noa:{...NO,mx:.4,lid:.02},hugo:{mx:0}},llama:sv(t-.2,t+.3),gente:D=>chaqueta5(D,800,912,1.5)}),[60,60,1780],[230,250,1460]); S(t+.4,'boom',{g:.35}) }
   { const t=en(2,'Noa está agarrada',-.05), z=en(2,'a la mano de Hugo',-.1); P(t,()=>manosC5({quien:'hugo'}),[110,250,980],[830,250,980]); S(t+.3,'latido',{n:2}); S(z+.35,'boom',{g:.9}) }

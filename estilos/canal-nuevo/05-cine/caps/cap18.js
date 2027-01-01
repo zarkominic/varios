@@ -50,8 +50,9 @@ capitulo(18, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(2,'Ni mañana',-.06); P(t,()=>c18_vacias(t),[110,60,1700],[60,30,1800]); S(t+.35,'tic',{g:.5}); S(en(2,'ni pasado',.2),'tic',{g:.5}) }
   { const t=en(2,'Hay un silencio',-.06); P(t,()=>N(()=>c18_corte({mudo:1}),[960,640,1100]),[180,120,1560],[430,270,1060]); S(t+1.4,'crujido',{dur:.4,g:.3}); S(t+2.4,'gota',{g:.25}) }
   { const t=en(2,'Se oye también',-.06); P(t,()=>c18_oido(t),[330,90,1360],[470,130,1130]); S(t+.5,'respira',{dur:1.2,g:.35}); S(t+2.9,'roce',{dur:.3,g:.35}); S(t+4,'latido',{n:1}) }
-  { const t=en(2,'Vaya',-.06); P(t,()=>N(()=>gen(c18_D(),'bruno',960,1740,5,{...BR,habla:tt<t+.4?1:0,boca:tt<t+.4?undefined:'risa',lid:.3,ceja:2,gira:3*sv(t+.5,t+.9)}),[960,560,950]),[430,120,1100],[490,160,980]); S(t+.6,'respira',{dur:.6,g:.7}) }
+  { const t=en(2,'Y Bruno contesta',-.06); P(t,()=>N(()=>gen(c18_D(),'bruno',960,1740,5,{...BR,habla:tt<t+1.2?1:0,boca:tt<t+1.2?undefined:'risa',lid:.3,ceja:2,gira:3*sv(t+1.1,t+1.5)}),[960,560,950]),[430,120,1100],[490,160,980]); S(t+.6,'respira',{dur:.6,g:.7}) }
   { const t=en(2,'Pues entonces',-.06); P(t,()=>N(()=>c18_coge(t),[960,620,1000]),[330,250,1260],[390,300,1140]); S(t+.2,'roce',{dur:.3,g:.6}); S(t+1.1,'toc',{g:.4}) }
+  { const t=en(2,'como el que por fin',-.06); P(t,()=>N(()=>gen(c18_D(),'bruno',960,1740,5,{...BR,habla:0,boca:'risa',lid:.12,mx:-.5*sv(t+.6,t+1.1),my:-.35,ceja:5,gira:-4*sv(t+.5,t+1.1)}),[960,560,950]),[520,160,960],[570,190,860]); S(t+.9,'respira',{dur:.7,g:.5}) }
 
   // ── p3 · que no vea
   { const t=ini(3,-.06); P(t,()=>N(()=>c18_palmas(t),[960,540,1050]),[330,150,1260],[240,90,1440]); S(t+.2,'golpecito',{g:.9}); S(t+.5,'golpecito',{g:.9}) }

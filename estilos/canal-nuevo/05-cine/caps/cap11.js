@@ -41,7 +41,7 @@ capitulo(11, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=ini(2,-.1), z=en(2,'y a oscuras menos',-.05); P(t,()=>c11_oscuras(E,z),[250,110,1540],[430,230,1160]); S(t+.6,'tic',{g:.5}); S(t+1.6,'tic',{g:.5}); S(z+.35,'vapor',{g:.35}) }
   { const t=en(2,'Veintiocho entre',-.1); P(t,hoja(D=>c11_div(D,t)),[60,34,1800],[330,150,1260]); S(t,'papel'); S(t+.15,'lapiz'); S(t+.75,'lapiz') }
   { const t=en(2,'Lo haces con',-.08), z=en(2,'Dices que',.3); P(t,()=>c11_dedos(t,z),[60,20,1800],[180,40,1560]); for(let i=0;i<4;i++)S(t+.15+i*(z-t-.55)/4,'toc',{g:.5+.12*i}) }
-  { const t=en(2,'Dices que',.62); P(t,()=>TE({lid:.08,mx:-.3,my:.05,habla:.7,ceja:-6,desc:1}),[470,70,1300],[540,100,1160]); S(t+.2,'pop',{g:.25}) }
+  { const t=en(2,'Dices que',-.05); P(t,()=>TE({lid:.08,mx:-.3,my:.05,habla:.7,ceja:-6,desc:1}),[470,70,1300],[540,100,1160]); S(t+.2,'pop',{g:.25}) }
   { const t=en(2,'que habría entrado',-.05); P(t,hoja(D=>c11_bano(D,t)),[60,34,1800],[330,150,1240]); S(t,'papel'); S(t+.4,'lapiz'); S(t+1,'lapiz') }
   { const t=en(2,'Por aquí no pasa',-.05); P(t,()=>ranuraC5({ojo:1,mx:.5*Math.sin((tt-t)*2.2),my:0,lid:.05,fijo:1}),[200,120,1500],[440,280,1040]); S(t+.05,'metal',{g:.5}) }
   { const t=en(2,'vendió cuatro',-.25); P(t,()=>c11_mostrador(t),[330,240,1260],[400,290,1120]); for(let i=0;i<4;i++)S(t+.2+i*.17,'sello',{g:.35+.1*i}) }

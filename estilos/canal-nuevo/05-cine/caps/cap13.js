@@ -51,7 +51,7 @@ capitulo(13, m=>{ const {P,E,en,tras,ini,fin,S,R}=m;
   { const t=en(2,'Lo habías visto',-.05), z=en(2,'Lo habían visto',-.05), y=en(2,'Lo tomaron',-.05); P(t,()=>c13_miro(E),[490,260,970],[530,285,890]); P(z,()=>c13_seis(),[500,245,920],[530,262,860]); P(y,()=>c13_corro(),[130,220,1660],[420,330,1160]); S(y+.3,'masca',{g:.5}); S(y+1,'masca',{g:.4}) }
 
   // ── p3 · nadie dice nada
-  { const t=ini(3,-.1); P(t,()=>PU({dani:{lid:.02},noa:{lid:.03,boca:'seria'}}),[950,350,820],[970,361,780]) }
+  { const t=ini(3,-1.05); P(t,()=>PU({dani:{lid:.02},noa:{lid:.03,boca:'seria'}}),[950,350,820],[970,361,780]) }
   { const t=en(3,'Bruno, Noa y tú',-.05), z=en(3,'los tres a la vez',-.1), y=en(3,'hacia la butaca',-.05), g=()=>sv2(c01((tt-t-.4)/(z-t))); P(t,()=>{ const k=g(); PU({dani:{lid:.02,mx:.95*k,my:-.35*(1-k),gira:7*k},noa:{lid:.03,mx:.95*k,my:-.35*(1-k),gira:7*k,boca:'seria'}},{quien:c13_Q({dani:{lid:.02,mx:.95*k,my:-.35*(1-k),gira:7*k},noa:{lid:.03,mx:.95*k,my:-.35*(1-k),gira:7*k,boca:'seria'}}).filter(q=>q[0]!=='hugo'&&q[0]!=='bruno'),gente:D=>c13_pie(D,1,{lid:.02,mx:.95*k,my:-.35*(1-k),gira:6*k,boca:'seria'})}) },[40,170,1590],[70,190,1540]);
     P(z,()=>c13_perfiles(E,z),[260,150,1400],[330,190,1260]) }
   const a0=en(3,'el asiento sube',.05), g0=en(3,'Hace un golpecito',.05), K=()=>c13_sube(tt,a0,g0);                      // el asiento: cuánto ha subido en cada instante, el mismo en los tres planos
