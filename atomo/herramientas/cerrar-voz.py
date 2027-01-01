@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """La puerta de la voz: sin ella cerrada, producir.py no monta, no mezcla y no renderiza (PROTOCOLO.md, paso 3).
-  cerrar-voz.py <build>                      pasa los tres controles en los dos idiomas y deja control-voz.txt (~12 min; nunca junto a ZONOS3)
+  cerrar-voz.py <build>                      pasa los controles en los dos idiomas y deja control-voz.txt (~12 min; nunca junto a ZONOS3)
   cerrar-voz.py <build> --cerrar «nota»      la cierra: la nota dice qué se ha hecho con cada aviso y quién la ha escuchado
   cerrar-voz.py <build> --mira               ¿está cerrada? Sale con 1 si no, o si la voz ha cambiado desde que se cerró"""
 import hashlib, json, os, subprocess, sys, time
@@ -19,7 +19,7 @@ if __name__ == '__main__':
         json.dump({'huella': h, 'nota': nota, 'fecha': time.strftime('%F %T')}, open(CER, 'w'), ensure_ascii=False, indent=1); print('cerrada'); sys.exit()
     PY = os.path.expanduser(os.environ.get('ASK_ATOM_VOZ', '~/.cache/ask-atom/voz')) + '/hablante/venv/bin/python'; h = huella(); S = [' '.join(h)]
     # control-voz sale con 1 cuando encuentra algo; cualquier otro fallo (o un informe vacío) no puede pasar por «sin avisos»
-    for n, c, vale in [('LETRA', ['bash', A + '/control-letra.sh', B, 'es', 'en'], (0,)), ('MISMA VOZ', ['bash', A + '/control-voz.sh', B, 'es', 'en'], (0, 1))] + [(f'CORTES {l}', [PY, A + '/control-cortes.py', B, l], (0,)) for l in ('es', 'en')]:
+    for n, c, vale in [('LETRA', ['bash', A + '/control-letra.sh', B, 'es', 'en'], (0,)), ('MISMA VOZ', ['bash', A + '/control-voz.sh', B, 'es', 'en'], (0, 1))] + [(f'CORTES {l}', [PY, A + '/control-cortes.py', B, l], (0,)) for l in ('es', 'en')] + [(f'AGUDOS {l}', [PY, A + '/control-agudos.py', B, l], (0, 1)) for l in ('es', 'en')]:
         r = subprocess.run(c, capture_output=True, text=True)
         if r.returncode not in vale or 'Traceback' in r.stderr or not r.stdout.strip(): sys.exit(f'FALLA {n} ({r.returncode})\n{(r.stdout + r.stderr)[-1500:]}')
         S.append(f'=== {n}\n{r.stdout.strip()}'); print(S[-1], flush=True)

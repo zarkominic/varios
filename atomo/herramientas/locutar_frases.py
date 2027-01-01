@@ -408,6 +408,10 @@ def pareja(texto, f, l, ya):
     C = os.path.join(os.path.dirname(os.path.abspath(modelos)), 'hablante'); c = f[:-4] + '.pareja4.json'; v = f[:-4] + '.pareja3.json'; r = json.load(open(c)) if os.path.exists(c) else {}
     if not r and os.path.exists(v):      # las medidas de antes siguen valiendo, menos el volumen, que ahora se mide ya nivelado
         r = json.load(open(v)); r = {} if any('salto de volumen' in x for x in r['tono']) else r
+    if 'agudo' not in r:      # medio segundo con la voz disparada no mueve la mediana de la oración: se mira aparte (cine, 30:14, 01/01/2027)
+        r['agudo'] = json.loads(subprocess.run([C + '/venv/bin/python', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'control-agudos.py'), '--clip', f, str(g['tono_parejo'][l])], check=True, capture_output=True, text=True).stdout)
+        json.dump(r, open(c, 'w'), ensure_ascii=False)
+    if r['agudo']: return r['agudo']
     for q in ['tono'] + (['letra'] if not ya else []):
         if q == 'letra' and r['tono']: break      # escribir letra a letra es lo lento: solo si lo demás está bien
         if q not in r:
