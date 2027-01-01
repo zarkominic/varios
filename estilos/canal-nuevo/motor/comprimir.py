@@ -6,7 +6,7 @@
 
 Un proceso por núcleo, cada uno con su trozo de <build>/clips-v: aprovecha la máquina mucho mejor que dos pasadas sobre
 el maestro entero, y si se corta sigue por donde iba (<build>/clips-h/<crf>). Mismos ajustes de siempre: x265 medium,
-hqdn3d=1.5:1.5:4:4, hvc1 y el audio del maestro tal cual."""
+hqdn3d=1.5:1.5:4:4, hvc1 y el audio del maestro tal cual (o audio-es.m4a, que es el mismo, si no hay sitio para el maestro)."""
 import subprocess, sys, os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -29,6 +29,6 @@ if MODO == 'muestra':
     for c in CRF: pase(TODOS[4::10], c)
 else:
     r = pase(TODOS, CRF[0]); l = B / 'clips-h' / 'lista.txt'; l.write_text(''.join(f"file '{x}'\n" for x in r))
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', l, '-i', B / 'maestro.mp4', '-map', '0:v', '-map', '1:a',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', l, '-i', B / 'maestro.mp4' if (B / 'maestro.mp4').exists() else B / 'audio-es.m4a', '-map', '0:v', '-map', '1:a',
         '-c', 'copy', '-tag:v', 'hvc1', '-movflags', '+faststart', SAL], check=True)
     n = SAL.stat().st_size; print(f'{SAL.name}: {n/1e6:.1f} MB', 'cabe en el chat' if n < LIM else 'NO CABE: sube el CRF')
