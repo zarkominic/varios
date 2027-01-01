@@ -49,8 +49,9 @@ else:
         fin = (j + O[n + 1][0]) / 2 if n + 1 < len(O) else len(y) / 16000
         if fin - i0 >= 5 or n + 1 == len(O): T.append((i0, fin)); i0 = fin
     def oye(R, i, j): z = np.zeros(4800, 'float32'); s = R.create_stream(); s.accept_waveform(16000, np.concatenate([z, y[int(i * 16000):int(j * 16000)], z])); R.decode_stream(s); return s.result.text
-    t = S(texto); D = {}; DE = [w for w in texto.split() for _ in S(w)]   # de qué palabra es cada letra
-    for k, R in (('J', J), ('N', N)): D[k] = [(op, t[a:b], q[c:e], a) for q in [S(' '.join(oye(R, *z) for z in T))] for op, a, b, c, e in difflib.SequenceMatcher(None, t, q, False).get_opcodes() if op != 'equal']
+    SP = lambda s: ''.join(S(w) for w in s.split())   # palabra a palabra: con todo pegado, «el laberinto» daba «ll» → «y» y corría una letra todo lo de detrás (01/01/2027)
+    t = SP(texto); D = {}
+    for k, R in (('J', J), ('N', N)): D[k] = [(op, t[a:b], q[c:e], a) for q in [SP(' '.join(oye(R, *z) for z in T))] for op, a, b, c, e in difflib.SequenceMatcher(None, t, q, False).get_opcodes() if op != 'equal']
     # pronunciación, palabra a palabra: ninguno de los dos oye lo escrito y entre ellos casi coinciden («stonecutters» dicho «stanicutters»). Los nombres propios
     # no, que cada uno los escribe a su manera: esos los oyen Gemini y el usuario
     V = texto.split(); lon = [len(S(w)) for w in V]; fin = np.cumsum(lon); H = {}
@@ -65,6 +66,7 @@ else:
         H[k] = z
     for m, w in enumerate(V):
         e, x1, x2 = S(w), H['J'][m], H['N'][m]
+        if e and m + 1 < len(V) and S(V[m + 1])[:1] == e[-1] and e[:-1] in (x1, x2): continue   # «cuartos sin»: dos eses seguidas se dicen como una
         if lon[m] >= 5 and not w.strip('«“"¿¡(')[:1].isupper() and e not in (x1, x2) and difflib.SequenceMatcher(None, x1, x2).ratio() >= .75 and max(difflib.SequenceMatcher(None, e, re.sub('re$', 'er', q) if l == 'en' else q).ratio() for q in (x1, x2)) < .93: out += [f'pronuncia «{x1}»/«{x2}» por «{w}»']
     for op, u, v, a in D['J']:
         n = [z for z in D['N'] if abs(z[3] - a) <= 4]; cerca = t[max(0, a - 8):a + len(u) + 8]
