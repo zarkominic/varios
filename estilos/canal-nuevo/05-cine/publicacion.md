@@ -16,26 +16,26 @@ Desde entonces, cada noche a las doce, un proyector viejo que no está enchufado
 
 CAPÍTULOS
 0:00 Medianoche
-0:32 Día 1: La última sesión
+0:31 Día 1: La última sesión
 3:02 Día 1: El proyector viejo
-5:26 Día 2: Gesto por gesto
-7:46 Día 3: Velas de cumpleaños
-10:22 Día 4: Fuera del plano
-12:15 Día 8: Duraznos
-14:25 Día 9: Las tres
-16:29 Día 10: La imagen se mueve
-18:29 Día 13: Cruces de tiza
-20:25 Día 16: La cabina
-22:27 Día 19: Veintiocho
-24:30 Día 20: Tres pizzas
-26:22 Día 21: El espejo
-28:12 Día 22: Cuatro
-30:23 Día 28: Tus manos
-32:20 Día 28: A oscuras
-34:53 Día 28: Las doce menos diez
-37:31 Día 29: La última vela
-39:42 Día 30: La acera
-41:54 Día 51: Medianoche
+5:24 Día 2: Gesto por gesto
+7:45 Día 3: Velas de cumpleaños
+10:26 Día 4: Fuera del plano
+12:23 Día 8: Duraznos
+14:33 Día 9: Las tres
+16:38 Día 10: La imagen se mueve
+18:41 Día 13: Cruces de tiza
+20:37 Día 16: La cabina
+22:42 Día 19: Veintiocho
+24:49 Día 20: Tres pizzas
+26:48 Día 21: El espejo
+28:35 Día 22: Cuatro
+30:46 Día 28: Tus manos
+32:43 Día 28: A oscuras
+35:19 Día 28: Las doce menos diez
+38:02 Día 29: La última vela
+40:21 Día 30: La acera
+42:37 Día 51: Medianoche
 
 Es una historia de ficción: el cine, los personajes y lo que hay fuera son inventados.
 
@@ -48,26 +48,26 @@ Ever since, every night at midnight, an old projector that isn't plugged in turn
 
 CHAPTERS
 0:00 Midnight
-0:32 Day 1: The Last Show
+0:31 Day 1: The Last Show
 3:02 Day 1: The Old Projector
-5:26 Day 2: Move for Move
-7:46 Day 3: Birthday Candles
-10:22 Day 4: Out of Frame
-12:15 Day 8: Peaches
-14:25 Day 9: Three O'Clock
-16:29 Day 10: The Picture Moves
-18:29 Day 13: Chalk Crosses
-20:25 Day 16: The Booth
-22:27 Day 19: Twenty-Eight
-24:30 Day 20: Three Pizzas
-26:22 Day 21: The Mirror
-28:12 Day 22: Four
-30:23 Day 28: Your Hands
-32:20 Day 28: In the Dark
-34:53 Day 28: Ten to Twelve
-37:31 Day 29: The Last Candle
-39:42 Day 30: The Sidewalk
-41:54 Day 51: Midnight
+5:24 Day 2: Move for Move
+7:45 Day 3: Birthday Candles
+10:26 Day 4: Out of Frame
+12:23 Day 8: Peaches
+14:33 Day 9: Three O'Clock
+16:38 Day 10: The Picture Moves
+18:41 Day 13: Chalk Crosses
+20:37 Day 16: The Booth
+22:42 Day 19: Twenty-Eight
+24:49 Day 20: Three Pizzas
+26:48 Day 21: The Mirror
+28:35 Day 22: Four
+30:46 Day 28: Your Hands
+32:43 Day 28: In the Dark
+35:19 Day 28: Ten to Twelve
+38:02 Day 29: The Last Candle
+40:21 Day 30: The Sidewalk
+42:37 Day 51: Midnight
 
 This is fiction: the theater, the characters and what's outside are made up.
 

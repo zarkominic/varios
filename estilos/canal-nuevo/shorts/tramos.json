@@ -269,11 +269,11 @@
   {
    "n": 1,
    "cap": 1,
-   "duracion_estimada": 42,
+   "duracion_estimada": 44,
    "desde": "«Dani», te dice, «se ha ido la luz de la calle».",
    "hasta": "Lo que viene detrás no corre.",
    "desde_en": "\"Dani,\" she says, \"the light's gone out on the street.\"",
-   "hasta_en": "and stops against the doormat.",
+   "hasta_en": "What comes after it doesn't run.",
    "porque": "Una llamada y un hombre que sale a mirar: tres pasos, un grito, la linterna que vuelve sola y «Lo que viene detrás no corre». Sin saltos. Se corta antes de decir qué hay fuera.",
    "titulo": "Se fue la luz y desapareció la calle #Shorts",
    "titulo_en": "The Power Went Out and the Street Disappeared #Shorts",
@@ -281,24 +281,33 @@
    "desc_en": "\"In a blackout you can see the sidewalk.\" The owner of the theater steps out with a flashlight, and only the flashlight comes back. The full story is on the channel. #horror #survival #scarystories",
    "tramos": [
     [
-     78.02,
-     120.12
+     79.35,
+     123.05
     ]
    ],
    "mudo": {
+    "es": [
+     [
+      121.78,
+      123.6
+     ]
+    ],
     "en": [
      [
-      77.5,
-      79.78
+      78.9,
+      79.8
+     ],
+     [
+      123.1,
+      123.9
      ]
     ]
    },
-   "x": "0=300,1=340,2=110,3=560,7=960,8=190,14=880",
-   "ancho": "13"
+   "congela": 29
   },
   {
    "n": 2,
-   "duracion_estimada": 41,
+   "duracion_estimada": 42,
    "tramos_texto": [
     {
      "cap": 0,
@@ -310,9 +319,9 @@
     {
      "cap": 4,
      "desde": "En la pantalla se ve la puerta lateral, la que da al callejón.",
-     "hasta": "Ahí se corta.",
+     "hasta": "y ahí se corta.",
      "desde_en": "On the screen is the side door, the one that opens onto the alley.",
-     "hasta_en": "That's where it cuts off."
+     "hasta_en": "It's a black that looks like it's leaning in."
     }
    ],
    "porque": "La regla y su prueba: lo que sale en la pantalla pasa mañana, y esta noche sale la puerta abriéndose. Acaba en «Ahí se corta», antes de que hable Hugo, para no nombrarlo.",
@@ -323,42 +332,40 @@
    "tramos": [
     [
      0.05,
-     22.64
+     22.5
     ],
     [
-     594.18,
-     612.43
+     595.2,
+     614.8
     ]
    ],
    "mudo": {
     "es": [
      [
-      21.8,
-      23
+      21.7,
+      22.9
      ],
      [
-      611.8,
-      613
+      613.95,
+      615.3
      ]
     ],
     "en": [
      [
-      593.9,
-      595.72
+      22.6,
+      23.3
+     ],
+     [
+      594.8,
+      596.7
+     ],
+     [
+      614.75,
+      615.8
      ]
     ]
    },
-   "x": "1=200,6=60,7=600,9=620,12=540,13=540,14=540,16=620,17=620,18=530,19=530,20=530,21=530,22=950,23=950,24=950,25=950,26=950,27=950,28=950,29=950,30=950,31=950,32=950,33=950,34=950,35=950,36=950,37=950,38=950,39=950,40=950,41=950,42=950,43=950,44=700,45=700,46=700,47=700,48=700,49=700,50=700",
-   "ancho": "2,3,4,5,8",
-   "congela": 19,
-   "srt_ajustes": [
-    {
-     "idioma": "es",
-     "ini": 610.81,
-     "fin": 611.95,
-     "texto": "Ahí se corta."
-    }
-   ]
+   "congela": 17
   }
  ]
 }
