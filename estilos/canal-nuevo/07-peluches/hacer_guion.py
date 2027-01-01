@@ -15,7 +15,7 @@ if not en: tn, en = te, es
 assert [len(c) for c in es] == [len(c) for c in en], [(i, len(a), len(b)) for i, (a, b) in enumerate(zip(es, en)) if len(a) != len(b)]
 PAUSA, SALIDA, ENTRADA = {}, {}, {0: .25, 1: 2.3}   # se ponen con los dibujos; no cambian las tomas de voz
 voz = lambda t: re.sub(r'[«»“”]', '', t).replace('Iris', 'Íris')   # sin tilde, ZONOS3 dice «Airis» 3 de cada 4 veces (01/01/2027)
-vozen = lambda t: re.sub(r'[«»“”]', '', t)
+vozen = lambda t: re.sub(r'[«»“”]', '', t).replace('Beto', 'Béto')   # sin tilde, la voz inglesa dice «Bito» (01/01/2027); «Gael» suena «Gale» siempre igual
 E, n = [], 0
 for i, (a, b) in enumerate(zip(es, en)):
     fr = []
