@@ -415,6 +415,10 @@ def pareja(texto, f, l, ya):
                                              check=True, capture_output=True, text=True).stdout); json.dump(r, open(c, 'w'), ensure_ascii=False)
     return r['tono'] + r.get('letra', [])
 
+def peso(p):
+    """Cuánto pesa lo que falla en una toma: una frase comida entera no puede valer lo mismo que una letra mal oída (peluches, párrafo 42, 01/01/2027)."""
+    return sum(1 + max(0, len(x.split()) - 4) * x.startswith(('falta «', 'sobra «', 'repite «')) for x in p)
+
 def clip_limpio(texto, l, velocidades):
     """El primer clip sin problemas entre las velocidades dadas; si no hay, el que menos tenga."""
     mejor = None
@@ -426,7 +430,8 @@ def clip_limpio(texto, l, velocidades):
         p, av = problemas(texto, a, oir(f, l), l)
         p += [x for x in otra_voz(f, l) for _ in range(3)]   # pesa más que una palabra mal oída
         p += pareja(texto, f, l, bool(p))
-        if mejor is None or len(p) < len(mejor[3]):
+        if os.environ.get('VER_TOMAS'): print('   ', texto[:30], vel, p, flush=True)
+        if mejor is None or peso(p) < peso(mejor[3]):
             mejor = (a, f, vel, p, av)
         if not p:
             break
@@ -624,13 +629,15 @@ escenas_col = []   # (colocados, muestras) de cada escena: las pistas se montan 
 par_g = []         # con la G: cada párrafo, con dónde está su clip del otro idioma en colocados, palabras, subtítulos e informe
 if adelantar:
     assert VOCES[adelantar].get('motor') in ('ming', 'zonos3'), '--adelantar es para las voces lentas (ming, zonos3)'
+    sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../estilos/canal-nuevo/motor')); from datos import alinear, nor
     x_, w_, esc_, t_ = [], [], [], 0.0   # y, para controlarla y oírla sola (PROTOCOLO.md, paso 3): <salida>/solo-<idioma>/voz-<idioma>.wav y linea.json
     for e in escenas:
         ini_, m_ = t_, {}; ent_ = e.get('entrada', ENTRADA); x_.append(np.zeros(int(ent_ * SR))); t_ += len(x_[-1]) / SR
         for k_, f in enumerate(e['frases']):
             a_, o_, v_, prob_, av_ = frase_voz(f.get(f'{adelantar}_voz', f[adelantar]), adelantar, [0, 1, 2] if adelantar == OTRO else TOMAS_P)
             print(f"{adelantar} frase {f['n']}: {len(a_) / SR:.1f} s, toma {v_} {'; '.join(prob_ + av_)}", flush=True)
-            w_ += [{'p': w, 'i': round(t_ + s_, 3), 'f': round(t_ + z_, 3), 'escena': e['id'], 'n': f['n']} for w, s_, z_ in o_]
+            # las palabras del guion, no las que oyó Whisper: si se come una frase, control-letra.py la echa en falta
+            w_ += [{'p': w, 'i': round(t_ + s_, 3), 'f': round(t_ + z_, 3), 'escena': e['id'], 'n': f['n']} for w, s_, z_ in alinear(f[adelantar], [(nor(w), s_, z_) for w, s_, z_ in o_], 0., len(a_) / SR)]
             m_[f['marca']] = round(t_ - ini_, 3); m_[f['marca'] + '_fin'] = round(t_ - ini_ + len(a_) / SR, 3)
             x_ += [a_, np.zeros(int((pausa_tras(f) if k_ + 1 < len(e['frases']) else e.get('salida', SALIDA)) * SR))]; t_ += (len(a_) + len(x_[-1])) / SR
         esc_.append({'id': e['id'], 'inicio': round(ini_, 3), 'duracion': round(t_ - ini_, 3), 'marcas': m_})

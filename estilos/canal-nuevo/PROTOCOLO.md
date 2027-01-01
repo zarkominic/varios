@@ -27,6 +27,11 @@ un vídeo no entra en el paso 3 mientras otro tenga la voz abierta («esperemos 
    un 8 %; el cine, 12 y un 24 %, con diálogo en el 45 % de los párrafos. El guion se mide antes de darlo a aprobar.
    **Antes de grabar** se repasa el guion y se cambian las frases que casi nunca salen: diálogos sueltos de menos de cinco palabras al final del
    párrafo («No salía.», «Who told her?»), preguntas cortas sueltas, y la misma palabra repetida en frases seguidas («se enfada, y cuanto más se enfada»).
+   **Tampoco la misma coletilla dos veces en un párrafo** (peluches, 01/01/2027): con «y a los cinco minutos el Cazador…» repetido, la voz saltó de la
+   primera a la segunda y se comió la frase de en medio en las seis tomas. El control lo contaba como una sola palabra mal oída; ahora pesa por palabras.
+   También fallan los encuentros de vocales («al lado», «de los de los», «Gael» al empezar, «estornuda alguien»): se escribe de otra manera.
+   **Para oír un idioma solo:** `locutar_frases.py … --adelantar es` deja la pista en `<build>/solo-es/` con las palabras del guion, lista para los
+   tres controles (`control-letra.sh`, `control-voz.sh`, `control-cortes.py`) y para mandársela al usuario.
 3. **Si ninguna toma sale limpia:** se cambia el texto (unir frases cortas, otra palabra) sin cambiar lo que cuenta, y se graba otra vez. Si aun
    así falla, se queda la menos mala y se dice en la entrega el minuto y qué se oye.
 4. **Colocar:** `tiempos.py`. Solo mueve silencios.
