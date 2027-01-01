@@ -53,7 +53,18 @@ cine:ver=>{ const D=base(); C.fillStyle=grad(0,0,0,1080,[[0,'#7a1424'],[1,'#c02a
   halo(1500,520,520,'255,190,90',.3,'screen');
   D.v('M880 1120V760Q890 640 1010 640H1720Q1830 640 1840 760V1120z','#a8222e',13,14,20); 
   D.gros=1.15; const o={animo:'panico',grita:1,susto:1,sudor:1,lid:0,mx:-1,my:-.05,vela:1,velaM:1}; gen(D,'dani',1370,2010,6.6,o); { const p=llama5('gen','dani',1370,2010,6.6,o); window.LL=p; halo(p[0],p[1],330,'255,200,90',.5,'screen') }
-  vin(1000,500,'#4e3a68',700,1350); if(ver<2)titulo(50,680,600,ver?'30 DAYS':'30 DÍAS',ver?'IN A THEATER':'EN UN CINE',ROJO) } };
+  vin(1000,500,'#4e3a68',700,1350); if(ver<2)titulo(50,680,600,ver?'30 DAYS':'30 DÍAS',ver?'IN A THEATER':'EN UN CINE',ROJO) },
+// A · el mapache entero de cabeza, tus ojos en la boca cosida, y el Cazador detrás con la aguja
+peluches:ver=>{ const D=base(), S=7.4, X=1230, Y=2290; C.fillStyle=grad(0,0,1920,0,[[0,'#1c3a9a'],[.5,'#3a3a9c'],[1,'#8a3f8e']]); C.fillRect(0,0,1920,1080); D.gros=1.3;
+  for(let i=0;i<9;i++)D.f(`M${i*240-60} -20h120v1120h-120z`,i%2?'#3a48a8':'#3040a0'); for(const [x,y] of[[70,90],[1800,80],[1690,40]]){ halo(x,y,170,'255,190,90',.6,'screen'); D.k(x,y,19,19,'#ffd98a') }
+  halo(400,420,900,'130,190,255',.45,'screen'); D.gros=1.2; cazador7(D,400,2010,4.5,{pose:'quieto',mira:0,farol:0,aguja:0,cab:9});
+  D.gros=1; traje7(D,'nico',X,Y,S,{pose:'quieto',punt:9,ojos:{animo:'panico',mx:-.7,my:0,lid:0,fijo:1},br:0}); 
+  halo(1265,680,300,'255,190,130',.2,'screen'); halo(1265,680,330,'255,200,150',.85,'overlay'); HIL(D,[[1905,770],[1800,520],[1700,690],[1560,610]]); AGU(D,1560,610,112,2.1); vin(1050,520,'#54488a',700,1400); if(ver<2)titulo(50,710,620,ver?'15 NIGHTS':'15 NOCHES',ver?'INSIDE A TOY':'EN UN PELUCHE',ROJO) },
+// B · la boca cosida, enorme, tus ojos dentro y la aguja que viene
+peluches2:ver=>{ window.SIN_FONDO=1; C.save(); const k=LIENZO.width/1920; C.setTransform(k*1.22,0,0,k*1.22,-k*190,-k*315); tt=3.3; bocaC7({punt:13,ojos:{animo:'panico',mx:.95,my:-.1,lid:0},luz:'feria'}); C.restore(); const D=base(); halo(960,420,620,'255,190,130',.14,'screen'); halo(960,420,620,'255,200,150',.5,'overlay'); D.gros=1.5; AGU(D,1610,355,100,2.5); vin(960,430,'#54488a',700,1400); if(ver<2)titulo(50,705,620,ver?'15 NIGHTS':'15 NOCHES',ver?'INSIDE A TOY':'EN UN PELUCHE',ROJO) } };
+// la aguja del Cazador: la punta en (x,y); g 0 = punta hacia abajo
+const AGU=(D,x,y,g,e)=>{ C.save(); C.translate(x,y); C.rotate(g*Math.PI/180); C.scale(e,e); C.translate(0,-300); D.v('M-15 -400Q0 -440 15 -400L12 200L0 300L-12 200z','#e4e6ee',6,6,3); D.f(el(0,-385,5,24),NEG); C.restore(); };
+const HIL=(D,p)=>{ const d=`M${p[0]}C${p[1]} ${p[2]} ${p[3]}`; D.l(d,26,NEG); D.l(d,14,'#e0222e') };
 const MORD=(D,x,y)=>{ C.save(); C.translate(x,y); C.rotate(.62); D.brillo(el(0,0,125,92),'#c040ff',.5); for(const q of[-1,1])for(let i=0;i<6;i++){ const a=(-62+i*24.8)*Math.PI/180,x=q*Math.cos(a)*84,y=Math.sin(a)*70; C.save(); C.translate(x,y); C.rotate(q*a); D.p(el(0,0,20,13),'#8a20c0',6); C.restore() } C.restore() };
 window.pinta1=t=>{ C.setTransform(1,0,0,1,0,0); window.ojo=ojo0; Q[new URLSearchParams(location.search).get('historia')](Math.floor(t)); grano(.05) };
 Promise.all([document.fonts.load('60px Ant'),document.fonts.load('700 60px Cav')]).then(()=>document.fonts.ready).then(()=>{document.title='listo'}) }

@@ -80,3 +80,11 @@ Shorts (≈ 8.742 en total): pan 1.277, norma 1.230, maleta 1.228, perro 1.180, 
 Televisión 49,8 % de las horas, móvil 33,3 %. Hombres 89,9 %; 13–17 años 41 %, 25–34 59 % (muestra pequeña). Sugeridos 54 %, inicio 27 %. Prueba de título de los zombis: 52,2 / 47,8.
 
 **Lectura:** el tapón sigue siendo la miniatura, pero aún no se puede juzgar el cambio del 31/12 (un día). Los Shorts dan casi todas las visualizaciones y pocas horas; dos de cada tres personas pasan de largo: el primer segundo tiene que enseñar el peligro. Próxima lectura: hacia el 7/01/2027, sin tocar miniaturas hasta entonces.
+
+## Lo que dicen los estudios de miniaturas (buscado el 01/01/2027, lo pidió el usuario)
+
+- **1of10, 10.280 miniaturas** (1of10.com/research/youtube-thumbnails): de cada canal, una de éxito (10 veces lo habitual o más) y una normal. Sin diferencia en cara (59,7 % y 59,7 %), cara
+  exagerada (4 y 4), flechas (13 y 14), colores ni brillo. Solo cuenta caras reales, no dibujadas.
+- **vidIQ, 500 miniaturas de vídeos que despuntaron** (vidiq.com/research/youtube-thumbnail-study): cara en el 69 %, 80 % en las 50 mejores; de las que llevan texto, mediana de 5 palabras. Sin grupo de comparación.
+- **Ninguno mide** plano cercano contra lejano, dibujo animado ni cuántas cosas salen.
+- **Lectura:** no hay receta; pesa la idea (qué situación se entiende de un vistazo) y que se lea en el móvil. Para saberlo en este canal, «Probar y comparar» de YouTube con dos ideas distintas: elige por tiempo visto.
