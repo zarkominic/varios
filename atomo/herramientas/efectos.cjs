@@ -43,6 +43,20 @@ function claxon({ tono = 1 } = {}) {
   return out;
 }
 
+// la bocina de una furgoneta vieja y medio enterrada: larga, ronca y desafinada, con la batería en las últimas. { dur, tono }
+function bocina({ dur = 2, tono = 1 } = {}) {
+  const out = buf(dur), w = rng(53), lp = new OnePole(), lp2 = new OnePole();
+  let a = 0, b = 0;
+  for (let i = 0; i < out.length; i++) {
+    const t = i / SR, cae = 1 - 0.035 * (1 - Math.exp(-t * 1.2)) - 0.012 * Math.sin(TAU * 5.3 * t) * Math.min(1, t), ron = lp2.lp(w(), 60) * 0.05;
+    a += (208 * tono * cae * (1 + ron)) / SR;
+    b += (253 * tono * cae * (1 - ron)) / SR; // entre la tercera mayor y la menor: desafinada
+    const dien = (f) => 2 * (f % 1) - 1, x = Math.tanh((dien(a) + dien(b)) * 1.6) * (0.82 + 0.18 * Math.sin(TAU * 31 * t)) + w() * 0.05;
+    out[i] = lp.lp(x, 1500) * Math.min(1, t / 0.03) * Math.min(1, (dur - t) / 0.16) * 0.4;
+  }
+  return out;
+}
+
 // dos pitidos del silbato: uno corto y otro largo
 function silbato() {
   const a = I.whistle(0.16), b = I.whistle(0.45), out = buf(0.3 + b.length / SR);
@@ -295,6 +309,7 @@ const RECETAS = {
   publico, maquina, coche, viento,
   boing: () => I.boing(),
   claxon,
+  bocina,
   silbato,
   vapor: () => I.noiseSweep(0.9, 5000, 2500, { q: 0.7, shape: (x) => Math.sin(Math.PI * Math.min(1, x * 3)) * (1 - x) }),
   pop: () => I.pop(1300),
@@ -303,7 +318,7 @@ const RECETAS = {
   aldea: ({ k = 0 } = {}) => I.marimba(69 + [0, 2, 4, 7, 9][k % 5] + 12 * Math.floor(k / 5)),
 };
 // nivel (dB RMS) y posición (−1 izquierda, 1 derecha) de cada efecto; las aldeas se solapan, por eso van más bajas
-const NIVEL = { guau: [-30, -0.1], timbre: [-31, -0.3], puerta: [-31, 0.2], firma: [-32, 0.1], aviso: [-33, 0.2], gluglu: [-30, 0.3], boing: [-29, -0.2], claxon: [-31, -0.5], silbato: [-32, 0.1], vapor: [-34, 0.1],
+const NIVEL = { guau: [-30, -0.1], timbre: [-31, -0.3], puerta: [-31, 0.2], firma: [-32, 0.1], aviso: [-33, 0.2], gluglu: [-30, 0.3], boing: [-29, -0.2], claxon: [-31, -0.5], bocina: [-27, -0.3], silbato: [-32, 0.1], vapor: [-34, 0.1],
   pop: [-28, 0], whoosh: [-32, 0], aldea: [-35, 0], jet: [-24, 0], burbujas: [-33, 0.1], zumbido: [-31, 0],
   motor: [-36, 0], tecleo: [-33, 0.2], golpecito: [-30, 0.2], sello: [-27, 0.3], miau: [-30, 0.2], boom: [-30, 0], chof: [-30, 0.3], cuelga: [-30, 0], bip: [-33, 0.4], ring: [-30, -0.3], toc: [-30, 0.3], cerrojo: [-29, 0.4], avalancha: [-26, 0], interruptor: [-30, 0], arranque: [-30, 0.4], masca: [-33, 0.1], flash: [-31, -0.3], papel: [-31, 0], brillo: [-30, 0.2], lapiz: [-32, 0.2], palmada: [-28, -0.2], tic: [-34, 0],
   trueno: [-28, 0], rafaga: [-33, 0], lluvia: [-36, 0], ola: [-33, 0],

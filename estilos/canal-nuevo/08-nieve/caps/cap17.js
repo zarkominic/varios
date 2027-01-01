@@ -33,7 +33,7 @@ capitulo(17, m=>{ const {P,E,en,tras,ini,fin,S,R,FIN}=m;
   const Q=(t,f,c0,c1,...s)=>{ P(t,f,c0,c1); for(const [d,r,o] of s)S(t+d,r,o) }, H=(t,f,c1,...s)=>{ P(t,hoja(D=>f(D,t)),[20,10,1860],c1); S(t+.05,'lapiz'); for(const [d,r,o] of s)S(t+d,r,o) };
   const SU={sentado:'suelo'}, N={...E,luzO:{k:.42}}, F={...E,luz:'faros',faros:1}, O={...E,luz:'negra',agujeros:0}, GM={gorro:1};
   // la bocina: ronca y a empujones mientras dure
-  const boci=(a,b,g=.9)=>{ for(let t=a;t<b;t+=.37)S(t,'claxon',{tono:.48,g}) };
+  const boci=(a,b,g=.9)=>S(a,'bocina',{dur:+(b-a).toFixed(2),g});
   P(0,portada8(17),[0,0,1920],[60,34,1800]); S(.1,'papel'); S(.5,'lapiz'); S(1.3,'lapiz',{g:.6});
   S(en(1,'ha abierto',0),'crujido',{dur:.3,g:.5}); S(en(1,'y el volante',0),'metal',{g:.5}); S(en(1,'y desde que',1.2),'gota',{g:.5}); S(en(1,'y te responde',1.2),'brillo',{g:.5}); S(en(1,'se mete por',1.9),'blando',{g:.5}); S(en(1,'sin esfuerzo',.1),'roce',{dur:.6,g:.5}); S(en(1,'se vuelve',0),'respira',{dur:.4,g:.5}); S(en(1,'conducía él',.5),'brillo',{g:.5}); S(en(3,'Cuando deja',.4),'chof',{g:.5}); S(en(3,'no se oye',.3),'gota',{g:.55});   // los ratos callados, con algo debajo
 
