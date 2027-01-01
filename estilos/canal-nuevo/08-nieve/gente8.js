@@ -12,7 +12,7 @@
 //  rita     calle:1 con jersey, sin casco (hospital) · mocos:1 · luz:0 la luz de la frente apagada
 //
 // ═══ GENTE NUEVA ═══
-//  'rita' rescatista, 30 años, trenza pelirroja · 'madre8' se parece a Lucas, abrigo azul · 'abuela8' de niña, SOLO para la foto · 'resc0'…'resc7' ocho rescatistas distintos
+//  'rita' rescatista, 20 años, trenza pelirroja · 'madre8' se parece a Lucas, abrigo azul · 'abuela8' de niña, SOLO para la foto · 'resc0'…'resc7' ocho rescatistas distintos
 //  resc8(D,i,x,y,s,{vista:'gen'|'genE'|'fig', vara:1, pala:1, tool, sube, suelo, …pose})   sube: unidades que la vara está levantada (negativo, arriba). La vara se corta en el suelo: suelo (118) dice a cuántas unidades de la mano está
 //  hermanas8(D,x,y,s,{abuela:{…},ada:{…}}) las dos niñas con sus faroles. Con sepia8(()=>{…},k) alrededor, foto antigua.
 //
