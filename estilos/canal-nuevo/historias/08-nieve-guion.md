@@ -1,6 +1,6 @@
 # 12 días atrapados en la nieve, y uno de nosotros está muerto · Guion entero (español, voz principal)
 
-**Estado:** v1, 01/01/2027, a partir de la historia y los personajes aprobados («Aprobar y escribir guion»). Pendiente de aprobar. Cada párrafo es una toma de voz.
+**Estado:** APROBADO por el usuario el 01/01/2027 («Aprobado»). Cada párrafo es una toma de voz.
 **La norma:** si dicen tu nombre, no contestes.
 **En pantalla:** DÍA (de 1 a 12) y QUEDAN (6, 5, 4…).
 
