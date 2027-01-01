@@ -1,4 +1,36 @@
-// @@CABECERA@@
+// LA NIEVE: LA GENTE QUE FALTABA. Se carga detrás de disenos.js y luz8.js. No cambia el reparto aprobado: añade opciones y figuras nuevas. Hoja de prueba: pr-gente8.html
+// Todo va con las llamadas de siempre: gen(D,quien,x,y,s,{…}) de frente · genE(…) de espaldas · fig(D,quien,x,y,s,{...POSE.x(),…}) de perfil. s 2.33 = 407 px por metro. (x,y) el suelo bajo los pies.
+//
+// ═══ OPCIONES NUEVAS DEL REPARTO ═══ (sin ponerlas, sale como en disenos.js)
+//  lucas    bufanda:1 la de Santi, al cuello | 'boca' tapándole la cara · gorroIrene:1 · trencita:1 la trenza diminuta · manta:1 · tablilla:0 sin la tablilla · tirita 0–1
+//           sano:1 ANTES del accidente: ni tirita, ni roto, ni tablilla (carretera y furgoneta) · hospital:1 bata y pierna vendada (es la figura 'lucasH')
+//  santi    bufanda:0
+//  irene    gorro:0 · transp 0–1 se transparenta entera · transpMano 0–1 solo la mano
+//  mateo    mangas:1 en mangas de camisa (es 'mateoM') · gorro:0 · gorroMano:1|2 el gorro en esa mano
+//  olga     orejeras:0
+//  ada      seca:1 sin gotas
+//  rita     calle:1 con jersey, sin casco (hospital) · mocos:1 · luz:0 la luz de la frente apagada
+//
+// ═══ GENTE NUEVA ═══
+//  'rita' rescatista, 30 años, trenza pelirroja · 'madre8' se parece a Lucas, abrigo azul · 'abuela8' de niña, SOLO para la foto · 'resc0'…'resc7' ocho rescatistas distintos
+//  resc8(D,i,x,y,s,{vista:'gen'|'genE'|'fig', vara:1, pala:1, tool, sube, suelo, …pose})   sube: unidades que la vara está levantada (negativo, arriba). La vara se corta en el suelo: suelo (118) dice a cuántas unidades de la mano está
+//  hermanas8(D,x,y,s,{abuela:{…},ada:{…}}) las dos niñas con sus faroles. Con sepia8(()=>{…},k) alrededor, foto antigua.
+//
+// ═══ LA PERRA ═══ trufa8(D,x,y,s,{…}) → [X,Y] del hocico (ahí va lo que muerde). A la misma s que la gente: cruz a la altura de la rodilla larga.
+//  pose  'pie' | 'trota' | 'corre' | 'escarba' (tira nieve hacia atrás; nieve:0 la quita) | 'tira' (clava las patas) | 'sentada' | 'echada' (dormida; despierta:1)
+//  mira 1|-1 · boca 'cerrada' | 'jadea' | 'ladra' | 'muerde' · bufanda:1 o el largo en unidades: la lleva colgando de la boca · aulla · pena · f la fase, a mano · cab, cabX, cabY, ojo, oreja retoques
+//  ristra8(D,x,y,s,{largo,ancho,vuelo,mira}) la bufanda de rayas colgando de un punto
+//
+// ═══ VAHO Y AGUA ═══ el vaho es lo que delata: quien está vivo lo echa; los demás, no.
+//  vahoDe8(D,quien,x,y,s,{las mismas opciones de la figura},'gen'|'fig') sale de su boca. DESPUÉS de la luz. vaho8(D,x,y,s,mira,{k,T,fase}) en un punto
+//  gotea8(D,x,y,s,{alto,ancho,charco 0–1,sentada}) las gotas de Ada y su charco
+//
+// ═══ SITIOS DE LA CARA Y LUCES ═══
+//  boca8(quien,x,y,s,o,vista) → [X,Y] de la boca, con la postura puesta · ojoLuz8(…igual) → [X,Y] de la luz del casco · frente8(x,y,ángulo,largo,{k,ab}) el haz de esa luz (después de la luz; 0 derecha, 90 abajo)
+//
+// ═══ COSAS SUELTAS ═══  (x,y) su centro
+//  gorroIrene8(D,x,y,s,giro) · orejeras8(D,x,y,s,giro) · gorroMateo8(D,x,y,s,giro) · farol8(D,x,y,s) · vara8(D,x0,y0,x1,y1) · pala8(D) para obj1 · palo8(D,x,y,s,{a}) el palo con la cinta roja, (x,y) donde se clava
+//  voz8(D,texto,x,y,tamaño,alfa,giro) las voces de arriba, escritas y borrosas
 {
 const {nieve,plumF,altoF,clara,osc}=window.PIEZAS8, {PEL,cuF,mez,cuelloFr,cuelloP,TPJ,mechas,n1}=window.TALLER7, RE=window.REP8, G2=Math.PI/180;
 const LAPIZ='#15101a', GAS='#e0cfa8', ROJO='#d33b33', MARINO='#2b3654', PLATA='#e6e2d0';

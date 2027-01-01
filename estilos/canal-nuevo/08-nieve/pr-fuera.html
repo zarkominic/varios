@@ -24,8 +24,27 @@ const T=window.CASOS8=[
  ['furgo parabrisas',()=>furgo8({cam:'parabrisas'})],
  ['furgo parabrisas, figura',()=>furgo8({cam:'parabrisas',figura:1,cerca:(tt%4)/4,giro:sv2((tt%4-2.6)/1.2)})],
  ['furgo dentro, giro',()=>furgo8({cam:'dentro',giro:.7,animo:'susto',flota:.8})],
+ ['hospital dia',()=>hospital8({cam:'dia'})],
+ ['hospital noche',()=>hospital8({cam:'noche'})],
+ ['hospital noche, dedo',()=>hospital8({cam:'noche',dedo:(tt%4)/2})],
+ ['hospital pasillo',()=>hospital8({cam:'pasillo'})],
+ ['puesto',()=>puesto8({})],
+ ['puesto, la silla',()=>puesto8({silla:(tt%4)/2.5})],
+ ['furgo dentro, dia',()=>furgo8({cam:'dentro',luz:'dia'})],
+ ['furgo atras, noche, emergencia',()=>furgo8({cam:'atras',luz:'noche',emergencia:1,raja:1})],
+ ['furgo parabrisas, noche',()=>furgo8({cam:'parabrisas',luz:'noche'})],
+ ['furgo parabrisas, dia',()=>furgo8({cam:'parabrisas',luz:'dia'})],
+ ['furgo atras, tarde',()=>furgo8({cam:'atras',luz:'tarde'})],
+ ['puesto, tormenta, sin nadie',()=>puesto8({luz:'tormenta',rita:0,perra:'despierta'})],
+ ['puesto, dia',()=>puesto8({luz:'dia'})],
+ ['ladera, tormenta',()=>ladera8({cam:'dia',luz:'tormenta',agujeros:0})],
+ ['ladera rita, dia',()=>ladera8({cam:'rita',luz:'dia',que:'busca',bufanda:1})],
+ ['carretera curvas, tarde',()=>carretera8({cam:'curvas',luz:'tarde'})],
+ ['cara, de dia',()=>ladera8({cam:'cara',luz:'dia',abre:1})],
+ ['hospital pasillo, de dia',()=>hospital8({cam:'pasillo',dia:1})],
+ ['la silla cayendo',()=>puesto8({silla:.3+(tt%4)*.1})],
 ];
 window.PL=T.map((q,i)=>({n:i,t:i*4,fin:i*4+4,f:{}})); window.FIN=T.length*4;
-window.pinta1=t=>{ const i=Math.min(T.length-1,Math.floor(t/4+1e-6)); tt=t; C=LIENZO.getContext('2d'); C.setTransform(1,0,0,1,0,0); C.globalAlpha=1; C.globalCompositeOperation='source-over'; C.fillStyle='#f0f'; C.fillRect(0,0,LIENZO.width,LIENZO.height); const k=LIENZO.width/1920; if(window.MARGEN){ C.scale(k*1920/2120,k*1920/2120); C.translate(100,56); V=[-100,-56,2120,1192.5] } else { C.scale(k,k); V=[0,0,1920,1080] } T[i][1]() };
+window.MARGEN??=/margen/.test(location.href); window.pinta1=t=>{ const i=Math.min(T.length-1,Math.floor(t/4+1e-6)); tt=t; C=LIENZO.getContext('2d'); C.setTransform(1,0,0,1,0,0); C.globalAlpha=1; C.globalCompositeOperation='source-over'; C.fillStyle='#f0f'; C.fillRect(0,0,LIENZO.width,LIENZO.height); const k=LIENZO.width/1920; if(window.MARGEN){ C.scale(k*1920/2120,k*1920/2120); C.translate(100,56); V=[-100,-56,2120,1192.5] } else { C.scale(k,k); V=[0,0,1920,1080] } T[i][1]() };
 document.fonts.load('700 60px Cav').then(()=>{document.title='listo'}) }
 </script>

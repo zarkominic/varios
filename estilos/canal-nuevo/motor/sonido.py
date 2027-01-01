@@ -117,7 +117,7 @@ def organillo(o):
         m, n = VALS[k % len(VALS)]; k += 1; L.append((t0, tubo(m, n * p * .96, .8))); t0 += n * p
     for b, r in enumerate(range(int(d / (3 * p)) + 1)):
         q = (38, 38, 34, 38, 34, 38, 33, 38)[b % 8]; L += [(r * 3 * p, tubo(q + 12, p * .9, .5))] + [(r * 3 * p + i * p, tubo(q + 24 + z, p * .5, .18)) for i in (1, 2) for z in (0, 3 if q in (38,) else 4, 7)]
-    return banda(eco(pon([(a, x) for a, x in L if a < d], d) * env(d + 1 / SR, .2, .6)[:N(d) + 1], CUARTO), 80, 3200 - 2500 * o.get('lejos', .4))
+    return banda(eco((lambda z: z * env(len(z) / SR + .01, .2, .6)[:len(z)])(pon([(a, x) for a, x in L if a < d], d)), CUARTO), 80, 3200 - 2500 * o.get('lejos', .4))
 def puntada(o):   # el hilo que entra en la tela y se aprieta solo: toque seco, roce que sube y tirón
     a = T(.03); t = T(.26); z = banda(ruido(.26), 900, 3800) * np.sin(np.pi * t / .26) ** 2 * (.5 + .5 * np.sin(2 * np.pi * (60 + 260 * t) * t) ** 2); q = T(.12)
     return pon([(0, banda(ruido(.03), 500, 2600) * exp(a, 140) * 2), (.03, z), (.27, np.sin(2 * np.pi * (190 - 500 * q) * q) * exp(q, 42) * .9)], .42)
