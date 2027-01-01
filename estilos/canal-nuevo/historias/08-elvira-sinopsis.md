@@ -1,5 +1,5 @@
 # 08 · La anciana que recibe a los muertos («15 noches cuidando a una anciana que habla con los muertos»)
-Pedida por el usuario el 01/01/2027: «una historia inspirada en Sexto sentido». **Pendiente de aprobar** (historia; luego, personajes dibujados).
+Pedida por el usuario el 01/01/2027: «una historia inspirada en Sexto sentido». **No elegida** (01/01/2027: «Dame otra historia»).
 
 - Tú: Dani, 19, turno de noche en una casa. Doña Elvira, 84, con mala leche y trampas a las cartas. La hija, a la que nunca se ve: deja un sobre y contesta en el diario.
 - Norma: a los invitados no se les dice que están muertos. El que se entera, despierta, y quiere tu sitio.
