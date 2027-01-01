@@ -1,17 +1,17 @@
 {
  "lb-gancho": {
-  "duracion": 43.622,
+  "duracion": 43.175,
   "marcas": {
    "promesa": 0.2,
    "promesa_fin": 4.38,
    "herodoto": 6.044,
    "herodoto_fin": 26.331,
    "campo": 26.731,
-   "campo_fin": 43.372
+   "campo_fin": 42.925
   },
   "voz": [
    0.2,
-   43.372
+   42.925
   ],
   "fps": 30,
   "frases": [
@@ -25,21 +25,21 @@
    ],
    [
     26.731,
-    43.372
+    42.925
    ]
   ]
  },
  "lb-patios": {
-  "duracion": 49.265,
+  "duracion": 49.888,
   "marcas": {
    "hawara": 1.5,
    "hawara_fin": 25.154,
    "patios": 25.554,
-   "patios_fin": 49.015
+   "patios_fin": 49.638
   },
   "voz": [
    1.5,
-   49.015
+   49.638
   ],
   "fps": 30,
   "frases": [
@@ -49,7 +49,7 @@
    ],
    [
     25.554,
-    49.015
+    49.638
    ]
   ],
   "cartela": "450"
@@ -129,44 +129,44 @@
   "cartela": "1888"
  },
  "lb-base": {
-  "duracion": 29.732,
+  "duracion": 31.228,
   "marcas": {
    "base": 0.2,
-   "base_fin": 29.482
+   "base_fin": 30.978
   },
   "voz": [
    0.2,
-   29.482
+   30.978
   ],
   "fps": 30,
   "frases": [
    [
     0.2,
-    29.482
+    30.978
    ]
   ]
  },
  "lb-cantera": {
-  "duracion": 49.733,
+  "duracion": 49.111,
   "marcas": {
    "mangosta": 0.5,
-   "mangosta_fin": 25.432,
-   "ferreteria": 25.832,
-   "ferreteria_fin": 49.483
+   "mangosta_fin": 24.809,
+   "ferreteria": 25.209,
+   "ferreteria_fin": 48.861
   },
   "voz": [
    0.5,
-   49.483
+   48.861
   ],
   "fps": 30,
   "frases": [
    [
     0.5,
-    25.432
+    24.809
    ],
    [
-    25.832,
-    49.483
+    25.209,
+    48.861
    ]
   ]
  },
@@ -195,34 +195,34 @@
   ]
  },
  "lb-trampas": {
-  "duracion": 25.213,
+  "duracion": 25.95,
   "marcas": {
    "trampas": 0.2,
-   "trampas_fin": 24.963
+   "trampas_fin": 25.7
   },
   "voz": [
    0.2,
-   24.963
+   25.7
   ],
   "fps": 30,
   "frases": [
    [
     0.2,
-    24.963
+    25.7
    ]
   ]
  },
  "lb-radar": {
-  "duracion": 61.031,
+  "duracion": 60.194,
   "marcas": {
    "radar": 1.5,
    "radar_fin": 30.635,
    "internet": 31.035,
-   "internet_fin": 60.781
+   "internet_fin": 59.944
   },
   "voz": [
    1.5,
-   60.781
+   59.944
   ],
   "fps": 30,
   "frases": [
@@ -232,7 +232,7 @@
    ],
    [
     31.035,
-    60.781
+    59.944
    ]
   ],
   "cartela": "2008"
@@ -256,39 +256,39 @@
   ]
  },
  "lb-hoy": {
-  "duracion": 35.659,
+  "duracion": 36.778,
   "marcas": {
    "hoy": 1.5,
-   "hoy_fin": 35.409
+   "hoy_fin": 36.528
   },
   "voz": [
    1.5,
-   35.409
+   36.528
   ],
   "fps": 30,
   "frases": [
    [
     1.5,
-    35.409
+    36.528
    ]
   ],
   "cartela": "2026"
  },
  "lb-cierre": {
-  "duracion": 28.799,
+  "duracion": 27.776,
   "marcas": {
    "guardias2": 0.2,
-   "guardias2_fin": 28.549
+   "guardias2_fin": 27.526
   },
   "voz": [
    0.2,
-   28.549
+   27.526
   ],
   "fps": 30,
   "frases": [
    [
     0.2,
-    28.549
+    27.526
    ]
   ]
  }
