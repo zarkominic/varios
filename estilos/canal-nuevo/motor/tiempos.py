@@ -14,6 +14,14 @@ for a, b in (('voz-en.wav', 'voz-en-0.wav'), ('voz-es.wav', 'voz-es-0.wav'), ('l
     if not os.path.exists(f'{B}/{b}'): shutil.copy(f'{B}/{a}', f'{B}/{b}')
 L = json.load(open(B + '/linea-0.json')); X = {}
 for l in ('es', 'en'): X[l], SR = sf.read(f'{B}/voz-{l}-0.wav')
+def finales(l):   # ZONOS3 a veces acaba el párrafo con la última letra aún sonando (11 en el cine, 01/01/2027, −4…−17 dB): los últimos 70 ms se apagan
+    x = X[l]; m = x if x.ndim == 1 else x[:, 0]; h = SR // 200; n = len(m) // h; e = 20 * np.log10(np.sqrt(np.mean(m[:n * h].reshape(n, h) ** 2, 1)) + 1e-6); ref = np.percentile(e, 80); c = 0
+    for k in np.where((e[:-45] > ref - 24) & (e[3:-42] < ref - 44))[0]:
+        if e[k + 3:k + 43].max() > ref - 44 or np.median(e[max(0, k - 8):k + 1]) < ref - 24: continue   # 200 ms callados detrás
+        j = (k + 3) * h; r = int(.07 * SR); w = np.cos(np.linspace(0, np.pi / 2, r)) ** 2; x[j - r:j] = (x[j - r:j].T * w).T; c += 1
+    print(f'{l}: {c} finales secos apagados')
+if G.get('tono_parejo'):
+    for l in X: finales(l)
 ABR = re.compile(r'(^|\W)(Mr|Mrs|Ms|Dr|St|Sr|Sra)\.$'); ORA = re.compile(r'[.!?…]+[»"”’)]*$'); GAP, GAPP, MAXP, PARR = .28, .4, 1.5, G['pausas'].get('parrafo', .45) + .1
 oid = {l: [(nor(w['p']), w['i'], w['f']) for w in L['palabras'][l]] for l in X}
 def oraciones(w):
