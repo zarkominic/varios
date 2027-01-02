@@ -39,6 +39,7 @@ ZCLI="$D/zonos3/repo/servers/ggml/build/zonos3-cli"
 M_COMMIT=c88c023ea6ccc08fd1e7a1d289cb6246c21deff1; M_HF=inclusionAI/Ming-3.0-tts-0.5b; M_PESOS=2959055504
 ming_listo() { [ "$(cat "$D/ming/.lista" 2>/dev/null)" = "$M_COMMIT" ] && [ -x "$D/ming/venv/bin/python" ] && [ "$(stat -c %s "$D/ming/modelo/model.safetensors" 2>/dev/null)" = "$M_PESOS" ]; }
 preparar_ming() {
+  [ "${MING:-}" = 1 ] || return 0   # el usuario se quedó con las voces de siempre: solo con MING=1 (borrado el 02/01/2027 para hacer sitio, 3,9 GB)
   ming_listo && return 0
   command -v uv >/dev/null || { echo "Ming necesita uv (para su venv de Python 3.11)" >&2; return 1; }
   mkdir -p "$D/ming/modelo"
