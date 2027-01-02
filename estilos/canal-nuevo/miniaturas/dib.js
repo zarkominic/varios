@@ -55,12 +55,12 @@ cine:ver=>{ const D=base(); C.fillStyle=grad(0,0,0,1080,[[0,'#7a1424'],[1,'#c02a
   D.gros=1.15; const o={animo:'panico',grita:1,susto:1,sudor:1,lid:0,mx:-1,my:-.05,vela:1,velaM:1}; gen(D,'dani',1370,2010,6.6,o); { const p=llama5('gen','dani',1370,2010,6.6,o); window.LL=p; halo(p[0],p[1],330,'255,200,90',.5,'screen') }
   vin(1000,500,'#4e3a68',700,1350); if(ver<2)titulo(50,680,600,ver?'30 DAYS':'30 DÍAS',ver?'IN A THEATER':'EN UN CINE',ROJO) },
 // NIEVE · A: tu cara a un palmo, los ojos de par en par, y una mano helada, de no se sabe quién, que te tapa la boca; detrás, el techo que cede bajo la nieve
-nieve:ver=>{ const D=base(); C.save(); C.translate(-700,-260); C.scale(1.9,1.9); cabana8({pasos:5,luz:'gris',estufa:0,cam:'techo',agujeros:9,brote:0}); C.restore(); const D2=base(); D2.gros=1; C.save(); C.globalCompositeOperation='multiply'; C.fillStyle='#8a9ad0'; C.fillRect(0,0,1920,1080); C.restore(); halo(1180,420,820,'170,205,255',.5,'screen');
+nieve:ver=>{ const D=base(); C.save(); C.translate(-700,-260); C.scale(1.9,1.9); cabana8({pasos:5,luz:'gris',estufa:0,cam:'techo',agujeros:9,brote:0}); C.restore(); const D2=base(); D2.gros=1; C.save(); C.globalCompositeOperation='multiply'; C.fillStyle='#a9bdf0'; C.fillRect(0,0,1920,1080); C.restore(); halo(1180,420,980,'120,175,255',.75,'screen'); { const r=rnd(11); for(let i=0;i<70;i++){ const q=4+r()*10; D2.brillo(el(r()*1900,r()*1000,q,q),'#ffffff',.85) } }
   D2.gros=1.15; gen(D2,'lucas',1230,2790,9.6,{gorroIrene:1,bufanda:0,animo:'panico',susto:1,lid:0,sudor:1,mx:.75,my:.35,fijo:1,tirita:0,br:[[96,66,6],[84,66,6]],boca:'seria'});
   halo(1190,470,560,'255,205,160',.5,'overlay');
-  C.save(); C.filter='hue-rotate(178deg) saturate(.42) brightness(1.1)'; manoC(D2,1400,800,188,3.3,{agarra:'lata',ropa:'n8_lucas',guante:0,la:1900,sinPulgar:1}); C.filter='none'; C.restore();
-  { const r=rnd(5); D2.gros=1; for(let i=0;i<46;i++){ const x=1130+r()*760,y=640+r()*380,q=5+r()*11; D2.brillo(el(x,y,q*1.5,q),'#ffffff',.55) } }
-  vin(1120,480,'#2c3a78',660,1350); if(ver<2)titulo(50,680,620,ver?'12 DAYS':'12 DÍAS',ver?'UNDER THE SNOW':'BAJO LA NIEVE',ROJO) },
+  C.save(); C.filter='hue-rotate(178deg) saturate(.42) brightness(1.1)'; manoC(D2,1405,868,188,3.3,{agarra:'lata',ropa:'n8_lucas',guante:0,la:1900,sinPulgar:1}); C.filter='none'; C.restore();
+  { const r=rnd(5); D2.gros=1; for(let i=0;i<46;i++){ const x=1260+r()*640,y=640+r()*420,q=4+r()*9; D2.brillo(el(x,y,q*1.4,q),'#ffffff',.6) } }
+  vin(1120,480,'#3a4a90',760,1450); if(ver<2)titulo(50,680,620,ver?'12 DAYS':'12 DÍAS',ver?'UNDER THE SNOW':'BAJO LA NIEVE',ROJO) },
 // A · el mapache entero de cabeza, tus ojos en la boca cosida, y el Cazador detrás con la aguja
 peluches:ver=>{ const D=base(), S=7.4, X=1230, Y=2290; C.fillStyle=grad(0,0,1920,0,[[0,'#1c3a9a'],[.5,'#3a3a9c'],[1,'#8a3f8e']]); C.fillRect(0,0,1920,1080); D.gros=1.3;
   for(let i=0;i<9;i++)D.f(`M${i*240-60} -20h120v1120h-120z`,i%2?'#3a48a8':'#3040a0'); for(const [x,y] of[[70,90],[1800,80],[1690,40]]){ halo(x,y,170,'255,190,90',.6,'screen'); D.k(x,y,19,19,'#ffd98a') }

@@ -436,5 +436,35 @@
    "sin": "2,3,18,19",
    "ancho": "4,10"
   }
+ ],
+ "nieve": [
+  {
+   "n": 1,
+   "tramos": [
+    [
+     0.0,
+     31.6
+    ]
+   ],
+   "porque": "El capítulo 0 entero: las voces en el tejado, la norma y que uno de ellos ya está muerto. Ya es un Short.",
+   "titulo": "Si dicen tu nombre, no contestes #Shorts",
+   "titulo_en": "If They Say Your Name, Don't Answer #Shorts",
+   "desc": "Llevas siete días bajo la nieve, entraron seis y ya solo quedan cuatro. Y uno de ustedes murió el primer día y todavía no lo sabe. La historia entera está en el canal. #terror #supervivencia #historias",
+   "desc_en": "Seven days under the snow. Six of you came in, four are left, and one of you died on the first day and doesn't know it yet. The full story is on the channel. #horror #survival #scarystories"
+  },
+  {
+   "n": 2,
+   "tramos": [
+    [
+     1291.8,
+     1352.1
+    ]
+   ],
+   "porque": "La voz de su madre encima del techo: se entiende sola, es el momento de más miedo y no cuenta quién es el muerto.",
+   "titulo": "Tu madre te llama desde el techo #Shorts",
+   "titulo_en": "Your Mother Is Calling from the Roof #Shorts",
+   "desc": "Tu madre vive a trescientos kilómetros, y esta noche te llama por tu nombre desde encima del techo. No le contestes. La historia entera está en el canal. #terror #supervivencia #historias",
+   "desc_en": "Your mother lives two hundred miles away, and tonight she's saying your name from up on the roof. Don't answer her. The full story is on the channel. #horror #survival #scarystories"
+  }
  ]
 }
