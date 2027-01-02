@@ -4,6 +4,8 @@
 
 Corta <video>.mp4 (español, con imagen pequeña) y <video>-audio-en.mp3 (inglés, solo sonido), con 4 s de solape, en /tmp/qne_gem/<video>/.
 Deja un .txt por trozo y los salta si ya están: se puede cortar y seguir. Una sola ventana, delante: con varias, las tapadas se duermen.
+NUNCA se abre la lista de conversaciones ni ninguna que no haya creado este guion: son privadas del usuario (02/01/2027 abrí una por error).
+Hace falta la pantalla del Mac abierta: cerrada, la página queda oculta y la respuesta no aparece. Si está cerrada, no empieza.
 No se le dice dónde sospechamos. Cada aviso se comprueba después con oye.py o con el fotograma."""
 import subprocess,json,time,base64,sys,os
 F,V=sys.argv[1:3]; MAX=int(sys.argv[3]) if len(sys.argv)>3 else 999; D='/tmp/qne_gem/%s/'%V; os.makedirs(D,exist_ok=True)
@@ -11,6 +13,7 @@ def osa(*l):
     c=['osascript']
     for x in l: c+=['-e',x]
     r=subprocess.run(c,capture_output=True,text=True,timeout=120); return r.stdout.strip() if r.returncode==0 else 'ERR '+r.stderr.strip()[:300]
+if '<true/>' in subprocess.run('ioreg -n Root -d1 -a | grep -A1 CGSSessionScreenIsLocked',shell=True,capture_output=True,text=True).stdout: sys.exit('PANTALLA CERRADA: no empiezo')
 ID=osa('tell application "Google Chrome"','set w to make new window','set URL of active tab of w to "https://gemini.google.com/app"','activate','return (id of w as text) & "," & (id of active tab of w as text)','end tell'); print('ventana',ID,flush=True)
 if ',' not in ID: sys.exit(1)
 W,T=ID.split(','); time.sleep(8)

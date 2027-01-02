@@ -63,6 +63,8 @@ audio inglés, etc. El audio en inglés puede ser luego de publicado.»
 ## Para qué sirve Gemini y para qué no
 
 - **Sí:** segundo oído en los pasos 3 y 6, y mirar por dentro vídeos de otros canales.
+- **Cómo:** `motor/gemini/revisa.py`, en el Mac, con la pantalla abierta. Solo en conversaciones nuevas creadas por el guion: la lista de
+  conversaciones del usuario es privada y no se abre ni se lee nunca.
 - **No:** miniaturas («se veían lejos y muy IA»), ni juez único. Lo probado el 31/12/2026 son dos trozos de un minuto del cine: en uno encontró el
   «ando» sin avisarle, pero también oyó «No hay Marta» donde dice «Noa y Marta»; el otro lo dio por limpio. No está probado con palabras cortadas
   ni con cambios de tono, y sus minutos se desvían unos segundos.
