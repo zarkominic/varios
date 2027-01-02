@@ -3,6 +3,8 @@
 Sin spoiler: ni título, ni descripción, ni capítulos, ni miniatura cuentan qué hacen el Guardia y el Cazador juntos, quién es el búho ni qué hay en el cuarto.
 La palabra «peluche» no sale en títulos, portada, descripción ni etiquetas (el usuario, 01/01/2027: se oye infantil). Portadas: `miniaturas/finales/peluches.jpg` y `peluches-en.jpg`.
 
+**Publicado el 02/01/2027:** https://youtu.be/Rk0gZ61pR6s · Shorts https://youtube.com/shorts/uiE9hjipC0Y y https://youtube.com/shorts/l0yKpppYpN8
+
 ## Títulos
 - ES: `15 Noches Atrapado Dentro de un Disfraz de Feria`
 - ES, alternativa B: `Atrapado 15 Noches en un Disfraz que se Cose Solo`

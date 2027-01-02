@@ -27,3 +27,6 @@ los cuatro vídeos largos (el usuario: «públicos y sin IA»).
   falta comprobarlo en Studio).
 - **El repositorio de GitHub es público:** lo que pase por él va siempre cifrado, en una rama temporal que se borra al acabar (norma del
   usuario, 01/01/2027).
+- **Disfraz (15 noches), público desde el 02/01/2027:** vídeo largo `Rk0gZ61pR6s`, Short 1 `uiE9hjipC0Y` («No te muevas: te están contando»),
+  Short 2 `l0yKpppYpN8` («Tu mano se ha movido sola»). Subido de noche y sin nadie delante por `motor/subir/noche.py`. Visto desde fuera: los tres
+  públicos con su título y su miniatura. Falta mirar en Studio: subtítulos, textos y audio en inglés, y el enlace de los Shorts con el largo.
