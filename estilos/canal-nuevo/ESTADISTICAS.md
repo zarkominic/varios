@@ -88,3 +88,17 @@ Televisión 49,8 % de las horas, móvil 33,3 %. Hombres 89,9 %; 13–17 años 41
 - **vidIQ, 500 miniaturas de vídeos que despuntaron** (vidiq.com/research/youtube-thumbnail-study): cara en el 69 %, 80 % en las 50 mejores; de las que llevan texto, mediana de 5 palabras. Sin grupo de comparación.
 - **Ninguno mide** plano cercano contra lejano, dibujo animado ni cuántas cosas salen.
 - **Lectura:** no hay receta; pesa la idea (qué situación se entiende de un vistazo) y que se lea en el móvil. Para saberlo en este canal, «Probar y comparar» de YouTube con dos ideas distintas: elige por tiempo visto.
+
+## 2/01/2027, 7:28 (hora de Studio): siete horas después de publicar el disfraz
+
+Canal, 28 días (hasta el 1/01, sin contar aún el disfraz): 11.500 visualizaciones y 159,4 h (el 1/01 marcaba 3.700 y 94,5 h: Studio suma con retraso). Suscriptores totales: 23 (eran 17). Los Shorts suman 10.500 visualizaciones y 18 de los 23 suscriptores de los 28 días. Se queda a verlos el 42,3 % (era el 32,8 %).
+
+| Publicado el 2/01 a las 0:26 | Visualizaciones | Se quedan | Tiempo medio | Horas | Suscriptores |
+|---|---|---|---|---|---|
+| Short «No te muevas: te están contando» (31 s) | 906 | 58,6 % | 0:50 (se repite; 76 % en televisión) | 7,1 | +1 |
+| Short «Tu mano se ha movido sola» (53 s) | 553 | 47,9 % | 0:22 (42 %) | 1,9 | +4 |
+| Vídeo largo | 8 | – | 6:21 | 0,8 | 0 |
+
+Vídeo largo: miniatura enseñada 347 veces, pinchan 1,2 de cada 100; 3 de las 8 visualizaciones llegan desde los Shorts.
+
+**Lectura:** los dos Shorts retienen mucho más que la media y traen 5 de los 6 últimos suscriptores. El patrón (peligro para ti en la primera frase, una escena, corte en el susto) se copia en el tercer Short de cada vídeo. Lo que no funciona es el paso del Short al largo: 1.459 visualizaciones dieron 3 visitas.

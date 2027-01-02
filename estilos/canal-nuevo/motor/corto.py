@@ -11,10 +11,10 @@ import os, re, shutil, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw
 V, TR, SAL = sys.argv[1:4]; S = 'atomo/build/salida/'
-AJ = []   # con «1» o «2» en vez de tramos, los de shorts/tramos.json, con su recorte (x, sin) y sus subtítulos corregidos
+CA = {}; AJ = []   # con «1» o «2» en vez de tramos, los de shorts/tramos.json, con su recorte (x, sin) y sus subtítulos corregidos
 if '-' not in TR:
     import json
-    q = next(z for z in json.load(open('estilos/canal-nuevo/shorts/tramos.json'))[V] if z['n'] == int(TR)); TR = ','.join(f'{a}-{b}' for a, b in q['tramos']); AJ = q.get('srt_ajustes') or []
+    q = next(z for z in json.load(open('estilos/canal-nuevo/shorts/tramos.json'))[V] if z['n'] == int(TR)); TR = ','.join(f'{a}-{b}' for a, b in q['tramos']); AJ = q.get('srt_ajustes') or []; CA = q.get('callar') or {}
     for k in ('x', 'sin', 'ancho', 'congela'):
         if q.get(k) and '--' + k not in sys.argv: sys.argv += ['--' + k, str(q[k])]
 tr = [tuple(map(float, t.split('-'))) for t in TR.split(',')]; dur = sum(b - a for a, b in tr)
@@ -69,18 +69,40 @@ if '--solo-hoja' in sys.argv: sys.exit()
 
 # 3. el sonido: cada idioma a −14 LUFS y −2 dBTP
 def pista(f, sal, vol=0., lim=False):
-    ent = [x for a, b in tr for x in ('-ss', f'{a:.3f}', '-t', f'{b-a:.3f}', '-i', f)]
+    ent = [x for a, b in tr for x in ('-ss', f'{a:.3f}', '-t', f'{b-a:.3f}', '-i', f)] if isinstance(f, str) else [x for z in f for x in ('-i', z)]
     fc = ''.join(f'[{i}:a]aresample=48000,afade=t=in:d=0.1,afade=t=out:st={b-a-(.35 if i==n-1 else .12):.3f}:d={0.35 if i==n-1 else 0.12}[a{i}];' for i, (a, b) in enumerate(tr))
     fc += ''.join(f'[a{i}]' for i in range(n)) + f'concat=n={n}:v=0:a=1,volume={vol:.2f}dB' + (',aresample=192000,alimiter=limit=0.72:level=0,aresample=48000' if lim else '') + '[o]'
     corre(['ffmpeg', '-y', '-v', 'error', *ent, '-filter_complex', fc, '-map', '[o]', '-c:a', 'pcm_s24le', sal])
 def mide(f):
     e = corre(['ffmpeg', '-hide_banner', '-i', f, '-af', 'ebur128=peak=true', '-f', 'null', '-']).split('Summary:')[1]
     return float(re.search(r'I:\s+(-?[\d.]+)', e)[1]), float(re.search(r'Peak:\s+(-?[\d.]+)', e)[1])
+def callada(f, idi):
+    # «callar» de tramos.json: la cola (o el principio) de otra frase que entra en el corte. Se resta del sonido acabado la voz suelta
+    # (voz-<idi>.wav del build), con el filtro que mejor la explica ahí: la música y los efectos siguen sonando.
+    B = {'zombis': 'panaderia', 'peluches': 'peluches-v', 'cine': 'cine-v', 'nieve': 'nieve-v'}.get(V, V); sr = 48000; r = []
+    lee = lambda g, i, t, c: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{i:.4f}', '-t', f'{t:.4f}', '-i', g, '-vn', '-ac', str(c), '-ar', str(sr), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).reshape(-1, c).astype(float)
+    for k, (a, b) in enumerate(tr):
+        y = lee(f, a, b - a, 2).copy()
+        for i, z in CA[idi]:
+            if not (a - .01 <= i and z <= b + .01): continue
+            p, q = i - 1.5, z + 1.5; Y = lee(f, p, q - p, 2); X = lee(f'atomo/build/{B}/voz-{idi}.wav', p, q - p, 1)[:, 0]; n = min(len(X), len(Y)); Y = Y[:n]; X = X[:n]
+            c = np.fft.irfft(np.fft.rfft(Y.mean(1), 2 * n) * np.conj(np.fft.rfft(X, 2 * n))); m = 4800; c = np.r_[c[-m:], c[:m]]; d0 = int(np.abs(c).argmax()) - m
+            T_ = 256; XX = np.pad(X, (T_ + 4800, T_ + 4800)); M = np.stack([XX[T_ + 4800 - d0 - j:][:n] for j in range(-T_ // 2, T_ // 2)], 1)
+            H_ = np.linalg.lstsq(M.T @ M + 1e-6 * np.eye(T_) * (X @ X), M.T @ Y, rcond=None)[0]; R = Y - M @ H_
+            u, v = round((i - p) * sr), round((z - p) * sr); w = np.ones(v - u); g = round(.03 * sr)
+            if i > a + .05: w[:g] = np.linspace(0, 1, g)
+            if z < b - .05: w[-g:] = np.linspace(1, 0, g)
+            o = round((i - a) * sr); w = w[:len(y) - o, None]; db = lambda e: 20 * np.log10(np.sqrt((e ** 2).mean()) + 1e-9); print('callar', idi, i, z, 'desfase', d0, '·', round(db(Y[u:v]), 1), '→', round(db(R[u:v]), 1), 'dB')
+            y[o:o + len(w)] = y[o:o + len(w)] * (1 - w) + R[u:u + len(w)] * w
+        r.append(f'{SAL}-{idi}-{k}.wav'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(sr), '-ac', '2', '-i', '-', '-c:a', 'pcm_f32le', r[-1]], input=y.astype(np.float32).tobytes(), check=True)
+    return r
 for idi, f in (('es', vid), ('en', f'{S}{V}-audio-en.mp3')):
     c = f"{S}{V}-corto-{idi}.{'m4a' if idi == 'es' else 'mp3'}"; f = c if os.path.exists(c) else f      # con la voz callada donde el corte la pisa (mudos.py)
+    if CA.get(idi): f = callada(f, idi)
     w = f'{SAL}-{idi}.wav'; pista(f, w); vol = -14 - mide(w)[0]
     for _ in range(3): pista(f, w, vol, True); i, p = mide(w); vol += -14 - i
     print(idi, i, 'LUFS', p, 'dBTP', '' if abs(i + 14) <= .5 and p <= -2 else 'MAL')
+    if not isinstance(f, str): [os.remove(z) for z in f]
 
 # 4. la imagen
 def tramo_de(f):

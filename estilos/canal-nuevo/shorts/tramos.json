@@ -51,6 +51,35 @@
    "x": "1=130,3=100,7=680,9=200,15=130",
    "sin": "6",
    "ancho": "1,3,11,17"
+  },
+  {
+   "n": 3,
+   "tramos": [
+    [
+     1611.5,
+     1625.2
+    ],
+    [
+     1643.68,
+     1660.5
+    ]
+   ],
+   "porque": "El techo del túnel: la mano en la tierra blanda, la lluvia que llega por el tubo y el derrumbe. Peligro para ti y miedo físico; no toca los golpes, que ya salen en los otros dos.",
+   "titulo": "Está lloviendo y estás dentro del túnel #Shorts",
+   "titulo_en": "It's Raining and You're Still in the Tunnel #Shorts",
+   "desc": "La tierra de arriba está fría y blanda, como una esponja, y este túnel no tiene nada que la sujete. La historia entera está en el canal. #terror #supervivencia #historias",
+   "desc_en": "The dirt above you is cold and soft, like a sponge, and nothing is holding this tunnel up. The full story is on the channel. #horror #survival #scarystories",
+   "callar": {
+    "en": [
+     [
+      1611.5,
+      1611.87
+     ]
+    ]
+   },
+   "srt_ajustes": [],
+   "duracion": 30.5,
+   "x": "11=590"
   }
  ],
  "zombis": [
@@ -124,6 +153,24 @@
    "x": "2=580",
    "sin": "0,1,2",
    "ancho": "11,12"
+  },
+  {
+   "n": 3,
+   "tramos": [
+    [
+     1575.25,
+     1624.0
+    ]
+   ],
+   "porque": "Bajas de espaldas, él baja detrás y te agarra del cuello: una sola escena, contacto, quieto con su cara a un palmo. Corta antes de saber si el frío lo para.",
+   "titulo": "El zombi ya no te suelta: quédate quieto #Shorts",
+   "titulo_en": "The Zombie Won't Let Go of You. Don't Move #Shorts",
+   "desc": "Bajas a la bodega de espaldas, escalón a escalón, y él baja detrás. Cuando te agarra del cuello de la camisa, ya no queda más bodega. La historia entera está en el canal. #zombis #terror #supervivencia",
+   "desc_en": "You back down the cellar stairs one step at a time, and he comes down after you. By the time he grabs your collar, there's no more cellar. The full story is on the channel. #zombies #horror #survival",
+   "srt_ajustes": [],
+   "duracion": 48.8,
+   "x": "0=350,1=690,2=520,3=250,6=420,7=350,8=100,9=860,11=560,13=600,15=480",
+   "ancho": "12,16"
   }
  ],
  "hotel": [
@@ -215,6 +262,33 @@
    "duracion": 43.3,
    "x": "3=380,17=300,20=300",
    "ancho": "8,19"
+  },
+  {
+   "n": 3,
+   "tramos": [
+    [
+     50.6,
+     101.1
+    ]
+   ],
+   "porque": "Algo imposible en la primera frase y sin contexto: no tiene ruedas y no toca el suelo. Acaba en «Tú deberías salir corriendo».",
+   "titulo": "No es un autobús: no toca el suelo #Shorts",
+   "titulo_en": "That's Not a Bus. It Isn't Touching the Ground #Shorts",
+   "desc": "Se para delante de tu hotel de madrugada y bajan en fila, con sus maletas. El primero se acerca a tu mostrador y busca una frase en su librito. La historia entera está en el canal. #extraterrestres #terror #historias",
+   "desc_en": "It pulls up outside your hotel in the middle of the night, and they get off in single file with their luggage. The first one walks up to your desk and looks up a phrase in its little book. The full story is on the channel. #aliens #horror #scarystories",
+   "callar": {
+    "en": [
+     [
+      50.6,
+      51.08
+     ]
+    ]
+   },
+   "srt_ajustes": [],
+   "duracion": 50.5,
+   "x": "4=1060,5=300,9=470,10=560,12=624,13=470,14=700,17=660,19=700",
+   "sin": "14",
+   "ancho": "0,1,8,11,16,18"
   }
  ],
  "bunker2": [
@@ -263,6 +337,40 @@
    ],
    "duracion": 39.8,
    "x": "9=545,10=500,15=250"
+  },
+  {
+   "n": 3,
+   "tramos": [
+    [
+     996.0,
+     1010.45
+    ],
+    [
+     1056.0,
+     1072.1
+    ]
+   ],
+   "porque": "Nueve acostados y solo respiran cuatro; llaman debajo de tu silla. Una escena, tú quieto, y pasos que se alejan. No nombra a Fermín.",
+   "titulo": "Están llamando justo debajo de tu silla #Shorts",
+   "titulo_en": "Something Is Knocking Right Under Your Chair #Shorts",
+   "desc": "Hay nueve personas acostadas detrás de la puerta, y solo se oye respirar a cuatro. Y a las tres y diez, llaman bajo tus pies. La historia entera está en el canal. #terror #supervivencia #historias",
+   "desc_en": "Nine people are lying behind that door, and you can only hear four of them breathing. Then, at ten past three, something knocks under your feet. The full story is on the channel. #horror #survival #scarystories",
+   "callar": {
+    "en": [
+     [
+      996.0,
+      997.15
+     ],
+     [
+      1056.0,
+      1056.5
+     ]
+    ]
+   },
+   "srt_ajustes": [],
+   "duracion": 30.5,
+   "x": "1=0,3=60,9=100",
+   "ancho": "0,5,8,11"
   }
  ],
  "cine": [
@@ -377,6 +485,37 @@
      "texto": "It's a black that looks like it's leaning in."
     }
    ]
+  },
+  {
+   "n": 3,
+   "tramos": [
+    [
+     1239.5,
+     1241.35
+    ],
+    [
+     1279.75,
+     1326.6
+    ]
+   ],
+   "porque": "El corro: a oscuras, quietos, una mano sudada y unas uñas clavadas, todos contestan que están, y al volver la luz hay una mano de menos.",
+   "titulo": "No sueltes la mano: se apagan las velas #Shorts",
+   "titulo_en": "Don't Let Go. The Candles Are Going Out #Shorts",
+   "desc": "Cinco personas a oscuras, en corro, de la mano. Preguntas si están todos, y todos contestan que sí. La historia entera está en el canal. #terror #supervivencia #historias",
+   "desc_en": "Five people in the dark, in a circle, holding hands. You ask if everybody's here, and everybody says yes. The full story is on the channel. #horror #survival #scarystories",
+   "callar": {
+    "en": [
+     [
+      1279.75,
+      1282.05
+     ]
+    ]
+   },
+   "srt_ajustes": [],
+   "duracion": 48.7,
+   "x": "0=260,4=560,7=560,9=570,10=570",
+   "sin": "0",
+   "ancho": "2,5,11,15,24,26"
   }
  ],
  "peluches": [
@@ -435,6 +574,33 @@
    "duracion": 52.6,
    "sin": "2,3,18,19",
    "ancho": "4,10"
+  },
+  {
+   "n": 3,
+   "tramos": [
+    [
+     387.2,
+     422.7
+    ]
+   ],
+   "porque": "Escondido y encogido, la música viene de detrás de ti, el Cazador a un metro y la aguja junto a tu cabeza. Una sola escena seguida.",
+   "titulo": "No corras: está cantando detrás de ti #Shorts",
+   "titulo_en": "Don't Run. He's Singing Right Behind You #Shorts",
+   "desc": "Estás escondido, encogido y sin respirar, y la música no viene del tiovivo. La historia entera está en el canal. #terror #supervivencia #historias",
+   "desc_en": "You're hiding, curled up, not even breathing, and the music isn't coming from the carousel. The full story is on the channel. #horror #survival #scarystories",
+   "callar": {
+    "es": [
+     [
+      421.72,
+      422.7
+     ]
+    ]
+   },
+   "srt_ajustes": [],
+   "duracion": 35.5,
+   "x": "0=80,1=560,2=368,4=1000,5=592,8=230,12=430,13=500",
+   "sin": "0,1",
+   "ancho": "3,6,7,11"
   }
  ],
  "nieve": [
