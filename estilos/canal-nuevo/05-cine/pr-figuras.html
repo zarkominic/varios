@@ -1,0 +1,64 @@
+<!doctype html><meta charset="utf-8"><title>Cine: las personas</title><style>@font-face{font-family:Cav;font-weight:700;src:url(../motor/vendor/caveat-latin-700-normal.woff2)}</style><canvas id="c"></canvas><script src="../motor/vendor/rough.js"></script><script src="../motor/motor.js"></script><script src="../motor/figuras.js"></script><script src="../motor/personajes.js"></script><script src="../motor/viejo-bunker.js"></script><script src="../motor/viejo-dia1.js"></script><script src="../motor/mundo.js"></script><script src="../motor/lugares.js"></script><script src="../motor/insertos.js"></script><script src="figuras.js"></script><script src="cine.js"></script>
+<script>
+{ // cd ../motor && HISTORIA=05-cine PAG=../05-cine/pr-figuras.html node vista.mjs --ver <salida> x 0 3 7.24 …     n = la hoja n en t 1,3 s · n.24 = la hoja n en t 2,4 s
+const S7=['dani','alma','hugo','bruno','noa','marta','teo'], S6=['dani','hugo','bruno','noa','marta','teo'];
+const fondoX=(D,c='#7d5560')=>{ C.fillStyle=window.NEGRO?'#07060c':c; C.fillRect(-100,-100,2120,1280) }, nom=(D,x,y,t)=>D.t(x,y,26,t,'#fbf1d6',0,'text-anchor="middle"');
+// rejilla: L = [[rótulo, D=>dibujo en (0,0)], …] en n columnas; s = escala de cada casilla
+const rej=(L,n,o={})=>{ const D=Pintor('color'); fondoX(D,o.c); const f=Math.ceil(L.length/n),w=1920/n,h=1080/f; L.forEach(([t,fn],i)=>{ const x=(i%n+.5)*w,y=(Math.floor(i/n)+1)*h-34; D.l(`M${x-w/2+8} ${y}H${x+w/2-8}`,2,'#4a2f38'); D.g(`translate(${x} ${y})`,()=>fn(D)); nom(D,x,y+28,t) }) };
+const F=(q,o,s=1.3,dx=0)=>D=>fig(D,q,dx,0,s,typeof o==='function'?o():o), G=(q,o={},s=1.3)=>D=>gen(D,q,0,0,s,o), E=(q,o={},s=1.3)=>D=>genE(D,q,0,0,s,o);
+// una butaca de prueba (la buena es butaca5, de lugares-a.js); (0,0) = el centro
+const butacaX=D=>{ if(window.butaca5&&0)return; D.v('M-30 -44Q-30 -52 -22 -52H8Q16 -52 16 -44V34H-30z','#a32a34',5,5,5); D.v('M-26 14H34Q42 14 42 22V34H-26z','#8a2430',5,4,4); D.v('M-34 -4H30V6H-34z','#2a2023',4,2,2); D.l('M-20 36V50M30 36V50',6) };
+const ANI=['normal','sonrie','susto','panico','llora','pena','enfado','cansado','ternura','risa','duda','dormido'];
+const Q=[
+ // 0–2 los siete de frente, de perfil y de espaldas
+ ()=>rej(S7.map(q=>[q,G(q,{},2.6)]),7), ()=>rej(S7.map(q=>[q,F(q,{},2.6)]),7), ()=>rej(S7.map(q=>[q,E(q,{},2.6)]),7),
+ // 3 y 4 andando; 5 sentados y de rodillas
+ ()=>rej([...S7.map((q,i)=>[q+' anda',F(q,()=>POSE.andar(tt*5+i*.9))]),...S7.map((q,i)=>[q+' corre',F(q,()=>POSE.correr(tt*7+i*.9))])],7),
+ ()=>rej([...S7.map((q,i)=>[q,E(q,{paso:tt*5+i})]),...S7.map((q,i)=>[q,G(q,{paso:tt*5+i,mira:-1})])],7),
+ ()=>rej([...S7.map(q=>[q+' silla',F(q,()=>POSE.silla(),1.5,-40)]),...S7.map(q=>[q+' suelo',F(q,()=>POSE.suelo(),1.5,-40)])],7),
+ ()=>rej([...S7.map(q=>[q+' rodillas',F(q,()=>POSE.martillea(.5+.5*Math.sin(tt*6)),1.5)]),...S7.map(q=>[q+' cuclillas',F(q,()=>POSE.cuclillas(),1.5)])],7),
+ // 7 tumbados · 8 butaca y espalda
+ ()=>rej([...S7.map(q=>[q+' boca arriba',F(q,()=>({...POSE.bocaArriba(),dormido:1}),1.1,-10)]),...['dani','marta','teo','alma','bruno'].map(q=>[q+' tumbado',F(q,()=>POSE.tumbado(0),1.1,30)])],4),
+ ()=>rej([...S6.map((q,i)=>[q+' carga',F(q,()=>({...POSE.cargaButaca(tt*5+i),antes1:D=>D.g('translate(78 -150)',()=>butacaX(D))}),1.5)]),...S6.map((q,i)=>[q+' empuja',D=>{ D.v('M-200 -290H-90V0H-200z','#3a3240',6,8,6); fig(D,q,0,0,1.5,POSE.empujaEspalda(tt*3+i)) }])],6),
+ // 9–11 caras de perfil; 12–14 de frente
+ ...[S7.slice(0,3),S7.slice(3,5),S7.slice(5)].map(L=>()=>rej(L.flatMap(q=>ANI.map(a=>[q+' '+a,F(q,{busto:1,animo:a,cad:[0,-20]},1.75)])),12,{})),
+ ...[S7.slice(0,3),S7.slice(3,5),S7.slice(5)].map(L=>()=>rej(L.flatMap(q=>ANI.map(a=>[q+' '+a,D=>D.g('translate(0 128)',()=>gen(D,q,0,0,1.45,{busto:1,animo:a}))])),12)),
+ // 15 dani: venda, cicatriz, ojeras, llave · 16 gorros · 17 velas · 18 mantas · 19 desp y sucio
+ ()=>rej([['venda',G('dani',{venda:1},1.7)],['venda perfil',F('dani',{venda:1,m2:[70,-150]},1.7)],['venda espaldas',E('dani',{venda:1},1.7)],['la palma',G('dani',{venda:1,mano2:'cinco',br:[[98,68,7],[60,60,-62]]},1.7)],['cicatriz',G('dani',{cicatriz:1,mano2:'cinco',br:[[98,68,7],[60,60,-62]]},1.7)],['cicatriz perfil',F('dani',{cicatriz:1,m2:[84,-190],mano2:'cinco'},1.7)],
+  ['ojeras 1',G('dani',{ojeras:1},1.7)],['ojeras perfil',F('dani',{ojeras:1,mira:-1},1.7)],['llave 1',G('dani',{llave:1},1.7)],['llave 2',G('dani',{llave:2},1.7)],['llave 1 p',F('dani',{llave:1},1.7)],['llave 2 p',F('dani',{llave:2},1.7)]],6),
+ ()=>rej([...S7.map(q=>[q,G(q,{gorro:1,animo:'sonrie'},.78)]),...S7.map(q=>[q,F(q,{gorro:1},.78)]),...S7.map(q=>[q,E(q,{gorro:1},.78)])],7),
+ ()=>rej([...S7.map((q,i)=>[q+(i%3==1?' dos':i%3==2?' tapa':''),G(q,{vela:[1,'dos','tapa'][i%3],gasta:i*.12},.8)]),...S7.map((q,i)=>[q,F(q,()=>({...POSE.andar(tt*4+i,.6),vela:[1,'dos','tapa'][i%3],cad:[0,-97]}),.8)]),...S7.map((q,i)=>[q,E(q,{vela:[1,'dos','tapa'][i%3]},.8)])],7),
+ ()=>rej([...S7.map((q,i)=>[q,G(q,{manta:1,vela:i%2,sentado:i%3==0?60:0},.8)]),...S7.map((q,i)=>[q,F(q,()=>({...(i%2?POSE.suelo():{}),manta:'#4a5a7a',vela:i%3==0}),.8)]),...S7.map((q,i)=>[q,E(q,{manta:'#5a6a4a'},.8)])],7),
+ ()=>rej([...S7.map(q=>[q,G(q,{desp:1,sucio:1,casco:0},.8)]),...S7.map(q=>[q,F(q,{desp:1,sucio:1,casco:0},.8)]),...S7.map(q=>[q,E(q,{desp:1,sucio:1,casco:0},.8)])],7),
+ // 20 alma y hugo · 21 bruno · 22 noa, marta y teo
+ ()=>rej([['cansada .5',G('alma',{cansada:.5},1.7)],['cansada 1',G('alma',{cansada:1},1.7)],['cansada p',F('alma',{cansada:1},1.7)],['cansada e',E('alma',{cansada:1},1.7)],['tapa',G('hugo',{tapa:1},1.7)],['tapa p',F('hugo',{tapa:1},1.7)],['tapa e',E('hugo',{tapa:1},1.7)],['serio',G('hugo',{serio:1},1.7)],['serio p',F('hugo',{serio:1},1.7)],['sonrie',G('hugo',{sonrie:1},1.7)],['habla',G('hugo',{habla:1},1.7)],['dientes',G('hugo',{dientes:1},1.7)]],6),
+ ()=>rej([['torcido',G('bruno',{torcido:1},1.6)],['torcido p',F('bruno',{torcido:1},1.6)],['torcido e',E('bruno',{torcido:1},1.6)],['casco 0',G('bruno',{casco:0},1.6)],['casco 0 p',F('bruno',{casco:0},1.6)],['casco 0 e',E('bruno',{casco:0},1.6)],['mano',G('bruno',{casco:'mano'},1.6)],['mano p',F('bruno',{casco:'mano'},1.6)],['mano e',E('bruno',{casco:'mano'},1.6)],['pizzas',G('bruno',{pizzas:1},1.6)],['pizzas p',F('bruno',()=>({...POSE.andar(tt*5,.7),pizzas:1,m1:null,m2:null}),1.6)],['pizzas e',E('bruno',{pizzas:1},1.6)]],6),
+ ()=>rej([['noa chaq',G('noa',{chaqMarta:1},1.7)],['noa sentada',G('noa',{chaqMarta:1,sentado:62},1.7)],['noa p',F('noa',{chaqMarta:1},1.7)],['noa silla',F('noa',()=>({...POSE.silla(),chaqMarta:1,regazo:1}),1.7,-30)],['marta chaq',G('marta',{chaq:1},1.7)],['marta p',F('marta',{chaq:1},1.7)],['marta e',E('marta',{chaq:1},1.7)],
+  ['gafasT',G('teo',{gafasT:1},1.7)],['gafasT p',F('teo',{gafasT:1},1.7)],['descalzo',G('teo',{descalzo:1,sonambulo:1},1.7)],['descalzo p',F('teo',()=>({...POSE.andar(tt*4,.6),descalzo:1,sonambulo:1}),1.7)],['cuaderno',G('teo',{cuaderno:1},1.7)],['cuaderno p',F('teo',()=>({...POSE.silla(),cuaderno:1,m1:null,m2:null}),1.7,-30)],['descalzo e',E('teo',{descalzo:1},1.7)]],7),
+ // 23 don julián y la señora · 24–26 vecinos
+ ()=>rej([['julian',G('julian',{},1.7)],['linterna',G('julian',{linterna:1},1.7)],['perfil',F('julian',{linterna:1},1.7)],['susto p',F('julian',{animo:'susto'},1.7)],['espaldas',E('julian',{},1.7)],['senora',G('senora',{},1.7)],['pizzas p',F('senora',()=>({m1:[62,-138],m2:[80,-140],antes1:D=>pizzas5(D,84,-142,.8)}),1.7)],['espaldas',E('senora',{},1.7)],['nina5',G('nina5',{},1.7)],['nina5 e',E('nina5',{},1.7)]],5),
+ ()=>rej([...Array(10)].map((_,i)=>['vec'+i,D=>vecino5(D,i,0,0,1.75)]),5), ()=>rej([...Array(10)].map((_,i)=>['vec'+i,D=>vecino5(D,i,0,0,1.75,{vista:'fig',...(i%2?POSE.andar(tt*5+i):{})})]),5), ()=>rej([...Array(10)].map((_,i)=>['vec'+i,D=>vecino5(D,i,0,0,1.75,{vista:'genE'})]),5),
+ // 27 los altos · 28 en fila, la frente en la puerta y gira · 29 la familia de la tele
+ ()=>rej([...Array(12)].map((_,i)=>['alto '+i,D=>alto5(D,0,0,.98,{i})]),6,{c:'#241824'}),
+ ()=>rej([...[0,1,2,3,4,5].map(i=>['fila '+i,D=>alto5(D,0,0,.98,{i,fila:1})]),['frente',D=>alto5(D,0,0,.98,{i:2,frente:1})],['frente fila',D=>alto5(D,0,0,.98,{i:3,fila:1,frente:1})],['gira -1',D=>alto5(D,0,0,.98,{i:4,gira:-1})],['gira 1',D=>alto5(D,0,0,.98,{i:4,gira:1})],['fila gira',D=>alto5(D,0,0,.98,{i:4,fila:1,gira:1,mira:-1})],['busto',D=>alto5(D,0,0,.98,{i:7,busto:1})]],6,{c:'#241824'}),
+ ()=>rej([...Array(6)].map((_,i)=>['familia '+i,D=>familia5(D,0,0,1.6,{i,luz:i%2})]),3,{c:'#2c3040'}),
+ // 30 y 31 la cara de Hugo, enorme · 32 variantes
+ ()=>{ const D=Pintor('color'); fondoX(D,'#3a2630'); caraHugo5(D,960,560,10) }, ()=>{ const D=Pintor('color'); fondoX(D,'#3a2630'); caraHugo5(D,960,470,18) },
+ ()=>rej([['k 0',{k:0}],['k .5',{k:.5}],['k 1',{}],['sonrie 1',{sonrie:1}],['serio',{serio:1}],['dientes',{dientes:1,sonrie:1}],['mira',{mira:[1,0]}],['pu .4',{pu:.4}]].map(([t,o])=>[t,D=>caraHugo5(D,0,-250,4.6,o)]),4),
+ // 33 tumbado de costado · 34 en negro · 35 película · 36 la llama
+ ()=>rej([['hugo apoya',D=>tumba5(D,'hugo',60,0,1.7,{apoya:1,sonrie:1})],['dani manta',D=>tumba5(D,'dani',60,0,1.7,{manta:1,dormido:1})],['marta',D=>tumba5(D,'marta',60,0,1.7,{dormido:1})],['bruno casco',D=>tumba5(D,'bruno',60,0,1.5,{manta:'#4a5a7a',dormido:1})],['teo',D=>tumba5(D,'teo',-60,0,1.7,{mira:-1,apoya:1})],['noa',D=>tumba5(D,'noa',60,0,1.7,{manta:1})]],3),
+ ()=>negro(()=>rej([...S7.map(q=>[q,G(q,{vela:1})]),...S7.map((q,i)=>[q,F(q,()=>POSE.andar(tt*5+i))]),...S7.map(q=>[q,E(q)])],7)),
+ ()=>peli(()=>rej([...S7.map(q=>[q,G(q,{gorro:1},1.9)]),...[...S7].map((q,i)=>[q,F(q,()=>POSE.andar(tt*5+i),1.9)])],7)),
+ ()=>{ const D=Pintor('color'); fondoX(D,'#3a2630'); const T=[['gen','dani',200,{vela:1}],['gen','alma',480,{vela:'dos'}],['genE','noa',760,{vela:1}],['fig','marta',1000,{vela:1}],['fig','teo',1330,{vela:1,mira:-1,cad:[0,-97]}],['gen','bruno',1650,{vela:'tapa',gasta:.6}]]; for(const [v,q,x,o] of T){ (v==='fig'?fig:v==='genE'?genE:gen)(D,q,x,950,2,o); const p=llama5(v,q,x,950,2,o); for(const [a,b] of[p,p[2]])D.l(`M${a-30} ${b}h60M${a} ${b-30}v60`,3,'#7fe0ff') } },
+ ()=>negro(()=>{ const D=Pintor('color'); fondoX(D); alto5(D,250,1000,2.33,{i:0}); alto5(D,560,1000,2.33,{i:3,fila:1}); caraHugo5(D,1250,500,8); familia5(D,1700,1000,1.4,{i:0}) }),
+ // 38 y 39 de cerca: gorro y despeinados
+ ()=>rej([...S7.map(q=>[q,D=>D.g('translate(0 250)',()=>gen(D,q,0,0,1.9,{busto:1,gorro:1}))]),...S7.map(q=>[q,F(q,{busto:1,gorro:1,cad:[-8,30]},1.9)])],7),
+ ()=>rej([...S6.map(q=>[q,D=>D.g('translate(0 250)',()=>gen(D,q,0,0,2.1,{busto:1,desp:1,sucio:1,casco:q==='bruno'?0:1}))]),...['alma',...S6.slice(2)].map(q=>[q,F(q,{busto:1,desp:1,sucio:.6,cansada:1,cad:[-8,30]},2.1)])],6),
+ // 40 posturas nuevas · 41 de rodillas y en el suelo, de frente y de espaldas
+ ()=>rej([['puerta',F('bruno',()=>POSE.empujaPuerta(tt*3))],['puerta teo',F('teo',()=>POSE.empujaPuerta(tt*3))],['martillo 0',F('dani',()=>({...POSE.martillea(0),venda:1}))],['martillo 1',F('dani',()=>({...POSE.martillea(1),venda:1}))],['sujeta',F('noa',()=>POSE.sujeta())],['sujeta bruno',F('bruno',()=>POSE.sujeta())],['abraza',F('marta',()=>POSE.abrazaRodillas())],['abraza dani',F('dani',()=>POSE.abrazaRodillas())],['agachado',F('alma',()=>POSE.agachado(1))],['martillo .5',F('dani',()=>POSE.martillea(.5))],['agachado b',F('bruno',()=>POSE.agachado(1))],['abraza teo',F('teo',()=>POSE.abrazaRodillas())]],6),
+ ()=>rej([...S7.map((q,i)=>[q,G(q,{sentado:i%2?'suelo':'rodillas'})]),...S7.map((q,i)=>[q,E(q,{sentado:i%2?'suelo':'rodillas'})])],7),
+];
+window.CASOS=Q; window.FIN=Q.length;
+window.pinta1=n=>{ const i=Math.floor(n+1e-6),f=n-i; tt=f>.001?f*10:1.3; _id=0; C.setTransform(1,0,0,1,0,0); C.globalAlpha=1; C.scale(LIENZO.width/1920,LIENZO.width/1920); V=[0,0,1920,1080]; const t=performance.now(); Q[i](); console.log(i,Math.round(performance.now()-t),'ms') };
+document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{document.title='listo'}); }
+</script>

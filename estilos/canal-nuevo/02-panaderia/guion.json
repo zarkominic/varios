@@ -1,0 +1,1166 @@
+{
+ "serie": "Canal nuevo",
+ "numero": 102,
+ "principal": "es",
+ "narracion": "cuento",
+ "parrafo_entero": true,
+ "misma_voz": true,
+ "pausas": {
+  "respiro": 0.15,
+  "parrafo": 0.45,
+  "acto": 0.5,
+  "entrada": 0.25,
+  "salida": 0.6
+ },
+ "voces": {
+  "es": {
+   "motor": "zonos3",
+   "voz": "Rodrigo_es_M_1",
+   "lang": "es",
+   "controles": {
+    "mood.valence": 0.4,
+    "mood.arousal": 0.3
+   },
+   "headroom": 3
+  },
+  "en": {
+   "motor": "supertonic",
+   "voz": "M1",
+   "lang": "en",
+   "velocidad": 0.95
+  }
+ },
+ "escenas": [
+  {
+   "id": "c00",
+   "estilo": "noche",
+   "titulo": {
+    "es": "La moneda",
+    "en": "The Coin"
+   },
+   "entrada": 0.25,
+   "salida": 1.0,
+   "frases": [
+    {
+     "n": 1,
+     "marca": "p0",
+     "es": "Te mordió un muerto hace dos días y todavía eres tú, y lo único que te mantiene así es el frío. Por eso vives casi sin fuego, en una panadería cerrada por dentro con dos vueltas de llave. Anoche dejaste seis panes en el mostrador, y esta mañana hay cinco y una moneda.",
+     "en": "A dead man bit you two days ago and you're still you, and the only thing keeping you that way is the cold. That's why you live with almost no fire, in a bakery locked from the inside with two turns of the key. Last night you left six loaves on the counter, and this morning there are five and a coin.",
+     "es_voz": "Te mordió un muerto hace dos días y todavía eres tú, y lo único que te mantiene así es el frío. Por eso vives casi sin fuego, en una panadería cerrada por dentro con dos vueltas de llave. Anoche dejaste seis panes en el mostrador, y esta mañana hay cinco y una moneda.",
+     "en_voz": "A dead man bit you two days ago and you're still you, and the only thing keeping you that way is the cold. That's why you live with almost no fire, in a bakery locked from the inside with two turns of the key. Last night you left six loaves on the counter, and this morning there are five and a coin."
+    }
+   ]
+  },
+  {
+   "id": "c01",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 1: La fila",
+    "en": "Day 1: The Line"
+   },
+   "entrada": 0.3,
+   "salida": 1.0,
+   "frases": [
+    {
+     "n": 2,
+     "marca": "p0",
+     "es": "Pero volvamos a la primera madrugada. Son las cinco menos diez y ya tienes el horno encendido, porque en este pueblo el pan sale a las seis desde que lo hacía tu abuelo, y no lo han parado ni las nevadas ni las bodas. En la radio llevan tres semanas hablando de la fiebre de la costa y de los mordidos, que se levantan al día siguiente y siguen andando aunque ya no haya nadie dentro. Tú la escuchas mientras amasas, como se escuchan las cosas que pasan lejos, porque al pueblo se llega por una sola carretera y con este hielo no sube nadie. Anoche, eso sí, te pareció oír un autobús.",
+     "en": "But let's go back to that first morning. It's ten to five and the oven is already lit, because in this town the bread has come out at six ever since your grandfather made it, and neither blizzards nor weddings have ever stopped it. For three weeks the radio has been talking about the fever on the coast and about the bitten, who get up the next day and keep on walking even though there's nobody left inside. You listen while you knead, the way people listen to things that happen far away, because there's only one road into town and with this ice nobody's coming up it. Last night, though, you thought you heard a bus.",
+     "es_voz": "Pero volvamos a la primera madrugada. Son las cinco menos diez y ya tienes el horno encendido, porque en este pueblo el pan sale a las seis desde que lo hacía tu abuelo, y no lo han parado ni las nevadas ni las bodas. En la radio llevan tres semanas hablando de la fiebre de la costa y de los mordidos, que se levantan al día siguiente y siguen andando aunque ya no haya nadie dentro. Tú la escuchas mientras amasas, como se escuchan las cosas que pasan lejos, porque al pueblo se llega por una sola carretera y con este hielo no sube nadie. Anoche, eso sí, te pareció oír un autobús.",
+     "en_voz": "But let's go back to that first morning. It's ten to five and the oven is already lit, because in this town the bread has come out at six ever since your grandfather made it, and neither blizzards nor weddings have ever stopped it. For three weeks the radio has been talking about the fever on the coast and about the bitten, who get up the next day and keep on walking even though there's nobody left inside. You listen while you knead, the way people listen to things that happen far away, because there's only one road into town and with this ice nobody's coming up it. Last night, though, you thought you heard a bus."
+    },
+    {
+     "n": 3,
+     "marca": "p1",
+     "es": "A las cinco en punto se abre la puerta de atrás y entra Tomás, tu aprendiz, que en once años no ha llegado tarde ni una vez. No da los buenos días, y eso ya es raro, y trae la chaqueta abierta con el frío que hace. Le dices que hoy hay que hacer más bollos porque es sábado, te das la vuelta para alcanzarle el delantal, y al extender el brazo notas un dolor como el de la puerta del horno cuando te descuidas. Te ha mordido por encima de la muñeca, sin rabia, casi con la misma puntualidad con la que llega siempre.",
+     "en": "At five o'clock sharp the back door opens and in comes Tomás, your apprentice, who hasn't been late once in eleven years. He doesn't say good morning, which is strange enough, and his jacket is hanging open in this cold. You tell him we need extra rolls today because it's Saturday, you turn around to get him his apron, and as you hold out your arm you feel a pain like the one from the oven door when you get careless. He has bitten you just above the wrist, without any anger, almost as punctually as he always arrives.",
+     "es_voz": "A las cinco en punto se abre la puerta de atrás y entra Tomás, tu aprendiz, que en once años no ha llegado tarde ni una vez. No da los buenos días, y eso ya es raro, y trae la chaqueta abierta con el frío que hace. Le dices que hoy hay que hacer más bollos porque es sábado, te das la vuelta para alcanzarle el delantal, y al extender el brazo notas un dolor como el de la puerta del horno cuando te descuidas. Te ha mordido por encima de la muñeca, sin rabia, casi con la misma puntualidad con la que llega siempre.",
+     "en_voz": "At five o'clock sharp the back door opens and in comes Tomas, your apprentice, who hasn't been late once in eleven years. He doesn't say good morning, which is strange enough, and his jacket is hanging open in this cold. You tell him we need extra rolls today because it's Saturday, you turn around to get him his apron, and as you hold out your arm you feel a pain like the one from the oven door when you get careless. He has bitten you just above the wrist, without any anger, almost as punctually as he always arrives."
+    },
+    {
+     "n": 4,
+     "marca": "p2",
+     "es": "Lo que tienes más a mano es la pala de meter el pan, que mide tres metros. Se la apoyas en el pecho y lo vas empujando hacia atrás, por el pasillo y por la tienda, pidiéndole perdón en cada paso, hasta que lo sacas a la calle por la puerta de los clientes. Echas la llave, le das las dos vueltas y te quedas con la frente apoyada en la madera, oyendo cómo la empuja del otro lado sin ninguna prisa.",
+     "en": "The closest thing at hand is the peel, the wooden paddle you slide the bread in with, which is ten feet long. You set it against his chest and push him backward, down the hallway and through the shop, apologizing with every step, until you've got him out on the street through the customers' door. You lock it, two turns, and stay there with your forehead against the wood, listening to him push from the other side in no hurry at all.",
+     "es_voz": "Lo que tienes más a mano es la pala de meter el pan, que mide tres metros. Se la apoyas en el pecho y lo vas empujando hacia atrás, por el pasillo y por la tienda, pidiéndole perdón en cada paso, hasta que lo sacas a la calle por la puerta de los clientes. Echas la llave, le das las dos vueltas y te quedas con la frente apoyada en la madera, oyendo cómo la empuja del otro lado sin ninguna prisa.",
+     "en_voz": "The closest thing at hand is the peel, the wooden paddle you slide the bread in with, which is ten feet long. You set it against his chest and push him backward, down the hallway and through the shop, apologizing with every step, until you've got him out on the street through the customers' door. You lock it, two turns, and stay there with your forehead against the wood, listening to him push from the other side in no hurry at all."
+    },
+    {
+     "n": 5,
+     "marca": "p3",
+     "es": "Cuando te atreves a mirar por el cristal, resulta que no está solo. Doña Elvira, la maestra, está la primera junto a la puerta, como todos los días desde que se jubiló. Detrás tiene al cartero, y detrás al farmacéutico, y a las dos hermanas de la mercería, y al final del todo al alcalde, que mira hacia delante buscando la manera de colarse. Son once y ninguno habla con ninguno. Ya no saben quiénes son, pero son las seis menos cuarto y han venido a hacer la fila del pan.",
+     "en": "When you finally dare to look through the glass, it turns out he's not alone. Doña Elvira, the schoolteacher, is first in line by the door, as she has been every day since she retired. Behind her is the mailman, and behind him the pharmacist, and the two sisters from the sewing shop, and at the very end the mayor, staring straight ahead and looking for a way to cut in. There are eleven of them and none of them is talking to anybody. They don't know who they are anymore, but it's a quarter to six and they've come to line up for bread.",
+     "es_voz": "Cuando te atreves a mirar por el cristal, resulta que no está solo. Doña Elvira, la maestra, está la primera junto a la puerta, como todos los días desde que se jubiló. Detrás tiene al cartero, y detrás al farmacéutico, y a las dos hermanas de la mercería, y al final del todo al alcalde, que mira hacia delante buscando la manera de colarse. Son once y ninguno habla con ninguno. Ya no saben quiénes son, pero son las seis menos cuarto y han venido a hacer la fila del pan.",
+     "en_voz": "When you finally dare to look through the glass, it turns out he's not alone. Donya Elvira, the schoolteacher, is first in line by the door, as she has been every day since she retired. Behind her is the mailman, and behind him the pharmacist, and the two sisters from the sewing shop, and at the very end the mayor, staring straight ahead and looking for a way to cut in. There are eleven of them and none of them is talking to anybody. They don't know who they are anymore, but it's a quarter to six and they've come to line up for bread."
+    },
+    {
+     "n": 6,
+     "marca": "p4",
+     "es": "Entonces llega el frío. La radio lo había anunciado para la noche, una masa de aire que bajaba del polo y que iba a quedarse un mes, y se ha adelantado. El termómetro de la fachada marca cuatro bajo cero, después doce, y cuando dan las ocho marca veintiséis. Y los de fuera se van parando. Primero se les quedan quietas las manos y luego los pies, y Tomás, que estaba empujando la puerta, se queda con la palma pegada al cristal y los ojos abiertos.",
+     "en": "Then the cold arrives. The radio had promised it for tonight, a mass of air coming down from the pole that was going to stay for a month, and it's early. The thermometer out front says twenty-five degrees, then ten, and by eight o'clock it says fifteen below zero. And the ones outside start to stop. First their hands go still and then their feet, and Tomás, who was pushing on the door, is left with his palm stuck to the glass and his eyes open.",
+     "es_voz": "Entonces llega el frío. La radio lo había anunciado para la noche, una masa de aire que bajaba del polo y que iba a quedarse un mes, y se ha adelantado. El termómetro de la fachada marca cuatro bajo cero, después doce, y cuando dan las ocho marca veintiséis. Y los de fuera se van parando. Primero se les quedan quietas las manos y luego los pies, y Tomás, que estaba empujando la puerta, se queda con la palma pegada al cristal y los ojos abiertos.",
+     "en_voz": "Then the cold arrives. The radio had promised it for tonight, a mass of air coming down from the pole that was going to stay for a month, and it's early. The thermometer out front says twenty-five degrees, then ten, and by eight o'clock it says fifteen below zero. And the ones outside start to stop. First their hands go still and then their feet, and Tomas, who was pushing on the door, is left with his palm stuck to the glass and his eyes open.",
+     "pausa": 1.0
+    },
+    {
+     "n": 7,
+     "marca": "p5",
+     "es": "Un vivo se calienta solo, porque lleva la estufa puesta, y un muerto tiene la temperatura que haya en la calle. Los tienes a los once convertidos en estatuas, cubiertos de escarcha y en perfecto orden de llegada. Te ríes un poco, de puro nervio, hasta que bajas la vista y te miras el brazo.",
+     "en": "A living person heats himself, because he carries his own stove around, and a dead one is as warm as whatever street he's standing in. There they are, all eleven of them, turned into statues, covered in frost and in perfect order of arrival. You laugh a little, out of pure nerves, until you look down and see your arm.",
+     "es_voz": "Un vivo se calienta solo, porque lleva la estufa puesta, y un muerto tiene la temperatura que haya en la calle. Los tienes a los once convertidos en estatuas, cubiertos de escarcha y en perfecto orden de llegada. Te ríes un poco, de puro nervio, hasta que bajas la vista y te miras el brazo.",
+     "en_voz": "A living person heats himself, because he carries his own stove around, and a dead one is as warm as whatever street he's standing in. There they are, all eleven of them, turned into statues, covered in frost and in perfect order of arrival. You laugh a little, out of pure nerves, until you look down and see your arm."
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 1: Hasta mañana",
+    "en": "Day 1: Until Tomorrow"
+   },
+   "entrada": 2.3,
+   "salida": 1.0,
+   "frases": [
+    {
+     "n": 8,
+     "marca": "p0",
+     "es": "La mordida son dos medias lunas moradas, muy limpias, que parecen hechas con un molde de galletas. De ellas sale una raya oscura y fina, como de lápiz, que sube por debajo de la piel y se para antes de llegar a la mitad del antebrazo. La radio ha explicado muchas veces lo que viene ahora. Primero tienes calor, luego tienes sueño, y nadie ha llegado a desayunar el día siguiente siendo la misma persona.",
+     "en": "The bite is two purple half-moons, very neat, as if they'd been made with a cookie cutter. Out of them comes a thin dark line, like a pencil line, that climbs under the skin and stops before it gets halfway up your forearm. The radio has explained many times what comes next. First you get hot, then you get sleepy, and nobody has ever made it to breakfast the next day as the same person.",
+     "es_voz": "La mordida son dos medias lunas moradas, muy limpias, que parecen hechas con un molde de galletas. De ellas sale una raya oscura y fina, como de lápiz, que sube por debajo de la piel y se para antes de llegar a la mitad del antebrazo. La radio ha explicado muchas veces lo que viene ahora. Primero tienes calor, luego tienes sueño, y nadie ha llegado a desayunar el día siguiente siendo la misma persona.",
+     "en_voz": "The bite is two purple half-moons, very neat, as if they'd been made with a cookie cutter. Out of them comes a thin dark line, like a pencil line, that climbs under the skin and stops before it gets halfway up your forearm. The radio has explained many times what comes next. First you get hot, then you get sleepy, and nobody has ever made it to breakfast the next day as the same person."
+    },
+    {
+     "n": 9,
+     "marca": "p1",
+     "es": "Como no se te ocurre qué hace uno con su última tarde, haces inventario, que es lo que haces todos los sábados. Tienes cincuenta atados de leña, harina para medio año, sal, y a la abuela, que es el frasco de masa madre que empezó tu abuela hace noventa años y que hay que alimentar a diario como a un gato. Tienes agua, porque la cañería pasa por detrás del horno. Y tienes el horno, que ocupa la mitad de la casa y es una cueva de ladrillo tan grande que un hombre puede acostarse dentro, cosa que tu abuelo hizo todo un invierno en el que se quedaron sin techo.",
+     "en": "Since you can't think what a person is supposed to do with his last afternoon, you take inventory, which is what you do every Saturday. You have fifty bundles of firewood, flour for half a year, salt, and Grandma, which is the jar of bread starter your grandmother began ninety years ago and which has to be fed every day like a cat. You have water, because the pipe runs behind the oven. And you have the oven, which takes up half the house and is a brick cave so big that a man can lie down inside, something your grandfather did for an entire winter when they were left without a roof.",
+     "es_voz": "Como no se te ocurre qué hace uno con su última tarde, haces inventario, que es lo que haces todos los sábados. Tienes cincuenta atados de leña, harina para medio año, sal, y a la abuela, que es el frasco de masa madre que empezó tu abuela hace noventa años y que hay que alimentar a diario como a un gato. Tienes agua, porque la cañería pasa por detrás del horno. Y tienes el horno, que ocupa la mitad de la casa y es una cueva de ladrillo tan grande que un hombre puede acostarse dentro, cosa que tu abuelo hizo todo un invierno en el que se quedaron sin techo.",
+     "en_voz": "Since you can't think what a person is supposed to do with his last afternoon, you take inventory, which is what you do every Saturday. You have fifty bundles of firewood, flour for half a year, salt, and Grandma, which is the jar of bread starter your grandmother began ninety years ago and which has to be fed every day like a cat. You have water, because the pipe runs behind the oven. And you have the oven, which takes up half the house and is a brick cave so big that a man can lie down inside, something your grandfather did for an entire winter when they were left without a roof."
+    },
+    {
+     "n": 10,
+     "marca": "p2",
+     "es": "En la pared, encima de la caja, siguen las normas que él mandó pintar. La primera dice que el pan se paga, y se la aplicaba a todo el mundo, incluidos sus hijos, de manera que tú llevas la vida entera echando una moneda en la lata cada vez que te comes un panecillo tuyo. Hoy te comes dos con mantequilla y echas dos monedas, porque no vas a empezar a robar a estas alturas.",
+     "en": "On the wall, above the cash register, are the rules he had painted there. The first one says that bread gets paid for, and he applied it to everybody, his own children included, so you've spent your whole life dropping a coin in the can every time you eat one of your own rolls. Today you eat two with butter and drop in two coins, because you're not going to start stealing at this point.",
+     "es_voz": "En la pared, encima de la caja, siguen las normas que él mandó pintar. La primera dice que el pan se paga, y se la aplicaba a todo el mundo, incluidos sus hijos, de manera que tú llevas la vida entera echando una moneda en la lata cada vez que te comes un panecillo tuyo. Hoy te comes dos con mantequilla y echas dos monedas, porque no vas a empezar a robar a estas alturas.",
+     "en_voz": "On the wall, above the cash register, are the rules he had painted there. The first one says that bread gets paid for, and he applied it to everybody, his own children included, so you've spent your whole life dropping a coin in the can every time you eat one of your own rolls. Today you eat two with butter and drop in two coins, because you're not going to start stealing at this point."
+    },
+    {
+     "n": 11,
+     "marca": "p3",
+     "es": "Por la ventana de atrás se ve el río, que está helado de orilla a orilla, y en medio del río se ve el palo. Lo clavan todos los años en el hielo, atado con un cable al reloj de la iglesia, y cuando el hielo se rompe el palo se cae, el reloj se para y ese día, a todos los efectos, empieza la primavera. El pueblo entero apuesta la fecha. Llevan cien años apuntándolo, y de media faltan treinta días. Tú habías apostado por el treinta y uno, y te da rabia no enterarte.",
+     "en": "Through the back window you can see the river, frozen from bank to bank, and in the middle of the river you can see the pole. They plant it in the ice every year, tied by a cable to the church clock, and when the ice breaks the pole falls, the clock stops, and that day, for all practical purposes, is the first day of spring. The whole town bets on the date. They've been writing it down for a hundred years, and on average there are thirty days to go. You had your money on the thirty-first, and it bothers you that you won't find out.",
+     "es_voz": "Por la ventana de atrás se ve el río, que está helado de orilla a orilla, y en medio del río se ve el palo. Lo clavan todos los años en el hielo, atado con un cable al reloj de la iglesia, y cuando el hielo se rompe el palo se cae, el reloj se para y ese día, a todos los efectos, empieza la primavera. El pueblo entero apuesta la fecha. Llevan cien años apuntándolo, y de media faltan treinta días. Tú habías apostado por el treinta y uno, y te da rabia no enterarte.",
+     "en_voz": "Through the back window you can see the river, frozen from bank to bank, and in the middle of the river you can see the pole. They plant it in the ice every year, tied by a cable to the church clock, and when the ice breaks the pole falls, the clock stops, and that day, for all practical purposes, is the first day of spring. The whole town bets on the date. They've been writing it down for a hundred years, and on average there are thirty days to go. You had your money on the thirty-first, and it bothers you that you won't find out."
+    },
+    {
+     "n": 12,
+     "marca": "p4",
+     "es": "Buscas una libreta nueva de las de apuntar los encargos y escribes la fecha. Le explicas a quien la encuentre dónde está la llave del agua, cómo se alimenta a la abuela y que Tomás no tuvo la culpa. Después echas al horno tres atados de una vez, un derroche, y te sientas delante con la manta por los hombros, porque si esto se acaba esta noche prefieres que te agarre calentito.",
+     "en": "You look for a new notebook, the kind you use for orders, and you write down the date. You explain to whoever finds it where the water valve is, how to feed Grandma, and that it wasn't Tomás's fault. Then you put three bundles in the oven at once, which is a disgrace, and you sit down in front of it with the blanket around your shoulders, because if this ends tonight you'd rather it caught you warm.",
+     "es_voz": "Buscas una libreta nueva de las de apuntar los encargos y escribes la fecha. Le explicas a quien la encuentre dónde está la llave del agua, cómo se alimenta a la abuela y que Tomás no tuvo la culpa. Después echas al horno tres atados de una vez, un derroche, y te sientas delante con la manta por los hombros, porque si esto se acaba esta noche prefieres que te agarre calentito.",
+     "en_voz": "You look for a new notebook, the kind you use for orders, and you write down the date. You explain to whoever finds it where the water valve is, how to feed Grandma, and that it wasn't Tomas's fault. Then you put three bundles in the oven at once, which is a disgrace, and you sit down in front of it with the blanket around your shoulders, because if this ends tonight you'd rather it caught you warm."
+    },
+    {
+     "n": 13,
+     "marca": "p5",
+     "es": "Se está muy bien, y te quedas un rato largo mirando el fuego. Cuando vas a agarrar el lápiz para despedirte, notas que la manga te aprieta. Te la subes, y la raya, que a mediodía no pasaba de la mitad del antebrazo, está llegando al codo.",
+     "en": "It's very nice there, and you spend a long while watching the fire. When you go to pick up the pencil to say goodbye, you notice that your sleeve is tight. You push it up, and the line, which at noon wasn't halfway up your forearm, is about to reach your elbow.",
+     "es_voz": "Se está muy bien, y te quedas un rato largo mirando el fuego. Cuando vas a agarrar el lápiz para despedirte, notas que la manga te aprieta. Te la subes, y la raya, que a mediodía no pasaba de la mitad del antebrazo, está llegando al codo.",
+     "en_voz": "It's very nice there, and you spend a long while watching the fire. When you go to pick up the pencil to say goodbye, you notice that your sleeve is tight. You push it up, and the line, which at noon wasn't halfway up your forearm, is about to reach your elbow."
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 2: Como la masa",
+    "en": "Day 2: Just Like Dough"
+   },
+   "entrada": 2.3,
+   "salida": 1.0,
+   "frases": [
+    {
+     "n": 14,
+     "marca": "p0",
+     "es": "Te despierta el frío, y lo primero que piensas es que a un muerto no le dolería así el cuello. Estás en el suelo del cuarto de la harina, entre dos sacos, y no te acuerdas de haber llegado hasta ahí. El fuego se apagó hace horas, el agua del cubo tiene una capa de hielo, y tú sabes cómo te llamas, qué día es y cuánto te debe el farmacéutico. Es domingo por la mañana, y vas a desayunar siendo la misma persona.",
+     "en": "The cold wakes you up, and the first thing you think is that a dead man's neck wouldn't hurt this much. You're on the floor of the flour room, between two sacks, and you don't remember getting there. The fire went out hours ago, the water in the bucket has a skin of ice on it, and you know your name, what day it is and how much the pharmacist owes you. It's Sunday morning, and you're going to have breakfast as the same person.",
+     "es_voz": "Te despierta el frío, y lo primero que piensas es que a un muerto no le dolería así el cuello. Estás en el suelo del cuarto de la harina, entre dos sacos, y no te acuerdas de haber llegado hasta ahí. El fuego se apagó hace horas, el agua del cubo tiene una capa de hielo, y tú sabes cómo te llamas, qué día es y cuánto te debe el farmacéutico. Es domingo por la mañana, y vas a desayunar siendo la misma persona.",
+     "en_voz": "The cold wakes you up, and the first thing you think is that a dead man's neck wouldn't hurt this much. You're on the floor of the flour room, between two sacks, and you don't remember getting there. The fire went out hours ago, the water in the bucket has a skin of ice on it, and you know your name, what day it is and how much the pharmacist owes you. It's Sunday morning, and you're going to have breakfast as the same person."
+    },
+    {
+     "n": 15,
+     "marca": "p1",
+     "es": "Te arrimas a la ventana para verte bien el brazo. La raya está exactamente donde la dejaste anoche, un dedo por debajo del codo, como si se hubiera acostado a la misma hora que tú. Le das vueltas mientras calientas café en un hornillo, y a la segunda taza la miras otra vez y te parece que ha subido un poco. Podrías asustarte, pero llevas cuarenta años esperando a que suban cosas, y lo que haces es ir a buscar un lápiz.",
+     "en": "You go up to the window to get a good look at your arm. The line is exactly where you left it last night, a finger below the elbow, as if it had gone to bed when you did. You think it over while you heat coffee on a little camp stove, and by the second cup you look again and it seems to have climbed a bit. You could be frightened, but you've spent forty years waiting for things to rise, so what you do is go and find a pencil.",
+     "es_voz": "Te arrimas a la ventana para verte bien el brazo. La raya está exactamente donde la dejaste anoche, un dedo por debajo del codo, como si se hubiera acostado a la misma hora que tú. Le das vueltas mientras calientas café en un hornillo, y a la segunda taza la miras otra vez y te parece que ha subido un poco. Podrías asustarte, pero llevas cuarenta años esperando a que suban cosas, y lo que haces es ir a buscar un lápiz.",
+     "en_voz": "You go up to the window to get a good look at your arm. The line is exactly where you left it last night, a finger below the elbow, as if it had gone to bed when you did. You think it over while you heat coffee on a little camp stove, and by the second cup you look again and it seems to have climbed a bit. You could be frightened, but you've spent forty years waiting for things to rise, so what you do is go and find a pencil."
+    },
+    {
+     "n": 16,
+     "marca": "p2",
+     "es": "Marcas en el brazo hasta dónde llega y apuntas la hora. Te sientas una hora pegado al hornillo, y la raya sube dos milímetros. Te vas una hora al cuarto de la harina, en camisa, castañeteando los dientes, y no sube nada. Lo repites, por si la primera vez la mediste mal, y vuelve a pasar lo mismo. Y en ese momento lo entiendes, porque se lo has explicado mil veces a Tomás con un paño húmedo en la mano.",
+     "en": "You mark on your arm how far it's gotten and write down the time. You sit right up against the stove for an hour, and the line climbs a sixteenth of an inch. You go to the flour room for an hour, in your shirt, with your teeth chattering, and it doesn't climb at all. You do it again, in case you measured wrong the first time, and the same thing happens. And that's when you understand it, because you've explained it to Tomás a thousand times with a damp cloth in your hand.",
+     "es_voz": "Marcas en el brazo hasta dónde llega y apuntas la hora. Te sientas una hora pegado al hornillo, y la raya sube dos milímetros. Te vas una hora al cuarto de la harina, en camisa, castañeteando los dientes, y no sube nada. Lo repites, por si la primera vez la mediste mal, y vuelve a pasar lo mismo. Y en ese momento lo entiendes, porque se lo has explicado mil veces a Tomás con un paño húmedo en la mano.",
+     "en_voz": "You mark on your arm how far it's gotten and write down the time. You sit right up against the stove for an hour, and the line climbs a sixteenth of an inch. You go to the flour room for an hour, in your shirt, with your teeth chattering, and it doesn't climb at all. You do it again, in case you measured wrong the first time, and the same thing happens. And that's when you understand it, because you've explained it to Tomas a thousand times with a damp cloth in your hand."
+    },
+    {
+     "n": 17,
+     "marca": "p3",
+     "es": "Se comporta como la levadura. Si dejas la masa junto al horno, en una hora se ha salido del cuenco, y si la bajas a la bodega puede tardar tres días en hacer lo mismo, sin que le pase nada, porque el frío no la mata, solo la duerme. Tu abuelo lo tenía resumido en una frase, como todo, y la decía cada noche al apagar la luz: el calor la despierta, el frío la para y el horno la mata.",
+     "en": "It behaves like yeast. If you leave the dough beside the oven, in an hour it's out of the bowl, and if you take it down to the cellar it can spend three days doing the same thing and be none the worse for it, because the cold doesn't kill it, it only puts it to sleep. Your grandfather had it boiled down to one sentence, like everything else, and he said it every night when he turned off the light: heat wakes it, cold stops it, and the oven kills it.",
+     "es_voz": "Se comporta como la levadura. Si dejas la masa junto al horno, en una hora se ha salido del cuenco, y si la bajas a la bodega puede tardar tres días en hacer lo mismo, sin que le pase nada, porque el frío no la mata, solo la duerme. Tu abuelo lo tenía resumido en una frase, como todo, y la decía cada noche al apagar la luz: el calor la despierta, el frío la para y el horno la mata.",
+     "en_voz": "It behaves like yeast. If you leave the doe beside the oven, in an hour it's out of the bowl, and if you take it down to the cellar it can spend three days doing the same thing and be none the worse for it, because the cold doesn't kill it, it only puts it to sleep. Your grandfather had it boiled down to one sentence, like everything else, and he said it every night when he turned off the light: heat wakes it, cold stops it, and the oven kills it."
+    },
+    {
+     "n": 18,
+     "marca": "p4",
+     "es": "Escribes la frase en la pared, debajo de las normas, y te quedas mirando la última parte. A un pan se le puede hacer eso, y a un panadero no, así que la tachas y te quedas con las otras dos. El calor despierta y el frío para. Vale para lo que llevas en el brazo, y vale también para los once de la puerta.",
+     "en": "You write the sentence on the wall, under the rules, and you stand there looking at the last part. You can do that to a loaf and you can't do it to a baker, so you cross it out and keep the other two. Heat wakes and cold stops. It works for what you've got in your arm, and it works for the eleven at the door as well.",
+     "es_voz": "Escribes la frase en la pared, debajo de las normas, y te quedas mirando la última parte. A un pan se le puede hacer eso, y a un panadero no, así que la tachas y te quedas con las otras dos. El calor despierta y el frío para. Vale para lo que llevas en el brazo, y vale también para los once de la puerta.",
+     "en_voz": "You write the sentence on the wall, under the rules, and you stand there looking at the last part. You can do that to a loaf and you can't do it to a baker, so you cross it out and keep the other two. Heat wakes and cold stops. It works for what you've got in your arm, and it works for the eleven at the door as well."
+    },
+    {
+     "n": 19,
+     "marca": "p5",
+     "es": "Haces la cuenta con el lápiz. Si consigues que en la casa haya siempre unos cuatro grados, que es lo que hay en la bodega, la raya casi no se mueve, y tú tampoco te mueres si comes mucho y te abrigas bien. Tienes que vivir como vive una masa, sin prisa y en lo oscuro, durante veintinueve días. Y lo que pase cuando llegue la primavera ya lo pensarás en primavera.",
+     "en": "You do the math with the pencil. If you can keep the house at around forty degrees, which is what the cellar is, the line hardly moves, and you don't die either, as long as you eat a lot and bundle up. You have to live the way dough lives, in no hurry and in the dark, for twenty-nine days. And whatever happens when spring gets here, you'll think about it in the spring.",
+     "es_voz": "Haces la cuenta con el lápiz. Si consigues que en la casa haya siempre unos cuatro grados, que es lo que hay en la bodega, la raya casi no se mueve, y tú tampoco te mueres si comes mucho y te abrigas bien. Tienes que vivir como vive una masa, sin prisa y en lo oscuro, durante veintinueve días. Y lo que pase cuando llegue la primavera ya lo pensarás en primavera.",
+     "en_voz": "You do the math with the pencil. If you can keep the house at around forty degrees, which is what the cellar is, the line hardly moves, and you don't die either, as long as you eat a lot and bundle up. You have to live the way doe lives, in no hurry and in the dark, for twenty-nine days. And whatever happens when spring gets here, you'll think about it in the spring."
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 3: Cinco panes",
+    "en": "Day 3: Five Loaves"
+   },
+   "entrada": 2.3,
+   "salida": 1.6,
+   "frases": [
+    {
+     "n": 20,
+     "marca": "p0",
+     "es": "Vivir a cuatro grados tiene su técnica. Te pones dos pantalones, tres camisas y entre camisa y camisa el periódico de la semana, que abriga mucho y hace ruido al sentarse. Comes cada tres horas, como un bebé, porque el cuerpo quema lo que le echen con tal de no apagarse. Y no te quedas quieto nunca, de modo que por la mañana ya has barrido la tienda, has ordenado los sacos por fecha y has limpiado por dentro el cristal donde Tomás tiene apoyada la mano.",
+     "en": "There's a technique to living at forty degrees. You put on two pairs of pants, three shirts, and between one shirt and the next last week's newspaper, which is very warm and makes noise when you sit down. You eat every three hours, like a baby, because the body will burn whatever you throw at it rather than go out. And you never stay still, so by midmorning you've already swept the shop, put the sacks in order by date, and cleaned the inside of the glass where Tomás is resting his hand.",
+     "es_voz": "Vivir a cuatro grados tiene su técnica. Te pones dos pantalones, tres camisas y entre camisa y camisa el periódico de la semana, que abriga mucho y hace ruido al sentarse. Comes cada tres horas, como un bebé, porque el cuerpo quema lo que le echen con tal de no apagarse. Y no te quedas quieto nunca, de modo que por la mañana ya has barrido la tienda, has ordenado los sacos por fecha y has limpiado por dentro el cristal donde Tomás tiene apoyada la mano.",
+     "en_voz": "There's a technique to living at forty degrees. You put on two pairs of pants, three shirts, and between one shirt and the next last week's newspaper, which is very warm and makes noise when you sit down. You eat every three hours, like a baby, because the body will burn whatever you throw at it rather than go out. And you never stay still, so by midmorning you've already swept the shop, put the sacks in order by date, and cleaned the inside of the glass where Tomas is resting his hand."
+    },
+    {
+     "n": 21,
+     "marca": "p1",
+     "es": "A Tomás le das los buenos días. Te parece de mala educación no hacerlo teniéndolo a un palmo, y además llevas once años empezando el día así. A los demás los saludas con la cabeza. Doña Elvira tiene un carámbano en la punta de la nariz, y el alcalde, que ayer juraría que iba el último, hoy va el penúltimo, aunque a lo mejor lo contaste mal.",
+     "en": "You say good morning to Tomás. It seems rude not to with him a foot away, and besides, you've been starting your day like that for eleven years. The others you greet with a nod. Doña Elvira has an icicle on the tip of her nose, and the mayor, who you'd swear was last yesterday, is second to last today, although maybe you counted wrong.",
+     "es_voz": "A Tomás le das los buenos días. Te parece de mala educación no hacerlo teniéndolo a un palmo, y además llevas once años empezando el día así. A los demás los saludas con la cabeza. Doña Elvira tiene un carámbano en la punta de la nariz, y el alcalde, que ayer juraría que iba el último, hoy va el penúltimo, aunque a lo mejor lo contaste mal.",
+     "en_voz": "You say good morning to Tomas. It seems rude not to with him a foot away, and besides, you've been starting your day like that for eleven years. The others you greet with a nod. Donya Elvira has an icicle on the tip of her nose, and the mayor, who you'd swear was last yesterday, is second to last today, although maybe you counted wrong."
+    },
+    {
+     "n": 22,
+     "marca": "p2",
+     "es": "El problema es que el pan no se hace a cuatro grados. Anoche, cuando fuera hacía más frío, encendiste el horno con cuatro atados y te metiste en la bodega a esperar, asomándote solo para meter la pala y para sacarla. Salieron seis panes redondos, oscuros y con la corteza un poco gruesa, y los dejaste en fila en el mostrador, porque el pan caliente no se corta. Es probablemente la única norma de tu abuelo que nunca te has saltado.",
+     "en": "The problem is that you can't make bread at forty degrees. Last night, when it was coldest outside, you lit the oven with four bundles and went down to the cellar to wait, coming up only to put the peel in and to take it out. You got six round loaves, dark, with the crust a little thick, and you left them in a row on the counter, because you don't cut hot bread. It's probably the only one of your grandfather's rules you've never broken.",
+     "es_voz": "El problema es que el pan no se hace a cuatro grados. Anoche, cuando fuera hacía más frío, encendiste el horno con cuatro atados y te metiste en la bodega a esperar, asomándote solo para meter la pala y para sacarla. Salieron seis panes redondos, oscuros y con la corteza un poco gruesa, y los dejaste en fila en el mostrador, porque el pan caliente no se corta. Es probablemente la única norma de tu abuelo que nunca te has saltado.",
+     "en_voz": "The problem is that you can't make bread at forty degrees. Last night, when it was coldest outside, you lit the oven with four bundles and went down to the cellar to wait, coming up only to put the peel in and to take it out. You got six round loaves, dark, with the crust a little thick, and you left them in a row on the counter, because you don't cut hot bread. It's probably the only one of your grandfather's rules you've never broken."
+    },
+    {
+     "n": 23,
+     "marca": "p3",
+     "es": "Te fuiste a dormir oliéndolos, que es una manera estupenda de dormirse. Y ahora, con el cuchillo en la mano y la mantequilla fuera, los cuentas y hay cinco. Los vuelves a contar señalándolos con el dedo, porque uno se conoce y sabe que recién levantado no es ninguna lumbrera, y siguen siendo cinco. En el sitio del sexto hay unas migas, y en medio de las migas hay una moneda.",
+     "en": "You went to sleep smelling them, which is a wonderful way to fall asleep. And now, with the knife in your hand and the butter out, you count them and there are five. You count them again, pointing at each one with your finger, because a man knows himself and knows he's no genius first thing in the morning, and there are still five. Where the sixth one was there are some crumbs, and in the middle of the crumbs there's a coin.",
+     "es_voz": "Te fuiste a dormir oliéndolos, que es una manera estupenda de dormirse. Y ahora, con el cuchillo en la mano y la mantequilla fuera, los cuentas y hay cinco. Los vuelves a contar señalándolos con el dedo, porque uno se conoce y sabe que recién levantado no es ninguna lumbrera, y siguen siendo cinco. En el sitio del sexto hay unas migas, y en medio de las migas hay una moneda.",
+     "en_voz": "You went to sleep smelling them, which is a wonderful way to fall asleep. And now, with the knife in your hand and the butter out, you count them and there are five. You count them again, pointing at each one with your finger, because a man knows himself and knows he's no genius first thing in the morning, and there are still five. Where the sixth one was there are some crumbs, and in the middle of the crumbs there's a coin.",
+     "pausa": 1.2
+    },
+    {
+     "n": 24,
+     "marca": "p4",
+     "es": "No es tuya, porque las tuyas están en la lata, y las cuentas para asegurarte. Vas a la puerta de los clientes, y la llave está echada con sus dos vueltas. Vas a la de atrás, y está echada también, con la tranca puesta y un saco de harina apoyado que pesa más que tú. El escaparate está entero, las ventanas de atrás tienen rejas, y la chimenea es un tubo por el que no bajaría ni un gato.",
+     "en": "It isn't yours, because yours are in the can, and you count them to be sure. You go to the customers' door, and it's locked, two turns. You go to the back door, and that's locked too, with the bar across it and a sack of flour against it that weighs more than you do. The shop window is in one piece, the back windows have bars, and the chimney is a pipe that not even a cat could come down.",
+     "es_voz": "No es tuya, porque las tuyas están en la lata, y las cuentas para asegurarte. Vas a la puerta de los clientes, y la llave está echada con sus dos vueltas. Vas a la de atrás, y está echada también, con la tranca puesta y un saco de harina apoyado que pesa más que tú. El escaparate está entero, las ventanas de atrás tienen rejas, y la chimenea es un tubo por el que no bajaría ni un gato.",
+     "en_voz": "It isn't yours, because yours are in the can, and you count them to be sure. You go to the customers' door, and it's locked, two turns. You go to the back door, and that's locked too, with the bar across it and a sack of flour against it that weighs more than you do. The shop window is in one piece, the back windows have bars, and the chimney is a pipe that not even a cat could come down."
+    },
+    {
+     "n": 25,
+     "marca": "p5",
+     "es": "La moneda está muy fría. La dejas donde estaba, por si acaso, y retrocedes despacio hasta tener la pared en la espalda. En esta casa ha entrado alguien, ha elegido un pan, lo ha pagado y se ha ido, y tú has dormido toda la noche a cinco metros.",
+     "en": "The coin is very cold. You leave it where it was, just in case, and back away slowly until you've got the wall behind you. Somebody has come into this house, picked out a loaf, paid for it and left, and you slept through the whole thing fifteen feet away.",
+     "es_voz": "La moneda está muy fría. La dejas donde estaba, por si acaso, y retrocedes despacio hasta tener la pared en la espalda. En esta casa ha entrado alguien, ha elegido un pan, lo ha pagado y se ha ido, y tú has dormido toda la noche a cinco metros.",
+     "en_voz": "The coin is very cold. You leave it where it was, just in case, and back away slowly until you've got the wall behind you. Somebody has come into this house, picked out a loaf, paid for it and left, and you slept through the whole thing fifteen feet away."
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 4: La pared caliente",
+    "en": "Day 4: The Warm Wall"
+   },
+   "entrada": 2.3,
+   "salida": 1.0,
+   "frases": [
+    {
+     "n": 26,
+     "marca": "p0",
+     "es": "Buscas al ladrón por toda la casa, si es que se puede llamar ladrón a alguien que paga. Miras detrás de los sacos, dentro de la amasadora, en el altillo de las cestas y debajo de la escalera de la bodega, y lo único que encuentras es un guante que habías perdido en noviembre. Al final decides que esta noche vas a encender el horno otra vez y te vas a quedar despierto, y que si vuelve por otro pan al menos le verás la cara.",
+     "en": "You search the whole house for the thief, if you can call somebody a thief when he pays. You look behind the sacks, inside the mixer, in the loft where the baskets are and under the cellar stairs, and all you find is a glove you lost in November. In the end you decide that tonight you're going to light the oven again and stay awake, and that if he comes back for another loaf at least you'll see his face.",
+     "es_voz": "Buscas al ladrón por toda la casa, si es que se puede llamar ladrón a alguien que paga. Miras detrás de los sacos, dentro de la amasadora, en el altillo de las cestas y debajo de la escalera de la bodega, y lo único que encuentras es un guante que habías perdido en noviembre. Al final decides que esta noche vas a encender el horno otra vez y te vas a quedar despierto, y que si vuelve por otro pan al menos le verás la cara.",
+     "en_voz": "You search the whole house for the thief, if you can call somebody a thief when he pays. You look behind the sacks, inside the mixer, in the loft where the baskets are and under the cellar stairs, and all you find is a glove you lost in November. In the end you decide that tonight you're going to light the oven again and stay awake, and that if he comes back for another loaf at least you'll see his face."
+    },
+    {
+     "n": 27,
+     "marca": "p1",
+     "es": "Enciendes a las once y te sientas en el rincón más frío, con la pala cruzada en las rodillas. A la una no ha venido nadie. A las dos empiezas a oír una gota. Es un sonido normal en cualquier casa, y por eso tardas en caer en que aquí lleva tres días sin caer ninguna, porque está todo helado. Suena fuera, muy despacio, al otro lado de la pared del horno.",
+     "en": "You light it at eleven and sit down in the coldest corner, with the peel across your knees. By one o'clock nobody has come. At two you start to hear a drip. It's a normal sound in any house, and that's why it takes you a while to realize that nothing has dripped in here for three days, because everything is frozen. It's coming from outside, very slowly, from the other side of the oven wall.",
+     "es_voz": "Enciendes a las once y te sientas en el rincón más frío, con la pala cruzada en las rodillas. A la una no ha venido nadie. A las dos empiezas a oír una gota. Es un sonido normal en cualquier casa, y por eso tardas en caer en que aquí lleva tres días sin caer ninguna, porque está todo helado. Suena fuera, muy despacio, al otro lado de la pared del horno.",
+     "en_voz": "You light it at eleven and sit down in the coldest corner, with the peel across your knees. By one o'clock nobody has come. At two you start to hear a drip. It's a normal sound in any house, and that's why it takes you a while to realize that nothing has dripped in here for three days, because everything is frozen. It's coming from outside, very slowly, from the other side of the oven wall.",
+     "pausa": 1.8
+    },
+    {
+     "n": 28,
+     "marca": "p2",
+     "es": "El horno de tu abuelo está pegado a la fachada, para que en invierno los que hacían la fila pudieran apoyar la espalda en los ladrillos tibios mientras esperaban. A la gente le encantaba. Te acercas al cristal con la linterna, y ves que la escarcha se ha derretido en un círculo grande, y que dentro del círculo están los tres primeros. A doña Elvira se le ha caído el carámbano. Al cartero le gotean los dedos, uno por uno, y mientras lo miras, el meñique se le dobla.",
+     "en": "Your grandfather's oven is built right against the front of the house, so that in winter the people waiting in line could lean their backs on the warm bricks. They loved it. You go up to the glass with the flashlight, and you see that the frost has melted in a big circle, and that inside the circle are the first three in line. Doña Elvira's icicle has fallen off. The mailman's fingers are dripping, one after another, and while you're watching, his pinky bends.",
+     "es_voz": "El horno de tu abuelo está pegado a la fachada, para que en invierno los que hacían la fila pudieran apoyar la espalda en los ladrillos tibios mientras esperaban. A la gente le encantaba. Te acercas al cristal con la linterna, y ves que la escarcha se ha derretido en un círculo grande, y que dentro del círculo están los tres primeros. A doña Elvira se le ha caído el carámbano. Al cartero le gotean los dedos, uno por uno, y mientras lo miras, el meñique se le dobla.",
+     "en_voz": "Your grandfather's oven is built right against the front of the house, so that in winter the people waiting in line could lean their backs on the warm bricks. They loved it. You go up to the glass with the flashlight, and you see that the frost has melted in a big circle, and that inside the circle are the first three in line. Donya Elvira's icicle has fallen off. The mailman's fingers are dripping, one after another, and while you're watching, his pinky bends.",
+     "pausa": 0.9
+    },
+    {
+     "n": 29,
+     "marca": "p3",
+     "es": "Apagas el horno a paladas de ceniza, tan deprisa que te chamuscas una ceja. Después te quedas agachado debajo del mostrador, contando los segundos entre gota y gota, y cada vez tardan más. Hacia las cuatro ya no cae ninguna. Vuelves a asomarte con mucho cuidado, y están otra vez quietos y blancos, solo que no exactamente como estaban. La fila entera ha dado un paso.",
+     "en": "You put out the oven with shovelfuls of ash, so fast you singe an eyebrow. Then you stay crouched under the counter, counting the seconds between one drop and the next, and each one takes longer. Around four there are no more. You look out again, very carefully, and they're still and white once more, only not exactly the way they were. The whole line has taken one step.",
+     "es_voz": "Apagas el horno a paladas de ceniza, tan deprisa que te chamuscas una ceja. Después te quedas agachado debajo del mostrador, contando los segundos entre gota y gota, y cada vez tardan más. Hacia las cuatro ya no cae ninguna. Vuelves a asomarte con mucho cuidado, y están otra vez quietos y blancos, solo que no exactamente como estaban. La fila entera ha dado un paso.",
+     "en_voz": "You put out the oven with shovelfuls of ash, so fast you singe an eyebrow. Then you stay crouched under the counter, counting the seconds between one drop and the next, and each one takes longer. Around four there are no more. You look out again, very carefully, and they're still and white once more, only not exactly the way they were. The whole line has taken one step."
+    },
+    {
+     "n": 30,
+     "marca": "p4",
+     "es": "Así que el mismo fuego que te da de comer los despierta a ellos, y encima te despierta lo del brazo. Lo apuntas en la libreta, porque escrito parece menos: fuego corto, solo de madrugada, cuando el frío aprieta, y nunca más de una hora. Con eso tienes para un pan cada dos días y para que no se te congele la cañería. Te quedan treinta y ocho atados de leña y veintisiete días.",
+     "en": "So the same fire that feeds you wakes them up, and on top of that it wakes up the thing in your arm. You write it down in the notebook, because it looks smaller in writing: short fires, only before dawn, when the cold is at its worst, and never more than an hour. That gives you a loaf every other day and keeps the pipe from freezing. You have thirty-eight bundles of firewood left and twenty-seven days.",
+     "es_voz": "Así que el mismo fuego que te da de comer los despierta a ellos, y encima te despierta lo del brazo. Lo apuntas en la libreta, porque escrito parece menos: fuego corto, solo de madrugada, cuando el frío aprieta, y nunca más de una hora. Con eso tienes para un pan cada dos días y para que no se te congele la cañería. Te quedan treinta y ocho atados de leña y veintisiete días.",
+     "en_voz": "So the same fire that feeds you wakes them up, and on top of that it wakes up the thing in your arm. You write it down in the notebook, because it looks smaller in writing: short fires, only before dawn, when the cold is at its worst, and never more than an hour. That gives you a loaf every other day and keeps the pipe from freezing. You have thirty-eight bundles of firewood left and twenty-seven days."
+    },
+    {
+     "n": 31,
+     "marca": "p5",
+     "es": "Miras el mostrador antes de acostarte. Con todo el jaleo no has vigilado nada, y donde había tres panes hay dos. Al lado hay otra moneda, y las dos están puestas una encima de la otra, muy bien alineadas, como las pones tú.",
+     "en": "You check the counter before you go to bed. With all the commotion you haven't kept watch on anything, and where there were three loaves there are two. Next to them is another coin, and the two coins are stacked one on top of the other, very neatly lined up, the way you do it.",
+     "es_voz": "Miras el mostrador antes de acostarte. Con todo el jaleo no has vigilado nada, y donde había tres panes hay dos. Al lado hay otra moneda, y las dos están puestas una encima de la otra, muy bien alineadas, como las pones tú.",
+     "en_voz": "You check the counter before you go to bed. With all the commotion you haven't kept watch on anything, and where there were three loaves there are two. Next to them is another coin, and the two coins are stacked one on top of the other, very neatly lined up, the way you do it."
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 5: El humo",
+    "en": "Day 5: The Smoke"
+   },
+   "entrada": 2.3,
+   "salida": 1.0,
+   "frases": [
+    {
+     "n": 32,
+     "marca": "p0",
+     "es": "Con el fuego tan corto, la casa se queda helada antes de que te duermas, y te da pena todo ese calor que se escapa por la chimenea. Son brasas estupendas, rojas, que ya no echan llama ni casi humo. Así que esa noche haces algo que tu abuelo prohibía a gritos, y que está escrito en la pared con las letras más grandes de todas. Cierras el tiro de la chimenea con las brasas todavía dentro, para que el calor se quede en casa.",
+     "en": "With the fire this short, the house is freezing before you fall asleep, and it breaks your heart to think of all that heat going up the chimney. They're wonderful coals, red ones, with no flame left and hardly any smoke. So that night you do something your grandfather used to forbid at the top of his lungs, and which is written on the wall in the biggest letters of all. You close the damper with the coals still inside, so the heat stays home.",
+     "es_voz": "Con el fuego tan corto, la casa se queda helada antes de que te duermas, y te da pena todo ese calor que se escapa por la chimenea. Son brasas estupendas, rojas, que ya no echan llama ni casi humo. Así que esa noche haces algo que tu abuelo prohibía a gritos, y que está escrito en la pared con las letras más grandes de todas. Cierras el tiro de la chimenea con las brasas todavía dentro, para que el calor se quede en casa.",
+     "en_voz": "With the fire this short, the house is freezing before you fall asleep, and it breaks your heart to think of all that heat going up the chimney. They're wonderful coals, red ones, with no flame left and hardly any smoke. So that night you do something your grandfather used to forbid at the top of his lungs, and which is written on the wall in the biggest letters of all. You close the damper with the coals still inside, so the heat stays home."
+    },
+    {
+     "n": 33,
+     "marca": "p1",
+     "es": "Al principio solo te parece que tienes sueño. Estás en el cuarto de la harina, arropado con sacos, y piensas que por fin te estás acostumbrando al frío. Luego te duele la cabeza, con un dolor redondo que late, y te acuerdas de una historia que contaban en la familia, la de un primo que tapó la estufa para ahorrar y al que encontraron con muy buen color. Ese gas no huele y no se ve. Sale de las brasas cuando les falta el aire, y lo primero que te quita son las ganas de levantarte.",
+     "en": "At first you just think you're sleepy. You're in the flour room, tucked in under some sacks, and you think you're finally getting used to the cold. Then your head hurts, a round kind of pain that throbs, and you remember a story they used to tell in the family, about a cousin who plugged up the stove to save money and was found with excellent color in his cheeks. That gas has no smell and you can't see it. It comes off the coals when they run short of air, and the first thing it takes from you is any wish to get up.",
+     "es_voz": "Al principio solo te parece que tienes sueño. Estás en el cuarto de la harina, arropado con sacos, y piensas que por fin te estás acostumbrando al frío. Luego te duele la cabeza, con un dolor redondo que late, y te acuerdas de una historia que contaban en la familia, la de un primo que tapó la estufa para ahorrar y al que encontraron con muy buen color. Ese gas no huele y no se ve. Sale de las brasas cuando les falta el aire, y lo primero que te quita son las ganas de levantarte.",
+     "en_voz": "At first you just think you're sleepy. You're in the flour room, tucked in under some sacks, and you think you're finally getting used to the cold. Then your head hurts, a round kind of pain that throbs, and you remember a story they used to tell in the family, about a cousin who plugged up the stove to save money and was found with excellent color in his cheeks. That gas has no smell and you can't see it. It comes off the coals when they run short of air, and the first thing it takes from you is any wish to get up."
+    },
+    {
+     "n": 34,
+     "marca": "p2",
+     "es": "Quieres levantarte. Mandas la orden a las piernas y las piernas la escuchan con interés y no hacen nada. Desde donde estás se ve el hierro del tiro, con su manija, a unos seis metros, y te parece lejísimos y además muy poco importante. Lo último que piensas, y te da un poco de vergüenza, es que no le has dado de comer a la abuela.",
+     "en": "You want to get up. You send the order to your legs, and your legs listen with interest and do nothing. From where you are you can see the iron damper, with its handle, about twenty feet away, and it seems terribly far and also not very important. The last thing you think, and you're a little ashamed of it, is that you haven't fed Grandma.",
+     "es_voz": "Quieres levantarte. Mandas la orden a las piernas y las piernas la escuchan con interés y no hacen nada. Desde donde estás se ve el hierro del tiro, con su manija, a unos seis metros, y te parece lejísimos y además muy poco importante. Lo último que piensas, y te da un poco de vergüenza, es que no le has dado de comer a la abuela.",
+     "en_voz": "You want to get up. You send the order to your legs, and your legs listen with interest and do nothing. From where you are you can see the iron damper, with its handle, about twenty feet away, and it seems terribly far and also not very important. The last thing you think, and you're a little ashamed of it, is that you haven't fed Grandma.",
+     "pausa": 2.2
+    },
+    {
+     "n": 35,
+     "marca": "p3",
+     "es": "Abres los ojos y es de día. Estás tumbado en el suelo de la tienda, junto a la rendija de la puerta, justo donde entra el aire de la calle, con la mejilla helada y un dolor de cabeza monumental, que es lo que se siente cuando uno está vivo. Te sientas poco a poco. El tiro de la chimenea está abierto del todo, y las brasas están apagadas y recogidas en su cubo, y la manta de los sacos está doblada en una silla.",
+     "en": "You open your eyes and it's daytime. You're lying on the floor of the shop, by the crack under the door, right where the air comes in from the street, with a frozen cheek and a monumental headache, which is what it feels like to be alive. You sit up little by little. The damper is wide open, and the coals are out and gathered up in their bucket, and the blanket from the sacks is folded over a chair.",
+     "es_voz": "Abres los ojos y es de día. Estás tumbado en el suelo de la tienda, junto a la rendija de la puerta, justo donde entra el aire de la calle, con la mejilla helada y un dolor de cabeza monumental, que es lo que se siente cuando uno está vivo. Te sientas poco a poco. El tiro de la chimenea está abierto del todo, y las brasas están apagadas y recogidas en su cubo, y la manta de los sacos está doblada en una silla.",
+     "en_voz": "You open your eyes and it's daytime. You're lying on the floor of the shop, by the crack under the door, right where the air comes in from the street, with a frozen cheek and a monumental headache, which is what it feels like to be alive. You sit up little by little. The damper is wide open, and the coals are out and gathered up in their bucket, and the blanket from the sacks is folded over a chair."
+    },
+    {
+     "n": 36,
+     "marca": "p4",
+     "es": "Alguien se levantó, cruzó la tienda, abrió el tiro, y después te arrastró seis metros por el suelo hasta donde se podía respirar. Pesas noventa kilos con los periódicos puestos. Preguntas en voz alta quién anda ahí, y das las gracias, porque una cosa no quita la otra, y no te contesta nadie.",
+     "en": "Somebody got up, crossed the shop, opened the damper, and then dragged you twenty feet across the floor to where a person could breathe. You weigh two hundred pounds with the newspapers on. You ask out loud who's there, and you say thank you, because one thing doesn't cancel out the other, and nobody answers.",
+     "es_voz": "Alguien se levantó, cruzó la tienda, abrió el tiro, y después te arrastró seis metros por el suelo hasta donde se podía respirar. Pesas noventa kilos con los periódicos puestos. Preguntas en voz alta quién anda ahí, y das las gracias, porque una cosa no quita la otra, y no te contesta nadie.",
+     "en_voz": "Somebody got up, crossed the shop, opened the damper, and then dragged you twenty feet across the floor to where a person could breathe. You weigh two hundred pounds with the newspapers on. You ask out loud who's there, and you say thank you, because one thing doesn't cancel out the other, and nobody answers.",
+     "pausa": 0.9
+    },
+    {
+     "n": 37,
+     "marca": "p5",
+     "es": "Te lavas la cara en el cubo, y el agua se pone negra. Tienes hollín en la frente, en las orejas y sobre todo en las manos, metido hasta debajo de las uñas, y te lo frotas pensando en que hoy sin falta tienes que descubrir por dónde entra.",
+     "en": "You wash your face in the bucket, and the water turns black. You've got chimney grime on your forehead, in your ears, and most of all on your hands, right up under the fingernails, and you scrub at it while you think that today, no matter what, you have to find out how he's getting in.",
+     "es_voz": "Te lavas la cara en el cubo, y el agua se pone negra. Tienes hollín en la frente, en las orejas y sobre todo en las manos, metido hasta debajo de las uñas, y te lo frotas pensando en que hoy sin falta tienes que descubrir por dónde entra.",
+     "en_voz": "You wash your face in the bucket, and the water turns black. You've got chimney grime on your forehead, in your ears, and most of all on your hands, right up under the fingernails, and you scrub at it while you think that today, no matter what, you have to find out how he's getting in."
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 7: Harina en el suelo",
+    "en": "Day 7: Flour on the Floor"
+   },
+   "entrada": 2.3,
+   "salida": 1.8,
+   "frases": [
+    {
+     "n": 38,
+     "marca": "p0",
+     "es": "El plan se te ocurre barriendo. Si no puedes quedarte despierto, porque a cuatro grados el sueño te tumba como a un oso, que vigile el suelo por ti. Esa noche pones dos panes en el mostrador, apagas la linterna, y sales de la tienda andando hacia atrás mientras sacudes un cedazo, hasta que todo queda cubierto por una capa de harina finísima, lisa como la nieve de la plaza. Cuelgas además el cencerro del reparto detrás de cada puerta, y te acuestas con la pala al lado.",
+     "en": "The plan comes to you while you're sweeping. If you can't stay awake, because at forty degrees sleep knocks you out like a bear, then let the floor keep watch for you. That night you put two loaves on the counter, turn off the flashlight, and walk out of the shop backward shaking a sieve, until everything is covered in a layer of the finest flour, as smooth as the snow in the square. You also hang a cowbell behind each door, and you go to bed with the peel beside you.",
+     "es_voz": "El plan se te ocurre barriendo. Si no puedes quedarte despierto, porque a cuatro grados el sueño te tumba como a un oso, que vigile el suelo por ti. Esa noche pones dos panes en el mostrador, apagas la linterna, y sales de la tienda andando hacia atrás mientras sacudes un cedazo, hasta que todo queda cubierto por una capa de harina finísima, lisa como la nieve de la plaza. Cuelgas además el cencerro del reparto detrás de cada puerta, y te acuestas con la pala al lado.",
+     "en_voz": "The plan comes to you while you're sweeping. If you can't stay awake, because at forty degrees sleep knocks you out like a bear, then let the floor keep watch for you. That night you put two loaves on the counter, turn off the flashlight, and walk out of the shop backward shaking a sieve, until everything is covered in a layer of the finest flour, as smooth as the snow in the square. You also hang a cowbell behind each door, and you go to bed with the peel beside you.",
+     "pausa": 1.5
+    },
+    {
+     "n": 39,
+     "marca": "p1",
+     "es": "No oyes nada en toda la noche. Por la mañana los cencerros están en su sitio, en el mostrador hay un pan y una moneda, y en la harina hay huellas. Tardas un poco en acercarte. Son de unos pies descalzos, grandes, que han pasado por aquí sin correr y sin tropezar con nada, como los de quien se conoce la casa a oscuras.",
+     "en": "You don't hear a thing all night. In the morning the cowbells are where you left them, on the counter there's one loaf and one coin, and in the flour there are footprints. It takes you a while to go any closer. They're bare feet, big ones, that came through here without running and without bumping into anything, like the feet of somebody who knows the house in the dark.",
+     "es_voz": "No oyes nada en toda la noche. Por la mañana los cencerros están en su sitio, en el mostrador hay un pan y una moneda, y en la harina hay huellas. Tardas un poco en acercarte. Son de unos pies descalzos, grandes, que han pasado por aquí sin correr y sin tropezar con nada, como los de quien se conoce la casa a oscuras.",
+     "en_voz": "You don't hear a thing all night. In the morning the cowbells are where you left them, on the counter there's one loaf and one coin, and in the flour there are footprints. It takes you a while to go any closer. They're bare feet, big ones, that came through here without running and without bumping into anything, like the feet of somebody who knows the house in the dark."
+    },
+    {
+     "n": 40,
+     "marca": "p2",
+     "es": "Las sigues desde el mostrador hacia atrás, pisando por el borde para no estropearlas. Llegan a la puerta de los clientes, a la ventanilla de noche, un cuadradito de madera que tu padre usaba para despachar a los trasnochadores y que tú tenías olvidado, porque hace veinte años que no viene ninguno. El pestillo está limpio de escarcha. Ahí las huellas se juntan, como cuando alguien se queda un rato de pie atendiendo, y después dan la vuelta y regresan hacia el fondo de la casa.",
+     "en": "You follow them from the counter, stepping along the edge so you don't spoil them. They go to the customers' door, to the night window, a little square of wood your father used to serve the late-night crowd and that you'd forgotten about, because there hasn't been any in twenty years. The latch has been wiped clean of frost. The footprints come together there, as when somebody stands for a while waiting on a customer, and then they turn around and go back toward the rear of the house.",
+     "es_voz": "Las sigues desde el mostrador hacia atrás, pisando por el borde para no estropearlas. Llegan a la puerta de los clientes, a la ventanilla de noche, un cuadradito de madera que tu padre usaba para despachar a los trasnochadores y que tú tenías olvidado, porque hace veinte años que no viene ninguno. El pestillo está limpio de escarcha. Ahí las huellas se juntan, como cuando alguien se queda un rato de pie atendiendo, y después dan la vuelta y regresan hacia el fondo de la casa.",
+     "en_voz": "You follow them from the counter, stepping along the edge so you don't spoil them. They go to the customers' door, to the night window, a little square of wood your father used to serve the late-night crowd and that you'd forgotten about, because there hasn't been any in twenty years. The latch has been wiped clean of frost. The footprints come together there, as when somebody stands for a while waiting on a customer, and then they turn around and go back toward the rear of the house."
+    },
+    {
+     "n": 41,
+     "marca": "p3",
+     "es": "Pasan junto a la amasadora, rodean la escalera y se meten en el cuarto de la harina. No salen de ahí. Levantas la pala, empujas la puerta con el pie y miras el cuarto en el que acabas de dormir, y en el que no hay más que sacos, una manta doblada y tu cama. Las huellas llegan hasta el borde de la cama y se acaban.",
+     "en": "They pass the mixer, go around the stairs and into the flour room. They don't come out. You raise the peel, push the door open with your foot and look at the room where you've just been sleeping, and where there's nothing but sacks, a folded blanket and your bed. The footprints go right up to the edge of the bed and end.",
+     "es_voz": "Pasan junto a la amasadora, rodean la escalera y se meten en el cuarto de la harina. No salen de ahí. Levantas la pala, empujas la puerta con el pie y miras el cuarto en el que acabas de dormir, y en el que no hay más que sacos, una manta doblada y tu cama. Las huellas llegan hasta el borde de la cama y se acaban.",
+     "en_voz": "They pass the mixer, go around the stairs and into the flour room. They don't come out. You raise the peel, push the door open with your foot and look at the room where you've just been sleeping, and where there's nothing but sacks, a folded blanket and your bed. The footprints go right up to the edge of the bed and end.",
+     "pausa": 1.2
+    },
+    {
+     "n": 42,
+     "marca": "p4",
+     "es": "Te sientas despacio y te quitas la bota derecha, y luego el calcetín, y luego el otro calcetín. Tienes la planta del pie blanca. La levantas, la bajas con mucho cuidado encima de la última huella, y encaja como encaja un pan en su cesta.",
+     "en": "You sit down slowly and take off your right boot, and then the sock, and then the other sock. The sole of your foot is white. You lift it, lower it very carefully onto the last footprint, and it fits the way a loaf fits in its basket.",
+     "es_voz": "Te sientas despacio y te quitas la bota derecha, y luego el calcetín, y luego el otro calcetín. Tienes la planta del pie blanca. La levantas, la bajas con mucho cuidado encima de la última huella, y encaja como encaja un pan en su cesta.",
+     "en_voz": "You sit down slowly and take off your right boot, and then the sock, and then the other sock. The sole of your foot is white. You lift it, lower it very carefully onto the last footprint, and it fits the way a loaf fits in its basket."
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 8: La otra letra",
+    "en": "Day 8: The Other Handwriting"
+   },
+   "entrada": 2.3,
+   "salida": 1.4,
+   "frases": [
+    {
+     "n": 43,
+     "marca": "p0",
+     "es": "Te pasas el día mirándote de reojo en el cristal. El ladrón que paga, el que abrió el tiro y el que dobló la manta eres tú, y no te acuerdas de nada. O no eres tú exactamente. En la radio decían que los mordidos siguen andando cuando ya no queda nadie, y a lo mejor lo que tienes en el brazo no espera a acabar la obra para mudarse. A lo mejor ya viene por las noches, cuando tú le dejas el sitio.",
+     "en": "You spend the day giving yourself sideways looks in the glass. The thief who pays, the one who opened the damper and the one who folded the blanket is you, and you don't remember any of it. Or it isn't exactly you. On the radio they said the bitten keep on walking when there's nobody left, and maybe the thing in your arm isn't waiting for the work to be finished before it moves in. Maybe it already comes over at night, when you leave it the place.",
+     "es_voz": "Te pasas el día mirándote de reojo en el cristal. El ladrón que paga, el que abrió el tiro y el que dobló la manta eres tú, y no te acuerdas de nada. O no eres tú exactamente. En la radio decían que los mordidos siguen andando cuando ya no queda nadie, y a lo mejor lo que tienes en el brazo no espera a acabar la obra para mudarse. A lo mejor ya viene por las noches, cuando tú le dejas el sitio.",
+     "en_voz": "You spend the day giving yourself sideways looks in the glass. The thief who pays, the one who opened the damper and the one who folded the blanket is you, and you don't remember any of it. Or it isn't exactly you. On the radio they said the bitten keep on walking when there's nobody left, and maybe the thing in your arm isn't waiting for the work to be finished before it moves in. Maybe it already comes over at night, when you leave it the place."
+    },
+    {
+     "n": 44,
+     "marca": "p1",
+     "es": "Abres la libreta para apuntarlo, y en la página de hoy ya hay algo escrito. Las letras son enormes y torcidas, de las que hace un niño que aprieta mucho el lápiz, y el papel está roto de tanto apretar. Dice «pan uno», dice «moneda una», y dice «leña no», con el no subrayado dos veces. Es una hoja de encargos. Lo que te levanta de noche lleva la contabilidad mejor que tú.",
+     "en": "You open the notebook to write that down, and on today's page there's already something written. The letters are huge and crooked, like the ones a child makes when he presses too hard, and the paper is torn from all that pressing. It says “loaf one,” it says “coin one,” and it says “wood no,” with the no underlined twice. It's an order sheet. The thing that gets you up at night keeps better books than you do.",
+     "es_voz": "Abres la libreta para apuntarlo, y en la página de hoy ya hay algo escrito. Las letras son enormes y torcidas, de las que hace un niño que aprieta mucho el lápiz, y el papel está roto de tanto apretar. Dice pan uno, dice moneda una, y dice leña no, con el no subrayado dos veces. Es una hoja de encargos. Lo que te levanta de noche lleva la contabilidad mejor que tú.",
+     "en_voz": "You open the notebook to write that down, and on today's page there's already something written. The letters are huge and crooked, like the ones a child makes when he presses too hard, and the paper is torn from all that pressing. It says loaf one, it says coin one, and it says wood no, with the no underlined twice. It's an order sheet. The thing that gets you up at night keeps better books than you do."
+    },
+    {
+     "n": 45,
+     "marca": "p2",
+     "es": "Le das la vuelta a la página, y detrás hay una línea más, que no es ninguna cuenta. Dice «quiere dos».",
+     "en": "You turn the page over, and on the back there's one more line, and it isn't any kind of sum. It says “wants two.”",
+     "es_voz": "Le das la vuelta a la página, y detrás hay una línea más, que no es ninguna cuenta. Dice quiere dos.",
+     "en_voz": "You turn the page over, and on the back there's one more line, and it isn't any kind of sum. It says wants two.",
+     "pausa": 1.3
+    },
+    {
+     "n": 46,
+     "marca": "p3",
+     "es": "La lees muchas veces. Repasas quién puede querer dos panes, y las únicas personas que conoces a menos de un kilómetro están en la puerta, tiesas y con escarcha en las cejas, y ninguna ha metido la mano por la ventanilla. Entonces piensas en una cosa que no te gusta. Tú lo que querrías esta noche es quedarte quieto, encerrado, sin abrirle nada a nadie, y no tienes manera de prometerlo.",
+     "en": "You read it many times. You go over who could possibly want two loaves, and the only people you know within half a mile are at the door, stiff, with frost in their eyebrows, and none of them has put a hand through the little window. Then you think of something you don't like. What you'd want tonight is to stay put, locked in, without opening up to anybody, and you have no way of promising that.",
+     "es_voz": "La lees muchas veces. Repasas quién puede querer dos panes, y las únicas personas que conoces a menos de un kilómetro están en la puerta, tiesas y con escarcha en las cejas, y ninguna ha metido la mano por la ventanilla. Entonces piensas en una cosa que no te gusta. Tú lo que querrías esta noche es quedarte quieto, encerrado, sin abrirle nada a nadie, y no tienes manera de prometerlo.",
+     "en_voz": "You read it many times. You go over who could possibly want two loaves, and the only people you know within half a mile are at the door, stiff, with frost in their eyebrows, and none of them has put a hand through the little window. Then you think of something you don't like. What you'd want tonight is to stay put, locked in, without opening up to anybody, and you have no way of promising that.",
+     "pausa": 1.6
+    },
+    {
+     "n": 47,
+     "marca": "p4",
+     "es": "Así que te atas. Usas los cordones de seis delantales trenzados, un extremo en tu tobillo y el otro en el saco más pesado, y haces un nudo que te enseñó un marinero que venía por pan los veranos y que cuanto más tiras más aprieta. Te guardas en el bolsillo la única tijera de la casa, le deseas las buenas noches a quien corresponda y tardas mucho en dormirte.",
+     "en": "So you tie yourself up. You use the strings from six aprons, braided, one end around your ankle and the other around the heaviest sack, and you tie a knot you learned from a sailor who used to come in for bread in the summer, the kind that gets tighter the more you pull. You put the only pair of scissors in the house in your pocket, say good night to whoever it may concern, and take a long time to fall asleep.",
+     "es_voz": "Así que te atas. Usas los cordones de seis delantales trenzados, un extremo en tu tobillo y el otro en el saco más pesado, y haces un nudo que te enseñó un marinero que venía por pan los veranos y que cuanto más tiras más aprieta. Te guardas en el bolsillo la única tijera de la casa, le deseas las buenas noches a quien corresponda y tardas mucho en dormirte.",
+     "en_voz": "So you tie yourself up. You use the strings from six aprons, braided, one end around your ankle and the other around the heaviest sack, and you tie a knot you learned from a sailor who used to come in for bread in the summer, the kind that gets tighter the more you pull. You put the only pair of scissors in the house in your pocket, say good night to whoever it may concern, and take a long time to fall asleep."
+    },
+    {
+     "n": 48,
+     "marca": "p5",
+     "es": "Por la mañana los cordones están sueltos. No los ha roto ni los ha cortado. Los ha desatado con paciencia, los ha planchado con la mano y los ha dejado colgados en su percha, por colores. En el mostrador no queda ningún pan. Hay dos monedas, y debajo de las monedas hay una hoja arrancada de la libreta que dice, con esas letras enormes, «tiene frío».",
+     "en": "In the morning the strings are undone. He hasn't torn them or cut them. He has untied them patiently, smoothed them out by hand and hung them up on their hook, by color. There's no bread left on the counter. There are two coins, and under the coins is a page torn out of the notebook that says, in those huge letters, “is cold.”",
+     "es_voz": "Por la mañana los cordones están sueltos. No los ha roto ni los ha cortado. Los ha desatado con paciencia, los ha planchado con la mano y los ha dejado colgados en su percha, por colores. En el mostrador no queda ningún pan. Hay dos monedas, y debajo de las monedas hay una hoja arrancada de la libreta que dice, con esas letras enormes, tiene frío.",
+     "en_voz": "In the morning the strings are undone. He hasn't torn them or cut them. He has untied them patiently, smoothed them out by hand and hung them up on their hook, by color. There's no bread left on the counter. There are two coins, and under the coins is a page torn out of the notebook that says, in those huge letters, is cold."
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 10: La última de la fila",
+    "en": "Day 10: The Last One in Line"
+   },
+   "entrada": 2.3,
+   "salida": 1.8,
+   "frases": [
+    {
+     "n": 49,
+     "marca": "p0",
+     "es": "Te pasas dos días pegado al cristal, porque si alguien tiene frío tendrá que estar en alguna parte. La plaza es una postal. Está la fuente con el chorro parado en el aire, está el banco, está el perro de bronce con su sombrero de nieve, y está la fila, que con cada fuego tuyo ha ido dando algún pasito y ahora tiene a doña Elvira casi con la nariz en la puerta. El alcalde ya va el cuarto, y estás convencido de que no es cosa tuya.",
+     "en": "You spend two days glued to the glass, because if somebody's cold, that somebody has to be somewhere. The square is a postcard. There's the fountain with its water stopped in midair, there's the bench, there's the bronze dog with his hat of snow, and there's the line, which has taken a little step with every one of your fires and now has Doña Elvira with her nose almost on the door. The mayor is already in fourth place, and you're convinced it isn't your imagination.",
+     "es_voz": "Te pasas dos días pegado al cristal, porque si alguien tiene frío tendrá que estar en alguna parte. La plaza es una postal. Está la fuente con el chorro parado en el aire, está el banco, está el perro de bronce con su sombrero de nieve, y está la fila, que con cada fuego tuyo ha ido dando algún pasito y ahora tiene a doña Elvira casi con la nariz en la puerta. El alcalde ya va el cuarto, y estás convencido de que no es cosa tuya.",
+     "en_voz": "You spend two days glued to the glass, because if somebody's cold, that somebody has to be somewhere. The square is a postcard. There's the fountain with its water stopped in midair, there's the bench, there's the bronze dog with his hat of snow, and there's the line, which has taken a little step with every one of your fires and now has Donya Elvira with her nose almost on the door. The mayor is already in fourth place, and you're convinced it isn't your imagination."
+    },
+    {
+     "n": 50,
+     "marca": "p1",
+     "es": "Los cuentas para entretenerte. Los has contado tantas veces que ya lo haces cantando, doña Elvira, el cartero, el farmacéutico, el alcalde, las dos hermanas, hasta llegar a once con Tomás incluido, que no está en la fila porque es de la casa. Y te salen doce. Empiezas por el otro lado, por si el error está en la canción, y te salen otra vez doce.",
+     "en": "You count them to pass the time. You've counted them so often that by now you sing it, Doña Elvira, the mailman, the pharmacist, the mayor, the two sisters, all the way to eleven with Tomás included, who isn't in the line because he works here. And you get twelve. You start from the other end, in case the mistake is in the song, and you get twelve again.",
+     "es_voz": "Los cuentas para entretenerte. Los has contado tantas veces que ya lo haces cantando, doña Elvira, el cartero, el farmacéutico, el alcalde, las dos hermanas, hasta llegar a once con Tomás incluido, que no está en la fila porque es de la casa. Y te salen doce. Empiezas por el otro lado, por si el error está en la canción, y te salen otra vez doce.",
+     "en_voz": "You count them to pass the time. You've counted them so often that by now you sing it, Donya Elvira, the mailman, the pharmacist, the mayor, the two sisters, all the way to eleven with Tomas included, who isn't in the line because he works here. And you get twelve. You start from the other end, in case the mistake is in the song, and you get twelve again."
+    },
+    {
+     "n": 51,
+     "marca": "p2",
+     "es": "La última es pequeña. Lleva un abrigo de mayor que le llega a los pies, un gorro rojo hundido hasta los ojos y una bufanda blanca de escarcha, y está con los brazos pegados al cuerpo y la cabeza un poco caída, igual que todos los demás. No la reconoces, aunque con ese gorro no reconocerías ni a tu madre. Ayer no estaba. Repasas si ayer encendiste el horno, y no, así que por ahí no ha podido llegar andando nadie que esté muerto.",
+     "en": "The last one is small. She's wearing a grown-up's coat that comes down to her feet, a red hat pulled down over her eyes and a scarf white with frost, and she's standing with her arms against her sides and her head drooping a little, just like all the others. You don't recognize her, although in that hat you wouldn't recognize your own mother. Yesterday she wasn't there. You think back on whether you lit the oven yesterday, and you didn't, so nobody who's dead can have come walking up that way.",
+     "es_voz": "La última es pequeña. Lleva un abrigo de mayor que le llega a los pies, un gorro rojo hundido hasta los ojos y una bufanda blanca de escarcha, y está con los brazos pegados al cuerpo y la cabeza un poco caída, igual que todos los demás. No la reconoces, aunque con ese gorro no reconocerías ni a tu madre. Ayer no estaba. Repasas si ayer encendiste el horno, y no, así que por ahí no ha podido llegar andando nadie que esté muerto.",
+     "en_voz": "The last one is small. She's wearing a grown-up's coat that comes down to her feet, a red hat pulled down over her eyes and a scarf white with frost, and she's standing with her arms against her sides and her head drooping a little, just like all the others. You don't recognize her, although in that hat you wouldn't recognize your own mother. Yesterday she wasn't there. You think back on whether you lit the oven yesterday, and you didn't, so nobody who's dead can have come walking up that way."
+    },
+    {
+     "n": 52,
+     "marca": "p3",
+     "es": "Acercas la silla. Pones una mano a cada lado de los ojos para quitar el reflejo, y te dedicas a mirarla sin parpadear, que es un trabajo pesadísimo. No se mueve en diez minutos ni se mueve en veinte. Empiezas a pensar que la contaste mal todos estos días, como al alcalde, y que lo del frío te está afectando a la cabeza, que es justo lo que dice el médico de la radio que pasa.",
+     "en": "You pull up the chair. You put a hand on each side of your eyes to block the glare, and you devote yourself to watching her without blinking, which is extremely hard work. She doesn't move in ten minutes and she doesn't move in twenty. You start to think that you'd miscounted all these days, the same as with the mayor, and that the cold is getting to your head, which is exactly what the doctor on the radio says will happen.",
+     "es_voz": "Acercas la silla. Pones una mano a cada lado de los ojos para quitar el reflejo, y te dedicas a mirarla sin parpadear, que es un trabajo pesadísimo. No se mueve en diez minutos ni se mueve en veinte. Empiezas a pensar que la contaste mal todos estos días, como al alcalde, y que lo del frío te está afectando a la cabeza, que es justo lo que dice el médico de la radio que pasa.",
+     "en_voz": "You pull up the chair. You put a hand on each side of your eyes to block the glare, and you devote yourself to watching her without blinking, which is extremely hard work. She doesn't move in ten minutes and she doesn't move in twenty. You start to think that you'd miscounted all these days, the same as with the mayor, and that the cold is getting to your head, which is exactly what the doctor on the radio says will happen.",
+     "pausa": 0.9
+    },
+    {
+     "n": 53,
+     "marca": "p4",
+     "es": "El sol sale entre dos tejados y le da a la fila de lado, y la escarcha se pone a brillar en todos los abrigos a la vez. Y entonces lo ves. Delante de la bufanda, a contraluz, aparece una nubecita blanca, muy pequeña, que se deshace enseguida. Al cabo de un momento aparece otra. Miras a doña Elvira, y al cartero, y a las hermanas, y delante de ellos el aire está limpio, porque los muertos no echan vaho.",
+     "en": "The sun comes up between two roofs and hits the line from the side, and the frost starts to shine on all the coats at once. And then you see it. In front of the scarf, against the light, a little white cloud appears, a very small one, and it's gone right away. A moment later there's another one. You look at Doña Elvira, and at the mailman, and at the sisters, and the air in front of them is clear, because the dead don't fog the air.",
+     "es_voz": "El sol sale entre dos tejados y le da a la fila de lado, y la escarcha se pone a brillar en todos los abrigos a la vez. Y entonces lo ves. Delante de la bufanda, a contraluz, aparece una nubecita blanca, muy pequeña, que se deshace enseguida. Al cabo de un momento aparece otra. Miras a doña Elvira, y al cartero, y a las hermanas, y delante de ellos el aire está limpio, porque los muertos no echan vaho.",
+     "en_voz": "The sun comes up between two roofs and hits the line from the side, and the frost starts to shine on all the coats at once. And then you see it. In front of the scarf, against the light, a little white cloud appears, a very small one, and it's gone right away. A moment later there's another one. You look at Donya Elvira, and at the mailman, and at the sisters, and the air in front of them is clear, because the dead don't fog the air."
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 11: Vera",
+    "en": "Day 11: Vera"
+   },
+   "entrada": 2.3,
+   "salida": 1.0,
+   "frases": [
+    {
+     "n": 54,
+     "marca": "p0",
+     "es": "No puedes salir de día, porque está toda la plaza por medio y no sabes cuánto aguantan quietos con un poco de sol. Lo que haces es esperar a la noche, sentarte junto a la ventanilla con un pan debajo del abrigo y beber tanto café que te tiemblan hasta los periódicos. A las tres y media se oye un crujido de nieve, luego nada durante un rato, y luego otro crujido más cerca. Y alguien da dos golpecitos en la madera, con los nudillos, como quien viene a una hora en la que ya sabe que está abierto.",
+     "en": "You can't go out by day, because the whole square is in the way and you don't know how long they'll stay still with a bit of sun on them. What you do is wait for night, sit down next to the little window with a loaf under your coat, and drink so much coffee that even your newspapers are shaking. At half past three there's a crunch of snow, then nothing for a while, and then another crunch, closer. And somebody taps twice on the wood, with their knuckles, like a person who already knows you're open at that hour.",
+     "es_voz": "No puedes salir de día, porque está toda la plaza por medio y no sabes cuánto aguantan quietos con un poco de sol. Lo que haces es esperar a la noche, sentarte junto a la ventanilla con un pan debajo del abrigo y beber tanto café que te tiemblan hasta los periódicos. A las tres y media se oye un crujido de nieve, luego nada durante un rato, y luego otro crujido más cerca. Y alguien da dos golpecitos en la madera, con los nudillos, como quien viene a una hora en la que ya sabe que está abierto.",
+     "en_voz": "You can't go out by day, because the whole square is in the way and you don't know how long they'll stay still with a bit of sun on them. What you do is wait for night, sit down next to the little window with a loaf under your coat, and drink so much coffee that even your newspapers are shaking. At half past three there's a crunch of snow, then nothing for a while, and then another crunch, closer. And somebody taps twice on the wood, with their knuckles, like a person who already knows you're open at that hour.",
+     "pausa": 1.6
+    },
+    {
+     "n": 55,
+     "marca": "p1",
+     "es": "Abres. Al otro lado hay un gorro rojo, y debajo dos ojos que se te quedan mirando con una desconfianza tremenda. «Tú eres el de día», dice. Le contestas que sí, que supones que sí, y ella mira por encima de tu hombro, como buscando al encargado. «El de noche no habla», te explica, «pero me da el pan más tostado».",
+     "en": "You open it. On the other side there's a red hat, and under it two eyes that stare at you with tremendous suspicion. “You're the day one,” she says. You tell her that yes, you suppose you are, and she looks over your shoulder, as if she wanted to speak to the manager. “The night one doesn't talk,” she explains, “but he gives me the toastiest loaf.”",
+     "es_voz": "Abres. Al otro lado hay un gorro rojo, y debajo dos ojos que se te quedan mirando con una desconfianza tremenda. Tú eres el de día, dice. Le contestas que sí, que supones que sí, y ella mira por encima de tu hombro, como buscando al encargado. El de noche no habla, te explica, pero me da el pan más tostado.",
+     "en_voz": "You open it. On the other side there's a red hat, and under it two eyes that stare at you with tremendous suspicion. You're the day one, she says. You tell her that yes, you suppose you are, and she looks over your shoulder, as if she wanted to speak to the manager. The night one doesn't talk, she explains, but he gives me the toastiest loaf."
+    },
+    {
+     "n": 56,
+     "marca": "p2",
+     "es": "Se llama Vera, igual que el final de la palabra primavera, y tiene nueve años. Vive en el campanario desde la mañana de la fila, porque subió a tocar la campana para avisar a todo el mundo y cuando terminó ya no quedaba nadie a quien avisar. Las monedas las saca de la fuente, picando el hielo con un martillo, y si oye algo raro por el camino se pone la última de la fila y no se mueve hasta que se le pasa el miedo.",
+     "en": "Her name is Vera, like the end of the word primavera, which is Spanish for spring, and she's nine years old. She's been living in the bell tower since the morning of the line, because she went up to ring the bell and warn everybody, and by the time she finished there was nobody left to warn. She gets the coins out of the fountain, chipping at the ice with a hammer, and if she hears anything strange on the way she stands at the end of the line and doesn't move until she stops being scared.",
+     "es_voz": "Se llama Vera, igual que el final de la palabra primavera, y tiene nueve años. Vive en el campanario desde la mañana de la fila, porque subió a tocar la campana para avisar a todo el mundo y cuando terminó ya no quedaba nadie a quien avisar. Las monedas las saca de la fuente, picando el hielo con un martillo, y si oye algo raro por el camino se pone la última de la fila y no se mueve hasta que se le pasa el miedo.",
+     "en_voz": "Her name is Vera, like the end of the word primavera, which is Spanish for spring, and she's nine years old. She's been living in the bell tower since the morning of the line, because she went up to ring the bell and warn everybody, and by the time she finished there was nobody left to warn. She gets the coins out of the fountain, chipping at the ice with a hammer, and if she hears anything strange on the way she stands at the end of the line and doesn't move until she stops being scared."
+    },
+    {
+     "n": 57,
+     "marca": "p3",
+     "es": "Todo eso te lo cuenta sin que se lo preguntes, muy rápido, y a mitad de una frase deja de mover la boca, porque los labios ya no la obedecen.",
+     "en": "She tells you all this without being asked, very fast, and halfway through a sentence her mouth stops moving, because her lips won't do what she tells them anymore.",
+     "es_voz": "Todo eso te lo cuenta sin que se lo preguntes, muy rápido, y a mitad de una frase deja de mover la boca, porque los labios ya no la obedecen.",
+     "en_voz": "She tells you all this without being asked, very fast, and halfway through a sentence her mouth stops moving, because her lips won't do what she tells them anymore."
+    },
+    {
+     "n": 58,
+     "marca": "p4",
+     "es": "Le das las dos vueltas a la llave y abres la puerta entera, por primera vez en diez días, con doña Elvira tan cerca que le rozas la manga. Agarras a la niña por el abrigo y la metes dentro. No pesa nada. Tiene los dedos blancos y duros como velas, y cuando le preguntas si le duelen te dice que ya no, y eso es lo peor que podía decirte.",
+     "en": "You give the key its two turns and open the door all the way, for the first time in ten days, with Doña Elvira so close that you brush against her sleeve. You grab the girl by the coat and pull her inside. She weighs nothing. Her fingers are as white and hard as candles, and when you ask her if they hurt she says not anymore, and that's the worst thing she could have told you.",
+     "es_voz": "Le das las dos vueltas a la llave y abres la puerta entera, por primera vez en diez días, con doña Elvira tan cerca que le rozas la manga. Agarras a la niña por el abrigo y la metes dentro. No pesa nada. Tiene los dedos blancos y duros como velas, y cuando le preguntas si le duelen te dice que ya no, y eso es lo peor que podía decirte.",
+     "en_voz": "You give the key its two turns and open the door all the way, for the first time in ten days, with Donya Elvira so close that you brush against her sleeve. You grab the girl by the coat and pull her inside. She weighs nothing. Her fingers are as white and hard as candles, and when you ask her if they hurt she says not anymore, and that's the worst thing she could have told you."
+    },
+    {
+     "n": 59,
+     "marca": "p5",
+     "es": "Le hace falta calor, mucho y durante horas. Miras el horno, miras a la pared donde pone lo que hace el calor, y te subes la manga. La raya está a cuatro dedos del hombro. Tardas en decidirte lo que tarda en prenderse un fósforo. Metes seis atados, la envuelves en todo lo que encuentras y la sientas delante, y le explicas que tú vas a estar en la bodega, que no es por ella, y que si oye gotear fuera tiene que llamarte.",
+     "en": "She needs heat, a lot of it, for hours. You look at the oven, you look at the wall where it says what heat does, and you push up your sleeve. The line is four fingers from your shoulder. You take as long to decide as it takes to strike a match. You put in six bundles, wrap her in everything you can find and sit her down in front of it, and you explain that you'll be in the cellar, that it's nothing to do with her, and that if she hears dripping outside she has to call you.",
+     "es_voz": "Le hace falta calor, mucho y durante horas. Miras el horno, miras a la pared donde pone lo que hace el calor, y te subes la manga. La raya está a cuatro dedos del hombro. Tardas en decidirte lo que tarda en prenderse un fósforo. Metes seis atados, la envuelves en todo lo que encuentras y la sientas delante, y le explicas que tú vas a estar en la bodega, que no es por ella, y que si oye gotear fuera tiene que llamarte.",
+     "en_voz": "She needs heat, a lot of it, for hours. You look at the oven, you look at the wall where it says what heat does, and you push up your sleeve. The line is four fingers from your shoulder. You take as long to decide as it takes to strike a match. You put in six bundles, wrap her in everything you can find and sit her down in front of it, and you explain that you'll be in the cellar, that it's nothing to do with her, and that if she hears dripping outside she has to call you."
+    },
+    {
+     "n": 60,
+     "marca": "p6",
+     "es": "Desde abajo oyes cómo cruje la leña, y al cabo de una hora la oyes llorar, porque los dedos cuando vuelven duelen muchísimo. Te sientas en el último escalón, en lo más oscuro, con la espalda contra la piedra helada. Aunque estás lejos, el calor baja por la escalera, despacio y con olor a pino, y notas en el brazo cómo algo se despereza.",
+     "en": "From down there you hear the wood crackling, and after an hour you hear her crying, because fingers hurt terribly when they come back. You sit down on the last step, where it's darkest, with your back against the frozen stone. Even though you're a long way off, the heat comes down the stairs, slowly and smelling of pine, and in your arm you can feel something stretch.",
+     "es_voz": "Desde abajo oyes cómo cruje la leña, y al cabo de una hora la oyes llorar, porque los dedos cuando vuelven duelen muchísimo. Te sientas en el último escalón, en lo más oscuro, con la espalda contra la piedra helada. Aunque estás lejos, el calor baja por la escalera, despacio y con olor a pino, y notas en el brazo cómo algo se despereza.",
+     "en_voz": "From down there you hear the wood crackling, and after an hour you hear her crying, because fingers hurt terribly when they come back. You sit down on the last step, where it's darkest, with your back against the frozen stone. Even though you're a long way off, the heat comes down the stairs, slowly and smelling of pine, and in your arm you can feel something stretch."
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 13: Dos temperaturas",
+    "en": "Day 13: Two Temperatures"
+   },
+   "entrada": 2.3,
+   "salida": 1.0,
+   "frases": [
+    {
+     "n": 61,
+     "marca": "p0",
+     "es": "Encuentran la manera, porque no hay otra. Ella vive arriba y tú vives abajo, y la puerta de la bodega hace de frontera. Vera duerme dentro del horno cuando se ha quedado tibio, con la boca abierta y el gorro puesto, porque los ladrillos guardan el calor un día entero y no hace falta encenderlo mientras está ella. Lo llama su cueva. Tú duermes al pie de la escalera con los nabos, que tampoco dan conversación.",
+     "en": "You find a way, because there has to be one. She lives upstairs and you live downstairs, and the cellar door is the border. Vera sleeps inside the oven when it's down to lukewarm, with the door open and her hat on, because the bricks hold their heat a whole day and there's no need to light it while she's in there. She calls it her cave. You sleep at the foot of the stairs with the turnips, who aren't great talkers either.",
+     "es_voz": "Encuentran la manera, porque no hay otra. Ella vive arriba y tú vives abajo, y la puerta de la bodega hace de frontera. Vera duerme dentro del horno cuando se ha quedado tibio, con la boca abierta y el gorro puesto, porque los ladrillos guardan el calor un día entero y no hace falta encenderlo mientras está ella. Lo llama su cueva. Tú duermes al pie de la escalera con los nabos, que tampoco dan conversación.",
+     "en_voz": "You find a way, because there has to be one. She lives upstairs and you live downstairs, and the cellar door is the border. Vera sleeps inside the oven when it's down to lukewarm, with the door open and her hat on, because the bricks hold their heat a whole day and there's no need to light it while she's in there. She calls it her cave. You sleep at the foot of the stairs with the turnips, who aren't great talkers either."
+    },
+    {
+     "n": 62,
+     "marca": "p1",
+     "es": "Hablan a través de la puerta. Le enseñas a alimentar a la abuela, a notar con la mano cuándo una masa está lista, y a escuchar el pan, que cuando está bien hecho suena a hueco si le das unos golpecitos por debajo. Ella te cuenta lo que ve por el cristal, porque a ti ya no te conviene subir de día.",
+     "en": "You talk through the door. You teach her to feed Grandma, to tell with her hand when a dough is ready, and to listen to the bread, which sounds hollow when it's done right if you give it a few taps on the bottom. She tells you what she sees through the glass, because it's no longer a good idea for you to come up by day.",
+     "es_voz": "Hablan a través de la puerta. Le enseñas a alimentar a la abuela, a notar con la mano cuándo una masa está lista, y a escuchar el pan, que cuando está bien hecho suena a hueco si le das unos golpecitos por debajo. Ella te cuenta lo que ve por el cristal, porque a ti ya no te conviene subir de día.",
+     "en_voz": "You talk through the door. You teach her to feed Grandma, to tell with her hand when a doe is ready, and to listen to the bread, which sounds hollow when it's done right if you give it a few taps on the bottom. She tells you what she sees through the glass, because it's no longer a good idea for you to come up by day."
+    },
+    {
+     "n": 63,
+     "marca": "p2",
+     "es": "Una mañana te informa de que el alcalde va el segundo, y de que la fila ya no son once. Hay diecinueve. Los nuevos vienen de un autobús que se quedó parado en la curva de la entrada, y avanzan unos metros cada mediodía, cuando les da el sol, hasta que se ponen los últimos y se quedan tiesos. Le preguntas si está segura, y te contesta muy digna que en su clase la que pasaba lista era ella.",
+     "en": "One morning she informs you that the mayor is in second place, and that the line isn't eleven anymore. There are nineteen. The new ones come from a bus that got stuck at the bend coming into town, and they move up a few yards every noon, when the sun hits them, until they get to the end of the line and go stiff. You ask her if she's sure, and she answers with great dignity that in her class she was the one who took attendance.",
+     "es_voz": "Una mañana te informa de que el alcalde va el segundo, y de que la fila ya no son once. Hay diecinueve. Los nuevos vienen de un autobús que se quedó parado en la curva de la entrada, y avanzan unos metros cada mediodía, cuando les da el sol, hasta que se ponen los últimos y se quedan tiesos. Le preguntas si está segura, y te contesta muy digna que en su clase la que pasaba lista era ella.",
+     "en_voz": "One morning she informs you that the mayor is in second place, and that the line isn't eleven anymore. There are nineteen. The new ones come from a bus that got stuck at the bend coming into town, and they move up a few yards every noon, when the sun hits them, until they get to the end of the line and go stiff. You ask her if she's sure, and she answers with great dignity that in her class she was the one who took attendance."
+    },
+    {
+     "n": 64,
+     "marca": "p3",
+     "es": "Una noche te habla del otro. Dice que las primeras veces le dio miedo, porque anda despacio y tiene los ojos como si estuviera leyendo algo muy lejos. Pero abrió la ventanilla, envolvió el pan en papel, dobló las puntas y se lo dio, y se quedó esperando con la mano extendida. Ella no tenía dinero y se fue corriendo. A la noche siguiente llevó una moneda, y él la mordió un poco para ver si era buena. «Creo que no sabe hacer otra cosa», dice Vera, «pero esa la hace muy bien».",
+     "en": "One night she tells you about the other one. She says the first few times he scared her, because he walks slowly and his eyes look as if he were reading something very far away. But he opened the little window, wrapped the bread in paper, folded the corners and gave it to her, and then stood waiting with his hand out. She had no money and she ran. The next night she brought a coin, and he bit it a little to see if it was good. “I don't think he knows how to do anything else,” says Vera, “but he does that really well.”",
+     "es_voz": "Una noche te habla del otro. Dice que las primeras veces le dio miedo, porque anda despacio y tiene los ojos como si estuviera leyendo algo muy lejos. Pero abrió la ventanilla, envolvió el pan en papel, dobló las puntas y se lo dio, y se quedó esperando con la mano extendida. Ella no tenía dinero y se fue corriendo. A la noche siguiente llevó una moneda, y él la mordió un poco para ver si era buena. Creo que no sabe hacer otra cosa, dice Vera, pero esa la hace muy bien.",
+     "en_voz": "One night she tells you about the other one. She says the first few times he scared her, because he walks slowly and his eyes look as if he were reading something very far away. But he opened the little window, wrapped the bread in paper, folded the corners and gave it to her, and then stood waiting with his hand out. She had no money and she ran. The next night she brought a coin, and he bit it a little to see if it was good. I don't think he knows how to do anything else, says Vera, but he does that really well."
+    },
+    {
+     "n": 65,
+     "marca": "p4",
+     "es": "Te quedas callado al otro lado de la puerta. Llevas cuarenta años levantándote a las cuatro para que haya pan a las seis, y ahora resulta que cuando te lo quitan todo, cuando se te va el nombre y el pueblo y la cara de la gente, lo que queda en el fondo es eso. Has tenido peores noticias.",
+     "en": "You don't say anything, on your side of the door. You've spent forty years getting up at four so there'd be bread at six, and now it turns out that when they take everything away from you, when your name goes and the town goes and people's faces go, what's left at the bottom is that. You've had worse news.",
+     "es_voz": "Te quedas callado al otro lado de la puerta. Llevas cuarenta años levantándote a las cuatro para que haya pan a las seis, y ahora resulta que cuando te lo quitan todo, cuando se te va el nombre y el pueblo y la cara de la gente, lo que queda en el fondo es eso. Has tenido peores noticias.",
+     "en_voz": "You don't say anything, on your side of the door. You've spent forty years getting up at four so there'd be bread at six, and now it turns out that when they take everything away from you, when your name goes and the town goes and people's faces go, what's left at the bottom is that. You've had worse news."
+    },
+    {
+     "n": 66,
+     "marca": "p5",
+     "es": "Lo malo es la leña. Con un fuego diario se van dos atados al día, y no puedes ponerla a cuatro grados, porque ella no lleva nada dentro que se beneficie del frío. Quedan veinte. Lo apuntas en la libreta, y te das cuenta de que el número te ha salido grande y torcido. Lo borras y lo escribes otra vez con cuidado, y te sale igual. Es la una de la tarde, y estás completamente despierto.",
+     "en": "The bad part is the firewood. A fire a day uses up two bundles, and you can't keep her at forty degrees, because she isn't carrying anything inside her that the cold would do any good to. There are twenty left. You write it down in the notebook, and you notice that the number has come out big and crooked. You erase it and write it again, carefully, and it comes out the same. It's one in the afternoon, and you're wide awake.",
+     "es_voz": "Lo malo es la leña. Con un fuego diario se van dos atados al día, y no puedes ponerla a cuatro grados, porque ella no lleva nada dentro que se beneficie del frío. Quedan veinte. Lo apuntas en la libreta, y te das cuenta de que el número te ha salido grande y torcido. Lo borras y lo escribes otra vez con cuidado, y te sale igual. Es la una de la tarde, y estás completamente despierto.",
+     "en_voz": "The bad part is the firewood. A fire a day uses up two bundles, and you can't keep her at forty degrees, because she isn't carrying anything inside her that the cold would do any good to. There are twenty left. You write it down in the notebook, and you notice that the number has come out big and crooked. You erase it and write it again, carefully, and it comes out the same. It's one in the afternoon, and you're wide awake."
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 15: El alcalde se cuela",
+    "en": "Day 15: The Mayor Cuts the Line"
+   },
+   "entrada": 2.3,
+   "salida": 1.0,
+   "frases": [
+    {
+     "n": 67,
+     "marca": "p0",
+     "es": "El estruendo te saca del sueño a mediodía. Es cristal, mucho cristal, y detrás viene la voz de Vera, que grita tu nombre una sola vez y luego se calla, y eso te asusta más que el cristal. Subes la escalera de dos en dos, con los periódicos crujiendo, y al abrir la puerta de la bodega te golpea una bofetada de sol. Le ha dado toda la mañana al escaparate, y el alcalde, que llevaba quince días buscando la manera, por fin ha encontrado una.",
+     "en": "The crash drags you out of your sleep at noon. It's glass, a lot of glass, and right behind it comes Vera's voice, shouting your name just once and then going quiet, and that scares you more than the glass. You take the stairs two at a time, newspapers rustling, and when you open the cellar door the sun slaps you in the face. It's been on the shop window all morning, and the mayor, who has spent fifteen days looking for a way in, has finally found one.",
+     "es_voz": "El estruendo te saca del sueño a mediodía. Es cristal, mucho cristal, y detrás viene la voz de Vera, que grita tu nombre una sola vez y luego se calla, y eso te asusta más que el cristal. Subes la escalera de dos en dos, con los periódicos crujiendo, y al abrir la puerta de la bodega te golpea una bofetada de sol. Le ha dado toda la mañana al escaparate, y el alcalde, que llevaba quince días buscando la manera, por fin ha encontrado una.",
+     "en_voz": "The crash drags you out of your sleep at noon. It's glass, a lot of glass, and right behind it comes Vera's voice, shouting your name just once and then going quiet, and that scares you more than the glass. You take the stairs two at a time, newspapers rustling, and when you open the cellar door the sun slaps you in the face. It's been on the shop window all morning, and the mayor, who has spent fifteen days looking for a way in, has finally found one.",
+     "pausa": 0.7
+    },
+    {
+     "n": 68,
+     "marca": "p1",
+     "es": "Está de pie en medio de la tienda, con un trozo de marco colgado del hombro. Se mueve como quien camina por dentro del agua, despacio y sin parar, y va hacia el horno. La puerta de hierro está entornada, y por la rendija asoma un gorro rojo. Vera está haciendo lo que mejor sabe hacer, que es quedarse quieta, pero ahí dentro hace calorcito y él lo está notando en la cara.",
+     "en": "He's standing in the middle of the shop with a piece of the window frame hanging off his shoulder. He moves like a man walking underwater, slowly and without stopping, and he's heading for the oven. The iron door is ajar, and through the gap you can see a red hat. Vera is doing what she does best, which is staying still, but it's nice and warm in there and he can feel it on his face.",
+     "es_voz": "Está de pie en medio de la tienda, con un trozo de marco colgado del hombro. Se mueve como quien camina por dentro del agua, despacio y sin parar, y va hacia el horno. La puerta de hierro está entornada, y por la rendija asoma un gorro rojo. Vera está haciendo lo que mejor sabe hacer, que es quedarse quieta, pero ahí dentro hace calorcito y él lo está notando en la cara.",
+     "en_voz": "He's standing in the middle of the shop with a piece of the window frame hanging off his shoulder. He moves like a man walking underwater, slowly and without stopping, and he's heading for the oven. The iron door is ajar, and through the gap you can see a red hat. Vera is doing what she does best, which is staying still, but it's nice and warm in there and he can feel it on his face."
+    },
+    {
+     "n": 69,
+     "marca": "p2",
+     "es": "Buscas la pala con la mano y la pala no está, porque está a tres metros, justo detrás de él. Entonces haces lo mismo que habrías hecho cualquier sábado. Le dices, con la voz de despachar, que la fila empieza ahí fuera, que aquí no se cuela nadie, ni siquiera él. El alcalde se para. Gira la cabeza primero y el cuerpo después, y te mira con esos ojos de leer a lo lejos, y viene hacia ti.",
+     "en": "You reach for the peel and the peel isn't there, because it's ten feet away, right behind him. So you do what you would have done on any Saturday. You tell him, in your counter voice, that the line starts out there, that nobody cuts in here, not even him. The mayor stops. He turns his head first and then his body, looks at you with those faraway reading eyes, and comes toward you.",
+     "es_voz": "Buscas la pala con la mano y la pala no está, porque está a tres metros, justo detrás de él. Entonces haces lo mismo que habrías hecho cualquier sábado. Le dices, con la voz de despachar, que la fila empieza ahí fuera, que aquí no se cuela nadie, ni siquiera él. El alcalde se para. Gira la cabeza primero y el cuerpo después, y te mira con esos ojos de leer a lo lejos, y viene hacia ti.",
+     "en_voz": "You reach for the peel and the peel isn't there, because it's ten feet away, right behind him. So you do what you would have done on any Saturday. You tell him, in your counter voice, that the line starts out there, that nobody cuts in here, not even him. The mayor stops. He turns his head first and then his body, looks at you with those faraway reading eyes, and comes toward you."
+    },
+    {
+     "n": 70,
+     "marca": "p3",
+     "es": "Vas bajando la escalera de espaldas, un escalón cada vez, con un panecillo en la mano para que no pierda el interés. Él baja detrás. Te alcanza la manga en el quinto escalón, y te la suelta, y en el séptimo te agarra del cuello de la camisa y ya no te suelta, y notas sus dedos, que están húmedos y tibios. Tienes la espalda contra la pared del fondo, y ya no hay más bodega.",
+     "en": "You go down the stairs backward, one step at a time, with a roll in your hand so he doesn't lose interest. He comes down after you. He gets hold of your sleeve on the fifth step, and lets it go, and on the seventh he grabs you by the collar and doesn't let go again, and you can feel his fingers, which are damp and lukewarm. Your back is against the far wall, and there's no more cellar.",
+     "es_voz": "Vas bajando la escalera de espaldas, un escalón cada vez, con un panecillo en la mano para que no pierda el interés. Él baja detrás. Te alcanza la manga en el quinto escalón, y te la suelta, y en el séptimo te agarra del cuello de la camisa y ya no te suelta, y notas sus dedos, que están húmedos y tibios. Tienes la espalda contra la pared del fondo, y ya no hay más bodega.",
+     "en_voz": "You go down the stairs backward, one step at a time, with a roll in your hand so he doesn't lose interest. He comes down after you. He gets hold of your sleeve on the fifth step, and lets it go, and on the seventh he grabs you by the collar and doesn't let go again, and you can feel his fingers, which are damp and lukewarm. Your back is against the far wall, and there's no more cellar."
+    },
+    {
+     "n": 71,
+     "marca": "p4",
+     "es": "Encima de tu cabeza está la trampilla por donde bajaban los sacos desde la calle. Levantas la mano a ciegas, encuentras el cerrojo y tiras, y a los dos les cae encima el aire de fuera, a veinte bajo cero, como un cubo de agua. Te quedas muy quieto, con su cara a un palmo, contando como contabas aquellas gotas.",
+     "en": "Above your head is the hatch where they used to lower the sacks from the street. You put your hand up blindly, find the bolt and pull, and the outside air comes down on both of you, at five below zero, like a bucket of water. You keep very still, with his face a few inches away, counting the way you counted those drops.",
+     "es_voz": "Encima de tu cabeza está la trampilla por donde bajaban los sacos desde la calle. Levantas la mano a ciegas, encuentras el cerrojo y tiras, y a los dos les cae encima el aire de fuera, a veinte bajo cero, como un cubo de agua. Te quedas muy quieto, con su cara a un palmo, contando como contabas aquellas gotas.",
+     "en_voz": "Above your head is the hatch where they used to lower the sacks from the street. You put your hand up blindly, find the bolt and pull, and the outside air comes down on both of you, at five below zero, like a bucket of water. You keep very still, with his face a few inches away, counting the way you counted those drops.",
+     "pausa": 1.6
+    },
+    {
+     "n": 72,
+     "marca": "p5",
+     "es": "Los dedos se van poniendo duros uno por uno. Cuando vuelves a respirar, tienes delante una estatua con banda de alcalde que te sujeta por el cuello, y tardas media hora en salirte de la camisa.",
+     "en": "His fingers go hard one by one. When you start breathing again, you have in front of you a statue in a mayor's sash holding you by the neck, and it takes you half an hour to climb out of the shirt.",
+     "es_voz": "Los dedos se van poniendo duros uno por uno. Cuando vuelves a respirar, tienes delante una estatua con banda de alcalde que te sujeta por el cuello, y tardas media hora en salirte de la camisa.",
+     "en_voz": "His fingers go hard one by one. When you start breathing again, you have in front of you a statue in a mayor's sash holding you by the neck, and it takes you half an hour to climb out of the shirt.",
+     "pausa": 0.8
+    },
+    {
+     "n": 73,
+     "marca": "p6",
+     "es": "No hay manera de subirlo ni sitio donde ponerlo, de modo que se queda, y la trampilla se queda abierta un palmo encima de él para que no se le ocurra otra cosa. Desde hoy, media bodega es la calle. Vera asoma la cabeza por la puerta, blanca como la pared, y te pregunta si está muerto. Le contestas que igual que antes, pero que ahora vive contigo.",
+     "en": "There's no way to get him up the stairs and nowhere to put him, so he stays, and the hatch stays open a crack above him so he doesn't get any other ideas. As of today, half the cellar is outdoors. Vera puts her head around the door, as white as the wall, and asks you if he's dead. You tell her no more than before, but that now he lives with you.",
+     "es_voz": "No hay manera de subirlo ni sitio donde ponerlo, de modo que se queda, y la trampilla se queda abierta un palmo encima de él para que no se le ocurra otra cosa. Desde hoy, media bodega es la calle. Vera asoma la cabeza por la puerta, blanca como la pared, y te pregunta si está muerto. Le contestas que igual que antes, pero que ahora vive contigo.",
+     "en_voz": "There's no way to get him up the stairs and nowhere to put him, so he stays, and the hatch stays open a crack above him so he doesn't get any other ideas. As of today, half the cellar is outdoors. Vera puts her head around the door, as white as the wall, and asks you if he's dead. You tell her no more than before, but that now he lives with you."
+    },
+    {
+     "n": 74,
+     "marca": "p7",
+     "es": "Tapan el escaparate con las puertas del armario, tres atados de leña menos y un montón de clavos. Mientras martilleas miras por la última rendija, y fuera, donde esta mañana había diecinueve, cuentas treinta y cuatro. Todos tienen la cara vuelta hacia el ruido.",
+     "en": "You board up the shop window together with the doors of the wardrobe, three bundles of firewood and a pile of nails. While you're hammering you look out through the last gap, and outside, where this morning there were nineteen, you count thirty-four. All of them have their faces turned toward the noise.",
+     "es_voz": "Tapan el escaparate con las puertas del armario, tres atados de leña menos y un montón de clavos. Mientras martilleas miras por la última rendija, y fuera, donde esta mañana había diecinueve, cuentas treinta y cuatro. Todos tienen la cara vuelta hacia el ruido.",
+     "en_voz": "You board up the shop window together with the doors of the wardrobe, three bundles of firewood and a pile of nails. While you're hammering you look out through the last gap, and outside, where this morning there were nineteen, you count thirty-four. All of them have their faces turned toward the noise."
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 17: Los letreros",
+    "en": "Day 17: The Labels"
+   },
+   "entrada": 2.3,
+   "salida": 1.0,
+   "frases": [
+    {
+     "n": 75,
+     "marca": "p0",
+     "es": "Al principio son tonterías, y se las achacas al susto. Subes a buscar algo y no sabes qué, y eso le pasa a cualquiera. Luego un día quieres pedirle a Vera la cosa de meter el pan, esa cosa larga, de madera, y te quedas con la mano en el aire buscando la palabra como se busca una llave en un bolsillo que se ha roto. «La pala», dice ella desde el otro lado. Le das las gracias, y al cabo de un rato se la vuelves a preguntar.",
+     "en": "At first it's silly things, and you blame them on the scare. You go upstairs to get something and you don't know what, and that happens to everybody. Then one day you want to ask Vera for the thing you put the bread in with, that long thing, made of wood, and you're left with your hand in the air, feeling for the word the way you feel for a key in a pocket with a hole in it. “The peel,” she says from the other side. You thank her, and a little while later you ask her again.",
+     "es_voz": "Al principio son tonterías, y se las achacas al susto. Subes a buscar algo y no sabes qué, y eso le pasa a cualquiera. Luego un día quieres pedirle a Vera la cosa de meter el pan, esa cosa larga, de madera, y te quedas con la mano en el aire buscando la palabra como se busca una llave en un bolsillo que se ha roto. La pala, dice ella desde el otro lado. Le das las gracias, y al cabo de un rato se la vuelves a preguntar.",
+     "en_voz": "At first it's silly things, and you blame them on the scare. You go upstairs to get something and you don't know what, and that happens to everybody. Then one day you want to ask Vera for the thing you put the bread in with, that long thing, made of wood, and you're left with your hand in the air, feeling for the word the way you feel for a key in a pocket with a hole in it. The peel, she says from the other side. You thank her, and a little while later you ask her again."
+    },
+    {
+     "n": 76,
+     "marca": "p1",
+     "es": "Ella no hace ningún comentario. A la mañana siguiente la casa está llena de papelitos. En la pala pone «pala», en la mesa pone «mesa», y en el frasco de la masa madre pone «abuela, darle de comer». En el cristal de la puerta, a la altura de la mano que sigue apoyada por fuera, ha puesto «Tomás, once años, siempre puntual». Y encima de la puerta de la bodega, por dentro, donde solo lo lees tú, ha puesto tu nombre. Días después encontrarás otro en el bolsillo de la chaqueta, muy doblado, que dice «Vera».",
+     "en": "She doesn't comment. The next morning the house is full of little pieces of paper. On the peel it says “peel,” on the table it says “table,” and on the jar of starter it says “Grandma, feed her.” On the glass of the door, at the height of the hand that's still resting on the outside, she's put “Tomás, eleven years, always on time.” And above the cellar door, on the inside, where only you can read it, she's put your name. Days later you'll find another one in your jacket pocket, folded very small, that says “Vera.”",
+     "es_voz": "Ella no hace ningún comentario. A la mañana siguiente la casa está llena de papelitos. En la pala pone pala, en la mesa pone mesa, y en el frasco de la masa madre pone abuela, darle de comer. En el cristal de la puerta, a la altura de la mano que sigue apoyada por fuera, ha puesto Tomás, once años, siempre puntual. Y encima de la puerta de la bodega, por dentro, donde solo lo lees tú, ha puesto tu nombre. Días después encontrarás otro en el bolsillo de la chaqueta, muy doblado, que dice Vera.",
+     "en_voz": "She doesn't comment. The next morning the house is full of little pieces of paper. On the peel it says peel, on the table it says table, and on the jar of starter it says Grandma, feed her. On the glass of the door, at the height of the hand that's still resting on the outside, she's put Tomas, eleven years, always on time. And above the cellar door, on the inside, where only you can read it, she's put your name. Days later you'll find another one in your jacket pocket, folded very small, that says Vera."
+    },
+    {
+     "n": 77,
+     "marca": "p2",
+     "es": "También has dejado de tiritar. Lo comentas como una buena noticia, que ya no pasas frío, y Vera se queda muy callada y te pide que saques un brazo por la puerta. Te pone bajo la axila el termómetro de las masas, el de la punta de metal, y lo lee dos veces. Marca treinta y uno. Una persona tiene treinta y siete, y cuando baja de treinta y dos el cuerpo se rinde y deja de temblar, que es una cosa que ella sabe porque su madre era la enfermera. Es la primera vez que la menciona, y lo dice en pasado.",
+     "en": "You've also stopped shivering. You mention it as good news, that you're not cold anymore, and Vera goes very quiet and asks you to stick an arm out the door. She puts the dough thermometer in your armpit, the one with the metal tip, and reads it twice. It says eighty-eight. A person is ninety-eight, and below ninety the body gives up and stops shaking, which is something she knows because her mother was the nurse. It's the first time she's mentioned her, and she says it in the past tense.",
+     "es_voz": "También has dejado de tiritar. Lo comentas como una buena noticia, que ya no pasas frío, y Vera se queda muy callada y te pide que saques un brazo por la puerta. Te pone bajo la axila el termómetro de las masas, el de la punta de metal, y lo lee dos veces. Marca treinta y uno. Una persona tiene treinta y siete, y cuando baja de treinta y dos el cuerpo se rinde y deja de temblar, que es una cosa que ella sabe porque su madre era la enfermera. Es la primera vez que la menciona, y lo dice en pasado.",
+     "en_voz": "You've also stopped shivering. You mention it as good news, that you're not cold anymore, and Vera goes very quiet and asks you to stick an arm out the door. She puts the doe thermometer in your armpit, the one with the metal tip, and reads it twice. It says eighty-eight. A person is ninety-eight, and below ninety the body gives up and stops shaking, which is something she knows because her mother was the nurse. It's the first time she's mentioned her, and she says it in the past tense."
+    },
+    {
+     "n": 78,
+     "marca": "p3",
+     "es": "O sea que hay dos maneras de perderte, y estás justo en medio de las dos. Si te calientas, sube lo del brazo, y si te enfrías del todo te apagas tú, y se queda él solo atendiendo la ventanilla. Entre las dos queda un pasillo que cada día es un poco más estrecho, y llevas dos semanas andando por él a oscuras. Lo escribes en la libreta para no olvidarlo, y te cuesta tanto que tienes que parar a mitad.",
+     "en": "In other words, there are two ways of losing you, and you're right in between them. If you warm up, the thing in your arm climbs, and if you go completely cold it's you that goes out, and he's left alone to mind the window. Between the two there's a hallway that gets a little narrower every day, and you've been walking down it in the dark for two weeks. You write it in the notebook so you won't forget it, and it takes so much out of you that you have to stop halfway.",
+     "es_voz": "O sea que hay dos maneras de perderte, y estás justo en medio de las dos. Si te calientas, sube lo del brazo, y si te enfrías del todo te apagas tú, y se queda él solo atendiendo la ventanilla. Entre las dos queda un pasillo que cada día es un poco más estrecho, y llevas dos semanas andando por él a oscuras. Lo escribes en la libreta para no olvidarlo, y te cuesta tanto que tienes que parar a mitad.",
+     "en_voz": "In other words, there are two ways of losing you, and you're right in between them. If you warm up, the thing in your arm climbs, and if you go completely cold it's you that goes out, and he's left alone to mind the window. Between the two there's a hallway that gets a little narrower every day, and you've been walking down it in the dark for two weeks. You write it in the notebook so you won't forget it, and it takes so much out of you that you have to stop halfway."
+    },
+    {
+     "n": 79,
+     "marca": "p4",
+     "es": "Por la tarde Vera te lee tus propias páginas a través de la puerta, desde el principio, para que no se te escapen. Te ríes con lo del carámbano como si te lo contaran por primera vez. Cuando llega a la hoja de hoy se calla. Le preguntas qué pasa, y te dice que nada, que ahí hay dos letras distintas, y que las dos se están pidiendo perdón.",
+     "en": "In the afternoon Vera reads you your own pages through the door, from the beginning, so they don't get away from you. You laugh at the part about the icicle as if you were hearing it for the first time. When she gets to today's page she goes quiet. You ask her what's wrong, and she says nothing, just that there are two different handwritings there, and that they're apologizing to each other.",
+     "es_voz": "Por la tarde Vera te lee tus propias páginas a través de la puerta, desde el principio, para que no se te escapen. Te ríes con lo del carámbano como si te lo contaran por primera vez. Cuando llega a la hoja de hoy se calla. Le preguntas qué pasa, y te dice que nada, que ahí hay dos letras distintas, y que las dos se están pidiendo perdón.",
+     "en_voz": "In the afternoon Vera reads you your own pages through the door, from the beginning, so they don't get away from you. You laugh at the part about the icicle as if you were hearing it for the first time. When she gets to today's page she goes quiet. You ask her what's wrong, and she says nothing, just that there are two different handwritings there, and that they're apologizing to each other."
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 19: El palo del río",
+    "en": "Day 19: The Pole in the River"
+   },
+   "entrada": 2.3,
+   "salida": 1.6,
+   "frases": [
+    {
+     "n": 80,
+     "marca": "p0",
+     "es": "Es ella la que oye el agua. Sube corriendo, o baja, que a ti ya se te mezclan, y te cuenta que gotea el tejado sin que nadie haya encendido nada. Son las doce del día. En la fachada, el termómetro marca nueve bajo cero, cuando ayer a esta hora marcaba veinte, y sopla un viento blando que viene del sur y que huele a tierra mojada. Todavía faltan doce días para la primavera, según cien años de apuestas, y nadie le ha avisado a ella.",
+     "en": "She's the one who hears the water. She comes running up, or down, because by now you get them mixed up, and she tells you that the roof is dripping and nobody has lit anything. It's twelve noon. Out front the thermometer says fifteen degrees, when yesterday at this time it was five below, and there's a soft wind blowing from the south that smells of wet earth. Spring is still twelve days away, according to a hundred years of bets, and nobody has told spring.",
+     "es_voz": "Es ella la que oye el agua. Sube corriendo, o baja, que a ti ya se te mezclan, y te cuenta que gotea el tejado sin que nadie haya encendido nada. Son las doce del día. En la fachada, el termómetro marca nueve bajo cero, cuando ayer a esta hora marcaba veinte, y sopla un viento blando que viene del sur y que huele a tierra mojada. Todavía faltan doce días para la primavera, según cien años de apuestas, y nadie le ha avisado a ella.",
+     "en_voz": "She's the one who hears the water. She comes running up, or down, because by now you get them mixed up, and she tells you that the roof is dripping and nobody has lit anything. It's twelve noon. Out front the thermometer says fifteen degrees, when yesterday at this time it was five below, and there's a soft wind blowing from the south that smells of wet earth. Spring is still twelve days away, according to a hundred years of bets, and nobody has told spring."
+    },
+    {
+     "n": 81,
+     "marca": "p1",
+     "es": "Por la ventana de atrás se ve el palo del río. Hoy está torcido. No es mucho, lo que se tuerce uno para escuchar mejor, pero el cable que lo une al reloj de la iglesia, que siempre había colgado flojo, está tirante. Vera quiere saber qué pasa cuando se cae, y le explicas que se para el reloj, se reparte el dinero, y sale todo el mundo a la calle a celebrarlo. Mientras lo dices los dos están pensando en quiénes son todo el mundo.",
+     "en": "Through the back window you can see the pole in the river. Today it's leaning. Not much, about as much as you lean to hear somebody better, but the cable that ties it to the church clock, which had always hung slack, is tight. Vera wants to know what happens when it falls, and you explain that the clock stops, the money gets divided up, and everybody comes out into the street to celebrate. While you're saying it, both of you are thinking about who everybody is.",
+     "es_voz": "Por la ventana de atrás se ve el palo del río. Hoy está torcido. No es mucho, lo que se tuerce uno para escuchar mejor, pero el cable que lo une al reloj de la iglesia, que siempre había colgado flojo, está tirante. Vera quiere saber qué pasa cuando se cae, y le explicas que se para el reloj, se reparte el dinero, y sale todo el mundo a la calle a celebrarlo. Mientras lo dices los dos están pensando en quiénes son todo el mundo.",
+     "en_voz": "Through the back window you can see the pole in the river. Today it's leaning. Not much, about as much as you lean to hear somebody better, but the cable that ties it to the church clock, which had always hung slack, is tight. Vera wants to know what happens when it falls, and you explain that the clock stops, the money gets divided up, and everybody comes out into the street to celebrate. While you're saying it, both of you are thinking about who everybody is."
+    },
+    {
+     "n": 82,
+     "marca": "p2",
+     "es": "Subes al altillo a buscar la radio, que llevabas días sin poner para ahorrar pilas. Al cabo de mucho ruido aparece una voz. El deshielo viene con una semana de adelanto, y en el puerto de montaña, al otro lado del río, a nueve kilómetros de aquí, hay un puesto del ejército que recoge a la gente sana. Van a tener abierta la barrera hasta que se rompa el hielo. Cuando se rompa, el valle entero va a despertarse, y entonces cierran y no abren más.",
+     "en": "You go up to the loft to get the radio, which you hadn't turned on for days to save the batteries. After a lot of static a voice appears. The thaw is coming a week early, and up in the mountain pass, on the other side of the river, six miles from here, there's an army post that's taking in healthy people. They're going to keep the barrier open until the ice breaks. When it breaks, the whole valley is going to wake up, and then they close it and they don't open it again.",
+     "es_voz": "Subes al altillo a buscar la radio, que llevabas días sin poner para ahorrar pilas. Al cabo de mucho ruido aparece una voz. El deshielo viene con una semana de adelanto, y en el puerto de montaña, al otro lado del río, a nueve kilómetros de aquí, hay un puesto del ejército que recoge a la gente sana. Van a tener abierta la barrera hasta que se rompa el hielo. Cuando se rompa, el valle entero va a despertarse, y entonces cierran y no abren más.",
+     "en_voz": "You go up to the loft to get the radio, which you hadn't turned on for days to save the batteries. After a lot of static a voice appears. The thaw is coming a week early, and up in the mountain pass, on the other side of the river, six miles from here, there's an army post that's taking in healthy people. They're going to keep the barrier open until the ice breaks. When it breaks, the whole valley is going to wake up, and then they close it and they don't open it again."
+    },
+    {
+     "n": 83,
+     "marca": "p3",
+     "es": "Nueve kilómetros los has hecho muchas veces con el trineo del reparto. Pero son tres horas, a pie y contra el viento, y solo se puede salir a la hora más fría de la noche, cuando los de la fila están duros como piedras. Una niña de nueve años no aguanta tres horas a veinte bajo cero, y con el viento en contra no aguanta ni una. Si esperan a que haga menos frío para que lo aguante ella, entonces también lo aguantan ellos.",
+     "en": "You've done those six miles many times with the delivery sled. But it's three hours, on foot and into the wind, and you can only leave at the coldest hour of the night, when the ones in line are as hard as rocks. A nine-year-old girl can't take three hours at five below zero, and with the wind in her face she can't even take one. If you wait until it's less cold so that she can stand it, then so can they.",
+     "es_voz": "Nueve kilómetros los has hecho muchas veces con el trineo del reparto. Pero son tres horas, a pie y contra el viento, y solo se puede salir a la hora más fría de la noche, cuando los de la fila están duros como piedras. Una niña de nueve años no aguanta tres horas a veinte bajo cero, y con el viento en contra no aguanta ni una. Si esperan a que haga menos frío para que lo aguante ella, entonces también lo aguantan ellos.",
+     "en_voz": "You've done those six miles many times with the delivery sled. But it's three hours, on foot and into the wind, and you can only leave at the coldest hour of the night, when the ones in line are as hard as rocks. A nine-year-old girl can't take three hours at five below zero, and with the wind in her face she can't even take one. If you wait until it's less cold so that she can stand it, then so can they."
+    },
+    {
+     "n": 84,
+     "marca": "p4",
+     "es": "Desde la calle llega un roce, como el de mucha gente que cambia de postura a la vez. Van los dos hasta la puerta, tú detrás del mostrador y ella detrás de ti. La fila da ya la vuelta entera a la fuente y se pierde por la calle de abajo, y Vera deja de contar cuando pasa de cien.",
+     "en": "From the street comes a rustle, like a lot of people shifting their weight at once. You both go to the door, you behind the counter and she behind you. The line now goes all the way around the fountain and disappears down the lower street, and Vera stops counting when she gets past a hundred.",
+     "es_voz": "Desde la calle llega un roce, como el de mucha gente que cambia de postura a la vez. Van los dos hasta la puerta, tú detrás del mostrador y ella detrás de ti. La fila da ya la vuelta entera a la fuente y se pierde por la calle de abajo, y Vera deja de contar cuando pasa de cien.",
+     "en_voz": "From the street comes a rustle, like a lot of people shifting their weight at once. You both go to the door, you behind the counter and she behind you. The line now goes all the way around the fountain and disappears down the lower street, and Vera stops counting when she gets past a hundred.",
+     "pausa": 1.0
+    },
+    {
+     "n": 85,
+     "marca": "p5",
+     "es": "Hay un sol espléndido en toda la plaza, y doña Elvira, que lleva diecinueve días con la mano cerrada alrededor de un monedero, la está abriendo.",
+     "en": "There's glorious sunshine all over the square, and Doña Elvira, who has spent nineteen days with her hand closed around a coin purse, is opening it.",
+     "es_voz": "Hay un sol espléndido en toda la plaza, y doña Elvira, que lleva diecinueve días con la mano cerrada alrededor de un monedero, la está abriendo.",
+     "en_voz": "There's glorious sunshine all over the square, and Donya Elvira, who has spent nineteen days with her hand closed around a coin purse, is opening it."
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 22: La última hornada",
+    "en": "Day 22: The Last Batch"
+   },
+   "entrada": 2.3,
+   "salida": 1.0,
+   "frases": [
+    {
+     "n": 86,
+     "marca": "p0",
+     "es": "La idea la tienes tú, o la tiene el otro, porque te la encuentras escrita por la mañana y no sabrías decir de quién es la letra. Dice «ladrillos». La radio ha prometido para esta madrugada la última helada del año, y después ya no habrá más. Tu abuela contaba que de niña iba a misa en trineo con un ladrillo caliente en los pies, envuelto en una manta, y que le duraba toda la ida y toda la misa. Y si un ladrillo dura eso, treinta ladrillos y cuarenta panes recién salidos, bien tapados, son un horno que se puede empujar.",
+     "en": "The idea is yours, or it's his, because you find it already written in the morning and you couldn't say whose handwriting it is. It says “bricks.” The radio has promised the last freeze of the year for tonight, and after that there won't be any more. Your grandmother used to say that as a girl she rode to church in a sleigh with a hot brick at her feet, wrapped in a blanket, and that it lasted her the whole way there and the whole of mass. And if one brick lasts that long, then thirty bricks and forty loaves straight out of the oven, well covered, are an oven you can push.",
+     "es_voz": "La idea la tienes tú, o la tiene el otro, porque te la encuentras escrita por la mañana y no sabrías decir de quién es la letra. Dice ladrillos. La radio ha prometido para esta madrugada la última helada del año, y después ya no habrá más. Tu abuela contaba que de niña iba a misa en trineo con un ladrillo caliente en los pies, envuelto en una manta, y que le duraba toda la ida y toda la misa. Y si un ladrillo dura eso, treinta ladrillos y cuarenta panes recién salidos, bien tapados, son un horno que se puede empujar.",
+     "en_voz": "The idea is yours, or it's his, because you find it already written in the morning and you couldn't say whose handwriting it is. It says bricks. The radio has promised the last freeze of the year for tonight, and after that there won't be any more. Your grandmother used to say that as a girl she rode to church in a sleigh with a hot brick at her feet, wrapped in a blanket, and that it lasted her the whole way there and the whole of mass. And if one brick lasts that long, then thirty bricks and forty loaves straight out of the oven, well covered, are an oven you can push."
+    },
+    {
+     "n": 87,
+     "marca": "p1",
+     "es": "Para calentarlos hace falta un fuego de verdad, como el de las vísperas de fiesta, desde que anochece hasta las cuatro de la madrugada, y queda un atado. Así que quemas la panadería. Empiezas por los estantes, sigues con las cestas, el banco y los cajones, y le pides a Vera que se dé la vuelta mientras partes el mostrador, donde están las marcas de lo que ibas midiendo tú de niño. El cartel de la entrada, el que lleva tu apellido, lo echas el último. Arde muy bien, porque es roble.",
+     "en": "To heat them you need a real fire, like the ones on the night before a feast day, from sundown until four in the morning, and there's one bundle left. So you burn the bakery. You start with the shelves, go on to the baskets, the bench and the drawers, and you ask Vera to turn around while you break up the counter, which has the marks on it of how tall you were as a boy. The sign from over the door, the one with your last name on it, goes in last. It burns very well, because it's oak.",
+     "es_voz": "Para calentarlos hace falta un fuego de verdad, como el de las vísperas de fiesta, desde que anochece hasta las cuatro de la madrugada, y queda un atado. Así que quemas la panadería. Empiezas por los estantes, sigues con las cestas, el banco y los cajones, y le pides a Vera que se dé la vuelta mientras partes el mostrador, donde están las marcas de lo que ibas midiendo tú de niño. El cartel de la entrada, el que lleva tu apellido, lo echas el último. Arde muy bien, porque es roble.",
+     "en_voz": "To heat them you need a real fire, like the ones on the night before a feast day, from sundown until four in the morning, and there's one bundle left. So you burn the bakery. You start with the shelves, go on to the baskets, the bench and the drawers, and you ask Vera to turn around while you break up the counter, which has the marks on it of how tall you were as a boy. The sign from over the door, the one with your last name on it, goes in last. It burns very well, because it's oak."
+    },
+    {
+     "n": 88,
+     "marca": "p2",
+     "es": "Y amasan juntos, porque ya no hay frontera que valga. Vera pesa la harina y tú haces los panes, y notas que las manos se acuerdan de todo aunque tú no te acuerdes de nada. En la tienda hace un calor de agosto. Te vas quitando las camisas, y el periódico, y la raya te pasa por encima del hombro mientras formas el pan número doce, y sigue hacia el cuello mientras formas el veinte. Primero tienes calor, y al rato tienes sueño, y te acuerdas de que la radio decía que era en ese orden.",
+     "en": "And you knead together, because there's no border worth keeping now. Vera weighs the flour and you shape the loaves, and you notice that your hands remember everything even though you don't remember anything. It's as hot as August in the shop. You take off one shirt after another, and the newspaper, and the line passes over your shoulder while you're shaping loaf number twelve, and it's on its way up your neck while you shape the twentieth. First you're hot, and after a while you're sleepy, and you remember the radio saying it came in that order.",
+     "es_voz": "Y amasan juntos, porque ya no hay frontera que valga. Vera pesa la harina y tú haces los panes, y notas que las manos se acuerdan de todo aunque tú no te acuerdes de nada. En la tienda hace un calor de agosto. Te vas quitando las camisas, y el periódico, y la raya te pasa por encima del hombro mientras formas el pan número doce, y sigue hacia el cuello mientras formas el veinte. Primero tienes calor, y al rato tienes sueño, y te acuerdas de que la radio decía que era en ese orden.",
+     "en_voz": "And you knead together, because there's no border worth keeping now. Vera weighs the flour and you shape the loaves, and you notice that your hands remember everything even though you don't remember anything. It's as hot as August in the shop. You take off one shirt after another, and the newspaper, and the line passes over your shoulder while you're shaping loaf number twelve, and it's on its way up your neck while you shape the twentieth. First you're hot, and after a while you're sleepy, and you remember the radio saying it came in that order."
+    },
+    {
+     "n": 89,
+     "marca": "p3",
+     "es": "A las dos la fachada entera está chorreando, y ya no son gotas, es un ruido de pasos. Más de cien personas empujan la puerta y las tablas del escaparate, sin ninguna prisa, y la puerta empieza a doblarse por el medio. Por la ventanilla de noche entra una mano gris, con mucha educación, que se queda abierta esperando. En el cristal, detrás del letrero con su nombre, Tomás parpadea. Y a tu espalda, en la escalera de la bodega, cruje el séptimo escalón, y luego cruje el sexto.",
+     "en": "By two the whole front of the house is streaming, and it isn't drops anymore, it's the sound of footsteps. More than a hundred people are pushing on the door and on the boards over the window, in no hurry at all, and the door is beginning to bend in the middle. Through the night window comes a gray hand, very politely, and stays there open, waiting. On the glass, behind the label with his name on it, Tomás blinks. And at your back, on the cellar stairs, the seventh step creaks, and then the sixth one creaks.",
+     "es_voz": "A las dos la fachada entera está chorreando, y ya no son gotas, es un ruido de pasos. Más de cien personas empujan la puerta y las tablas del escaparate, sin ninguna prisa, y la puerta empieza a doblarse por el medio. Por la ventanilla de noche entra una mano gris, con mucha educación, que se queda abierta esperando. En el cristal, detrás del letrero con su nombre, Tomás parpadea. Y a tu espalda, en la escalera de la bodega, cruje el séptimo escalón, y luego cruje el sexto.",
+     "en_voz": "By two the whole front of the house is streaming, and it isn't drops anymore, it's the sound of footsteps. More than a hundred people are pushing on the door and on the boards over the window, in no hurry at all, and the door is beginning to bend in the middle. Through the night window comes a gray hand, very politely, and stays there open, waiting. On the glass, behind the label with his name on it, Tomas blinks. And at your back, on the cellar stairs, the seventh step creaks, and then the sixth one creaks.",
+     "pausa": 1.8
+    },
+    {
+     "n": 90,
+     "marca": "p4",
+     "es": "No tienes con qué sujetar ninguna de las dos puertas, porque los muebles los has quemado. El alcalde sale de la bodega con tu camisa todavía en la mano.",
+     "en": "You have nothing to hold either of those doors shut with, because you've burned the furniture. The mayor comes up out of the cellar with your shirt still in his hand.",
+     "es_voz": "No tienes con qué sujetar ninguna de las dos puertas, porque los muebles los has quemado. El alcalde sale de la bodega con tu camisa todavía en la mano.",
+     "en_voz": "You have nothing to hold either of those doors shut with, because you've burned the furniture. The mayor comes up out of the cellar with your shirt still in his hand."
+    },
+    {
+     "n": 91,
+     "marca": "p5",
+     "es": "Vera te mira, y luego mira lo que hay escrito en la pared, y es ella la que lo entiende. Pasa corriendo por debajo del brazo, quita la tranca de la puerta de atrás y la abre de par en par. El aire de la noche, a veintidós bajo cero, cruza la casa de punta a punta como un tren. Se apagan las velas, se levanta la harina de todos los rincones, y entre la nube blanca ves cómo la mano de la ventanilla se va cerrando despacio y se queda quieta. El alcalde se ha parado a un paso del horno, tieso, con el brazo estirado. Por fin ha llegado el primero.",
+     "en": "Vera looks at you, and then she looks at what's written on the wall, and she's the one who understands it. She runs under his arm, takes the bar off the back door and throws it wide open. The night air, at eight below zero, goes through the house from one end to the other like a train. The candles go out, the flour rises from every corner, and in the middle of the white cloud you see the hand in the window slowly closing until it's still. The mayor has stopped one step from the oven, stiff, with his arm stretched out. He's finally first in line.",
+     "es_voz": "Vera te mira, y luego mira lo que hay escrito en la pared, y es ella la que lo entiende. Pasa corriendo por debajo del brazo, quita la tranca de la puerta de atrás y la abre de par en par. El aire de la noche, a veintidós bajo cero, cruza la casa de punta a punta como un tren. Se apagan las velas, se levanta la harina de todos los rincones, y entre la nube blanca ves cómo la mano de la ventanilla se va cerrando despacio y se queda quieta. El alcalde se ha parado a un paso del horno, tieso, con el brazo estirado. Por fin ha llegado el primero.",
+     "en_voz": "Vera looks at you, and then she looks at what's written on the wall, and she's the one who understands it. She runs under his arm, takes the bar off the back door and throws it wide open. The night air, at eight below zero, goes through the house from one end to the other like a train. The candles go out, the flour rises from every corner, and in the middle of the white cloud you see the hand in the window slowly closing until it's still. The mayor has stopped one step from the oven, stiff, with his arm stretched out. He's finally first in line.",
+     "pausa": 1.4
+    },
+    {
+     "n": 92,
+     "marca": "p6",
+     "es": "El termómetro de la fachada vuelve a bajar. Tú estás de rodillas en el suelo, en camisa, con el aire helado en la cara, y sientes que alguien que ya estaba levantándose dentro de ti se lo piensa y se sienta otra vez. Vera te pone una mano en la frente y no dice nada. En el horno, detrás de la puerta de hierro, hay cuarenta panes que huelen a domingo.",
+     "en": "The thermometer out front starts to fall again. You're on your knees on the floor, in your undershirt, with the frozen air on your face, and you can feel that somebody who was already getting to his feet inside you thinks it over and sits back down. Vera puts a hand on your forehead and says nothing. In the oven, behind the iron door, there are forty loaves that smell like Sunday.",
+     "es_voz": "El termómetro de la fachada vuelve a bajar. Tú estás de rodillas en el suelo, en camisa, con el aire helado en la cara, y sientes que alguien que ya estaba levantándose dentro de ti se lo piensa y se sienta otra vez. Vera te pone una mano en la frente y no dice nada. En el horno, detrás de la puerta de hierro, hay cuarenta panes que huelen a domingo.",
+     "en_voz": "The thermometer out front starts to fall again. You're on your knees on the floor, in your undershirt, with the frozen air on your face, and you can feel that somebody who was already getting to his feet inside you thinks it over and sits back down. Vera puts a hand on your forehead and says nothing. In the oven, behind the iron door, there are forty loaves that smell like Sunday."
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 23: El trineo",
+    "en": "Day 23: The Sled"
+   },
+   "entrada": 2.3,
+   "salida": 2.4,
+   "frases": [
+    {
+     "n": 93,
+     "marca": "p0",
+     "es": "A las cinco menos diez abres la puerta de los clientes. Has puesto los ladrillos en el fondo del trineo, los panes encima, y a Vera en medio de los panes, tapada con todos los sacos de la casa, de manera que solo se le ve el gorro rojo y le sale un poco de vapor por los lados. Lleva a la abuela en brazos, en su frasco, dentro del abrigo. Fuera no se mueve nada, y la única luz es la de la nieve.",
+     "en": "At ten to five you open the customers' door. You've put the bricks in the bottom of the sled, the loaves on top, and Vera in the middle of the loaves, covered with every sack in the house, so that all you can see of her is the red hat and a little steam coming out at the sides. She's holding Grandma in her arms, in her jar, inside her coat. Outside nothing is moving, and the only light is the light off the snow.",
+     "es_voz": "A las cinco menos diez abres la puerta de los clientes. Has puesto los ladrillos en el fondo del trineo, los panes encima, y a Vera en medio de los panes, tapada con todos los sacos de la casa, de manera que solo se le ve el gorro rojo y le sale un poco de vapor por los lados. Lleva a la abuela en brazos, en su frasco, dentro del abrigo. Fuera no se mueve nada, y la única luz es la de la nieve.",
+     "en_voz": "At ten to five you open the customers' door. You've put the bricks in the bottom of the sled, the loaves on top, and Vera in the middle of the loaves, covered with every sack in the house, so that all you can see of her is the red hat and a little steam coming out at the sides. She's holding Grandma in her arms, in her jar, inside her coat. Outside nothing is moving, and the only light is the light off the snow."
+    },
+    {
+     "n": 94,
+     "marca": "p1",
+     "es": "Por detrás sería más corto, pero el trineo cargado no cabe por el pasillo. Y delante están todos, amontonados como los dejó el frío a las dos de la madrugada, con un hueco en medio en el que cabe el trineo y poco más, tan justo que les va rozando los abrigos. Vas tirando de la cuerda paso a paso. Pasas a doña Elvira, pasas al cartero, y el farmacéutico tiene un brazo estirado hacia delante que no estaba así ayer. La manga se engancha en la cuerda. Tiras un poco, y el brazo baja, y algo dentro del abrigo cruje y se gira hacia ti.",
+     "en": "It would be shorter out the back, but the loaded sled won't fit down the hallway. And out front is everybody, piled up the way the cold left them at two in the morning, with a gap in the middle that's just wide enough for the sled and not much else, so tight that it brushes against their coats. You pull on the rope one step at a time. You pass Doña Elvira, you pass the mailman, and the pharmacist has an arm stretched out in front of him that wasn't like that yesterday. The sleeve catches on the rope. You tug a little, and the arm comes down, and something inside the coat cracks and turns toward you.",
+     "es_voz": "Por detrás sería más corto, pero el trineo cargado no cabe por el pasillo. Y delante están todos, amontonados como los dejó el frío a las dos de la madrugada, con un hueco en medio en el que cabe el trineo y poco más, tan justo que les va rozando los abrigos. Vas tirando de la cuerda paso a paso. Pasas a doña Elvira, pasas al cartero, y el farmacéutico tiene un brazo estirado hacia delante que no estaba así ayer. La manga se engancha en la cuerda. Tiras un poco, y el brazo baja, y algo dentro del abrigo cruje y se gira hacia ti.",
+     "en_voz": "It would be shorter out the back, but the loaded sled won't fit down the hallway. And out front is everybody, piled up the way the cold left them at two in the morning, with a gap in the middle that's just wide enough for the sled and not much else, so tight that it brushes against their coats. You pull on the rope one step at a time. You pass Donya Elvira, you pass the mailman, and the pharmacist has an arm stretched out in front of him that wasn't like that yesterday. The sleeve catches on the rope. You tug a little, and the arm comes down, and something inside the coat cracks and turns toward you.",
+     "pausa": 1.0
+    },
+    {
+     "n": 95,
+     "marca": "p2",
+     "es": "Con el pan caliente debajo, el trineo va soltando un vaho tibio, y los que están al lado se están descongelando. Ves cómo a doña Elvira le vuelve a gotear la nariz. Vera no respira. Y tú, que no te acuerdas de cómo se llama la plaza, te acuerdas de lo que se hace cuando hay fila. Agarras un pan, lo envuelves en papel, doblas las puntas y se lo pones en la mano abierta.",
+     "en": "With the hot bread underneath it, the sled is giving off a warm steam, and the ones right beside it are thawing out. You see Doña Elvira's nose start dripping again. Vera isn't breathing. And you, who can't remember what the square is called, remember what you do when there's a line. You take a loaf, wrap it in paper, fold the corners and put it in the open hand.",
+     "es_voz": "Con el pan caliente debajo, el trineo va soltando un vaho tibio, y los que están al lado se están descongelando. Ves cómo a doña Elvira le vuelve a gotear la nariz. Vera no respira. Y tú, que no te acuerdas de cómo se llama la plaza, te acuerdas de lo que se hace cuando hay fila. Agarras un pan, lo envuelves en papel, doblas las puntas y se lo pones en la mano abierta.",
+     "en_voz": "With the hot bread underneath it, the sled is giving off a warm steam, and the ones right beside it are thawing out. You see Donya Elvira's nose start dripping again. Vera isn't breathing. And you, who can't remember what the square is called, remember what you do when there's a line. You take a loaf, wrap it in paper, fold the corners and put it in the open hand.",
+     "pausa": 0.9
+    },
+    {
+     "n": 96,
+     "marca": "p3",
+     "es": "La mano se cierra. Doña Elvira baja la cabeza hacia el pan, lo huele un rato larguísimo y ya no mira ninguna otra cosa. Le das otro al cartero, y otro al farmacéutico, y vas despachando a todos los que se mueven, en su orden, uno por uno, y ninguno te toca.",
+     "en": "The hand closes. Doña Elvira lowers her head toward the bread, smells it for a very, very long time, and doesn't look at anything else. You give another one to the mailman, and another one to the pharmacist, and you go on serving everybody who moves, in their proper order, one by one, and not one of them touches you.",
+     "es_voz": "La mano se cierra. Doña Elvira baja la cabeza hacia el pan, lo huele un rato larguísimo y ya no mira ninguna otra cosa. Le das otro al cartero, y otro al farmacéutico, y vas despachando a todos los que se mueven, en su orden, uno por uno, y ninguno te toca.",
+     "en_voz": "The hand closes. Donya Elvira lowers her head toward the bread, smells it for a very, very long time, and doesn't look at anything else. You give another one to the mailman, and another one to the pharmacist, and you go on serving everybody who moves, in their proper order, one by one, and not one of them touches you."
+    },
+    {
+     "n": 97,
+     "marca": "p4",
+     "es": "A la altura de la fuente ya no hace falta, porque hasta ahí no ha llegado el calor y los demás siguen siendo de piedra. Antes de doblar la esquina te vuelves. Tomás sigue al lado de la puerta abierta, con la palma levantada, apoyada en el sitio donde antes estaba el cristal. A él le has dejado el suyo en el escalón, donde pueda verlo.",
+     "en": "By the time you get to the fountain there's no need, because the heat hasn't reached that far and the rest of them are still made of stone. Before you turn the corner you look back. Tomás is still there beside the open door, with his palm raised, resting on the place where the glass used to be. You've left him his on the doorstep, where he can see it.",
+     "es_voz": "A la altura de la fuente ya no hace falta, porque hasta ahí no ha llegado el calor y los demás siguen siendo de piedra. Antes de doblar la esquina te vuelves. Tomás sigue al lado de la puerta abierta, con la palma levantada, apoyada en el sitio donde antes estaba el cristal. A él le has dejado el suyo en el escalón, donde pueda verlo.",
+     "en_voz": "By the time you get to the fountain there's no need, because the heat hasn't reached that far and the rest of them are still made of stone. Before you turn the corner you look back. Tomas is still there beside the open door, with his palm raised, resting on the place where the glass used to be. You've left him his on the doorstep, where he can see it."
+    },
+    {
+     "n": 98,
+     "marca": "p5",
+     "es": "El camino baja hasta el río y luego sube. El frío, que para Vera es un enemigo, a ti te sienta de maravilla, y tiras del trineo como no habías tirado ni a los veinte años, sin cansarte y sin sentir los pies. Cada media hora ella mete la mano entre los sacos y saca un pan de los que ya se han enfriado, y se lo va comiendo por el camino, y te canta los que quedan.",
+     "en": "The road goes down to the river and then up. The cold, which is an enemy to Vera, suits you beautifully, and you pull that sled like you never pulled it even at twenty, without getting tired and without feeling your feet. Every half hour she puts her hand in among the sacks and takes out one of the loaves that have gone cold, and eats it along the way, and calls out to you how many are left.",
+     "es_voz": "El camino baja hasta el río y luego sube. El frío, que para Vera es un enemigo, a ti te sienta de maravilla, y tiras del trineo como no habías tirado ni a los veinte años, sin cansarte y sin sentir los pies. Cada media hora ella mete la mano entre los sacos y saca un pan de los que ya se han enfriado, y se lo va comiendo por el camino, y te canta los que quedan.",
+     "en_voz": "The road goes down to the river and then up. The cold, which is an enemy to Vera, suits you beautifully, and you pull that sled like you never pulled it even at twenty, without getting tired and without feeling your feet. Every half hour she puts her hand in among the sacks and takes out one of the loaves that have gone cold, and eats it along the way, and calls out to you how many are left."
+    },
+    {
+     "n": 99,
+     "marca": "p6",
+     "es": "En mitad del río, al lado del palo, se oye debajo de ustedes un gemido muy largo. El hielo dibuja una raya que sale de tus botas y se aleja hacia las dos orillas, fina y oscura, igual que la de tu brazo.",
+     "en": "In the middle of the river, next to the pole, a very long groan comes from underneath you. The ice draws a line that starts at your boots and runs off toward both banks, thin and dark, just like the one on your arm.",
+     "es_voz": "En mitad del río, al lado del palo, se oye debajo de ustedes un gemido muy largo. El hielo dibuja una raya que sale de tus botas y se aleja hacia las dos orillas, fina y oscura, igual que la de tu brazo.",
+     "en_voz": "In the middle of the river, next to the pole, a very long groan comes from underneath you. The ice draws a line that starts at your boots and runs off toward both banks, thin and dark, just like the one on your arm."
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 23: La barrera",
+    "en": "Day 23: The Barrier"
+   },
+   "entrada": 2.3,
+   "salida": 1.0,
+   "frases": [
+    {
+     "n": 100,
+     "marca": "p0",
+     "es": "Llegan con el sol ya alto. La barrera es un tronco pintado a rayas, y detrás hay dos camiones, una carpa y un soldado muy joven que les grita que se paren ahí mismo. Vera sale de entre los sacos, colorada, sudando, con migas hasta en las cejas, y lo primero que hace es preguntarle si quiere pan. Le quedan tres, y uno de los ladrillos todavía está tibio.",
+     "en": "You get there with the sun already high. The barrier is a tree trunk painted in stripes, and behind it there are two trucks, a tent and a very young soldier who shouts at you to stop right there. Vera comes out from among the sacks, red in the face, sweating, with crumbs all the way up to her eyebrows, and the first thing she does is ask him if he wants some bread. She has three left, and one of the bricks is still warm.",
+     "es_voz": "Llegan con el sol ya alto. La barrera es un tronco pintado a rayas, y detrás hay dos camiones, una carpa y un soldado muy joven que les grita que se paren ahí mismo. Vera sale de entre los sacos, colorada, sudando, con migas hasta en las cejas, y lo primero que hace es preguntarle si quiere pan. Le quedan tres, y uno de los ladrillos todavía está tibio.",
+     "en_voz": "You get there with the sun already high. The barrier is a tree trunk painted in stripes, and behind it there are two trucks, a tent and a very young soldier who shouts at you to stop right there. Vera comes out from among the sacks, red in the face, sweating, with crumbs all the way up to her eyebrows, and the first thing she does is ask him if he wants some bread. She has three left, and one of the bricks is still warm."
+    },
+    {
+     "n": 101,
+     "marca": "p1",
+     "es": "Una doctora se acerca con un aparatito que mide la temperatura apuntando a la frente. Le apunta a ella y dice treinta y seis y medio, y sonríe. Luego te apunta a ti. No dice el número. Mira el aparato, te mira el cuello, donde la raya asoma por encima de la bufanda, y baja la mano despacio, y ves que el soldado joven está buscando algo en el cinturón y no lo encuentra de lo nervioso que está.",
+     "en": "A doctor comes over with one of those gadgets that take your temperature by pointing at your forehead. She points it at Vera and says ninety-seven point seven, and smiles. Then she points it at you. She doesn't say the number. She looks at the gadget, she looks at your neck, where the line is showing above your scarf, and she lowers her hand slowly, and you see that the young soldier is looking for something on his belt and is too nervous to find it.",
+     "es_voz": "Una doctora se acerca con un aparatito que mide la temperatura apuntando a la frente. Le apunta a ella y dice treinta y seis y medio, y sonríe. Luego te apunta a ti. No dice el número. Mira el aparato, te mira el cuello, donde la raya asoma por encima de la bufanda, y baja la mano despacio, y ves que el soldado joven está buscando algo en el cinturón y no lo encuentra de lo nervioso que está.",
+     "en_voz": "A doctor comes over with one of those gadgets that take your temperature by pointing at your forehead. She points it at Vera and says ninety-seven point seven, and smiles. Then she points it at you. She doesn't say the number. She looks at the gadget, she looks at your neck, where the line is showing above your scarf, and she lowers her hand slowly, and you see that the young soldier is looking for something on his belt and is too nervous to find it."
+    },
+    {
+     "n": 102,
+     "marca": "p2",
+     "es": "«Yo solo soy el repartidor», le dices. Te sale una voz rara, como si la usara poca gente. Y das un paso atrás, y luego otro, para que vean que no hay ningún problema.",
+     "en": "“I'm just the delivery man,” you tell her. Your voice comes out strange, as if not many people had been using it. And you take a step back, and then another, so they can see there isn't any problem.",
+     "es_voz": "Yo solo soy el repartidor, le dices. Te sale una voz rara, como si la usara poca gente. Y das un paso atrás, y luego otro, para que vean que no hay ningún problema.",
+     "en_voz": "I'm just the delivery man, you tell her. Your voice comes out strange, as if not many people had been using it. And you take a step back, and then another, so they can see there isn't any problem.",
+     "pausa": 0.8
+    },
+    {
+     "n": 103,
+     "marca": "p3",
+     "es": "Vera ha empezado a explicarlo todo a la vez, lo de la raya, lo del frío, lo del pan más tostado, y le está recitando a la doctora la frase de la pared, con las tres partes, también la que tachaste. El calor la despierta, el frío la para y el horno la mata. La doctora no la interrumpe. Le pide que repita la última, luego mira el frasco, le pregunta si eso que lleva dentro está vivo, y saca un lápiz.",
+     "en": "Vera has started explaining everything at once, the line, the cold, the toastiest loaf, and she's reciting the sentence on the wall to the doctor, all three parts, including the one you crossed out. Heat wakes it, cold stops it, and the oven kills it. The doctor doesn't interrupt her. She asks her to repeat the last part, then she looks at the jar, asks her if what's inside it is alive, and takes out a pencil.",
+     "es_voz": "Vera ha empezado a explicarlo todo a la vez, lo de la raya, lo del frío, lo del pan más tostado, y le está recitando a la doctora la frase de la pared, con las tres partes, también la que tachaste. El calor la despierta, el frío la para y el horno la mata. La doctora no la interrumpe. Le pide que repita la última, luego mira el frasco, le pregunta si eso que lleva dentro está vivo, y saca un lápiz.",
+     "en_voz": "Vera has started explaining everything at once, the line, the cold, the toastiest loaf, and she's reciting the sentence on the wall to the doctor, all three parts, including the one you crossed out. Heat wakes it, cold stops it, and the oven kills it. The doctor doesn't interrupt her. She asks her to repeat the last part, then she looks at the jar, asks her if what's inside it is alive, and takes out a pencil."
+    },
+    {
+     "n": 104,
+     "marca": "p4",
+     "es": "Tú ya no sigues bien la conversación, porque hay demasiadas palabras. Pero Vera viene corriendo hasta donde estás, y antes de que nadie la pueda parar te agarra la mano, que debe de estar como el hierro, y te pone algo dentro y te cierra los dedos. «Es por el pan», te dice. Quieres contestarle, y buscas su nombre, y no está. Lo buscas en el bolsillo de la chaqueta, desdoblas el papelito, y ahí está. Es la mitad de una palabra. Cuando levantas la vista, la doctora le ha bajado el brazo al soldado, y con la barbilla te está señalando el camino de la montaña.",
+     "en": "You can't really follow the conversation anymore, because there are too many words. But Vera comes running over to where you are, and before anybody can stop her she takes your hand, which must feel like iron, and puts something in it and closes your fingers. “It's for the bread,” she tells you. You want to answer her, and you look for her name, and it isn't there. You look for it in your jacket pocket, you unfold the little piece of paper, and there it is. It's half of a word. When you look up, the doctor has lowered the soldier's arm for him, and with her chin she's pointing you to the road up the mountain.",
+     "es_voz": "Tú ya no sigues bien la conversación, porque hay demasiadas palabras. Pero Vera viene corriendo hasta donde estás, y antes de que nadie la pueda parar te agarra la mano, que debe de estar como el hierro, y te pone algo dentro y te cierra los dedos. Es por el pan, te dice. Quieres contestarle, y buscas su nombre, y no está. Lo buscas en el bolsillo de la chaqueta, desdoblas el papelito, y ahí está. Es la mitad de una palabra. Cuando levantas la vista, la doctora le ha bajado el brazo al soldado, y con la barbilla te está señalando el camino de la montaña.",
+     "en_voz": "You can't really follow the conversation anymore, because there are too many words. But Vera comes running over to where you are, and before anybody can stop her she takes your hand, which must feel like iron, and puts something in it and closes your fingers. It's for the bread, she tells you. You want to answer her, and you look for her name, and it isn't there. You look for it in your jacket pocket, you unfold the little piece of paper, and there it is. It's half of a word. When you look up, the doctor has lowered the soldier's arm for him, and with her chin she's pointing you to the road up the mountain."
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 30: El deshielo",
+    "en": "Day 30: The Thaw"
+   },
+   "entrada": 2.3,
+   "salida": 14,
+   "frases": [
+    {
+     "n": 105,
+     "marca": "p0",
+     "es": "Más arriba del puerto, en la cara de la montaña donde no da el sol, hay un pozo de nieve. Es un agujero redondo de piedra, con techo, donde tu abuelo y los de su época metían en invierno la nieve apretada, y en agosto todavía sacaban bloques de hielo para que no se les pasara la masa. Ahí dentro no llega la primavera. Te acordaste tú, o se acordó el otro, y da igual, porque los dos sabían el camino.",
+     "en": "Farther up from the pass, on the side of the mountain where the sun never gets to, there's a snow pit. It's a round stone hole with a roof, where your grandfather and the men of his day used to pack down snow in the winter, and in August they were still taking out blocks of ice to keep their dough from going over. Spring doesn't get in there. You remembered it, or he remembered it, and it doesn't matter, because both of you knew the way.",
+     "es_voz": "Más arriba del puerto, en la cara de la montaña donde no da el sol, hay un pozo de nieve. Es un agujero redondo de piedra, con techo, donde tu abuelo y los de su época metían en invierno la nieve apretada, y en agosto todavía sacaban bloques de hielo para que no se les pasara la masa. Ahí dentro no llega la primavera. Te acordaste tú, o se acordó el otro, y da igual, porque los dos sabían el camino.",
+     "en_voz": "Farther up from the pass, on the side of the mountain where the sun never gets to, there's a snow pit. It's a round stone hole with a roof, where your grandfather and the men of his day used to pack down snow in the winter, and in August they were still taking out blocks of ice to keep their doe from going over. Spring doesn't get in there. You remembered it, or he remembered it, and it doesn't matter, because both of you knew the way."
+    },
+    {
+     "n": 106,
+     "marca": "p1",
+     "es": "Estás de pie junto a la entrada, muy quieto, con la libreta en la mano. Escriben los dos, una página cada uno, y tú ya casi no le corriges las faltas. En la de ayer pusiste que se está bien, que no hace falta leña y que desde aquí se ve el pueblo entero, sobre todo con los prismáticos que aparecieron una mañana en el camino, envueltos en papel, con las puntas dobladas. En la de hoy hay una letra enorme y torcida que dice «buenos días», y te ha parecido un detalle.",
+     "en": "You're standing next to the entrance, very still, with the notebook in your hand. You both write in it, a page each, and by now you hardly ever correct his spelling. On yesterday's page you put that it's nice here, that there's no need for firewood and that you can see the whole town, especially with the binoculars that turned up one morning on the path, wrapped in paper, with the corners folded. On today's there's huge, crooked handwriting that says “good morning,” and you thought that was a nice touch.",
+     "es_voz": "Estás de pie junto a la entrada, muy quieto, con la libreta en la mano. Escriben los dos, una página cada uno, y tú ya casi no le corriges las faltas. En la de ayer pusiste que se está bien, que no hace falta leña y que desde aquí se ve el pueblo entero, sobre todo con los prismáticos que aparecieron una mañana en el camino, envueltos en papel, con las puntas dobladas. En la de hoy hay una letra enorme y torcida que dice buenos días, y te ha parecido un detalle.",
+     "en_voz": "You're standing next to the entrance, very still, with the notebook in your hand. You both write in it, a page each, and by now you hardly ever correct his spelling. On yesterday's page you put that it's nice here, that there's no need for firewood and that you can see the whole town, especially with the binoculars that turned up one morning on the path, wrapped in paper, with the corners folded. On today's there's huge, crooked handwriting that says good morning, and you thought that was a nice touch."
+    },
+    {
+     "n": 107,
+     "marca": "p2",
+     "es": "El palo del río se cayó hace seis noches, y se oyó desde aquí. Cuentas con los dedos, y te sale que has perdido la apuesta por una semana. Desde entonces el valle se ha ido poniendo marrón y luego verde. La fuente de la plaza ha vuelto a correr, y las estatuas ya no están donde estaban, y tú llevas seis días mirando esas calles, esperando a verlos salir por la carretera con los brazos colgando, como contaban en la radio. No ha salido nadie.",
+     "en": "The pole in the river fell six nights ago, and you could hear it from up here. You count on your fingers, and it turns out you've lost the bet by a week. Since then the valley has been turning brown and then green. The fountain in the square is running again, and the statues aren't where they were, and you've spent six days watching those streets, waiting to see them come out along the road with their arms hanging, the way they described it on the radio. Nobody has come out.",
+     "es_voz": "El palo del río se cayó hace seis noches, y se oyó desde aquí. Cuentas con los dedos, y te sale que has perdido la apuesta por una semana. Desde entonces el valle se ha ido poniendo marrón y luego verde. La fuente de la plaza ha vuelto a correr, y las estatuas ya no están donde estaban, y tú llevas seis días mirando esas calles, esperando a verlos salir por la carretera con los brazos colgando, como contaban en la radio. No ha salido nadie.",
+     "en_voz": "The pole in the river fell six nights ago, and you could hear it from up here. You count on your fingers, and it turns out you've lost the bet by a week. Since then the valley has been turning brown and then green. The fountain in the square is running again, and the statues aren't where they were, and you've spent six days watching those streets, waiting to see them come out along the road with their arms hanging, the way they described it on the radio. Nobody has come out.",
+     "pausa": 0.8
+    },
+    {
+     "n": 108,
+     "marca": "p3",
+     "es": "Todavía es de noche, y por la costumbre sabes que son las cinco. Y entonces de la chimenea de tu panadería empieza a salir humo.",
+     "en": "It's still dark, and out of habit you know that it's five o'clock. And then smoke starts to come out of the chimney of your bakery.",
+     "es_voz": "Todavía es de noche, y por la costumbre sabes que son las cinco. Y entonces de la chimenea de tu panadería empieza a salir humo.",
+     "en_voz": "It's still dark, and out of habit you know that it's five o'clock. And then smoke starts to come out of the chimney of your bakery.",
+     "pausa": 2.4
+    },
+    {
+     "n": 109,
+     "marca": "p4",
+     "es": "Te arrimas al borde de la piedra y levantas los prismáticos. Es un humo blanco y derecho, de leña seca, de un fuego que está bien hecho y con el tiro abierto. Ahí abajo solo había una persona que supiera encender ese horno, y en once años no ha llegado tarde ni una vez. Al rato se enciende la ventana, y en la plaza, uno detrás de otro, salen de las calles y se van poniendo en su sitio. La primera es doña Elvira, porque el alcalde ya estaba dentro.",
+     "en": "You go up to the edge of the stone and raise the binoculars. It's white smoke, straight up, from dry wood, from a fire that's been properly made with the damper open. There was only one person left down there who knew how to light that oven, and in eleven years he hasn't been late once. After a while the window lights up, and in the square, one after another, they come out of the streets and take their places. The first one is Doña Elvira, because the mayor was already inside.",
+     "es_voz": "Te arrimas al borde de la piedra y levantas los prismáticos. Es un humo blanco y derecho, de leña seca, de un fuego que está bien hecho y con el tiro abierto. Ahí abajo solo había una persona que supiera encender ese horno, y en once años no ha llegado tarde ni una vez. Al rato se enciende la ventana, y en la plaza, uno detrás de otro, salen de las calles y se van poniendo en su sitio. La primera es doña Elvira, porque el alcalde ya estaba dentro.",
+     "en_voz": "You go up to the edge of the stone and raise the binoculars. It's white smoke, straight up, from dry wood, from a fire that's been properly made with the damper open. There was only one person left down there who knew how to light that oven, and in eleven years he hasn't been late once. After a while the window lights up, and in the square, one after another, they come out of the streets and take their places. The first one is Donya Elvira, because the mayor was already inside."
+    },
+    {
+     "n": 110,
+     "marca": "p5",
+     "es": "A las seis se abre la puerta, y la fila, por primera vez en treinta días, avanza. Van entrando y van saliendo, cada uno con su pan debajo del brazo, y no sabes si es que se están curando o es que tampoco ellos saben hacer otra cosa. Abres la mano, y la moneda está ahí, tan fría como tú. Y cuando vuelves a levantar la vista, la fila se ha parado. Se han dado todos la vuelta, los cien, también Tomás, que ha salido a la puerta con tu delantal, y están mirando hacia arriba, hacia la montaña, hacia el agujero exacto donde estás tú. Y en la fila, justo detrás de doña Elvira, te han dejado un sitio.",
+     "en": "At six the door opens, and the line, for the first time in thirty days, moves. They go in and they come out, each with a loaf under one arm, and you don't know if they're getting better or if it's just that they don't know how to do anything else either. You open your hand, and the coin is there, as cold as you are. And when you look up again, the line has stopped. They've all turned around, all hundred of them, and so has Tomás, who has come out to the door in your apron, and they're looking up, up at the mountain, up at the exact hole where you are. And in the line, right behind Doña Elvira, they've left you a place.",
+     "es_voz": "A las seis se abre la puerta, y la fila, por primera vez en treinta días, avanza. Van entrando y van saliendo, cada uno con su pan debajo del brazo, y no sabes si es que se están curando o es que tampoco ellos saben hacer otra cosa. Abres la mano, y la moneda está ahí, tan fría como tú. Y cuando vuelves a levantar la vista, la fila se ha parado. Se han dado todos la vuelta, los cien, también Tomás, que ha salido a la puerta con tu delantal, y están mirando hacia arriba, hacia la montaña, hacia el agujero exacto donde estás tú. Y en la fila, justo detrás de doña Elvira, te han dejado un sitio.",
+     "en_voz": "At six the door opens, and the line, for the first time in thirty days, moves. They go in and they come out, each with a loaf under one arm, and you don't know if they're getting better or if it's just that they don't know how to do anything else either. You open your hand, and the coin is there, as cold as you are. And when you look up again, the line has stopped. They've all turned around, all hundred of them, and so has Tomas, who has come out to the door in your apron, and they're looking up, up at the mountain, up at the exact hole where you are. And in the line, right behind Donya Elvira, they've left you a place."
+    }
+   ]
+  }
+ ]
+}

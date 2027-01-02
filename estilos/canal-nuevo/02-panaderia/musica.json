@@ -1,0 +1,491 @@
+{
+ "partes": [
+  {
+   "desde": [
+    0,
+    0
+   ],
+   "banda": {
+    "tono": "la",
+    "modo": "menor",
+    "tempo": 72,
+    "motivo": [
+     0,
+     7,
+     8,
+     7,
+     3,
+     5,
+     2,
+     0
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "violin",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "clarinete",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    4,
+    0
+   ],
+   "banda": {
+    "tono": "re",
+    "modo": "dorico",
+    "tempo": 84,
+    "motivo": [
+     0,
+     7,
+     9,
+     7,
+     3,
+     5,
+     2,
+     0
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "clarinete",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "fagot",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    7,
+    0
+   ],
+   "banda": {
+    "tono": "la",
+    "modo": "menor",
+    "tempo": 70,
+    "motivo": [
+     0,
+     7,
+     8,
+     7,
+     3,
+     5,
+     2,
+     0
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "viola",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "clarinete",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    9,
+    0
+   ],
+   "banda": {
+    "tono": "do",
+    "modo": "mayor",
+    "tempo": 76,
+    "motivo": [
+     0,
+     7,
+     9,
+     7,
+     4,
+     5,
+     2,
+     0
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "oboe",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "clarinete",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    12,
+    0
+   ],
+   "banda": {
+    "tono": "mi",
+    "modo": "menor",
+    "tempo": 88,
+    "motivo": [
+     0,
+     7,
+     8,
+     7,
+     3,
+     5,
+     2,
+     0
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "chelo",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "fagot",
+     "aire": "clarinete",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    13,
+    0
+   ],
+   "banda": {
+    "tono": "sol",
+    "modo": "dorico",
+    "tempo": 72,
+    "motivo": [
+     0,
+     7,
+     9,
+     7,
+     3,
+     5,
+     2,
+     0
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "clarinete",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "oboe",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    15,
+    0
+   ],
+   "banda": {
+    "tono": "la",
+    "modo": "menor",
+    "tempo": 92,
+    "motivo": [
+     0,
+     7,
+     8,
+     7,
+     3,
+     5,
+     2,
+     0
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "violin",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "fagot",
+     "aire": "clarinete",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    17,
+    0
+   ],
+   "banda": {
+    "tono": "la",
+    "modo": "dorico",
+    "tempo": 76,
+    "motivo": [
+     0,
+     7,
+     9,
+     7,
+     3,
+     5,
+     2,
+     0
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "oboe",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "clarinete",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    18,
+    0
+   ],
+   "banda": {
+    "tono": "la",
+    "modo": "mayor",
+    "tempo": 72,
+    "motivo": [
+     0,
+     7,
+     9,
+     7,
+     4,
+     5,
+     2,
+     0
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "violin",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "clarinete",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  }
+ ],
+ "animos": {
+  "0": [
+   "suspense"
+  ],
+  "1": [
+   "curiosidad",
+   "intriga",
+   "aventura",
+   "curiosidad",
+   "asombro",
+   "suspense"
+  ],
+  "2": [
+   "suspense",
+   "calma",
+   "curiosidad",
+   "curiosidad",
+   "ternura",
+   "suspense"
+  ],
+  "3": [
+   "calma",
+   "intriga",
+   "curiosidad",
+   "curiosidad",
+   "asombro",
+   "curiosidad"
+  ],
+  "4": [
+   "curiosidad",
+   "curiosidad",
+   "calma",
+   "misterio",
+   "intriga",
+   "suspense"
+  ],
+  "5": [
+   "curiosidad",
+   "misterio",
+   "misterio",
+   "aventura",
+   "calma",
+   "misterio"
+  ],
+  "6": [
+   "calma",
+   "calma",
+   "suspense",
+   "misterio",
+   "intriga",
+   "curiosidad"
+  ],
+  "7": [
+   "curiosidad",
+   "intriga",
+   "misterio",
+   "misterio",
+   "misterio"
+  ],
+  "8": [
+   "intriga",
+   "curiosidad",
+   "misterio",
+   "ternura",
+   "calma",
+   "misterio"
+  ],
+  "9": [
+   "calma",
+   "curiosidad",
+   "intriga",
+   "calma",
+   "asombro"
+  ],
+  "10": [
+   "misterio",
+   "curiosidad",
+   "ternura",
+   "ternura",
+   "aventura",
+   "suspense",
+   "ternura"
+  ],
+  "11": [
+   "calma",
+   "ternura",
+   "curiosidad",
+   "ternura",
+   "ternura",
+   "suspense"
+  ],
+  "12": [
+   "aventura",
+   "suspense",
+   "curiosidad",
+   "suspense",
+   "aventura",
+   "suspense",
+   "curiosidad",
+   "misterio"
+  ],
+  "13": [
+   "curiosidad",
+   "ternura",
+   "calma",
+   "intriga",
+   "ternura"
+  ],
+  "14": [
+   "intriga",
+   "curiosidad",
+   "intriga",
+   "curiosidad",
+   "suspense",
+   "misterio"
+  ],
+  "15": [
+   "ternura",
+   "aventura",
+   "ternura",
+   "suspense",
+   "aventura",
+   "epico",
+   "calma"
+  ],
+  "16": [
+   "misterio",
+   "suspense",
+   "misterio",
+   "ternura",
+   "calma",
+   "epico",
+   "suspense"
+  ],
+  "17": [
+   "calma",
+   "suspense",
+   "ternura",
+   "intriga",
+   "ternura"
+  ],
+  "18": [
+   "calma",
+   "ternura",
+   "calma",
+   "asombro",
+   "ternura",
+   "asombro"
+  ]
+ },
+ "callar": [
+  [
+   5,
+   1,
+   "A las dos empiezas a oír",
+   0.2,
+   "al otro lado de la pared del horno",
+   2.0
+  ],
+  [
+   7,
+   4,
+   "La levantas, la bajas",
+   0.2,
+   "encaja como encaja un pan en su cesta",
+   1.5
+  ],
+  [
+   9,
+   4,
+   "Y entonces lo ves",
+   0.0,
+   "aparece otra",
+   0.6
+  ],
+  [
+   14,
+   5,
+   "y doña Elvira, que lleva",
+   0.0,
+   "la está abriendo",
+   2.0
+  ],
+  [
+   15,
+   5,
+   "Se apagan las velas",
+   0.1,
+   "se queda quieta",
+   0.8
+  ],
+  [
+   16,
+   6,
+   "En mitad del río",
+   0.0,
+   "un gemido muy largo",
+   1.0
+  ],
+  [
+   18,
+   3,
+   "Todavía es de noche",
+   0.0,
+   "son las cinco",
+   0.8
+  ]
+ ]
+}

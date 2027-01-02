@@ -1,0 +1,55 @@
+diff --git a/ming_tts.py b/ming_tts.py
+index ff09f40..64851bd 100644
+--- a/ming_tts.py
++++ b/ming_tts.py
+@@ -37,8 +37,8 @@ class MingTTS:
+         self.device = device
+         self.local_path = local_path
+         self.model = BailingMMNativeForConditionalGeneration.from_pretrained(
+-            local_path, torch_dtype=torch.bfloat16, low_cpu_mem_usage=True,
+-        ).eval().to(torch.bfloat16).to(device)
++            local_path, torch_dtype=torch.float32, low_cpu_mem_usage=True,
++        ).eval().to(torch.float32).to(device)
+         # The setter validates the special tokens against the trained layout.
+         self.model.tokenizer = AutoTokenizer.from_pretrained(
+             local_path, trust_remote_code=True,
+diff --git a/modeling_bailingmm.py b/modeling_bailingmm.py
+index 3c7607c..a6fc699 100644
+--- a/modeling_bailingmm.py
++++ b/modeling_bailingmm.py
+@@ -403,7 +403,7 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
+         # Each inference step combines Autoregressive (AR) decoding with Flow Matching
+         decode_budget = (MAX_CACHE_LEN - inputs_embeds.shape[1]) // self.patch_size
+         for step in tqdm(range(min(max_decode_steps, decode_budget))):
+-            with torch.autocast(device_type='cuda', dtype=torch.bfloat16):
++            with torch.autocast(device_type='cpu', dtype=torch.bfloat16):
+                 outputs = self.model(
+                     attention_mask=attention_mask,
+                     position_ids=position_ids,
+@@ -471,7 +471,7 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
+ 
+         The encoder samples its posterior, so this consumes the global RNG.
+         """
+-        waveform = prompt_waveform.to(device=self.device, dtype=torch.bfloat16)
++        waveform = prompt_waveform.to(device=self.device, dtype=torch.float32)
+         length = torch.tensor([waveform.size(1)], dtype=torch.long, device=self.device)
+         prompt_latent, _ = self.audio.encode_latent(waveform, length)
+         return prompt_latent
+@@ -493,7 +493,7 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
+         prompt_latent=None,
+     ):
+         sampled_tokens_list = []
+-        with torch.autocast(device_type='cuda', dtype=torch.bfloat16):
++        with torch.autocast(device_type='cpu', dtype=torch.bfloat16):
+             for sampled_tokens, _ in self.sample(
+                     prompt=prompt,
+                     text=text,
+@@ -527,7 +527,7 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
+         max_decode_steps=200,
+     ):
+         sampled_texts_list = []
+-        with torch.autocast(device_type='cuda', dtype=torch.bfloat16):
++        with torch.autocast(device_type='cpu', dtype=torch.bfloat16):
+             for sampled_tokens, last_chunk in self.sample_text(
+                     prompt=prompt,
+                     text=text,

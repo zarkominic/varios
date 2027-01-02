@@ -1,0 +1,319 @@
+{
+ "banda": {
+  "tono": "re",
+  "modo": "menor",
+  "tempo": 88,
+  "motivo": [
+   0,
+   3,
+   2,
+   7,
+   5,
+   8,
+   7,
+   0
+  ],
+  "sampleado": true,
+  "biblioteca": "real",
+  "paleta": {
+   "solista": "guitarra",
+   "punteo": "arpa",
+   "metal": "trompa",
+   "madera": "clarinete",
+   "aire": "flauta"
+  }
+ },
+ "escenas": [
+  {
+   "id": "sj-gancho",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 1,
+   "frase_fin": 4,
+   "marcas": [
+    "promesa",
+    "velas",
+    "verdad",
+    "reclaman"
+   ],
+   "guion_visual": [
+    "E y C: PRIMER PLANO = la miniatura: el galeón en el fondo a seiscientos metros, a oscuras, iluminado por los focos de un robot: monedas de oro que brillan entre el sedimento, un cañón de bronce con su delfín y una taza china entera; arriba, en corte, la superficie del mar con cuatro barcas (banderitas de Colombia y de España, una con un maletín, la empresa, y otra pequeña con un tejido andino), cada una tirando de su cuerda hacia el pecio; golpe en «shipwreck».",
+    "D y C: de noche, en lo alto de las gavias del San José: un marinero chibi agarrado a la verga mira hacia abajo; los fogonazos de los cañones iluminan el humo y entre las cubiertas asoma un resplandor naranja; corte a lo lejos: el resplandor baja y el agua se cierra (nada de gente en el agua de cerca); el palo trinquete flotando con siete siluetas pequeñas agarradas, muy de lejos, bajo las estrellas.",
+    "B y C: la carta náutica del estudio: Atom (a escala de chibi) pone una ficha de galeón cerca de Cartagena y la barra del año marca 1708; fundido al amanecer en calma sobre el mar de Barú; la cámara baja por el agua, que se va oscureciendo, hasta el pecio, con un cañón y unas monedas a la luz de un foco.",
+    "G: la mesa larga con las banderitas de cada parte (Colombia, España, la empresa con su maletín, el tejido andino); Atom en el centro con una moneda de oro que todos alargan la mano para coger; la moneda gira con él como un electrón dorado (lo que se guarda para el final)."
+   ],
+   "animo": "misterio",
+   "golpes": [
+    "promesa+2"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "sj-guerra",
+   "estilo": "pixel",
+   "cartela": "1700",
+   "frase_ini": 5,
+   "frase_fin": 7,
+   "marcas": [
+    "empieza",
+    "flota",
+    "bodegas"
+   ],
+   "guion_visual": [
+    "B: la carta náutica: dos coronas (España y Francia) se juntan sobre Madrid y desde Inglaterra y Holanda avanzan fichas de barcos de guerra; en América se apilan cofres pequeños sobre Lima y Cartagena, cada vez más altos, sin ningún barco que llegue; Atom los cuenta con el dedo.",
+    "A y B: Cádiz: la flota zarpa con el San José al frente (a su escala: enorme junto a los chibis del muelle, el casco en el agua con su reflejo); Santillán, chibi mayor con peluca blanca y bastón de mando, en el alcázar; en la carta se dibuja la ruta Cádiz–Cartagena; Cartagena con el aire que tiembla de calor y luego la feria de Portobelo.",
+    "A: la feria de Portobelo: mercaderes de Lima con recuas de mulas cargadas de plata, cajas de porcelana y sacos de cacao; los fardos suben por rampas a la bodega del galeón; un comerciante mira su caja con las manos juntas; gag de la balanza: Atom se sube a la balanza de un mercader, ponen un lingote al otro lado y sale disparado hacia arriba."
+   ],
+   "animo": "aventura",
+   "golpes": [],
+   "empieza_con": "cartela 1700",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "sj-agua",
+   "estilo": "pixel",
+   "cartela": "1708",
+   "frase_ini": 8,
+   "frase_fin": 9,
+   "marcas": [
+    "problema",
+    "junta"
+   ],
+   "guion_visual": [
+    "A y D: el galeón escorado en la playa de Cartagena para la carena, con carpinteros que tapan una grieta deprisa; la bodega del San José con un hilo de agua que entra por el casco; gag del cubo: Atom achica con un cubito de playa y el chorro se lo vuelve a llenar; al salir de la bahía de Cartagena, la quilla roza un bajo de arena y el barco entero se sacude; en Portobelo, el galeón solo junto al castillo, apartado del resto de la flota.",
+    "A y C: la junta en la aduana de Portobelo: capitanes alrededor de una mesa con una carta, muchas manos levantadas; Santillán de pie junto a la ventana, pensativo, y luego asiente hacia el mar; la bahía en calma, sin una ola: botes de remos con las cuerdas tensas remolcan los tres grandes galeones, y detrás salen despacio las demás velas, casi sin viento."
+   ],
+   "animo": "intriga",
+   "golpes": [],
+   "empieza_con": "cartela 1708",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "sj-velas",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 10,
+   "frase_fin": 11,
+   "marcas": [
+    "velas",
+    "fuego"
+   ],
+   "guion_visual": [
+    "C: mediodía cerca de Barú: un vigía en la cofa señala; en el horizonte, cuatro velas; gag del catalejo: Atom mira con el catalejo al revés, las ve diminutas, le da la vuelta, las ve enormes y se esconde detrás de un barril; en la carta, tres fichas inglesas ligeras con cañones y una cuarta más pequeña sin cañones (el barco incendiario) frente a siete fichas españolas gordas cargadas de fardos.",
+    "C: el atardecer naranja: el Expedition se acerca al San José y los dos quedan de costado, con humo y fogonazos, siempre de lejos; cae la noche y se encienden los faroles; desde la cubierta de otro barco, dos destellos naranjas en el San José; el resplandor baja y se apaga sobre el agua oscura (de lejos, nada de gente); golpe en «fire»."
+   ],
+   "animo": "suspense",
+   "golpes": [
+    "fuego+14"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "sj-trinquete",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 12,
+   "frase_fin": 12,
+   "marcas": [
+    "trinquete"
+   ],
+   "guion_visual": [
+    "C y A: el amanecer en calma, el mar como un espejo, y el sol que cruza el cielo hasta la tarde: el palo trinquete flotando con siete hombres agarrados, de lejos; ya al anochecer, un bote inglés se acerca y los sube; después, en una casa de Cádiz, una mesa con un retrato pequeño de un padre con su hijo y una mujer que dobla una carta con lacre para la Corona."
+   ],
+   "animo": "ternura",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "sj-porque",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 13,
+   "frase_fin": 13,
+   "marcas": [
+    "fijate"
+   ],
+   "guion_visual": [
+    "I: PAUSA: el mundo gris azulado con el ⏸; Atom, al doble y a color, en el estudio con una maqueta de galeón: a un lado, una nube de humo con forma de estallido (la versión inglesa) y, debajo, la maqueta del pecio partida junto al palo mayor, donde iban los barriles de pólvora; al otro, el casco que se abre por una costura vieja con un hilillo de agua (la española); entre las dos, una balanza que se queda en equilibrio y Atom que se rasca la cabeza."
+   ],
+   "animo": "misterio",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "sj-presa",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 14,
+   "frase_fin": 14,
+   "marcas": [
+    "presa"
+   ],
+   "guion_visual": [
+    "C y E: de madrugada, con la luna ya alta, un galeón más pequeño arría su bandera junto al Expedition y un cofre pasa de un barco a otro por una pasarela; luego, el San José en el fondo, a oscuras, y encima la superficie por la que pasan, de prisa, veleros, vapores y por fin un barco moderno (la barra del año corre hacia 1980)."
+   ],
+   "animo": "calma",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "sj-papel",
+   "estilo": "pixel",
+   "cartela": "1980",
+   "frase_ini": 15,
+   "frase_fin": 16,
+   "marcas": [
+    "papel",
+    "decretos"
+   ],
+   "guion_visual": [
+    "F: 1981: un barco de investigación con una grúa baja al agua un sumergible blanco; dentro, dos chibis miran por el ojo de buey; después, en un despacho, una carpeta con un sello de lacre y un mapa con una cruz (sin letras) que pasa de mano en mano; Atom abre la carpeta y no hay ningún galeón dibujado dentro; a un lado, la banderita de Colombia señala el hueco, y al otro, el maletín de la empresa señala el permiso de 1980.",
+    "G: la carpeta pasa a un maletín; un dueño de la empresa mira una gráfica de tarta que se encoge de la mitad a una rebanada fina y se lleva las manos a la cabeza; después, la sala de la Corte Suprema en Bogotá, con su mazo; una moneda de oro se parte en dos mitades iguales sobre la mesa."
+   ],
+   "animo": "calma",
+   "golpes": [],
+   "empieza_con": "cartela 1980",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "sj-robot",
+   "estilo": "pixel",
+   "cartela": "2015",
+   "frase_ini": 17,
+   "frase_fin": 20,
+   "marcas": [
+    "bordo",
+    "fijate",
+    "delfines",
+    "anuncio"
+   ],
+   "guion_visual": [
+    "F y E: noviembre de 2015, la cubierta del buque de la Armada al atardecer: la grúa sube del agua el robot con forma de torpedo (a su escala: tres o cuatro chibis de largo, en su soporte con sombra); en la sala de pantallas, técnicos chibis que esperan con un café.",
+    "I y E: PAUSA: Atom, al doble, en el estudio con una linterna cuya luz se apaga a pocos pasos y una caracola; dibuja ondas que salen hacia los dos lados y vuelven; fundido al fondo: el robot pasa en franjas y detrás de una roca queda una sombra negra larga; gag del cortacésped: Atom empuja un cortacésped por la arena del fondo y deja franjas como el robot.",
+    "F y E: en la pantalla, foto tras foto del fondo (rocas, arena, una red vieja) hasta que aparece un cañón de bronce con su delfín; los técnicos se levantan; gag del pez linterna: en el fondo se le apaga la linterna a Atom, la sacude y un pez de profundidad con su farolito le alumbra el delfín; luego, en un laboratorio, una moneda de oro de Lima bajo una lupa (sin letras legibles); golpe en «dolphins».",
+    "H: la base naval de Cartagena: un atril con micrófonos y cámaras; el presidente, chibi de traje oscuro, de perfil, habla; flashes; en la carta náutica, sobre la ficha del galeón se enciende un punto de luz y se queda encendido."
+   ],
+   "animo": "asombro",
+   "golpes": [
+    "delfines+5"
+   ],
+   "empieza_con": "cartela 2015",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "sj-oro",
+   "estilo": "pixel",
+   "cartela": "2020",
+   "frase_ini": 21,
+   "frase_fin": 22,
+   "marcas": [
+    "colombia",
+    "fijate"
+   ],
+   "guion_visual": [
+    "E y H: 2022: el ROV con sus focos sobre el pecio: monedas y lingotes de oro, un cañón, tazas chinas casi nuevas; arriba, una pantalla grande en una sala donde unos chibis miran el vídeo; un sello con el escudo de Colombia cae sobre la carta náutica, encima del galeón.",
+    "I: PAUSA: Atom, al doble, con dos monedas sobre la mesa: la de oro brilla y la de plata está negra y pegada a otras en un terrón; gag de la moneda negra: la frota con un trapo y el que acaba negro es él; luego levanta una taza de porcelana al trasluz y las gotas de agua le resbalan sin entrar."
+   ],
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "cartela 2020",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "sj-tribunal",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 23,
+   "frase_fin": 25,
+   "marcas": [
+    "arbitraje",
+    "responde",
+    "espana"
+   ],
+   "guion_visual": [
+    "G: la sala del arbitraje: tres sillas altas de espaldas, mesas largas con carpetas que crecen; un abogado chibi con maletín despliega un dibujo de un montón de monedas enorme (sin cifras); después el montón se encoge poco a poco, varias veces (lo que reclama ha ido bajando).",
+    "B y E: la carta náutica se abre en corte: un punto poco hondo con una roca y una cesta de dragado oxidada; otro, mucho más hondo, con el galeón; Atom estira una cinta métrica entre los dos y se le enreda; las tres sillas del tribunal, quietas, esperan.",
+    "G: la mesa larga con las banderitas: junto a la de España, un ancla y una corona de flores que flota sobre el agua; junto al tejido andino, una veta de plata en una roca y un pico de minero; los dos llaman a la puerta de la sala del arbitraje y la puerta se cierra con suavidad; gag de la tarta: Atom intenta repartir una tarta con forma de galeón entre las banderitas y, corte tras corte, siempre le falta una porción."
+   ],
+   "animo": "epico",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "sj-ley",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 26,
+   "frase_fin": 26,
+   "marcas": [
+    "fijate"
+   ],
+   "guion_visual": [
+    "I: PAUSA: Atom, al doble, con una maqueta de buque de guerra con su banderita: la mete en una pecera y la banderita sigue ondeando dentro del agua; un libro grueso con un sello de la UNESCO (el símbolo, sin letras) se cierra suavemente sobre una mano que intentaba coger una moneda; en la carta, la línea de las aguas de Colombia rodea el pecio."
+   ],
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "sj-cuanto",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 27,
+   "frase_fin": 27,
+   "marcas": [
+    "acuerdas"
+   ],
+   "guion_visual": [
+    "B y A: el montón de monedas enorme del dibujo del abogado se desinfla como un globo hasta quedarse en unos cofres de verdad sobre la carta; al lado, una historiadora chibi con gafas y un libro grueso abierto; Atom pone en la balanza de Portobelo un cofre pequeño (el del rey) frente a uno grande (el de los comerciantes)."
+   ],
+   "animo": "calma",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  },
+  {
+   "id": "sj-cierre",
+   "estilo": "pixel",
+   "cartela": null,
+   "frase_ini": 28,
+   "frase_fin": 30,
+   "marcas": [
+    "acuerdas",
+    "honesta",
+    "pregunta"
+   ],
+   "guion_visual": [
+    "C y H: otra vez el amanecer en calma sobre el mar de Barú y el palo trinquete a lo lejos; fundido al laboratorio de Cartagena: el cañón de bronce en su tanque de agua, una taza china, unos fragmentos de porcelana, tres monedas y un trozo de cuerda sobre una bandeja, y una técnica chibi que los mira con una lupa.",
+    "G y E: primero, dos salas de tribunal una junto a otra, con sus sillas altas de espaldas y las luces encendidas; después, el pecio a seiscientos metros, quieto, con su luz tenue, sin nadie: unas flores blancas bajan despacio desde la superficie y se posan junto a un cañón (una tumba, con respeto); Atom, luciérnaga, flota a su lado en silencio.",
+    "B y I: Atom sentado en el borde de la carta náutica, con la moneda dorada todavía girando a su alrededor, mira a cámara."
+   ],
+   "animo": "cierre",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": ""
+  }
+ ],
+ "lotes": []
+}

@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Cav;font-weight:700;src:url(../motor/vendor/caveat-latin-700-normal.woff2)}body{margin:0}</style><canvas id="c"></canvas><script src="../motor/vendor/rough.js"></script><script src="../motor/motor.js"></script><script src="../motor/figuras.js"></script><script src="../motor/personajes.js"></script><script src="../motor/viejo-bunker.js"></script><script src="../motor/viejo-dia1.js"></script><script src="../motor/mundo.js"></script><script src="../motor/lugares.js"></script><script src="../motor/insertos.js"></script><script src="figuras.js"></script>
+<script>escala(1);window.FIN=9;
+// la portada, SIN SPOILER (el usuario, 30/12/2026): ni la cara que se cae, ni ojos amarillos, ni «no es él». Se ve lo que ya se sabe al acabar la primera parte: algo llama desde abajo.
+// t = 0 «16 DÍAS» (los dos, asomados al agujero, vistos desde abajo) · 1 «¿QUIÉN ES?» (el capitán solo y unos dedos en el borde) · 2 «16 DAYS» · 3 «WHO'S THERE?» · 4 y 5 sin texto (A y B)
+const rot=(x,y,q,s,g,c='#ffd84a')=>{ C.save(); C.translate(x,y); C.rotate(g*Math.PI/180); C.font=`700 ${s}px Cav`; C.textAlign='center'; C.lineJoin='round'; C.strokeStyle='#120d14'; C.lineWidth=s*.2; C.strokeText(q,0,0); C.fillStyle=c; C.fillText(q,0,0); C.lineWidth=s*.022; C.strokeStyle=c; C.strokeText(q,0,0); C.restore() };
+const halo=(x,y,r,c,a,m)=>{ C.save(); if(m)C.globalCompositeOperation=m; const g=C.createRadialGradient(x,y,10,x,y,r); g.addColorStop(0,`rgba(${c},${a})`); g.addColorStop(1,`rgba(${c},0)`); C.fillStyle=g; C.fillRect(0,0,1920,1080); C.restore() };
+const ojo0=ojo; window.ojo=(D,x,y,r,o)=>ojo0(D,x+(x<0?-2:2),y+2.5,r*1.36,o);   // solo en la portada: los ojos, más abiertos
+// el agujero del suelo, visto desde abajo: por fuera (tierra), el canto de las baldosas y el hueco
+const HUE='M150 806L118 610L186 430L142 236L262 92L470 128L640 40L905 84L1130 28L1330 96L1560 52L1748 190L1712 380L1806 560L1758 800L1560 846L1330 812L1090 862L840 822L600 858L380 818z';
+window.pinta1=t=>{ const ver=Math.floor(t), A=ver===0||ver===2||ver===4; tt=3.3; _id=0; const k=LIENZO.width/1920; V=[0,0,1920,1080]; C.setTransform(k,0,0,k,0,0); const D=Pintor('color'); const P=new Path2D(HUE);
+  // la tierra, alrededor
+  C.fillStyle='#1c1218'; C.fillRect(0,0,1920,1080); const r=rnd(11); for(let i=0;i<150;i++){ const x=r()*1920,y=r()*1080,a=5+r()*16; D.k(x,y,a,a*.7,r()>.5?'#38242a':'#120b11') }
+  D.gros=1.3; D.v(HUE,'#8f98ac',64,0,0); C.save(); C.lineJoin='round'; C.strokeStyle='#c3cad6'; C.lineWidth=40; C.stroke(P); C.restore(); for(const [x,y,a,b] of[[118,610,70,622],[262,92,232,50],[640,40,628,-8],[1130,28,1134,-10],[1560,52,1574,6],[1712,380,1762,372],[1758,800,1800,826],[1090,862,1096,908],[380,818,368,866]])D.l(`M${x} ${y}L${a} ${b}`,8);
+  D.l(HUE,11);
+  // arriba: el techo de la cocina, con la lámpara
+  C.save(); C.clip(P); C.fillStyle=grad(0,0,0,860,[[0,'#6f97c4'],[1,'#33548c']]); C.fillRect(0,0,1920,1080);
+  for(let i=0;i<9;i++)D.l(`M${960+(i-4)*150} -10L${960+(i-4)*420} 900`,5,'#2c477a');
+  D.gros=1.3; const lx=A?965:1330; halo(lx,170,900,'255,214,130',.75); D.l(`M${lx} 0V70`,12); D.v(`M${lx-120} 176Q${lx-100} 66 ${lx} 62Q${lx+100} 66 ${lx+120} 176z`,'#a8433a',10,10,8); D.v(el(lx,182,46,34),'#fff3c4',8,0,0);
+  D.gros=1.25;
+  if(A){ FER(D,1395,1960,6.9); cap(D,540,2215,6.9,{susto:1,lid:0,mx:.55,my:1,gira:7,sudor:1,ropa:'camisa',sucio:.4,br:[[104,28],null]}) }
+  else cap(D,640,2235,7.1,{susto:1,lid:0,mx:.9,my:.95,gira:9,sudor:1,ropa:'camisa',sucio:.4,br:[[104,28],null]});
+  // luz de arriba y sombra hacia el borde
+  halo(lx,260,1000,'255,190,100',.24,'screen'); C.globalCompositeOperation='multiply'; C.fillStyle=grad(0,380,0,880,[[0,'#ffffff'],[.6,'#eadde0'],[1,'#8f7fa6']]); C.fillRect(0,0,1920,1080); C.restore();
+  D.l(HUE,11);
+  // los dedos que se agarran al borde, desde la oscuridad
+  if(!A){ DEDOS(D) }
+  C.save(); C.globalCompositeOperation='multiply'; const h=C.createRadialGradient(960,430,620,960,480,1180); h.addColorStop(0,'#fff'); h.addColorStop(1,'#2a2040'); C.fillStyle=h; C.fillRect(0,0,1920,1080); C.restore();
+  if(ver===0||ver===2)rot(975,1040,ver?'16 DAYS':'16 DÍAS',235,-3);
+  if(ver===1||ver===3)rot(ver===1?590:610,ver===1?1000:1025,ver===1?'¿QUIÉN ES?':"WHO'S THERE?",ver===1?205:200,-3);
+  grano(.1) };
+const FER=(D,x,y,s)=>fer(D,x,y,s,{busto:1,susto:1,lid:0,mx:-.5,my:1,gira:-6,sudor:1,carbon:.35,somA:4,br:[null,[76,28]]});
+// la mano que sale: el dorso se pierde en lo oscuro
+const DEDOS=D=>{ D.gros=1.35; const piel=grad(0,600,0,1010,[[0,'#8d7779'],[.55,'#5a484f'],[1,'#1c1218']]);
+  for(const [x,y,l,a] of[[1262,880,255,-11],[1376,850,290,-3],[1490,856,284,4],[1602,890,232,12]])D.g(`translate(${x} ${y}) rotate(${a})`,()=>{ D.v(`M-52 140V${-l+54}Q-52 ${-l} 0 ${-l}Q52 ${-l} 52 ${-l+54}V140z`,'#7d6a6c',13,12,8); D.v(`M-29 ${-l+68}Q-31 ${-l+18} 0 ${-l+16}Q31 ${-l+18} 29 ${-l+68}Q0 ${-l+82} -29 ${-l+68}z`,'#3a2c33',7,0,0); D.l(`M-30 ${-l+128}q30 14 60 0M-28 ${-l+146}q28 12 56 0`,6,'#4a3a40') });
+  const M='M1228 905Q1250 866 1312 872Q1345 846 1430 856Q1500 846 1546 874Q1612 874 1640 912Q1668 1000 1640 1100H1236Q1200 1000 1228 905z'; D.f(M,'#6d5b5f'); D.l('M1228 905Q1200 1000 1236 1100M1640 912Q1668 1000 1640 1100',13); for(const x of[1318,1432,1544])D.l(`M${x} 856q-4 34 2 66`,9,'#2c2028');
+  C.save(); C.fillStyle=grad(0,840,0,1050,[[0,'rgba(28,18,24,0)'],[1,'rgba(28,18,24,1)']]); C.fill(new Path2D('M1180 840H1690V1100H1180z')); C.restore() };
+document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{document.title='listo'});</script>

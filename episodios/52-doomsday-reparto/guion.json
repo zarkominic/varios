@@ -1,0 +1,492 @@
+{
+ "serie": "ASK Atom",
+ "numero": 52,
+ "estado": "v1",
+ "formato": "16:9",
+ "rotulos": false,
+ "titulo": {
+  "en": "Avengers: Doomsday Cast: Who's Who and Where We Left Them",
+  "es": "Avengers: Doomsday, quién es quién: dónde dejamos a cada uno"
+ },
+ "principal": "en",
+ "narracion": "cuento",
+ "parrafo_entero": true,
+ "pausas": {
+  "respiro": 0.15,
+  "parrafo": 0.4,
+  "acto": 0.5,
+  "entrada": 0.2,
+  "salida": 0.25
+ },
+ "voces": {
+  "en": {
+   "motor": "supertonic",
+   "voz": "M1",
+   "lang": "en",
+   "velocidad": 0.95
+  },
+  "es": {
+   "motor": "zonos3",
+   "voz": "Rodrigo_es_M_1",
+   "lang": "es",
+   "controles": {
+    "mood.valence": 0.4,
+    "mood.arousal": 0.3
+   },
+   "headroom": 3
+  }
+ },
+ "lotes": [],
+ "escenas": [
+  {
+   "id": "qe-gancho",
+   "estilo": "pixel",
+   "animo": "epico",
+   "golpes": [
+    "promesa"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 1,
+     "marca": "promesa",
+     "es": "Avengers: Doomsday junta a héroes de tres universos en una sola película, y hoy te cuento quién es quién.",
+     "en": "Avengers: Doomsday brings heroes from three universes into one movie, so here's who's who.",
+     "visual": "PRIMER PLANO = la miniatura: la máscara de Doom en el centro, con su capa verde, y alrededor los tres equipos por sus atributos (el escudo de estrellas y el martillo; el «4» y el hombre de piedra; las gafas de rayos y la capa de Magneto), que se van encendiendo uno a uno.",
+     "es_voz": "Avengers: Dúmsdei junta a héroes de tres universos en una sola película, y hoy te cuento quién es quién."
+    },
+    {
+     "n": 2,
+     "marca": "jardin",
+     "es": "Imagina que eres un chico que vive en una casa de campo con sus padres, una pareja tranquila que te lleva al colegio y te da las buenas noches, hasta que una tarde aparecen en el jardín, en medio de un destello, cuatro desconocidos, uno de ellos hecho de piedra naranja, y uno de ellos le pregunta a tu padre si él es Steve Rogers, y más tarde, con todos ellos en tu salón, a ti, sin entender nada, solo se te ocurre preguntarle si alguna vez fue un superhéroe.",
+     "en": "Imagine you're a teenage boy living in a farmhouse with your parents, a quiet couple who walk you to school and say goodnight, until one afternoon four strangers appear in the yard in a flash of light, one of them made of orange rock, and one of them asks your father whether he's Steve Rogers, and later, with all of them in your living room, all you can think to ask is whether your dad was ever a superhero.",
+     "visual": "A: la casa de campo al atardecer; el chico en el columpio; un destello en el jardín y cuatro siluetas (una de piedra naranja); el más alto tiende la mano a un hombre de barba en el porche; el chico mira a su padre con la boca abierta."
+    },
+    {
+     "n": 3,
+     "marca": "chico",
+     "es": "Esa escena es del tráiler final de Doomsday, que Marvel publicó el 23 de noviembre, y ese chico se parece mucho a cualquiera que entre al cine a verla sin haber visto las decenas de películas y series de las que viene esta gente, así que hoy voy a hacer lo que nadie hizo por él, presentarte a cada uno, contarte dónde lo dejamos la última vez y separar lo que Marvel ha enseñado de lo que solo son rumores, sin destripar nada.",
+     "en": "That scene comes from Doomsday's final trailer, which Marvel released on November 23, and that boy is a lot like anyone who walks into the theater on December 18 without having seen the dozens of movies and shows these people come from, so today I'm going to do what nobody did for him: introduce each one, tell you where we last left them, and separate what Marvel has actually shown from what's only rumor, without spoiling a thing.",
+     "visual": "A y G: gag del timbre: Atom llama a la puerta con un ramo de flores, la puerta se abre y detrás aparecen treinta héroes de golpe; Atom se esconde detrás del columpio y saca una libreta para apuntar quién es quién.",
+     "es_voz": "Esa escena es del tráiler final de Dúmsdei, que Marvel publicó el veintitrés de noviembre, y ese chico se parece mucho a cualquiera que entre al cine a verla sin haber visto las decenas de películas y series de las que viene esta gente, así que hoy voy a hacer lo que nadie hizo por él, presentarte a cada uno, contarte dónde lo dejamos la última vez y separar lo que Marvel ha enseñado de lo que solo son rumores, sin destripar nada.",
+     "en_voz": "That scene comes from Doomsday's final trailer, which Marvel released on November twenty-third, and that boy is a lot like anyone who walks into the theater on December eighteenth without having seen the dozens of movies and shows these people come from, so today I'm going to do what nobody did for him: introduce each one, tell you where we last left them, and separate what Marvel has actually shown from what's only rumor, without spoiling a thing."
+    }
+   ]
+  },
+  {
+   "id": "qe-doom",
+   "estilo": "pixel",
+   "animo": "suspense",
+   "golpes": [
+    "escalera"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 4,
+     "marca": "doom",
+     "es": "Empecemos por el que lo provoca todo, el Doctor Doom, Victor von Doom, un hechicero que, según los cineastas, gobierna Latveria, un pequeño país de Europa del Este en el universo de los 4 Fantásticos, y si su cara te suena es porque lo interpreta Robert Downey Jr., que fue Iron Man durante once años, aunque Kevin Feige, el jefe de Marvel Studios, lo ha dejado muy claro, porque no es una versión de Tony Stark, sino Victor von Doom.",
+     "en": "Let's start with the one who sets it all in motion, Doctor Doom, Victor von Doom, a sorcerer who, according to the filmmakers, rules Latveria, a small Eastern European country in the Fantastic Four's universe, and if his face looks familiar, it's because he's played by Robert Downey Jr., who was Iron Man for eleven years, although Kevin Feige, the head of Marvel Studios, has made it very clear that this isn't a version of Tony Stark, it's Victor von Doom.",
+     "visual": "B: el castillo de Latveria sobre la ciudad, de noche y con niebla verde; dentro, el trono vacío; una fila de sillas de director con nombres (sin letras legibles) y en la última, la capa verde.",
+     "acto": true,
+     "es_voz": "Empecemos por el que lo provoca todo, el Doctor Doom, Victor von Doom, un hechicero que, según los cineastas, gobierna Lat veria, un pequeño país de Europa del Este en el universo de los Cuatro Fantásticos, y si su cara te suena es porque lo interpreta Robert Downey Júnior, que fue Iron Man durante once años, aunque Kevin Feige, el jefe de Marvel Studios, lo ha dejado muy claro, porque no es una versión de Tony Stark, sino Victor von Doom.",
+     "en_voz": "Let's start with the one who sets it all in motion, Doctor Doom, Victor von Doom, a sorcerer who, according to the filmmakers, rules Latveria, a small Eastern European country in the Fantastic Four's universe, and if his face looks familiar, it's because he's played by Robert Downey Junior, who was Iron Man for eleven years, although Kevin Fy-gee, the head of Marvel Studios, has made it very clear that this isn't a version of Tony Stark, it's Victor von Doom."
+    },
+    {
+     "n": 5,
+     "marca": "escalera",
+     "es": "Fuera de su película solo lo habíamos visto a trozos, como una mano y una capa verde junto al hijo pequeño de los 4 Fantásticos, como la voz que se lleva a Bruce Banner o como el que despierta a la Bruja Escarlata, y ya en el tráiler de julio le paraba a Thor un golpe con un par de dedos, pero en el tráiler final por fin baja las escaleras de su castillo y dice que todos han vivido vidas robadas y que ahora tendrán que devolverlas, y Downey, que lleva la máscara todo el tiempo, ha contado que tuvo que actuar con los ojos.",
+     "en": "Outside his own movie we'd only seen him in pieces, a hand and a green cloak beside the Fantastic Four's little boy, the voice that takes Bruce Banner away, the figure who wakes the Scarlet Witch, and back in July's trailer he was already stopping a blow from Thor with just a couple of fingers, but in the final trailer he finally walks down the stairs of his castle and says they've all lived stolen lives and now they must give them back, and Downey, who wears the mask the whole time, has said he had to act with his eyes.",
+     "visual": "B: recuerdos en marco verde (una mano junto a un niño, una voz en un búnker, unos ojos que se abren entre piedras); Doom baja la escalera de piedra entre brujas enmascaradas; un martillo de luz se para ante dos dedos de metal; plano cerrado de los ojos tras la máscara.",
+     "es_voz": "Fuera de su película solo lo habíamos visto a trozos, como una mano y una capa verde junto al hijo pequeño de los Cuatro Fantásticos, como la voz que se lleva a Bruce Banner o como el que despierta a la Bruja Escarlata, y ya en el tráiler de julio le paraba a Thor un golpe con un par de dedos, pero en el tráiler final por fin baja las escaleras de su castillo y dice que todos han vivido vidas robadas y que ahora tendrán que devolverlas, y Downey, que lleva la máscara todo el tiempo, ha contado que tuvo que actuar con los ojos."
+    }
+   ]
+  },
+  {
+   "id": "qe-caras",
+   "estilo": "pixel",
+   "animo": "suspense",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 6,
+     "marca": "fijate1",
+     "es": "Y fíjate en esto, porque tu cerebro es tan rápido con las caras conocidas que hacia las dos décimas de segundo ya está separando las caras familiares de las desconocidas, y le basta con muy poco, a veces con la zona de los ojos, así que no es raro que Chris Hemsworth contara que tener delante como villano al hombre que había sido Tony Stark le producía una familiaridad extraña, casi hipnótica, la misma que siente Thor en la película.",
+     "en": "And notice this, because your brain is so quick with familiar faces that within about two tenths of a second it's already sorting the faces it knows from the ones it doesn't, and it needs very little to do it, sometimes just the area around the eyes, so it's no surprise that Chris Hemsworth said facing the man who had been Tony Stark, now as the villain, gave him a strange, almost hypnotic familiarity, the same one Thor feels in the movie.",
+     "visual": "PAUSA: el castillo congelado; Atom (al doble) ante un cerebro de dibujo con un cronómetro que marca 0,2 s; una cara se va tapando hasta dejar solo los ojos y el cerebro aún se ilumina; gag: Atom intenta parar con dos dedos, como Doom, un martillo de juguete que cae de una estantería, y el martillo lo aplasta como un sello."
+    }
+   ]
+  },
+  {
+   "id": "qe-steve",
+   "estilo": "pixel",
+   "animo": "aventura",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 7,
+     "marca": "steve",
+     "es": "El padre de ese chico es Steve Rogers, el primer Capitán América, al que dejamos al final de Endgame, en 2019, cuando volvió al pasado para quedarse con Peggy Carter, y ya anciano le dio su escudo a Sam Wilson, y en el tráiler lo vemos en esa casa discutiendo con Peggy si deben contarle a su hijo quién fue, y más adelante su voz cuenta que hace años hicieron lo necesario para arreglar el mundo sin saber que esas decisiones tendrían consecuencias.",
+     "en": "That boy's father is Steve Rogers, the first Captain America, whom we left at the end of Endgame in 2019, when he went back in time to stay with Peggy Carter, and as an old man handed his shield to Sam Wilson, and in the trailer we see him in that house arguing with Peggy over whether to tell their son who he was, and later his voice tells us that years ago they did what was needed to make the world right, but they didn't know those choices would have consequences.",
+     "visual": "A: dentro de la casa, de noche: el hombre y la mujer discuten en voz baja en la cocina; en la pared, una foto antigua de un baile; arriba, la puerta del chico entornada; un escudo de estrellas envuelto en una manta en el desván.",
+     "acto": true,
+     "es_voz": "El padre de ese chico es Steve Rogers, el primer Capitán América, al que dejamos al final de Endgame, en dos mil diecinueve, cuando volvió al pasado para quedarse con Peggy Carter, y ya anciano le dio su escudo a Sam Wilson, y en el tráiler lo vemos en esa casa discutiendo con Peggy si deben contarle a su hijo quién fue, y más adelante su voz cuenta que hace años hicieron lo necesario para arreglar el mundo sin saber que esas decisiones tendrían consecuencias.",
+     "en_voz": "That boy's father is Steve Rogers, the first Captain America, whom we left at the end of Endgame in twenty nineteen, when he went back in time to stay with Peggy Carter, and as an old man handed his shield to Sam Wilson, and in the trailer we see him in that house arguing with Peggy over whether to tell their son who he was, and later his voice tells us that years ago they did what was needed to make the world right, but they didn't know those choices would have consequences."
+    },
+    {
+     "n": 8,
+     "marca": "thor",
+     "es": "A Thor lo dejamos en 2022, al final de Love and Thunder, convertido en padre adoptivo de Love, la hija del villano de esa película, a la que interpretaba la hija de verdad de Chris Hemsworth, y Joe Russo, uno de los directores, cuenta que ahora busca darle un sentido a todo a través de la batalla, así que no extraña que en el tráiler final se levante rodeado de rayos dorados en vez de azules, ni que desde el tráiler de julio Steve vuelva a empuñar Mjolnir, el martillo que ya levantó en Endgame.",
+     "en": "We left Thor in 2022, at the end of Love and Thunder, as the adoptive father of Love, the daughter of that movie's villain, played by Chris Hemsworth's real daughter, and Joe Russo, one of the directors, says he's now looking for meaning through battle, so it's no wonder that in the final trailer he rises surrounded by golden lightning instead of blue, or that since July's trailer Steve once again wields Mjolnir, the hammer he already lifted in Endgame.",
+     "visual": "A y C: un recuerdo: Thor con una niña de la mano en una aldea nórdica junto al mar; luego Thor se levanta rodeado de rayos dorados; en el jardín de los Rogers, el hombre de barba levanta un martillo y el cielo se enciende.",
+     "es_voz": "A Thor lo dejamos en dos mil veintidós, al final de Love and Thunder, convertido en padre adoptivo de Lav, la hija del villano de esa película, a la que interpretaba la hija de verdad de Chris Hemsworth, y Joe Russo, uno de los directores, cuenta que ahora busca darle un sentido a todo a través de la batalla, así que no extraña que en el tráiler final se levante rodeado de rayos dorados en vez de azules, ni que desde el tráiler de julio Steve vuelva a empuñar Miólnir, el martillo que ya levantó en Endgame.",
+     "en_voz": "We left Thor in twenty twenty-two, at the end of Love and Thunder, as the adoptive father of Love, the daughter of that movie's villain, played by Chris Hemsworth's real daughter, and Joe Russo, one of the directors, says he's now looking for meaning through battle, so it's no wonder that in the final trailer he rises surrounded by golden lightning instead of blue, or that since July's trailer Steve once again wields Mjolnir, the hammer he already lifted in Endgame."
+    }
+   ]
+  },
+  {
+   "id": "qe-sam",
+   "estilo": "pixel",
+   "animo": "aventura",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 9,
+     "marca": "sam",
+     "es": "El escudo lo lleva ahora Sam Wilson, que en Brave New World, en 2025, ya era el Capitán América y decidió volver a reunir a los Vengadores con su compañero Joaquín Torres como nuevo Halcón, y en el tráiler aparece en mitad de una pelea en la mansión de los X-Men agarrando del cuello a Cíclope, y con ellos llega también Shang-Chi, el maestro de los Diez Anillos, al que dejamos en 2021 mientras esos anillos lanzaban una señal, como un faro, sin que nadie supiera a quién estaban llamando.",
+     "en": "The shield now belongs to Sam Wilson, who in Brave New World, in 2025, was already Captain America and decided to bring the Avengers back together, with his partner Joaquín Torres as the new Falcon, and in the trailer he shows up in the middle of a fight at the X-Men's mansion, grabbing Cyclops by the neck, and alongside them comes Shang-Chi, master of the Ten Rings, whom we left in 2021 while those rings were sending out a signal, like a beacon, with nobody knowing who they were calling.",
+     "visual": "C y F: Sam con el escudo y alas a su lado (Torres) frente a la mansión X; una pelea en el jardín, Sam agarra a uno con gafas de rayos (sin violencia: un forcejeo); Shang-Chi con diez anillos de luz que laten como una señal.",
+     "es_voz": "El escudo lo lleva ahora Sam Wilson, que en Brave New World, en dos mil veinticinco, ya era el Capitán América y decidió volver a reunir a los Vengadores con su compañero Joaquín Torres como nuevo Halcón, y en el tráiler aparece en mitad de una pelea en la mansión de los X-Men agarrando del cuello a Cíclope, y con ellos llega también Shang-Chi, el maestro de los Diez Anillos, al que dejamos en dos mil veintiuno mientras esos anillos lanzaban una señal, como un faro, sin que nadie supiera a quién estaban llamando.",
+     "en_voz": "The shield now belongs to Sam Wilson, who in Brave New World, in twenty twenty-five, was already Captain America and decided to bring the Avengers back together, with his partner Joaquín Torres as the new Falcon, and in the trailer he shows up in the middle of a fight at the X-Men's mansion, grabbing Cyclops by the neck, and alongside them comes Shang-Chi, master of the Ten Rings, whom we left in twenty twenty-one while those rings were sending out a signal, like a beacon, with nobody knowing who they were calling."
+    },
+    {
+     "n": 10,
+     "marca": "antman",
+     "es": "Scott Lang, Ant-Man, salió del Reino Cuántico en 2023 con Hope y con su hija Cassie, que ya tiene su propio traje, y en el tráiler final, justo después de un plano de Cassie, aparece una cara que no veíamos desde The Marvels, Kate Bishop, la arquera que creció admirando a Ojo de Halcón y acabó siendo su aprendiz, y a la que Kamala Khan fue a buscar para formar un equipo de héroes jóvenes.",
+     "en": "Scott Lang, Ant-Man, got out of the Quantum Realm in 2023 with Hope and his daughter Cassie, who now has her own suit, and in the final trailer, right after a shot of Cassie, comes a face we hadn't seen since The Marvels, Kate Bishop, the archer who grew up idolizing Hawkeye and ended up as his apprentice, and whom Kamala Khan went looking for to form a team of young heroes.",
+     "visual": "C: un hombre del tamaño de una hormiga que crece de golpe junto a su hija con su propio traje; a su lado una arquera con flechas moradas; una chica con puños de luz que llama a la puerta de la arquera.",
+     "es_voz": "Scott Lang, Ant-Man, salió del Reino Cuántico en dos mil veintitrés con Hope y con su hija Cassie, que ya tiene su propio traje, y en el tráiler final, justo después de un plano de Cassie, aparece una cara que no veíamos desde The Marvels, Kate Bishop, la arquera que creció admirando a Ojo de Halcón y acabó siendo su aprendiz, y a la que Kámala Jan fue a buscar para formar un equipo de héroes jóvenes.",
+     "en_voz": "Scott Lang, Ant-Man, got out of the Quantum Realm in twenty twenty-three with Hope and his daughter Cassie, who now has her own suit, and in the final trailer, right after a shot of Cassie, comes a face we hadn't seen since The Marvels, Kate Bishop, the archer who grew up idolizing Hawkeye and ended up as his apprentice, and whom Kamala Khan went looking for to form a team of young heroes."
+    }
+   ]
+  },
+  {
+   "id": "qe-hormiga",
+   "estilo": "pixel",
+   "animo": "aventura",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 11,
+     "marca": "fijate2",
+     "es": "Y fíjate en esto, porque en el cine Ant-Man encoge y conserva la fuerza de un hombre, pero en la naturaleza ni siquiera hace falta trampa, ya que Galileo se dio cuenta en 1638 de que al cambiar de tamaño el peso de un cuerpo cambia mucho más deprisa que la fuerza de sus huesos, y con los músculos pasa lo mismo, así que cuanto más pequeño eres, más fuerte eres para tu tamaño, y por eso una hormiga cortadora de hojas puede llevar en la boca casi nueve veces su propio peso, que para ti sería como cargar con una vaca a la espalda.",
+     "en": "And notice this, because in the movies Ant-Man shrinks and keeps the strength of a full-sized man, but in nature you don't even need a trick, since Galileo realized in 1638 that when a body changes size its weight changes much faster than the strength of its bones, and the same goes for its muscles, so the smaller you are, the stronger you are for your size, and that's why a leaf-cutter ant can carry nearly nine times its own weight in its jaws, which for you would be like hauling a cow on your back.",
+     "visual": "PAUSA: Atom (al doble) ante una lámina con un cubo pequeño y uno grande (área y volumen) y un retrato de Galileo con su libro de 1638; una fila de hormigas con hojas enormes por un sendero; gag: Atom, encogido al tamaño de una hormiga, intenta levantar una vaca, y al final es la vaca la que lo levanta a él con la lengua.",
+     "es_voz": "Y fíjate en esto, porque en el cine Ant-Man encoge y conserva la fuerza de un hombre, pero en la naturaleza ni siquiera hace falta trampa, ya que Galileo se dio cuenta en mil seiscientos treinta y ocho de que al cambiar de tamaño el peso de un cuerpo cambia mucho más deprisa que la fuerza de sus huesos, y con los músculos pasa lo mismo, así que cuanto más pequeño eres, más fuerte eres para tu tamaño, y por eso una hormiga cortadora de hojas puede llevar en la boca casi nueve veces su propio peso, que para ti sería como cargar con una vaca a la espalda.",
+     "en_voz": "And notice this, because in the movies Ant-Man shrinks and keeps the strength of a full-sized man, but in nature you don't even need a trick, since Galileo realized in sixteen thirty-eight that when a body changes size its weight changes much faster than the strength of its bones, and the same goes for its muscles, so the smaller you are, the stronger you are for your size, and that's why a leaf-cutter ant can carry nearly nine times its own weight in its jaws, which for you would be like hauling a cow on your back."
+    }
+   ]
+  },
+  {
+   "id": "qe-reinos",
+   "estilo": "pixel",
+   "animo": "calma",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 12,
+     "marca": "loki",
+     "es": "A Loki lo dejamos en 2023, al final de su serie, en el lugar más solitario que puedas imaginar, el Fin del Tiempo, sentado en un trono y sosteniendo con sus propias manos todas las líneas temporales, que se retuercen a su alrededor como las ramas de un árbol, y Tom Hiddleston ha contado que su personaje en Doomsday parte justo de ahí, aunque en septiembre, en el reestreno de Endgame, ya lo vimos llamar a la puerta de Peggy con una chaqueta de la TVA para ofrecerles su ayuda a ella y a Steve.",
+     "en": "We left Loki in 2023, at the end of his series, in the loneliest place you can imagine, the End of Time, sitting on a throne and holding every timeline in his own hands, as they twist around him like the branches of a tree, and Tom Hiddleston has said his character in Doomsday starts from exactly there, although in September, in the Endgame re-release, we already saw him knock on Peggy's door in a TVA jacket to offer his help to her and Steve.",
+     "visual": "D: el Fin del Tiempo: un trono solo en el vacío y un hombre con cuernos dorados que sostiene ramas de luz que se retuercen como un árbol; la cámara se aleja y el árbol crece hasta llenar la pantalla.",
+     "acto": true,
+     "es_voz": "A Loki lo dejamos en dos mil veintitrés, al final de su serie, en el lugar más solitario que puedas imaginar, el Fin del Tiempo, sentado en un trono y sosteniendo con sus propias manos todas las líneas temporales, que se retuercen a su alrededor como las ramas de un árbol, y Tom Hiddleston ha contado que su personaje en Dúmsdei parte justo de ahí, aunque en septiembre, en el reestreno de Endgame, ya lo vimos llamar a la puerta de Peggy con una chaqueta de la TVA para ofrecerles su ayuda a ella y a Steve.",
+     "en_voz": "We left Loki in twenty twenty-three, at the end of his series, in the loneliest place you can imagine, the End of Time, sitting on a throne and holding every timeline in his own hands, as they twist around him like the branches of a tree, and Tom Hiddleston has said his character in Doomsday starts from exactly there, although in September, in the Endgame re-release, we already saw him knock on Peggy's door in a TVA jacket to offer his help to her and Steve."
+    },
+    {
+     "n": 13,
+     "marca": "wakanda",
+     "es": "En Wakanda, Shuri lleva desde 2022 el manto de Pantera Negra, y al final de Wakanda Forever conoció al hijo que T'Challa había tenido en secreto, y con ella vuelven M'Baku, el jefe de la tribu de las montañas, que al final de esa película avisó de que aspiraba al trono, y Namor, el rey de Talokan, un reino escondido bajo el mar, con el que Shuri firmó una tregua tras una guerra que casi hunde a los dos pueblos.",
+     "en": "In Wakanda, Shuri has carried the mantle of Black Panther since 2022, and at the end of Wakanda Forever she met the son T'Challa had secretly had, and with her come back M'Baku, the leader of the mountain tribe, who at the end of that movie warned that he had his eye on the throne, and Namor, the king of Talokan, a kingdom hidden under the sea, with whom Shuri made a truce after a war that nearly sank both peoples.",
+     "visual": "D: Wakanda entre montañas verdes; una joven con el traje de pantera en una playa al atardecer; un guerrero de las montañas con su bastón; del mar sale un rey con alas en los tobillos y los dos se dan la mano sobre la arena.",
+     "es_voz": "En Wakanda, Shuri lleva desde dos mil veintidós el manto de Pantera Negra, y al final de Wakanda Forever conoció al hijo que T'Challa había tenido en secreto, y con ella vuelven M'Baku, el jefe de la tribu de las montañas, que al final de esa película avisó de que aspiraba al trono, y Namor, el rey de Talokán, un reino escondido bajo el mar, con el que Shuri firmó una tregua tras una guerra que casi hunde a los dos pueblos.",
+     "en_voz": "In Wakanda, Shuri has carried the mantle of Black Panther since twenty twenty-two, and at the end of Wakanda Forever she met the son T'Challa had secretly had, and with her come back M'Baku, the leader of the mountain tribe, who at the end of that movie warned that he had his eye on the throne, and Namor, the king of Talokan, a kingdom hidden under the sea, with whom Shuri made a truce after a war that nearly sank both peoples."
+    }
+   ]
+  },
+  {
+   "id": "qe-torre",
+   "estilo": "pixel",
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 14,
+     "marca": "abrazo",
+     "es": "Después viene el reencuentro que más se ha comentado del tráiler, porque Steve entra en la torre de los Nuevos Vengadores y se funde en un abrazo con Bucky Barnes, su amigo desde la infancia, que en Thunderbolts, en 2025, era congresista y acabó uniéndose a un grupo de inadaptados al que, al final de la película, presentaron ante la prensa como los Nuevos Vengadores, y el corazón de ese grupo es Yelena Belova, que ya usa el nombre de Viuda Negra y que, según ha dejado caer Kevin Feige, será el ancla de Doomsday.",
+     "en": "Then comes the reunion everyone has been talking about since the trailer, because Steve walks into the New Avengers Tower and pulls Bucky Barnes, his friend since childhood, into a hug, Bucky who in Thunderbolts, in 2025, was a congressman and ended up joining a group of misfits who, at the end of the movie, were introduced to the press as the New Avengers, and the heart of that group is Yelena Belova, who now goes by Black Widow and who, as Kevin Feige has hinted, anchors Doomsday.",
+     "visual": "C: el vestíbulo de la torre de cristal; el hombre de barba entra y un hombre con brazo de metal se le echa al cuello en un abrazo; detrás, una joven rubia con chaleco negro mira con los brazos cruzados.",
+     "acto": true,
+     "es_voz": "Después viene el reencuentro que más se ha comentado del tráiler, porque Steve entra en la torre de los Nuevos Vengadores y se funde en un abrazo con Bucky Barnes, su amigo desde la infancia, que en Thunderbolts, en dos mil veinticinco, era congresista y acabó uniéndose a un grupo de inadaptados al que, al final de la película, presentaron ante la prensa como los Nuevos Vengadores, y el corazón de ese grupo es Yelena Belova, que ya usa el nombre de Viuda Negra y que, según ha dejado caer Kevin Feige, será el ancla de Dúmsdei.",
+     "en_voz": "Then comes the reunion everyone has been talking about since the trailer, because Steve walks into the New Avengers Tower and pulls Bucky Barnes, his friend since childhood, into a hug, Bucky who in Thunderbolts, in twenty twenty-five, was a congressman and ended up joining a group of misfits who, at the end of the movie, were introduced to the press as the New Avengers, and the heart of that group is Yelena Belova, who now goes by Black Widow and who, as Kevin Fy-gee has hinted, anchors Doomsday."
+    },
+    {
+     "n": 15,
+     "marca": "mesa",
+     "es": "Si te sientas a la mesa de esa torre, tendrás al lado a Red Guardian, el supersoldado ruso que crió a Yelena como a una hija y que no para de presumir de sus viejas hazañas, enfrente a John Walker, el hombre que llevó el escudo del Capitán América y lo manchó, en una esquina a Ghost, que atraviesa las paredes, y algo apartado a Bob, Sentry, el más poderoso del grupo y también el más frágil, porque dentro de él vive una oscuridad, el Vacío, que en Thunderbolts estuvo a punto de tragarse Nueva York.",
+     "en": "If you sit down at that tower's table, next to you you'll have Red Guardian, the Russian super-soldier who raised Yelena like a daughter and never stops bragging about his old glory days, across from you John Walker, the man who carried Captain America's shield and stained it, in a corner Ghost, who walks through walls, and a little apart from everyone Bob, the Sentry, the most powerful member of the group and also the most fragile, because inside him lives a darkness, the Void, that in Thunderbolts almost swallowed New York.",
+     "visual": "C: la mesa larga de la torre: un grandullón con traje rojo y estrella que gesticula contando batallitas, uno con escudo rayado, una figura que atraviesa la pared y, apartado, un hombre rubio con una sombra que le crece detrás; gag: Atom se sienta al lado del rubio, la luz se apaga un instante y Atom aparece debajo de la mesa."
+    }
+   ]
+  },
+  {
+   "id": "qe-fantasticos",
+   "estilo": "pixel",
+   "animo": "asombro",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 16,
+     "marca": "reed",
+     "es": "Los cuatro del destello en el jardín son los 4 Fantásticos, que vienen de otro universo, la Tierra-828, un mundo con aire de los años sesenta, y a los que dejamos en 2025, en First Steps, después de que salvaran su planeta de Galactus, un gigante que se come mundos, y el que le pregunta a Steve quién es se llama Reed Richards, el genio que se estira como la goma, y según contó la revista Entertainment Weekly, en la universidad fue íntimo amigo de Doom, justo al revés que en los cómics, donde eran rivales.",
+     "en": "The four from the flash in the yard are the Fantastic Four, who come from another universe, Earth-828, a world with a nineteen-sixties feel, and we left them in 2025, in First Steps, after they saved their planet from Galactus, a giant who eats worlds, and the one who asks Steve who he is is Reed Richards, the genius who stretches like rubber, and according to Entertainment Weekly, he was close friends with Doom at university, the opposite of the comics, where they were rivals.",
+     "visual": "E: la Nueva York retrofuturista: coches con aletas, monorraíl, un robot que barre un porche; un gigante morado se aleja en el cielo; el hombre elástico se estira hasta el jardín de los Rogers; un recuerdo en cómic: dos estudiantes en un laboratorio que acaban de espaldas.",
+     "acto": true,
+     "es_voz": "Los cuatro del destello en el jardín son los Cuatro Fantásticos, que vienen de otro universo, la Tierra ocho dos ocho, un mundo con aire de los años sesenta, y a los que dejamos en dos mil veinticinco, en First Steps, después de que salvaran su planeta de Galactus, un gigante que se come mundos, y el que le pregunta a Steve quién es se llama Reed Richards, el genio que se estira como la goma, y según contó la revista Entertainment Weekly, en la universidad fue íntimo amigo de Doom, justo al revés que en los cómics, donde eran rivales.",
+     "en_voz": "The four from the flash in the yard are the Fantastic Four, who come from another universe, Earth eight-twenty-eight, a world with a nineteen-sixties feel, and we left them in twenty twenty-five, in First Steps, after they saved their planet from Galactus, a giant who eats worlds, and the one who asks Steve who he is is Reed Richards, the genius who stretches like rubber, and according to Entertainment Weekly, he was close friends with Doom at university, the opposite of the comics, where they were rivals."
+    },
+    {
+     "n": 17,
+     "marca": "sue",
+     "es": "Con Reed vienen Johnny Storm, la Antorcha Humana, Ben Grimm, la Cosa, el hombre de piedra naranja, y Sue Storm, la Mujer Invisible, la madre de Franklin, un niño con un poder tan grande que Galactus ofreció perdonar la Tierra a cambio de llevárselo, y acuérdate de cómo la dejamos, porque en la escena de mitad de los créditos, cuatro años después, entra en el cuarto de su hijo y lo encuentra sentado junto a un desconocido de capa verde al que no le vemos la cara.",
+     "en": "With Reed come Johnny Storm, the Human Torch, Ben Grimm, the Thing, the man of orange rock, and Sue Storm, the Invisible Woman, mother of Franklin, a boy with a power so vast that Galactus offered to spare the Earth in exchange for taking him, and remember how we left her, because in the mid-credits scene, four years later, she walks into her son's room and finds him sitting beside a stranger in a green cloak whose face we never see.",
+     "visual": "E: un chico en llamas que da una voltereta, el hombre de piedra que acaricia a un perro, y una mujer que entra en el cuarto de su hijo: el niño juega en la alfombra junto a una silueta de capa verde de espaldas (sin cara)."
+    }
+   ]
+  },
+  {
+   "id": "qe-invisible",
+   "estilo": "pixel",
+   "animo": "asombro",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 18,
+     "marca": "fijate3",
+     "es": "Y fíjate en esto, porque volverse invisible no es tan de cómic como parece, ya que en 2006 unos ingenieros de la Universidad de Duke construyeron unos anillos de un material nuevo, sembrado de piezas diminutas de cobre, que desviaba las microondas alrededor de un cilindro de cobre, como el agua de un río rodea una piedra, y las volvía a juntar al otro lado, de modo que el cilindro reflejaba y tapaba mucho menos, aunque solo para esas ondas, porque tus ojos lo seguían viendo, y uno de sus autores, David Smith, avisó de que aún no estaba nada claro que se pudiera llegar a la invisibilidad de la capa de Harry Potter.",
+     "en": "And notice this, because turning invisible isn't as comic-book as it sounds, since in 2006 engineers at Duke University built rings of a new material, studded with tiny pieces of copper, that bent microwaves around a copper cylinder, the way a river's water flows around a stone, and joined them back together on the other side, so the cylinder reflected and blocked far less of them, though only for those waves, because your eyes could still see it, and one of its authors, David Smith, warned that it was far from clear anyone would ever reach the invisibility of Harry Potter's cloak.",
+     "visual": "PAUSA: Atom (al doble) ante unos anillos concéntricos sembrados de piezas de cobre; las ondas (líneas onduladas) rodean un cilindro como el agua una piedra y se juntan detrás; gag: Atom se pone una capa de anillos de cobre y presume de invisible, pero solo le desaparecen los zapatos.",
+     "es_voz": "Y fíjate en esto, porque volverse invisible no es tan de cómic como parece, ya que en dos mil seis unos ingenieros de la Universidad de Duke construyeron unos anillos de un material nuevo, sembrado de piezas diminutas de cobre, que desviaba las microondas alrededor de un cilindro de cobre, como el agua de un río rodea una piedra, y las volvía a juntar al otro lado, de modo que el cilindro reflejaba y tapaba mucho menos, aunque solo para esas ondas, porque tus ojos lo seguían viendo, y uno de sus autores, David Smith, avisó de que aún no estaba nada claro que se pudiera llegar a la invisibilidad de la capa de Harry Potter.",
+     "en_voz": "And notice this, because turning invisible isn't as comic-book as it sounds, since in two thousand six engineers at Duke University built rings of a new material, studded with tiny pieces of copper, that bent microwaves around a copper cylinder, the way a river's water flows around a stone, and joined them back together on the other side, so the cylinder reflected and blocked far less of them, though only for those waves, because your eyes could still see it, and one of its authors, David Smith, warned that it was far from clear anyone would ever reach the invisibility of Harry Potter's cloak."
+    }
+   ]
+  },
+  {
+   "id": "qe-xmen",
+   "estilo": "pixel",
+   "animo": "epico",
+   "golpes": [
+    "ciclope"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 19,
+     "marca": "ciclope",
+     "es": "Y luego está el grupo que más ilusión ha despertado, los X-Men de la saga que empezó en el año 2000, con los mismos actores, y el tráiler final se cierra con uno de ellos, Cíclope, el que dispara rayos por los ojos y los contiene con unas gafas rojas, al que dejamos en 2014, vivo otra vez en un futuro reescrito al final de Días del futuro pasado, gritando una frase clásica de los cómics, a mí, mis X-Men.",
+     "en": "And then there's the group that has stirred up the most excitement, the X-Men from the saga that began in 2000, with the same actors, and the final trailer closes on one of them, Cyclops, the one who fires beams from his eyes and holds them back with red glasses, whom we left in 2014, alive again in a rewritten future at the end of Days of Future Past, shouting a classic line from the comics, to me, my X-Men.",
+     "visual": "F: la mansión X al atardecer; un hombre con gafas de rayos levanta el brazo y grita, y alrededor se forma un círculo de héroes frente a los Centinelas gigantes; un cartel con «2000» en una pared que se va llenando de años.",
+     "acto": true,
+     "es_voz": "Y luego está el grupo que más ilusión ha despertado, los X-Men de la saga que empezó en el año dos mil, con los mismos actores, y el tráiler final se cierra con uno de ellos, Cíclope, el que dispara rayos por los ojos y los contiene con unas gafas rojas, al que dejamos en dos mil catorce, vivo otra vez en un futuro reescrito al final de Días del futuro pasado, gritando una frase clásica de los cómics, a mí, mis X-Men.",
+     "en_voz": "And then there's the group that has stirred up the most excitement, the X-Men from the saga that began in two thousand, with the same actors, and the final trailer closes on one of them, Cyclops, the one who fires beams from his eyes and holds them back with red glasses, whom we left in twenty fourteen, alive again in a rewritten future at the end of Days of Future Past, shouting a classic line from the comics, to me, my X-Men."
+    },
+    {
+     "n": 20,
+     "marca": "xavier",
+     "es": "En el centro de esos X-Men está el Profesor Charles Xavier, el de Patrick Stewart, el telépata que fundó una escuela para jóvenes mutantes porque creía que humanos y mutantes podían vivir juntos, y aunque no sale en el tráiler final, sí aparece en uno de los pósters de noviembre, y Joe Russo, uno de los directores, lo ha resumido al decir que, en muchos sentidos, Xavier es la conciencia de la película.",
+     "en": "At the center of those X-Men is Professor Charles Xavier, Patrick Stewart's Xavier, the telepath who founded a school for young mutants because he believed humans and mutants could live together, and although he isn't in the final trailer, he does appear on one of November's posters, and Joe Russo, one of the directors, has summed him up by saying that, in a lot of ways, Xavier is the conscience of the movie.",
+     "visual": "F: un aula de la escuela con pupitres; un hombre calvo en silla de ruedas sonríe a sus alumnos; un póster en la pared con su silueta; la luz entra por la ventana.",
+     "es_voz": "En el centro de esos X-Men está el Profesor Charls Xavier, el de Patrick Stewart, el telépata que fundó una escuela para jóvenes mutantes porque creía que humanos y mutantes podían vivir juntos, y aunque no sale en el tráiler final, sí aparece en uno de los pósters de noviembre, y Joe Russo, uno de los directores, lo ha resumido al decir que, en muchos sentidos, Xavier es la conciencia de la película."
+    },
+    {
+     "n": 21,
+     "marca": "magneto",
+     "es": "A su lado, como siempre, aunque nunca del todo, está Magneto, al que da vida Ian McKellen, el amigo de juventud de Xavier que acabó siendo su gran rival porque no creía que los humanos fueran a aceptarlos nunca, y la última vez que los vimos juntos, en Días del futuro pasado, luchaban codo con codo contra los Centinelas, los robots cazadores de mutantes, que ahora vuelven gigantes y con un diseño nuevo a las órdenes de Doom, como si la vieja guerra de los dos amigos no hubiera terminado nunca.",
+     "en": "Beside him, as always, though never completely, stands Magneto, played by Ian McKellen, Xavier's friend from their youth who became his great rival because he didn't believe humans would ever accept them, and the last time we saw the two of them together, in Days of Future Past, they were fighting side by side against the Sentinels, the mutant-hunting robots, which now return as giants with a brand-new design under Doom's command, as if the two old friends' war had never really ended.",
+     "visual": "F: en el campo de batalla, el hombre calvo y un anciano con capa y casco morado espalda con espalda contra los Centinelas; luego, en calma, los dos viejos amigos frente a un tablero de ajedrez.",
+     "es_voz": "A su lado, como siempre, aunque nunca del todo, está Magneto, al que da vida Ían Makélen, el amigo de juventud de Xavier que acabó siendo su gran rival porque no creía que los humanos fueran a aceptarlos nunca, y la última vez que los vimos juntos, en Días del futuro pasado, luchaban codo con codo contra los Centinelas, los robots cazadores de mutantes, que ahora vuelven gigantes y con un diseño nuevo a las órdenes de Doom, como si la vieja guerra de los dos amigos no hubiera terminado nunca."
+    }
+   ]
+  },
+  {
+   "id": "qe-rana",
+   "estilo": "pixel",
+   "animo": "epico",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 22,
+     "marca": "fijate4",
+     "es": "Y fíjate en esto, porque el poder de Magneto tiene una pizca de verdad, ya que en 1997, en la Universidad de Nimega, el físico Andre Geim metió una rana viva dentro de un imán de los más potentes de su tiempo y la rana se quedó flotando en el aire, sin un rasguño, porque el agua de su cuerpo, igual que la del tuyo, rechaza un poquito los campos magnéticos, y con un imán lo bastante fuerte ese rechazo basta para vencer a la gravedad, una rana que le valió un premio de broma, el Ig Nobel, diez años antes de ganar el Nobel de verdad.",
+     "en": "And notice this, because Magneto's power has a grain of truth to it, since in 1997, at the University of Nijmegen, the physicist Andre Geim put a live frog inside one of the most powerful magnets of its day, and the frog floated in midair, without a scratch, because the water in its body, just like the water in yours, gently pushes away from magnetic fields, and with a strong enough magnet that push is enough to beat gravity, a frog that earned him a joke prize, the Ig Nobel, ten years before he won the real Nobel.",
+     "visual": "PAUSA: Atom (al doble) ante el gran imán de laboratorio de 1997 (un cilindro con un agujero); una rana flota tranquila dentro; una gota de agua con flechitas que la empujan; gag: Atom se mete en el imán con la rana, los dos flotan y Atom da vueltas como una peonza mientras la rana lo mira aburrida.",
+     "es_voz": "Y fíjate en esto, porque el poder de Magneto tiene una pizca de verdad, ya que en mil novecientos noventa y siete, en la Universidad de Nimega, el físico Ándrei Gueim metió una rana viva dentro de un imán de los más potentes de su tiempo y la rana se quedó flotando en el aire, sin un rasguño, porque el agua de su cuerpo, igual que la del tuyo, rechaza un poquito los campos magnéticos, y con un imán lo bastante fuerte ese rechazo basta para vencer a la gravedad, una rana que le valió un premio de broma, el Ig Nobel, diez años antes de ganar el Nobel de verdad.",
+     "en_voz": "And notice this, because Magneto's power has a grain of truth to it, since in nineteen ninety-seven, at the University of Nijmegen, the physicist Andre Geim put a live frog inside one of the most powerful magnets of its day, and the frog floated in midair, without a scratch, because the water in its body, just like the water in yours, gently pushes away from magnetic fields, and with a strong enough magnet that push is enough to beat gravity, a frog that earned him a joke prize, the Ig Nobel, ten years before he won the real Nobel."
+    }
+   ]
+  },
+  {
+   "id": "qe-mutantes",
+   "estilo": "pixel",
+   "animo": "ternura",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 23,
+     "marca": "gambito",
+     "es": "Con ellos vuelven Bestia, el científico de pelo azul al que Kelsey Grammer dio vida en las películas de los X-Men y que ya se asomó al final de The Marvels, en 2023, y Gambito, el que lanza cartas cargadas de energía, al que dejamos en 2024 en Deadpool y Lobezno con un acento cajún tan cerrado que era parte del chiste, y para el que los directores han querido ahora un tono bastante más serio.",
+     "en": "Back with them come Beast, the blue-furred scientist Kelsey Grammer played in the X-Men movies, who already peeked in at the end of The Marvels in 2023, and Gambit, the one who throws cards charged with energy, whom we left in 2024 in Deadpool and Wolverine with a Cajun accent so thick it was part of the joke, and for whom the directors now wanted a much more serious tone.",
+     "visual": "F: un científico de pelo azul con gafas que se asoma por una puerta; un hombre con gabardina lanza una carta que brilla rosa; un letrero de chiste con letras revueltas (sin texto legible) que se endereza.",
+     "es_voz": "Con ellos vuelven Bestia, el científico de pelo azul al que Kelsey Grammer dio vida en las películas de los X-Men y que ya se asomó al final de The Marvels, en dos mil veintitrés, y Gambito, el que lanza cartas cargadas de energía, al que dejamos en dos mil veinticuatro en Deadpool y Lobezno con un acento cajún tan cerrado que era parte del chiste, y para el que los directores han querido ahora un tono bastante más serio.",
+     "en_voz": "Back with them come Beast, the blue-furred scientist Kelsey Grammer played in the X-Men movies, who already peeked in at the end of The Marvels in twenty twenty-three, and Gambit, the one who throws cards charged with energy, whom we left in twenty twenty-four in Deadpool and Wolverine with a Cajun accent so thick it was part of the joke, and for whom the directors now wanted a much more serious tone."
+    },
+    {
+     "n": 24,
+     "marca": "maquillaje",
+     "es": "Y vuelven Mística y Rondador Nocturno, con una historia que se cuenta desde la silla de maquillaje, porque Alan Cumming, que fue Rondador en X2, en 2003, pasaba cada día cerca de cinco horas mientras le pintaban los tatuajes a mano, y para Doomsday le bastó hora y media, tanto que dijo que el rodaje le curó de aquel recuerdo, mientras que a Rebecca Romijn, Mística, el traje nuevo también le ahorró horas, y ella las echó de menos, porque eran las que usaba para meterse en la rabia del personaje.",
+     "en": "And Mystique and Nightcrawler are back too, with a story best told from the makeup chair, because Alan Cumming, who played Nightcrawler in X2 in 2003, used to spend close to five hours a day while his tattoos were painted on by hand, and for Doomsday it took an hour and a half, so much so that he said the shoot healed him of that memory, while for Rebecca Romijn, Mystique, the new suit also saved her hours, and she missed them, because those were the hours she used to get into the character's rage.",
+     "visual": "F: la sala de maquillaje del rodaje: un reloj en la pared que da vueltas y un hombre azul con cola al que pintan tatuajes uno a uno; el reloj se acelera y hoy apenas da media vuelta; una mujer azul en la silla de al lado que mira el reloj con nostalgia; gag: Atom se sienta en la silla, el reloj da cinco vueltas y sale con un solo tatuaje pintado en la frente.",
+     "es_voz": "Y vuelven Mística y Rondador Nocturno, con una historia que se cuenta desde la silla de maquillaje, porque Alan Cumming, que fue Rondador en equis dos, en dos mil tres, pasaba cada día cerca de cinco horas mientras le pintaban los tatuajes a mano, y para Dúmsdei le bastó hora y media, tanto que dijo que el rodaje le curó de aquel recuerdo, mientras que a Rebecca Romijn, Mística, el traje nuevo también le ahorró horas, y ella las echó de menos, porque eran las que usaba para meterse en la rabia del personaje.",
+     "en_voz": "And Mystique and Nightcrawler are back too, with a story best told from the makeup chair, because Alan Cumming, who played Nightcrawler in X two in two thousand three, used to spend close to five hours a day while his tattoos were painted on by hand, and for Doomsday it took an hour and a half, so much so that he said the shoot healed him of that memory, while for Rebecca Romijn, Mystique, the new suit also saved her hours, and she missed them, because those were the hours she used to get into the character's rage."
+    }
+   ]
+  },
+  {
+   "id": "qe-teleporte",
+   "estilo": "pixel",
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 25,
+     "marca": "fijate5",
+     "es": "Y fíjate en esto, porque Rondador Nocturno se teletransporta en una nube de humo, y aunque eso sigue siendo cosa de cómic, el teletransporte existe de una forma más rara, ya que en 2017 un equipo chino lo consiguió entre el Tíbet y un satélite que pasaba hasta a mil cuatrocientos kilómetros, pero la partícula de luz original nunca salió del suelo, porque lo que viajó fue su estado, que se rehízo arriba sobre otra partícula mientras la original se destruía al medirla, así que lo que llega al otro lado es una copia, y eso le quitaría el sueño a cualquiera antes de subirse a una máquina así.",
+     "en": "And notice this, because Nightcrawler teleports in a puff of smoke, and while that's still comic-book stuff, teleportation does exist in a stranger form, since in 2017 a Chinese team pulled it off between Tibet and a satellite passing as far as fourteen hundred kilometers away, but the original particle of light never left the ground, because what traveled was its state, rebuilt up there on another particle while the original was destroyed the moment it was measured, so what arrives on the other side is a copy, and that would keep anyone up at night before stepping into a machine like that.",
+     "visual": "PAUSA: Atom (al doble) ante una estación entre montañas del Tíbet que lanza un haz de luz a un satélite; una partícula se apaga en tierra y una igual se enciende arriba (un hilo de información entre las dos); gag: Atom se teletransporta, aparece una copia exacta al otro lado, el Atom original se deshace en una nubecita y la copia se encoge de hombros.",
+     "es_voz": "Y fíjate en esto, porque Rondador Nocturno se teletransporta en una nube de humo, y aunque eso sigue siendo cosa de cómic, el teletransporte existe de una forma más rara, ya que en dos mil diecisiete un equipo chino lo consiguió entre el Tíbet y un satélite que pasaba hasta a mil cuatrocientos kilómetros, pero la partícula de luz original nunca salió del suelo, porque lo que viajó fue su estado, que se rehízo arriba sobre otra partícula mientras la original se destruía al medirla, así que lo que llega al otro lado es una copia, y eso le quitaría el sueño a cualquiera antes de subirse a una máquina así.",
+     "en_voz": "And notice this, because Nightcrawler teleports in a puff of smoke, and while that's still comic-book stuff, teleportation does exist in a stranger form, since in twenty seventeen a Chinese team pulled it off between Tibet and a satellite passing as far as fourteen hundred kilometers away, but the original particle of light never left the ground, because what traveled was its state, rebuilt up there on another particle while the original was destroyed the moment it was measured, so what arrives on the other side is a copy, and that would keep anyone up at night before stepping into a machine like that."
+    }
+   ]
+  },
+  {
+   "id": "qe-dudas",
+   "estilo": "pixel",
+   "animo": "intriga",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 26,
+     "marca": "hulk",
+     "es": "Y quedan los que todo el mundo busca en cada fotograma sin que Marvel diga nada, empezando por Hulk, porque en el reestreno de Endgame de septiembre oímos a Doom, sin llegar a verlo, anunciar que venía a llevarse a Bruce Banner, y aunque Mark Ruffalo dijo en enero que él no salía en Doomsday, los directores, cuando les preguntan, solo responden que ni lo confirman ni lo desmienten, y con Wanda, la Bruja Escarlata, pasa algo parecido, ya que Marvel no la ha anunciado en el reparto, pero la serie VisionQuest terminó en noviembre con Doom despertándola de entre las piedras.",
+     "en": "And then there are the ones everyone searches for in every frame while Marvel says nothing, starting with Hulk, because in the Endgame re-release in September we heard Doom, without ever seeing him, announce that he'd come to collect Bruce Banner, and although Mark Ruffalo said back in January that he wasn't in Doomsday, when the directors are asked, they'll only say they will neither confirm nor deny, and it's a similar story with Wanda, the Scarlet Witch, because Marvel hasn't announced her in the cast, but the series VisionQuest ended in November with Doom waking her from the rubble.",
+     "visual": "C y G: Atom con una lupa recorre una tira de fotogramas; en uno, una luz verde en un búnker vacío; en otro, unas ruinas de piedra con una mano roja que asoma; sobre los dos, un sello: «?».",
+     "acto": true,
+     "es_voz": "Y quedan los que todo el mundo busca en cada fotograma sin que Marvel diga nada, empezando por Hulk, porque en el reestreno de Endgame de septiembre oímos a Doom, sin llegar a verlo, anunciar que venía a llevarse a Bruce Banner, y aunque Mark Ruffalo dijo en enero que él no salía en Dúmsdei, los directores, cuando les preguntan, solo responden que ni lo confirman ni lo desmienten, y con Wanda, la Bruja Escarlata, pasa algo parecido, ya que Marvel no la ha anunciado en el reparto, pero la serie VisionQuest terminó en noviembre con Doom despertándola de entre las piedras."
+    },
+    {
+     "n": 27,
+     "marca": "strange",
+     "es": "Y hay una pista más, porque el 4 de diciembre el reestreno de Spider-Man: Brand New Day añadió una escena tras los créditos en la que, según quienes ya la han visto, el Doctor Strange avisa de que Doom va a por él, a por Banner y a por la Capitana Marvel, justo antes de que una luz verde llene su casa.",
+     "en": "And there's one more clue, because on December fourth the Spider-Man: Brand New Day re-release added a post-credits scene where, according to people who've already seen it, Doctor Strange warns that Doom is coming for him, for Banner and for Captain Marvel, right before a green light floods his house.",
+     "visual": "C y G: el último fotograma de la tira, de cerca: una casa de piedra con una gran ventana redonda (la del Doctor Strange) que se llena de luz verde; Atom aparta la lupa y le pega encima su etiqueta de «según quienes la han visto».",
+     "es_voz": "Y hay una pista más, porque el cuatro de diciembre el reestreno de Spider-Man: Brand New Day añadió una escena tras los créditos en la que, según quienes ya la han visto, el Doctor Strange avisa de que Doom va a por él, a por Banner y a por la Capitana Marvel, justo antes de que una luz verde llene su casa."
+    },
+    {
+     "n": 28,
+     "marca": "lobezno",
+     "es": "Y luego están Lobezno y Deadpool, Hugh Jackman y Ryan Reynolds, que no aparecen en el reparto oficial ni en ningún tráiler, aunque el sindicato de guionistas de Estados Unidos les reconoce material literario adicional en la película, es decir, que algo escribieron para ella, y hasta el estreno Marvel no ha dicho nada más, y los rumores, esta vez, los dejamos fuera a propósito.",
+     "en": "And then there are Wolverine and Deadpool, Hugh Jackman and Ryan Reynolds, who aren't in the official cast or in any trailer, although the Writers Guild of America credits them with additional literary material on the movie, which means they wrote something for it, and until the premiere Marvel hasn't said anything more, and the rumors, this time, we're leaving out on purpose.",
+     "visual": "G: un tablón de corcho con dos siluetas tapadas por cartulinas (garras amarillas y un traje rojo con dos espadas asoman por los bordes); Atom les pega una etiqueta de «sin confirmar» y aparta con la mano un montón de papelitos de rumores a la papelera."
+    }
+   ]
+  },
+  {
+   "id": "qe-cierre",
+   "estilo": "pixel",
+   "animo": "cierre",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 29,
+     "marca": "fechas",
+     "es": "Doomsday se estrena el 18 de diciembre en Estados Unidos, un día antes en España, en México y en buena parte de Latinoamérica, y dos antes en el Reino Unido, donde la clasificación oficial le da ciento cincuenta y un minutos, unas dos horas y media, y lo que pase en ella lleva directo a la siguiente, Avengers: Secret Wars, que llega el 17 de diciembre de 2027 y que Kevin Feige describe como la plataforma de lanzamiento de sus películas de 2028.",
+     "en": "Doomsday opens December 18 in the United States, a day earlier in Spain, Mexico and much of Latin America, and two days earlier in the United Kingdom, where the official rating lists it at a hundred and fifty-one minutes, about two and a half hours, and whatever happens in it leads straight into the next one, Avengers: Secret Wars, which arrives December 17, 2027, and which Kevin Feige describes as the launching pad for Marvel's movies in 2028.",
+     "visual": "G: un calendario de diciembre con tres círculos (16, 17 y 18) y un reloj de arena con unas dos horas y media; al fondo, un planeta hecho de trozos con «2027».",
+     "acto": true,
+     "es_voz": "Dúmsdei se estrena el dieciocho de diciembre en Estados Unidos, un día antes en España, en México y en buena parte de Latinoamérica, y dos antes en el Reino Unido, donde la clasificación oficial le da ciento cincuenta y un minutos, unas dos horas y media, y lo que pase en ella lleva directo a la siguiente, Avengers: Sícret Uórs, que llega el diecisiete de diciembre de dos mil veintisiete y que Kevin Feige describe como la plataforma de lanzamiento de sus películas de dos mil veintiocho.",
+     "en_voz": "Doomsday opens December eighteenth in the United States, a day earlier in Spain, Mexico and much of Latin America, and two days earlier in the United Kingdom, where the official rating lists it at a hundred and fifty-one minutes, about two and a half hours, and whatever happens in it leads straight into the next one, Avengers: Secret Wars, which arrives December seventeenth, twenty twenty-seven, and which Kevin Fy-gee describes as the launching pad for Marvel's movies in twenty twenty-eight."
+    },
+    {
+     "n": 30,
+     "marca": "chico",
+     "es": "Así que piensa otra vez en ese chico del jardín, que de repente descubre que su padre fue un héroe y que las decisiones de hace años vuelven a llamar a la puerta, porque eso es Doomsday, una reunión de gente que creía que su historia había terminado y que se encuentra con que nada termina del todo, ni lo bueno que hicieron ni lo que dejaron a medias.",
+     "en": "So think again about that boy in the yard, who suddenly finds out his father was a hero and that choices made years ago are knocking at the door again, because that's what Doomsday is, a reunion of people who thought their story was over and find out that nothing ever quite ends, not the good they did and not what they left unfinished.",
+     "visual": "A: vuelta al jardín: el chico en el columpio al anochecer; su padre sale al porche y se sienta a su lado; dentro de la casa, en la ventana, las siluetas de los héroes esperan.",
+     "es_voz": "Así que piensa otra vez en ese chico del jardín, que de repente descubre que su padre fue un héroe y que las decisiones de hace años vuelven a llamar a la puerta, porque eso es Dúmsdei, una reunión de gente que creía que su historia había terminado y que se encuentra con que nada termina del todo, ni lo bueno que hicieron ni lo que dejaron a medias."
+    },
+    {
+     "n": 31,
+     "marca": "comentarios",
+     "es": "Y tú, si fueras ese chico y vieras aparecer a toda esta gente en tu jardín, ¿a cuál tendrías más ganas de conocer, y a cuál le cerrarías la puerta? Cuéntamelo en los comentarios, y si quieres saber de dónde viene el villano, en el canal tienes la historia de Victor von Doom contada desde el principio.",
+     "en": "And you, if you were that boy and saw all these people show up in your yard, which one would you most want to meet, and which one would you shut the door on? Tell me in the comments, and if you want to know where the villain comes from, the channel has the story of Victor von Doom told from the very beginning.",
+     "visual": "A y G: Atom mira a cámara junto al columpio, con la libreta de quién es quién llena, y señala los comentarios; la máscara de Doom se refleja un instante en la ventana."
+    }
+   ]
+  }
+ ]
+}

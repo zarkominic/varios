@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Cav;font-weight:700;src:url(../motor/vendor/caveat-latin-700-normal.woff2)}</style><canvas id="c"></canvas><script src="../motor/vendor/rough.js"></script><script src="../motor/motor.js"></script><script src="../motor/figuras.js"></script><script src="../motor/personajes.js"></script><script src="../motor/viejo-bunker.js"></script><script src="../motor/viejo-dia1.js"></script><script src="../motor/mundo.js"></script><script src="../motor/lugares.js"></script><script src="../motor/insertos.js"></script><script src="insertos.js"></script>
+<script>escala(1); const N0=[0,0,1920], M1=[-100,-56,2120], Q=[
+ // dos momentos (o más) de cada objeto: [dibujo, cámara?, segundo?]
+ [()=>sobreC({k:.35})],[()=>sobreC({k:1})],[()=>gorraS({k:.35})],[()=>gorraS({k:1})],
+ [()=>mangoC({k:.2})],[()=>mangoC({k:1})],[()=>trapoC({k:.25})],[()=>trapoC({k:1})],
+ [()=>nudillos({golpes:[3,3.5,4]}),,3.6],[()=>nudillos({donde:'tierra',golpes:[3,3.5,4]}),,4.12],[()=>nudillos({donde:'pared',golpes:[3,3.5,4]}),,3.3],[()=>nudillos({golpes:[3,3.5]}),,3.55],
+ [()=>polvoR({jug:'x5o1x9o2',k:.6})],[()=>polvoR({trampa:1,k:.55})],[()=>polvoR({trampa:1,k:1})],[()=>polvoR({jug:'x5o2x9',borra:.5})],
+ [()=>tableroC({jug:'o5',k:.6})],[()=>tableroC({jug:'x5o1x9o3',k:1,borra:9}),,3.3],[()=>tableroC({jug:'x5o1x9o3',k:.25,borra:9})],[()=>tableroC({jug:'x5o1x9o3',k:.8,borra:9,luz:'dia'})],
+ [()=>tableroC({mano:'falso',jug:'o5x1',k:.7})],[()=>tableroC({mano:'nina',jug:'o5x1o9',k:.7,luz:'dia'})],[()=>tizaAlta({n:1})],[()=>tizaAlta({n:5})],
+ [()=>velaC({k:.15})],[()=>velaC({k:1})],[()=>velaC({azul:0})],[()=>velaC({azul:1})],
+ [()=>cucharonR({k:0})],[()=>cucharonR({golpes:[3,3.5,4]}),,3.6],[()=>listaG({k:.6})],[()=>listaG({hoy:''})],
+ [()=>manoBrazo({k:.4})],[()=>manoBrazo({k:1})],[()=>sacudeR({k:.2})],[()=>sacudeR({k:.75})],
+ [()=>aceiteC({k:.1})],[()=>aceiteC({k:.7})],[()=>tuboC({n:4,k:.25})],[()=>tuboC({n:4,k:.75})],
+ [()=>tuboC({boca:1})],[()=>caraC({q:'ansel'})],[()=>caraC({q:'cartero',ab:.1})],[()=>caraC({q:'dama',ab:.6})],
+ [()=>caraC({q:'pocero'})],[()=>caraC({q:'padre',ab:1,gira:7})],[()=>carasF({k:.1})],[()=>carasF({k:.6})],
+ [()=>gorraT({k:.35})],[()=>gorraT({k:1})],[()=>barroC({k:.2})],[()=>barroC({k:.75})],
+ [()=>zapatosR({ab:.15})],[()=>zapatosR({ab:.7})],[()=>gotaV({k:.3})],[()=>gotaV({k:.8})],
+ [()=>gotaV({donde:'nuca',k:.46})],[()=>gotaV({donde:'nuca',k:.8})],[()=>dedosM({k:.2})],[()=>dedosM({k:1})],
+ [()=>bigoteB({k:.2})],[()=>bigoteB({k:.8})],[()=>taconC({golpes:[3,3.6,4.2]}),,3.45],[()=>taconC({golpes:[3,3.6,4.2]}),,3.72],
+ [()=>sacosC({k:.4})],[()=>sacosC({k:1})],[()=>cementoC({k:.35})],[()=>cementoC({k:.8})],
+ [()=>nombresC({n:6.5})],[()=>nombresC({n:10})],[()=>palmaS({k:.35})],[()=>palmaS({pasos:.5})],
+ [()=>mismaC({k:.4})],[()=>mismaC({k:.7})],[()=>aguaC({k:.4})],[()=>aguaC({k:.6,mano:1})],
+ [()=>apretonJ({k:.2})],[()=>apretonJ({k:.9})],[()=>perroF({k:.1})],[()=>perroF({k:1})],
+ [()=>comidaP({})],[()=>comidaP({mano:.7})],[()=>lataV({k:.4})],[()=>lataV({k:1,mano:1})],
+ // de cerca, a 700 de ancho
+ [()=>sobreC({k:1}),[580,233,700],3.2], [()=>gorraS({k:.6}),[610,273,700],3.2], [()=>mangoC({k:1}),[1150,213,700],3.2], [()=>trapoC({k:.6}),[900,283,700],3.2], [()=>nudillos({golpes:[3,3.5,4]}),[610,603,700],3.55], [()=>polvoR({trampa:1,k:1}),[610,333,700],3.2], [()=>tableroC({jug:'x5o1x9o3',k:.8,borra:9}),[850,563,700],3.2], [()=>tizaAlta({n:1}),[590,53,700],3.2], [()=>velaC({azul:1}),[660,403,700],3.2], [()=>cucharonR({golpes:[3,3.5]}),[700,-6,700],3.55], [()=>listaG({k:1}),[550,563,700],3.2], [()=>manoBrazo({k:1}),[420,493,700],3.2], [()=>sacudeR({k:.4}),[470,363,700],3.2], [()=>aceiteC({k:.6}),[500,523,700],3.2], [()=>tuboC({boca:1}),[550,343,700],3.2], [()=>caraC({q:'fermin'}),[610,188,700],3.2], [()=>caraC({q:'dama',ab:.6}),[610,188,700],3.2], [()=>carasF({k:.5}),[610,183,700],3.2], [()=>gorraT({k:1}),[610,203,700],3.2], [()=>barroC({k:.55}),[550,363,700],3.2], [()=>zapatosR({}),[350,363,700],3.2], [()=>gotaV({k:.75}),[750,343,700],3.2], [()=>dedosM({k:.8}),[610,233,700],3.2], [()=>bigoteB({k:.45}),[450,443,700],3.2], [()=>taconC({golpes:[3]}),[610,623,700],3.1], [()=>sacosC({k:1}),[610,453,700],3.2], [()=>cementoC({k:.55}),[630,503,700],3.2], [()=>nombresC({n:9.6}),[900,663,700],3.2], [()=>palmaS({pasos:.5}),[350,363,700],3.2], [()=>mismaC({k:1}),[850,338,700],3.2], [()=>aguaC({k:.4}),[610,323,700],3.2], [()=>apretonJ({k:.95}),[610,343,700],3.2], [()=>perroF({k:.8}),[650,163,700],3.2], [()=>comidaP({}),[1070,443,700],3.2], [()=>lataV({k:1}),[550,343,700],3.2], [()=>mismaC({k:.85}),[0,0,1920],3],
+ // con el margen de 100
+ [()=>sobreC({k:1}),M1], [()=>gorraS({k:.6}),M1], [()=>mangoC({k:1}),M1], [()=>trapoC({k:.6}),M1], [()=>nudillos({golpes:[3,3.5,4]}),M1], [()=>polvoR({trampa:1,k:1}),M1], [()=>tableroC({jug:'x5o1x9o3',k:.8,borra:9}),M1], [()=>tizaAlta({n:1}),M1], [()=>velaC({azul:1}),M1], [()=>cucharonR({golpes:[3,3.5]}),M1], [()=>listaG({k:1}),M1], [()=>manoBrazo({k:1}),M1], [()=>sacudeR({k:.4}),M1], [()=>aceiteC({k:.6}),M1], [()=>tuboC({boca:1}),M1], [()=>caraC({q:'fermin'}),M1], [()=>caraC({q:'dama',ab:.6}),M1], [()=>carasF({k:.5}),M1], [()=>gorraT({k:1}),M1], [()=>barroC({k:.55}),M1], [()=>zapatosR({}),M1], [()=>gotaV({k:.75}),M1], [()=>dedosM({k:.8}),M1], [()=>bigoteB({k:.45}),M1], [()=>taconC({golpes:[3]}),M1], [()=>sacosC({k:1}),M1], [()=>cementoC({k:.55}),M1], [()=>nombresC({n:9.6}),M1], [()=>palmaS({pasos:.5}),M1], [()=>mismaC({k:1}),M1], [()=>aguaC({k:.4}),M1], [()=>apretonJ({k:.95}),M1], [()=>perroF({k:.8}),M1], [()=>comidaP({}),M1], [()=>lataV({k:1}),M1], [()=>tizaAlta({n:1,sitio:'familia'}),,2.4],
+ // la casa de la familia y el tizne
+ [()=>cucharonR({k:0})],[()=>cucharonR({golpes:[3,3.5,4]}),,3.52],[()=>tizaAlta({n:5}),,3],[()=>tizaAlta({n:1,sitio:'familia'}),,2],
+ [()=>caraC({q:'cartero'})],[()=>carasF({k:.3})],[()=>tizaAlta({n:1})],[()=>apretonJ({k:.9})],
+ [()=>cucharonR({golpes:[3]}),M1,3.1],[()=>tizaAlta({n:5}),M1],[()=>sacudeR({k:.3})],[()=>trapoC({k:.5})],
+];
+ // pinta1(i) un cuadro · pinta1(1000+n) la hoja n de cuatro · pinta1(2000+n) la hoja n de nueve
+const L2=document.createElement('canvas');
+ const cuadro=i=>{ const q=Q[i],c=q[1]??N0; tt=q[2]??i*1.37+3;_id=0; V=[c[0],c[1],c[2],c[2]*.5625]; C.setTransform(1,0,0,1,0,0); const k=LIENZO.width/V[2]; C.setTransform(k,0,0,k,-V[0]*k,-V[1]*k); C.fillStyle='#f0f'; C.fillRect(V[0],V[1],V[2],V[3]); C.save(); q[0](); C.restore(); grano(.12) };
+ window.pinta1=t=>{ if(t<1000)return cuadro(Math.floor(t)); const m=t<2000?2:3,n=Math.round(t%1000)*m*m,W=LIENZO.width,H=LIENZO.height; L2.width=W; L2.height=H; const x=L2.getContext('2d'); x.imageSmoothingQuality='high'; for(let j=0;j<m*m&&n+j<Q.length;j++){ let e=null; try{cuadro(n+j)}catch(z){ e=z.message; console.log('ERROR',n+j,z.stack.split('\n').slice(0,3).join(' | ')); for(let i=0;i<60;i++)C.restore() } const a=(j%m)*W/m,b=Math.floor(j/m)*H/m; x.drawImage(LIENZO,a,b,W/m-3,H/m-3); x.fillStyle='#000'; x.fillRect(a,b,40,22); x.fillStyle='#fff'; x.font='17px sans-serif'; x.fillText(n+j,a+6,b+17) } C.setTransform(1,0,0,1,0,0); C.globalAlpha=1; C.globalCompositeOperation='source-over'; C.drawImage(L2,0,0) };
+ document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{document.title='listo'});</script>

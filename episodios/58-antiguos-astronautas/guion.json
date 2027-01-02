@@ -1,0 +1,388 @@
+{
+ "serie": "ASK Atom",
+ "numero": 58,
+ "estado": "v2",
+ "formato": "16:9",
+ "rotulos": false,
+ "titulo": {
+  "en": "Chariots of the Gods: The Book That Turned Gods Into Aliens",
+  "es": "Antiguos astronautas: el libro que hizo de los dioses aliens"
+ },
+ "principal": "en",
+ "narracion": "cuento",
+ "parrafo_entero": true,
+ "pausas": {
+  "respiro": 0.15,
+  "parrafo": 0.4,
+  "acto": 0.5,
+  "entrada": 0.2,
+  "salida": 0.25
+ },
+ "voces": {
+  "en": {
+   "motor": "supertonic",
+   "voz": "M1",
+   "lang": "en",
+   "velocidad": 0.95
+  },
+  "es": {
+   "motor": "zonos3",
+   "voz": "Rodrigo_es_M_1",
+   "lang": "es",
+   "controles": {
+    "mood.valence": 0.4,
+    "mood.arousal": 0.3
+   },
+   "headroom": 3
+  }
+ },
+ "lotes": [],
+ "escenas": [
+  {
+   "id": "aa-gancho",
+   "estilo": "pixel",
+   "animo": "misterio",
+   "golpes": [
+    "promesa+0.7"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 1,
+     "marca": "promesa",
+     "es": "En 1968, el libro de un gerente de hotel convenció a millones de personas de que los dioses eran astronautas.",
+     "en": "In 1968, a hotel manager's book convinced millions of people that the gods were astronauts.",
+     "visual": "A: PRIMER PLANO = la miniatura: el hotel de Davos de noche bajo los Alpes nevados; en la ventana encendida de la oficina, von Däniken (chibi, treintañero, pelo oscuro peinado hacia atrás, americana y corbata) escribe a máquina; sobre las montañas, con borde de sueño, el cielo de su libro: una rueda de fuego, una losa maya con forma de cohete y líneas de desierto; golpe en «astronauts».",
+     "es_voz": "En mil novecientos sesenta y ocho, el libro de un gerente de hotel convenció a millones de personas de que los dioses eran astronautas.",
+     "en_voz": "In nineteen sixty-eight, a hotel manager's book convinced millions of people that the gods were astronauts."
+    },
+    {
+     "n": 2,
+     "marca": "daniken",
+     "es": "Se llamaba Erich von Däniken, dirigía un hotel en los Alpes suizos, y su libro, *Recuerdos del futuro*, decía que la rueda que vio un profeta, la losa de la tumba de un rey maya y unas líneas enormes en el desierto de Perú eran las huellas de visitantes del espacio.",
+     "en": "His name was Erich von Däniken, he ran a hotel in the Swiss Alps, and his book, *Chariots of the Gods*, claimed that the wheel a prophet saw, the stone lid of a Maya king's tomb and some giant lines in the Peruvian desert were the traces of visitors from space.",
+     "visual": "A: dentro de la oficina, el escritorio con la máquina de escribir, cuadernos, un globo y libros abiertos con dibujos (sin letras); von Däniken pega en la pared tres dibujos (una rueda, una losa, un colibrí) unidos con hilo rojo; Atom se asoma a mirarlos.",
+     "es_voz": "Se llamaba Érij fon Déniken, dirigía un hotel en los Alpes suizos, y su libro, *Recuerdos del futuro*, decía que la rueda que vio un profeta, la losa de la tumba de un rey maya y unas líneas enormes en el desierto de Perú eran las huellas de visitantes del espacio.",
+     "en_voz": "His name was Erich von Dennicken, he ran a hotel in the Swiss Alps, and his book, *Chariots of the Gods*, claimed that the wheel a prophet saw, the stone lid of a Maya king's tomb and some giant lines in the Peruvian desert were the traces of visitors from space."
+    },
+    {
+     "n": 3,
+     "marca": "pregunta",
+     "es": "Pero no fue el primero en mirar al cielo y ver algo, porque mucho antes una ciudad alemana vio una batalla al amanecer y Texas leyó en el periódico que había caído una nave con un marciano dentro. Así que vamos a revisar sus pruebas una a una, y guárdate esta pregunta para el final: si no eran extraterrestres, ¿por qué los vemos en toda la historia?",
+     "en": "But he wasn't the first to look up and see something, because long before, a German city watched a battle in the sky at dawn, and Texas read in the paper that a ship had crashed with a Martian inside. So let's check his evidence one piece at a time, and keep this question for the end: if they weren't aliens, why do we keep seeing them all through history?",
+     "visual": "E y F, y H: los tejados de Núremberg al amanecer con esferas en el cielo; corte a un periódico de 1897 con el dibujo de un dirigible (sin letras) que cae sobre una mesa de Texas; corte a Atom en su estudio, bajo la maqueta colgada (una esfera), mirando a cámara con la pregunta en la cara.",
+     "es_voz": "Pero no fue el primero en mirar al cielo y ver algo, porque mucho antes una ciudad alemana vio una batalla al amanecer y Téjas leyó en el periódico que había caído una nave con un marciano dentro. Así que vamos a revisar sus pruebas una a una, y guárdate esta pregunta para el final: si no eran extraterrestres, ¿por qué los vemos en toda la historia?"
+    }
+   ]
+  },
+  {
+   "id": "aa-libro",
+   "estilo": "pixel",
+   "animo": "curiosidad",
+   "golpes": [],
+   "empieza_con": "cartela 1968",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 4,
+     "marca": "rosenhugel",
+     "es": "Imagina el hotel Rosenhügel, en Davos, a mediados de los sesenta: nieve en las montañas, huéspedes ricos en el comedor, y en una oficina del fondo, el gerente, que desde el colegio leía la Biblia y los mitos de medio mundo buscando lo que no encajaba, llena cuadernos con una idea que no lo deja en paz.",
+     "en": "Picture the Hotel Rosenhügel in Davos in the mid-sixties: snow on the mountains, wealthy guests in the dining room, and in an office at the back, the manager, who since his school days had read the Bible and the myths of half the world looking for whatever didn't fit, filling notebooks with an idea that won't leave him alone.",
+     "visual": "A: el hotel Rosenhügel de día con nieve: el comedor con huéspedes elegantes, un camarero con bandeja; al fondo, una puerta entreabierta y la oficina donde el gerente rellena cuadernos; GAG 1: suena la campanilla de la máquina de escribir y el carro sale disparado.",
+     "acto": true,
+     "es_voz": "Imagina el hotel Rósenjiuguel, en Dabós, a mediados de los sesenta: nieve en las montañas, huéspedes ricos en el comedor, y en una oficina del fondo, el gerente, que desde el colegio leía la Biblia y los mitos de medio mundo buscando lo que no encajaba, llena cuadernos con una idea que no lo deja en paz.",
+     "en_voz": "Picture the Hotel Rosen-hoogel in Davos in the mid-sixties: snow on the mountains, wealthy guests in the dining room, and in an office at the back, the manager, who since his school days had read the Bible and the myths of half the world looking for whatever didn't fit, filling notebooks with an idea that won't leave him alone."
+    },
+    {
+     "n": 5,
+     "marca": "idea",
+     "es": "La idea era esta: hace miles de años, unos astronautas de otro planeta bajaron a la Tierra, los pueblos antiguos los tomaron por dioses, y lo que vieron lo dejaron en piedra, en pinturas y en libros sagrados. El libro salió en Alemania en 1968, se tradujo a decenas de idiomas, y con los que vinieron después vendió decenas de millones de ejemplares.",
+     "en": "The idea was this: thousands of years ago, astronauts from another planet came down to Earth, ancient peoples took them for gods, and they left what they saw in stone, in paintings and in holy books. The book came out in Germany in 1968, it was translated into dozens of languages, and together with the ones that followed it sold tens of millions of copies.",
+     "visual": "A: von Däniken en la oficina enseña a Atom un cuaderno abierto (dibujos, sin letras): astronautas que bajan de una nave y gente antigua que se arrodilla (con borde de sueño); corte a un escaparate de librería nevado con pilas del libro (portadas sin letras, una nave dorada) y gente que hace cola.",
+     "es_voz": "La idea era esta: hace miles de años, unos astronautas de otro planeta bajaron a la Tierra, los pueblos antiguos los tomaron por dioses, y lo que vieron lo dejaron en piedra, en pinturas y en libros sagrados. El libro salió en Alemania en mil novecientos sesenta y ocho, se tradujo a decenas de idiomas, y con los que vinieron después vendió decenas de millones de ejemplares.",
+     "en_voz": "The idea was this: thousands of years ago, astronauts from another planet came down to Earth, ancient peoples took them for gods, and they left what they saw in stone, in paintings and in holy books. The book came out in Germany in nineteen sixty-eight, it was translated into dozens of languages, and together with the ones that followed it sold tens of millions of copies."
+    },
+    {
+     "n": 6,
+     "marca": "detenido",
+     "es": "Pero en noviembre de 1968, mientras el libro se vendía por todas partes, la policía lo detuvo: durante años había falseado las cuentas del hotel para pedir préstamos y pagarse los viajes, y mientras esperaba el juicio escribió su segundo libro entre rejas, hasta que en 1970 un tribunal suizo lo condenó por malversación, fraude y falsificación.",
+     "en": "But in November 1968, while the book was selling everywhere, the police arrested him: for years he had falsified the hotel's accounts to take out loans and pay for his travels, and while awaiting trial he wrote his second book behind bars, until in 1970 a Swiss court convicted him of embezzlement, fraud and forgery.",
+     "visual": "A: el vestíbulo del hotel de noche: dos policías suizos con capa esperan junto al mostrador; el gerente baja la escalera y les entrega una carpeta de cuentas; corte a una mesa sencilla con una ventana enrejada y un cuaderno a medias (sin barrotes delante de la cara).",
+     "es_voz": "Pero en noviembre de mil novecientos sesenta y ocho, mientras el libro se vendía por todas partes, la policía lo detuvo: durante años había falseado las cuentas del hotel para pedir préstamos y pagarse los viajes, y mientras esperaba el juicio escribió su segundo libro entre rejas, hasta que en mil novecientos setenta un tribunal suizo lo condenó por malversación, fraude y falsificación.",
+     "en_voz": "But in November nineteen sixty-eight, while the book was selling everywhere, the police arrested him: for years he had falsified the hotel's accounts to take out loans and pay for his travels, and while awaiting trial he wrote his second book behind bars, until in nineteen seventy a Swiss court convicted him of embezzlement, fraud and forgery."
+    }
+   ],
+   "cartela": "1968"
+  },
+  {
+   "id": "aa-ezequiel",
+   "estilo": "pixel",
+   "animo": "asombro",
+   "golpes": [],
+   "empieza_con": "cartela 593",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 7,
+     "marca": "quebar",
+     "es": "Una de sus pruebas venía de la Biblia, de hacia el año 593 antes de Cristo, cuando junto al río Quebar, en Babilonia, el profeta Ezequiel vio llegar del norte una nube de fuego, y dentro, cuatro seres con alas y unas ruedas que brillaban, una dentro de otra y llenas de ojos, que iban a todas partes sin girar.",
+     "en": "One of his pieces of evidence came from the Bible, from around 593 BC, when by the river Chebar in Babylon, the prophet Ezekiel saw a cloud of fire coming from the north, and inside it four winged creatures and gleaming wheels, one inside another and full of eyes, that went in every direction without turning.",
+     "visual": "B: Babilonia hacia el 593 a. C.: la orilla del río Quebar con juncos, palmeras y casas de adobe de los desterrados; Ezequiel (chibi, barba negra, manto) levanta la vista hacia el norte, donde llega una nube de fuego con cuatro alas y ruedas que brillan, una dentro de otra, con ojos en el borde.",
+     "acto": true,
+     "es_voz": "Una de sus pruebas venía de la Biblia, de hacia el año quinientos noventa y tres antes de Cristo, cuando junto al río Quebar, en Babilonia, el profeta Ezequiel vio llegar del norte una nube de fuego, y dentro, cuatro seres con alas y unas ruedas que brillaban, una dentro de otra y llenas de ojos, que iban a todas partes sin girar.",
+     "en_voz": "One of his pieces of evidence came from the Bible, from around five ninety-three B.C., when by the river Chebar in Babylon, the prophet Ezekiel saw a cloud of fire coming from the north, and inside it four winged creatures and gleaming wheels, one inside another and full of eyes, that went in every direction without turning."
+    },
+    {
+     "n": 8,
+     "marca": "blumrich",
+     "es": "Y en 1974, un ingeniero de la NASA, Josef Blumrich, que había empezado a leer a von Däniken para rebatirlo, acabó dibujando a partir de esos versículos una nave con hélices y patas de aterrizaje, y la publicó en un libro.",
+     "en": "And in 1974, a NASA engineer, Josef Blumrich, who had started reading von Däniken in order to refute him, ended up drawing a craft from those verses, with rotors and landing legs, and he published it in a book.",
+     "visual": "B y H: un despacho de los años setenta en la NASA con planos colgados; Blumrich (chibi, gafas, camisa blanca, corbata fina) dibuja en el tablero una nave con hélices y patas de aterrizaje; GAG 2: Atom echa a rodar un juguete de rueda dentro de rueda y sale en todas direcciones hasta chocar con la pared.",
+     "es_voz": "Y en mil novecientos setenta y cuatro, un ingeniero de la NASA, Yósef Blúmrij, que había empezado a leer a fon Déniken para rebatirlo, acabó dibujando a partir de esos versículos una nave con hélices y patas de aterrizaje, y la publicó en un libro.",
+     "en_voz": "And in nineteen seventy-four, a NASA engineer, Josef Bloom-rick, who had started reading von Dennicken in order to refute him, ended up drawing a craft from those verses, with rotors and landing legs, and he published it in a book."
+    },
+    {
+     "n": 9,
+     "marca": "trono",
+     "es": "Pero si lees el capítulo entero, la visión no termina en una nave: encima de las ruedas hay un trono de zafiro, y en él, alguien rodeado de un arco iris, y Ezequiel cae rostro en tierra. Era la forma de escribir de los profetas, con imágenes que nadie había visto, el carro del trono de Dios, y de esa sola visión salió siglos después toda una tradición mística judía.",
+     "en": "But if you read the whole chapter, the vision doesn't end with a spacecraft: above the wheels there is a throne of sapphire, and on it someone surrounded by a rainbow, and Ezekiel falls on his face. It was the way prophets wrote, in images no one had ever seen, the chariot-throne of God, and centuries later a whole tradition of Jewish mysticism grew out of that one vision.",
+     "visual": "B: la visión entera sobre el río: encima de las ruedas, un trono azul de zafiro y una figura de luz rodeada de un arco iris; Ezequiel cae de rodillas en la orilla; los juncos se doblan con el viento."
+    }
+   ],
+   "cartela": "593"
+  },
+  {
+   "id": "aa-palenque",
+   "estilo": "pixel",
+   "animo": "intriga",
+   "golpes": [
+    "cohete+0.75"
+   ],
+   "empieza_con": "cartela 1952",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 10,
+     "marca": "ruz",
+     "es": "La prueba más famosa estaba en México, porque en 1952 el arqueólogo Alberto Ruz Lhuillier bajó por una escalera escondida dentro del Templo de las Inscripciones, en Palenque, y encontró la tumba de Pakal, el rey que murió en el año 683, bajo una enorme losa de piedra tallada.",
+     "en": "The most famous piece of evidence was in Mexico, because in 1952 archaeologist Alberto Ruz Lhuillier went down a hidden staircase inside the Temple of the Inscriptions at Palenque and found the tomb of Pakal, the king who died in the year 683, beneath a huge carved stone lid.",
+     "visual": "C: la selva de Palenque y el Templo de las Inscripciones con su escalinata; dentro, Ruz Lhuillier (chibi, sombrero, camisa caqui) y sus ayudantes bajan con una lámpara por la escalera escondida hasta la cripta; al fondo, la gran losa tallada en penumbra.",
+     "acto": true,
+     "es_voz": "La prueba más famosa estaba en México, porque en mil novecientos cincuenta y dos el arqueólogo Alberto Rus Luiyier bajó por una escalera escondida dentro del Templo de las Inscripciones, en Palenque, y encontró la tumba de Pakal, el rey que murió en el año seiscientos ochenta y tres, bajo una enorme losa de piedra tallada.",
+     "en_voz": "The most famous piece of evidence was in Mexico, because in nineteen fifty-two archaeologist Alberto Ruz Loo-ee-yay went down a hidden staircase inside the Temple of the Inscriptions at Pah-lenn-keh and found the tomb of Pakal, the king who died in the year six eighty-three, beneath a huge carved stone lid."
+    },
+    {
+     "n": 11,
+     "marca": "cohete",
+     "es": "Von Däniken, mirando la losa girada de lado, vio a un hombre sentado a los mandos de un cohete, inclinado hacia delante, con las manos en los controles y llamas que salían por detrás. Imagina estar en esa cripta, con la linterna sobre la piedra, y que de pronto el dibujo te parezca una nave.",
+     "en": "Von Däniken, looking at the lid turned on its side, saw a man seated at the controls of a rocket, leaning forward, his hands on the controls, with flames pouring out the back. Imagine standing in that crypt with your flashlight on the stone, and suddenly the carving looks like a spaceship.",
+     "visual": "C: la cripta de cerca: la losa iluminada por la linterna de Atom, girada de lado; con borde de sueño, las formas se leen como un cohete con su piloto y llamas; GAG 3: la linterna parpadea, Atom le da un golpe y se ilumina su propia cara; golpe en «spaceship»."
+    },
+    {
+     "n": 12,
+     "marca": "fijate",
+     "es": "Y fíjate en lo que muestra de verdad la losa, porque desde los años setenta los mayistas saben leer sus glifos y sus imágenes: es Pakal, vestido de joven dios del maíz, que al morir baja a las fauces del inframundo para renacer, al pie del árbol del mundo, que sube hacia el cielo con un ave sagrada en la copa. Lo que parecía un cohete es ese árbol, las llamas son las fauces, y la tumba la hizo su propia gente para su rey.",
+     "en": "And notice what the lid really shows, because since the seventies Maya scholars have been able to read its glyphs and its images: it's Pakal, dressed as the young maize god, sinking at his death into the jaws of the underworld to be reborn, at the foot of the world tree, which rises to the sky with a sacred bird at its top. What looked like a rocket is that tree, the flames are the jaws, and his own people made the tomb for their king.",
+     "visual": "H: en el estudio, Atom en la pizarra dibuja la losa derecha: Pakal cayendo a unas fauces enormes, el árbol del mundo que sube con un ave en la copa; la maqueta colgada pasa de esfera a cohete y luego se transforma en un arbolito."
+    }
+   ],
+   "cartela": "1952"
+  },
+  {
+   "id": "aa-nazca",
+   "estilo": "pixel",
+   "animo": "calma",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 13,
+     "marca": "nazca",
+     "es": "Luego viajó al desierto de Nazca, en Perú, donde cientos de líneas rectas cruzan la llanura durante kilómetros junto a figuras enormes, un colibrí, un mono, una araña, que se ven mejor desde el aire, y escribió que todo aquello le parecía un aeropuerto.",
+     "en": "Then he traveled to the Nazca desert in Peru, where hundreds of straight lines cross the plain for kilometers alongside giant figures, a hummingbird, a monkey, a spider, that are best seen from the air, and he wrote that the whole thing looked to him like an airfield.",
+     "visual": "D: el desierto de Nazca desde el aire: líneas rectas que cruzan la llanura hasta el horizonte y el colibrí enorme; una avioneta pasa; corte a von Däniken (chibi, cincuentón, chaqueta de safari) señalando las líneas como una pista.",
+     "acto": true
+    },
+    {
+     "n": 14,
+     "marca": "reiche",
+     "es": "La alemana Maria Reiche, que pasó media vida midiendo esas líneas con cinta y barriéndolas con escoba, contestó con una idea que se hizo famosa: el suelo es tan blando que, si hubieran aterrizado allí, las naves se habrían quedado atascadas.",
+     "en": "The German Maria Reiche, who spent half her life measuring those lines with a tape and sweeping them with a broom, answered with a point that became famous: the ground is so soft that, if they had landed there, the spaceships would have gotten stuck.",
+     "visual": "D: a ras de suelo, al atardecer: Maria Reiche (chibi mayor, pelo gris corto, vestido sencillo) mide una línea con cinta y la barre con escoba; GAG 4: Atom la ayuda a barrer y su línea acaba en una espiral alrededor de sus pies.",
+     "es_voz": "La alemana María Ráije, que pasó media vida midiendo esas líneas con cinta y barriéndolas con escoba, contestó con una idea que se hizo famosa: el suelo es tan blando que, si hubieran aterrizado allí, las naves se habrían quedado atascadas."
+    },
+    {
+     "n": 15,
+     "marca": "fijate",
+     "es": "Y fíjate en cómo se dibujan, porque no hace falta volar: el desierto está cubierto de piedras oscuras y debajo la tierra es clara, así que basta apartar las piedras para que quede una raya pálida, y con estacas y cuerdas se puede trazar una figura enorme sin verla nunca entera. Lo hicieron los nazcas hace unos dos mil años, y en un desierto donde casi nunca llueve, las rayas siguen ahí.",
+     "en": "And notice how they're drawn, because you don't need to fly: the desert is covered in dark stones with lighter ground underneath, so all you have to do is move the stones aside to leave a pale line, and with stakes and cords you can lay out a huge figure without ever seeing it whole. The Nazca people did it around two thousand years ago, and in a desert where it almost never rains, the lines are still there.",
+     "visual": "H y D: en el estudio, Atom aparta piedras oscuras de una bandeja de arena clara y deja una raya pálida; corte al desierto: gente nazca con estacas y cuerdas traza una figura enorme, y la cámara sube hasta que se ve un mono entero."
+    }
+   ]
+  },
+  {
+   "id": "aa-nuremberg",
+   "estilo": "pixel",
+   "animo": "suspense",
+   "golpes": [],
+   "empieza_con": "cartela 1561",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 16,
+     "marca": "nuremberg",
+     "es": "Pero mucho antes de los astronautas, la gente ya veía cosas en el cielo. Al amanecer del 14 de abril de 1561, en Núremberg, muchos hombres y mujeres vieron sobre la ciudad esferas rojas, azules y negras, cruces y unos tubos largos que parecían pelear entre sí durante una hora, hasta que todo cayó envuelto en humo.",
+     "en": "But long before astronauts, people were already seeing things in the sky. At dawn on April 14, 1561, in Nuremberg, many men and women saw red, blue and black spheres over the city, along with crosses and long tubes that seemed to fight one another for an hour, until it all fell to the ground in smoke.",
+     "visual": "E: los tejados y las torres de Núremberg al amanecer; en la plaza, vecinos con ropa del siglo XVI señalan al cielo, donde esferas rojas, azules y negras, cruces y dos tubos largos parecen pelear; después, humo que cae detrás de los tejados.",
+     "acto": true,
+     "es_voz": "Pero mucho antes de los astronautas, la gente ya veía cosas en el cielo. Al amanecer del 14 de abril de mil quinientos sesenta y uno, en Núremberg, muchos hombres y mujeres vieron sobre la ciudad esferas rojas, azules y negras, cruces y unos tubos largos que parecían pelear entre sí durante una hora, hasta que todo cayó envuelto en humo.",
+     "en_voz": "But long before astronauts, people were already seeing things in the sky. At dawn on April 14, fifteen sixty-one, in Nuremberg, many men and women saw red, blue and black spheres over the city, along with crosses and long tubes that seemed to fight one another for an hour, until it all fell to the ground in smoke."
+    },
+    {
+     "n": 17,
+     "marca": "glaser",
+     "es": "Lo sabemos porque el impresor Hans Glaser lo grabó en madera y lo vendió en una hoja suelta, que era el periódico de entonces, y cinco años después, en Basilea, otra hoja contó que unas bolas negras habían cruzado el cielo delante del sol.",
+     "en": "We know because the printer Hans Glaser carved it into a woodcut and sold it as a broadsheet, the newspaper of the day, and five years later, in Basel, another broadsheet told of black balls crossing the sky in front of the sun.",
+     "visual": "E: el taller de Glaser (chibi, gorro de imprentero, delantal): talla la plancha de madera, la entinta y sale la hoja con el dibujo de la batalla (sin letras); corte a Basilea: tejados distintos, bolas negras que cruzan delante del sol, y otra hoja que se cuelga a secar.",
+     "es_voz": "Lo sabemos porque el impresor Jans Gláser lo grabó en madera y lo vendió en una hoja suelta, que era el periódico de entonces, y cinco años después, en Basilea, otra hoja contó que unas bolas negras habían cruzado el cielo delante del sol."
+    },
+    {
+     "n": 18,
+     "marca": "fijate",
+     "es": "Y fíjate en dónde salieron las dos, justo junto al sol: el aire frío lleva cristalitos de hielo de seis caras que desvían la luz y pintan halos, columnas y soles falsos a los lados del de verdad, y quien mira fijo al sol ve después manchas oscuras que se mueven. Glaser lo leyó como un aviso de Dios, que es lo que se hacía entonces, y por eso grabó una batalla.",
+     "en": "And notice where both of them appeared, right beside the sun: cold air carries tiny six-sided ice crystals that bend the light and paint halos, pillars and false suns on either side of the real one, and anyone who stares at the sun sees dark spots drifting afterward. Glaser read it as a warning from God, which is what people did back then, and that's why he carved a battle.",
+     "visual": "H y E: en el estudio, Atom alza un cristalito de hielo hexagonal y la luz se abre en un halo; GAG 5: se pone unas gafas de sol y ve tres soles, se cambia de gafas y sigue viendo tres; corte al amanecer de Núremberg con el sol, su halo y dos soles falsos a los lados."
+    }
+   ],
+   "cartela": "1561"
+  },
+  {
+   "id": "aa-aurora",
+   "estilo": "pixel",
+   "animo": "aventura",
+   "golpes": [],
+   "empieza_con": "cartela 1897",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 19,
+     "marca": "dirigible",
+     "es": "Tres siglos después, el cielo cambió de forma, porque entre finales de 1896 y la primavera de 1897, de California al centro de Estados Unidos, la gente escribía a los periódicos que había visto de noche un dirigible con una luz muy potente, años antes de que nadie volara de verdad en un avión.",
+     "en": "Three centuries later, the sky changed shape, because between late 1896 and the spring of 1897, from California to the middle of the United States, people wrote to the newspapers saying they had seen an airship at night with a very powerful light, years before anyone had truly flown a plane.",
+     "visual": "F: una pradera de Estados Unidos de noche, con un tren lejano y una granja; en el cielo, un dirigible alargado con un foco potente que barre los campos; un granjero con farol lo mira; luego, una redacción con hojas que se apilan (sin letras).",
+     "acto": true,
+     "es_voz": "Tres siglos después, el cielo cambió de forma, porque entre finales de mil ochocientos noventa y seis y la primavera de mil ochocientos noventa y siete, de California al centro de Estados Unidos, la gente escribía a los periódicos que había visto de noche un dirigible con una luz muy potente, años antes de que nadie volara de verdad en un avión.",
+     "en_voz": "Three centuries later, the sky changed shape, because between late eighteen ninety-six and the spring of eighteen ninety-seven, from California to the middle of the United States, people wrote to the newspapers saying they had seen an airship at night with a very powerful light, years before anyone had truly flown a plane."
+    },
+    {
+     "n": 20,
+     "marca": "aurora",
+     "es": "Y el 19 de abril, el Dallas Morning News publicó la crónica de un vecino de Aurora, un pueblo de Texas: la nave había chocado contra el molino de un juez y había estallado, y según el oficial del Servicio de Señales del pueblo, que en realidad era el herrero, su piloto era de Marte.",
+     "en": "And on April 19, the Dallas Morning News printed a dispatch from a resident of Aurora, a small town in Texas: the ship had hit a judge's windmill and exploded, and according to the town's Signal Service officer, who was really the blacksmith, its pilot was from Mars.",
+     "visual": "F: Aurora, un pueblo pequeño de Texas: la calle de tierra, la oficina del telégrafo y el molino del juez; con borde de leyenda, el dirigible baja, choca contra el molino y hay un destello (de lejos, sin nadie dentro a la vista); GAG 6: el molino gira y le arranca a Atom el periódico de las manos.",
+     "es_voz": "Y el 19 de abril, el Dálas Mórnin Nius publicó la crónica de un vecino de Aurora, un pueblo de Téjas: la nave había chocado contra el molino de un juez y había estallado, y según el oficial del Servicio de Señales del pueblo, que en realidad era el herrero, su piloto era de Marte."
+    },
+    {
+     "n": 21,
+     "marca": "desayuno",
+     "es": "Imagina leerlo en el desayuno, con el periódico todavía caliente de la imprenta. Muchos años después, una vecina que entonces era niña contó que el autor se lo había inventado para que alguien se acordara de Aurora, un pueblo al que no llegó el tren y que se estaba quedando vacío.",
+     "en": "Imagine reading it at breakfast, with the paper still warm from the press. Many years later, a woman who had been a little girl there at the time said the writer had made it all up so that someone would remember Aurora, a town the railroad had passed by and that was slowly emptying out.",
+     "visual": "F: una cocina de 1897 por la mañana: café, pan y el periódico abierto sobre la mesa (el dibujo del dirigible, sin letras); por la ventana, el pueblo medio vacío y las vías del tren que pasan lejos, sin parar."
+    }
+   ],
+   "cartela": "1897"
+  },
+  {
+   "id": "aa-guerra",
+   "estilo": "pixel",
+   "animo": "epico",
+   "golpes": [],
+   "empieza_con": "cartela 1944",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 22,
+     "marca": "foo",
+     "es": "En la Segunda Guerra Mundial les tocó a los pilotos. A finales de 1944, los aviadores nocturnos estadounidenses que volaban sobre el Rin empezaron a contar que unas bolas de luz naranja seguían a sus aviones, y las llamaron foo fighters, por una palabra sin sentido de un cómic de bomberos.",
+     "en": "In World War Two it was the pilots' turn. In late 1944, American night fighter crews flying over the Rhine began reporting balls of orange light that followed their planes, and they called them foo fighters, after a nonsense word from a firefighter comic strip.",
+     "visual": "G: la cabina de un caza nocturno sobre el Rin de noche: el piloto y el operador de radar (chibis con casco de cuero) miran por la cúpula; tres bolas de luz naranja siguen al avión; abajo, el río y la niebla.",
+     "acto": true,
+     "es_voz": "En la Segunda Guerra Mundial les tocó a los pilotos. A finales de mil novecientos cuarenta y cuatro, los aviadores nocturnos estadounidenses que volaban sobre el Rin empezaron a contar que unas bolas de luz naranja seguían a sus aviones, y las llamaron fu fáiters, por una palabra sin sentido de un cómic de bomberos.",
+     "en_voz": "In World War Two it was the pilots' turn. In late nineteen forty-four, American night fighter crews flying over the Rhine began reporting balls of orange light that followed their planes, and they called them foo fighters, after a nonsense word from a firefighter comic strip."
+    },
+    {
+     "n": 23,
+     "marca": "suecia",
+     "es": "Y en 1946, en Suecia, miles de personas dijeron haber visto cruzar el cielo unos cohetes fantasma. Los militares temieron que fueran armas secretas, pero la mayoría resultaron ser meteoros, y de muchos nunca se supo qué eran.",
+     "en": "And in 1946, in Sweden, thousands of people said they had seen ghost rockets streaking across the sky. The military feared they were secret weapons, but most turned out to be meteors, and many were never explained.",
+     "visual": "G: un lago sueco de noche con pinos, una casita y un muelle; una estela de luz cruza el cielo; dos militares suecos con prismáticos apuntan en una libreta; un meteoro se deshace en chispas.",
+     "es_voz": "Y en mil novecientos cuarenta y seis, en Suecia, miles de personas dijeron haber visto cruzar el cielo unos cohetes fantasma. Los militares temieron que fueran armas secretas, pero la mayoría resultaron ser meteoros, y de muchos nunca se supo qué eran.",
+     "en_voz": "And in nineteen forty-six, in Sweden, thousands of people said they had seen ghost rockets streaking across the sky. The military feared they were secret weapons, but most turned out to be meteors, and many were never explained."
+    },
+    {
+     "n": 24,
+     "marca": "fijate",
+     "es": "Y fíjate en el patrón, porque se repite siglo tras siglo: en 1561 la gente vio una batalla como aviso de Dios, en 1897 un dirigible cuando todos esperaban la máquina voladora de algún inventor, en 1944 armas enemigas en plena guerra y en 1946 cohetes justo después de los primeros misiles. Y en 1947, un piloto americano vio unos objetos brillantes sobre las montañas, los periódicos los llamaron platillos volantes, y cada época siguió viendo en el cielo la máquina que tenía en la cabeza.",
+     "en": "And notice the pattern, because it repeats century after century: in 1561 people saw a battle as a warning from God, in 1897 an airship just when everyone was waiting for some inventor's flying machine, in 1944 enemy weapons in the middle of a war, and in 1946 rockets right after the first missiles. And in 1947, an American pilot saw some shining objects over the mountains, the newspapers called them flying saucers, and every age went on seeing in the sky the machine it already had in its head.",
+     "visual": "H: en el estudio, GAG 7: una bolita de luz naranja persigue a Atom y resulta ser el reflejo de su reloj; Atom pone en fila cinco dibujos (la hoja de 1561, un dirigible, una bola naranja, un cohete y un platillo) y la maqueta colgada pasa de cohete a platillo.",
+     "es_voz": "Y fíjate en el patrón, porque se repite siglo tras siglo: en mil quinientos sesenta y uno la gente vio una batalla como aviso de Dios, en mil ochocientos noventa y siete un dirigible cuando todos esperaban la máquina voladora de algún inventor, en mil novecientos cuarenta y cuatro armas enemigas en plena guerra y en mil novecientos cuarenta y seis cohetes justo después de los primeros misiles. Y en mil novecientos cuarenta y siete, un piloto americano vio unos objetos brillantes sobre las montañas, los periódicos los llamaron platillos volantes, y cada época siguió viendo en el cielo la máquina que tenía en la cabeza.",
+     "en_voz": "And notice the pattern, because it repeats century after century: in fifteen sixty-one people saw a battle as a warning from God, in eighteen ninety-seven an airship just when everyone was waiting for some inventor's flying machine, in nineteen forty-four enemy weapons in the middle of a war, and in nineteen forty-six rockets right after the first missiles. And in nineteen forty-seven, an American pilot saw some shining objects over the mountains, the newspapers called them flying saucers, and every age went on seeing in the sky the machine it already had in its head."
+    }
+   ],
+   "cartela": "1944"
+  },
+  {
+   "id": "aa-cierre",
+   "estilo": "pixel",
+   "animo": "cierre",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 25,
+     "marca": "acuerdas",
+     "es": "¿Te acuerdas del gerente del hotel de Davos? Von Däniken siguió escribiendo toda su vida, abrió un parque temático en Suiza y murió el 10 de enero de 2026, a los noventa años, sin cambiar de idea, y su libro se sigue vendiendo.",
+     "en": "Remember the hotel manager in Davos? Von Däniken kept writing his whole life, opened a theme park in Switzerland, and died on January 10, 2026, at the age of ninety, without changing his mind, and his book is still selling.",
+     "visual": "A: otra vez la oficina del hotel de Davos, ya vacía y con la máquina de escribir tapada; corte a un parque con una cúpula y una pirámide de cristal entre montañas (el parque temático, sin letras); corte a una estantería con el libro de lomo dorado.",
+     "acto": true,
+     "es_voz": "¿Te acuerdas del gerente del hotel de Dabós? Von Däniken siguió escribiendo toda su vida, abrió un parque temático en Suiza y murió el 10 de enero de dos mil veintiséis, a los noventa años, sin cambiar de idea, y su libro se sigue vendiendo.",
+     "en_voz": "Remember the hotel manager in Davos? Von Däniken kept writing his whole life, opened a theme park in Switzerland, and died on January 10, twenty twenty-six, at the age of ninety, without changing his mind, and his book is still selling."
+    },
+    {
+     "n": 26,
+     "marca": "respuesta",
+     "es": "Así que, si me preguntas por qué vemos extraterrestres en toda la historia, la respuesta es que miramos el pasado y el cielo con los ojos de nuestra época: donde un profeta vio el trono de Dios, un rey maya su viaje al inframundo y los nazcas sus caminos en el desierto, nosotros vimos naves, porque las naves eran nuestro sueño.",
+     "en": "So, if you ask me why we see aliens all through history, the answer is that we look at the past and the sky through the eyes of our own time: where a prophet saw the throne of God, a Maya king his journey to the underworld and the Nazca their paths across the desert, we saw spaceships, because spaceships were our dream.",
+     "visual": "B, C y D: tres vistas en fila, cada una con su luz: el trono sobre el río Quebar, la losa de Palenque derecha con el árbol del mundo, el camino de Nazca al atardecer; sobre cada una, como un reflejo, la nave que vimos nosotros, que se desvanece."
+    },
+    {
+     "n": 27,
+     "marca": "merito",
+     "es": "Y lo más injusto de la teoría es que les quita el mérito a quienes lo hicieron de verdad: la losa de Palenque la talló un escultor maya y las líneas de Nazca las trazó gente con cuerdas y estacas, y eso, si lo piensas, es mucho más asombroso que cualquier astronauta.",
+     "en": "And the most unfair part of the theory is that it takes the credit away from the people who really did it: a Maya sculptor carved the lid at Palenque, and people with cords and stakes drew the lines at Nazca, and that, if you think about it, is far more amazing than any astronaut.",
+     "visual": "C y D: un escultor maya talla la losa en su taller a la luz de antorchas; corte a gente nazca con cuerdas y estacas que termina el colibrí, y uno de ellos se sienta a mirar el desierto.",
+     "en_voz": "And the most unfair part of the theory is that it takes the credit away from the people who really did it: a Maya sculptor carved the lid at Pah-lenn-keh, and people with cords and stakes drew the lines at Nazca, and that, if you think about it, is far more amazing than any astronaut."
+    },
+    {
+     "n": 28,
+     "marca": "pregunta",
+     "es": "Y ahora te pregunto yo: de todas estas pruebas, ¿cuál te había convencido alguna vez? Te leo en los comentarios.",
+     "en": "And now let me ask you: out of all this evidence, which piece had ever convinced you? I'll read you in the comments.",
+     "visual": "H: en el estudio, la maqueta colgada es ya un arbolito maya; Atom, apoyado en la mesa, mira a cámara."
+    }
+   ]
+  }
+ ]
+}

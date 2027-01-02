@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El túnel · ep62</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// LB-TUNEL (frases 15 y 16), 1888 y 1889, sin cartela. Once planos:
+//  1. (ladera) Petrie llega, sube por la escalera y busca en la grieta; Atom llama con los nudillos en los ladrillos y pega la oreja;
+//  2. (ladera, cerca) «on one side and then on another»: saca un ladrillo, se asoma al hueco y sale un lagarto; Atom, con la lupa;
+//  3. (boca) «he had a tunnel dug»: la cadena de ladrillos, de mano en mano hasta Atom, que los echa al montón; Petrie marca la línea
+//     con un cordel tenso, derecho hacia el centro;
+//  4. (túnel) «as soon as they took one out»: el obrero enseña el ladrillo tan contento y la arena se viene abajo;
+//  5. (túnel, de frente, estrechado por la escena) «only room for one man»: Petrie, a su tamaño (escala 1), gatea con la tabla al hombro, la cruza, la sube
+//     bajo el techo combado, la clava con dos mazazos y se queda debajo, seco, con la arena cayendo a los dos lados;
+//  6. (boca, cerca) GAG 5: Atom sujeta el techo; un hilito, y luego toda la arena; queda el sombrero;
+//  7. (corte, cerca) «two seasons»: el túnel avanza, pasan días y noches, Petrie, en una loma de primer término, se va con la maleta y vuelve, y se enciende la cámara;
+//  8. (hueco) «his shoulders wouldn't fit»: sube gateando, saca la cabeza, y los hombros chocan con el borde: salta un bloque de cada lado y se ve
+//     que la camisa sigue por detrás; empuja dos veces, llueven cascotes sobre el agua, se mira los hombros y se rinde (sin manos);
+//  9. (bajada, el corte 16 px más abajo que en el decorado, con el año sobre el adobe a oscuras) el muchacho baja con la vela y la luz va descubriendo
+//     la cámara; Petrie, tumbado arriba, con la cara sobre el agujero, le sigue con la mirada;
+// 10. (sarcófagos) «two sarcophagi, open and empty»: del pequeño salta una rana; se vuelve y alumbra el grande; un cuenco que
+//     flota choca con la tapa donde pisa;
+// 11. (hueco, cerca) Petrie deja de mirar por el agujero y apoya la frente en la viga; Atom, todavía lleno de arena, le da palmaditas y suelta polvo.
+import * as T from '/atomo/plato/escenas/lb-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+const { E, R, M } = await T.preparar('lb-tunel');
+const { tramo, lerp, hex } = R;
+const en = (k, f) => T.momento(M, k, f);
+const K = T.C.k, ri = Math.round, clamp = (v, p = 0, q = 1) => Math.max(p, Math.min(q, v)), suave = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
+const mz = (p, q, u) => { u = clamp(u); const f = (d) => Math.round(((p >> d) & 255) + (((q >> d) & 255) - ((p >> d) & 255)) * u); return (0xff000000 | (f(16) << 16) | (f(8) << 8) | f(0)) >>> 0; };
+const BY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], by = (x, y) => (BY[((y & 3) << 2) | (x & 3)] + 0.5) / 16;
+const hs = (x, y = 0, k = 0) => { const s = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return s - Math.floor(s); };
+const H = (...v) => v.map((q) => hex(q));
+// la curva de un valor por sus puntos [[t, v], …]: kf, con entrada y salida suaves; kl, en línea recta; seMueve: si cambia ahora
+const curva = (t, P, f) => { if (t <= P[0][0]) return P[0][1]; for (let i = 1; i < P.length; i++) if (t <= P[i][0]) return P[i - 1][1] + (P[i][1] - P[i - 1][1]) * f((t - P[i - 1][0]) / Math.max(1e-6, P[i][0] - P[i - 1][0])); return P[P.length - 1][1]; };
+const kf = (t, P) => curva(t, P, suave), kl = (t, P) => curva(t, P, (u) => u), seMueve = (t, P) => Math.abs(kl(t + 0.04, P) - kl(t - 0.04, P)) > 0.25;
+// la sombra de contacto, pegada a los pies: (x, y), el centro y el suelo
+const sombra = (x, y, w = 8, al = 0) => { x = ri(x); y = ri(y); const n = w * (1 - Math.min(0.5, al * 0.02)); for (let j = -1; j <= 1; j++) for (let i = -Math.ceil(n); i <= n; i++) if ((i / n) ** 2 + j * j * 0.45 < 1) R.pset(x + i, y + j, mz(R.pget(x + i, y + j), K, 0.36)); };
+const act = (def, x, y, t, o = {}) => { x = ri(x); y = ri(y); if (o.sombra !== false) sombra(x + 7, y, 8, o.salto ?? 0); return R.actor(def, x, y, t, o); };
+const atom = (x, y, t, o = {}) => { if (o.sombra !== false) sombra(x, y, 8, o.salto ?? 0); return T.AT.atom(R, x, y - (o.salto ?? 0), t, o); };
+// un salto corto que empieza en t0
+const brinco = (t, t0, alto = 5, d = 0.34) => { const u = (t - t0) / d; return u > 0 && u < 1 ? ri(Math.sin(u * Math.PI) * alto) : 0; };
+// granos que saltan de (x, y) en t0 y caen
+const salta = (x, y, t, t0, n, C2, k = 0, o = {}) => { const d = o.dura ?? 0.7, u = (t - t0) / d; if (u <= 0 || u >= 1) return; for (let i = 0; i < n; i++) { const vx = (hs(i, k, 3) - 0.5) * (o.ancho ?? 40), vy = (o.alto ?? 14) * (0.5 + hs(i, k, 4) * 0.7), X = ri(x + vx * u), Y = ri(y - vy * 4 * u * (1 - u)); R.pset(X, Y, C2[i % C2.length]); if (i % 3 === 0) R.pset(X + 1, Y, C2[i % C2.length]); } };
+// una nube de polvo tramada, de radio r y fuerza f
+const polvo = (x, y, r, f, c) => { if (f <= 0) return; for (let j = -ri(r * 0.75); j <= r * 0.75; j++) for (let i = -ri(r); i <= r; i++) { const X = ri(x) + i, Y = ri(y) + j, d = Math.hypot(i, j * 1.35) / r; if (d < 1 && by(X, Y) < (1 - d * 0.6) * f) R.pset(X, Y, mz(R.pget(X, Y), c, 0.6)); } };
+// las rayitas de un golpe de nudillos en (x, y), hacia d
+const rayas = (x, y, t, t0, d = 1, c = 0xffffffff) => { const u = (t - t0) / 0.24; if (u < 0 || u > 1) return; for (const a of [-0.9, 0, 0.9]) for (let q = 3 + ri(u * 2); q < 6 + ri(u * 3); q++) R.pset(ri(x + Math.cos(a) * q * d), ri(y + Math.sin(a) * q), c); };
+// un símbolo ('?' o '!') que sale encima de una cabeza, con su contorno: brota, se mece y se va; x, el centro; y, su borde de abajo
+const SIGNOS = { '?': ['..#####..', '.#######.', '###...###', '##.....##', '......###', '....####.', '...###...', '...###...', '.........', '...###...', '...###...'], '!': ['####', '####', '####', '####', '####', '.##.', '.##.', '....', '....', '####', '####'] };
+const signo = (s, x, y, t, t0, t1, c) => { if (t < t0 || t > t1) return; const u = clamp((t - t0) / 0.18), al = ri((1 - u) * 5 - Math.sin(u * Math.PI) * 3 + Math.sin(t * 5) * 0.8), G = SIGNOS[s], X = ri(x - G[0].length / 2), Y = ri(y) - G.length + al, f = c ?? H('#fff0b8')[0], ve = (i, j) => G[j]?.[i] === '#'; for (let j = -1; j <= G.length; j++) for (let i = -1; i <= G[0].length; i++) { if (ve(i, j)) R.pset(X + i, Y + j, j > G.length / 2 ? mz(f, H('#e08a3a')[0], 0.25) : f); else if ([[-1, 0], [1, 0], [0, -1], [0, 1], [1, 1], [-1, -1], [1, -1], [-1, 1]].some(([a2, b2]) => ve(i + a2, j + b2))) R.pset(X + i, Y + j, K); } };
+
+const a = (f) => en('tunel', f), b = (f) => en('vela', f);
+const ARENA = H('#f9e4b6', '#efd098', '#cfa568', '#b88c56'), POLVO = H('#e2bd80')[0];
+// «Petrie looked», «he had a tunnel dug», «and as soon as», «There was only room», «went in», «It took him», «and it turned out», «So they sent a boy», «saw two sarcophagi», «because the robbers»
+const P2 = a(0.225), P3 = a(0.3643), P4 = a(0.5503), P5 = a(0.7227), P6 = a(0.8764), P7 = b(-0.003), P8 = b(0.154), P9 = b(0.3479), P10 = b(0.6417), P11 = b(0.8527);
+// la gente de Petrie: las dos fichas del reparto y dos variantes de ropa
+const OBREROS = [[EL.obrero1LB], [EL.obrero2LB], [EL.obrero1LB, { A: H('#e0705a')[0], a: H('#a8483a')[0], Q: H('#e0705a')[0], C: H('#e8dcc0')[0], c: H('#b8a884')[0], G: H('#e8dcc0')[0], B: H('#e8dcc0')[0], b: H('#b8a884')[0] }], [EL.obrero2LB, { A: H('#f2eee2')[0], a: H('#c8c0b0')[0], Q: H('#f2eee2')[0], C: H('#5a8a5a')[0], c: H('#3e6440')[0], G: H('#5a8a5a')[0], B: H('#5a8a5a')[0], b: H('#3e6440')[0] }]];
+const obrero = (k, x, y, t, o = {}) => act(OBREROS[k][0], x, y, t, { ...o, pal: OBREROS[k][1] });
+
+// ── 1 ── Petrie llega, sube por la escalera y busca en la grieta; Atom llama con los nudillos y pega la oreja
+const TOCA1 = [a(0.018), a(0.026), a(0.0339)], TOCA2 = [a(0.101), a(0.1089)];
+const p1 = (t) => {
+  const o = { encuadre: 'ladera', camara: 'general' }; T.piramide(R, t, o);
+  // Petrie: por el suelo y luego peldaño a peldaño
+  const X = [[0, 10], [a(0.0505), 104]], s = tramo(t, a(0.0559), a(0.1172)), pel = Math.floor(s * 11) / 11, sube = s > 0;
+  const px = sube ? lerp(113, 128, pel) : kl(t, X), py = sube ? lerp(163, 118, pel) : 166, arriba = s >= 1, no = t > a(0.1659) && t < a(0.1984);
+  if (!sube) act(EL.petrieLB, px, py, t, { dir: 1, anda: seMueve(t, X) });
+  else act(EL.petrieLB, px, py, t, { dir: no ? (Math.floor((t - a(0.1659)) / 0.22) % 2 ? 1 : -1) : 1, sombra: false, anda: !arriba, quieto: arriba, sostiene: t < a(0.1659) ? [ri(px) + 24, ri(py) - 20 + (arriba ? ri(Math.sin(t * 9) * 2) : pel * 11 % 2 ? -3 : 2)] : null, dedo: t > a(0.1984), triste: t > a(0.1659), habla: arriba && t < a(0.1479) && Math.sin(t * 9) > 0 });
+  if (arriba && t < a(0.1659)) salta(149, 98, t, a(0.1226) + Math.floor((t - a(0.1226)) / 0.42) * 0.42, 9, ARENA, Math.floor(t / 0.42), { alto: 6, ancho: 18, dura: 0.6 });
+  signo('?', px + 6, py - 32, t, a(0.1262), a(0.1875));
+  // Atom, entre el montón y el burro: toc, toc, toc; escucha; toc, toc; nada
+  const q = [...TOCA1, ...TOCA2], da = q.some((e) => t > e - 0.09 && t < e + 0.03), oye = (t > a(0.0451) && t < a(0.092)) || (t > a(0.119) && t < a(0.1587)), nada = t > a(0.1587);
+  const m = atom(oye ? 211 : 214, 165, t, { dir: -1, pose: nada ? (t < a(0.1911) ? 'brazos' : 'piensa') : oye ? 'piensa' : da ? 'senala' : 'saluda', cara: nada ? 'triste' : oye ? 'normal' : 'sonrisa' });
+  for (const e of q) rayas(m.mano[0] - 1, m.mano[1], t, e, -1, ARENA[0]);
+  // el obrero que espera junto al burro, con el cesto al hombro
+  const Y = [[a(0.0757), 322], [a(0.1515), 268]]; const w = obrero(1, kl(t, Y), 168, t, { dir: -1, anda: seMueve(t, Y), habla: t > a(0.1695) && Math.sin(t * 8) > 0, sostiene: true }); T.h_ladrillo(R, w.mano[0], w.mano[1] + 2, { w: 14, a: 6, k: 4 });
+};
+
+// ── 2 ── saca un ladrillo, lo deja, se asoma al hueco y sale el lagarto; abajo, Atom mira con la lupa las otras grietas
+const p2 = (t) => {
+  const saca = kf(t, [[P2, 0.04], [a(0.2597), 0.4], [a(0.2777), 0.7], [a(0.2975), 1]]), lag = kl(t, [[a(0.3047), 0], [a(0.3156), 0.35], [a(0.3588), 1]]);
+  const o = { encuadre: 'ladera', camara: 'cerca', saca, lagarto: saca > 0.55 ? lag : 0 }, g = T.piramide(R, t, o);
+  const coge = saca > 0.03 && saca < 0.82, susto = t > a(0.3138), asoma = kf(t, [[a(0.2965), 0], [a(0.3058), 6], [a(0.313), 6], [a(0.3181), -6]]);
+  act(EL.petrieLB, 160 + asoma + (saca < 0.4 ? ri(Math.sin(t * 22) * 0.6) : 0), 120, t, { dir: 1, sostiene: coge && g.ladrillo ? g.ladrillo : null, quieto: coge, salto: brinco(t, a(0.3138), 6), sorpresa: susto && t < a(0.3426), sonrisa: t > a(0.3426), dedo: t > a(0.3426) });
+  signo('!', 162, 88, t, a(0.3145), a(0.3408), H('#ffb08a')[0]);
+  // Atom, en la repisa de abajo, con la lupa de grieta en grieta
+  const X = [[P2, 66], [a(0.2488), 84], [a(0.2921), 84], [a(0.3246), 132]], an = seMueve(t, X), m = atom(kl(t, X), 154, t, { dir: 1, pose: an ? 'camina' : 'senala', cara: t > a(0.321) && t < a(0.339) ? 'sorpresa' : 'normal' }); T.AT.lupa(R, ri(m.mano[0]), ri(m.mano[1]), 1);
+  T.piramideDelante(R, t, o);
+};
+
+// ── 3 ── la cadena de ladrillos: de la boca a Atom, que los echa al montón; Petrie apunta con un cordel tenso, derecho hacia dentro
+const HX = [184, 152, 120, 88], PASO = 0.46, HUECOS = [213, 177, 145, 113, 82];
+const p3 = (t) => {
+  const s = (t - P3) / PASO + 5, n = Math.floor(s), u = s - n, o = { encuadre: 'boca', camara: 'general', monton: lerp(0.35, 0.85, tramo(t, P3, P4)) }; T.piramide(R, t, o);
+  const lad = (x, y, k) => T.h_ladrillo(R, x, y, { w: 13, a: 6, k });
+  // cada ladrillo pasa de una mano a la siguiente en un paso; los de número par y los de número impar se turnan
+  HX.forEach((x, i) => { const lleva = (n - i) % 2 === 0, v = suave(u), bx = lleva ? lerp(HUECOS[i], HUECOS[i + 1], v) : lerp(HUECOS[i + 1], HUECOS[i], v), byy = 144 + Math.sin(v * Math.PI) * (lleva ? 3 : 5);
+    const w = obrero((i + 1) % 4, x, 158, t + i, { dir: bx > x + 7 ? 1 : -1, sostiene: [ri(bx), ri(byy)], quieto: true, sonrisa: i === 1, habla: i === 2 && t > a(0.4724) && Math.sin(t * 9) > 0 }); if (lleva) lad(w.mano[0] + (bx > x + 7 ? 4 : -4), w.mano[1] + 3, n - i); });
+  // Atom, el último: lo recibe, se le doblan las piernas y lo echa al montón
+  { const lleva = (n - 4) % 2 === 0, v = u, tira = lleva && v > 0.55, m = atom(70, 160 + (lleva && v < 0.4 ? 1 : 0), t, { dir: lleva && v > 0.4 ? -1 : 1, pose: tira ? 'brazos' : 'sostiene', cara: lleva && v < 0.5 ? 'sorpresa' : 'sonrisa' });
+    if (lleva && v < 0.55) lad(m.mano[0] + 2, m.mano[1] + 2, n); else if (lleva || (n - 5) % 2 === 0) { const q = lleva ? (v - 0.55) : 0.45 + v, z = q / 0.8; if (z < 1) lad(lerp(66, 42, z), lerp(146, 134, z) - Math.sin(z * Math.PI) * 16, n); } }
+  // Petrie y su cordel: la mano marca tres veces «derecho» y el cordel se tensa
+  const tenso = tramo(t, a(0.3895), a(0.4057)), pica = Math.max(...[a(0.4057), a(0.4328), a(0.4544)].map((e) => { const q = (t - e) / 0.3; return q > 0 && q < 1 ? Math.sin(q * Math.PI) : 0; }));
+  const m = act(EL.petrieLB, 246, 171, t, { dir: -1, sostiene: [236 - ri(pica * 4), 152 + ri((1 - tenso) * 6)], habla: t > a(0.3787) && t < a(0.4724) && Math.sin(t * 10) > 0, sonrisa: t > a(0.4724), quieto: true });
+  { const [x0, y0] = m.mano, n = 30; for (let i = 0; i <= n; i++) { const q = i / n, X = ri(lerp(x0, 221, q)), Y = ri(lerp(y0, 128, q) + Math.sin(q * Math.PI) * 8 * (1 - tenso) + (pica > 0 ? Math.sin(q * 9 + t * 50) * pica * 0.9 : 0)); R.pset(X, Y + 1, H('#6a4a2a')[0]); R.pset(X, Y, i % 4 ? H('#fff2c4')[0] : H('#d8b878')[0]); } }
+};
+
+// ── 4 ── un solo hombre quita un ladrillo, lo enseña tan contento, y detrás se le viene la arena
+const p4 = (t) => {
+  const ar = kl(t, [[a(0.5893), 0], [a(0.5915), 0.02], [a(0.6293), 0.1], [a(0.642), 0.3], [a(0.6744), 0.66], [a(0.7213), 1]]), o = { encuadre: 'tunel', camara: 'general', arena: ar }; T.piramide(R, t, o);
+  const saco = a(0.5907), X = [[saco, 205], [a(0.6041), 196], [a(0.6438), 196], [a(0.6726), 142], [a(0.6852), 136]], x = kl(t, X), huye = t > a(0.6438), an = seMueve(t, X);
+  const q = tramo(t, saco, a(0.6041)), mano = t < saco ? [226, 104 + ri(Math.sin(t * 20) * 1)] : huye ? null : [lerp(226, 214, q), lerp(104, 112 - (t > a(0.6059) ? Math.abs(Math.sin(t * 6)) * 3 : 0), q)];
+  const w = obrero(0, x, 130, t, { dir: huye && t < a(0.6852) ? -1 : 1, anda: an && huye, brazos: huye, sostiene: huye ? null : mano, quieto: !an, sonrisa: t > saco && !huye, sorpresa: huye && t > a(0.6438), salto: brinco(t, a(0.642), 3, 0.2) });
+  if (t > saco) T.h_ladrillo(R, huye ? x + 7 : lerp(230, w.mano[0] + 3, q), huye ? 104 : lerp(97, w.mano[1] + 2, q), { w: 15, a: 7, k: 3 });
+  T.piramideDelante(R, t, o);
+  // el polvo corre por el túnel detrás de él
+  if (t > a(0.6492)) for (let k = 0; k < 9; k++) { const f = (t - a(0.6492)) * 0.9 - k * 0.12; if (f > 0 && f < 1.5) polvo(214 - f * 62 - hs(k) * 10, 121 - hs(k, 2) * 12 - f * 4, 5 + f * 7, (1 - f / 1.5) * 0.62, POLVO); }
+  if (huye) salta(x + 7, 106, t, a(0.678) + Math.floor((t - a(0.678)) / 0.5) * 0.5, 8, ARENA, 5, { alto: 4, ancho: 22 });
+};
+
+// ── piezas de los planos 5, 7, 8 y 9 ── las rampas del adobe y de la arena, el muro de adobe y la luz de un farol, como en el decorado (lb-comun.js, h_lad y h_alumbra)
+const AD = H('#2a1b15', '#3d2a1f', '#523828', '#694a32', '#80603f', '#98744e', '#b08a60', '#c8a276', '#dcba8e', '#ecd0a6'), AR = H('#5a3f28', '#7a5734', '#9a7244', '#b88c56', '#cfa568', '#e2bd80', '#efd098', '#f9e4b6'), CAL = H('#54402c', '#7a6040', '#a08458', '#c4a672', '#dfc58e', '#f2dfae', '#fff2cc');
+const tono = (r, v, x, y, d = 0.8) => r[clamp(ri(v * (r.length - 1) + (by(x, y) - 0.5) * d), 0, r.length - 1)];
+const lad = (x, y, w, h, k = 0, g = 0.5) => { const f = Math.floor(y / h), d = (hs(f, 3, k) - 0.5) * w * 0.3 + (f & 1 ? w / 2 : 0), c = Math.floor((x + d) / w), u = x + d - c * w, v = y - f * h, r = hs(c, f, k + 1); if (u < 1 || v < 1) return -1; if (Math.min(u - 1, w - 1 - u) < 1 && Math.min(v - 1, h - 1 - v) < 1 && hs(c * 2 + (u > w / 2), f * 2 + (v > h / 2), k + 5) < g) return -1;
+  let q = 0.52 + (r - 0.5) * 0.24 + (v < 2 ? 0.15 : v >= h - 1 ? -0.17 : 0) + (u < 2 ? 0.06 : u >= w - 1 ? -0.12 : 0) + (hs(x, y, k + 2) - 0.5) * 0.1; if (hs(x >> 1, y, k + 3) > 0.968) q += 0.17; if (r > 0.94) q -= 0.24; return q; };
+const alumbra = (cx, cy, r, u, tc, vale) => { for (let y = Math.max(0, ri(cy - r)); y <= Math.min(179, cy + r); y++) for (let x = Math.max(0, ri(cx - r)); x <= Math.min(319, cx + r); x++) { const d = Math.hypot(x - cx, y - cy) / r; if (d >= 1 || (vale && !vale(x, y))) continue; const g = Math.floor(Math.pow(1 - d, 1.3) * u * 8 + by(x, y)) / 8; if (g <= 0) continue; const c = R.pget(x, y), q = (n, j) => Math.min(255, ri(((c >>> n) & 255) + (((c >>> n) & 255) + j) * g * tc[n >> 3] * 1.5)); R.pset(x, y, (0xff000000 | (q(16, 5) << 16) | (q(8, 9) << 8) | q(0, 14)) >>> 0); } };
+// un chorrito de arena de (x, y0) a y1, de ancho w y fuerza u
+const chorro = (x, y0, y1, t, u = 1, w = 1, k = 0) => { if (u > 0) for (let j = 0; j < w; j++) for (let y = ri(y0); y <= y1; y++) { const q = hs(j, Math.floor(y - t * 95), 690 + k); if (q < 0.2 + u * 0.7) R.pset(ri(x) + j, y, ARENA[q < 0.3 ? 0 : q < 0.6 ? 1 : 2]); } };
+
+// ── 5 ── Petrie, a gatas, de tamaño normal, por un túnel en el que solo cabe él: trae la tabla al hombro, la cruza, la sube con la cabeza y las manos bajo
+// el techo combado, la clava con dos mazazos y se queda debajo, seco, mientras a los lados sigue cayendo la arena. El túnel del decorado (52 × 76 px) le venía
+// grande: tunel5 lo estrecha (34 × 66 en la boca, con el mismo punto de fuga, 160, 88). s: la profundidad, de 0,28 (la boca del día) a 1 (nosotros)
+const S5 = (x, y) => Math.max(Math.abs(x - 160) / 34, y < 88 ? (88 - y) / 18 : (y - 88) / 48), suelo5 = (s) => ri(88 + 48 * s), techo5 = (s) => ri(88 - 18 * s), MARCO5 = 0.7, BUF5 = R.nuevo(); let CAPA5 = null;
+const capa5 = () => { CAPA5 = new Uint32Array(57600); for (let y = 52; y < 139; y++) for (let x = 96; x < 225; x++) {
+  const irr = (hs(Math.floor(x / 11), Math.floor(y / 8), 810) - 0.5) * 0.13, v0 = Math.max(Math.abs(x - 160) / 52, y < 88 ? (88 - y) / 28 : (y - 88) / 48), s = S5(x, y), z = 1 / s; if (s < 0.28 || v0 > 1.13 + irr || y > 136 + Math.sin(x * 0.05) * 1.6) continue; let c;
+  if (s < 1 + irr * 0.7) { const dia = Math.pow(clamp((0.56 - s) / 0.28), 1.6) * 0.5, cer = Math.pow(clamp(s), 2.2) * 0.34;
+    if (Math.abs(x - 160) / 34 >= s - 0.002) { const b = lad(z * 52 + (x < 160 ? 0 : 200), (y - 88) / s + 140, 17, 8, 811, 0.6); c = tono(AD, clamp(0.13 + dia + cer + (b < 0 ? -0.09 : (b - 0.5) * 0.46) * (0.4 + s * 0.7) - (x < 160 ? 0.03 : -0.05), 0, 0.92), x, y); }
+    else if (y > 88) c = tono(AR, clamp(0.16 + dia * 1.1 + cer * 1.1 + (hs(ri((x - 160) * z * 0.8), ri(z * 60), 812) - 0.5) * 0.18 * s - (Math.abs((x - 160) * z) < 7 ? 0.06 : 0), 0, 0.92), x, y);
+    else { const b = lad((x - 160) * z + 300, z * 52, 17, 8, 813, 0.6); c = tono(AD, clamp(0.05 + dia * 0.8 + cer * 0.7 + (b < 0 ? 0.04 : (b - 0.5) * 0.4) * (0.4 + s * 0.6), 0, 0.92), x, y); } }
+  else { const f = Math.floor((y + 3) / 11), b = lad(x + (f % 3) * 4, y + 3, 25, 11, 815, 0.8), hun = hs(Math.floor((x + (f & 1 ? 12 : 0)) / 25), f, 816), d = Math.hypot((x - 84) / 150, (y - 92) / 110); let v = 0.04 + b * 0.82 - d * 0.34 + (hun > 0.86 ? -0.16 : hun < 0.12 ? 0.1 : 0); if (s < 1.14 + irr) v = Math.max(v, 0.6) - (y < 88 ? 0.28 : 0); c = b < 0 ? tono(AR, 0.26 - d * 0.24 + (hs(x, y, 817) - 0.5) * 0.18, x, y) : tono(AD, clamp(v, 0.02, 0.92), x, y, 0.7); }
+  CAPA5[y * 320 + x] = c; } };
+// un marco del túnel a la profundidad s: la tabla, con su borde de arriba en y0, y los dos puntales, de la tabla a los pies y1
+const marco5 = (s, k, y0 = techo5(s), y1 = suelo5(s), post = 1) => { const w = ri(34 * s), g = Math.max(2, ri(7 * s)), l = s < 0.5 ? 0.12 : -0.04; if (post > 0) { const p = ri(lerp(y1, y0 + g, post)); T.h_tabla(R, 160 - w, p, 160 - w + g - 1, y1, k, l); T.h_tabla(R, 160 + w - g + 1, p, 160 + w, y1, k + 1, l - 0.1); } T.h_tabla(R, 160 - w - 1, y0, 160 + w + 1, y0 + g - 1, k + 2, l + 0.06); for (let x = 160 - w; x <= 160 + w; x++) for (let j = 0; j < g * 0.7; j++) R.pset(x, y0 + g + j, mz(R.pget(x, y0 + g + j), K, 0.36 - j * 0.07)); };
+// Petrie de rodillas (o agachado, con alza 0–5): su figura de siempre, con las canillas escondidas tras las rodillas; (x, suelo): el centro y donde apoya
+const rodillas = (x, suelo, t, alza, o) => { BUF5.fill(0); const prev = R.usar(BUF5), w = R.actor(EL.petrieLodoLB, x - 7, suelo + 5 - alza, t, { quieto: true, ...o }); R.usar(prev); sombra(x, suelo, 10); for (let y = suelo - 40; y <= suelo; y++) for (let q = x - 26; q < x + 27; q++) { const c = BUF5[y * 320 + q]; if (c) R.pset(q, y, y === suelo ? K : c); } return w; };
+// el mazo, de la mano hacia (dx, dy): el mango y la cabeza de madera
+const mazo = ([x, y], dx, dy) => { const X = x + dx, Y = y + dy; for (const [i, j, c] of [[-1, 0, K], [2, 0, K], [0, 0, H('#c08850')[0]], [1, 0, H('#8a5a34')[0]]]) R.linea(x + i, y + j, X + i, Y + j, c); R.rect(X - 5, Y - 5, X + 6, Y + 1, K); R.rect(X - 4, Y - 4, X + 5, Y, H('#a57042')[0]); R.rect(X - 4, Y - 4, X + 5, Y - 3, H('#d8a870')[0]); R.rect(X + 3, Y - 4, X + 5, Y, H('#6e4629')[0]); };
+const MAZO5 = [a(0.8266), a(0.8338)];
+const p5 = (t) => {
+  if (!CAPA5) capa5();
+  T.piramide(R, t, { encuadre: 'tunel', camara: 'cerca', tablas: 0 });
+  const llega = a(0.7895), s = kf(t, [[P5, 0.36], [llega, MARCO5]]), S = suelo5(s), an = t < llega, cx = 160 + ri(an ? Math.sin(t * 3.5) * 1.2 : 0);
+  const gira = suave((t - llega) / (a(0.806) - llega)), sube = clamp((t - a(0.806)) / (a(0.8259) - a(0.806))), G = MAZO5.map((e) => clamp((t - e) / 0.06)), alto = suave(sube / 0.45), yT = techo5(MARCO5), yB = ri(95 - 5 * alto - 7 * G[0] - 7 * G[1]);
+  const mio = (x, y) => CAPA5[y * 320 + x] !== 0;
+  for (let y = 52; y < 139; y++) for (let x = 96; x < 225; x++) { const c = CAPA5[y * 320 + x]; if (c) R.pset(x, y, c); }
+  // el día que entra por la boca del fondo, tendido en el suelo; cuando Petrie la tapa, entra menos
+  const tapa = 1 - kl(t, [[P5, 0.5], [a(0.765), 0.15], [llega, 0]]);
+  alumbra(160, 92, 40, (0.6 + Math.sin(t * 0.8) * 0.05) * tapa, [1.1, 1, 0.8], mio);
+  for (let y = 101; y < 136; y++) { const m = (y - 88) * 0.4; for (let x = ri(160 - m); x <= 160 + m; x++) if (by(x, y) < 0.66 - (y - 96) / 74) R.pset(x, y, mz(R.pget(x, y), H('#fff0c8')[0], 0.24 * tapa)); }
+  marco5(0.37, 0); marco5(0.5, 3);
+  // el techo combado, que la tabla va a enderezar
+  const hunde = (x) => { const c = Math.floor((x - 139) / 6.2), X = 142 + c * 6.2; return Math.max(0, Math.min(1 + 11 * (1 - ((X - 160) / 23) ** 2) + (hs(c, 5) - 0.5) * 4 + (sube < 0.9 && Math.sin(t * 17 + c * 2) > 0.8 ? 1 : 0), yB - yT)); };
+  for (let x = 139; x <= 181; x++) { const h = ri(hunde(x)); for (let j = 0; j <= h; j++) { const c = Math.floor((x - 139) / 6.2), u = ri(x - 139 - c * 6.2), v = (h - j) % 5, junta = u === 0 || v === 4; R.pset(x, yT + j, j === h || (u === 0 && j > h - 5) ? K : junta ? AD[0] : tono(AD, clamp(0.2 + hs(c, Math.floor((h - j) / 5), 832) * 0.26 + (v === 3 ? 0.2 : v === 0 ? -0.12 : 0) + (hs(x, j, 833) - 0.5) * 0.12 - (x > 164 ? 0.08 : 0)), x, yT + j, 0.5)); } }
+  // el farol grande también alumbra la boca del túnel
+  const u = 0.92 + Math.sin(t * 9 + 3) * 0.045 + Math.sin(t * 23 + 7) * 0.035; alumbra(84 + Math.sin(t * 1.2) * 1.4, 57, 92, 0.72 * u, [1.25, 0.85, 0.42], mio);
+  // la arena: por las rendijas del techo combado, hasta que la tabla las cierra, con su montoncito; y a los dos lados de la boca, donde todavía no hay tabla
+  const abre = 1 - G[1], tras = R.buf.slice();
+  for (const [k, x, w, f] of [[0, 150, 1, 0.5], [1, 164, 2, 0.75], [2, 171, 1, 0.45]]) { const caida = t < MAZO5[1] ? 0 : (t - MAZO5[1]) * 150, y0 = yT + hunde(x) + caida; chorro(x, y0, 121 + k * 2, t + k, f + (sube > 0 ? 0.2 : 0), w, k); for (let i = -6; i <= 6; i++) for (let j = 0; j < 3 - Math.abs(i) * 0.5; j++) R.pset(x + i, 123 + k * 2 - j, ARENA[(i + j) & 1 ? 2 : 1]); }
+  if (abre <= 0) for (const X of [150, 172]) if (Math.sin(t * 5 + X) > 0.7) R.pset(X, 84 + ri((t * 40 + X) % 36), ARENA[1]);
+  // la tabla al hombro, que viene desde el fondo a lo largo; al pararse la cruza
+  const hx = cx + 11, hy = S - 17;
+  if (gira <= 0) for (const filo of [1, 0]) for (let q = 28; q >= 0; q--) { const f = q / 28 * 0.7, X = ri(lerp(hx, 161, f)), Y = ri(lerp(hy, 87, f)), g = ri(lerp(3, 1, f)); if (filo) R.rect(X - g - 1, Y - g, X + g + 1, Y + g, K); else for (let i = -g; i <= g; i++) R.pset(X + i, Y - g + 1, i === g ? H('#8a5a34')[0] : (i + g + (q >> 3)) % 3 === 0 ? H('#b47e48')[0] : H('#dcac6c')[0]); }
+  // los puntales, que se levantan debajo de la tabla y se enderezan con los mazazos (los pies, cada vez más atrás)
+  const post = suave((sube - 0.3) / 0.5), pies = suelo5(MARCO5) + ri(6 - 3 * G[0] - 3 * G[1]);
+  if (gira >= 1) marco5(MARCO5, 7, yB, pies, post);
+  // Petrie
+  const golpe = Math.max(...MAZO5.map((e) => clamp(1 - Math.abs(t - e) / 0.09))), seca = t > a(0.8475), alza = ri(5 * alto * (1 - suave((sube - 0.82) / 0.18)) + golpe * 4), cara = { habla: t > a(0.852) && t < a(0.868) && Math.sin(t * 10) > 0.2, sonrisa: t > a(0.838), enfado: gira > 0 && t < a(0.838) };
+  if (gira <= 0.35 || seca) { sombra(cx, S + 2, 13); T.h_gatea(R, EL.petrieLodoLB, cx, S, t, { frente: true, s: 1, anda: an, cara: { ...cara, dir: 1 } }); }
+  else if (sube < 0.84) rodillas(cx, S, t, alza, { brazos: true, ...cara });
+  else { const w = rodillas(cx, S, t, alza, { sostiene: t > a(0.8425) ? [cx + 14, S - 5] : [cx + 14 - ri(golpe * 5), S - 6 - alza - ri(golpe * 9)], ...cara }); if (t > a(0.8425)) mazo(w.mano, 7, 0); else mazo(w.mano, ri(7 - golpe * 7), -4 - ri(golpe * 5)); }
+  // la punta de la tabla, por delante del hombro; y la tabla que se cruza
+  if (gira <= 0) { R.rect(hx - 4, hy - 3, hx + 4, hy + 3, K); R.rect(hx - 3, hy - 2, hx + 3, hy + 2, H('#f0cc92')[0]); R.rect(hx - 3, hy + 2, hx + 3, hy + 2, H('#c08850')[0]); for (const [i, j] of [[-2, 0], [-1, -1], [0, -1], [1, 0], [0, 1], [-1, 1]]) R.pset(hx + i, hy + j, H('#b47e48')[0]); }
+  else if (gira < 1) { const m = ri(lerp(5, 25, gira)), X = ri(lerp(hx, 160, gira)), Y = ri(lerp(hy - 2, 95, gira)); T.h_tabla(R, X - m, Y, X + m, Y + 4, 9, 0.02); }
+  // los marcos que ya están más cerca de nosotros que él le pasan por delante
+  for (const m of [0.37, 0.5]) if (s < m) { const w = ri(34 * m), g = Math.max(2, ri(7 * m)); for (let y = techo5(m); y <= suelo5(m); y++) for (let x = 159 - w; x <= 161 + w; x++) if (y < techo5(m) + g || Math.abs(x - 160) > w - g) R.pset(x, y, tras[y * 320 + x]); }
+  // la arena que le rebota en la espalda; los golpes, que sacuden el techo; y el polvo
+  if (t < llega) for (let k = 0; k < 4; k++) { const q = (t * 2.4 + k / 4) % 1; R.pset(cx - 8 + ri(k * 5 + (hs(k, Math.floor(t * 2.4 + k / 4)) - 0.5) * 6 + q * (k - 1.5) * 4), S - 18 - ri(Math.sin(q * Math.PI) * 4) + ri(q * 8), ARENA[k & 1]); }
+  MAZO5.forEach((e, n) => { for (const X of [140, 152, 168, 180]) salta(X, 84, t, e, 7, ARENA, X + n, { alto: 2, ancho: 16, dura: 0.55 }); for (const X of [138, 182]) polvo(X, 82 + (t - e) * 16, 5 + (t - e) * 16, t > e ? 0.6 - (t - e) * 1.1 : 0, POLVO); });
+  const cae = kl(t, [[P5, 0.35], [a(0.842), 0.4], [a(0.8475), 1]]);
+  for (const [d, x] of [[-1, 129], [1, 188]]) { const w = ri(1 + cae * 3); chorro(x, 73, 131, t + d, cae, w, 5 + d); const g = ri(6 + 7 * suave((t - P5) / (P6 - P5)) + (t > a(0.8475) ? 2 : 0)); for (let i = -g; i <= g + w; i++) { const h = ri((g - Math.abs(i - w / 2)) * 0.42 + (hs(i + 40, d + 3) - 0.5)); for (let j = 0; j <= h; j++) R.pset(x + i, 133 - j, j === h ? ARENA[0] : tono(AR, 0.74 - (d < 0 ? 0 : 0.14) - (h - j) * 0.05 + (hs(x + i, j, 7) - 0.5) * 0.16, x + i, 133 - j)); } if (cae > 0.9) polvo(x + 1, 128, 8 + Math.sin(t * 7 + d) * 2, 0.34, POLVO); }
+};
+
+// ── 6 ── GAG 5: Atom sujeta el techo con una tabla; un hilito, y luego toda la arena; queda el sombrero
+const p6 = (t) => {
+  const ar = kl(t, [[a(0.8872), 0], [a(0.8908), 0.03], [a(0.9449), 0.11], [a(0.9557), 0.3], [a(0.9683), 0.6], [a(0.9838), 0.84], [a(0.9961), 1]]), o = { encuadre: 'boca', camara: 'cerca', arena: ar }, g = T.piramide(R, t, o);
+  const tm = ar > 0.03 && ar < 0.5 ? ri(Math.sin(t * 34) * (0.4 + ar)) : 0;
+  if (ar < 0.75) T.h_tabla(R, 157 + tm, g.techo, 163 + tm, 143, 1, 0.1);
+  const m = atom(160 + tm, 158, t, { pose: 'brazos', dir: t < a(0.9088) ? 1 : -1, cara: ar < 0.02 ? 'sonrisa' : ar < 0.12 ? 'normal' : 'sorpresa' });
+  if (ar < 0.5) T.h_sombrero(R, m.centro[0], m.centro[1] - 6, tm * 0.3);
+  // el sudor
+  if (ar > 0.05 && ar < 0.4) for (let k = 0; k < 3; k++) { const q = (t * 1.6 + k / 3) % 1, X = 160 + (k % 2 ? 1 : -1) * (9 + q * 8), Y = 140 - Math.sin(q * 2.6) * 8 + q * 6; R.pset(ri(X), ri(Y), H('#bfe8ff')[0]); R.pset(ri(X), ri(Y) + 1, H('#6ab8dc')[0]); }
+  T.piramideDelante(R, t, o);
+};
+
+// ── 7 ── dos temporadas: el túnel avanza, pasan los días y las noches, el campamento se va y vuelve, y se enciende la cámara
+// Petrie, en primer término: una loma de arena y piedras por delante del corte (x 0–109, y 152–179), con su cajón, los planos y el farol; así su tamaño no compite con el de los obreros del túnel
+const loma7 = (x) => 152 + Math.pow(Math.max(0, x - 34) / 76, 1.6) * 28 + Math.sin(x * 0.21) * 0.9 + Math.sin(x * 0.07 + 1) * 1.3;
+const maletin = (mx, my) => { R.rect(mx - 5, my + 2, mx + 5, my + 9, K); R.rect(mx - 4, my + 3, mx + 4, my + 8, H('#8a5230')[0]); R.rect(mx - 4, my + 3, mx + 4, my + 3, H('#c08850')[0]); R.rect(mx - 4, my + 8, mx + 4, my + 8, H('#6a3c22')[0]); R.pset(mx, my + 5, H('#f0c060')[0]); R.pset(mx - 1, my + 1, K); R.pset(mx + 1, my + 1, K); R.pset(mx, my, K); };
+const p7 = (t) => {
+  const d = kl(t, [[P7, 0.02], [b(0.1263), 1]]), o = { encuadre: 'corte', camara: 'cerca', dias: d, tunel: kl(t, [[P7, 0.04], [b(0.0559), 0.42], [b(0.0691), 0.42], [b(0.1219), 1]]) }, g = T.piramide(R, t, o), noche = 1 - g.dia, AZUL = H('#1c2650')[0], osc = (c, f = 0.38) => mz(c, AZUL, noche * f);
+  // la loma: arena rizada por el viento, con su canto claro, piedras y una mata
+  for (let x = 0; x < 112; x++) { const y0 = loma7(x); for (let y = Math.ceil(y0); y < 180; y++) { const q = y - y0; R.pset(x, y, osc(q < 1 ? K : tono(AR, 0.5 + (q < 3 ? 0.26 : 0) + Math.sin(y * 0.95 + x * 0.1 + Math.sin(x * 0.06) * 3) * 0.1 + (hs(x, y, 41) - 0.5) * 0.16 - q * 0.012, x, y))); } }
+  for (const [x, y, w, h, k] of [[70, 170, 13, 8, 1], [84, 173, 9, 6, 3], [1, 172, 10, 8, 2]]) { for (let i = -1; i < w + 3; i++) R.pset(x + i, y + h, mz(R.pget(x + i, y + h), K, 0.5)); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const e = (i < 2 && j < 2 && i + j < 2) || (i > w - 3 && j < 2 && w - 1 - i + j < 2); if (e) continue; const bo = i === 0 || j === 0 || i === w - 1 || j === h - 1; R.pset(x + i, y + j, osc(bo ? K : tono(CAL, 0.82 - i / w * 0.22 - j / h * 0.34 + (hs(x + i, y + j, k) - 0.5) * 0.24, x + i, y + j))); } }
+  for (let k = 0; k < 9; k++) { const an = -1.57 + (k / 8 - 0.5) * 1.8, l = 5 + hs(k, 9) * 4, m = Math.sin(t * 2.1 + k * 0.4) * 0.16; for (let j = 0; j < l; j++) R.pset(ri(97 + Math.cos(an + m * j / l * 2) * j), ri(176 + Math.sin(an) * j), osc(H('#8a7a3c', '#b09a4c', '#d0bc6c')[k % 3])); }
+  // el cajón con los planos enrollados y el farol, que se enciende de noche
+  { const X = 5, Y = 153; for (let i = -1; i < 24; i++) R.pset(X + i, Y + 14, mz(R.pget(X + i, Y + 14), K, 0.5)); T.h_tabla(R, X, Y + 4, X + 20, Y + 7, 2, 0.06); T.h_tabla(R, X, Y + 7, X + 20, Y + 10, 5, -0.04); T.h_tabla(R, X, Y + 10, X + 20, Y + 13, 3, -0.1); for (const q of [X, X + 18]) T.h_tabla(R, q, Y + 4, q + 2, Y + 13, 4, 0.02);
+    for (const [q, c] of [[0, '#f2e6c4'], [3, '#dccca0']]) { R.rect(X + 1 + q, Y + 1 - (q ? 2 : 0), X + 11 + q, Y + 3 - (q ? 1 : 0), K); R.rect(X + 2 + q, Y + 1 - (q ? 1 : 0), X + 10 + q, Y + 2 - (q ? 1 : 0), H(c)[0]); R.pset(X + 2 + q, Y + 2 - (q ? 1 : 0), H('#a08a5a')[0]); }
+    if (noche > 0.05) for (let y = 0; y < 14; y++) for (let x = X; x <= X + 20; x++) R.pset(x, Y + y, osc(R.pget(x, Y + y), y < 1 && x > X + 11 ? 0 : 0.36));
+    T.i_lampara(R, X + 17, Y + 1, t); if (noche > 0.4) alumbra(X + 17, Y - 4, 40, 0.5 * noche * (0.94 + Math.sin(t * 13) * 0.05), [1.4, 0.9, 0.42], (x, y) => y > loma7(x) || (x <= X + 20 && y > Y)); }
+  // Petrie dirige con un plano en la mano; se va con la maleta y vuelve con ella la otra temporada
+  const X = [[b(0.0405), 38], [b(0.0595), -18], [b(0.0735), -18], [b(0.0977), 38]], x = kl(t, X), an = seMueve(t, X), fin = t > b(0.1197), y = 175;
+  if (t <= b(0.0405)) { sombra(31, 176, 6); maletin(31, 166); } else if (t >= b(0.0977)) { sombra(58, 177, 6); maletin(58, 167); }
+  if (x > -16) { const w = act(EL.petrieLB, x, y, t, { dir: t > b(0.0405) && t < b(0.0647) ? -1 : 1, anda: an, sostiene: an ? true : fin ? null : [ri(x) + 22, 156 + ri(Math.sin(t * 8) * 4)], brazos: fin, sonrisa: fin, habla: !an && !fin && Math.sin(t * 9) > 0, salto: brinco(t, b(0.1219), 6) + brinco(t, b(0.1395), 5) });
+    if (an) maletin(...w.mano); else if (!fin) { const [mx, my] = w.mano; R.rect(mx - 1, my - 4, mx + 2, my + 5, K); R.rect(mx, my - 3, mx + 1, my + 4, H('#f2e6c4')[0]); R.rect(mx + 1, my - 3, mx + 1, my + 4, H('#c8b484')[0]); } }
+};
+
+// ── 8 ── desde dentro: Petrie, de tamaño normal, sube gateando hasta el hueco y saca la cabeza; los hombros, más anchos que el agujero (36 px contra 23), chocan con
+// las piedras del borde: salta un bloque de cada lado y por la mella se ve que la camisa sigue; empuja dos veces, llueven cascotes, se mira los hombros y se rinde
+const BUF8 = R.nuevo(), ROMPE8 = [b(0.2142), b(0.2252)]; let CAPA8 = null;
+// el agujero (x 149–171, y 35–66), con el borde roto a golpes: d < 1, dentro; las mellas de los lados, a la altura de los hombros
+const D8 = (x, y) => { const dx = x + 0.5 - 160, dy = y + 0.5 - 50.5, q = Math.floor((Math.atan2(dy, dx) + Math.PI) / 0.5236); return Math.pow(Math.pow(Math.abs(dx) / 11.6, 3) + Math.pow(Math.abs(dy) / 15.9, 3), 1 / 3) + (hs(q, 1, 71) - 0.5) * 0.12; };
+const mella8 = (x, y) => { const m = Math.abs(x + 0.5 - 160), j = y - 54 - (hs(x >> 1, 3, 72) > 0.6 ? 1 : 0); return m < 18 - (hs(y >> 1, 5, 72) > 0.5 ? 1 : 0) - (j < 2 ? 2 - j : 0) && j >= 0 && y <= 63; };
+const capa8 = () => { CAPA8 = { c: new Uint32Array(57600), h: new Uint8Array(57600) };
+  for (let y = 20; y < 80; y++) for (let x = 126; x < 195; x++) { const i = y * 320 + x, d = D8(x, y), dx = x + 0.5 - 160, dy = y + 0.5 - 50.5, an = (Math.atan2(dy / 1.3, dx) + Math.PI) / 0.4833, q = Math.floor(an) % 13, f = an - Math.floor(an), fin = 1.62 + (hs(q, 2, 73) - 0.5) * 0.3;
+    if (d < 1) { CAPA8.h[i] = 1; continue; } if (mella8(x, y)) CAPA8.h[i] = dx < 0 ? 2 : 3; if (d > fin) continue;
+    // las piedras del borde: el canto de dentro, encendido por el farol; la cara; la junta y el filo de fuera
+    const v = (d - 1) / (fin - 1), junta = Math.min(f, 1 - f) * Math.hypot(dx, dy) * 0.4833 < 0.7; CAPA8.c[i] = d < 1.06 ? H('#6a4a2a')[0] : v > 0.93 ? H('#4a3a34')[0] : junta ? H('#7a5c38')[0] : tono(CAL, (v < 0.3 ? 0.86 : 0.56) - v * 0.26 + (hs(q, 4, 73) - 0.5) * 0.2 + (hs(x, y, 74) - 0.5) * 0.18 - (dy > 6 ? 0.05 : 0), x, y); } };
+const p8 = (t) => {
+  if (!CAPA8) capa8();
+  const F = [[b(0.2054), b(0.256)], [b(0.278), b(0.3088)]], n = F.findIndex(([p, q]) => t > p && t < q), emp = n >= 0, sube = suave((t - P8) / (b(0.187) - P8)), rendido = suave((t - b(0.311)) / (b(0.324) - b(0.311)));
+  const fza = kf(t, [[b(0.2), 0], [b(0.2142), 1], [b(0.25), 0.85], [b(0.2582), 0.1], [b(0.276), 0], [b(0.2868), 1], [b(0.303), 0.9], [b(0.3119), 0]]), tapa = sube * (0.8 + fza * 0.2);
+  const o = { encuadre: 'hueco', camara: 'general', luz: 1 - tapa * 0.24 + Math.sin(t * 11) * 0.02, empuja: emp ? 0.9 : t > b(0.1835) ? 0.25 : 0.05 }; T.camara(R, t, o); T.camaraDelante(R, t, o);
+  const roto = ROMPE8.map((e) => t > e), abierto = (h) => h === 1 || (h === 2 && roto[0]) || (h === 3 && roto[1]), tx = emp ? ri(Math.sin(t * 24) * 1.2) : 0, ladea = n === 1 ? ri(Math.sin((t - F[1][0]) * 9) * 2) : 0;
+  // lo que se ve por el agujero: el túnel de ladrillo, encendido por su farol, que se balancea
+  const fx = 165 + Math.sin(t * 1.3) * 3, col = H('#fff0b8', '#ffd880', '#f0a850', '#b87038'), HD = CAPA8.h, dentro = (x, y) => x > 126 && x < 194 && abierto(HD[y * 320 + x]), pon = (x, y, c) => { if (dentro(x, y)) R.pset(x, y, c); };
+  for (let y = 28; y < 72; y++) for (let x = 138; x < 183; x++) if (dentro(x, y)) { const f = Math.floor(y / 4), j = y % 4 === 0 || (x + (f & 1) * 4) % 8 === 0; R.pset(x, y, col[clamp(Math.floor(Math.hypot(x - fx, y - 40) / 15 * 3 + (by(x, y) - 0.5) * 0.8 + (j ? 0.8 : 0)), 0, 3)]); }
+  // Petrie: los hombros y el pecho, por detrás del borde (lo que no cabe lo tapa la piedra); la cabeza, delante
+  const cx = 160 + tx + ladea, y0 = ri(37 + 20 * (1 - sube) + fza * 3 + rendido * 2), yh = y0 + 12 - ri(fza), HW = [6, 9, 12, 14, 16, 17, 18, 19];
+  for (let k = 0; yh + k < 70; k++) { const w = HW[Math.min(7, k)]; for (let i = -w; i <= w; i++) { const X = cx + i, m = Math.abs(i), pl = (m === 8 && k > 4) || (m === 9 && k > 3 && k < 9) || (m === 13 && k > 6 && k < 11) || (m < 3 && i === 0 && k > 3); pon(X, yh + k, m === w || k === 0 ? K : k === 1 || (k < 8 && m === w - 1) ? H('#fff0c4')[0] : hs(X - tx, k, 75) > 0.965 || (i > 3 && i < 8 && k > 6 && k < 9) ? H('#8a7a6a')[0] : pl ? H('#8c8ea0')[0] : k + by(X, yh + k) * 2.4 > 10.5 + (m < 5 ? 2 : 0) ? H('#b0b2c0')[0] : k + by(X, yh + k) * 2.4 > 6.5 + (m < 7 ? 2 : 0) ? H('#ccccd0')[0] : H('#e8e4dc')[0]); } }
+  for (let j = 0; j < 3; j++) for (let i = -6 + j; i <= 6 - j; i++) if (R.pget(cx + i, yh + 1 + j) !== K) pon(cx + i, yh + 1 + j, mz(R.pget(cx + i, yh + 1 + j), K, 0.42 - j * 0.1));   // la sombra de la barbilla
+  const mira = (t > b(0.2582) && t < b(0.268)) || (t > b(0.311) && t < b(0.3286)) ? -1 : 1;
+  BUF8.fill(0); { const prev = R.usar(BUF8); R.actor(EL.petrieLodoLB, 100, 60, t, { dir: mira, quieto: true, enfado: emp, sorpresa: t > b(0.256) && t < b(0.278), triste: t > b(0.3088), habla: t > b(0.187) && t < b(0.2032) && Math.sin(t * 9) > 0, parpadea: emp && Math.sin(t * 5) > 0 ? true : undefined }); R.usar(prev); }
+  for (let j = 0; j < 13; j++) for (let i = -2; i < 18; i++) { const c = BUF8[(33 + j) * 320 + 100 + i]; if (c) pon(cx - 7 + i, y0 + j, c); }
+  // las piedras del borde; las de los hombros se mueven con cada empujón y la grieta se abre en la losa
+  const abre = fza > 0.5 ? 1 : 0;
+  for (let y = 20; y < 80; y++) for (let x = 126; x < 195; x++) { const i = y * 320 + x, h = HD[i]; if (abierto(h)) continue; const mueve = y > 50 && y < 68 && Math.abs(x - 160) > 11 ? abre * (x < 160 ? 1 : -1) : 0, c = CAPA8.c[i + mueve] || CAPA8.c[i]; if (!c) continue; const filo = abierto(HD[i - 1]) || abierto(HD[i + 1]) || abierto(HD[i - 320]) || abierto(HD[i + 320]); R.pset(x, y, filo ? H('#4a3020')[0] : mz(c, H('#6a5a6a')[0], tapa * 0.16)); }
+  for (const [x, y, s, t0, t1, l] of [[142, 58, -1, b(0.2054), b(0.245), 17], [178, 59, 1, b(0.2098), b(0.252), 15], [143, 63, -1, b(0.2802), b(0.303), 14], [177, 55, 1, b(0.2824), b(0.306), 19]]) { const q = clamp((t - t0) / (t1 - t0)) * l; for (let i = 0; i < q; i++) { const Y = y + ri(Math.sin(i * 0.9 + x) * 1.6 + i * (y > 58 ? 0.35 : -0.3)); R.pset(x + s * i, Y, H('#2a2036')[0]); R.pset(x + s * i, Y + 1, mz(R.pget(x + s * i, Y + 1), H('#ffe0a0')[0], 0.4)); } }
+  // el polvo y la gravilla que saltan donde rozan los hombros
+  for (const e of [b(0.2098), b(0.2252), b(0.2406), b(0.2802), b(0.2934), b(0.3044)]) for (const X of [143, 177]) { salta(X, 60, t, e, 7, ARENA, ri(X + e * 9), { alto: 3, ancho: 18, dura: 0.6 }); const q = t - e; if (q > 0 && q < 0.5) polvo(X + (X < 160 ? -1 : 1) * q * 10, 60 + q * 12, 4 + q * 12, 0.62 - q * 1.2, POLVO); }
+  // los cascotes que suelta caen al agua, con su anillo: los dos primeros, los bloques de las mellas
+  for (let k = 0; k < 10; k++) { const t0 = [ROMPE8[0], ROMPE8[1], b(0.2318), b(0.2384), b(0.245), b(0.2538), b(0.2824), b(0.2912), b(0.3), b(0.3066)][k], gr = k < 2, lado = k % 2 ? 1 : -1, x = gr ? 160 + lado * 16 : 160 + lado * (13 + hs(k, 1) * 6), y1 = 154 + hs(k, 2) * 15, u = (t - t0) / 0.6;
+    if (u > 0 && u < 1) { const X = ri(x + lado * u * 7), Y = ri(lerp(gr ? 57 : 64, y1, u * u)), w = gr ? 6 : 2; R.rect(X - 1, Y - 1, X + w + 1, Y + w, K); R.rect(X, Y, X + w, Y + w - 1, CAL[4]); R.rect(X, Y, X + w, Y, CAL[6]); R.rect(X + w, Y, X + w, Y + w - 1, CAL[2]); if (gr) { R.pset(X + 2, Y + 3, CAL[2]); R.pset(X + 4, Y + 2, CAL[5]); } }
+    const w = (t - t0 - 0.6) / 0.8; if (w > 0 && w < 1) for (let q = 0; q < 56; q++) { const an = q / 56 * Math.PI * 2, X = ri(x + lado * 7 + Math.cos(an) * w * (gr ? 24 : 15)), Y = ri(y1 + Math.sin(an) * w * (gr ? 7 : 4)); if (by(X, Y) < 1.1 - w) R.pset(X, Y, mz(R.pget(X, Y), H('#ffe8b0')[0], 0.8)); } if (gr) salta(x + lado * 7, y1, t, t0 + 0.6, 12, H('#d8f6f0', '#7cc4c0'), k, { alto: 12, ancho: 26 }); }
+};
+
+// ── 9 ── el muchacho baja con la vela y la luz va descubriendo la cámara; Petrie, tumbado arriba, con la cara sobre el agujero, le sigue con la mirada
+// Todo el corte va BAJA9 px más abajo que en el decorado: así las cifras del año quedan sobre el adobe a oscuras y el túnel empieza debajo de ellas
+const BAJA9 = 16, BUF9 = R.nuevo(), BUF9B = R.nuevo(); let CAPA9 = null;
+const capa9 = () => { CAPA9 = new Uint32Array(320 * 21); const O = H('#241a1e', '#2c2022', '#342626', '#3e2e2a', '#48362e'); for (let y = 0; y < 21; y++) for (let x = 0; x < 320; x++) { const l = lad(x + 7, y + 4, 23, 9, 841, 0.8); CAPA9[y * 320 + x] = y === 20 ? K : tono(O, l < 0 ? 0.12 : clamp(0.1 + l * 0.66 - (x > 262 ? 0.12 : 0), 0, 0.9), x, y, 0.7); } };
+// Petrie tumbado boca abajo, con los pies hacia la derecha: el cuerpo, girado un cuarto; el brazo, colgando por el borde; la cabeza, ladeada hacia abajo con dos cortes (sin
+// repetir ni perder un píxel). x: el cuello; suelo: donde se apoya. La cabeza queda a la izquierda, sobre el agujero
+const tumbado = (x, suelo, t, o) => { const def = EL.petrieLodoLB, hc = def.altoCuerpo, hb = def.altoCab, yC = 100 - hc, yH = yC - hb, { brazo, baja = 0, patea = 0, ...cara } = o; BUF9.fill(0); BUF9B.fill(0);
+  let prev = R.usar(BUF9B); R.actor(def, 100, 100, t, { ...cara, quieto: true }); R.usar(BUF9); R.actor(def, 100, 100, t, { ...cara, quieto: true, sostiene: brazo }); R.usar(prev);
+  for (let q = x - 6; q < x + 17; q++) R.pset(q, suelo + 1, mz(R.pget(q, suelo + 1), K, 0.5));
+  const gira = (i, j, c) => { const pie = j > hc - 5 ? (i < 107 ? patea : -patea) : 0; R.pset(x + j, suelo - 13 + i - 100 + 1 - Math.max(0, pie), c); };
+  for (let j = 0; j < hc; j++) for (let i = 98; i < 120; i++) { const c = BUF9[(yC + j) * 320 + i]; if (c) gira(i, j, c); }
+  for (let y = yH; y < yC; y++) for (let i = 98; i < 122; i++) { const c = BUF9[y * 320 + i]; if (c && c !== BUF9B[y * 320 + i]) gira(i, y - yC, c); }
+  for (let j = 0; j < hb; j++) for (let i = -2; i < 18; i++) { const c = BUF9B[(yH + j) * 320 + 100 + i]; if (!c) continue; const Y = j + ri(i * 0.34), X = 14 - i - ri((hb - Y) * 0.3); R.pset(x - 12 + X, suelo - hb - 1 + baja + Y, c); } };
+const p9 = (t) => {
+  if (!CAPA9) capa9();
+  const baja = kl(t, [[b(0.3594), 0], [b(0.4209), 0.2], [b(0.4297), 0.2], [b(0.5704), 0.98], [b(0.5792), 1]]), an = t > b(0.3594) && baja < 0.99 && !(t > b(0.4209) && t < b(0.4297)), o = { encuadre: 'bajada', camara: 'general', baja }, g = T.camara(R, t, o), D = BAJA9 * 320, cae = () => R.buf.copyWithin(D, 0, 57600 - D);
+  cae();   // el corte entero baja; el agua de delante se pinta en su sitio de siempre, así que para eso sube un momento
+  const [mx, ms] = g.muchacho, w = R.actor(EL.muchachoLB, mx, ms + BAJA9, t, { dir: 1, sostiene: [g.vela[0], g.vela[1] + BAJA9], anda: an, quieto: !an, sorpresa: t > b(0.5748) && t < b(0.6056), sonrisa: t > b(0.6056) });
+  T.i_vela(R, w.mano[0], w.mano[1], t);
+  R.buf.copyWithin(0, D); T.camaraDelante(R, t, o);
+  // toca el agua: la onda corre a los lados
+  for (const e of [b(0.5594), b(0.577)]) { const u = (t - e) / 1; if (u > 0 && u < 1) for (const d of [-1, 1]) for (let i = 0; i < 9; i++) { const X = ri(152 + d * (6 + u * 46 + i)); if (X > 36 && X < 284) R.pset(X, 141 - (i > 2 && i < 6 ? 1 : 0), mz(R.pget(X, 141), 0xffffffff, 0.8 * (1 - u))); } salta(152, 141, t, e, 12, H('#d8f6f0', '#7cc4c0'), 3, { alto: 9, ancho: 34 }); }
+  cae(); R.buf.set(CAPA9, 0);   // y arriba queda el macizo de adobe, a oscuras
+  for (let y = 21; y < 41; y++) for (let x = 71; x < 320; x++) { const q = x < 150 ? (150 - x) / 90 : x > 250 ? (x - 250) / 40 : 0; if (q > 0) R.pset(x, y, mz(R.pget(x, y), H('#1e1620')[0], Math.min(0.72, q * 0.8))); }   // el túnel se apaga lejos del farol
+  // el borde roto del agujero, por la derecha: la tabla de la escalera se queda corta y la losa, desportillada en cuesta
+  for (let y = 39; y < 43; y++) for (let x = 159; x < 168; x++) R.pset(x, y, y < 41 ? tono(AD, 0.34 + (hs(x, y, 51) - 0.5) * 0.2, x, y) : tono(CAL, 0.5, x, y)); R.rect(158, 39, 158, 42, K);
+  for (let y = 41; y < 56; y++) { const x1 = 175 - ri((y - 41) * 1.05 + (hs(y >> 1, 4, 52) - 0.5) * 2); for (let x = 160; x <= x1; x++) R.pset(x, y, x === x1 ? H('#5a4430')[0] : x > x1 - 3 ? CAL[y < 47 ? 6 : 5] : tono(CAL, 0.6 - (x1 - x) * 0.03 - (y - 41) * 0.012 + (hs(x >> 1, y >> 1, 53) - 0.5) * 0.2, x, y)); }
+  // Petrie, que sigue al muchacho con la mirada
+  const asoma = kf(t, [[P9, 0], [b(0.3725), 1]]), hab = t > b(0.3769) && t < b(0.4473) && Math.sin(t * 10) > 0, sor = t > b(0.6012);
+  tumbado(ri(lerp(176, 164, asoma)), 41, t, { brazo: [112, 80], baja: ri(asoma * 3 + clamp(baja * 2) + (hab ? 1 : 0)), patea: t < b(0.3725) || (t > b(0.42) && t < b(0.45)) ? ri(Math.sin(t * 11)) : 0, ojosY: 6, habla: hab, sorpresa: sor });
+  // la gravilla que se le cae del borde
+  for (const e of [b(0.3637), b(0.45), b(0.53), b(0.6012)]) salta(164, 50, t, e, 5, CAL.slice(3), ri(e * 5), { alto: -14, ancho: 8, dura: 0.7 });
+};
+
+// ── 10 ── con la vela: el pequeño, vacío (y salta una rana); se vuelve: el grande, vacío; y un cuenco que flota choca con la tapa donde pisa
+const RANA = ['...kk.kk..', '..kGEkGEk.', '..kGKGGKGk', '.kGGGGGGGk', 'kGgGGkkkk.', 'kGgGGLLLk.', 'kggkGgLgk.', '.kkkkk.kkk'], PAL_RANA = { k: K, K, G: H('#8ac04a')[0], g: H('#5a8a34')[0], E: H('#fff0a0')[0], L: H('#e4ecb4')[0] };
+const p10 = (t) => {
+  const vuelve = b(0.7133), izq = t > vuelve && t < b(0.7991), v = kf(t, [[vuelve - 0.12, 0], [vuelve + 0.3, 1], [b(0.7969), 1], [b(0.8101), 0]]), vela = [lerp(222, 194, v), 122 - ri(Math.sin(v * Math.PI) * 5)], o = { encuadre: 'sarcofagos', camara: 'general', vela, revela: tramo(t, P10, b(0.7023)) }; T.camara(R, t, o);
+  // la rana sale del sarcófago pequeño y se tira al agua
+  const r = clamp((t - b(0.6812)) / 0.6), rx = lerp(222, 258, r), ry = lerp(96, 112, r) - Math.sin(r * Math.PI) * 26; if (r < 1) { if (r <= 0) R.recorte([200, 60, 246, 97]); R.dibujo(RANA, ri(rx) - 5, ri(r <= 0 ? 104 - tramo(t, b(0.6628), b(0.6738)) * 6 : ry) - 7, 1, PAL_RANA); R.recorte(null); }
+  salta(258, 114, t, b(0.7076), 14, H('#e8fff4', '#8fd8cc'), 2, { alto: 12, ancho: 26 }); { const u = (t - b(0.7085)) / 1; if (u > 0 && u < 1) for (let q = 0; q < 60; q++) { const an = q / 60 * Math.PI * 2, X = ri(258 + Math.cos(an) * u * 17), Y = ri(115 + Math.sin(an) * u * 7); if (by(X, Y) < 1.1 - u) R.pset(X, Y, mz(R.pget(X, Y), H('#d8fff0')[0], 0.75)); } }
+  const w = act(EL.muchachoLB, 203, 140, t, { dir: v > 0.5 ? -1 : 1, sostiene: vela, sorpresa: (t > b(0.6826) && t < vuelve) || (t > b(0.7956) && t < b(0.8123)), triste: izq && t > b(0.7419) && t < b(0.7956), sonrisa: t > b(0.8123), salto: brinco(t, b(0.6848), 4) }); T.i_vela(R, w.mano[0], w.mano[1], t);
+  const c = kf(t, [[b(0.7331), 288], [b(0.7956), 251], [b(0.8123), 257], [b(0.8475), 253]]); T.i_pato(R, ri(c), 150, t, 2, -1);
+  { const u = (t - b(0.7956)) / 0.7; if (u > 0 && u < 1) for (let i = -10; i <= 10; i++) { const X = ri(248 + i * (0.6 + u)), Y = ri(152 + u * 9 + Math.abs(i) * -0.2); if (by(X, Y) < 1 - u) R.pset(X, Y, H('#bfeae0')[0]); } }
+  T.camaraDelante(R, t, o);
+};
+
+// ── 11 ── arriba, en el túnel: Petrie deja de mirar por el agujero y apoya la frente en la viga, con los ojos cerrados; Atom, todavía lleno de arena, le da palmaditas
+const PALMA = [b(0.9222), b(0.9398), b(0.9574)], FRENTE = b(0.8936);
+const p11 = (t) => {
+  const o = { encuadre: 'hueco', camara: 'cerca', vela: 1 }; T.camara(R, t, o);
+  const XP = [[b(0.8694), 143], [b(0.887), 134], [FRENTE, 131], [b(0.9776), 131], [b(0.9838), 134], [b(0.9882), 131]], xp = kl(t, XP), apoya = t > b(0.8892);
+  act(EL.petrieLodoLB, xp, 146, t, { dir: t < b(0.8672) ? 1 : -1, anda: t > b(0.8694) && t < b(0.887), triste: true, parpadea: apoya ? true : undefined, quieto: apoya });
+  for (const e of [FRENTE, b(0.9873)]) { rayas(131, 128, t, e, 1, H('#fff0b8')[0]); salta(129, 118, t, e, 8, ARENA, 4, { alto: 3, ancho: 16, dura: 0.6 }); }
+  const X = [[P11, 216], [b(0.9112), 160]], x = kl(t, X), an = seMueve(t, X), pa = PALMA.some((e) => t > e - 0.12 && t < e + 0.06), m = atom(x, 161, t, { dir: -1, pose: an ? 'camina' : pa ? 'senala' : 'saluda', cara: an ? 'normal' : 'triste' });
+  arenaAtom(m, t, x, 161);
+  // el reguero de arena que ha ido dejando
+  for (let k = 0; k < 26; k++) { const X0 = 218 - k * 2.4; if (X0 > x + 4) { R.pset(ri(X0), 162 + (k % 2), ARENA[k % 3]); if (k % 3 === 0) R.pset(ri(X0) + 1, 162, ARENA[1]); } }
+  for (const e of PALMA) { salta(x, 146, t, e, 14, ARENA, ri(e * 7), { alto: 9, ancho: 30 }); polvo(x + 4, 146 - (t - e) * 14, 5 + (t - e) * 9, t > e ? 0.75 - (t - e) * 1.4 : 0, POLVO); }
+  T.camaraDelante(R, t, o);
+};
+// lo que trae encima desde el derrumbe: el montoncito sobre el sombrero, arena en los hombros y en la cara, y el hilillo que va soltando
+const arenaAtom = (m, t, x, y) => { const [cx, cy] = [ri(m.centro[0]), ri(m.centro[1])]; for (const [i, j, q] of [[-4, 1, 0], [-4, 2, 1], [-3, 3, 0], [-2, 4, 1], [3, 2, 0], [3, 3, 1], [2, 4, 0], [-3, 4, 2], [1, 4, 1], [-1, 4, 0], [0, 4, 1], [3, 1, 1], [-3, 2, 0]]) R.pset(cx + i, cy + j, ARENA[q]);
+  T.h_sombrero(R, cx, cy - 6, Math.sin(t * 3) * 0.2); const CLARA = H('#fff6d4', '#f4dca0', '#d8b06c');
+  for (let i = -6; i <= 6; i++) { const al = ri(5.4 * (1 - Math.abs(i) / 6.6) + (hs(i, 9) - 0.5)), base = cy - 12 + (Math.abs(i) > 4 ? 2 : 0); for (let j = 0; j < al; j++) R.pset(cx + i, base - j, i > 2 ? CLARA[2] : (i + j) % 3 === 0 ? CLARA[1] : CLARA[0]); R.pset(cx + i, base - Math.max(0, al), K); }   // el cerrito sobre la copa
+  for (const [i, n] of [[-9, 2], [-8, 3], [-7, 3], [-6, 2], [6, 2], [7, 3], [8, 2], [9, 2]]) for (let j = 0; j < n; j++) R.pset(cx + i, cy - 7 - j, j === n - 1 ? CLARA[0] : CLARA[1]);   // y en las alas
+  for (let k = 0; k < 9; k++) { const u = (t * 1.5 + k / 9) % 1; R.pset(cx + [-9, 9, -8, 8, -9, 9, 7, -7, 8][k], ri(cy - 5 + u * u * (y - cy + 4)), ARENA[k % 3]); }
+  for (let i = -10; i <= 10; i++) if (hs(i, 3) > 0.25) { R.pset(ri(x) + i, y + 1, ARENA[1 + (i & 1)]); if (Math.abs(i) < 7 && hs(i, 4) > 0.5) R.pset(ri(x) + i, y, ARENA[0]); } };
+
+const efectos = [
+  ...TOCA1.map((e) => [e, 'toc']), ...TOCA2.map((e) => [e, 'toc']), [a(0.2452), 'golpecito'], [a(0.2957), 'golpecito'], [a(0.3145), 'boing'],
+  [a(0.4057), 'golpecito'], [a(0.4544), 'golpecito'], [a(0.5907), 'pop'], [a(0.6401), 'avalancha'], [a(0.7393), 'pasos'], [a(0.8266), 'golpecito'], [a(0.8338), 'golpecito'],
+  [a(0.8908), 'rafaga'], [a(0.9557), 'avalancha'], [a(0.9972), 'pop'], [b(0.0164), 'maquina'], [b(0.1219), 'brillo'],
+  [b(0.2098), 'golpecito'], [b(0.245), 'chof'], [b(0.2802), 'golpecito'], [b(0.3857), 'pasos'], [b(0.5616), 'chof'],
+  [b(0.6826), 'boing'], [b(0.7076), 'chof'], [b(0.7956), 'golpecito'], [FRENTE, 'toc'], [b(0.9873), 'toc'], ...PALMA.slice(0, 2).map((e) => [e, 'golpecito']),
+];
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10], [P11, p11]], { efectos, año: (t) => (t < b(0.0691) ? 1888 : 1889) });
+</script>
+</body>
+</html>

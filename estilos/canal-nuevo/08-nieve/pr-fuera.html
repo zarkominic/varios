@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><title>Nieve: fuera</title><style>@font-face{font-family:Cav;font-weight:700;src:url(../motor/vendor/caveat-latin-700-normal.woff2)}</style><canvas id="c"></canvas><script src="../motor/vendor/rough.js"></script><script src="../motor/motor.js"></script><script src="../motor/figuras.js"></script><script src="../motor/personajes.js"></script><script src="../motor/viejo-bunker.js"></script><script src="../motor/viejo-dia1.js"></script><script src="../motor/mundo.js"></script><script src="../motor/lugares.js"></script><script src="../motor/insertos.js"></script><script src="../07-peluches/figuras.js"></script><script src="disenos.js"></script><script src="luz8.js"></script><script src="gente8.js"></script><script src="fuera.js"></script>
+<script>
+{ // cd ../motor && HISTORIA=08-nieve PAG=../08-nieve/pr-fuera.html node vista.mjs --ver <salida> x 0 4 8 …   (un caso cada 4 s; MARGEN en la dirección: se ve la cámara ancha, con los 100 px)
+const T=window.CASOS8=[
+ ['carretera curvas',()=>carretera8({k:.13+(tt%4)*.02})],
+ ['carretera curvas, arriba, noche',()=>carretera8({k:.6+(tt%4)*.02,luz:'noche'})],
+ ['carretera curvas, alud',()=>carretera8({k:.3,alud:(tt%4)/3})],
+ ['carretera curvas, dia',()=>carretera8({k:.3,luz:'dia',van:0,nieve:.3})],
+ ['carretera figura',()=>carretera8({cam:'figura',k:(tt%4)/4})],
+ ['carretera figura, giro',()=>carretera8({cam:'figura',k:1,giro:(tt%4)/3,luz:'noche'})],
+ ['carretera frente',()=>carretera8({cam:'frente',k:(tt%4)/4})],
+ ['ladera noche',()=>ladera8({cam:'noche'})],
+ ['ladera dia',()=>ladera8({cam:'dia'})],
+ ['ladera rita busca',()=>ladera8({cam:'rita',bufanda:(tt%4)/4})],
+ ['ladera rita tira',()=>ladera8({cam:'rita',tira:.3+(tt%4)*.15})],
+ ['ladera rita cava',()=>ladera8({cam:'rita',cava:.2+(tt%4)*.2,tira:.6})],
+ ['ladera rescate',()=>ladera8({cam:'rescate',cava:.3+(tt%4)*.16})],
+ ['ladera camilla',()=>ladera8({cam:'camilla',x:1000-(tt%4)*40})],
+ ['ladera cara',()=>ladera8({cam:'cara',abre:.1+(tt%4)*.3})],
+ ['ladera tarde',()=>ladera8({cam:'dia',luz:'tarde'})],
+ ['furgo dentro',()=>furgo8({cam:'dentro'})],
+ ['furgo atras',()=>furgo8({cam:'atras'})],
+ ['furgo atras, flota',()=>furgo8({cam:'atras',flota:(tt%4)/3,giro:.3})],
+ ['furgo parabrisas',()=>furgo8({cam:'parabrisas'})],
+ ['furgo parabrisas, figura',()=>furgo8({cam:'parabrisas',figura:1,cerca:(tt%4)/4,giro:sv2((tt%4-2.6)/1.2)})],
+ ['furgo dentro, giro',()=>furgo8({cam:'dentro',giro:.7,animo:'susto',flota:.8})],
+ ['hospital dia',()=>hospital8({cam:'dia'})],
+ ['hospital noche',()=>hospital8({cam:'noche'})],
+ ['hospital noche, dedo',()=>hospital8({cam:'noche',dedo:(tt%4)/2})],
+ ['hospital pasillo',()=>hospital8({cam:'pasillo'})],
+ ['puesto',()=>puesto8({})],
+ ['puesto, la silla',()=>puesto8({silla:(tt%4)/2.5})],
+ ['furgo dentro, dia',()=>furgo8({cam:'dentro',luz:'dia'})],
+ ['furgo atras, noche, emergencia',()=>furgo8({cam:'atras',luz:'noche',emergencia:1,raja:1})],
+ ['furgo parabrisas, noche',()=>furgo8({cam:'parabrisas',luz:'noche'})],
+ ['furgo parabrisas, dia',()=>furgo8({cam:'parabrisas',luz:'dia'})],
+ ['furgo atras, tarde',()=>furgo8({cam:'atras',luz:'tarde'})],
+ ['puesto, tormenta, sin nadie',()=>puesto8({luz:'tormenta',rita:0,perra:'despierta'})],
+ ['puesto, dia',()=>puesto8({luz:'dia'})],
+ ['ladera, tormenta',()=>ladera8({cam:'dia',luz:'tormenta',agujeros:0})],
+ ['ladera rita, dia',()=>ladera8({cam:'rita',luz:'dia',que:'busca',bufanda:1})],
+ ['carretera curvas, tarde',()=>carretera8({cam:'curvas',luz:'tarde'})],
+ ['cara, de dia',()=>ladera8({cam:'cara',luz:'dia',abre:1})],
+ ['hospital pasillo, de dia',()=>hospital8({cam:'pasillo',dia:1})],
+ ['la silla cayendo',()=>puesto8({silla:.3+(tt%4)*.1})],
+];
+window.PL=T.map((q,i)=>({n:i,t:i*4,fin:i*4+4,f:{}})); window.FIN=T.length*4;
+window.MARGEN??=/margen/.test(location.href); window.pinta1=t=>{ const i=Math.min(T.length-1,Math.floor(t/4+1e-6)); tt=t; C=LIENZO.getContext('2d'); C.setTransform(1,0,0,1,0,0); C.globalAlpha=1; C.globalCompositeOperation='source-over'; C.fillStyle='#f0f'; C.fillRect(0,0,LIENZO.width,LIENZO.height); const k=LIENZO.width/1920; if(window.MARGEN){ C.scale(k*1920/2120,k*1920/2120); C.translate(100,56); V=[-100,-56,2120,1192.5] } else { C.scale(k,k); V=[0,0,1920,1080] } T[i][1]() };
+document.fonts.load('700 60px Cav').then(()=>{document.title='listo'}) }
+</script>

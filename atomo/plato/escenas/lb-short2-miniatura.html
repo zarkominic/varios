@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ep62 · short 2 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// LB-SHORT2-MINIATURA · ep62, vertical (cuenta la columna central, x 110–210): el cocodrilo sagrado de frente, enorme, con sus aretes
+// de oro y los ojos abiertos; detrás asoma Estrabón, que no se lo cree.
+import * as T from '/atomo/plato/escenas/lb-comun.js';
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+import { grande, conCanto } from '/atomo/plato/escenas/mini-grande.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+R.recorteTodo?.(true);
+const N = 6;   // cada mitad se junta N px hacia el centro (se quitan las columnas del medio de la frente y, abajo, las de los lados del morro) para que los dos aretes quepan en la columna
+const dibujar = (t) => {
+  T.lago(R, t, { encuadre: 'cocodrilo', camara: 'cerca', ojo: 1, mira: -0.35 });
+  const B = R.buf, A = B.slice(); for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const m = y < 135 ? 160 : 125, d = y < 135 ? 160 : 195; B[y * 320 + x] = x < m ? A[y * 320 + Math.max(0, x - N)] : x >= d ? A[y * 320 + Math.min(319, x + N)] : A[y * 320 + x]; }
+  // el contorno de arriba de la cabeza: hacia arriba desde dentro, mientras el color sea de la piel
+  const piel = new Set(); for (let y = 72; y < 92; y++) for (let x = 135; x < 186; x++) piel.add(B[y * 320 + x]); const tapa = new Int16Array(320).fill(999), G = B.slice();
+  for (let x = 100; x < 220; x++) { let y = 84; while (y > 40 && piel.has(G[y * 320 + x])) y--; tapa[x] = y; }
+  for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) if (y <= tapa[x] && tapa[x] < 999) { const c = B[y * 320 + x], m = (s) => Math.round(((c >>> s) & 255) * 0.62 + [70, 40, 20][s / 8] * 0.2); B[y * 320 + x] = (0xff000000 | (m(16) << 16) | (m(8) << 8) | m(0)) >>> 0; }
+  halo(R, 160, 40, 56, 46, '#ffd070', 0.5);
+  const S = B.slice(); grande(R, EL.estrabonLB, 128, 110, t, { dir: 1, sorpresa: true, parpadea: false }, 4, { canto: '#fff0c8', luz: '#ffd070', dirLuz: 1, f: 0.3 });
+  for (let x = 0; x < 320; x++) for (let y = Math.min(180, tapa[x] + 1); y < 180; y++) B[y * 320 + x] = S[y * 320 + x];
+  grado(R, { cx: 160, cy: 100, rx: 120, ry: 135, desde: 0.74, max: 0.42 });
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>

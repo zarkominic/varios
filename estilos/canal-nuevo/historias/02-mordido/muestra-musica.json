@@ -1,0 +1,53 @@
+{
+ "banda": {
+  "tono": "la",
+  "modo": "menor",
+  "tempo": 72,
+  "motivo": [
+   0,
+   7,
+   8,
+   7,
+   3,
+   5,
+   2,
+   0
+  ],
+  "sampleado": true,
+  "biblioteca": "real",
+  "paleta": {
+   "solista": "violin",
+   "punteo": "guitarra",
+   "metal": "trompa",
+   "madera": "clarinete",
+   "aire": "flauta",
+   "color": "arpa"
+  }
+ },
+ "escenas": [
+  {
+   "id": "m0",
+   "animo": "suspense"
+  },
+  {
+   "id": "m1",
+   "animo": "curiosidad"
+  },
+  {
+   "id": "m2",
+   "animo": "misterio"
+  },
+  {
+   "id": "m3",
+   "animo": "ternura"
+  },
+  {
+   "id": "m4",
+   "animo": "aventura"
+  },
+  {
+   "id": "m5",
+   "animo": "asombro"
+  }
+ ]
+}

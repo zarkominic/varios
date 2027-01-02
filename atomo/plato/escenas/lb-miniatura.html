@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ep62 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// LB-MINIATURA · ep62. Una sola idea, la del primer plano del vídeo: Heródoto enorme, con su lámpara, ante la puerta gigantesca
+// por la que la escalera baja a lo oscuro del laberinto (al fondo, un hilo de luz de oro); dos lanzas enormes se cruzan delante.
+import * as T from '/atomo/plato/escenas/lb-comun.js';
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+import { fondoZoom, grande, conCanto } from '/atomo/plato/escenas/mini-grande.js';
+import { piezas } from '/atomo/plato/escenas/lb-puerta.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+R.recorteTodo?.(true);
+const Q = new URLSearchParams(location.search), V = Q.get('v') ?? 'a';
+const { puerta, lanza } = piezas(R);
+const dibujar = (t) => {
+  fondoZoom(R, () => { T.patios(R, t, { encuadre: 'patio', camara: 'cerca' }); }, { cx: 60, cy: 70, s: 1.9, tinte: '#1a2a6a', f: 0.5, oscuro: 0.3 });
+  puerta();
+  halo(R, 150, 104, 88, 80, '#ffc060', 0.42);
+  if (V !== 'b') { conCanto(R, () => lanza(278, 188, 158, 14, ['#5a90e8', '#2c5ac0']), { canto: '#fff0c8', x0: 140 }); conCanto(R, () => lanza(190, 188, 310, 14, ['#f08060', '#c83a2c']), { canto: '#fff0c8', x0: 140 }); }
+  grande(R, EL.herodotoLamparaLB, -4, 208, t, { dir: 1, sorpresa: true, parpadea: false }, 8, { canto: '#fff0c8', luz: '#ffc868', dirLuz: 1, f: 0.4 });
+  grado(R, { cx: 190, cy: 92, rx: 225, ry: 135, desde: 0.7, max: 0.42 });
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>

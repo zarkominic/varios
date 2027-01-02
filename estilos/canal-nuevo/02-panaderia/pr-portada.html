@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Cav;font-weight:700;src:url(../motor/vendor/caveat-latin-700-normal.woff2)}</style><canvas id="c"></canvas><script src="../motor/vendor/rough.js"></script><script src="../motor/motor.js"></script><script src="../motor/figuras.js"></script><script src="../motor/personajes.js"></script><script src="../motor/viejo-bunker.js"></script><script src="../motor/viejo-dia1.js"></script><script src="../motor/mundo.js"></script><script src="../motor/lugares.js"></script><script src="../motor/insertos.js"></script><script src="datos.js"></script><script src="figuras.js"></script><script src="casa.js"></script><script src="lugares.js"></script><script src="insertos.js"></script><script src="historia.js"></script>
+<script>escala(1);window.FIN=9;
+// la portada: t = 0 «30 DÍAS» · 1 sin texto · 2 «30 DAYS». Mitad él, mitad el otro, con la fila de helados en el cristal
+const rot=(x,y,q,s,g,c='#fff6df')=>{ C.save(); C.translate(x,y); C.rotate(g*Math.PI/180); C.font=`700 ${s}px Cav`; C.textAlign='center'; C.lineJoin='round'; C.strokeStyle='#120d14'; C.lineWidth=s*.2; C.strokeText(q,0,0); C.fillStyle=c; C.fillText(q,0,0); C.lineWidth=s*.022; C.strokeStyle=c; C.strokeText(q,0,0); C.restore() };
+const medio=(x0,x1,f)=>{ C.save(); C.beginPath(); C.rect(x0,0,x1-x0,1080); C.clip(); f(); C.restore() };
+window.pinta1=t=>{ const ver=Math.floor(t); tt=3.3; _id=0; C.setTransform(1,0,0,1,0,0); V=[0,0,1920,1080]; const k=LIENZO.width/1920, cero=()=>{ V=[0,0,1920,1080]; C.setTransform(k,0,0,k,0,0) }; cero();
+  const D=Pintor('color'); const X=960;
+  // detrás: a la izquierda el horno; a la derecha, la calle helada con la fila
+  C.fillStyle=grad(0,0,0,1080,[[0,'#5a2418'],[1,'#c25a24']]); C.fillRect(0,0,X,1080); C.fillStyle=grad(0,0,0,1080,[[0,'#16264e'],[1,'#5d86b8']]); C.fillRect(X,0,X,1080);
+  D.gros=1.5; const q=rnd(4); for(let j=0;j<10;j++)for(let i=-1;i<6;i++){ const x=i*220+(j%2?110:0),y=j*112; D.v(rr(x+4,y+4,210,102,8),['#9a4226','#a84c2a','#8a3a22'][Math.floor(q()*3)],5,8,7) }
+  C.fillStyle=grad(X,0,1920,0,[[0,'#16264e'],[1,'#3c5f95']]); C.fillRect(X,0,X,1080);
+  medio(X,1920,()=>{ D.gros=1.25; for(let i=0;i<60;i++){D.k(X+q()*X,q()*1080,2+q()*7,2+q()*7,'#dceaf6')}
+    vecF(D,'farma',1480,1130,3.1,{helado:1,lid:.1}); vecF(D,'elvira',1830,1330,3.7,{helado:1,lid:.2}); vecF(D,'cartero2',1620,1480,4,{helado:1,lid:.1,mx:-1}) });
+  medio(0,X,()=>{ const g=C.createRadialGradient(250,900,60,250,900,1000); g.addColorStop(0,'rgba(255,190,90,.75)'); g.addColorStop(1,'rgba(255,150,60,0)'); C.fillStyle=g; C.fillRect(0,0,X,1080) });
+  // él y el otro
+  D.gros=1.15; const Y=2085,S=5.75,base={gira:0,mx:0,my:0,harina:0,boca:'seria'};
+  medio(0,X,()=>panF(D,X,Y,S,{...base,ropa:'faena',susto:1,lid:0,sudor:1,br:[[-128,74,-14],[80,60]],palma1:1}));
+  medio(X,1920,()=>panF(D,X,Y,S,{...base,ropa:'faena',noche:1,frio:1,lid:0,br:[[100,60],[64,74]]}));
+  // la raya morada sube por el cuello del otro y se abre en la cara
+  medio(X,1920,()=>{ const d='M1190 1080Q1150 960 1128 850Q1110 790 1132 730Q1160 668 1122 610M1132 730Q1090 720 1076 690M1140 700Q1176 676 1182 640M1122 610Q1118 580 1140 556M1128 850Q1080 860 1056 900'; D.brillo(d,'#a44be0',.5,34); D.l(d,17,'#2a1038'); D.l(d,9,'#8a3fc0') });
+  // la mordida, enorme: dos medias lunas de dientes
+  C.save(); C.translate(342,612); C.rotate(.62); C.scale(.86,.86); D.brillo(el(0,0,125,92),'#7a2aa0',.45); for(const q of[-1,1])for(let i=0;i<6;i++){ const a=(-62+i*24.8)*Math.PI/180,x=q*Math.cos(a)*78,y=Math.sin(a)*66; C.save(); C.translate(x,y); C.rotate(q*a); D.p(el(0,0,17,11),'#6b1f94',6); C.restore() } C.restore();
+  { const d='M405 672Q440 680 452 712M408 632Q444 622 474 646'; D.l(d,15,'#2a1038'); D.l(d,8,'#8a3fc0') }
+  { const g=C.createLinearGradient(X-26,0,X+26,0); g.addColorStop(0,'rgba(255,214,130,0)'); g.addColorStop(.5,'rgba(235,245,255,.95)'); g.addColorStop(1,'rgba(150,200,255,0)'); C.fillStyle=g; C.fillRect(X-26,0,52,1080) }
+  C.save(); C.globalCompositeOperation='multiply'; const h=C.createRadialGradient(X,480,560,X,540,1250); h.addColorStop(0,'#fff'); h.addColorStop(1,'#4a3f66'); C.fillStyle=h; C.fillRect(0,0,1920,1080); C.restore();
+  if(ver!==1){ rot(X,1030,ver?'30 DAYS':'30 DÍAS',250,-3,'#ffd84a') }
+  grano(.1) };
+document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{document.title='listo'});</script>

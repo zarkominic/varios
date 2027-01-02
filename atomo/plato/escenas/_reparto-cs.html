@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reparto · ep55</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// _REPARTO-CS · hoja estática del reparto del episodio 55 (Ching Shih), a escala 1, sobre fondo neutro: una fila por
+// grupo (Ching y los suyos; los capitanes y los piratas; la costa y el puerto; el imperio y los europeos).
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CS as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { hex } from '/atomo/plato/kits/pixel-retro.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const FILAS = [
+  ['chingCS', 'chingJovenCS', 'chingMayorCS', 'zhengyiCS', 'zhangbaoCS', 'zhangbaoImperialCS', 'zhangbaoNinoCS', 'mujerFlotaCS', 'cocineraCS', 'pirataMujerCS'],
+  ['capitanNegroCS', 'capitanBlancoCS', 'capitanVerdeCS', 'pirataCS', 'pirata2CS', 'pirata3CS', 'ninoPirataCS', 'ninaPirataCS', 'nina2CS', 'musicoCS'],
+  ['pescadorCS', 'pescadoraCS', 'campesinoCS', 'mercaderCantonCS', 'mercader2CS', 'bailingCS', 'guardiaCS', 'soldadoQingCS', 'escribienteCS', 'oficialTaySonCS'],
+  ['glasspooleCS', 'marineroBritCS', 'marineroBrit2CS', 'marineroPortugCS', 'oficialPortugCS', 'borgesCS'],
+];
+const SUELOS = [40, 85, 130, 175];
+window.__frame = async (t) => {
+  R.rect(0, 0, 319, 179, hex('#e8e4dc'));
+  FILAS.forEach((fila, f) => fila.forEach((k, i) => R.actor(EL[k], 14 + i * 30, SUELOS[f], 0, { quieto: true, parpadea: false })));
+  for (const y of SUELOS.slice(0, 3)) R.rect(0, y + 1, 319, y + 1, hex('#c8c0b0'));
+  R.presentar();
+};
+window.__listo = true;
+</script>
+</body>
+</html>

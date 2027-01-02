@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Control · ep63</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style></head>
+<body><canvas id="lienzo"></canvas><script type="module">
+// _CONTROL-MZ · las piezas comunes del 63 (solOro, barraOro, lluvia, simbolo, sueno_) sobre un fondo sencillo
+import * as T from '/atomo/plato/escenas/mz-comun.js';
+const { E, R, M } = await T.preparar('mz-gancho'); const { C } = T;
+const f = (a, b) => { for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) R.pset(x, y, y < 120 ? a : b); };
+T.rodar(E, R, [[0, (t) => { f(C.cielo1, C.arena); T.solOro(R, 80, 84, 62, t, { brillo: 1, luz: 1 }); T.solOro(R, 190, 46, 30, t, { gira: t }); T.solOro(R, 250, 50, 18, t); T.solOro(R, 290, 50, 9, t); T.solOro(R, 190, 110, 26, t, { ancho: 0.4 }); T.barraOro(R, 240, 100, 110, t, { brillo: 1 }); T.barraOro(R, 200, 160, 60, t, { lodo: 0.5 }); T.barraOro(R, 260, 150, 34, t, { ang: 0.6 }); T.barraOro(R, 300, 160, 16, t, { ang: -1 }); T.barraOro(R, 300, 130, 9, t); }],
+  [5, (t) => { f(C.noche2, C.noche0); T.solOro(R, 230, 70, 34, t, { luz: 1, apaga: 0.2 }); T.solOro(R, 60, 130, 26, t, { apaga: 0.5 }); T.lluvia(R, t); }], [10, (t) => { f(C.roca, C.poza1); T.simbolo(R, 60, 50, 1, t); T.simbolo(R, 130, 60, 2, t); T.simbolo(R, 230, 70, 3, t, { luz: 1 }); T.sueno_(R, t, 1); }]], { año: 1520 });
+</script></body></html>

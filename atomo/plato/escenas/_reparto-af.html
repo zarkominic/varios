@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reparto · ep57</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// _REPARTO-AF · hoja estática del reparto del episodio 57 (la Atlántida), a escala 1, sobre fondo neutro: una fila por
+// grupo (Atenas, Sais y la leyenda; los griegos, 1665, 1679 y los cuarenta; Bimini, Gela, Akrotiri y 1974).
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_AF as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { hex } from '/atomo/plato/kits/pixel-retro.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const FILAS = [
+  ['platonAF', 'solonAF', 'sacerdoteEgipcioAF', 'sacerdoteEgipcio2AF', 'reyAtlanteAF', 'reyAtlante2AF', 'atenienseAF'],
+  ['ateniense2AF', 'viajeroAF', 'kircherAF', 'rudbeckAF', 'ayudanteRudbeckAF', 'cayceAF', 'taquigrafaAF'],
+  ['buzo68AF', 'buzo68bAF', 'buzoGelaAF', 'marinatosAF', 'excavadorAF', 'excavadoraAF', 'berlitzAF'],
+];
+const SUELOS = [50, 105, 160];
+window.__frame = async (t) => {
+  R.rect(0, 0, 319, 179, hex('#e8e4dc'));
+  FILAS.forEach((fila, f) => fila.forEach((k, i) => R.actor(EL[k], 18 + i * 42, SUELOS[f], 0, { quieto: true, parpadea: false })));
+  for (const y of SUELOS) R.rect(0, y + 1, 319, y + 1, hex('#c8c0b0'));
+  R.presentar();
+};
+window.__listo = true;
+</script>
+</body>
+</html>

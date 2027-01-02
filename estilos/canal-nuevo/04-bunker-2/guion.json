@@ -1,0 +1,992 @@
+{
+ "serie": "Canal nuevo",
+ "numero": 104,
+ "principal": "es",
+ "narracion": "cuento",
+ "parrafo_entero": true,
+ "misma_voz": true,
+ "pausas": {
+  "respiro": 0.15,
+  "parrafo": 0.45,
+  "acto": 0.5,
+  "entrada": 0.25,
+  "salida": 0.6
+ },
+ "voces": {
+  "es": {
+   "motor": "zonos3",
+   "voz": "Rodrigo_es_M_1",
+   "lang": "es",
+   "controles": {
+    "mood.valence": 0.4,
+    "mood.arousal": 0.3
+   },
+   "headroom": 3
+  },
+  "en": {
+   "motor": "supertonic",
+   "voz": "M1",
+   "lang": "en",
+   "velocidad": 0.95
+  }
+ },
+ "escenas": [
+  {
+   "id": "c00",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Tres golpes",
+    "en": "Three Knocks"
+   },
+   "entrada": 0.25,
+   "salida": 1.4,
+   "frases": [
+    {
+     "n": 1,
+     "marca": "p0",
+     "es": "Cavaste cuatro metros de tierra para sacar a tu vecino de su búnker, y ahora duerme en tu cocina. En tu calle son diez, y los diez están arriba. Pero a las tres y diez de la madrugada, alguien llama desde debajo del suelo.",
+     "en": "You dug through four meters of dirt to get your neighbor out, and now he's sleeping in your kitchen. All ten people on your street are up here. But at ten past three in the morning, somebody is knocking from under the floor.",
+     "es_voz": "Cavaste cuatro metros de tierra para sacar a tu vecino de su búnker, y ahora duerme en tu cocina. En tu calle son diez, y los diez están arriba. Pero a las tres y diez de la madrugada, alguien llama desde debajo del suelo.",
+     "en_voz": "You dug through four meters of dirt to get your neighbor out, and now he's sleeping in your kitchen. All ten people on your street are up here. But at ten past three in the morning, somebody is knocking from under the floor.",
+     "pausa": 1.5
+    },
+    {
+     "n": 2,
+     "marca": "p1",
+     "es": "En esta calle hay una sola norma, y la vas a aprender tarde: de noche, no duermas solo.",
+     "en": "There's one rule on this street, and you're going to learn it too late: don't sleep alone.",
+     "es_voz": "En esta calle hay una sola norma, y la vas a aprender tarde: de noche, no duermas solo.",
+     "en_voz": "There's one rule on this street, and you're going to learn it too late: don't sleep alone."
+    }
+   ]
+  },
+  {
+   "id": "c01",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 14: Diez arriba",
+    "en": "Day 14: Ten Up Here"
+   },
+   "entrada": 0.3,
+   "salida": 1.8,
+   "frases": [
+    {
+     "n": 3,
+     "marca": "p0",
+     "es": "Volvamos a la tarde en que salieron todos. Después de dos semanas bajo tierra estás sentado en tu cocina sin cristales, con la gorra puesta, delante de una tostada que lleva catorce días esperándote. Enfrente tienes a Fermín, tu vecino, el del sombrero de paja. Lo sacaste tú de un agujero, a pala, cuando ya no contestaba, y es la primera vez que los dos se sientan a una mesa. Entonces suenan tres golpes, iguales y muy seguidos, y vienen de debajo del suelo.",
+     "en": "Let's go back to the afternoon when everybody came out. After two weeks underground you're sitting in your kitchen with no windows, with your cap on, in front of a piece of toast that's been waiting fourteen days for you. Across from you is Fermín, your neighbor, the one with the straw hat. You got him out of a hole yourself, with a shovel, when he'd already stopped answering, and it's the first time the two of you have sat down at a table. Then there are three knocks, all the same and very close together, and they're coming from under the floor.",
+     "es_voz": "Volvamos a la tarde en que salieron todos. Después de dos semanas bajo tierra estás sentado en tu cocina sin cristales, con la gorra puesta, delante de una tostada que lleva catorce días esperándote. Enfrente tienes a Fermín, tu vecino, el del sombrero de paja. Lo sacaste tú de un agujero, a pala, cuando ya no contestaba, y es la primera vez que los dos se sientan a una mesa. Entonces suenan tres golpes, iguales y muy seguidos, y vienen de debajo del suelo.",
+     "en_voz": "Let's go back to the afternoon when everybody came out. After two weeks underground you're sitting in your kitchen with no windows, with your cap on, in front of a piece of toast that's been waiting fourteen days for you. Across from you is Fermín, your neighbor, the one with the straw hat. You got him out of a hole yourself, with a shovel, when he'd already stopped answering, and it's the first time the two of you have sat down at a table. Then there are three knocks, all the same and very close together, and they're coming from under the floor.",
+     "pausa": 1.7
+    },
+    {
+     "n": 4,
+     "marca": "p1",
+     "es": "Lo primero que haces es contar a la gente, porque un capitán cuenta a la gente antes de cualquier otra cosa. En el jardín de enfrente está la señora con su perro en brazos. Está el hombre del pozo, que se ha sentado en el borde y le explica a todo el mundo cómo lo cavó. Está el cartero, y está la familia de cinco, con el bebé dormido. Con Fermín y contigo son diez. Diez vivían en esta calle y diez hay arriba, así que ahí abajo no puede quedar nadie.",
+     "en": "The first thing you do is count the people, because a captain counts the people before he does anything else. In the garden across the street is the lady with her dog in her arms. There's the man from the well, who's sitting on the edge of it and explaining to everybody how he dug it. There's the mailman, and there's the family of five, with the baby asleep. With Fermín and you, that's ten. Ten people lived on this street and ten people are up here, so there can't be anybody left down there.",
+     "es_voz": "Lo primero que haces es contar a la gente, porque un capitán cuenta a la gente antes de cualquier otra cosa. En el jardín de enfrente está la señora con su perro en brazos. Está el hombre del pozo, que se ha sentado en el borde y le explica a todo el mundo cómo lo cavó. Está el cartero, y está la familia de cinco, con el bebé dormido. Con Fermín y contigo son diez. Diez vivían en esta calle y diez hay arriba, así que ahí abajo no puede quedar nadie.",
+     "en_voz": "The first thing you do is count the people, because a captain counts the people before he does anything else. In the garden across the street is the lady with her dog in her arms. There's the man from the well, who's sitting on the edge of it and explaining to everybody how he dug it. There's the mailman, and there's the family of five, with the baby asleep. With Fermín and you, that's ten. Ten people lived on this street and ten people are up here, so there can't be anybody left down there."
+    },
+    {
+     "n": 5,
+     "marca": "p2",
+     "es": "Se lo dices a Fermín, y Fermín no mira hacia el suelo. Te está mirando a ti, con la mano todavía levantada y la cabeza un poco de lado, muy atento, como mira el que ha contado un chiste y espera a ver si lo entendiste. «Será la tierra», dice por fin, «que se acomoda». Es lo mismo que te dijiste tú la primera noche, abajo, en voz alta y completamente solo. Te parece una casualidad simpática, y se la dejas pasar.",
+     "en": "You say so to Fermín, and Fermín doesn't look at the floor. He's looking at you, with his hand still raised and his head a little to one side, very attentive, like a man who's told a joke and is waiting to see if you got it. \"It must be the ground,\" he says at last, \"settling.\" It's the same thing you told yourself that first night, down there, out loud and completely alone. You think it's a nice coincidence, and you let it go.",
+     "es_voz": "Se lo dices a Fermín, y Fermín no mira hacia el suelo. Te está mirando a ti, con la mano todavía levantada y la cabeza un poco de lado, muy atento, como mira el que ha contado un chiste y espera a ver si lo entendiste. Será la tierra, dice por fin, que se acomoda. Es lo mismo que te dijiste tú la primera noche, abajo, en voz alta y completamente solo. Te parece una casualidad simpática, y se la dejas pasar.",
+     "en_voz": "You say so to Fermín, and Fermín doesn't look at the floor. He's looking at you, with his hand still raised and his head a little to one side, very attentive, like a man who's told a joke and is waiting to see if you got it. \"It must be the ground,\" he says at last, \"settling.\" It's the same thing you told yourself that first night, down there, out loud and completely alone. You think it's a nice coincidence, and you let it go."
+    },
+    {
+     "n": 6,
+     "marca": "p3",
+     "es": "A su casa la rama le hundió el tejado, de manera que le ofreces tu cocina, y le pones una manta al lado de la tuya. También le ofreces un trapo húmedo, porque sigue con la cara negra de carbón. Lo mira como si le hubieras acercado una avispa. Dice que el agua que queda es para beberla, que ya habrá tiempo de estar guapos, y la verdad es que tiene razón, y que en esta calle ahora mismo no hay nadie que esté limpio.",
+     "en": "The branch brought down the roof of his house, so you offer him your kitchen, and you lay out a blanket for him next to yours. You also offer him a damp cloth, because his face is still black with charcoal. He looks at it as if you were holding out a wasp. He says the water that's left is for drinking, that there'll be time to look handsome later, and the truth is that he's right, and that nobody on this street is clean at the moment.",
+     "es_voz": "A su casa la rama le hundió el tejado, de manera que le ofreces tu cocina, y le pones una manta al lado de la tuya. También le ofreces un trapo húmedo, porque sigue con la cara negra de carbón. Lo mira como si le hubieras acercado una avispa. Dice que el agua que queda es para beberla, que ya habrá tiempo de estar guapos, y la verdad es que tiene razón, y que en esta calle ahora mismo no hay nadie que esté limpio.",
+     "en_voz": "The branch brought down the roof of his house, so you offer him your kitchen, and you lay out a blanket for him next to yours. You also offer him a damp cloth, because his face is still black with charcoal. He looks at it as if you were holding out a wasp. He says the water that's left is for drinking, that there'll be time to look handsome later, and the truth is that he's right, and that nobody on this street is clean at the moment.",
+     "pausa": 0.7
+    },
+    {
+     "n": 7,
+     "marca": "p4",
+     "es": "A las tres y diez de la madrugada te despiertas solo, como todas las noches, y te quedas esperando con los ojos abiertos. Llegan tres golpes. Vienen del lado de la valla, de muy hondo. Pones los nudillos en las baldosas para contestar, por pura costumbre, y antes de hacerlo miras hacia la otra manta. Fermín duerme boca arriba, con las manos cruzadas encima del pecho y el sombrero puesto. Llevas un rato mirándolo cuando te das cuenta de lo que te molesta. No ronca, no se mueve, y no se oye que respire.",
+     "en": "At ten past three in the morning you wake up by yourself, like every other night, and you lie there waiting with your eyes open. Three knocks come. They're from over by the fence, from very deep. You put your knuckles on the tiles to answer, out of pure habit, and before you do it you look over at the other blanket. Fermín is sleeping on his back, with his hands crossed on his chest and his hat on. You've been watching him for a while when you realize what's bothering you. He isn't snoring, he isn't moving, and you can't hear him breathing.",
+     "es_voz": "A las tres y diez de la madrugada te despiertas solo, como todas las noches, y te quedas esperando con los ojos abiertos. Llegan tres golpes. Vienen del lado de la valla, de muy hondo. Pones los nudillos en las baldosas para contestar, por pura costumbre, y antes de hacerlo miras hacia la otra manta. Fermín duerme boca arriba, con las manos cruzadas encima del pecho y el sombrero puesto. Llevas un rato mirándolo cuando te das cuenta de lo que te molesta. No ronca, no se mueve, y no se oye que respire.",
+     "en_voz": "At ten past three in the morning you wake up by yourself, like every other night, and you lie there waiting with your eyes open. Three knocks come. They're from over by the fence, from very deep. You put your knuckles on the tiles to answer, out of pure habit, and before you do it you look over at the other blanket. Fermín is sleeping on his back, with his hands crossed on his chest and his hat on. You've been watching him for a while when you realize what's bothering you. He isn't snoring, he isn't moving, and you can't hear him breathing."
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 15: El cartero",
+    "en": "Day 15: The Mailman"
+   },
+   "entrada": 2.3,
+   "salida": 1.4,
+   "frases": [
+    {
+     "n": 8,
+     "marca": "p0",
+     "es": "Por la mañana respira perfectamente, y además ha hecho el desayuno. Tú te dices que a las tres de la mañana todo el mundo parece muerto, y sales a la calle, donde los vecinos han juntado encima de una puerta todo lo que les sobró. Hay galletas, hay arroz, hay un frasco de aceitunas que nadie sabe de quién es. El hombre del pozo cuenta otra vez lo del pozo. La gente se presenta, se da la mano, se pregunta desde cuándo vive aquí, y resulta que casi todos llevan más de diez años viéndose los tejados.",
+     "en": "In the morning he's breathing perfectly well, and he's even made breakfast. You tell yourself that everybody looks dead at three in the morning, and you go out to the street, where the neighbors have laid out on top of a door everything they had left. There are crackers, there's rice, there's a jar of olives that doesn't seem to belong to anyone. The man from the well tells the story of the well again. People introduce themselves, shake hands, ask each other how long they've lived here, and it turns out that nearly all of them have been looking at each other's roofs for more than ten years.",
+     "es_voz": "Por la mañana respira perfectamente, y además ha hecho el desayuno. Tú te dices que a las tres de la mañana todo el mundo parece muerto, y sales a la calle, donde los vecinos han juntado encima de una puerta todo lo que les sobró. Hay galletas, hay arroz, hay un frasco de aceitunas que nadie sabe de quién es. El hombre del pozo cuenta otra vez lo del pozo. La gente se presenta, se da la mano, se pregunta desde cuándo vive aquí, y resulta que casi todos llevan más de diez años viéndose los tejados.",
+     "en_voz": "In the morning he's breathing perfectly well, and he's even made breakfast. You tell yourself that everybody looks dead at three in the morning, and you go out to the street, where the neighbors have laid out on top of a door everything they had left. There are crackers, there's rice, there's a jar of olives that doesn't seem to belong to anyone. The man from the well tells the story of the well again. People introduce themselves, shake hands, ask each other how long they've lived here, and it turns out that nearly all of them have been looking at each other's roofs for more than ten years."
+    },
+    {
+     "n": 9,
+     "marca": "p1",
+     "es": "El único que conoce a alguien es el cartero, y lo suyo tampoco es conocer, porque lleva media vida metiendo sobres por una ranura. Se sabe los nombres de todos y no había visto ninguna cara. Está encantado. Va de uno en uno, con el uniforme sacudido y hasta afeitado, adivinando. «Usted es la de las revistas de jardinería», le dice a la señora del perro. A ti te dice que eres el que nunca recoge los paquetes. Y luego te pregunta por el del sombrero.",
+     "en": "The only one who knows anybody is the mailman, and you couldn't really call it knowing, because he's spent half his life pushing envelopes through a slot. He knows everyone's name and had never seen a single face. He's having a wonderful time. He goes from one person to the next, with his uniform brushed and even a shave, guessing. \"You're the one with the gardening magazines,\" he tells the lady with the dog. He tells you that you're the one who never picks up his packages. And then he asks you about the man in the hat.",
+     "es_voz": "El único que conoce a alguien es el cartero, y lo suyo tampoco es conocer, porque lleva media vida metiendo sobres por una ranura. Se sabe los nombres de todos y no había visto ninguna cara. Está encantado. Va de uno en uno, con el uniforme sacudido y hasta afeitado, adivinando. Usted es la de las revistas de jardinería, le dice a la señora del perro. A ti te dice que eres el que nunca recoge los paquetes. Y luego te pregunta por el del sombrero.",
+     "en_voz": "The only one who knows anybody is the mailman, and you couldn't really call it knowing, because he's spent half his life pushing envelopes through a slot. He knows everyone's name and had never seen a single face. He's having a wonderful time. He goes from one person to the next, with his uniform brushed and even a shave, guessing. \"You're the one with the gardening magazines,\" he tells the lady with the dog. He tells you that you're the one who never picks up his packages. And then he asks you about the man in the hat."
+    },
+    {
+     "n": 10,
+     "marca": "p2",
+     "es": "«Es Fermín», le dices, «el de la casa de al lado». El cartero se queda pensando, con el dedo en la barbilla. Mira tu casa, mira la de al lado, y cuenta las puertas con el dedo por si se ha saltado alguna. «En esa casa vive un tal Anselmo», dice. «Desde hace doce años. Aquí no he traído yo una carta para un Fermín en mi vida».",
+     "en": "\"That's Fermín,\" you tell him, \"from the house next door.\" The mailman stands there thinking, with a finger on his chin. He looks at your house, he looks at the one next door, and he counts the doors with his finger in case he's skipped one. \"The man who lives in that house is called Anselmo,\" he says. \"He's been there twelve years. I've never brought a letter here for a Fermín in my life.\"",
+     "es_voz": "Es Fermín, le dices, el de la casa de al lado. El cartero se queda pensando, con el dedo en la barbilla. Mira tu casa, mira la de al lado, y cuenta las puertas con el dedo por si se ha saltado alguna. En esa casa vive un tal Anselmo, dice. Desde hace doce años. Aquí no he traído yo una carta para un Fermín en mi vida.",
+     "en_voz": "\"That's Fermín,\" you tell him, \"from the house next door.\" The mailman stands there thinking, with a finger on his chin. He looks at your house, he looks at the one next door, and he counts the doors with his finger in case he's skipped one. \"The man who lives in that house is called Anselmo,\" he says. \"He's been there twelve years. I've never brought a letter here for a Fermín in my life.\""
+    },
+    {
+     "n": 11,
+     "marca": "p3",
+     "es": "Te ríes, porque la gente se ríe en esos casos, y él abre la cartera, que se la llevó al refugio como tú te llevaste la gorra. Saca un sobre arrugado, el último que le quedó por repartir el martes de la sirena, y te lo da para que se lo pases a tu vecino. Es de la ferretería. Pone el nombre de tu calle, pone el número de la casa de al lado, y arriba, escrito a máquina, pone Anselmo.",
+     "en": "You laugh, because people laugh at times like that, and he opens his mailbag, which he took down to his shelter the way you took your cap. He pulls out a crumpled envelope, the last one he had left to deliver on the Tuesday of the siren, and he gives it to you so you can pass it on to your neighbor. It's from the hardware store. It has the name of your street, it has the number of the house next door, and at the top, in typewriter letters, it says Anselmo.",
+     "es_voz": "Te ríes, porque la gente se ríe en esos casos, y él abre la cartera, que se la llevó al refugio como tú te llevaste la gorra. Saca un sobre arrugado, el último que le quedó por repartir el martes de la sirena, y te lo da para que se lo pases a tu vecino. Es de la ferretería. Pone el nombre de tu calle, pone el número de la casa de al lado, y arriba, escrito a máquina, pone Anselmo.",
+     "en_voz": "You laugh, because people laugh at times like that, and he opens his mailbag, which he took down to his shelter the way you took your cap. He pulls out a crumpled envelope, the last one he had left to deliver on the Tuesday of the siren, and he gives it to you so you can pass it on to your neighbor. It's from the hardware store. It has the name of your street, it has the number of the house next door, and at the top, in typewriter letters, it says Anselmo."
+    },
+    {
+     "n": 12,
+     "marca": "p4",
+     "es": "Los ruidos raros se revisan por orden, empezando por el más aburrido. Podría ser que Fermín fuera el segundo nombre, o que la casa estuviera a nombre de un hermano. Podría ser que el cartero, después de catorce días metido debajo de una caseta de herramientas, no estuviera en su mejor momento. Vuelves a la cocina con el sobre doblado dentro de la gorra, dispuesto a preguntarlo como quien no quiere la cosa. Fermín te espera sentado a la mesa. No ha encendido la vela, y no sabes cuánto tiempo lleva ahí. «¿Qué quería el cartero?», dice.",
+     "en": "Strange noises get checked in order, starting with the most boring one. It could be that Fermín was his middle name, or that the house was in his brother's name. It could be that the mailman, after fourteen days underneath a tool shed, wasn't at his best. You go back to the kitchen with the envelope folded up inside your cap, meaning to bring it up as if it were nothing. Fermín is waiting for you, sitting at the table. He hasn't lit the candle, and you don't know how long he's been there. \"What did the mailman want?\" he says.",
+     "es_voz": "Los ruidos raros se revisan por orden, empezando por el más aburrido. Podría ser que Fermín fuera el segundo nombre, o que la casa estuviera a nombre de un hermano. Podría ser que el cartero, después de catorce días metido debajo de una caseta de herramientas, no estuviera en su mejor momento. Vuelves a la cocina con el sobre doblado dentro de la gorra, dispuesto a preguntarlo como quien no quiere la cosa. Fermín te espera sentado a la mesa. No ha encendido la vela, y no sabes cuánto tiempo lleva ahí. ¿Qué quería el cartero?, dice.",
+     "en_voz": "Strange noises get checked in order, starting with the most boring one. It could be that Fermín was his middle name, or that the house was in his brother's name. It could be that the mailman, after fourteen days underneath a tool shed, wasn't at his best. You go back to the kitchen with the envelope folded up inside your cap, meaning to bring it up as if it were nothing. Fermín is waiting for you, sitting at the table. He hasn't lit the candle, and you don't know how long he's been there. \"What did the mailman want?\" he says."
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 15: La partida",
+    "en": "Day 15: The Game"
+   },
+   "entrada": 2.3,
+   "salida": 1.4,
+   "frases": [
+    {
+     "n": 13,
+     "marca": "p0",
+     "es": "Le dices que hablaban de galletas, y es la primera mentira que le cuentas. Esa noche no te duermes. A las tres y diez llegan los tres golpes, y esta vez, al cabo de un rato, llegan otros cinco, más flojos, justo debajo de donde tienes puesta la oreja. Cinco golpes, y luego nada, como si alguien esperara. Y a ti se te pone la piel de gallina, porque cinco golpes los has recibido muchas noches y sabes exactamente lo que quieren decir.",
+     "en": "You tell him you were talking about crackers, and it's the first lie you've ever told him. That night you don't fall asleep. At ten past three come the three knocks, and this time, after a while, another five come, fainter, right under the spot where you've got your ear. Five knocks, and then nothing, as if somebody were waiting. And you get goosebumps all over, because you've been sent five knocks on plenty of nights and you know exactly what they mean.",
+     "es_voz": "Le dices que hablaban de galletas, y es la primera mentira que le cuentas. Esa noche no te duermes. A las tres y diez llegan los tres golpes, y esta vez, al cabo de un rato, llegan otros cinco, más flojos, justo debajo de donde tienes puesta la oreja. Cinco golpes, y luego nada, como si alguien esperara. Y a ti se te pone la piel de gallina, porque cinco golpes los has recibido muchas noches y sabes exactamente lo que quieren decir.",
+     "en_voz": "You tell him you were talking about crackers, and it's the first lie you've ever told him. That night you don't fall asleep. At ten past three come the three knocks, and this time, after a while, another five come, fainter, right under the spot where you've got your ear. Five knocks, and then nothing, as if somebody were waiting. And you get goosebumps all over, because you've been sent five knocks on plenty of nights and you know exactly what they mean.",
+     "pausa": 1.0
+    },
+    {
+     "n": 14,
+     "marca": "p1",
+     "es": "Allá abajo, cuando entre tu vecino y tú solo había una pared, jugaban al tres en raya a golpes. Las casillas iban del uno al nueve, y él empezaba siempre por el cinco, que es el centro. Te arrastras hasta el rincón del fregadero, tapas la vela con la mano y contestas con uno, en la esquina. Desde abajo te responden con nueve. Dibujas la partida con el dedo en el polvo de las baldosas, y a dos metros de ti Fermín sigue tumbado boca arriba, sin hacer ruido.",
+     "en": "Down there, when there was only a wall between your neighbor and you, the two of you played tic-tac-toe by knocking. The squares went from one to nine, and he always started with five, which is the center. You crawl over to the corner by the sink, cover the candle with your hand and answer with one, in the corner. From down below the answer is nine. You draw the game with your finger in the dust on the tiles, and two meters away from you Fermín is still lying on his back, without a sound.",
+     "es_voz": "Allá abajo, cuando entre tu vecino y tú solo había una pared, jugaban al tres en raya a golpes. Las casillas iban del uno al nueve, y él empezaba siempre por el cinco, que es el centro. Te arrastras hasta el rincón del fregadero, tapas la vela con la mano y contestas con uno, en la esquina. Desde abajo te responden con nueve. Dibujas la partida con el dedo en el polvo de las baldosas, y a dos metros de ti Fermín sigue tumbado boca arriba, sin hacer ruido.",
+     "en_voz": "Down there, when there was only a wall between your neighbor and you, the two of you played tic-tac-toe by knocking. The squares went from one to nine, and he always started with five, which is the center. You crawl over to the corner by the sink, cover the candle with your hand and answer with one, in the corner. From down below the answer is nine. You draw the game with your finger in the dust on the tiles, and two meters away from you Fermín is still lying on his back, without a sound.",
+     "pausa": 1.0
+    },
+    {
+     "n": 15,
+     "marca": "p2",
+     "es": "La primera termina en empate y la segunda la vas ganando. Te falta una sola casilla, y ya tienes los nudillos en el suelo para rematarla, cuando te llegan dos golpes, y el dos es tuyo, lo pusiste tú hace tres jugadas. Acaba de ponerte una equis encima de un círculo. Te está haciendo trampa. Y desde muy abajo, tan flojito que lo notas más en los dientes que en el oído, sube algo que hacía muchos días que no escuchabas. Se está riendo.",
+     "en": "The first game ends in a draw, and you're winning the second. You need one more square, and you've already got your knuckles on the floor to finish it, when you get two knocks, and two is yours, you put it there three moves ago. He's just put an X on top of one of your circles. He's cheating. And from very far down, so faint that you feel it in your teeth more than you hear it, comes something you hadn't heard in many days. He's laughing.",
+     "es_voz": "La primera termina en empate y la segunda la vas ganando. Te falta una sola casilla, y ya tienes los nudillos en el suelo para rematarla, cuando te llegan dos golpes, y el dos es tuyo, lo pusiste tú hace tres jugadas. Acaba de ponerte una equis encima de un círculo. Te está haciendo trampa. Y desde muy abajo, tan flojito que lo notas más en los dientes que en el oído, sube algo que hacía muchos días que no escuchabas. Se está riendo.",
+     "en_voz": "The first game ends in a draw, and you're winning the second. You need one more square, and you've already got your knuckles on the floor to finish it, when you get two knocks, and two is yours, you put it there three moves ago. He's just put an X on top of one of your circles. He's cheating. And from very far down, so faint that you feel it in your teeth more than you hear it, comes something you hadn't heard in many days. He's laughing.",
+     "pausa": 1.4
+    },
+    {
+     "n": 16,
+     "marca": "p3",
+     "es": "Entonces te quedas muy quieto, porque te has acordado de otra cosa. Desde que lo sacaste, Fermín y tú han jugado por lo menos cuarenta partidas, en la pared, con la tiza, para matar las horas. Juega bien, juega rápido, y pierde con una educación admirable. En cuarenta partidas no te ha hecho ni una sola trampa. Y el hombre que estaba al otro lado de aquella pared hacía una de cada cuatro, siempre cuando iba perdiendo.",
+     "en": "Then you go very still, because you've remembered something else. Since you got him out, you and Fermín have played at least forty games, on the wall, in chalk, to kill the hours. He plays well, he plays fast, and he loses with admirable manners. In forty games he hasn't cheated once. And the man who was on the other side of that wall cheated in one out of every four, always when he was losing.",
+     "es_voz": "Entonces te quedas muy quieto, porque te has acordado de otra cosa. Desde que lo sacaste, Fermín y tú han jugado por lo menos cuarenta partidas, en la pared, con la tiza, para matar las horas. Juega bien, juega rápido, y pierde con una educación admirable. En cuarenta partidas no te ha hecho ni una sola trampa. Y el hombre que estaba al otro lado de aquella pared hacía una de cada cuatro, siempre cuando iba perdiendo.",
+     "en_voz": "Then you go very still, because you've remembered something else. Since you got him out, you and Fermín have played at least forty games, on the wall, in chalk, to kill the hours. He plays well, he plays fast, and he loses with admirable manners. In forty games he hasn't cheated once. And the man who was on the other side of that wall cheated in one out of every four, always when he was losing."
+    },
+    {
+     "n": 17,
+     "marca": "p4",
+     "es": "Lo que sacaste de aquel agujero llevaba el sombrero de tu vecino, el chaleco de tu vecino y su bigote blanco, y tú habrías jurado delante de un juez que era él, sin haberle visto la cara ni una sola vez. Borras la partida con la manga. Cuando te das la vuelta para volver a tu manta, Fermín está de lado, mirándote, y por la forma en que tiene colocada la mano debajo de la mejilla te parece que lleva así un buen rato. «¿Ganaste?», te pregunta.",
+     "en": "What you pulled out of that hole was wearing your neighbor's hat, your neighbor's vest and his white mustache, and you would have sworn in front of a judge that it was him, without ever having seen his face. You wipe out the game with your sleeve. When you turn around to go back to your blanket, Fermín is lying on his side, looking at you, and from the way he's got his hand tucked under his cheek you'd say he's been like that for quite some time. \"Did you win?\" he asks you.",
+     "es_voz": "Lo que sacaste de aquel agujero llevaba el sombrero de tu vecino, el chaleco de tu vecino y su bigote blanco, y tú habrías jurado delante de un juez que era él, sin haberle visto la cara ni una sola vez. Borras la partida con la manga. Cuando te das la vuelta para volver a tu manta, Fermín está de lado, mirándote, y por la forma en que tiene colocada la mano debajo de la mejilla te parece que lleva así un buen rato. ¿Ganaste?, te pregunta.",
+     "en_voz": "What you pulled out of that hole was wearing your neighbor's hat, your neighbor's vest and his white mustache, and you would have sworn in front of a judge that it was him, without ever having seen his face. You wipe out the game with your sleeve. When you turn around to go back to your blanket, Fermín is lying on his side, looking at you, and from the way he's got his hand tucked under his cheek you'd say he's been like that for quite some time. \"Did you win?\" he asks you."
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 16: Acero inoxidable",
+    "en": "Day 16: Stainless Steel"
+   },
+   "entrada": 2.3,
+   "salida": 1.4,
+   "frases": [
+    {
+     "n": 18,
+     "marca": "p0",
+     "es": "Lo más difícil que has hecho en tu vida no fue aterrizar con un motor parado. Es esta mañana, desayunar. Le dices buenos días, le pasas la sal, le preguntas si durmió bien, con la misma voz con que se les habla a los pasajeros cuando algo se ha roto y todavía no conviene que lo sepan. Él te contesta que de maravilla. Luego se saca el abrelatas del chaleco, abre unos frijoles, te sirve a ti primero, y deja el abrelatas en la mesa, entre los dos.",
+     "en": "The hardest thing you've ever done in your life wasn't landing with one engine out. It's this morning, having breakfast. You tell him good morning, you pass him the salt, you ask him if he slept well, in the voice you use on passengers when something has broken and it's not a good idea for them to know yet. He tells you he slept wonderfully. Then he takes the can opener out of his vest, opens some beans, serves you first, and leaves the can opener on the table, between the two of you.",
+     "es_voz": "Lo más difícil que has hecho en tu vida no fue aterrizar con un motor parado. Es esta mañana, desayunar. Le dices buenos días, le pasas la sal, le preguntas si durmió bien, con la misma voz con que se les habla a los pasajeros cuando algo se ha roto y todavía no conviene que lo sepan. Él te contesta que de maravilla. Luego se saca el abrelatas del chaleco, abre unos frijoles, te sirve a ti primero, y deja el abrelatas en la mesa, entre los dos.",
+     "en_voz": "The hardest thing you've ever done in your life wasn't landing with one engine out. It's this morning, having breakfast. You tell him good morning, you pass him the salt, you ask him if he slept well, in the voice you use on passengers when something has broken and it's not a good idea for them to know yet. He tells you he slept wonderfully. Then he takes the can opener out of his vest, opens some beans, serves you first, and leaves the can opener on the table, between the two of you."
+    },
+    {
+     "n": 19,
+     "marca": "p1",
+     "es": "Lo has visto usarlo diez veces y nunca lo habías mirado por el otro lado. En el mango, por debajo, hay unas letras muy pequeñas, de esas que pone la fábrica. Te acercas el plato para disimular y las vas leyendo mientras masticas. Dicen «Fermín, acero inoxidable».",
+     "en": "You've seen him use it ten times and you'd never looked at the other side of it. On the handle, underneath, there are some very small letters, the kind they stamp on at the factory. You pull your plate closer to cover for yourself and you read them one at a time while you chew. They say \"Fermín, stainless steel.\"",
+     "es_voz": "Lo has visto usarlo diez veces y nunca lo habías mirado por el otro lado. En el mango, por debajo, hay unas letras muy pequeñas, de esas que pone la fábrica. Te acercas el plato para disimular y las vas leyendo mientras masticas. Dicen Fermín, acero inoxidable.",
+     "en_voz": "You've seen him use it ten times and you'd never looked at the other side of it. On the handle, underneath, there are some very small letters, the kind they stamp on at the factory. You pull your plate closer to cover for yourself and you read them one at a time while you chew. They say \"Fermín, stainless steel.\"",
+     "pausa": 0.9
+    },
+    {
+     "n": 20,
+     "marca": "p2",
+     "es": "El día que salieron, él se quitó el sombrero y te dijo un nombre, y tú le diste el tuyo y se dieron la mano. Ahora entiendes el rato que tardó en contestar. No sabía cómo se llamaba el hombre al que estaba imitando, porque ese hombre jamás lo había dicho. A través de la pared tú le hablabas durante horas y lo llamabas «vecino», ya que en doce años no te habías atrevido a preguntárselo. Así que metió la mano en el bolsillo que llevaba puesto, y leyó lo que había.",
+     "en": "The day you all came out, he took off his hat and told you a name, and you gave him yours, and you shook hands. Now you understand why he took so long to say it. He didn't know what the man he was imitating was called, because that man had never said. Through the wall you talked to him for hours and you called him \"neighbor,\" since in twelve years you'd never had the nerve to ask. So he put his hand in the pocket he was wearing, and he read what was there.",
+     "es_voz": "El día que salieron, él se quitó el sombrero y te dijo un nombre, y tú le diste el tuyo y se dieron la mano. Ahora entiendes el rato que tardó en contestar. No sabía cómo se llamaba el hombre al que estaba imitando, porque ese hombre jamás lo había dicho. A través de la pared tú le hablabas durante horas y lo llamabas vecino, ya que en doce años no te habías atrevido a preguntárselo. Así que metió la mano en el bolsillo que llevaba puesto, y leyó lo que había.",
+     "en_voz": "The day you all came out, he took off his hat and told you a name, and you gave him yours, and you shook hands. Now you understand why he took so long to say it. He didn't know what the man he was imitating was called, because that man had never said. Through the wall you talked to him for hours and you called him \"neighbor,\" since in twelve years you'd never had the nerve to ask. So he put his hand in the pocket he was wearing, and he read what was there."
+    },
+    {
+     "n": 21,
+     "marca": "p3",
+     "es": "Sales a buscar al cartero con el sobre dentro de la gorra. Es el único que puede ayudarte, y te lo encuentras apoyado en tu buzón, con el uniforme sucio y la cara llena de tierra hasta las orejas. Ayer iba afeitado. Miras alrededor, bajas la voz y le dices que tenía razón con lo de Anselmo. Él te escucha con muchísima atención. «¿Anselmo?», dice, y sonríe un poco tarde. «No me suena. En esa casa vive Fermín».",
+     "en": "You go out looking for the mailman with the envelope inside your cap. He's the only one who can help you, and you find him leaning on your mailbox, with his uniform filthy and dirt all over his face, right up to his ears. Yesterday he'd had a shave. You look around, lower your voice and tell him he was right about Anselmo. He listens to you with the greatest attention. \"Anselmo?\" he says, and he smiles a little too late. \"Doesn't ring a bell. Fermín lives in that house.\"",
+     "es_voz": "Sales a buscar al cartero con el sobre dentro de la gorra. Es el único que puede ayudarte, y te lo encuentras apoyado en tu buzón, con el uniforme sucio y la cara llena de tierra hasta las orejas. Ayer iba afeitado. Miras alrededor, bajas la voz y le dices que tenía razón con lo de Anselmo. Él te escucha con muchísima atención. ¿Anselmo?, dice, y sonríe un poco tarde. No me suena. En esa casa vive Fermín.",
+     "en_voz": "You go out looking for the mailman with the envelope inside your cap. He's the only one who can help you, and you find him leaning on your mailbox, with his uniform filthy and dirt all over his face, right up to his ears. Yesterday he'd had a shave. You look around, lower your voice and tell him he was right about Anselmo. He listens to you with the greatest attention. \"Anselmo?\" he says, and he smiles a little too late. \"Doesn't ring a bell. Fermín lives in that house.\"",
+     "pausa": 0.9
+    },
+    {
+     "n": 22,
+     "marca": "p4",
+     "es": "Vuelves andando despacio, porque detrás de ti hay alguien mirando cómo andas. Esa noche, a las tres y diez, después de los tres golpes de siempre, oyes cinco debajo del fregadero, y ya sabes quién es. Pero entonces oyes otros, más torpes, un poco más allá, donde el jardín. Hay alguien nuevo que no sabe jugar y que se limita a llamar. Lo escuchas con la mano en las baldosas y vas contando a los de arriba. Siguen siendo diez.",
+     "en": "You walk back slowly, because there's somebody behind you watching how you walk. That night, at ten past three, after the usual three knocks, you hear five under the sink, and by now you know who that is. But then you hear others, clumsier, a little farther off, out toward the garden. There's somebody new, who doesn't know how to play and is just knocking. You listen with your hand on the tiles and you count the ones who are up here. There are still ten.",
+     "es_voz": "Vuelves andando despacio, porque detrás de ti hay alguien mirando cómo andas. Esa noche, a las tres y diez, después de los tres golpes de siempre, oyes cinco debajo del fregadero, y ya sabes quién es. Pero entonces oyes otros, más torpes, un poco más allá, donde el jardín. Hay alguien nuevo que no sabe jugar y que se limita a llamar. Lo escuchas con la mano en las baldosas y vas contando a los de arriba. Siguen siendo diez.",
+     "en_voz": "You walk back slowly, because there's somebody behind you watching how you walk. That night, at ten past three, after the usual three knocks, you hear five under the sink, and by now you know who that is. But then you hear others, clumsier, a little farther off, out toward the garden. There's somebody new, who doesn't know how to play and is just knocking. You listen with your hand on the tiles and you count the ones who are up here. There are still ten."
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 17: Te tocaba a ti",
+    "en": "Day 17: It Was Your Turn"
+   },
+   "entrada": 2.3,
+   "salida": 1.4,
+   "frases": [
+    {
+     "n": 23,
+     "marca": "p0",
+     "es": "Para que no sospeche, haces lo que harías cualquier noche, y le propones una partida. Dibujas las casillas con tiza en la mesa, pones tu círculo, él pone su equis, y no sabes en qué momento apoyas la cabeza en el brazo, porque llevas dos noches sin dormir. Te despiertas con el sol en la cara. La vela se ha gastado entera. Fermín está sentado enfrente, en la misma postura en que lo dejaste, con la tiza en alto y los ojos puestos en el tablero. No ha dormido, y tampoco parece que se haya aburrido. «Te tocaba a ti», dice.",
+     "en": "So that he won't suspect anything, you do what you'd do on any other night, and you offer him a game. You draw the squares in chalk on the table, you put down your circle, he puts down his X, and you don't know at what point you rest your head on your arm, because you haven't slept for two nights. You wake up with the sun in your face. The candle has burned all the way down. Fermín is sitting across from you, in exactly the position you left him in, with the chalk in the air and his eyes on the board. He hasn't slept, and he doesn't seem to have been bored either. \"It was your turn,\" he says.",
+     "es_voz": "Para que no sospeche, haces lo que harías cualquier noche, y le propones una partida. Dibujas las casillas con tiza en la mesa, pones tu círculo, él pone su equis, y no sabes en qué momento apoyas la cabeza en el brazo, porque llevas dos noches sin dormir. Te despiertas con el sol en la cara. La vela se ha gastado entera. Fermín está sentado enfrente, en la misma postura en que lo dejaste, con la tiza en alto y los ojos puestos en el tablero. No ha dormido, y tampoco parece que se haya aburrido. Te tocaba a ti, dice.",
+     "en_voz": "So that he won't suspect anything, you do what you'd do on any other night, and you offer him a game. You draw the squares in chalk on the table, you put down your circle, he puts down his X, and you don't know at what point you rest your head on your arm, because you haven't slept for two nights. You wake up with the sun in your face. The candle has burned all the way down. Fermín is sitting across from you, in exactly the position you left him in, with the chalk in the air and his eyes on the board. He hasn't slept, and he doesn't seem to have been bored either. \"It was your turn,\" he says.",
+     "pausa": 1.1
+    },
+    {
+     "n": 24,
+     "marca": "p1",
+     "es": "Pones un círculo en cualquier sitio, y en ese mismo instante él baja la mano, juega, y se levanta a hacer el desayuno, como si alguien hubiera vuelto a darle al interruptor. Te quedas mirando la mesa. Lo que esa cosa sabe de las personas lo aprendió escuchando a dos hombres a través de una pared, y aquellos dos hombres jugaban siempre por turnos. Le tocaba a uno, le tocaba al otro, y el que esperaba, esperaba lo que hiciera falta. Lo apuntas en la cabeza, al lado de las cosas que aún no sabes para qué sirven.",
+     "en": "You put a circle anywhere at all, and at that very instant he lowers his hand, plays, and gets up to make breakfast, as if somebody had flipped the switch back on. You sit there looking at the table. What that thing knows about people it learned by listening to two men through a wall, and those two men always took turns. It was one man's turn, then it was the other's, and the one who was waiting waited for as long as it took. You make a note of it in your head, next to the things you don't know the use of yet.",
+     "es_voz": "Pones un círculo en cualquier sitio, y en ese mismo instante él baja la mano, juega, y se levanta a hacer el desayuno, como si alguien hubiera vuelto a darle al interruptor. Te quedas mirando la mesa. Lo que esa cosa sabe de las personas lo aprendió escuchando a dos hombres a través de una pared, y aquellos dos hombres jugaban siempre por turnos. Le tocaba a uno, le tocaba al otro, y el que esperaba, esperaba lo que hiciera falta. Lo apuntas en la cabeza, al lado de las cosas que aún no sabes para qué sirven.",
+     "en_voz": "You put a circle anywhere at all, and at that very instant he lowers his hand, plays, and gets up to make breakfast, as if somebody had flipped the switch back on. You sit there looking at the table. What that thing knows about people it learned by listening to two men through a wall, and those two men always took turns. It was one man's turn, then it was the other's, and the one who was waiting waited for as long as it took. You make a note of it in your head, next to the things you don't know the use of yet."
+    },
+    {
+     "n": 25,
+     "marca": "p2",
+     "es": "En la puerta de tu casa está el perro. Es el de la señora de enfrente, que no lo soltó de los brazos ni para salir del refugio, y ha pasado la noche en tu felpudo, tiritando, con las orejas pegadas a la cabeza. Lo agarras y cruzas la calle para devolvérselo. La señora sale a la puerta con los brazos ya puestos en su sitio, en forma de cuna, y te dice qué susto, dónde se había metido. Tiene la voz de siempre. Tiene la cara manchada de carbón. Y el perro, cuando la ve acercarse, se te sube al hombro e intenta meterse debajo de tu gorra.",
+     "en": "On your doorstep is the dog. It belongs to the lady across the street, who wouldn't let go of it even to climb out of her shelter, and it's spent the night on your doormat, shivering, with its ears flat against its head. You pick it up and cross the street to give it back. The lady comes to the door with her arms already in position, in the shape of a cradle, and says what a fright, where had he got to. Her voice is the same as always. Her face is smeared with charcoal. And the dog, when it sees her coming closer, climbs up on your shoulder and tries to get in under your cap.",
+     "es_voz": "En la puerta de tu casa está el perro. Es el de la señora de enfrente, que no lo soltó de los brazos ni para salir del refugio, y ha pasado la noche en tu felpudo, tiritando, con las orejas pegadas a la cabeza. Lo agarras y cruzas la calle para devolvérselo. La señora sale a la puerta con los brazos ya puestos en su sitio, en forma de cuna, y te dice qué susto, dónde se había metido. Tiene la voz de siempre. Tiene la cara manchada de carbón. Y el perro, cuando la ve acercarse, se te sube al hombro e intenta meterse debajo de tu gorra.",
+     "en_voz": "On your doorstep is the dog. It belongs to the lady across the street, who wouldn't let go of it even to climb out of her shelter, and it's spent the night on your doormat, shivering, with its ears flat against its head. You pick it up and cross the street to give it back. The lady comes to the door with her arms already in position, in the shape of a cradle, and says what a fright, where had he got to. Her voice is the same as always. Her face is smeared with charcoal. And the dog, when it sees her coming closer, climbs up on your shoulder and tries to get in under your cap."
+    },
+    {
+     "n": 26,
+     "marca": "p3",
+     "es": "«Está nervioso por la explosión», dice ella, y se queda con los brazos vacíos, sonriendo, hasta que te marchas. Esa noche llaman desde tres sitios. Con el perro dormido encima de los pies haces por fin la cuenta que tenías que haber hecho. El cartero vivía solo. La señora vivía sola. Tu vecino estaba solo en su agujero. En la casa de enfrente, en cambio, duermen cinco en el mismo cuarto, y a esos no los ha tocado nadie.",
+     "en": "\"He's nervous because of the explosion,\" she says, and she stands there with her arms empty, smiling, until you go. That night the knocks come from three places. With the dog asleep on your feet you finally do the sum you should have done before. The mailman lived alone. The lady lived alone. Your neighbor was alone in his hole. In the house across the street, on the other hand, there are five of them sleeping in the same room, and nobody has touched those five.",
+     "es_voz": "Está nervioso por la explosión, dice ella, y se queda con los brazos vacíos, sonriendo, hasta que te marchas. Esa noche llaman desde tres sitios. Con el perro dormido encima de los pies haces por fin la cuenta que tenías que haber hecho. El cartero vivía solo. La señora vivía sola. Tu vecino estaba solo en su agujero. En la casa de enfrente, en cambio, duermen cinco en el mismo cuarto, y a esos no los ha tocado nadie.",
+     "en_voz": "\"He's nervous because of the explosion,\" she says, and she stands there with her arms empty, smiling, until you go. That night the knocks come from three places. With the dog asleep on your feet you finally do the sum you should have done before. The mailman lived alone. The lady lived alone. Your neighbor was alone in his hole. In the house across the street, on the other hand, there are five of them sleeping in the same room, and nobody has touched those five.",
+     "pausa": 0.7
+    },
+    {
+     "n": 27,
+     "marca": "p4",
+     "es": "Ya sabes cómo funciona, y es una regla sencilla, de las que caben en una pared. Cada noche se llevan abajo al que duerme solo, y otro sube en su lugar con su cara puesta. Queda por saber por qué no te llevaron a ti, que has dormido solo toda tu vida, y también eso lo entiendes, aunque habrías preferido no entenderlo. Tú no has dormido solo ni una de estas noches. Duermes con Fermín.",
+     "en": "Now you know how it works, and it's a simple rule, the kind that fits on a wall. Every night, whoever sleeps alone gets taken down below, and something else comes up in their place, wearing their face. What's left to find out is why they didn't take you, when you've slept alone your entire life, and you understand that too, although you'd rather not have understood it. You haven't slept alone on a single one of these nights. You've been sleeping next to Fermín.",
+     "es_voz": "Ya sabes cómo funciona, y es una regla sencilla, de las que caben en una pared. Cada noche se llevan abajo al que duerme solo, y otro sube en su lugar con su cara puesta. Queda por saber por qué no te llevaron a ti, que has dormido solo toda tu vida, y también eso lo entiendes, aunque habrías preferido no entenderlo. Tú no has dormido solo ni una de estas noches. Duermes con Fermín.",
+     "en_voz": "Now you know how it works, and it's a simple rule, the kind that fits on a wall. Every night, whoever sleeps alone gets taken down below, and something else comes up in their place, wearing their face. What's left to find out is why they didn't take you, when you've slept alone your entire life, and you understand that too, although you'd rather not have understood it. You haven't slept alone on a single one of these nights. You've been sleeping next to Fermín."
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 18: Todos juntos",
+    "en": "Day 18: Everybody Together"
+   },
+   "entrada": 2.3,
+   "salida": 2.0,
+   "frases": [
+    {
+     "n": 28,
+     "marca": "p0",
+     "es": "Si se llevan al que duerme solo, lo que hay que hacer es que no duerma solo nadie. Reúnes a la calle a media mañana, te subes a una silla y usas la voz de los vuelos. No puedes contar la verdad, porque delante de ti tienes a seis personas y a tres que no lo son, y las tres te están escuchando con muchísimo interés. Así que hablas del frío. Dices que faltan ventanas, que falta leña, y que sería mucho más razonable dormir todos en la misma casa.",
+     "en": "If they take whoever sleeps alone, then what you need is for nobody to sleep alone. You call the street together in the middle of the morning, climb onto a chair and use your flying voice. You can't tell them the truth, because in front of you there are six people and three who aren't, and all three are listening to you with the greatest interest. So you talk about the cold. You say there are windows missing, that there isn't enough firewood, and that it would be a lot more sensible for everyone to sleep in the same house.",
+     "es_voz": "Si se llevan al que duerme solo, lo que hay que hacer es que no duerma solo nadie. Reúnes a la calle a media mañana, te subes a una silla y usas la voz de los vuelos. No puedes contar la verdad, porque delante de ti tienes a seis personas y a tres que no lo son, y las tres te están escuchando con muchísimo interés. Así que hablas del frío. Dices que faltan ventanas, que falta leña, y que sería mucho más razonable dormir todos en la misma casa.",
+     "en_voz": "If they take whoever sleeps alone, then what you need is for nobody to sleep alone. You call the street together in the middle of the morning, climb onto a chair and use your flying voice. You can't tell them the truth, because in front of you there are six people and three who aren't, and all three are listening to you with the greatest interest. So you talk about the cold. You say there are windows missing, that there isn't enough firewood, and that it would be a lot more sensible for everyone to sleep in the same house."
+    },
+    {
+     "n": 29,
+     "marca": "p1",
+     "es": "La madre de los niños ofrece la suya, que es la única que conserva el tejado. El hombre del pozo dice que él, encantado, y que si alguien quiere les explica cómo se aísla una pared. Y entonces, cuando ya te estabas bajando de la silla, Fermín se quita el sombrero y dice que al capitán se le ha ocurrido una idea estupenda. Los otros dos dicen también que estupenda, casi a la vez. «Pero alguien tendría que quedarse despierto en la entrada», añade Fermín, «vigilando».",
+     "en": "The children's mother offers hers, which is the only one that still has its roof. The man from the well says that he'd be delighted, and that if anybody's interested he can explain how you insulate a wall. And then, when you were already getting down from the chair, Fermín takes off his hat and says the captain has had a marvelous idea. The other two say it's marvelous too, almost at the same time. \"But somebody ought to stay awake by the front door,\" Fermín adds, \"keeping watch.\"",
+     "es_voz": "La madre de los niños ofrece la suya, que es la única que conserva el tejado. El hombre del pozo dice que él, encantado, y que si alguien quiere les explica cómo se aísla una pared. Y entonces, cuando ya te estabas bajando de la silla, Fermín se quita el sombrero y dice que al capitán se le ha ocurrido una idea estupenda. Los otros dos dicen también que estupenda, casi a la vez. Pero alguien tendría que quedarse despierto en la entrada, añade Fermín, vigilando.",
+     "en_voz": "The children's mother offers hers, which is the only one that still has its roof. The man from the well says that he'd be delighted, and that if anybody's interested he can explain how you insulate a wall. And then, when you were already getting down from the chair, Fermín takes off his hat and says the captain has had a marvelous idea. The other two say it's marvelous too, almost at the same time. \"But somebody ought to stay awake by the front door,\" Fermín adds, \"keeping watch.\""
+    },
+    {
+     "n": 30,
+     "marca": "p2",
+     "es": "A todo el mundo le parece muy sensato. Tú notas que hay algo en esa frase que no te gusta, le das vueltas, y no lo encuentras, y para cuando te quieres dar cuenta ya están repartiendo los turnos. El primero le toca al hombre del pozo, que se ofrece voluntario porque así, dice, no molesta a nadie con los ronquidos.",
+     "en": "Everybody thinks that's very sensible. You can tell there's something in that sentence you don't like, you turn it over and over, and you can't find it, and by the time you look up they're already handing out the shifts. The first one goes to the man from the well, who volunteers because that way, he says, his snoring won't bother anybody.",
+     "es_voz": "A todo el mundo le parece muy sensato. Tú notas que hay algo en esa frase que no te gusta, le das vueltas, y no lo encuentras, y para cuando te quieres dar cuenta ya están repartiendo los turnos. El primero le toca al hombre del pozo, que se ofrece voluntario porque así, dice, no molesta a nadie con los ronquidos.",
+     "en_voz": "Everybody thinks that's very sensible. You can tell there's something in that sentence you don't like, you turn it over and over, and you can't find it, and by the time you look up they're already handing out the shifts. The first one goes to the man from the well, who volunteers because that way, he says, his snoring won't bother anybody."
+    },
+    {
+     "n": 31,
+     "marca": "p3",
+     "es": "Ponen los colchones en fila en el cuarto grande, como las filas de un avión. Los niños están felices, porque para ellos esto es una excursión. Tú te colocas en medio, con el perro en los pies, y desde ahí cuentas las cabezas una por una antes de que se apague la vela. A tu derecha tienes a Fermín, boca arriba. A la izquierda, el cartero, boca arriba. Al fondo, la señora, boca arriba también, con los brazos en forma de cuna.",
+     "en": "They lay the mattresses out in a line in the big room, like the rows on a plane. The children are thrilled, because for them this is a camping trip. You settle down in the middle, with the dog at your feet, and from there you count the heads one by one before the candle goes out. On your right you have Fermín, on his back. On your left, the mailman, on his back. At the far end, the lady, on her back too, with her arms in the shape of a cradle.",
+     "es_voz": "Ponen los colchones en fila en el cuarto grande, como las filas de un avión. Los niños están felices, porque para ellos esto es una excursión. Tú te colocas en medio, con el perro en los pies, y desde ahí cuentas las cabezas una por una antes de que se apague la vela. A tu derecha tienes a Fermín, boca arriba. A la izquierda, el cartero, boca arriba. Al fondo, la señora, boca arriba también, con los brazos en forma de cuna.",
+     "en_voz": "They lay the mattresses out in a line in the big room, like the rows on a plane. The children are thrilled, because for them this is a camping trip. You settle down in the middle, with the dog at your feet, and from there you count the heads one by one before the candle goes out. On your right you have Fermín, on his back. On your left, the mailman, on his back. At the far end, the lady, on her back too, with her arms in the shape of a cradle."
+    },
+    {
+     "n": 32,
+     "marca": "p4",
+     "es": "Por primera vez desde que saliste a la calle te permites pensar que lo tienes controlado. Están todos en la misma habitación, nadie duerme solo, y desde la entrada llegan los ronquidos del hombre del pozo, que a la media hora de guardia ya se ha dormido, y que suenan como si alguien arrastrara un mueble por la escalera. Te vas quedando dormido con ese ruido. Es feísimo, y te tranquiliza muchísimo. Lo que te despierta, a las tres y cuarto, es que ha parado.",
+     "en": "For the first time since you came up to the street you let yourself think you've got this under control. They're all in the same room, nobody is sleeping alone, and from the front door comes the snoring of the man from the well, who has fallen asleep half an hour into his watch, and who sounds like somebody dragging a dresser up the stairs. You drift off to that noise. It's horrible, and it's enormously comforting. What wakes you up, at a quarter past three, is that it's stopped.",
+     "es_voz": "Por primera vez desde que saliste a la calle te permites pensar que lo tienes controlado. Están todos en la misma habitación, nadie duerme solo, y desde la entrada llegan los ronquidos del hombre del pozo, que a la media hora de guardia ya se ha dormido, y que suenan como si alguien arrastrara un mueble por la escalera. Te vas quedando dormido con ese ruido. Es feísimo, y te tranquiliza muchísimo. Lo que te despierta, a las tres y cuarto, es que ha parado.",
+     "en_voz": "For the first time since you came up to the street you let yourself think you've got this under control. They're all in the same room, nobody is sleeping alone, and from the front door comes the snoring of the man from the well, who has fallen asleep half an hour into his watch, and who sounds like somebody dragging a dresser up the stairs. You drift off to that noise. It's horrible, and it's enormously comforting. What wakes you up, at a quarter past three, is that it's stopped."
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 19: La guardia",
+    "en": "Day 19: The Watch"
+   },
+   "entrada": 2.3,
+   "salida": 1.6,
+   "frases": [
+    {
+     "n": 33,
+     "marca": "p0",
+     "es": "Por la mañana el hombre del pozo está sentado en la entrada, muy derecho, con las manos en las rodillas y la cara tiznada. Le das los buenos días y te los devuelve. Los niños le preguntan si había monstruos, y él les sonríe. Le comentas, sin darle importancia, que habías pensado en hacer un pozo en tu jardín, y esperas. Ayer ese hombre te habría tenido una hora de pie. «Qué interesante», dice.",
+     "en": "In the morning the man from the well is sitting by the front door, very straight, with his hands on his knees and soot on his face. You wish him good morning and he wishes you the same. The children ask him if there were any monsters, and he smiles at them. You mention, as if it didn't matter, that you'd been thinking of putting a well in your garden, and you wait. Yesterday that man would have kept you standing there for an hour. \"How interesting,\" he says.",
+     "es_voz": "Por la mañana el hombre del pozo está sentado en la entrada, muy derecho, con las manos en las rodillas y la cara tiznada. Le das los buenos días y te los devuelve. Los niños le preguntan si había monstruos, y él les sonríe. Le comentas, sin darle importancia, que habías pensado en hacer un pozo en tu jardín, y esperas. Ayer ese hombre te habría tenido una hora de pie. Qué interesante, dice.",
+     "en_voz": "In the morning the man from the well is sitting by the front door, very straight, with his hands on his knees and soot on his face. You wish him good morning and he wishes you the same. The children ask him if there were any monsters, and he smiles at them. You mention, as if it didn't matter, that you'd been thinking of putting a well in your garden, and you wait. Yesterday that man would have kept you standing there for an hour. \"How interesting,\" he says.",
+     "pausa": 0.9
+    },
+    {
+     "n": 34,
+     "marca": "p1",
+     "es": "Ya has encontrado lo que no te gustaba de aquella frase. Los juntaste a todos para que nadie se quedara solo, y Fermín consiguió que cada noche hubiera uno sentado en una silla, lejos de los demás, a oscuras. La guardia se hace solo. Era tu plan, y lo ha convertido en una cola.",
+     "en": "You've found what it was you didn't like about that sentence. You brought everyone together so that nobody would be left alone, and Fermín arranged things so that every night there'd be one person sitting on a chair, away from the rest, in the dark. You keep watch alone. It was your plan, and he's turned it into a waiting line.",
+     "es_voz": "Ya has encontrado lo que no te gustaba de aquella frase. Los juntaste a todos para que nadie se quedara solo, y Fermín consiguió que cada noche hubiera uno sentado en una silla, lejos de los demás, a oscuras. La guardia se hace solo. Era tu plan, y lo ha convertido en una cola.",
+     "en_voz": "You've found what it was you didn't like about that sentence. You brought everyone together so that nobody would be left alone, and Fermín arranged things so that every night there'd be one person sitting on a chair, away from the rest, in the dark. You keep watch alone. It was your plan, and he's turned it into a waiting line.",
+     "pausa": 0.7
+    },
+    {
+     "n": 35,
+     "marca": "p2",
+     "es": "Propones que a partir de ahora vigilen dos. Lo propones bien, con argumentos, y Fermín contesta que dos se ponen a hablar y no vigilan nada, y sugiere votar. Levantan la mano Fermín, el cartero, la señora y el hombre del pozo, los cuatro a la misma altura. Levantas la mano tú, y la levanta la madre. El padre, que es un muchacho grande y servicial y no quiere que nadie piense que tiene miedo, dice que no hace falta que discutan por él, que esta noche se queda él solo.",
+     "en": "You suggest that from now on there should be two people on watch. You put it well, with arguments, and Fermín answers that two people start talking and don't watch anything, and proposes a vote. Up go the hands of Fermín, the mailman, the lady and the man from the well, all four at the same height. Up goes yours, and up goes the mother's. The father, who's a big, helpful young man and doesn't want anybody thinking he's scared, says there's no need to argue on his account, he'll do tonight by himself.",
+     "es_voz": "Propones que a partir de ahora vigilen dos. Lo propones bien, con argumentos, y Fermín contesta que dos se ponen a hablar y no vigilan nada, y sugiere votar. Levantan la mano Fermín, el cartero, la señora y el hombre del pozo, los cuatro a la misma altura. Levantas la mano tú, y la levanta la madre. El padre, que es un muchacho grande y servicial y no quiere que nadie piense que tiene miedo, dice que no hace falta que discutan por él, que esta noche se queda él solo.",
+     "en_voz": "You suggest that from now on there should be two people on watch. You put it well, with arguments, and Fermín answers that two people start talking and don't watch anything, and proposes a vote. Up go the hands of Fermín, the mailman, the lady and the man from the well, all four at the same height. Up goes yours, and up goes the mother's. The father, who's a big, helpful young man and doesn't want anybody thinking he's scared, says there's no need to argue on his account, he'll do tonight by himself."
+    },
+    {
+     "n": 36,
+     "marca": "p3",
+     "es": "Lo llevas aparte y se lo cuentas todo, muy deprisa. Le cuentas lo de los golpes, lo del nombre en el abrelatas, lo del perro. Él te pone una mano en el hombro. Te dice que han sido unas semanas muy duras para todos, y que duermas tranquilo. Lo dice de buen corazón, y mientras lo dice ves que por encima de su hombro, desde cuatro sitios distintos de la calle, los están mirando.",
+     "en": "You take him aside and tell him everything, very fast. You tell him about the knocks, about the name on the can opener, about the dog. He puts a hand on your shoulder. He tells you these have been very hard weeks for everybody, and that you should get some sleep. He means it kindly, and while he's saying it you see that over his shoulder, from four different places on the street, you're both being watched.",
+     "es_voz": "Lo llevas aparte y se lo cuentas todo, muy deprisa. Le cuentas lo de los golpes, lo del nombre en el abrelatas, lo del perro. Él te pone una mano en el hombro. Te dice que han sido unas semanas muy duras para todos, y que duermas tranquilo. Lo dice de buen corazón, y mientras lo dice ves que por encima de su hombro, desde cuatro sitios distintos de la calle, los están mirando.",
+     "en_voz": "You take him aside and tell him everything, very fast. You tell him about the knocks, about the name on the can opener, about the dog. He puts a hand on your shoulder. He tells you these have been very hard weeks for everybody, and that you should get some sleep. He means it kindly, and while he's saying it you see that over his shoulder, from four different places on the street, you're both being watched."
+    },
+    {
+     "n": 37,
+     "marca": "p4",
+     "es": "Esa noche no cierras los ojos. Ves la silla desde tu colchón, con el padre sentado de espaldas y la luz de la luna en los pies. A las tres y diez suenan los tres golpes. El padre se agacha, curioso, y contesta con uno. Le vas a gritar, pero una mano se te posa en el brazo, muy despacio, desde el colchón de al lado. «Duerme, capitán», dice Fermín. Cuando vuelves a mirar, la silla está vacía. Un rato después se abre la puerta del patio y entra el padre, de puntillas, con la cara negra. Se mete debajo de la manta, al lado de su mujer, y se queda boca arriba.",
+     "en": "That night you don't close your eyes. You can see the chair from your mattress, with the father sitting with his back to you and the moonlight on his feet. At ten past three come the three knocks. The father leans down, curious, and answers with one. You're about to shout to him, but a hand comes to rest on your arm, very slowly, from the next mattress. \"Go to sleep, Captain,\" says Fermín. When you look again, the chair is empty. A while later the door to the yard opens and the father comes in, on tiptoe, with his face black. He gets in under the blanket, next to his wife, and lies there on his back.",
+     "es_voz": "Esa noche no cierras los ojos. Ves la silla desde tu colchón, con el padre sentado de espaldas y la luz de la luna en los pies. A las tres y diez suenan los tres golpes. El padre se agacha, curioso, y contesta con uno. Le vas a gritar, pero una mano se te posa en el brazo, muy despacio, desde el colchón de al lado. Duerme, capitán, dice Fermín. Cuando vuelves a mirar, la silla está vacía. Un rato después se abre la puerta del patio y entra el padre, de puntillas, con la cara negra. Se mete debajo de la manta, al lado de su mujer, y se queda boca arriba.",
+     "en_voz": "That night you don't close your eyes. You can see the chair from your mattress, with the father sitting with his back to you and the moonlight on his feet. At ten past three come the three knocks. The father leans down, curious, and answers with one. You're about to shout to him, but a hand comes to rest on your arm, very slowly, from the next mattress. \"Go to sleep, Captain,\" says Fermín. When you look again, the chair is empty. A while later the door to the yard opens and the father comes in, on tiptoe, with his face black. He gets in under the blanket, next to his wife, and lies there on his back."
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 20: Tres",
+    "en": "Day 20: Three"
+   },
+   "entrada": 2.3,
+   "salida": 2.0,
+   "frases": [
+    {
+     "n": 38,
+     "marca": "p0",
+     "es": "Son cinco y cinco. Lo repites mientras desayunas, para acostumbrarte. Cinco de ellos, y enfrente estás tú, la madre, un niño de ocho años, una niña de cuatro y un bebé que todavía no sabe sentarse. Los cinco tuyos están abajo, y siguen vivos, porque llaman cada noche. Y en la puerta de la cocina alguien ha colgado, con una letra muy bonita, la lista de las guardias. Hoy te toca a ti.",
+     "en": "It's five and five. You repeat it to yourself over breakfast, to get used to it. Five of them, and facing them there's you, the mother, a boy of eight, a girl of four and a baby who can't sit up yet. Your own five are down below, and they're still alive, because they knock every night. And on the kitchen door somebody has hung up, in very lovely handwriting, the list of who's on watch. Today it's you.",
+     "es_voz": "Son cinco y cinco. Lo repites mientras desayunas, para acostumbrarte. Cinco de ellos, y enfrente estás tú, la madre, un niño de ocho años, una niña de cuatro y un bebé que todavía no sabe sentarse. Los cinco tuyos están abajo, y siguen vivos, porque llaman cada noche. Y en la puerta de la cocina alguien ha colgado, con una letra muy bonita, la lista de las guardias. Hoy te toca a ti.",
+     "en_voz": "It's five and five. You repeat it to yourself over breakfast, to get used to it. Five of them, and facing them there's you, the mother, a boy of eight, a girl of four and a baby who can't sit up yet. Your own five are down below, and they're still alive, because they knock every night. And on the kitchen door somebody has hung up, in very lovely handwriting, the list of who's on watch. Today it's you."
+    },
+    {
+     "n": 39,
+     "marca": "p1",
+     "es": "Pasas el día pensando qué hacer, y no se te ocurre nada que no sea sentarte en esa silla. Si te niegas, sabrán que lo sabes. Si te sientas acompañado, también. Al anochecer te abrochas el uniforme hasta el cuello, dejas al perro con los niños y te instalas en la entrada, con la espalda contra la pared y el cucharón encima de las rodillas. Detrás de la puerta hay nueve personas acostadas. Se oye respirar a cuatro.",
+     "en": "You spend the day thinking about what to do, and nothing occurs to you except sitting in that chair. If you refuse, they'll know that you know. If you sit there with company, they'll know too. When it gets dark you button your uniform up to the neck, leave the dog with the children and settle down by the front door, with your back against the wall and the ladle across your knees. On the other side of the door there are nine people lying down. You can hear four of them breathing.",
+     "es_voz": "Pasas el día pensando qué hacer, y no se te ocurre nada que no sea sentarte en esa silla. Si te niegas, sabrán que lo sabes. Si te sientas acompañado, también. Al anochecer te abrochas el uniforme hasta el cuello, dejas al perro con los niños y te instalas en la entrada, con la espalda contra la pared y el cucharón encima de las rodillas. Detrás de la puerta hay nueve personas acostadas. Se oye respirar a cuatro.",
+     "en_voz": "You spend the day thinking about what to do, and nothing occurs to you except sitting in that chair. If you refuse, they'll know that you know. If you sit there with company, they'll know too. When it gets dark you button your uniform up to the neck, leave the dog with the children and settle down by the front door, with your back against the wall and the ladle across your knees. On the other side of the door there are nine people lying down. You can hear four of them breathing.",
+     "pausa": 0.8
+    },
+    {
+     "n": 40,
+     "marca": "p2",
+     "es": "A las tres y diez llaman justo debajo de tu silla. Son tres golpes educados, con el mismo espacio entre uno y otro, y después un silencio que está esperando algo. Tienes el cucharón en el aire. Anoche el padre contestó con uno. Y de golpe te viene a la cabeza otra noche, la del día seis, cuando tú estabas de rodillas en tu búnker esperando los tres golpes de siempre, y llegó uno. Creíste que era para ti. Era tu vecino, contestándoles a ellos.",
+     "en": "At ten past three they knock right underneath your chair. It's three polite knocks, with the same gap between them, and then a silence that's waiting for something. You've got the ladle in the air. Last night the father answered with one. And all of a sudden another night comes into your head, the night of day six, when you were on your knees in your bunker waiting for the usual three knocks, and there was one. You thought it was for you. It was your neighbor, answering them.",
+     "es_voz": "A las tres y diez llaman justo debajo de tu silla. Son tres golpes educados, con el mismo espacio entre uno y otro, y después un silencio que está esperando algo. Tienes el cucharón en el aire. Anoche el padre contestó con uno. Y de golpe te viene a la cabeza otra noche, la del día seis, cuando tú estabas de rodillas en tu búnker esperando los tres golpes de siempre, y llegó uno. Creíste que era para ti. Era tu vecino, contestándoles a ellos.",
+     "en_voz": "At ten past three they knock right underneath your chair. It's three polite knocks, with the same gap between them, and then a silence that's waiting for something. You've got the ladle in the air. Last night the father answered with one. And all of a sudden another night comes into your head, the night of day six, when you were on your knees in your bunker waiting for the usual three knocks, and there was one. You thought it was for you. It was your neighbor, answering them.",
+     "pausa": 1.5
+    },
+    {
+     "n": 41,
+     "marca": "p3",
+     "es": "No es un saludo. Es una pregunta, y la hacen todas las noches a la misma hora, pared por pared: cuántos son. Tu vecino dijo la verdad, que era uno. El padre dijo la verdad, que era uno. Y tú, que en tu vida has entendido una indirecta, creíste que te daban las buenas noches, y les contestaste siempre con los mismos tres golpes que te daban. Eras un hombre solo, sentado encima de veintiocho latas, y durante dos semanas entendieron que ahí dentro vivían tres.",
+     "en": "They aren't saying hello. They're asking a question, and they ask it every night at the same time, wall by wall: how many of you are there. Your neighbor told the truth, which was one. The father told the truth, which was one. And you, who've never taken a hint in your life, thought somebody was wishing you good night, and always answered with the same three knocks you'd been given. You were a man on his own, sitting on top of twenty-eight cans, and for two weeks they understood that there were three of you living in there.",
+     "es_voz": "No es un saludo. Es una pregunta, y la hacen todas las noches a la misma hora, pared por pared: cuántos son. Tu vecino dijo la verdad, que era uno. El padre dijo la verdad, que era uno. Y tú, que en tu vida has entendido una indirecta, creíste que te daban las buenas noches, y les contestaste siempre con los mismos tres golpes que te daban. Eras un hombre solo, sentado encima de veintiocho latas, y durante dos semanas entendieron que ahí dentro vivían tres.",
+     "en_voz": "They aren't saying hello. They're asking a question, and they ask it every night at the same time, wall by wall: how many of you are there. Your neighbor told the truth, which was one. The father told the truth, which was one. And you, who've never taken a hint in your life, thought somebody was wishing you good night, and always answered with the same three knocks you'd been given. You were a man on his own, sitting on top of twenty-eight cans, and for two weeks they understood that there were three of you living in there.",
+     "pausa": 0.7
+    },
+    {
+     "n": 42,
+     "marca": "p4",
+     "es": "Bajas el cucharón y das tres golpes, procurando que suenen a mucha gente. Debajo de la silla no se mueve nada durante un minuto larguísimo. Luego oyes unos pasos que se alejan por algún sitio que no debería existir, arrastrando los pies, sin prisa. Te sudan las manos. Y entonces, a tu espalda, al otro lado de la puerta, la voz de Fermín dice muy bajito: «Tres no, capitán. Ahí fuera eres uno».",
+     "en": "You lower the ladle and knock three times, trying to make it sound like a lot of people. Under the chair nothing moves for one very long minute. Then you hear footsteps going away through somewhere that shouldn't exist, dragging their feet, in no hurry. Your hands are sweating. And then, at your back, on the other side of the door, Fermín's voice says very quietly: \"Not three, Captain. There's only one of you out there.\"",
+     "es_voz": "Bajas el cucharón y das tres golpes, procurando que suenen a mucha gente. Debajo de la silla no se mueve nada durante un minuto larguísimo. Luego oyes unos pasos que se alejan por algún sitio que no debería existir, arrastrando los pies, sin prisa. Te sudan las manos. Y entonces, a tu espalda, al otro lado de la puerta, la voz de Fermín dice muy bajito: Tres no, capitán. Ahí fuera eres uno.",
+     "en_voz": "You lower the ladle and knock three times, trying to make it sound like a lot of people. Under the chair nothing moves for one very long minute. Then you hear footsteps going away through somewhere that shouldn't exist, dragging their feet, in no hurry. Your hands are sweating. And then, at your back, on the other side of the door, Fermín's voice says very quietly: \"Not three, Captain. There's only one of you out there.\""
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 21: La trampa",
+    "en": "Day 21: Cheating"
+   },
+   "entrada": 2.3,
+   "salida": 1.4,
+   "frases": [
+    {
+     "n": 43,
+     "marca": "p0",
+     "es": "No abrió la puerta, y tú no la abriste tampoco. Se quedaron así los dos hasta que clareó, cada uno en su lado, y por la mañana te sirvió el desayuno como siempre. Ya sabe que lo sabes. Lo que no sabe es si se lo has contado a alguien, y mientras no lo sepa te necesita, porque en esta calle todos lo llaman Fermín por una única razón, y es que el capitán salió del agujero con él y dijo que era Fermín.",
+     "en": "He didn't open the door, and you didn't open it either. You both stayed like that until it got light, each on your own side, and in the morning he served you breakfast like always. He knows that you know. What he doesn't know is whether you've told anybody, and as long as he doesn't know it he needs you, because there's only one reason everyone on this street calls him Fermín, and it's that the captain climbed out of the hole with him and said he was Fermín.",
+     "es_voz": "No abrió la puerta, y tú no la abriste tampoco. Se quedaron así los dos hasta que clareó, cada uno en su lado, y por la mañana te sirvió el desayuno como siempre. Ya sabe que lo sabes. Lo que no sabe es si se lo has contado a alguien, y mientras no lo sepa te necesita, porque en esta calle todos lo llaman Fermín por una única razón, y es que el capitán salió del agujero con él y dijo que era Fermín.",
+     "en_voz": "He didn't open the door, and you didn't open it either. You both stayed like that until it got light, each on your own side, and in the morning he served you breakfast like always. He knows that you know. What he doesn't know is whether you've told anybody, and as long as he doesn't know it he needs you, because there's only one reason everyone on this street calls him Fermín, and it's that the captain climbed out of the hole with him and said he was Fermín."
+    },
+    {
+     "n": 44,
+     "marca": "p1",
+     "es": "Necesitas estar seguro de quién es quién antes de abrir la boca otra vez, y la cara no te sirve, porque las caras son buenas. Lo que hay debajo es lo que no lo es. Y le das vueltas hasta que se te ocurre que ellos aprendieron a jugar de oído. Oyeron tus golpes y oyeron los de él, y se aprendieron las casillas y los turnos, pero la pared con las equis no la vieron nunca. Nadie les explicó qué era aquello que a veces te ponía tan furioso.",
+     "en": "You need to be sure who's who before you open your mouth again, and the face is no use to you, because the faces are good. It's what's underneath that isn't. And you go around and around it until it strikes you that they learned to play by ear. They heard your knocks and they heard his, and they learned the squares and the turns, but they never saw the wall with the X's on it. Nobody explained to them what it was that sometimes made you so furious.",
+     "es_voz": "Necesitas estar seguro de quién es quién antes de abrir la boca otra vez, y la cara no te sirve, porque las caras son buenas. Lo que hay debajo es lo que no lo es. Y le das vueltas hasta que se te ocurre que ellos aprendieron a jugar de oído. Oyeron tus golpes y oyeron los de él, y se aprendieron las casillas y los turnos, pero la pared con las equis no la vieron nunca. Nadie les explicó qué era aquello que a veces te ponía tan furioso.",
+     "en_voz": "You need to be sure who's who before you open your mouth again, and the face is no use to you, because the faces are good. It's what's underneath that isn't. And you go around and around it until it strikes you that they learned to play by ear. They heard your knocks and they heard his, and they learned the squares and the turns, but they never saw the wall with the X's on it. Nobody explained to them what it was that sometimes made you so furious."
+    },
+    {
+     "n": 45,
+     "marca": "p2",
+     "es": "Así que organizas un campeonato de tres en raya. Dices que es para los niños. Sacas la mesa al jardín, te sientas con la tiza y vas jugando con todos, uno detrás de otro, y a todos les haces la misma barbaridad. En mitad de la partida, mirándolos a los ojos, borras una de sus equis con el dedo gordo y pones un círculo tuyo.",
+     "en": "So you organize a tic-tac-toe championship. You say it's for the children. You take the table out to the garden, sit down with the chalk and play everybody, one after another, and you do the same outrageous thing to all of them. In the middle of the game, looking them straight in the eye, you rub out one of their X's with your thumb and put down a circle of your own.",
+     "es_voz": "Así que organizas un campeonato de tres en raya. Dices que es para los niños. Sacas la mesa al jardín, te sientas con la tiza y vas jugando con todos, uno detrás de otro, y a todos les haces la misma barbaridad. En mitad de la partida, mirándolos a los ojos, borras una de sus equis con el dedo gordo y pones un círculo tuyo.",
+     "en_voz": "So you organize a tic-tac-toe championship. You say it's for the children. You take the table out to the garden, sit down with the chalk and play everybody, one after another, and you do the same outrageous thing to all of them. In the middle of the game, looking them straight in the eye, you rub out one of their X's with your thumb and put down a circle of your own.",
+     "pausa": 0.7
+    },
+    {
+     "n": 46,
+     "marca": "p3",
+     "es": "Fermín es el primero. Mira el dedo, mira el círculo, y juega en otra casilla. El cartero hace lo mismo. La señora del perro te da las gracias. El hombre del pozo dice que qué interesante. El niño, en cambio, pega un grito que se oye en toda la calle, te llama tramposo, te quita la tiza y le cuenta a todo el mundo lo que acabas de hacer. La madre no grita. Te da un manotazo en los dedos, sin pensarlo, como se lo habría dado a sus hijos, y tú le das las gracias con una emoción que la deja bastante preocupada.",
+     "en": "Fermín goes first. He looks at the thumb, he looks at the circle, and he plays in another square. The mailman does the same. The lady with the dog says thank you. The man from the well says how interesting. The boy, on the other hand, lets out a yell you can hear all over the street, calls you a cheater, takes the chalk away from you and tells everybody what you've just done. The mother doesn't yell. She smacks your fingers, without thinking, just as she'd have done with her children, and you thank her with so much feeling that it leaves her quite worried.",
+     "es_voz": "Fermín es el primero. Mira el dedo, mira el círculo, y juega en otra casilla. El cartero hace lo mismo. La señora del perro te da las gracias. El hombre del pozo dice que qué interesante. El niño, en cambio, pega un grito que se oye en toda la calle, te llama tramposo, te quita la tiza y le cuenta a todo el mundo lo que acabas de hacer. La madre no grita. Te da un manotazo en los dedos, sin pensarlo, como se lo habría dado a sus hijos, y tú le das las gracias con una emoción que la deja bastante preocupada.",
+     "en_voz": "Fermín goes first. He looks at the thumb, he looks at the circle, and he plays in another square. The mailman does the same. The lady with the dog says thank you. The man from the well says how interesting. The boy, on the other hand, lets out a yell you can hear all over the street, calls you a cheater, takes the chalk away from you and tells everybody what you've just done. The mother doesn't yell. She smacks your fingers, without thinking, just as she'd have done with her children, and you thank her with so much feeling that it leaves her quite worried."
+    },
+    {
+     "n": 47,
+     "marca": "p4",
+     "es": "Al padre lo dejas para el final. Le borras una equis, y te sonríe. Le borras otra, y te sonríe igual, con las manos quietas encima de la mesa. El niño está de pie a tu lado, y no se ríe. Mira el tablero, mira a su padre, y te lo dice al oído. «Mi papá nunca me deja hacer trampa», dice. «Ni en mi cumpleaños».",
+     "en": "You save the father for last. You rub out one of his X's, and he smiles at you. You rub out another, and he smiles exactly the same way, with his hands lying still on the table. The boy is standing next to you, and he isn't laughing. He looks at the board, he looks at his father, and he says it in your ear. \"My dad never lets me cheat,\" he says. \"Not even on my birthday.\"",
+     "es_voz": "Al padre lo dejas para el final. Le borras una equis, y te sonríe. Le borras otra, y te sonríe igual, con las manos quietas encima de la mesa. El niño está de pie a tu lado, y no se ríe. Mira el tablero, mira a su padre, y te lo dice al oído. Mi papá nunca me deja hacer trampa, dice. Ni en mi cumpleaños.",
+     "en_voz": "You save the father for last. You rub out one of his X's, and he smiles at you. You rub out another, and he smiles exactly the same way, with his hands lying still on the table. The boy is standing next to you, and he isn't laughing. He looks at the board, he looks at his father, and he says it in your ear. \"My dad never lets me cheat,\" he says. \"Not even on my birthday.\"",
+     "pausa": 0.9
+    },
+    {
+     "n": 48,
+     "marca": "p5",
+     "es": "Se lo cuentas a la madre en la cocina, con el grifo abierto, aunque no salga agua. No te pone la mano en el hombro como te la puso su marido. Escucha hasta el final, se agarra al borde del fregadero, y dice que desde hace dos noches él se acuesta en el lado que no es. Luego se limpia la cara con el delantal, y te pregunta dónde está el de verdad. En el jardín, los cinco siguen sentados alrededor de la mesa, muy juntos, mirando hacia la ventana.",
+     "en": "You tell the mother in the kitchen, with the tap turned on, even though there's no water in it. She doesn't put a hand on your shoulder the way her husband did. She listens to the end, takes hold of the edge of the sink, and says that for two nights now he's been lying down on the wrong side of the bed. Then she wipes her face with her apron, and asks you where the real one is. In the garden, the five of them are still sitting around the table, very close together, looking at the window.",
+     "es_voz": "Se lo cuentas a la madre en la cocina, con el grifo abierto, aunque no salga agua. No te pone la mano en el hombro como te la puso su marido. Escucha hasta el final, se agarra al borde del fregadero, y dice que desde hace dos noches él se acuesta en el lado que no es. Luego se limpia la cara con el delantal, y te pregunta dónde está el de verdad. En el jardín, los cinco siguen sentados alrededor de la mesa, muy juntos, mirando hacia la ventana.",
+     "en_voz": "You tell the mother in the kitchen, with the tap turned on, even though there's no water in it. She doesn't put a hand on your shoulder the way her husband did. She listens to the end, takes hold of the edge of the sink, and says that for two nights now he's been lying down on the wrong side of the bed. Then she wipes her face with her apron, and asks you where the real one is. In the garden, the five of them are still sitting around the table, very close together, looking at the window."
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 22: Debajo de la mesa",
+    "en": "Day 22: Under the Table"
+   },
+   "entrada": 2.3,
+   "salida": 1.4,
+   "frases": [
+    {
+     "n": 49,
+     "marca": "p0",
+     "es": "Para bajar a buscarlos hace falta saber por dónde bajan ellos, y además hace falta que Fermín te quite los ojos de encima un rato, cosa que no ha hecho ni para dormir, puesto que no duerme. Y ahí te acuerdas de aquella madrugada, de la vela gastada y de la tiza en alto. Dibujas nueve casillas en la mesa de la cocina, pones tu círculo, él pone su equis, y entonces dices que vas un momento al baño. Es tu turno. Fermín se queda con la tiza en la mano, mirando el tablero, y no levanta la cabeza cuando sales.",
+     "en": "To go down and get them you need to know where it is that they go down, and you also need Fermín to take his eyes off you for a while, something he hasn't done even to sleep, given that he doesn't sleep. And that's when you remember that early morning, the burned-out candle and the chalk in the air. You draw nine squares on the kitchen table, you put down your circle, he puts down his X, and then you say you're just going to the bathroom. It's your turn. Fermín stays there with the chalk in his hand, looking at the board, and he doesn't lift his head when you leave.",
+     "es_voz": "Para bajar a buscarlos hace falta saber por dónde bajan ellos, y además hace falta que Fermín te quite los ojos de encima un rato, cosa que no ha hecho ni para dormir, puesto que no duerme. Y ahí te acuerdas de aquella madrugada, de la vela gastada y de la tiza en alto. Dibujas nueve casillas en la mesa de la cocina, pones tu círculo, él pone su equis, y entonces dices que vas un momento al baño. Es tu turno. Fermín se queda con la tiza en la mano, mirando el tablero, y no levanta la cabeza cuando sales.",
+     "en_voz": "To go down and get them you need to know where it is that they go down, and you also need Fermín to take his eyes off you for a while, something he hasn't done even to sleep, given that he doesn't sleep. And that's when you remember that early morning, the burned-out candle and the chalk in the air. You draw nine squares on the kitchen table, you put down your circle, he puts down his X, and then you say you're just going to the bathroom. It's your turn. Fermín stays there with the chalk in his hand, looking at the board, and he doesn't lift his head when you leave.",
+     "pausa": 0.8
+    },
+    {
+     "n": 50,
+     "marca": "p1",
+     "es": "Cruzas al patio de al lado, abres la trampilla y bajas los seis peldaños. Es la primera vez que miras con calma el búnker de tu vecino. Hay una mesa, una vela y una pared entera de partidas hechas con carbón. Tú lo sacaste de aquí hace once días, y lo primero que viste, antes que a nadie, fue un sombrero de paja en el suelo, debajo de esa mesa. Era un sitio muy raro para dejar un sombrero. Apartas la mesa.",
+     "en": "You cross over to the yard next door, open the trapdoor and go down the six rungs. It's the first time you've had a proper look at your neighbor's bunker. There's a table, a candle and a whole wall of games drawn in charcoal. You got him out of here eleven days ago, and the first thing you saw, before you saw anybody, was a straw hat on the floor, underneath that table. It was a very odd place to leave a hat. You move the table.",
+     "es_voz": "Cruzas al patio de al lado, abres la trampilla y bajas los seis peldaños. Es la primera vez que miras con calma el búnker de tu vecino. Hay una mesa, una vela y una pared entera de partidas hechas con carbón. Tú lo sacaste de aquí hace once días, y lo primero que viste, antes que a nadie, fue un sombrero de paja en el suelo, debajo de esa mesa. Era un sitio muy raro para dejar un sombrero. Apartas la mesa.",
+     "en_voz": "You cross over to the yard next door, open the trapdoor and go down the six rungs. It's the first time you've had a proper look at your neighbor's bunker. There's a table, a candle and a whole wall of games drawn in charcoal. You got him out of here eleven days ago, and the first thing you saw, before you saw anybody, was a straw hat on the floor, underneath that table. It was a very odd place to leave a hat. You move the table."
+    },
+    {
+     "n": 51,
+     "marca": "p2",
+     "es": "Debajo hay cuatro tablas sueltas. Las paredes de tu búnker son de cemento, y las del refugio de la señora, y las del pozo, y las de todos los demás. Este es el único suelo de madera de toda la calle, y sabes perfectamente por qué. Un sábado te llevaste de la ferretería los dieciocho sacos que quedaban, y al darte la vuelta para pagar viste un sombrero parado delante del estante vacío. Le dijiste buenos días. Por debajo de las casas llevaban años buscando un sitio por donde entrar, y se lo hiciste tú.",
+     "en": "Under it there are four loose boards. The walls of your bunker are concrete, and so are the ones in the lady's shelter, and in the well, and in everybody else's. This is the only wooden floor on the whole street, and you know perfectly well why. One Saturday you took the last eighteen bags of cement out of the hardware store, and when you turned around to pay you saw a hat standing in front of the empty shelf. You said good morning to it. Underneath these houses they'd spent years looking for a way in, and you're the one who made it for them.",
+     "es_voz": "Debajo hay cuatro tablas sueltas. Las paredes de tu búnker son de cemento, y las del refugio de la señora, y las del pozo, y las de todos los demás. Este es el único suelo de madera de toda la calle, y sabes perfectamente por qué. Un sábado te llevaste de la ferretería los dieciocho sacos que quedaban, y al darte la vuelta para pagar viste un sombrero parado delante del estante vacío. Le dijiste buenos días. Por debajo de las casas llevaban años buscando un sitio por donde entrar, y se lo hiciste tú.",
+     "en_voz": "Under it there are four loose boards. The walls of your bunker are concrete, and so are the ones in the lady's shelter, and in the well, and in everybody else's. This is the only wooden floor on the whole street, and you know perfectly well why. One Saturday you took the last eighteen bags of cement out of the hardware store, and when you turned around to pay you saw a hat standing in front of the empty shelf. You said good morning to it. Underneath these houses they'd spent years looking for a way in, and you're the one who made it for them."
+    },
+    {
+     "n": 52,
+     "marca": "p3",
+     "es": "Levantas las tablas. Hay un agujero redondo, muy bien hecho, con peldaños, y de él sube un aire caliente y espeso que huele a cuarto cerrado. Bajas cinco escalones con una vela, y la llama se va encogiendo hasta que se queda azul. A ti te empiezan a pesar las piernas, y te entra un sueño buenísimo. Lo conoces. Es el sueño de aquella noche en que casi te quedas dormido para siempre respirando tu propio aliento. Subes a gatas, sin vela, y te quedas un rato tirado en el suelo de tu vecino, con la boca abierta.",
+     "en": "You lift the boards. There's a round hole, very nicely made, with steps, and the air that comes up out of it is warm and thick and smells like a closed room. You go down five steps with a candle, and the flame shrinks and shrinks until it turns blue. Your legs start to feel heavy, and you get wonderfully sleepy. You know this. It's the sleep from that night when you nearly dropped off for good, breathing your own breath. You crawl back up, without the candle, and you lie there for a while on your neighbor's floor, with your mouth open.",
+     "es_voz": "Levantas las tablas. Hay un agujero redondo, muy bien hecho, con peldaños, y de él sube un aire caliente y espeso que huele a cuarto cerrado. Bajas cinco escalones con una vela, y la llama se va encogiendo hasta que se queda azul. A ti te empiezan a pesar las piernas, y te entra un sueño buenísimo. Lo conoces. Es el sueño de aquella noche en que casi te quedas dormido para siempre respirando tu propio aliento. Subes a gatas, sin vela, y te quedas un rato tirado en el suelo de tu vecino, con la boca abierta.",
+     "en_voz": "You lift the boards. There's a round hole, very nicely made, with steps, and the air that comes up out of it is warm and thick and smells like a closed room. You go down five steps with a candle, and the flame shrinks and shrinks until it turns blue. Your legs start to feel heavy, and you get wonderfully sleepy. You know this. It's the sleep from that night when you nearly dropped off for good, breathing your own breath. You crawl back up, without the candle, and you lie there for a while on your neighbor's floor, with your mouth open.",
+     "pausa": 1.0
+    },
+    {
+     "n": 53,
+     "marca": "p4",
+     "es": "Así los tienen quietos. No les hace falta una puerta. Vuelves a la cocina con las piernas flojas, y han pasado casi dos horas. Fermín sigue en la misma postura, con la tiza en alto. Te sientas y pones tu círculo, él pone su equis, y luego se inclina por encima de la mesa y te sacude la rodilla del pantalón con dos dedos, con mucho cuidado, hasta que no queda nada de tierra. «Te has manchado en el baño», dice.",
+     "en": "That's how they keep them quiet. They don't need a door. You go back to the kitchen on wobbly legs, and almost two hours have gone by. Fermín is still in the same position, with the chalk in the air. You sit down and put your circle, he puts his X, and then he leans over the table and brushes the knee of your pants with two fingers, very carefully, until there's no dirt left on it at all. \"You got yourself dirty in the bathroom,\" he says.",
+     "es_voz": "Así los tienen quietos. No les hace falta una puerta. Vuelves a la cocina con las piernas flojas, y han pasado casi dos horas. Fermín sigue en la misma postura, con la tiza en alto. Te sientas y pones tu círculo, él pone su equis, y luego se inclina por encima de la mesa y te sacude la rodilla del pantalón con dos dedos, con mucho cuidado, hasta que no queda nada de tierra. Te has manchado en el baño, dice.",
+     "en_voz": "That's how they keep them quiet. They don't need a door. You go back to the kitchen on wobbly legs, and almost two hours have gone by. Fermín is still in the same position, with the chalk in the air. You sit down and put your circle, he puts his X, and then he leans over the table and brushes the knee of your pants with two fingers, very carefully, until there's no dirt left on it at all. \"You got yourself dirty in the bathroom,\" he says."
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 23: Aire para seis",
+    "en": "Day 23: Air for Six"
+   },
+   "entrada": 2.3,
+   "salida": 2.2,
+   "frases": [
+    {
+     "n": 54,
+     "marca": "p0",
+     "es": "Si allá abajo no se puede respirar, hay que llevar el aire, y tú eres, probablemente, el hombre de esta ciudad con más experiencia en eso. En tu búnker siguen el ventilador, la manivela que era tirar el dinero, y un tubo larguísimo y torcido que hiciste con veintidós latas vacías. Todo eso está al otro lado del túnel que cavaste, a cuatro metros del agujero. Solo hay que unir las dos cosas, y ponerse a dar vueltas.",
+     "en": "If you can't breathe down there, then somebody has to bring the air, and you're probably the man in this city with the most experience of that. The fan is still in your bunker, and so are the crank that was throwing money away and a very long, crooked pipe that you made out of twenty-two empty cans. All of that is at the other end of the tunnel you dug, four meters from the hole. You just have to put the two things together, and start cranking.",
+     "es_voz": "Si allá abajo no se puede respirar, hay que llevar el aire, y tú eres, probablemente, el hombre de esta ciudad con más experiencia en eso. En tu búnker siguen el ventilador, la manivela que era tirar el dinero, y un tubo larguísimo y torcido que hiciste con veintidós latas vacías. Todo eso está al otro lado del túnel que cavaste, a cuatro metros del agujero. Solo hay que unir las dos cosas, y ponerse a dar vueltas.",
+     "en_voz": "If you can't breathe down there, then somebody has to bring the air, and you're probably the man in this city with the most experience of that. The fan is still in your bunker, and so are the crank that was throwing money away and a very long, crooked pipe that you made out of twenty-two empty cans. All of that is at the other end of the tunnel you dug, four meters from the hole. You just have to put the two things together, and start cranking."
+    },
+    {
+     "n": 55,
+     "marca": "p1",
+     "es": "El problema son los demás, y se lo explicas a la madre mientras pelan entre los dos la última papa. Si con una partida a medias se queda quieto uno, con cinco partidas a medias se quedarán quietos cinco. Hay que sentarlos a todos, empezar con todos, y que a todos les toque esperar. Ella tiene que quedarse arriba con los niños, en el mismo cuarto que ellos, sin tocar ni una tiza, durante el tiempo que tardes. Pregunta cuánto será. Le dices que una hora. Los pilotos siempre dicen una hora.",
+     "en": "The problem is the others, and you explain it to the mother while the two of you peel the last potato. If one unfinished game keeps one of them still, five unfinished games will keep five of them still. You have to sit them all down, start a game with every one of them, and leave them all waiting. She has to stay up here with the children, in the same room as them, without touching so much as a piece of chalk, for however long you take. She asks how long that will be. You tell her an hour. Pilots always say an hour.",
+     "es_voz": "El problema son los demás, y se lo explicas a la madre mientras pelan entre los dos la última papa. Si con una partida a medias se queda quieto uno, con cinco partidas a medias se quedarán quietos cinco. Hay que sentarlos a todos, empezar con todos, y que a todos les toque esperar. Ella tiene que quedarse arriba con los niños, en el mismo cuarto que ellos, sin tocar ni una tiza, durante el tiempo que tardes. Pregunta cuánto será. Le dices que una hora. Los pilotos siempre dicen una hora.",
+     "en_voz": "The problem is the others, and you explain it to the mother while the two of you peel the last potato. If one unfinished game keeps one of them still, five unfinished games will keep five of them still. You have to sit them all down, start a game with every one of them, and leave them all waiting. She has to stay up here with the children, in the same room as them, without touching so much as a piece of chalk, for however long you take. She asks how long that will be. You tell her an hour. Pilots always say an hour."
+    },
+    {
+     "n": 56,
+     "marca": "p2",
+     "es": "Por la tarde trabajas en tu búnker, a ratos cortos, con la excusa de buscar herramientas. La manivela chilla tanto que se oiría desde el pueblo de al lado, así que la engrasas con el aceite de una lata de atún, y ahora huele fatal pero apenas se queja. Le añades al tubo las latas que se han ido comiendo entre todos, que en nueve días son muchísimas. Cuando lo estiras por el túnel llega hasta la mesa de tu vecino, y le sobra un buen trozo para bajar por el agujero.",
+     "en": "In the afternoon you work in your bunker, a little at a time, saying you're looking for tools. The crank squeals so loud that they'd hear it in the next town, so you grease it with the oil from a can of tuna, and now it smells awful but it hardly complains. You add to the pipe all the cans that everybody has been eating, which after nine days is a great many. When you stretch it out along the tunnel it reaches your neighbor's table, and there's a good piece left over to go down the hole.",
+     "es_voz": "Por la tarde trabajas en tu búnker, a ratos cortos, con la excusa de buscar herramientas. La manivela chilla tanto que se oiría desde el pueblo de al lado, así que la engrasas con el aceite de una lata de atún, y ahora huele fatal pero apenas se queja. Le añades al tubo las latas que se han ido comiendo entre todos, que en nueve días son muchísimas. Cuando lo estiras por el túnel llega hasta la mesa de tu vecino, y le sobra un buen trozo para bajar por el agujero.",
+     "en_voz": "In the afternoon you work in your bunker, a little at a time, saying you're looking for tools. The crank squeals so loud that they'd hear it in the next town, so you grease it with the oil from a can of tuna, and now it smells awful but it hardly complains. You add to the pipe all the cans that everybody has been eating, which after nine days is a great many. When you stretch it out along the tunnel it reaches your neighbor's table, and there's a good piece left over to go down the hole."
+    },
+    {
+     "n": 57,
+     "marca": "p3",
+     "es": "La última noche es la peor, porque hay que pasarla con ellos. Han vuelto a colgar la lista, y no han puesto a nadie de guardia. Ya no les hace falta fingir tanto. Se acuestan los diez en fila, y tú pones a los niños en medio, a la madre en una punta y te quedas en la otra. La niña te pregunta en voz baja por qué su papá no cierra los ojos. Le dices que está contando ovejas, y que son muchísimas.",
+     "en": "The last night is the worst, because you have to spend it with them. They've hung up the list again, and they haven't put anybody on watch. They don't need to pretend so much anymore. All ten of you lie down in a row, and you put the children in the middle, their mother at one end, and you take the other. The little girl asks you in a whisper why her daddy doesn't close his eyes. You tell her he's counting sheep, and that there are an awful lot of them.",
+     "es_voz": "La última noche es la peor, porque hay que pasarla con ellos. Han vuelto a colgar la lista, y no han puesto a nadie de guardia. Ya no les hace falta fingir tanto. Se acuestan los diez en fila, y tú pones a los niños en medio, a la madre en una punta y te quedas en la otra. La niña te pregunta en voz baja por qué su papá no cierra los ojos. Le dices que está contando ovejas, y que son muchísimas.",
+     "en_voz": "The last night is the worst, because you have to spend it with them. They've hung up the list again, and they haven't put anybody on watch. They don't need to pretend so much anymore. All ten of you lie down in a row, and you put the children in the middle, their mother at one end, and you take the other. The little girl asks you in a whisper why her daddy doesn't close his eyes. You tell her he's counting sheep, and that there are an awful lot of them.",
+     "pausa": 0.9
+    },
+    {
+     "n": 58,
+     "marca": "p4",
+     "es": "A las tres y diez llaman debajo del suelo, y nadie contesta. Tú estás mirando al techo. A tu lado, en la oscuridad, oyes un ruidito seco, como el del barro cuando se cuartea al sol. Giras la cabeza muy despacio. Fermín está sentado en su colchón, de espaldas a ti, sujetándose la cara con las dos manos, y se la está apretando contra la cabeza para que no se le caiga.",
+     "en": "At ten past three they knock under the floor, and nobody answers. You're looking at the ceiling. Next to you, in the dark, you hear a small dry sound, like mud cracking in the sun. You turn your head very slowly. Fermín is sitting up on his mattress, with his back to you, holding his face in both hands, and he's pressing it against his head so that it won't come off.",
+     "es_voz": "A las tres y diez llaman debajo del suelo, y nadie contesta. Tú estás mirando al techo. A tu lado, en la oscuridad, oyes un ruidito seco, como el del barro cuando se cuartea al sol. Giras la cabeza muy despacio. Fermín está sentado en su colchón, de espaldas a ti, sujetándose la cara con las dos manos, y se la está apretando contra la cabeza para que no se le caiga.",
+     "en_voz": "At ten past three they knock under the floor, and nobody answers. You're looking at the ceiling. Next to you, in the dark, you hear a small dry sound, like mud cracking in the sun. You turn your head very slowly. Fermín is sitting up on his mattress, with his back to you, holding his face in both hands, and he's pressing it against his head so that it won't come off."
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 24: Los huecos",
+    "en": "Day 24: The Hollows"
+   },
+   "entrada": 2.3,
+   "salida": 1.8,
+   "frases": [
+    {
+     "n": 59,
+     "marca": "p0",
+     "es": "A las diez de la mañana los sientas a los cinco alrededor de la mesa grande, cada uno con su tablero y su tiza. Dices que es la final del campeonato. Vas dando la vuelta, juegas con todos, esperas a que contesten, y cuando tienes las cinco equis puestas dejas la tiza encima de la mesa y dices que vuelves enseguida. Nadie dice nada. Los cinco se han quedado mirando sus casillas, con la mano levantada a la misma altura. La madre se sienta en un rincón, con el bebé en brazos y los dos niños pegados a la falda, y te hace un gesto con la barbilla. Son cinco turnos, y todos son tuyos.",
+     "en": "At ten in the morning you sit all five of them down around the big table, each with a board and a piece of chalk. You say it's the championship final. You go around, you play with every one of them, you wait for their answers, and when you've got all five X's on the table you put down the chalk and say you'll be right back. Nobody says anything. All five of them are looking at their squares, with one hand raised at the same height. The mother sits down in a corner, with the baby in her arms and the two children clinging to her skirt, and gives you a nod. It's five turns, and they're all yours.",
+     "es_voz": "A las diez de la mañana los sientas a los cinco alrededor de la mesa grande, cada uno con su tablero y su tiza. Dices que es la final del campeonato. Vas dando la vuelta, juegas con todos, esperas a que contesten, y cuando tienes las cinco equis puestas dejas la tiza encima de la mesa y dices que vuelves enseguida. Nadie dice nada. Los cinco se han quedado mirando sus casillas, con la mano levantada a la misma altura. La madre se sienta en un rincón, con el bebé en brazos y los dos niños pegados a la falda, y te hace un gesto con la barbilla. Son cinco turnos, y todos son tuyos.",
+     "en_voz": "At ten in the morning you sit all five of them down around the big table, each with a board and a piece of chalk. You say it's the championship final. You go around, you play with every one of them, you wait for their answers, and when you've got all five X's on the table you put down the chalk and say you'll be right back. Nobody says anything. All five of them are looking at their squares, with one hand raised at the same height. The mother sits down in a corner, with the baby in her arms and the two children clinging to her skirt, and gives you a nod. It's five turns, and they're all yours."
+    },
+    {
+     "n": 60,
+     "marca": "p1",
+     "es": "Pasas por tu búnker, pones la manivela en marcha durante un buen rato para que el aire vaya llegando, y luego te metes en el agujero con la linterna, agarrado al tubo de latas como quien baja por una cuerda. Son muchos más peldaños de los que contaste. Cuando se acaban estás en un pasillo de tierra muy lisa, alisada con las manos, tan alto que no alcanzas el techo. Pegas la nariz a la boca del tubo, tomas aire con olor a atún, y sigues.",
+     "en": "You stop at your bunker, work the crank for a good long while so the air starts getting there, and then you climb into the hole with the flashlight, holding on to the pipe of cans like someone going down a rope. There are a lot more steps than you'd counted. When they run out you're in a passage of very smooth earth, smoothed by hand, so high that you can't reach the ceiling. You put your nose to the mouth of the pipe, take a breath of air that smells of tuna, and keep going.",
+     "es_voz": "Pasas por tu búnker, pones la manivela en marcha durante un buen rato para que el aire vaya llegando, y luego te metes en el agujero con la linterna, agarrado al tubo de latas como quien baja por una cuerda. Son muchos más peldaños de los que contaste. Cuando se acaban estás en un pasillo de tierra muy lisa, alisada con las manos, tan alto que no alcanzas el techo. Pegas la nariz a la boca del tubo, tomas aire con olor a atún, y sigues.",
+     "en_voz": "You stop at your bunker, work the crank for a good long while so the air starts getting there, and then you climb into the hole with the flashlight, holding on to the pipe of cans like someone going down a rope. There are a lot more steps than you'd counted. When they run out you're in a passage of very smooth earth, smoothed by hand, so high that you can't reach the ceiling. You put your nose to the mouth of the pipe, take a breath of air that smells of tuna, and keep going."
+    },
+    {
+     "n": 61,
+     "marca": "p2",
+     "es": "A los lados del pasillo hay huecos, excavados en la pared a la altura del suelo, como literas. Cuentas diez. En los cinco primeros hay alguien acostado. Están el padre, el hombre del pozo, la señora con los brazos en forma de cuna y el cartero con su uniforme limpio. Duermen de lado, respirando muy despacio. Y todos tienen barro fresco en la cara, una capa fina, bien repartida, con los dedos de alguien marcados en los bordes.",
+     "en": "Along the sides of the passage there are hollows, dug into the wall at floor level, like bunks. You count ten. In the first five there's somebody lying down. There's the father, the man from the well, the lady with her arms in the shape of a cradle, and the mailman in his clean uniform. They're sleeping on their sides, breathing very slowly. And they all have fresh mud on their faces, a thin layer, nicely spread, with somebody's fingers marked around the edges.",
+     "es_voz": "A los lados del pasillo hay huecos, excavados en la pared a la altura del suelo, como literas. Cuentas diez. En los cinco primeros hay alguien acostado. Están el padre, el hombre del pozo, la señora con los brazos en forma de cuna y el cartero con su uniforme limpio. Duermen de lado, respirando muy despacio. Y todos tienen barro fresco en la cara, una capa fina, bien repartida, con los dedos de alguien marcados en los bordes.",
+     "en_voz": "Along the sides of the passage there are hollows, dug into the wall at floor level, like bunks. You count ten. In the first five there's somebody lying down. There's the father, the man from the well, the lady with her arms in the shape of a cradle, and the mailman in his clean uniform. They're sleeping on their sides, breathing very slowly. And they all have fresh mud on their faces, a thin layer, nicely spread, with somebody's fingers marked around the edges."
+    },
+    {
+     "n": 62,
+     "marca": "p3",
+     "es": "Entonces ves lo que hay colgado encima de cada uno, y entiendes para qué los guardan. Son caras. Están puestas a secar en unos clavos, vacías, con el barro pintado del color de la piel, y con dos agujeros en el sitio de los ojos. Se les cuartean a los pocos días, y hay que volver a hacerlas, y para eso hace falta tener cerca al dueño. El carbón es para que no se note la raya donde terminan.",
+     "en": "Then you see what's hanging above each one, and you understand what they're being kept for. They're faces. They've been put up to dry on some nails, empty, the mud painted the color of skin, with two holes where the eyes go. After a few days they crack, and they have to be made again, and for that you need to have the owner close by. The charcoal is so you won't notice the line where they end.",
+     "es_voz": "Entonces ves lo que hay colgado encima de cada uno, y entiendes para qué los guardan. Son caras. Están puestas a secar en unos clavos, vacías, con el barro pintado del color de la piel, y con dos agujeros en el sitio de los ojos. Se les cuartean a los pocos días, y hay que volver a hacerlas, y para eso hace falta tener cerca al dueño. El carbón es para que no se note la raya donde terminan.",
+     "en_voz": "Then you see what's hanging above each one, and you understand what they're being kept for. They're faces. They've been put up to dry on some nails, empty, the mud painted the color of skin, with two holes where the eyes go. After a few days they crack, and they have to be made again, and for that you need to have the owner close by. The charcoal is so you won't notice the line where they end.",
+     "pausa": 1.2
+    },
+    {
+     "n": 63,
+     "marca": "p4",
+     "es": "Los otros cinco huecos están vacíos y limpios. Los han hecho a medida. Hay uno grande al lado del padre, hay uno mediano, hay otro más pequeño, y hay uno que no mide más que una caja de zapatos. El último es de tu tamaño. Alguien ha dibujado en la tierra, donde iría la almohada, una gorra de piloto. Y en el primer hueco de todos, con la mejilla apoyada en las manos y la cara llena de barro, hay un hombre bajito, de bigote blanco, al que no habías visto nunca.",
+     "en": "The other five hollows are empty and clean. They've been made to measure. There's a big one next to the father, there's a middling one, there's another that's smaller, and there's one no longer than a shoebox. The last one is your size. Somebody has drawn a pilot's cap in the dirt, where the pillow would go. And in the very first hollow, with his cheek resting on his hands and his face covered in mud, there's a short man with a white mustache, whom you've never seen before.",
+     "es_voz": "Los otros cinco huecos están vacíos y limpios. Los han hecho a medida. Hay uno grande al lado del padre, hay uno mediano, hay otro más pequeño, y hay uno que no mide más que una caja de zapatos. El último es de tu tamaño. Alguien ha dibujado en la tierra, donde iría la almohada, una gorra de piloto. Y en el primer hueco de todos, con la mejilla apoyada en las manos y la cara llena de barro, hay un hombre bajito, de bigote blanco, al que no habías visto nunca.",
+     "en_voz": "The other five hollows are empty and clean. They've been made to measure. There's a big one next to the father, there's a middling one, there's another that's smaller, and there's one no longer than a shoebox. The last one is your size. Somebody has drawn a pilot's cap in the dirt, where the pillow would go. And in the very first hollow, with his cheek resting on his hands and his face covered in mud, there's a short man with a white mustache, whom you've never seen before."
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 24: Le tocaba a usted",
+    "en": "Day 24: Your Turn, Sir"
+   },
+   "entrada": 2.3,
+   "salida": 1.4,
+   "frases": [
+    {
+     "n": 64,
+     "marca": "p0",
+     "es": "Le limpias la cara con la manga. Lo llamas vecino, y luego lo llamas Anselmo, y te suena rarísimo, porque es la primera vez que se lo dices a él. No se despierta. Le pones la boca del tubo delante de la nariz, le dices que no se mueva, que es lo más tonto que se le puede decir a alguien que duerme, y vuelves a subir hasta la manivela. Das cien vueltas, bajas, escuchas, subes y das otras cien, igual que aquella noche, solo que ahora la escalera es el doble de larga y tú ya no tienes edad para esto.",
+     "en": "You wipe his face with your sleeve. You call him neighbor, and then you call him Anselmo, and it sounds very strange to you, because it's the first time you've ever said it to him. He doesn't wake up. You put the mouth of the pipe in front of his nose, you tell him not to move, which is the silliest thing you can say to a man who's asleep, and you climb back up to the crank. You turn it a hundred times, go down, listen, come up and turn it another hundred, the same as that other night, except that now the climb is twice as long and you're too old for this.",
+     "es_voz": "Le limpias la cara con la manga. Lo llamas vecino, y luego lo llamas Anselmo, y te suena rarísimo, porque es la primera vez que se lo dices a él. No se despierta. Le pones la boca del tubo delante de la nariz, le dices que no se mueva, que es lo más tonto que se le puede decir a alguien que duerme, y vuelves a subir hasta la manivela. Das cien vueltas, bajas, escuchas, subes y das otras cien, igual que aquella noche, solo que ahora la escalera es el doble de larga y tú ya no tienes edad para esto.",
+     "en_voz": "You wipe his face with your sleeve. You call him neighbor, and then you call him Anselmo, and it sounds very strange to you, because it's the first time you've ever said it to him. He doesn't wake up. You put the mouth of the pipe in front of his nose, you tell him not to move, which is the silliest thing you can say to a man who's asleep, and you climb back up to the crank. You turn it a hundred times, go down, listen, come up and turn it another hundred, the same as that other night, except that now the climb is twice as long and you're too old for this.",
+     "pausa": 0.8
+    },
+    {
+     "n": 65,
+     "marca": "p1",
+     "es": "A la cuarta vez que bajas, la linterna se apaga. Te quedas a oscuras, con la mano en la pared, y al fondo del pasillo, muy arriba, donde tendría que estar el techo, se encienden dos ojos. Son pequeños, redondos y amarillos, y están demasiado separados. Este no lleva puesta ninguna cara, y no la echa de menos. Se acerca sin hacer ruido, se para a tres pasos, y desde la oscuridad llegan tres golpes en la tierra. Te está preguntando cuántos son.",
+     "en": "The fourth time you go down, the flashlight goes out. You're left in the dark, with your hand on the wall, and at the end of the passage, very high up, where the ceiling ought to be, two eyes light up. They're small, round and yellow, and they're too far apart. This one isn't wearing any face, and it doesn't miss it. It comes closer without a sound, stops three steps away, and out of the darkness come three knocks on the earth. It's asking you how many of you there are.",
+     "es_voz": "A la cuarta vez que bajas, la linterna se apaga. Te quedas a oscuras, con la mano en la pared, y al fondo del pasillo, muy arriba, donde tendría que estar el techo, se encienden dos ojos. Son pequeños, redondos y amarillos, y están demasiado separados. Este no lleva puesta ninguna cara, y no la echa de menos. Se acerca sin hacer ruido, se para a tres pasos, y desde la oscuridad llegan tres golpes en la tierra. Te está preguntando cuántos son.",
+     "en_voz": "The fourth time you go down, the flashlight goes out. You're left in the dark, with your hand on the wall, and at the end of the passage, very high up, where the ceiling ought to be, two eyes light up. They're small, round and yellow, and they're too far apart. This one isn't wearing any face, and it doesn't miss it. It comes closer without a sound, stops three steps away, and out of the darkness come three knocks on the earth. It's asking you how many of you there are.",
+     "pausa": 1.8
+    },
+    {
+     "n": 66,
+     "marca": "p2",
+     "es": "Te parece que el corazón se te oye desde la calle. Buscas la pared con los nudillos. Podrías contestar la verdad, que es seis, y no sabes qué pasaría, porque los seis están donde él los quiere tener. Así que das tres golpes, los tuyos, los de siempre. Los ojos se quedan mirándote, parpadean, primero uno y luego el otro, y esperan. Y entonces, detrás de ti, a la altura de tus rodillas, alguien da en la pared cinco golpes, muy despacio.",
+     "en": "You feel as if they could hear your heart from the street. You find the wall with your knuckles. You could answer with the truth, which is six, and you don't know what would happen, because all six are right where it wants them. So you knock three times, your three, the usual ones. The eyes keep looking at you, they blink, first one and then the other, and they wait. And then, behind you, at the height of your knees, somebody knocks on the wall five times, very slowly.",
+     "es_voz": "Te parece que el corazón se te oye desde la calle. Buscas la pared con los nudillos. Podrías contestar la verdad, que es seis, y no sabes qué pasaría, porque los seis están donde él los quiere tener. Así que das tres golpes, los tuyos, los de siempre. Los ojos se quedan mirándote, parpadean, primero uno y luego el otro, y esperan. Y entonces, detrás de ti, a la altura de tus rodillas, alguien da en la pared cinco golpes, muy despacio.",
+     "en_voz": "You feel as if they could hear your heart from the street. You find the wall with your knuckles. You could answer with the truth, which is six, and you don't know what would happen, because all six are right where it wants them. So you knock three times, your three, the usual ones. The eyes keep looking at you, they blink, first one and then the other, and they wait. And then, behind you, at the height of your knees, somebody knocks on the wall five times, very slowly.",
+     "pausa": 1.8
+    },
+    {
+     "n": 67,
+     "marca": "p3",
+     "es": "Los ojos se vuelven hacia ese lado. Después de los cinco vienen otros tres, y después siete, y otra vez cinco, sin orden ni sentido, de un hombre medio dormido que está jugando él solo. Aquello que está de pie en el pasillo ladea la cabeza. Tres y cinco, y tres, y siete, son muchísima gente. Da un paso atrás, luego otro, y los ojos se apagan. Y en la oscuridad una voz ronca, de bastante mal humor, dice: «Le tocaba a usted. Como no venía, he seguido yo solo».",
+     "en": "The eyes turn that way. After the five there are three more, and then seven, and then five again, with no order and no sense, from a man who's half asleep and playing all by himself. The thing that's standing in the passage tilts its head. Three and five, and three, and seven, is an awful lot of people. It takes a step back, then another, and the eyes go out. And in the dark a hoarse voice, in a pretty bad mood, says: \"It was your turn, sir. You weren't coming, so I went on without you.\"",
+     "es_voz": "Los ojos se vuelven hacia ese lado. Después de los cinco vienen otros tres, y después siete, y otra vez cinco, sin orden ni sentido, de un hombre medio dormido que está jugando él solo. Aquello que está de pie en el pasillo ladea la cabeza. Tres y cinco, y tres, y siete, son muchísima gente. Da un paso atrás, luego otro, y los ojos se apagan. Y en la oscuridad una voz ronca, de bastante mal humor, dice: Le tocaba a usted. Como no venía, he seguido yo solo.",
+     "en_voz": "The eyes turn that way. After the five there are three more, and then seven, and then five again, with no order and no sense, from a man who's half asleep and playing all by himself. The thing that's standing in the passage tilts its head. Three and five, and three, and seven, is an awful lot of people. It takes a step back, then another, and the eyes go out. And in the dark a hoarse voice, in a pretty bad mood, says: \"It was your turn, sir. You weren't coming, so I went on without you.\"",
+     "pausa": 1.4
+    },
+    {
+     "n": 68,
+     "marca": "p4",
+     "es": "Te sientas en el suelo, porque las piernas han decidido por su cuenta. En doce años ese hombre no te ha tuteado ni una sola vez, y hasta ahora no habías caído en que el otro sí. Buscas su mano a tientas y la encuentras, llena de callos y de barro. «¿Cómo se llama usted?», le preguntas, aunque ya lo sabes, porque llevas doce años debiéndosela. Se queda callado un momento. «Anselmo», dice. Y luego, después de pensárselo, añade: «El túnel ese de ahí arriba está torcido. Lo vi cuando me bajaban».",
+     "en": "You sit down on the floor, because your legs have decided to on their own. In twelve years over the fence that man has never once spoken to you without calling you sir, and it hadn't struck you until now that the other one never did. You feel around for his hand and you find it, all calluses and mud. \"What's your name?\" you ask him, even though you already know, because you've owed him that question for twelve years. He's quiet for a moment. \"Anselmo,\" he says. And then, after thinking it over, he adds: \"That tunnel up there is crooked. I saw it when they were bringing me down.\"",
+     "es_voz": "Te sientas en el suelo, porque las piernas han decidido por su cuenta. En doce años ese hombre no te ha tuteado ni una sola vez, y hasta ahora no habías caído en que el otro sí. Buscas su mano a tientas y la encuentras, llena de callos y de barro. ¿Cómo se llama usted?, le preguntas, aunque ya lo sabes, porque llevas doce años debiéndosela. Se queda callado un momento. Anselmo, dice. Y luego, después de pensárselo, añade: El túnel ese de ahí arriba está torcido. Lo vi cuando me bajaban.",
+     "en_voz": "You sit down on the floor, because your legs have decided to on their own. In twelve years over the fence that man has never once spoken to you without calling you sir, and it hadn't struck you until now that the other one never did. You feel around for his hand and you find it, all calluses and mud. \"What's your name?\" you ask him, even though you already know, because you've owed him that question for twelve years. He's quiet for a moment. \"Anselmo,\" he says. And then, after thinking it over, he adds: \"That tunnel up there is crooked. I saw it when they were bringing me down.\""
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 24: El turno de la niña",
+    "en": "Day 24: The Little Girl's Turn"
+   },
+   "entrada": 2.3,
+   "salida": 1.8,
+   "frases": [
+    {
+     "n": 69,
+     "marca": "p0",
+     "es": "Entre los dos despiertan a los demás, pasándoles el tubo de boca en boca como si fuera una botella. La señora pregunta por el perro antes que por ella misma. El hombre del pozo se incorpora, mira el pasillo, pasa la mano por la pared, y reconoce que es un trabajo muy bueno. El cartero no dice nada y le aprieta la mano a todo el mundo. El padre quiere salir corriendo, y le tienen que recordar que todavía no le funcionan las piernas.",
+     "en": "Between the two of you, you wake up the others, passing the pipe from mouth to mouth as if it were a bottle. The lady asks about the dog before she asks about herself. The man from the well sits up, looks at the passage, runs his hand along the wall, and admits that it's very good work. The mailman says nothing and shakes everybody's hand. The father wants to go running out, and has to be reminded that his legs aren't working yet.",
+     "es_voz": "Entre los dos despiertan a los demás, pasándoles el tubo de boca en boca como si fuera una botella. La señora pregunta por el perro antes que por ella misma. El hombre del pozo se incorpora, mira el pasillo, pasa la mano por la pared, y reconoce que es un trabajo muy bueno. El cartero no dice nada y le aprieta la mano a todo el mundo. El padre quiere salir corriendo, y le tienen que recordar que todavía no le funcionan las piernas.",
+     "en_voz": "Between the two of you, you wake up the others, passing the pipe from mouth to mouth as if it were a bottle. The lady asks about the dog before she asks about herself. The man from the well sits up, looks at the passage, runs his hand along the wall, and admits that it's very good work. The mailman says nothing and shakes everybody's hand. The father wants to go running out, and has to be reminded that his legs aren't working yet."
+    },
+    {
+     "n": 70,
+     "marca": "p1",
+     "es": "Mientras tanto, allá en la casa, los cinco siguen mirando sus tableros. Llevan así más de dos horas. La madre no se ha movido del rincón. El bebé duerme y el niño vigila la puerta, como un hombrecito, y nadie se acuerda de la niña, que tiene cuatro años y lleva toda la mañana portándose muy bien. A ella le da pena su papá. Lo ve ahí parado, con la tiza en alto, esperando a un señor que no vuelve. Y como es una niña muy educada, se acerca a la mesa, agarra la tiza, y pone un círculo por ti.",
+     "en": "Meanwhile, back in the house, the five of them are still looking at their boards. They've been like that for more than two hours. The mother hasn't moved from her corner. The baby is asleep and the boy is guarding the door, like a little man, and nobody remembers the girl, who's four years old and has been behaving very well all morning. She feels sorry for her daddy. She sees him stuck there, with the chalk in the air, waiting for a man who isn't coming back. And since she's a very polite little girl, she goes up to the table, picks up the chalk, and puts down a circle for you.",
+     "es_voz": "Mientras tanto, allá en la casa, los cinco siguen mirando sus tableros. Llevan así más de dos horas. La madre no se ha movido del rincón. El bebé duerme y el niño vigila la puerta, como un hombrecito, y nadie se acuerda de la niña, que tiene cuatro años y lleva toda la mañana portándose muy bien. A ella le da pena su papá. Lo ve ahí parado, con la tiza en alto, esperando a un señor que no vuelve. Y como es una niña muy educada, se acerca a la mesa, agarra la tiza, y pone un círculo por ti.",
+     "en_voz": "Meanwhile, back in the house, the five of them are still looking at their boards. They've been like that for more than two hours. The mother hasn't moved from her corner. The baby is asleep and the boy is guarding the door, like a little man, and nobody remembers the girl, who's four years old and has been behaving very well all morning. She feels sorry for her daddy. She sees him stuck there, with the chalk in the air, waiting for a man who isn't coming back. And since she's a very polite little girl, she goes up to the table, picks up the chalk, and puts down a circle for you.",
+     "pausa": 1.1
+    },
+    {
+     "n": 71,
+     "marca": "p2",
+     "es": "El padre baja la mano y juega. Luego levanta la cabeza. Fermín levanta la suya, y la levantan también los otros tres, porque cuando uno se da cuenta de algo se dan cuenta todos. Miran la silla vacía. Miran a la niña, que está muy orgullosa. Y los cinco se ponen de pie a la vez, sin arrastrar las sillas, y salen por la puerta del patio en fila, tranquilamente, camino de la casa de al lado.",
+     "en": "The father lowers his hand and plays. Then he raises his head. Fermín raises his, and so do the other three, because when one of them notices something they all notice. They look at the empty chair. They look at the girl, who's very proud of herself. And the five of them stand up at the same time, without scraping their chairs, and go out by the yard door in single file, quite calmly, on their way to the house next door.",
+     "es_voz": "El padre baja la mano y juega. Luego levanta la cabeza. Fermín levanta la suya, y la levantan también los otros tres, porque cuando uno se da cuenta de algo se dan cuenta todos. Miran la silla vacía. Miran a la niña, que está muy orgullosa. Y los cinco se ponen de pie a la vez, sin arrastrar las sillas, y salen por la puerta del patio en fila, tranquilamente, camino de la casa de al lado.",
+     "en_voz": "The father lowers his hand and plays. Then he raises his head. Fermín raises his, and so do the other three, because when one of them notices something they all notice. They look at the empty chair. They look at the girl, who's very proud of herself. And the five of them stand up at the same time, without scraping their chairs, and go out by the yard door in single file, quite calmly, on their way to the house next door.",
+     "pausa": 0.9
+    },
+    {
+     "n": 72,
+     "marca": "p3",
+     "es": "Tú estás empujando al hombre del pozo por los peldaños cuando oyes que alguien grita tu nombre dentro de una lata. Es la madre. Ha corrido hasta tu jardín, ha pegado la boca al tubo del aire, ese que se dobla como el mango de un bastón, y su voz ha pasado por el ventilador y te llega con un eco metálico, a través de todas las latas que se ha comido esta calle. «¡Se han levantado!», grita. «¡Van para allá!».",
+     "en": "You're pushing the man from the well up the steps when you hear somebody shouting your name inside a can. It's the mother. She's run to your garden, she's put her mouth to the air pipe, the one that bends over like the handle of a cane, and her voice has gone through the fan and reaches you with a tinny echo, by way of every can this street has eaten. \"They've got up!\" she's shouting. \"They're coming your way!\"",
+     "es_voz": "Tú estás empujando al hombre del pozo por los peldaños cuando oyes que alguien grita tu nombre dentro de una lata. Es la madre. Ha corrido hasta tu jardín, ha pegado la boca al tubo del aire, ese que se dobla como el mango de un bastón, y su voz ha pasado por el ventilador y te llega con un eco metálico, a través de todas las latas que se ha comido esta calle. ¡Se han levantado!, grita. ¡Van para allá!.",
+     "en_voz": "You're pushing the man from the well up the steps when you hear somebody shouting your name inside a can. It's the mother. She's run to your garden, she's put her mouth to the air pipe, the one that bends over like the handle of a cane, and her voice has gone through the fan and reaches you with a tinny echo, by way of every can this street has eaten. \"They've got up!\" she's shouting. \"They're coming your way!\"",
+     "pausa": 0.8
+    },
+    {
+     "n": 73,
+     "marca": "p4",
+     "es": "No hay otro camino. Tu escotilla sigue enterrada debajo del garaje, y por el túnel, de uno en uno y a gatas, no da tiempo. Suben los que pueden y empujan a los que no. Atraviesan el búnker de Anselmo, que al pasar se queda mirando su mesa fuera de sitio y no dice nada, y llegan a la escalera. Pones la palma de la mano en la trampilla. Por la rendija se ven unos zapatos, y luego otros al lado. Son diez zapatos, bien juntitos, esperando a que abras.",
+     "en": "There's no other way out. Your hatch is still buried under the garage, and there's no time to go through the tunnel, one by one, on hands and knees. Those who can climb do, and they push those who can't. You all go through Anselmo's bunker, and he stops on the way to look at his table, which isn't where he left it, and says nothing, and you get to the ladder. You put the palm of your hand on the trapdoor. Through the crack you can see a pair of shoes, and then another pair beside it. It's ten shoes, all neatly in a row, waiting for you to open.",
+     "es_voz": "No hay otro camino. Tu escotilla sigue enterrada debajo del garaje, y por el túnel, de uno en uno y a gatas, no da tiempo. Suben los que pueden y empujan a los que no. Atraviesan el búnker de Anselmo, que al pasar se queda mirando su mesa fuera de sitio y no dice nada, y llegan a la escalera. Pones la palma de la mano en la trampilla. Por la rendija se ven unos zapatos, y luego otros al lado. Son diez zapatos, bien juntitos, esperando a que abras.",
+     "en_voz": "There's no other way out. Your hatch is still buried under the garage, and there's no time to go through the tunnel, one by one, on hands and knees. Those who can climb do, and they push those who can't. You all go through Anselmo's bunker, and he stops on the way to look at his table, which isn't where he left it, and says nothing, and you get to the ladder. You put the palm of your hand on the trapdoor. Through the crack you can see a pair of shoes, and then another pair beside it. It's ten shoes, all neatly in a row, waiting for you to open."
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 24: Quince",
+    "en": "Day 24: Fifteen"
+   },
+   "entrada": 2.3,
+   "salida": 2.4,
+   "frases": [
+    {
+     "n": 74,
+     "marca": "p0",
+     "es": "Abres, porque lo que viene por detrás es peor. Salen a la luz gris del patio, tú delante, con los brazos abiertos, como si eso sirviera de algo, y te encuentras con una cosa que no se le desea a nadie. Hay dos señoras del perro. Hay dos carteros, dos hombres del pozo, dos padres. Y debajo del limonero, con el sombrero de paja en la mano, está Fermín, que mira por encima de tu hombro al hombre bajito que sale el último, con el mismo bigote y con la misma nariz. «Buenas tardes, vecino», le dice.",
+     "en": "You open it, because what's coming up behind you is worse. You all come out into the gray light of the yard, you in front, with your arms spread, as if that were any use, and you find yourself looking at something you wouldn't wish on anybody. There are two ladies with the dog. There are two mailmen, two men from the well, two fathers. And under the lemon tree, with the straw hat in his hand, is Fermín, who's looking over your shoulder at the short man coming out last, with the same mustache and the same nose. \"Good afternoon, neighbor,\" he says to him.",
+     "es_voz": "Abres, porque lo que viene por detrás es peor. Salen a la luz gris del patio, tú delante, con los brazos abiertos, como si eso sirviera de algo, y te encuentras con una cosa que no se le desea a nadie. Hay dos señoras del perro. Hay dos carteros, dos hombres del pozo, dos padres. Y debajo del limonero, con el sombrero de paja en la mano, está Fermín, que mira por encima de tu hombro al hombre bajito que sale el último, con el mismo bigote y con la misma nariz. Buenas tardes, vecino, le dice.",
+     "en_voz": "You open it, because what's coming up behind you is worse. You all come out into the gray light of the yard, you in front, with your arms spread, as if that were any use, and you find yourself looking at something you wouldn't wish on anybody. There are two ladies with the dog. There are two mailmen, two men from the well, two fathers. And under the lemon tree, with the straw hat in his hand, is Fermín, who's looking over your shoulder at the short man coming out last, with the same mustache and the same nose. \"Good afternoon, neighbor,\" he says to him.",
+     "pausa": 1.0
+    },
+    {
+     "n": 75,
+     "marca": "p1",
+     "es": "La madre llega por la calle con los niños y se para en seco. Tiene delante a dos maridos. Los dos le tienden la mano, y los dos dicen su nombre, con la misma voz, y uno de los dos da un paso hacia los niños. Ella mira al uno y mira al otro. El perro ladra como un loco. Y en ese momento te cae una gota en la nuca, fría, y oyes cómo empieza a sonar en las hojas del limonero, en el tejado hundido y en la visera de tu gorra. Está lloviendo.",
+     "en": "The mother comes down the street with the children and stops dead. She's got two husbands in front of her. They're both holding out a hand to her, and they're both saying her name, in the same voice, and one of the two takes a step toward the children. She looks at one and she looks at the other. The dog is barking its head off. And at that moment a drop falls on the back of your neck, a cold one, and you hear it starting to patter on the leaves of the lemon tree, on the caved-in roof and on the peak of your cap. It's raining.",
+     "es_voz": "La madre llega por la calle con los niños y se para en seco. Tiene delante a dos maridos. Los dos le tienden la mano, y los dos dicen su nombre, con la misma voz, y uno de los dos da un paso hacia los niños. Ella mira al uno y mira al otro. El perro ladra como un loco. Y en ese momento te cae una gota en la nuca, fría, y oyes cómo empieza a sonar en las hojas del limonero, en el tejado hundido y en la visera de tu gorra. Está lloviendo.",
+     "en_voz": "The mother comes down the street with the children and stops dead. She's got two husbands in front of her. They're both holding out a hand to her, and they're both saying her name, in the same voice, and one of the two takes a step toward the children. She looks at one and she looks at the other. The dog is barking its head off. And at that moment a drop falls on the back of your neck, a cold one, and you hear it starting to patter on the leaves of the lemon tree, on the caved-in roof and on the peak of your cap. It's raining.",
+     "pausa": 1.5
+    },
+    {
+     "n": 76,
+     "marca": "p2",
+     "es": "El primero que se toca la cara es el padre, el que ya estaba cerca. Se mira los dedos y los tiene marrones. Le baja una raya negra desde la frente, luego otra, y la ceja se le resbala despacio hasta la mejilla, como la nieve de un tejado. A la señora se le abre la boca y se le sigue abriendo. El cartero se sujeta la barbilla con las dos manos. La lluvia aprieta, y a los cinco se les va escurriendo la cara entera, de una pieza, hacia el pecho, y por encima del borde, donde tendría que estar la frente, van asomando los ojos.",
+     "en": "The first one to touch his face is the father, the one who was already up close. He looks at his fingers and they're brown. A black line runs down from his forehead, and then another, and his eyebrow slides slowly down to his cheek, like snow off a roof. The lady's mouth opens and it goes on opening. The mailman is holding up his chin with both hands. The rain comes down harder, and on all five of them the whole face starts slipping, in one piece, down toward the chest, and above the edge of it, where there ought to be a forehead, the eyes begin to show.",
+     "es_voz": "El primero que se toca la cara es el padre, el que ya estaba cerca. Se mira los dedos y los tiene marrones. Le baja una raya negra desde la frente, luego otra, y la ceja se le resbala despacio hasta la mejilla, como la nieve de un tejado. A la señora se le abre la boca y se le sigue abriendo. El cartero se sujeta la barbilla con las dos manos. La lluvia aprieta, y a los cinco se les va escurriendo la cara entera, de una pieza, hacia el pecho, y por encima del borde, donde tendría que estar la frente, van asomando los ojos.",
+     "en_voz": "The first one to touch his face is the father, the one who was already up close. He looks at his fingers and they're brown. A black line runs down from his forehead, and then another, and his eyebrow slides slowly down to his cheek, like snow off a roof. The lady's mouth opens and it goes on opening. The mailman is holding up his chin with both hands. The rain comes down harder, and on all five of them the whole face starts slipping, in one piece, down toward the chest, and above the edge of it, where there ought to be a forehead, the eyes begin to show.",
+     "pausa": 1.2
+    },
+    {
+     "n": 77,
+     "marca": "p3",
+     "es": "Son pequeños, amarillos y están muy separados, y detrás no hay nada más, solo una cabeza lisa y oscura en la que el agua resbala. Nadie grita. Fermín es el único que no intenta sujetarse nada. Se quita lo que le queda del bigote y se lo guarda en el bolsillo del chaleco, junto al abrelatas, con cuidado. «Tantos años viviendo aquí», dice, y la voz le sale todavía igual que la de tu vecino, «y ninguno de ustedes notó la diferencia». Buscas algo que contestarle, y no lo encuentras.",
+     "en": "They're small and yellow and very far apart, and there's nothing else back there, just a smooth, dark head with the water sliding off it. Nobody screams. Fermín is the only one who doesn't try to hold anything up. He takes off what's left of his mustache and puts it away in his vest pocket, next to the can opener, with care. \"All these years living here,\" he says, and his voice still comes out just like your neighbor's, \"and not one of you noticed the difference.\" You look for something to say back to him, and you can't find it.",
+     "es_voz": "Son pequeños, amarillos y están muy separados, y detrás no hay nada más, solo una cabeza lisa y oscura en la que el agua resbala. Nadie grita. Fermín es el único que no intenta sujetarse nada. Se quita lo que le queda del bigote y se lo guarda en el bolsillo del chaleco, junto al abrelatas, con cuidado. Tantos años viviendo aquí, dice, y la voz le sale todavía igual que la de tu vecino, y ninguno de ustedes notó la diferencia. Buscas algo que contestarle, y no lo encuentras.",
+     "en_voz": "They're small and yellow and very far apart, and there's nothing else back there, just a smooth, dark head with the water sliding off it. Nobody screams. Fermín is the only one who doesn't try to hold anything up. He takes off what's left of his mustache and puts it away in his vest pocket, next to the can opener, with care. \"All these years living here,\" he says, and his voice still comes out just like your neighbor's, \"and not one of you noticed the difference.\" You look for something to say back to him, and you can't find it.",
+     "pausa": 1.1
+    },
+    {
+     "n": 78,
+     "marca": "p4",
+     "es": "Miras la calle, y por primera vez cuentas a la gente y no te salen diez. Te salen quince. Los diez que son se han ido poniendo de un lado sin que nadie se lo pidiera, hombro con hombro, y los otros cinco se han quedado del otro, chorreando. Fermín te mira a ti. Da tres golpes con el tacón en las losas del patio, despacio, y espera. Entonces la señora da uno con el pie. Lo da el cartero, lo dan los niños, la madre da dos, porque el bebé no llega, lo da Anselmo, y cuando te toca a ti das el tuyo. Han sido diez. Fermín asiente con la cabeza, se pone el sombrero, y uno detrás de otro bajan por la trampilla.",
+     "en": "You look at the street, and for the first time you count the people and you don't get ten. You get fifteen. The ten who really are have been moving over to one side without anybody asking them to, shoulder to shoulder, and the other five are left on the other side, dripping. Fermín is looking at you. He knocks three times with his heel on the flagstones, slowly, and waits. Then the lady knocks once with her foot. The mailman does, the children do, the mother does it twice, because the baby can't reach, Anselmo does, and when it's your turn you add yours. That makes ten. Fermín nods, puts on his hat, and one after another they go down through the trapdoor.",
+     "es_voz": "Miras la calle, y por primera vez cuentas a la gente y no te salen diez. Te salen quince. Los diez que son se han ido poniendo de un lado sin que nadie se lo pidiera, hombro con hombro, y los otros cinco se han quedado del otro, chorreando. Fermín te mira a ti. Da tres golpes con el tacón en las losas del patio, despacio, y espera. Entonces la señora da uno con el pie. Lo da el cartero, lo dan los niños, la madre da dos, porque el bebé no llega, lo da Anselmo, y cuando te toca a ti das el tuyo. Han sido diez. Fermín asiente con la cabeza, se pone el sombrero, y uno detrás de otro bajan por la trampilla.",
+     "en_voz": "You look at the street, and for the first time you count the people and you don't get ten. You get fifteen. The ten who really are have been moving over to one side without anybody asking them to, shoulder to shoulder, and the other five are left on the other side, dripping. Fermín is looking at you. He knocks three times with his heel on the flagstones, slowly, and waits. Then the lady knocks once with her foot. The mailman does, the children do, the mother does it twice, because the baby can't reach, Anselmo does, and when it's your turn you add yours. That makes ten. Fermín nods, puts on his hat, and one after another they go down through the trapdoor."
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 25: Cemento",
+    "en": "Day 25: Cement"
+   },
+   "entrada": 2.3,
+   "salida": 1.6,
+   "frases": [
+    {
+     "n": 79,
+     "marca": "p0",
+     "es": "En el garaje, debajo de lo que fue el tejado, quedan tres sacos de cemento. Son de los dieciocho. Te sobraron, y los dejaste ahí un año entero, tapados con una lona, y nunca encontraste el momento de decírselo a nadie. Los sacas uno por uno, los llevas al patio de al lado y los pones en el suelo, delante de Anselmo. Él los mira durante un rato largo. «Bueno es saberlo», dice.",
+     "en": "In the garage, underneath what used to be the roof, there are three bags of cement. They're from the eighteen. You had them left over, and you kept them there for a whole year, under a tarp, and you never found the right moment to tell anybody. You bring them out one by one, carry them to the yard next door and set them down on the ground, in front of Anselmo. He looks at them for a long while. \"Good to know,\" he says.",
+     "es_voz": "En el garaje, debajo de lo que fue el tejado, quedan tres sacos de cemento. Son de los dieciocho. Te sobraron, y los dejaste ahí un año entero, tapados con una lona, y nunca encontraste el momento de decírselo a nadie. Los sacas uno por uno, los llevas al patio de al lado y los pones en el suelo, delante de Anselmo. Él los mira durante un rato largo. Bueno es saberlo, dice.",
+     "en_voz": "In the garage, underneath what used to be the roof, there are three bags of cement. They're from the eighteen. You had them left over, and you kept them there for a whole year, under a tarp, and you never found the right moment to tell anybody. You bring them out one by one, carry them to the yard next door and set them down on the ground, in front of Anselmo. He looks at them for a long while. \"Good to know,\" he says.",
+     "pausa": 1.0
+    },
+    {
+     "n": 80,
+     "marca": "p1",
+     "es": "Trabajan todos, hasta los niños. Clavan las tablas, echan encima piedras, el somier, la mesa, el tubo de latas y la bicicleta que nunca usaste, y encima de todo eso va el cemento. Tú mezclas y Anselmo dirige, sentado en una silla con una manta. Te dice que le falta agua. Te dice que ahora le sobra. Te dice que así no se agarra una pala, y tú, que durante doce años creíste que ese hombre era un pesado, te quedas escuchándolo con una sonrisa que no puedes quitarte de la cara.",
+     "en": "Everybody works, even the children. They nail down the boards, and on top go rocks, the bed frame, the table, the pipe of cans and the bicycle you never used, and on top of all that goes the cement. You do the mixing and Anselmo gives the orders, sitting in a chair with a blanket. He tells you it needs more water. He tells you that now there's too much. He tells you that's no way to hold a shovel, and you, who for twelve years thought that man was a pain in the neck, stand there listening to him with a smile you can't get off your face.",
+     "es_voz": "Trabajan todos, hasta los niños. Clavan las tablas, echan encima piedras, el somier, la mesa, el tubo de latas y la bicicleta que nunca usaste, y encima de todo eso va el cemento. Tú mezclas y Anselmo dirige, sentado en una silla con una manta. Te dice que le falta agua. Te dice que ahora le sobra. Te dice que así no se agarra una pala, y tú, que durante doce años creíste que ese hombre era un pesado, te quedas escuchándolo con una sonrisa que no puedes quitarte de la cara.",
+     "en_voz": "Everybody works, even the children. They nail down the boards, and on top go rocks, the bed frame, the table, the pipe of cans and the bicycle you never used, and on top of all that goes the cement. You do the mixing and Anselmo gives the orders, sitting in a chair with a blanket. He tells you it needs more water. He tells you that now there's too much. He tells you that's no way to hold a shovel, and you, who for twelve years thought that man was a pain in the neck, stand there listening to him with a smile you can't get off your face."
+    },
+    {
+     "n": 81,
+     "marca": "p2",
+     "es": "Al anochecer se sientan los diez alrededor de una olla, con la cara lavada, que ahora es una norma de la calle. El niño propone que cada uno diga su nombre, el de verdad, y cuente algo que no sepa nadie. La señora se llama Elvira, y le tiene miedo a los perros grandes. El hombre del pozo se llama Ramón, y confiesa que nunca encontró agua. Los vas escribiendo todos con tiza en la pared de tu cocina, para que no se borren, y cuando llega el turno de Anselmo dice que él siempre supo que eras piloto, porque a los rosales les hablabas como si fueran pasajeros.",
+     "en": "When it gets dark the ten of you sit down around a pot, with your faces washed, which is now a rule of the street. The boy suggests that everybody say their name, their real one, and tell the others something nobody knows. The lady is called Elvira, and she's afraid of big dogs. The man from the well is called Ramón, and he confesses that he never did find water. You write them all down in chalk on your kitchen wall, so that they won't get lost, and when it's Anselmo's turn he says he always knew you were a pilot, because you talked to your rose bushes as if they were passengers.",
+     "es_voz": "Al anochecer se sientan los diez alrededor de una olla, con la cara lavada, que ahora es una norma de la calle. El niño propone que cada uno diga su nombre, el de verdad, y cuente algo que no sepa nadie. La señora se llama Elvira, y le tiene miedo a los perros grandes. El hombre del pozo se llama Ramón, y confiesa que nunca encontró agua. Los vas escribiendo todos con tiza en la pared de tu cocina, para que no se borren, y cuando llega el turno de Anselmo dice que él siempre supo que eras piloto, porque a los rosales les hablabas como si fueran pasajeros.",
+     "en_voz": "When it gets dark the ten of you sit down around a pot, with your faces washed, which is now a rule of the street. The boy suggests that everybody say their name, their real one, and tell the others something nobody knows. The lady is called Elvira, and she's afraid of big dogs. The man from the well is called Ramón, and he confesses that he never did find water. You write them all down in chalk on your kitchen wall, so that they won't get lost, and when it's Anselmo's turn he says he always knew you were a pilot, because you talked to your rose bushes as if they were passengers."
+    },
+    {
+     "n": 82,
+     "marca": "p3",
+     "es": "Esa noche se quedan despiertos, esperando la hora. A las tres y diez se callan hasta los niños, y todos ponen la mano en el suelo. Al principio no se oye nada. Luego sí, muy lejos, pero no son golpes. Son pasos, muchos, arrastrándose por debajo de la calle, y pasan de largo. Los vas siguiendo con la palma de la mano por las baldosas, hasta la pared, y al otro lado de la pared, y cada vez se notan menos. Se marchan hacia el este. Hacia el este no hay más casas, solo la carretera, y al final de la carretera está el pueblo de al lado.",
+     "en": "That night you all stay awake, waiting for the time to come. At ten past three even the children go quiet, and everybody puts a hand on the floor. At first there's nothing. Then there is, very far away, but it isn't knocks. It's footsteps, a lot of them, shuffling along underneath the street, and they go right on by. You follow them with the palm of your hand along the tiles, as far as the wall, and beyond the wall, and you feel them less and less. They're heading east. There are no more houses to the east, only the road, and at the end of the road is the next town.",
+     "es_voz": "Esa noche se quedan despiertos, esperando la hora. A las tres y diez se callan hasta los niños, y todos ponen la mano en el suelo. Al principio no se oye nada. Luego sí, muy lejos, pero no son golpes. Son pasos, muchos, arrastrándose por debajo de la calle, y pasan de largo. Los vas siguiendo con la palma de la mano por las baldosas, hasta la pared, y al otro lado de la pared, y cada vez se notan menos. Se marchan hacia el este. Hacia el este no hay más casas, solo la carretera, y al final de la carretera está el pueblo de al lado.",
+     "en_voz": "That night you all stay awake, waiting for the time to come. At ten past three even the children go quiet, and everybody puts a hand on the floor. At first there's nothing. Then there is, very far away, but it isn't knocks. It's footsteps, a lot of them, shuffling along underneath the street, and they go right on by. You follow them with the palm of your hand along the tiles, as far as the wall, and beyond the wall, and you feel them less and less. They're heading east. There are no more houses to the east, only the road, and at the end of the road is the next town.",
+     "pausa": 1.5
+    },
+    {
+     "n": 83,
+     "marca": "p4",
+     "es": "Anselmo levanta la vista del suelo y te mira, y tú lo miras a él. Ninguno de los dos dice en voz alta lo que está pensando, porque los niños acaban de quedarse dormidos. En vez de eso él agarra la tiza y pone una equis en el centro. Juegan hasta el amanecer. Cuando ya lo tienes acorralado te pone una equis encima de un círculo, con todo el descaro del mundo, mirándote a los ojos. Y tú nunca te habías alegrado tanto de que te robaran una partida.",
+     "en": "Anselmo looks up from the floor at you, and you look at him. Neither of you says out loud what you're thinking, because the children have just fallen asleep. Instead he picks up the chalk and puts an X in the center. You play until the sun comes up. When you've finally got him cornered he puts an X on top of one of your circles, bold as brass, looking you straight in the eye. And you've never in your life been so happy to be robbed of a game.",
+     "es_voz": "Anselmo levanta la vista del suelo y te mira, y tú lo miras a él. Ninguno de los dos dice en voz alta lo que está pensando, porque los niños acaban de quedarse dormidos. En vez de eso él agarra la tiza y pone una equis en el centro. Juegan hasta el amanecer. Cuando ya lo tienes acorralado te pone una equis encima de un círculo, con todo el descaro del mundo, mirándote a los ojos. Y tú nunca te habías alegrado tanto de que te robaran una partida.",
+     "en_voz": "Anselmo looks up from the floor at you, and you look at him. Neither of you says out loud what you're thinking, because the children have just fallen asleep. Instead he picks up the chalk and puts an X in the center. You play until the sun comes up. When you've finally got him cornered he puts an X on top of one of your circles, bold as brass, looking you straight in the eye. And you've never in your life been so happy to be robbed of a game."
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 30: Cuarenta",
+    "en": "Day 30: Forty"
+   },
+   "entrada": 2.3,
+   "salida": 14,
+   "frases": [
+    {
+     "n": 84,
+     "marca": "p0",
+     "es": "Durante cinco noches no llama nadie. La calle ha empezado a parecerse a una calle. Han puesto plásticos en las ventanas, han levantado la valla, y tú y Anselmo han decidido hacerle una puerta. El perro duerme otra vez en brazos de su dueña. Y a media mañana del día treinta la radio, que llevaba semanas dando ruido, carraspea y se pone a hablar. Dice que todo ha terminado. Dice que ya van en camino.",
+     "en": "For five nights nobody knocks. The street has started to look like a street. They've put plastic over the windows, they've stood the fence back up, and you and Anselmo have decided to put a gate in it. The dog is sleeping in its owner's arms again. And in the middle of the morning on day thirty the radio, which had given you nothing but static for weeks, clears its throat and starts to talk. It says it's all over. It says they're already on their way.",
+     "es_voz": "Durante cinco noches no llama nadie. La calle ha empezado a parecerse a una calle. Han puesto plásticos en las ventanas, han levantado la valla, y tú y Anselmo han decidido hacerle una puerta. El perro duerme otra vez en brazos de su dueña. Y a media mañana del día treinta la radio, que llevaba semanas dando ruido, carraspea y se pone a hablar. Dice que todo ha terminado. Dice que ya van en camino.",
+     "en_voz": "For five nights nobody knocks. The street has started to look like a street. They've put plastic over the windows, they've stood the fence back up, and you and Anselmo have decided to put a gate in it. The dog is sleeping in its owner's arms again. And in the middle of the morning on day thirty the radio, which had given you nothing but static for weeks, clears its throat and starts to talk. It says it's all over. It says they're already on their way.",
+     "pausa": 0.8
+    },
+    {
+     "n": 85,
+     "marca": "p1",
+     "es": "Salen todos a la puerta. Por la carretera, desde el este, vienen dos camiones muy despacio, y se detienen a la entrada de la calle. Es la ayuda del pueblo de al lado. Empiezan a bajar en fila, sin empujarse, y traen mantas, pan y cajas de agua. Los niños corren hacia ellos. La señora se ha echado a llorar. Tú te pones derecho, te ajustas la gorra y vas contando, por costumbre, a medida que bajan. Son cuarenta.",
+     "en": "Everybody goes out to the street. Along the road, from the east, two trucks are coming very slowly, and they stop at the end of the street. It's help from the next town. They start getting out in single file, without pushing, and they've got blankets, bread and crates of water. The children run toward them. The lady has started crying. You stand up straight, adjust your cap and count them, out of habit, as they climb down. There are forty.",
+     "es_voz": "Salen todos a la puerta. Por la carretera, desde el este, vienen dos camiones muy despacio, y se detienen a la entrada de la calle. Es la ayuda del pueblo de al lado. Empiezan a bajar en fila, sin empujarse, y traen mantas, pan y cajas de agua. Los niños corren hacia ellos. La señora se ha echado a llorar. Tú te pones derecho, te ajustas la gorra y vas contando, por costumbre, a medida que bajan. Son cuarenta.",
+     "en_voz": "Everybody goes out to the street. Along the road, from the east, two trucks are coming very slowly, and they stop at the end of the street. It's help from the next town. They start getting out in single file, without pushing, and they've got blankets, bread and crates of water. The children run toward them. The lady has started crying. You stand up straight, adjust your cap and count them, out of habit, as they climb down. There are forty."
+    },
+    {
+     "n": 86,
+     "marca": "p2",
+     "es": "Son amabilísimos. Dan la mano a todo el mundo, sonríen a todo el mundo, y dicen que qué valientes, y que qué calle tan bonita. Hace un día espléndido, sin una nube, y traen agua para un mes entero. Y tú sigues con la mano levantada, a medio saludo, porque acabas de fijarte en una cosa. En esos camiones hay doscientas botellas de agua, y ninguno de los cuarenta se ha lavado la cara.",
+     "en": "They couldn't be nicer. They shake hands with everybody, they smile at everybody, and they say how brave, and what a lovely street. It's a glorious day, without a cloud in the sky, and they've brought enough water for a month. And you're still standing there with your hand up, halfway through a wave, because you've just noticed something. There are two hundred bottles of water on those trucks, and not one of the forty has washed his face.",
+     "es_voz": "Son amabilísimos. Dan la mano a todo el mundo, sonríen a todo el mundo, y dicen que qué valientes, y que qué calle tan bonita. Hace un día espléndido, sin una nube, y traen agua para un mes entero. Y tú sigues con la mano levantada, a medio saludo, porque acabas de fijarte en una cosa. En esos camiones hay doscientas botellas de agua, y ninguno de los cuarenta se ha lavado la cara.",
+     "en_voz": "They couldn't be nicer. They shake hands with everybody, they smile at everybody, and they say how brave, and what a lovely street. It's a glorious day, without a cloud in the sky, and they've brought enough water for a month. And you're still standing there with your hand up, halfway through a wave, because you've just noticed something. There are two hundred bottles of water on those trucks, and not one of the forty has washed his face.",
+     "pausa": 1.4
+    },
+    {
+     "n": 87,
+     "marca": "p3",
+     "es": "El que parece el jefe se acerca con los brazos abiertos. Es un hombre alto, con un buen abrigo, tiznado de carbón desde la frente hasta el cuello. Te estrecha la mano, y no te la suelta. Mira hacia la calle por encima de tu gorra, casa por casa, ventana por ventana, con muchísimo interés. «Qué alegría encontrarlos», dice. «¿Y cuántos son ustedes?».",
+     "en": "The one who seems to be in charge comes over with his arms open. He's a tall man, in a good coat, smeared with charcoal from his forehead down to his neck. He shakes your hand, and he doesn't let go of it. He looks at the street over the top of your cap, house by house, window by window, with the greatest interest. \"What a joy to find you,\" he says. \"And how many of you are there?\"",
+     "es_voz": "El que parece el jefe se acerca con los brazos abiertos. Es un hombre alto, con un buen abrigo, tiznado de carbón desde la frente hasta el cuello. Te estrecha la mano, y no te la suelta. Mira hacia la calle por encima de tu gorra, casa por casa, ventana por ventana, con muchísimo interés. Qué alegría encontrarlos, dice. ¿Y cuántos son ustedes?.",
+     "en_voz": "The one who seems to be in charge comes over with his arms open. He's a tall man, in a good coat, smeared with charcoal from his forehead down to his neck. He shakes your hand, and he doesn't let go of it. He looks at the street over the top of your cap, house by house, window by window, with the greatest interest. \"What a joy to find you,\" he says. \"And how many of you are there?\"",
+     "pausa": 1.2
+    },
+    {
+     "n": 88,
+     "marca": "p4",
+     "es": "Detrás de ti se ha hecho un silencio, porque los diez conocen esa pregunta. Notas que Anselmo se te pone al lado, hombro con hombro, y que te da un golpecito con el codo, y luego otro. Tú llevas treinta años hablando a gente asustada con voz tranquila. Te aclaras la garganta, sonríes, y le aprietas la mano un poco más fuerte de lo que él te la está apretando a ti. «Trescientos», le dices. «Y dormimos todos juntos».",
+     "en": "Behind you it's gone quiet, because all ten of you know that question. You feel Anselmo come up next to you, shoulder to shoulder, and he gives you a little nudge with his elbow, and then another. You've spent thirty years talking to frightened people in a calm voice. You clear your throat, you smile, and you squeeze his hand a little harder than he's squeezing yours. \"Three hundred,\" you tell him. \"And we all sleep together.\"",
+     "es_voz": "Detrás de ti se ha hecho un silencio, porque los diez conocen esa pregunta. Notas que Anselmo se te pone al lado, hombro con hombro, y que te da un golpecito con el codo, y luego otro. Tú llevas treinta años hablando a gente asustada con voz tranquila. Te aclaras la garganta, sonríes, y le aprietas la mano un poco más fuerte de lo que él te la está apretando a ti. Trescientos, le dices. Y dormimos todos juntos.",
+     "en_voz": "Behind you it's gone quiet, because all ten of you know that question. You feel Anselmo come up next to you, shoulder to shoulder, and he gives you a little nudge with his elbow, and then another. You've spent thirty years talking to frightened people in a calm voice. You clear your throat, you smile, and you squeeze his hand a little harder than he's squeezing yours. \"Three hundred,\" you tell him. \"And we all sleep together.\""
+    }
+   ]
+  }
+ ]
+}

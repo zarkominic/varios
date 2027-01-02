@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Control · ep62</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style></head>
+<body><canvas id="lienzo"></canvas><script type="module">
+// _CONTROL-LB · las piezas comunes del 62 (piramideAdobe, piramideBlanca, hilo, ovillo, sueno_, cocodrilo) sobre un cielo sencillo
+import * as T from '/atomo/plato/escenas/lb-comun.js';
+const { E, R, M } = await T.preparar('lb-gancho'); const { C } = T;
+const f = (t, n) => { for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) R.pset(x, y, y < 120 ? C.cielo1 : C.arena); };
+T.rodar(E, R, [[0, (t) => { f(t); T.piramideAdobe(R, 80, 122, 130, 62); T.piramideBlanca(R, 220, 122, 130, 80); T.piramideAdobe(R, 290, 160, 50, 24, { luz: 1 }); T.piramideBlanca(R, 30, 165, 50, 30); T.hilo(R, [[20, 172], [120, 150], [200, 172]], t); T.ovillo(R, 210, 168, t, { r: 6, gira: t }); }],
+  [5, (t) => { f(t); T.piramideAdobe(R, 160, 164, 300, 150, { hora: 'tarde' }); T.sueno_(R, t, 1); }], [10, (t) => { f(t); T.piramideAdobe(R, 70, 122, 120, 58, { hora: 'noche' }); T.piramideAdobe(R, 200, 122, 120, 58, { hora: 'sepia', luz: 1 }); T.piramideBlanca(R, 160, 176, 90, 48, { obra: 0.5 }); }]], { año: null });
+</script></body></html>

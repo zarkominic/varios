@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><title>Peluches: los objetos de cerca</title><style>@font-face{font-family:Cav;font-weight:700;src:url(../motor/vendor/caveat-latin-700-normal.woff2)}</style><canvas id="c"></canvas><script src="../motor/vendor/rough.js"></script><script src="../motor/motor.js"></script><script src="../motor/figuras.js"></script><script src="../motor/personajes.js"></script><script src="../motor/viejo-bunker.js"></script><script src="../motor/viejo-dia1.js"></script><script src="../motor/mundo.js"></script><script src="../motor/lugares.js"></script><script src="../motor/insertos.js"></script><script src="figuras.js"></script><script src="trajes.js"></script><script src="luz7.js"></script><script src="feria.js"></script><script src="casa.js"></script><script src="insertos.js"></script>
+<script>{
+const Q=window.CASOSI=[], q=(f,c)=>Q.push([f,c]), K=(fn,o={},L=[0,.5,1])=>L.forEach(k=>q(()=>fn({...o,k})));
+// 0–19 bocaC7
+K(bocaC7,{punt:1},[0,.3,.45,.65,1]); q(()=>bocaC7({punt:5})); q(()=>bocaC7({punt:12,ojos:'normal'})); q(()=>bocaC7({punt:24,k:.4})); q(()=>bocaC7({punt:33,ojos:'pena'})); q(()=>bocaC7({punt:39,ojos:'llora'}));
+q(()=>bocaC7({punt:40,k:.55})); q(()=>bocaC7({punt:40})); q(()=>bocaC7({punt:39,floja:1})); q(()=>bocaC7({quien:'gael',punt:34})); q(()=>bocaC7({quien:'iris',punt:17})); q(()=>bocaC7({quien:'nora',punt:3}));
+q(()=>bocaC7({quien:'beto',punt:39,k:.6})); q(()=>bocaC7({quien:'tim',punt:14})); q(()=>bocaC7({quien:'burro',punt:39,ojos:'llora'})); q(()=>bocaC7({punt:11,k:.3,luz:'luna'}));
+// 20–22 agujerosC7 · 23–25 crem · 26–28 costura · 29–31 baja · 32–36 aguja · 37–39 corta · 40–43 enhebra
+K(agujerosC7); K(cremC7); K(cremC7,{costura:1}); K(cremC7,{baja:1,luz:'luna'}); K(agujaC7,{},[0,.36,.6,.78,1]); K(agujaC7,{corta:1},[0,.48,.7]); K(enhebraC7,{},[0,.4,.6,1]);
+// 44–46 cacao · 47–49 pajita · 50–52 agua · 53–55 tel · 56–58 etiqueta · 59–61 radio · 62–65 manzana · 66–68 churros · 69–71 palo · 72–75 palomita
+K(cacaoC7); K(cacaoC7,{pajita:1}); K(cacaoC7,{agua:1,pajita:1,quien:'gael',punt:31}); q(()=>telC7({})); q(()=>telC7({perdidas:11,luz:'media'})); q(()=>telC7({muere:1})); K(etiquetaC7); q(()=>radioC7({clic:0,lluvia:1})); q(()=>radioC7({clic:1})); q(()=>radioC7({clic:0,luz:'luna'}));
+K(manzanaC7,{},[0,.3,.6]); q(()=>manzanaC7({quien:'nora',k:1})); K(churrosC7); K(churrosC7,{palo:1}); K(palomitaC7,{},[0,.45,.7,1]);
+// 76–78 cubo · 79 manzanas · 80–84 bombilla · 85–87 golpes · 88–90 nudo · 91–92 suelta · 93–94 manos · 95–98 gancho
+K(cuboC7); q(()=>cuboC7({que:'manzanas',k:.8,luz:'luna'})); K(bombillaC7,{},[0,.3,.5,.75,1]); q(()=>golpesC7({t:[9]})); q(()=>golpesC7({t:[1.27]})); q(()=>golpesC7({quien:'tim',punt:14,ojos:'pena',t:[1.2],resp:[1.28]}));
+K(nudoC7,{},[.3,.62,1]); q(()=>nudoC7({suelta:.35})); q(()=>nudoC7({suelta:.9})); q(()=>nudoC7({que:'manos'})); q(()=>nudoC7({que:'manos',suelta:.6})); K(ganchoC7,{},[0,.35,.55,1]);
+// 99–101 foca · 102 burro 103 nora 104 pingüino · 105–107 guardia · 108–110 notas · 111–113 plano · 114–117 palanca · 118–121 radio de la rueda
+K(botonesC7); q(()=>botonesC7({quien:'burro'})); q(()=>botonesC7({quien:'nora',k:.66})); q(()=>botonesC7({quien:'pinguino'})); K(botonesC7,{quien:'guardia'}); q(()=>notasC7({n:.6})); q(()=>notasC7({n:3})); q(()=>notasC7({n:3.5,luz:'luna'}));
+K(planoC7,{},[.2,.6,1]); K(palancaC7,{},[0,.35,.7,1]); K(radioRuedaC7,{},[0,.35,.7,1]);
+// 122–125 pomo · 126–129 sombrero · 130–131 cama · 132–136 lazo · 137–140 gota · 141–144 velas · 145–148 abrigo · 149–151 cartelito · 152–155 hilo · 156–158 sopa · 159 foto nico 160 iris 161 gael 162 nora · 163–164 trabajo · 165–166 cacería · 167–169 taquilla
+K(pomoC7,{},[0,.33,.68,1]); K(sombreroC7,{},[0,.32,.6,1]); q(()=>sombreroC7({donde:'cama'})); q(()=>sombreroC7({donde:'cama',k:1,golpe:.8})); K(lazoC7,{},[0,.2,.5,.75]); q(()=>lazoC7({golpe:.9}));
+K(goteaC7,{},[.2,.44,.54,1]); K(velasC7,{},[0,.35,.6,1]); K(abrigoC7,{},[0,.4,.64,1]); K(cartelitoC7); K(hiloC7,{},[0,.5,.68,1]); K(sopaC7,{},[0,.4,1]);
+q(()=>foto7({k:.3})); q(()=>foto7({quien:'iris'})); q(()=>foto7({quien:'gael',k:.9})); q(()=>foto7({})); K(carteles7,{},[0,.8]); K(carteles7,{que:'caceria'},[.3,1]); K(carteles7,{que:'taquilla'},[0,.4,.75]);
+// 170–172 a oscuras (abrigo, pomo, boca) · 173 por la boca · 174 la cámara abierta · 175 cerca · 176 sin fondo
+q(()=>negro(()=>abrigoC7({luz:'negro',k:.64}))); q(()=>negro(()=>agujerosC7({luz:'negro',k:.5}))); q(()=>negro(()=>bocaC7({luz:'negro',punt:39,floja:1}))); q(()=>porBoca(()=>notasC7({n:3}),12)); q(()=>planoC7({k:1}),[-100,-56,2120]); q(()=>bocaC7({punt:40,k:.55}),[600,300,720]);
+q(()=>{ C.fillStyle='#3a7a5a'; C.fillRect(...V); window.SIN_FONDO=1; try{ cremC7({k:.5}) }finally{ window.SIN_FONDO=0 } });
+// 177–181 el giro de la cara, cuadro a cuadro
+K(botonesC7,{},[.38,.385,.39,.4,.41]);
+window.pinta1=n=>{ const i=Math.floor(n+1e-6); tt=1.3+(n-i)*10; _id=0; C.setTransform(1,0,0,1,0,0); C.globalAlpha=1; const c=Q[i][1]??[0,0,1920]; V=[c[0],c[1],c[2],c[2]*.5625]; const k=LIENZO.width/V[2]; C.setTransform(k,0,0,k,-V[0]*k,-V[1]*k); C.fillStyle='#000'; C.fillRect(...V); Q[i][0]() };
+window.FIN=Q.length; document.fonts.load('700 60px Cav').then(()=>{document.title='listo'}) }
+</script>

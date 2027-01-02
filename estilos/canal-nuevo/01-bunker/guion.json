@@ -1,0 +1,1021 @@
+{
+ "serie": "Canal nuevo",
+ "numero": 101,
+ "principal": "es",
+ "narracion": "cuento",
+ "parrafo_entero": true,
+ "pausas": {
+  "respiro": 0.15,
+  "parrafo": 0.45,
+  "acto": 0.5,
+  "entrada": 0.25,
+  "salida": 0.6
+ },
+ "voces": {
+  "es": {
+   "motor": "zonos3",
+   "voz": "Rodrigo_es_M_1",
+   "lang": "es",
+   "controles": {
+    "mood.valence": 0.4,
+    "mood.arousal": 0.3
+   },
+   "headroom": 3
+  },
+  "en": {
+   "motor": "supertonic",
+   "voz": "M1",
+   "lang": "en",
+   "velocidad": 0.95
+  }
+ },
+ "escenas": [
+  {
+   "id": "c00",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Tres golpes",
+    "en": "Three Knocks"
+   },
+   "entrada": 0.25,
+   "salida": 0.5,
+   "frases": [
+    {
+     "n": 1,
+     "marca": "p0",
+     "es": "Construiste un búnker para una sola persona, y llevas un día entero ahí abajo sin hablar con nadie. Esta noche estabas contando las latas, cuando sonaron tres golpes en la pared.",
+     "en": "You built a bunker for one person, and you've been down there a whole day without talking to anybody. Tonight you were counting the cans when three knocks came from the wall.",
+     "es_voz": "Construiste un búnker para una sola persona, y llevas un día entero ahí abajo sin hablar con nadie. Esta noche estabas contando las latas, cuando sonaron tres golpes en la pared.",
+     "en_voz": "You built a bunker for one person, and you've been down there a whole day without talking to anybody. Tonight you were counting the cans when three knocks came from the wall.",
+     "pausa": 1.3
+    },
+    {
+     "n": 2,
+     "marca": "p1",
+     "es": "Y detrás de esa pared solo hay tierra.",
+     "en": "And behind that wall there's nothing but dirt.",
+     "es_voz": "Y detrás de esa pared solo hay tierra.",
+     "en_voz": "And behind that wall there's nothing but dirt."
+    }
+   ]
+  },
+  {
+   "id": "c01",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 1: La sirena",
+    "en": "Day 1: The Siren"
+   },
+   "entrada": 0.3,
+   "salida": 0.7,
+   "frases": [
+    {
+     "n": 3,
+     "marca": "p0",
+     "es": "Pero volvamos al martes. Tienes la gorra puesta y el pan en la tostadora, porque te has pasado treinta años pilotando aviones y, desde que te jubilaste, sin la gorra no sabes muy bien qué hacer con la mañana. Entonces suena la sirena. No es la de los bomberos, que esa la conoces, sino la otra, la que la radio llevaba semanas explicando con una voz demasiado tranquila, y que te da doce minutos.",
+     "en": "But let's go back to Tuesday. You've got your cap on and bread in the toaster, because you spent thirty years flying planes and, ever since you retired, without the cap you don't quite know what to do with a morning. Then the siren goes off. It's not the fire station's, you know that one, it's the other one, the one the radio has been explaining for weeks in a voice that was far too calm, and it gives you twelve minutes.",
+     "es_voz": "Pero volvamos al martes. Tienes la gorra puesta y el pan en la tostadora, porque te has pasado treinta años pilotando aviones y, desde que te jubilaste, sin la gorra no sabes muy bien qué hacer con la mañana. Entonces suena la sirena. No es la de los bomberos, que esa la conoces, sino la otra, la que la radio llevaba semanas explicando con una voz demasiado tranquila, y que te da doce minutos.",
+     "en_voz": "But let's go back to Tuesday. You've got your cap on and bread in the toaster, because you spent thirty years flying planes and, ever since you retired, without the cap you don't quite know what to do with a morning. Then the siren goes off. It's not the fire station's, you know that one, it's the other one, the one the radio has been explaining for weeks in a voice that was far too calm, and it gives you twelve minutes."
+    },
+    {
+     "n": 4,
+     "marca": "p1",
+     "es": "Llegas a la escotilla en dos, porque esto lo has ensayado más veces de las que le contarías a nadie. Pero en vez de bajar te das la vuelta y gritas por encima de la valla. Ahí vive un vecino del que en doce años solo has visto el sombrero, uno de paja que va y viene por encima de las tablas, y con el que has hablado sobre todo de lo mal que cavas. Gritas otra vez, y el sombrero no aparece.",
+     "en": "You make it to the hatch in two, because you've rehearsed this more times than you'd ever admit. But instead of going down you turn around and shout over the fence. There's a neighbor living there, and in twelve years all you've ever seen of him is his hat, a straw one that comes and goes above the boards, and what you two have mostly talked about is how badly you dig. You shout again, and the hat doesn't show up.",
+     "es_voz": "Llegas a la escotilla en dos, porque esto lo has ensayado más veces de las que le contarías a nadie. Pero en vez de bajar te das la vuelta y gritas por encima de la valla. Ahí vive un vecino del que en doce años solo has visto el sombrero, uno de paja que va y viene por encima de las tablas, y con el que has hablado sobre todo de lo mal que cavas. Gritas otra vez, y el sombrero no aparece.",
+     "en_voz": "You make it to the hatch in two, because you've rehearsed this more times than you'd ever admit. But instead of going down you turn around and shout over the fence. There's a neighbor living there, and in twelve years all you've ever seen of him is his hat, a straw one that comes and goes above the boards, and what you two have mostly talked about is how badly you dig. You shout again, and the hat doesn't show up."
+    },
+    {
+     "n": 5,
+     "marca": "p2",
+     "es": "La sirena sigue sonando y tú construiste esto para uno, así que bajas, tiras de la puerta y le das las dos vueltas a la rueda. Y ahí abajo, a oscuras, sin nadie que te escuche, te sale solo: «Les habla el capitán. Vamos a tener un poco de retraso».",
+     "en": "The siren is still going and you built this for one, so you climb down, pull the door shut and give the wheel its two turns. And down there in the dark, with nobody to hear you, it just comes out: \"This is your captain speaking. We're going to have a slight delay.\"",
+     "es_voz": "La sirena sigue sonando y tú construiste esto para uno, así que bajas, tiras de la puerta y le das las dos vueltas a la rueda. Y ahí abajo, a oscuras, sin nadie que te escuche, te sale solo: Les habla el capitán. Vamos a tener un poco de retraso.",
+     "en_voz": "The siren is still going and you built this for one, so you climb down, pull the door shut and give the wheel its two turns. And down there in the dark, with nobody to hear you, it just comes out: \"This is your captain speaking. We're going to have a slight delay.\""
+    },
+    {
+     "n": 6,
+     "marca": "p3",
+     "es": "Encuentras el interruptor, te sientas en la cama y esperas con las manos en las rodillas, como los pasajeros que vuelan por primera vez. A los doce minutos justos se sacude el suelo, y el estante de las latas tiembla igual que tiemblan los carritos de la comida cuando se atraviesa una tormenta. El ruido llega un momento después, y no se parece a un trueno, porque un trueno se acaba y este se queda un buen rato dando vueltas por encima de ti. Cae un poco de polvo, la bombilla parpadea dos veces y el techo aguanta. Lo construiste tú, así que eres el primer sorprendido.",
+     "en": "You find the switch, sit down on the bed and wait with your hands on your knees, like people who are flying for the first time. At exactly twelve minutes the floor shakes, and the shelf of cans rattles the way the food carts rattle when you're going through a storm. The noise arrives a moment later, and it doesn't sound like thunder, because thunder ends, and this one spends a good long while rolling around above you. A little dust comes down, the bulb blinks twice, and the ceiling holds. You built it yourself, so nobody is more surprised than you.",
+     "es_voz": "Encuentras el interruptor, te sientas en la cama y esperas con las manos en las rodillas, como los pasajeros que vuelan por primera vez. A los doce minutos justos se sacude el suelo, y el estante de las latas tiembla igual que tiemblan los carritos de la comida cuando se atraviesa una tormenta. El ruido llega un momento después, y no se parece a un trueno, porque un trueno se acaba y este se queda un buen rato dando vueltas por encima de ti. Cae un poco de polvo, la bombilla parpadea dos veces y el techo aguanta. Lo construiste tú, así que eres el primer sorprendido.",
+     "en_voz": "You find the switch, sit down on the bed and wait with your hands on your knees, like people who are flying for the first time. At exactly twelve minutes the floor shakes, and the shelf of cans rattles the way the food carts rattle when you're going through a storm. The noise arrives a moment later, and it doesn't sound like thunder, because thunder ends, and this one spends a good long while rolling around above you. A little dust comes down, the bulb blinks twice, and the ceiling holds. You built it yourself, so nobody is more surprised than you."
+    },
+    {
+     "n": 7,
+     "marca": "p4",
+     "es": "Cuando vuelve el silencio enciendes la radio de pilas, y entre el ruido aparece la voz tranquila de las últimas semanas, repitiendo lo mismo una y otra vez. La explosión fue lejos, y lo peligroso ahora es el polvo que levantó, que va a pasarse horas cayendo sobre los tejados, sobre los coches y sobre tu jardín. Ese polvo quema aunque no lo veas ni lo huelas. Lo bueno es que se le va pasando, y que se le pasa siguiendo una regla tan sencilla que cabe en la pared.",
+     "en": "When the silence comes back you turn on the battery radio, and through the static you find the calm voice from the last few weeks, saying the same thing over and over. The explosion was far away, and the dangerous part now is the dust it kicked up, which is going to spend hours falling on the roofs, on the cars and on your garden. That dust burns you even if you can't see it or smell it. The good news is that it wears off, and that it wears off by a rule so simple it fits on the wall.",
+     "es_voz": "Cuando vuelve el silencio enciendes la radio de pilas, y entre el ruido aparece la voz tranquila de las últimas semanas, repitiendo lo mismo una y otra vez. La explosión fue lejos, y lo peligroso ahora es el polvo que levantó, que va a pasarse horas cayendo sobre los tejados, sobre los coches y sobre tu jardín. Ese polvo quema aunque no lo veas ni lo huelas. Lo bueno es que se le va pasando, y que se le pasa siguiendo una regla tan sencilla que cabe en la pared.",
+     "en_voz": "When the silence comes back you turn on the battery radio, and through the static you find the calm voice from the last few weeks, saying the same thing over and over. The explosion was far away, and the dangerous part now is the dust it kicked up, which is going to spend hours falling on the roofs, on the cars and on your garden. That dust burns you even if you can't see it or smell it. The good news is that it wears off, and that it wears off by a rule so simple it fits on the wall."
+    },
+    {
+     "n": 8,
+     "marca": "p5",
+     "es": "La escribes con tiza al lado de la puerta, porque te conoces, y sabes que a las tres de la mañana vas a querer discutirla. Cada vez que el tiempo se multiplica por siete, el peligro se divide entre diez. A las siete horas queda la décima parte, a los dos días queda la centésima, y a las dos semanas queda una de cada mil, que es cuando ya puedes salir a ver qué fue de tu calle.",
+     "en": "You write it in chalk next to the door, because you know yourself, and you know that at three in the morning you're going to want to argue with it. Every time the hours multiply by seven, the danger divides by ten. After seven hours a tenth of it is left, after two days a hundredth, and after two weeks one part in a thousand, which is when you can go up and see what's become of your street.",
+     "es_voz": "La escribes con tiza al lado de la puerta, porque te conoces, y sabes que a las tres de la mañana vas a querer discutirla. Cada vez que el tiempo se multiplica por siete, el peligro se divide entre diez. A las siete horas queda la décima parte, a los dos días queda la centésima, y a las dos semanas queda una de cada mil, que es cuando ya puedes salir a ver qué fue de tu calle.",
+     "en_voz": "You write it in chalk next to the door, because you know yourself, and you know that at three in the morning you're going to want to argue with it. Every time the hours multiply by seven, the danger divides by ten. After seven hours a tenth of it is left, after two days a hundredth, and after two weeks one part in a thousand, which is when you can go up and see what's become of your street."
+    },
+    {
+     "n": 9,
+     "marca": "p6",
+     "es": "Dos semanas son catorce días, de manera que debajo de la regla dibujas catorce rayas y tachas la primera. Después te das la vuelta para ver con qué cuentas. Tienes una cama, una mesa, un cubo con tapa, dos bidones de agua, un estante lleno de latas y una caja de herramientas a la que, ahora que la miras bien, le falta algo.",
+     "en": "Two weeks is fourteen days, so under the rule you draw fourteen lines and cross out the first one. Then you turn around to see what you've got to work with. You have a bed, a table, a bucket with a lid, two jugs of water, a shelf full of cans, and a toolbox which, now that you take a proper look at it, is missing something.",
+     "es_voz": "Dos semanas son catorce días, de manera que debajo de la regla dibujas catorce rayas y tachas la primera. Después te das la vuelta para ver con qué cuentas. Tienes una cama, una mesa, un cubo con tapa, dos bidones de agua, un estante lleno de latas y una caja de herramientas a la que, ahora que la miras bien, le falta algo.",
+     "en_voz": "Two weeks is fourteen days, so under the rule you draw fourteen lines and cross out the first one. Then you turn around to see what you've got to work with. You have a bed, a table, a bucket with a lid, two jugs of water, a shelf full of cans, and a toolbox which, now that you take a proper look at it, is missing something."
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 1: Veintiocho latas",
+    "en": "Day 1: Twenty-Eight Cans"
+   },
+   "entrada": 2.3,
+   "salida": 1.0,
+   "frases": [
+    {
+     "n": 10,
+     "marca": "p0",
+     "es": "Las latas son veintiocho, dos al día durante catorce días, y te salieron justas porque las contaste como se cuenta el combustible, lo que pide el viaje y ni un kilo de más. Hay frijoles, atún, sopa de tomate y once latas sin etiqueta que compraste porque estaban a mitad de precio y que pueden ser cualquier cosa. Las tienes en fila, por orden de salida, y te habían quedado tan bonitas que hasta ahora no te habías dado cuenta de que no hay con qué abrirlas.",
+     "en": "There are twenty-eight cans, two a day for fourteen days, and they come out exactly right because you counted them the way you count fuel, what the trip needs and not a pound more. There are beans, tuna, tomato soup, and eleven cans with no label that you bought because they were half price, and that could be anything at all. You've got them lined up in order of departure, and they looked so nice that until this moment you hadn't noticed there's nothing to open them with.",
+     "es_voz": "Las latas son veintiocho, dos al día durante catorce días, y te salieron justas porque las contaste como se cuenta el combustible, lo que pide el viaje y ni un kilo de más. Hay frijoles, atún, sopa de tomate y once latas sin etiqueta que compraste porque estaban a mitad de precio y que pueden ser cualquier cosa. Las tienes en fila, por orden de salida, y te habían quedado tan bonitas que hasta ahora no te habías dado cuenta de que no hay con qué abrirlas.",
+     "en_voz": "There are twenty-eight cans, two a day for fourteen days, and they come out exactly right because you counted them the way you count fuel, what the trip needs and not a pound more. There are beans, tuna, tomato soup, and eleven cans with no label that you bought because they were half price, and that could be anything at all. You've got them lined up in order of departure, and they looked so nice that until this moment you hadn't noticed there's nothing to open them with."
+    },
+    {
+     "n": 11,
+     "marca": "p1",
+     "es": "Sabes perfectamente dónde está el abrelatas. Está en el segundo cajón de la cocina, a doce metros de ti, y con todo ese polvo cayendo es como si estuviera en otro país. Pruebas con el destornillador y se resbala. Pruebas con el martillo, y la lata de sopa sale rodando por el suelo, da la vuelta a la pata de la mesa y vuelve a tus pies sin un rasguño. «Señores pasajeros», les dices a las demás, «estamos teniendo un pequeño problema con el servicio de comidas».",
+     "en": "You know perfectly well where the can opener is. It's in the second drawer in the kitchen, twelve meters away from you, and with all that dust coming down it might as well be in another country. You try the screwdriver, and it slips. You try the hammer, and the soup rolls off across the floor, goes around the table leg and comes back to your feet without a scratch. \"Ladies and gentlemen,\" you tell the others, \"we're having a small problem with the meal service.\"",
+     "es_voz": "Sabes perfectamente dónde está el abrelatas. Está en el segundo cajón de la cocina, a doce metros de ti, y con todo ese polvo cayendo es como si estuviera en otro país. Pruebas con el destornillador y se resbala. Pruebas con el martillo, y la lata de sopa sale rodando por el suelo, da la vuelta a la pata de la mesa y vuelve a tus pies sin un rasguño. Señores pasajeros, les dices a las demás, estamos teniendo un pequeño problema con el servicio de comidas.",
+     "en_voz": "You know perfectly well where the can opener is. It's in the second drawer in the kitchen, twelve meters away from you, and with all that dust coming down it might as well be in another country. You try the screwdriver, and it slips. You try the hammer, and the soup rolls off across the floor, goes around the table leg and comes back to your feet without a scratch. \"Ladies and gentlemen,\" you tell the others, \"we're having a small problem with the meal service.\""
+    },
+    {
+     "n": 12,
+     "marca": "p2",
+     "es": "Entonces te acuerdas de un truco que te enseñó un mecánico una noche de niebla, en un aeropuerto pequeño donde la cafetería llevaba horas cerrada. Pones la lata boca abajo contra el suelo de cemento y la frotas en círculos, como si estuvieras lijando una mesa. El borde se va gastando, el metal se calienta, y a los cinco minutos queda en el suelo un redondel mojado. Aprietas los lados con las dos manos, la tapa salta, y resulta que lo que había dentro eran duraznos. Te los comes de pie, con la cuchara de la sopa, y te parecen lo mejor que has comido en años.",
+     "en": "Then you remember a trick a mechanic showed you one foggy night, at a little airport where the cafeteria had been closed for hours. You put the can upside down on the concrete floor and rub it around in circles, as if you were sanding a table. The rim wears away, the metal gets warm, and after five minutes there's a wet ring on the floor. You squeeze the sides with both hands, the lid pops, and it turns out that what was in there was peaches. You eat them standing up, with the soup spoon, and they taste like the best thing you've had in years.",
+     "es_voz": "Entonces te acuerdas de un truco que te enseñó un mecánico una noche de niebla, en un aeropuerto pequeño donde la cafetería llevaba horas cerrada. Pones la lata boca abajo contra el suelo de cemento y la frotas en círculos, como si estuvieras lijando una mesa. El borde se va gastando, el metal se calienta, y a los cinco minutos queda en el suelo un redondel mojado. Aprietas los lados con las dos manos, la tapa salta, y resulta que lo que había dentro eran duraznos. Te los comes de pie, con la cuchara de la sopa, y te parecen lo mejor que has comido en años.",
+     "en_voz": "Then you remember a trick a mechanic showed you one foggy night, at a little airport where the cafeteria had been closed for hours. You put the can upside down on the concrete floor and rub it around in circles, as if you were sanding a table. The rim wears away, the metal gets warm, and after five minutes there's a wet ring on the floor. You squeeze the sides with both hands, the lid pops, and it turns out that what was in there was peaches. You eat them standing up, with the soup spoon, and they taste like the best thing you've had in years."
+    },
+    {
+     "n": 13,
+     "marca": "p3",
+     "es": "Mientras masticas miras las paredes, que no siempre estuvieron tan derechas. Tu primer búnker fue un hoyo forrado con tablas, y te duró una semana. Lo terminaste un viernes por la tarde, bajaste una silla, te sentaste dentro con una cerveza a disfrutarlo, y esa noche llovió. Por la mañana, en el jardín había un charco enorme de barro del que asomaba el respaldo de la silla. Al otro lado de la valla el sombrero de paja estaba quieto, mirando, y después de un rato largo dijo: «Le falta cemento».",
+     "en": "While you chew you look at the walls, which weren't always this straight. Your first bunker was a hole lined with boards, and it lasted you a week. You finished it on a Friday afternoon, took a chair down, sat inside with a beer to enjoy it, and that night it rained. In the morning there was an enormous puddle of mud in the garden with the back of a chair sticking out of it. On the other side of the fence the straw hat was standing still, looking, and after a good long while it said: \"Needs cement.\"",
+     "es_voz": "Mientras masticas miras las paredes, que no siempre estuvieron tan derechas. Tu primer búnker fue un hoyo forrado con tablas, y te duró una semana. Lo terminaste un viernes por la tarde, bajaste una silla, te sentaste dentro con una cerveza a disfrutarlo, y esa noche llovió. Por la mañana, en el jardín había un charco enorme de barro del que asomaba el respaldo de la silla. Al otro lado de la valla el sombrero de paja estaba quieto, mirando, y después de un rato largo dijo: Le falta cemento.",
+     "en_voz": "While you chew you look at the walls, which weren't always this straight. Your first bunker was a hole lined with boards, and it lasted you a week. You finished it on a Friday afternoon, took a chair down, sat inside with a beer to enjoy it, and that night it rained. In the morning there was an enormous puddle of mud in the garden with the back of a chair sticking out of it. On the other side of the fence the straw hat was standing still, looking, and after a good long while it said: \"Needs cement.\""
+    },
+    {
+     "n": 14,
+     "marca": "p4",
+     "es": "Así que compraste cemento, todo el que había en la tienda, y volviste a empezar. Y ahora tienes un techo que aguanta una explosión, catorce rayas en la pared y el estómago lleno de duraznos, y por primera vez en todo el día se te ocurre que a lo mejor esto sale bien.",
+     "en": "So you bought cement, all the cement they had in the store, and you started over. And now you have a ceiling that can take an explosion, fourteen lines on the wall and a stomach full of peaches, and for the first time all day it occurs to you that this might actually work out.",
+     "es_voz": "Así que compraste cemento, todo el que había en la tienda, y volviste a empezar. Y ahora tienes un techo que aguanta una explosión, catorce rayas en la pared y el estómago lleno de duraznos, y por primera vez en todo el día se te ocurre que a lo mejor esto sale bien.",
+     "en_voz": "So you bought cement, all the cement they had in the store, and you started over. And now you have a ceiling that can take an explosion, fourteen lines on the wall and a stomach full of peaches, and for the first time all day it occurs to you that this might actually work out.",
+     "pausa": 1.0
+    },
+    {
+     "n": 15,
+     "marca": "p5",
+     "es": "En ese momento se apaga la luz. Te quedas quieto con la cuchara en la mano, esperando a que vuelva, y mientras esperas notas que hay algo más que ha dejado de sonar. Era un zumbido suave, tan seguido que llevabas todo el día sin oírlo, y venía del ventilador.",
+     "en": "That's when the light goes out. You stand there with the spoon in your hand, waiting for it to come back, and while you wait you notice that something else has stopped making noise. It was a soft hum, so steady that you'd spent the whole day not hearing it, and it was coming from the fan.",
+     "es_voz": "En ese momento se apaga la luz. Te quedas quieto con la cuchara en la mano, esperando a que vuelva, y mientras esperas notas que hay algo más que ha dejado de sonar. Era un zumbido suave, tan seguido que llevabas todo el día sin oírlo, y venía del ventilador.",
+     "en_voz": "That's when the light goes out. You stand there with the spoon in your hand, waiting for it to come back, and while you wait you notice that something else has stopped making noise. It was a soft hum, so steady that you'd spent the whole day not hearing it, and it was coming from the fan."
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 1: La manivela",
+    "en": "Day 1: The Crank"
+   },
+   "entrada": 2.3,
+   "salida": 0.5,
+   "frases": [
+    {
+     "n": 16,
+     "marca": "p0",
+     "es": "El ventilador es lo que te trae el aire de fuera, por un tubo que sube hasta el jardín y que arriba se dobla como el mango de un bastón, para que el polvo pase de largo y no se cuele. Con el ventilador parado, el aire que tienes es el que haya en el cuarto, y el cuarto mide tres metros por dos. Una persona que esté sentada y tranquila lo gasta en un día, y tú tranquilo no estás.",
+     "en": "The fan is what brings you air from outside, through a pipe that goes up to the garden and bends over at the top like the handle of a cane, so that the dust goes right past and doesn't get in. With the fan stopped, the air you have is whatever is in the room, and the room is three meters by two. A person who is sitting down and calm uses that up in a day, and you are not calm.",
+     "es_voz": "El ventilador es lo que te trae el aire de fuera, por un tubo que sube hasta el jardín y que arriba se dobla como el mango de un bastón, para que el polvo pase de largo y no se cuele. Con el ventilador parado, el aire que tienes es el que haya en el cuarto, y el cuarto mide tres metros por dos. Una persona que esté sentada y tranquila lo gasta en un día, y tú tranquilo no estás.",
+     "en_voz": "The fan is what brings you air from outside, through a pipe that goes up to the garden and bends over at the top like the handle of a cane, so that the dust goes right past and doesn't get in. With the fan stopped, the air you have is whatever is in the room, and the room is three meters by two. A person who is sitting down and calm uses that up in a day, and you are not calm."
+    },
+    {
+     "n": 17,
+     "marca": "p1",
+     "es": "Lo sabes porque ya te pasó una vez. Fue el otoño pasado, la primera noche que bajaste a dormir para probar la cama, cuando el ventilador todavía estaba metido en su caja. Te despertaste de madrugada con un dolor de cabeza terrible y unas piernas que parecían de otra persona, y tardaste un rato en entender que llevabas horas respirando tu propio aliento. Subiste la escalera a gatas, abriste la escotilla empujando con la cabeza y te quedaste tumbado en el césped, con medio cuerpo dentro y medio fuera, hasta que empezó a clarear.",
+     "en": "You know because it already happened to you once. It was last fall, the first night you came down to sleep and try out the bed, when the fan was still sitting in its box. You woke up in the small hours with a terrible headache and a pair of legs that seemed to belong to someone else, and it took you a while to understand that you'd spent hours breathing your own breath. You crawled up the ladder, pushed the hatch open with your head and lay there on the grass, half in and half out, until it started to get light.",
+     "es_voz": "Lo sabes porque ya te pasó una vez. Fue el otoño pasado, la primera noche que bajaste a dormir para probar la cama, cuando el ventilador todavía estaba metido en su caja. Te despertaste de madrugada con un dolor de cabeza terrible y unas piernas que parecían de otra persona, y tardaste un rato en entender que llevabas horas respirando tu propio aliento. Subiste la escalera a gatas, abriste la escotilla empujando con la cabeza y te quedaste tumbado en el césped, con medio cuerpo dentro y medio fuera, hasta que empezó a clarear.",
+     "en_voz": "You know because it already happened to you once. It was last fall, the first night you came down to sleep and try out the bed, when the fan was still sitting in its box. You woke up in the small hours with a terrible headache and a pair of legs that seemed to belong to someone else, and it took you a while to understand that you'd spent hours breathing your own breath. You crawled up the ladder, pushed the hatch open with your head and lay there on the grass, half in and half out, until it started to get light."
+    },
+    {
+     "n": 18,
+     "marca": "p2",
+     "es": "Al día siguiente volviste de la ferretería con una manivela, para poder mover el ventilador a mano si algún día se iba la luz, y estabas tan contento que la levantaste por encima de la valla para enseñársela al sombrero. El sombrero se inclinó, la estudió por un lado y por el otro, y dijo que eso era tirar el dinero.",
+     "en": "The next day you came back from the hardware store with a crank, so you could turn the fan by hand if the power ever went out, and you were so pleased with it that you held it up over the fence to show the hat. The hat leaned over, studied it from one side and then from the other, and said that was throwing money away.",
+     "es_voz": "Al día siguiente volviste de la ferretería con una manivela, para poder mover el ventilador a mano si algún día se iba la luz, y estabas tan contento que la levantaste por encima de la valla para enseñársela al sombrero. El sombrero se inclinó, la estudió por un lado y por el otro, y dijo que eso era tirar el dinero.",
+     "en_voz": "The next day you came back from the hardware store with a crank, so you could turn the fan by hand if the power ever went out, and you were so pleased with it that you held it up over the fence to show the hat. The hat leaned over, studied it from one side and then from the other, and said that was throwing money away."
+    },
+    {
+     "n": 19,
+     "marca": "p3",
+     "es": "De modo que enciendes la linterna, encajas la manivela en su sitio y empiezas a dar vueltas. Cuesta menos de lo que temías y suena mucho más, con un chillido en cada vuelta, como una bicicleta que alguien dejó bajo la lluvia. Pero por la rejilla empieza a entrar un aire frío que huele a tierra, y la cabeza se te despeja enseguida. Haces la cuenta en la pared, y te sale que con veinte minutos de manivela cada hora vas bien. Para las noches decides dormir a ratos de dos horas, con el despertador metido en la lata vacía para que haga más escándalo.",
+     "en": "So you switch on the flashlight, fit the crank in its place and start turning. It's easier than you feared and a lot louder, with a squeal on every turn, like a bicycle somebody left out in the rain. But cold air that smells of earth starts coming in through the grille, and your head clears right away. You do the math on the wall, and it comes out that twenty minutes of cranking every hour will do. For the nights you decide to sleep two hours at a time, with the alarm clock inside the empty can so it makes more of a racket.",
+     "es_voz": "De modo que enciendes la linterna, encajas la manivela en su sitio y empiezas a dar vueltas. Cuesta menos de lo que temías y suena mucho más, con un chillido en cada vuelta, como una bicicleta que alguien dejó bajo la lluvia. Pero por la rejilla empieza a entrar un aire frío que huele a tierra, y la cabeza se te despeja enseguida. Haces la cuenta en la pared, y te sale que con veinte minutos de manivela cada hora vas bien. Para las noches decides dormir a ratos de dos horas, con el despertador metido en la lata vacía para que haga más escándalo.",
+     "en_voz": "So you switch on the flashlight, fit the crank in its place and start turning. It's easier than you feared and a lot louder, with a squeal on every turn, like a bicycle somebody left out in the rain. But cold air that smells of earth starts coming in through the grille, and your head clears right away. You do the math on the wall, and it comes out that twenty minutes of cranking every hour will do. For the nights you decide to sleep two hours at a time, with the alarm clock inside the empty can so it makes more of a racket."
+    },
+    {
+     "n": 20,
+     "marca": "p4",
+     "es": "El turno de la una se te hace hasta corto. El de las tres ya no, porque el brazo se te ha dormido antes que tú, y para no pensar en él vas contando las vueltas, y cuando te cansas de las vueltas cuentas otra vez las latas a la luz de la linterna, que siguen siendo veintiséis. A las tres y diez sueltas la manivela y te sientas en el suelo, con la espalda contra la pared del fondo, a escuchar cómo se queda todo en silencio.",
+     "en": "The one o'clock shift even feels short. The three o'clock one doesn't, because your arm has fallen asleep before you have, and to keep your mind off it you count the turns, and when you get tired of the turns you count the cans again by flashlight, and there are still twenty-six. At ten past three you let go of the crank and sit down on the floor, with your back against the far wall, to listen to everything go quiet.",
+     "es_voz": "El turno de la una se te hace hasta corto. El de las tres ya no, porque el brazo se te ha dormido antes que tú, y para no pensar en él vas contando las vueltas, y cuando te cansas de las vueltas cuentas otra vez las latas a la luz de la linterna, que siguen siendo veintiséis. A las tres y diez sueltas la manivela y te sientas en el suelo, con la espalda contra la pared del fondo, a escuchar cómo se queda todo en silencio.",
+     "en_voz": "The one o'clock shift even feels short. The three o'clock one doesn't, because your arm has fallen asleep before you have, and to keep your mind off it you count the turns, and when you get tired of the turns you count the cans again by flashlight, and there are still twenty-six. At ten past three you let go of the crank and sit down on the floor, with your back against the far wall, to listen to everything go quiet.",
+     "pausa": 3.4
+    },
+    {
+     "n": 21,
+     "marca": "p5",
+     "es": "Y en ese silencio suenan tres golpes. No han sonado en la escotilla ni en el tubo del aire. Los has notado en la espalda.",
+     "en": "And in that quiet there are three knocks. They didn't come from the hatch, or from the air pipe. You felt them in your back.",
+     "es_voz": "Y en ese silencio suenan tres golpes. No han sonado en la escotilla ni en el tubo del aire. Los has notado en la espalda.",
+     "en_voz": "And in that quiet there are three knocks. They didn't come from the hatch, or from the air pipe. You felt them in your back."
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 2: Detrás solo hay tierra",
+    "en": "Day 2: Nothing But Dirt"
+   },
+   "entrada": 2.3,
+   "salida": 1.0,
+   "frases": [
+    {
+     "n": 22,
+     "marca": "p0",
+     "es": "Te levantas tan rápido que te das con el estante en la cabeza. Esa es la pared del fondo, la que mira hacia la valla, y sabes muy bien lo que hay detrás porque lo sacaste tú con una pala: tierra, piedras y una raíz tan gorda que tuviste que dejarla donde estaba. Ahí no cabe nadie. Pones la mano abierta sobre los bloques de cemento, y los encuentras fríos y quietos, como tienen que estar.",
+     "en": "You get up so fast that you hit your head on the shelf. That's the back wall, the one that faces the fence, and you know very well what's behind it because you took it out yourself with a shovel: dirt, rocks, and a root so thick you had to leave it where it was. Nobody fits in there. You put your open hand on the concrete blocks, and you find them cold and still, the way they're supposed to be.",
+     "es_voz": "Te levantas tan rápido que te das con el estante en la cabeza. Esa es la pared del fondo, la que mira hacia la valla, y sabes muy bien lo que hay detrás porque lo sacaste tú con una pala: tierra, piedras y una raíz tan gorda que tuviste que dejarla donde estaba. Ahí no cabe nadie. Pones la mano abierta sobre los bloques de cemento, y los encuentras fríos y quietos, como tienen que estar.",
+     "en_voz": "You get up so fast that you hit your head on the shelf. That's the back wall, the one that faces the fence, and you know very well what's behind it because you took it out yourself with a shovel: dirt, rocks, and a root so thick you had to leave it where it was. Nobody fits in there. You put your open hand on the concrete blocks, and you find them cold and still, the way they're supposed to be."
+    },
+    {
+     "n": 23,
+     "marca": "p1",
+     "es": "En treinta años de piloto aprendiste que los ruidos raros se revisan por orden, empezando por el más aburrido. Podría ser una tubería que se enfría, así que revisas la única que tienes, que es la del aire, y no dice nada. Podría ser un topo, aunque los topos no suelen llamar antes de entrar. O podría ser la tierra, que se está acomodando después de la sacudida, y esa explicación te gusta mucho porque te permite volver a la cama.",
+     "en": "In thirty years as a pilot you learned that strange noises get checked in order, starting with the most boring one. It could be a pipe cooling down, so you check the only one you have, which is the air pipe, and it has nothing to say. It could be a mole, although moles don't usually knock before they come in. Or it could be the ground settling after the shake, and you like that explanation very much, because it lets you go back to bed.",
+     "es_voz": "En treinta años de piloto aprendiste que los ruidos raros se revisan por orden, empezando por el más aburrido. Podría ser una tubería que se enfría, así que revisas la única que tienes, que es la del aire, y no dice nada. Podría ser un topo, aunque los topos no suelen llamar antes de entrar. O podría ser la tierra, que se está acomodando después de la sacudida, y esa explicación te gusta mucho porque te permite volver a la cama.",
+     "en_voz": "In thirty years as a pilot you learned that strange noises get checked in order, starting with the most boring one. It could be a pipe cooling down, so you check the only one you have, which is the air pipe, and it has nothing to say. It could be a mole, although moles don't usually knock before they come in. Or it could be the ground settling after the shake, and you like that explanation very much, because it lets you go back to bed."
+    },
+    {
+     "n": 24,
+     "marca": "p2",
+     "es": "Lo que no te deja dormir es que fueran tres. Una tubería hace un ruido, o hace cuarenta, pero no hace tres iguales, con el mismo espacio entre uno y otro, para luego quedarse callada como si le tocara a otro hablar. Y eso es lo que te pareció, por mucho que le des vueltas a la almohada: que alguien había llamado y estaba esperando.",
+     "en": "What won't let you sleep is that there were three. A pipe makes one noise, or it makes forty, but it doesn't make three identical ones, with the same gap between them, and then go quiet as if it were somebody else's turn to talk. And that's what it felt like, however much you turn the pillow over: that somebody had knocked and was waiting.",
+     "es_voz": "Lo que no te deja dormir es que fueran tres. Una tubería hace un ruido, o hace cuarenta, pero no hace tres iguales, con el mismo espacio entre uno y otro, para luego quedarse callada como si le tocara a otro hablar. Y eso es lo que te pareció, por mucho que le des vueltas a la almohada: que alguien había llamado y estaba esperando.",
+     "en_voz": "What won't let you sleep is that there were three. A pipe makes one noise, or it makes forty, but it doesn't make three identical ones, with the same gap between them, and then go quiet as if it were somebody else's turn to talk. And that's what it felt like, however much you turn the pillow over: that somebody had knocked and was waiting."
+    },
+    {
+     "n": 25,
+     "marca": "p3",
+     "es": "Por la mañana buscas el cucharón de la sopa, te arrodillas delante de la pared y das tres golpes, procurando que suenen educados. Esperas un poco y no pasa nada. Te sientes bastante ridículo, un señor de sesenta y seis años en calcetines llamando a una pared, y ya te estás levantando con una mano en la rodilla cuando te contestan. Son tres, igual que anoche.",
+     "en": "In the morning you find the soup ladle, kneel down in front of the wall and knock three times, trying to make it sound polite. You wait a little and nothing happens. You feel fairly ridiculous, a man of sixty-six in his socks knocking on a wall, and you're already getting up with one hand on your knee when somebody answers. It's three, the same as last night.",
+     "es_voz": "Por la mañana buscas el cucharón de la sopa, te arrodillas delante de la pared y das tres golpes, procurando que suenen educados. Esperas un poco y no pasa nada. Te sientes bastante ridículo, un señor de sesenta y seis años en calcetines llamando a una pared, y ya te estás levantando con una mano en la rodilla cuando te contestan. Son tres, igual que anoche.",
+     "en_voz": "In the morning you find the soup ladle, kneel down in front of the wall and knock three times, trying to make it sound polite. You wait a little and nothing happens. You feel fairly ridiculous, a man of sixty-six in his socks knocking on a wall, and you're already getting up with one hand on your knee when somebody answers. It's three, the same as last night.",
+     "pausa": 1.9
+    },
+    {
+     "n": 26,
+     "marca": "p4",
+     "es": "Te quedas con el cucharón en el aire. Pegas la boca al cemento y gritas hola, y lo que vuelve es un murmullo que podría ser una voz y podría ser tu propia sangre en el oído. Entonces pruebas a dar dos golpes, y te devuelven dos. Das cuatro, y te devuelven cuatro. Sea lo que sea, sabe contar, y está ahí mismo, a la altura de tu pecho, metido en una tierra en la que tú no conseguiste ni cortar una raíz.",
+     "en": "You stay there with the ladle in the air. You put your mouth to the concrete and shout hello, and what comes back is a murmur that could be a voice and could be your own blood in your ear. So you try two knocks, and you get two back. You try four, and you get four back. Whatever it is, it can count, and it's right there, level with your chest, inside a piece of ground where you couldn't even manage to cut through a root.",
+     "es_voz": "Te quedas con el cucharón en el aire. Pegas la boca al cemento y gritas hola, y lo que vuelve es un murmullo que podría ser una voz y podría ser tu propia sangre en el oído. Entonces pruebas a dar dos golpes, y te devuelven dos. Das cuatro, y te devuelven cuatro. Sea lo que sea, sabe contar, y está ahí mismo, a la altura de tu pecho, metido en una tierra en la que tú no conseguiste ni cortar una raíz.",
+     "en_voz": "You stay there with the ladle in the air. You put your mouth to the concrete and shout hello, and what comes back is a murmur that could be a voice and could be your own blood in your ear. So you try two knocks, and you get two back. You try four, and you get four back. Whatever it is, it can count, and it's right there, level with your chest, inside a piece of ground where you couldn't even manage to cut through a root.",
+     "pausa": 0.8
+    },
+    {
+     "n": 27,
+     "marca": "p5",
+     "es": "Te vuelves hacia el estante, donde las latas esperan noticias. «Señores pasajeros», les dices en voz baja, «parece que tenemos compañía». Y das un paso atrás para pensar qué se hace en un caso así, porque en el manual no viene, y al pisar se te queda frío el pie. Bajas la linterna. Estás de pie en medio de un charco.",
+     "en": "You turn to the shelf, where the cans are waiting for news. \"Ladies and gentlemen,\" you tell them quietly, \"it looks like we have company.\" And you take a step back to think about what one does in a case like this, because it isn't in the manual, and when you put your foot down it goes cold. You lower the flashlight. You're standing in the middle of a puddle.",
+     "es_voz": "Te vuelves hacia el estante, donde las latas esperan noticias. Señores pasajeros, les dices en voz baja, parece que tenemos compañía. Y das un paso atrás para pensar qué se hace en un caso así, porque en el manual no viene, y al pisar se te queda frío el pie. Bajas la linterna. Estás de pie en medio de un charco.",
+     "en_voz": "You turn to the shelf, where the cans are waiting for news. \"Ladies and gentlemen,\" you tell them quietly, \"it looks like we have company.\" And you take a step back to think about what one does in a case like this, because it isn't in the manual, and when you put your foot down it goes cold. You lower the flashlight. You're standing in the middle of a puddle."
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 2: El charco",
+    "en": "Day 2: The Puddle"
+   },
+   "entrada": 2.3,
+   "salida": 1.0,
+   "frases": [
+    {
+     "n": 28,
+     "marca": "p0",
+     "es": "El charco sale de debajo de la cama, y debajo de la cama están los dos bidones de agua, que los pusiste ahí para que no estorbaran. Había treinta litros en cada uno, y a cuatro litros por día te daban para las dos semanas con un poco de margen. El de la izquierda está bien. Al de la derecha se le abrió con la sacudida una raja de arriba abajo, fina como un pelo, y lleva desde ayer vaciándose sin hacer el menor ruido.",
+     "en": "The puddle is coming from under the bed, and under the bed are the two jugs of water, which you put there so they'd be out of the way. There were thirty liters in each, and at four liters a day that would get you through the two weeks with a little to spare. The one on the left is fine. The one on the right got a crack from top to bottom in the shake, as thin as a hair, and it's been emptying itself since yesterday without making the slightest sound.",
+     "es_voz": "El charco sale de debajo de la cama, y debajo de la cama están los dos bidones de agua, que los pusiste ahí para que no estorbaran. Había treinta litros en cada uno, y a cuatro litros por día te daban para las dos semanas con un poco de margen. El de la izquierda está bien. Al de la derecha se le abrió con la sacudida una raja de arriba abajo, fina como un pelo, y lleva desde ayer vaciándose sin hacer el menor ruido.",
+     "en_voz": "The puddle is coming from under the bed, and under the bed are the two jugs of water, which you put there so they'd be out of the way. There were thirty liters in each, and at four liters a day that would get you through the two weeks with a little to spare. The one on the left is fine. The one on the right got a crack from top to bottom in the shake, as thin as a hair, and it's been emptying itself since yesterday without making the slightest sound."
+    },
+    {
+     "n": 29,
+     "marca": "p1",
+     "es": "Lo acuestas con la raja hacia arriba para salvar lo que quede, que son dos dedos, y recoges el resto con la camisa y la vas escurriendo dentro del cubo. Sale un agua gris, llena de arena, que servirá para lavarse y para nada más. Luego haces la cuenta en la pared, la repites por si la primera vez la hiciste mal, y las dos veces te sale lo mismo. Tienes agua para una semana, y la regla de al lado de la puerta pide dos.",
+     "en": "You lay it down with the crack facing up to save what's left, which is two fingers' worth, and you mop up the rest with your shirt and wring it out into the bucket. What comes out is gray and full of sand, and it'll do for washing and nothing else. Then you do the math on the wall, and do it again in case you got it wrong the first time, and it comes out the same both times. You have water for one week, and the rule next to the door is asking for two.",
+     "es_voz": "Lo acuestas con la raja hacia arriba para salvar lo que quede, que son dos dedos, y recoges el resto con la camisa y la vas escurriendo dentro del cubo. Sale un agua gris, llena de arena, que servirá para lavarse y para nada más. Luego haces la cuenta en la pared, la repites por si la primera vez la hiciste mal, y las dos veces te sale lo mismo. Tienes agua para una semana, y la regla de al lado de la puerta pide dos.",
+     "en_voz": "You lay it down with the crack facing up to save what's left, which is two fingers' worth, and you mop up the rest with your shirt and wring it out into the bucket. What comes out is gray and full of sand, and it'll do for washing and nothing else. Then you do the math on the wall, and do it again in case you got it wrong the first time, and it comes out the same both times. You have water for one week, and the rule next to the door is asking for two."
+    },
+    {
+     "n": 30,
+     "marca": "p2",
+     "es": "Te pasas la mañana girando la manivela y pensando en agua, que es la mejor manera que existe de tener sed. La lluvia no te sirve, porque bajaría cargada de ese polvo. Lo que quede en las tuberías de la casa se habrá ido por alguna grieta. Y de pronto, a media vuelta, te acuerdas del garaje, y de lo que hay en el garaje junto a la bicicleta que nunca usas, que es el calentador, una cosa blanca y panzuda que lleva veinte años en su rincón, bien cerrada y con ciento cincuenta litros dentro. Es la misma agua que salía ayer de la llave de la cocina, y a esa no le ha podido caer nada encima.",
+     "en": "You spend the morning turning the crank and thinking about water, which is the best way there is to get thirsty. Rain is no good to you, because it would come down loaded with that dust. Whatever was left in the pipes of the house will have run out through some crack. And suddenly, halfway through a turn, you remember the garage, and what's in the garage next to the bicycle you never use, which is the water heater, a white potbellied thing that has spent twenty years in its corner, sealed tight and with a hundred and fifty liters inside. It's the same water that was coming out of the kitchen tap yesterday, and nothing can have fallen into that.",
+     "es_voz": "Te pasas la mañana girando la manivela y pensando en agua, que es la mejor manera que existe de tener sed. La lluvia no te sirve, porque bajaría cargada de ese polvo. Lo que quede en las tuberías de la casa se habrá ido por alguna grieta. Y de pronto, a media vuelta, te acuerdas del garaje, y de lo que hay en el garaje junto a la bicicleta que nunca usas, que es el calentador, una cosa blanca y panzuda que lleva veinte años en su rincón, bien cerrada y con ciento cincuenta litros dentro. Es la misma agua que salía ayer de la llave de la cocina, y a esa no le ha podido caer nada encima.",
+     "en_voz": "You spend the morning turning the crank and thinking about water, which is the best way there is to get thirsty. Rain is no good to you, because it would come down loaded with that dust. Whatever was left in the pipes of the house will have run out through some crack. And suddenly, halfway through a turn, you remember the garage, and what's in the garage next to the bicycle you never use, which is the water heater, a white potbellied thing that has spent twenty years in its corner, sealed tight and with a hundred and fifty liters inside. It's the same water that was coming out of the kitchen tap yesterday, and nothing can have fallen into that."
+    },
+    {
+     "n": 31,
+     "marca": "p3",
+     "es": "Además lo tienes todo a favor. El garaje está a cinco pasos de la escotilla, y la manguera de regar cuelga en la puerta. Si enganchas una punta en la llave de abajo del calentador y dejas caer la otra por la escotilla, el agua bajará sola. Cinco pasos se dan en un momento, piensas, y ya tienes las dos manos en la rueda de la puerta cuando levantas la vista y te encuentras con tu propia letra.",
+     "en": "And you've got everything in your favor. The garage is five steps from the hatch, and the garden hose is hanging on its door. If you hook one end to the valve at the bottom of the heater and drop the other down the hatch, the water will come down on its own. Five steps take no time at all, you think, and you already have both hands on the wheel of the door when you look up and run into your own handwriting.",
+     "es_voz": "Además lo tienes todo a favor. El garaje está a cinco pasos de la escotilla, y la manguera de regar cuelga en la puerta. Si enganchas una punta en la llave de abajo del calentador y dejas caer la otra por la escotilla, el agua bajará sola. Cinco pasos se dan en un momento, piensas, y ya tienes las dos manos en la rueda de la puerta cuando levantas la vista y te encuentras con tu propia letra.",
+     "en_voz": "And you've got everything in your favor. The garage is five steps from the hatch, and the garden hose is hanging on its door. If you hook one end to the valve at the bottom of the heater and drop the other down the hatch, the water will come down on its own. Five steps take no time at all, you think, and you already have both hands on the wheel of the door when you look up and run into your own handwriting."
+    },
+    {
+     "n": 32,
+     "marca": "p4",
+     "es": "Son las cinco de la tarde del segundo día, y desde la explosión han pasado treinta y tres horas. La pared dice que cuando pasen cuarenta y nueve quedará la centésima parte del peligro, y que ahora mismo queda bastante más. Así que faltan dieciséis horas. Has esperado casi tanto metido en un avión, por culpa de la nieve, con doscientas personas detrás preguntándote cada diez minutos si ya se podía salir, y lo que hacías entonces es lo que haces ahora. Sueltas la rueda, te sientas, te colocas la gorra y anuncias a las latas que el embarque será mañana a las nueve y cuarto.",
+     "en": "It's five in the afternoon on the second day, and thirty-three hours have gone by since the explosion. The wall says that after forty-nine there'll be a hundredth of the danger left, and that right now there's quite a bit more than that. So there are sixteen hours to go. You've waited nearly that long sitting in a plane, because of snow, with two hundred people behind you asking every ten minutes if they could get off yet, and what you did then is what you do now. You let go of the wheel, you sit down, you straighten your cap, and you announce to the cans that boarding will be tomorrow at a quarter past nine.",
+     "es_voz": "Son las cinco de la tarde del segundo día, y desde la explosión han pasado treinta y tres horas. La pared dice que cuando pasen cuarenta y nueve quedará la centésima parte del peligro, y que ahora mismo queda bastante más. Así que faltan dieciséis horas. Has esperado casi tanto metido en un avión, por culpa de la nieve, con doscientas personas detrás preguntándote cada diez minutos si ya se podía salir, y lo que hacías entonces es lo que haces ahora. Sueltas la rueda, te sientas, te colocas la gorra y anuncias a las latas que el embarque será mañana a las nueve y cuarto.",
+     "en_voz": "It's five in the afternoon on the second day, and thirty-three hours have gone by since the explosion. The wall says that after forty-nine there'll be a hundredth of the danger left, and that right now there's quite a bit more than that. So there are sixteen hours to go. You've waited nearly that long sitting in a plane, because of snow, with two hundred people behind you asking every ten minutes if they could get off yet, and what you did then is what you do now. You let go of the wheel, you sit down, you straighten your cap, and you announce to the cans that boarding will be tomorrow at a quarter past nine.",
+     "pausa": 0.8
+    },
+    {
+     "n": 33,
+     "marca": "p5",
+     "es": "Esa noche, a las tres y diez, vuelven los tres golpes. Les contestas con otros tres, y luego te quedas un rato con la oreja en la pared, sin saber qué más decir con un cucharón. Al otro lado tampoco se oye nada, pero no es el silencio de cuando no hay nadie. Quien sea está haciendo lo mismo que tú, con la oreja pegada, esperando algo que no le has dicho.",
+     "en": "That night, at ten past three, the three knocks come back. You answer with another three, and then you stay a while with your ear to the wall, not knowing what else to say with a ladle. You can't hear anything on the other side either, but it isn't the silence of nobody being there. Whoever it is is doing the same as you, with an ear pressed to the wall, waiting for something you haven't told them.",
+     "es_voz": "Esa noche, a las tres y diez, vuelven los tres golpes. Les contestas con otros tres, y luego te quedas un rato con la oreja en la pared, sin saber qué más decir con un cucharón. Al otro lado tampoco se oye nada, pero no es el silencio de cuando no hay nadie. Quien sea está haciendo lo mismo que tú, con la oreja pegada, esperando algo que no le has dicho.",
+     "en_voz": "That night, at ten past three, the three knocks come back. You answer with another three, and then you stay a while with your ear to the wall, not knowing what else to say with a ladle. You can't hear anything on the other side either, but it isn't the silence of nobody being there. Whoever it is is doing the same as you, with an ear pressed to the wall, waiting for something you haven't told them."
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 3: Cuatro minutos",
+    "en": "Day 3: Four Minutes"
+   },
+   "entrada": 2.3,
+   "salida": 1.0,
+   "frases": [
+    {
+     "n": 34,
+     "marca": "p0",
+     "es": "Te vistes para salir igual que te vestiste durante treinta años, con el uniforme completo, y tiene su lógica, porque es la única ropa que bajaste que se abrocha hasta el cuello. Te metes los pantalones por dentro de los calcetines, te pones los guantes de cavar, te atas una toalla húmeda sobre la nariz y te encajas la gorra. Lo has ensayado siete veces alrededor de la mesa, y te sale en cuatro minutos: uno para llegar, dos para poner la manguera y uno para volver.",
+     "en": "You get dressed to go out the way you got dressed for thirty years, in full uniform, and there's some logic to it, because it's the only thing you brought down that buttons all the way up to the neck. You tuck your trousers into your socks, put on the digging gloves, tie a damp towel over your nose and pull your cap down tight. You've rehearsed it seven times around the table, and it takes you four minutes: one to get there, two to hook up the hose and one to get back.",
+     "es_voz": "Te vistes para salir igual que te vestiste durante treinta años, con el uniforme completo, y tiene su lógica, porque es la única ropa que bajaste que se abrocha hasta el cuello. Te metes los pantalones por dentro de los calcetines, te pones los guantes de cavar, te atas una toalla húmeda sobre la nariz y te encajas la gorra. Lo has ensayado siete veces alrededor de la mesa, y te sale en cuatro minutos: uno para llegar, dos para poner la manguera y uno para volver.",
+     "en_voz": "You get dressed to go out the way you got dressed for thirty years, in full uniform, and there's some logic to it, because it's the only thing you brought down that buttons all the way up to the neck. You tuck your trousers into your socks, put on the digging gloves, tie a damp towel over your nose and pull your cap down tight. You've rehearsed it seven times around the table, and it takes you four minutes: one to get there, two to hook up the hose and one to get back."
+    },
+    {
+     "n": 35,
+     "marca": "p1",
+     "es": "A las nueve y cuarto abres. Lo primero que te sorprende es la luz, y lo segundo es que esté todo ahí, cubierto de una ceniza muy clara, como si alguien se hubiera ido de vacaciones y le hubiera puesto una sábana a la calle entera. No se oye ni un pájaro. A tu casa le faltan los cristales, pero está de pie. El garaje también está de pie, aunque de una manera que no te gusta nada, inclinado hacia el jardín, como el que se arrima para oír lo que hablan los demás.",
+     "en": "At a quarter past nine you open up. The first thing that surprises you is the light, and the second is that everything is still there, covered in very pale ash, as if somebody had gone on vacation and thrown a sheet over the whole street. You can't hear a single bird. Your house has no glass left in it, but it's standing. The garage is standing too, although in a way you don't like at all, leaning toward the garden, like someone edging closer to hear what other people are saying.",
+     "es_voz": "A las nueve y cuarto abres. Lo primero que te sorprende es la luz, y lo segundo es que esté todo ahí, cubierto de una ceniza muy clara, como si alguien se hubiera ido de vacaciones y le hubiera puesto una sábana a la calle entera. No se oye ni un pájaro. A tu casa le faltan los cristales, pero está de pie. El garaje también está de pie, aunque de una manera que no te gusta nada, inclinado hacia el jardín, como el que se arrima para oír lo que hablan los demás.",
+     "en_voz": "At a quarter past nine you open up. The first thing that surprises you is the light, and the second is that everything is still there, covered in very pale ash, as if somebody had gone on vacation and thrown a sheet over the whole street. You can't hear a single bird. Your house has no glass left in it, but it's standing. The garage is standing too, although in a way you don't like at all, leaning toward the garden, like someone edging closer to hear what other people are saying.",
+     "pausa": 0.7
+    },
+    {
+     "n": 36,
+     "marca": "p2",
+     "es": "Entras de lado, procurando no tocar las paredes. Enganchas la manguera a la primera, abres la llave y sientes cómo se va poniendo gorda en tu mano, y la llevas hasta la escotilla con pasos largos y altos, como un señor que cruza un arroyo, para no levantar el polvo. Van dos minutos y medio, y te sobra tiempo. Y entonces haces lo único que no habías ensayado, que es pararte.",
+     "en": "You go in sideways, trying not to touch the walls. You get the hose on at the first try, open the valve and feel it going fat in your hand, and you carry it to the hatch in long, high steps, like a gentleman crossing a stream, so as not to stir up the dust. That's two and a half minutes, and you've got time to spare. And then you do the one thing you hadn't rehearsed, which is stop.",
+     "es_voz": "Entras de lado, procurando no tocar las paredes. Enganchas la manguera a la primera, abres la llave y sientes cómo se va poniendo gorda en tu mano, y la llevas hasta la escotilla con pasos largos y altos, como un señor que cruza un arroyo, para no levantar el polvo. Van dos minutos y medio, y te sobra tiempo. Y entonces haces lo único que no habías ensayado, que es pararte.",
+     "en_voz": "You go in sideways, trying not to touch the walls. You get the hose on at the first try, open the valve and feel it going fat in your hand, and you carry it to the hatch in long, high steps, like a gentleman crossing a stream, so as not to stir up the dust. That's two and a half minutes, and you've got time to spare. And then you do the one thing you hadn't rehearsed, which is stop."
+    },
+    {
+     "n": 37,
+     "marca": "p3",
+     "es": "Por la ventana de la cocina se ve la mesa, se ve la taza, y se ve la tostadora con las dos rebanadas del martes todavía asomadas. Están en su punto. Te quedas mirándolas como si fueran de otra persona, de alguien que esa mañana pensaba ponerles mantequilla.",
+     "en": "Through the kitchen window you can see the table, you can see the cup, and you can see the toaster with Tuesday's two slices still sticking out of it. They're done just right. You stand there looking at them as if they belonged to somebody else, somebody who was planning to put butter on them that morning.",
+     "es_voz": "Por la ventana de la cocina se ve la mesa, se ve la taza, y se ve la tostadora con las dos rebanadas del martes todavía asomadas. Están en su punto. Te quedas mirándolas como si fueran de otra persona, de alguien que esa mañana pensaba ponerles mantequilla.",
+     "en_voz": "Through the kitchen window you can see the table, you can see the cup, and you can see the toaster with Tuesday's two slices still sticking out of it. They're done just right. You stand there looking at them as if they belonged to somebody else, somebody who was planning to put butter on them that morning."
+    },
+    {
+     "n": 38,
+     "marca": "p4",
+     "es": "Cuando consigues apartar la vista miras hacia la valla, por costumbre, y no hay ningún sombrero. Lo que hay es un tubo de metal en el que no te habías fijado nunca, con la punta doblada como el mango de un bastón, aplastado contra el suelo por una rama enorme. Te da tiempo a pensar que se parece mucho al tuyo. Pero ya van tres minutos y cuarenta, y te metes dentro.",
+     "en": "When you manage to look away, you glance at the fence, out of habit, and there's no hat. What there is is a metal pipe you'd never noticed before, with its end bent over like the handle of a cane, crushed against the ground by an enormous branch. You have time to think that it looks a lot like yours. But that's three minutes and forty seconds, and you get inside.",
+     "es_voz": "Cuando consigues apartar la vista miras hacia la valla, por costumbre, y no hay ningún sombrero. Lo que hay es un tubo de metal en el que no te habías fijado nunca, con la punta doblada como el mango de un bastón, aplastado contra el suelo por una rama enorme. Te da tiempo a pensar que se parece mucho al tuyo. Pero ya van tres minutos y cuarenta, y te metes dentro.",
+     "en_voz": "When you manage to look away, you glance at the fence, out of habit, and there's no hat. What there is is a metal pipe you'd never noticed before, with its end bent over like the handle of a cane, crushed against the ground by an enormous branch. You have time to think that it looks a lot like yours. But that's three minutes and forty seconds, and you get inside.",
+     "pausa": 1.2
+    },
+    {
+     "n": 39,
+     "marca": "p5",
+     "es": "Abajo el agua sale a chorros y hay que correr. Llenas el bidón bueno, llenas el roto acostado de lado, llenas la olla, el termo, las cuatro latas vacías y un florero que no tienes ni idea de por qué bajaste. El uniforme lo sacas hecho una bola por la escotilla, con todo el polvo que traiga, menos la gorra, que la lavas con medio litro entero aunque sea un disparate. Echas también la manguera, tiras de la puerta, y cuando estás dando la segunda vuelta a la rueda oyes un crujido muy largo, de madera cansada. Lo que viene después es el garaje, que se cae completo encima de tu puerta, con un golpe que te deja sentado en el suelo.",
+     "en": "Down below the water is gushing out and you have to be quick. You fill the good jug, you fill the cracked one lying on its side, you fill the pot, the thermos, the four empty cans and a flower vase you have no idea why you brought down. You roll the uniform into a ball and throw it out through the hatch with whatever dust is on it, except for the cap, which you wash with a whole half liter even though it's madness. You throw the hose out too, pull the door shut, and as you're giving the wheel its second turn you hear a very long creak, of tired wood. What comes next is the garage, which falls in one piece on top of your door, with a crash that leaves you sitting on the floor.",
+     "es_voz": "Abajo el agua sale a chorros y hay que correr. Llenas el bidón bueno, llenas el roto acostado de lado, llenas la olla, el termo, las cuatro latas vacías y un florero que no tienes ni idea de por qué bajaste. El uniforme lo sacas hecho una bola por la escotilla, con todo el polvo que traiga, menos la gorra, que la lavas con medio litro entero aunque sea un disparate. Echas también la manguera, tiras de la puerta, y cuando estás dando la segunda vuelta a la rueda oyes un crujido muy largo, de madera cansada. Lo que viene después es el garaje, que se cae completo encima de tu puerta, con un golpe que te deja sentado en el suelo.",
+     "en_voz": "Down below the water is gushing out and you have to be quick. You fill the good jug, you fill the cracked one lying on its side, you fill the pot, the thermos, the four empty cans and a flower vase you have no idea why you brought down. You roll the uniform into a ball and throw it out through the hatch with whatever dust is on it, except for the cap, which you wash with a whole half liter even though it's madness. You throw the hose out too, pull the door shut, and as you're giving the wheel its second turn you hear a very long creak, of tired wood. What comes next is the garage, which falls in one piece on top of your door, with a crash that leaves you sitting on the floor."
+    },
+    {
+     "n": 40,
+     "marca": "p6",
+     "es": "Esperas a que termine de caer polvo del techo. Subes dos peldaños, giras la rueda y empujas la escotilla con la mano. Luego la empujas con el hombro, y al final te tumbas en la escalera y la empujas con los dos pies. No se mueve ni lo que mide una uña.",
+     "en": "You wait until dust stops falling from the ceiling. You climb two rungs, turn the wheel and push the hatch with your hand. Then you push it with your shoulder, and in the end you lie back on the ladder and push it with both feet. It doesn't move the width of a fingernail.",
+     "es_voz": "Esperas a que termine de caer polvo del techo. Subes dos peldaños, giras la rueda y empujas la escotilla con la mano. Luego la empujas con el hombro, y al final te tumbas en la escalera y la empujas con los dos pies. No se mueve ni lo que mide una uña.",
+     "en_voz": "You wait until dust stops falling from the ceiling. You climb two rungs, turn the wheel and push the hatch with your hand. Then you push it with your shoulder, and in the end you lie back on the ladder and push it with both feet. It doesn't move the width of a fingernail."
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 4: La puerta",
+    "en": "Day 4: The Door"
+   },
+   "entrada": 2.3,
+   "salida": 1.0,
+   "frases": [
+    {
+     "n": 41,
+     "marca": "p0",
+     "es": "Las puertas de los aviones que pilotabas, para abrirse, primero tenían que moverse hacia dentro. Lo explicaste mil veces a pasajeros nerviosos: se hacían así para que el propio aire las mantuviera cerradas y nadie pudiera abrirlas por error. La tuya se abre hacia fuera, porque el día que la pusiste te pareció más cómodo para la rodilla, y ahora tiene encima un tejado, dos paredes y una bicicleta.",
+     "en": "The doors on the planes you flew had to move inward before they could open. You explained it a thousand times to nervous passengers: they were made that way so the air itself would keep them shut and nobody could open them by mistake. Yours opens outward, because the day you put it in that seemed easier on the knee, and now it has a roof, two walls and a bicycle on top of it.",
+     "es_voz": "Las puertas de los aviones que pilotabas, para abrirse, primero tenían que moverse hacia dentro. Lo explicaste mil veces a pasajeros nerviosos: se hacían así para que el propio aire las mantuviera cerradas y nadie pudiera abrirlas por error. La tuya se abre hacia fuera, porque el día que la pusiste te pareció más cómodo para la rodilla, y ahora tiene encima un tejado, dos paredes y una bicicleta.",
+     "en_voz": "The doors on the planes you flew had to move inward before they could open. You explained it a thousand times to nervous passengers: they were made that way so the air itself would keep them shut and nobody could open them by mistake. Yours opens outward, because the day you put it in that seemed easier on the knee, and now it has a roof, two walls and a bicycle on top of it."
+    },
+    {
+     "n": 42,
+     "marca": "p1",
+     "es": "Te pasas la mañana discutiendo con ella. Metes una barra de hierro por la rendija y te cuelgas del otro extremo con todo tu peso, y a la hora de comer has conseguido doblar la barra y levantar la puerta un dedo. Por ese dedo entra un rayo de sol con miles de motas de polvo bailando dentro, que en cualquier otro momento te habría parecido precioso, y del susto la dejas caer otra vez.",
+     "en": "You spend the morning arguing with it. You work an iron bar into the gap and hang from the other end with your whole weight, and by lunchtime you've managed to bend the bar and lift the door by one finger. Through that finger comes a ray of sunlight with thousands of specks of dust dancing in it, which at any other time you would have found lovely, and it scares you so much that you let the door drop again.",
+     "es_voz": "Te pasas la mañana discutiendo con ella. Metes una barra de hierro por la rendija y te cuelgas del otro extremo con todo tu peso, y a la hora de comer has conseguido doblar la barra y levantar la puerta un dedo. Por ese dedo entra un rayo de sol con miles de motas de polvo bailando dentro, que en cualquier otro momento te habría parecido precioso, y del susto la dejas caer otra vez.",
+     "en_voz": "You spend the morning arguing with it. You work an iron bar into the gap and hang from the other end with your whole weight, and by lunchtime you've managed to bend the bar and lift the door by one finger. Through that finger comes a ray of sunlight with thousands of specks of dust dancing in it, which at any other time you would have found lovely, and it scares you so much that you let the door drop again."
+    },
+    {
+     "n": 43,
+     "marca": "p2",
+     "es": "Queda la otra salida. Todos los manuales dicen que un refugio tiene que tener dos, y tú, que eres un hombre de manuales, empezaste la segunda en octubre. Es un túnel estrecho que sale del rincón de las herramientas y sube en diagonal hacia los rosales. Apartas la tabla que lo tapa, te metes con la linterna entre los dientes, y a los tres metros te encuentras con una pared de tierra, con tu pala apoyada y con un papelito clavado en el mango. Es tu letra otra vez, y dice «seguir en primavera».",
+     "en": "There's still the other way out. Every manual says a shelter has to have two, and you, being a man of manuals, started the second one in October. It's a narrow tunnel that leaves from the corner with the tools and climbs at an angle toward the rose bushes. You move the board that covers it, crawl in with the flashlight between your teeth, and three meters along you come up against a wall of dirt, with your shovel leaning on it and a scrap of paper stuck to the handle. It's your handwriting again, and it says \"finish in spring.\"",
+     "es_voz": "Queda la otra salida. Todos los manuales dicen que un refugio tiene que tener dos, y tú, que eres un hombre de manuales, empezaste la segunda en octubre. Es un túnel estrecho que sale del rincón de las herramientas y sube en diagonal hacia los rosales. Apartas la tabla que lo tapa, te metes con la linterna entre los dientes, y a los tres metros te encuentras con una pared de tierra, con tu pala apoyada y con un papelito clavado en el mango. Es tu letra otra vez, y dice seguir en primavera.",
+     "en_voz": "There's still the other way out. Every manual says a shelter has to have two, and you, being a man of manuals, started the second one in October. It's a narrow tunnel that leaves from the corner with the tools and climbs at an angle toward the rose bushes. You move the board that covers it, crawl in with the flashlight between your teeth, and three meters along you come up against a wall of dirt, with your shovel leaning on it and a scrap of paper stuck to the handle. It's your handwriting again, and it says \"finish in spring.\""
+    },
+    {
+     "n": 44,
+     "marca": "p3",
+     "es": "Hasta la hierba te faltan dos metros. Sales de espaldas, te sientas en la cama y te convences de que no hay ninguna prisa, porque arriba todavía queda polvo para diez días y aquí entra aire, hay agua y las latas alcanzan. Si un día hace falta, esos dos metros los cavas en dos días. Así que cuelgas la pala de un clavo y decides no volver a pensar en la puerta, y la verdad es que lo consigues durante casi diez minutos.",
+     "en": "You're two meters short of the grass. You back out, sit on the bed, and convince yourself that there's no hurry, because up there it'll be dusty for another ten days and down here there's air, there's water and there are enough cans. If the day comes, you'll dig those two meters in two days. So you hang the shovel on a nail and decide not to think about the door again, and to be fair you manage it for almost ten minutes.",
+     "es_voz": "Hasta la hierba te faltan dos metros. Sales de espaldas, te sientas en la cama y te convences de que no hay ninguna prisa, porque arriba todavía queda polvo para diez días y aquí entra aire, hay agua y las latas alcanzan. Si un día hace falta, esos dos metros los cavas en dos días. Así que cuelgas la pala de un clavo y decides no volver a pensar en la puerta, y la verdad es que lo consigues durante casi diez minutos.",
+     "en_voz": "You're two meters short of the grass. You back out, sit on the bed, and convince yourself that there's no hurry, because up there it'll be dusty for another ten days and down here there's air, there's water and there are enough cans. If the day comes, you'll dig those two meters in two days. So you hang the shovel on a nail and decide not to think about the door again, and to be fair you manage it for almost ten minutes."
+    },
+    {
+     "n": 45,
+     "marca": "p4",
+     "es": "Esa noche los golpes llegan antes de hora, a eso de las once. Esperas los tres de siempre y te llegan cinco. Contestas cinco, por educación, y del otro lado hay un silencio que casi parece de fastidio, y luego otra vez los mismos cinco, más despacio, como se le habla a un extranjero. Pruebas a dar uno, por cambiar, y entonces te contestan enseguida, muy contentos, con nueve.",
+     "en": "That night the knocks come early, around eleven. You wait for the usual three and you get five. You answer with five, to be polite, and from the other side there's a silence that almost sounds annoyed, and then the same five again, slower, the way people talk to a foreigner. You try giving one, just for a change, and then the answer comes right away, delighted, and it's nine.",
+     "es_voz": "Esa noche los golpes llegan antes de hora, a eso de las once. Esperas los tres de siempre y te llegan cinco. Contestas cinco, por educación, y del otro lado hay un silencio que casi parece de fastidio, y luego otra vez los mismos cinco, más despacio, como se le habla a un extranjero. Pruebas a dar uno, por cambiar, y entonces te contestan enseguida, muy contentos, con nueve.",
+     "en_voz": "That night the knocks come early, around eleven. You wait for the usual three and you get five. You answer with five, to be polite, and from the other side there's a silence that almost sounds annoyed, and then the same five again, slower, the way people talk to a foreigner. You try giving one, just for a change, and then the answer comes right away, delighted, and it's nine.",
+     "pausa": 3.6
+    },
+    {
+     "n": 46,
+     "marca": "p5",
+     "es": "Te quedas con el cucharón en la mano mirando la pared. Cinco, uno, nueve. No te está saludando. Te está diciendo números.",
+     "en": "You sit there with the ladle in your hand, looking at the wall. Five, one, nine. It isn't saying hello. It's giving you numbers.",
+     "es_voz": "Te quedas con el cucharón en la mano mirando la pared. Cinco, uno, nueve. No te está saludando. Te está diciendo números.",
+     "en_voz": "You sit there with the ladle in your hand, looking at the wall. Five, one, nine. It isn't saying hello. It's giving you numbers."
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 5: Tres en raya",
+    "en": "Day 5: Tic-Tac-Toe"
+   },
+   "entrada": 2.3,
+   "salida": 1.0,
+   "frases": [
+    {
+     "n": 47,
+     "marca": "p0",
+     "es": "Los apuntas con tiza debajo de la regla del siete, y te pasas la mañana dándoles vueltas al ritmo de la manivela. Como hora no funciona, y como fecha tampoco. Podría ser una frecuencia de radio, pero la radio lleva dos días dando solo ruido. Pruebas a cambiarlos por letras del abecedario, y te sale una palabra que no existe en ninguno de los idiomas en los que sabes pedir un café.",
+     "en": "You write them in chalk under the rule of seven, and you spend the morning going around and around them to the rhythm of the crank. It doesn't work as a time, and it doesn't work as a date either. It could be a radio frequency, but for two days the radio has given you nothing but static. You try turning them into letters of the alphabet, and you get a word that doesn't exist in any of the languages in which you know how to order a coffee.",
+     "es_voz": "Los apuntas con tiza debajo de la regla del siete, y te pasas la mañana dándoles vueltas al ritmo de la manivela. Como hora no funciona, y como fecha tampoco. Podría ser una frecuencia de radio, pero la radio lleva dos días dando solo ruido. Pruebas a cambiarlos por letras del abecedario, y te sale una palabra que no existe en ninguno de los idiomas en los que sabes pedir un café.",
+     "en_voz": "You write them in chalk under the rule of seven, and you spend the morning going around and around them to the rhythm of the crank. It doesn't work as a time, and it doesn't work as a date either. It could be a radio frequency, but for two days the radio has given you nothing but static. You try turning them into letters of the alphabet, and you get a word that doesn't exist in any of the languages in which you know how to order a coffee."
+    },
+    {
+     "n": 48,
+     "marca": "p1",
+     "es": "Y a mediodía, cuando ya estabas pensando en la comida, te acuerdas de los vuelos de noche. En medio del océano no hay nada que ver ni nada que tocar, y tú y un copiloto que se llamaba Ruiz mataban las horas jugando al gato, o al tres en raya, que cada uno le decía de una manera, sin papel y sin mirarse. Las casillas iban del uno al nueve, y cada quien decía su número en voz alta. El cinco es el centro, y no hay nadie en el mundo que no empiece por el centro. El uno es una esquina, y el nueve es la esquina contraria.",
+     "en": "And at noon, when you were already thinking about lunch, you remember the night flights. In the middle of the ocean there's nothing to see and nothing to touch, and you and a copilot called Ruiz used to kill the hours playing tic-tac-toe, with no paper and without looking at each other. The squares went from one to nine, and each of you said your number out loud. Five is the center, and there's nobody in the world who doesn't start in the center. One is a corner, and nine is the opposite corner.",
+     "es_voz": "Y a mediodía, cuando ya estabas pensando en la comida, te acuerdas de los vuelos de noche. En medio del océano no hay nada que ver ni nada que tocar, y tú y un copiloto que se llamaba Ruiz mataban las horas jugando al gato, o al tres en raya, que cada uno le decía de una manera, sin papel y sin mirarse. Las casillas iban del uno al nueve, y cada quien decía su número en voz alta. El cinco es el centro, y no hay nadie en el mundo que no empiece por el centro. El uno es una esquina, y el nueve es la esquina contraria.",
+     "en_voz": "And at noon, when you were already thinking about lunch, you remember the night flights. In the middle of the ocean there's nothing to see and nothing to touch, and you and a copilot called Ruiz used to kill the hours playing tic-tac-toe, with no paper and without looking at each other. The squares went from one to nine, and each of you said your number out loud. Five is the center, and there's nobody in the world who doesn't start in the center. One is a corner, and nine is the opposite corner.",
+     "pausa": 0.7
+    },
+    {
+     "n": 49,
+     "marca": "p2",
+     "es": "Dibujas en la pared las nueve casillas, pones sus dos equis y tu círculo, y se te escapa una carcajada que suena rarísima ahí dentro, porque llevabas cinco días sin oír ninguna. Detrás de esa pared hay alguien enterrado igual que tú, con la misma tierra encima y el mismo miedo, y lo que quiere es jugar una partida.",
+     "en": "You draw the nine squares on the wall, put in his two X's and your circle, and out comes a laugh that sounds very strange in there, because it's been five days since you heard one. Behind that wall there's somebody buried just like you, with the same dirt on top of him and the same fear, and what he wants is to play a game.",
+     "es_voz": "Dibujas en la pared las nueve casillas, pones sus dos equis y tu círculo, y se te escapa una carcajada que suena rarísima ahí dentro, porque llevabas cinco días sin oír ninguna. Detrás de esa pared hay alguien enterrado igual que tú, con la misma tierra encima y el mismo miedo, y lo que quiere es jugar una partida.",
+     "en_voz": "You draw the nine squares on the wall, put in his two X's and your circle, and out comes a laugh that sounds very strange in there, because it's been five days since you heard one. Behind that wall there's somebody buried just like you, with the same dirt on top of him and the same fear, and what he wants is to play a game."
+    },
+    {
+     "n": 50,
+     "marca": "p3",
+     "es": "Das siete golpes y te contesta con cuatro, para taparte la fila. Sabe jugar. La primera partida termina en empate y la segunda también, que es lo que pasa siempre entre dos que saben, y por eso te extraña tanto perder la tercera. Repasas la pared casilla por casilla, y descubres que ha puesto una equis encima de uno de tus círculos. Le das a los bloques con el cucharón, indignado, y de muy lejos, a través de toda esa tierra, te llega un ruido que no habías oído hasta ahora. Si tuvieras que jurarlo, jurarías que se está riendo.",
+     "en": "You knock seven times and he answers with four, to block your row. He knows how to play. The first game ends in a draw and so does the second, which is what always happens between two people who know how, and that's why it surprises you so much to lose the third. You go over the wall square by square, and you discover that he's put an X on top of one of your circles. You go at the blocks with the ladle, outraged, and from very far away, through all that dirt, comes a sound you hadn't heard until now. If you had to swear to it, you'd swear he's laughing.",
+     "es_voz": "Das siete golpes y te contesta con cuatro, para taparte la fila. Sabe jugar. La primera partida termina en empate y la segunda también, que es lo que pasa siempre entre dos que saben, y por eso te extraña tanto perder la tercera. Repasas la pared casilla por casilla, y descubres que ha puesto una equis encima de uno de tus círculos. Le das a los bloques con el cucharón, indignado, y de muy lejos, a través de toda esa tierra, te llega un ruido que no habías oído hasta ahora. Si tuvieras que jurarlo, jurarías que se está riendo.",
+     "en_voz": "You knock seven times and he answers with four, to block your row. He knows how to play. The first game ends in a draw and so does the second, which is what always happens between two people who know how, and that's why it surprises you so much to lose the third. You go over the wall square by square, and you discover that he's put an X on top of one of your circles. You go at the blocks with the ladle, outraged, and from very far away, through all that dirt, comes a sound you hadn't heard until now. If you had to swear to it, you'd swear he's laughing."
+    },
+    {
+     "n": 51,
+     "marca": "p4",
+     "es": "Juegan todo el día y buena parte de la noche. Hace trampas en una de cada cuatro, siempre cuando va perdiendo, y tú se las dejas pasar una sí y otra no, para que no se desanime. Le das a la manivela entre jugada y jugada, te comes tus dos latas sin enterarte de lo que eran, y por primera vez desde el martes te olvidas de hacer cuentas. A las tres y diez llegan los tres golpes de todas las noches, que a estas alturas ya son una manera de darse las buenas noches, y tú contestas con los tuyos.",
+     "en": "You play all day and a good part of the night. He cheats in one game out of four, always when he's losing, and you let every other one go, so he won't get discouraged. You work the crank between moves, you eat your two cans without noticing what was in them, and for the first time since Tuesday you forget to do any math. At ten past three come the three knocks of every night, which by now are a way of saying good night, and you answer with yours.",
+     "es_voz": "Juegan todo el día y buena parte de la noche. Hace trampas en una de cada cuatro, siempre cuando va perdiendo, y tú se las dejas pasar una sí y otra no, para que no se desanime. Le das a la manivela entre jugada y jugada, te comes tus dos latas sin enterarte de lo que eran, y por primera vez desde el martes te olvidas de hacer cuentas. A las tres y diez llegan los tres golpes de todas las noches, que a estas alturas ya son una manera de darse las buenas noches, y tú contestas con los tuyos.",
+     "en_voz": "You play all day and a good part of the night. He cheats in one game out of four, always when he's losing, and you let every other one go, so he won't get discouraged. You work the crank between moves, you eat your two cans without noticing what was in them, and for the first time since Tuesday you forget to do any math. At ten past three come the three knocks of every night, which by now are a way of saying good night, and you answer with yours."
+    },
+    {
+     "n": 52,
+     "marca": "p5",
+     "es": "Es al acostarte cuando te das cuenta. Por la mañana te contestaba en lo que tardabas en bajar el cucharón. Por la tarde tardaba ya lo que dura una vuelta de manivela. Y su última jugada, un seis que no le servía para nada, llegó cuando tú ya creías que se había ido a dormir. Quieres pensar que se lo estaba pensando, pero nadie se piensa tanto un seis.",
+     "en": "It's when you lie down that you realize. This morning he was answering in the time it took you to lower the ladle. By the afternoon he was taking a whole turn of the crank. And his last move, a six that did him no good at all, came when you already thought he'd gone to sleep. You'd like to believe he was thinking it over, but nobody thinks that long about a six.",
+     "es_voz": "Es al acostarte cuando te das cuenta. Por la mañana te contestaba en lo que tardabas en bajar el cucharón. Por la tarde tardaba ya lo que dura una vuelta de manivela. Y su última jugada, un seis que no le servía para nada, llegó cuando tú ya creías que se había ido a dormir. Quieres pensar que se lo estaba pensando, pero nadie se piensa tanto un seis.",
+     "en_voz": "It's when you lie down that you realize. This morning he was answering in the time it took you to lower the ladle. By the afternoon he was taking a whole turn of the crank. And his last move, a six that did him no good at all, came when you already thought he'd gone to sleep. You'd like to believe he was thinking it over, but nobody thinks that long about a six."
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 6: El sombrero",
+    "en": "Day 6: The Hat"
+   },
+   "entrada": 2.3,
+   "salida": 2.6,
+   "frases": [
+    {
+     "n": 53,
+     "marca": "p0",
+     "es": "Te despiertas con el sombrero en la cabeza, es decir, pensando en él. Lo has tenido delante todo el tiempo, como cuando uno busca los lentes con los lentes puestos. La pared del fondo mira hacia la valla, detrás de la valla vive alguien, y el jueves, cuando saliste por el agua, al otro lado de esa valla había un tubo igualito al tuyo.",
+     "en": "You wake up with the hat on your head, that is, with the hat on your mind. You've had it in front of you the whole time, like when you're looking for your glasses with your glasses on. The back wall faces the fence, behind the fence somebody lives, and on Thursday, when you went out for the water, on the other side of that fence there was a pipe exactly like yours.",
+     "es_voz": "Te despiertas con el sombrero en la cabeza, es decir, pensando en él. Lo has tenido delante todo el tiempo, como cuando uno busca los lentes con los lentes puestos. La pared del fondo mira hacia la valla, detrás de la valla vive alguien, y el jueves, cuando saliste por el agua, al otro lado de esa valla había un tubo igualito al tuyo.",
+     "en_voz": "You wake up with the hat on your head, that is, with the hat on your mind. You've had it in front of you the whole time, like when you're looking for your glasses with your glasses on. The back wall faces the fence, behind the fence somebody lives, and on Thursday, when you went out for the water, on the other side of that fence there was a pipe exactly like yours."
+    },
+    {
+     "n": 54,
+     "marca": "p1",
+     "es": "A partir de ahí empiezan a encajar cosas que nunca te habían parecido raras. El verano pasado el sombrero se pasó dos meses subiendo y bajando detrás de las tablas, y cuando le preguntaste qué hacía te dijo que una piscina, y tú ahí nunca has visto una piscina. Otro día se te cayó la pala del lado de allá, y a las siete de la mañana te la devolvió por encima de la valla una mano llena de barro hasta el codo. Y luego están todos aquellos consejos que te daba sin que se los pidieras, sobre el ángulo de la pala, sobre las tablas, sobre por dónde se iba a meter el agua. Tú creías que era un pesado, y te estaba hablando como habla el que tiene en casa el mismo problema.",
+     "en": "From there on, things start fitting together that had never struck you as odd. Last summer the hat spent two months going up and down behind the boards, and when you asked what he was doing he told you a swimming pool, and you've never seen a swimming pool over there. Another day your shovel fell on his side, and at seven in the morning it was handed back over the fence by a hand covered in mud up to the elbow. And then there's all that advice he gave you without being asked, about the angle of the shovel, about the boards, about where the water was going to get in. You thought he was a pest, and he was talking to you the way a man talks when he has the same problem at home.",
+     "es_voz": "A partir de ahí empiezan a encajar cosas que nunca te habían parecido raras. El verano pasado el sombrero se pasó dos meses subiendo y bajando detrás de las tablas, y cuando le preguntaste qué hacía te dijo que una piscina, y tú ahí nunca has visto una piscina. Otro día se te cayó la pala del lado de allá, y a las siete de la mañana te la devolvió por encima de la valla una mano llena de barro hasta el codo. Y luego están todos aquellos consejos que te daba sin que se los pidieras, sobre el ángulo de la pala, sobre las tablas, sobre por dónde se iba a meter el agua. Tú creías que era un pesado, y te estaba hablando como habla el que tiene en casa el mismo problema.",
+     "en_voz": "From there on, things start fitting together that had never struck you as odd. Last summer the hat spent two months going up and down behind the boards, and when you asked what he was doing he told you a swimming pool, and you've never seen a swimming pool over there. Another day your shovel fell on his side, and at seven in the morning it was handed back over the fence by a hand covered in mud up to the elbow. And then there's all that advice he gave you without being asked, about the angle of the shovel, about the boards, about where the water was going to get in. You thought he was a pest, and he was talking to you the way a man talks when he has the same problem at home."
+    },
+    {
+     "n": 55,
+     "marca": "p2",
+     "es": "Lo peor es lo del cemento. Cuando fuiste a la ferretería quedaban dieciocho sacos, y te los llevaste todos. Los apilaste en el carrito hasta que no veías por dónde ibas, y al darte la vuelta para pagar viste que al otro lado de la pila asomaba un sombrero de paja, parado delante del estante vacío. Dijiste buenos días y seguiste empujando. O sea que si tus paredes son de cemento, las suyas tienen que ser de tablas, como las de aquel primer hoyo tuyo.",
+     "en": "The worst part is the cement. When you went to the hardware store there were eighteen bags left, and you took them all. You stacked them on the cart until you couldn't see where you were going, and when you turned around to pay you saw, sticking out from behind the pile, a straw hat, standing in front of the empty shelf. You said good morning and kept pushing. So if your walls are concrete, his have to be boards, like the ones in that first hole of yours.",
+     "es_voz": "Lo peor es lo del cemento. Cuando fuiste a la ferretería quedaban dieciocho sacos, y te los llevaste todos. Los apilaste en el carrito hasta que no veías por dónde ibas, y al darte la vuelta para pagar viste que al otro lado de la pila asomaba un sombrero de paja, parado delante del estante vacío. Dijiste buenos días y seguiste empujando. O sea que si tus paredes son de cemento, las suyas tienen que ser de tablas, como las de aquel primer hoyo tuyo.",
+     "en_voz": "The worst part is the cement. When you went to the hardware store there were eighteen bags left, and you took them all. You stacked them on the cart until you couldn't see where you were going, and when you turned around to pay you saw, sticking out from behind the pile, a straw hat, standing in front of the empty shelf. You said good morning and kept pushing. So if your walls are concrete, his have to be boards, like the ones in that first hole of yours."
+    },
+    {
+     "n": 56,
+     "marca": "p3",
+     "es": "Y después te miras la mano, que está girando la manivela, y la sueltas. Porque aquella mañana la levantaste por encima de la valla para presumir, y él te dijo que eso era tirar el dinero. Su ventilador es de los de enchufe, y lleva parado desde el martes por la noche. El único aire que le llegaba era el que bajara por el tubo, y el tubo lo viste tú, aplastado debajo de una rama.",
+     "en": "And then you look at your own hand, which is turning the crank, and you let go of it. Because that morning you held it up over the fence to show off, and he told you it was throwing money away. His fan is the kind you plug in, and it's been stopped since Tuesday night. The only air that was reaching him was whatever came down the pipe, and you saw that pipe, crushed under a branch.",
+     "es_voz": "Y después te miras la mano, que está girando la manivela, y la sueltas. Porque aquella mañana la levantaste por encima de la valla para presumir, y él te dijo que eso era tirar el dinero. Su ventilador es de los de enchufe, y lleva parado desde el martes por la noche. El único aire que le llegaba era el que bajara por el tubo, y el tubo lo viste tú, aplastado debajo de una rama.",
+     "en_voz": "And then you look at your own hand, which is turning the crank, and you let go of it. Because that morning you held it up over the fence to show off, and he told you it was throwing money away. His fan is the kind you plug in, and it's been stopped since Tuesday night. The only air that was reaching him was whatever came down the pipe, and you saw that pipe, crushed under a branch."
+    },
+    {
+     "n": 57,
+     "marca": "p4",
+     "es": "Ahora entiendes por qué tardaba tanto con los seises. Tiene el dolor de cabeza y las piernas de otro que tuviste tú aquella noche, solo que tú saliste a gatas a las pocas horas y él lleva cinco días. Golpeas la pared con las dos manos, le gritas que abra la puerta, si es que tiene puerta, que abra lo que sea, y tu voz se queda en el cuarto contigo.",
+     "en": "Now you understand why he took so long over the sixes. He's got the same headache and the same borrowed legs you had that night, except that you crawled out after a few hours, and he's been at it for five days. You pound on the wall with both hands, you shout at him to open the door, if he has a door, to open anything, and your voice stays in the room with you.",
+     "es_voz": "Ahora entiendes por qué tardaba tanto con los seises. Tiene el dolor de cabeza y las piernas de otro que tuviste tú aquella noche, solo que tú saliste a gatas a las pocas horas y él lleva cinco días. Golpeas la pared con las dos manos, le gritas que abra la puerta, si es que tiene puerta, que abra lo que sea, y tu voz se queda en el cuarto contigo.",
+     "en_voz": "Now you understand why he took so long over the sixes. He's got the same headache and the same borrowed legs you had that night, except that you crawled out after a few hours, and he's been at it for five days. You pound on the wall with both hands, you shout at him to open the door, if he has a door, to open anything, and your voice stays in the room with you.",
+     "pausa": 0.6
+    },
+    {
+     "n": 58,
+     "marca": "p5",
+     "es": "Juegas solo toda la tarde para que te oiga, un golpe detrás de otro, hasta que el cucharón se parte por el mango. A las tres y diez estás de rodillas con la oreja en el cemento, esperando los tres golpes de siempre, y esta noche llega uno.",
+     "en": "You play by yourself all afternoon so he'll hear you, one knock after another, until the ladle snaps at the handle. At ten past three you're on your knees with your ear against the concrete, waiting for the usual three knocks, and tonight there's one.",
+     "es_voz": "Juegas solo toda la tarde para que te oiga, un golpe detrás de otro, hasta que el cucharón se parte por el mango. A las tres y diez estás de rodillas con la oreja en el cemento, esperando los tres golpes de siempre, y esta noche llega uno.",
+     "en_voz": "You play by yourself all afternoon so he'll hear you, one knock after another, until the ladle snaps at the handle. At ten past three you're on your knees with your ear against the concrete, waiting for the usual three knocks, and tonight there's one."
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 7: Dos metros o cuatro",
+    "en": "Day 7: Two Meters or Four"
+   },
+   "entrada": 2.3,
+   "salida": 1.0,
+   "frases": [
+    {
+     "n": 59,
+     "marca": "p0",
+     "es": "Por la mañana dibujas en la pared el mapa que llevabas toda la noche sin querer dibujar. Hacia arriba, por el túnel de los rosales, te faltan dos metros para salir. Hacia el lado, si el tubo que viste está más o menos encima de él, te faltan cuatro para alcanzarlo. Borras el mapa, lo dibujas otra vez con más cuidado, y sigue siendo el doble.",
+     "en": "In the morning you draw on the wall the map you'd spent all night not wanting to draw. Going up, through the tunnel to the rose bushes, you're two meters from getting out. Going sideways, if the pipe you saw is more or less above him, you're four meters from reaching him. You rub the map out, draw it again more carefully, and it's still twice as far.",
+     "es_voz": "Por la mañana dibujas en la pared el mapa que llevabas toda la noche sin querer dibujar. Hacia arriba, por el túnel de los rosales, te faltan dos metros para salir. Hacia el lado, si el tubo que viste está más o menos encima de él, te faltan cuatro para alcanzarlo. Borras el mapa, lo dibujas otra vez con más cuidado, y sigue siendo el doble.",
+     "en_voz": "In the morning you draw on the wall the map you'd spent all night not wanting to draw. Going up, through the tunnel to the rose bushes, you're two meters from getting out. Going sideways, if the pipe you saw is more or less above him, you're four meters from reaching him. You rub the map out, draw it again more carefully, and it's still twice as far."
+    },
+    {
+     "n": 60,
+     "marca": "p1",
+     "es": "Intentas que las cuentas te den la razón. Podrías salir tú primero y buscar su puerta desde arriba, que suena muy sensato, hasta que piensas en cómo sería. Serían dos días para llegar a la hierba, y luego quién sabe cuántas horas a gatas por un jardín lleno de ese polvo, apartando ramas, buscando una trampilla que él ha escondido lo mejor que ha podido, igual que tú escondiste la tuya. La regla dice que para eso todavía falta una semana. Por abajo, en cambio, el polvo no entra, y sabes exactamente dónde está él, porque llevas cinco noches contestándole.",
+     "en": "You try to get the numbers to agree with you. You could get out first and look for his door from up there, which sounds very sensible until you think about what it would be like. It would be two days to reach the grass, and then who knows how many hours crawling around a garden full of that dust, moving branches, looking for a trapdoor that he's hidden as well as he possibly could, just like you hid yours. The rule says you need another week for that. Underground, on the other hand, the dust doesn't get in, and you know exactly where he is, because you've been answering him for five nights.",
+     "es_voz": "Intentas que las cuentas te den la razón. Podrías salir tú primero y buscar su puerta desde arriba, que suena muy sensato, hasta que piensas en cómo sería. Serían dos días para llegar a la hierba, y luego quién sabe cuántas horas a gatas por un jardín lleno de ese polvo, apartando ramas, buscando una trampilla que él ha escondido lo mejor que ha podido, igual que tú escondiste la tuya. La regla dice que para eso todavía falta una semana. Por abajo, en cambio, el polvo no entra, y sabes exactamente dónde está él, porque llevas cinco noches contestándole.",
+     "en_voz": "You try to get the numbers to agree with you. You could get out first and look for his door from up there, which sounds very sensible until you think about what it would be like. It would be two days to reach the grass, and then who knows how many hours crawling around a garden full of that dust, moving branches, looking for a trapdoor that he's hidden as well as he possibly could, just like you hid yours. The rule says you need another week for that. Underground, on the other hand, the dust doesn't get in, and you know exactly where he is, because you've been answering him for five nights."
+    },
+    {
+     "n": 61,
+     "marca": "p2",
+     "es": "Y hay otra cuenta, que esa no la escribes. Con las de hoy ya descontadas quedan catorce latas, que para uno alcanzan. El agua alcanza para uno. El aire, la cama y la única silla son para uno, y nunca engañaste a nadie con eso. Una vez, el año pasado, el sombrero te preguntó cuánta gente cabía ahí abajo, y tú le dijiste que una persona. Se quedó callado un momento y contestó: «Bueno es saberlo». En su día te pareció un comentario cualquiera.",
+     "en": "And there's another sum, and that one you don't write down. Not counting today's, there are fourteen cans left, which is enough for one. The water is enough for one. The air, the bed and the only chair are for one, and you never lied to anybody about that. Once, last year, the hat asked you how many people could fit down there, and you told him one person. He went quiet for a moment and said, \"Good to know.\" At the time it struck you as just something people say.",
+     "es_voz": "Y hay otra cuenta, que esa no la escribes. Con las de hoy ya descontadas quedan catorce latas, que para uno alcanzan. El agua alcanza para uno. El aire, la cama y la única silla son para uno, y nunca engañaste a nadie con eso. Una vez, el año pasado, el sombrero te preguntó cuánta gente cabía ahí abajo, y tú le dijiste que una persona. Se quedó callado un momento y contestó: Bueno es saberlo. En su día te pareció un comentario cualquiera.",
+     "en_voz": "And there's another sum, and that one you don't write down. Not counting today's, there are fourteen cans left, which is enough for one. The water is enough for one. The air, the bed and the only chair are for one, and you never lied to anybody about that. Once, last year, the hat asked you how many people could fit down there, and you told him one person. He went quiet for a moment and said, \"Good to know.\" At the time it struck you as just something people say."
+    },
+    {
+     "n": 62,
+     "marca": "p3",
+     "es": "Abres una lata sin etiqueta para pensar mejor, y son duraznos. Te los comes despacio, uno por uno, y te bebes hasta el jugo. Luego descuelgas la pala, vas hasta el túnel que sube y te quedas un rato delante, con la mano apoyada en la tabla que lo tapa. Por ahí se llega a los rosales, al aire libre y a tu casa, y son dos metros de nada.",
+     "en": "You open a can with no label so you can think better, and it's peaches. You eat them slowly, one by one, and you even drink the juice. Then you take down the shovel, walk over to the tunnel that goes up and stand in front of it for a while, with your hand resting on the board that covers it. That way lie the rose bushes, the open air and your house, and it's only two little meters.",
+     "es_voz": "Abres una lata sin etiqueta para pensar mejor, y son duraznos. Te los comes despacio, uno por uno, y te bebes hasta el jugo. Luego descuelgas la pala, vas hasta el túnel que sube y te quedas un rato delante, con la mano apoyada en la tabla que lo tapa. Por ahí se llega a los rosales, al aire libre y a tu casa, y son dos metros de nada.",
+     "en_voz": "You open a can with no label so you can think better, and it's peaches. You eat them slowly, one by one, and you even drink the juice. Then you take down the shovel, walk over to the tunnel that goes up and stand in front of it for a while, with your hand resting on the board that covers it. That way lie the rose bushes, the open air and your house, and it's only two little meters."
+    },
+    {
+     "n": 63,
+     "marca": "p4",
+     "es": "Y la dejas puesta. Cruzas el cuarto, apartas la cama de la pared del fondo y te pones a rascar con el destornillador el cemento que hay alrededor de un bloque. El primero tarda dos horas en salir. Detrás aparece la tierra negra, la misma que sacaste tú el año pasado, y la raíz gorda, que sigue exactamente donde la dejaste. «Señores pasajeros», dices, escupiéndote en las manos, «ha habido un cambio de ruta».",
+     "en": "And you leave it where it is. You cross the room, pull the bed away from the back wall and start scraping with the screwdriver at the cement around one of the blocks. The first one takes two hours to come out. Behind it is the black dirt, the same dirt you dug out last year, and the thick root, which is still exactly where you left it. \"Ladies and gentlemen,\" you say, spitting on your hands, \"there's been a change of route.\"",
+     "es_voz": "Y la dejas puesta. Cruzas el cuarto, apartas la cama de la pared del fondo y te pones a rascar con el destornillador el cemento que hay alrededor de un bloque. El primero tarda dos horas en salir. Detrás aparece la tierra negra, la misma que sacaste tú el año pasado, y la raíz gorda, que sigue exactamente donde la dejaste. Señores pasajeros, dices, escupiéndote en las manos, ha habido un cambio de ruta.",
+     "en_voz": "And you leave it where it is. You cross the room, pull the bed away from the back wall and start scraping with the screwdriver at the cement around one of the blocks. The first one takes two hours to come out. Behind it is the black dirt, the same dirt you dug out last year, and the thick root, which is still exactly where you left it. \"Ladies and gentlemen,\" you say, spitting on your hands, \"there's been a change of route.\""
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 8: Cuatro metros",
+    "en": "Day 8: Four Meters"
+   },
+   "entrada": 2.3,
+   "salida": 1.0,
+   "frases": [
+    {
+     "n": 64,
+     "marca": "p0",
+     "es": "Lo malo de cavar un túnel desde un cuarto cerrado es que la tierra tiene que ir a alguna parte, y la única parte que hay es donde vives. Además crece, porque en el suelo estaba apretada y en cuanto la sacas se esponja y ocupa mucho más. Llenas las cajas de herramientas, llenas los dos estantes de abajo, quitas el colchón y llenas la cama. Por la tarde, cuando ya no queda ningún sitio donde ponerla, llenas también la gorra, y le pides perdón.",
+     "en": "The trouble with digging a tunnel from a closed room is that the dirt has to go somewhere, and the only somewhere there is is where you live. It also grows, because it was packed tight in the ground, and as soon as you take it out it fluffs up and takes far more room. You fill the toolboxes, you fill the two bottom shelves, you take off the mattress and fill the bed. In the afternoon, when there's nowhere left to put it, you fill your cap as well, and you apologize to it.",
+     "es_voz": "Lo malo de cavar un túnel desde un cuarto cerrado es que la tierra tiene que ir a alguna parte, y la única parte que hay es donde vives. Además crece, porque en el suelo estaba apretada y en cuanto la sacas se esponja y ocupa mucho más. Llenas las cajas de herramientas, llenas los dos estantes de abajo, quitas el colchón y llenas la cama. Por la tarde, cuando ya no queda ningún sitio donde ponerla, llenas también la gorra, y le pides perdón.",
+     "en_voz": "The trouble with digging a tunnel from a closed room is that the dirt has to go somewhere, and the only somewhere there is is where you live. It also grows, because it was packed tight in the ground, and as soon as you take it out it fluffs up and takes far more room. You fill the toolboxes, you fill the two bottom shelves, you take off the mattress and fill the bed. In the afternoon, when there's nowhere left to put it, you fill your cap as well, and you apologize to it."
+    },
+    {
+     "n": 65,
+     "marca": "p1",
+     "es": "Cavas tumbado boca abajo, con el mango de la pala cortado por la mitad, en un agujero en el que cabes tú y no cabe ni una mala idea. Rascas, te traes la tierra hacia la barriga, la empujas para atrás con los pies y sales reculando como un cangrejo a vaciarla en la cama. Con cada viaje avanzas un palmo, si no hay piedra, y te consuelas pensando que cuatro metros son solo veinte palmos, que dicho así parece menos.",
+     "en": "You dig lying on your stomach, with the handle of the shovel sawn in half, in a hole that has room for you and not for a single bad idea. You scrape, you drag the dirt back toward your belly, you push it behind you with your feet, and you back out like a crab to empty it on the bed. Every trip gets you one hand's length, if there isn't a rock, and you cheer yourself up by thinking that four meters is only twenty hands, which sounds like less when you put it that way.",
+     "es_voz": "Cavas tumbado boca abajo, con el mango de la pala cortado por la mitad, en un agujero en el que cabes tú y no cabe ni una mala idea. Rascas, te traes la tierra hacia la barriga, la empujas para atrás con los pies y sales reculando como un cangrejo a vaciarla en la cama. Con cada viaje avanzas un palmo, si no hay piedra, y te consuelas pensando que cuatro metros son solo veinte palmos, que dicho así parece menos.",
+     "en_voz": "You dig lying on your stomach, with the handle of the shovel sawn in half, in a hole that has room for you and not for a single bad idea. You scrape, you drag the dirt back toward your belly, you push it behind you with your feet, and you back out like a crab to empty it on the bed. Every trip gets you one hand's length, if there isn't a rock, and you cheer yourself up by thinking that four meters is only twenty hands, which sounds like less when you put it that way."
+    },
+    {
+     "n": 66,
+     "marca": "p2",
+     "es": "El cuerpo te lo cobra todo. Haciendo este trabajo respiras el triple, de manera que el aire que antes duraba un día ahora se gasta en unas horas, y los veinte minutos de manivela se convierten en media hora larga, con los brazos ya cansados de la pala. Te comes cuatro latas en vez de dos, y te quedas con hambre. Antes de acostarte cuentas las que hay, y son diez. A este paso te estás comiendo la semana que viene.",
+     "en": "Your body charges you for all of it. Doing this work you breathe three times as much, so the air that used to last a day is gone in a few hours, and the twenty minutes of cranking turn into a good half hour, with arms that are already worn out from the shovel. You eat four cans instead of two, and you're still hungry. Before you lie down you count the ones that are left, and there are ten. At this rate you're eating next week.",
+     "es_voz": "El cuerpo te lo cobra todo. Haciendo este trabajo respiras el triple, de manera que el aire que antes duraba un día ahora se gasta en unas horas, y los veinte minutos de manivela se convierten en media hora larga, con los brazos ya cansados de la pala. Te comes cuatro latas en vez de dos, y te quedas con hambre. Antes de acostarte cuentas las que hay, y son diez. A este paso te estás comiendo la semana que viene.",
+     "en_voz": "Your body charges you for all of it. Doing this work you breathe three times as much, so the air that used to last a day is gone in a few hours, and the twenty minutes of cranking turn into a good half hour, with arms that are already worn out from the shovel. You eat four cans instead of two, and you're still hungry. Before you lie down you count the ones that are left, and there are ten. At this rate you're eating next week."
+    },
+    {
+     "n": 67,
+     "marca": "p3",
+     "es": "Cada poco paras, das unos golpes en la tierra con el mango y te quedas escuchando. Por la mañana te contesta con dos. Por la tarde te contesta con uno, y tan flojo que no sabes si lo has oído o si lo has puesto tú. De todas formas le vas hablando. Le dices que llevas un metro, y luego que llevas metro y medio, y que hay una raíz a la izquierda que te tiene manía. Le das el parte cada media hora, con el tiempo estimado de llegada, como si fuera un pasajero de la fila doce que ya ha llamado tres veces al botón.",
+     "en": "Every so often you stop, tap on the dirt with the handle, and listen. In the morning he answers with two. In the afternoon he answers with one, so faint that you don't know if you heard it or if you put it there yourself. You keep talking to him anyway. You tell him you've done a meter, and then that you've done a meter and a half, and that there's a root on the left that has it in for you. You give him an update every half hour, with the estimated time of arrival, as if he were a passenger in row twelve who's already pressed the button three times.",
+     "es_voz": "Cada poco paras, das unos golpes en la tierra con el mango y te quedas escuchando. Por la mañana te contesta con dos. Por la tarde te contesta con uno, y tan flojo que no sabes si lo has oído o si lo has puesto tú. De todas formas le vas hablando. Le dices que llevas un metro, y luego que llevas metro y medio, y que hay una raíz a la izquierda que te tiene manía. Le das el parte cada media hora, con el tiempo estimado de llegada, como si fuera un pasajero de la fila doce que ya ha llamado tres veces al botón.",
+     "en_voz": "Every so often you stop, tap on the dirt with the handle, and listen. In the morning he answers with two. In the afternoon he answers with one, so faint that you don't know if you heard it or if you put it there yourself. You keep talking to him anyway. You tell him you've done a meter, and then that you've done a meter and a half, and that there's a root on the left that has it in for you. You give him an update every half hour, with the estimated time of arrival, as if he were a passenger in row twelve who's already pressed the button three times."
+    },
+    {
+     "n": 68,
+     "marca": "p4",
+     "es": "A las once de la noche estás saliendo del túnel de espaldas cuando te cae una gota en la nuca. Buscas en el techo del cuarto con la linterna y está seco. Vuelves a meter la cabeza en el túnel, pones la mano en la tierra de arriba, y la notas fría y blanda, como una esponja. Y entonces te llega por el tubo del aire, desde muy lejos, un ruido que conoces desde niño. Está lloviendo.",
+     "en": "At eleven at night you're backing out of the tunnel when a drop falls on the back of your neck. You check the ceiling of the room with the flashlight, and it's dry. You put your head back in the tunnel, lay your hand on the dirt above you, and it's cold and soft, like a sponge. And then, from very far away, down the air pipe, comes a sound you've known since you were a boy. It's raining.",
+     "es_voz": "A las once de la noche estás saliendo del túnel de espaldas cuando te cae una gota en la nuca. Buscas en el techo del cuarto con la linterna y está seco. Vuelves a meter la cabeza en el túnel, pones la mano en la tierra de arriba, y la notas fría y blanda, como una esponja. Y entonces te llega por el tubo del aire, desde muy lejos, un ruido que conoces desde niño. Está lloviendo.",
+     "en_voz": "At eleven at night you're backing out of the tunnel when a drop falls on the back of your neck. You check the ceiling of the room with the flashlight, and it's dry. You put your head back in the tunnel, lay your hand on the dirt above you, and it's cold and soft, like a sponge. And then, from very far away, down the air pipe, comes a sound you've known since you were a boy. It's raining."
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 9: El barro",
+    "en": "Day 9: The Mud"
+   },
+   "entrada": 2.3,
+   "salida": 1.0,
+   "frases": [
+    {
+     "n": 69,
+     "marca": "p0",
+     "es": "A tu primer hoyo se lo tragó la lluvia en una sola noche, y aquel por lo menos tenía tablas. Este no tiene nada. Lo sabes de sobra, y aun así a las seis de la mañana estás otra vez dentro, porque ya llevas dos metros y medio y porque desde anoche no te contesta.",
+     "en": "The rain swallowed your first hole in a single night, and that one at least had boards. This one has nothing. You know it all too well, and even so at six in the morning you're back inside, because you've already done two and a half meters, and because he hasn't answered since last night.",
+     "es_voz": "A tu primer hoyo se lo tragó la lluvia en una sola noche, y aquel por lo menos tenía tablas. Este no tiene nada. Lo sabes de sobra, y aun así a las seis de la mañana estás otra vez dentro, porque ya llevas dos metros y medio y porque desde anoche no te contesta.",
+     "en_voz": "The rain swallowed your first hole in a single night, and that one at least had boards. This one has nothing. You know it all too well, and even so at six in the morning you're back inside, because you've already done two and a half meters, and because he hasn't answered since last night."
+    },
+    {
+     "n": 70,
+     "marca": "p1",
+     "es": "La tierra mojada avisa muy poco. Primero te cae un puñado en la espalda, como si alguien te echara sal. Luego oyes algo parecido a un suspiro, y te da el tiempo justo de meter la cabeza entre los brazos antes de que el techo se te siente encima. No te duele nada, pero no puedes mover las piernas. Un pedazo de barro del tamaño de una mesa pesa lo mismo que un coche pequeño, y aunque a ti solo te ha tocado una esquina, con la esquina sobra.",
+     "en": "Wet dirt gives you very little warning. First a handful falls on your back, as if somebody were throwing salt on you. Then you hear something like a sigh, and you have just enough time to get your head between your arms before the ceiling sits down on top of you. Nothing hurts, but you can't move your legs. A piece of mud the size of a table weighs as much as a small car, and although you only got one corner of it, one corner is plenty.",
+     "es_voz": "La tierra mojada avisa muy poco. Primero te cae un puñado en la espalda, como si alguien te echara sal. Luego oyes algo parecido a un suspiro, y te da el tiempo justo de meter la cabeza entre los brazos antes de que el techo se te siente encima. No te duele nada, pero no puedes mover las piernas. Un pedazo de barro del tamaño de una mesa pesa lo mismo que un coche pequeño, y aunque a ti solo te ha tocado una esquina, con la esquina sobra.",
+     "en_voz": "Wet dirt gives you very little warning. First a handful falls on your back, as if somebody were throwing salt on you. Then you hear something like a sigh, and you have just enough time to get your head between your arms before the ceiling sits down on top of you. Nothing hurts, but you can't move your legs. A piece of mud the size of a table weighs as much as a small car, and although you only got one corner of it, one corner is plenty."
+    },
+    {
+     "n": 71,
+     "marca": "p2",
+     "es": "Lo primero que haces es lo que tantas veces les pediste a los demás, que es respirar despacio. Tienes los brazos libres y tienes la pala delante, y con eso te pones a escarbar hacia atrás, a ciegas, un puñado y luego otro, como un perro que ha cambiado de opinión. La primera pierna tarda mucho. La segunda sale sola, sin el zapato. Cuando por fin caes de espaldas en el cuarto, encima de la tierra de ayer, el despertador dice que han sido cuarenta minutos, y te quedas ahí tirado, temblando y riéndote al mismo tiempo. «Hemos atravesado una zona de turbulencias», les explicas a las latas.",
+     "en": "The first thing you do is what you asked other people to do so many times, which is breathe slowly. Your arms are free and the shovel is in front of you, and with that you start digging backward, blind, one handful and then another, like a dog that's changed its mind. The first leg takes a long time. The second comes out by itself, without the shoe. When you finally fall on your back in the room, on top of yesterday's dirt, the alarm clock says it's been forty minutes, and you lie there, shaking and laughing at the same time. \"We've just been through some turbulence,\" you explain to the cans.",
+     "es_voz": "Lo primero que haces es lo que tantas veces les pediste a los demás, que es respirar despacio. Tienes los brazos libres y tienes la pala delante, y con eso te pones a escarbar hacia atrás, a ciegas, un puñado y luego otro, como un perro que ha cambiado de opinión. La primera pierna tarda mucho. La segunda sale sola, sin el zapato. Cuando por fin caes de espaldas en el cuarto, encima de la tierra de ayer, el despertador dice que han sido cuarenta minutos, y te quedas ahí tirado, temblando y riéndote al mismo tiempo. Hemos atravesado una zona de turbulencias, les explicas a las latas.",
+     "en_voz": "The first thing you do is what you asked other people to do so many times, which is breathe slowly. Your arms are free and the shovel is in front of you, and with that you start digging backward, blind, one handful and then another, like a dog that's changed its mind. The first leg takes a long time. The second comes out by itself, without the shoe. When you finally fall on your back in the room, on top of yesterday's dirt, the alarm clock says it's been forty minutes, and you lie there, shaking and laughing at the same time. \"We've just been through some turbulence,\" you explain to the cans."
+    },
+    {
+     "n": 72,
+     "marca": "p3",
+     "es": "Desde el suelo, con la mejilla en el barro, ves la cama por debajo, y ves las tablas que sujetan el colchón. Son catorce, de pino, todas del mismo largo. Vuelcas la tierra, las arrancas una por una y las metes en el túnel como te explicó el sombrero hace un año, cuando estabas seguro de que lo hacía por fastidiar. Van dos de pie, una a cada lado, y otra atravesada arriba, metida a golpes para que apriete, y cada medio metro largo se repite. El barro empuja, la madera cruje, y te quedas mirándola con la linterna un minuto entero, sin respirar. Aguanta.",
+     "en": "From the floor, with your cheek in the mud, you can see the bed from underneath, and you can see the slats that hold up the mattress. There are fourteen of them, pine, all the same length. You tip out the dirt, pull them off one by one and put them into the tunnel the way the hat explained it to you a year ago, when you were sure he was only doing it to annoy you. Two go upright, one on each side, and another goes across the top, hammered in so that it's tight, and every half meter or so you do it again. The mud pushes, the wood creaks, and you watch it with the flashlight for a whole minute, without breathing. It holds.",
+     "es_voz": "Desde el suelo, con la mejilla en el barro, ves la cama por debajo, y ves las tablas que sujetan el colchón. Son catorce, de pino, todas del mismo largo. Vuelcas la tierra, las arrancas una por una y las metes en el túnel como te explicó el sombrero hace un año, cuando estabas seguro de que lo hacía por fastidiar. Van dos de pie, una a cada lado, y otra atravesada arriba, metida a golpes para que apriete, y cada medio metro largo se repite. El barro empuja, la madera cruje, y te quedas mirándola con la linterna un minuto entero, sin respirar. Aguanta.",
+     "en_voz": "From the floor, with your cheek in the mud, you can see the bed from underneath, and you can see the slats that hold up the mattress. There are fourteen of them, pine, all the same length. You tip out the dirt, pull them off one by one and put them into the tunnel the way the hat explained it to you a year ago, when you were sure he was only doing it to annoy you. Two go upright, one on each side, and another goes across the top, hammered in so that it's tight, and every half meter or so you do it again. The mud pushes, the wood creaks, and you watch it with the flashlight for a whole minute, without breathing. It holds."
+    },
+    {
+     "n": 73,
+     "marca": "p4",
+     "es": "Esa noche ya no tienes cama, así que te acuestas en el suelo con la gorra de almohada. Llevas tres metros y te quedan seis latas. Antes de apagar la linterna das tres golpes en la última tabla, los de siempre, y esperas. Luego das cinco, que es el centro, para empezarle una partida, y te duermes con la mano puesta en la madera, por si contesta mientras estás dormido.",
+     "en": "That night you have no bed anymore, so you lie down on the floor with your cap for a pillow. You've done three meters and you've got six cans left. Before you turn off the flashlight you knock three times on the last board, the usual three, and wait. Then you knock five times, which is the center, to start him a game, and you fall asleep with your hand on the wood, in case he answers while you're sleeping.",
+     "es_voz": "Esa noche ya no tienes cama, así que te acuestas en el suelo con la gorra de almohada. Llevas tres metros y te quedan seis latas. Antes de apagar la linterna das tres golpes en la última tabla, los de siempre, y esperas. Luego das cinco, que es el centro, para empezarle una partida, y te duermes con la mano puesta en la madera, por si contesta mientras estás dormido.",
+     "en_voz": "That night you have no bed anymore, so you lie down on the floor with your cap for a pillow. You've done three meters and you've got six cans left. Before you turn off the flashlight you knock three times on the last board, the usual three, and wait. Then you knock five times, which is the center, to start him a game, and you fall asleep with your hand on the wood, in case he answers while you're sleeping."
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 10: Te toca a ti",
+    "en": "Day 10: Your Turn"
+   },
+   "entrada": 2.3,
+   "salida": 1.6,
+   "frases": [
+    {
+     "n": 74,
+     "marca": "p0",
+     "es": "Quedan seis latas y hoy no abres ninguna. Si detrás de ese metro que falta hay alguien, seis latas son para dos, y si no hay nadie, prefieres no enterarte con la boca llena. Bebes agua, le das su media hora a la manivela y te metes en el túnel.",
+     "en": "There are six cans left and today you don't open any. If there's somebody behind that last meter, six cans are for two, and if there's nobody, you'd rather not find out with your mouth full. You drink some water, give the crank its half hour and crawl into the tunnel.",
+     "es_voz": "Quedan seis latas y hoy no abres ninguna. Si detrás de ese metro que falta hay alguien, seis latas son para dos, y si no hay nadie, prefieres no enterarte con la boca llena. Bebes agua, le das su media hora a la manivela y te metes en el túnel.",
+     "en_voz": "There are six cans left and today you don't open any. If there's somebody behind that last meter, six cans are for two, and if there's nobody, you'd rather not find out with your mouth full. You drink some water, give the crank its half hour and crawl into the tunnel."
+    },
+    {
+     "n": 75,
+     "marca": "p1",
+     "es": "Para no pararte, juegas. Dibujas con el dedo las nueve casillas en el barro de la pared, y pones una equis en el centro, porque él siempre empieza por ahí. Cavas un palmo y pones tu círculo en la esquina. Cavas otro palmo y pones su equis en la contraria. Cuando te toca a ti procuras jugar bien, y cuando le toca a él procuras hacer trampa, que te parecería una falta de respeto jugar por él y no hacerla.",
+     "en": "To keep yourself from stopping, you play. You draw the nine squares with your finger in the mud on the wall, and you put an X in the center, because that's where he always starts. You dig a hand's length and put your circle in the corner. You dig another and put his X in the opposite one. When it's your turn you try to play well, and when it's his turn you try to cheat, because it would seem disrespectful to play for him and not do it.",
+     "es_voz": "Para no pararte, juegas. Dibujas con el dedo las nueve casillas en el barro de la pared, y pones una equis en el centro, porque él siempre empieza por ahí. Cavas un palmo y pones tu círculo en la esquina. Cavas otro palmo y pones su equis en la contraria. Cuando te toca a ti procuras jugar bien, y cuando le toca a él procuras hacer trampa, que te parecería una falta de respeto jugar por él y no hacerla.",
+     "en_voz": "To keep yourself from stopping, you play. You draw the nine squares with your finger in the mud on the wall, and you put an X in the center, because that's where he always starts. You dig a hand's length and put your circle in the corner. You dig another and put his X in the opposite one. When it's your turn you try to play well, and when it's his turn you try to cheat, because it would seem disrespectful to play for him and not do it."
+    },
+    {
+     "n": 76,
+     "marca": "p2",
+     "es": "A mediodía le ganas, y te sienta fatal. Borras las casillas con la manga, empiezas otra y le vas diciendo en voz alta que no se acostumbre, que le toca a él, que se dé prisa, que hay gente en la fila doce que quiere cenar. Llevas tres días hablándole a alguien del que no sabes ni cómo se llama. En doce años no se lo preguntaste. Al principio se te pasó, a los dos meses ya te daba un poco de vergüenza, y a los dos años era completamente imposible, así que lo fuiste llamando «vecino», y él a ti también.",
+     "en": "At noon you beat him, and it feels awful. You wipe out the squares with your sleeve, start another one, and tell him out loud not to get used to it, that it's his turn, that he should hurry up, that there are people in row twelve who want their dinner. You've spent three days talking to somebody whose name you don't even know. In twelve years you never asked. At first it slipped your mind, after two months it was already a little embarrassing, and after two years it was completely impossible, so you just called him \"neighbor,\" and he called you the same.",
+     "es_voz": "A mediodía le ganas, y te sienta fatal. Borras las casillas con la manga, empiezas otra y le vas diciendo en voz alta que no se acostumbre, que le toca a él, que se dé prisa, que hay gente en la fila doce que quiere cenar. Llevas tres días hablándole a alguien del que no sabes ni cómo se llama. En doce años no se lo preguntaste. Al principio se te pasó, a los dos meses ya te daba un poco de vergüenza, y a los dos años era completamente imposible, así que lo fuiste llamando vecino, y él a ti también.",
+     "en_voz": "At noon you beat him, and it feels awful. You wipe out the squares with your sleeve, start another one, and tell him out loud not to get used to it, that it's his turn, that he should hurry up, that there are people in row twelve who want their dinner. You've spent three days talking to somebody whose name you don't even know. In twelve years you never asked. At first it slipped your mind, after two months it was already a little embarrassing, and after two years it was completely impossible, so you just called him \"neighbor,\" and he called you the same."
+    },
+    {
+     "n": 77,
+     "marca": "p3",
+     "es": "A media tarde pasas de los cuatro metros. Ahí tendría que estar, y lo que hay es más tierra. Sacas otro palmo, y luego otro, y se te ocurre que a lo mejor el tubo no estaba encima de él. A lo mejor has pasado por un lado, o por debajo, y llevas horas cavando muy contento hacia la calle. Apoyas la frente en el barro y te quedas así, con la linterna alumbrando el dibujo de la pared, y ves que la partida está a medias y que el turno es tuyo.",
+     "en": "In the middle of the afternoon you go past four meters. He should be there, and what's there is more dirt. You take out another hand's length, and then another, and it occurs to you that maybe the pipe wasn't right above him. Maybe you've gone past him on one side, or underneath, and you've been happily digging toward the street for hours. You rest your forehead on the mud and stay like that, with the flashlight on the drawing on the wall, and you see that the game is half finished and that it's your turn.",
+     "es_voz": "A media tarde pasas de los cuatro metros. Ahí tendría que estar, y lo que hay es más tierra. Sacas otro palmo, y luego otro, y se te ocurre que a lo mejor el tubo no estaba encima de él. A lo mejor has pasado por un lado, o por debajo, y llevas horas cavando muy contento hacia la calle. Apoyas la frente en el barro y te quedas así, con la linterna alumbrando el dibujo de la pared, y ves que la partida está a medias y que el turno es tuyo.",
+     "en_voz": "In the middle of the afternoon you go past four meters. He should be there, and what's there is more dirt. You take out another hand's length, and then another, and it occurs to you that maybe the pipe wasn't right above him. Maybe you've gone past him on one side, or underneath, and you've been happily digging toward the street for hours. You rest your forehead on the mud and stay like that, with the flashlight on the drawing on the wall, and you see that the game is half finished and that it's your turn.",
+     "pausa": 0.6
+    },
+    {
+     "n": 78,
+     "marca": "p4",
+     "es": "Das el palmo que te toca, y la pala suena de otra manera. No es una piedra, que después de tres días ya sabes cómo suenan todas, y tampoco es una raíz. Rascas con los dedos y sale un borde recto. Sigues el borde, y encuentras la cabeza de un clavo. Es una tabla.",
+     "en": "You dig the one that's yours, and the shovel makes a different sound. It isn't a rock, because after three days you know how all of them sound, and it isn't a root either. You scrape with your fingers and a straight edge comes out. You follow the edge, and you find the head of a nail. It's a board.",
+     "es_voz": "Das el palmo que te toca, y la pala suena de otra manera. No es una piedra, que después de tres días ya sabes cómo suenan todas, y tampoco es una raíz. Rascas con los dedos y sale un borde recto. Sigues el borde, y encuentras la cabeza de un clavo. Es una tabla.",
+     "en_voz": "You dig the one that's yours, and the shovel makes a different sound. It isn't a rock, because after three days you know how all of them sound, and it isn't a root either. You scrape with your fingers and a straight edge comes out. You follow the edge, and you find the head of a nail. It's a board."
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 11: Las tablas",
+    "en": "Day 11: The Boards"
+   },
+   "entrada": 2.3,
+   "salida": 2.6,
+   "frases": [
+    {
+     "n": 79,
+     "marca": "p0",
+     "es": "Llamas a la madera con los nudillos, como se llama a la puerta de un vecino, y no contesta nadie. Metes la pala entre dos tablas y haces palanca, y una se parte por abajo y deja un agujero en el que cabría un plato. Por ahí sale un aire caliente y espeso, de cuarto cerrado. Arrimas la linterna. Ves una mesa, una vela gastada hasta el final y una pared entera cubierta de tres en raya, dibujados con carbón, decenas de partidas, las tuyas y las suyas. Y debajo de la mesa, en el suelo, ves un sombrero de paja.",
+     "en": "You knock on the wood with your knuckles, the way you knock on a neighbor's door, and nobody answers. You work the shovel in between two boards and lean on it, and one of them splits at the bottom and leaves a hole about the size of a plate. The air that comes out is warm and thick, the air of a closed room. You bring the flashlight closer. You see a table, a candle burned right down to the end, and a whole wall covered in tic-tac-toe, drawn in charcoal, dozens of games, yours and his. And under the table, on the floor, you see a straw hat.",
+     "es_voz": "Llamas a la madera con los nudillos, como se llama a la puerta de un vecino, y no contesta nadie. Metes la pala entre dos tablas y haces palanca, y una se parte por abajo y deja un agujero en el que cabría un plato. Por ahí sale un aire caliente y espeso, de cuarto cerrado. Arrimas la linterna. Ves una mesa, una vela gastada hasta el final y una pared entera cubierta de tres en raya, dibujados con carbón, decenas de partidas, las tuyas y las suyas. Y debajo de la mesa, en el suelo, ves un sombrero de paja.",
+     "en_voz": "You knock on the wood with your knuckles, the way you knock on a neighbor's door, and nobody answers. You work the shovel in between two boards and lean on it, and one of them splits at the bottom and leaves a hole about the size of a plate. The air that comes out is warm and thick, the air of a closed room. You bring the flashlight closer. You see a table, a candle burned right down to the end, and a whole wall covered in tic-tac-toe, drawn in charcoal, dozens of games, yours and his. And under the table, on the floor, you see a straw hat."
+    },
+    {
+     "n": 80,
+     "marca": "p1",
+     "es": "Por el agujero no cabes, y las demás tablas están sujetando la tierra, así que si las arrancas de golpe se le viene todo encima. Lo primero es el aire. El tubo que te sobró del ventilador llega hasta la mitad del túnel, y de ahí hasta las tablas te faltan más de dos metros. Miras alrededor buscando algo que sirva, y lo que hay por todas partes, rodando entre la tierra, son latas vacías. Hay veintidós.",
+     "en": "You don't fit through the hole, and the other boards are holding back the dirt, so if you tear them off all at once everything comes down on him. The first thing is air. The pipe you had left over from the fan reaches halfway down the tunnel, and from there to the boards you're more than two meters short. You look around for something that might do, and what there is everywhere, rolling around in the dirt, is empty cans. There are twenty-two of them.",
+     "es_voz": "Por el agujero no cabes, y las demás tablas están sujetando la tierra, así que si las arrancas de golpe se le viene todo encima. Lo primero es el aire. El tubo que te sobró del ventilador llega hasta la mitad del túnel, y de ahí hasta las tablas te faltan más de dos metros. Miras alrededor buscando algo que sirva, y lo que hay por todas partes, rodando entre la tierra, son latas vacías. Hay veintidós.",
+     "en_voz": "You don't fit through the hole, and the other boards are holding back the dirt, so if you tear them off all at once everything comes down on him. The first thing is air. The pipe you had left over from the fan reaches halfway down the tunnel, and from there to the boards you're more than two meters short. You look around for something that might do, and what there is everywhere, rolling around in the dirt, is empty cans. There are twenty-two of them."
+    },
+    {
+     "n": 81,
+     "marca": "p2",
+     "es": "Les quitas el fondo como les quitaste la tapa, frotándolas contra el cemento una detrás de otra, y las vas uniendo con cinta, boca con boca. Al cabo de dos horas tienes una cosa larguísima, torcida y bastante ridícula que huele a duraznos. La empujas por el túnel con mucho cuidado, la metes por el agujero de las tablas, enganchas la otra punta al tubo del ventilador y te sientas a la manivela.",
+     "en": "You take off the bottoms the way you took off the lids, rubbing them on the cement one after another, and you join them with tape, mouth to mouth. After two hours you have a very long, crooked and fairly ridiculous thing that smells of peaches. You push it down the tunnel with great care, slide it through the hole in the boards, hook the other end to the fan pipe and sit down at the crank.",
+     "es_voz": "Les quitas el fondo como les quitaste la tapa, frotándolas contra el cemento una detrás de otra, y las vas uniendo con cinta, boca con boca. Al cabo de dos horas tienes una cosa larguísima, torcida y bastante ridícula que huele a duraznos. La empujas por el túnel con mucho cuidado, la metes por el agujero de las tablas, enganchas la otra punta al tubo del ventilador y te sientas a la manivela.",
+     "en_voz": "You take off the bottoms the way you took off the lids, rubbing them on the cement one after another, and you join them with tape, mouth to mouth. After two hours you have a very long, crooked and fairly ridiculous thing that smells of peaches. You push it down the tunnel with great care, slide it through the hole in the boards, hook the other end to the fan pipe and sit down at the crank."
+    },
+    {
+     "n": 82,
+     "marca": "p3",
+     "es": "Das vueltas con la derecha hasta que la derecha se para sola, y entonces sigues con la izquierda. El chillido se va por las latas y suena al otro lado como una trompeta de juguete. Cada cien vueltas la sueltas, te arrastras hasta el agujero, escuchas, y como no se oye nada vuelves a gatas a dar otras cien. Le vas diciendo que hay aire para dos. Le dices que lo de que esto era para uno fue una manera de hablar, y que si hubiera preguntado un poco más le habrías dicho otra cosa, aunque de eso no estás tan seguro. No sabes cuántas horas llevas, porque el despertador se quedó enterrado debajo de la cama.",
+     "en": "You turn it with your right arm until your right arm stops on its own, and then you carry on with your left. The squeal goes off down the cans and comes out at the other end like a toy trumpet. Every hundred turns you let go, crawl to the hole and listen, and since there's nothing to hear you crawl back and do another hundred. You tell him there's air for two. You tell him that all that about this being for one was just a manner of speaking, and that if he'd asked a little more you'd have told him something else, although you're not so sure about that. You don't know how many hours it's been, because the alarm clock got buried under the bed.",
+     "es_voz": "Das vueltas con la derecha hasta que la derecha se para sola, y entonces sigues con la izquierda. El chillido se va por las latas y suena al otro lado como una trompeta de juguete. Cada cien vueltas la sueltas, te arrastras hasta el agujero, escuchas, y como no se oye nada vuelves a gatas a dar otras cien. Le vas diciendo que hay aire para dos. Le dices que lo de que esto era para uno fue una manera de hablar, y que si hubiera preguntado un poco más le habrías dicho otra cosa, aunque de eso no estás tan seguro. No sabes cuántas horas llevas, porque el despertador se quedó enterrado debajo de la cama.",
+     "en_voz": "You turn it with your right arm until your right arm stops on its own, and then you carry on with your left. The squeal goes off down the cans and comes out at the other end like a toy trumpet. Every hundred turns you let go, crawl to the hole and listen, and since there's nothing to hear you crawl back and do another hundred. You tell him there's air for two. You tell him that all that about this being for one was just a manner of speaking, and that if he'd asked a little more you'd have told him something else, although you're not so sure about that. You don't know how many hours it's been, because the alarm clock got buried under the bed.",
+     "pausa": 2.6
+    },
+    {
+     "n": 83,
+     "marca": "p4",
+     "es": "En algún momento apoyas la frente en la manivela y te quedas así, sin dar vueltas, solo para descansar un segundo. Y en ese silencio alguien tose. Tose otra vez, más largo y de bastante mal humor. Y luego una voz ronca, que en doce años solo habías oído por encima de una valla, dice muy bajito: «Te tocaba a ti».",
+     "en": "At some point you rest your forehead on the crank and stay like that, not turning, just to rest for a second. And in that silence somebody coughs. He coughs again, longer, and in a pretty bad mood. And then a hoarse voice, one that in twelve years you'd only ever heard over a fence, says very quietly: \"It was your turn.\"",
+     "es_voz": "En algún momento apoyas la frente en la manivela y te quedas así, sin dar vueltas, solo para descansar un segundo. Y en ese silencio alguien tose. Tose otra vez, más largo y de bastante mal humor. Y luego una voz ronca, que en doce años solo habías oído por encima de una valla, dice muy bajito: Te tocaba a ti.",
+     "en_voz": "At some point you rest your forehead on the crank and stay like that, not turning, just to rest for a second. And in that silence somebody coughs. He coughs again, longer, and in a pretty bad mood. And then a hoarse voice, one that in twelve years you'd only ever heard over a fence, says very quietly: \"It was your turn.\""
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 12: Somos dos",
+    "en": "Day 12: Two of Us"
+   },
+   "entrada": 2.3,
+   "salida": 2.6,
+   "frases": [
+    {
+     "n": 84,
+     "marca": "p0",
+     "es": "Les lleva toda la noche agrandar el agujero, él desde dentro, despacio y sentado, y tú desde fuera, aguantando la tierra con las tablas que te sobraron. Cuando por fin cabe una persona, lo primero que sale es el sombrero. Debajo viene un hombre bajito, de bigote blanco, con la cara negra de carbón. Es la primera vez que se la ves, y él no te mira a ti, sino al túnel, de una punta a la otra. «Está torcido», dice.",
+     "en": "It takes you both all night to make the hole bigger, him from inside, slowly and sitting down, and you from outside, holding the dirt back with the boards you had left. When there's finally room for a person, the first thing that comes out is the hat. Under it comes a short man with a white mustache and a face black with charcoal. It's the first time you've ever seen it, and he isn't looking at you, he's looking at the tunnel, from one end to the other. \"It's crooked,\" he says.",
+     "es_voz": "Les lleva toda la noche agrandar el agujero, él desde dentro, despacio y sentado, y tú desde fuera, aguantando la tierra con las tablas que te sobraron. Cuando por fin cabe una persona, lo primero que sale es el sombrero. Debajo viene un hombre bajito, de bigote blanco, con la cara negra de carbón. Es la primera vez que se la ves, y él no te mira a ti, sino al túnel, de una punta a la otra. Está torcido, dice.",
+     "en_voz": "It takes you both all night to make the hole bigger, him from inside, slowly and sitting down, and you from outside, holding the dirt back with the boards you had left. When there's finally room for a person, the first thing that comes out is the hat. Under it comes a short man with a white mustache and a face black with charcoal. It's the first time you've ever seen it, and he isn't looking at you, he's looking at the tunnel, from one end to the other. \"It's crooked,\" he says."
+    },
+    {
+     "n": 85,
+     "marca": "p1",
+     "es": "Lo sientas en lo que queda de la cama y le das agua a sorbos, porque lleva dos días sin fuerzas ni para levantarse a buscar la suya. Las tablas dejaban pasar un hilo de aire, lo justo para estar acostado sin moverse, y eso es lo que hizo. Después pones las seis latas encima de la mesa. Él no trae ninguna, porque calculó que esto duraba una semana. Seis latas para dos personas son una al día para cada uno hasta el día catorce, siempre que nadie vuelva a cavar.",
+     "en": "You sit him down on what's left of the bed and give him water in sips, because for two days he hasn't even had the strength to get up and fetch his own. The boards were letting in a thread of air, just enough to lie down and not move, and that's what he did. Then you put the six cans on the table. He hasn't brought any, because he figured this would last a week. Six cans for two people is one a day each until day fourteen, as long as nobody does any more digging.",
+     "es_voz": "Lo sientas en lo que queda de la cama y le das agua a sorbos, porque lleva dos días sin fuerzas ni para levantarse a buscar la suya. Las tablas dejaban pasar un hilo de aire, lo justo para estar acostado sin moverse, y eso es lo que hizo. Después pones las seis latas encima de la mesa. Él no trae ninguna, porque calculó que esto duraba una semana. Seis latas para dos personas son una al día para cada uno hasta el día catorce, siempre que nadie vuelva a cavar.",
+     "en_voz": "You sit him down on what's left of the bed and give him water in sips, because for two days he hasn't even had the strength to get up and fetch his own. The boards were letting in a thread of air, just enough to lie down and not move, and that's what he did. Then you put the six cans on the table. He hasn't brought any, because he figured this would last a week. Six cans for two people is one a day each until day fourteen, as long as nobody does any more digging.",
+     "pausa": 0.7
+    },
+    {
+     "n": 86,
+     "marca": "p2",
+     "es": "Agarras la primera, te arrodillas y te pones a frotarla contra el suelo. Él te mira hacer durante un rato, muy interesado. Luego se mete la mano en el bolsillo del chaleco, busca entre los clavos y las virutas, y saca un abrelatas. Ninguno de los dos dice nada hasta que se acaba la lata.",
+     "en": "You take the first one, kneel down and start rubbing it on the floor. He watches you do it for a while, very interested. Then he puts his hand in his vest pocket, feels around among the nails and the wood shavings, and takes out a can opener. Neither of you says anything until the can is empty.",
+     "es_voz": "Agarras la primera, te arrodillas y te pones a frotarla contra el suelo. Él te mira hacer durante un rato, muy interesado. Luego se mete la mano en el bolsillo del chaleco, busca entre los clavos y las virutas, y saca un abrelatas. Ninguno de los dos dice nada hasta que se acaba la lata.",
+     "en_voz": "You take the first one, kneel down and start rubbing it on the floor. He watches you do it for a while, very interested. Then he puts his hand in his vest pocket, feels around among the nails and the wood shavings, and takes out a can opener. Neither of you says anything until the can is empty."
+    },
+    {
+     "n": 87,
+     "marca": "p3",
+     "es": "Comiendo te lo va contando. Cuando se fue la luz se le paró el ventilador y se le paró el reloj, y desde entonces no ha sabido si era de día o de noche. Lo único que le llegaba era un chillido a través de la pared, que venía y se iba, y al cuarto o quinto chillido cayó en la cuenta de que era una manivela. «La que era tirar el dinero», le dices. «Esa», contesta él, y se pone a mirarse los zapatos.",
+     "en": "While you eat he tells you about it. When the power went out his fan stopped and his clock stopped, and since then he hasn't known whether it was day or night. The only thing that reached him was a squeal through the wall that came and went, and by the fourth or fifth squeal it dawned on him that it was a crank. \"The one that was throwing money away,\" you say. \"That one,\" he answers, and he takes to looking at his shoes.",
+     "es_voz": "Comiendo te lo va contando. Cuando se fue la luz se le paró el ventilador y se le paró el reloj, y desde entonces no ha sabido si era de día o de noche. Lo único que le llegaba era un chillido a través de la pared, que venía y se iba, y al cuarto o quinto chillido cayó en la cuenta de que era una manivela. La que era tirar el dinero, le dices. Esa, contesta él, y se pone a mirarse los zapatos.",
+     "en_voz": "While you eat he tells you about it. When the power went out his fan stopped and his clock stopped, and since then he hasn't known whether it was day or night. The only thing that reached him was a squeal through the wall that came and went, and by the fourth or fifth squeal it dawned on him that it was a crank. \"The one that was throwing money away,\" you say. \"That one,\" he answers, and he takes to looking at his shoes."
+    },
+    {
+     "n": 88,
+     "marca": "p4",
+     "es": "Y luego te cuenta lo de la puerta, que es lo que más trabajo te cuesta tragar. Su puerta funciona. No tiene ningún garaje encima y se abre con una mano. No la abrió porque no tenía radio, y no había manera de saber si afuera ya se podía estar. Por eso te lo preguntaba todas las noches. Tres golpes querían decir: ¿ya se puede salir? Si le dabas uno, era que sí. Y tú, que creías que te estaba dando las buenas noches, le contestabas siempre con tres.",
+     "en": "And then he tells you about the door, which is the part you have the most trouble swallowing. His door works. It has no garage on top of it and it opens with one hand. He didn't open it because he had no radio, and there was no way to know if it was safe to be outside yet. That's why he was asking you every night. Three knocks meant: can we go out yet? If you gave him one, that was a yes. And you, who thought he was saying good night, always answered with three.",
+     "es_voz": "Y luego te cuenta lo de la puerta, que es lo que más trabajo te cuesta tragar. Su puerta funciona. No tiene ningún garaje encima y se abre con una mano. No la abrió porque no tenía radio, y no había manera de saber si afuera ya se podía estar. Por eso te lo preguntaba todas las noches. Tres golpes querían decir: ¿ya se puede salir? Si le dabas uno, era que sí. Y tú, que creías que te estaba dando las buenas noches, le contestabas siempre con tres.",
+     "en_voz": "And then he tells you about the door, which is the part you have the most trouble swallowing. His door works. It has no garage on top of it and it opens with one hand. He didn't open it because he had no radio, and there was no way to know if it was safe to be outside yet. That's why he was asking you every night. Three knocks meant: can we go out yet? If you gave him one, that was a yes. And you, who thought he was saying good night, always answered with three."
+    },
+    {
+     "n": 89,
+     "marca": "p5",
+     "es": "Te quedas con la cuchara a medio camino. Él se encoge de hombros y dice que menos mal, porque la primera noche habría salido a que le cayera todo encima. Entonces se levanta, un poco de lado, se ajusta el sombrero y propone que se vayan, ahora que son dos y que hay puerta. Tú le señalas la pared. Le lees la regla del siete, despacio, con el dedo puesto en cada número, y le enseñas las rayas, y él las cuenta por su cuenta porque no se fía. Faltan dos.",
+     "en": "Your spoon stops halfway. He shrugs and says it's just as well, because the first night he'd have gone out and had everything fall on him. Then he gets up, leaning a little to one side, straightens his hat and suggests that you both leave, now that there are two of you and there's a door. You point at the wall. You read him the rule of seven, slowly, with your finger on each number, and you show him the lines, and he counts them for himself because he doesn't trust you. There are two to go.",
+     "es_voz": "Te quedas con la cuchara a medio camino. Él se encoge de hombros y dice que menos mal, porque la primera noche habría salido a que le cayera todo encima. Entonces se levanta, un poco de lado, se ajusta el sombrero y propone que se vayan, ahora que son dos y que hay puerta. Tú le señalas la pared. Le lees la regla del siete, despacio, con el dedo puesto en cada número, y le enseñas las rayas, y él las cuenta por su cuenta porque no se fía. Faltan dos.",
+     "en_voz": "Your spoon stops halfway. He shrugs and says it's just as well, because the first night he'd have gone out and had everything fall on him. Then he gets up, leaning a little to one side, straightens his hat and suggests that you both leave, now that there are two of you and there's a door. You point at the wall. You read him the rule of seven, slowly, with your finger on each number, and you show him the lines, and he counts them for himself because he doesn't trust you. There are two to go."
+    },
+    {
+     "n": 90,
+     "marca": "p6",
+     "es": "Así que se sienta otra vez. Mira la tierra amontonada, mira el tubo de latas, mira las partidas de la pared, y al final agarra la tiza y pone una equis en el centro. Juegan hasta muy tarde. Y ya con la linterna apagada, desde su lado del suelo, te da las gracias por los tres golpes del primer día, los del martes por la tarde, que fueron los que le dieron la idea de contestar. Tú te quedas un buen rato mirando la oscuridad. El martes por la tarde estabas abriendo una lata de duraznos, y no tocaste ninguna pared.",
+     "en": "So he sits down again. He looks at the piled-up dirt, he looks at the pipe made of cans, he looks at the games on the wall, and in the end he picks up the chalk and puts an X in the center. You play until very late. And when the flashlight is already off, from his side of the floor, he thanks you for the three knocks on the first day, the ones on Tuesday afternoon, which were what gave him the idea of answering. You lie there for a good long while looking at the dark. On Tuesday afternoon you were opening a can of peaches, and you never touched a wall.",
+     "es_voz": "Así que se sienta otra vez. Mira la tierra amontonada, mira el tubo de latas, mira las partidas de la pared, y al final agarra la tiza y pone una equis en el centro. Juegan hasta muy tarde. Y ya con la linterna apagada, desde su lado del suelo, te da las gracias por los tres golpes del primer día, los del martes por la tarde, que fueron los que le dieron la idea de contestar. Tú te quedas un buen rato mirando la oscuridad. El martes por la tarde estabas abriendo una lata de duraznos, y no tocaste ninguna pared.",
+     "en_voz": "So he sits down again. He looks at the piled-up dirt, he looks at the pipe made of cans, he looks at the games on the wall, and in the end he picks up the chalk and puts an X in the center. You play until very late. And when the flashlight is already off, from his side of the floor, he thanks you for the three knocks on the first day, the ones on Tuesday afternoon, which were what gave him the idea of answering. You lie there for a good long while looking at the dark. On Tuesday afternoon you were opening a can of peaches, and you never touched a wall."
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 14: La calle",
+    "en": "Day 14: The Street"
+   },
+   "entrada": 2.3,
+   "salida": 14,
+   "frases": [
+    {
+     "n": 91,
+     "marca": "p0",
+     "es": "El último día no queda nada que comer, y ninguno de los dos se acuerda del hambre. Tú te limpias la gorra con la manga y él se sacude el sombrero contra la rodilla. Pasan a gatas por el túnel, tú delante, porque él dice que el que lo hizo así de torcido es el que tiene que probarlo primero. En su lado hay una escalera de seis peldaños y una trampilla. Llevas once días empujando en sueños una puerta que no se mueve, y él pone la palma de la mano en la suya, y se abre como la tapa de una caja de galletas.",
+     "en": "On the last day there's nothing left to eat, and neither of you remembers to be hungry. You wipe your cap with your sleeve and he shakes out his hat against his knee. You crawl through the tunnel, you in front, because he says that whoever made it this crooked should be the one to try it first. On his side there's a ladder with six rungs and a trapdoor. You've spent eleven days dreaming about pushing a door that won't move, and he puts the palm of his hand on his, and it opens like the lid of a cookie tin.",
+     "es_voz": "El último día no queda nada que comer, y ninguno de los dos se acuerda del hambre. Tú te limpias la gorra con la manga y él se sacude el sombrero contra la rodilla. Pasan a gatas por el túnel, tú delante, porque él dice que el que lo hizo así de torcido es el que tiene que probarlo primero. En su lado hay una escalera de seis peldaños y una trampilla. Llevas once días empujando en sueños una puerta que no se mueve, y él pone la palma de la mano en la suya, y se abre como la tapa de una caja de galletas.",
+     "en_voz": "On the last day there's nothing left to eat, and neither of you remembers to be hungry. You wipe your cap with your sleeve and he shakes out his hat against his knee. You crawl through the tunnel, you in front, because he says that whoever made it this crooked should be the one to try it first. On his side there's a ladder with six rungs and a trapdoor. You've spent eleven days dreaming about pushing a door that won't move, and he puts the palm of his hand on his, and it opens like the lid of a cookie tin."
+    },
+    {
+     "n": 92,
+     "marca": "p1",
+     "es": "Afuera ha estado lloviendo y huele a hojas mojadas. La lluvia se ha llevado casi toda la ceniza calle abajo, y han vuelto dos o tres pájaros. Están de pie en un patio que llevas doce años viendo por encima de una valla, y que desde este lado resulta que tiene un limonero. La valla está tirada en el suelo. Se miran, y se ve que los dos están pensando en lo mismo, hasta que él se quita el sombrero y dice: «Fermín». Tú le dices tu nombre. Y se dan la mano, que con una pared en medio no se podía.",
+     "en": "It's been raining outside and it smells of wet leaves. The rain has carried almost all the ash off down the street, and two or three birds are back. You're standing in a yard that you've been seeing over a fence for twelve years, and which, from this side, turns out to have a lemon tree. The fence is lying flat on the ground. You look at each other, and you can tell you're both thinking the same thing, until he takes off his hat and says: \"Fermín.\" You tell him your name. And you shake hands, which you couldn't do with a wall in the way.",
+     "es_voz": "Afuera ha estado lloviendo y huele a hojas mojadas. La lluvia se ha llevado casi toda la ceniza calle abajo, y han vuelto dos o tres pájaros. Están de pie en un patio que llevas doce años viendo por encima de una valla, y que desde este lado resulta que tiene un limonero. La valla está tirada en el suelo. Se miran, y se ve que los dos están pensando en lo mismo, hasta que él se quita el sombrero y dice: Fermín. Tú le dices tu nombre. Y se dan la mano, que con una pared en medio no se podía.",
+     "en_voz": "It's been raining outside and it smells of wet leaves. The rain has carried almost all the ash off down the street, and two or three birds are back. You're standing in a yard that you've been seeing over a fence for twelve years, and which, from this side, turns out to have a lemon tree. The fence is lying flat on the ground. You look at each other, and you can tell you're both thinking the same thing, until he takes off his hat and says: \"Fermín.\" You tell him your name. And you shake hands, which you couldn't do with a wall in the way."
+    },
+    {
+     "n": 93,
+     "marca": "p2",
+     "es": "Entonces chirría algo en el jardín de enfrente. Se levanta un cuadrado de césped, y debajo aparece la señora del perro, con el perro en brazos. Más allá se abre la tapa de un pozo que nunca tuvo agua. Sale el cartero de debajo de una caseta de herramientas, y sale una familia de cinco de un sitio en el que siempre habías creído que no convenía preguntar. Tu calle entera se pasó un año cavando de noche y contando que hacía una piscina, y nadie le dijo una palabra a nadie, unos por vergüenza y otros por si les pedían sitio.",
+     "en": "Then something squeaks in the garden across the street. A square of lawn lifts up, and under it is the lady with the dog, with the dog in her arms. Farther along, the cover opens on a well that never had any water in it. The mailman comes out from under a tool shed, and a family of five comes out of a place you'd always thought it was better not to ask about. Your whole street spent a year digging at night and saying it was a swimming pool, and nobody said a word to anybody, some of them out of embarrassment and some in case they got asked for a spot.",
+     "es_voz": "Entonces chirría algo en el jardín de enfrente. Se levanta un cuadrado de césped, y debajo aparece la señora del perro, con el perro en brazos. Más allá se abre la tapa de un pozo que nunca tuvo agua. Sale el cartero de debajo de una caseta de herramientas, y sale una familia de cinco de un sitio en el que siempre habías creído que no convenía preguntar. Tu calle entera se pasó un año cavando de noche y contando que hacía una piscina, y nadie le dijo una palabra a nadie, unos por vergüenza y otros por si les pedían sitio.",
+     "en_voz": "Then something squeaks in the garden across the street. A square of lawn lifts up, and under it is the lady with the dog, with the dog in her arms. Farther along, the cover opens on a well that never had any water in it. The mailman comes out from under a tool shed, and a family of five comes out of a place you'd always thought it was better not to ask about. Your whole street spent a year digging at night and saying it was a swimming pool, and nobody said a word to anybody, some of them out of embarrassment and some in case they got asked for a spot.",
+     "pausa": 0.8
+    },
+    {
+     "n": 94,
+     "marca": "p3",
+     "es": "Están todos cubiertos de tierra, parpadeando, sin saber qué se hace ahora, y uno a uno se van volviendo hacia ti. Tardas un poco en entender que es por la gorra. Te aclaras la voz. «Les habla el capitán», dices, y se te quiebra, porque es la primera vez en dos semanas que te escucha alguien que no es una lata. «Hemos llegado a nuestro destino. Ya pueden desabrocharse los cinturones». Alguien se ríe al fondo, y enseguida se ríe Fermín, y es la misma risa que oíste aquella noche a través de la tierra.",
+     "en": "They're all covered in dirt, blinking, not knowing what happens now, and one by one they turn toward you. It takes you a moment to understand that it's because of the cap. You clear your throat. \"This is your captain speaking,\" you say, and your voice cracks, because it's the first time in two weeks that anyone's heard you who wasn't a can. \"We have arrived at our destination. You may now unfasten your seat belts.\" Somebody laughs at the back, and right away Fermín laughs, and it's the same laugh you heard that night through the dirt.",
+     "es_voz": "Están todos cubiertos de tierra, parpadeando, sin saber qué se hace ahora, y uno a uno se van volviendo hacia ti. Tardas un poco en entender que es por la gorra. Te aclaras la voz. Les habla el capitán, dices, y se te quiebra, porque es la primera vez en dos semanas que te escucha alguien que no es una lata. Hemos llegado a nuestro destino. Ya pueden desabrocharse los cinturones. Alguien se ríe al fondo, y enseguida se ríe Fermín, y es la misma risa que oíste aquella noche a través de la tierra.",
+     "en_voz": "They're all covered in dirt, blinking, not knowing what happens now, and one by one they turn toward you. It takes you a moment to understand that it's because of the cap. You clear your throat. \"This is your captain speaking,\" you say, and your voice cracks, because it's the first time in two weeks that anyone's heard you who wasn't a can. \"We have arrived at our destination. You may now unfasten your seat belts.\" Somebody laughs at the back, and right away Fermín laughs, and it's the same laugh you heard that night through the dirt."
+    },
+    {
+     "n": 95,
+     "marca": "p4",
+     "es": "Al caer la tarde se sientan los dos en tu cocina sin cristales. Las rebanadas del martes siguen en la tostadora. Las pones en dos platos, una para cada uno, y las miran con mucho respeto, porque están duras como dos tejas y ninguno se atreve a ser el primero. Por la ventana se oye a los vecinos llamándose de un jardín a otro, preguntándose los nombres.",
+     "en": "As evening comes the two of you sit in your kitchen with no windows. Tuesday's slices are still in the toaster. You put them on two plates, one each, and you both look at them with great respect, because they're as hard as roof tiles and neither of you dares go first. Through the window you can hear the neighbors calling from one garden to another, asking each other's names.",
+     "es_voz": "Al caer la tarde se sientan los dos en tu cocina sin cristales. Las rebanadas del martes siguen en la tostadora. Las pones en dos platos, una para cada uno, y las miran con mucho respeto, porque están duras como dos tejas y ninguno se atreve a ser el primero. Por la ventana se oye a los vecinos llamándose de un jardín a otro, preguntándose los nombres.",
+     "en_voz": "As evening comes the two of you sit in your kitchen with no windows. Tuesday's slices are still in the toaster. You put them on two plates, one each, and you both look at them with great respect, because they're as hard as roof tiles and neither of you dares go first. Through the window you can hear the neighbors calling from one garden to another, asking each other's names."
+    },
+    {
+     "n": 96,
+     "marca": "p5",
+     "es": "Es Fermín el que levanta la mano para que te calles. Se queda quieto, con la cabeza de lado, y un momento después lo notas tú también, en las suelas de los zapatos. Son tres golpes iguales, con el mismo espacio entre uno y otro. Te asomas a la ventana y vas contando a la gente, trampilla por trampilla, y no falta nadie. Toda la calle está arriba. Y los golpes vienen de abajo, de mucho más abajo de lo que ninguno de ustedes llegó a cavar.",
+     "en": "It's Fermín who raises a hand to hush you. He goes still, with his head to one side, and a moment later you feel it too, in the soles of your shoes. It's three knocks, all the same, with the same gap between them. You lean out of the window and count the people, trapdoor by trapdoor, and nobody's missing. The whole street is up here. And the knocks are coming from below, from much farther down than any of you ever dug.",
+     "es_voz": "Es Fermín el que levanta la mano para que te calles. Se queda quieto, con la cabeza de lado, y un momento después lo notas tú también, en las suelas de los zapatos. Son tres golpes iguales, con el mismo espacio entre uno y otro. Te asomas a la ventana y vas contando a la gente, trampilla por trampilla, y no falta nadie. Toda la calle está arriba. Y los golpes vienen de abajo, de mucho más abajo de lo que ninguno de ustedes llegó a cavar.",
+     "en_voz": "It's Fermín who raises a hand to hush you. He goes still, with his head to one side, and a moment later you feel it too, in the soles of your shoes. It's three knocks, all the same, with the same gap between them. You lean out of the window and count the people, trapdoor by trapdoor, and nobody's missing. The whole street is up here. And the knocks are coming from below, from much farther down than any of you ever dug."
+    }
+   ]
+  }
+ ]
+}

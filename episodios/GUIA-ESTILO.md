@@ -8,6 +8,31 @@
 - **Kit:** `atomo/plato/kits/pixel-chibi.js`. Incluye el reparto, las caras, los gestos, los bustos del público, las nubes, las gaviotas y los bocadillos.
 - **Inspiración:** pixel art de lucha arcade redibujado en cabezón (el vídeo de referencia que trajo el usuario). Se toma el aspecto, no los personajes.
 
+## Atom en escena (desde el 43, aprobado el 20/11/2026)
+
+Atom ya no vive en la esquina: actúa en el decorado. Pieza común: `atomo/plato/escenas/atom-personaje.js` (hoja de diseño:
+`_atom-cuerpo.html`; prueba aprobada: `mf-gancho.html`).
+- **Aspecto:** el átomo (núcleo amarillo con tres órbitas y sus electrones) con CARA (ojos y boca: normal, sonrisa,
+  sorpresa, triste, guiño; habla con la voz y parpadea), bracitos y piernitas color crema al tamaño de los chibis,
+  guantes blancos y zapatitos rojos. Las órbitas no pasan por delante de la cara. Cuidado con los ojos: que no toquen el
+  contorno ni el de los brazos (se funden en un solo negro).
+- **Tamaños:** luciérnaga (`AT.luciernaga`: flotando, con cara, sin extremidades) cuando acompaña sin robar el plano; a
+  escala de los chibis (`AT.atom`) cuando está en la escena; al doble (`s: 2`) en las pausas y en las revelaciones.
+- **Participa:** camina, señala, sostiene (el farol, la lupa), toca las cosas, reacciona a lo que cuenta la voz; las
+  órbitas rodean las pistas (`AT.anillo`); lo que «se guarda» gira con él como un electrón dorado (`extra: true`).
+- **LA PAUSA** (los «fíjate en esto»): el mundo se congela en gris azulado con el ⏸ (`AT.pausa`) y Atom, a color, entra
+  a explicar; lo que nombra aparece a color, al doble, en su palabra; al terminar, el color vuelve y la historia sigue
+  donde se quedó. 4–6 por episodio.
+- La barra del año y el resto del canon no cambian. La esquina de Atom ya no hace falta dejarla vacía.
+- **El detalle y la calidad de las imágenes y las animaciones NO cambian nunca** (el usuario, 20/11/2026: «mantén los
+  detalles y calidad de nuestras imágenes y animaciones siempre»): la narración nueva no rebaja ni un plano; decorados,
+  movimiento y las tres pasadas siguen al nivel del 11 final.
+- **Miniatura desde el 60** (norma aprobada por el usuario el 24/12/2026, con las 50 portadas rehechas): un personaje
+  chibi enorme (×6–8) y UNA cosa enorme que cuenta el título, con el decorado del episodio ampliado y apagado, luz detrás
+  y un canto claro; sin cifras, años, «?» ni palabras, salvo lo escrito de verdad en la historia. Se tiene que entender a
+  168 × 94. Sustituye a la del 43 (Atom a la derecha, corte en diagonal y el nombre en letras). El cómo, en el paso 10 de
+  la skill `hacer-video`.
+
 ## Personajes
 
 - **Cabezones:** la cabeza ocupa casi la mitad del cuerpo.

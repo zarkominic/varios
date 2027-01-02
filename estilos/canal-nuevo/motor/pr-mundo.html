@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Cav;font-weight:700;src:url(vendor/caveat-latin-700-normal.woff2)}</style><canvas id="c"></canvas><script src="vendor/rough.js"></script><script src="motor.js"></script><script src="figuras.js"></script><script src="personajes.js"></script><script src="viejo-bunker.js"></script><script src="viejo-dia1.js"></script><script src="mundo.js"></script>
+<script>escala(1);window.FIN=12; const c16=(x,y,w)=>[x,y,w,w*.5625];
+const Q=[
+ [c16(-2700,-3300,7600),{cielo:'dia',vec:1,tun:0,resto2:1}],
+ [c16(-160,-1010,1960),{latas:28,regla:1,rayas:1,vent:tt*300,gente:D=>cap(D,800,-8,2.33,{lid:.3,mx:-.4})}],
+ [c16(300,-900,1100),{luz:'linterna',foco:[900,-420,700],latas:26,regla:1,rayas:2,man:1,charco:1,rota:1,agua2:.1,gente:D=>fig(D,'capitan',818,-8,2.33,{...POSE.manivela(1),})}],
+ [c16(700,-960,2500),{luz:'linterna',foco:[2100,-260,900],latas:10,regla:1,rayas:8,tun:2.5,punt:0,mojado:1,cama:'tierra',tierraC:1,apart:200,pala:null,gente:D=>fig(D,'capitan',2000,-60,2.33,{...POSE.tumbado(1),ropa:'camiseta',sucio:1})}],
+ [c16(1200,-1000,3100),{luz:'linterna',foco:[2900,-300,1300],tun:4,punt:7,cama:'rota',tierraC:1,vec:1,hueco:.3,somS:1,gente:D=>{tuboLatas(D,1300,3000,-330)}}],
+ [c16(-1500,-2700,4600),{cielo:'ceniza',ceniza:1,gar:.5,rama:1,abierta:1,gente:D=>fig(D,'capitan',900,SUELO,2.33,{...POSE.zancada(1),ropa:'uniforme',toalla:1,guantes:1,mira:-1})}],
+ [c16(-1900,-2300,3600),{cielo:'ceniza',ceniza:1,gar:3,rama:1}],
+ [c16(-200,-1700,1500),{luz:'dia',abierta:0,rueda:30,gente:D=>trep(D,240,-500,2.33,{empuja:1})}],
+ [c16(2850,-1000,1500),{luz:'linterna',foco:[3500,-400,900],vec:1,hueco:1,tun:4,somS:1,punt:7,gente:D=>fig(D,'fermin',3700,-20,2.33,{carbon:1,mira:-1})}]];
+window.pinta1=t=>{ tt=t;_id=0; const q=Q[Math.floor(t)]; V=q[0]; if(!V)return; C.setTransform(1,0,0,1,0,0); const k=LIENZO.width/V[2]; C.setTransform(k,0,0,k,-V[0]*k,-V[1]*k); C.save(); mundo(q[1]); C.restore(); grano(.12) };
+document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{document.title='listo'});</script>

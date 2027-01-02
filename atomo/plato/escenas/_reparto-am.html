@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reparto · ep53</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// _REPARTO-AM · hoja estática del reparto del episodio 53 (Alejandro Magno), a escala 1 y al doble, sobre fondo neutro.
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_AM as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { hex } from '/atomo/plato/kits/pixel-retro.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const F1 = ['alejandroNinoAM', 'alejandroJovenAM', 'alejandroAM', 'alejandroPersaAM', 'filipoAM', 'olimpiaAM', 'aristotelesAM', 'hefestionJovenAM', 'hefestionAM', 'ptolomeoJovenAM', 'ptolomeoAM'];
+const F2 = ['comercianteAM', 'taloAM', 'diogenesAM', 'soldadoAM', 'perseguidorAM', 'clitoAM', 'adivinoAM', 'arquitectoAM', 'sacerdoteAmonAM', 'darioAM', 'sisigambisAM'];
+const F3 = ['persaAM', 'astronomoAM', 'poroAM', 'artesanoAM', 'arrideoAM', 'augustoAM', 'caligulaAM', 'crisostomoAM', 'calliopeAM', 'ninoParqueAM', 'ninaParqueAM'];
+window.__frame = async (t) => {
+  R.rect(0, 0, 319, 179, hex('#e8e4dc'));
+  F1.forEach((k, i) => R.actor(EL[k], 14 + i * 28, 52, 0, { quieto: true, parpadea: false }));
+  F2.forEach((k, i) => R.actor(EL[k], 14 + i * 28, 110, 0, { quieto: true, parpadea: false }));
+  F3.forEach((k, i) => R.actor(EL[k], 14 + i * 28, 168, 0, { quieto: true, parpadea: false }));
+  for (const y of [53, 111, 169]) R.rect(0, y, 319, y + 1, hex('#c8c0b0'));
+  R.presentar();
+};
+window.__listo = true;
+</script>
+</body>
+</html>

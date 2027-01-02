@@ -1,0 +1,442 @@
+{
+ "serie": "ASK Atom",
+ "numero": 51,
+ "estado": "v1",
+ "formato": "16:9",
+ "rotulos": false,
+ "titulo": {
+  "en": "Dune Recap: Everything Before Part Three",
+  "es": "Dune, resumen: todo lo que pasó antes de la Parte Tres"
+ },
+ "principal": "en",
+ "narracion": "cuento",
+ "parrafo_entero": true,
+ "pausas": {
+  "respiro": 0.15,
+  "parrafo": 0.4,
+  "acto": 0.5,
+  "entrada": 0.2,
+  "salida": 0.25
+ },
+ "voces": {
+  "en": {
+   "motor": "supertonic",
+   "voz": "M1",
+   "lang": "en",
+   "velocidad": 0.95
+  },
+  "es": {
+   "motor": "zonos3",
+   "voz": "Rodrigo_es_M_1",
+   "lang": "es",
+   "controles": {
+    "mood.valence": 0.4,
+    "mood.arousal": 0.3
+   },
+   "headroom": 3
+  }
+ },
+ "lotes": [],
+ "escenas": [
+  {
+   "id": "dr-gancho",
+   "estilo": "pixel",
+   "animo": "epico",
+   "golpes": [
+    "promesa"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 1,
+     "marca": "promesa",
+     "es": "Dune: Parte Tres llega a los cines el 18 de diciembre, y aquí tienes todo lo que pasó antes.",
+     "en": "Dune: Part Three opens December 18, and here is everything that happened before it.",
+     "visual": "A: PRIMER PLANO = la miniatura: Paul de pie sobre el lomo de un gusano gigante bajo las dos lunas, la capa al viento; el gusano asoma de la arena y la cámara sube hasta él.",
+     "es_voz": "Dune: Parte Tres llega a los cines el dieciocho de diciembre, y aquí tienes todo lo que pasó antes.",
+     "en_voz": "Dune: Part Three opens December eighteenth, and here is everything that happened before it."
+    },
+    {
+     "n": 2,
+     "marca": "historia",
+     "es": "Son dos películas y más de cinco horas de arena, especia y traiciones, y te las voy a contar como una sola historia, desde la noche en que a un muchacho le ponen una aguja envenenada en el cuello hasta el momento en que declara la guerra a medio universo, para que entres al cine acordándote de cada nombre y sabiendo por qué importa.",
+     "en": "That's two movies and over five hours of sand, spice and betrayal, and I'm going to tell them to you as a single story, from the night a boy has a poisoned needle held to his neck to the moment he declares war on half the universe, so you walk into the theater remembering every name and knowing why each one matters.",
+     "visual": "A y C: una cinta de cine que se desenrolla por la arena con sus fotogramas: la caja y la aguja, el palacio, el gusano y la cosechadora, el duelo, la guerra; Atom camina sobre la cinta como sobre un puente."
+    },
+    {
+     "n": 3,
+     "marca": "destripes",
+     "es": "Y tranquilo con los destripes, porque solo te cuento lo que ya salió en la pantalla, y al final te doy lo poco que conviene saber de la película nueva sin estropearte ni una escena.",
+     "en": "And don't worry about spoilers, because I'll only tell you what's already been on screen, and at the end I'll give you the little you should know about the new movie without ruining a single scene.",
+     "visual": "G: Atom en su estudio tapa con una mano un cartel con un «3» (sin letras) y con la otra señala la cinta: «solo lo que ya viste»."
+    }
+   ]
+  },
+  {
+   "id": "dr-caladan",
+   "estilo": "pixel",
+   "animo": "misterio",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 4,
+     "marca": "caladan",
+     "es": "Todo empieza en Caladan, un planeta verde de mares y tormentas, donde vive Paul Atreides, hijo del duque Leto y de lady Jessica, que pertenece a la Bene Gesserit, una hermandad secreta que lleva siglos guiando los linajes de las familias nobles hacia un solo fin, un hombre capaz de ver lo que nadie ve, y Paul lleva meses soñando con un desierto que nunca ha pisado y con una chica de ojos azules que nunca ha conocido.",
+     "en": "It all begins on Caladan, a green planet of oceans and storms, home to Paul Atreides, the son of Duke Leto and of Lady Jessica, who belongs to the Bene Gesserit, a secret sisterhood that has spent centuries steering the bloodlines of noble families toward a single goal, a man able to see what no one else can, and Paul has spent months dreaming of a desert he has never set foot on and of a blue-eyed girl he has never met.",
+     "visual": "C: Caladan: el castillo junto al mar en una tormenta; Paul, en su cuarto, sueña con un desierto (la ventana se llena de arena) y con una chica de ojos azules; Jessica, con su manto de la orden, mira desde la puerta.",
+     "acto": true
+    },
+    {
+     "n": 5,
+     "marca": "prueba",
+     "es": "Una noche, una anciana reverenda madre de la orden lo hace entrar en una sala, le manda meter la mano en una caja negra que se la llena de un dolor como de fuego y le acerca al cuello una aguja envenenada, el gom jabbar, porque si saca la mano, muere, y Paul aguanta repitiendo por dentro una letanía, el miedo mata la mente, hasta que la anciana sale de la sala más impresionada de lo que quiere admitir.",
+     "en": "One night, an old Reverend Mother of the order calls him into a room, makes him put his hand inside a black box that fills it with a pain like fire and holds a poisoned needle to his neck, the gom jabbar, because if he pulls his hand out, he dies, and Paul endures it by repeating a litany inside his head, fear is the mind-killer, until the old woman leaves the room more impressed than she cares to admit.",
+     "visual": "C: la sala de la prueba: la anciana con su velo, la caja negra, la mano de Paul dentro, la aguja junto al cuello (sin sangre); el sudor, la vela que tiembla; al final la anciana sale y se apoya en la pared."
+    }
+   ]
+  },
+  {
+   "id": "dr-miedo",
+   "estilo": "pixel",
+   "animo": "misterio",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 6,
+     "marca": "fijate1",
+     "es": "Y fíjate en esto, porque esa letanía tiene algo de truco de respiración. Cuando tenemos miedo, el cuerpo acelera la respiración y el corazón y el pánico se alimenta solo, pero en un estudio de Stanford de 2023, la gente que pasó un mes dedicando cinco minutos al día al suspiro cíclico, una inspiración honda, otra más corta para llenar del todo los pulmones y una espiración lenta y larga, salía de cada sesión más tranquila y respirando más despacio, y su buen humor fue creciendo día tras día, así que frenar el aire a propósito le baja el volumen al miedo.",
+     "en": "And notice this, because that litany has a bit of a breathing trick to it. When we're afraid, the body speeds up our breathing and our heart and the panic feeds on itself, but in a 2023 Stanford study, people who spent a month doing five minutes a day of cyclic sighing, one deep breath in, a second, shorter one that fills the lungs completely, and one long, slow breath out, came out of each session calmer and breathing more slowly, and their good mood grew day after day, so slowing your breath on purpose turns the volume of fear down.",
+     "visual": "PAUSA: la sala congelada; Atom (al doble) dibuja una gráfica del corazón que sube y luego baja con tres flechas de aire (dos cortas, una larga); gag: mete la mano en una caja de zapatos para imitar la prueba, la saca al segundo y se sopla los dedos.",
+     "es_voz": "Y fíjate en esto, porque esa letanía tiene algo de truco de respiración. Cuando tenemos miedo, el cuerpo acelera la respiración y el corazón y el pánico se alimenta solo, pero en un estudio de Stanford de dos mil veintitrés, la gente que pasó un mes dedicando cinco minutos al día al suspiro cíclico, una inspiración honda, otra más corta para llenar del todo los pulmones y una espiración lenta y larga, salía de cada sesión más tranquila y respirando más despacio, y su buen humor fue creciendo día tras día, así que frenar el aire a propósito le baja el volumen al miedo.",
+     "en_voz": "And notice this, because that litany has a bit of a breathing trick to it. When we're afraid, the body speeds up our breathing and our heart and the panic feeds on itself, but in a twenty twenty-three Stanford study, people who spent a month doing five minutes a day of cyclic sighing, one deep breath in, a second, shorter one that fills the lungs completely, and one long, slow breath out, came out of each session calmer and breathing more slowly, and their good mood grew day after day, so slowing your breath on purpose turns the volume of fear down."
+    }
+   ]
+  },
+  {
+   "id": "dr-arrakis",
+   "estilo": "pixel",
+   "animo": "aventura",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 7,
+     "marca": "arrakis",
+     "es": "Entonces el emperador, Shaddam IV, le hace al duque Leto un regalo que en realidad es una trampa, porque le ordena dejar Caladan y hacerse cargo de Arrakis, un planeta de arena donde no llueve nunca y el único lugar del universo donde existe la especia, la sustancia que alarga la vida y permite a las naves cruzar entre las estrellas, y la familia que lo gobernaba hasta ayer, los Harkonnen, son los enemigos más antiguos de los Atreides.",
+     "en": "Then the emperor, Shaddam the Fourth, gives Duke Leto a gift that is really a trap, because he orders him to leave Caladan and take charge of Arrakis, a planet of sand where it never rains and the only place in the universe where the spice exists, the substance that extends life and lets ships travel between the stars, and the family that ruled it until yesterday, the Harkonnens, are the Atreides' oldest enemies.",
+     "visual": "A y B: el emperador (silueta en su trono, de lejos) entrega un pergamino; la flota de los Atreides baja hacia el planeta de arena; el palacio de Arrakeen con su jardín de palmeras regado mientras fuera la gente hace cola por agua.",
+     "acto": true,
+     "es_voz": "Entonces el emperador, Shaddam Cuarto, le hace al duque Leto un regalo que en realidad es una trampa, porque le ordena dejar Caladan y hacerse cargo de Arrakis, un planeta de arena donde no llueve nunca y el único lugar del universo donde existe la especia, la sustancia que alarga la vida y permite a las naves cruzar entre las estrellas, y la familia que lo gobernaba hasta ayer, los Harkonnen, son los enemigos más antiguos de los Atreides."
+    },
+    {
+     "n": 8,
+     "marca": "llegada",
+     "es": "Imagina llegar a la capital, Arrakeen, a un palacio que todavía huele a la gente que te odia, con criados que te espían y un jardín que bebe el agua que podría mantener viva a una aldea, y en tu primera salida al desierto ver cómo un gusano gigante se traga entera una cosechadora de especia, mientras tu padre arriesga su propia nave para salvar a los trabajadores que iban dentro, algo que la gente del desierto no ha visto hacer nunca a un señor.",
+     "en": "Imagine arriving in the capital, Arrakeen, at a palace that still smells of the people who hate you, with servants who spy on you and a garden that drinks water that could keep a village alive, and on your first trip into the desert watching a giant worm swallow a spice harvester whole, while your father risks his own ship to save the workers inside, something the people of the desert have never seen a lord do.",
+     "visual": "A: la cosechadora de especia en las dunas, la arena que tiembla, el gusano que se la traga entera mientras las naves del duque sacan a los trabajadores (de lejos, sin daño)."
+    },
+    {
+     "n": 9,
+     "marca": "traje",
+     "es": "En el desierto todos llevan un destiltraje, un traje que recoge el sudor y la orina y los vuelve agua potable por unos tubos que acaban en la boca, porque en Arrakis nadie desperdicia ni una gota, y los Fremen, el pueblo del desierto, llegan a recuperar hasta el agua de sus muertos para la tribu.",
+     "en": "Out in the desert everyone wears a stillsuit, a suit that collects your sweat and your urine and turns them back into drinking water through tubes that end at your mouth, because on Arrakis nobody wastes a single drop, and the Fremen, the people of the desert, even recover the water of their dead for the tribe.",
+     "visual": "A: un Fremen con su destiltraje: corte del traje como una lámina de ciencias con las gotas que circulan hasta el tubo de la boca."
+    }
+   ]
+  },
+  {
+   "id": "dr-agua",
+   "estilo": "pixel",
+   "animo": "aventura",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 10,
+     "marca": "fijate2",
+     "es": "Y fíjate en esto, porque no es solo ciencia ficción, ya que en la Estación Espacial Internacional hacen casi lo mismo: la orina de los astronautas se destila, la humedad del aliento y del sudor la recoge el aire acondicionado, y desde 2023, gracias a una máquina que exprime el agua de los restos de salmuera, la estación puede recuperar unos noventa y ocho de cada cien litros, así que allí arriba, como en Arrakis, el agua que bebes hoy ya estuvo dentro de alguien.",
+     "en": "And notice this, because it isn't only science fiction, since on the International Space Station they do almost the same thing: the astronauts' urine is distilled, the moisture from their breath and sweat is caught by the air system, and since 2023, thanks to a machine that squeezes the water out of the leftover brine, the station can recover about ninety-eight out of every hundred liters, so up there, just like on Arrakis, the water you drink today was once inside someone.",
+     "visual": "PAUSA: el desierto congelado; Atom (al doble) enseña la Estación Espacial con sus tubos y un vaso de agua que da la vuelta entera; gag: prueba la pajita del destiltraje, pone cara de asco y luego se encoge de hombros.",
+     "es_voz": "Y fíjate en esto, porque no es solo ciencia ficción, ya que en la Estación Espacial Internacional hacen casi lo mismo: la orina de los astronautas se destila, la humedad del aliento y del sudor la recoge el aire acondicionado, y desde dos mil veintitrés, gracias a una máquina que exprime el agua de los restos de salmuera, la estación puede recuperar unos noventa y ocho de cada cien litros, así que allí arriba, como en Arrakis, el agua que bebes hoy ya estuvo dentro de alguien.",
+     "en_voz": "And notice this, because it isn't only science fiction, since on the International Space Station they do almost the same thing: the astronauts' urine is distilled, the moisture from their breath and sweat is caught by the air system, and since twenty twenty-three, thanks to a machine that squeezes the water out of the leftover brine, the station can recover about ninety-eight out of every hundred liters, so up there, just like on Arrakis, the water you drink today was once inside someone."
+    }
+   ]
+  },
+  {
+   "id": "dr-traicion",
+   "estilo": "pixel",
+   "animo": "suspense",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 11,
+     "marca": "yueh",
+     "es": "Pero la trampa se cierra desde dentro, porque el médico de la familia, Wellington Yueh, un hombre del que los Atreides se fían por completo, los traiciona porque los Harkonnen tienen a su mujer, y una noche apaga los escudos que protegen el palacio, y por ahí entra el ejército Harkonnen, con los soldados del propio emperador, los Sardaukar, los guerreros más temidos del universo, que en teoría no tenían nada que ver.",
+     "en": "But the trap closes from the inside, because the family doctor, Wellington Yueh, a man the Atreides trust completely, betrays them because the Harkonnens are holding his wife, and one night he switches off the shields that protect the palace, and in comes the Harkonnen army, along with the emperor's own soldiers, the Sardaukar, the most feared warriors in the universe, who supposedly had nothing to do with it.",
+     "visual": "B y E: el médico, solo en un pasillo, mira la foto de su mujer y baja una palanca; el escudo azul del palacio se apaga; por la ventana, las naves de los Harkonnen y los Sardaukar, de lejos, con luces rojas.",
+     "acto": true
+    },
+    {
+     "n": 12,
+     "marca": "diente",
+     "es": "Al duque lo capturan, y antes de que lo lleven ante el barón Vladimir Harkonnen, un hombre enorme que flota en el aire, Yueh le ha puesto un diente falso lleno de gas venenoso para que se lleve a su enemigo con él, pero cuando lo muerde, el barón se eleva y se salva, el gas mata a los que estaban a su alrededor, y Leto muere sentado al otro extremo de la mesa de su enemigo, en el planeta que le acababan de regalar.",
+     "en": "The duke is captured, and before he's dragged in front of Baron Vladimir Harkonnen, a huge man who floats in the air, Yueh has fitted him with a false tooth full of poison gas so he can take his enemy with him, but when he bites down, the baron rises out of reach and survives, the gas kills the men around him, and Leto dies sitting at the far end of his enemy's table, on the planet he had just been given.",
+     "visual": "B y E: la mesa larga del barón en la penumbra; el duque sentado y quieto al otro extremo, el diente; una nube verde que llena la sala (sin muertos a la vista); el barón se eleva y escapa por arriba."
+    },
+    {
+     "n": 13,
+     "marca": "huida",
+     "es": "A Paul y a su madre los mandan al desierto profundo para que mueran allí, pero escapan, y al día siguiente, cuando los soldados del emperador los encuentran, Duncan Idaho, el maestro de armas que había sido como un hermano mayor para Paul, da la vida frenándolos para que puedan huir, así que en una noche y un día el muchacho que llegó como heredero lo ha perdido todo, a su padre, su casa y su ejército, y solo le quedan su madre y la arena.",
+     "en": "Paul and his mother are sent into the deep desert to die there, but they escape, and the next day, when the emperor's soldiers find them, Duncan Idaho, the swordmaster who had been like an older brother to Paul, gives his life holding them off so they can get away, so in one night and one day the boy who arrived as an heir has lost everything, his father, his house and his army, and all he has left is his mother and the sand.",
+     "visual": "A: una nave deja caer a Paul y a Jessica en el desierto de noche; al día siguiente, en una estación de roca, Duncan de espaldas con su espada frente a una puerta mientras ellos huyen; al final, solo dos figuras en las dunas."
+    }
+   ]
+  },
+  {
+   "id": "dr-fremen",
+   "estilo": "pixel",
+   "animo": "calma",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 14,
+     "marca": "fremen",
+     "es": "Ahí los encuentran los Fremen, con Stilgar, el jefe de una tribu, y entre su gente está Chani, la chica de los sueños de Paul, y para que los acepten, Paul tiene que luchar a cuchillo contra uno de ellos, Jamis, y gana, y esa noche entiende por primera vez lo que es matar a un hombre, mientras los Fremen lo miran como si llevaran mucho tiempo esperándolo.",
+     "en": "That's when the Fremen find them, with Stilgar, the leader of a tribe, and among his people is Chani, the girl from Paul's dreams, and to be accepted, Paul has to fight one of them, Jamis, with a knife, and he wins, and that night he understands for the first time what it means to kill a man, while the Fremen look at him as if they had been waiting for him for a long time.",
+     "visual": "D y A: los Fremen aparecen en las rocas; Chani se baja el velo; el corro del duelo con cuchillos (de lejos; Jamis cae fuera de plano); esa noche, Paul solo mirando las lunas.",
+     "acto": true
+    },
+    {
+     "n": 15,
+     "marca": "ritmo",
+     "es": "Los Fremen le enseñan a caminar por las dunas sin ritmo, con pasos desiguales, para que los gusanos no lo oigan, y a clavar un martilleador, una estaca que golpea la arena con un compás fijo y llama a un gusano desde muy lejos cuando lo necesitas, para huir de él o para montarlo.",
+     "en": "The Fremen teach him to walk across the dunes without rhythm, with uneven steps, so the worms won't hear him, and to plant a thumper, a stake that pounds the sand with a steady beat and calls a worm from far away when you need one, either to escape it or to ride it.",
+     "visual": "A: Paul aprende a caminar sin ritmo (pasos desiguales marcados en la arena); el martilleador clavado golpea, la arena vibra a lo lejos."
+    }
+   ]
+  },
+  {
+   "id": "dr-lombrices",
+   "estilo": "pixel",
+   "animo": "calma",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 16,
+     "marca": "fijate3",
+     "es": "Y fíjate en esto, porque en Florida hay gente que hace casi lo mismo con lombrices de verdad: en los bosques de Sopchoppy, los cazadores de lombrices clavan una estaca de madera en el suelo y la frotan con una barra de hierro, y cientos de lombrices salen a la superficie, y en 2008 un biólogo, Ken Catania, descubrió por qué, ya que esa vibración les suena a un topo cavando, uno de sus grandes enemigos, y huyen hacia arriba, así que en Arrakis y en Florida un golpe en el suelo hace salir a quien estaba escondido.",
+     "en": "And notice this, because in Florida there are people who do almost the same thing with real worms: in the woods around Sopchoppy, worm grunters drive a wooden stake into the ground and rub it with an iron bar, and hundreds of earthworms crawl up to the surface, and in 2008 a biologist, Ken Catania, found out why, since that vibration sounds to them like a mole digging, one of their main enemies, so they flee upward, which means that on Arrakis and in Florida a beat in the ground brings out whoever was hiding.",
+     "visual": "PAUSA: el desierto congelado; Atom (al doble) en un bosque de pinos de Florida: un hombre frota una estaca con una barra de hierro y las lombrices salen del suelo; un topo de juguete; gag: Atom golpea su propia estaca y le sale una avalancha de lombrices alrededor de los zapatos.",
+     "es_voz": "Y fíjate en esto, porque en Florida hay gente que hace casi lo mismo con lombrices de verdad: en los bosques de Sopchoppy, los cazadores de lombrices clavan una estaca de madera en el suelo y la frotan con una barra de hierro, y cientos de lombrices salen a la superficie, y en dos mil ocho un biólogo, Ken Catania, descubrió por qué, ya que esa vibración les suena a un topo cavando, uno de sus grandes enemigos, y huyen hacia arriba, así que en Arrakis y en Florida un golpe en el suelo hace salir a quien estaba escondido.",
+     "en_voz": "And notice this, because in Florida there are people who do almost the same thing with real worms: in the woods around Sopchoppy, worm grunters drive a wooden stake into the ground and rub it with an iron bar, and hundreds of earthworms crawl up to the surface, and in two thousand eight a biologist, Ken Catania, found out why, since that vibration sounds to them like a mole digging, one of their main enemies, so they flee upward, which means that on Arrakis and in Florida a beat in the ground brings out whoever was hiding."
+    }
+   ]
+  },
+  {
+   "id": "dr-kynes",
+   "estilo": "pixel",
+   "animo": "calma",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 17,
+     "marca": "kynes",
+     "es": "Y no hay que olvidar a quien los ayudó antes de todo eso, Liet-Kynes, la ecóloga del emperador, que en secreto estaba del lado de los Fremen y soñaba, como cuenta el libro, con un Arrakis verde, y que el mismo día en que cayó Duncan ayudó a Paul y a Jessica a escapar aunque le costó la vida, porque los soldados la alcanzaron y ella llamó a un gusano que se los tragó a todos, a ellos y a ella.",
+     "en": "And we can't forget the one who helped them before all that, Liet-Kynes, the emperor's ecologist, who was secretly on the Fremen's side and dreamed, as the book tells it, of a green Arrakis, and who, on the same day Duncan fell, helped Paul and Jessica escape even though it cost her her life, because the soldiers caught up with her and she called a worm that swallowed them all, them and her.",
+     "visual": "A: un recuerdo con borde de sepia: Liet-Kynes con su cuaderno junto a una plantita protegida por una piedra; en su cuaderno, el planeta verde; luego su silueta sola en una duna, clava un martilleador y a lo lejos se alza la arena (sin violencia, el gusano solo como ola de arena)."
+    }
+   ]
+  },
+  {
+   "id": "dr-verde",
+   "estilo": "pixel",
+   "animo": "calma",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 18,
+     "marca": "fijate4",
+     "es": "Y fíjate en esto, porque volver verde una tierra seca y gastada no es solo un sueño de novela: en la meseta de Loess, en China, una región que siglos de cultivo habían dejado pelada, sus campesinos pasaron los años noventa y los dos mil levantando terrazas y replantando colinas, y la tierra que teñía de barro el río Amarillo volvió a ponerse verde y más de dos millones y medio de personas salieron de la pobreza, así que lo que el Kynes del libro imaginaba para varias generaciones, gente de verdad lo hizo en unos veinte años.",
+     "en": "And notice this, because turning dry, worn-out land green isn't only a dream from a novel: on China's Loess Plateau, a region that centuries of farming had stripped bare, its farmers spent the nineties and the two-thousands building terraces and replanting hills, and the land that used to turn the Yellow River muddy became green again and more than two and a half million people climbed out of poverty, so what the Kynes of the book imagined over several generations, real people did in about twenty years.",
+     "visual": "PAUSA: Atom (al doble) ante una ladera de la meseta de Loess pelada y con barrancos; las terrazas aparecen escalón a escalón y la ladera se vuelve verde; el río pasa de marrón a azul; gag: Atom planta un arbolito y la colina de detrás se vuelve verde de golpe."
+    }
+   ]
+  },
+  {
+   "id": "dr-muaddib",
+   "estilo": "pixel",
+   "animo": "aventura",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 19,
+     "marca": "usul",
+     "es": "En la segunda película, Paul vive como un Fremen más, toma un nombre de la tribu, Usul, y uno de guerrero, Muad'Dib, como un ratoncito del desierto, y el día que monta por primera vez un gusano gigante, agarrado con dos ganchos a los pliegues de su lomo, la tribu entera lo celebra, y Chani empieza a quererlo no como a un profeta, sino como a uno de los suyos.",
+     "en": "In the second movie, Paul lives as just another Fremen, he takes a tribe name, Usul, and a warrior name, Muad'Dib, after a little desert mouse, and the day he rides a giant worm for the first time, holding on with two hooks to the folds of its back, the whole tribe cheers, and Chani begins to love him not as a prophet but as one of her own.",
+     "visual": "A: Paul con los ganchos sobre el lomo del gusano, la tribu que salta y grita en las dunas; Chani a su lado; gag: Atom intenta subir con dos ganchos y acaba colgado boca abajo, dando botes.",
+     "acto": true
+    },
+    {
+     "n": 20,
+     "marca": "jessica",
+     "es": "Mientras tanto, su madre bebe el Agua de Vida, un veneno sacado de un gusano ahogado, y sobrevive convertida en la nueva reverenda madre de los Fremen, embarazada de una hija, Alia, que nacerá sabiendo todo lo que sabían sus antepasadas, y Jessica empieza a extender la vieja profecía por las tribus del sur, donde los Fremen más creyentes llevan generaciones esperando a un mesías.",
+     "en": "Meanwhile, his mother drinks the Water of Life, a poison taken from a drowned worm, and survives it as the Fremen's new Reverend Mother, pregnant with a daughter, Alia, who will be born knowing everything her female ancestors knew, and Jessica begins to spread the old prophecy among the tribes of the south, where the most devout Fremen have waited generations for a messiah.",
+     "visual": "D: Jessica bebe de un cuenco brillante en la cueva y cae; se levanta con los ojos azules; una lucecita en su vientre (Alia); luego, de pie ante las tribus del sur."
+    },
+    {
+     "n": 21,
+     "marca": "feyd",
+     "es": "Al otro lado, los Harkonnen sacan una pieza nueva, Feyd-Rautha, el sobrino del barón, cruel y teatral, criado para heredarlo todo, mientras los Fremen de Paul asaltan las cosechadoras una tras otra hasta que el negocio del imperio empieza a tambalearse, porque sin especia no vuela nada.",
+     "en": "On the other side, the Harkonnens bring out a new piece, Feyd-Rautha, the baron's nephew, cruel and theatrical, raised to inherit everything, while Paul's Fremen raid the harvesters one after another until the empire's business starts to wobble, because without spice nothing flies.",
+     "visual": "E: Giedi Prime en blanco y negro: torres afiladas, el sobrino del barón saluda a una multitud (siluetas); en Arrakis, los Fremen saltan sobre una cosechadora y la arena se la traga."
+    }
+   ]
+  },
+  {
+   "id": "dr-azafran",
+   "estilo": "pixel",
+   "animo": "intriga",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 22,
+     "marca": "fijate5",
+     "es": "Y fíjate en esto, porque en la Tierra también hay una especia que se paga casi como un tesoro, el azafrán, que son los tres hilillos rojos de una flor de otoño que se recogen a mano, uno a uno, de modo que hacen falta unas ciento cincuenta flores para un solo gramo y unas cuarenta horas de trabajo para juntar un kilo de flores, y por eso es la especia más cara del mundo por su peso, así que cuando algo solo se puede sacar despacio y a mano, quien lo tiene pone el precio.",
+     "en": "And notice this, because here on Earth there's also a spice that sells almost like treasure, saffron, which is the three little red threads of an autumn flower, picked by hand, one by one, so it takes about a hundred and fifty flowers to make a single gram and about forty hours of work to gather the flowers for a kilo, which is why it's the most expensive spice in the world by weight, so when something can only be gathered slowly and by hand, whoever has it sets the price.",
+     "visual": "PAUSA: Atom (al doble) en un campo de flores moradas de otoño; unos recolectores (siluetas) cogen las flores a mano; de cada flor salen tres hilillos rojos que caen en una balanza de un gramo, que se llena muy despacio (un contador de flores sube a «150»); gag: Atom va a echar una pizca a su olla, ve el precio en la etiqueta, se le caen los ojos al suelo y devuelve los hilillos uno a uno al frasco."
+    }
+   ]
+  },
+  {
+   "id": "dr-sur",
+   "estilo": "pixel",
+   "animo": "intriga",
+   "golpes": [
+    "secreto"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 23,
+     "marca": "sur",
+     "es": "Paul lleva todo este tiempo evitando un lugar, el sur, porque cada vez que mira el futuro desde allí ve lo mismo, una guerra santa en su nombre que cruza las estrellas y miles de millones de muertos, pero cuando los Harkonnen arrasan el sietch donde vivía, baja al sur, bebe él mismo el Agua de Vida y cae en un sueño tan hondo que solo Chani consigue despertarlo, dándole esa misma agua mezclada con sus propias lágrimas.",
+     "en": "All this time Paul has been avoiding one place, the south, because every time he looks into the future from there he sees the same thing, a holy war in his name crossing the stars and billions of dead, but when the Harkonnens destroy the sietch where he lived, he goes south, he himself drinks the Water of Life and falls into a sleep so deep that only Chani manages to wake him, by giving him that same water mixed with her own tears.",
+     "visual": "A y D: el sietch arrasado (humo de lejos, sin cuerpos); Paul baja al sur por el desierto; bebe el Agua de Vida y cae; Chani mezcla sus lágrimas con el agua brillante y se la da.",
+     "acto": true
+    },
+    {
+     "n": 24,
+     "marca": "secreto",
+     "es": "Despierta viéndolo todo a la vez, el pasado, los futuros posibles y un secreto que da la vuelta a la historia, porque su madre es hija del barón Harkonnen, así que Paul es nieto del hombre que mató a su padre, y con esa visión se planta ante el consejo de guerra del sur, les habla como el mesías que esperaban y ellos rugen su nombre.",
+     "en": "He wakes up seeing everything at once, the past, the possible futures and a secret that turns the story upside down, because his mother is the daughter of Baron Harkonnen, which makes Paul the grandson of the man who killed his father, and with that vision he stands before the war council of the south, speaks to them as the messiah they were waiting for, and they roar his name.",
+     "visual": "D: Paul despierta con los ojos azules y un remolino de futuros a su alrededor; un árbol genealógico que une a Jessica con el barón (un hilo rojo); el consejo del sur que ruge."
+    },
+    {
+     "n": 25,
+     "marca": "muralla",
+     "es": "Entonces Paul amenaza con destruir los campos de especia, y eso obliga al propio emperador a viajar a Arrakis con sus Sardaukar, y Paul le responde con el arma más secreta de los Atreides, sus atómicas familiares, que su viejo maestro Gurney Halleck le había ayudado a encontrar y que usa para abrir una brecha en la Muralla Escudo, la cordillera que protege la capital, mientras cientos de Fremen entran montados en gusanos a través de la tormenta.",
+     "en": "Then Paul threatens to destroy the spice fields, which forces the emperor himself to travel to Arrakis with his Sardaukar, and Paul answers him with the Atreides' most secret weapon, their family atomics, which his old mentor Gurney Halleck had helped him find and which he uses to blast a breach in the Shield Wall, the mountain range that protects the capital, while hundreds of Fremen ride in on worms through the storm.",
+     "visual": "F: Paul y Gurney ante un depósito de roca con las atómicas; la Muralla Escudo estalla en una nube de luz (sin muertos); los gusanos entran en la tormenta con los Fremen encima; el campamento del emperador al pie de la montaña."
+    }
+   ]
+  },
+  {
+   "id": "dr-duelo",
+   "estilo": "pixel",
+   "animo": "epico",
+   "golpes": [
+    "guerra"
+   ],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 26,
+     "marca": "duelo",
+     "es": "Paul mata al barón con su propia mano, reta al emperador por el trono y, delante de Chani, le exige la mano de su hija, la princesa Irulan, porque casarse con ella es la forma de quedarse con él, y mientras las Grandes Casas esperan en órbita, se bate a cuchillo con Feyd-Rautha, que sale a pelear como campeón del emperador, gana, e Irulan acepta casarse con él a cambio de que le perdone la vida a su padre.",
+     "en": "Paul kills the baron with his own hand, challenges the emperor for the throne and, right in front of Chani, demands the hand of his daughter, Princess Irulan, because marrying her is how he takes it, and while the Great Houses wait in orbit, he fights Feyd-Rautha with knives as the emperor's champion, wins, and Irulan agrees to marry him on the condition that he spares her father's life.",
+     "visual": "F: el barón cae fuera de plano; Paul ante el emperador señala a Irulan mientras Chani mira; el duelo a cuchillo con Feyd-Rautha en siluetas contra el cielo; Irulan inclina la cabeza; gag: Atom mira desde detrás de una tienda, con los dedos abiertos delante de los ojos.",
+     "acto": true
+    },
+    {
+     "n": 27,
+     "marca": "guerra",
+     "es": "Las Grandes Casas se niegan a aceptarlo como emperador, y Paul da la orden que temía desde la primera película, que los Fremen las guíen al paraíso, que es como empieza la guerra santa, y Chani, que quería al chico que montaba gusanos con ella y no al profeta que acaba de ordenar una guerra, le da la espalda y se adentra sola en el desierto para llamar a un gusano, la última imagen de la segunda película.",
+     "en": "The Great Houses refuse to accept him as emperor, and Paul gives the order he had feared since the first movie, for the Fremen to lead them to paradise, which is how the holy war begins, and Chani, who loved the boy who rode worms with her and not the prophet who has just ordered a war, turns her back on him and walks alone into the desert to call a worm, the last image of the second movie.",
+     "visual": "F y A: las naves de las Grandes Casas en órbita se encienden; Paul alza el brazo y los Fremen corren hacia las naves; Chani se aleja sola por las dunas, clava el martilleador y el gusano asoma tras ella."
+    }
+   ]
+  },
+  {
+   "id": "dr-cierre",
+   "estilo": "pixel",
+   "animo": "cierre",
+   "golpes": [],
+   "empieza_con": "corte desde la escena anterior",
+   "termina_con": "",
+   "produccion": "",
+   "frases": [
+    {
+     "n": 28,
+     "marca": "parte3",
+     "es": "Y ahí es donde arranca Dune: Parte Tres, basada en la segunda novela, El Mesías de Dune, que Frank Herbert publicó en 1969, y en la que han pasado años, Paul gobierna un imperio que cruza la galaxia, los Fremen han conquistado mundos en su nombre y nuevos enemigos conspiran contra él, entre ellos un cambiaformas al que da vida Robert Pattinson, y no te cuento más, porque la historia entera del libro ya la conté en mi vídeo sobre Paul Atreides, pero guárdalo para cuando salgas del cine.",
+     "en": "And that's where Dune: Part Three picks up, based on the second novel, Dune Messiah, which Frank Herbert published in 1969, where years have passed, Paul rules an empire that spans the galaxy, the Fremen have conquered worlds in his name and new enemies conspire against him, among them a shapeshifter played by Robert Pattinson, and I won't tell you more, because I already told the whole story of the book in my video about Paul Atreides, but save it for after the movie.",
+     "visual": "A y B: años después: el palacio de Arrakeen enorme y lleno de estandartes; Paul en un trono, solo; una sombra que cambia de cara en un pasillo (el cambiaformas, sin rostro); Atom tapa la escena con un telón: «no más».",
+     "acto": true,
+     "es_voz": "Y ahí es donde arranca Dune: Parte Tres, basada en la segunda novela, El Mesías de Dune, que Frank Herbert publicó en mil novecientos sesenta y nueve, y en la que han pasado años, Paul gobierna un imperio que cruza la galaxia, los Fremen han conquistado mundos en su nombre y nuevos enemigos conspiran contra él, entre ellos un cambiaformas al que da vida Robert Pattinson, y no te cuento más, porque la historia entera del libro ya la conté en mi vídeo sobre Paul Atreides, pero guárdalo para cuando salgas del cine.",
+     "en_voz": "And that's where Dune: Part Three picks up, based on the second novel, Dune Messiah, which Frank Herbert published in nineteen sixty-nine, where years have passed, Paul rules an empire that spans the galaxy, the Fremen have conquered worlds in his name and new enemies conspire against him, among them a shapeshifter played by Robert Pattinson, and I won't tell you more, because I already told the whole story of the book in my video about Paul Atreides, but save it for after the movie."
+    },
+    {
+     "n": 29,
+     "marca": "advertencia",
+     "es": "Así que entra al cine con una idea en la cabeza, la que repetía el propio Herbert, que escribió Dune como una advertencia sobre los líderes carismáticos, esos a los que la gente sigue sin preguntar adónde van, y la segunda película termina justo en el momento en que esa advertencia empieza a cumplirse.",
+     "en": "So walk into the theater with one idea in your head, the one Herbert himself kept repeating, that he wrote Dune as a warning about charismatic leaders, the kind people follow without asking where they're going, and the second movie ends exactly at the moment that warning starts to come true.",
+     "visual": "G: Atom en su estudio pone un cartel de advertencia (un triángulo con una exclamación) sobre un retrato de un líder que sonríe, y la gente detrás camina sin mirar adónde."
+    },
+    {
+     "n": 30,
+     "marca": "comentarios",
+     "es": "Y tú, si hubieras estado en el lugar de Chani aquel último día, ¿te habrías quedado al lado de Paul o te habrías ido al desierto? Cuéntamelo en los comentarios, y dime también qué es lo que más ganas tienes de ver en la Parte Tres.",
+     "en": "And you, if you had been in Chani's place on that last day, would you have stayed by Paul's side or walked off into the desert? Tell me in the comments, and tell me too what you're most looking forward to seeing in Part Three.",
+     "visual": "G: Atom mira a cámara junto a un libro con dos lunas en la tapa y señala los comentarios."
+    }
+   ]
+  }
+ ]
+}

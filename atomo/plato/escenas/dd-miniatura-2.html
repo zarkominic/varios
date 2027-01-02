@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ep41 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// DD-MINIATURA-2 · ep41, la nueva (01/12/2026, tras el análisis: CTR 0,71 %, «una idea completamente distinta»): Doom
+// enorme, de medio cuerpo, que mira a cámara entre la niebla verde de Wundagore, y «DOOMSDAY» arriba. Antes: Una sola idea, la del título («Doom Took Hulk and Woke Scarlet Witch»): en las ruinas
+// de Wundagore, con las rocas flotando en luz verde, Doom al doble en el centro con los brazos en alto; a su izquierda, la
+// silueta de Hulk atrapada en una columna de luz verde; a su derecha, Wanda de pie con su magia roja, despierta. Verde
+// contra rojo. Sin palabras. Nada morboso.
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { wundagore, wundagoreDelante } from '/atomo/plato/escenas/dd-comun.js';
+import { figura, grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+import { hex } from '/atomo/plato/kits/pixel-retro.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const F = {
+  H: ['#...#', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'], A: ['.###.', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
+  Y: ['#...#', '#...#', '.#.#.', '..#..', '..#..', '..#..', '..#..'], M: ['#...#', '##.##', '#.#.#', '#.#.#', '#...#', '#...#', '#...#'],
+  I: ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '#####'], T: ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '..#..'],
+  C: ['.####', '#....', '#....', '#....', '#....', '#....', '.####'],
+  P: ['####.', '#...#', '#...#', '####.', '#....', '#....', '#....'], U: ['#...#', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
+  L: ['#....', '#....', '#....', '#....', '#....', '#....', '#####'],
+  D: ['####.', '#...#', '#...#', '#...#', '#...#', '#...#', '####.'], N: ['#...#', '##..#', '#.#.#', '#.#.#', '#..##', '#...#', '#...#'],
+  E: ['#####', '#....', '#....', '####.', '#....', '#....', '#####'], '3': ['####.', '....#', '....#', '.###.', '....#', '....#', '####.'],
+  V: ['#...#', '#...#', '#...#', '#...#', '.#.#.', '.#.#.', '..#..'], '?': ['.###.', '#...#', '....#', '..##.', '..#..', '.....', '..#..'],
+  O: ['.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'], S: ['.####', '#....', '#....', '.###.', '....#', '....#', '####.'],
+  ' ': ['.....', '.....', '.....', '.....', '.....', '.....', '.....'],
+};
+// gruesas, con contorno oscuro y sombra dura, como los títulos de las miniaturas de relato
+const palabra = (txt, x, y, s, c, sombra) => {
+  const celdas = []; let cx = x;
+  for (const ch of txt) { const g = F[ch]; for (let j = 0; j < 7; j++) for (let i = 0; i < 5; i++) if (g[j][i] === '#') celdas.push([cx + i * s, y + j * s]); cx += 6 * s; }
+  for (const [px, py] of celdas) R.rect(px - 1 + 3, py - 1 + 3, px + s + 1 + 3, py + s + 1 + 3, sombra);   // sombra
+  for (const [px, py] of celdas) R.rect(px - 2, py - 2, px + s + 1, py + s + 1, hex('#1a1020'));            // contorno
+  for (const [px, py] of celdas) R.rect(px, py, px + s - 1, py + s - 1, c);
+  for (const [px, py] of celdas) R.rect(px, py, px + s - 1, py, hex('#ffffff'));                         // brillo arriba
+};
+const K = hex('#1a1020');
+// tiñe hacia un color en una elipse (lo que un halo sumado no consigue sobre la nieve blanca)
+const tinte = (R, cx, cy, rx, ry, rgb, fmax) => { const B = R.buf;
+  for (let y = Math.max(0, cy - ry); y < Math.min(180, cy + ry); y++) for (let x = Math.max(0, cx - rx); x < Math.min(320, cx + rx); x++) {
+    const dx = (x - cx) / rx, dy = (y - cy) / ry, d = dx * dx + dy * dy; if (d >= 1) continue;
+    const f = fmax * (1 - d) * (1 - d), c = B[y * 320 + x], m = (v, w) => Math.min(255, Math.round(v * (1 - f) + w * f));
+    B[y * 320 + x] = (0xff000000 | (m((c >>> 16) & 255, rgb[2]) << 16) | (m((c >>> 8) & 255, rgb[1]) << 8) | m(c & 255, rgb[0])) >>> 0; } };
+const dibujar = (t) => {
+  const o = { encuadre: 'ruinas', verde: 1, levanta: 1 };
+  wundagore(R, t, o); wundagoreDelante(R, t, o);
+  grado(R, { cx: 160, cy: 110, tinte: '#0a0614', f: 0.35, desde: 0.35, max: 0.85 });
+  // Doom enorme, de medio cuerpo, en el centro, con un halo verde detrás y los ojos encendidos
+  halo(R, 160, 120, 90, 80, '#7affa8', 0.35);
+  halo(R, 160, 110, 40, 40, '#d8ffe8', 0.2);
+  const fd = figura(R, EL.doom, 118, 214, t, { dir: 1 }, 6);
+  if (fd) { const cx = Math.round((fd.x0 + fd.x1) / 2); halo(R, 166, 102, 9, 4, '#b8ffd0', 0.9); halo(R, 186, 102, 9, 4, '#b8ffd0', 0.9); }
+  tinte(R, 30, 150, 60, 60, [60, 230, 120], 0.25); tinte(R, 290, 150, 60, 60, [60, 230, 120], 0.25);
+  palabra('DOOMSDAY', 160 - Math.round((8 * 6 * 5 - 5) / 2), 8, 5, hex('#f4f0e4'), hex('#0a2014'));
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+ "banda": {
+  "tono": "mi",
+  "modo": "menor",
+  "tempo": 80,
+  "motivo": [
+   0,
+   0,
+   3,
+   0,
+   7,
+   5,
+   3,
+   2
+  ],
+  "sampleado": true,
+  "biblioteca": "real",
+  "paleta": {
+   "solista": "chelo",
+   "punteo": "guitarra",
+   "metal": "trompa",
+   "madera": "fagot",
+   "aire": "clarinete",
+   "color": "arpa"
+  }
+ },
+ "escenas": [
+  {
+   "id": "m0",
+   "animo": "suspense"
+  },
+  {
+   "id": "m1",
+   "animo": "curiosidad"
+  },
+  {
+   "id": "m2",
+   "animo": "ternura"
+  },
+  {
+   "id": "m3",
+   "animo": "misterio"
+  },
+  {
+   "id": "m4",
+   "animo": "aventura"
+  },
+  {
+   "id": "m5",
+   "animo": "asombro"
+  }
+ ]
+}

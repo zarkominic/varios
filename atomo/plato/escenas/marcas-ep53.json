@@ -1,0 +1,445 @@
+{
+ "am-gancho": {
+  "duracion": 89.552,
+  "marcas": {
+   "promesa": 0.2,
+   "promesa_fin": 4.935,
+   "camino": 5.779,
+   "camino_fin": 31.528,
+   "jinetes": 31.928,
+   "jinetes_fin": 53.563,
+   "calliope": 54.415,
+   "calliope_fin": 89.302
+  },
+  "voz": [
+   0.2,
+   89.302
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    5.379
+   ],
+   [
+    5.779,
+    31.528
+   ],
+   [
+    31.928,
+    54.015
+   ],
+   [
+    54.415,
+    89.302
+   ]
+  ]
+ },
+ "am-aviso": {
+  "duracion": 20.031,
+  "marcas": {
+   "primero": 0.2,
+   "primero_fin": 19.781
+  },
+  "voz": [
+   0.2,
+   19.781
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    19.781
+   ]
+  ]
+ },
+ "am-pela": {
+  "duracion": 90.713,
+  "marcas": {
+   "nace": 1.5,
+   "nace_fin": 30.084,
+   "llanura": 30.484,
+   "llanura_fin": 61.18,
+   "fijate": 61.58,
+   "fijate_fin": 90.463
+  },
+  "voz": [
+   1.5,
+   90.463
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    30.084
+   ],
+   [
+    30.484,
+    61.18
+   ],
+   [
+    61.58,
+    90.463
+   ]
+  ],
+  "cartela": "356"
+ },
+ "am-mieza": {
+  "duracion": 77.11,
+  "marcas": {
+   "trece": 1.5,
+   "trece_fin": 37.812,
+   "banquete": 38.212,
+   "banquete_fin": 76.86
+  },
+  "voz": [
+   1.5,
+   76.86
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    37.812
+   ],
+   [
+    38.212,
+    76.86
+   ]
+  ],
+  "cartela": "343"
+ },
+ "am-rey": {
+  "duracion": 96.878,
+  "marcas": {
+   "egas": 1.5,
+   "egas_fin": 30.378,
+   "diogenes": 30.778,
+   "diogenes_fin": 60.972,
+   "estrecho": 61.372,
+   "estrecho_fin": 96.628
+  },
+  "voz": [
+   1.5,
+   96.628
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    30.378
+   ],
+   [
+    30.778,
+    60.972
+   ],
+   [
+    61.372,
+    96.628
+   ]
+  ],
+  "cartela": "336"
+ },
+ "am-gordio": {
+  "duracion": 86.159,
+  "marcas": {
+   "gordio": 1.5,
+   "gordio_fin": 29.671,
+   "iso": 30.071,
+   "iso_fin": 53.907,
+   "sisigambis": 54.307,
+   "sisigambis_fin": 85.909
+  },
+  "voz": [
+   1.5,
+   85.909
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    29.671
+   ],
+   [
+    30.071,
+    53.907
+   ],
+   [
+    54.307,
+    85.909
+   ]
+  ],
+  "cartela": "333"
+ },
+ "am-tiro": {
+  "duracion": 77.253,
+  "marcas": {
+   "tiro": 1.5,
+   "tiro_fin": 40.178,
+   "fijate": 40.578,
+   "fijate_fin": 77.003
+  },
+  "voz": [
+   1.5,
+   77.003
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    40.178
+   ],
+   [
+    40.578,
+    77.003
+   ]
+  ],
+  "cartela": "332"
+ },
+ "am-egipto": {
+  "duracion": 64.02,
+  "marcas": {
+   "egipto": 0.2,
+   "egipto_fin": 35.917,
+   "siwa": 36.317,
+   "siwa_fin": 63.77
+  },
+  "voz": [
+   0.2,
+   63.77
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    35.917
+   ],
+   [
+    36.317,
+    63.77
+   ]
+  ]
+ },
+ "am-luna": {
+  "duracion": 97.608,
+  "marcas": {
+   "luna": 1.5,
+   "luna_fin": 28.803,
+   "fijate": 29.203,
+   "fijate_fin": 65.127,
+   "gaugamela": 65.527,
+   "gaugamela_fin": 97.358
+  },
+  "voz": [
+   1.5,
+   97.358
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    28.803
+   ],
+   [
+    29.203,
+    65.127
+   ],
+   [
+    65.527,
+    97.358
+   ]
+  ],
+  "cartela": "331"
+ },
+ "am-oriente": {
+  "duracion": 63.15,
+  "marcas": {
+   "samarcanda": 1.5,
+   "samarcanda_fin": 34.797,
+   "poro": 35.197,
+   "poro_fin": 62.9
+  },
+  "voz": [
+   1.5,
+   62.9
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    34.797
+   ],
+   [
+    35.197,
+    62.9
+   ]
+  ],
+  "cartela": "328"
+ },
+ "am-hifasis": {
+  "duracion": 82.775,
+  "marcas": {
+   "bucefalo": 0.2,
+   "bucefalo_fin": 19.258,
+   "hifasis": 19.658,
+   "hifasis_fin": 52.757,
+   "gedrosia": 53.157,
+   "gedrosia_fin": 82.525
+  },
+  "voz": [
+   0.2,
+   82.525
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    19.258
+   ],
+   [
+    19.658,
+    52.757
+   ],
+   [
+    53.157,
+    82.525
+   ]
+  ]
+ },
+ "am-hefestion": {
+  "duracion": 65.174,
+  "marcas": {
+   "ecbatana": 1.5,
+   "ecbatana_fin": 28.86,
+   "babilonia": 29.26,
+   "babilonia_fin": 64.924
+  },
+  "voz": [
+   1.5,
+   64.924
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    28.86
+   ],
+   [
+    29.26,
+    64.924
+   ]
+  ],
+  "cartela": "324"
+ },
+ "am-fuentes": {
+  "duracion": 37.126,
+  "marcas": {
+   "fijate": 0.2,
+   "fijate_fin": 36.876
+  },
+  "voz": [
+   0.2,
+   36.876
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    36.876
+   ]
+  ]
+ },
+ "am-carro": {
+  "duracion": 53.184,
+  "marcas": {
+   "carro": 1.5,
+   "carro_fin": 21.597,
+   "acuerdas": 21.997,
+   "acuerdas_fin": 52.934
+  },
+  "voz": [
+   1.5,
+   52.934
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    21.597
+   ],
+   [
+    21.997,
+    52.934
+   ]
+  ],
+  "cartela": "321"
+ },
+ "am-sema": {
+  "duracion": 67.886,
+  "marcas": {
+   "augusto": 1.5,
+   "augusto_fin": 35.952,
+   "rastro": 36.352,
+   "rastro_fin": 67.636
+  },
+  "voz": [
+   1.5,
+   67.636
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    35.952
+   ],
+   [
+    36.352,
+    67.636
+   ]
+  ],
+  "cartela": "30"
+ },
+ "am-prueba": {
+  "duracion": 44.19,
+  "marcas": {
+   "fijate": 1.5,
+   "fijate_fin": 43.94
+  },
+  "voz": [
+   1.5,
+   43.94
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    43.94
+   ]
+  ],
+  "cartela": "2026"
+ },
+ "am-cierre": {
+  "duracion": 38.56,
+  "marcas": {
+   "acuerdas": 0.5,
+   "acuerdas_fin": 27.569,
+   "pregunta": 27.969,
+   "pregunta_fin": 38.31
+  },
+  "voz": [
+   0.5,
+   38.31
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    27.569
+   ],
+   [
+    27.969,
+    38.31
+   ]
+  ]
+ }
+}

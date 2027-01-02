@@ -1,0 +1,1048 @@
+{
+ "serie": "Canal nuevo",
+ "numero": 105,
+ "principal": "es",
+ "narracion": "cuento",
+ "parrafo_entero": true,
+ "misma_voz": true,
+ "tono_parejo": {
+  "es": 121,
+  "en": 126
+ },
+ "pausas": {
+  "respiro": 0.15,
+  "parrafo": 0.45,
+  "acto": 0.5,
+  "entrada": 0.25,
+  "salida": 0.6
+ },
+ "voces": {
+  "es": {
+   "motor": "zonos3",
+   "voz": "Rodrigo_es_M_1",
+   "lang": "es",
+   "controles": {
+    "mood.valence": 0.4,
+    "mood.arousal": 0.3
+   },
+   "headroom": 3
+  },
+  "en": {
+   "motor": "supertonic",
+   "voz": "M1",
+   "lang": "en",
+   "velocidad": 0.95
+  }
+ },
+ "escenas": [
+  {
+   "id": "c00",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Medianoche",
+    "en": "Midnight"
+   },
+   "entrada": 0.25,
+   "salida": 1.6,
+   "frases": [
+    {
+     "n": 1,
+     "marca": "p0",
+     "es": "Todas las noches, a las doce en punto, se enciende un proyector que no está enchufado. No tiene película puesta, y no la necesita, porque lo que enseña eres tú, mañana. Llevas veintiocho días encerrado en este cine, hay algo al otro lado de la puerta que quiere entrar, y aquí dentro solo hay una norma: lo que sale en la pantalla, pasa.",
+     "en": "Every night, at twelve on the dot, a projector that isn't plugged in turns itself on. There's no film in it, and it doesn't need any, because what it shows is you, tomorrow. You've been locked in this movie theater for twenty-eight days, there's something on the other side of the door that wants to get in, and in here there's only one rule: whatever shows up on the screen, happens.",
+     "es_voz": "Todas las noches, a las doce en punto, se enciende un proyector que no está enchufado. No tiene película puesta, y no la necesita, porque lo que enseña eres tú, mañana. Llevas veintiocho días encerrado en este cine, hay algo al otro lado de la puerta que quiere entrar, y aquí dentro solo hay una norma: lo que sale en la pantalla, pasa.",
+     "en_voz": "Every night, at twelve on the dot, a projector that isn't plugged in turns itself on. There's no film in it, and it doesn't need any, because what it shows is you, tomorrow. You've been locked in this movie theater for twenty-eight days, there's something on the other side of the door that wants to get in, and in here there's only one rule: whatever shows up on the screen, happens.",
+     "pausa": 1.4
+    },
+    {
+     "n": 2,
+     "marca": "p1",
+     "es": "Esta noche salen unas manos que van quitando las butacas de la puerta, una por una, hasta que la puerta se abre. Y las manos son las tuyas.",
+     "en": "Tonight what shows up is a pair of hands, taking the seats away from the door, one by one, until the door opens. And the hands are yours.",
+     "es_voz": "Esta noche salen unas manos que van quitando las butacas de la puerta, una por una, hasta que la puerta se abre. Y las manos son las tuyas.",
+     "en_voz": "Tonight what shows up is a pair of hands, taking the seats away from the door, one by one, until the door opens. And the hands are yours."
+    }
+   ]
+  },
+  {
+   "id": "c01",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 1: La última sesión",
+    "en": "Day 1: The Last Show"
+   },
+   "entrada": 2.3,
+   "salida": 1.6,
+   "frases": [
+    {
+     "n": 3,
+     "marca": "p0",
+     "es": "Tienes veinte años y llevas dos semanas de proyeccionista en el cine Astoria, que tiene una sola sala, una alfombra gastada y un dueño, don Julián, que lleva diez años cobrando siete por la entrada porque le da pena subirla. Te contrató porque eras el único que sabía lo que era una bobina. Es jueves, son las diez y media, llueve, y están pasando una comedia romántica. Desde la ventanita de la cabina ves trescientas butacas rojas y, muy repartidas, como si se hubieran peleado, cinco cabezas.",
+     "en": "You're twenty years old, and for two weeks you've been the projectionist at the Astoria, which has one single screen, a worn-out carpet, and an owner, Don Julián, who's been charging seven for a ticket for ten years because he feels bad about raising it. He hired you because you were the only one who knew what a reel was. It's Thursday, it's half past ten, it's raining, and they're showing a romantic comedy. From the little window of the booth you can see three hundred red seats and, spread very far apart, as if they'd had a fight, five heads.",
+     "es_voz": "Tienes veinte años y llevas dos semanas de proyeccionista en el cine Astoria, que tiene una sola sala, una alfombra gastada y un dueño, don Julián, que lleva diez años cobrando siete por la entrada porque le da pena subirla. Te contrató porque eras el único que sabía lo que era una bobina. Es jueves, son las diez y media, llueve, y están pasando una comedia romántica. Desde la ventanita de la cabina ves trescientas butacas rojas y, muy repartidas, como si se hubieran peleado, cinco cabezas.",
+     "en_voz": "You're twenty years old, and for two weeks you've been the projectionist at the Astoria, which has one single screen, a worn-out carpet, and an owner, Don Julian, who's been charging seven for a ticket for ten years because he feels bad about raising it. He hired you because you were the only one who knew what a reel was. It's Thursday, it's half past ten, it's raining, and they're showing a romantic comedy. From the little window of the booth you can see three hundred red seats and, spread very far apart, as if they'd had a fight, five heads."
+    },
+    {
+     "n": 4,
+     "marca": "p1",
+     "es": "A las once menos diez se apaga la película, se apaga la sala, y suena el teléfono interno, que es un aparato negro con su propia pila y sirve para una sola cosa, que es hablar con la taquilla. Allí está Alma, que tiene diecinueve años, vende las entradas y se aburre muchísimo. «Dani», te dice, «se ha ido la luz de la calle». Le contestas que será un apagón. Tarda un poco en responder. «No», dice. «En un apagón se ve la acera».",
+     "en": "At ten to eleven the movie goes off, the house goes dark, and the house phone rings, which is a black thing with its own battery that's good for exactly one purpose, and that's talking to the ticket booth. Alma is down there, she's nineteen, she sells the tickets, and she's bored out of her mind. \"Dani,\" she says, \"the light's gone out on the street.\" You tell her it must be a blackout. She takes a while to answer. \"No,\" she says. \"In a blackout you can see the sidewalk.\"",
+     "es_voz": "A las once menos diez se apaga la película, se apaga la sala, y suena el teléfono interno, que es un aparato negro con su propia pila y sirve para una sola cosa, que es hablar con la taquilla. Allí está Alma, que tiene diecinueve años, vende las entradas y se aburre muchísimo. Dani, te dice, se ha ido la luz de la calle. Le contestas que será un apagón. Tarda un poco en responder. No, dice. En un apagón se ve la acera.",
+     "en_voz": "At ten to eleven the movie goes off, the house goes dark, and the house phone rings, which is a black thing with its own battery that's good for exactly one purpose, and that's talking to the ticket booth. Alma is down there, she's nineteen, she sells the tickets, and she's bored out of her mind. \"Danny,\" she says, \"the light's gone out on the street.\" You tell her it must be a blackout. She takes a while to answer. \"No,\" she says. \"In a blackout you can see the sidewalk.\"",
+     "pausa": 0.6
+    },
+    {
+     "n": 5,
+     "marca": "p2",
+     "es": "Don Julián sale a mirar con la linterna, porque es su cine y también se siente un poco dueño de la acera. Por el teléfono, Alma te lo va contando. Ha abierto la puerta de cristal. Ha dicho buenas noches, por si había alguien. Ha dado un paso, ha dado otro, y al tercero ya no lo ve, y eso que lleva la linterna encendida. Entonces lo oyes tú también, desde arriba y sin teléfono. Grita una sola vez. Y después la linterna vuelve rodando por la acera, muy despacio, y se para contra el felpudo.",
+     "en": "Don Julián goes out to look with the flashlight, because it's his theater and he also feels a little bit like he owns the sidewalk. Alma tells you about it over the phone. He's opened the glass door. He's said good evening, in case there was somebody there. He's taken one step, he's taken another, and by the third she can't see him anymore, and his flashlight is on. Then you hear it too, from upstairs and with no phone. He screams just once. And after that the flashlight comes rolling back along the sidewalk, very slowly, and stops against the doormat.",
+     "es_voz": "Don Julián sale a mirar con la linterna, porque es su cine y también se siente un poco dueño de la acera. Por el teléfono, Alma te lo va contando. Ha abierto la puerta de cristal. Ha dicho buenas noches, por si había alguien. Ha dado un paso, ha dado otro, y al tercero ya no lo ve, y eso que lleva la linterna encendida. Entonces lo oyes tú también, desde arriba y sin teléfono. Grita una sola vez. Y después la linterna vuelve rodando por la acera, muy despacio, y se para contra el felpudo.",
+     "en_voz": "Don Julian goes out to look with the flashlight, because it's his theater and he also feels a little bit like he owns the sidewalk. Alma tells you about it over the phone. He's opened the glass door. He's said good evening, in case there was somebody there. He's taken one step, he's taken another, and by the third she can't see him anymore, and his flashlight is on. Then you hear it too, from upstairs and with no phone. He screams just once. And after that the flashlight comes rolling back along the sidewalk, very slowly, and stops against the doormat.",
+     "pausa": 1.5
+    },
+    {
+     "n": 6,
+     "marca": "p3",
+     "es": "Lo que viene detrás no corre. Se oyen uñas en los cristales de la entrada, primero unas pocas, luego en todos a la vez, y tú bajas la escalera de la cabina de tres en tres, cruzas la sala a oscuras y empujas las puertas rojas, que son dos, altas, tapizadas, y pesan como un piano. Cuando dejas caer la barra, al otro lado se rompe el vidrio. Dentro se han quedado seis, que son los cinco de las butacas y tú. Alma no cuenta, porque está en la taquilla, y la taquilla está en mitad del vestíbulo.",
+     "en": "What comes after it doesn't run. You can hear nails on the glass of the entrance, just a few at first, then on all of it at once, and you go down the booth stairs three at a time, you cross the theater in the dark, and you push the red doors, two of them, tall, padded, heavy as a piano. When you drop the bar into place, the glass breaks on the other side. There are six people left inside, the five from the seats and you. Alma doesn't count, because she's in the ticket booth, and the ticket booth is in the middle of the lobby.",
+     "es_voz": "Lo que viene detrás no corre. Se oyen uñas en los cristales de la entrada, primero unas pocas, luego en todos a la vez, y tú bajas la escalera de la cabina de tres en tres, cruzas la sala a oscuras y empujas las puertas rojas, que son dos, altas, tapizadas, y pesan como un piano. Cuando dejas caer la barra, al otro lado se rompe el vidrio. Dentro se han quedado seis, que son los cinco de las butacas y tú. Alma no cuenta, porque está en la taquilla, y la taquilla está en mitad del vestíbulo.",
+     "en_voz": "What comes after it doesn't run. You can hear nails on the glass of the entrance, just a few at first, then on all of it at once, and you go down the booth stairs three at a time, you cross the theater in the dark, and you push the red doors, two of them, tall, padded, heavy as a piano. When you drop the bar into place, the glass breaks on the other side. There are six people left inside, the five from the seats and you. Alma doesn't count, because she's in the ticket booth, and the ticket booth is in the middle of the lobby.",
+     "pausa": 1.0
+    },
+    {
+     "n": 7,
+     "marca": "p4",
+     "es": "Subes a la cabina convencido de que no va a contestar nadie. Tarda un solo timbrazo en contestar, y lo hace en voz bajísima. Dice que está bien, que esto es una caja de acero con una silla dentro, y que en su día la hicieron así por un atraco. Ha echado la persiana del cristal y está mirando por la ranura de las monedas. «En la caja hay veintiocho», susurra, «y no se los va a llevar nadie». Intentas reírte. Le preguntas qué están haciendo los de fuera. «Nada», dice Alma. «Están de pie, muy juntos. Están todos mirando tu puerta».",
+     "en": "You go up to the projection booth sure that nobody's going to answer. She answers on the first ring, in the quietest voice. She says she's all right, that this is a steel box with a chair inside it, and that they built it like that years ago because of a robbery. She's pulled down the shutter over the glass, and she's looking out through the coin slot. \"There's twenty-eight in the register,\" she whispers, \"and nobody's taking it.\" You try to laugh. You ask her what they're doing out there. \"Nothing,\" says Alma. \"They're standing there, very close together. They're all looking at your door.\"",
+     "es_voz": "Subes a la cabina convencido de que no va a contestar nadie. Tarda un solo timbrazo en contestar, y lo hace en voz bajísima. Dice que está bien, que esto es una caja de acero con una silla dentro, y que en su día la hicieron así por un atraco. Ha echado la persiana del cristal y está mirando por la ranura de las monedas. En la caja hay veintiocho, susurra, y no se los va a llevar nadie. Intentas reírte. Le preguntas qué están haciendo los de fuera. Nada, dice Alma. Están de pie, muy juntos. Están todos mirando tu puerta.",
+     "en_voz": "You go up to the projection booth sure that nobody's going to answer. She answers on the first ring, in the quietest voice. She says she's all right, that this is a steel box with a chair inside it, and that they built it like that years ago because of a robbery. She's pulled down the shutter over the glass, and she's looking out through the coin slot. \"There's twenty-eight in the register,\" she whispers, \"and nobody's taking it.\" You try to laugh. You ask her what they're doing out there. \"Nothing,\" says Alma. \"They're standing there, very close together. They're all looking at your door.\""
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 1: El proyector viejo",
+    "en": "Day 1: The Old Projector"
+   },
+   "entrada": 2.3,
+   "salida": 1.8,
+   "frases": [
+    {
+     "n": 8,
+     "marca": "p0",
+     "es": "En la oscuridad la gente se presenta como en un ascensor, sin mirarse. Bruno tiene veintidós años, reparte comida en moto y entró para esperar a que dejara de llover. Lleva el casco puesto y tres pizzas que alguien sigue esperando. Noa y Marta tienen dieciocho y son amigas desde la guardería. Teo estudia cine, se sienta siempre en la tercera fila y toma notas en un cuaderno. Y luego está Hugo, el de la última butaca, un muchacho muy educado que fue el primero en levantarse, y que antes de decir su nombre te pregunta si te has hecho daño.",
+     "en": "In the dark, people introduce themselves the way they do in an elevator, without looking at each other. Bruno is twenty-two, he delivers food on a motorbike, and he came in to get out of the rain. He's still wearing his helmet, and he has three pizzas that somebody is still waiting for. Noa and Marta are eighteen and they've been friends since kindergarten. Teo is studying film, always sits in the third row, and takes notes in a notebook. And then there's Hugo, from the very last seat, a very polite young man who was the first to get up, and who asks if you're hurt before he tells you his name.",
+     "es_voz": "En la oscuridad la gente se presenta como en un ascensor, sin mirarse. Bruno tiene veintidós años, reparte comida en moto y entró para esperar a que dejara de llover. Lleva el casco puesto y tres pizzas que alguien sigue esperando. Noa y Marta tienen dieciocho y son amigas desde la guardería. Teo estudia cine, se sienta siempre en la tercera fila y toma notas en un cuaderno. Y luego está Hugo, el de la última butaca, un muchacho muy educado que fue el primero en levantarse, y que antes de decir su nombre te pregunta si te has hecho daño.",
+     "en_voz": "In the dark, people introduce themselves the way they do in an elevator, without looking at each other. Bruno is twenty-two, he delivers food on a motorbike, and he came in to get out of the rain. He's still wearing his helmet, and he has three pizzas that somebody is still waiting for. Noah and Marta are eighteen and they've been friends since kindergarten. Teo is studying film, always sits in the third row, and takes notes in a notebook. And then there's Hugo, from the very last seat, a very polite young man who was the first to get up, and who asks if you're hurt before he tells you his name."
+    },
+    {
+     "n": 9,
+     "marca": "p1",
+     "es": "Se comen las pizzas alrededor de la lucecita verde de emergencia, y Bruno las reparte pidiendo perdón a un cliente que no está. Hugo le da su trozo a Marta, porque dice que ya ha cenado. Deciden esperar a que amanezca, que es lo que decide la gente cuando no sabe qué hacer. Las puertas rojas no se mueven. De vez en cuando se oye algo en la tapicería, un roce, como cuando un perro se da la vuelta antes de echarse. Teo apunta en el cuaderno que el sonido está muy bien.",
+     "en": "They eat the pizzas around the little green emergency light, and Bruno hands them out while he apologizes to a customer who isn't there. Hugo gives his slice to Marta, because he says he's already had dinner. You all decide to wait for daylight, which is what people decide when they don't know what to do. The red doors don't move. Every now and then you hear something against the padding, a rustle, like a dog turning around before it lies down. Teo writes in his notebook that the sound is very good.",
+     "es_voz": "Se comen las pizzas alrededor de la lucecita verde de emergencia, y Bruno las reparte pidiendo perdón a un cliente que no está. Hugo le da su trozo a Marta, porque dice que ya ha cenado. Deciden esperar a que amanezca, que es lo que decide la gente cuando no sabe qué hacer. Las puertas rojas no se mueven. De vez en cuando se oye algo en la tapicería, un roce, como cuando un perro se da la vuelta antes de echarse. Teo apunta en el cuaderno que el sonido está muy bien.",
+     "en_voz": "They eat the pizzas around the little green emergency light, and Bruno hands them out while he apologizes to a customer who isn't there. Hugo gives his slice to Marta, because he says he's already had dinner. You all decide to wait for daylight, which is what people decide when they don't know what to do. The red doors don't move. Every now and then you hear something against the padding, a rustle, like a dog turning around before it lies down. Teo writes in his notebook that the sound is very good.",
+     "pausa": 1.2
+    },
+    {
+     "n": 10,
+     "marca": "p2",
+     "es": "A las doce en punto empieza a zumbar algo en la cabina. Subes pensando que ha vuelto la luz, y no ha vuelto. En la cabina hay dos proyectores. El nuevo está muerto. El que zumba es el viejo, una máquina de hierro más alta que tú que don Julián tenía ahí de adorno, y que no se enciende desde antes de que nacieras. Sigues el cable con la mano, por el suelo, para ver dónde está enchufado, y llegas al final del cable. El enchufe lo tienes tú, en la palma. Y no hay ninguna bobina puesta.",
+     "en": "At twelve on the dot something starts to hum in the projection booth. You go up thinking the power is back, and it isn't. There are two projectors in the booth. The new one is dead. The one that's humming is the old one, an iron machine taller than you are that Don Julián kept there for decoration, and that hasn't been turned on since before you were born. You follow the cord with your hand, along the floor, to see where it's plugged in, and you get to the end of the cord. You're holding the plug, right there in your palm. And there's no reel on it.",
+     "es_voz": "A las doce en punto empieza a zumbar algo en la cabina. Subes pensando que ha vuelto la luz, y no ha vuelto. En la cabina hay dos proyectores. El nuevo está muerto. El que zumba es el viejo, una máquina de hierro más alta que tú que don Julián tenía ahí de adorno, y que no se enciende desde antes de que nacieras. Sigues el cable con la mano, por el suelo, para ver dónde está enchufado, y llegas al final del cable. El enchufe lo tienes tú, en la palma. Y no hay ninguna bobina puesta.",
+     "en_voz": "At twelve on the dot something starts to hum in the projection booth. You go up thinking the power is back, and it isn't. There are two projectors in the booth. The new one is dead. The one that's humming is the old one, an iron machine taller than you are that Don Julian kept there for decoration, and that hasn't been turned on since before you were born. You follow the cord with your hand, along the floor, to see where it's plugged in, and you get to the end of the cord. You're holding the plug, right there in your palm. And there's no reel on it.",
+     "pausa": 0.9
+    },
+    {
+     "n": 11,
+     "marca": "p3",
+     "es": "Por el agujero sale un chorro de luz, y en la pantalla aparece la sala. Es esta sala, con esta luz verde. Se ve a Bruno de rodillas, con un martillo. Se ve a Marta con la boca llena de clavos, y a Teo sujetando una butaca arrancada contra las puertas rojas. No hay sonido. «El encuadre es malísimo», murmura Teo desde abajo, y es verdad, porque está torcido y no se ve a todo el mundo. Entonces en la pantalla entras tú, cargando otra butaca. Llevas la mano izquierda vendada.",
+     "en": "A stream of light comes out of the little hole, and the theater appears on the screen. It's this theater, with this same green light. You can see Bruno on his knees, with a hammer. You can see Marta with her mouth full of nails, and Teo holding a torn-out seat up against the red doors. There's no sound. \"The framing is awful,\" Teo mutters from below, and it's true, because it's crooked and you can't see everybody. Then, on the screen, you walk in, carrying another seat. Your left hand is bandaged.",
+     "es_voz": "Por el agujero sale un chorro de luz, y en la pantalla aparece la sala. Es esta sala, con esta luz verde. Se ve a Bruno de rodillas, con un martillo. Se ve a Marta con la boca llena de clavos, y a Teo sujetando una butaca arrancada contra las puertas rojas. No hay sonido. El encuadre es malísimo, murmura Teo desde abajo, y es verdad, porque está torcido y no se ve a todo el mundo. Entonces en la pantalla entras tú, cargando otra butaca. Llevas la mano izquierda vendada.",
+     "en_voz": "A stream of light comes out of the little hole, and the theater appears on the screen. It's this theater, with this same green light. You can see Bruno on his knees, with a hammer. You can see Marta with her mouth full of nails, and Teo holding a torn-out seat up against the red doors. There's no sound. \"The framing is awful,\" Teo mutters from below, and it's true, because it's crooked and you can't see everybody. Then, on the screen, you walk in, carrying another seat. Your left hand is bandaged.",
+     "pausa": 0.8
+    },
+    {
+     "n": 12,
+     "marca": "p4",
+     "es": "La película dura cuatro minutos y se apaga sola. Nadie habla. Bruno pregunta si esto es de los anuncios, y el único que se ríe, por amabilidad, es Hugo. Tú estás arriba, con la cara pegada a la ventanita, y lo que haces es levantar la mano izquierda y acercártela a los ojos. Le das la vuelta. Mueves los dedos, uno por uno. No tiene nada.",
+     "en": "The movie lasts four minutes and goes off by itself. Nobody talks. Bruno asks if that was one of the trailers, and the only one who laughs, to be nice, is Hugo. You're upstairs, with your face against the little window, and what you do is lift your left hand and bring it up close to your eyes. You turn it over. You move the fingers, one by one. There's nothing wrong with it.",
+     "es_voz": "La película dura cuatro minutos y se apaga sola. Nadie habla. Bruno pregunta si esto es de los anuncios, y el único que se ríe, por amabilidad, es Hugo. Tú estás arriba, con la cara pegada a la ventanita, y lo que haces es levantar la mano izquierda y acercártela a los ojos. Le das la vuelta. Mueves los dedos, uno por uno. No tiene nada.",
+     "en_voz": "The movie lasts four minutes and goes off by itself. Nobody talks. Bruno asks if that was one of the trailers, and the only one who laughs, to be nice, is Hugo. You're upstairs, with your face against the little window, and what you do is lift your left hand and bring it up close to your eyes. You turn it over. You move the fingers, one by one. There's nothing wrong with it."
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 2: Gesto por gesto",
+    "en": "Day 2: Move for Move"
+   },
+   "entrada": 2.3,
+   "salida": 1.4,
+   "frases": [
+    {
+     "n": 13,
+     "marca": "p0",
+     "es": "El reloj de la sala, que es de cuerda, dice que son las ocho de la mañana, y es lo único que lo dice. Por las rendijas entra la misma negrura que anoche. Lo que ha cambiado son las puertas rojas, que ahora están un poco hinchadas. Se comban hacia dentro el grueso de un dedo, se quedan así un momento y vuelven a su sitio, igual que un pecho. Ya no arañan. Están empujando, todos a la vez y sin ninguna prisa, y la barra ha empezado a doblarse.",
+     "en": "The clock in the theater, which is the kind you wind up, says it's eight in the morning, and it's the only thing that says so. Through the cracks comes the same blackness as last night. What's changed is the red doors, which are a little swollen now. They bulge inward about the thickness of a finger, they stay like that for a moment, and they go back to where they were, just like a chest. They're not scratching anymore. They're pushing, all at the same time and in no hurry at all, and the bar has started to bend.",
+     "es_voz": "El reloj de la sala, que es de cuerda, dice que son las ocho de la mañana, y es lo único que lo dice. Por las rendijas entra la misma negrura que anoche. Lo que ha cambiado son las puertas rojas, que ahora están un poco hinchadas. Se comban hacia dentro el grueso de un dedo, se quedan así un momento y vuelven a su sitio, igual que un pecho. Ya no arañan. Están empujando, todos a la vez y sin ninguna prisa, y la barra ha empezado a doblarse.",
+     "en_voz": "The clock in the theater, which is the kind you wind up, says it's eight in the morning, and it's the only thing that says so. Through the cracks comes the same blackness as last night. What's changed is the red doors, which are a little swollen now. They bulge inward about the thickness of a finger, they stay like that for a moment, and they go back to where they were, just like a chest. They're not scratching anymore. They're pushing, all at the same time and in no hurry at all, and the bar has started to bend.",
+     "pausa": 0.8
+    },
+    {
+     "n": 14,
+     "marca": "p1",
+     "es": "Lo único que hay aquí para tapar una puerta son trescientas butacas atornilladas al suelo. Hugo encuentra la caja de herramientas debajo de la escalera, casi sin buscarla, y se ponen a desatornillar la primera fila. A la cuarta butaca se te escapa la llave y te abres la palma de la mano con una pata de hierro. No es grave, pero sangra con mucho entusiasmo. Noa, que está en primero de enfermería, te la venda con el pañuelo de Marta y te dice que ni se te ocurra mojarla.",
+     "en": "The only thing here you can block a door with is three hundred seats bolted to the floor. Hugo finds the toolbox under the stairs, almost without looking for it, and you all start unscrewing the front row. On the fourth seat the wrench slips, and you cut your palm open on an iron leg. It's not serious, but it bleeds with a lot of enthusiasm. Noa, who's in her first year of nursing, bandages it with Marta's scarf, and tells you not to even think about getting it wet.",
+     "es_voz": "Lo único que hay aquí para tapar una puerta son trescientas butacas atornilladas al suelo. Hugo encuentra la caja de herramientas debajo de la escalera, casi sin buscarla, y se ponen a desatornillar la primera fila. A la cuarta butaca se te escapa la llave y te abres la palma de la mano con una pata de hierro. No es grave, pero sangra con mucho entusiasmo. Noa, que está en primero de enfermería, te la venda con el pañuelo de Marta y te dice que ni se te ocurra mojarla.",
+     "en_voz": "The only thing here you can block a door with is three hundred seats bolted to the floor. Hugo finds the toolbox under the stairs, almost without looking for it, and you all start unscrewing the front row. On the fourth seat the wrench slips, and you cut your palm open on an iron leg. It's not serious, but it bleeds with a lot of enthusiasm. Noah, who's in her first year of nursing, bandages it with Marta's scarf, and tells you not to even think about getting it wet."
+    },
+    {
+     "n": 15,
+     "marca": "p2",
+     "es": "Vuelves cargando una butaca, y es Teo el que se queda quieto. Está sujetando otra contra las puertas, con los brazos en alto y las gafas torcidas. «Esto ya lo hemos visto», dice. Miras a Bruno, que está de rodillas, con el martillo. Miras a Marta, que tiene la boca llena de clavos. Y te miras la mano izquierda. Decides hacer cualquier otra cosa, rascarte la nariz, soltar la butaca, dar un paso atrás. Lo estás decidiendo todavía cuando te das cuenta de que ya la has puesto en su sitio, exactamente donde iba.",
+     "en": "You come back carrying a seat, and it's Teo who freezes. He's holding another one against the doors, with his arms up and his glasses crooked, and he says that you've all already seen this. You look at Bruno, who's on his knees with the hammer, and then at Marta, who has her mouth full of nails, and then you look at your left hand. You decide to do something else, anything, scratch your nose, drop the seat, take a step back. You're still deciding it when you realize you've already put the seat down, exactly where it was supposed to go.",
+     "es_voz": "Vuelves cargando una butaca, y es Teo el que se queda quieto. Está sujetando otra contra las puertas, con los brazos en alto y las gafas torcidas. Esto ya lo hemos visto, dice. Miras a Bruno, que está de rodillas, con el martillo. Miras a Marta, que tiene la boca llena de clavos. Y te miras la mano izquierda. Decides hacer cualquier otra cosa, rascarte la nariz, soltar la butaca, dar un paso atrás. Lo estás decidiendo todavía cuando te das cuenta de que ya la has puesto en su sitio, exactamente donde iba.",
+     "en_voz": "You come back carrying a seat, and it's Teo who freezes. He's holding another one against the doors, with his arms up and his glasses crooked, and he says that you've all already seen this. You look at Bruno, who's on his knees with the hammer, and then at Marta, who has her mouth full of nails, and then you look at your left hand. You decide to do something else, anything, scratch your nose, drop the seat, take a step back. You're still deciding it when you realize you've already put the seat down, exactly where it was supposed to go.",
+     "pausa": 1.0
+    },
+    {
+     "n": 16,
+     "marca": "p3",
+     "es": "Lo hacen entero, gesto por gesto, durante cuatro minutos, y no hay manera de equivocarse. A Marta se le cae un clavo, y se acuerda de que en la pantalla también se le cayó. Es como ir cantando una canción que no sabías que te sabías. Cuando termina, los seis se quedan de pie delante de las puertas, y las puertas aguantan. Teo escribe una frase en el cuaderno, la mira un rato y se la lee a los demás. «Lo que sale en la pantalla, pasa».",
+     "en": "You do the whole thing, move for move, for four minutes, and there's no way to get it wrong. Marta drops a nail, and she remembers that she dropped it on the screen too. It's like singing along to a song you didn't know you knew. When it's over, the six of you are standing in front of the doors, and the doors are holding. Teo writes a sentence in his notebook, looks at it for a while, and reads it to the rest of you. \"Whatever shows up on the screen, happens.\"",
+     "es_voz": "Lo hacen entero, gesto por gesto, durante cuatro minutos, y no hay manera de equivocarse. A Marta se le cae un clavo, y se acuerda de que en la pantalla también se le cayó. Es como ir cantando una canción que no sabías que te sabías. Cuando termina, los seis se quedan de pie delante de las puertas, y las puertas aguantan. Teo escribe una frase en el cuaderno, la mira un rato y se la lee a los demás. Lo que sale en la pantalla, pasa.",
+     "en_voz": "You do the whole thing, move for move, for four minutes, and there's no way to get it wrong. Marta drops a nail, and she remembers that she dropped it on the screen too. It's like singing along to a song you didn't know you knew. When it's over, the six of you are standing in front of the doors, and the doors are holding. Teo writes a sentence in his notebook, looks at it for a while, and reads it to the rest of you. \"Whatever shows up on the screen, happens.\""
+    },
+    {
+     "n": 17,
+     "marca": "p4",
+     "es": "Se lo cuentas a Alma por teléfono, y como lleva doce horas a oscuras dentro de una caja le parece casi una buena noticia. «Pues a ver si esta noche sale una hamburguesa», dice. Pasan el resto del día clavando. A las doce menos cinco, sin que nadie lo haya propuesto, los cinco están sentados mirando la pantalla en blanco, muy formales, cada uno en su butaca. Y a ti se te ocurre que en este cine nunca había habido un público tan puntual.",
+     "en": "You tell Alma about it over the phone, and since she's spent twelve hours in the dark inside a box, it almost sounds like good news to her. \"Well, let's see if a hamburger shows up tonight,\" she says. You spend the rest of the day nailing. At five to twelve, without anybody having suggested it, the five of them are sitting there looking at the blank screen, very well behaved, each one in their own seat. And it occurs to you that this theater has never had such a punctual audience.",
+     "es_voz": "Se lo cuentas a Alma por teléfono, y como lleva doce horas a oscuras dentro de una caja le parece casi una buena noticia. Pues a ver si esta noche sale una hamburguesa, dice. Pasan el resto del día clavando. A las doce menos cinco, sin que nadie lo haya propuesto, los cinco están sentados mirando la pantalla en blanco, muy formales, cada uno en su butaca. Y a ti se te ocurre que en este cine nunca había habido un público tan puntual.",
+     "en_voz": "You tell Alma about it over the phone, and since she's spent twelve hours in the dark inside a box, it almost sounds like good news to her. \"Well, let's see if a hamburger shows up tonight,\" she says. You spend the rest of the day nailing. At five to twelve, without anybody having suggested it, the five of them are sitting there looking at the blank screen, very well behaved, each one in their own seat. And it occurs to you that this theater has never had such a punctual audience."
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 3: Velas de cumpleaños",
+    "en": "Day 3: Birthday Candles"
+   },
+   "entrada": 2.3,
+   "salida": 1.4,
+   "frases": [
+    {
+     "n": 18,
+     "marca": "p0",
+     "es": "El tercer día se mueren las luces de emergencia. Primero se ponen de color marrón y después ya no están, y entonces descubres que nunca habías estado a oscuras de verdad, solo en sitios con poca luz. No te ves la mano delante de la cara. Marta empieza a respirar muy deprisa. Bruno enciende el teléfono, que está al once por ciento, y todos se acercan a esa pantallita como si diera calor. A ti te sale la voz que usas para fingir que sabes lo que haces, y dices que vas a llamar a la taquilla.",
+     "en": "On the third day the emergency lights die. First they turn brown and then they're not there, and that's when you find out that you'd never really been in the dark before, only in places without much light. You can't see your hand in front of your face. Marta starts breathing very fast. Bruno turns on his phone, which is at eleven percent, and everybody moves in close to that little screen as if it gave off heat. What comes out of you is the voice you use when you pretend you know what you're doing, and you say you're going to call the ticket booth.",
+     "es_voz": "El tercer día se mueren las luces de emergencia. Primero se ponen de color marrón y después ya no están, y entonces descubres que nunca habías estado a oscuras de verdad, solo en sitios con poca luz. No te ves la mano delante de la cara. Marta empieza a respirar muy deprisa. Bruno enciende el teléfono, que está al once por ciento, y todos se acercan a esa pantallita como si diera calor. A ti te sale la voz que usas para fingir que sabes lo que haces, y dices que vas a llamar a la taquilla.",
+     "en_voz": "On the third day the emergency lights die. First they turn brown and then they're not there, and that's when you find out that you'd never really been in the dark before, only in places without much light. You can't see your hand in front of your face. Marta starts breathing very fast. Bruno turns on his phone, which is at eleven percent, and everybody moves in close to that little screen as if it gave off heat. What comes out of you is the voice you use when you pretend you know what you're doing, and you say you're going to call the ticket booth.",
+     "pausa": 1.0
+    },
+    {
+     "n": 19,
+     "marca": "p1",
+     "es": "Alma tiene hambre, porque su caramelo de menta ya no está, pero también tiene las bolsas de las fiestas. Los sábados don Julián alquila la sala para cumpleaños, y el material se guarda con ella. Te va leyendo la etiqueta. Doce gorros de cartón, una bengala de volcán para la tarta y doscientas cuarenta velas. Tú tienes justo lo contrario, porque detrás de la pantalla está el almacén, con sacos de maíz, chocolate y refrescos para un año. Tiene unas puertas rojas idénticas a las de la entrada, porque a don Julián le hicieron un dos por uno. Entre su caja y tu puerta hay veinte metros llenos de gente que no es gente.",
+     "en": "Alma is hungry, because her one mint is gone, but she's also got the party bags. On Saturdays Don Julián rents the theater out for birthdays, and the supplies are kept in there with her. She reads you the label. Twelve cardboard hats, one volcano sparkler for the cake, and two hundred and forty candles. You've got exactly the opposite, because behind the screen is the storeroom, with sacks of popcorn kernels, chocolate, and enough soda for a year. It has red doors identical to the ones at the entrance, because they gave Don Julián a two-for-one. Between her box and your door there are sixty feet full of people who aren't people.",
+     "es_voz": "Alma tiene hambre, porque su caramelo de menta ya no está, pero también tiene las bolsas de las fiestas. Los sábados don Julián alquila la sala para cumpleaños, y el material se guarda con ella. Te va leyendo la etiqueta. Doce gorros de cartón, una bengala de volcán para la tarta y doscientas cuarenta velas. Tú tienes justo lo contrario, porque detrás de la pantalla está el almacén, con sacos de maíz, chocolate y refrescos para un año. Tiene unas puertas rojas idénticas a las de la entrada, porque a don Julián le hicieron un dos por uno. Entre su caja y tu puerta hay veinte metros llenos de gente que no es gente.",
+     "en_voz": "Alma is hungry, because her one mint is gone, but she's also got the party bags. On Saturdays Don Julian rents the theater out for birthdays, and the supplies are kept in there with her. She reads you the label. Twelve cardboard hats, one volcano sparkler for the cake, and two hundred and forty candles. You've got exactly the opposite, because behind the screen is the storeroom, with sacks of popcorn kernels, chocolate, and enough soda for a year. It has red doors identical to the ones at the entrance, because they gave Don Julian a two-for-one. Between her box and your door there are sixty feet full of people who aren't people."
+    },
+    {
+     "n": 20,
+     "marca": "p2",
+     "es": "El que se acuerda del tubo eres tú. Es de latón, sube por dentro de la pared desde la taquilla hasta la cabina, y antiguamente servía para mandar arriba el dinero de cada sesión, metido en una cápsula y empujado a fuelle. Don Julián te lo enseñó el primer día con muchísimo orgullo, y tú pusiste cara de interés. Metes tres chocolates en la cápsula, pisas el fuelle como quien infla un colchón y la oyes bajar, dando golpecitos. Al cabo de un minuto llama por teléfono, y no dice nada, solo se la oye masticar.",
+     "en": "The one who remembers the tube is you. It's made of brass, it runs up inside the wall from the ticket booth to the projection booth, and in the old days they used it to send up the money from each show, in a capsule that was pushed along by a bellows. Don Julián showed it to you on your first day, incredibly proud, and you put on an interested face. You put three chocolate bars in the capsule, you step on the bellows like someone blowing up an air mattress, and you hear it go down, knocking as it goes. A minute later the phone rings, and when you pick it up all you can hear is the sound of her chewing.",
+     "es_voz": "El que se acuerda del tubo eres tú. Es de latón, sube por dentro de la pared desde la taquilla hasta la cabina, y antiguamente servía para mandar arriba el dinero de cada sesión, metido en una cápsula y empujado a fuelle. Don Julián te lo enseñó el primer día con muchísimo orgullo, y tú pusiste cara de interés. Metes tres chocolates en la cápsula, pisas el fuelle como quien infla un colchón y la oyes bajar, dando golpecitos. Al cabo de un minuto llama por teléfono, y no dice nada, solo se la oye masticar.",
+     "en_voz": "The one who remembers the tube is you. It's made of brass, it runs up inside the wall from the ticket booth to the projection booth, and in the old days they used it to send up the money from each show, in a capsule that was pushed along by a bellows. Don Julian showed it to you on your first day, incredibly proud, and you put on an interested face. You put three chocolate bars in the capsule, you step on the bellows like someone blowing up an air mattress, and you hear it go down, knocking as it goes. A minute later the phone rings, and when you pick it up all you can hear is the sound of her chewing.",
+     "pausa": 0.8
+    },
+    {
+     "n": 21,
+     "marca": "p3",
+     "es": "La cápsula vuelve con las velas, atadas de veinte en veinte, y con una entrada del cine escrita por detrás. «No te las acabes», pone. Son de esas de rayas, y duran una hora si nadie las sopla. Encienden una, y alcanza para ver un metro alrededor, y en ese metro caben seis caras. Bruno saca los gorros de cartón y nadie dice que no. Así que, cuando a medianoche arranca el proyector, el público de esta noche son cinco personas muertas de miedo con un gorro de fiesta.",
+     "en": "The capsule comes back with the candles, tied up in bunches of twenty, and with a movie ticket that has something written on the back. It says not to use them all up. The candles are the striped kind, the ones that last an hour if nobody blows them out. You light one, and it's enough to see about three feet around it, and in those three feet there's room for six faces. Bruno pulls out the cardboard hats and nobody says no. So when the projector starts up at midnight, the Astoria's audience is five people scared to death in party hats.",
+     "es_voz": "La cápsula vuelve con las velas, atadas de veinte en veinte, y con una entrada del cine escrita por detrás. No te las acabes, pone. Son de esas de rayas, y duran una hora si nadie las sopla. Encienden una, y alcanza para ver un metro alrededor, y en ese metro caben seis caras. Bruno saca los gorros de cartón y nadie dice que no. Así que, cuando a medianoche arranca el proyector, el público de esta noche son cinco personas muertas de miedo con un gorro de fiesta.",
+     "en_voz": "The capsule comes back with the candles, tied up in bunches of twenty, and with a movie ticket that has something written on the back. It says not to use them all up. The candles are the striped kind, the ones that last an hour if nobody blows them out. You light one, and it's enough to see about three feet around it, and in those three feet there's room for six faces. Bruno pulls out the cardboard hats and nobody says no. So when the projector starts up at midnight, the Astoria's audience is five people scared to death in party hats."
+    },
+    {
+     "n": 22,
+     "marca": "p4",
+     "es": "En la pantalla se ve la puerta lateral, la que da al callejón. El reloj marca las seis, y entonces la tabla de arriba se dobla, se dobla un poco más, y salta. La puerta se abre un palmo, y detrás no se ve el callejón, no se ve nada, solo una oscuridad que parece que se inclina hacia dentro, y ahí se corta. Te quedas mirando la pantalla vacía hasta que Hugo, desde su butaca, dice con mucha calma lo que están pensando todos, que entonces tienen seis horas.",
+     "en": "On the screen is the side door, the one that opens onto the alley. The clock says six. The top board bends, it bends a little more, and it pops off. The door opens a few inches, and behind it you don't see the alley. You don't see anything. It's a black that looks like it's leaning in. That's where it cuts off. You sit there looking at the empty screen until Hugo, from his seat, says very calmly what everybody's thinking. \"Well, we've got six hours.\"",
+     "es_voz": "En la pantalla se ve la puerta lateral, la que da al callejón. El reloj marca las seis, y entonces la tabla de arriba se dobla, se dobla un poco más, y salta. La puerta se abre un palmo, y detrás no se ve el callejón, no se ve nada, solo una oscuridad que parece que se inclina hacia dentro, y ahí se corta. Te quedas mirando la pantalla vacía hasta que Hugo, desde su butaca, dice con mucha calma lo que están pensando todos, que entonces tienen seis horas.",
+     "en_voz": "On the screen is the side door, the one that opens onto the alley. The clock says six. The top board bends, it bends a little more, and it pops off. The door opens a few inches, and behind it you don't see the alley. You don't see anything. It's a black that looks like it's leaning in. That's where it cuts off. You sit there looking at the empty screen until Hugo, from his seat, says very calmly what everybody's thinking. \"Well, we've got six hours.\"",
+     "pausa": 0.9
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 4: Fuera del plano",
+    "en": "Day 4: Out of Frame"
+   },
+   "entrada": 2.3,
+   "salida": 1.4,
+   "frases": [
+    {
+     "n": 23,
+     "marca": "p0",
+     "es": "Lo primero que se les ocurre es poner más tablas, y lo segundo, que dan igual las tablas que pongan, porque la han visto saltar. Teo camina arriba y abajo delante de la pantalla. Dice que en el cine lo importante no es lo que se ve, sino lo que se queda fuera, y Bruno le pide por favor que hoy no. Teo le contesta que han visto la tabla y han visto un palmo de puerta, pero que nadie sabe qué había detrás de la cámara ni qué había a los lados, porque eso no salía en la imagen.",
+     "en": "You start by thinking about putting up more boards, and then you realize that it doesn't matter how many boards you put up, because you've all seen it pop off. Teo is walking up and down in front of the screen. He says that in movies the important thing isn't what you see, it's what gets left out, and Bruno asks him please, not today. Teo tells him that all of you saw the board, and all of you saw a few inches of door, but that nobody knows what was behind the camera, or what was on the sides, because that wasn't in the shot.",
+     "es_voz": "Lo primero que se les ocurre es poner más tablas, y lo segundo, que dan igual las tablas que pongan, porque la han visto saltar. Teo camina arriba y abajo delante de la pantalla. Dice que en el cine lo importante no es lo que se ve, sino lo que se queda fuera, y Bruno le pide por favor que hoy no. Teo le contesta que han visto la tabla y han visto un palmo de puerta, pero que nadie sabe qué había detrás de la cámara ni qué había a los lados, porque eso no salía en la imagen.",
+     "en_voz": "You start by thinking about putting up more boards, and then you realize that it doesn't matter how many boards you put up, because you've all seen it pop off. Teo is walking up and down in front of the screen. He says that in movies the important thing isn't what you see, it's what gets left out, and Bruno asks him please, not today. Teo tells him that all of you saw the board, and all of you saw a few inches of door, but that nobody knows what was behind the camera, or what was on the sides, because that wasn't in the shot."
+    },
+    {
+     "n": 24,
+     "marca": "p1",
+     "es": "Al lado de esa puerta está el altavoz grande, el de los graves, que mide como un armario y no lo han movido nunca. Lo mueven entre los seis, empujando con la espalda, y tardan cinco horas en dejarlo pegado a la puerta, un poco a la derecha, donde la imagen no llegaba. A las seis en punto la tabla se dobla, se dobla un poco más y salta. La puerta se abre un palmo, exactamente un palmo, porque da contra el altavoz, y se oye un quejido largo en el callejón mientras la vuelven a cerrar entre todos.",
+     "en": "Next to that door is the big speaker, the one for the low notes, which is the size of a wardrobe and has never been moved. You move it. It takes you five hours, the six of you pushing with your backs, and you leave it right up against the door, a little to the right, where the picture didn't reach. At six on the dot the board bends, it bends a little more, and it pops off. The door opens a few inches, exactly those few inches. It hits the speaker. You hear a long moan in the alley, and the six of you push until it's shut again.",
+     "es_voz": "Al lado de esa puerta está el altavoz grande, el de los graves, que mide como un armario y no lo han movido nunca. Lo mueven entre los seis, empujando con la espalda, y tardan cinco horas en dejarlo pegado a la puerta, un poco a la derecha, donde la imagen no llegaba. A las seis en punto la tabla se dobla, se dobla un poco más y salta. La puerta se abre un palmo, exactamente un palmo, porque da contra el altavoz, y se oye un quejido largo en el callejón mientras la vuelven a cerrar entre todos.",
+     "en_voz": "Next to that door is the big speaker, the one for the low notes, which is the size of a wardrobe and has never been moved. You move it. It takes you five hours, the six of you pushing with your backs, and you leave it right up against the door, a little to the right, where the picture didn't reach. At six on the dot the board bends, it bends a little more, and it pops off. The door opens a few inches, exactly those few inches. It hits the speaker. You hear a long moan in the alley, and the six of you push until it's shut again.",
+     "pausa": 1.0
+    },
+    {
+     "n": 25,
+     "marca": "p2",
+     "es": "Se abrazan como si hubieran ganado algo, y es que lo han ganado. Teo pide una tiza y lo escribe en la pared, en letras de medio metro: lo que sale, pasa; lo que no sale, es nuestro. Es la primera vez en cuatro días que alguien de los seis entiende una cosa del todo. Hay algo horrible que decide por ustedes, sí, pero lo hace mal, con un encuadre pequeño y torcido, y por los bordes se le escapa casi todo. En los bordes se puede vivir.",
+     "en": "You hug each other as if you'd won something, and the thing is, you have. Teo asks for a piece of chalk and writes it on the wall, in letters two feet tall: what's in the shot, happens; what's not in the shot, is ours. It's the first time in four days that any of the six of you has understood something all the way through. There's something horrible that decides for you, yes, but it does it badly, with a small, crooked frame, and almost everything gets away from it around the edges, and it turns out that a person can live in the edges.",
+     "es_voz": "Se abrazan como si hubieran ganado algo, y es que lo han ganado. Teo pide una tiza y lo escribe en la pared, en letras de medio metro: lo que sale, pasa; lo que no sale, es nuestro. Es la primera vez en cuatro días que alguien de los seis entiende una cosa del todo. Hay algo horrible que decide por ustedes, sí, pero lo hace mal, con un encuadre pequeño y torcido, y por los bordes se le escapa casi todo. En los bordes se puede vivir.",
+     "en_voz": "You hug each other as if you'd won something, and the thing is, you have. Teo asks for a piece of chalk and writes it on the wall, in letters two feet tall: what's in the shot, happens; what's not in the shot, is ours. It's the first time in four days that any of the six of you has understood something all the way through. There's something horrible that decides for you, yes, but it does it badly, with a small, crooked frame, and almost everything gets away from it around the edges, and it turns out that a person can live in the edges."
+    },
+    {
+     "n": 26,
+     "marca": "p3",
+     "es": "A partir de esa noche van al cine a trabajar. Teo dibuja lo que se ve y Bruno va apuntando las horas del reloj. La más útil resulta ser Noa, porque tiene un hermano sordo y sabe leer los labios, así que se sienta delante y va diciendo en voz alta lo que ustedes van a decir mañana. Casi todo son tonterías. «Marta dice que quién se ha comido la última», traduce. Y Marta, muy digna, contesta que piensa preguntarlo igual.",
+     "en": "From that night on you go to the movies to work. Teo draws what you see, and Bruno writes down the time on the clock. Noa turns out to be the most useful, because she has a deaf brother and knows how to read lips, so she sits up front and says out loud what you're all going to say tomorrow. Almost all of it is nonsense. \"Marta says who ate the last one,\" she translates. And Marta, with great dignity, answers that she's planning on asking it anyway.",
+     "es_voz": "A partir de esa noche van al cine a trabajar. Teo dibuja lo que se ve y Bruno va apuntando las horas del reloj. La más útil resulta ser Noa, porque tiene un hermano sordo y sabe leer los labios, así que se sienta delante y va diciendo en voz alta lo que ustedes van a decir mañana. Casi todo son tonterías. Marta dice que quién se ha comido la última, traduce. Y Marta, muy digna, contesta que piensa preguntarlo igual.",
+     "en_voz": "From that night on you go to the movies to work. Teo draws what you see, and Bruno writes down the time on the clock. Noah turns out to be the most useful, because she has a deaf brother and knows how to read lips, so she sits up front and says out loud what you're all going to say tomorrow. Almost all of it is nonsense. \"Marta says who ate the last one,\" she translates. And Marta, with great dignity, answers that she's planning on asking it anyway."
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 8: Duraznos",
+    "en": "Day 8: Peaches"
+   },
+   "entrada": 2.3,
+   "salida": 1.8,
+   "frases": [
+    {
+     "n": 27,
+     "marca": "p0",
+     "es": "En una semana el Astoria se ha convertido en una casa rara. Han quitado las diez primeras filas, y con las cortinas del escenario han hecho una tienda grande, y dentro han puesto camas de cojines rojos, con el número de la butaca todavía cosido. Hay una cocina, que es una olla encima de tres velas. Se desayunan palomitas, se comen palomitas, y para cenar, si el día ha sido malo, hay palomitas con chocolate. En la pared Marta va pintando los días. Al otro lado de las puertas rojas se oye el roce, siempre a las mismas horas, y ustedes ya lo oyen como se oye el tráfico.",
+     "en": "In a week the Astoria has turned into a strange kind of house. You've taken out the first ten rows, you've made a big tent out of the stage curtains, and inside you've put beds made of red cushions, with the seat numbers still sewn on. There's a kitchen, which is a pot on top of three candles. You have popcorn for breakfast, you have popcorn for lunch, and for dinner, if it's been a bad day, there's popcorn with chocolate. Marta has been painting the days on the wall. On the other side of the red doors you hear the rustling, always at the same times, and by now you hear it the way you hear traffic.",
+     "es_voz": "En una semana el Astoria se ha convertido en una casa rara. Han quitado las diez primeras filas, y con las cortinas del escenario han hecho una tienda grande, y dentro han puesto camas de cojines rojos, con el número de la butaca todavía cosido. Hay una cocina, que es una olla encima de tres velas. Se desayunan palomitas, se comen palomitas, y para cenar, si el día ha sido malo, hay palomitas con chocolate. En la pared Marta va pintando los días. Al otro lado de las puertas rojas se oye el roce, siempre a las mismas horas, y ustedes ya lo oyen como se oye el tráfico.",
+     "en_voz": "In a week the Astoria has turned into a strange kind of house. You've taken out the first ten rows, you've made a big tent out of the stage curtains, and inside you've put beds made of red cushions, with the seat numbers still sewn on. There's a kitchen, which is a pot on top of three candles. You have popcorn for breakfast, you have popcorn for lunch, and for dinner, if it's been a bad day, there's popcorn with chocolate. Marta has been painting the days on the wall. On the other side of the red doors you hear the rustling, always at the same times, and by now you hear it the way you hear traffic."
+    },
+    {
+     "n": 28,
+     "marca": "p1",
+     "es": "Esa medianoche, en la pantalla, sale Bruno comiéndose un durazno en almíbar y riéndose con la boca llena. Se encienden las velas y se miran unos a otros, porque en este cine no hay duraznos. Y si mañana Bruno se los come, es que los hay. Los buscan todo el día como quien busca un tesoro, debajo de la tarima, dentro de los altavoces. Los encuentra Noa a las nueve de la noche, en el casillero de don Julián, detrás de sus zapatillas. Una lata grande, para él solo, el muy sinvergüenza.",
+     "en": "That midnight, on the screen, there's Bruno, eating a peach in syrup and laughing with his mouth full. The candles go on and you all look at each other, because there aren't any peaches in this theater. And if Bruno's going to eat them tomorrow, that means there are. You spend the whole day hunting for them like buried treasure, under the stage, inside the speakers. Noa finds them at nine at night, in Don Julián's locker, behind his slippers. One big can, all for himself, the old rascal.",
+     "es_voz": "Esa medianoche, en la pantalla, sale Bruno comiéndose un durazno en almíbar y riéndose con la boca llena. Se encienden las velas y se miran unos a otros, porque en este cine no hay duraznos. Y si mañana Bruno se los come, es que los hay. Los buscan todo el día como quien busca un tesoro, debajo de la tarima, dentro de los altavoces. Los encuentra Noa a las nueve de la noche, en el casillero de don Julián, detrás de sus zapatillas. Una lata grande, para él solo, el muy sinvergüenza.",
+     "en_voz": "That midnight, on the screen, there's Bruno, eating a peach in syrup and laughing with his mouth full. The candles go on and you all look at each other, because there aren't any peaches in this theater. And if Bruno's going to eat them tomorrow, that means there are. You spend the whole day hunting for them like buried treasure, under the stage, inside the speakers. Noah finds them at nine at night, in Don Julian's locker, behind his slippers. One big can, all for himself, the old rascal.",
+     "pausa": 0.6
+    },
+    {
+     "n": 29,
+     "marca": "p2",
+     "es": "Se los comen con los dedos, y Bruno se ríe con la boca llena exactamente cuando le toca. A Alma le mandan medio durazno por el tubo, y llega hecho un desastre, y dice que es lo mejor que ha comido en su vida. A Bruno le queda un uno por ciento de batería, y lo quiere gastar en una foto de todos. «Trae, que la hago yo», dice Hugo. Se aprietan los cinco, con los gorros puestos. Salta la luz, y el teléfono se apaga en la mano de Hugo, para siempre. Es el mejor día que han tenido.",
+     "en": "You eat them with your fingers, and Bruno laughs with his mouth full exactly when he's supposed to. You send Alma half a peach through the tube, and it gets there a total mess, and she says it's the best thing she's ever eaten in her life. Bruno has one percent of battery left, and he wants to spend it on a picture of everybody. Hugo says to give it here, that he'll take it, and the five of you squeeze together with your party hats on. The flash goes off, and the phone dies in Hugo's hand, for good. It's the best day you've had.",
+     "es_voz": "Se los comen con los dedos, y Bruno se ríe con la boca llena exactamente cuando le toca. A Alma le mandan medio durazno por el tubo, y llega hecho un desastre, y dice que es lo mejor que ha comido en su vida. A Bruno le queda un uno por ciento de batería, y lo quiere gastar en una foto de todos. Trae, que la hago yo, dice Hugo. Se aprietan los cinco, con los gorros puestos. Salta la luz, y el teléfono se apaga en la mano de Hugo, para siempre. Es el mejor día que han tenido.",
+     "en_voz": "You eat them with your fingers, and Bruno laughs with his mouth full exactly when he's supposed to. You send Alma half a peach through the tube, and it gets there a total mess, and she says it's the best thing she's ever eaten in her life. Bruno has one percent of battery left, and he wants to spend it on a picture of everybody. Hugo says to give it here, that he'll take it, and the five of you squeeze together with your party hats on. The flash goes off, and the phone dies in Hugo's hand, for good. It's the best day you've had."
+    },
+    {
+     "n": 30,
+     "marca": "p3",
+     "es": "Por eso esa noche se sientan casi contentos. Se enciende la pantalla, y es el pasillo de la salida de emergencia, y el reloj del fondo marca las tres. Por el pasillo va Teo, descalzo, con una vela en la mano. Lleva los ojos cerrados. Aparta las butacas de la puerta, una por una, con mucho cuidado de no hacer ruido, levanta la barra y sale. La puerta se cierra sola detrás de él. Después el pasillo se queda vacío, y sigue vacío un rato larguísimo, como si alguien quisiera estar seguro. Nadie se atreve a mirar a Teo. «El plano es bueno», dice él, con un hilo de voz.",
+     "en": "That's why you're almost happy when you sit down that night. The screen comes on, and it's the emergency exit hallway, and the clock at the end says three. Teo comes down the hallway, barefoot, with a candle in his hand. His eyes are closed. He moves the seats away from the door, one by one, being very careful not to make any noise, he lifts the bar, and he goes out. The door closes by itself behind him. After that the hallway is empty, and it stays empty for the longest time, as if somebody wanted to make sure. Nobody dares to look at Teo. \"It's a good shot,\" he says, in a tiny voice.",
+     "es_voz": "Por eso esa noche se sientan casi contentos. Se enciende la pantalla, y es el pasillo de la salida de emergencia, y el reloj del fondo marca las tres. Por el pasillo va Teo, descalzo, con una vela en la mano. Lleva los ojos cerrados. Aparta las butacas de la puerta, una por una, con mucho cuidado de no hacer ruido, levanta la barra y sale. La puerta se cierra sola detrás de él. Después el pasillo se queda vacío, y sigue vacío un rato larguísimo, como si alguien quisiera estar seguro. Nadie se atreve a mirar a Teo. El plano es bueno, dice él, con un hilo de voz.",
+     "en_voz": "That's why you're almost happy when you sit down that night. The screen comes on, and it's the emergency exit hallway, and the clock at the end says three. Teo comes down the hallway, barefoot, with a candle in his hand. His eyes are closed. He moves the seats away from the door, one by one, being very careful not to make any noise, he lifts the bar, and he goes out. The door closes by itself behind him. After that the hallway is empty, and it stays empty for the longest time, as if somebody wanted to make sure. Nobody dares to look at Teo. \"It's a good shot,\" he says, in a tiny voice.",
+     "pausa": 0.9
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 9: Las tres",
+    "en": "Day 9: Three O'Clock"
+   },
+   "entrada": 2.3,
+   "salida": 2.0,
+   "frases": [
+    {
+     "n": 31,
+     "marca": "p0",
+     "es": "Tienen tres horas. Lo sientan en su butaca, la de siempre, en la tercera fila, que es la única que se negó a desatornillar. Lo ata Bruno, que lleva cuatro años atando cajas a una moto y presume de no haber perdido ninguna. Usa el cable del proyector nuevo. Le da siete vueltas alrededor del pecho y hace siete nudos, y tira de cada uno con el pie apoyado en el respaldo. Teo pide que no le aprieten las gafas. Luego pide su cuaderno, y se lo ponen en las rodillas.",
+     "en": "You've got three hours. You sit him down in his seat, his usual one, in the third row, which is the only one he refused to let you unscrew. Bruno ties him up, because Bruno's been tying boxes to a motorbike for four years and he brags that he's never lost one. He uses the cable from the new projector. He wraps it seven times around Teo's chest and ties seven knots, and he pulls on every one of them with his foot against the back of the seat. Teo asks him not to squash his glasses. Then he asks for his notebook, and you put it on his knees.",
+     "es_voz": "Tienen tres horas. Lo sientan en su butaca, la de siempre, en la tercera fila, que es la única que se negó a desatornillar. Lo ata Bruno, que lleva cuatro años atando cajas a una moto y presume de no haber perdido ninguna. Usa el cable del proyector nuevo. Le da siete vueltas alrededor del pecho y hace siete nudos, y tira de cada uno con el pie apoyado en el respaldo. Teo pide que no le aprieten las gafas. Luego pide su cuaderno, y se lo ponen en las rodillas.",
+     "en_voz": "You've got three hours. You sit him down in his seat, his usual one, in the third row, which is the only one he refused to let you unscrew. Bruno ties him up, because Bruno's been tying boxes to a motorbike for four years and he brags that he's never lost one. He uses the cable from the new projector. He wraps it seven times around Teo's chest and ties seven knots, and he pulls on every one of them with his foot against the back of the seat. Teo asks him not to squash his glasses. Then he asks for his notebook, and you put it on his knees.",
+     "pausa": 0.7
+    },
+    {
+     "n": 32,
+     "marca": "p1",
+     "es": "Se sientan todos alrededor, tan cerca que se tocan, con cuatro velas en el suelo. Para que no se duerma le preguntan por las películas que va a hacer. Teo se las cuenta. Hay una de un farero, y otra de un ascensor que no llega nunca, y otra muy larga sobre su abuela. Las cuenta bien, moviendo las manos lo poco que le deja el cable. A las tres menos dos minutos deja de hablar. «Oye», te dice, «si al final no hago ninguna, la de la abuela hazla tú».",
+     "en": "You all sit down around him, so close that you're touching, with four candles on the floor. So he won't fall asleep, you ask him about the movies he's going to make. Teo tells you about them. There's one about a lighthouse keeper, and another one about an elevator that never comes, and a very long one about his grandmother. He tells them well, moving his hands as much as the cable will let him. At two minutes to three he stops talking. \"Hey,\" he says to you, \"if I don't end up making any of them, you make the one about my grandmother.\"",
+     "es_voz": "Se sientan todos alrededor, tan cerca que se tocan, con cuatro velas en el suelo. Para que no se duerma le preguntan por las películas que va a hacer. Teo se las cuenta. Hay una de un farero, y otra de un ascensor que no llega nunca, y otra muy larga sobre su abuela. Las cuenta bien, moviendo las manos lo poco que le deja el cable. A las tres menos dos minutos deja de hablar. Oye, te dice, si al final no hago ninguna, la de la abuela hazla tú.",
+     "en_voz": "You all sit down around him, so close that you're touching, with four candles on the floor. So he won't fall asleep, you ask him about the movies he's going to make. Teo tells you about them. There's one about a lighthouse keeper, and another one about an elevator that never comes, and a very long one about his grandmother. He tells them well, moving his hands as much as the cable will let him. At two minutes to three he stops talking. \"Hey,\" he says to you, \"if I don't end up making any of them, you make the one about my grandmother.\"",
+     "pausa": 0.9
+    },
+    {
+     "n": 33,
+     "marca": "p2",
+     "es": "A las tres se apagan las velas. No ha habido corriente, no se ha movido nadie. Se apagan las cuatro, a la vez, como en un cumpleaños. Oyes a Bruno pelearse con el encendedor, que hace clic, y clic, y clic, y a la cuarta prende. Han sido diez segundos. Las caras vuelven a aparecer alrededor de la llama, la de Noa, la de Marta, la de Hugo con los ojos muy abiertos. En el medio está la butaca. El cable sigue dando siete vueltas al respaldo, y tiene los siete nudos, tan apretados como los dejó Bruno. Dentro del cable no hay nadie.",
+     "en": "At three o'clock the candles go out. There wasn't any draft and nobody moved, but all four go out at once, like on a birthday cake. You hear Bruno fighting with his lighter, which goes click, and click, and click, and on the fourth one it catches. All of that took about ten seconds. The faces come back around the flame, first Noa, then Marta, then Hugo with his eyes wide open. In the middle is the seat. The cable is still wrapped seven times around the back of it, and it still has its seven knots, as tight as Bruno left them. There's nobody inside the cable.",
+     "es_voz": "A las tres se apagan las velas. No ha habido corriente, no se ha movido nadie. Se apagan las cuatro, a la vez, como en un cumpleaños. Oyes a Bruno pelearse con el encendedor, que hace clic, y clic, y clic, y a la cuarta prende. Han sido diez segundos. Las caras vuelven a aparecer alrededor de la llama, la de Noa, la de Marta, la de Hugo con los ojos muy abiertos. En el medio está la butaca. El cable sigue dando siete vueltas al respaldo, y tiene los siete nudos, tan apretados como los dejó Bruno. Dentro del cable no hay nadie.",
+     "en_voz": "At three o'clock the candles go out. There wasn't any draft and nobody moved, but all four go out at once, like on a birthday cake. You hear Bruno fighting with his lighter, which goes click, and click, and click, and on the fourth one it catches. All of that took about ten seconds. The faces come back around the flame, first Noah, then Marta, then Hugo with his eyes wide open. In the middle is the seat. The cable is still wrapped seven times around the back of it, and it still has its seven knots, as tight as Bruno left them. There's nobody inside the cable.",
+     "pausa": 1.6
+    },
+    {
+     "n": 34,
+     "marca": "p3",
+     "es": "Corres al pasillo con la vela tapada con la mano, y lo que esperas encontrar es una puerta abierta. Está cerrada. Y delante de la puerta están las butacas. Las clavaste tú el tercer día, y ahí siguen, una encima de otra, clavadas, sin un hueco por donde pase un gato. En el suelo está el cuaderno de Teo. Te agachas a recogerlo, y con la nariz a un palmo de los clavos te das cuenta de que están nuevos. Brillan. Para que saliera Teo alguien tuvo que quitarlos. Y alguien los ha vuelto a poner, con toda la paciencia del mundo, desde dentro.",
+     "en": "You run to the hallway with your hand around the candle, and what you expect to find is an open door. It's closed. And in front of the door are the seats. You nailed them up yourselves on the third day, and there they still are, one on top of another, nailed, without a gap that a cat could get through. On the floor is Teo's notebook. You bend down to pick it up, and with your nose a few inches from the nails you notice that they're new. They're shining. For Teo to get out, somebody had to take them out. And somebody has put them back, with all the patience in the world, from the inside.",
+     "es_voz": "Corres al pasillo con la vela tapada con la mano, y lo que esperas encontrar es una puerta abierta. Está cerrada. Y delante de la puerta están las butacas. Las clavaste tú el tercer día, y ahí siguen, una encima de otra, clavadas, sin un hueco por donde pase un gato. En el suelo está el cuaderno de Teo. Te agachas a recogerlo, y con la nariz a un palmo de los clavos te das cuenta de que están nuevos. Brillan. Para que saliera Teo alguien tuvo que quitarlos. Y alguien los ha vuelto a poner, con toda la paciencia del mundo, desde dentro.",
+     "en_voz": "You run to the hallway with your hand around the candle, and what you expect to find is an open door. It's closed. And in front of the door are the seats. You nailed them up yourselves on the third day, and there they still are, one on top of another, nailed, without a gap that a cat could get through. On the floor is Teo's notebook. You bend down to pick it up, and with your nose a few inches from the nails you notice that they're new. They're shining. For Teo to get out, somebody had to take them out. And somebody has put them back, with all the patience in the world, from the inside."
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 10: La imagen se mueve",
+    "en": "Day 10: The Picture Moves"
+   },
+   "entrada": 2.3,
+   "salida": 1.8,
+   "frases": [
+    {
+     "n": 35,
+     "marca": "p0",
+     "es": "Son cinco, y el martillo solo es uno. Nadie lo dice, pero todos lo han mirado, y todos han mirado después las manos de los otros. Marta llora sin hacer ruido. Es Hugo el que pone un poco de sentido común. Dice que si empiezan a sospechar unos de otros están perdidos, que aquí lo único que manda es la pantalla, y que lo que tienen que hacer es cuidarse. Lo dice tan bien que hasta Bruno, que ya había cerrado los puños, los vuelve a abrir. Desatas el cable. Tardas media hora en deshacer los nudos.",
+     "en": "There are five of you, and there's only one hammer. Nobody says so, but everybody's looked at it, and after that everybody's looked at everybody else's hands. Marta is crying without making any noise. It's Hugo who brings a little common sense. He says that if you start suspecting each other you're finished, that the only thing in charge in here is the screen, and that what you have to do is take care of one another. He says it so well that even Bruno, who'd already made fists, opens them up again. Then you take the cable off the seat, and it takes you half an hour to undo the knots.",
+     "es_voz": "Son cinco, y el martillo solo es uno. Nadie lo dice, pero todos lo han mirado, y todos han mirado después las manos de los otros. Marta llora sin hacer ruido. Es Hugo el que pone un poco de sentido común. Dice que si empiezan a sospechar unos de otros están perdidos, que aquí lo único que manda es la pantalla, y que lo que tienen que hacer es cuidarse. Lo dice tan bien que hasta Bruno, que ya había cerrado los puños, los vuelve a abrir. Desatas el cable. Tardas media hora en deshacer los nudos.",
+     "en_voz": "There are five of you, and there's only one hammer. Nobody says so, but everybody's looked at it, and after that everybody's looked at everybody else's hands. Marta is crying without making any noise. It's Hugo who brings a little common sense. He says that if you start suspecting each other you're finished, that the only thing in charge in here is the screen, and that what you have to do is take care of one another. He says it so well that even Bruno, who'd already made fists, opens them up again. Then you take the cable off the seat, and it takes you half an hour to undo the knots."
+    },
+    {
+     "n": 36,
+     "marca": "p1",
+     "es": "Alma no ha oído gritar a nadie, pero vio una cosa por la ranura de las monedas. Lleva diez días mirándolos, y dice que nunca se mueven, que tienen la frente apoyada en las puertas rojas y los brazos colgando, y que son altísimos. Pues bien, a las tres de la mañana giraron la cabeza, todos a la vez, hacia el lado del pasillo de emergencia. Dice que hicieron lo mismo que hace un perro cuando está dormido en el pasillo y oye que alguien abre la nevera.",
+     "en": "Alma didn't hear anybody scream, but she did see something through the coin slot. She's been watching them for ten days, and she says they never move, that they've got their foreheads against the red doors and their arms hanging down, and that they're incredibly tall. Well, at three in the morning they turned their heads, all of them at once, toward the side with the emergency hallway. She asks you if you've ever had a dog, because they did what a dog does when it hears somebody open the fridge.",
+     "es_voz": "Alma no ha oído gritar a nadie, pero vio una cosa por la ranura de las monedas. Lleva diez días mirándolos, y dice que nunca se mueven, que tienen la frente apoyada en las puertas rojas y los brazos colgando, y que son altísimos. Pues bien, a las tres de la mañana giraron la cabeza, todos a la vez, hacia el lado del pasillo de emergencia. Dice que hicieron lo mismo que hace un perro cuando está dormido en el pasillo y oye que alguien abre la nevera.",
+     "en_voz": "Alma didn't hear anybody scream, but she did see something through the coin slot. She's been watching them for ten days, and she says they never move, that they've got their foreheads against the red doors and their arms hanging down, and that they're incredibly tall. Well, at three in the morning they turned their heads, all of them at once, toward the side with the emergency hallway. She asks you if you've ever had a dog, because they did what a dog does when it hears somebody open the fridge."
+    },
+    {
+     "n": 37,
+     "marca": "p2",
+     "es": "Esa noche, cuando dan las doce, no bajas a sentarte con los demás, te quedas en la cabina, al lado de esa máquina que no debería funcionar, y miras la película por la ventanita, como miraste tantas. No es nada, es Noa peinando a Marta a la luz de una vela, pero tú conoces las imágenes, y sabes cómo se ve una cámara en un trípode, que no se mueve, y cómo se ve una cámara en la mano, que tiembla. Esta no hace ninguna de las dos cosas, porque sube un poco y baja un poco, muy despacio, todo el tiempo.",
+     "en": "That midnight you don't go down to sit with the others. You stay up in the booth, next to that machine that shouldn't work, and you watch the movie through the little window, the way you've watched so many. It's nothing, it's Noa combing Marta's hair by the light of a candle. But you know about pictures. You know what a camera looks like on a tripod, it doesn't move, and you know what a camera looks like in somebody's hand, it shakes. This one doesn't do either of those things. It goes up a little and down a little, very slowly, up and down, all the time.",
+     "es_voz": "Esa noche, cuando dan las doce, no bajas a sentarte con los demás, te quedas en la cabina, al lado de esa máquina que no debería funcionar, y miras la película por la ventanita, como miraste tantas. No es nada, es Noa peinando a Marta a la luz de una vela, pero tú conoces las imágenes, y sabes cómo se ve una cámara en un trípode, que no se mueve, y cómo se ve una cámara en la mano, que tiembla. Esta no hace ninguna de las dos cosas, porque sube un poco y baja un poco, muy despacio, todo el tiempo.",
+     "en_voz": "That midnight you don't go down to sit with the others. You stay up in the booth, next to that machine that shouldn't work, and you watch the movie through the little window, the way you've watched so many. It's nothing, it's Noah combing Marta's hair by the light of a candle. But you know about pictures. You know what a camera looks like on a tripod, it doesn't move, and you know what a camera looks like in somebody's hand, it shakes. This one doesn't do either of those things. It goes up a little and down a little, very slowly, up and down, all the time.",
+     "pausa": 0.8
+    },
+    {
+     "n": 38,
+     "marca": "p3",
+     "es": "Pones la mano en el cristal, justo en el borde de la imagen, y lo mides. Sube y baja unas quince veces por minuto. Te apoyas la otra mano en el pecho, sin saber muy bien por qué, y cuentas también, y sale casi lo mismo. Entonces se te hiela la espalda. No es una cámara. Eso es alguien que respira. Es lo que está viendo alguien, de pie, a la altura de una persona, desde el pasillo de la fila doce. Clavaste las puertas para que no entrara nada, y las clavaste muy bien. Está aquí dentro, con ustedes.",
+     "en": "You put your hand on the glass, right on the edge of the picture, and you measure it. It goes up and down about fifteen times a minute. You put your other hand on your chest, without really knowing why, and you count that too, and it comes out almost the same. That's when your back goes cold. That's not a camera. That's somebody breathing. It's what somebody is seeing, standing up, at the height of a person, from the aisle by row twelve. You nailed the doors shut so nothing could get in, and you nailed them very well. It's in here, with you.",
+     "es_voz": "Pones la mano en el cristal, justo en el borde de la imagen, y lo mides. Sube y baja unas quince veces por minuto. Te apoyas la otra mano en el pecho, sin saber muy bien por qué, y cuentas también, y sale casi lo mismo. Entonces se te hiela la espalda. No es una cámara. Eso es alguien que respira. Es lo que está viendo alguien, de pie, a la altura de una persona, desde el pasillo de la fila doce. Clavaste las puertas para que no entrara nada, y las clavaste muy bien. Está aquí dentro, con ustedes.",
+     "en_voz": "You put your hand on the glass, right on the edge of the picture, and you measure it. It goes up and down about fifteen times a minute. You put your other hand on your chest, without really knowing why, and you count that too, and it comes out almost the same. That's when your back goes cold. That's not a camera. That's somebody breathing. It's what somebody is seeing, standing up, at the height of a person, from the aisle by row twelve. You nailed the doors shut so nothing could get in, and you nailed them very well. It's in here, with you.",
+     "pausa": 1.2
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 13: Cruces de tiza",
+    "en": "Day 13: Chalk Crosses"
+   },
+   "entrada": 2.3,
+   "salida": 1.8,
+   "frases": [
+    {
+     "n": 39,
+     "marca": "p0",
+     "es": "Se lo cuentas a los otros cuatro, y por una vez nadie discute. Si lo que ven cada noche es lo que alguien va a mirar mañana, se puede calcular desde dónde lo mira. Teo lo habría hecho en un minuto. Ustedes tardan más, con el ojo guiñado y la vela en alto, pero lo encuentran, y pintan en el suelo una cruz de tiza. Aquí va a estar de pie, mañana, a las cuatro y diez. No hay más que venir a las cuatro y diez y verle la cara.",
+     "en": "You tell the other four, and for once nobody argues. If what you see every night is what somebody is going to be looking at tomorrow, then you can work out where they're looking from. Teo was good at that, and he used to do it in a minute. It takes the rest of you longer, with one eye shut and a candle held up high, but you find it, and you draw a cross on the floor in chalk. This is where it's going to be standing, tomorrow, at ten past four. All you have to do is come at ten past four and look it in the face.",
+     "es_voz": "Se lo cuentas a los otros cuatro, y por una vez nadie discute. Si lo que ven cada noche es lo que alguien va a mirar mañana, se puede calcular desde dónde lo mira. Teo lo habría hecho en un minuto. Ustedes tardan más, con el ojo guiñado y la vela en alto, pero lo encuentran, y pintan en el suelo una cruz de tiza. Aquí va a estar de pie, mañana, a las cuatro y diez. No hay más que venir a las cuatro y diez y verle la cara.",
+     "en_voz": "You tell the other four, and for once nobody argues. If what you see every night is what somebody is going to be looking at tomorrow, then you can work out where they're looking from. Teo was good at that, and he used to do it in a minute. It takes the rest of you longer, with one eye shut and a candle held up high, but you find it, and you draw a cross on the floor in chalk. This is where it's going to be standing, tomorrow, at ten past four. All you have to do is come at ten past four and look it in the face."
+    },
+    {
+     "n": 40,
+     "marca": "p1",
+     "es": "Van por turnos, de uno en uno, y los demás esperan en la tienda con las velas apagadas, para ahorrar. A las cuatro y diez le toca a Bruno, con el martillo. Vuelve a las cuatro y cuarto. Dice que ha estado encima de la cruz, encima mismo, y que ahí no hay nadie, solo el pasillo y mucho frío en la nuca. A la noche siguiente va Hugo, y vuelve moviendo la cabeza. «Nadie», dice. Y a la siguiente vas tú, y te quedas mirando un trozo de alfombra con una cruz pintada hasta que se te acaba la vela.",
+     "en": "You take turns, one at a time, and the others wait in the tent with the candles out, to save them. At ten past four it's Bruno's turn, with the hammer, and five minutes later he comes back and says he was on top of the cross, right on top of it, and there's nobody there, just the aisle and a real chill on the back of his neck. The next night Hugo goes, and he comes back shaking his head. \"Nobody,\" he says. And the next night you go, and you stand there looking at a piece of carpet with a cross drawn on it until your candle runs out.",
+     "es_voz": "Van por turnos, de uno en uno, y los demás esperan en la tienda con las velas apagadas, para ahorrar. A las cuatro y diez le toca a Bruno, con el martillo. Vuelve a las cuatro y cuarto. Dice que ha estado encima de la cruz, encima mismo, y que ahí no hay nadie, solo el pasillo y mucho frío en la nuca. A la noche siguiente va Hugo, y vuelve moviendo la cabeza. Nadie, dice. Y a la siguiente vas tú, y te quedas mirando un trozo de alfombra con una cruz pintada hasta que se te acaba la vela.",
+     "en_voz": "You take turns, one at a time, and the others wait in the tent with the candles out, to save them. At ten past four it's Bruno's turn, with the hammer, and five minutes later he comes back and says he was on top of the cross, right on top of it, and there's nobody there, just the aisle and a real chill on the back of his neck. The next night Hugo goes, and he comes back shaking his head. \"Nobody,\" he says. And the next night you go, and you stand there looking at a piece of carpet with a cross drawn on it until your candle runs out.",
+     "pausa": 1.0
+    },
+    {
+     "n": 41,
+     "marca": "p2",
+     "es": "Pero la película sigue saliendo desde donde dicen las cruces, y las cruces se mueven. La primera estaba en la fila doce. La segunda, en la nueve. La tercera ya estaba junto a la cortina de la tienda, donde duermen. Marta las une con una raya, y Bruno le dice que la borre, y ella no la borra, porque todos la han visto ya. Es una línea casi recta, que va bajando por el pasillo a razón de unos metros por noche. Termina en los pies de tu cama.",
+     "en": "But the movie keeps coming out from where the crosses say it does, and the crosses are moving. The first one was at row twelve. The second one was at row nine. The third one was already next to the curtain of the tent where you sleep. Marta joins them up with a line, and Bruno tells her to rub it out, and she doesn't rub it out, because everybody's already seen it. It's an almost straight line, and it's coming down the aisle a few yards every night. It ends at the foot of your bed.",
+     "es_voz": "Pero la película sigue saliendo desde donde dicen las cruces, y las cruces se mueven. La primera estaba en la fila doce. La segunda, en la nueve. La tercera ya estaba junto a la cortina de la tienda, donde duermen. Marta las une con una raya, y Bruno le dice que la borre, y ella no la borra, porque todos la han visto ya. Es una línea casi recta, que va bajando por el pasillo a razón de unos metros por noche. Termina en los pies de tu cama.",
+     "en_voz": "But the movie keeps coming out from where the crosses say it does, and the crosses are moving. The first one was at row twelve. The second one was at row nine. The third one was already next to the curtain of the tent where you sleep. Marta joins them up with a line, and Bruno tells her to rub it out, and she doesn't rub it out, because everybody's already seen it. It's an almost straight line, and it's coming down the aisle a few yards every night. It ends at the foot of your bed.",
+     "pausa": 0.9
+    },
+    {
+     "n": 42,
+     "marca": "p3",
+     "es": "Esa noche no te acuestas. Te sientas con la espalda en la pared, las rodillas en el pecho y una vela en cada mano, mirando la cruz que hay al borde de tu manta, y ahí no hay nada. Son unas tablas. Las miras hasta que te lloran los ojos. Los demás se han ido durmiendo, uno detrás de otro, y a tu lado queda despierto Hugo, tumbado de costado, con la cara apoyada en la mano. Ha debido de verte dar una cabezada. «Duerme tú», te dice en voz baja, «que ya miro yo». Y le das las gracias, y te duermes.",
+     "en": "That night you don't lie down. You sit with your back to the wall, your knees against your chest and a candle in each hand, looking at the cross at the edge of your blanket, and there's nothing there. It's just floorboards. You look at them until your eyes water. The others have been falling asleep, one after another, and next to you the only one still awake is Hugo, lying on his side, with his face resting on his hand. He must have seen you nod off. \"You go to sleep,\" he tells you quietly, \"I'll do the looking.\" And you thank him, and you fall asleep.",
+     "es_voz": "Esa noche no te acuestas. Te sientas con la espalda en la pared, las rodillas en el pecho y una vela en cada mano, mirando la cruz que hay al borde de tu manta, y ahí no hay nada. Son unas tablas. Las miras hasta que te lloran los ojos. Los demás se han ido durmiendo, uno detrás de otro, y a tu lado queda despierto Hugo, tumbado de costado, con la cara apoyada en la mano. Ha debido de verte dar una cabezada. Duerme tú, te dice en voz baja, que ya miro yo. Y le das las gracias, y te duermes.",
+     "en_voz": "That night you don't lie down. You sit with your back to the wall, your knees against your chest and a candle in each hand, looking at the cross at the edge of your blanket, and there's nothing there. It's just floorboards. You look at them until your eyes water. The others have been falling asleep, one after another, and next to you the only one still awake is Hugo, lying on his side, with his face resting on his hand. He must have seen you nod off. \"You go to sleep,\" he tells you quietly, \"I'll do the looking.\" And you thank him, and you fall asleep."
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 16: La cabina",
+    "en": "Day 16: The Booth"
+   },
+   "entrada": 2.3,
+   "salida": 1.8,
+   "frases": [
+    {
+     "n": 43,
+     "marca": "p0",
+     "es": "La siguiente es Marta. En la pantalla está en la cabina, de pie encima de una torre de latas de película, con una vela en la mano y los ojos cerrados, y empuja con la cabeza una trampilla del techo. El reloj de pared marca las tres. Llevas un mes subiendo a esa cabina y no sabías que hubiera una trampilla. Antes de salir, Marta mueve los labios, muy tranquila. Noa los lee, y no lo traduce. Hay que pedírselo dos veces. «Dice: me ha dicho que ya se puede salir».",
+     "en": "The next one is Marta. On the screen she's in the projection booth, standing on top of a tower of film cans, with a candle in her hand and her eyes closed, and she's pushing up a trapdoor in the ceiling with her head. The clock on the wall says three. You've been going up to that booth for a month and you didn't know there was a trapdoor. Before she goes out, Marta moves her lips, very calmly. Noa reads them, and she doesn't translate. You have to ask her twice. \"She says: he told me we can go out now.\"",
+     "es_voz": "La siguiente es Marta. En la pantalla está en la cabina, de pie encima de una torre de latas de película, con una vela en la mano y los ojos cerrados, y empuja con la cabeza una trampilla del techo. El reloj de pared marca las tres. Llevas un mes subiendo a esa cabina y no sabías que hubiera una trampilla. Antes de salir, Marta mueve los labios, muy tranquila. Noa los lee, y no lo traduce. Hay que pedírselo dos veces. Dice: me ha dicho que ya se puede salir.",
+     "en_voz": "The next one is Marta. On the screen she's in the projection booth, standing on top of a tower of film cans, with a candle in her hand and her eyes closed, and she's pushing up a trapdoor in the ceiling with her head. The clock on the wall says three. You've been going up to that booth for a month and you didn't know there was a trapdoor. Before she goes out, Marta moves her lips, very calmly. Noah reads them, and she doesn't translate. You have to ask her twice. \"She says: he told me we can go out now.\"",
+     "pausa": 0.9
+    },
+    {
+     "n": 44,
+     "marca": "p1",
+     "es": "Con Teo quisieron sujetarlo, y no sirvió. Esta vez lo que van a hacer es quitarle el sitio. Cierras la cabina con llave y te cuelgas la llave del cuello, por dentro de la camisa, donde la notas contra la piel. Después se sientan los cinco en corro, en el centro del cine, y se dan la mano. Marta se pone en medio, entre Noa y Hugo, y Noa le dice que no la va a soltar aunque se hunda el techo. Marta dice que ya lo sabe, que por eso es su amiga.",
+     "en": "With Teo you tried to hold on to the person, and it didn't work. This time what you're going to do is take away the place. You lock the booth and you hang the key around your neck, inside your shirt, where you can feel it against your skin. Then the five of you sit down in a circle, in the middle of the theater, and you hold hands. On one side of Marta is Noa and on the other side is Hugo. Noa tells her she's not going to let go even if the ceiling comes down. Marta says she already knows that, that's why she's her friend.",
+     "es_voz": "Con Teo quisieron sujetarlo, y no sirvió. Esta vez lo que van a hacer es quitarle el sitio. Cierras la cabina con llave y te cuelgas la llave del cuello, por dentro de la camisa, donde la notas contra la piel. Después se sientan los cinco en corro, en el centro del cine, y se dan la mano. Marta se pone en medio, entre Noa y Hugo, y Noa le dice que no la va a soltar aunque se hunda el techo. Marta dice que ya lo sabe, que por eso es su amiga.",
+     "en_voz": "With Teo you tried to hold on to the person, and it didn't work. This time what you're going to do is take away the place. You lock the booth and you hang the key around your neck, inside your shirt, where you can feel it against your skin. Then the five of you sit down in a circle, in the middle of the theater, and you hold hands. On one side of Marta is Noah and on the other side is Hugo. Noah tells her she's not going to let go even if the ceiling comes down. Marta says she already knows that, that's why she's her friend.",
+     "pausa": 0.8
+    },
+    {
+     "n": 45,
+     "marca": "p2",
+     "es": "A las tres se apagan las velas, y nadie se mueve. En la oscuridad notas la mano de Bruno a tu derecha, sudada y enorme, y a tu izquierda la de Noa, que te está clavando las uñas. «¿Están todos?», preguntas. Y van contestando, primero Noa, luego Bruno, luego Hugo, y Marta dice que sí, que aquí está. El mechero falla tres veces, y por fin se enciende la vela. El corro sigue cerrado, todo el mundo de la mano. Noa está agarrada con todas sus fuerzas a la mano de Hugo. Y los dos miran el hueco que ya no hay entre ellos.",
+     "en": "At three o'clock the candles go out, and nobody moves. In the dark you can feel Bruno's hand on your right, sweaty and enormous, and on your left Noa's, digging her nails into you. You ask if everybody's here, and they answer one by one, first Noa, then Bruno, then Hugo, and Marta says yes, she's right here. The lighter fails three times, and then the candle lights. The circle is still closed, with everybody holding hands, and Noa is holding on to Hugo's hand and squeezing it with all her strength. And the two of them are looking at the gap between them that isn't there anymore.",
+     "es_voz": "A las tres se apagan las velas, y nadie se mueve. En la oscuridad notas la mano de Bruno a tu derecha, sudada y enorme, y a tu izquierda la de Noa, que te está clavando las uñas. ¿Están todos?, preguntas. Y van contestando, primero Noa, luego Bruno, luego Hugo, y Marta dice que sí, que aquí está. El mechero falla tres veces, y por fin se enciende la vela. El corro sigue cerrado, todo el mundo de la mano. Noa está agarrada con todas sus fuerzas a la mano de Hugo. Y los dos miran el hueco que ya no hay entre ellos.",
+     "en_voz": "At three o'clock the candles go out, and nobody moves. In the dark you can feel Bruno's hand on your right, sweaty and enormous, and on your left Noah's, digging her nails into you. You ask if everybody's here, and they answer one by one, first Noah, then Bruno, then Hugo, and Marta says yes, she's right here. The lighter fails three times, and then the candle lights. The circle is still closed, with everybody holding hands, and Noah is holding on to Hugo's hand and squeezing it with all her strength. And the two of them are looking at the gap between them that isn't there anymore.",
+     "pausa": 1.6
+    },
+    {
+     "n": 46,
+     "marca": "p3",
+     "es": "La llave sigue en tu cuello. Subes a la cabina, abres, y arriba está la trampilla cerrada, y debajo una torre de latas perfectamente apilada. Has cerrado con llave el único sitio donde no querías que estuviera, y la has dejado sola ahí dentro. Bajas, y Noa está todavía sentada en el suelo, mirándose la palma. No se lo dice a nadie en concreto. «Yo no la solté», dice. «En ningún momento dejé de tener una mano». Luego levanta la cabeza, y pregunta la única cosa que importa. «Me ha dicho. ¿Quién se lo ha dicho?»",
+     "en": "The key is still around your neck. You go up to the booth, you unlock it, and up there is the trapdoor, closed, and underneath it a tower of cans, perfectly stacked. You locked the one place where you didn't want her to be, and you left her in there by herself. You go back down, and Noa is still sitting on the floor, looking at her palm. She says, to nobody in particular, that she didn't let go, and that she had a hand in hers the whole time. Then she lifts her head, and she says the only thing that matters. \"Marta said that he told her. What I want to know is who he is.\"",
+     "es_voz": "La llave sigue en tu cuello. Subes a la cabina, abres, y arriba está la trampilla cerrada, y debajo una torre de latas perfectamente apilada. Has cerrado con llave el único sitio donde no querías que estuviera, y la has dejado sola ahí dentro. Bajas, y Noa está todavía sentada en el suelo, mirándose la palma. No se lo dice a nadie en concreto. Yo no la solté, dice. En ningún momento dejé de tener una mano. Luego levanta la cabeza, y pregunta la única cosa que importa. Me ha dicho. ¿Quién se lo ha dicho?",
+     "en_voz": "The key is still around your neck. You go up to the booth, you unlock it, and up there is the trapdoor, closed, and underneath it a tower of cans, perfectly stacked. You locked the one place where you didn't want her to be, and you left her in there by herself. You go back down, and Noah is still sitting on the floor, looking at her palm. She says, to nobody in particular, that she didn't let go, and that she had a hand in hers the whole time. Then she lifts her head, and she says the only thing that matters. \"Marta said that he told her. What I want to know is who he is.\""
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 19: Veintiocho",
+    "en": "Day 19: Twenty-Eight"
+   },
+   "entrada": 2.3,
+   "salida": 1.8,
+   "frases": [
+    {
+     "n": 47,
+     "marca": "p0",
+     "es": "Son cuatro. Noa ya no lee los labios de nadie, y pasa el día sentada con la chaqueta de Marta en las rodillas. Bruno arregla cosas que no están rotas. Hugo va de uno a otro, preguntando si necesitan algo. Y tú subes a la cabina y te quedas horas con el teléfono en la oreja, aunque no hablen, porque Alma lleva diecinueve días sola dentro de una caja y tú no soportas el silencio de abajo. Te cuenta que ya se sabe el vestíbulo de memoria. Te cuenta que están más juntos que antes.",
+     "en": "There are four of you. Noa doesn't read anybody's lips anymore, and she spends the day sitting with Marta's jacket on her knees. Bruno fixes things that aren't broken. Hugo goes from one to the next, asking if you need anything. And you go up to the booth and stay there for hours with the phone at your ear, even when nobody's talking, because Alma has been alone in a box for nineteen days and you can't stand the silence downstairs. She tells you she knows the lobby by heart by now. She tells you they're standing closer together than before.",
+     "es_voz": "Son cuatro. Noa ya no lee los labios de nadie, y pasa el día sentada con la chaqueta de Marta en las rodillas. Bruno arregla cosas que no están rotas. Hugo va de uno a otro, preguntando si necesitan algo. Y tú subes a la cabina y te quedas horas con el teléfono en la oreja, aunque no hablen, porque Alma lleva diecinueve días sola dentro de una caja y tú no soportas el silencio de abajo. Te cuenta que ya se sabe el vestíbulo de memoria. Te cuenta que están más juntos que antes.",
+     "en_voz": "There are four of you. Noah doesn't read anybody's lips anymore, and she spends the day sitting with Marta's jacket on her knees. Bruno fixes things that aren't broken. Hugo goes from one to the next, asking if you need anything. And you go up to the booth and stay there for hours with the phone at your ear, even when nobody's talking, because Alma has been alone in a box for nineteen days and you can't stand the silence downstairs. She tells you she knows the lobby by heart by now. She tells you they're standing closer together than before."
+    },
+    {
+     "n": 48,
+     "marca": "p1",
+     "es": "Dice que hoy, para no volverse loca, ha hecho el cierre de caja como si fuera un jueves normal, que ha contado las monedas, ha rellenado la hoja con el lápiz y ha puesto la fecha, y le salen veintiocho, lo mismo que la primera noche. Le dices que don Julián estaría orgulloso, y ella suelta una risa corta, y después se queda pensando y te pregunta cuántos eran al principio, ahí dentro. Le dices que cinco y tú, y al otro lado ya no se ríe nadie. Entonces Alma te recuerda, muy despacio, que la entrada vale siete.",
+     "en": "She says that today, so she wouldn't go crazy, she closed out the register as if it were a normal Thursday, that she counted the coins, filled out the sheet with the pencil and put the date on it, and that it came to twenty-eight, the same as that first night. You tell her Don Julián would be proud, and she laughs a little, and then she goes quiet and asks you how many of you there were at the start, in there. You tell her five and you, and on the other end nobody's laughing anymore. Then Alma reminds you, very slowly, that a ticket costs seven.",
+     "es_voz": "Dice que hoy, para no volverse loca, ha hecho el cierre de caja como si fuera un jueves normal, que ha contado las monedas, ha rellenado la hoja con el lápiz y ha puesto la fecha, y le salen veintiocho, lo mismo que la primera noche. Le dices que don Julián estaría orgulloso, y ella suelta una risa corta, y después se queda pensando y te pregunta cuántos eran al principio, ahí dentro. Le dices que cinco y tú, y al otro lado ya no se ríe nadie. Entonces Alma te recuerda, muy despacio, que la entrada vale siete.",
+     "en_voz": "She says that today, so she wouldn't go crazy, she closed out the register as if it were a normal Thursday, that she counted the coins, filled out the sheet with the pencil and put the date on it, and that it came to twenty-eight, the same as that first night. You tell her Don Julian would be proud, and she laughs a little, and then she goes quiet and asks you how many of you there were at the start, in there. You tell her five and you, and on the other end nobody's laughing anymore. Then Alma reminds you, very slowly, that a ticket costs seven.",
+     "pausa": 1.3
+    },
+    {
+     "n": 49,
+     "marca": "p2",
+     "es": "Tardas en entenderlo, porque nunca has sido bueno con las cuentas, y a oscuras menos. Veintiocho entre siete, y lo haces con los dedos. Dices que se colaría alguien, que habría entrado al baño y se quedaría. Ella dice que por aquí no pasa nadie sin que lo vea, y que vendió cuatro, a las dos chicas, al de las gafas, y la cuarta, mientras hablaba contigo por teléfono. Vi una mano, te dice, le di el cambio y ni levanté la cabeza. Le preguntas cómo era la mano. Y Alma, a punto de llorar, te dice que una mano normal.",
+     "en": "It takes you a while to get it, because you've never been good with numbers, and even less so in the dark. Twenty-eight divided by seven, and you do it on your fingers. You say somebody must have sneaked in to use the bathroom and stayed. She says nobody gets past here without her seeing them, and that she sold four, to the two girls, to the one with the glasses, and the fourth while she was on the phone with you. All she saw was a hand, and she gave it its change without looking up. You ask her what the hand was like, and Alma, about to cry, tells you it was a normal hand.",
+     "es_voz": "Tardas en entenderlo, porque nunca has sido bueno con las cuentas, y a oscuras menos. Veintiocho entre siete, y lo haces con los dedos. Dices que se colaría alguien, que habría entrado al baño y se quedaría. Ella dice que por aquí no pasa nadie sin que lo vea, y que vendió cuatro, a las dos chicas, al de las gafas, y la cuarta, mientras hablaba contigo por teléfono. Vi una mano, te dice, le di el cambio y ni levanté la cabeza. Le preguntas cómo era la mano. Y Alma, a punto de llorar, te dice que una mano normal.",
+     "en_voz": "It takes you a while to get it, because you've never been good with numbers, and even less so in the dark. Twenty-eight divided by seven, and you do it on your fingers. You say somebody must have sneaked in to use the bathroom and stayed. She says nobody gets past here without her seeing them, and that she sold four, to the two girls, to the one with the glasses, and the fourth while she was on the phone with you. All she saw was a hand, and she gave it its change without looking up. You ask her what the hand was like, and Alma, about to cry, tells you it was a normal hand.",
+     "pausa": 0.9
+    },
+    {
+     "n": 50,
+     "marca": "p3",
+     "es": "Las dos chicas y el de las gafas. Quedan dos, y solo uno pagó. Te levantas muy despacio, con el teléfono apretado contra el pecho, y te asomas a la ventanita. Abajo, en medio de toda esa oscuridad, hay una vela, y a los dos lados de la vela están Bruno y Hugo, jugando a las cartas con entradas viejas. Llevan diecinueve días clavando contigo, riéndose contigo, acostándose a tu lado. No has hecho ningún ruido. Y los dos, al mismo tiempo, levantan la cabeza hacia la ventana y te saludan con la mano.",
+     "en": "If it was the two girls and the one with the glasses, that leaves two people, and only one of them paid. You get up very slowly, with the phone pressed against your chest, and you look out through the little window. Down there, in the middle of all that darkness, there's a candle, and on either side of the candle are Bruno and Hugo, playing cards with old tickets. They've spent nineteen days nailing with you, laughing with you, lying down next to you. You haven't made a sound. And both of them, at the same time, lift their heads toward the window and wave at you.",
+     "es_voz": "Las dos chicas y el de las gafas. Quedan dos, y solo uno pagó. Te levantas muy despacio, con el teléfono apretado contra el pecho, y te asomas a la ventanita. Abajo, en medio de toda esa oscuridad, hay una vela, y a los dos lados de la vela están Bruno y Hugo, jugando a las cartas con entradas viejas. Llevan diecinueve días clavando contigo, riéndose contigo, acostándose a tu lado. No has hecho ningún ruido. Y los dos, al mismo tiempo, levantan la cabeza hacia la ventana y te saludan con la mano.",
+     "en_voz": "If it was the two girls and the one with the glasses, that leaves two people, and only one of them paid. You get up very slowly, with the phone pressed against your chest, and you look out through the little window. Down there, in the middle of all that darkness, there's a candle, and on either side of the candle are Bruno and Hugo, playing cards with old tickets. They've spent nineteen days nailing with you, laughing with you, lying down next to you. You haven't made a sound. And both of them, at the same time, lift their heads toward the window and wave at you."
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 20: Tres pizzas",
+    "en": "Day 20: Three Pizzas"
+   },
+   "entrada": 2.3,
+   "salida": 1.4,
+   "frases": [
+    {
+     "n": 51,
+     "marca": "p0",
+     "es": "Lo preguntas como quien no quiere la cosa, a la hora del desayuno. Dices que Alma está cuadrando la caja y necesita las entradas. Hugo se mete la mano en el bolsillo y te da la suya enseguida, doblada en dos, con una sonrisa. Bruno se palpa la chaqueta, el pantalón, el forro del casco. No la encuentra. Vuelve a empezar por la chaqueta. «La tiré», dice, «¿quién guarda una entrada?» Y se pone colorado, y empieza a gritar, y cuanto más grita peor suena.",
+     "en": "You ask as if it didn't matter, at breakfast. You say Alma is balancing the register and she needs the tickets. Hugo puts his hand in his pocket and gives you his right away, folded in half, with a smile. Bruno pats his jacket, his pants, the lining of his helmet. He can't find it. He starts over with the jacket. \"I threw it away,\" he says, \"who keeps a movie ticket?\" And he goes red, and he gets angry, and the angrier he gets the worse it sounds.",
+     "es_voz": "Lo preguntas como quien no quiere la cosa, a la hora del desayuno. Dices que Alma está cuadrando la caja y necesita las entradas. Hugo se mete la mano en el bolsillo y te da la suya enseguida, doblada en dos, con una sonrisa. Bruno se palpa la chaqueta, el pantalón, el forro del casco. No la encuentra. Vuelve a empezar por la chaqueta. La tiré, dice, ¿quién guarda una entrada? Y se pone colorado, y empieza a gritar, y cuanto más grita peor suena.",
+     "en_voz": "You ask as if it didn't matter, at breakfast. You say Alma is balancing the register and she needs the tickets. Hugo puts his hand in his pocket and gives you his right away, folded in half, with a smile. Bruno pats his jacket, his pants, the lining of his helmet. He can't find it. He starts over with the jacket. \"I threw it away,\" he says, \"who keeps a movie ticket?\" And he goes red, and he gets angry, and the angrier he gets the worse it sounds."
+    },
+    {
+     "n": 52,
+     "marca": "p1",
+     "es": "Se lo cuentas a Noa en voz baja, y ella hace la lista sin mirarte. Los nudos los hizo Bruno, el martillo lo tiene Bruno, y el encendedor, que falla siempre tres veces, es de Bruno. Esa noche le piden que duerma fuera de la tienda, al otro lado del pasillo, y él recoge su manta sin protestar, y es peor que si protestara. Cuando ya está en la oscuridad lo oyes decir que una cosa nada más, que si él fuera eso que creen que es, no sabe para qué iba a traer tres pizzas.",
+     "en": "You tell Noa about it in a low voice, and she makes the list without looking at you. Bruno tied the knots. Bruno has the hammer. The lighter, the one that always fails three times, is Bruno's. That night you ask him to sleep outside the tent, on the other side of the aisle, and he picks up his blanket without complaining, which is worse than if he'd complained. When he's already in the dark you hear him talking. \"Just one thing,\" he says. \"If I were that thing you think I am, why would I bring three pizzas?\"",
+     "es_voz": "Se lo cuentas a Noa en voz baja, y ella hace la lista sin mirarte. Los nudos los hizo Bruno, el martillo lo tiene Bruno, y el encendedor, que falla siempre tres veces, es de Bruno. Esa noche le piden que duerma fuera de la tienda, al otro lado del pasillo, y él recoge su manta sin protestar, y es peor que si protestara. Cuando ya está en la oscuridad lo oyes decir que una cosa nada más, que si él fuera eso que creen que es, no sabe para qué iba a traer tres pizzas.",
+     "en_voz": "You tell Noah about it in a low voice, and she makes the list without looking at you. Bruno tied the knots. Bruno has the hammer. The lighter, the one that always fails three times, is Bruno's. That night you ask him to sleep outside the tent, on the other side of the aisle, and he picks up his blanket without complaining, which is worse than if he'd complained. When he's already in the dark you hear him talking. \"Just one thing,\" he says. \"If I were that thing you think I am, why would I bring three pizzas?\"",
+     "pausa": 1.0
+    },
+    {
+     "n": 53,
+     "marca": "p2",
+     "es": "No sabes qué contestarle, y te pasas la noche dándole vueltas, porque es un argumento bastante bueno. Necesitas verle la cara. A ese que mira, que ahora te mira a ti, desde un poco más cerca cada noche. Las cruces ya no están en el suelo. La última la tuvieron que pintar en tu almohada. Y ahí tumbado, mirando el techo, piensas en lo que habría dicho Teo. ¿Cómo se le ve la cara al que lleva la cámara? Y Teo te habría contestado, muy ofendido, que eso está inventado desde siempre.",
+     "en": "You don't know what to tell him, and you spend the night turning it over in your head, because it's a pretty good argument. You need to see its face. The face of the one that looks, the one that's looking at you now, from a little closer every night. The crosses aren't on the floor anymore. The last one you had to draw on your pillow. And lying there, staring at the ceiling, you wonder how Teo would do it, how you get to see the face of the person holding the camera. And you can almost hear him telling you, very offended, that they figured that one out ages ago.",
+     "es_voz": "No sabes qué contestarle, y te pasas la noche dándole vueltas, porque es un argumento bastante bueno. Necesitas verle la cara. A ese que mira, que ahora te mira a ti, desde un poco más cerca cada noche. Las cruces ya no están en el suelo. La última la tuvieron que pintar en tu almohada. Y ahí tumbado, mirando el techo, piensas en lo que habría dicho Teo. ¿Cómo se le ve la cara al que lleva la cámara? Y Teo te habría contestado, muy ofendido, que eso está inventado desde siempre.",
+     "en_voz": "You don't know what to tell him, and you spend the night turning it over in your head, because it's a pretty good argument. You need to see its face. The face of the one that looks, the one that's looking at you now, from a little closer every night. The crosses aren't on the floor anymore. The last one you had to draw on your pillow. And lying there, staring at the ceiling, you wonder how Teo would do it, how you get to see the face of the person holding the camera. And you can almost hear him telling you, very offended, that they figured that one out ages ago."
+    },
+    {
+     "n": 54,
+     "marca": "p3",
+     "es": "En el baño hay un espejo del tamaño de una bandeja. Lo descuelgas a las once de la noche del día veinte y te lo guardas debajo de la camisa. No se lo cuentas a nadie, ni a Bruno, ni a Noa, ni a Hugo, y a Alma le dices que tienes sueño. El plan es muy sencillo, porque a las tres de la mañana, cuando eso se incline sobre tu cama, encima de la almohada no vas a estar tú, va a estar el espejo. Pero todavía no son las tres, y antes de las tres están las doce, y a las doce hay cine, como todas las noches.",
+     "en": "In the bathroom there's a mirror the size of a tray. You take it down at eleven at night on day twenty and you hide it under your shirt. You don't tell anybody, not Bruno, not Noa, not Hugo, and you give Alma some story about being sleepy. The idea is very simple, because at three in the morning, when that thing leans over your bed, it won't be you on the pillow, it'll be the mirror. But it isn't three yet, first comes twelve, and at twelve there's a movie.",
+     "es_voz": "En el baño hay un espejo del tamaño de una bandeja. Lo descuelgas a las once de la noche del día veinte y te lo guardas debajo de la camisa. No se lo cuentas a nadie, ni a Bruno, ni a Noa, ni a Hugo, y a Alma le dices que tienes sueño. El plan es muy sencillo, porque a las tres de la mañana, cuando eso se incline sobre tu cama, encima de la almohada no vas a estar tú, va a estar el espejo. Pero todavía no son las tres, y antes de las tres están las doce, y a las doce hay cine, como todas las noches.",
+     "en_voz": "In the bathroom there's a mirror the size of a tray. You take it down at eleven at night on day twenty and you hide it under your shirt. You don't tell anybody, not Bruno, not Noah, not Hugo, and you give Alma some story about being sleepy. The idea is very simple, because at three in the morning, when that thing leans over your bed, it won't be you on the pillow, it'll be the mirror. But it isn't three yet, first comes twelve, and at twelve there's a movie.",
+     "pausa": 0.8
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 21: El espejo",
+    "en": "Day 21: The Mirror"
+   },
+   "entrada": 2.3,
+   "salida": 2.4,
+   "frases": [
+    {
+     "n": 55,
+     "marca": "p0",
+     "es": "Se sientan los cuatro, Bruno, en una punta, solo, Noa a tu izquierda, y Hugo al lado de Noa. Notas el espejo contra las costillas, frío, y te vas diciendo que nadie lo sabe, que solo lo has pensado. Arranca el proyector, y en la pantalla hay una vela, una manta, la tienda por dentro, y todo sube y baja muy despacio mientras tu cama está cada vez más cerca. Y encima de la almohada, donde todavía no lo has puesto, está el espejo.",
+     "en": "The four of you sit down. Bruno, at one end, by himself. Noa on your left, and Hugo next to Noa. You can feel the mirror against your ribs, cold, and you keep telling yourself that nobody knows, that you've only thought it. The projector starts up. On the screen there's a candle, a blanket, the inside of the tent. Everything goes up and down very slowly. It's getting closer to your bed. And on top of the pillow, where you haven't put it yet, is the mirror.",
+     "es_voz": "Se sientan los cuatro, Bruno, en una punta, solo, Noa a tu izquierda, y Hugo al lado de Noa. Notas el espejo contra las costillas, frío, y te vas diciendo que nadie lo sabe, que solo lo has pensado. Arranca el proyector, y en la pantalla hay una vela, una manta, la tienda por dentro, y todo sube y baja muy despacio mientras tu cama está cada vez más cerca. Y encima de la almohada, donde todavía no lo has puesto, está el espejo.",
+     "en_voz": "The four of you sit down. Bruno, at one end, by himself. Noah on your left, and Hugo next to Noah. You can feel the mirror against your ribs, cold, and you keep telling yourself that nobody knows, that you've only thought it. The projector starts up. On the screen there's a candle, a blanket, the inside of the tent. Everything goes up and down very slowly. It's getting closer to your bed. And on top of the pillow, where you haven't put it yet, is the mirror.",
+     "pausa": 1.3
+    },
+    {
+     "n": 56,
+     "marca": "p1",
+     "es": "Se para. Se nota que no se lo esperaba. La imagen se ladea un poco, igual que ladea la cabeza un pájaro, y después empieza a bajar hacia el cristal, con muchísima curiosidad. Primero se ve el techo de la tienda. Luego un hombro. Tú has dejado de respirar. Oyes crujir la butaca de Bruno, que se ha puesto de pie, y piensas que ya está, que es ahora, que se va a escapar. En el espejo, por abajo, aparece una barbilla. Aparece una boca. Está sonriendo.",
+     "en": "It stops, and you can tell it wasn't expecting that. The picture tilts a little, the way a bird tilts its head, and then it starts to come down toward the glass, terribly curious, and in the glass you see the ceiling of the tent, and then a shoulder. You aren't breathing anymore. You hear Bruno's seat creak, because he's gotten to his feet, and you think that's it, it's now, he's going to run. In the mirror, from below, a chin appears, and then a mouth, and the mouth is smiling.",
+     "es_voz": "Se para. Se nota que no se lo esperaba. La imagen se ladea un poco, igual que ladea la cabeza un pájaro, y después empieza a bajar hacia el cristal, con muchísima curiosidad. Primero se ve el techo de la tienda. Luego un hombro. Tú has dejado de respirar. Oyes crujir la butaca de Bruno, que se ha puesto de pie, y piensas que ya está, que es ahora, que se va a escapar. En el espejo, por abajo, aparece una barbilla. Aparece una boca. Está sonriendo.",
+     "en_voz": "It stops, and you can tell it wasn't expecting that. The picture tilts a little, the way a bird tilts its head, and then it starts to come down toward the glass, terribly curious, and in the glass you see the ceiling of the tent, and then a shoulder. You aren't breathing anymore. You hear Bruno's seat creak, because he's gotten to his feet, and you think that's it, it's now, he's going to run. In the mirror, from below, a chin appears, and then a mouth, and the mouth is smiling.",
+     "pausa": 1.6
+    },
+    {
+     "n": 57,
+     "marca": "p2",
+     "es": "Es Hugo. Llena la pantalla entera, de ocho metros de alto, con su cara de buen muchacho y su flequillo bien peinado. Te mira desde ahí arriba con la misma amabilidad con que te preguntó, la primera noche, si te habías hecho daño. Y no parpadea. La imagen no parpadea nunca, no lo ha hecho en veinte noches de película, y ahora te das cuenta de que él tampoco. Lo habías visto. Lo habían visto todos. Lo tomaron por buena educación.",
+     "en": "It's Hugo. He fills the whole screen, twenty-five feet tall, with his nice young face and his neatly combed bangs. He's looking at you from up there with the same kindness he had when he asked you, that first night, if you'd hurt yourself. And he isn't blinking. The picture never blinks, it hasn't blinked once in twenty nights of movies, and now you realize that he doesn't either. You'd seen it, you'd all seen it, and you took it for good manners.",
+     "es_voz": "Es Hugo. Llena la pantalla entera, de ocho metros de alto, con su cara de buen muchacho y su flequillo bien peinado. Te mira desde ahí arriba con la misma amabilidad con que te preguntó, la primera noche, si te habías hecho daño. Y no parpadea. La imagen no parpadea nunca, no lo ha hecho en veinte noches de película, y ahora te das cuenta de que él tampoco. Lo habías visto. Lo habían visto todos. Lo tomaron por buena educación.",
+     "en_voz": "It's Hugo. He fills the whole screen, twenty-five feet tall, with his nice young face and his neatly combed bangs. He's looking at you from up there with the same kindness he had when he asked you, that first night, if you'd hurt yourself. And he isn't blinking. The picture never blinks, it hasn't blinked once in twenty nights of movies, and now you realize that he doesn't either. You'd seen it, you'd all seen it, and you took it for good manners.",
+     "pausa": 1.2
+    },
+    {
+     "n": 58,
+     "marca": "p3",
+     "es": "Bruno, Noa y tú van girando la cabeza sin decir nada, muy despacio, los tres a la vez, hacia la butaca que está al lado de Noa. Son butacas antiguas, de muelle, y cuando uno se levanta, el asiento sube solo, sin ruido, y tarda un momento en llegar arriba. Este está subiendo todavía, y cuando por fin se cierra hace un golpecito, y se apagan todas las velas.",
+     "en": "Nobody says anything. Bruno, Noa and you turn your heads, very slowly, all three at the same time, toward the seat next to Noa. They're old seats, with a spring. When somebody gets up, the seat folds up by itself, without a sound, and it takes a moment to get to the top. This one is still going up. It closes. It makes a little tap. And all the candles go out.",
+     "es_voz": "Bruno, Noa y tú van girando la cabeza sin decir nada, muy despacio, los tres a la vez, hacia la butaca que está al lado de Noa. Son butacas antiguas, de muelle, y cuando uno se levanta, el asiento sube solo, sin ruido, y tarda un momento en llegar arriba. Este está subiendo todavía, y cuando por fin se cierra hace un golpecito, y se apagan todas las velas.",
+     "en_voz": "Nobody says anything. Bruno, Noah and you turn your heads, very slowly, all three at the same time, toward the seat next to Noah. They're old seats, with a spring. When somebody gets up, the seat folds up by itself, without a sound, and it takes a moment to get to the top. This one is still going up. It closes. It makes a little tap. And all the candles go out."
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 22: Cuatro",
+    "en": "Day 22: Four"
+   },
+   "entrada": 2.3,
+   "salida": 2.0,
+   "frases": [
+    {
+     "n": 59,
+     "marca": "p0",
+     "es": "Lo buscan durante un día entero, los tres juntos, espalda con espalda, y miran en el almacén, en los baños, debajo de cada una de las butacas que quedan, y no está. A las tres dejaste el espejo en tu almohada, porque había salido en la pantalla y tenía que estar ahí, y los tres se quedaron fuera de la tienda, oyendo respirar a alguien dentro. Las puertas siguen clavadas, así que la cuenta no cambia, y siguen siendo cuatro. A Bruno le pides perdón con un chocolate entero y no te sale ninguna frase. «Tres pizzas», dice él, muy serio. Le quita el papel, lo parte y les da la mitad.",
+     "en": "You look for him for a whole day, the three of you together, back to back. You look in the storeroom, in the bathrooms, under every single seat that's left, and he isn't there. At three you left the mirror on your pillow, because it had been on the screen and it had to be there, and the three of you stayed outside the tent, listening to somebody breathing inside. The doors are still nailed shut, so the count doesn't change, and there are still four of you. You apologize to Bruno with a whole chocolate bar, and you can't get a single sentence out. \"Three pizzas,\" he says, very serious. He takes off the wrapper, breaks it, and gives you two half of it.",
+     "es_voz": "Lo buscan durante un día entero, los tres juntos, espalda con espalda, y miran en el almacén, en los baños, debajo de cada una de las butacas que quedan, y no está. A las tres dejaste el espejo en tu almohada, porque había salido en la pantalla y tenía que estar ahí, y los tres se quedaron fuera de la tienda, oyendo respirar a alguien dentro. Las puertas siguen clavadas, así que la cuenta no cambia, y siguen siendo cuatro. A Bruno le pides perdón con un chocolate entero y no te sale ninguna frase. Tres pizzas, dice él, muy serio. Le quita el papel, lo parte y les da la mitad.",
+     "en_voz": "You look for him for a whole day, the three of you together, back to back. You look in the storeroom, in the bathrooms, under every single seat that's left, and he isn't there. At three you left the mirror on your pillow, because it had been on the screen and it had to be there, and the three of you stayed outside the tent, listening to somebody breathing inside. The doors are still nailed shut, so the count doesn't change, and there are still four of you. You apologize to Bruno with a whole chocolate bar, and you can't get a single sentence out. \"Three pizzas,\" he says, very serious. He takes off the wrapper, breaks it, and gives you two half of it.",
+     "pausa": 0.7
+    },
+    {
+     "n": 60,
+     "marca": "p1",
+     "es": "Ahora se acuerdan de todo de golpe, y es casi lo peor. Nunca le vieron comer, porque siempre había cenado ya, y no salía en la foto, porque la hizo él. La entrada que enseñó era la de Teo, con un garabato de Teo en una esquina. Tampoco salía en la pantalla, ninguna noche, y a nadie le extrañó, porque el encuadre era malo. Fue él quien les dijo que no sospecharan unos de otros. Noa no participa. Está frotándose la palma de la mano contra el pantalón, y se la sigue frotando cuando ya se ha hecho daño.",
+     "en": "Now you all remember everything at once, and that's almost the worst part. You never saw him eat, he'd always already had dinner. He wasn't in the picture, because he took it. The ticket he showed you was Teo's, with one of Teo's doodles in the corner. He was never on the screen, not one single night, and nobody thought it was strange, because the framing was bad. He was the one who told you not to suspect each other. Noa isn't joining in. She's rubbing the palm of her hand against her pants, and she keeps on rubbing it after she's already hurt herself.",
+     "es_voz": "Ahora se acuerdan de todo de golpe, y es casi lo peor. Nunca le vieron comer, porque siempre había cenado ya, y no salía en la foto, porque la hizo él. La entrada que enseñó era la de Teo, con un garabato de Teo en una esquina. Tampoco salía en la pantalla, ninguna noche, y a nadie le extrañó, porque el encuadre era malo. Fue él quien les dijo que no sospecharan unos de otros. Noa no participa. Está frotándose la palma de la mano contra el pantalón, y se la sigue frotando cuando ya se ha hecho daño.",
+     "en_voz": "Now you all remember everything at once, and that's almost the worst part. You never saw him eat, he'd always already had dinner. He wasn't in the picture, because he took it. The ticket he showed you was Teo's, with one of Teo's doodles in the corner. He was never on the screen, not one single night, and nobody thought it was strange, because the framing was bad. He was the one who told you not to suspect each other. Noah isn't joining in. She's rubbing the palm of her hand against her pants, and she keeps on rubbing it after she's already hurt herself."
+    },
+    {
+     "n": 61,
+     "marca": "p2",
+     "es": "La que lo termina de entender es Alma, que los tiene delante. Los del vestíbulo llevan desde el cuarto día sin empujar. Por las malas ya vieron que no. Ahora están esperando a que les abran. «Tiene que abrirles uno de ustedes», dice, «y él no es de ustedes. Por eso es tan simpático». Con Teo y con Marta probó con las salidas pequeñas, y las dos se cierran solas. Las puertas rojas, no. Si alguien las abre, se quedan abiertas. Y para eso no le hace falta empujar a nadie. Le basta con que lo vean en la pantalla.",
+     "en": "The one who finally works it out is Alma, who has them right in front of her. The ones in the lobby haven't pushed since the fourth day, because they already saw that the hard way doesn't work, and now they're waiting for somebody to open up for them. She says it has to be one of you that opens, and he isn't one of you, and that's why he's so nice. With Teo and with Marta he tried the small exits, and both of those close by themselves. The red doors don't. If somebody opens them, they stay open. And he doesn't have to push anybody to get that. All he needs is for you to see it on the screen.",
+     "es_voz": "La que lo termina de entender es Alma, que los tiene delante. Los del vestíbulo llevan desde el cuarto día sin empujar. Por las malas ya vieron que no. Ahora están esperando a que les abran. Tiene que abrirles uno de ustedes, dice, y él no es de ustedes. Por eso es tan simpático. Con Teo y con Marta probó con las salidas pequeñas, y las dos se cierran solas. Las puertas rojas, no. Si alguien las abre, se quedan abiertas. Y para eso no le hace falta empujar a nadie. Le basta con que lo vean en la pantalla.",
+     "en_voz": "The one who finally works it out is Alma, who has them right in front of her. The ones in the lobby haven't pushed since the fourth day, because they already saw that the hard way doesn't work, and now they're waiting for somebody to open up for them. She says it has to be one of you that opens, and he isn't one of you, and that's why he's so nice. With Teo and with Marta he tried the small exits, and both of those close by themselves. The red doors don't. If somebody opens them, they stay open. And he doesn't have to push anybody to get that. All he needs is for you to see it on the screen.",
+     "pausa": 0.7
+    },
+    {
+     "n": 62,
+     "marca": "p3",
+     "es": "Como ya no tiene que disimular, por las noches ustedes se ven desde sitios nuevos. Desde el techo. Desde detrás de la pantalla, a través de la tela. Desde el suelo, entre las patas de las butacas, muy cerca de los tobillos de Noa. Duermen por turnos, atados por la cintura, con cinco velas encendidas alrededor. Y una noche, cuando te toca vigilar y los otros dos respiran despacio, oyes esa voz tan educada, que viene de la oscuridad, a la altura de tu oído. «Buenas noches, Dani», te dice.",
+     "en": "Since he doesn't have to pretend anymore, at night you see yourselves from new places. From the ceiling. From behind the screen, through the cloth. From the floor, between the legs of the seats, very close to Noa's ankles. You sleep in shifts, tied together at the waist, with five candles lit around you. And one night, when it's your turn to keep watch and the other two are breathing slowly, you hear that very polite voice, coming from the dark, right by your ear. \"Good night, Dani,\" it says.",
+     "es_voz": "Como ya no tiene que disimular, por las noches ustedes se ven desde sitios nuevos. Desde el techo. Desde detrás de la pantalla, a través de la tela. Desde el suelo, entre las patas de las butacas, muy cerca de los tobillos de Noa. Duermen por turnos, atados por la cintura, con cinco velas encendidas alrededor. Y una noche, cuando te toca vigilar y los otros dos respiran despacio, oyes esa voz tan educada, que viene de la oscuridad, a la altura de tu oído. Buenas noches, Dani, te dice.",
+     "en_voz": "Since he doesn't have to pretend anymore, at night you see yourselves from new places. From the ceiling. From behind the screen, through the cloth. From the floor, between the legs of the seats, very close to Noah's ankles. You sleep in shifts, tied together at the waist, with five candles lit around you. And one night, when it's your turn to keep watch and the other two are breathing slowly, you hear that very polite voice, coming from the dark, right by your ear. \"Good night, Danny,\" it says."
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 28: Tus manos",
+    "en": "Day 28: Your Hands"
+   },
+   "entrada": 2.3,
+   "salida": 1.6,
+   "frases": [
+    {
+     "n": 63,
+     "marca": "p0",
+     "es": "De las doscientas cuarenta velas quedan dos. La penúltima te la mandó Alma, que ya habla muy poco, en una cápsula que pesaba tan poco que pensaste que venía vacía, y ya es un cabo. Una semana sin dormir tiene un sonido, como un zumbido finito, y a las doce de la noche tardas un momento en separarlo del zumbido del proyector. Levantas la vista. Hay unas puertas rojas, tapizadas, con las butacas clavadas delante. Encima hay un reloj, que marca las doce menos diez. Y entran en la imagen dos manos.",
+     "en": "Out of two hundred and forty candles there are two left. Alma, who hardly talks anymore, sent you the next to last one in a capsule so light that you thought it was empty, and by now it's a stub. A week without sleep has a sound to it, like a thin little buzz, and at twelve o'clock at night it takes you a moment to tell it apart from the hum of the projector. You look up. There are red doors, padded, with the seats nailed in front of them. Above them is a clock, and it says ten to twelve. And into the picture come two hands.",
+     "es_voz": "De las doscientas cuarenta velas quedan dos. La penúltima te la mandó Alma, que ya habla muy poco, en una cápsula que pesaba tan poco que pensaste que venía vacía, y ya es un cabo. Una semana sin dormir tiene un sonido, como un zumbido finito, y a las doce de la noche tardas un momento en separarlo del zumbido del proyector. Levantas la vista. Hay unas puertas rojas, tapizadas, con las butacas clavadas delante. Encima hay un reloj, que marca las doce menos diez. Y entran en la imagen dos manos.",
+     "en_voz": "Out of two hundred and forty candles there are two left. Alma, who hardly talks anymore, sent you the next to last one in a capsule so light that you thought it was empty, and by now it's a stub. A week without sleep has a sound to it, like a thin little buzz, and at twelve o'clock at night it takes you a moment to tell it apart from the hum of the projector. You look up. There are red doors, padded, with the seats nailed in front of them. Above them is a clock, and it says ten to twelve. And into the picture come two hands.",
+     "pausa": 1.1
+    },
+    {
+     "n": 64,
+     "marca": "p1",
+     "es": "Van quitando las butacas sin ninguna prisa. Una, y la dejan en el suelo. Otra. No se ve la cara, no se ve nada más que un metro de luz de vela y esas manos trabajando. La izquierda tiene una cicatriz que cruza la palma, bastante fea, porque la venda se mojó. Quitan la última. Empujan, y las dos hojas se abren de par en par, y detrás está todo negro. La imagen tiembla un poco. Es la primera vez que tiembla. Tardas en darte cuenta de lo que es. Está contento.",
+     "en": "They're taking the seats away, in no hurry at all, one after another, and laying them on the floor. You can't see the face, you can't see anything except three feet of candlelight and those hands working. The left one has a scar right across the palm, a pretty ugly one, because the bandage got wet. They take away the last seat, they push, and both doors swing wide open, and behind them everything is black. The picture trembles a little, for the first time ever, and it takes you a while to realize that whoever is watching this is trembling because he's happy.",
+     "es_voz": "Van quitando las butacas sin ninguna prisa. Una, y la dejan en el suelo. Otra. No se ve la cara, no se ve nada más que un metro de luz de vela y esas manos trabajando. La izquierda tiene una cicatriz que cruza la palma, bastante fea, porque la venda se mojó. Quitan la última. Empujan, y las dos hojas se abren de par en par, y detrás está todo negro. La imagen tiembla un poco. Es la primera vez que tiembla. Tardas en darte cuenta de lo que es. Está contento.",
+     "en_voz": "They're taking the seats away, in no hurry at all, one after another, and laying them on the floor. You can't see the face, you can't see anything except three feet of candlelight and those hands working. The left one has a scar right across the palm, a pretty ugly one, because the bandage got wet. They take away the last seat, they push, and both doors swing wide open, and behind them everything is black. The picture trembles a little, for the first time ever, and it takes you a while to realize that whoever is watching this is trembling because he's happy.",
+     "pausa": 1.2
+    },
+    {
+     "n": 65,
+     "marca": "p2",
+     "es": "«Te atamos», dice Bruno. «Y yo me siento encima, si hace falta». Noa dice que no con la cabeza, porque a Teo lo ataron y a Marta la tenía ella de la mano. Hoy, a las doce menos diez, tus manos van a abrir unas puertas, y no lo puede cambiar nadie, igual que tú no pudiste rascarte la nariz el segundo día. Suena el teléfono. Alma habla tan bajo que casi lo tienes que adivinar. «Dani», dice. «Se están poniendo en fila».",
+     "en": "\"We'll tie you up,\" says Bruno. \"And I'll sit on you, if I have to.\" Noa shakes her head, because you tied Teo up, and she had Marta by the hand. Today, at ten to twelve, your hands are going to open some doors, and nobody can change that, just like you couldn't scratch your nose on the second day. The phone rings. Alma is talking so quietly that you almost have to guess what she's saying, and what she's saying is that they're lining up.",
+     "es_voz": "Te atamos, dice Bruno. Y yo me siento encima, si hace falta. Noa dice que no con la cabeza, porque a Teo lo ataron y a Marta la tenía ella de la mano. Hoy, a las doce menos diez, tus manos van a abrir unas puertas, y no lo puede cambiar nadie, igual que tú no pudiste rascarte la nariz el segundo día. Suena el teléfono. Alma habla tan bajo que casi lo tienes que adivinar. Dani, dice. Se están poniendo en fila.",
+     "en_voz": "\"We'll tie you up,\" says Bruno. \"And I'll sit on you, if I have to.\" Noah shakes her head, because you tied Teo up, and she had Marta by the hand. Today, at ten to twelve, your hands are going to open some doors, and nobody can change that, just like you couldn't scratch your nose on the second day. The phone rings. Alma is talking so quietly that you almost have to guess what she's saying, and what she's saying is that they're lining up.",
+     "pausa": 1.0
+    },
+    {
+     "n": 66,
+     "marca": "p3",
+     "es": "Entonces miras la pared. Ahí siguen las letras de Teo, de medio metro, un poco borradas. Lo que sale, pasa; lo que no sale, es nuestro. Vuelves a ver la imagen en tu cabeza, y esta vez no miras las manos. Miras los bordes. Miras todo lo que no se veía. Y en esa cabeza tuya que lleva una semana sin dormir se enciende una idea tan pequeña que te da miedo que se apague. No la dices en voz alta. Te agachas, y soplas la vela. En veintiocho días es la primera que apagas tú.",
+     "en": "Then you look at the wall. Teo's letters are still there, two feet tall, a little rubbed out. What's in the shot, happens; what's not in the shot, is ours. You go over the picture again in your head, and this time you don't look at the hands. You look at the edges. You look at everything you couldn't see. And inside that head of yours that hasn't slept in a week, an idea lights up that's so small you're afraid it'll go out. You don't say it out loud. You bend down, and you blow out the candle. In twenty-eight days it's the first one you've put out yourself.",
+     "es_voz": "Entonces miras la pared. Ahí siguen las letras de Teo, de medio metro, un poco borradas. Lo que sale, pasa; lo que no sale, es nuestro. Vuelves a ver la imagen en tu cabeza, y esta vez no miras las manos. Miras los bordes. Miras todo lo que no se veía. Y en esa cabeza tuya que lleva una semana sin dormir se enciende una idea tan pequeña que te da miedo que se apague. No la dices en voz alta. Te agachas, y soplas la vela. En veintiocho días es la primera que apagas tú.",
+     "en_voz": "Then you look at the wall. Teo's letters are still there, two feet tall, a little rubbed out. What's in the shot, happens; what's not in the shot, is ours. You go over the picture again in your head, and this time you don't look at the hands. You look at the edges. You look at everything you couldn't see. And inside that head of yours that hasn't slept in a week, an idea lights up that's so small you're afraid it'll go out. You don't say it out loud. You bend down, and you blow out the candle. In twenty-eight days it's the first one you've put out yourself."
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 28: A oscuras",
+    "en": "Day 28: In the Dark"
+   },
+   "entrada": 2.3,
+   "salida": 1.6,
+   "frases": [
+    {
+     "n": 67,
+     "marca": "p0",
+     "es": "En todas las películas que han visto, una por noche, había alguna luz. Primero fue la verde de emergencia, y después siempre una vela. De las horas que pasaron a oscuras, que fueron muchas, no salió nunca ni un minuto. Y es que él necesita lo mismo que tú. Si no hay luz, no ve. Han estado un mes gastando velas para no tener miedo, y con cada vela le estaban encendiendo los ojos. Se lo explicas a Bruno y a Noa pegándoles la boca a la oreja. Y luego les cuentas el resto, y eso sí que él no lo ve.",
+     "en": "In every one of the movies you've seen, one a night, there was some light. First it was the green emergency one, and after that there was always a candle. Of the hours you spent in the dark, and there were a lot of them, not one single minute ever showed up. And that's because he needs the same thing you do. If there's no light, he can't see. You've spent a month using up candles so you wouldn't be afraid, and with every candle you were turning on his eyes. You explain it to Bruno and Noa with your mouth right up against their ears. And then you tell them the rest of the plan, still in the dark, because that's the part he can't be allowed to see.",
+     "es_voz": "En todas las películas que han visto, una por noche, había alguna luz. Primero fue la verde de emergencia, y después siempre una vela. De las horas que pasaron a oscuras, que fueron muchas, no salió nunca ni un minuto. Y es que él necesita lo mismo que tú. Si no hay luz, no ve. Han estado un mes gastando velas para no tener miedo, y con cada vela le estaban encendiendo los ojos. Se lo explicas a Bruno y a Noa pegándoles la boca a la oreja. Y luego les cuentas el resto, y eso sí que él no lo ve.",
+     "en_voz": "In every one of the movies you've seen, one a night, there was some light. First it was the green emergency one, and after that there was always a candle. Of the hours you spent in the dark, and there were a lot of them, not one single minute ever showed up. And that's because he needs the same thing you do. If there's no light, he can't see. You've spent a month using up candles so you wouldn't be afraid, and with every candle you were turning on his eyes. You explain it to Bruno and Noah with your mouth right up against their ears. And then you tell them the rest of the plan, still in the dark, because that's the part he can't be allowed to see.",
+     "pausa": 0.9
+    },
+    {
+     "n": 68,
+     "marca": "p1",
+     "es": "Trabajan todo el día así, sin verse las manos. Han tendido un cable de una punta a otra de la sala, y van y vienen agarrados a él, descalzos. Un golpecito en el hombro es sí. Dos golpecitos es quieto. Un tornillo suena muchísimo cuando no se ve nada, y cada vez que suena uno se quedan los tres parados, con la butaca en brazos, escuchando. Se te ha ido el miedo a la oscuridad, y es porque ya no te cabe. Ahora la oscuridad es la única habitación de este cine donde estás a solas.",
+     "en": "You work the whole day like that, without seeing your own hands. You've strung a cable from one end of the theater to the other, and you go back and forth holding on to it, barefoot. One tap on the shoulder means yes. Two taps means don't move. A screw is incredibly loud when you can't see anything, and every time one makes a noise the three of you stop dead, holding a seat, listening. You're not afraid of the dark anymore, and that's because there's no more room for it. Now the dark is the only room in this theater where you're alone.",
+     "es_voz": "Trabajan todo el día así, sin verse las manos. Han tendido un cable de una punta a otra de la sala, y van y vienen agarrados a él, descalzos. Un golpecito en el hombro es sí. Dos golpecitos es quieto. Un tornillo suena muchísimo cuando no se ve nada, y cada vez que suena uno se quedan los tres parados, con la butaca en brazos, escuchando. Se te ha ido el miedo a la oscuridad, y es porque ya no te cabe. Ahora la oscuridad es la única habitación de este cine donde estás a solas.",
+     "en_voz": "You work the whole day like that, without seeing your own hands. You've strung a cable from one end of the theater to the other, and you go back and forth holding on to it, barefoot. One tap on the shoulder means yes. Two taps means don't move. A screw is incredibly loud when you can't see anything, and every time one makes a noise the three of you stop dead, holding a seat, listening. You're not afraid of the dark anymore, and that's because there's no more room for it. Now the dark is the only room in this theater where you're alone.",
+     "pausa": 1.2
+    },
+    {
+     "n": 69,
+     "marca": "p2",
+     "es": "Hacia media tarde empieza a caminar. Son unos pasos tranquilos que bajan por el pasillo, y una mano que va tocando los respaldos, uno por uno, como quien pasa un palo por una reja. «¿Dani?», dice. «¿Por qué están a oscuras? Se van a hacer daño». Tú estás debajo de una butaca, con la mejilla en la alfombra. Los pasos llegan a tu fila y se paran. Notas que se agacha. Notas una mano que tantea el aire, despacio, y te pasa a un dedo del pelo. «Aquí huele a chocolate», dice Hugo, muy contento.",
+     "en": "Around the middle of the afternoon he starts to walk. They're calm footsteps, coming down the aisle, and there's a hand touching the backs of the seats, one by one, like somebody running a stick along some railings. He asks, very gently, why you're all in the dark, and says that you're going to hurt yourselves. You're underneath a seat, with your cheek on the carpet. The footsteps get to your row and they stop. You feel him crouching down. You feel a hand patting at the air, slowly, and it goes by an inch from your hair. \"It smells like chocolate here,\" says Hugo, very happy.",
+     "es_voz": "Hacia media tarde empieza a caminar. Son unos pasos tranquilos que bajan por el pasillo, y una mano que va tocando los respaldos, uno por uno, como quien pasa un palo por una reja. ¿Dani?, dice. ¿Por qué están a oscuras? Se van a hacer daño. Tú estás debajo de una butaca, con la mejilla en la alfombra. Los pasos llegan a tu fila y se paran. Notas que se agacha. Notas una mano que tantea el aire, despacio, y te pasa a un dedo del pelo. Aquí huele a chocolate, dice Hugo, muy contento.",
+     "en_voz": "Around the middle of the afternoon he starts to walk. They're calm footsteps, coming down the aisle, and there's a hand touching the backs of the seats, one by one, like somebody running a stick along some railings. He asks, very gently, why you're all in the dark, and says that you're going to hurt yourselves. You're underneath a seat, with your cheek on the carpet. The footsteps get to your row and they stop. You feel him crouching down. You feel a hand patting at the air, slowly, and it goes by an inch from your hair. \"It smells like chocolate here,\" says Hugo, very happy.",
+     "pausa": 1.6
+    },
+    {
+     "n": 70,
+     "marca": "p3",
+     "es": "En la otra punta de la sala suena una moneda. Rebota, rueda, da vueltas sobre sí misma. La mano se retira, los pasos se levantan y se van hacia allí, y tú te acuerdas de que tienes que respirar. Noa nunca te ha dicho si le quedaban más monedas. Cuando vuelves a sentirte las piernas subes a la cabina a tientas, descuelgas y le preguntas a Alma qué queda en la bolsa de los cumpleaños. Dice que un gorro. Dice que una vela. «Y lo otro», dice, «lo de la tarta». Le pides que te lo mande todo menos el gorro.",
+     "en": "At the other end of the theater there's the sound of a coin. It bounces, it rolls, it spins around on itself. The hand pulls back, the footsteps get up and go that way, and you remember that you have to breathe. Noa has never told you whether she had any more coins. When you can feel your legs again you feel your way up to the booth, you pick up the phone, and you ask Alma what's left in the birthday bag. She says a hat. She says a candle. \"And the other thing,\" she says, \"the one for the cake.\" You ask her to send you all of it except the hat.",
+     "es_voz": "En la otra punta de la sala suena una moneda. Rebota, rueda, da vueltas sobre sí misma. La mano se retira, los pasos se levantan y se van hacia allí, y tú te acuerdas de que tienes que respirar. Noa nunca te ha dicho si le quedaban más monedas. Cuando vuelves a sentirte las piernas subes a la cabina a tientas, descuelgas y le preguntas a Alma qué queda en la bolsa de los cumpleaños. Dice que un gorro. Dice que una vela. Y lo otro, dice, lo de la tarta. Le pides que te lo mande todo menos el gorro.",
+     "en_voz": "At the other end of the theater there's the sound of a coin. It bounces, it rolls, it spins around on itself. The hand pulls back, the footsteps get up and go that way, and you remember that you have to breathe. Noah has never told you whether she had any more coins. When you can feel your legs again you feel your way up to the booth, you pick up the phone, and you ask Alma what's left in the birthday bag. She says a hat. She says a candle. \"And the other thing,\" she says, \"the one for the cake.\" You ask her to send you all of it except the hat.",
+     "pausa": 0.8
+    },
+    {
+     "n": 71,
+     "marca": "p4",
+     "es": "En la cápsula viene también una entrada, con algo escrito por detrás. Pasas el dedo por encima y notas los surcos del lápiz, pero no puedes leerla, porque para eso haría falta una luz. Te la guardas en el bolsillo. Bruno te da un golpecito en el hombro, y Noa te da otro, que quiere decir que ya está todo. A lo lejos, el reloj de la sala da las once y media, y los tres se quedan un momento con las cabezas juntas, sin decirse nada, como un equipo muy pequeño antes de salir al campo.",
+     "en": "There's also a ticket in the capsule, with something written on the back. You run your finger over it and you can feel the grooves from the pencil, but you can't read it, because for that you'd need a light. You put it in your pocket. Then Bruno gives you a tap on the shoulder, and Noa gives you another one, which means that everything's ready. Far away, the clock in the theater strikes half past eleven, and the three of you stay there for a moment with your heads together, without saying anything, like a very small team before it runs out onto the field.",
+     "es_voz": "En la cápsula viene también una entrada, con algo escrito por detrás. Pasas el dedo por encima y notas los surcos del lápiz, pero no puedes leerla, porque para eso haría falta una luz. Te la guardas en el bolsillo. Bruno te da un golpecito en el hombro, y Noa te da otro, que quiere decir que ya está todo. A lo lejos, el reloj de la sala da las once y media, y los tres se quedan un momento con las cabezas juntas, sin decirse nada, como un equipo muy pequeño antes de salir al campo.",
+     "en_voz": "There's also a ticket in the capsule, with something written on the back. You run your finger over it and you can feel the grooves from the pencil, but you can't read it, because for that you'd need a light. You put it in your pocket. Then Bruno gives you a tap on the shoulder, and Noah gives you another one, which means that everything's ready. Far away, the clock in the theater strikes half past eleven, and the three of you stay there for a moment with your heads together, without saying anything, like a very small team before it runs out onto the field."
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 28: Las doce menos diez",
+    "en": "Day 28: Ten to Twelve"
+   },
+   "entrada": 2.3,
+   "salida": 2.4,
+   "frases": [
+    {
+     "n": 72,
+     "marca": "p0",
+     "es": "Enciendes la vela a las doce menos veinte, en mitad del pasillo. Después de un día entero a oscuras, un metro de luz parece un estadio. «No puedo más», dices en voz alta, y ni siquiera tienes que actuar. «Voy a abrir». Echas a andar. Das una vuelta entera a la sala, y luego das otra, como quien no se atreve, con la llama tapada con la mano. No miras atrás. No te hace falta. A la segunda vuelta hay alguien que anda detrás de ti, y que pisa exactamente donde pisas tú.",
+     "en": "You light the candle at twenty to twelve, in the middle of the aisle. After a whole day in the dark, three feet of light looks like a stadium. \"I can't take it anymore,\" you say out loud, and you don't even have to act. \"I'm going to open it.\" You start walking. You go all the way around the theater once, and then you go around again, like somebody who can't quite do it, with your hand around the flame. You don't look back. You don't need to. The second time around there's somebody walking behind you, stepping exactly where you step.",
+     "es_voz": "Enciendes la vela a las doce menos veinte, en mitad del pasillo. Después de un día entero a oscuras, un metro de luz parece un estadio. No puedo más, dices en voz alta, y ni siquiera tienes que actuar. Voy a abrir. Echas a andar. Das una vuelta entera a la sala, y luego das otra, como quien no se atreve, con la llama tapada con la mano. No miras atrás. No te hace falta. A la segunda vuelta hay alguien que anda detrás de ti, y que pisa exactamente donde pisas tú.",
+     "en_voz": "You light the candle at twenty to twelve, in the middle of the aisle. After a whole day in the dark, three feet of light looks like a stadium. \"I can't take it anymore,\" you say out loud, and you don't even have to act. \"I'm going to open it.\" You start walking. You go all the way around the theater once, and then you go around again, like somebody who can't quite do it, with your hand around the flame. You don't look back. You don't need to. The second time around there's somebody walking behind you, stepping exactly where you step.",
+     "pausa": 1.0
+    },
+    {
+     "n": 73,
+     "marca": "p1",
+     "es": "Llegas a las puertas rojas, que son altas, tapizadas, y tienen las butacas clavadas delante. Dejas la vela en el suelo y tus manos se ponen a trabajar, y tú las miras hacerlo, porque ya se saben el camino, una y al suelo, y después otra. Lo tienes tan cerca que su respiración te mueve el pelo de la nuca, y notas que está temblando de contento. Lo estás haciendo muy bien, te dice al oído, y ya verás que los de fuera son buenísima gente. Quitas la última butaca justo cuando es la hora, empujas, y las dos hojas se abren de par en par.",
+     "en": "You get to the red doors. They're tall, padded, and they have the seats nailed in front of them. You leave the candle on the floor and your hands get to work, and you watch them do it, because they already know the way. One, and down on the floor. Another one. He's so close that his breath is moving the hair on the back of your neck, and you can tell he's trembling, he's so happy. \"You're doing really well,\" he says in your ear. \"You'll see. They're wonderful people.\" You take away the last seat. It's time. You push, and both doors swing wide open.",
+     "es_voz": "Llegas a las puertas rojas, que son altas, tapizadas, y tienen las butacas clavadas delante. Dejas la vela en el suelo y tus manos se ponen a trabajar, y tú las miras hacerlo, porque ya se saben el camino, una y al suelo, y después otra. Lo tienes tan cerca que su respiración te mueve el pelo de la nuca, y notas que está temblando de contento. Lo estás haciendo muy bien, te dice al oído, y ya verás que los de fuera son buenísima gente. Quitas la última butaca justo cuando es la hora, empujas, y las dos hojas se abren de par en par.",
+     "en_voz": "You get to the red doors. They're tall, padded, and they have the seats nailed in front of them. You leave the candle on the floor and your hands get to work, and you watch them do it, because they already know the way. One, and down on the floor. Another one. He's so close that his breath is moving the hair on the back of your neck, and you can tell he's trembling, he's so happy. \"You're doing really well,\" he says in your ear. \"You'll see. They're wonderful people.\" You take away the last seat. It's time. You push, and both doors swing wide open.",
+     "pausa": 1.6
+    },
+    {
+     "n": 74,
+     "marca": "p2",
+     "es": "No entra nadie. Hugo espera un poco. Asoma la cabeza por encima de tu hombro, con esa sonrisa, y mira esa oscuridad, que está muy quieta, que no se inclina hacia ninguna parte. Una vela de cumpleaños alumbra un metro, y en un metro todas las puertas rojas son iguales. Pero este cine tiene dos. Unas dan al vestíbulo. Las otras, las del dos por uno, están detrás de la pantalla, y las butacas y el reloj se los han puesto hoy. Hugo olfatea. Por primera vez en un mes se le borra la sonrisa. «Huele a palomitas», dice.",
+     "en": "But nobody comes in. Hugo waits a little, and then he puts his head over your shoulder, with that smile, and he looks into that darkness, which is very still, and which isn't leaning anywhere. A birthday candle lights up three feet, and within three feet all red doors look the same. But this theater has two sets of them. One set opens onto the lobby. The other one, the two-for-one, is behind the screen, and the seats and the clock were put there today, by you. Hugo sniffs the air, and for the first time in a month the smile goes off his face, and he says that it smells like popcorn.",
+     "es_voz": "No entra nadie. Hugo espera un poco. Asoma la cabeza por encima de tu hombro, con esa sonrisa, y mira esa oscuridad, que está muy quieta, que no se inclina hacia ninguna parte. Una vela de cumpleaños alumbra un metro, y en un metro todas las puertas rojas son iguales. Pero este cine tiene dos. Unas dan al vestíbulo. Las otras, las del dos por uno, están detrás de la pantalla, y las butacas y el reloj se los han puesto hoy. Hugo olfatea. Por primera vez en un mes se le borra la sonrisa. Huele a palomitas, dice.",
+     "en_voz": "But nobody comes in. Hugo waits a little, and then he puts his head over your shoulder, with that smile, and he looks into that darkness, which is very still, and which isn't leaning anywhere. A birthday candle lights up three feet, and within three feet all red doors look the same. But this theater has two sets of them. One set opens onto the lobby. The other one, the two-for-one, is behind the screen, and the seats and the clock were put there today, by you. Hugo sniffs the air, and for the first time in a month the smile goes off his face, and he says that it smells like popcorn.",
+     "pausa": 1.0
+    },
+    {
+     "n": 75,
+     "marca": "p3",
+     "es": "«Es el almacén», contestas, y te tiras al suelo. Noa sale de la oscuridad, prende en la vela del suelo la bengala de la tarta, la de volcán, y se la pone delante de la cara. Sale un chorro blanco que ilumina la sala entera, hasta el techo, hasta la última fila. Hugo no sabe cerrar los ojos. No lo ha hecho nunca. Se los tapa con las manos, y da un paso atrás, hacia las puertas. Y entonces, desde el pasillo, con la cabeza baja y el casco puesto, llega Bruno corriendo.",
+     "en": "\"It's the storeroom,\" you answer, and you throw yourself on the floor. Noa comes out of the dark, lights the cake sparkler off the candle on the floor, the volcano one, and puts it right in front of his face. A white jet shoots out and lights up the whole Astoria, all the way to the ceiling, all the way to the last row. Hugo doesn't know how to close his eyes. He's never done it. He covers them with his hands, and he takes a step back, toward the doors. And then, down the aisle, with his head low and his helmet on, comes Bruno, running.",
+     "es_voz": "Es el almacén, contestas, y te tiras al suelo. Noa sale de la oscuridad, prende en la vela del suelo la bengala de la tarta, la de volcán, y se la pone delante de la cara. Sale un chorro blanco que ilumina la sala entera, hasta el techo, hasta la última fila. Hugo no sabe cerrar los ojos. No lo ha hecho nunca. Se los tapa con las manos, y da un paso atrás, hacia las puertas. Y entonces, desde el pasillo, con la cabeza baja y el casco puesto, llega Bruno corriendo.",
+     "en_voz": "\"It's the storeroom,\" you answer, and you throw yourself on the floor. Noah comes out of the dark, lights the cake sparkler off the candle on the floor, the volcano one, and puts it right in front of his face. A white jet shoots out and lights up the whole Astoria, all the way to the ceiling, all the way to the last row. Hugo doesn't know how to close his eyes. He's never done it. He covers them with his hands, and he takes a step back, toward the doors. And then, down the aisle, with his head low and his helmet on, comes Bruno, running.",
+     "pausa": 0.8
+    },
+    {
+     "n": 76,
+     "marca": "p4",
+     "es": "Le da de lleno. Hugo entra de espaldas en el almacén, se agarra a lo primero que encuentra, y lo primero que encuentra es la manga de Bruno. Caen los dos dentro, contra los sacos. Tú ya estás de pie, con una mano en cada hoja. En la luz blanca que se está acabando lo ves en el suelo, con el casco torcido, sujetando a eso con los dos brazos. Te está mirando, y te pide que cierres, y al principio no le haces caso, hasta que te lo pide otra vez, Dani, por favor, con una voz que no le conocías. Y cierras, pones la barra y clavas las butacas, y no ves los clavos, y no es por la oscuridad.",
+     "en": "He hits him dead center, and Hugo goes backward into the storeroom, and grabs the first thing he can reach, which is Bruno's sleeve, so they both fall in, against the sacks. You're already on your feet, with a hand on each door. In the white light that's running out you see him on the floor, with his helmet crooked, holding on to that thing with both arms. He's looking at you, and he tells you to close it, and at first you don't listen to him, until he says it again, please, Dani, in a voice you'd never heard him use. And you close it, you put the bar on, and you nail the seats up, and you can't see the nails, and it isn't because of the dark.",
+     "es_voz": "Le da de lleno. Hugo entra de espaldas en el almacén, se agarra a lo primero que encuentra, y lo primero que encuentra es la manga de Bruno. Caen los dos dentro, contra los sacos. Tú ya estás de pie, con una mano en cada hoja. En la luz blanca que se está acabando lo ves en el suelo, con el casco torcido, sujetando a eso con los dos brazos. Te está mirando, y te pide que cierres, y al principio no le haces caso, hasta que te lo pide otra vez, Dani, por favor, con una voz que no le conocías. Y cierras, pones la barra y clavas las butacas, y no ves los clavos, y no es por la oscuridad.",
+     "en_voz": "He hits him dead center, and Hugo goes backward into the storeroom, and grabs the first thing he can reach, which is Bruno's sleeve, so they both fall in, against the sacks. You're already on your feet, with a hand on each door. In the white light that's running out you see him on the floor, with his helmet crooked, holding on to that thing with both arms. He's looking at you, and he tells you to close it, and at first you don't listen to him, until he says it again, please, Danny, in a voice you'd never heard him use. And you close it, you put the bar on, and you nail the seats up, and you can't see the nails, and it isn't because of the dark."
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 29: La última vela",
+    "en": "Day 29: The Last Candle"
+   },
+   "entrada": 2.3,
+   "salida": 2.4,
+   "frases": [
+    {
+     "n": 77,
+     "marca": "p0",
+     "es": "Dan las doce. Arriba empieza a zumbar el proyector, y Noa y tú se quedan delante de la pantalla, de la mano, sin sentarse. Se ven los sacos de maíz, se ven las cajas de refrescos, y en el rincón, sentado en el suelo, con el casco puesto y en la mano la última vela, que rodó dentro con ellos, está Bruno. Se le ve entero, bien, un poco despeinado por debajo del casco. Te estás riendo, y tardas en entender que es que esa película es de mañana, y mañana Bruno está vivo.",
+     "en": "The clock strikes twelve. Upstairs the projector starts to hum, and Noa and you stand in front of the screen, holding hands. You can see the sacks of popcorn kernels and the soda crates, and in the corner, sitting on the floor with his helmet on, holding the last candle, the one that rolled in there with them, is Bruno. He's in one piece, with his hair a little messed up under the helmet. You're laughing, and it takes you a while to understand that it's because that movie is tomorrow, and tomorrow Bruno is alive.",
+     "es_voz": "Dan las doce. Arriba empieza a zumbar el proyector, y Noa y tú se quedan delante de la pantalla, de la mano, sin sentarse. Se ven los sacos de maíz, se ven las cajas de refrescos, y en el rincón, sentado en el suelo, con el casco puesto y en la mano la última vela, que rodó dentro con ellos, está Bruno. Se le ve entero, bien, un poco despeinado por debajo del casco. Te estás riendo, y tardas en entender que es que esa película es de mañana, y mañana Bruno está vivo.",
+     "en_voz": "The clock strikes twelve. Upstairs the projector starts to hum, and Noah and you stand in front of the screen, holding hands. You can see the sacks of popcorn kernels and the soda crates, and in the corner, sitting on the floor with his helmet on, holding the last candle, the one that rolled in there with them, is Bruno. He's in one piece, with his hair a little messed up under the helmet. You're laughing, and it takes you a while to understand that it's because that movie is tomorrow, and tomorrow Bruno is alive.",
+     "pausa": 1.0
+    },
+    {
+     "n": 78,
+     "marca": "p1",
+     "es": "Mira de frente, a los ojos de lo que tiene delante, y mueve los labios. Noa llevaba trece días sin leer nada. Se limpia la cara, se acerca y va traduciendo que no abran, que él está bien, y que ese de ahí habla muchísimo. En la pantalla, Bruno levanta la velita y se la queda mirando, y luego vuelve a mirarlos a ustedes, como si pudiera. Dice que ya sabe cómo se acaba, y entonces hincha los cachetes y sopla. La pantalla se queda negra, y el proyector sigue encendido, con su chorro de luz lleno de polvo, enseñando la nada durante el resto de la película.",
+     "en": "He's looking straight ahead, into the eyes of the thing in front of him, and he's moving his lips. Noa hasn't read anything in thirteen days. She wipes her face, she goes up close, and she translates that you shouldn't open it, that he's okay, and that this guy never shuts up. On the screen, Bruno lifts up the little candle and looks at it for a while, and then he looks at the two of you again, as if he could. He says that he knows how it ends now, and then he puffs up his cheeks and blows out the candle. The screen goes black, and the projector stays on, with its stream of light full of dust, showing nothing at all for the rest of the movie.",
+     "es_voz": "Mira de frente, a los ojos de lo que tiene delante, y mueve los labios. Noa llevaba trece días sin leer nada. Se limpia la cara, se acerca y va traduciendo que no abran, que él está bien, y que ese de ahí habla muchísimo. En la pantalla, Bruno levanta la velita y se la queda mirando, y luego vuelve a mirarlos a ustedes, como si pudiera. Dice que ya sabe cómo se acaba, y entonces hincha los cachetes y sopla. La pantalla se queda negra, y el proyector sigue encendido, con su chorro de luz lleno de polvo, enseñando la nada durante el resto de la película.",
+     "en_voz": "He's looking straight ahead, into the eyes of the thing in front of him, and he's moving his lips. Noah hasn't read anything in thirteen days. She wipes her face, she goes up close, and she translates that you shouldn't open it, that he's okay, and that this guy never shuts up. On the screen, Bruno lifts up the little candle and looks at it for a while, and then he looks at the two of you again, as if he could. He says that he knows how it ends now, and then he puffs up his cheeks and blows out the candle. The screen goes black, and the projector stays on, with its stream of light full of dust, showing nothing at all for the rest of the movie.",
+     "pausa": 1.4
+    },
+    {
+     "n": 79,
+     "marca": "p2",
+     "es": "Pasan la mañana sentados delante de las puertas del almacén, hablando con Bruno a través de la madera. Le cuentan lo que han visto, le cuentan que va a encender la vela, que va a decir unas palabras, y que la va a apagar. Él los oye a oscuras, y pregunta qué salía después, y tú le dices que después no salía nada, ni mañana, ni pasado. Hay un silencio larguísimo al otro lado. Se oye también otra voz, más bajita, muy amable, que le está diciendo que ni se le ocurra. Y Bruno contesta que vaya, que pues entonces es bien fácil, y lo dice como el que por fin entiende un problema de matemáticas.",
+     "en": "You spend the morning sitting in front of the storeroom doors, talking to Bruno through the wood. You tell him what you saw. You tell him he's going to light the candle, that he's going to say a few words, and that he's going to put it out. He listens in the dark, and he asks what came after that. You tell him that after that there was nothing at all, not tomorrow, and not the day after. There's a very long silence on the other side. You can also hear another voice, a quieter one, very kind, telling him not to even think about it. And Bruno says that in that case it's pretty easy, and he says it like somebody who's finally understood a math problem.",
+     "es_voz": "Pasan la mañana sentados delante de las puertas del almacén, hablando con Bruno a través de la madera. Le cuentan lo que han visto, le cuentan que va a encender la vela, que va a decir unas palabras, y que la va a apagar. Él los oye a oscuras, y pregunta qué salía después, y tú le dices que después no salía nada, ni mañana, ni pasado. Hay un silencio larguísimo al otro lado. Se oye también otra voz, más bajita, muy amable, que le está diciendo que ni se le ocurra. Y Bruno contesta que vaya, que pues entonces es bien fácil, y lo dice como el que por fin entiende un problema de matemáticas.",
+     "en_voz": "You spend the morning sitting in front of the storeroom doors, talking to Bruno through the wood. You tell him what you saw. You tell him he's going to light the candle, that he's going to say a few words, and that he's going to put it out. He listens in the dark, and he asks what came after that. You tell him that after that there was nothing at all, not tomorrow, and not the day after. There's a very long silence on the other side. You can also hear another voice, a quieter one, very kind, telling him not to even think about it. And Bruno says that in that case it's pretty easy, and he says it like somebody who's finally understood a math problem.",
+     "pausa": 0.8
+    },
+    {
+     "n": 80,
+     "marca": "p3",
+     "es": "Le pides que espere, que ya se les ocurrirá algo. Dice que esto ya se le ha ocurrido a él, que lo que ve este es lo que pasa, y que entonces lo único que hay que hacer es que no vea. Pegas el ojo a la cerradura y se oye el encendedor, clic, clic, clic, y a la cuarta prende. Bruno pide que no abran, que está bien y que este habla muchísimo. Mira la vela, y después mira hacia la puerta, donde sabe que estás tú, y te confiesa que las pizzas eran para una señora. Y sopla. Dentro se oye a Hugo, por primera vez sin sonreír, que pregunta si hay alguien y que dice que no ve nada, y después ya no se oye nada más.",
+     "en": "You ask him to wait, you tell him you'll think of something. He says he already has, that whatever this guy sees is what happens, so all you have to do is not let him see. You put your eye to the keyhole and you hear the lighter, click, click, click, and on the fourth one it catches. Bruno asks you not to open up, and says that he's okay, and that this guy never shuts up. He looks at the candle, then toward the door, where he knows you are, and he confesses that the pizzas were for an old lady. And then he blows. Inside you hear Hugo, for the first time without a smile, asking if anybody's there and saying he can't see anything, and after that you hear nothing else.",
+     "es_voz": "Le pides que espere, que ya se les ocurrirá algo. Dice que esto ya se le ha ocurrido a él, que lo que ve este es lo que pasa, y que entonces lo único que hay que hacer es que no vea. Pegas el ojo a la cerradura y se oye el encendedor, clic, clic, clic, y a la cuarta prende. Bruno pide que no abran, que está bien y que este habla muchísimo. Mira la vela, y después mira hacia la puerta, donde sabe que estás tú, y te confiesa que las pizzas eran para una señora. Y sopla. Dentro se oye a Hugo, por primera vez sin sonreír, que pregunta si hay alguien y que dice que no ve nada, y después ya no se oye nada más.",
+     "en_voz": "You ask him to wait, you tell him you'll think of something. He says he already has, that whatever this guy sees is what happens, so all you have to do is not let him see. You put your eye to the keyhole and you hear the lighter, click, click, click, and on the fourth one it catches. Bruno asks you not to open up, and says that he's okay, and that this guy never shuts up. He looks at the candle, then toward the door, where he knows you are, and he confesses that the pizzas were for an old lady. And then he blows. Inside you hear Hugo, for the first time without a smile, asking if anybody's there and saying he can't see anything, and after that you hear nothing else."
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 30: La acera",
+    "en": "Day 30: The Sidewalk"
+   },
+   "entrada": 2.3,
+   "salida": 1.8,
+   "frases": [
+    {
+     "n": 81,
+     "marca": "p0",
+     "es": "A las doce de la noche subes a la cabina, pones la mano encima del proyector viejo y esperas. Dan las doce y no zumba. Dan las doce y un minuto. El hierro está frío. Has pasado un mes sabiendo cada noche lo que ibas a hacer al día siguiente, y ahora estás ahí de pie, a oscuras, sin tener la menor idea de lo que va a pasar mañana. No recuerdas haber sido nunca tan feliz. Entonces suena el teléfono. «Dani», dice Alma, y le tiembla la voz. «Se ve la acera».",
+     "en": "At twelve o'clock at night you go up to the booth, you put your hand on the old projector, and you wait. The clock strikes twelve and it doesn't hum. It gets to be one minute past twelve. The iron is cold. You've spent a month knowing every night what you were going to do the next day, and now here you are, standing in the dark, without the slightest idea of what's going to happen tomorrow. You can't remember ever being so happy. Then the phone rings. \"Dani,\" says Alma, and her voice is shaking. \"I can see the sidewalk.\"",
+     "es_voz": "A las doce de la noche subes a la cabina, pones la mano encima del proyector viejo y esperas. Dan las doce y no zumba. Dan las doce y un minuto. El hierro está frío. Has pasado un mes sabiendo cada noche lo que ibas a hacer al día siguiente, y ahora estás ahí de pie, a oscuras, sin tener la menor idea de lo que va a pasar mañana. No recuerdas haber sido nunca tan feliz. Entonces suena el teléfono. Dani, dice Alma, y le tiembla la voz. Se ve la acera.",
+     "en_voz": "At twelve o'clock at night you go up to the booth, you put your hand on the old projector, and you wait. The clock strikes twelve and it doesn't hum. It gets to be one minute past twelve. The iron is cold. You've spent a month knowing every night what you were going to do the next day, and now here you are, standing in the dark, without the slightest idea of what's going to happen tomorrow. You can't remember ever being so happy. Then the phone rings. \"Danny,\" says Alma, and her voice is shaking. \"I can see the sidewalk.\"",
+     "pausa": 1.0
+    },
+    {
+     "n": 82,
+     "marca": "p1",
+     "es": "Primero se ve la acera, te cuenta, y después el bordillo, y una farola, y debajo de la farola un banco, mojado, con una bolsa del pan. Va volviendo despacio, como cuando se te acostumbra la vista. En el vestíbulo no hay nadie. Solo queda la alfombra, aplastada en muchos sitios. Bajas corriendo al almacén, y Noa ya está arrancando las butacas con las manos. Abres. Bruno está sentado encima de un saco, con el casco puesto, completamente solo. Tiene la mano metida en el maíz. «Crudo no vale nada», dice.",
+     "en": "First you can see the sidewalk, she tells you, and then the curb, and a streetlight, and under the streetlight a bench, wet, with a bread bag on it. It's coming back slowly, the way it does when your eyes get used to the dark. There's nobody in the lobby. There's only the carpet, flattened in a lot of places. You run down to the storeroom, and Noa is already tearing the seats off with her bare hands. You open up. Bruno is sitting on top of a sack, with his helmet on, completely alone. He's got his hand in the popcorn kernels. \"They're no good raw,\" he says.",
+     "es_voz": "Primero se ve la acera, te cuenta, y después el bordillo, y una farola, y debajo de la farola un banco, mojado, con una bolsa del pan. Va volviendo despacio, como cuando se te acostumbra la vista. En el vestíbulo no hay nadie. Solo queda la alfombra, aplastada en muchos sitios. Bajas corriendo al almacén, y Noa ya está arrancando las butacas con las manos. Abres. Bruno está sentado encima de un saco, con el casco puesto, completamente solo. Tiene la mano metida en el maíz. Crudo no vale nada, dice.",
+     "en_voz": "First you can see the sidewalk, she tells you, and then the curb, and a streetlight, and under the streetlight a bench, wet, with a bread bag on it. It's coming back slowly, the way it does when your eyes get used to the dark. There's nobody in the lobby. There's only the carpet, flattened in a lot of places. You run down to the storeroom, and Noah is already tearing the seats off with her bare hands. You open up. Bruno is sitting on top of a sack, with his helmet on, completely alone. He's got his hand in the popcorn kernels. \"They're no good raw,\" he says.",
+     "pausa": 0.8
+    },
+    {
+     "n": 83,
+     "marca": "p2",
+     "es": "Le preguntan por el otro. Dice que cuando apagó la vela se calló, y que al rato alargó el brazo y ahí no había nadie. Miran detrás de los sacos y miran el techo. Es un cuarto sin ventanas, y no hay más puerta que esa. Luego van los tres a las otras puertas rojas, a las de verdad, y ahora sí, tus manos quitan las butacas, una por una. Al otro lado huele a lluvia. En medio del vestíbulo, la taquilla se abre con un chirrido, y sale Alma, tapándose los ojos con el brazo, porque después de un mes a oscuras una farola es el sol.",
+     "en": "You ask him about the other one. He says that when he blew out the candle it went quiet, and that after a while he reached out his arm and there was nobody there. You look behind the sacks and you look at the ceiling. It's a room with no windows, and there's no other door but that one. Then the three of you go to the other red doors, the real ones, and this time, yes, your hands take the seats away, one by one. On the other side it smells like rain. In the middle of the lobby, the ticket booth opens with a squeak, and Alma comes out, covering her eyes with her arm, because when you've spent a month without any light, a street lamp is the sun.",
+     "es_voz": "Le preguntan por el otro. Dice que cuando apagó la vela se calló, y que al rato alargó el brazo y ahí no había nadie. Miran detrás de los sacos y miran el techo. Es un cuarto sin ventanas, y no hay más puerta que esa. Luego van los tres a las otras puertas rojas, a las de verdad, y ahora sí, tus manos quitan las butacas, una por una. Al otro lado huele a lluvia. En medio del vestíbulo, la taquilla se abre con un chirrido, y sale Alma, tapándose los ojos con el brazo, porque después de un mes a oscuras una farola es el sol.",
+     "en_voz": "You ask him about the other one. He says that when he blew out the candle it went quiet, and that after a while he reached out his arm and there was nobody there. You look behind the sacks and you look at the ceiling. It's a room with no windows, and there's no other door but that one. Then the three of you go to the other red doors, the real ones, and this time, yes, your hands take the seats away, one by one. On the other side it smells like rain. In the middle of the lobby, the ticket booth opens with a squeak, and Alma comes out, covering her eyes with her arm, because when you've spent a month without any light, a street lamp is the sun."
+    },
+    {
+     "n": 84,
+     "marca": "p3",
+     "es": "Llevaban un mes hablando y nunca se habían visto sin un cristal en medio. Es más baja de lo que pensabas. Ella dice que tú tenías voz de alto. Te acuerdas de la entrada, la sacas del bolsillo y por fin la puedes leer. «La próxima película la elijo yo», pone. En la calle se van abriendo las puertas, y sale la gente en pijama, con barba, abrazada, y cada uno se pone a contar a los suyos. En el felpudo sigue la linterna de don Julián, encendida. A él no lo encuentran. Tampoco a Teo, ni a Marta. En la pared del cine quedaron las letras, y nadie ha querido borrarlas.",
+     "en": "You'd been talking for a month and you'd never seen each other without a piece of glass in between. She's shorter than you thought. She says you sounded tall. You remember the ticket, you take it out of your pocket, and you can finally read it. \"I'm picking the next movie,\" it says. Out on the street the doors are opening, and people are coming out in pajamas, with beards, with their arms around each other, and everybody starts counting their own. Don Julián's flashlight is still there on the doormat, still lit, but they never find him, and they never find Teo or Marta either. The letters are still on the wall of the Astoria, and nobody has wanted to rub them out.",
+     "es_voz": "Llevaban un mes hablando y nunca se habían visto sin un cristal en medio. Es más baja de lo que pensabas. Ella dice que tú tenías voz de alto. Te acuerdas de la entrada, la sacas del bolsillo y por fin la puedes leer. La próxima película la elijo yo, pone. En la calle se van abriendo las puertas, y sale la gente en pijama, con barba, abrazada, y cada uno se pone a contar a los suyos. En el felpudo sigue la linterna de don Julián, encendida. A él no lo encuentran. Tampoco a Teo, ni a Marta. En la pared del cine quedaron las letras, y nadie ha querido borrarlas.",
+     "en_voz": "You'd been talking for a month and you'd never seen each other without a piece of glass in between. She's shorter than you thought. She says you sounded tall. You remember the ticket, you take it out of your pocket, and you can finally read it. \"I'm picking the next movie,\" it says. Out on the street the doors are opening, and people are coming out in pajamas, with beards, with their arms around each other, and everybody starts counting their own. Don Julian's flashlight is still there on the doormat, still lit, but they never find him, and they never find Teo or Marta either. The letters are still on the wall of the Astoria, and nobody has wanted to rub them out."
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "estilo": "noche",
+   "titulo": {
+    "es": "Día 51: Medianoche",
+    "en": "Day 51: Midnight"
+   },
+   "entrada": 2.3,
+   "salida": 14,
+   "frases": [
+    {
+     "n": 85,
+     "marca": "p0",
+     "es": "Han pasado tres semanas. Bruno le llevó a la señora sus tres pizzas y ella le dijo que estaban frías. Noa ha vuelto a clase. Tú tienes un apartamento pequeño, un sofá y el cuaderno de Teo encima de la mesa, abierto por la película de la abuela, y duermes con la luz apagada, que a la gente le extraña mucho. Lo primero que hiciste al llegar fue desenchufar la televisión. Lo llamas una manía. El cable está ahí, en el suelo, con el enchufe a la vista. Y esta noche, cuando dan las doce en punto, la televisión se enciende.",
+     "en": "Three weeks have gone by. Bruno took the old lady her three pizzas, and she told him they were cold. Noa has gone back to school. You have a small apartment, a couch, and Teo's notebook on the table, open to the movie about his grandmother, and you sleep with the light off, which people find very strange. The first thing you did when you moved in was unplug the television. You call it a quirk. The cord is right there, on the floor, with the plug in plain sight. It's twelve on the dot, and the television turns on.",
+     "es_voz": "Han pasado tres semanas. Bruno le llevó a la señora sus tres pizzas y ella le dijo que estaban frías. Noa ha vuelto a clase. Tú tienes un apartamento pequeño, un sofá y el cuaderno de Teo encima de la mesa, abierto por la película de la abuela, y duermes con la luz apagada, que a la gente le extraña mucho. Lo primero que hiciste al llegar fue desenchufar la televisión. Lo llamas una manía. El cable está ahí, en el suelo, con el enchufe a la vista. Y esta noche, cuando dan las doce en punto, la televisión se enciende.",
+     "en_voz": "Three weeks have gone by. Bruno took the old lady her three pizzas, and she told him they were cold. Noah has gone back to school. You have a small apartment, a couch, and Teo's notebook on the table, open to the movie about his grandmother, and you sleep with the light off, which people find very strange. The first thing you did when you moved in was unplug the television. You call it a quirk. The cord is right there, on the floor, with the plug in plain sight. It's twelve on the dot, and the television turns on.",
+     "pausa": 1.4
+    },
+    {
+     "n": 86,
+     "marca": "p1",
+     "es": "No tiene sonido. Se ve una habitación en penumbra, con una mesa, y un cuaderno encima de la mesa. Se ve el respaldo de un sofá, y por encima del respaldo asoma una cabeza, de espaldas, con el pelo revuelto. Es la tuya. La imagen sube un poco y baja un poco, muy despacio. Suena el teléfono, y lo descuelgas sin apartar los ojos de la pantalla. Es Alma. No hace falta que diga nada, porque la oyes respirar. «Dani», te dice. «¿A ti también se te ha encendido la tele?»",
+     "en": "There's no sound. You can see a room, half dark, with a table, and a notebook on the table. You can see the back of a couch, and over the back of the couch there's a head, seen from behind, with messy hair. It's yours. The picture goes up a little and down a little, very slowly. The phone rings, and you pick it up without taking your eyes off the screen. It's Alma, and for a while she doesn't say anything, and you can hear her breathing, until she asks you, in a very small voice, if your TV turned on too.",
+     "es_voz": "No tiene sonido. Se ve una habitación en penumbra, con una mesa, y un cuaderno encima de la mesa. Se ve el respaldo de un sofá, y por encima del respaldo asoma una cabeza, de espaldas, con el pelo revuelto. Es la tuya. La imagen sube un poco y baja un poco, muy despacio. Suena el teléfono, y lo descuelgas sin apartar los ojos de la pantalla. Es Alma. No hace falta que diga nada, porque la oyes respirar. Dani, te dice. ¿A ti también se te ha encendido la tele?",
+     "en_voz": "There's no sound. You can see a room, half dark, with a table, and a notebook on the table. You can see the back of a couch, and over the back of the couch there's a head, seen from behind, with messy hair. It's yours. The picture goes up a little and down a little, very slowly. The phone rings, and you pick it up without taking your eyes off the screen. It's Alma, and for a while she doesn't say anything, and you can hear her breathing, until she asks you, in a very small voice, if your TV turned on too.",
+     "pausa": 1.1
+    },
+    {
+     "n": 87,
+     "marca": "p2",
+     "es": "Por la ventana se ve el edificio de enfrente, que a estas horas está siempre a oscuras. En el tercero se enciende una luz azul. Se enciende otra en el quinto. Se encienden dos más, y luego la planta entera, y luego el edificio de al lado, y la calle, y la avenida, hasta donde te llega la vista. En cada ventana hay una televisión. Y en cada televisión, si te fijas bien, se ve esa misma casa, por dentro, con la gente de espaldas.",
+     "en": "Through the window you can see the building across the street, which is always dark at this hour. On the third floor a blue light comes on. Another one comes on, on the fifth. Two more come on, and then the whole floor, and then the building next door, and the street, and the avenue, as far as you can see. In every window there's a television. And on every television, if you look closely, you can see that very same home, from the inside, with the people seen from behind.",
+     "es_voz": "Por la ventana se ve el edificio de enfrente, que a estas horas está siempre a oscuras. En el tercero se enciende una luz azul. Se enciende otra en el quinto. Se encienden dos más, y luego la planta entera, y luego el edificio de al lado, y la calle, y la avenida, hasta donde te llega la vista. En cada ventana hay una televisión. Y en cada televisión, si te fijas bien, se ve esa misma casa, por dentro, con la gente de espaldas.",
+     "en_voz": "Through the window you can see the building across the street, which is always dark at this hour. On the third floor a blue light comes on. Another one comes on, on the fifth. Two more come on, and then the whole floor, and then the building next door, and the street, and the avenue, as far as you can see. In every window there's a television. And on every television, if you look closely, you can see that very same home, from the inside, with the people seen from behind.",
+     "pausa": 1.1
+    },
+    {
+     "n": 88,
+     "marca": "p3",
+     "es": "Tú vives solo. Lo cuentas de todas formas, por costumbre, y te sale uno. En la pantalla, la cabeza del sofá no se gira, así que ya sabes que no te vas a girar. La imagen se va acercando al respaldo, sin ninguna prisa, subiendo y bajando. Y entonces, por el borde de abajo, donde nunca había salido nada, aparece una mano. Es una mano joven, muy limpia, muy educada. Se queda un momento en el aire, y después, con muchísimo cuidado, se posa en el hombro del que está sentado. Todavía no la notas.",
+     "en": "You live alone. You count anyway, out of habit, and you get one. On the screen, the head on the couch doesn't turn around, so you already know you're not going to turn around. The picture is getting closer to the back of the couch, in no hurry at all, going up and down. And then, from the bottom edge, where nothing had ever shown up before, a hand appears. It's a young hand, very clean, very polite. It stays in the air for a moment, and then, with the greatest care, it comes to rest on the shoulder of the one who's sitting there. You don't feel it yet.",
+     "es_voz": "Tú vives solo. Lo cuentas de todas formas, por costumbre, y te sale uno. En la pantalla, la cabeza del sofá no se gira, así que ya sabes que no te vas a girar. La imagen se va acercando al respaldo, sin ninguna prisa, subiendo y bajando. Y entonces, por el borde de abajo, donde nunca había salido nada, aparece una mano. Es una mano joven, muy limpia, muy educada. Se queda un momento en el aire, y después, con muchísimo cuidado, se posa en el hombro del que está sentado. Todavía no la notas.",
+     "en_voz": "You live alone. You count anyway, out of habit, and you get one. On the screen, the head on the couch doesn't turn around, so you already know you're not going to turn around. The picture is getting closer to the back of the couch, in no hurry at all, going up and down. And then, from the bottom edge, where nothing had ever shown up before, a hand appears. It's a young hand, very clean, very polite. It stays in the air for a moment, and then, with the greatest care, it comes to rest on the shoulder of the one who's sitting there. You don't feel it yet."
+    }
+   ]
+  }
+ ]
+}

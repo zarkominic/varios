@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Cav;font-weight:700;src:url(../motor/vendor/caveat-latin-700-normal.woff2)}</style><canvas id="c"></canvas><script src="../motor/vendor/rough.js"></script><script src="../motor/motor.js"></script><script src="../motor/figuras.js"></script><script src="../motor/personajes.js"></script><script src="../motor/viejo-bunker.js"></script><script src="../motor/viejo-dia1.js"></script><script src="../motor/mundo.js"></script><script src="../motor/lugares.js"></script><script src="../motor/insertos.js"></script><script src="datos.js"></script><script src="figuras.js"></script><script src="clientes.js"></script>
+<script>escala(1);window.FIN=9;
+// la portada: t = 0 «30 DÍAS» · 1 sin texto · 2 «30 DAYS». Tú sonriendo tieso detrás del mostrador y los clientes encima
+const rot=(x,y,q,s,g,c='#fff6df')=>{ C.save(); C.translate(x,y); C.rotate(g*Math.PI/180); C.font=`700 ${s}px Cav`; C.textAlign='center'; C.lineJoin='round'; C.strokeStyle='#120d14'; C.lineWidth=s*.2; C.strokeText(q,0,0); C.fillStyle=c; C.fillText(q,0,0); C.lineWidth=s*.022; C.strokeStyle=c; C.strokeText(q,0,0); C.restore() };
+const halo=(x,y,r,c,a)=>{ const g=C.createRadialGradient(x,y,10,x,y,r); g.addColorStop(0,`rgba(${c},${a})`); g.addColorStop(1,`rgba(${c},0)`); C.fillStyle=g; C.fillRect(0,0,1920,1080) };
+window.pinta1=t=>{ const ver=Math.floor(t); tt=3.3; _id=0; const k=LIENZO.width/1920; V=[0,0,1920,1080]; C.setTransform(k,0,0,k,0,0); const D=Pintor('color');
+  // la pared del vestíbulo, verde botella con rayas, y unas llaves
+  C.fillStyle=grad(0,0,0,1080,[[0,'#0c2230'],[1,'#143f3c']]); C.fillRect(0,0,1920,1080); D.gros=1.4;
+  for(let i=0;i<14;i++)D.f(`M${i*150-20} 0h64v1080h-64z`,'#0f2f33');
+  halo(1560,190,900,'255,206,96',.6); halo(170,330,560,'255,120,80',.5);
+  // el tablero de las llaves
+  D.v('M455 -40H1010V330H455z','#6a3f26',10,10,14); for(let i=0;i<10;i++){ const x=505+i%5*113,y=60+Math.floor(i/5)*150; D.f(`M${x-40} ${y-46}h80v128h-80z`,'#54301d'); D.k(x,y-30,7,7,'#e0b050'); D.l(`M${x} ${y-26}v30`,5,'#d8c48a'); D.v(`M${x-17} ${y+2}h34l5 58h-44z`,'#c9433a',6,4,4) }
+  // los clientes
+  D.gros=1.1; cli(D,'medusa',215,1545,2.72,{br:'cinco',fijo:1,mira:[.9,.1],f:2}); 
+  cli(D,'jefe',1385,2165,4.2,{br:'reposo',boca:.35,fijo:1,mira:[-.9,.35],techo:478});
+  // tú
+  D.gros=1.15; gen(D,'recep',735,1965,5.3,{sonrie:1,sudor:1,susto:.35,fijo:1,mx:.95,my:-.12,br:[[98,60],[82,60]]});
+  // la mano del jefe en tu hombro
+  // el mostrador y el timbre
+  D.v('M-60 930H1980V1160H-60z','#8a4a2c',12,0,22); D.v('M-60 905H1980V968H-60z','#b9683a',12,0,10); D.l('M-20 926H1940',7,'#e2a062');
+  // el timbre
+  D.v('M150 930h260v34h-260z','#3a2a22',9,0,8); D.v('M170 926Q176 790 280 786Q384 790 390 926z','#e9b949',12,14,12); D.l('M206 890Q214 824 262 814',12,'#fff3c4'); D.v('M258 786v-26h44v26z','#b98a2e',9,4,4); D.l('M120 850q-26 -38 -14 -84M440 850q26 -38 14 -84',11,'#ffe9a8');
+  C.save(); C.globalCompositeOperation='multiply'; const h=C.createRadialGradient(1000,470,620,960,540,1300); h.addColorStop(0,'#fff'); h.addColorStop(1,'#3e3560'); C.fillStyle=h; C.fillRect(0,0,1920,1080); C.restore();
+  if(ver!==1)rot(1440,1030,ver?'30 DAYS':'30 DÍAS',250,-3,'#ffd84a');
+  grano(.1) };
+document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{document.title='listo'});</script>

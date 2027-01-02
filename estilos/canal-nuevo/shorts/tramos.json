@@ -1,0 +1,476 @@
+{
+ "bunker": [
+  {
+   "n": 1,
+   "tramos": [
+    [
+     461.2,
+     487.72
+    ],
+    [
+     537.38,
+     559.2
+    ]
+   ],
+   "porque": "Empieza con los tres golpes; luego la prueba de que detrás solo hay tierra que sacó él. Llama él, y le contestan. Acaba sin decir quién: el final enlaza con el principio.",
+   "titulo": "Golpeé la pared de mi búnker y algo contestó #Shorts",
+   "titulo_en": "I Knocked on My Bunker Wall. Something Knocked Back #Shorts",
+   "desc": "Detrás de esa pared solo hay tierra: la sacaste tú con una pala. Y por la mañana, alguien contesta. La historia completa está en el canal. #terror #supervivencia #historias",
+   "desc_en": "There's nothing behind that wall but dirt. You dug it out yourself. And in the morning, somebody answers. The full story is on the channel. #horror #survival #scarystories",
+   "srt_ajustes": [
+    {
+     "idioma": "es",
+     "ini": 486.22,
+     "fin": 487.72,
+     "texto": "Ahí no cabe nadie."
+    }
+   ],
+   "duracion": 48.3,
+   "x": "0=860,1=860,2=860,3=280,7=300,16=200",
+   "ancho": "6,10"
+  },
+  {
+   "n": 2,
+   "tramos": [
+    [
+     518.2,
+     537.4
+    ],
+    [
+     1042.62,
+     1072.6
+    ]
+   ],
+   "porque": "Un acertijo con el que se puede jugar en los comentarios: cinco, uno, nueve. Acaba en «te está diciendo números», justo antes de que averigüe cuáles son.",
+   "titulo": "Los golpes en mi búnker son números: 5, 1, 9 #Shorts",
+   "titulo_en": "The Knocks in My Bunker Are Numbers: 5, 1, 9 #Shorts",
+   "desc": "Una tubería hace un ruido, o hace cuarenta, pero no hace tres iguales y se queda esperando. ¿Qué significa cinco, uno, nueve? La historia completa está en el canal. #terror #misterio #historias",
+   "desc_en": "A pipe makes one noise, or forty. It doesn't make three and then wait. What does five, one, nine mean? The full story is on the channel. #horror #mystery #scarystories",
+   "srt_ajustes": [],
+   "duracion": 49.2,
+   "x": "1=130,3=100,7=680,9=200,15=130",
+   "sin": "6",
+   "ancho": "1,3,11,17"
+  }
+ ],
+ "zombis": [
+  {
+   "n": 1,
+   "tramos": [
+    [
+     0.0,
+     16.35
+    ],
+    [
+     554.06,
+     592.4
+    ]
+   ],
+   "porque": "Usa la apertura porque en 16 s da todo lo que hace falta (mordido, frío, cerrado con llave, falta un pan) y salta al registro de la casa cerrada. Acaba en «has dormido toda la noche a cinco metros»: ¿quién entra y paga?",
+   "titulo": "Alguien entró de noche, se llevó un pan y pagó #Shorts",
+   "titulo_en": "Someone Got In, Took One Loaf and Paid for It #Shorts",
+   "desc": "Las dos puertas cerradas por dentro, rejas en las ventanas y una moneda helada en el sitio del pan. La historia completa está en el canal. #zombis #terror #supervivencia",
+   "desc_en": "Both doors locked from the inside, bars on the windows, and an ice-cold coin where the bread used to be. The full story is on the channel. #zombies #horror #survival",
+   "srt_ajustes": [],
+   "duracion": 54.7,
+   "x": "0=664,2=490,6=700,9=780,12=100,18=500,19=100,22=850",
+   "sin": "6,7",
+   "ancho": "8,23,24,26"
+  },
+  {
+   "n": 2,
+   "tramos": [
+    [
+     121.45,
+     132.6
+    ],
+    [
+     626.9,
+     669.1
+    ]
+   ],
+   "porque": "Once muertos congelados en la fila del pan y, de noche, una gota donde todo está helado. Acaba cuando a uno se le dobla el meñique.",
+   "titulo": "Los zombis congelados empiezan a gotear #Shorts",
+   "titulo_en": "The Frozen Zombies Are Starting to Drip #Shorts",
+   "desc": "Llevan tres días tiesos en la puerta de tu panadería. A las dos de la madrugada empiezas a oír una gota. La historia completa está en el canal. #zombis #terror #supervivencia",
+   "desc_en": "They've been frozen stiff outside your bakery for three days. At two in the morning, you start to hear a drip. The full story is on the channel. #zombies #horror #survival",
+   "srt_ajustes": [
+    {
+     "idioma": "es",
+     "ini": 131.25,
+     "fin": 132.6,
+     "texto": "Entonces llega el frío."
+    },
+    {
+     "idioma": "es",
+     "ini": 627.0,
+     "fin": 629.22,
+     "texto": "A las dos empiezas a oír una gota."
+    },
+    {
+     "idioma": "en",
+     "ini": 121.5,
+     "fin": 123.87,
+     "texto": "staring straight ahead and looking for a way"
+    },
+    {
+     "idioma": "en",
+     "ini": 627.0,
+     "fin": 629.22,
+     "texto": "At two you start to hear a drip."
+    }
+   ],
+   "duracion": 53.4,
+   "x": "2=580",
+   "sin": "0,1,2",
+   "ancho": "11,12"
+  }
+ ],
+ "hotel": [
+  {
+   "n": 1,
+   "tramos": [
+    [
+     224.92,
+     256.93
+    ],
+    [
+     287.0,
+     309.55
+    ]
+   ],
+   "porque": "Situación clara desde la primera frase: siete clientes con tentáculos y un director que les grita. Queda un zapato, y la cámara se gira hacia ti. Acaba cuando lee tu placa por segunda vez, antes de que decida.",
+   "titulo": "El director les gritó a los extraterrestres #Shorts",
+   "titulo_en": "My Boss Yelled at the Aliens. Bad Idea #Shorts",
+   "desc": "Siete clientes con tentáculos esperan el desayuno, y el director del hotel ha decidido enfadarse. Ahora la cámara te apunta a ti. La historia completa está en el canal. #extraterrestres #terror #historias",
+   "desc_en": "Seven guests with tentacles are waiting for breakfast, and the hotel manager just lost his temper. Now the camera is pointed at you. The full story is on the channel. #aliens #horror #scarystories",
+   "srt_ajustes": [
+    {
+     "idioma": "es",
+     "ini": 254.59,
+     "fin": 256.93,
+     "texto": "Se lo das. ¿Qué otra cosa vas a hacer?"
+    },
+    {
+     "idioma": "en",
+     "ini": 255.99,
+     "fin": 256.93,
+     "texto": "You hand it over."
+    },
+    {
+     "idioma": "en",
+     "ini": 287.1,
+     "fin": 289.3,
+     "texto": "The one from 101 raises the camera."
+    },
+    {
+     "idioma": "en",
+     "ini": 307.51,
+     "fin": 309.55,
+     "texto": "and stops at the badge that says «Trainee»."
+    }
+   ],
+   "duracion": 54.6,
+   "x": "0=560,20=540,21=740",
+   "sin": "0",
+   "ancho": "5,9,20,24,25"
+  },
+  {
+   "n": 2,
+   "tramos": [
+    [
+     941.12,
+     959.95
+    ],
+    [
+     1149.21,
+     1173.65
+    ]
+   ],
+   "porque": "Los clientes pegan la oreja a sus maletas y escuchan; después, en el ascensor, una ronca. Acaba al parar el ascensor, antes de abrirla (a partir de 1185 se ve lo que hay dentro).",
+   "titulo": "La maleta del extraterrestre está roncando #Shorts",
+   "titulo_en": "The Alien's Suitcase Is Snoring #Shorts",
+   "desc": "Cada noche pegan la cabeza a la maleta y se quedan escuchando. Hoy la subes tú en el ascensor, y desde dentro alguien ronca. La historia completa está en el canal. #extraterrestres #terror #historias",
+   "desc_en": "Every night they press their heads to their suitcases and listen. Tonight you're taking one up in the elevator, and something inside is snoring. The full story is on the channel. #aliens #horror #scarystories",
+   "srt_ajustes": [
+    {
+     "idioma": "es",
+     "ini": 1172.0,
+     "fin": 1173.65,
+     "texto": "Le das al botón de parar."
+    },
+    {
+     "idioma": "es",
+     "ini": 941.12,
+     "fin": 943.07,
+     "texto": "Cuando los clientes se retiran a su habitación,"
+    },
+    {
+     "idioma": "en",
+     "ini": 941.12,
+     "fin": 943.32,
+     "texto": "When the guests go back to their rooms,"
+    }
+   ],
+   "duracion": 43.3,
+   "x": "3=380,17=300,20=300",
+   "ancho": "8,19"
+  }
+ ],
+ "bunker2": [
+  {
+   "n": 1,
+   "tramos": [
+    [
+     7.91,
+     19.2
+    ],
+    [
+     793.33,
+     819.2
+    ]
+   ],
+   "porque": "Una norma (de noche, no duermas solo) y cómo falla: todos juntos, uno de guardia que ronca, y a las tres y cuarto los ronquidos paran. No nombra a Fermín.",
+   "titulo": "La única norma de mi calle: no duermas solo #Shorts",
+   "titulo_en": "The One Rule on My Street: Don't Sleep Alone #Shorts",
+   "desc": "Duermen todos en el mismo cuarto, y uno se queda de guardia en la entrada. Sus ronquidos te tranquilizan, hasta que paran. La historia completa está en el canal. #terror #supervivencia #historias",
+   "desc_en": "Everybody sleeps in the same room, with one man on watch by the front door. His snoring puts you at ease, until it stops. The full story is on the channel. #horror #survival #scarystories",
+   "srt_ajustes": [],
+   "duracion": 37.2,
+   "x": "0=640,3=700,8=200,15=300,16=476,17=180,18=300",
+   "ancho": "4,9,14"
+  },
+  {
+   "n": 2,
+   "tramos": [
+    [
+     610.1,
+     649.84
+    ]
+   ],
+   "porque": "Una escena entera de una sola toma: devuelves un perro a su dueña y el perro se niega. No explica por qué, no nombra a Fermín y se corta antes de «esa noche llaman desde tres sitios».",
+   "titulo": "El perro no quiso volver con su dueña #Shorts",
+   "titulo_en": "The Dog Wouldn't Go Back to Its Owner #Shorts",
+   "desc": "Tiene la voz de siempre y los brazos listos para agarrarlo. Pero el perro la ve acercarse y se te sube al hombro. La historia completa está en el canal. #terror #misterio #historias",
+   "desc_en": "She has the same voice as always, and her arms are out, ready to take it. But the dog sees her coming and climbs up on your shoulder. The full story is on the channel. #horror #mystery #scarystories",
+   "srt_ajustes": [
+    {
+     "idioma": "es",
+     "ini": 648.47,
+     "fin": 649.9,
+     "texto": "hasta que te marchas."
+    }
+   ],
+   "duracion": 39.8,
+   "x": "9=545,10=500,15=250"
+  }
+ ],
+ "cine": [
+  {
+   "n": 1,
+   "cap": 1,
+   "duracion_estimada": 44,
+   "desde": "«Dani», te dice, «se ha ido la luz de la calle».",
+   "hasta": "Lo que viene detrás no corre.",
+   "desde_en": "\"Dani,\" she says, \"the light's gone out on the street.\"",
+   "hasta_en": "What comes after it doesn't run.",
+   "porque": "Una llamada y un hombre que sale a mirar: tres pasos, un grito, la linterna que vuelve sola y «Lo que viene detrás no corre». Sin saltos. Se corta antes de decir qué hay fuera.",
+   "titulo": "Se fue la luz y desapareció la calle #Shorts",
+   "titulo_en": "The Power Went Out and the Street Disappeared #Shorts",
+   "desc": "«En un apagón se ve la acera». El dueño del cine sale a mirar con una linterna, y la linterna vuelve sola. La historia completa está en el canal. #terror #supervivencia #historias",
+   "desc_en": "\"In a blackout you can see the sidewalk.\" The owner of the theater steps out with a flashlight, and only the flashlight comes back. The full story is on the channel. #horror #survival #scarystories",
+   "tramos": [
+    [
+     79.35,
+     123.05
+    ]
+   ],
+   "mudo": {
+    "es": [
+     [
+      121.78,
+      123.6
+     ]
+    ],
+    "en": [
+     [
+      78.9,
+      79.8
+     ],
+     [
+      123.1,
+      123.9
+     ]
+    ]
+   },
+   "congela": 29,
+   "x": "0=300,2=110,7=960,8=0,10=560",
+   "ancho": "13"
+  },
+  {
+   "n": 2,
+   "duracion_estimada": 42,
+   "tramos_texto": [
+    {
+     "cap": 0,
+     "desde": "Todas las noches, a las doce en punto, se enciende un proyector que no está enchufado.",
+     "hasta": "lo que sale en la pantalla, pasa.",
+     "desde_en": "Every night, at twelve on the dot, a projector that isn't plugged in turns itself on.",
+     "hasta_en": "whatever shows up on the screen, happens."
+    },
+    {
+     "cap": 4,
+     "desde": "En la pantalla se ve la puerta lateral, la que da al callejón.",
+     "hasta": "y ahí se corta.",
+     "desde_en": "On the screen is the side door, the one that opens onto the alley.",
+     "hasta_en": "It's a black that looks like it's leaning in."
+    }
+   ],
+   "porque": "La regla y su prueba: lo que sale en la pantalla pasa mañana, y esta noche sale la puerta abriéndose. Acaba en «Ahí se corta», antes de que hable Hugo, para no nombrarlo.",
+   "titulo": "Lo que sale en esta pantalla pasa mañana #Shorts",
+   "titulo_en": "Whatever This Screen Shows Happens Tomorrow #Shorts",
+   "desc": "Un proyector sin enchufar enseña cada noche lo que va a pasar al día siguiente. Hoy enseña la puerta abriéndose. La historia completa está en el canal. #terror #supervivencia #historias",
+   "desc_en": "Every night, a projector that isn't plugged in shows what's going to happen the next day. Tonight it shows the door opening. The full story is on the channel. #horror #survival #scarystories",
+   "tramos": [
+    [
+     0.05,
+     22.5
+    ],
+    [
+     595.2,
+     614.8
+    ]
+   ],
+   "mudo": {
+    "es": [
+     [
+      21.7,
+      22.9
+     ],
+     [
+      613.95,
+      615.3
+     ]
+    ],
+    "en": [
+     [
+      22.6,
+      23.3
+     ],
+     [
+      594.8,
+      596.7
+     ],
+     [
+      614.75,
+      615.8
+     ]
+    ]
+   },
+   "congela": 17,
+   "x": "0=500,1=400,2=520,3=520,4=520,10=440,11=536,12=536,13=536,15=590,16=590,17=380,18=380,19=380,20=380,21=380,22=650,23=650,24=650,25=650,26=650,27=650,28=650,29=650,30=650,31=650,32=650,33=650,34=650,35=650,36=650,37=650,38=650,39=650,40=650,41=620,42=620,43=620,44=620,45=620,46=620,47=620,48=620",
+   "srt_ajustes": [
+    {
+     "idioma": "en",
+     "ini": 612.52,
+     "fin": 614.7,
+     "texto": "It's a black that looks like it's leaning in."
+    }
+   ]
+  }
+ ],
+ "peluches": [
+  {
+   "n": 1,
+   "tramos": [
+    [
+     0.0,
+     31.0
+    ]
+   ],
+   "porque": "El capítulo 0 entero: encerrado, buscado, colgado de un gancho, y el de al lado que habla. Ya es un Short: peligro en el primer segundo y corte en el susto.",
+   "titulo": "No te muevas: te están contando #Shorts",
+   "titulo_en": "Don't Move. They're Counting #Shorts",
+   "desc": "Llevas siete noches encerrado en este disfraz, y si alguien te ve moverte, la boca se cose un poco más. La historia entera está en el canal. #terror #supervivencia #historias",
+   "desc_en": "Seven nights locked inside this costume, and every time someone sees you move, the mouth sews itself a little more shut. The full story is on the channel. #horror #survival #scarystories",
+   "x": "9=1120,12=0",
+   "duracion": 31.0
+  },
+  {
+   "n": 2,
+   "tramos": [
+    [
+     1885.55,
+     1938.15
+    ]
+   ],
+   "porque": "Una sola escena que se entiende sola: la mano que se mueve sin él, y el traje que sale a saludar. Empieza con la mano en el pomo.",
+   "titulo": "Tu mano se ha movido sola #Shorts",
+   "titulo_en": "Your Hand Just Moved by Itself #Shorts",
+   "desc": "Estás escondido, a oscuras, y tu mano izquierda está encima del pomo. No la has movido tú. La historia entera está en el canal. #terror #supervivencia #historias",
+   "desc_en": "You're hiding in the dark, and your left hand is on the doorknob. You didn't move it. The full story is on the channel. #horror #survival #scarystories",
+   "mudo": {
+    "es": [
+     [
+      1937.7,
+      1938.9
+     ]
+    ],
+    "en": [
+     [
+      1938.0,
+      1938.9
+     ]
+    ]
+   },
+   "srt_ajustes": [
+    {
+     "idioma": "es",
+     "ini": 1936.21,
+     "fin": 1937.95,
+     "texto": "con bailecito y todo."
+    }
+   ],
+   "x": "0=420,5=200,7=100,13=150,17=100,19=560,20=700,21=700",
+   "duracion": 52.6,
+   "sin": "2,3,18,19",
+   "ancho": "4,10"
+  }
+ ],
+ "nieve": [
+  {
+   "n": 1,
+   "tramos": [
+    [
+     0.0,
+     31.6
+    ]
+   ],
+   "porque": "El capítulo 0 entero: las voces en el tejado, la norma y que uno de ellos ya está muerto. Ya es un Short.",
+   "titulo": "Si dicen tu nombre, no contestes #Shorts",
+   "titulo_en": "If They Say Your Name, Don't Answer #Shorts",
+   "desc": "Llevas siete días bajo la nieve, entraron seis y ya solo quedan cuatro. Y uno de ustedes murió el primer día y todavía no lo sabe. La historia entera está en el canal. #terror #supervivencia #historias",
+   "desc_en": "Seven days under the snow. Six of you came in, four are left, and one of you died on the first day and doesn't know it yet. The full story is on the channel. #horror #survival #scarystories",
+   "x": "11=570,12=560,14=590,15=560",
+   "ancho": "3,4,6,10",
+   "duracion": 31.6
+  },
+  {
+   "n": 2,
+   "tramos": [
+    [
+     1291.8,
+     1352.1
+    ]
+   ],
+   "porque": "La voz de su madre encima del techo: se entiende sola, es el momento de más miedo y no cuenta quién es el muerto.",
+   "titulo": "Tu madre te llama desde el techo #Shorts",
+   "titulo_en": "Your Mother Is Calling from the Roof #Shorts",
+   "desc": "Tu madre vive a trescientos kilómetros, y esta noche te llama por tu nombre desde encima del techo. No le contestes. La historia entera está en el canal. #terror #supervivencia #historias",
+   "desc_en": "Your mother lives two hundred miles away, and tonight she's saying your name from up on the roof. Don't answer her. The full story is on the channel. #horror #survival #scarystories",
+   "x": "9=560,24=550",
+   "ancho": "1,8,11,19",
+   "duracion": 60.3
+  }
+ ]
+}

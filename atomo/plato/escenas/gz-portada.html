@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ep30 · portada nueva</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// EP30 · una sola idea: la pirámide y, debajo, los pozos gigantes en espiral que «según ellos» están ahí.
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+import { fondoZoom, conCanto, grande, rayos, chispas, hx, mez } from '/atomo/plato/escenas/mini-grande.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+import { giza } from '/atomo/plato/escenas/gz-comun.js';
+const dibujar = (t) => {
+  fondoZoom(R, () => giza(R, t, { encuadre: 'meseta', hora: 'atardecer' }), { cx: 160, cy: 20, s: 1.3, tinte: '#3a0c40', f: 0.3, oscuro: 0.15 });
+  halo(R, 118, 50, 140, 70, '#ffb050', 0.6);
+  // la pirámide, enorme, con sus hiladas
+  const px = 112, y0 = 6, yb = 82;
+  for (let y = y0; y <= yb; y++) { const w = (y - y0) * 1.34; for (let x = Math.round(px - w); x <= px + w; x++) { const cara = x < px + w * 0.22, hil = y % 5 === 0, jun = !hil && (x + ((y / 5) | 0) * 7) % 13 === 0;
+    const c = cara ? (hil ? '#c88838' : jun ? '#d89a48' : (x * 7 + y * 3) % 11 < 2 ? '#ffd88a' : '#f4b85a') : (hil ? '#6a3428' : jun ? '#7a4030' : '#94503a'); R.pset(x, y, hx(x <= Math.round(px - w) + 1 ? '#fff0b8' : c)); } }
+  // el subsuelo
+  for (let y = yb + 1; y < 180; y++) for (let x = 0; x < 320; x++) { const n = Math.sin(x * 0.07 + y * 0.31) + Math.sin(x * 0.19 - y * 0.12), v = (y - yb) / 98; R.pset(x, y, y < yb + 4 ? hx('#ffcf70') : mez(hx(n > 0.9 ? '#241c40' : n < -0.9 ? '#120e28' : '#1a1434'), hx('#04122c'), v * 0.8)); }
+  // cuatro pozos en espiral, de cian encendido
+  for (const [k, x0] of [[0, 30], [1, 86], [2, 142], [3, 198]]) {
+    halo(R, x0, 140, 44, 72, '#28c8ff', 0.6);
+    const W = 17, P = 24, fase = k * 7;
+    const banda = (del) => { for (let n = -1; n < 6; n++) for (let i = -W; i <= W; i++) { const u = Math.asin(i / W) / Math.PI + 0.5, y = yb + 6 + fase + n * P + (del ? u * P / 2 : P - u * P / 2), g = del ? 6 : 3;
+      for (let q = 0; q < g; q++) { const Y = Math.round(y + q); if (Y > yb + 4 && Y < 180) R.pset(x0 + i, Y, hx(del ? (q === 0 ? '#ffffff' : q < 4 ? '#a8f4ff' : '#3ab8e0') : '#1e6a94')); } } };
+    banda(false);
+    for (let y = yb + 5; y < 180; y++) for (let i = -11; i <= 11; i++) { const s = Math.sqrt(1 - (i / 12) ** 2); R.pset(x0 + i, y, Math.abs(i) === 11 ? hx('#062038') : mez(hx('#0a3a5c'), hx('#4ad8fc'), 0.1 + 0.6 * s * (i < 2 ? 1 : 0.7))); }
+    banda(true);
+  }
+  grande(R, EL.biondi, 236, 206, t, { dir: -1, sorpresa: true }, 5, { canto: '#d8faff', luz: '#5ae0ff', dirLuz: -1, f: 0.4 });
+  grado(R, { cx: 150, cy: 90, rx: 215, ry: 135, desde: 0.7, max: 0.5 });
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>

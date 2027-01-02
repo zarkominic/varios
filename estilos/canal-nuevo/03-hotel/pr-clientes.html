@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><title>Los clientes del hotel</title><style>@font-face{font-family:Cav;font-weight:700;src:url(../motor/vendor/caveat-latin-700-normal.woff2)}</style><canvas id="c"></canvas>
+<script src="../motor/vendor/rough.js"></script><script src="../motor/motor.js"></script><script src="../motor/figuras.js"></script><script src="../motor/personajes.js"></script><script src="../motor/viejo-bunker.js"></script><script src="../motor/viejo-dia1.js"></script><script src="../motor/mundo.js"></script><script src="../motor/lugares.js"></script><script src="../motor/insertos.js"></script><script src="../historias/03-hotel/clientes-tentaculos.js"></script><script src="clientes.js"></script>
+<script>
+// HOJAS[n] se pinta en el instante tt; pinta1(t): hoja = parte entera, fase = decimales*4 s
+escala(1); window.FIN=29; const Q=['largo','nudo','medusa','jefe'], T_=(D,x,y,s,z=24)=>D.t(x,y,z,s,'#fff4d6',0,'text-anchor="middle"'), W3={F:cli,P:cliP,E:cliE};
+const sala=(D,y,c1='#24403a',c2='#3a1c22')=>{ C.fillStyle=c1; C.fillRect(0,0,1920,y); C.fillStyle=c2; C.fillRect(0,y,1920,1080-y); D.l(`M0 ${y}H1920`,5) };
+const cielo_=()=>{ C.fillStyle=grad(0,0,0,1080,[[0,'#141a2e'],[1,'#2e2238']]); C.fillRect(0,0,1920,1080) };
+const rej=(D,L,cols,s,x0,y0,dx,dy)=>L.forEach(([n,fn],i)=>{ const x=x0+(i%cols)*dx,y=y0+Math.floor(i/cols)*dy; D.f(`M${x-dx*.46} ${y}h${dx*.92}v8h${-dx*.92}z`,'#1c1420'); fn(D,x,y,s); T_(D,x,y+27,n,22) });
+const f0=()=>tt*3.2;
+const BR=['reposo','caja','foto','libro','maleta','escribe','senala','cinco','cuatro','polvo','espalda','abraza','marron','brazo','jabon','animal'];
+const poses=(v,q,y0=0)=>BR.map(b=>[b,(D,x,y,s)=>W3[v](D,q,x,y,s,{br:b,fijo:1,dedo:b==='libro'?1:0})]);
+const xm=(q,x,y,s)=>[x+(MALX[q])*s,y], MALX={largo:200,nudo:150,medusa:190,jefe:240};
+const HOJAS={
+ 0:D=>{ cielo_(); [gLargo,gNudo,gMedusa,gJefe].forEach((g,i)=>{ D.esc=.74; D.g(`translate(${190+i*240} 520) scale(.92)`,()=>g(D)) }); D.esc=1; Q.forEach((q,i)=>cli(D,q,1140+i*230,520,.92,{fijo:1})); Q.forEach((q,i)=>cliP(D,q,190+i*240,1050,.92)); Q.forEach((q,i)=>cliE(D,q,1140+i*230,1050,.92)); T_(D,560,30,'la lámina'); T_(D,1480,30,'clientes.js') },
+ 1:D=>{ cielo_(); Q.forEach((q,i)=>cliP(D,q,250+i*470,1010,1.95,{br:'reposo',fijo:1})) },
+ 2:D=>{ cielo_(); Q.forEach((q,i)=>cliE(D,q,250+i*470,1010,1.95,{br:'reposo'})) },
+ 3:D=>{ cielo_(); Q.forEach((q,i)=>cli(D,q,250+i*470,1010,1.95,{br:'reposo',fijo:1})) },
+ 4:D=>{ cielo_(); rej(D,poses('F','medusa').slice(0,16),8,.9,130,492,238,555) },
+ 5:D=>{ cielo_(); rej(D,poses('P','medusa'),8,.9,110,492,238,555) },
+ 6:D=>{ cielo_(); rej(D,poses('F','jefe'),8,.86,130,488,238,555) },
+ 7:D=>{ cielo_(); rej(D,poses('P','jefe'),8,.86,110,488,238,555) },
+ 8:D=>{ cielo_(); rej(D,poses('F','largo'),8,.85,130,492,238,555) },
+ 9:D=>{ cielo_(); rej(D,poses('P','largo'),8,.85,110,492,238,555) },
+ 10:D=>{ cielo_(); rej(D,[...poses('F','nudo'),...poses('P','nudo')].filter((_,i)=>![4,20].includes(i)).slice(0,30),10,.68,100,325,190,362) },
+ 11:D=>{ cielo_(); rej(D,Q.flatMap(q=>[['escucha la maleta',{inclina:1,br:'reposo'}],['dobla 1',{dobla:1,br:'reposo'}]].map(([n,o])=>[n,(D,x,y,s)=>{ if(o.inclina)maletaM(D,...xm(q,x,y,s),s,{}); cliP(D,q,x,y,s,o) }])),4,1,170,500,480,545) },
+ 12:D=>{ cielo_(); rej(D,Q.flatMap(q=>[['luz 0',{luz:0,br:'reposo'}],['luz .3',{luz:.3,br:'reposo'}],['inclina 1',{inclina:1,br:'reposo'}],['dobla 1',{dobla:1,br:'reposo'}],['dobla 1',{dobla:1,br:'reposo',E:1}]].map(([n,o])=>[n,(D,x,y,s)=>(o.E?cliE:cli)(D,q,x,y,s,o)])),10,.92,95,500,191,530) },
+ 13:D=>{ cielo_(); const L=[['sonríe',{}],['escucha',{cara:'escucha'}],['disfruta',{cara:'disfruta'}],['sospecha',{cara:'sospecha'}],['piensa',{cara:'piensa'}],['se conmueve',{cara:'conmueve'}],['boca 0',{boca:0}],['boca 1',{boca:1}]]; L.forEach(([n,o],i)=>{ const x=240+(i%4)*480,y=(i>>2)*540; C.save(); C.beginPath(); C.rect(x-240,y,480,540); C.clip(); cli(D,'jefe',x-118,y+840,1.2,{...o,br:'reposo'}); cliP(D,'jefe',x+100,y+840,1.2,{...o,br:'reposo'}); C.restore(); T_(D,x,y+40,n,34) }) },
+ 14:D=>{ cielo_(); for(let i=0;i<40;i++){ const c=cliN(i), x=70+(i%10)*196, y=258+Math.floor(i/10)*268; [cli,cliP,cliE][i%3](D,c.quien,x,y,.52,{...c,br:i%4?'reposo':'maleta'}) } },
+ 15:D=>{ sala(D,960,'#2c4a40'); fila(D,1500,1010,9,{s:1.5,paso:165}) },
+ 16:D=>{ sala(D,420); fila(D,1850,440,24,{s:.72,paso:104,lejos:1,anda:f0(),marron:1}); fila(D,60,740,14,{s:.62,paso:215,lejos:1,mira:-1,anda:f0(),animales:1}); fila(D,1840,1040,14,{s:.6,paso:220,lejos:1,vista:'E',br:'reposo'}) },
+ 17:D=>{ sala(D,900,'#5a4636','#4a2028'); const m=(x,o)=>maletaM(D,x,960,2.05,o); m(170,{}); m(430,{vista:'canto'}); m(860,{ab:1,dentro:'toallas'}); m(1330,{ab:1,dentro:'cisne',moja:.8,parado:1}); m(1660,{ab:.32}); maletaM(D,1810,420,1.6,{pesa:1}); maletaM(D,170,430,1.6,{moja:1}); ['elefante','perro','conejo','cisne'].forEach((q,i)=>animalToalla(D,500+i*290,380,1.7,q)) },
+ 18:D=>{ C.fillStyle='#ece1c8'; C.fillRect(0,0,1920,1080); const E=Pintor('tinta'); E.gros=.56; Q.forEach((q,i)=>{ cli(E,q,140+i*230,500,.95); cliP(E,q,1080+i*225,500,.95,{br:['foto','maleta','animal','polvo'][i]}); cliE(E,q,140+i*230,1040,.95,{br:'reposo'}) }); maletaM(E,1130,1040,1.9,{}); maletaM(E,1650,1040,1.9,{ab:1,dentro:'toallas'}) },
+ 19:D=>{ sala(D,1000); cliP(D,'largo',420,1060,2.33,{br:'libro',dedo:1,fijo:1}); cli(D,'jefe',1050,1060,2.33,{br:'foto',flash:.8}); cliP(D,'medusa',1700,1060,2.33,{mira:-1,br:'animal'}) }, 20:D=>{ cielo_(); rej(D,Q.flatMap(q=>[['dormido',{luz:0,br:'reposo'}],['anda',{anda:f0(),br:'reposo'}],['anda + 1',{anda:f0()+1.6,br:'maleta'}],['inclina .4',{inclina:.4,br:'espalda'}]].map(([n,o])=>[n,(D,x,y,s)=>cliP(D,q,x,y,s,o)])),8,.9,110,495,238,555) },
+ 21:D=>{ cielo_(); cli(D,'jefe',250,1010,1.95,{luz:0,br:'abraza'}); cliP(D,'jefe',700,1010,1.95,{br:'polvo',cara:'sospecha'}); cliP(D,'largo',1170,1010,1.95,{br:'libro',dedo:1}); cli(D,'nudo',1640,1010,1.95,{luz:0,br:'reposo'}) },
+ 22:D=>{ cielo_(); const k=tt/4; [0,.25,.5,.75,1].forEach((k,i)=>{ cliP(D,'jefe',140+i*250,500,.88,{br:'foto',k,cara:'disfruta'}); cli(D,'medusa',140+i*250,1040,.88,{br:'foto',k}) }); cli(D,'jefe',1500,500,.88,{dobla:.6,techo:340,br:'caja'}); cliE(D,'jefe',1760,500,.88,{inclina:.5,br:'espalda'}); cliE(D,'largo',1500,1040,.88,{atras:1,br:'foto'}); cli(D,'nudo',1760,1040,.88,{burbujas:1,mojado:1,br:'jabon'}) },
+ 23:D=>{ cielo_(); [['escribe',cli],['marron',cli],['escribe',cliP],['marron',cliP],['brazo',cli]].forEach(([b,f],i)=>f(D,'nudo',210+i*370,1000,1.7,{br:b})) },
+ 24:D=>{ sala(D,1000); ['foto','cinco','libro'].forEach((b,i)=>cli(D,'jefe',330+i*630,1090,2.33,{br:b,dedo:1})) },
+ 25:D=>{ sala(D,1000); ['caja','escribe','abraza'].forEach((b,i)=>cli(D,'jefe',330+i*630,1090,2.33,{br:b})) },
+ 26:D=>{ sala(D,1000); ['foto','libro','abraza','polvo'].forEach((b,i)=>cli(D,'largo',240+i*480,1290,2.33,{br:b,dedo:1})) },
+ 27:D=>{ sala(D,1000); ['foto','libro','escribe'].forEach((b,i)=>cli(D,'nudo',330+i*630,1040,2.33,{br:b,dedo:1})) },
+ 28:D=>{ sala(D,1000); ['foto','polvo','animal','jabon','libro'].forEach((b,i)=>cli(D,'medusa',190+i*385,1200,2.33,{br:b,dedo:1})) },
+};
+window.pinta1=t=>{ const n=Math.floor(t+1e-6); tt=(t-n)*4; _id=0; C.setTransform(1,0,0,1,0,0); C.scale(ESC,ESC); V=[0,0,1920,1080]; const D=Pintor('color'); HOJAS[n](D); D.esc=1 };
+document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{document.title='listo'});</script>

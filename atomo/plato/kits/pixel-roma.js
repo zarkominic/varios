@@ -587,6 +587,7 @@ export async function crearRoma(lienzo) {
   let TRAMOS_ACT = null;
   const tramosTiempo = (tr) => { TRAMOS_ACT = tr; };   // cambia los tramos por defecto (cada episodio los suyos)
   const barraTiempo = (t, año, o = {}) => {
+    if (globalThis.__actores?.pixeles) globalThis.__actores.fondo = R.buf.slice();   // medir-planos --orden: lo que hay detrás del año
     const x0 = o.x0 ?? 40, x1 = o.x1 ?? 280, y = o.y ?? 8, alto = o.alto ?? 3, enc = o.encendidos ?? 3, esc = o.esc ?? 1;
     const tr = o.tramos ?? TRAMOS_ACT ?? TRAMOS, a0 = tr[0][0], a1 = tr[tr.length - 1][1];
     const X = (a) => Math.round(x0 + (a - a0) / (a1 - a0) * (x1 - x0));
@@ -601,7 +602,10 @@ export async function crearRoma(lienzo) {
     if (año != null) {
       const mx = X(clamp(año, a0, a1)), parp = Math.sin(t * 6) > -0.3;
       if (parp) { pset(mx, y + alto + 1, PALA.BLANCO[3]); rect(mx - 1, y + alto + 2, mx + 1, y + alto + 2, PALA.BLANCO[3]); rect(mx - 2, y + alto + 3, mx + 2, y + alto + 3, PALA.BLANCO[3]); }
-      if (o.numero !== false) R.numero(String(Math.abs(Math.round(año))), mx, y + alto + 13, { centro: true });
+      const txt = String(Math.abs(Math.round(año))) + (o.siglas && año < 0 ? ' ' + o.siglas : '');   // o.siglas ('BC', desde el 61): detrás de los años negativos
+      const cx = o.siglas ? Math.max(mx, x0 + txt.length * 4) : mx;   // con siglas, sin salirse por la izquierda de la barra
+      if (o.numero !== false) R.numero(txt, cx, y + alto + 13, { centro: true });
+      if (globalThis.__actores?.pixeles && o.numero !== false) globalThis.__actores.cifra = [cx, y + alto + 13, txt.length];
     }
   };
 

@@ -1,0 +1,54 @@
+<!doctype html><meta charset="utf-8"><title>Peluches: trajes</title><style>@font-face{font-family:Cav;font-weight:700;src:url(../motor/vendor/caveat-latin-700-normal.woff2)}</style><canvas id="c"></canvas><script src="../motor/vendor/rough.js"></script><script src="../motor/motor.js"></script><script src="../motor/figuras.js"></script><script src="../motor/personajes.js"></script><script src="disenos-v1.js"></script><script src="terror.js"></script><script src="figuras.js"></script><script src="trajes.js"></script><script src="luz7.js"></script>
+<script>{ // hojas de prueba: cada número es una hoja con varias figuras; los decimales mueven el tiempo (3.5 = hoja 3, 4 s después)
+const fondo7=(D,o)=>{ if(window.NEGRO)return; C.fillStyle=o.c??'#6a5c6c'; C.fillRect(-10,-10,1940,1100) };
+const hoja=(cols,rows,L,o={})=>()=>{ const D=Pintor('color'),W=1920/cols,H=1080/rows; fondo7(D,o); L.forEach((q,i)=>{ const x=(i%cols+.5)*W,y=(Math.floor(i/cols)+1)*H-22; C.save(); C.beginPath(); C.rect(x-W/2,y-H+22,W,H); if(o.rec!==0)C.clip(); D.l(`M${x-W/2} ${y}H${x+W/2}`,3,'#4a3f4e'); const r=q[0](D,x,y); D.t(x-W/2+8,y-H+50,24,q[1]??'','#ffe2a8'); if(o.ver&&r)for(const k in r)if(r[k])D.k(r[k][0],r[k][1],5,5,{boca:'#0f0',gancho:'#0ff',mano1:'#ff0',mano2:'#f80',cabeza:'#f0f',ojos:'#fff'}[k]??'#08f'); C.restore() }) };
+const T=(n,s,o,dx=0)=>[(D,x,y)=>traje7(D,n,x+dx,y,s,typeof o==='function'?o():o),`${n} ${typeof o==='object'?JSON.stringify(o).slice(1,64).replace(/"/g,''):''}`];
+const fases=(n,s,p,m=1,N=6,o={})=>Array.from({length:N},(_,i)=>T(n,s,{pose:p,f:i/N*Math.PI*2*(o.v??1),mira:m,...o}));
+const Q=[]; window.CASOS=Q;
+// 0: lo aprobado (arriba) y lo nuevo (abajo)
+Q.push(()=>{ const D=Pintor('color'); fondo7(D,{}); const s=1.02; mapacheT(D,200,520,s*.95,{mx:1}); jirafaT(D,560,520,s*.6,{mx:1}); pulpoT(D,960,520,s*.95); morsaT(D,1380,520,s*.9); cazadorT(D,1740,520,s*.75); traje7(D,'nico',200,1060,s*.95/.655,{ojos:{mx:1}}); traje7(D,'iris',560,1060,s*.6/.622,{cuello:2}); traje7(D,'pulpo',960,1060,s*.95/.68,{tim:3,beto:12}); traje7(D,'gael',1380,1060,s*.9/.63,{punt:38}); if(window.cazador7)cazador7(D,1740,1060,s*.75/.62,{}) });
+// 1–2: los cosidos y Nora
+Q.push(hoja(6,2,[...COSIDOS7.map(n=>T(n,1.3,{})),T('nora',1.3,{})]));
+Q.push(hoja(6,2,[...COSIDOS7.map(n=>T(n,1.3,{pose:'espalda'})),T('nora',1.3,{pose:'espalda'})]));
+// 3: andar y correr en seis fases
+Q.push(hoja(6,2,[...fases('nico',1.25,'anda'),...fases('nico',1.25,'corre')]));
+// 4–5: todas las posturas
+const PO=['quieto','cuelga','encogido','gatas','suelo','tumbado','sentado','saluda','brazos','baila','salta','empuja'];
+const todas=(n,s,o={})=>hoja(4,3,PO.map(p=>T(n,s,{pose:p,...(p==='salta'?{k:.5}:{}),...(p==='cuelga'?{duerme:1,varilla:20}:{}),...o})));
+Q.push(todas('nico',.9),todas('iris',.62),todas('gael',.92,{punt:38}),todas('pulpo',.95,{tim:14,beto:40}),todas('nora',.92));
+window.PO=PO; window.hoja=hoja; window.T=T; window.fases=fases; window.fondo7=fondo7;
+// 9–10: el Cazador
+const Z=(s,o,dx)=>T('cazador',s,o,dx);
+Q.push(hoja(5,2,[Z(1.1,{pose:'anda',f:.8,mira:1}),Z(1.1,{pose:'farol'}),Z(1.1,{pose:'farol',mira:1}),[(D,x,y)=>{ const r=traje7(D,'burro',x+110,y,1.1,{cosido:40,k:.5,tiembla:1,mira:-1}); cazador7(D,x-130,y,1.1,{pose:'cose',mira:1,punta:r.boca,abs:1}) },'cose al burro'],[(D,x,y)=>{ const r=traje7(D,'pulpo',x-90,y,1.1,{beto:40,tim:14,k:.4}); cazador7(D,x+120,y,1.1,{pose:'rodillas',mira:-1,punta:r.boca2,abs:1}) },'rodillas, Beto'],
+ Z(1.1,{pose:'apoyado'}),Z(1.1,{pose:'sentado'}),Z(1.1,{pose:'sentado',mira:1}),Z(1.1,{pose:'farol',mira:-1}),Z(1.1,{pose:'anda',f:2.5,mira:-1})]));
+Q.push(hoja(5,2,[...fases('cazador',.95,'corre').slice(0,3),Z(.95,{pose:'corre',f:1}),Z(.95,{pose:'corre',f:4}),Z(.95,{pose:'corre',f:1,mira:-1}),Z(.95,{vacio:.3,farol:0}),Z(.95,{vacio:.55,farol:0}),Z(.95,{vacio:.75,farol:0}),Z(.95,{vacio:1,farol:0,sombrero:0})]));
+// 11–12: bailes. 13: Nico avanza con paso7
+Q.push(hoja(8,2,Array.from({length:16},(_,i)=>T('gael',1.0,{pose:'baila',f:i*Math.PI/2,punt:38}))));
+Q.push(hoja(6,2,[...fases('nico',1.2,'baila',0),...fases('nico',1.2,'salta',0,6).map((q,i)=>T('nico',1.05,{pose:'salta',k:i/5,punt:39}))]));
+// 13: puntadas de cerca  14: ánimos de los ojos
+const cab1=(n,s,o,dy)=>[(D,x,y)=>traje7(D,n,x,y+dy,s,o),''];
+Q.push(hoja(5,2,[0,5,12,24,28,33,38,39,40].map(p=>[(D,x,y)=>traje7(D,'nico',x,y+560,4.1,{punt:p,cab:7,vacia:p>=40}),''+p]).concat([[(D,x,y)=>traje7(D,'nico',x,y+560,4.1,{punt:38,floja:.8,cab:7}),'38 floja .8']])));
+const AN=['normal','susto','risa','llora','pena','sueno','duerme','aprieta','enfado','duda'];
+Q.push(hoja(5,4,[...AN.map(a=>[(D,x,y)=>traje7(D,'nico',x,y+1180,6,{punt:5,cab:7,ojos:{animo:a}}),a]),...AN.map(a=>[(D,x,y)=>traje7(D,'nico',x,y+1180,6,{punt:33,cab:7,ojos:{animo:a,mx:.6}}),a+' 33'])]));
+// 15: por dentro   16: el guante
+const DE=(q,s,o,dy=0)=>[(D,x,y)=>dentro7(D,q,x,y+dy,s,o),q+' '+JSON.stringify(o).replace(/"/g,'')];
+Q.push(hoja(3,2,[DE('nico',1.35,{}),DE('iris',.93,{}),DE('pulpo',1.45,{golpe:1}),DE('gael',1.3,{}),DE('nora',1.25,{}),DE('pulpo',1.45,{golpe:'tim',tim:30,aprieta:1})]));
+Q.push(hoja(4,2,[0,.1,.25,.45,.6,.78,.92,1].map(k=>DE('mano',2,{k},-170))));
+// 17: andar y correr de los otros   18: cosidos andando, de frente y de perfil, tiesos
+Q.push(hoja(8,3,[...fases('iris',.55,'anda',1,4),...fases('iris',.55,'corre',1,4),...fases('gael',.82,'anda',1,4),...fases('gael',.82,'corre',-1,4),...fases('pulpo',.8,'anda',1,4),...fases('pulpo',.8,'corre',1,4)]));
+Q.push(hoja(8,2,[...fases('burro',1.05,'anda',0,4),...fases('cos8',1.05,'anda',0,2),...fases('pinguino',1.05,'anda',0,2),...fases('cos3',1.05,'anda',1,4),...fases('nora',1.05,'anda',1,2),...fases('nora',1.05,'corre',1,2)]));
+// 19: a gatas y arrastrándose  20: Iris, el cuello
+Q.push(hoja(6,4,[...fases('nico',.95,'gatas'),...fases('nico',.95,'suelo'),...fases('nora',.9,'gatas'),...fases('gael',.9,'suelo')]));
+Q.push(hoja(5,2,[T('iris',.72,{cuello:0,cuelloA:25}),T('iris',.72,{cuello:1}),T('iris',.72,{cuello:1,cae:1}),T('iris',.72,{cuello:2,cuelloA:-20}),T('iris',.72,{dobla:1}),...[0,.25,.5,.75,1].map(a=>T('iris',.62,{alza:a,cuello:2},-60))]));
+// 21: el pulpo  22: espaldas y ataduras
+Q.push(hoja(5,2,[T('pulpo',1.1,{beto:40,tim:12,ten:'atados'}),T('pulpo',1.1,{beto:40,tim:33,ten:'atados',suelta:.5}),T('pulpo',1.1,{beto:40,tim:33,ten:'solos'}),T('pulpo',1.1,{beto:5,tim:5,t4:[120,-300],t5:[150,-240],t6:[160,-170]}),T('pulpo',1.1,{pose:'espalda'}),T('pulpo',1.1,{pose:'corre',f:2,mira:-1}),T('pulpo',1.1,{pose:'tumbado',mira:-1}),T('pulpo',1.1,{beto:33,tim:38,k:.5,kQ:'beto',ojos:{animo:'llora'},ojosB:{animo:'susto'}}),T('pulpo',1.1,{pose:'cuelga',varilla:25}),T('pulpo',1.1,{pose:['quieto','encogido',.5]})]));
+Q.push(hoja(6,2,[T('nico',1.2,{pose:'espalda',crem:'cremallera'}),T('nico',1.2,{pose:'espalda',crem:.5}),T('nico',1.2,{pose:'espalda',crem:'costura'}),T('nico',1.2,{vuelta:60}),T('nico',1.2,{vuelta:120}),T('gael',1.2,{pose:'espalda'}),T('nico',1.2,{atadas:1,punt:38}),T('gael',1.2,{atadas:1,punt:38}),T('nora',1.2,{atadas:1}),T('burro',1.2,{lazo:1,botones:1}),T('foca',1.2,{botones:1}),T('nico',1.2,{pose:'empuja',f:1,mano:[100,-200],mano2:[100,-150],punt:33})]));
+// 23: a oscuras
+Q.push(()=>negro(()=>{ const D=Pintor('color'),s=1.05; ['nico','iris','pulpo','gael','nora','burro'].forEach((n,i)=>traje7(D,n,170+i*316,520,n==='iris'?.85:s,{punt:n==='gael'?38:0,beto:40})); cazador7(D,160,1050,s,{}); cazador7(D,520,1050,s,{pose:'corre',f:1,mira:1}); cazador7(D,860,1050,s,{vacio:.7}); dentro7(D,'nico',1130,1050,s); dentro7(D,'pulpo',1480,1050,s); dentro7(D,'mano',1800,900,1.6,{k:.5}) }));
+// 24: de muy cerca
+const cer=(n,s,o,dx,dy)=>[(D,x,y)=>(n==='cazador'?cazador7:(D,...a)=>traje7(D,n,...a))(D,x+dx,y+dy,s,o),n];
+Q.push(hoja(3,2,[cer('gael',4,{punt:38,ojos:{animo:'llora'}},0,700),cer('pulpo',4,{beto:26,tim:12,ojos:{animo:'risa'},ojosB:{animo:['normal','susto',.6]}},0,560),cer('nora',4,{ojos:{animo:'llora'}},0,680),cer('iris',5,{punt:24,ojos:{animo:'risa'}},-40,1750),cer('cazador',3.6,{},0,950),cer('cazador',3.4,{pose:'corre',f:1},0,820)]));
+// 25: doce a la vez, con los puntos que devuelven
+Q.push(hoja(6,2,[T('nico',1.1,{pose:'baila',f:1}),T('iris',.72,{pose:'saluda'}),T('pulpo',1.1,{pose:'baila',f:1}),T('gael',1.1,{pose:'brazos',punt:38}),T('nora',1.1,{pose:'gatas'}),T('cazador',1,{pose:'rodillas'}),T('burro',1.1,{pose:'cuelga',varilla:30}),T('iris',.7,{pose:'cuelga',duerme:1,varilla:30}),T('nico',1.1,{pose:'cuelga',duerme:1,varilla:30}),T('iris',.7,{pose:'tumbado'}),T('nico',1.1,{pose:'tumbado'}),T('nico',1.1,{pose:'suelo',f:1})],{ver:1}));
+window.FIN=Q.length; window.pinta1=n=>{ const i=Math.floor(n+1e-6); tt=1.3+(n-i)*8; _id=0; C.setTransform(1,0,0,1,0,0); C.globalAlpha=1; C.scale(LIENZO.width/1920,LIENZO.width/1920); V=[0,0,1920,1080]; Q[i]() };
+document.fonts.load('700 60px Cav').then(()=>{document.title='listo'}); }</script>

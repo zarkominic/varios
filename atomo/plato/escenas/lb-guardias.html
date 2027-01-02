@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El piso que no enseñan · ep62</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// LB-GUARDIAS (frases 6 y 7). Nueve planos, en el año −450 (el 3, sin año: es lo que se imagina Atom; a Heródoto no lo dejaron bajar):
+//  1. el patio de arena: el guía anda por el borde de arriba del dibujo con la pértiga tocando la raya del suelo, y detrás de la
+//     punta brotan los muros, hacia arriba y hacia abajo; en «upstairs» da un toque en cada fila de arriba y en «underground» se
+//     vuelve y da otro en cada fila de abajo, y desde cada toque se van llenando los cuartos; Heródoto llega, da un brinco en
+//     «three thousand» y en «asked» señala los de abajo con su bastón;
+//  2. la puerta de la escalera, desde dentro: Heródoto entra con la lámpara; en «looked after» los dos guardias, chibis como
+//     él, se juntan hombro con hombro y le cierran el paso; él brinca dos veces para ver por encima y en «wouldn't hear of it»
+//     dicen que no a la vez y clavan las lanzas;
+//  3. sueño: Atom se lo imagina: entra de puntitas en la sala a oscuras con una lamparita en alto y la luz va descubriendo a los
+//     reyes de piedra dormidos; en «buried» la sube y se ven todos; en «sacred» una cola le toca la espalda y él la aparta sin
+//     mirar; en «crocodiles» da un saltito, se da la vuelta y se tapa la boca mientras la cola se mete detrás de la columna;
+//  4. el rollo: la mano, sola con su caña y su sombra, dibuja el edificio y, en «hadn't seen it», deja abajo unos puntos y los
+//     tacha con una raya roja; al acabar levanta la caña y se aparta;
+//  5. GAG 2: desde lo oscuro, la puerta de luz: Atom, a contraluz y con su filo de sol, asoma los ojos, sube y entra de puntitas
+//     entre los guardias; en «anyone» bajan las dos lanzas a la vez, sin girar la cabeza; salta, mira a uno y a otro y se va
+//     de espaldas; en «there» asoma otra vez, las lanzas se menean y se esconde; las sombras, larguísimas, por los peldaños;
+//  6. el muelle: en «crocodiles» asoman dos ojos; los dos griegos se esconden uno detrás del otro, por turnos;
+//  7. la estatua de Sobek al amanecer: los niños le ponen lotos en las garras en «god» y todos se arrodillan en «seriously», con
+//     las pantorrillas dobladas detrás, y bajan la cabeza;
+//  8. el cocodrilo manso en su estera: una niña le acaricia el morro, el sacerdote le lima una uña y Atom lo abanica; brillan
+//     los aretes en «earrings» y las pulseras en «bracelets»;
+//  9. la tumbita: el sacerdote deja la lámpara en el escalón en «buried», y en «sacred tomb» la niña y él se arrodillan.
+import * as T from '/atomo/plato/escenas/lb-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+const { E, R, M } = await T.preparar('lb-guardias');
+const { tramo, lerp, hex } = R;
+const en = (k, f) => T.momento(M, k, f);
+const K = T.C.k, C = T.C, clamp = (v, p = 0, q = 1) => Math.max(p, Math.min(q, v)), suave = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
+const mz = (p, q, u) => { u = clamp(u); const f = (d) => Math.round(((p >> d) & 255) + (((q >> d) & 255) - ((p >> d) & 255)) * u); return (0xff000000 | (f(16) << 16) | (f(8) << 8) | f(0)) >>> 0; };
+const BY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], by = (x, y) => (BY[((y & 3) << 2) | (x & 3)] + 0.5) / 16;
+const hs = (x, y = 0, k = 0) => { const s = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return s - Math.floor(s); };
+const mezcla = (x, y, c, u) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < 320 && y < 180) R.pset(x, y, mz(R.pget(x, y), c, u)); };
+// quien habla abre y cierra la boca entre los instantes p y q
+const hab = (t, p, q) => t > p && t < q && Math.sin(t * 21) + Math.sin(t * 12.7) > -0.2;
+// un salto de a píxeles que empieza en t0 y dura d
+const bote = (t, t0, d = 0.32, a = 5) => { const u = (t - t0) / d; return u > 0 && u < 1 ? Math.sin(u * Math.PI) * a : 0; };
+// la sombra de contacto, pegada a los pies: (x, y) el centro y el suelo; w, medio ancho; al, lo que ha saltado
+const sombra = (x, y, w = 8, al = 0, f = 0.42) => { x = Math.round(x); y = Math.round(y); const n = w * (1 - Math.min(0.5, al * 0.02)); for (let j = -1; j <= 1; j++) for (let i = -Math.ceil(n); i <= n; i++) if ((i / n) ** 2 + j * j * 0.45 < 1) mezcla(x + i, y + j, K, f / (1 + al * 0.05)); };
+const act = (def, x, y, t, o = {}) => { x = Math.round(x); y = Math.round(y); if (o.sombra !== false) sombra(x + 7, y, 8, o.salto ?? 0); return R.actor(def, x, y, t, o); };
+// búferes para componer a un personaje antes de pegarlo; vuelca: pega lo pintado en uno, corrido (dx, dy)
+const VAC = 0x01020304, capas = [], capaN = (k) => { const c = (capas[k] ??= R.nuevo()); c.fill(VAC); return c; };
+const vuelca = (L, x0, y0, x1, y1, dx = 0, dy = 0) => { for (let y = Math.max(0, y0); y <= Math.min(179, y1); y++) for (let x = Math.max(0, x0); x <= Math.min(319, x1); x++) { const c = L[y * 320 + x]; if (c !== VAC) R.pset(x + dx, y + dy, c); } };
+// medir-planos --orden sigue a quien se pega desde un búfer igual que a los de R.actor (en la producción no hace nada)
+const fiel = (x, suelo, yH, f) => { const A = globalThis.__actores?.pixeles && R.buf === R.PANT ? globalThis.__actores : null, antes = A && R.buf.slice(), g = f(); if (A) A.push({ x: Math.round(x), suelo: Math.round(suelo), pie: Math.round(suelo), yH: Math.round(yH), px: A.pixeles(antes, R.buf) }); return g; };
+// de rodillas (u 0–1): primero dobla las piernas, con los pies quietos, y luego se sienta en los talones: el cuerpo baja 4 px (3, los niños),
+// la falda se apoya en el suelo, las pantorrillas quedan dobladas detrás, con su pie, todo cerrado con su contorno; o.rev 0–1, la reverencia: la
+// cabeza, 2 px hacia delante y una hacia abajo. ROPA: la tela, su sombra, la orilla y lo que cubre las pantorrillas (la túnica larga o la piel)
+const ROPA = new Map([[EL.sacerdote1LB, 'CcoC'], [EL.sacerdote2LB, 'CcoC'], [EL.griego1LB, 'AQQS'], [EL.griego2LB, 'MmTS'], [EL.ninoLB, 'CccS'], [EL.ninaLB, 'CccS']]);
+const postra = (def, x, y, t, u, o = {}) => {
+  x = Math.round(x); y = Math.round(y); const d = o.dir ?? 1; if (u <= 0) { sombra(x + 7, y, 8, o.salto ?? 0); return R.actor(def, x, y, t, o); }
+  const L = capaN(4), prev = R.usar(L), m = R.actor(def, x, y, t, { ...o, salto: 0, anda: false, quieto: true }); R.usar(prev);
+  const al = def.altoCuerpo, yC = y - al, P = def.pal, [te, ts, or, pa] = [...ROPA.get(def)].map((k) => P[k]), nino = al < 12, rod = u >= 0.55, n = rod ? (nino ? 3 : 4) : u > 0.28 ? 2 : 1, rev = o.rev ?? 0;
+  const cx = rod ? 1 + Math.round(rev) : n - 1, cy = n + (rod ? Math.round(rev) : 0), X = (i) => (d > 0 ? x + i : x + 14 - i), px = (i, j, c) => R.pset(X(i), j, c), fila = (r, dy, dx = 0) => vuelca(L, x - 4, yC + r, x + 18, yC + r, dx * d, dy);
+  sombra(X(rod ? 4 : 7), y + (rod ? 1 : 0), rod ? 11 : 8, 0, 0.5);
+  fiel(x, y, yC - def.altoCab + cy, () => {
+    if (!rod) { const p = al - 6; for (let r = 0; r < p; r++) fila(r, n); for (let r = p + n; r < al; r++) fila(r, 0); }
+    else {
+      const tr = nino ? 4 : 5, h0 = y - (al - tr - 1 - n);   // la primera fila de la falda doblada
+      // las pantorrillas, de la rodilla al pie, que se apoya en los dedos
+      const a0 = nino ? -1 : -2, tela = pa !== P.S; for (let i = a0; i <= 3; i++) { px(i, y - 3, K); px(i, y - 2, pa); px(i, y - 1, tela ? (i === a0 ? or : ts) : P.s ?? pa); }
+      for (let j = -3; j <= -1; j++) { px(a0 - 3, y + j, K); px(a0 - 2, y + j, j < -1 ? P.S : P.L); px(a0 - 1, y + j, j === -3 ? P.S : P.L); } px(a0 - 2, y - 4, K); px(a0 - 1, y - 4, K); px(a0, y - 3, K);
+      // la falda, tirante sobre los muslos, con sus pliegues y su orilla
+      for (let j = h0; j < y; j++) { const q = j - h0, ult = j === y - 1; for (let i = 3; i <= 12; i++) px(i, j, q === 0 && (i < 4 || i > 10) ? K : ult ? or : i === 3 || i === 6 || i === 9 ? ts : te); if (q === 0) px(2, j, K); else { px(2, j, K); px(13, j, K); } }
+      for (let i = a0 - 2; i <= 12; i++) px(i, y, K);
+      for (let r = 0; r <= tr; r++) fila(r, n, r < 2 ? 1 : 0);
+    }
+    vuelca(L, x - 6, yC - def.altoCab - 6, x + 20, yC - 1, cx * d, cy);
+  });
+  return { cabeza: [m.cabeza[0] + cx * d, m.cabeza[1] + cy], mano: [m.mano[0], m.mano[1] + n] };
+};
+// polvo que salta de los pies
+const polvo = (x, y, t, t0, n = 10, k = 0, f = 1, col = ['#f0dcb0', '#c8a878']) => { const u = (t - t0) / 0.6; if (u <= 0 || u >= 1) return; for (let i = 0; i < n; i++) { const an = hs(i, k, 3) * 3.14, l = (5 + hs(i, k, 4) * 12) * f * Math.sqrt(u), X = x + Math.cos(an) * l * 1.6, Y = y - Math.sin(an) * l * 0.5 + u * 2, r = (1 - u) * 1.7 * f; for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) if (a * a + b * b <= r * r) R.pset(Math.round(X + a), Math.round(Y + b), hex(col[i & 1])); } };
+// una luz tibia que late en (x, y), de radio r, SIEMPRE antes de pintar a los personajes
+const luz = (x, y, r, t, f = 0.5, c = C.fuegoL) => { r += Math.sin(t * 9) * 0.8; for (let j = -Math.ceil(r); j <= r; j++) for (let i = -Math.ceil(r); i <= r; i++) { const d = Math.hypot(i, j) / r; if (d < 1 && (1 - d) * 1.3 > by(x + i, y + j) * 0.6) mezcla(x + i, y + j, c, (1 - d) * f); } };
+// un destello de cuatro puntas entre t0 y t0 + 0,6
+const destello = (x, y, t, t0, n = 5) => { const u = (t - t0) / 0.6; if (u <= 0 || u >= 1) return; const r = Math.sin(u * Math.PI) * n; x = Math.round(x); y = Math.round(y); for (let i = -Math.floor(r); i <= r; i++) { R.pset(x + i, y, Math.abs(i) < r * 0.6 ? C.blanco : C.oroL); R.pset(x, y + i, Math.abs(i) < r * 0.6 ? C.blanco : C.oroL); } if (r > 2) for (const [i, j] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) R.pset(x + i, y + j, C.oroL); };
+
+// los instantes van en segundos de ESTA escena según linea.json, y a() y b() los convierten en la fracción de su frase
+const a = (s) => en('guardias', (s - 0.2) / 28.969), b = (s) => en('sobek', (s - 29.669) / 20.271);
+// los cortes: «to see the ones below», «the kings», «Herodotus wrote», «and to this day», «The part», «But in that region»,
+// «Herodotus says», «and that when it died»
+const P2 = a(6.72), P3 = a(13.12), P4 = a(19.95), P5 = a(25.05), P6 = b(29.67), P7 = b(34.25), P8 = b(40.3), P9 = b(46.55);
+
+// ── 1 ── el dibujo en la arena
+// las cuatro filas de cuartos del decorado (u 0–1 a lo ancho, w a lo alto) y el centro de cada cuarto
+const enArena = (u, w) => { const m = 84 + 7 * w; return [160 + (u - 0.5) * 2 * m, 70 + w * 80]; }, FILAS = [[0.105, 0.28], [0.28, 0.455], [0.6, 0.775], [0.775, 0.95]];
+// la raya del suelo la hace la punta de la pértiga, de TI a TF; y los cuatro toques: [instante, x, y], uno por fila
+const RAYA = a(2.3), TI = 100, TF = 262, TOQUES = [[a(2.8), 238, 86], [a(3.36), 232, 100], [a(4.4), 128, 125], [a(4.95), 134, 139]];
+// por dónde va la punta: [instante, x, y, lo que se levanta por el camino]
+const PUNTAS = [[RAYA, TF, 110, 0], [...TOQUES[0], 9], [...TOQUES[1], 9], [a(3.92), 206, 90, 5], [...TOQUES[2], 6], [...TOQUES[3], 9], [a(5.7), 187, 110, 10]];
+const puntaEn = (t) => {
+  if (t <= RAYA) return [lerp(TI, TF, t / RAYA), 110, true];
+  for (let k = 1; k < PUNTAS.length; k++) { const [t0, x0, y0] = PUNTAS[k - 1], [t1, x1, y1, al] = PUNTAS[k]; if (t >= t1) continue; const q = k === 4 ? 0 : 0.1, v = clamp((t - t0 - q) / (t1 - t0 - q)), s = suave(v); return [lerp(x0, x1, s), lerp(y0, y1, s) - Math.sin(v * Math.PI) * al, v === 0 && k !== 4]; }
+  const [, x, y] = PUNTAS.at(-1); return [x, y, true];
+};
+// un trozo de pértiga: caña con sus nudos y su contorno
+const cana = (x0, y0, x1, y1) => { x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1); for (const [i, j] of [[-1, 0], [1, 0], [0, 1], [0, -1]]) R.linea(x0 + i, y0 + j, x1 + i, y1 + j, hex('#3a2418')); R.linea(x0, y0, x1, y1, (x, y, k) => (k % 9 === 0 ? hex('#8a5a30') : hex('#f0c878'))); };
+const p1 = (t) => {
+  // el decorado se pinta dos veces, sin y con lo que falta por dibujar, y cada cosa sale donde y cuando pasa la punta
+  const O = { encuadre: 'arena', camara: 'general' }, B = R.buf, traza = t < RAYA + 0.45, llena = !traza && t < TOQUES[3][0] + 0.9; T.patios(R, t, { ...O, dibuja: traza ? 0 : llena ? 0.3 : 1 });
+  if (traza || llena) {
+    const L = capaN(5), prev = R.usar(L); T.patios(R, t, { ...O, dibuja: traza ? 0.3 : 1 }); R.usar(prev);
+    // la raya, y los muros que brotan de ella detrás de la punta, con la arena recién levantada en el filo
+    if (traza) { const f = TI + (TF - TI) * t / RAYA; for (let y = 70; y <= 152; y++) for (let x = 46; x <= 274; x++) { const e = f - Math.abs(y - 110) * 0.5 - x + (hs(x >> 1, y >> 1, 9) - 0.5) * 3, i = y * 320 + x; if (e > 0 && L[i] !== B[i]) B[i] = e < 7 ? mz(L[i], C.arenaL, 0.5 * (1 - e / 7)) : L[i]; } }
+    else {
+      // los cuartos se llenan en onda, desde el que toca la punta hacia los lados, con un destello al abrirse
+      for (const [k, [t0, tx]] of TOQUES.entries()) { if (t < t0) continue; const [w0, w1] = FILAS[k], c0 = clamp(Math.floor(((tx - 160) / (2 * (84 + 7 * w0)) + 0.5) * 10), 0, 9);
+        for (let c = 0; c < 10; c++) { const v = t - t0 - Math.abs(c - c0) * 0.045, u = clamp(v / 0.15); if (u <= 0) continue; const [x0, y0] = enArena(c / 10, w0), [x1, y1] = enArena((c + 1) / 10, w1), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, br = 0.65 * clamp(1 - v / 0.34);
+          for (let y = Math.ceil(y0) + 1; y < y1; y++) for (let x = Math.ceil(x0) + 1; x < x1; x++) if (Math.max(Math.abs(x - cx) / 9, Math.abs(y - cy) / 7.5) <= u * 1.2) { const i = y * 320 + x; B[i] = br > 0 ? mz(L[i], C.oroL, br) : L[i]; } } }
+      // los dos últimos escalones, al bajar
+      if (t > TOQUES[2][0]) for (let y = 107; y <= 116; y++) for (let x = 146; x <= 176; x++) B[y * 320 + x] = L[y * 320 + x];
+    }
+  }
+  // los de abajo se encienden cuando Heródoto los señala
+  const s = tramo(t, a(5.55), a(5.95)); if (s > 0) for (let y = 114; y <= 146; y++) for (let x = 68; x <= 252; x++) { const bo = x < 70 || x > 250 || y < 116 || y > 144; if (bo) { if (((x + y + Math.floor(t * 14)) & 3) < 2) mezcla(x, y, C.oroL, s * 0.95); } else if (by(x, y) < 0.5) mezcla(x, y, C.fuegoL, s * (0.2 + 0.12 * Math.sin(t * 9))); }
+  // el guía: anda por el borde de arriba con la pértiga en la raya, da los toques, vuelve arrastrándola y da los otros dos
+  const VUELVE_G = [a(3.5), a(4.3)], gx = t < RAYA ? lerp(74, 196, t / RAYA) : t < VUELVE_G[0] ? lerp(196, 184, suave(tramo(t, a(2.36), a(2.74)))) : lerp(184, 150, tramo(t, ...VUELVE_G)), gd = t < VUELVE_G[0] || t > a(5.3) ? 1 : -1, ga = t < a(2.72) || (t > VUELVE_G[0] && t < VUELVE_G[1]), gs = bote(t, a(5.98), 0.28, 4);
+  const [vx, vy, toca] = puntaEn(t), Y = 72, tras = (vx - gx - 7) * gd < 4, guia = () => act(EL.guiaLB, gx, Y, t, { dir: gd, anda: ga, salto: gs, habla: hab(t, 0.2, a(5.5)), sostiene: tras ? [gx + 7 + gd * 11, Y - 7] : [vx, Math.min(vy, Y + 6)], sonrisa: t > a(5.0) && t < a(5.9), sorpresa: t > a(5.95) });
+  const pr = R.usar(capaN(4)), [mx, my] = guia().mano; R.usar(pr); const dv = Math.hypot(vx - mx, vy - my) || 1, cola = tras ? clamp(62 - dv, 5, 22) : 6, ux = (vx - mx) / dv, uy = (vy - my) / dv;
+  // la sombra de la pértiga en la arena; lo que sobra por detrás de la mano, tapado por él
+  for (let q = 4; q < dv; q++) mezcla(mx + ux * q + 3 + (dv - q) * 0.12, my + uy * q + 2 + (dv - q) * 0.1, K, 0.16);
+  cana(mx, my, mx - ux * cola, my - uy * cola); if (tras) cana(mx, my, vx, vy); guia(); if (!tras) cana(mx, my, vx, vy);
+  for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const r = Math.hypot(i, j); if (r <= 2.3) R.pset(mx + i, my + j, r > 1.5 ? K : EL.guiaLB.pal.S); }
+  // la arena que levanta la punta mientras raya, y la que salta en cada toque
+  if (toca && t < RAYA) for (let k = 0; k < 7; k++) { const u = (t * 2.6 + k / 7) % 1; R.pset(Math.round(vx - u * 13 + hs(k, 1, 3) * 4), Math.round(vy - Math.sin(u * Math.PI) * (3 + hs(k, 2, 3) * 5)), k & 1 ? C.arenaL : hex('#b08850')); }
+  for (const [k, [t0, x, y]] of TOQUES.entries()) polvo(x, y, t, t0, 11, k + 20, 0.7);
+  // Heródoto: llega, brinca y señala con el bastón
+  const v = suave(tramo(t, 0, a(1.0))), sal = bote(t, a(1.12), 0.36, 6) + bote(t, a(3.55), 0.26, 3), se = suave(tramo(t, a(5.35), a(5.75))), x = lerp(306, 270, v) - se * 4;
+  const h = act(EL.herodotoLB, x, 162, t, { dir: -1, anda: v < 1, salto: sal, sorpresa: t > a(1.1) && t < a(2.9), sonrisa: t > a(3.5) && t < a(5.3), habla: hab(t, a(5.9), 9), sostiene: [x - 4, 150 - se * 4] });
+  const [hx, hy] = h.mano, px = lerp(hx - 3, 236, se), py = lerp(162 - sal, 138, se); for (const [i, c] of [[1, K], [-1, K], [0, 0]]) R.linea(Math.round(hx + (hx - px) * 0.35 * (1 - se * 0.6)), Math.round(hy + (hy - py) * (0.9 - se * 0.6)) + (se > 0.5 ? i : 0), Math.round(px) + (se > 0.5 ? 0 : i), Math.round(py) + (se > 0.5 ? i : 0), c || hex('#b87a40'));
+  if (se >= 1) polvo(236, 140, t, a(5.75), 8, 2, 0.7);
+  polvo(278, 162, t, a(1.46), 10, 1, 0.8);
+  T.patiosDelante(R, t, O);
+};
+
+// ── 2 ── la puerta, desde dentro: los dos, a la vez
+const JUNTA = a(8.75), PLANTA = JUNTA + 0.62, NO = a(10.62), GOLPES = [PLANTA, a(11.16), a(11.64)];
+// la hoja de bronce de la lanza y su cinta, sobre el asta: (x, y) la punta del asta; cin, el color de la cinta
+const punta = (x, y, cin, t) => { ['..k..', '.kYk.', '.kYk.', 'kYOok', 'kYOok', 'kYOok', '.kok.', '.kKk.'].forEach((f, j) => { for (let i = 0; i < 5; i++) { const c = { k: K, K: hex(cin), Y: C.oroL, O: C.oro, o: C.oroS }[f[i]]; if (c) R.pset(x - 2 + i, y - 7 + j, c); } }); for (let q = 0; q < 6; q++) { const v = Math.round(Math.sin(t * 5 - q * 0.9) * 0.8 * (q / 5)); R.pset(x + 2 + q, y + 1 + (q >> 1) + v, hex(cin)); if (q < 4) R.pset(x + 2 + q, y + 2 + (q >> 1) + v, mz(hex(cin), K, 0.35)); } };
+// un guardia con la lanza de pie en la mano: o.cab −1 vuelve solo la cabeza; o.alza, lo que levanta la lanza
+const guardia = (def, x, y, t, cin, o = {}) => {
+  x = Math.round(x); const A = capaN(0), q = { ...o, dir: 1, sinObjeto: true, salto: 0, sostiene: [x + 17, y - 9] }, prev = R.usar(A), m = R.actor(def, x, y, t, q).mano, nu = y - def.altoCuerpo;
+  if (o.cab < 0) { const B = capaN(1); R.usar(B); R.actor(def, x, y, t, { ...q, dir: -1 }); R.usar(A); for (let r = nu - 16; r < nu; r++) for (let i = x - 6; i < x + 22; i++) A[r * 320 + i] = B[r * 320 + i]; }
+  const al = Math.round(o.alza ?? 0); for (let r = y - 40; r <= y; r++) { const Y = r - al; R.pset(m[0] - 1, Y, K); R.pset(m[0] + 2, Y, K); R.pset(m[0], Y, (y - r) % 9 === 0 ? C.maderaS : C.maderaL); R.pset(m[0] + 1, Y, (y - r) % 9 === 0 ? C.maderaS : C.madera); } R.pset(m[0], y + 1 - al, K); R.pset(m[0] + 1, y + 1 - al, K);
+  punta(m[0], y - 40 - al, cin, t); for (const [i, j] of [[0, 0], [1, 0], [0, 1], [1, 1], [0, -1], [1, -1]]) R.pset(m[0] + i, m[1] + j, def.pal.S); for (const i of [-1, 2]) for (const j of [-1, 0, 1]) R.pset(m[0] + i, m[1] + j, K); R.usar(prev);
+  sombra(x + 7, y, 8, 0, 0.5); sombra(m[0] + 1, y + 1, 3, al, 0.4); fiel(x, y, nu - def.altoCab, () => vuelca(A, x - 8, y - 56, x + 36, y + 1));
+};
+const p2 = (t) => {
+  T.escalera(R, t, { encuadre: 'guardias', camara: 'cerca' });
+  // Heródoto entra, da un paso hacia la escalera y se lo encuentra cerrado; brinca dos veces para ver por encima y se echa atrás
+  const e = suave(tramo(t, P2, P2 + 0.95)), w = suave(tramo(t, a(7.7), a(8.1))), r = suave(tramo(t, JUNTA + 0.2, PLANTA + 0.1)), asoma = suave(tramo(t, a(9.75), a(10.0))) - suave(tramo(t, a(10.9), a(11.15)));
+  const xh = lerp(304, 236, e) - w * 9 + r * 14 - asoma * 8, B2 = [a(10.05), a(10.42)], sh = B2.reduce((s, q) => s + bote(t, q, 0.34, 12), 0);
+  // la lámpara alumbra el muro y las losas
+  luz(Math.round(xh) - 1, 147 - sh, 21, t, 0.46);
+  // los dos guardias: el mismo gesto en el mismo fotograma
+  const u = suave(tramo(t, JUNTA, PLANTA)), an = u > 0 && u < 1, sube = GOLPES.reduce((s, q) => s + bote(t, q - 0.2, 0.22, 5), 0), no = t > NO && t < a(12.0) ? (Math.floor((t - NO) / 0.2) % 2 ? 1 : -1) : 1, adel = suave(tramo(t, a(12.1), a(12.4))) * 5;
+  const q = { cab: no, anda: an || (adel > 0 && adel < 5), enfado: t > PLANTA, alza: sube, habla: hab(t, a(12.4), a(13.4)) || (t > NO && t < a(11.9) && Math.floor(t * 8) % 2 === 0) }, g1 = lerp(118, 158, u) + adel, g2 = lerp(188, 180, u) + adel;
+  guardia(EL.guardia1LB, g1, 159, t, '#3a6ad0', q); guardia(EL.guardia2LB, g2, 159, t, '#d83a3a', q);
+  for (const [k, z] of GOLPES.entries()) for (const x of [g1, g2]) polvo(x + 17, 160, t, z, 11, k + x, 0.8);
+  act(EL.herodotoLamparaLB, xh, 160, t, { dir: -1, anda: e < 1 || (w > 0 && w < 1) || (r > 0 && r < 1), salto: sh, habla: hab(t, a(6.9), a(8.2)), sorpresa: (t > JUNTA + 0.15 && t < a(9.7)) || t > a(12.5), triste: t > a(11.1) && t < a(12.5) });
+  for (const z of B2) polvo(xh + 7, 160, t, z + 0.32, 8, 7, 0.6);
+};
+
+// ── Atom de puntitas ── el de atom-personaje.js (núcleo con cara, tres órbitas, guantes y zapatos rojos) a 1,35, la altura de un chibi,
+// con rodillas y codos para poder exagerar las puntitas. o: dir; fase (los pasos dados; sin ella, de pie) y zan (px por paso); punta 0–1;
+// salto; cara (normal, sonrisa, sorpresa, guino); m1 y m2, las manos de atrás y de delante, desde el centro del núcleo (x hacia donde mira)
+const NUC = ['#ff7a5c', '#ffcf5a', '#fff3d0', '#e8f4ff', '#7fa6f0', '#8ea6dc'].map((q) => hex(q)), ZAPA = hex('#c94558'), KA = hex('#1a1424'), CREMA = hex('#f4e6c8'), RN = 6.6;
+const tira = (P, c) => { for (const bo of [1, 0]) for (let k = 1; k < P.length; k++) { const [x0, y0] = P[k - 1], [x1, y1] = P[k], n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 1.4)); for (let i = 0; i <= n; i++) { const X = Math.round(x0 + (x1 - x0) * i / n), Y = Math.round(y0 + (y1 - y0) * i / n); for (let b = -bo; b <= 1 + bo; b++) for (let q = -bo; q <= 1 + bo; q++) if (!bo || (q >= 0 && q < 2) || (b >= 0 && b < 2)) R.pset(X + q, Y + b, bo ? KA : c); } } };
+const orbitas = (cx, cy, t, front, o = {}) => { for (let i = 0; i < 3; i++) { const an = [0, 1.0472, -1.0472][i], ca = Math.cos(an), sa = Math.sin(an), en2 = (p) => { const ex = 12 * Math.cos(p), ey = 3.8 * Math.sin(p); return [Math.round(cx - 0.5 + ex * ca - ey * sa), Math.round(cy - 0.5 + ex * sa + ey * ca)]; }, tapa = (X, Y) => front && Math.hypot(X - cx + 0.5, Y - cy + 0.5) < RN + 1.2;
+  for (let k = 0; k < 100; k++) { const p = k / 100 * 6.2832; if ((Math.sin(p) > 0) !== front) continue; const [X, Y] = en2(p); if (!tapa(X, Y) && (o.llena || ((X + Y) & 1) === 0)) R.pset(X, Y, o.col ?? NUC[5]); }
+  const p = 6.2832 * (0.9 + i * 0.2) * t + i * 2.1; if ((Math.sin(p) > 0) === front) { const [X, Y] = en2(p); if (!tapa(X, Y)) { for (const [q, w] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) R.pset(X + q, Y + w, o.el ?? NUC[4]); R.pset(X, Y, NUC[3]); } } } };
+const atomo = (x, suelo, t, o = {}) => {
+  const d = o.dir ?? 1, pu = o.punta ?? 1, sal = o.salto ?? 0, f = o.fase, an = f != null, zan = o.zan ?? 7.5, cx = Math.round(x), cy = Math.round(suelo - sal - 14 - pu * 2.4 - (an ? Math.abs(Math.sin(f * Math.PI)) * 2 : Math.sin(t * 2.6) > 0.4 ? 0 : -0.8));
+  if (o.orb !== false) orbitas(cx, cy, t, false);
+  for (const q of [0, 1]) { let dx = 0, sube = 0; if (an) { const u = (((f + q) / 2) % 1 + 1) % 1; if (u < 0.5) { dx = lerp(-zan / 2, zan / 2, suave(u * 2)); sube = Math.sin(u * 6.2832) * 6.5; } else dx = lerp(zan / 2, -zan / 2, u * 2 - 1); } else if (sal > 1) { dx = q ? 1.5 : -1.5; sube = q ? 1 : 0; }
+    const px = cx - 1 + (q ? 3 : -3) + dx * (o.mar ?? d), py = suelo - sal - sube, hx = cx - 1 + (q ? 2.6 : -2.6), hy = cy + 5, ta = pu * 2 + (sube > 1 ? 1 : 0);
+    tira([[hx, hy], [(hx + px) / 2 + d * (0.8 + sube * 0.55), (hy + py - 4) / 2 - sube * 0.25], [px - d * 0.8, py - 4 - ta * 0.6]], CREMA); tira([[px - d * 1.4, py - 2 - ta], [px + d * 2.6, py - 2 + (sube > 1 ? 1 : 0)]], ZAPA); }
+  const mano = (m, k) => { const hx = cx - 1 + k * d * 6.2, hy = cy + 3, X = cx + d * m[0], Y = cy + m[1]; tira([[hx, hy], [(hx + X) / 2 + k * d * 1.4, (hy + Y) / 2 + 1.6], [X - 0.5, Y - 0.5]], CREMA); for (let b = -3; b <= 3; b++) for (let q = -3; q <= 3; q++) { const r = Math.hypot(q, b); if (r < 3.1) R.pset(Math.round(X) + q, Math.round(Y) + b, r > 2.05 ? KA : NUC[3] && b > 1 ? hex('#d0d8ec') : C.blanco); } return [Math.round(X), Math.round(Y)]; };
+  const m1 = mano(o.m1 ?? [-8, 4], -1);
+  for (let j = -8; j <= 8; j++) for (let i = -8; i <= 8; i++) { const r = Math.hypot(i + 0.5, j + 0.5); if (r < RN + 0.6) R.pset(cx + i, cy + j, r > RN - 0.4 ? KA : Math.hypot(i + 2.2, j + 2.2) > RN + 0.3 ? NUC[0] : i + j < -7 ? NUC[2] : NUC[1]); } R.pset(cx - 4, cy - 4, C.blanco); R.pset(cx - 3, cy - 5, C.blanco);
+  const e = cx + (d > 0 ? 1 : -1), cara = o.cara ?? 'normal', ab = cara === 'sorpresa', pa = !ab && (t * 0.37) % 1 < 0.05;
+  for (const [q, i] of [[0, -4], [1, 1]]) if (pa || (cara === 'guino' && q === (d > 0 ? 1 : 0))) R.rect(e + i, cy - 1, e + i + 2 - (q ^ (d < 0)), cy - 1, KA); else if (ab) { R.rect(e + i - (q ? 0 : 1), cy - 3, e + i + (q ? 2 : 1), cy, KA); R.pset(e + i, cy - 3, C.blanco); R.pset(e + i + (q ? 1 : -1), cy - 2, C.blanco); } else R.rect(e + i, cy - 2, e + i + 1, cy, KA);
+  if (ab) { R.rect(e - 2, cy + 2, e, cy + 4, KA); R.pset(e - 1, cy + 4, hex('#c03048')); } else if (cara === 'normal') R.rect(e - 2, cy + 3, e, cy + 3, KA); else { R.rect(e - 3, cy + 3, e + 1, cy + 3, KA); R.pset(e - 4, cy + 2, KA); R.pset(e + 2, cy + 2, KA); }
+  const m2 = mano(o.m2 ?? [8, 4], 1); if (o.orb !== false) orbitas(cx, cy, t, true);
+  return { mano: m2, mano1: m1, centro: [cx, cy] };
+};
+// medir-planos --orden sigue a este Atom igual que a AT.atom (en la producción no hace nada)
+const apunta = (x, suelo, f) => { const A = globalThis.__actores?.pixeles && R.buf === R.PANT ? globalThis.__actores : null, antes = A && R.buf.slice(), g = f(); if (A) A.push({ atom: true, x: Math.round(x - 7), suelo: Math.round(suelo), yH: Math.round(g.centro[1] - 8), s: 1.35, px: A.pixeles(antes, R.buf) }); return g; };
+// la zancada de puntitas: n pasos entre p y q, cada uno con su espera en el aire → { fase, u } (u 0–1, lo andado)
+const puntitas = (t, p, q, n) => { const v = clamp((t - p) / (q - p)) * n, k = Math.min(n - 1, Math.floor(v)), w = suave((v - k) * 1.25 - 0.1), fa = k + w; return { fase: v > 0 && v < n ? fa : null, u: fa / n }; };
+
+// ── 3 ── el sueño de Atom: los reyes dormidos y la cola
+const SALE = a(16.55), VUELVE = a(18.3), TOCA = a(17.62), BRINCA = a(17.94);
+// la sala a oscuras, menos lo que alcanza la lámpara (lx, ly, radio r), de la columna x0 a la x1; siempre antes de pintar a Atom
+const penumbra = (lx, ly, r, x0, x1) => { const B = R.buf, N = hex('#080b1c'); for (let y = 0; y < 180; y++) for (let x = x0; x <= x1; x++) { const L = clamp(1.3 - Math.hypot((x - lx) * 0.86, (y - ly) * 1.12) / r + (by(x, y) - 0.5) * 0.18), i = y * 320 + x, k = suave(L); let c = B[i]; if (k < 1) c = mz(c, N, 0.66 * (1 - k)); if (k > 0.1) { const g = (k - 0.1) * 0.5; c = (0xff000000 | (Math.min(255, Math.round(((c >> 16) & 255) * (1 - g * 0.34))) << 16) | (Math.min(255, Math.round(((c >> 8) & 255) * (1 + g * 0.24))) << 8) | Math.min(255, Math.round((c & 255) * (1 + g * 0.8)))) >>> 0; } B[i] = c; } };
+const p3 = (t) => {
+  // la cola: sale, se cimbrea, le da tres toques en la espalda y se esconde
+  const toques = t > TOCA - 0.2 && t < BRINCA + 0.1 ? Math.sin((t - TOCA) * 15) * 0.11 : 0, cola = 1 - suave(tramo(t, SALE, SALE + 0.8)) + suave(tramo(t, VUELVE, VUELVE + 1.0)) + toques, O = { encuadre: 'reyes', camara: 'general', cola };
+  T.debajo(R, t, O);
+  const w = puntitas(t, P3 - 0.2, a(15.55), 6), sube = suave(tramo(t, a(14.95), a(15.45))), gira = t > BRINCA + 0.12, d = gira ? 1 : -1, sal = bote(t, BRINCA, 0.4, 10), tapa = suave(tramo(t, a(18.3), a(18.5))), atras = puntitas(t, a(18.75), a(19.35), 2);
+  // cada toque lo empuja un poco y él aparta lo que sea con la mano de atrás, sin mirar; antes, pasea la luz de un rey a otro
+  const pica = t > TOCA - 0.2 && t < BRINCA, em = pica ? Math.max(0, -Math.sin((t - TOCA) * 15)) * 2 : 0, pasea = Math.sin((t - a(15.45)) * 3.6) * 4 * suave(tramo(t, a(15.45), a(15.8))) * (1 - suave(tramo(t, a(16.9), a(17.2))));
+  const x = 235 - 45 * w.u - 8 * atras.u - em, tie = gira && t < a(18.8) ? Math.round(Math.sin(t * 42) * 0.7) : 0, m2 = [lerp(10, 11, sube) + pasea, lerp(-9, -13, sube) + (gira ? 2 : 0) + tie], cyL = 164 - sal - 17, lx = x + d * m2[0] + 3, ly = cyL + m2[1] - 12;
+  // la luz crece cuando la levanta, y late
+  const r = lerp(66, 124, sube) + Math.sin(t * 9) * 1.4 + Math.sin(t * 23) * 0.8; penumbra(lx, ly, r, 0, 249); luz(Math.round(lx), Math.round(ly), 17, t, 0.55);
+  T.debajoDelante(R, t, O); penumbra(lx, ly, r * 0.8, 250, 319);
+  sombra(x, 164, 9, sal, 0.5);
+  const g = apunta(x, 164, () => atomo(x, 164, t, { dir: d, mar: atras.fase != null ? -1 : d, fase: w.fase ?? atras.fase, punta: gira && atras.fase == null ? 0.3 : 1, salto: sal, cara: t > BRINCA ? 'sorpresa' : t > a(14.95) && t < a(15.95) ? 'sorpresa' : 'sonrisa', m1: gira ? [lerp(-8, 1, tapa), lerp(-6, 4, tapa)] : pica ? [-11, 2 + Math.sin((t - TOCA) * 15) * 4] : [-9, -1 + Math.sin((w.fase ?? 0) * 3.14) * 2], m2 }));
+  // la mano de atrás, en la boca, por delante de la cara
+  if (tapa > 0.5) { const [cx, cy] = g.centro; tira([[cx - 6, cy + 3], [cx - 5, cy + 7], [cx - 1, cy + 4]], CREMA); for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const q = Math.hypot(i, j); if (q < 3.3) R.pset(cx + 1 + i, cy + 4 + j, q > 2.3 ? KA : j > 1 ? hex('#d0d8ec') : C.blanco); } }
+  lamparita(g.mano[0] + (d < 0 ? -1 : 1), g.mano[1] - 3, t); polvo(x, 164, t, BRINCA + 0.4, 8, 3, 0.7, ['#8a9ac0', '#5a6a90']);
+  T.sueno_(R, t, 1);
+};
+
+// ── 4 ── el rollo: lo de arriba, a tinta; lo de abajo, con puntos y tachado
+// la mano sola con su caña, en un búfer, para que lleve su sombra en el papiro: (x, y) la punta de la caña; al, lo que la levanta
+const MANGA = '#d8743a', escribe = (x, y, t, al, mueve) => {
+  const L = capaN(4), prev = R.usar(L), mv = mueve ? Math.sin(t * 14) * 0.7 : 0, CA = ['#6a4a28', '#c89a58', '#f0d8a0'].map((q) => hex(q)); x = Math.round(x); y = Math.round(y - al);
+  for (let q = 0; q < 28; q++) { const X = x + q * 0.72 + mv * q / 28, Y = y - q * 0.78; R.pset(X - 1, Y, q < 3 ? VAC : K); R.pset(X, Y, q < 4 ? hex('#33201a') : CA[q % 7 === 6 ? 0 : 2]); R.pset(X + 1, Y, q < 3 ? hex('#33201a') : CA[1]); R.pset(X + 2, Y, K); } for (let i = 0; i < 3; i++) R.pset(x + 28 * 0.72 + mv + i - 1, y - 22, K);
+  T.mano(R, x + 12, y - 9, -1, MANGA, { sinManga: true }); for (let j = -10; j <= -7; j++) R.pset(x + 16, y + j, K); R.usar(prev);
+  for (let j = Math.max(0, y - 30); j <= Math.min(172, y + 6); j++) for (let i = Math.max(0, x - 4); i <= Math.min(312, x + 30); i++) if (L[j * 320 + i] !== VAC) mezcla(i + 3 + al * 0.6, j + 5 + al, hex('#5a3418'), 0.42);
+  vuelca(L, x - 4, y - 30, x + 30, y + 6);
+};
+const p4 = (t) => {
+  const fin = suave(tramo(t, a(24.62), a(25.0))), g = T.inserto(R, t, { encuadre: 'rollo', dibuja: tramo(t, P4 - 0.2, a(22.35)), tacha: 0.68 * tramo(t, a(22.6), a(23.95)) + 0.32 * tramo(t, a(24.02), a(24.6)), pluma: false }), [x, y] = g.punta;
+  // entre el dibujo y los puntos, y al acabar la raya roja, levanta la caña
+  escribe(x + fin * 16, y + fin * 8, t, Math.sin(tramo(t, a(22.36), a(22.6)) * Math.PI) * 4 + fin * 6, t < a(22.35) || (t > a(22.6) && t < a(24.6)));
+};
+
+// ── 5 ── gag 2: Atom de puntitas, las dos lanzas a la vez
+const BAJA = a(26.96), HUYE = a(27.85), SUBE = a(28.72), OTRA = a(28.95);
+// una lanza a contraluz desde la mano (x, y), girada an radianes hacia di: asta de dos píxeles con el filo de sol, hoja de bronce y cinta
+const lanzaL = (x, y, an, di, cin, t) => { const ux = Math.sin(an) * di, uy = -Math.cos(an), pon = (q, w, c) => R.pset(Math.round(x + ux * q - uy * w * di), Math.round(y + uy * q + ux * w * di), c), BR = hex('#ffc860'), BO = hex('#c8702a');
+  for (let q = -7; q < 31; q += 0.5) { pon(q, 1.4, K); pon(q, -1.4, K); pon(q, 0, q % 8 < 1 ? C.maderaS : C.maderaL); pon(q, 0.6, C.madera); }
+  for (let q = 0; q < 6; q++) for (const w of [0, 1]) R.pset(Math.round(x + ux * 29 - di * q * 0.9), Math.round(y + uy * 29 + q * 0.7 + w + Math.sin(t * 6 - q) * 0.7), hex(cin));
+  for (let q = 31; q <= 40; q += 0.5) { const w = q < 33 ? 1 + (q - 31) * 0.8 : (40 - q) * 0.38; for (let v = -w - 1.2; v <= w + 1.2; v += 0.5) pon(q, v, Math.abs(v) > w ? K : v < 0 ? BR : BO); } };
+// Atom a contraluz: las órbitas de una línea, el cuerpo en penumbra (el núcleo, menos: es quien brilla) y un filo de sol de un píxel por fuera
+const contraluz = (x, y, t, o) => {
+  const L = capaN(3), prev = R.usar(L), g = atomo(x, y, t, { ...o, orb: false }); R.usar(prev); const [cx, cy] = g.centro, V = (i, j) => L[j * 320 + i] === VAC, FI = hex('#fff0b8'), q0 = { col: C.hondo2, el: C.lapis };
+  orbitas(cx, cy, t, false, q0);
+  for (let j = Math.max(1, cy - 24); j < Math.min(179, y + 4); j++) for (let i = cx - 24; i < cx + 24; i++) if (V(i, j)) { if (!V(i - 1, j) || !V(i + 1, j) || !V(i, j - 1) || !V(i, j + 1)) R.pset(i, j, FI); } else R.pset(i, j, mz(L[j * 320 + i], C.hondo1, Math.hypot(i - cx + 0.5, j - cy + 0.5) < RN ? 0.1 : 0.42));
+  orbitas(cx, cy, t, true, q0);
+  return g;
+};
+const p5 = (t) => {
+  const O = { encuadre: 'paso', camara: 'cerca' }, g = T.escalera(R, t, O); const capa = capaN(2);
+  // Atom: asoma los ojos por el borde del patio, sube, da tres pasos de puntitas, las lanzas, el susto, y para atrás; y vuelve a asomar
+  const aso = suave(tramo(t, P5 - 0.1, a(25.3))), arr = suave(tramo(t, a(25.7), a(25.98))), pa = puntitas(t, a(26.02), a(26.9), 3), vu = puntitas(t, HUYE, a(28.35), 3), cae = suave(tramo(t, a(28.35), a(28.6))), otra = suave(tramo(t, OTRA, OTRA + 0.16)) - suave(tramo(t, a(29.32), a(29.4)));
+  const x = t > SUBE ? 150 : 169 - 12 * pa.u + 11 * vu.u, ya = 126 - 19 * aso - 15 * arr + 3 * pa.u - 3 * vu.u + 32 * cae - 17 * otra, dentro = arr < 1 || cae > 0;
+  const susto = t > BAJA && t < HUYE, sal = bote(t, BAJA + 0.02, 0.36, 8) + bote(t, a(25.7), 0.3, 4), mira = susto ? (t < a(27.4) ? 1 : t < a(27.62) ? -1 : 1) : t < a(25.5) ? -1 : t < a(25.7) ? 1 : t > OTRA ? (t < OTRA + 0.18 ? -1 : 1) : -1;
+  // las dos lanzas, con el mismo ángulo: se echan una pizca atrás, caen de golpe, rebotan y vuelven a su sitio; al final, un meneo de aviso
+  const baja = tramo(t, BAJA - 0.13, BAJA) ** 2 - suave(tramo(t, SUBE, SUBE + 0.2)), avisa = suave(tramo(t, a(29.2), a(29.28))) - suave(tramo(t, a(29.44), a(29.6)));
+  const ang = lerp(0.03, 1.8, baja) - 0.1 * suave(tramo(t, BAJA - 0.32, BAJA - 0.16)) * (t < BAJA - 0.13 ? 1 : 0) + 0.42 * avisa - (t > BAJA && t < BAJA + 0.45 ? Math.abs(Math.sin((t - BAJA) * 21)) * 0.16 * (1 - (t - BAJA) / 0.45) : 0);
+  const patas = Math.sin((pa.fase ?? vu.fase ?? 0) * 3.14) * 2;
+  const pinta = () => {
+    if (dentro) R.recorte([120, 20, 199, 92]);
+    apunta(x, ya, () => contraluz(x, ya, t, { dir: mira, mar: vu.fase != null ? 1 : -1, fase: pa.fase ?? vu.fase, zan: 5, punta: susto && sal < 1 ? 0.2 : 1, salto: sal, cara: susto ? 'sorpresa' : t >= HUYE ? 'normal' : pa.fase != null ? 'guino' : 'normal', m1: susto ? [-10, -8] : [-9, -3 - patas], m2: susto ? [10, -8] : [9, -3 + patas] }));
+    R.recorte(null);
+  };
+  const guardias = () => { const hy = Math.round(lerp(82, 84, clamp(baja))), uno = (def, x, dir, cin) => { const m = T.a_contraluz(R, def, x, 91, t, { dir, sostiene: [dir > 0 ? x + 18 : x - 4, hy], sinObjeto: true, quieto: true }); for (let i = 5; i <= 12; i++) R.pset(dir > 0 ? x + i : x + 14 - i, m.cabeza[1] + 3, mz(hex(cin), C.hondo1, i === 12 ? 0 : 0.3)); return m; };
+    const m1 = uno(EL.guardia1LB, 121, 1, '#4a8af0'), m2 = uno(EL.guardia2LB, 184, -1, '#f04a4a'); lanzaL(m1.mano[0], m1.mano[1], ang, 1, '#3a6ad0', t); lanzaL(m2.mano[0], m2.mano[1], ang, -1, '#d83a3a', t); };
+  // las sombras: lo mismo que tapa la luz, estirado peldaños abajo
+  const prev = R.usar(capa); pinta(); guardias(); R.usar(prev);
+  for (let y = 98; y < 176; y++) { const d = (y - 92) / 84, sy = Math.round(91 - d * 38), es = 1 + d * 1.35; for (let x = 60; x < 290; x++) { const sx = Math.round(160 + (x - 160 - d * 30) / es); if (sx > 118 && sx < 204 && sy > 20 && capa[sy * 320 + sx] !== VAC) mezcla(x, y, C.hondo0, 0.62 - d * 0.22); } }
+  sombra(136 - 7, 92, 8); sombra(191, 92, 8);
+  if (!dentro) sombra(x, ya, 9, sal, 0.55); pinta(); guardias();
+  if (t > BAJA) { polvo(160, 95, t, BAJA + 0.36, 9, 1, 0.8); destello(160, 90, t, BAJA - 0.03, 7); }
+  T.escaleraDelante(R, t, O);
+};
+
+// ── 6 ── el muelle: se esconden uno detrás del otro
+const p6 = (t) => {
+  const O = { encuadre: 'orilla', camara: 'general', ojos: 0.42 * suave(tramo(t, b(30.45), b(30.95))) + 0.58 * suave(tramo(t, b(32.35), b(33.0))), mira: lerp(-0.7, 0.9, suave(tramo(t, b(31.0), b(31.5)))) };
+  T.lago(R, t, O);
+  // van saltando el uno por detrás del otro, siempre lejos del agua: [instante, quién, desde, hasta]
+  const J = [[b(31.15), 0, 178, 214], [b(31.95), 1, 196, 232], [b(32.75), 0, 214, 243]], pos = [178, 196], mov = [0, 0], est = [0, 0];
+  for (const [t0, q, x0, x1] of J) { const u = tramo(t, t0, t0 + 0.45); if (t >= t0) { pos[q] = lerp(x0, x1, suave(u)); mov[q] = u < 1 ? 1 : 0; est[q] = u < 1 ? bote(t, t0, 0.45, 5) : 0; } }
+  const ve = t > b(30.75), tiem = t > b(33.2) ? Math.round(Math.sin(t * 40) * 0.6) : 0, D = [EL.griego2LB, EL.griego1LB], or = mov[0] ? [1, 0] : [0, 1];
+  for (const q of or) act(D[q], pos[q] + tiem * (q ? 1 : -1), mov[q] ? 139 : 134, t, { dir: mov[q] ? 1 : -1, anda: !!mov[q], salto: est[q], sorpresa: ve, dedo: !ve && q === 0 && t > b(29.95), habla: hab(t, b(29.75), b(30.7)) && q === 0, sonrisa: !ve });
+  T.lagoDelante(R, t, O);
+};
+
+// ── 7 ── Sobek al amanecer
+const FL = [b(36.0), b(36.62)];
+const p7 = (t) => {
+  const O = { encuadre: 'santuario', camara: 'general', flores: 0.5 * tramo(t, FL[0], FL[0] + 0.3) + 0.5 * tramo(t, FL[1], FL[1] + 0.3) }, g = T.lago(R, t, O);
+  // los fieles: los dos sacerdotes alzan los brazos y se arrodillan; los dos turistas se miran y copian, tarde; y al final, todos a la vez, la cabeza
+  const re = suave(tramo(t, b(38.45), b(38.8))), nt = suave(tramo(t, b(39.15), b(39.4))), v = tramo(t, P7, b(36.2)), w = tramo(t, P7, b(37.3)), al = t > b(37.5) && re === 0, duda = t > b(38.6) && nt === 0;
+  const rev = suave(tramo(t, b(38.8), b(38.95))) - suave(tramo(t, b(39.15), b(39.3))) + suave(tramo(t, b(39.55), b(39.75)));
+  postra(EL.sacerdote2LB, lerp(-14, 24, v), 170, t, re, { dir: 1, anda: v < 1, brazos: al, rev }); postra(EL.sacerdote1LB, lerp(34, 80, v), 174, t, re, { dir: 1, anda: v < 1, brazos: al, rev });
+  postra(EL.griego2LB, lerp(330, 236, w), 171, t, nt, { dir: duda ? 1 : -1, anda: w < 1, sorpresa: duda, rev }); postra(EL.griego1LB, lerp(354, 258, w), 176, t, nt, { dir: -1, anda: w < 1, sorpresa: duda, rev });
+  // los niños: se empinan, dejan los lotos y se arrodillan
+  [[EL.ninoLB, g.ninos[0], 1, FL[0]], [EL.ninaLB, g.ninos[1], -1, FL[1]]].forEach(([def, x, dir, f], q) => { const sal = bote(t, f - 0.22, 0.44, 9), dada = t > f; postra(def, x, 150, t + q * 0.4, re, { dir, salto: sal, rev, sonrisa: true, sinObjeto: dada, brazos: dada && t < f + 0.7 }); });
+  for (const [q, f] of FL.entries()) destello(g.garras[q][0], g.garras[q][1] - 4, t, f + 0.1, 5);
+};
+
+// ── 8 ── el cocodrilo manso
+// el abanico: una hoja de palma con su mango desde la mano (x, y), girada an radianes
+const hoja = (x, y, an) => { const ux = Math.sin(an), uy = -Math.cos(an); for (let q = -4; q < 12; q++) for (const w of [-1, 0, 1]) R.pset(Math.round(x + ux * q - uy * w), Math.round(y + uy * q + ux * w), w ? K : hex('#b88050')); const cx = x + ux * 22, cy = y + uy * 22; for (let j = -14; j <= 14; j++) for (let i = -14; i <= 14; i++) { const p = i * ux + j * uy, q = -i * uy + j * ux, r = 11.5 * Math.sqrt(clamp(1 - (q / 9.5) ** 2)); if (Math.abs(q) > 9.5 || Math.abs(p) > r) continue; const e = Math.abs(q) > 8.4 || Math.abs(p) > r - 1.1, an2 = Math.atan2(q, p + 13), ner = Math.abs(((an2 * 9) % 1 + 1) % 1 - 0.5) < 0.17; R.pset(Math.round(cx + i), Math.round(cy + j), e ? hex('#1c4a2a') : ner ? hex('#2c6a38') : q < 0 ? hex('#a0d060') : hex('#6aa84a')); } };
+const p8 = (t) => {
+  const baja = suave(tramo(t, b(41.25), b(41.8))) - suave(tramo(t, b(42.65), b(43.1))), mimo = t > b(41.6) && t < b(42.7), O = { encuadre: 'cocodrilo', camara: 'general', croco: { ojo: t < b(41.5) ? 1 : mimo ? 0.3 : 0.75, alza: 1 - 0.66 * baja, cola: 0.7, cabecea: mimo ? Math.sin(t * 5) * 0.03 : 0 } }, g = T.lago(R, t, O), c = g.croco;
+  // Atom, detrás de la cola, con la hoja de palma
+  const vai = Math.sin(t * 4.2), [ax, ay] = g.atom, m = T.AT.atom(R, ax, ay, t, { pose: 'sostiene', dir: 1, cara: 'sonrisa' }); hoja(m.mano[0], m.mano[1], 0.55 + vai * 0.38);
+  // el sacerdote, que le lima la uña con mucho cuidado; la niña, que le rasca el morro
+  const li = Math.sin(t * 13) * 2, [sx, sy, sd] = [...g.sacerdote, -1], h = act(EL.sacerdote1LB, sx, sy, t, { dir: sd, sostiene: [c.garra[0] + 3 + li, c.garra[1] - 3], sonrisa: true, habla: hab(t, b(42.9), b(44.4)) });
+  R.linea(h.mano[0], h.mano[1] - 1, h.mano[0] - 7, h.mano[1] + 1, K); R.linea(h.mano[0], h.mano[1], h.mano[0] - 7, h.mano[1] + 2, hex('#d8dce8')); R.linea(h.mano[0], h.mano[1] + 1, h.mano[0] - 7, h.mano[1] + 3, K);
+  const w = tramo(t, P8, b(41.3)), toca = baja > 0.5, gu = t > b(43.0); act(EL.ninaLB, lerp(300, 234, w), lerp(172, 152, clamp((w - 0.25) / 0.75)), t, { dir: -1, anda: w < 1, sinObjeto: w === 1, sonrisa: true, sorpresa: gu && t < b(43.9), brazos: gu && t < b(43.9), sostiene: toca ? [c.quijada[0] + 2, c.quijada[1] + 5 + Math.round(Math.sin(t * 10) * 1.2)] : false });
+  destello(c.arete[0], c.arete[1], t, b(43.4), 9); destello(c.arete[0] + 6, c.arete[1] - 7, t, b(43.75), 6); destello(c.pulsera[0], c.pulsera[1], t, b(44.5), 9); destello(c.pulsera2[0], c.pulsera2[1], t, b(44.85), 7); destello(c.pulsera[0] - 3, c.pulsera[1] - 6, t, b(45.9), 6);
+  T.lagoDelante(R, t, O);
+};
+
+// ── 9 ── la tumbita
+const DEJA = b(47.95);
+const p9 = (t) => {
+  const u = suave(tramo(t, DEJA - 0.05, DEJA + 0.2)), O = { encuadre: 'tumba', camara: 'general', lampara: u }, g = T.lago(R, t, O);
+  const v = tramo(t, P9, b(47.45)), re = suave(tramo(t, b(48.75), b(49.15))), at = suave(tramo(t, b(48.25), b(48.65))), x = lerp(106, 146, v) - at * 10, xn = lerp(70, 102, v), rev = suave(tramo(t, b(49.1), b(49.35)));
+  if (u === 0) luz(Math.round(x) + 20, 146, 22, t, 0.5);
+  const m = postra(EL.sacerdote1LB, x, 164, t, re, { dir: 1, anda: v < 1 || (at > 0 && at < 1), rev, triste: re > 0, sostiene: u < 1 ? [x + 22, lerp(150, 156, tramo(t, b(47.5), DEJA))] : false });
+  if (u === 0) lamparita(lerp(m.mano[0] + 3, g.lampara[0], tramo(t, b(47.5), DEJA)), lerp(m.mano[1] - 1, g.lampara[1], tramo(t, b(47.5), DEJA)), t);
+  // la niña deja su ramo en el suelo, delante de ella, y se arrodilla con él
+  const fl = t > b(48.2), mn = postra(EL.ninaLB, xn, 172, t, re, { dir: 1, anda: v < 1, rev, sinObjeto: fl, sostiene: t > b(47.9) && t < b(48.5) ? [xn + 20, 168] : false }).mano; if (t > b(47.9) && !fl) T.c_ofrenda(R, 'flores', mn[0] + 2, mn[1] + 2); if (fl) T.c_ofrenda(R, 'flores', Math.round(xn) + 21, 173);
+};
+// la lamparita de barro encendida, con su base en (x, y)
+const lamparita = (x, y, t) => { x = Math.round(x); y = Math.round(y); ['..kkkkkkk...', '.kOOooooookk', 'kOOoooooooOk', '.kOooooorkk.', '..kkkkkkk...'].forEach((f, j) => { for (let i = 0; i < 12; i++) { const c = { k: hex('#4a2414'), O: hex('#f0a872'), o: hex('#c07040'), r: hex('#8e4a28') }[f[i]]; if (c) R.pset(x - 7 + i, y - 5 + j, c); } }); for (let j = 0; j < 9; j++) { const w = j < 3 ? 1 + j * 0.4 : 2 * (1 - (j - 3) / 6), d = Math.sin(t * 11 + j * 0.7) * j * 0.12; for (let i = -Math.round(w); i <= w; i++) R.pset(Math.round(x + 4 + i + d), y - 6 - j, j < 2 ? hex('#ff8a2a') : Math.abs(i) < 1 ? hex('#fff0a8') : hex('#ffb648')); } };
+
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9]], {
+  año: (t) => (t >= P3 && t < P4 ? null : -450),
+  efectos: [[0.3, 'pasos'], [a(1.12), 'pop'], [a(1.75), 'lapiz'], [TOQUES[0][0], 'golpecito'], [TOQUES[2][0], 'golpecito'], [a(5.75), 'golpecito'],
+    [P2 + 0.15, 'pasos'], [JUNTA, 'pasos'], [PLANTA, 'toc'], [a(10.05), 'boing'], [GOLPES[1], 'toc'], [GOLPES[2], 'toc'],
+    [P3 + 0.4, 'pasos'], [SALE, 'whoosh'], [BRINCA, 'boing'], [P4 + 0.3, 'lapiz'], [a(22.6), 'tic'], [a(24.05), 'lapiz'],
+    [a(26.3), 'tic'], [a(26.6), 'tic'], [BAJA, 'cerrojo'], [HUYE + 0.1, 'pasos'], [SUBE + 0.18, 'toc'],
+    [b(30.5), 'burbujas'], [b(31.15), 'boing'], [b(32.4), 'chof'], [b(32.75), 'pasos'], [P7 + 0.1, 'pajaros'], [FL[0], 'pop'], [FL[1], 'pop'], [b(38.5), 'palmada'],
+    [P8 + 0.5, 'lapiz'], [b(41.7), 'golpecito'], [b(43.4), 'brillo'], [b(44.5), 'brillo'], [P9 + 0.1, 'pasos'], [DEJA + 0.05, 'toc'], [b(48.9), 'campana']],
+});
+</script>
+</body>
+</html>

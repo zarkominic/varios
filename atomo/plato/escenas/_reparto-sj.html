@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reparto · ep54</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// _REPARTO-SJ · hoja estática del reparto del episodio 54 (el galeón San José), a escala 1, sobre fondo neutro: una fila
+// por época (el mando de 1708 y los ingleses; los marineros y la gente del puerto; Portobelo y 1981–2007; 2007–2015;
+// 2015–2026).
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_SJ as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { hex } from '/atomo/plato/kits/pixel-retro.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const FILAS = [
+  ['santillanSJ', 'xijonSJ', 'pedroXijonSJ', 'viudaXijonSJ', 'capitanSJ', 'capitan2SJ', 'wagerSJ', 'oficialInglesSJ', 'marineroInglesSJ', 'marineroIngles2SJ', 'vigiaSJ'],
+  ['marineroSJ', 'marinero2SJ', 'marinero3SJ', 'naufragoSJ', 'naufrago2SJ', 'carpinteroSJ', 'calafateSJ', 'estibadorSJ', 'estibador2SJ', 'gaditanaSJ', 'vendedoraSJ'],
+  ['mercaderLimaSJ', 'mercaderLima2SJ', 'cargadorSJ', 'pesadorSJ', 'arrieroSJ', 'pilotoSubSJ', 'buscadorSJ', 'gruistaSJ', 'funcionarioSJ', 'empresarioSJ', 'duenoSJ'],
+  ['magistradoSJ', 'magistradaSJ', 'marinoSJ', 'marino2SJ', 'oficialArmadaSJ', 'oceanografoSJ', 'oceanografaSJ', 'tecnicoSJ', 'santosSJ', 'fotografoSJ', 'reporteraSJ'],
+  ['phillipsSJ', 'arqueologaSJ', 'arbitroSJ', 'arbitraSJ', 'arbitro3SJ', 'abogadoSJ', 'abogadaSJ', 'diplomaticoSJ', 'mallkuSJ', 'mamaTallaSJ', 'conservadoraSJ'],
+];
+const SUELOS = [34, 70, 106, 142, 178];
+window.__frame = async (t) => {
+  R.rect(0, 0, 319, 179, hex('#e8e4dc'));
+  FILAS.forEach((fila, f) => fila.forEach((k, i) => R.actor(EL[k], 12 + i * 28, SUELOS[f], 0, { quieto: true, parpadea: false })));
+  for (const y of SUELOS.slice(0, 4)) R.rect(0, y + 1, 319, y + 1, hex('#c8c0b0'));
+  R.presentar();
+};
+window.__listo = true;
+</script>
+</body>
+</html>

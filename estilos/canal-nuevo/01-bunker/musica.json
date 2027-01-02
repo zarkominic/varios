@@ -1,0 +1,35 @@
+{
+ "partes": [
+  {"desde": [0, 0], "banda": {"tono": "do", "modo": "dorico", "tempo": 84, "motivo": [0, 0, 0, 7, 5, 3, 2, 0], "sampleado": true, "biblioteca": "real", "paleta": {"solista": "clarinete", "punteo": "guitarra", "metal": "trompa", "madera": "fagot", "aire": "flauta", "color": "arpa"}}},
+  {"desde": [6, 0], "banda": {"tono": "sol", "modo": "dorico", "tempo": 92, "motivo": [0, 0, 0, 7, 5, 3, 2, 0], "sampleado": true, "biblioteca": "real", "paleta": {"solista": "oboe", "punteo": "guitarra", "metal": "trompa", "madera": "clarinete", "aire": "flauta", "color": "arpa"}}},
+  {"desde": [10, 0], "banda": {"tono": "do", "modo": "menor", "tempo": 78, "motivo": [0, 0, 0, 7, 5, 3, 2, 0], "sampleado": true, "biblioteca": "real", "paleta": {"solista": "viola", "punteo": "guitarra", "metal": "trompa", "madera": "fagot", "aire": "clarinete", "color": "arpa"}}},
+  {"desde": [15, 0], "banda": {"tono": "do", "modo": "mayor", "tempo": 88, "motivo": [0, 0, 0, 7, 5, 4, 2, 0], "sampleado": true, "biblioteca": "real", "paleta": {"solista": "clarinete", "punteo": "guitarra", "metal": "trompa", "madera": "oboe", "aire": "flauta", "color": "arpa"}}},
+  {"desde": [16, 5], "banda": {"tono": "do", "modo": "dorico", "tempo": 84, "motivo": [0, 0, 0, 7, 5, 3, 2, 0], "sampleado": true, "biblioteca": "real", "paleta": {"solista": "clarinete", "punteo": "guitarra", "metal": "trompa", "madera": "fagot", "aire": "flauta", "color": "arpa"}}}
+ ],
+ "animos": {
+  "0": ["suspense"],
+  "1": ["curiosidad", "intriga", "calma", "suspense", "intriga", "curiosidad", "curiosidad"],
+  "2": ["curiosidad", "curiosidad", "ternura", "calma", "calma", "suspense"],
+  "3": ["intriga", "suspense", "curiosidad", "intriga", "calma", "suspense"],
+  "4": ["suspense", "curiosidad", "misterio", "curiosidad", "asombro", "misterio"],
+  "5": ["intriga", "intriga", "curiosidad", "aventura", "calma", "misterio"],
+  "6": ["aventura", "asombro", "aventura", "ternura", "suspense", "epico", "suspense"],
+  "7": ["curiosidad", "intriga", "misterio", "calma", "misterio", "suspense"],
+  "8": ["curiosidad", "ternura", "asombro", "curiosidad", "ternura", "misterio"],
+  "9": ["misterio", "curiosidad", "ternura", "suspense", "suspense", "misterio"],
+  "10": ["misterio", "intriga", "ternura", "calma", "epico"],
+  "11": ["curiosidad", "aventura", "intriga", "ternura", "suspense"],
+  "12": ["intriga", "suspense", "suspense", "aventura", "ternura"],
+  "13": ["calma", "curiosidad", "ternura", "suspense", "asombro"],
+  "14": ["misterio", "intriga", "aventura", "ternura", "calma"],
+  "15": ["ternura", "calma", "curiosidad", "ternura", "misterio", "curiosidad", "misterio"],
+  "16": ["aventura", "asombro", "epico", "ternura", "calma", "suspense"]
+ },
+ "callar": [
+  [2, 5, "En ese momento se apaga", 0.2, "esperando a que vuelva", 1.0],
+  [9, 5, "esperando los tres golpes", 0.4, "llega uno", 2.5],
+  [12, 1, "Luego oyes algo parecido", 0.3, "encima", 1.5],
+  [14, 4, "Y en ese silencio", 0.6, "Te tocaba a ti", 1.2],
+  [16, 5, "Es Fermín el que levanta", 0.2, "espacio entre uno y otro", 1.5]
+ ]
+}

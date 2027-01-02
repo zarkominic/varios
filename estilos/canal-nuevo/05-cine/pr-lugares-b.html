@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><title>Cine: alrededor de la sala</title><style>@font-face{font-family:Cav;font-weight:700;src:url(../motor/vendor/caveat-latin-700-normal.woff2)}</style><canvas id="c"></canvas><script src="../motor/vendor/rough.js"></script><script src="../motor/motor.js"></script><script src="../motor/figuras.js"></script><script src="../motor/personajes.js"></script><script src="../motor/viejo-bunker.js"></script><script src="../motor/viejo-dia1.js"></script><script src="../motor/mundo.js"></script><script src="../motor/lugares.js"></script><script src="../motor/insertos.js"></script><script src="figuras.js"></script><script src="cine.js"></script><script src="lugares-a.js" onerror="0"></script><script src="lugares-b.js"></script>
+<script>
+// cd ../motor && HISTORIA=05-cine PAG=../05-cine/pr-lugares-b.html MS=1 node vista.mjs --ver <salida> x 3 7.24 100 201 …
+//   n = el caso n en t 1,3 s · n.24 = el caso n en t 2,4 s · 100+k = hoja k de nueve casos · 200+k = hoja k de cuatro
+const N0=[0,0,1920], B0=[-100,-56,2120];
+const Q={
+ // cabina5 0–15
+ cAncho:[()=>cabina5({hora:'verde'})], cAnda:[()=>cabina5({hora:'vela',anda:1})], cFun:[()=>cabina5({hora:'funcion'})], cVent:[()=>cabina5({cam:'ventana'})],
+ cTel:[()=>cabina5({cam:'telefono',hora:'vela'})], cProy:[()=>cabina5({cam:'proyector',hora:'vela',velas:[[1500,760,1]],anda:1})], cCable:[()=>cabina5({hora:'verde',cable:1,anda:1,verdeEn:[640,760,1]})], cTorre:[()=>cabina5({hora:'vela',torre:1,trampa:1,marta:1,dani:0})],
+ cProyM:[()=>cabina5({cam:'proyector',hora:'verde',dani:0,verdeEn:[900,600,1.2]})], cBorde:[()=>cabina5({hora:'funcion',dani:0}),B0], cSuena:[()=>cabina5({cam:'telefono',hora:'verde',suena:1})], cNegro:[()=>negro(()=>cabina5({hora:'negro',suena:1}),{foco:[800,600,900]})],
+ // taquilla5 12–19
+ tAncho:[()=>taquilla5({})], tOjo:[()=>taquilla5({cam:'ojo'})], tMas:[()=>taquilla5({cam:'mascando'})], tFun:[()=>taquilla5({hora:'funcion',persiana:0})],
+ tGasta:[()=>taquilla5({gasta:1,capsula:1,ab:1,fuera:2})], tBorde:[()=>taquilla5({suena:1,hora:'funcion',persiana:1}),B0], tOjoB:[()=>taquilla5({cam:'ojo',gasta:1,alma:0}),B0], tNegro:[()=>negro(()=>taquilla5({hora:'negro'}))],
+ // vestibulo5 20–31
+ vRan:[()=>vestibulo5({})], vGira:[()=>vestibulo5({giran:-1})], vFila:[()=>vestibulo5({fila:1})], vFun:[()=>vestibulo5({cam:'ancho'})],
+ vCris:[()=>vestibulo5({cam:'ancho',hora:'verde',negra:1,cristal:1,roto:.4})], vRoto:[()=>vestibulo5({cam:'ancho',hora:'vela',cristal:.6,roto:1})], vFar:[()=>vestibulo5({cam:'ancho',hora:'farola',roto:1,abiertas:1,sale:1})], vRanB:[()=>vestibulo5({n:4}),B0],
+ vAncB:[()=>vestibulo5({cam:'ancho'}),B0], vFarC:[()=>vestibulo5({cam:'ancho',hora:'farola',sale:1,abiertas:1}),[900,420,900]], vZoom:[()=>vestibulo5({giran:-.5}),[600,150,700]], vNegro:[()=>negro(()=>vestibulo5({cam:'ancho',cristal:1}))],
+ // acera5 32–43
+ aNegra:[()=>acera5({})], aJul:[()=>acera5({julian:.45})], aLint:[()=>acera5({linterna:1})], aFuera:[()=>acera5({cam:'fuera',julian:1})],
+ aLado:[()=>acera5({cam:'lado',julian:.55})], aLadoL:[()=>acera5({cam:'lado',linterna:.5})], aVuelve:[()=>acera5({vuelve:.6})], aTodo:[()=>acera5({vuelve:1,linterna:1})],
+ aFuNeg:[()=>acera5({cam:'fuera',negra:1,hora:'vela'})], aVecinos:[()=>acera5({cam:'fuera',hora:'farola',vecinos:1})], aBorde:[()=>acera5({hora:'funcion',negra:0}),B0], aLadoB:[()=>acera5({cam:'lado',linterna:1}),B0],
+ // emergencia5 44–51
+ eClav:[()=>emergencia5({clavada:1,cuaderno:1})], eAnda:[()=>emergencia5({teo:.15})], eQuita:[()=>emergencia5({teo:.46})], eSale:[()=>emergencia5({teo:.85})],
+ eVacio:[()=>emergencia5({teo:1})], eBarra:[()=>emergencia5({teo:.77})], eVerde:[()=>emergencia5({hora:'verde'}),B0], ePeli:[()=>peli(()=>emergencia5({teo:.62}))],
+ // lateral5 52–59
+ lTab:[()=>lateral5({tabla:.6})], lSalta:[()=>lateral5({tabla:.82,abre:.5})], lAbre:[()=>lateral5({tabla:1,abre:1})], lEmp:[()=>lateral5({altavoz:.4,empujan:1})],
+ lChoca:[()=>lateral5({altavoz:1,tabla:1,abre:1})], lVerde:[()=>lateral5({hora:'verde'}),B0], lEmpC:[()=>lateral5({altavoz:.8,empujan:1}),[1000,440,900]], lPeli:[()=>peli(()=>lateral5({tabla:1,abre:1}))],
+ // trastienda5 60–67
+ rAncho:[()=>trastienda5({})], rDisf:[()=>trastienda5({disfraz:1})], rPu:[()=>trastienda5({cam:'puertas',disfraz:1})], rSala:[()=>sala5({cam:'puertas',E:{barric:12,hora5:[11,50]}})],
+ rPu5:[()=>trastienda5({cam:'puertas',disfraz:.5})], rBeng:[()=>trastienda5({disfraz:1,barric:0,quitadas:12,abre:1,detras:'almacen',bengala:[900,820,1]})], rTela:[()=>trastienda5({hora:'funcion',tela:1}),B0], rAbre:[()=>trastienda5({cam:'puertas',disfraz:1,barric:0,quitadas:12,abre:1,detras:'negro'})],
+ // almacen5 68–75
+ kAncho:[()=>almacen5({bruno:1})], kSaco:[()=>almacen5({bruno:'saco',hora:'farola'})], kRin:[()=>almacen5({cam:'rincon'})], kSop:[()=>almacen5({cam:'rincon',sopla:1})],
+ kCer:[()=>almacen5({cam:'cerradura'})], kBor:[()=>almacen5({}),B0], kPeli:[()=>peli(()=>almacen5({cam:'rincon',sopla:.6}))], kNeg:[()=>negro(()=>almacen5({bruno:1}))],
+ // bano5 y casillero5 76–83
+ bEsp:[()=>bano5({})], bDes:[()=>bano5({desc:.5})], bPecho:[()=>bano5({desc:1})], bSin:[()=>bano5({dani:0}),B0],
+ jCer:[()=>casillero5({abre:.3})], jAb:[()=>casillero5({})], jLata:[()=>casillero5({lata:1})], jBor:[()=>casillero5({lata:.5}),B0],
+ // horas cruzadas, película y a oscuras 84–99
+ xTaVe:[()=>taquilla5({hora:'vela',gasta:.6})], xAlVe:[()=>almacen5({hora:'verde',bruno:1})], xLaFa:[()=>lateral5({hora:'farola',tabla:1})], xCaNe:[()=>cabina5({hora:'negro',anda:1})],
+ xCaNg:[()=>casillero5({hora:'negro'})], xBaFu:[()=>bano5({hora:'funcion',desc:1})], xEmFa:[()=>emergencia5({hora:'farola'})], xAcFu:[()=>acera5({hora:'verde',julian:.8})],
+ xNeAc:[()=>negro(()=>acera5({julian:.5}))], xNeTr:[()=>negro(()=>trastienda5({disfraz:1}))], xNeLa:[()=>negro(()=>lateral5({empujan:1,altavoz:.5}))], xNeRa:[()=>negro(()=>vestibulo5({}))],
+ xPeVe:[()=>peli(()=>vestibulo5({}))], xPeTr:[()=>peli(()=>trastienda5({cam:'puertas',disfraz:1,barric:5}))], xPeCa:[()=>peli(()=>casillero5({lata:1}))], xPeTa:[()=>peli(()=>taquilla5({cam:'ojo'}))],
+ // bordes que faltaban, a plena luz 100–111
+ zVent:[()=>cabina5({cam:'ventana',hora:'funcion'}),B0], zTel:[()=>cabina5({cam:'telefono',hora:'funcion'}),B0], zMas:[()=>taquilla5({cam:'mascando',hora:'funcion'}),B0], zFue:[()=>acera5({cam:'fuera',hora:'funcion'}),B0],
+ zVue:[()=>acera5({vuelve:1,hora:'funcion'}),B0], zEme:[()=>emergencia5({hora:'funcion'}),B0], zLat:[()=>lateral5({hora:'funcion'}),B0], zTra:[()=>trastienda5({hora:'funcion',disfraz:1}),B0],
+ zTraP:[()=>trastienda5({cam:'puertas',hora:'funcion'}),B0], zRin:[()=>almacen5({cam:'rincon',hora:'funcion'}),B0], zCer:[()=>almacen5({cam:'cerradura',hora:'funcion'}),B0], zBan:[()=>bano5({hora:'funcion'}),B0],
+//@CASOS
+};
+window.CASOS=Q; const uno=(q,t,x,y,w)=>{ tt=t; _id=0; const v=Q[q],c=v[1]??N0,e=LIENZO.width/1920; V=[c[0],c[1],c[2],c[2]*.5625]; const k=e*w/V[2]; C.save(); C.setTransform(1,0,0,1,0,0); C.beginPath(); C.rect(x*e,y*e,w*e,w*.5625*e); C.clip(); C.setTransform(k,0,0,k,x*e-V[0]*k,y*e-V[1]*k); C.fillStyle='#f0f'; C.fillRect(V[0],V[1],V[2],V[3]); C.save(); try{v[0]()}catch(er){ window.NEGRO=0; console.log('ERR',q,er.message,(er.stack??'').split('\n').slice(1,4).join('|')) } C.restore(); C.restore() };
+window.pinta1=n=>{ const L=Object.keys(Q); C.setTransform(1,0,0,1,0,0); C.globalAlpha=1; C.globalCompositeOperation='source-over'; C.fillStyle='#000'; C.fillRect(0,0,LIENZO.width,LIENZO.height); if(n>=100){ const m=n>=200?2:3,p=Math.floor(n%100)*m*m; for(let i=0;i<m*m&&p+i<L.length;i++){ const t0=performance.now(); uno(L[p+i],1.3,(i%m)*1920/m,Math.floor(i/m)*1080/m,1920/m); console.log(p+i,L[p+i],Math.round(performance.now()-t0),'ms') } } else { const i=Math.floor(n+1e-6),f=n-i; uno(L[i],1.2,0,0,1920); const t0=performance.now(); uno(L[i],f>.001?f*10:1.3,0,0,1920); console.log(i,L[i],Math.round(performance.now()-t0),'ms'); C.setTransform(LIENZO.width/1920,0,0,LIENZO.width/1920,0,0); V=[0,0,1920,1080]; grano(.12) } };
+document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{document.title='listo'});
+</script>

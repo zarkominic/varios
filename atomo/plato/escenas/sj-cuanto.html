@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cuánto oro hay de verdad · ep54</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// SJ-CUANTO (frase 27, «Remember the twenty billion? …»), 2026 → 1708, sin cartela. Cuatro planos:
+// 1. [0–4,7] tribunal 'arbitraje' cerca: el montón enorme del pliego del caballete (los veinte mil millones) se redondea y brilla
+//    en «twenty billion» (el abogado de la empresa lo señala, orgulloso) y en «Nobody» se desinfla como un globo y silba hasta
+//    quedarse en dos cofres de verdad; la abogada de Colombia entra con su carpeta abierta y vacía: «?» en «inventory».
+// 2. [4,7–9,6] estudio general: la historiadora Carla Rahn Phillips (gafas, traje sastre) entra con su libro grueso bajo el brazo
+//    («historian»), se para junto a la mesa («Phillips») y lo abre en «wrote a book»; Atom, luciérnaga, baja de la ventana y lee
+//    por encima de su hombro. En la pizarra, el galeón a tiza y el cofre con su «?».
+// 3. [9,6–15,9] portobelo 'feria' cerca, 1708: el pesador sube el COFRE GRANDE de los comerciantes al platillo derecho («nine to
+//    ten million»: «9-10»), la balanza cae de su lado y oscila; Atom entra con el COFRE CHICO del rey (la corona) en la cabeza y
+//    lo pone en el platillo izquierdo en «half a million» («0.5»): la balanza casi no se mueve; en «king's» se encoge de hombros.
+// 4. [15,9–20,2] portobelo 'aduana' cerca: en el alféizar, la fila de cofres de verdad abre las tapas y brilla («A fortune»);
+//    en «far less» se levanta detrás el contorno punteado del montón de la LEYENDA, enorme, y en «legend» se deshace en chispas;
+//    Atom, abajo, lo mira con la boca abierta y se queda pensando. Por la ventana, el San José junto al castillo.
+import * as T from '/atomo/plato/escenas/sj-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+const { E, R, M } = await T.preparar('sj-cuanto');
+const { tramo, lerp, hex } = R;
+const en = (k, f) => T.momento(M, k, f);
+const AT = T.AT;
+const K = hex('#1c1222');
+const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const bay = (x, y) => (B4[((y & 3) << 2) | (x & 3)] + 0.5) / 16;
+const hs = (x, y, k = 0) => { const s = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return s - Math.floor(s); };
+const rgb = (c) => [c & 255, (c >>> 8) & 255, (c >>> 16) & 255];
+const mezcla = (c1, c2, f) => { const p = rgb(c1), q = rgb(c2); return (0xff000000 | (Math.round(p[2] + (q[2] - p[2]) * f) << 16) | (Math.round(p[1] + (q[1] - p[1]) * f) << 8) | Math.round(p[0] + (q[0] - p[0]) * f)) >>> 0; };
+const osc = (x, y, f, c2 = K) => { x = Math.round(x); y = Math.round(y); if (x < 0 || x > 319 || y < 0 || y > 179) return; const c = R.pget(x, y); if (c) R.pset(x, y, mezcla(c, c2, f)); };
+const sombra = (x, suelo, w = 13, f = 0.42) => { const cx = Math.round(x) + 7, m = Math.floor(w / 2); for (let i = -m; i <= m; i++) { osc(cx + i, suelo, f); if (Math.abs(i) < m - 1) osc(cx + i, suelo + 1, f * 0.6); } };
+const actor = (def, x, suelo, t, o = {}) => { if (!o.sinSombra) sombra(x, suelo); return R.actor(def, Math.round(x), Math.round(suelo), t, o); };
+const parp = (t, v0 = 7) => Math.sin(t * v0) > 0;
+const suave = (u) => u * u * (3 - 2 * u);
+const entre = (t, a0, a1) => t >= a0 && t < a1;
+const voz = (t) => { try { return E.energia(t); } catch (e) { return 0; } };
+// un bocadillo pequeño con un símbolo dentro (sin letras): sale con un rebote
+const bocadillo = (x, y, u, dibuja) => {
+  if (u <= 0) return; const s = u < 1 ? 1 + Math.sin(u * Math.PI) * 0.25 : 1, w = Math.round(7 * s), h = Math.round(6 * s);
+  R.rect(x - w - 1, y - h - 1, x + w + 1, y + h + 1, K); R.rect(x - w, y - h, x + w, y + h, hex('#fbf6ea')); R.rect(x - w, y + h, x + w, y + h, hex('#d8cfb8'));
+  R.pset(x - w - 1, y - h - 1, 0); R.pset(x + w + 1, y - h - 1, 0); R.pset(x - w - 1, y + h + 1, 0); R.pset(x + w + 1, y + h + 1, 0);
+  R.poligono([[x - 2, y + h + 1], [x + 2, y + h + 1], [x, y + h + 4]], K); R.pset(x, y + h + 1, hex('#d8cfb8')); R.pset(x - 1, y + h + 1, hex('#d8cfb8')); R.pset(x + 1, y + h + 1, hex('#d8cfb8'));
+  if (u > 0.35) dibuja(x, y);
+};
+
+const a = (f) => en('acuerdas', f);
+const P2 = a(0.2214), P3 = a(0.4796), P4 = a(0.8117);
+const BILL = a(0.0401), NADIE = a(0.0959), INV = a(0.1486), SJ = a(0.1982);
+const HIST = a(0.2751), PHIL = a(0.3489), WROTE = a(0.4101), BOOK = a(0.4269);
+const NUEVE = a(0.4986), DIEZ = a(0.5344), HALF = a(0.6999), KINGS = a(0.7706);
+const FORT = a(0.8275), FAR = a(0.8939), LESS = a(0.9192), LEG = a(0.9677);
+
+// ── 1 · el globo de los veinte mil millones ───────────────────────────────────────────────────────────────────────────
+const p1 = (t) => {
+  const g = 0.2 * suave(tramo(t, 0.35, BILL + 0.5)) + 0.8 * suave(tramo(t, NADIE, SJ + 0.15));
+  T.tribunal(R, t, { encuadre: 'arbitraje', camara: 'cerca', carpetas: 0.85 });
+  T.c_monton(R, 214, 108, t, { globo: g, hoja: true, cofres: 2 });
+  papelera(14, 172, t);
+  // el silbido del aire que se escapa: rizos que salen por arriba mientras se desinfla
+  if (g > 0.22 && g < 0.95) for (let k = 0; k < 3; k++) { const u = ((t * 1.6 + k / 3) % 1), x = Math.round(214 + 10 + u * 22 + Math.sin(u * 9 + k) * 3), y = Math.round(78 - u * 22 - k * 2);
+    R.pset(x, y, hex('#fff6d0')); R.pset(x + 1, y - 1, hex('#e8e0c0')); if (u < 0.6) R.pset(x - 1, y + 1, hex('#fff6d0')); }
+  // el abogado de la empresa, orgulloso, señala el montón; cuando se desinfla, se lleva las manos a la cabeza y se queda triste
+  const sorp = t > NADIE + 0.25;
+  actor(EL.abogadoSJ, 86, 167, t, { dir: 1, dedo: t > 0.6 && t < NADIE, sonrisa: !sorp, sorpresa: sorp && t < SJ - 0.2, triste: t > SJ - 0.2, brazos: sorp && t < NADIE + 1.0 });
+  // la abogada de Colombia entra con su carpeta abierta: no hay inventario completo
+  const u = suave(tramo(t, 1.0, NADIE + 0.6)), xa = Math.round(lerp(-18, 36, u));
+  const ra = actor(EL.abogadaSJ, xa, 172, t, { dir: 1, anda: u > 0 && u < 1, sostiene: [xa + 21, 152], sorpresa: t > INV && t < INV + 0.7 });
+  if (ra && ra.mano) { const [mx, my] = ra.mano.map(Math.round), ab = tramo(t, INV - 0.5, INV - 0.1);
+    // la carpeta (cerrada; en «inventory» se abre: dos hojas en blanco)
+    if (ab < 0.5) { R.rect(mx - 1, my - 7, mx + 7, my + 2, K); R.rect(mx, my - 6, mx + 6, my + 1, hex('#3a6ab0')); R.rect(mx, my - 6, mx + 6, my - 6, hex('#6a9ad8')); R.rect(mx + 6, my - 5, mx + 6, my + 1, hex('#f4f0e0')); }
+    else { R.rect(mx - 6, my - 7, mx + 8, my + 2, K); R.rect(mx - 5, my - 6, mx, my + 1, hex('#f8f4e8')); R.rect(mx + 2, my - 6, mx + 7, my + 1, hex('#f8f4e8')); R.rect(mx + 1, my - 6, mx + 1, my + 1, hex('#c8c0a8')); R.rect(mx - 5, my + 1, mx + 7, my + 1, hex('#3a6ab0')); }
+    bocadillo(mx + 1, my - 17, tramo(t, INV, INV + 0.35), (x, y) => R.icono('?', x - 3, y - 3, hex('#c0302a'), hex('#e8d8c8')));
+  }
+  T.tribunalDelante(R, t, { encuadre: 'arbitraje', camara: 'cerca', carpetas: 0.85 });
+};
+// la papelera de rejilla con bolas de papel y una hoja caída, en el suelo de la izquierda
+const papelera = (x, y, t) => {
+  for (let i = -7; i <= 7; i++) osc(x + i, y + 1, 0.45);
+  R.poligono([[x - 6, y - 13], [x + 6, y - 13], [x + 5, y], [x - 5, y]], K);
+  for (let j = y - 12; j < y; j++) for (let i = x - 5; i <= x + 5; i++) { const w = 5 - Math.round((j - (y - 12)) / 12); if (Math.abs(i - x) > w) continue; R.pset(i, j, ((i + j) & 1) ? hex('#5a626c') : hex('#7a848e')); }
+  R.rect(x - 6, y - 13, x + 6, y - 13, hex('#a8b0b8'));
+  for (const [dx, dy, c] of [[-3, -15, '#f4f0e0'], [1, -16, '#e8e4d4'], [4, -14, '#f8f4e8']]) { R.disco(x + dx, y + dy, 2, K); R.disco(x + dx, y + dy, 1, hex(c)); }
+  const hx = x + 16, hy = y + 4 + Math.round(Math.sin(t * 0.7) * 0.4); R.poligono([[hx, hy - 2], [hx + 9, hy - 3], [hx + 10, hy + 1], [hx + 1, hy + 2]], hex('#f4f0e0')); R.linea(hx + 2, hy - 1, hx + 7, hy - 2, hex('#b8b0a0')); R.linea(hx + 2, hy + 1, hx + 8, hy, hex('#b8b0a0'));
+};
+
+// ── 2 · la historiadora y su libro ─────────────────────────────────────────────────────────────────────────────────────
+const tiza = hex('#e8eee4'), tizaS = hex('#a8b8a8');
+const pizarra = (R, t, [x0, y0, x1, y1]) => {
+  // el galeón a tiza (casco, tres palos, velas) y, al lado, un cofre con su «?»
+  const bx = x0 + 22, by = y0 + 44;
+  R.linea(bx - 16, by - 6, bx + 16, by - 6, tiza); R.linea(bx - 16, by - 6, bx - 12, by + 1, tiza); R.linea(bx - 12, by + 1, bx + 13, by + 1, tiza); R.linea(bx + 13, by + 1, bx + 18, by - 8, tiza);
+  R.linea(bx + 18, by - 8, bx + 26, by - 12, tizaS);
+  for (const [px, alto] of [[-9, 26], [1, 32], [10, 24]]) { R.linea(bx + px, by - 6, bx + px, by - 6 - alto, tiza);
+    for (const k of [0.35, 0.7]) { const yy = by - 6 - Math.round(alto * k); R.linea(bx + px - 5, yy - 4, bx + px + 5, yy - 4, tizaS); R.linea(bx + px - 5, yy - 4, bx + px - 6, yy + 3, tiza); R.linea(bx + px + 5, yy - 4, bx + px + 6, yy + 3, tiza); R.linea(bx + px - 6, yy + 3, bx + px + 6, yy + 3, tiza); } }
+  for (let k = 0; k < 6; k++) R.linea(bx - 18 + k * 7, by + 6, bx - 14 + k * 7, by + 5, tizaS);
+  const cx = x1 - 26, cy = y0 + 46;
+  R.linea(cx - 10, cy, cx + 10, cy, tiza); R.linea(cx - 10, cy, cx - 10, cy - 10, tiza); R.linea(cx + 10, cy, cx + 10, cy - 10, tiza); R.linea(cx - 10, cy - 10, cx + 10, cy - 10, tiza);
+  R.linea(cx - 10, cy - 10, cx - 6, cy - 15, tiza); R.linea(cx - 6, cy - 15, cx + 6, cy - 15, tiza); R.linea(cx + 6, cy - 15, cx + 10, cy - 10, tiza); R.linea(cx - 2, cy - 6, cx + 2, cy - 6, tizaS);
+  R.numero('?', cx, cy - 22, { centro: true, color: hex('#f4d870'), sombra: false });
+};
+const libroCerrado = (x, y) => {   // x, y: la mano (abajo a la izquierda del libro)
+  R.rect(x - 1, y - 9, x + 6, y + 1, K); R.rect(x, y - 8, x + 5, y, hex('#8a2a2a')); R.rect(x, y - 8, x, y, hex('#5a1a1a'));
+  R.rect(x + 5, y - 8, x + 5, y, hex('#f0e6c8')); R.rect(x + 1, y - 6, x + 4, y - 6, hex('#e0b440')); R.rect(x + 1, y - 2, x + 4, y - 2, hex('#e0b440')); R.pset(x + 2, y - 4, hex('#e0b440')); R.pset(x + 3, y - 4, hex('#f8e08a'));
+};
+const libroAbierto = (cx, y, t, u) => {   // cx: el lomo; y: el tablero de la mesa; u 0–1: se abre
+  const w = Math.round(3 + 11 * u);
+  for (let i = -w - 3; i <= w + 3; i++) osc(cx + i, y + 1, 0.4);
+  R.rect(cx - w - 2, y - 6, cx + w + 2, y, K); R.rect(cx - w - 1, y - 2, cx + w + 1, y - 1, hex('#8a2a2a'));
+  R.rect(cx - w, y - 6, cx - 1, y - 2, hex('#f6eed6')); R.rect(cx + 1, y - 6, cx + w, y - 2, hex('#fbf4e0')); R.rect(cx, y - 6, cx, y - 1, hex('#5a1a1a'));
+  if (u > 0.7) { for (let j = 0; j < 2; j++) { R.rect(cx - w + 2, y - 5 + j * 2, cx - 3, y - 5 + j * 2, hex('#b8ac90')); }
+    R.pset(cx + 4, y - 4, hex('#5a4a3a')); R.rect(cx + 3, y - 3, cx + 7, y - 3, hex('#5a4a3a')); R.pset(cx + 6, y - 5, hex('#5a4a3a')); R.rect(cx + 9, y - 5, cx + w - 1, y - 5, hex('#b8ac90'));
+    // la hoja que pasa: se levanta y cae a la izquierda cada pocos segundos
+    const ph = (t * 0.6) % 1; if (ph < 0.25) { const k = ph / 0.25, hx = Math.round(cx + (w - 2) * Math.cos(k * Math.PI)); R.linea(cx, y - 6, hx, y - 6 - Math.round(Math.sin(k * Math.PI) * 4), hex('#fffaf0')); } }
+  // el marcapáginas rojo que cuelga
+  R.rect(cx + 2, y, cx + 2, y + 3 + Math.round(Math.sin(t * 2) * 0.6), hex('#c0302a'));
+};
+const p2 = (t) => {
+  const geo = T.estudio(R, t, { pizarra });
+  const tab = geo.tablero ?? 134;
+  const u = suave(tramo(t, P2 + 0.15, PHIL)), x = Math.round(lerp(58, 198, u)), anda = u > 0 && u < 1;
+  const pone = tramo(t, WROTE - 0.15, BOOK + 0.1), abre = suave(tramo(t, BOOK, BOOK + 0.45));
+  // Atom baja de la ventana y se asoma por encima del hombro de la historiadora
+  const v = suave(tramo(t, PHIL - 0.4, BOOK + 0.2)), ax = Math.round(lerp(244, 222, v)), ay = Math.round(lerp(58, 114, v) + Math.sin(t * 2.2) * 1.5);
+  const rp = actor(EL.phillipsSJ, x, 160, t, { dir: 1, anda, sostiene: pone < 1 ? (pone > 0 ? [lerp(x + 19, 236, pone), lerp(146, tab - 2, pone)] : [x + 18, 146]) : null,
+    sonrisa: t > PHIL && !anda, habla: t > BOOK + 0.6 && parp(t, 6), dedo: t > BOOK + 0.9 });
+  if (pone < 1 && rp && rp.mano) libroCerrado(Math.round(rp.mano[0]) - 1, Math.round(rp.mano[1]) + 2);
+  if (pone >= 1) { if (abre < 1) libroAbierto(245, tab, t, abre); else T.c_libro(R, 245, tab, t, { escala: 0.62 }); }
+  T.estudioDelante(R, t, {});
+  if (t > PHIL - 0.4) AT.luciernaga(R, ax, ay, t, { dir: 1, cara: t > BOOK + 0.1 && t < BOOK + 0.9 ? 'sorpresa' : t > BOOK + 0.9 ? 'sonrisa' : 'normal', brillo: 0.8 });
+};
+
+// ── 3 · la balanza de Portobelo: el cofre de los comerciantes contra el del rey ────────────────────────────────────────
+const p3 = (t) => {
+  const sube = suave(tramo(t, NUEVE - 0.15, DIEZ)), rey = suave(tramo(t, HALF - 0.45, HALF));
+  const vib = (t > DIEZ ? Math.max(0, 1 - (t - DIEZ) / 1.8) : 0) + (t > HALF ? 0.45 * Math.max(0, 1 - (t - HALF) / 1.2) : 0);
+  const inc = suave(tramo(t, DIEZ, DIEZ + 0.45)) * (1 - 0.1 * suave(tramo(t, HALF, HALF + 0.5)));
+  const g = T.portobelo(R, t, { encuadre: 'feria', camara: 'cerca', inclina: inc, vibra: Math.min(1, vib) });
+  const izq = g.izq ?? [118, 143], der = g.der ?? [202, 143];
+  // el mercader de Lima, detrás de su mesa: sonríe y se frota las manos cuando su cofre baja la balanza
+  actor(EL.mercaderLimaSJ, 252, 152, t, { dir: -1, sinSombra: true, sonrisa: t > DIEZ, dedo: t > DIEZ + 0.4 && t < DIEZ + 1.6, habla: t > KINGS && parp(t, 5) });
+  // el pesador sube el cofre grande del suelo al platillo derecho
+  const xp = 164, cg = [lerp(198, der[0], sube), lerp(158, der[1], sube) - Math.sin(sube * Math.PI) * 6];
+  actor(EL.pesadorSJ, xp, 158, t, { dir: 1, sostiene: sube > 0 && sube < 1 ? [cg[0] - 12, cg[1] - 10] : null, dedo: t > DIEZ + 0.5 && t < DIEZ + 2.2, sorpresa: t > HALF + 0.2 && t < HALF + 1.0, sonrisa: t > KINGS });
+  T.c_cofre(R, Math.round(cg[0]), Math.round(cg[1]), t, { tam: 'grande' });
+  // Atom entra con el cofre chico del rey en la cabeza y lo deja en el platillo izquierdo
+  const w = suave(tramo(t, P3 + 0.4, HALF - 0.55)), axm = Math.round(lerp(28, 94, w)), andaA = w > 0 && w < 1;
+  const pose = andaA ? 'camina' : t < HALF + 0.1 && t > HALF - 0.55 ? 'brazos' : t > KINGS - 0.1 ? 'brazos' : t > HALF + 0.3 ? 'piensa' : 'quieto';
+  sombra(axm - 7, 166, 9, 0.35);
+  AT.atom(R, axm, 166, t, { dir: 1, pose, cara: t > KINGS - 0.1 ? 'sonrisa' : t > HALF + 0.2 ? 'sorpresa' : 'normal', habla: 0 });
+  const cr = rey < 1 ? [lerp(axm, izq[0], rey), lerp(150 + (andaA ? Math.floor(t * 6) % 2 : 0), izq[1], rey) - Math.sin(rey * Math.PI) * 8] : izq;
+  T.c_cofre(R, Math.round(cr[0]), Math.round(cr[1]), t, { tam: 'chico' });
+  T.portobeloDelante(R, t, { encuadre: 'feria', camara: 'cerca' });
+  // las cifras: millones de pesos (sin letras)
+  if (t > DIEZ - 0.1) R.numero('9-10', der[0], Math.round(der[1] - 24 - 3 * (1 - tramo(t, DIEZ - 0.1, DIEZ + 0.2))), { centro: true, contorno: true });
+  if (t > HALF + 0.05) R.numero('0.5', izq[0], Math.round(izq[1] - 16 - 3 * (1 - tramo(t, HALF + 0.05, HALF + 0.35))), { centro: true, contorno: true });
+};
+
+// ── 4 · la fortuna de verdad en el alféizar, y la sombra de la leyenda ───────────────────────────────────────────────────
+const p4 = (t) => {
+  const g = T.portobelo(R, t, { encuadre: 'aduana', camara: 'cerca' });
+  const al = g.alfeizar ?? 129;
+  // el contorno de la leyenda: un montón enorme, punteado y dorado, que se levanta detrás de los cofres y se deshace
+  const crece = suave(tramo(t, FAR - 0.35, LESS + 0.35)), deshace = tramo(t, LEG - 0.05, LEG + 1.0);
+  if (crece > 0) {
+    const cx = 242, W = 84, H = 90 * crece, f = 1 - deshace;
+    R.recorte([150, 36, 302, al]);
+    let prev = null;
+    for (let x = cx - W; x <= cx + W; x++) { const d = (x - cx) / W, hh = H * Math.pow(Math.max(0, 1 - d * d), 0.62), yt = Math.round(al - hh);
+      // las filas de monedas dibujadas a trazos dentro del contorno, tenues
+      for (let y = yt + 5; y < al - 2; y += 5) { const fila = Math.round((y - yt) / 5); if (((x + fila * 3) % 6) < 4 && bay(x, y) < f * 0.5) R.pset(x, y, ((x + fila * 3) % 6) === 0 ? hex('#fff0b0') : hex('#e8b840')); }
+      // el contorno: trazo doble a guiones que corren (como dibujado a lápiz dorado)
+      const on = ((x + Math.floor(t * 10)) % 7) < 5 && hs(x, 7) < f * 1.15;
+      if (on) { const y0 = prev == null ? yt : Math.min(yt, prev), y1 = prev == null ? yt : Math.max(yt, prev); for (let y = y0; y <= y1; y++) { R.pset(x, y - 1, hex('#fff6c0')); R.pset(x, y, hex('#ffd34a')); R.pset(x, y + 1, hex('#a8822a')); } }
+      prev = yt; }
+    R.recorte(null);
+    if (deshace > 0) for (let k = 0; k < 16; k++) { const u = (deshace + hs(k, 3) * 0.4) % 1, x = Math.round(cx - W + hs(k, 1) * W * 2), y = Math.round(al - 10 - hs(k, 2) * 70 - u * 18);
+      if (u < 0.85) { const c = u < 0.4 ? hex('#fff6c0') : hex('#e0b440'); R.pset(x, y, c); if (u < 0.3) { R.pset(x - 1, y, c); R.pset(x + 1, y, c); R.pset(x, y - 1, c); R.pset(x, y + 1, c); } } }
+  }
+  // los cofres de verdad, en fila sobre el alféizar; en «A fortune» se abren y brillan
+  const XS = [212, 242, 272], fila = [[XS[0], 'grande', 1], [XS[1], 'chico', 1.25], [XS[2], 'grande', 1]];
+  fila.forEach(([x, tam, e], k) => T.c_cofre(R, x, al, t, { tam, escala: e, abierto: suave(tramo(t, FORT + k * 0.25, FORT + 0.5 + k * 0.25)) }));
+  if (t > FORT + 0.3 && t < FAR + 0.6) for (let k = 0; k < 3; k++) { const ph = (t * 1.3 + k * 0.37) % 1; if (ph < 0.25) { const x = XS[k] + Math.round(hs(k, Math.floor(t * 1.3)) * 8 - 4), y = al - 20; R.pset(x, y - 1, hex('#ffffff')); R.pset(x, y + 1, hex('#ffffff')); R.pset(x - 1, y, hex('#ffffff')); R.pset(x + 1, y, hex('#ffffff')); R.pset(x, y, hex('#fff6c0')); } }
+  // Atom, abajo, mira los cofres: «¡una fortuna!»; luego el montón de la leyenda, y se queda pensando
+  const pose = t > LEG + 0.3 ? 'piensa' : t > FAR - 0.2 ? 'quieto' : t > FORT && t < FORT + 1.2 ? 'brazos' : 'quieto';
+  const xA = Math.round(lerp(112, 146, suave(tramo(t, P4 + 0.1, FORT))));
+  sombra(xA - 7, 160, 9, 0.35);
+  AT.atom(R, xA, 160, t, { dir: 1, pose: xA < 145 && t < FORT ? 'camina' : pose, cara: t > LEG + 0.3 ? 'sonrisa' : t > FAR - 0.2 ? 'sorpresa' : t > FORT ? 'sonrisa' : 'normal' });
+  // en el suelo: dos talegas de monedas atadas (una abierta) y el gato de la aduana, sentado en la luz de la ventana
+  for (const [x, y, abierta] of [[30, 172, false], [46, 174, true]]) {
+    for (let i = -7; i <= 7; i++) osc(x + i, y + 1, 0.45);
+    R.poligono([[x - 6, y], [x + 6, y], [x + 7, y - 6], [x + 4, y - 11], [x - 4, y - 11], [x - 7, y - 6]], K);
+    R.poligono([[x - 5, y - 1], [x + 5, y - 1], [x + 6, y - 6], [x + 3, y - 10], [x - 3, y - 10], [x - 6, y - 6]], hex('#b8946a'));
+    R.linea(x + 3, y - 9, x + 5, y - 2, hex('#8a6a44')); R.linea(x - 4, y - 7, x - 3, y - 3, hex('#d8b88a'));
+    if (!abierta) { R.rect(x - 3, y - 12, x + 3, y - 11, hex('#5a3a22')); R.rect(x - 1, y - 15, x + 1, y - 12, hex('#b8946a')); R.pset(x, y - 15, K); }
+    else { R.rect(x - 4, y - 12, x + 4, y - 10, hex('#7a5a38')); for (const [dx, dy] of [[-2, -12], [1, -13], [3, -11], [9, -1], [12, 0]]) { R.disco(x + dx, y + dy, 1, hex('#a8822a')); R.pset(x + dx, y + dy, hex('#f8e08a')); } }
+  }
+  T.gato(R, 66, 168, t, { dir: 1 });
+  T.portobeloDelante(R, t, { encuadre: 'aduana', camara: 'cerca' });
+};
+
+const efectos = [[NADIE + 0.1, 'vapor'], [SJ + 0.1, 'golpecito'], [INV + 0.05, 'pop'], [P2 + 0.6, 'pasos'], [BOOK + 0.05, 'papel'],
+  [DIEZ, 'golpecito'], [HALF, 'toc'], [FORT + 0.15, 'brillo'], [FAR - 0.2, 'whoosh'], [LEG + 0.1, 'brillo']];
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4]], { efectos, año: (t) => (t < P3 ? 2026 : 1708) });
+</script>
+</body>
+</html>

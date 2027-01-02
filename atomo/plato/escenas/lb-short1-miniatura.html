@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ep62 · short 1 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// LB-SHORT1-MINIATURA · ep62, vertical (cuenta la columna central, x 110–210): la puerta enorme con la escalera que baja, las dos
+// lanzas cruzadas y, delante, Heródoto con su lámpara.
+import * as T from '/atomo/plato/escenas/lb-comun.js';
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+import { grande, conCanto } from '/atomo/plato/escenas/mini-grande.js';
+import { piezas } from '/atomo/plato/escenas/lb-puerta.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+R.recorteTodo?.(true);
+const { puerta, lanza } = piezas(R);
+const dibujar = (t) => {
+  R.rect(0, 0, 319, 179, 0xff140c14);
+  puerta({ X0: 122, X1: 198, IZ: 100, DE: 219, FX0: 148, FX1: 172, FY0: 74, FY1: 104, signos: [113, 208] });
+  halo(R, 172, 136, 56, 46, '#ffc060', 0.4);
+  conCanto(R, () => lanza(232, 154, 117, 14, ['#5a90e8', '#2c5ac0']), { canto: '#fff0c8', x0: 100 }); conCanto(R, () => lanza(88, 154, 203, 14, ['#f08060', '#c83a2c']), { canto: '#fff0c8', x0: 100 });
+  grande(R, EL.herodotoLamparaLB, 126, 205, t, { dir: 1, sorpresa: true, parpadea: false }, 4, { canto: '#fff0c8', luz: '#ffc868', dirLuz: 1, f: 0.4 });
+  grado(R, { cx: 160, cy: 92, rx: 130, ry: 130, desde: 0.72, max: 0.4 });
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>

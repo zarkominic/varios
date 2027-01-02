@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ep16 · portada nueva</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// EP16 · una sola idea: el aspirante a pirata cara a cara con el tentáculo que quiere conquistar el mundo.
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+import { fondoZoom, conCanto, grande, rayos, chispas, hx, mez } from '/atomo/plato/escenas/mini-grande.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+import { mansion, tentaculo } from '/atomo/plato/escenas/la-comun.js';
+const dibujar = (t) => {
+  fondoZoom(R, () => mansion(R, t, { encuadre: 'rio', camara: 'general', luz: 'noche' }), { cx: 150, cy: 100, s: 1.5, tinte: '#0c1030', f: 0.3, oscuro: 0.28 });
+  rayos(R, 224, 92, '#7aff5a', 0.32, 14, 0.03);
+  halo(R, 224, 100, 120, 100, '#9aff6a', 0.55);
+  conCanto(R, () => tentaculo(R, 230, 186, t, { s: 5, dir: -1, expresion: 'malvado', brazos: 1, pose: 'arriba', brillo: 0, quieto: true }), { canto: '#d8ffb0', luz: '#c8ff9a', dirLuz: 1, f: 0.15 });
+  halo(R, 60, 110, 70, 80, '#ffb060', 0.3);
+  grande(R, EL.pirata, 24, 210, t, { dir: 1, sorpresa: true }, 6, { canto: '#ffe6b0', luz: '#a8ff7a', dirLuz: 1, f: 0.3 });
+  grado(R, { cx: 160, cy: 92, rx: 210, ry: 132, desde: 0.66, max: 0.55 });
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>

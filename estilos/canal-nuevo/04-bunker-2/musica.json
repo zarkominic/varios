@@ -1,0 +1,28 @@
+{
+ "partes": [
+  {"desde": [0, 0], "banda": {"tono": "do", "modo": "menor", "tempo": 72, "motivo": [0, 0, 0, 7, 5, 3, 2, 0], "sampleado": true, "biblioteca": "real", "paleta": {"solista": "chelo", "punteo": "guitarra", "metal": "trompa", "madera": "fagot", "aire": "clarinete", "color": "arpa"}}},
+  {"desde": [16, 0], "banda": {"tono": "do", "modo": "mayor", "tempo": 80, "motivo": [0, 0, 0, 7, 5, 3, 2, 0], "sampleado": true, "biblioteca": "real", "paleta": {"solista": "chelo", "punteo": "guitarra", "metal": "trompa", "madera": "clarinete", "aire": "flauta", "color": "arpa"}}},
+  {"desde": [16, 3], "banda": {"tono": "do", "modo": "menor", "tempo": 72, "motivo": [0, 0, 0, 7, 5, 3, 2, 0], "sampleado": true, "biblioteca": "real", "paleta": {"solista": "chelo", "punteo": "guitarra", "metal": "trompa", "madera": "fagot", "aire": "clarinete", "color": "arpa"}}}
+ ],
+ "animos": {
+  "0": ["suspense"], "1": ["calma", "curiosidad", "misterio", "calma", "suspense"], "2": ["calma", "curiosidad", "misterio", "curiosidad", "suspense"],
+  "3": ["suspense", "curiosidad", "asombro", "misterio", "suspense"], "4": ["misterio", "intriga", "asombro", "suspense", "misterio"], "5": ["misterio", "curiosidad", "ternura", "misterio", "suspense"],
+  "6": ["aventura", "curiosidad", "misterio", "ternura", "calma"], "7": ["misterio", "intriga", "curiosidad", "suspense", "suspense"], "8": ["intriga", "misterio", "suspense", "asombro", "suspense"],
+  "9": ["misterio", "curiosidad", "curiosidad", "curiosidad", "ternura", "suspense"], "10": ["intriga", "misterio", "asombro", "suspense", "suspense"], "11": ["aventura", "curiosidad", "curiosidad", "ternura", "suspense"],
+  "12": ["intriga", "misterio", "misterio", "suspense", "suspense"], "13": ["aventura", "suspense", "suspense", "misterio", "ternura"], "14": ["ternura", "calma", "suspense", "aventura", "suspense"],
+  "15": ["suspense", "misterio", "suspense", "misterio", "epico"], "16": ["ternura", "aventura", "ternura", "misterio", "ternura"], "17": ["calma", "ternura", "misterio", "suspense", "suspense"]
+ },
+ "callar": [
+  [1, 4, "Llevas un rato mirándolo", 0.0, "que respire", 1.0],
+  [5, 0, "No ha dormido", 0.0, "Te tocaba a ti", 1.2],
+  [6, 4, "Lo que te despierta", 0.0, "es que ha parado", 1.2],
+  [8, 4, "Y entonces, a tu espalda", 0.0, "Ahí fuera eres uno", 0.8],
+  [11, 4, "oyes un ruidito seco", 0.0, "Giras la cabeza muy despacio", 1.0],
+  [13, 1, "la linterna se apaga", 0.0, "con la mano en la pared", 0.6],
+  [13, 2, "Los ojos se quedan mirándote", 0.0, "cinco golpes, muy despacio", 1.8],
+  [14, 4, "Por la rendija", 0.0, "esperando a que abras", 1.0],
+  [15, 1, "Y en ese momento", 0.0, "Está lloviendo", 1.4],
+  [17, 2, "En esos camiones", 0.0, "se ha lavado la cara", 1.2],
+  [17, 4, "Detrás de ti", -1.2, "conocen esa pregunta", 0.4]
+ ]
+}

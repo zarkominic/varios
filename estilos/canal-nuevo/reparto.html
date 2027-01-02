@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Cav;font-weight:700;src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}body{margin:0}svg{display:block}text{font-weight:700;font-family:Cav}</style><svg id="s" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" stroke-linecap="round" stroke-linejoin="round"></svg><script src="node_modules/roughjs/bundled/rough.js"></script><script src="adultos.js"></script><script>
+const Q=[[capitan,'El capitán','«Mañana despegamos.»',250,{mx:.4}],[abuela,'La abuela','No tiene miedo. Tiene prisa.',610,{mx:.3}],[milo,'Milo','No cabe en ningún sitio.',970,{lid:.55}],[mecanica,'La mecánica','Arregla todo menos el avión.',1350,{mx:-.4}],[yo,'Tú','45 noches sin dormir.',1700,{lid:.5}]];
+function general(){ const D=Pintor('color'); D.h+='<defs><radialGradient id="f" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#b8965e"/><stop offset=".55" stop-color="#6f5d48"/><stop offset="1" stop-color="#2a2430"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#f)"/>'; D.f('M0 812H1920V1080H0z','#2a2029'); D.l('M-20 812H1940',7);
+  for(const [f,n,m,x,o] of Q){D.k(x,822,190,20,'#170f18'); D.g(`translate(${x} 820) scale(1.95)`,()=>f(D,o)); D.t(x,934,66,n,'#efe2bd',0,'text-anchor="middle"'); D.t(x,996,37,m,'#c9a45e',0,'text-anchor="middle"')}
+ return DEF+D.h }
+document.fonts.load('700 60px Cav').then(()=>document.fonts.ready).then(()=>{tt=1.9;document.getElementById('s').innerHTML=general();document.title='listo'});
+</script>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reparto · ep60</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// _REPARTO-VG · hoja estática del reparto del episodio 60 (los vikingos de Groenlandia), a escala 1, sobre fondo neutro: una fila
+// por grupo (el primer plano, 985 y Europa; los groenlandeses; la boda, 1424 y 1721; los inuit, 1728, 1829 y hoy). En t = 2, los
+// cuatro principales al triple (figura de mini-chibi.js), sobre un fondo oscuro y otro claro; en t = 3, el vikingo a ×7, a ×3
+// y a ×1; en t = 4, los cuatro al doble hablando, sosteniendo algo y sonriendo.
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_VG as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { hex } from '/atomo/plato/kits/pixel-retro.js';
+import { figura } from '/atomo/plato/escenas/mini-chibi.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const FILAS = [
+  ['vikingoVG', 'erikVG', 'islandes1VG', 'islandesa2VG', 'islandes3VG', 'colonoVG', 'colonaVG', 'colonoNinoVG', 'tallistaVG', 'comercianteVG', 'clienteVG', 'ultimaVG', 'ivarVG'],
+  ['vecino1VG', 'vecino2VG', 'vecino3VG', 'vecino4VG', 'vecino5VG', 'vecino6VG', 'remeroVG', 'remero2VG', 'ninaVG', 'ninoVG', 'ancianoVG', 'ancianaVG'],
+  ['curaVG', 'thorsteinVG', 'sigridVG', 'thorsteinMayorVG', 'sigridMayorVG', 'testigo1VG', 'testigo2VG', 'testigo3VG', 'escribanoVG', 'egedeVG', 'gertrudVG', 'hijo1VG', 'hija2VG'],
+  ['inuit1VG', 'inuit2VG', 'inuitNinoVG', 'soldado1VG', 'soldado2VG', 'exploradorVG', 'remeraVG', 'remera2VG', 'cientificoVG', 'cientificaVG'],
+  ['arqueologaVG', 'arqueologo2VG', 'visitanteVG', 'visitante2VG', 'ganaderoVG', 'ganaderaVG', 'ganaderaNinaVG'],
+];
+const SUELOS = [34, 69, 104, 139, 174];
+const PRINCIPALES = ['vikingoVG', 'thorsteinVG', 'sigridVG', 'egedeVG'];
+window.__frame = async (t) => {
+  if (t >= 2 && t < 3) {
+    R.rect(0, 0, 319, 89, hex('#1a2436')); R.rect(0, 90, 319, 179, hex('#dfe8ee'));
+    for (const y of [87, 177]) PRINCIPALES.forEach((k, i) => figura(R, EL[k], 17 + i * 79, y, 0, { parpadea: false }, 3));
+    R.presentar(); return;
+  }
+  if (t >= 3 && t < 4) {
+    R.rect(0, 0, 319, 179, hex('#9ab4c4'));
+    figura(R, EL.vikingoVG, 50, 198, 0, { parpadea: false }, 7); figura(R, EL.vikingoVG, 200, 176, 0, { parpadea: false }, 3); figura(R, EL.vikingoVG, 285, 176, 0, { parpadea: false }, 1);
+    R.presentar(); return;
+  }
+  if (t >= 4) {
+    R.rect(0, 0, 319, 179, hex('#b8c8cc'));
+    PRINCIPALES.forEach((k, i) => {
+      figura(R, EL[k], 22 + i * 80, 58, 0, { parpadea: false, habla: true, dedo: true }, 2);
+      figura(R, EL[k], 22 + i * 80, 118, 0, { parpadea: false, sonrisa: true, sostiene: true }, 2);
+      figura(R, EL[k], 22 + i * 80, 177, 0.1, { parpadea: false, sorpresa: true, anda: true, dir: -1 }, 2);
+    });
+    R.presentar(); return;
+  }
+  R.rect(0, 0, 319, 179, hex('#dcd8cc'));
+  FILAS.forEach((fila, f) => fila.forEach((k, i) => R.actor(EL[k], 7 + i * 24, SUELOS[f], 0, { quieto: true, parpadea: false })));
+  for (const y of SUELOS) R.rect(0, y + 1, 319, y + 1, hex('#b8b0a0'));
+  R.presentar();
+};
+window.__listo = true;
+</script>
+</body>
+</html>

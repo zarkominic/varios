@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ep57 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// AF-MINIATURA · ep57 (primer borrador, con los decorados de la primera versión): lo mismo que enseña el PRIMER PLANO del
+// vídeo (regla del 01/12/2026): la ciudad de los anillos desde lo alto al atardecer (ciudad 'anillos' general), con el
+// templo de plata y oro brillando en el centro y la ola enorme que se levanta en el horizonte; en el mirador, al doble,
+// Platón que la mira. Una sola idea: la isla de los anillos a punto de hundirse (la promesa: los misterios de la ciudad
+// perdida). Sin palabras y sin año (es una leyenda: no tiene fecha).
+import * as T from '/atomo/plato/escenas/af-comun.js';
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { figura, grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const O = { encuadre: 'anillos', camara: 'general', hora: 'atardecer', ola: 0.3 };
+const dibujar = (t) => {
+  const r = T.ciudad(R, t, O);
+  halo(R, 160, 88, 46, 34, '#fff0a0', 0.3);
+  // la ola, que a 320×180 se leía como una isla: busca su cara (azul más que roja) y le pinta la cresta que rompe, la
+  // espuma que salta y las vetas claras del agua que sube, para que se lea como agua en movimiento
+  { const B = R.buf, rgb = (c) => [c & 255, (c >> 8) & 255, (c >> 16) & 255], hx = (s) => { const v = parseInt(s.slice(1), 16); return ((v & 255) << 16) | (v & 0xff00) | (v >> 16) | 0xff000000; };
+    const blanco = hx('#ffffff'), espuma = hx('#d8f0f8'), clara = hx('#4a9ab8');
+    for (let x = 118; x < 272; x++) { let top = -1;
+      for (let y = 14; y < 58; y++) { const [r, g, bl] = rgb(B[y * 320 + x]); if (bl > r + 18 && bl > 70) { top = y; break; } }
+      if (top < 0) continue;
+      // la cresta: dos filas de espuma y, a ratos, un rizo que cae hacia delante (a la izquierda, hacia la ciudad)
+      B[top * 320 + x] = blanco; if (top + 1 < 180) B[(top + 1) * 320 + x] = espuma;
+      const h = Math.sin(x * 12.9898 + t * 3) * 43758.5453, r1 = h - Math.floor(h);
+      if (r1 > 0.55) { const yy = top - 1 - Math.floor(r1 * 4); if (yy > 12) B[yy * 320 + x] = r1 > 0.8 ? blanco : espuma; }
+      // vetas claras que bajan por la cara de la ola
+      if (x % 5 === 0) for (let y = top + 3; y < top + 3 + 6 + (x % 3) * 2 && y < 64; y++) { const [r, g, bl] = rgb(B[y * 320 + x]); if (bl > r + 10) B[y * 320 + x] = clara; } } }   // el templo, la idea que se lee a 320×180
+  figura(R, EL.platonAF, 58, 174, t, { dir: 1, dedo: false, sostiene: [74, 150] }, 2);
+  T.ciudadDelante(R, t, O);
+  grado(R, { cx: 160, cy: 92, rx: 190, ry: 110, tinte: '#1a0a14', f: 0.05, desde: 0.6, max: 0.5 });
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>

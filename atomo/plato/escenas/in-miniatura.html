@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ep59 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// IN-MINIATURA · ep59. Una sola idea, la del primer plano del vídeo: dos culturas que no se conocieron, cada una en su
+// orilla del mismo río de mercurio: el sacerdote de Teotihuacán con su antorcha y el primer emperador de China con su
+// farol, grandes, y sus reflejos en la plata.
+import * as T from '/atomo/plato/escenas/in-comun.js';
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { figura, grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+const dibujar = (t) => {
+  T.gruta(R, t, { encuadre: 'rio', camara: 'general', antorcha: [96, 84], farol: [224, 84] });
+  const S = 3, y = 142;
+  const sac = (r) => figura(r, EL.sacerdoteIN, 62, y, t, { dir: 1, sostiene: true, cosa: (q, m) => T.a_antorchaMano(q, m[0], m[1], t) }, S);
+  const emp = (r) => figura(r, EL.emperadorIN, 258, y, t, { dir: -1, sostiene: true, cosa: (q, m) => T.a_farolMano(q, m[0], m[1], t) }, S);
+  T.reflejar(R, 4, 140, y, t, sac);
+  T.reflejar(R, 180, 316, y, t, emp);
+  halo(R, 96, 84, 74, 66, '#ffb060', 0.5);
+  halo(R, 224, 96, 66, 60, '#ffd890', 0.4);
+  sac(R); emp(R);
+  T.grutaDelante?.(R, t, { encuadre: 'rio', camara: 'general' });
+  grado(R, { cx: 160, cy: 96, rx: 210, ry: 130, desde: 0.62, max: 0.55 });
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>

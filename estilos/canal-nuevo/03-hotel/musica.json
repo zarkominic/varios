@@ -1,0 +1,644 @@
+{
+ "partes": [
+  {
+   "desde": [
+    0,
+    0
+   ],
+   "banda": {
+    "tono": "fa",
+    "modo": "mixolidio",
+    "tempo": 96,
+    "motivo": [
+     0,
+     4,
+     7,
+     9,
+     7,
+     4,
+     5,
+     2
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "fagot",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "clarinete",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    2,
+    0
+   ],
+   "banda": {
+    "tono": "re",
+    "modo": "menor",
+    "tempo": 88,
+    "motivo": [
+     0,
+     3,
+     7,
+     8,
+     7,
+     3,
+     5,
+     2
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "clarinete",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "fagot",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    3,
+    0
+   ],
+   "banda": {
+    "tono": "fa",
+    "modo": "mixolidio",
+    "tempo": 92,
+    "motivo": [
+     0,
+     4,
+     7,
+     9,
+     7,
+     4,
+     5,
+     2
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "fagot",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "clarinete",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    5,
+    0
+   ],
+   "banda": {
+    "tono": "do",
+    "modo": "mayor",
+    "tempo": 80,
+    "motivo": [
+     0,
+     4,
+     7,
+     9,
+     7,
+     4,
+     5,
+     2
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "violin",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "clarinete",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    7,
+    0
+   ],
+   "banda": {
+    "tono": "fa",
+    "modo": "mixolidio",
+    "tempo": 100,
+    "motivo": [
+     0,
+     4,
+     7,
+     9,
+     7,
+     4,
+     5,
+     2
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "fagot",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "clarinete",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    9,
+    0
+   ],
+   "banda": {
+    "tono": "re",
+    "modo": "menor",
+    "tempo": 72,
+    "motivo": [
+     0,
+     3,
+     7,
+     8,
+     7,
+     3,
+     5,
+     2
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "chelo",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "fagot",
+     "aire": "clarinete",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    10,
+    0
+   ],
+   "banda": {
+    "tono": "sol",
+    "modo": "dorico",
+    "tempo": 88,
+    "motivo": [
+     0,
+     3,
+     7,
+     9,
+     7,
+     3,
+     5,
+     2
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "clarinete",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "fagot",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    12,
+    0
+   ],
+   "banda": {
+    "tono": "la",
+    "modo": "menor",
+    "tempo": 92,
+    "motivo": [
+     0,
+     3,
+     7,
+     8,
+     7,
+     3,
+     5,
+     2
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "viola",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "clarinete",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    13,
+    0
+   ],
+   "banda": {
+    "tono": "fa",
+    "modo": "mixolidio",
+    "tempo": 104,
+    "motivo": [
+     0,
+     4,
+     7,
+     9,
+     7,
+     4,
+     5,
+     2
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "fagot",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "clarinete",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    14,
+    0
+   ],
+   "banda": {
+    "tono": "do",
+    "modo": "mayor",
+    "tempo": 68,
+    "motivo": [
+     0,
+     4,
+     7,
+     9,
+     7,
+     4,
+     5,
+     2
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "violin",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "clarinete",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    15,
+    0
+   ],
+   "banda": {
+    "tono": "re",
+    "modo": "menor",
+    "tempo": 96,
+    "motivo": [
+     0,
+     3,
+     7,
+     8,
+     7,
+     3,
+     5,
+     2
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "clarinete",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "fagot",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    16,
+    0
+   ],
+   "banda": {
+    "tono": "sol",
+    "modo": "dorico",
+    "tempo": 100,
+    "motivo": [
+     0,
+     3,
+     7,
+     9,
+     7,
+     3,
+     5,
+     2
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "fagot",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "clarinete",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    17,
+    0
+   ],
+   "banda": {
+    "tono": "re",
+    "modo": "menor",
+    "tempo": 88,
+    "motivo": [
+     0,
+     3,
+     7,
+     8,
+     7,
+     3,
+     5,
+     2
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "chelo",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "fagot",
+     "aire": "clarinete",
+     "color": "arpa"
+    }
+   }
+  },
+  {
+   "desde": [
+    18,
+    0
+   ],
+   "banda": {
+    "tono": "fa",
+    "modo": "mayor",
+    "tempo": 84,
+    "motivo": [
+     0,
+     4,
+     7,
+     9,
+     7,
+     4,
+     5,
+     2
+    ],
+    "sampleado": true,
+    "biblioteca": "real",
+    "paleta": {
+     "solista": "violin",
+     "punteo": "guitarra",
+     "metal": "trompa",
+     "madera": "clarinete",
+     "aire": "flauta",
+     "color": "arpa"
+    }
+   }
+  }
+ ],
+ "animos": {
+  "0": [
+   "suspense"
+  ],
+  "1": [
+   "curiosidad",
+   "misterio",
+   "curiosidad",
+   "curiosidad",
+   "suspense"
+  ],
+  "2": [
+   "suspense",
+   "aventura",
+   "curiosidad",
+   "suspense",
+   "suspense",
+   "misterio"
+  ],
+  "3": [
+   "curiosidad",
+   "ternura",
+   "curiosidad",
+   "misterio",
+   "intriga"
+  ],
+  "4": [
+   "calma",
+   "curiosidad",
+   "suspense",
+   "curiosidad",
+   "intriga"
+  ],
+  "5": [
+   "misterio",
+   "ternura",
+   "curiosidad",
+   "asombro",
+   "ternura"
+  ],
+  "6": [
+   "aventura",
+   "suspense",
+   "curiosidad",
+   "calma",
+   "asombro"
+  ],
+  "7": [
+   "curiosidad",
+   "aventura",
+   "intriga",
+   "misterio",
+   "misterio"
+  ],
+  "8": [
+   "misterio",
+   "suspense",
+   "curiosidad",
+   "suspense",
+   "ternura"
+  ],
+  "9": [
+   "calma",
+   "misterio",
+   "asombro",
+   "misterio",
+   "suspense"
+  ],
+  "10": [
+   "calma",
+   "misterio",
+   "intriga",
+   "curiosidad",
+   "aventura",
+   "suspense"
+  ],
+  "11": [
+   "aventura",
+   "curiosidad",
+   "ternura",
+   "misterio",
+   "suspense"
+  ],
+  "12": [
+   "ternura",
+   "misterio",
+   "curiosidad",
+   "intriga",
+   "suspense"
+  ],
+  "13": [
+   "curiosidad",
+   "curiosidad",
+   "aventura",
+   "curiosidad",
+   "misterio"
+  ],
+  "14": [
+   "suspense",
+   "ternura",
+   "ternura",
+   "calma",
+   "intriga"
+  ],
+  "15": [
+   "intriga",
+   "suspense",
+   "aventura",
+   "asombro",
+   "misterio",
+   "ternura"
+  ],
+  "16": [
+   "calma",
+   "ternura",
+   "aventura",
+   "curiosidad",
+   "suspense",
+   "intriga"
+  ],
+  "17": [
+   "calma",
+   "ternura",
+   "suspense",
+   "suspense",
+   "epico",
+   "suspense",
+   "curiosidad",
+   "asombro"
+  ],
+  "18": [
+   "calma",
+   "ternura",
+   "asombro",
+   "ternura",
+   "ternura",
+   "misterio",
+   "suspense"
+  ]
+ },
+ "callar": [
+  [
+   2,
+   4,
+   "Muy típico",
+   0.0,
+   "y un zapato",
+   1.0
+  ],
+  [
+   9,
+   0,
+   "Entre la segunda y la tercera planta",
+   0.0,
+   "la maleta ronca",
+   2.0
+  ],
+  [
+   10,
+   5,
+   "Oyes el roce",
+   0.0,
+   "a un montón de toallas",
+   1.0
+  ],
+  [
+   11,
+   4,
+   "Y en ese momento",
+   0.0,
+   "suelta un suspiro",
+   1.2
+  ],
+  [
+   12,
+   4,
+   "Llega al último escalón",
+   0.0,
+   "la puerta se abre",
+   0.6
+  ],
+  [
+   14,
+   2,
+   "Se oye un clic",
+   0.0,
+   "Muy típico",
+   2.0
+  ],
+  [
+   17,
+   2,
+   "Tú tampoco oyes nada",
+   0.0,
+   "para tanto",
+   1.0
+  ],
+  [
+   18,
+   1,
+   "Suena una vez",
+   0.0,
+   "Ya bajo",
+   0.6
+  ]
+ ]
+}

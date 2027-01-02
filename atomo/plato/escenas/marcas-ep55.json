@@ -1,0 +1,351 @@
+{
+ "cs-gancho": {
+  "duracion": 53.394,
+  "marcas": {
+   "promesa": 0.2,
+   "promesa_fin": 5.129,
+   "junco": 5.529,
+   "junco_fin": 23.619,
+   "nombre": 24.019,
+   "nombre_fin": 34.666,
+   "pregunta": 35.066,
+   "pregunta_fin": 53.144
+  },
+  "voz": [
+   0.2,
+   53.144
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    5.129
+   ],
+   [
+    5.529,
+    23.619
+   ],
+   [
+    24.019,
+    34.666
+   ],
+   [
+    35.066,
+    53.144
+   ]
+  ]
+ },
+ "cs-flores": {
+  "duracion": 70.855,
+  "marcas": {
+   "canton": 1.5,
+   "canton_fin": 27.15,
+   "vietnam": 27.55,
+   "vietnam_fin": 51.605,
+   "costa": 52.005,
+   "costa_fin": 70.605
+  },
+  "voz": [
+   1.5,
+   70.605
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    27.15
+   ],
+   [
+    27.55,
+    51.605
+   ],
+   [
+    52.005,
+    70.605
+   ]
+  ],
+  "cartela": "1801"
+ },
+ "cs-banderas": {
+  "duracion": 41.06,
+  "marcas": {
+   "acuerdo": 1.5,
+   "acuerdo_fin": 24.91,
+   "flota": 25.31,
+   "flota_fin": 40.81
+  },
+  "voz": [
+   1.5,
+   40.81
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    24.91
+   ],
+   [
+    25.31,
+    40.81
+   ]
+  ],
+  "cartela": "1805"
+ },
+ "cs-junco": {
+  "duracion": 24.262,
+  "marcas": {
+   "fijate": 0.2,
+   "fijate_fin": 24.012
+  },
+  "voz": [
+   0.2,
+   24.012
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    24.012
+   ]
+  ]
+ },
+ "cs-viuda": {
+  "duracion": 54.552,
+  "marcas": {
+   "murio": 1.5,
+   "murio_fin": 18.938,
+   "zhangbao": 19.338,
+   "zhangbao_fin": 38.189,
+   "codigo": 38.589,
+   "codigo_fin": 54.302
+  },
+  "voz": [
+   1.5,
+   54.302
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    18.938
+   ],
+   [
+    19.338,
+    38.189
+   ],
+   [
+    38.589,
+    54.302
+   ]
+  ],
+  "cartela": "1807"
+ },
+ "cs-proteccion": {
+  "duracion": 24.51,
+  "marcas": {
+   "fijate": 0.2,
+   "fijate_fin": 24.26
+  },
+  "voz": [
+   0.2,
+   24.26
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    24.26
+   ]
+  ]
+ },
+ "cs-prisionero": {
+  "duracion": 51.046,
+  "marcas": {
+   "lancha": 1.5,
+   "lancha_fin": 19.384,
+   "rescate": 19.784,
+   "rescate_fin": 37.854,
+   "catalejo": 38.254,
+   "catalejo_fin": 50.796
+  },
+  "voz": [
+   1.5,
+   50.796
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    19.384
+   ],
+   [
+    19.784,
+    37.854
+   ],
+   [
+    38.254,
+    50.796
+   ]
+  ],
+  "cartela": "1809"
+ },
+ "cs-lantau": {
+  "duracion": 52.544,
+  "marcas": {
+   "virrey": 0.5,
+   "virrey_fin": 17.881,
+   "cerco": 18.281,
+   "cerco_fin": 36.831,
+   "viento": 37.231,
+   "viento_fin": 52.294
+  },
+  "voz": [
+   0.5,
+   52.294
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    17.881
+   ],
+   [
+    18.281,
+    36.831
+   ],
+   [
+    37.231,
+    52.294
+   ]
+  ]
+ },
+ "cs-rendicion": {
+  "duracion": 56.563,
+  "marcas": {
+   "negra": 1.5,
+   "negra_fin": 19.77,
+   "residencia": 20.17,
+   "residencia_fin": 40.582,
+   "perdon": 40.982,
+   "perdon_fin": 56.313
+  },
+  "voz": [
+   1.5,
+   56.313
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    19.77
+   ],
+   [
+    20.17,
+    40.582
+   ],
+   [
+    40.982,
+    56.313
+   ]
+  ],
+  "cartela": "1810"
+ },
+ "cs-cuentas": {
+  "duracion": 24.346,
+  "marcas": {
+   "fijate": 0.2,
+   "fijate_fin": 23.647
+  },
+  "voz": [
+   0.2,
+   24.096
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    24.096
+   ]
+  ]
+ },
+ "cs-vejez": {
+  "duracion": 22.356,
+  "marcas": {
+   "fujian": 1.5,
+   "fujian_fin": 22.106
+  },
+  "voz": [
+   1.5,
+   22.106
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    22.106
+   ]
+  ],
+  "cartela": "1822"
+ },
+ "cs-leyenda": {
+  "duracion": 19.979,
+  "marcas": {
+   "borges": 1.5,
+   "borges_fin": 19.729
+  },
+  "voz": [
+   1.5,
+   19.729
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    1.5,
+    19.729
+   ]
+  ],
+  "cartela": "1935"
+ },
+ "cs-cifras": {
+  "duracion": 17.589,
+  "marcas": {
+   "fijate": 0.2,
+   "fijate_fin": 17.339
+  },
+  "voz": [
+   0.2,
+   17.339
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.2,
+    17.339
+   ]
+  ]
+ },
+ "cs-cierre": {
+  "duracion": 36.66,
+  "marcas": {
+   "acuerdas": 0.5,
+   "acuerdas_fin": 16.316,
+   "pregunta": 16.716,
+   "pregunta_fin": 36.41
+  },
+  "voz": [
+   0.5,
+   36.41
+  ],
+  "fps": 30,
+  "frases": [
+   [
+    0.5,
+    16.316
+   ],
+   [
+    16.716,
+    36.41
+   ]
+  ]
+ }
+}

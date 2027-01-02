@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ep63 · miniatura</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// MZ-MINIATURA · ep63. Una sola idea, la del primer plano del vídeo: Moctezuma, enorme y con su penacho, ve cómo el agua negra se
+// traga EL SOL DE ORO, casi tan alto como el cuadro.
+import * as T from '/atomo/plato/escenas/mz-comun.js';
+import { crearRoma } from '/atomo/plato/kits/pixel-roma.js';
+import { conChibi, ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+import { grado, halo } from '/atomo/plato/escenas/mini-chibi.js';
+import { fondoZoom, grande, conCanto, rayos, hx, mez } from '/atomo/plato/escenas/mini-grande.js';
+const R = conChibi(await crearRoma(document.getElementById('lienzo')));
+R.recorteTodo?.(true);
+const SX = 232, SY = 90, SR = 76, AGUA = 136;
+const dibujar = (t) => {
+  fondoZoom(R, () => { T.oro(R, t, { encuadre: 'montana' }); }, { cx: 50, cy: 60, s: 2.6, tinte: '#0c2a5a', f: 0.5, oscuro: 0.25 });
+  halo(R, SX, SY, 130, 110, '#ffb838', 0.55);
+  rayos(R, SX, SY, '#ffd060', 0.4, 16, 0.12, 210);
+  conCanto(R, () => { T.solOro(R, SX, SY, SR, t, { gira: 0.12, brillo: 1, luz: 0 }); }, { canto: '#fff6c8' });
+  // el agua: tapa el sol por abajo, con su aro, su espuma y el reflejo de oro
+  const B = R.buf;
+  for (let y = AGUA; y < 180; y++) for (let x = 0; x < 320; x++) {
+    const d = (y - AGUA) / 42, on = Math.sin(x * 0.11 + y * 0.55) * 2 + Math.sin(x * 0.047 - y * 0.9) * 2.4, k = Math.max(0, 1 - Math.abs(x + on * 3 - SX) / (66 - d * 20));
+    let c = mez(hx('#0c2c54'), hx('#050f26'), d); const r = Math.sin((y - AGUA) * 1.25 + Math.sin(x * 0.09) * 1.6);
+    if (r > 0.35) c = mez(c, hx('#2c6aa0'), 0.35 * (1 - d)); if (k > 0 && r > -0.35) c = mez(c, hx(r > 0.5 ? '#fff0a0' : '#f0a028'), Math.min(0.95, k * (1.1 - d * 0.6)));
+    B[y * 320 + x] = c;
+  }
+  for (let k = 0; k < 3; k++) for (let i = 0; i < 420; i++) { const a = i / 420 * 6.283, rx = 60 + k * 17, ry = 5 + k * 4.4, x = Math.round(SX + Math.cos(a) * rx), y = Math.round(AGUA + 2 + Math.sin(a) * ry); if (y >= AGUA && x >= 0 && x < 320 && y < 180) B[y * 320 + x] = mez(B[y * 320 + x], hx('#fff6d8'), [1, 0.7, 0.4][k]); }
+  for (let k = 0; k < 46; k++) { const a = Math.sin(k * 91.7) * 1, x = Math.round(SX + a * 72), h = Math.abs(Math.sin(k * 37.3)) * 16, y = Math.round(AGUA - h * (0.4 + Math.abs(a) * 0.9)); R.rect(x, y, x + (k % 3 ? 1 : 2), y + (k % 3 ? 1 : 2), hx(k % 4 ? '#dff4ff' : '#ffffff')); }
+  grande(R, EL.moctezumaMZ, 8, 220, t, { dir: 1, sorpresa: true, parpadea: false }, 6, { canto: '#fff0c8', luz: '#ffc040', dirLuz: 1, f: 0.4 });
+  grado(R, { cx: 190, cy: 92, rx: 230, ry: 140, desde: 0.7, max: 0.42 });
+};
+window.__frame = async (t) => { dibujar(t); R.presentar(); };
+window.__listo = true;
+</script>
+</body>
+</html>

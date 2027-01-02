@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bucéfalo, el Hífasis y Gedrosia · ep53</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// AM-HIFASIS (frases 26–28), 326 a. C. (barra en negativo; 325 desde el desierto). Sin cartela. Dieciséis planos:
+// 1. fondo local: la orilla del Hidaspes al atardecer; Bucéfalo, viejo, TUMBADO con el vientre en la hierba (patas
+//    dobladas, la cola caída, la sombra pegada); Alejandro llega andando y se arrodilla junto a su cabeza; en «dies» el
+//    caballo baja la cabeza hasta la hierba despacio y cierra los ojos; un soldado espera;
+// 2. fondo local: a contraluz, el sol grande sobre el río; el caballo con el filo encendido (lomo, crin, oreja, ojo) alza
+//    la cabeza HACIA EL SOL en «toward the sun» (Alejandro, detrás del lomo, le acaricia la crin); «30» en «thirty»; la
+//    baja otra vez en «old»; delante, el río del primer plano refleja la loma y el sol que se rompe en destellos; hierba
+//    alta en silueta que se mece y luciérnagas;
+// 3. mapaRuta general, luz de día: «so many cities Alexandria»: las Alejandrías se encienden una a una; Atom lleva una
+//    ficha con una cabecita de caballo y la pone en el Hidaspes en «Bucephala»;
+// 4. fondo local: Bucéfala, las primeras piedras: la grúa sube el dintel con la cabeza de caballo en relieve y lo posa
+//    sobre los pilares de la puerta en «won't forget»; Alejandro se acerca y lo señala en «carried him that far»;
+// 5. fondo local: la columna bajo el monzón, por el llano de barro (charcos que salpican, hierba aplastada, un carro
+//    atascado con su mula y dos soldados que empujan, otro lejos), hacia el Hífasis; montes con relieve y regueros, nubes
+//    de tormenta de tres tonos y cortinas de lluvia; un relámpago; se paran en «his soldiers»;
+// 6. fondo local: bajo el toldo de cuero (paños cosidos, parches, combas que gotean, lámpara que oscila; detrás, tiendas
+//    con luz en la puerta y hogueras), un soldado enseña su sandalia rota («8» en «eight years») y la tira al montón de
+//    sandalias gastadas en «on foot»; otro retuerce y escurre su capa en un charco;
+// 7. india hifasis general: Alejandro les señala el río; en «refuse» los soldados tiran los escudos al barro y uno se
+//    sienta; Alejandro baja el brazo y se va hacia su tienda;
+// 8. fondo local: la cresta (tres cordilleras con relieve: la sierra nevada con espolones, quebradas y nieve en lenguas,
+//    la media azulada y las lomas de pinos, luz por la derecha, bruma del valle que se desliza; abajo a la derecha el
+//    campamento con sus hogueras humeando): Alejandro mira al este y, más allá de las montañas nevadas, se dibuja EL OCÉANO soñado
+//    en «great ocean»; un camino de puntos dorados llega hasta él en «a few days away»;
+// 9. fondo local, recuerdo en sepia: el estudio de Aristóteles (estuco con grietas, nichos de rollos, ánforas, compás y
+//    clepsidra, esfera armilar que gira, lámpara que oscila, alfombra con greca, la luz de la ventana con polvo): escribe,
+//    se vuelve a su tablero del mundo (la tierra rodeada por el océano) y señala las montañas del borde en «those
+//    mountains»; la línea de la vista llega al mar;
+// 10. india hifasis cerca: las cortinas se cierran en «shuts himself»; la sombra en la lona; pasan tres días y tres
+//    noches («1», «2», «3»); el guardia no deja pasar al soldado del cuenco; en «in the end» la puerta se entreabre;
+// 11. mapaRuta cerca (centro en el Hífasis, ESTADO: el océano dibujado más allá): Atom coge la ficha de avance en
+//    «gives in» y la lleva hacia atrás en «orders the return»; el océano se borra;
+// 12. india gedrosia general: el sol blanco; Alejandro, tres soldados y una mula cruzan despacio el desierto;
+// 13. fondo local: la sombra de la roca (perfil roto con su filo de luz): un soldado sacude el odre vacío y cae una gota
+//    en «thirst»; Alejandro pasa; a la derecha, dunas, guijarros, matas, una calavera de buey, huellas, calima y una
+//    mata rodadora;
+// 14. fondo local, plano bajo a ras del charco (mesetas en la calima, barro cuarteado, juncos, libélula; la roca de
+//    primer término a la derecha, con su lagartija): dos soldados encuentran el charco («!» en «water») y uno se
+//    arrodilla y llena el casco en «puddle»;
+// 15. fondo local: el ejército en filas lejanas y pequeñas (hueco claro hasta el rey); los dos soldados le llevan el
+//    casco con agua al rey en «bring it to their king» y él lo coge; las filas se vuelven a mirar en «in front of the
+//    whole army»;
+// 16. fondo local, contraluz bajo (horizonte bajo, el sol blanco detrás de Alejandro): les da las gracias, se vuelve y
+//    DERRAMA el agua del casco (grande) en la arena en «pours»; el ejército de la loma alza las lanzas en «his men couldn't».
+import * as T from '/atomo/plato/escenas/am-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+const { E, R, M } = await T.preparar('am-hifasis');
+const { tramo, lerp, hex } = R;
+const en = (k, f) => T.momento(M, k, f);
+const K = hex('#1a1424'), ease = (u) => u * u * (3 - 2 * u), ri = Math.round, BL = 0xffffffff;
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const hh = (x, y, k = 0) => { const s = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return s - Math.floor(s); };
+const BY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const tr = (x, y, u) => u * 16 > BY[((y & 3) << 2) | (x & 3)] + 0.5;
+const mez = (a, b, u) => { u = cl(u); const f = (s) => Math.round(((a >>> s) & 255) * (1 - u) + ((b >>> s) & 255) * u); return (0xff000000 | (f(16) << 16) | (f(8) << 8) | f(0)) >>> 0; };
+const ps = (x, y, c) => R.pset(ri(x), ri(y), c);
+const pg = (x, y) => R.pget(ri(x), ri(y));
+const rr = (x0, y0, x1, y1, c) => { for (let y = ri(y0); y <= ri(y1); y++) for (let x = ri(x0); x <= ri(x1); x++) R.pset(x, y, c); };
+const osc = (x, y, a) => ps(x, y, mez(pg(x, y), K, a));
+const aclara = (x, y, c, a) => ps(x, y, mez(pg(x, y), c, a));
+const parla = (t, k = 0) => Math.sin(t * 13 + k) > 0;
+const FIJ = new Map();
+// lo fijo de un fondo local, una vez, en su búfer (R.usar(prev), nunca R.usar() a secas)
+const fijo = (k, f) => { let b = FIJ.get(k); if (!b) { b = R.nuevo(); const prev = R.usar(b); R.recorte(null); f(); R.usar(prev); FIJ.set(k, b); } R.copiar(b); };
+// degradado tramado (paradas [[y, color], …]), con cuatro pasos intermedios por tramo
+const degradado = (x0, x1, P) => { for (let k = 0; k < P.length - 1; k++) { const [ya, ca] = P[k], [yb, cb] = P[k + 1]; for (let y = ya; y < yb; y++) { const q = (y - ya) / (yb - ya) * 4, i = Math.floor(q), c0 = mez(ca, cb, i / 4), c1 = mez(ca, cb, (i + 1) / 4); for (let x = x0; x <= x1; x++) R.pset(x, y, tr(x, y, q - i) ? c1 : c0); } } };
+// fuera de la zona de Atom y de la barra del año
+const libre = (x, y) => !((x >= 272 && y <= 48) || (x >= 14 && x <= 176 && y <= 23));
+const estrellas = (t, y1, n, sem = 0, a = 1) => { for (let k = 0; k < n; k++) { const x = ri(hh(k, 1, sem) * 319), y = ri(hh(k, 2, sem) * y1); if (!libre(x, y)) continue; const b = Math.sin(t * (0.8 + hh(k, 3, sem) * 3) + k * 1.7), c = b > 0.6 ? BL : b > -0.2 ? hex('#c8d0f0') : hex('#6870a8'); aclara(x, y, c, a); if (hh(k, 4, sem) > 0.9 && b > 0.2) for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) aclara(x + i, y + j, c, a * 0.45); } };
+const nube = (cx, cy, w, cs, cb, cc) => { const B = [[0, 0, 0.3], [-0.3, 0.06, 0.22], [0.3, 0.05, 0.24], [-0.1, -0.12, 0.24], [0.14, -0.08, 0.2]];
+  for (const [dx, dy, r] of B) R.disco(ri(cx + dx * w), ri(cy + dy * w + 1), Math.max(1, ri(r * w)), cs);
+  for (const [dx, dy, r] of B) R.disco(ri(cx + dx * w), ri(cy + dy * w), Math.max(1, ri(r * w * 0.9)), cb);
+  for (const [dx, dy, r] of B) if (dy < 0.02) R.disco(ri(cx + dx * w - 1), ri(cy + dy * w - 1), Math.max(1, ri(r * w * 0.55)), cc); };
+const nubes = (t, L, cs, cb, cc) => { for (const [x, y, w, v] of L) nube(((x + t * v) % 440 + 440) % 440 - 60, y, w, cs, cb, cc); };
+// una sierra por ruido (las caras de sombra a la derecha) con nieve en lo alto; tope: y mínima por x (la zona de Atom)
+const sierra = (x0, x1, base, alto, f, sem, c, cs, nieve = 0, cn = BL, tope = () => 0) => { const n = (k) => 0.55 * Math.sin(k * f + sem) + 0.3 * Math.sin(k * f * 2.3 + sem * 1.7) + 0.15 * Math.sin(k * f * 5.3 + sem * 2.9);
+  for (let x = x0; x <= x1; x++) { const top = Math.max(tope(x), ri(base - alto * (0.5 + 0.5 * n(x)))), sig = Math.max(tope(x + 1), base - alto * (0.5 + 0.5 * n(x + 1))), lado = sig > top ? cs : c, alt = base - top, ns = nieve ? Math.max(0, ri((alt - alto * (1 - nieve)) * 0.7)) : 0;
+    for (let y = top; y <= base; y++) { let col = y - top < ns ? (lado === cs ? mez(cn, cs, 0.4) : cn) : lado; if (y === top && lado === c) col = mez(col, BL, 0.2); if (hh(x, y, sem) > 0.94) col = mez(col, K, 0.18); R.pset(x, y, col); } } };
+const palmera = (x, b, h, t, k = 0, cT = hex('#6a4a2a'), cH = hex('#3a6a2a'), cL = hex('#6a9a3a')) => { const sw = Math.sin(t * 1.3 + k) * 1.4;
+  for (let j = 0; j < h; j++) { const xx = x + Math.sin(j / h * 1.3) * 3 + sw * j / h; ps(xx, b - j, j % 3 ? cT : mez(cT, K, 0.4)); ps(xx + 1, b - j, mez(cT, hex('#d8b080'), 0.3)); }
+  const tx = x + Math.sin(1.3) * 3 + sw, ty = b - h;
+  for (let f = 0; f < 8; f++) { const a = -Math.PI + f / 7 * Math.PI + Math.sin(t * 1.7 + f + k) * 0.08, L = 8 + (f % 3) * 2; for (let d = 1; d <= L; d++) { const px = tx + Math.cos(a) * d, py = ty + Math.sin(a) * d * 0.55 + d * d / L * 0.45; ps(px, py, d > L * 0.55 ? cL : cH); ps(px, py + 1, mez(cH, K, 0.35)); } }
+  R.disco(ri(tx), ri(ty + 2), 1, hex('#a8602a')); ps(tx - 1, ty + 3, hex('#8a4a1a')); };
+// soldado pequeño de la columna (13 px): casco con penacho, coraza, faldón y capa, escudo y sarisa
+const soldadito = (x, y, t, o = {}) => { const d = o.dir ?? 1, X = ri(x), Y = ri(y), s = o.anda ? Math.floor(t * 6 + x * 0.3) % 2 : 0;
+  const capa = o.capa ?? hex('#a8302a'), bron = o.bronce ?? hex('#c89a4a'), bronS = mez(bron, K, 0.4), piel = o.piel ?? hex('#d89a68');
+  const P = (i, j, c) => ps(X + d * i, Y + j, c);
+  if (o.sombra !== false) for (let i = -3; i <= 3; i++) osc(X + i, Y + 1, 0.3);
+  P(-1 - s, 0, K); P(-1 - s, -1, piel); P(-1, -2, piel); P(1 + s, 0, K); P(1 + s, -1, piel); P(1, -2, piel);
+  for (let i = -2; i <= 2; i++) { P(i, -3, i === 2 ? mez(capa, K, 0.3) : capa); P(i, -4, capa); }
+  for (let j = -9; j <= -3; j++) P(-3, j, j > -5 ? mez(capa, K, 0.35) : capa);
+  for (let j = -8; j <= -5; j++) for (let i = -2; i <= 2; i++) P(i, j, i === 2 ? bronS : j === -8 ? mez(bron, BL, 0.3) : bron);
+  for (let j = -11; j <= -9; j++) for (let i = -1; i <= 1; i++) P(i, j, piel); P(1, -10, K);
+  if (o.casco !== false) { for (let i = -2; i <= 2; i++) P(i, -12, bron); P(-2, -11, bron); P(-2, -10, bronS); P(0, -13, capa); P(-1, -13, capa); P(-2, -13 + (Math.sin(t * 3 + x) > 0 ? 0 : 1), capa); }
+  else { const pe = o.pelo ?? hex('#3a2a1a'); for (let i = -2; i <= 1; i++) P(i, -12, pe); P(-2, -11, pe); P(-2, -10, pe); }
+  if (o.escudo !== false) { const cx = X + d * 3, cy = Y - 6; R.disco(cx, cy, 2.6, bronS); R.disco(cx, cy, 1.7, bron); ps(cx, cy, mez(bron, BL, 0.5)); }
+  if (o.sarisa) { const inc = o.inclina ?? 3; R.linea(X + d * 2, Y - 2, X + d * (2 + inc), Y - 27, hex('#6a4a2a')); ps(X + d * (2 + inc), Y - 28, hex('#e0e0e8')); ps(X + d * (2 + inc), Y - 29, hex('#e0e0e8')); }
+  if (o.palma) { const k = Math.sin(t * 7 + x) * 2; R.linea(X + d * 3, Y - 7, X + d * (4 + k), Y - 18, hex('#3a7a2a')); for (let j = 0; j < 4; j++) { ps(X + d * (3 + k * j / 4) - 1, Y - 11 - j * 2, hex('#5aa83a')); ps(X + d * (3 + k * j / 4) + 1, Y - 12 - j * 2, hex('#5aa83a')); } } };
+// gente pequeña sin casco (paisanos): túnicas de colores
+const paisano = (x, y, t, k, o = {}) => soldadito(x, y, t, { casco: false, escudo: false, capa: [hex('#c8a060'), hex('#3a6aa8'), hex('#e8dcc0'), hex('#a8402a'), hex('#6a8a3a')][k % 5], bronce: [hex('#e8dcc0'), hex('#d8c8a0'), hex('#a8502a'), hex('#c8b080'), hex('#e0d0b0')][k % 5], pelo: k % 3 ? hex('#1c1424') : hex('#4a3020'), piel: k % 2 ? hex('#c88a58') : hex('#a86a40'), ...o });
+// jinete diminuto (silueta a contraluz, 10 px): o.polvo, el color del polvo
+const jinetito = (x, y, t, o = {}) => { const d = o.dir ?? 1, X = ri(x), Y = ri(y), c = o.color ?? hex('#2a1e2a'), f = Math.floor(t * 9 + x) % 2;
+  if (o.polvo) for (let k = 0; k < 4; k++) { const u = (t * 1.6 + k / 4) % 1; R.disco(ri(X - d * (6 + u * 12)), ri(Y - 2 - u * 3), ri(1 + u * 1.5), mez(o.polvo, pg(X - d * (6 + u * 12), Y - 4), u)); }
+  for (let i = -4; i <= 4; i++) { ps(X + i, Y - 4, c); ps(X + i, Y - 5, c); } ps(X + d * 5, Y - 6, c); ps(X + d * 6, Y - 7, c); ps(X + d * 6, Y - 6, c); ps(X + d * 5, Y - 7, c); ps(X + d * 7, Y - 6, c);
+  ps(X - d * 5, Y - 5 + f, c); ps(X - d * 6, Y - 4 + f, c);
+  for (const i of f ? [-3, -2, 3, 4] : [-4, -1, 2, 5]) { ps(X + i, Y - 3, c); ps(X + i + (f ? d : 0), Y - 2, c); ps(X + i, Y - 1, c); }
+  ps(X, Y - 6, c); ps(X, Y - 7, c); ps(X - d, Y - 7, o.capa ?? c); ps(X - d, Y - 6, o.capa ?? c); ps(X, Y - 8, c); ps(X, Y - 9, o.cabeza ?? c); ps(X + d, Y - 8, c); };
+// sombra de contacto en el suelo
+const sombra = (x, y, w, a = 0.4) => { for (let i = -w; i <= w; i++) { const k = 1 - (i / (w + 1)) ** 2; osc(x + i, y, a * k); if (Math.abs(i) < w * 0.7) osc(x + i, y + 1, a * 0.45 * k); } };
+// un personaje del reparto a caballo (R.caballo a la escala de los chibis): el caballo, el jinete recortado por el lomo y su pierna
+const jinete = (def, x, suelo, t, o = {}) => { const d = o.dir ?? 1, X = ri(x), S = ri(suelo), g = o.galopa ? Math.floor(t * 8) % 2 : 0;
+  sombra(X + 13, S + 1, 12, 0.38);
+  R.caballo(X, S - (o.alza ?? 0), t, { dir: d, galopa: o.galopa, color: o.color ?? hex('#2a2228') });
+  const ax = X + (d > 0 ? 3 : 8), lomo = S - 9 - g - (o.alza ?? 0);
+  R.recorte([0, 0, 319, lomo]); const r = R.actor(def, ax, lomo + 6, t, { dir: d, quieto: true, ...(o.a ?? {}) }); R.recorte(null);
+  const lx = ax + 7; for (let j = 1; j <= 5; j++) { ps(lx, lomo + j, j > 4 ? K : o.pierna ?? hex('#d8a070')); ps(lx - d, lomo + j, K); }
+  return r; };
+const fuego = (x, y, t, s = 1) => { R.linea(ri(x - 5 * s), ri(y), ri(x + 5 * s), ri(y - 2), hex('#3a2414')); R.linea(ri(x - 5 * s), ri(y - 2), ri(x + 5 * s), ri(y), hex('#5a3a22'));
+  for (let k = 0; k < 10 * s; k++) { const u = (t * 2.3 + k * 0.37) % 1, xx = x + Math.sin(k * 2.1 + t * 7) * 3 * s * (1 - u), yy = y - 2 - u * 9 * s; ps(xx, yy, u < 0.3 ? hex('#fff2b0') : u < 0.6 ? hex('#f8a830') : hex('#c8401a')); if (u < 0.5) ps(xx + 1, yy, hex('#f8c048')); }
+  R.disco(ri(x), ri(y - 2), Math.max(1, ri(2 * s)), hex('#f8b030')); ps(x, y - 2, hex('#fff4c8'));
+  for (let k = 0; k < 3; k++) { const u = (t * 0.7 + k / 3) % 1; ps(x + Math.sin(k * 5 + t * 2) * 4, y - 10 * s - u * 16, u < 0.5 ? hex('#ffd060') : hex('#a84018')); } };
+const humo = (x, y, t, c = hex('#8a8a98'), n = 4, alto = 22) => { for (let k = 0; k < n; k++) { const u = (t * 0.35 + k / n) % 1, xx = x + Math.sin(u * 5 + k) * 2 + u * 6, yy = y - u * alto; R.disco(ri(xx), ri(yy), ri(1 + u * 2.5), mez(c, pg(xx, yy), 0.2 + u * 0.7)); } };
+// luz cálida que se derrama alrededor (tramada)
+const halo = (x, y, r, col, a = 0.5, m = 0.32) => { for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const dd = Math.hypot(i, j) / r; if (dd < 1 && tr(ri(x + i), ri(y + j), (1 - dd) * a * 2)) aclara(x + i, y + j, col, m); } };
+// un estandarte en un asta (mano en mx, my): o.tipo 'macedonia' (rojo con el sol) o 'india' (verde con el elefante)
+const estandarte = (mx, my, t, o = {}) => { const x = ri(mx), y = ri(my), L = o.largo ?? 24, ind = o.tipo === 'india';
+  R.linea(x, y + 5, x, y - L, hex('#6a4a2a')); ps(x, y - L - 1, hex('#e0b440')); ps(x, y - L - 2, hex('#f8e08a'));
+  const c = ind ? hex('#2a7a4a') : hex('#a8302a'), cs = mez(c, K, 0.35), w = o.ancho ?? 12;
+  for (let i = 1; i <= w; i++) { const dy = ri(Math.sin(t * 6 - i * 0.6) * 1.2 * i / w); for (let j = 0; j < 8; j++) ps(x + i, y - L + 1 + j + dy, j === 7 || i === w ? cs : j === 0 ? mez(c, hex('#e0b440'), 0.6) : c); }
+  const cx = x + ri(w / 2), cy = y - L + 5 + ri(Math.sin(t * 6 - w * 0.3) * 0.6);
+  if (ind) { for (const [a, b] of [[-2, 0], [-1, 0], [0, 0], [1, 0], [-2, -1], [-1, -1], [0, -1], [1, -1], [2, -1], [2, 0], [3, 1], [3, 2], [-2, 1], [1, 1]]) ps(cx + a, cy + b, hex('#f0ece0')); }
+  else { ps(cx, cy, hex('#f8d050')); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2], [1, 1], [-1, -1], [1, -1], [-1, 1]]) ps(cx + a, cy + b, Math.abs(a) + Math.abs(b) > 1 && a * b === 0 ? hex('#c89a30') : hex('#f0c040')); } };
+// un personaje arrodillado: se recorta por los muslos y se baja; las rodillas con su ropa
+const arrodillado = (def, x, suelo, t, ropa, o = {}) => { sombra(x + 7, suelo + 1, 8); R.recorte([0, 0, 319, suelo - 4]); const r = R.actor(def, x, suelo + 5, t, { quieto: true, ...o }); R.recorte(null);
+  const d = o.dir ?? 1; for (let i = 1; i <= 13; i++) { ps(x + i, suelo - 3, ropa); ps(x + i, suelo - 2, ropa); ps(x + i, suelo - 1, mez(ropa, K, 0.3)); ps(x + i, suelo, K); } ps(x + 1, suelo - 3, K); ps(x + 13, suelo - 3, K); ps(x + (d > 0 ? 14 : 0), suelo - 1, K); return r; };
+// EL ELEFANTE DE GUERRA (a 1,0: 46 px de alto; a 1,3 casi 60, más del doble de un chibi): o.dir, o.s, o.manta (gualdrapa), o.bebe (la trompa al agua), o.alza (levanta la trompa 0–1)
+const elefante = (x, suelo, t, o = {}) => { const d = o.dir ?? -1, s = o.s ?? 1, X = (i) => ri(x + d * i * s), Y = (j) => ri(suelo - j * s);
+  const G = hex('#8a8290'), GS = hex('#625a6a'), GL = hex('#aaa2b0'), GD = hex('#46404e');
+  sombra(ri(x), ri(suelo) + 1, ri(25 * s), 0.42);
+  const ell = (cx, cy, rx, ry, f) => { for (let j = -ry; j <= ry; j++) for (let i = -rx; i <= rx; i++) if ((i / rx) ** 2 + (j / ry) ** 2 <= 1) f(cx + i, cy + j, i / rx, j / ry); };
+  const piel = (xx, yy, u, v) => { let c = v < -0.5 ? GL : v > 0.45 ? GS : G; if (u * d < -0.8) c = GS; if (hh(xx, yy, 7) > 0.86) c = mez(c, GD, 0.35); if ((xx * 3 + yy * 5) % 11 === 0 && v > -0.3) c = mez(c, GS, 0.45); R.pset(xx, yy, c); };
+  const borde = (cx, cy, rx, ry) => { for (let a = 0; a < 6.3; a += 0.04) ps(cx + Math.cos(a) * (rx + 0.6), cy + Math.sin(a) * (ry + 0.6), GD); };
+  const paso = o.anda ? Math.sin(t * 4) : 0;
+  const pata = (i, c, lev) => { const x0 = X(i), top = Y(22), bot = ri(suelo - lev), w = ri(6 * s); for (let yy = top; yy <= bot; yy++) for (let k = 0; k < w; k++) R.pset(x0 + k - ri(w / 2), yy, k === 0 || k === w - 1 ? GD : yy > bot - 2 ? (k % 2 ? hex('#e0d8cc') : GS) : (yy + k) % 6 === 0 ? mez(c, GD, 0.3) : c); };
+  pata(-15, GS, Math.max(0, paso) * 2); pata(9, GS, Math.max(0, -paso) * 2);
+  const ct = Math.sin(t * 2.2) * 2; for (let j = 0; j < 12 * s; j++) ps(X(-21) - d * ri(ct * j / 12), Y(30) + j, GD); R.disco(X(-21) - d * ri(ct), Y(30) + ri(12 * s), 1, K);
+  borde(X(0), Y(30), ri(22 * s), ri(14 * s)); ell(X(0), Y(30), ri(22 * s), ri(14 * s), piel);
+  if (o.manta) { const m = o.manta, mS = mez(m, K, 0.35), oro = hex('#e0b440'); for (let i = -12; i <= 12; i++) for (let j = -2; j <= 12; j++) { const xx = X(i * 1), yy = Y(43 - j * 1) ; const c = j > 10 ? (i + j) % 2 ? oro : hex('#a8822a') : j === 10 || Math.abs(i) === 12 ? oro : (i + 2 * j) % 9 === 0 ? mez(m, oro, 0.6) : j > 6 ? mS : m; ps(xx, yy, c); } }
+  pata(-9, G, Math.max(0, -paso) * 2); pata(15, G, Math.max(0, paso) * 2);
+  borde(X(21), Y(35), ri(10 * s), ri(10 * s)); ell(X(21), Y(35), ri(10 * s), ri(10 * s), piel);
+  const al = o.alza ?? 0, sw = o.bebe ? 0.25 : Math.sin(t * 1.3) * 0.35 - al * 2.2, n = 16; let px = x + d * 27 * s, py = suelo - 34 * s;
+  for (let k = 0; k <= n; k++) { const u = k / n, a = sw * u * u * 2.2, w = (3.4 - 1.9 * u) * s; R.disco(ri(px), ri(py), Math.max(1, ri(w)), k % 2 ? G : GS); ps(px - d * w * 0.6, py, GL); px += d * Math.sin(a) * 2 * s; py += Math.cos(a) * 2 * s * (o.bebe ? 1.15 : 1); }
+  const fl = Math.sin(t * 2.1) * 1.6; borde(X(14), Y(33), ri((6 + fl) * s), ri(9 * s)); ell(X(14), Y(33), ri((6 + fl) * s), ri(9 * s), (xx, yy, u, v) => R.pset(xx, yy, u * d > 0.5 ? GS : (xx + yy) % 5 === 0 ? GS : G));
+  R.linea(X(26), Y(26), X(31), Y(22), hex('#f4ecd8')); R.linea(X(26), Y(27), X(31), Y(23), hex('#c8bca8'));
+  ps(X(25), Y(38), K); ps(X(26), Y(38), K); ps(X(25), Y(39), GD); if ((t + x) % 4 < 0.12) { ps(X(25), Y(38), G); ps(X(26), Y(38), GS); } };
+
+// ── piezas de las dos escenas ──
+const ROPA_AL = hex('#6a2a7a');
+// tiñe toda la imagen (o una franja) hacia col con fuerza a (una pasada)
+const tintar = (col, a, y0 = 0, y1 = 179) => { if (a <= 0.004) return; for (let y = y0; y <= y1; y++) for (let x = 0; x < 320; x++) R.pset(x, y, mez(R.pget(x, y), col, a)); };
+// el recuerdo en sepia: la luminancia llevada a una rampa sepia, mezclada con a; y la viñeta de los bordes
+const SEP0 = hex('#2a1a10'), SEP1 = hex('#f8e8c0');
+const sepia = (a = 0.7) => { for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const c = R.pget(x, y), l = ((c & 255) + ((c >>> 8) & 255) + ((c >>> 16) & 255)) / 765; R.pset(x, y, mez(c, mez(SEP0, SEP1, Math.min(1, l * 1.12)), a)); } };
+const vineta = (a = 1) => { for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const dx = (x - 160) / 160, dy = (y - 90) / 90, d = dx * dx + dy * dy; if (d > 0.62) R.pset(x, y, mez(R.pget(x, y), K, Math.min(0.55, (d - 0.62) * 0.9 * a))); } };
+// cúmulo de tres tonos, alargado (sombra abajo, cuerpo, luz arriba a la izquierda)
+const CUM = [[-0.42, 0.05, 0.15], [-0.22, -0.05, 0.22], [0.02, -0.1, 0.27], [0.27, -0.03, 0.21], [0.46, 0.06, 0.13]];
+const cumulo = (cx, cy, w, cs, cb, cc) => { for (const [dx, dy, r] of CUM) R.disco(ri(cx + dx * w), ri(cy + dy * w + 2), Math.max(1, ri(r * w)), cs);
+  for (const [dx, dy, r] of CUM) R.disco(ri(cx + dx * w), ri(cy + dy * w), Math.max(1, ri(r * w * 0.9)), cb);
+  for (const [dx, dy, r] of CUM) if (r * w > 3) R.disco(ri(cx + dx * w - r * w * 0.25), ri(cy + dy * w - r * w * 0.3), Math.max(1, ri(r * w * 0.5)), cc); };
+const nubesC = (t, L, cs, cb, cc) => { for (const [x, y, w, v] of L) cumulo(((x + t * v) % 440 + 440) % 440 - 60, y, w, cs, cb, cc); };
+// cirros: hebras finas que pasan despacio (tramadas), fuera de la barra y de la zona de Atom
+const cirros = (t, L, c, a = 0.5) => { for (const [x0, y0, len, v] of L) { const x = ((x0 + t * v) % 420 + 420) % 420 - 60; for (let i = 0; i < len; i++) { const px = ri(x + i), py = ri(y0 + Math.sin(i * 0.15 + x0) * 1.2); if (px < 0 || px > 319 || !libre(px, py) || !tr(px, py, 0.7 - Math.abs(i / len - 0.5))) continue; aclara(px, py, c, a); } } };
+// destello de cuatro puntas
+const estrella = (x, y, b, c = hex('#fff4c0')) => { const X = ri(x), Y = ri(y), L = 1 + ri(b * 2.5); ps(X, Y, BL); for (let k = 1; k <= L; k++) { const a = 1 - k / (L + 1); aclara(X + k, Y, c, a); aclara(X - k, Y, c, a); aclara(X, Y + k, c, a); aclara(X, Y - k, c, a); } };
+// cordillera rellena hasta abajo: top(x) da la cumbre; ld = 1 si la luz viene de la derecha; vetas; nieve opcional
+const cordillera = (top, cA, cB, cL, cS, sem, ld = 1, nieve = 0, cN = hex('#f4f6fa'), cNs = hex('#b8c4d8')) => { for (let x = 0; x < 320; x++) { const y0 = ri(top(x)), pd = (top(x + 1) - top(x - 1)) * ld; for (let y = Math.max(0, y0); y < 180; y++) { const d = y - y0; let c = mez(cA, cB, Math.min(1, d / 40) + (hh(x >> 2, y >> 1, sem) - 0.5) * 0.2); c = pd < 0 ? mez(c, cS, Math.min(0.5, -pd * 0.35)) : mez(c, cL, Math.min(0.3, pd * 0.25)); if ((y + ri(Math.sin(x * 0.05 + sem) * 4 + x * 0.12)) % 9 === 0 && hh(x >> 3, y, sem + 1) > 0.3) c = mez(c, cS, 0.3); if (nieve && d < nieve * (0.75 + 0.35 * Math.sin(x * 0.13 + sem) + 0.25 * hh(x >> 1, 0, sem + 2)) && hh(x >> 1, y, sem + 3) < 0.93) c = mez(cN, cNs, Math.min(1, Math.max(0, -pd * 0.6))); if (d === 0) c = mez(c, cL, 0.5); R.pset(x, y, c); } } };
+// la nieve en lenguas, solo en las cumbres que pasan de y0 (luz por la derecha: la cara que sube hacia la derecha, en sombra)
+const nevero = (top, y0, f, sem, cN = hex('#e8ecf4'), cNs = hex('#a8b4c8')) => { for (let x = 0; x < 320; x++) { const tp = top(x); if (tp >= y0) continue; const pd = top(x + 1) - top(x - 1), dd = (y0 - tp) * f * (0.7 + 0.45 * Math.sin(x * 0.13 + sem) + 0.3 * hh(x >> 1, 0, sem));
+  for (let y = ri(tp); y < tp + dd; y++) if (hh(x >> 1, y, sem + 3) < 0.9 || y < tp + 2) ps(x, y, pd < 0 ? cNs : cN); } };
+// la lluvia: trazos inclinados que caen, fuera de la barra del año y de la zona de Atom
+const lluvia = (t, n, c, y0 = 0, y1 = 179, sem = 0, L = 7, vel = 1.5, inc = 0.3, xa = 0, xb = 319, a = 0.5) => {
+  for (let k = 0; k < n; k++) { const u = (t * vel * (0.8 + hh(k, 3, sem) * 0.4) + hh(k, 2, sem)) % 1, yy = y0 + u * (y1 - y0 + L), xx = xa + hh(k, 1, sem) * (xb - xa + 50) - (yy - y0) * inc;
+    for (let j = 0; j < L; j++) { const px = ri(xx + j * inc), py = ri(yy - j); if (px < xa || px > xb || py < y0 || py > y1 || !libre(px, py)) continue; aclara(px, py, c, a); } } };
+const salpica = (t, n, y0, y1, c, sem = 0, xa = 0, xb = 319) => { for (let k = 0; k < n; k++) { const f = t * 2.4 + hh(k, 5, sem), ci = Math.floor(f), u = f - ci; if (u > 0.3) continue;
+  const x = ri(xa + hh(k, ci, sem + 1) * (xb - xa)), y = ri(y0 + hh(k, ci, sem + 2) * (y1 - y0)), r = u < 0.15 ? 1 : 2; aclara(x - r, y - 1, c, 0.6); aclara(x + r, y - 1, c, 0.6); if (r === 1) aclara(x, y - 2, c, 0.6); else { aclara(x - 1, y, c, 0.4); aclara(x + 1, y, c, 0.4); } } };
+// pájaros que cruzan: [x0, y0, velocidad, k]
+const pajaro = (x, y, t, c, k = 0) => { const a = Math.sin(t * 9 + k * 1.7) > 0 ? 1 : 0; ps(x, y, c); ps(x - 1, y - 1 + a, c); ps(x + 1, y - 1 + a, c); ps(x - 2, y - 1 - a + a, c); ps(x + 2, y - 1, c); if (a) { ps(x - 2, y, c); ps(x + 2, y, c); } };
+const pajaros = (t, L, c) => { for (const [x0, y0, v, k] of L) { const x = ((x0 + t * v) % 380 + 380) % 380 - 30, y = y0 + Math.sin(t * 0.8 + k) * 2; if (libre(x, y) && libre(x + 3, y - 2) && libre(x - 3, y - 2)) pajaro(ri(x), ri(y), t, c, k); } };
+// cañas y juncos que se mecen (delante, en las esquinas)
+const canas = (xa, xb, base, alto, t, sem = 0, c1 = hex('#3a5a24'), c2 = hex('#5a7a30'), cE = hex('#6a4a2a')) => { const n = ri((xb - xa) / 2.5);
+  for (let k = 0; k < n; k++) { const x0 = xa + hh(k, 1, sem) * (xb - xa), hgt = alto * (0.45 + hh(k, 2, sem) * 0.55), sw = Math.sin(t * 1.6 + k * 0.7 + sem) * 2.5;
+    for (let j = 0; j < hgt; j++) { const u = j / hgt; ps(x0 + sw * u * u, base - j, u > 0.7 ? c2 : c1); if (j < hgt * 0.5 && k % 3 === 0) ps(x0 + sw * u * u + 1, base - j, c1); }
+    if (hh(k, 3, sem) > 0.6) { const tx = x0 + sw, ty = base - hgt; for (let j = 0; j < 5; j++) { ps(tx, ty + j, cE); ps(tx + 1, ty + j, mez(cE, K, 0.3)); } } } };
+// una pradera: degradado tramado con briznas y motas (en fijo)
+const pasto = (x0, y0, x1, y1, c0, c1, c2, sem = 0) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const u = (y - y0) / Math.max(1, y1 - y0), n = hh(x >> 1, y, sem); let c = mez(c0, c1, u + (n - 0.5) * 0.3); if (hh(x, y >> 1, sem + 1) > 0.88) c = mez(c, c2, 0.6); R.pset(x, y, c); }
+  const N = ri((x1 - x0) * (y1 - y0) / 34); for (let k = 0; k < N; k++) { const x = x0 + hh(k, 1, sem + 5) * (x1 - x0), y = y0 + 3 + hh(k, 2, sem + 5) * (y1 - y0 - 3), L = 2 + ri(hh(k, 3, sem + 5) * 3 * (0.5 + (y - y0) / (y1 - y0)));
+    for (let j = 0; j < L; j++) ps(x + (j > 1 ? (k % 2 ? 1 : -1) : 0), y - j, j === L - 1 ? c2 : mez(c1, K, 0.12)); } };
+// arena con ondas de viento (en fijo)
+const arena = (x0, y0, x1, y1, cA, cB, cL, cS, sem = 0) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const u = (y - y0) / Math.max(1, y1 - y0); let c = mez(cA, cB, u + (hh(x >> 2, y >> 1, sem) - 0.5) * 0.15);
+  const o = Math.sin(x * 0.16 + y * 1.1 + Math.sin(x * 0.03 + sem) * 3); if (o > 0.86) c = mez(c, cL, 0.6); else if (o < -0.9) c = mez(c, cS, 0.35); if (hh(x, y, sem + 3) > 0.97) c = cS; R.pset(x, y, c); } };
+// el color de un sillar (juntas, luz arriba y a la izquierda, manchas)
+const sillar = (x, y, c, cS, cL, w = 10, hgt = 6, sem = 0) => { const f = Math.floor(y / hgt), off = f % 2 ? w >> 1 : 0, bx = Math.floor((x + off) / w), jx = (x + off) % w, jy = y % hgt;
+  return jx === 0 || jy === 0 ? cS : jy === 1 || jx === 1 ? cL : mez(c, hh(bx, f, sem) > 0.5 ? cL : cS, 0.12 + hh(x >> 1, y >> 1, sem) * 0.12); };
+const muro = (x0, y0, x1, y1, c, cS, cL, w = 10, hgt = 6, sem = 0) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) R.pset(x, y, sillar(x, y, c, cS, cL, w, hgt, sem)); };
+// un escudo redondo de bronce (de frente) o tumbado en el suelo (plano)
+const escudo = (x, y, plano = false) => { const B = hex('#c8963e'), BS = hex('#8a6024'), BL2 = hex('#f0d080'), X = ri(x), Y = ri(y);
+  if (plano) { sombra(X, Y + 1, 6, 0.35); for (let j = -2; j <= 1; j++) for (let i = -6; i <= 6; i++) if ((i / 6.5) ** 2 + (j / 2.4) ** 2 <= 1) ps(X + i, Y + j, j < 0 ? (i < -2 ? BL2 : B) : BS); ps(X, Y - 1, hex('#a8302a')); ps(X + 1, Y - 1, hex('#a8302a')); return; }
+  R.disco(X, Y, 5, K); R.disco(X, Y, 4, BS); R.disco(X - 1, Y - 1, 3, B); R.disco(X, Y, 1, hex('#a8302a')); ps(X - 2, Y - 3, BL2); ps(X - 3, Y - 2, BL2); };
+// el casco de bronce: (x, y) el centro de la boca; o.agua 0–1; o.gira (radianes: negativo vuelca hacia la izquierda);
+// o.s: escala (1,6 en el contraluz del 16, para que se lea al verterlo: con el penacho y el brillo del bronce)
+const casco = (x, y, o = {}) => { const B = hex('#c8963e'), BS = hex('#8a6024'), BL2 = hex('#f4d888'), a = o.gira ?? 0, ca = Math.cos(a), sa = Math.sin(a), s = o.s ?? 1, st = 0.5 / s;
+  const P = (i, j) => [x + (i * ca - j * sa) * s, y + (i * sa + j * ca) * s];
+  for (let j = -0.5; j <= 5; j += st) for (let i = -6; i <= 6; i += st) { if (j > 0 && (i / 6) ** 2 + (j / 5) ** 2 > 1) continue; const [px, py] = P(i, j); ps(px, py, j <= 0 ? BL2 : j > 3 ? BS : i < -2.5 ? BL2 : B); }
+  for (let i = -6.5; i <= 6.5; i += st) { const [px, py] = P(i, -0.5); ps(px, py, K); }
+  for (let j = 0.5; j <= 2; j += st) { const [px, py] = P(-7, j); ps(px, py, hex('#a8302a')); }
+  if (s > 1.2) { for (let j = 1; j <= 4; j += st) { const [px, py] = P(-7.6, j); ps(px, py, j > 3 ? hex('#7a1a14') : hex('#c83a2a')); }   // el penacho rojo
+    for (let k = 0; k < 4; k++) { const [px, py] = P(-3 + k * 0.8, 1.6 + k * 0.5); ps(px, py, BL); }   // el brillo del bronce
+    for (let i = -5; i <= 5; i += st) { const [px, py] = P(i, 4.2 - Math.abs(i) * 0.25); ps(px, py, mez(BS, K, 0.3)); } }
+  if ((o.agua ?? 0) > 0.05 && Math.abs(a) < 0.9) for (let i = -5; i <= 5; i += st) { const [px, py] = P(i, 0); ps(px, py, Math.abs(i) < 2 ? hex('#c8e8f8') : hex('#5a9ac8')); } };
+// un número que sube y se desvanece en dorado (u 0–1 de entrada; s salida)
+const numeroSube = (txt, x, y, u, s = 0, tam = 16) => { if (u <= 0 || s >= 1) return; if (s > 0 && (Math.floor(s * 12) % 2)) return; R.numero(txt, ri(x), ri(y - u * 6), { tam, centro: true }); };
+// un actor arrodillado o sentado con la mano por delante de lo que tiene detrás (se repinta solo el trozo de la caja)
+const manoEncima = (def, x, suelo, t, o, caja) => { R.recorte(caja); R.actor(def, x, suelo + 5, t, { quieto: true, ...o }); R.recorte(null); };
+// BUCÉFALO VIEJO, TUMBADO de perfil con el vientre en la hierba (x: el centro del cuerpo; suelo: la línea donde apoya):
+// pelo negro con canas, la estrella blanca y el hocico gris de viejo; las patas DOBLADAS debajo (la de delante con la
+// rodilla hacia delante, la de atrás con el corvejón hacia atrás y la caña por el suelo), la cola caída en la hierba y la
+// sombra pegada. o.alza 0 (la cabeza en el suelo) – 1 (alzada); o.ojos false: cerrados; o.lento: respira más despacio;
+// o.borde: color del contraluz (el filo encendido del lomo, la crin, la oreja y el ojo; o.lado 1 si el sol está a la
+// derecha). Devuelve { frente, crin }.
+const COLB = new Set();
+const bucefalo = (x, suelo, t, o = {}) => {
+  const d = o.dir ?? 1, X = (i) => x + d * i, al = cl(o.alza ?? 0), rs = Math.sin(t * (o.lento ? 0.9 : 1.6));
+  const N = hex('#2c2632'), NL = hex('#4a4458'), NB = hex('#6a6478'), NS = hex('#17131c'), GR = hex('#aaa6b2'), MU = hex('#8a8490'), ES = hex('#f4f0e4'), CA = hex('#5a5048'), OJ = hex('#0c0a10'), HO = hex('#5a5260');
+  const CAN = [NL, N, NS, NB].map((c) => mez(c, GR, 0.35)), COS = [NL, N, NS, NB].map((c) => mez(c, NS, 0.5));
+  if (!COLB.size) for (const c of [N, NL, NB, NS, GR, MU, ES, CA, OJ, HO, ...CAN, ...COS]) COLB.add(c >>> 0);
+  // la sombra pegada: ancha bajo el vientre y más oscura en la línea de contacto
+  sombra(ri(x), suelo + 1, 27, 0.42); for (let i = -21; i <= 19; i++) osc(X(i), suelo, 0.3);
+  // la cola: cae de la grupa a la hierba y queda tendida (solo la punta se mueve con el aire)
+  for (let k = 0; k <= 16; k++) { const u = k / 16, sw = u > 0.5 ? Math.sin(t * 1.1 + k * 0.5) * 0.5 * u : 0;
+    const xx = u < 0.5 ? X(-16 - u * 9) : X(-20.5 - (u - 0.5) * 16), yy = u < 0.5 ? suelo - 11 + Math.sqrt(u / 0.5) * 10 : suelo - 1 + sw;
+    ps(xx, yy, k % 4 === 2 ? GR : NS); ps(xx + d, yy, NS); if (u < 0.5) ps(xx - d, yy, N); else ps(xx, yy - 1, k % 3 ? NS : GR); }
+  ps(X(-2), suelo - 1, CA); ps(X(-1), suelo - 1, CA);   // el casco de la pata de atrás del otro lado, bajo la barriga
+  // el cuerpo: barriga aplastada en la hierba (abajo, más ancha), grupa alta detrás y la cruz delante
+  const cy = suelo - 7, ry = 6.6 + rs * 0.3;
+  for (let j = -11; j <= 6; j++) for (let i = -19; i <= 18; i++) { const yy = cy + j; if (yy > suelo - 1) continue;
+    const u = i / 17, v = j / ry, dentro = v < 0 ? u * u + v * v <= 1 : u ** 4 + v * v <= 1.05;
+    const gr = ((i + 10) / 8.5) ** 2 + ((j + 3) / 7.5) ** 2 <= 1, cz = ((i - 9) / 7) ** 2 + ((j + 1.5) / 6.5) ** 2 <= 1;
+    if (!dentro && !gr && !cz) continue;
+    const vv = (yy - (suelo - 17)) / 16; let q = vv < 0.2 ? 0 : vv > 0.78 ? 2 : 1; if (vv < 0.12 && Math.abs(i + 2) < 10) q = 3;
+    let c = [NL, N, NS, NB][q];
+    if (hh(i, j, 3) > 0.86 && vv < 0.75) c = CAN[q];   // canas de viejo
+    else if ((i + j * 2) % 7 === 0 && vv > 0.35 && vv < 0.72 && i > -6 && i < 8) c = COS[q];   // las costillas
+    R.pset(ri(X(i)), ri(yy), c); }
+  // la pata de atrás doblada: el muslo baja hacia atrás hasta el corvejón y la caña vuelve por el suelo hasta el casco
+  for (let k = 0; k <= 9; k++) { const u = k / 9, px = lerp(X(-9), X(-20), u), py = lerp(suelo - 7, suelo - 2, u); R.disco(ri(px), ri(py), u < 0.45 ? 2 : 1, N); ps(px, py - (u < 0.45 ? 2 : 1), NL); }
+  for (let i = -20; i <= -8; i++) { ps(X(i), suelo - 2, i % 4 === 0 ? NL : N); ps(X(i), suelo - 1, NS); }
+  ps(X(-7), suelo - 1, CA); ps(X(-6), suelo - 1, CA); ps(X(-7), suelo - 2, MU); ps(X(-21), suelo - 2, NL);
+  // la pata de delante doblada: el antebrazo sale del pecho hacia delante, la rodilla en la hierba y la caña vuelve debajo
+  for (let k = 0; k <= 9; k++) { const u = k / 9, px = lerp(X(11), X(21), u), py = lerp(suelo - 6, suelo - 2, u); ps(px, py, N); ps(px, py + 1, NS); ps(px, py - 1, u > 0.15 ? NL : N); }
+  R.disco(ri(X(21)), suelo - 2, 1, N); ps(X(22), suelo - 2, NL);
+  for (let i = 12; i <= 21; i++) ps(X(i), suelo - 1, i % 3 ? NS : N); ps(X(11), suelo - 1, CA); ps(X(12), suelo - 1, CA); ps(X(11), suelo - 2, MU);
+  // el cuello y la cabeza: alzada (al 1) o apoyada en la hierba (al 0), con su propia sombra
+  const S = [X(11), suelo - 11], Hb = [lerp(X(24), X(18), al), lerp(suelo - 5, suelo - 22, al)];
+  for (let k = 0; k <= 10; k++) { const u = k / 10, px = lerp(S[0], Hb[0], u), py = lerp(S[1], Hb[1], u), r = 4 - u * 1.1; R.disco(ri(px), ri(py), Math.max(1, ri(r)), N); ps(px, py - r + 1, NL); }
+  for (let k = 0; k <= 10; k++) { const u = k / 10, px = lerp(S[0], Hb[0], u) - d, py = lerp(S[1], Hb[1], u) - 3.6 + u * 0.6 + Math.sin(t * 1.3 + k) * 0.3; ps(px, py, k % 3 === 0 ? GR : NS); ps(px - d, py + 1, NS); ps(px, py - 1, k % 4 === 1 ? GR : NS); }
+  const ax = d * lerp(0.98, 0.62, al), ay = lerp(0.24, 0.78, al), L = 11, n = [d * ay, -d * ax];
+  const Q = (k, m) => [Hb[0] + ax * k + n[0] * m, Hb[1] + ay * k + n[1] * m];
+  if (al < 0.6) { const [sx] = Q(6, 0); sombra(ri(sx), suelo, 8, 0.4 * (1 - al / 0.6)); }
+  for (let k = 0; k <= L; k++) { const [px, py] = Q(k, 0), r = k < 3 ? 3 : 2.4 - k * 0.05; R.disco(ri(px), ri(py), Math.max(1, ri(r)), k > L - 4 ? MU : N); }
+  for (let k = 1; k < L - 3; k++) ps(...Q(k, 2.2), NL);
+  { const tw = Math.sin(t * 1.7) > 0.8 ? 0.6 : 0; ps(...Q(-0.5 + tw, 3.5), N); ps(...Q(-0.5 + tw, 4.5), NL); ps(...Q(0.6, 3.6), N); }
+  const [ex, ey] = Q(2.6, 1.3); if (o.ojos !== false) { ps(ex, ey, OJ); ps(ex, ey - 1, NB); } else { ps(ex, ey, NB); ps(ex - d, ey, NB); }
+  ps(...Q(4, 2.4), ES); ps(...Q(4.6, 2.2), ES); ps(...Q(1.4, 3.2), GR); ps(...Q(1, 2.6), GR);
+  ps(...Q(L - 0.4, 0.4), NS); ps(...Q(L - 1.4, -1.6), HO);
+  // a contraluz: el filo encendido (arriba, y del lado del sol), y el ojo que brilla
+  if (o.borde) { const lado = o.lado ?? 1, es = (i, j) => COLB.has(R.pget(i, j) >>> 0), Lb = [];
+    for (let j = suelo - 36; j <= suelo; j++) for (let i = ri(x - 40); i <= ri(x + 40); i++) if (es(i, j)) { if (!es(i, j - 1)) Lb.push([i, j, 0]); else if (!es(i + lado, j)) Lb.push([i, j, 1]); }
+    for (const [i, j, k] of Lb) { ps(i, j, k ? mez(o.borde, N, 0.3) : o.borde); if (!k && es(i, j + 1)) ps(i, j + 1, mez(o.borde, N, 0.55)); }
+    if (o.ojos !== false) { ps(ex, ey, OJ); ps(ex + lado, ey - 1, o.borde); } }
+  return { frente: Q(4, 2), crin: [lerp(S[0], Hb[0], 0.75) - d, lerp(S[1], Hb[1], 0.75) - 3] };
+};
+// la garza blanca en el agua (pica de vez en cuando)
+const garza = (x, y, t) => { const W2 = hex('#f4eee8'), S2 = hex('#c8bcc0'), A = hex('#e0a040'), pica = Math.sin(t * 0.7) > 0.8;
+  R.linea(x, y, x, y - 6, hex('#5a4a3a')); R.linea(x + 2, y, x + 2, y - 6, hex('#5a4a3a'));
+  for (let i = -3; i <= 4; i++) { ps(x + i, y - 7, S2); ps(x + i, y - 8, W2); if (i > -2) ps(x + i, y - 9, W2); }
+  if (pica) { R.linea(x + 4, y - 8, x + 7, y - 3, W2); R.linea(x + 7, y - 3, x + 10, y, A); }
+  else { R.linea(x + 4, y - 9, x + 4, y - 14, W2); ps(x + 5, y - 15, W2); ps(x + 4, y - 15, W2); R.linea(x + 6, y - 15, x + 9, y - 14, A); ps(x + 5, y - 15, K); }
+  for (let i = -2; i <= 3; i++) if (Math.sin(t * 4 + i) > 0) aclara(x + i, y + 2, W2, 0.35); };
+// la cabecita de caballo (el sello de Bucéfala), 6 × 6, mirando a la izquierda
+const CABE = ['..#.#.', '.####.', '#####.', '##.###', '.#####', '...###'];
+const cabecita = (x, y, c, cL) => { for (let j = 0; j < 6; j++) for (let i = 0; i < 6; i++) if (CABE[j][i] === '#') ps(x + i - 3, y + j - 3, c); if (cL) ps(x - 1, y, cL); };
+// la cabeza de caballo en relieve de piedra (12 × 10, mirando a la izquierda): s escala
+const RELIEVE = ['.....#..#...', '.....##.##..', '....#######.', '...###.####.', '..#########.', '.##########.', '###.#######.', '###..#######', '.#....######', '.......#####'];
+const relieve = (x0, y0, s, c, cL, cS) => { const at = (i, j) => j >= 0 && j < 10 && i >= 0 && i < 12 && RELIEVE[j][i] === '#';
+  for (let j = 0; j < 10; j++) for (let i = 0; i < 12; i++) if (at(i, j)) { const col = !at(i - 1, j) || !at(i, j - 1) ? cL : !at(i + 1, j) || !at(i, j + 1) ? cS : c; for (let a = 0; a < s; a++) for (let b = 0; b < s; b++) ps(x0 + i * s + a, y0 + j * s + b, col); } };
+
+const P2 = en('bucefalo', 0.2561), P3 = en('bucefalo', 0.4659), P4 = en('bucefalo', 0.7871), P5 = en('hifasis', 0.0001), P6 = en('hifasis', 0.1402), P7 = en('hifasis', 0.2653), P8 = en('hifasis', 0.4200), P9 = en('hifasis', 0.5717), P10 = en('hifasis', 0.7203), P11 = en('hifasis', 0.8829), P12 = en('gedrosia', 0.0001), P13 = en('gedrosia', 0.1990), P14 = en('gedrosia', 0.3726), P15 = en('gedrosia', 0.6001), P16 = en('gedrosia', 0.8010);
+
+// ── 1 · la orilla al atardecer: Bucéfalo tumbado; Alejandro llega y se arrodilla ──
+const p1 = (t) => {
+  fijo('orilla', () => {
+    degradado(0, 319, [[0, hex('#2e2450')], [26, hex('#5e3064')], [54, hex('#b85a5e')], [78, hex('#ec9a5e')], [100, hex('#ffd890')]]);
+    halo(214, 90, 30, hex('#ffe0a0'), 0.7, 0.4); R.disco(214, 91, 10, hex('#ffd890')); R.disco(214, 91, 8, hex('#fff2c8'));
+    sierra(0, 319, 99, 24, 0.022, 4, hex('#8a4e6a'), hex('#74405e'));
+    sierra(0, 319, 101, 12, 0.05, 11, hex('#5e3a54'), hex('#4c2e46'));
+    for (let y = 100; y <= 105; y++) for (let x = 0; x < 320; x++) R.pset(x, y, hh(x >> 1, y, 3) > 0.6 ? hex('#3e2a34') : hex('#4a3238'));
+    for (const [tx, w] of [[34, 9], [52, 7], [238, 8], [256, 10]]) { R.poligono([[tx - w, 103], [tx, 93], [tx + w, 103]], hex('#a8806a')); R.poligono([[tx, 93], [tx + w, 103], [tx + 1, 103]], hex('#7a5a4e')); ps(tx, 92, hex('#5a3a2a')); ps(tx, 101, hex('#2a1a1a')); ps(tx, 102, hex('#2a1a1a')); }
+    for (let y = 105; y <= 133; y++) { const u = (y - 105) / 28; for (let x = 0; x < 320; x++) { let c = mez(hex('#e89a6a'), hex('#5a3a52'), u * 0.9 + (hh(x >> 3, y, 4) - 0.5) * 0.12); if (Math.abs(x - 214) < 10 - u * 3 && hh(x, y, 5) > 0.4) c = mez(c, hex('#ffe8b0'), 0.55 - u * 0.3); if ((y + (x >> 4)) % 5 === 0 && hh(x >> 2, y, 6) > 0.55) c = mez(c, hex('#f8c890'), 0.35); R.pset(x, y, c); } }
+    for (let x = 0; x < 320; x++) { const yb = 133 + ri(Math.sin(x * 0.07) * 2 + hh(x >> 2, 1, 7) * 2); for (let y = yb - 2; y <= yb + 1; y++) R.pset(x, y, y === yb - 2 ? hex('#a86a48') : hex('#5a3a2a')); }
+    pasto(0, 136, 319, 179, hex('#8a8238'), hex('#3a4a1e'), hex('#b8a850'), 8);
+    for (let k = 0; k < 46; k++) { const x = ri(hh(k, 1, 9) * 319), y = ri(140 + hh(k, 2, 9) * 38); ps(x, y, k % 3 ? hex('#f0a040') : hex('#f4ece0')); ps(x + 1, y, k % 3 ? hex('#e0802a') : hex('#d8d0c0')); ps(x, y + 1, hex('#3a5a1e')); }
+    for (const [x, y, w] of [[60, 162, 5], [246, 170, 6], [214, 142, 3], [104, 140, 2]]) { sombra(x, y + w - 1, w + 1, 0.4); R.disco(x, y, w, hex('#6a6058')); R.disco(x - 1, y - 1, w - 2, hex('#9a8a74')); }
+    // la manta de montar, doblada sobre la hierba, y el bocado con sus riendas
+    sombra(222, 167, 14, 0.4); rr(208, 158, 236, 166, hex('#5a2a6a')); rr(208, 158, 236, 159, hex('#7a4a8a')); for (let x = 209; x < 236; x += 2) { ps(x, 167, hex('#e0b440')); ps(x + 1, 168, hex('#a8802a')); } R.linea(210, 162, 234, 162, hex('#e0b440')); R.disco(222, 162, 2, hex('#e0b440')); ps(222, 162, hex('#fff0a0'));
+    for (let k = 0; k <= 30; k++) { const x = 160 + k, y = 172 + ri(Math.sin(k * 0.35) * 2); ps(x, y, hex('#5a3a24')); if (k % 5 === 0) ps(x, y - 1, hex('#8a6a44')); } R.anillo(158.5, 171.5, 2.5, hex('#c8c8d0'), 1); R.anillo(192.5, 173.5, 2.5, hex('#c8c8d0'), 1);
+    for (let k = 0; k < 6; k++) ps(30 + k * 2, 150 - k, hex('#d8c8a0'));
+  });
+  cirros(t, [[20, 30, 70, 1.6], [180, 24, 90, 1.1], [120, 40, 50, 2]], hex('#f8b0a0'), 0.4);
+  R.recorte([0, 46, 319, 98]);
+  nubesC(t, [[10, 58, 28, 1.4], [150, 52, 20, 0.9], [240, 68, 34, 1.7], [330, 60, 22, 1.1]], hex('#7a3a5e'), hex('#c8686a'), hex('#f8b88a'));
+  R.recorte(null);
+  for (let k = 0; k < 22; k++) { const y = 107 + k * 1.2, w = 6 - k * 0.15, s = Math.sin(t * 3.4 + k * 1.7); if (s > 0.1) R.linea(ri(214 - w * s), ri(y), ri(214 + w * (1 - s * 0.5)), ri(y), hex('#fff2c0')); }
+  for (let k = 0; k < 10; k++) { const x = ((hh(k, 1, 10) * 340 + t * (8 + k)) % 340) - 10, y = 110 + hh(k, 2, 10) * 20; R.linea(ri(x), ri(y), ri(x + 4 + (k % 3)), ri(y), hex('#f0b890')); }
+  const PT = hex('#2a1e2a'), PH = hex('#3a2c38'), PL = hex('#4a3a44');
+  palmera(14, 104, 22, t, 1, PT, PH, PL); palmera(74, 104, 16, t, 2, PT, PH, PL); palmera(290, 104, 18, t, 3, PT, PH, PL); palmera(306, 104, 13, t, 4, PT, PH, PL);
+  fuego(44, 104, t, 0.35); humo(44, 96, t, hex('#8a6a7a'), 4, 26); fuego(248, 104, t, 0.3); humo(248, 97, t, hex('#8a6a7a'), 3, 20);
+  pajaros(t, [[0, 62, 14, 1], [12, 66, 14, 2], [24, 60, 14, 3], [190, 76, -10, 4], [204, 80, -10, 5]], hex('#3a2434'));
+  garza(282, 131, t);
+  for (let k = 0; k < 16; k++) { const b = Math.sin(t * (1.5 + hh(k, 3, 11)) + k * 2); if (b < 0.3) continue; aclara(20 + hh(k, 1, 11) * 280 + Math.sin(t * 0.7 + k) * 6, 138 + hh(k, 2, 11) * 30 + Math.cos(t * 0.9 + k) * 4, hex('#f8f080'), b); }
+  // el soldado que cuida al caballo espera a un lado
+  R.actor(EL.soldadoAM, 252, 146, t, { dir: -1, triste: t > en('bucefalo', 0.1207) }); sombra(259, 147, 6);
+  const baja = ease(tramo(t, en('bucefalo', 0.0997), en('bucefalo', 0.1732)));
+  const hb = bucefalo(174, 150, t, { dir: -1, alza: 0.55 * (1 - baja), ojos: t < en('bucefalo', 0.1522), lento: t > en('bucefalo', 0.1364) });
+  const va = tramo(t, 0.25, en('bucefalo', 0.0918)), xa = lerp(-18, 126, va);
+  if (va < 1) { R.actor(EL.alejandroAM, ri(xa), 151, t, { dir: 1, anda: va > 0 }); sombra(ri(xa) + 7, 152, 6); }
+  else { const ac = Math.sin(t * 2.2) * 2; arrodillado(EL.alejandroAM, 126, 151, t, ROPA_AL, { dir: 1, quieto: false, sostiene: [hb.frente[0] + 3 + ac, hb.frente[1] - 1], triste: t > en('bucefalo', 0.1259) }); }
+  canas(0, 36, 180, 30, t, 1); canas(290, 320, 180, 26, t, 2);
+};
+
+// ── 2 · a contraluz: alza la cabeza hacia el sol; «30» ──
+// la loma donde yace y la línea del agua del río del primer plano
+const LO2 = (x) => 145 - 26 * Math.exp(-(((x - 156) / 58) ** 2)) + Math.sin(x * 0.31) * 0.6 + hh(x >> 1, 7, 29) * 0.8, AG2 = 146;
+const p2 = (t) => {
+  fijo('contraluz', () => {
+    degradado(0, 319, [[0, hex('#3a2252')], [36, hex('#8a3e68')], [72, hex('#e47a58')], [106, hex('#ffd078')]]);
+    halo(174, 96, 48, hex('#ffe4a0'), 0.8, 0.35); halo(174, 96, 26, hex('#fff4d0'), 0.9, 0.45);
+    R.disco(174, 97, 18, hex('#ffe2a0')); R.disco(174, 97, 16, hex('#fff6dc'));
+    sierra(0, 319, 107, 14, 0.03, 21, hex('#6a3456'), hex('#5a2c4c'));
+    for (let y = 108; y <= 120; y++) for (let x = 0; x < 320; x++) { let c = mez(hex('#f0a060'), hex('#8a4a5a'), (y - 108) / 14 + (hh(x >> 2, y, 22) - 0.5) * 0.2); if (Math.abs(x - 174) < 16 && hh(x, y, 23) > 0.45) c = mez(c, hex('#fff0c0'), 0.6); R.pset(x, y, c); }
+    // la orilla de enfrente: prado oscuro con las puntas de la hierba encendidas (más cuanto más cerca del sol)
+    for (let y = 120; y < AG2; y++) for (let x = 0; x < 320; x++) { let c = mez(hex('#5a2c3a'), hex('#2a1620'), (y - 120) / 26 + (hh(x >> 1, y >> 1, 24) - 0.5) * 0.2); if (hh(x >> 2, y >> 1, 30) > 0.8) c = mez(c, hex('#1e1018'), 0.5); R.pset(x, y, c); }
+    for (let x = 0; x < 320; x++) { ps(x, 120, hex('#c86a4a')); if (hh(x, 1, 27) > 0.5) ps(x, 121, hex('#8a3e3a')); }
+    for (let k = 0; k < 420; k++) { const x = ri(hh(k, 1, 25) * 319), y = ri(123 + hh(k, 2, 25) * (AG2 - 124)), L = 2 + ri(hh(k, 3, 25) * (1 + (y - 120) / 8)), luz = cl(1 - Math.abs(x - 174) / 90);
+      for (let j = 0; j < L; j++) ps(x + (j > 2 ? (k % 2 ? 1 : -1) : 0), y - j, j === L - 1 && luz > 0.2 && k % 3 ? mez(hex('#8a3e3a'), hex('#ffb870'), luz) : j === L - 1 ? hex('#4a2430') : hex('#24121c')); }
+    for (let k = 0; k < 40; k++) { const x = ri(hh(k, 1, 31) * 319), y = ri(126 + hh(k, 2, 31) * 16); R.linea(x, y, x + (k % 2), y - 5, hex('#1e1018')); ps(x + (k % 2), y - 6, hex('#f8c890')); ps(x + (k % 2) - 1, y - 6, hex('#d8784a')); }
+    // la loma recortada contra el sol: borde encendido de dos tonos, matas con las puntas de luz y la ladera tramada
+    for (let x = 0; x < 320; x++) { const top = ri(LO2(x)); if (top > AG2 - 2) continue; for (let y = top; y < AG2; y++) { const dd = y - top; let c = dd === 0 ? hex('#ffd890') : dd === 1 ? hex('#f09858') : dd === 2 ? hex('#a8483a') : mez(hex('#3e2030'), hex('#22121c'), dd / 18);
+      if (dd > 2 && (x * 3 + y * 5) % 11 === 0 && hh(x >> 1, y, 32) > 0.4) c = mez(c, hex('#5a2c34'), 0.6); if (dd > 3 && hh(x, y, 33) > 0.93) c = hex('#160a12'); R.pset(x, y, c); } }
+    for (let k = 0; k < 110; k++) { const x = 92 + ri(hh(k, 1, 28) * 128), top = ri(LO2(x)), L = 2 + ri(hh(k, 2, 28) * 5); if (top > AG2 - 4) continue; for (let j = 1; j <= L; j++) ps(x + (j > 2 ? (k % 3) - 1 : 0), top - j + 1, j === L ? hex('#ffc070') : j === L - 1 ? hex('#c86a48') : hex('#2e1a26')); }
+    // EL RÍO DEL PRIMER PLANO: refleja (más oscuro y azulado) el cielo, el sol y la loma
+    for (let y = AG2; y < 180; y++) { const p = (y - AG2) / 34, yr = ri(AG2 - 1 - (y - AG2) * 1.45); for (let x = 0; x < 320; x++) { let c = mez(R.pget(x, yr), hex('#2a1a3a'), 0.28 + p * 0.2); if ((y + (x >> 3)) % 4 === 0 && hh(x >> 2, y, 34) > 0.5) c = mez(c, hex('#1a0e20'), 0.35); R.pset(x, y, c); } }
+    for (let x = 0; x < 320; x++) { ps(x, AG2, hex('#1a0e16')); if (hh(x >> 1, 2, 35) > 0.45) ps(x, AG2 + 1, hex('#f8a868')); }
+    // los bajíos de las esquinas, de barro oscuro con piedras
+    for (const [x0, x1, s] of [[0, 52, 1], [262, 319, -1]]) for (let x = x0; x <= x1; x++) { const u = s > 0 ? (x1 - x) / (x1 - x0) : (x - x0) / (x1 - x0), top = ri(180 - u * 18 - Math.sin(x * 0.4) * 1.5); for (let y = top; y < 180; y++) R.pset(x, y, y === top ? hex('#c8784a') : mez(hex('#2a1620'), hex('#160a12'), (y - top) / 10)); }
+    for (const [x, y, w] of [[18, 170, 4], [40, 176, 3], [292, 172, 5], [272, 178, 3]]) { R.disco(x, y, w, hex('#1e1018')); for (let i = -w + 1; i < w; i++) ps(x + i, y - w + 1, hex('#e08850')); }
+  });
+  for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2 + t * 0.06; for (let r = 24; r < 66; r++) { const x = ri(174 + Math.cos(a) * r), y = ri(96 + Math.sin(a) * r * 0.8); if (y > 104 || !libre(x, y) || !tr(x, y, 0.55 - r / 130)) continue; aclara(x, y, hex('#fff0c0'), 0.32); } }
+  R.recorte([0, 46, 319, 104]); nubesC(t, [[30, 62, 30, 1.0], [180, 54, 22, 0.7], [310, 80, 26, 1.3]], hex('#6a2e56'), hex('#b45a66'), hex('#f8a878')); R.recorte(null);
+  for (let k = 0; k < 12; k++) { const y = 109 + k, s = Math.sin(t * 4 + k * 1.3); if (s > 0) R.linea(ri(166 - 10 * s), y, ri(182 + 6 * s), y, hex('#fff6d8')); }
+  pajaros(t, [[40, 70, 16, 1], [52, 75, 16, 2], [64, 69, 16, 3], [28, 77, 16, 4], [78, 73, 16, 5]], hex('#2a1424'));
+  // el agua se riza: cada fila se desplaza un poco (más cerca, más); y el reflejo del sol se rompe en destellos
+  for (let y = AG2 + 2; y < 180; y++) { const dd = ri(Math.sin(t * 1.8 + y * 0.55) * (0.4 + (y - AG2) / 34 * 1.6)); if (!dd) continue; const fila = []; for (let x = 0; x < 320; x++) fila.push(R.pget(x, y)); for (let x = 0; x < 320; x++) R.pset(x, y, fila[Math.min(319, Math.max(0, x + dd))]); }
+  for (let k = 0; k < 46; k++) { const y = AG2 + 2 + hh(k, 1, 36) * 32, w = 3 + (y - AG2) * 0.35, x = 174 + (hh(k, 2, 36) - 0.5) * w * 2, b = Math.sin(t * (3 + hh(k, 3, 36) * 4) + k * 2.3); if (b < 0.2) continue; ps(x, y, b > 0.75 ? BL : hex('#ffe8a0')); if (b > 0.85) { aclara(x - 1, y, hex('#fff0c0'), 0.6); aclara(x + 1, y, hex('#fff0c0'), 0.6); } }
+  for (let k = 0; k < 4; k++) { const u = (t * 0.35 + k / 4) % 1, x = 60 + k * 62, y = 152 + (k % 2) * 14, r = 2 + u * 10; for (let a = 0; a < 6.3; a += 0.35) aclara(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.25, hex('#f8b878'), 0.45 * (1 - u)); }
+  // Alejandro, detrás del lomo (asoman cabeza y hombros), y Bucéfalo que alza la cabeza hacia el sol, con el filo encendido
+  const al = 0.12 + 0.88 * ease(tramo(t, en('bucefalo', 0.2676), en('bucefalo', 0.3201))) * (1 - 0.75 * ease(tramo(t, en('bucefalo', 0.4250), en('bucefalo', 0.4617))));
+  const ac = Math.sin(t * 2) * 1.5, oA = { dir: 1, quieto: false, sostiene: [164 + ac, 101], sonrisa: t > en('bucefalo', 0.3201) && t < en('bucefalo', 0.4250), triste: t > en('bucefalo', 0.4303) };
+  arrodillado(EL.alejandroAM, 144, 114, t, ROPA_AL, oA);
+  bucefalo(150, 120, t, { dir: 1, alza: al, ojos: true, lento: true, borde: hex('#ffc878'), lado: 1 });
+  // las luciérnagas sobre la loma y el agua
+  for (let k = 0; k < 22; k++) { const x = (hh(k, 1, 26) * 330 + t * (3 + hh(k, 2, 26) * 5) + Math.sin(t * 0.9 + k) * 6) % 330 - 5, y = 118 + hh(k, 3, 26) * 52 + Math.sin(t * 1.3 + k * 1.7) * 5, b = Math.sin(t * (2 + hh(k, 4, 26) * 2) + k); if (b < 0) continue;
+    ps(x, y, b > 0.6 ? hex('#fff8c0') : hex('#e8e070')); if (b > 0.5) for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) aclara(x + i, y + j, hex('#f0f080'), 0.45 * b); }
+  const n30 = tramo(t, en('bucefalo', 0.3830), en('bucefalo', 0.4014)); numeroSube('30', 244, 78, n30, tramo(t, en('bucefalo', 0.4460), en('bucefalo', 0.4644)));
+  // la hierba alta en silueta, delante, en las dos esquinas: se mece con el aire y tiene las espigas encendidas
+  canas(0, 50, 180, 62, t, 3, hex('#1e1018'), hex('#2e1a24'), hex('#e09050')); canas(268, 320, 180, 54, t, 4, hex('#1e1018'), hex('#2e1a24'), hex('#e09050'));
+};
+
+// ── 3 · el mapa: las Alejandrías se encienden; Atom pone la ficha de Bucéfala en el Hidaspes ──
+let PASO = null;
+const pasos = () => { if (!PASO) PASO = T.mapaRuta(R, 0, { camara: 'general', luz: 'dia' }).paso; return PASO; };
+const ALEJ = [['alejandria', en('bucefalo', 0.5300)], ['iso', en('bucefalo', 0.5483)], ['samarcanda', en('bucefalo', 0.5667)], ['bactra', en('bucefalo', 0.5824)]];
+const p3 = (t) => {
+  const pa = pasos(), enc = ALEJ.filter(([k, s]) => t > s).map(([k]) => k), pon = en('bucefalo', 0.7598);
+  if (t > pon) enc.push('hidaspes');
+  const g = T.mapaRuta(R, t, { camara: 'general', luz: 'dia', ruta: pa.hidaspes ?? 0.9, encendidas: enc });
+  const L = g.lugares, [hx, hy] = L.hidaspes;
+  const extra = [[lerp(L.persepolis[0], L.bactra[0], 0.62), lerp(L.persepolis[1], L.bactra[1], 0.5), en('bucefalo', 0.5956)], [lerp(L.gedrosia[0], L.bactra[0], 0.42), lerp(L.gedrosia[1], L.bactra[1], 0.45), en('bucefalo', 0.6087)]];
+  R.recorte(g.mapa); for (const [x, y, s] of extra) if (t > s) halo(x, y, ri(6 + Math.sin(t * 4 + x) * 1.2), hex('#f8c860'), 0.55, 0.45); R.recorte(null);
+  // el destello de cada Alejandría al encenderse
+  for (const [x, y, s] of [...ALEJ.map(([k, s]) => [...L[k], s]), ...extra]) { const u = (t - s) / 0.5; if (u > 0 && u < 1) R.anillo(ri(x) + 0.5, ri(y) + 0.5, 3 + u * 9, u < 0.5 ? hex('#fff0a0') : hex('#e0b440'), 2); if (u > 0) ps(ri(x), ri(y), hex('#fff4c0')); }
+  R.recorte(g.mapa); for (const [x, y, s0] of [...ALEJ.map(([k, s]) => [...L[k], s]), ...extra]) if (t > s0) { halo(x, y, 9, hex('#ffd860'), 0.5, 0.35); estrella(x, y, 0.45 + 0.4 * Math.sin(t * 5 + x * 0.7)); } R.recorte(null);
+  // Atom: señala las ciudades; luego coge la ficha y la lleva al Hidaspes
+  const ca = tramo(t, en('bucefalo', 0.6559), en('bucefalo', 0.7189)), baja = ease(tramo(t, en('bucefalo', 0.7294), pon));
+  const ax = lerp(293, hx + 16, ease(ca)), ay = lerp(142, hy + 17, ease(ca));
+  const pose = ca > 0 && ca < 1 ? 'camina' : ca >= 1 && t < pon + 0.3 ? 'sostiene' : t > pon + 0.6 ? 'brazos' : ca === 0 && t > en('bucefalo', 0.5247) ? 'senala' : 'quieto';
+  const ra = T.AT.atom(R, ri(ax), ri(ay), t, { s: 1, dir: -1, pose, cara: t > pon ? 'sonrisa' : t > en('bucefalo', 0.5300) ? 'sorpresa' : 'normal', habla: E.energia(t) });
+  let fx = hx, fy = hy; if (t < pon) { const [mx, my] = ra.mano; fx = lerp(mx - 3, hx, baja); fy = lerp(my - 2, hy, baja); }
+  if (t > en('bucefalo', 0.6506)) { T.c_ficha(R, ri(fx), ri(fy), t, { tipo: 'lisa', grande: true }); cabecita(ri(fx), ri(fy) - 1, hex('#1c1820'), hex('#f4f0e4')); }
+  { const u = (t - pon) / 0.6; if (u > 0 && u < 1) R.anillo(hx + 0.5, hy + 0.5, 4 + u * 12, u < 0.5 ? hex('#fff0a0') : hex('#e0b440'), 2); }
+};
+
+// ── 4 · Bucéfala: las primeras piedras; el dintel con la cabeza de caballo ──
+const p4 = (t) => {
+  const PI = hex('#dccaa0'), PS = hex('#a8946a'), PL = hex('#f4e8c8');
+  fijo('bucefala', () => {
+    degradado(0, 319, [[0, hex('#4a7ac8')], [50, hex('#86b2e0')], [92, hex('#d0e4ec')]]);
+    sierra(0, 319, 96, 26, 0.018, 31, hex('#7a9ab0'), hex('#6a889e'), 0.15, hex('#e8f0f4'), (x) => x > 270 ? 50 : 0);
+    sierra(0, 319, 101, 14, 0.04, 33, hex('#5a7a5a'), hex('#4a6a4c'));
+    for (let y = 101; y <= 110; y++) for (let x = 0; x < 320; x++) R.pset(x, y, (y + (x >> 3)) % 4 === 0 && hh(x >> 2, y, 34) > 0.5 ? hex('#a8c4d0') : mez(hex('#6a8aa0'), hex('#5a7488'), (y - 101) / 9));
+    for (let y = 111; y < 180; y++) for (let x = 0; x < 320; x++) { const u = (y - 111) / 69; let c = mez(hex('#c8aa7a'), hex('#a8845a'), u + (hh(x >> 1, y >> 1, 35) - 0.5) * 0.2); if (hh(x, y, 36) > 0.95) c = hex('#8a6a48'); if (hh(x >> 2, y >> 2, 37) > 0.8 && y < 132) c = mez(c, hex('#6a8a3a'), 0.55); R.pset(x, y, c); }
+    // la zanja de los cimientos y los muros a medio hacer
+    for (const [x0, x1, alto, lado] of [[14, 138, 30, -1], [202, 306, 24, 1]]) for (let x = x0; x <= x1; x++) { const u = lado < 0 ? (x - x0) / (x1 - x0) : 1 - (x - x0) / (x1 - x0), top = ri(150 - 6 - alto * u + (hh(x >> 3, 2, 38) > 0.6 ? 4 : 0));
+      for (let y = top; y <= 150; y++) R.pset(x, y, y === top ? PL : sillar(x, y, PI, PS, PL, 9, 5, 39)); for (let y = 151; y <= 153; y++) osc(x, y, 0.35); }
+    // los dos pilares de la puerta con su capitel
+    for (const x0 of [140, 186]) { muro(x0, 86, x0 + 14, 150, PI, PS, PL, 7, 6, 40); rr(x0 - 2, 83, x0 + 16, 86, PL); rr(x0 - 2, 86, x0 + 16, 86, PS); for (let y = 87; y <= 150; y++) osc(x0 + 14, y, 0.25); for (let y = 151; y <= 153; y++) for (let x = x0; x <= x0 + 16; x++) osc(x, y, 0.4); }
+    // el montón de piedras, cestos y herramientas
+    for (let k = 0; k < 14; k++) { const x = 254 + (k % 5) * 8 + (k > 9 ? 6 : k > 4 ? 3 : 0), y = 166 - Math.floor(k / 5) * 5; rr(x, y - 4, x + 7, y, PI); rr(x, y - 4, x + 7, y - 4, PL); rr(x + 7, y - 4, x + 7, y, PS); }
+    for (let x = 250; x <= 300; x++) osc(x, 167, 0.35);
+    for (const [x, y] of [[30, 166], [116, 172]]) { R.disco(x, y - 4, 5, hex('#8a6a3a')); for (let i = -4; i <= 4; i += 2) R.linea(x + i, y - 8, x + i, y, hex('#6a4a2a')); rr(x - 5, y - 9, x + 5, y - 9, hex('#a8844a')); sombra(x, y + 1, 6); }
+  });
+  R.recorte([0, 24, 319, 90]); nubesC(t, [[40, 40, 24, 2], [200, 30, 30, 1.4], [330, 56, 18, 2.4]], hex('#b8c8d8'), hex('#eef2f6'), hex('#ffffff')); R.recorte(null);
+  pajaros(t, [[0, 44, 16, 1], [14, 48, 16, 2], [230, 60, -12, 3]], hex('#3a4a5a'));
+  { const bx = ((t * 10) % 380) - 40; rr(bx, 104, bx + 14, 106, hex('#6a4a2a')); R.linea(ri(bx + 7), 104, ri(bx + 7), 92, hex('#4a3020')); R.poligono([[bx + 8, 93], [bx + 15, 102], [bx + 8, 102]], hex('#f0e8d8')); }
+  for (let k = 0; k < 2; k++) { const x = ((t * (6 + k * 3) + k * 150) % 360) - 20; paisano(x, 117, t, k + 1, { anda: true, dir: 1 }); }
+  estandarte(124, 147, t, { largo: 44, ancho: 12 });
+  // la grúa (dos postes) sube el dintel, lo lleva y lo posa sobre los pilares
+  const up = ease(tramo(t, en('bucefalo', 0.7949), en('bucefalo', 0.8553))), sw = ease(tramo(t, en('bucefalo', 0.8553), en('bucefalo', 0.8920))), dn = ease(tramo(t, en('bucefalo', 0.8920), en('bucefalo', 0.9046)));
+  const apx = lerp(234, 184, sw), apy = 50, lx = lerp(234, 170, sw), ly = lerp(145, 69, up) + dn * 8.5;
+  R.linea(210, 152, ri(apx), apy, hex('#6a4a2a')); R.linea(211, 152, ri(apx) + 1, apy, hex('#8a6a3a')); R.linea(258, 152, ri(apx), apy, hex('#6a4a2a')); R.linea(257, 152, ri(apx) - 1, apy, hex('#8a6a3a'));
+  R.disco(ri(apx), apy + 2, 2, hex('#4a3020'));
+  const tir = R.actor(EL.artesanoAM, 268, 162, t, { dir: -1, sostiene: [262, 140 + (up > 0 && up < 1 ? ri(Math.sin(t * 9) * 2) : 0)], habla: up > 0 && up < 1 && parla(t) }); sombra(275, 163, 6);
+  R.linea(ri(apx) + 1, apy + 3, tir.mano[0], tir.mano[1], hex('#a8844a'));
+  R.linea(ri(apx), apy + 3, ri(lx), ri(ly) - 7, hex('#a8844a')); R.linea(ri(lx) - 14, ri(ly) - 6, ri(lx), ri(ly) - 7, hex('#a8844a')); R.linea(ri(lx) + 14, ri(ly) - 6, ri(lx), ri(ly) - 7, hex('#a8844a'));
+  { const X0 = ri(lx) - 32, Y0 = ri(ly) - 6; if (up < 1) sombra(ri(lx), 152, ri(30 - up * 14), 0.3 * (1 - up)); muro(X0, Y0, X0 + 64, Y0 + 11, PI, PS, PL, 16, 12, 41); rr(X0, Y0, X0 + 64, Y0, PL); rr(X0, Y0 + 11, X0 + 64, Y0 + 11, PS);
+    relieve(X0 + 26, Y0 + 1, 1, hex('#8a7a5a'), hex('#fff4d8'), hex('#5a4a30')); }
+  if (dn > 0 && t < en('bucefalo', 0.9046) + 0.8) for (let k = 0; k < 10; k++) { const u = cl((t - en('bucefalo', 0.9046)) / 0.8), x = 170 + (k - 4.5) * 7 * (0.5 + u), y = 84 - u * 6 - (k % 3); aclara(x, y, hex('#f4ecd8'), 0.7 * (1 - u)); }
+  // el cantero que labra una piedra del muro
+  const gol = Math.abs(Math.sin(t * 5)), cant = R.actor(EL.artesanoAM, 56, 158, t, { dir: 1, sostiene: [76, 136 - ri(gol * 4)] }); sombra(63, 159, 6);
+  { const [mx, my] = cant.mano; R.linea(mx, my, mx + 1, my - 6, hex('#6a4a2a')); rr(mx - 1, my - 9, mx + 4, my - 6, hex('#8a7a6a')); if (gol < 0.25) for (let k = 0; k < 4; k++) ps(mx + 5 + k, my - 4 - (k % 2) * 2, hex('#f4ecd8')); }
+  // Alejandro mira subir la piedra, se acerca y señala la cabeza de caballo
+  const v = tramo(t, en('bucefalo', 0.9104), en('bucefalo', 0.9471)), xa = lerp(96, 148, ease(v));
+  R.actor(EL.alejandroAM, ri(xa), 168, t, { dir: 1, anda: v > 0 && v < 1, sorpresa: t > en('bucefalo', 0.9046) && t < en('bucefalo', 0.9235), dedo: t > en('bucefalo', 0.9340), sonrisa: t > en('bucefalo', 0.9235) }); sombra(ri(xa) + 7, 169, 6);
+  // las estacas con el cordel de las calles, delante
+  for (const x of [18, 96, 214, 300]) { R.linea(x, 176, x, 168, hex('#6a4a2a')); ps(x, 167, hex('#8a6a3a')); sombra(x, 177, 2); }
+  for (let x = 18; x <= 300; x++) { const y = 169 + Math.sin((x - 18) / 282 * Math.PI * 3) * 0.6; ps(x, y + (x % 78 > 39 ? 1 : 0), hex('#e8e0c8')); }
+};
+
+// ── 5 · la columna bajo el monzón, hacia el Hífasis ──
+const RUTA5 = (u) => [lerp(40, 246, u) + Math.sin(u * 5) * 18 * (1 - u), lerp(176, 110, Math.pow(u, 0.8))];
+const SIE5 = (x) => Math.max(x > 266 ? 56 : 0, 76 - 20 * (0.5 + 0.5 * Math.sin(x * 0.021 + 1.3)) - 7 * Math.sin(x * 0.067 + 0.5) - 2.5 * Math.sin(x * 0.2));
+const LOM5 = (x) => 93 - 7 * (0.5 + 0.5 * Math.sin(x * 0.034 + 2)) - 3 * Math.sin(x * 0.11);
+const PUD5 = [[70, 168, 12], [126, 146, 7], [204, 122, 4], [30, 160, 6], [258, 160, 10], [168, 174, 9], [300, 172, 8], [96, 124, 5], [282, 132, 6], [150, 112, 4], [236, 108, 3]];
+// el carro atascado: la caja de tablas con la carga tapada, la rueda hundida en el barro (gira adelante y atrás)
+const carro5 = (x, y, t) => { const ba = Math.sin(t * 3.2), R5 = hex('#6a4a2c'), R5S = hex('#4a3220'), R5L = hex('#8a6a44');
+  for (let i = 0; i <= 24; i++) for (let j = 0; j <= 8; j++) { const yy = y - 12 + j + ri(ba * 0.6 * i / 24); ps(x + i, yy, j === 0 ? R5L : j === 8 || i === 0 || i === 24 ? R5S : j % 3 === 0 ? R5S : (i * 7 + j) % 13 === 0 ? R5S : R5); }
+  for (let i = 1; i < 24; i++) for (let j = 0; j < 6; j++) { const r = Math.sin(i / 24 * Math.PI) * 6; if (j > r) continue; ps(x + i, y - 13 - j + ri(ba * 0.6 * i / 24), j > r - 1 ? hex('#c8b890') : (i + j) % 4 === 0 ? hex('#8a7a5a') : hex('#a8987a')); }
+  for (let i = 2; i < 24; i += 5) R.linea(x + i, y - 13, x + i + 2, y - 18 + ri(Math.sin(i / 24 * Math.PI) * -1), hex('#5a4a30'));
+  const cx = x + 8, cy = y - 3, g = Math.sin(t * 3.2) * 0.4;
+  R.disco(cx, cy, 6, R5S); R.disco(cx, cy, 5, hex('#3a2818')); R.disco(cx, cy, 4, R5S);
+  for (let k = 0; k < 6; k++) { const a = g + k * Math.PI / 3; R.linea(cx, cy, ri(cx + Math.cos(a) * 4), ri(cy + Math.sin(a) * 4), R5L); }
+  R.disco(cx, cy, 1, hex('#2a1a10'));
+  for (let i = -8; i <= 9; i++) { const top = y + ri(Math.abs(i) * 0.15 - 1 + Math.sin(i * 1.3) * 0.6); for (let yy = top; yy <= y + 2; yy++) ps(cx + i, yy, yy === top ? hex('#7a604a') : hex('#4a3626')); }
+  for (let k = 0; k < 5; k++) { const u = (t * 1.6 + k / 5) % 1; if (Math.sin(t * 3.2) < 0) continue; ps(cx - 4 - u * 8, cy + 3 - Math.sin(u * Math.PI) * 6, hex('#5e4632')); } };
+const p5 = (t) => {
+  fijo('marcha', () => {
+    degradado(0, 319, [[0, hex('#1a1e2a')], [30, hex('#2c3242')], [60, hex('#465064')], [84, hex('#5e687c')]]);
+    // el banco de nubes de tormenta, quieto al fondo (tres tonos)
+    for (const [cx, cy, w] of [[30, 60, 70], [120, 54, 64], [208, 62, 72], [300, 72, 48]]) cumulo(cx, cy, w, hex('#22262f'), hex('#363c4a'), hex('#4e566a'));
+    // la sierra lejana, con relieve tras la lluvia (nieve en lenguas, luz por la derecha) y los regueros que bajan brillando
+    cordillera(SIE5, hex('#7a849a'), hex('#5a6478'), hex('#a8b2c6'), hex('#444c60'), 51, 1, 0);
+    nevero(SIE5, 64, 0.55, 52);
+    for (const x0 of [44, 98, 152, 214, 250]) { let x = x0; for (let y = ri(SIE5(x0)) + 6; y < 92; y++) { x += (hh(x0, y, 58) - 0.5) * 1.3; if (hh(x0, y >> 1, 59) > 0.2) { ps(x, y, hex('#d8e0ec')); ps(x + 1, y, hex('#8a94a8')); } } }
+    // las lomas de bosque oscuro, con copas
+    cordillera(LOM5, hex('#34443a'), hex('#28342c'), hex('#52644c'), hex('#1c2620'), 57, 1, 0);
+    for (let k = 0; k < 120; k++) { const x = hh(k, 1, 60) * 320, y = LOM5(x) + 2 + hh(k, 2, 60) * 7, h = 3 + ri(hh(k, 3, 60) * 3); for (let j = 0; j < h; j++) for (let i = -ri((h - j) / 2); i <= ri((h - j) / 2); i++) ps(x + i, y - j, j > h - 2 ? hex('#4a5e48') : i > 0 ? hex('#1e2a22') : hex('#2e3e32')); }
+    // EL LLANO DE BARRO: rodales de hierba aplastada, barro con brillos de agua; más claro y azulado a lo lejos
+    const hierba = (x, y) => Math.sin(x * 0.045 + y * 0.12) + Math.sin(x * 0.021 - y * 0.08 + 2) * 0.8 + (hh(x >> 2, y >> 1, 61) - 0.5) * 0.8 > 0.55;
+    for (let y = 98; y < 180; y++) { const lej = 1 - (y - 98) / 82; for (let x = 0; x < 320; x++) { let c;
+      if (hierba(x, y)) c = mez(hex('#4e5e30'), hex('#36441f'), hh(x >> 1, y, 62));
+      else { c = mez(hex('#5e4836'), hex('#3e2e22'), (y - 98) / 82 * 0.6 + hh(x >> 1, y, 63) * 0.4); if (hh(x, y, 64) > 0.95) c = hex('#8a92a4'); else if (hh(x >> 1, y >> 1, 65) > 0.9) c = hex('#2e2218'); }
+      R.pset(x, y, mez(c, hex('#6a7284'), lej * 0.38)); } }
+    for (let k = 0; k < 1400; k++) { const x = hh(k, 1, 66) * 320, y = 100 + hh(k, 2, 66) * 80; if (!hierba(ri(x), ri(y))) continue; const L = 2 + ri((y - 100) / 26), lej = 1 - (y - 98) / 82; for (let j = 0; j < L; j++) ps(x + j, y - j * 0.4, mez(j === L - 1 ? hex('#7a8a44') : hex('#5a6a34'), hex('#6a7284'), lej * 0.38)); }
+    // el camino: barro pisado, roderas llenas de agua y pisadas
+    for (let k = 0; k <= 400; k++) { const u = k / 400, [x, y] = RUTA5(u), w = lerp(34, 6, u); for (let i = -w; i <= w; i++) { const xx = ri(x + i), yy = ri(y); let c = mez(hex('#6a5040'), hex('#4a3828'), hh(xx >> 1, yy, 54)); if (Math.abs(Math.abs(i) - w * 0.45) < 0.8) c = (k >> 3) % 3 ? hex('#7a8496') : hex('#3a2a20'); else if (hh(xx, yy, 67) > 0.9) c = hex('#2e2018'); R.pset(xx, yy, mez(c, hex('#6a7284'), u * 0.3)); R.pset(xx, yy + 1, mez(c, hex('#6a7284'), u * 0.3)); } }
+    // los charcos que reflejan el cielo, con su orilla de barro oscuro
+    for (const [x, y, rx] of PUD5) { const ry = Math.max(1.6, rx * 0.24); for (let j = -3; j <= 3; j++) for (let i = -rx - 1; i <= rx + 1; i++) { const e = (i / (rx + 1)) ** 2 + (j / (ry + 0.8)) ** 2, f = (i / rx) ** 2 + (j / ry) ** 2; if (f <= 1) R.pset(x + i, y + j, j < -ry * 0.3 ? hex('#a8b2c4') : Math.abs(i + rx * 0.3) < rx * 0.25 ? hex('#4a5266') : hex('#7a8498')); else if (e <= 1) R.pset(x + i, y + j, hex('#2e2218')); } }
+    // un carro lejano atascado, a la derecha, con su mula (silueta en la lluvia)
+    for (let i = 0; i < 12; i++) for (let j = 0; j < 5; j++) ps(262 + i, 109 + j, j === 0 ? hex('#6a6050') : hex('#4a4038')); R.disco(266, 115, 3, hex('#3a3028')); R.disco(266, 115, 1, hex('#6a6050'));
+    for (let i = 0; i < 9; i++) ps(276 + i, 111, hex('#4a4038')); for (let i = 0; i < 9; i++) ps(276 + i, 110, hex('#5a5044')); ps(285, 108, hex('#5a5044')); ps(286, 107, hex('#5a5044')); ps(277, 112, hex('#3a3028')); ps(283, 112, hex('#3a3028')); ps(277, 113, hex('#3a3028')); ps(283, 113, hex('#3a3028'));
+  });
+  // las cortinas de lluvia que barren los montes, el banco de nubes que corre a tres velocidades y la bruma del valle
+  for (let k = 0; k < 3; k++) { const cx = ((k * 130 + t * 6) % 420) - 60; for (let y = 52; y < 100; y++) for (let i = 0; i < 28; i++) { const x = ri(cx + i - (y - 52) * 0.3); if (x < 0 || x > 319 || !libre(x, y) || !tr(x, y, 0.4 * Math.sin(i / 28 * Math.PI))) continue; aclara(x, y, hex('#8a94a8'), 0.35); } }
+  R.recorte([0, 24, 319, 70]); nubesC(t, [[0, 40, 34, 3], [120, 34, 28, 2.4], [240, 50, 36, 3.4], [360, 44, 24, 2.8]], hex('#20242e'), hex('#363c4a'), hex('#4e5666')); nubesC(t, [[60, 62, 22, 5], [270, 58, 18, 4.4]], hex('#2a2e3a'), hex('#454b5e'), hex('#62697e')); R.recorte(null);
+  for (let k = 0; k < 2; k++) { const y0 = 86 + k * 7; for (let x = 0; x < 320; x++) { const h = 3 + Math.sin(x * 0.05 + t * 0.4 * (k ? -1 : 1) + k * 2) * 2; for (let j = 0; j < h; j++) if (tr(x, y0 + j, 0.5 - j / h * 0.4)) aclara(x, y0 + j, hex('#9aa4b4'), 0.3); } }
+  const ray = tramo(t, en('hifasis', 0.0149), en('hifasis', 0.0209)); if (ray > 0 && ray < 1) { tintar(hex('#e8ecff'), 0.3 * (1 - ray)); let x = 186, y = 26; for (let k = 0; k < 9; k++) { const nx = x + (hh(k, 1, 55) - 0.5) * 12, ny = y + 7; R.linea(ri(x), y, ri(nx), ny, hex('#f8f8ff')); x = nx; y = ny; } }
+  // los charcos: anillos de las gotas (recortados a su charco)
+  for (const [x, y, rx] of PUD5) { const ry = Math.max(1.6, rx * 0.24); for (let q = 0; q < 2; q++) { const u = (t * 1.3 + x * 0.1 + q * 0.5) % 1, cx = x + (hh(x, q, 68) - 0.5) * rx; for (let a = 0; a < 6.3; a += 0.3) { const px = cx + Math.cos(a) * rx * 0.5 * u, py = y + Math.sin(a) * ry * 0.6 * u; if (((px - x) / rx) ** 2 + ((py - y) / ry) ** 2 <= 1) aclara(px, py, hex('#d8dce8'), 0.7 * (1 - u)); } } }
+  const PT = hex('#2a3a22'), PH = hex('#2e4a24'), PL = hex('#4a6a32');
+  palmera(16, 110, 34, t, 1, PT, PH, PL); palmera(286, 106, 30, t, 2, PT, PH, PL); palmera(262, 112, 22, t, 3, PT, PH, PL);
+  // la columna: soldados pequeños por el camino (se paran en «his soldiers»), con el barro que les salpica los pies
+  const para = en('hifasis', 0.1088), tc = Math.min(t, para) - P5;
+  const fila = []; for (let k = 0; k < 9; k++) { const u = 0.38 + ((k / 9 * 0.55 + tc * 0.022) % 0.62); fila.push([u, k]); }
+  fila.sort((a, b) => b[0] - a[0]);
+  for (const [u, k] of fila) { const [x, y] = RUTA5(u), xx = x + (k % 2 ? 3 : -3); soldadito(xx, y, t, { anda: t < para, dir: 1, sarisa: k % 3 === 0, inclina: 4 }); if (t < para && Math.sin(t * 6 + k) > 0.7) { ps(xx - 3, y - 1, hex('#5e4632')); ps(xx + 2, y - 2, hex('#5e4632')); } }
+  // el carro atascado junto al camino: la mula que tira y dos soldados que empujan por detrás
+  { const cx = 194, cy = 144, ti = Math.sin(t * 3.2) > 0.3 ? 1 : 0;
+    sombra(cx + 40, cy + 1, 12, 0.4); R.caballo(cx + 28 + ti, cy, t, { dir: 1, color: hex('#6a5a4a') });
+    for (let i = 0; i < 5; i++) ps(cx + 33 + i * 3 + ti, cy - 1, hex('#5e4632'));
+    R.linea(cx + 24, cy - 9, cx + 36 + ti, cy - 10, hex('#4a3220')); R.linea(cx + 24, cy - 7, cx + 36 + ti, cy - 8, hex('#3a2818'));
+    sombra(cx + 12, cy + 2, 14, 0.4); carro5(cx, cy, t);
+    soldadito(cx - 3, cy + 1, t, { dir: 1, escudo: false, anda: ti === 1 }); soldadito(cx - 9, cy + 3, t, { dir: 1, escudo: false, anda: ti === 0 }); }
+  // dos soldados de cerca, empapados, que se detienen (el barro les salpica al andar)
+  const v = tramo(t, P5, para), x1 = lerp(-24, 74, v), x2 = lerp(-56, 44, v);
+  R.actor(EL.soldadoAM, ri(x2), 166, t, { dir: 1, anda: v > 0 && v < 1, triste: t > para }); sombra(ri(x2) + 7, 167, 6);
+  R.actor(EL.soldadoAM, ri(x1), 174, t, { dir: 1, anda: v > 0 && v < 1, triste: t > para, sorpresa: t > para - 0.2 && t < para + 0.4 }); sombra(ri(x1) + 7, 175, 6);
+  if (v > 0 && v < 1) for (const [xx, yy] of [[x2, 166], [x1, 174]]) for (let k = 0; k < 4; k++) { const u = (t * 2.5 + k / 4) % 1; ps(xx + 4 + k * 2 - u * 6, yy - Math.sin(u * Math.PI) * 5, hex('#5e4632')); }
+  lluvia(t, 150, hex('#c8d0e0'), 22, 179, 56, 8, 1.6, 0.32); salpica(t, 30, 106, 178, hex('#d8e0ea'), 57);
+  // hojas de plátano por delante, en la esquina
+  for (let k = 0; k < 4; k++) { const a = -1.2 - k * 0.35 + Math.sin(t * 1.4 + k) * 0.06, L = 34 - k * 4; for (let d = 0; d < L; d++) { const x = 318 + Math.cos(a) * d, y = 182 + Math.sin(a) * d; for (let w = -3; w <= 3; w++) ps(x + w * 0.5, y + w, Math.abs(w) === 3 ? hex('#1a2a14') : w < 0 ? hex('#3a5a2a') : hex('#2a4420')); } }
+};
+
+// ── 6 · bajo el toldo: la sandalia rota («8») y el montón de sandalias gastadas ──
+const sandalia = (x, y, rota = true) => { const X = ri(x), Y = ri(y); rr(X - 4, Y, X + 4, Y + 2, hex('#6a4024')); rr(X - 3, Y, X + 3, Y, hex('#9a6a3a')); ps(X - 2, Y - 1, hex('#4a2a14')); ps(X + 2, Y - 1, hex('#4a2a14')); ps(X, Y - 2, hex('#4a2a14')); if (rota) { ps(X, Y + 1, hex('#dcd8c8')); ps(X + 1, Y + 1, hex('#dcd8c8')); } };
+// una sandalia gastada del montón (suela clara con su canto oscuro y las correas; una de cada cuatro, de canto)
+const sandaliaP = (x, y, k) => { const X = ri(x), Y = ri(y), cS = [hex('#c08a52'), hex('#a8743e'), hex('#d8a468')][k % 3], cR = hex('#3a2010');
+  if (k % 4 === 3) { const d = k % 8 === 3 ? 1 : -1; for (let j = 0; j < 7; j++) { ps(X + d * ri(j * 0.6), Y - j, j === 0 ? K : cS); ps(X + d * ri(j * 0.6) + 1, Y - j, mez(cS, K, 0.45)); } ps(X + d * 2 - 1, Y - 3, cR); ps(X + d * 2 + 2, Y - 4, cR); return; }
+  const d = k % 2 ? 1 : -1;   // la suela vista desde arriba, en escorzo: la punta ancha, el talón estrecho, el canto oscuro y dos correas
+  for (let i = -4; i <= 4; i++) { const pu = i * d > 0; if (Math.abs(i) < 4 || pu) ps(X + i, Y - 2, Math.abs(i) === 4 ? K : mez(cS, BL, 0.2)); ps(X + i, Y - 1, Math.abs(i) === 4 ? K : cS); ps(X + i, Y, hex('#4a2a14')); }
+  ps(X - d * 5, Y - 1, K); ps(X + d * 5, Y - 1, K); for (const i of [1, -2]) { ps(X + d * i, Y - 2, cR); ps(X + d * i, Y - 1, cR); }
+  if (k % 3 === 0) { ps(X - d * 5, Y, cR); ps(X - d * 6, Y + 1, cR); } if (k % 5 === 1) { ps(X + d * 3, Y - 1, hex('#e8dcc0')); ps(X + d * 3, Y, hex('#1a1014')); } };
+// la sandalia rota de cerca (13 px): la suela con sus clavos, la punta despegada que bailotea y las correas que cuelgan
+const sandaliaG = (x, y, t, mueve = true) => { const X = ri(x), Y = ri(y), fl = mueve ? Math.sin(t * 9) * 1.6 : 0.6;
+  for (let i = -6; i <= 6; i++) { const lev = i > 2 ? ri((i - 2) * fl * 0.45) : 0; ps(X + i, Y + lev, i > 2 ? hex('#b07a44') : hex('#9a6a3a')); ps(X + i, Y + 1 + lev, hex('#6a4024')); ps(X + i, Y + 2 + lev, hex('#3a2010')); if (i % 3 === 0) ps(X + i, Y + 2 + lev, hex('#a8a8b0')); }
+  ps(X + 2, Y, hex('#1a1014')); ps(X + 2, Y + 1, hex('#1a1014')); ps(X + 3, Y + 1, hex('#e8dcc0'));
+  R.linea(X - 4, Y - 1, X - 2, Y - 4, hex('#5a3418')); R.linea(X - 2, Y - 4, X, Y - 1, hex('#5a3418')); ps(X - 2, Y - 5, hex('#7a4a24'));
+  const sw = mueve ? Math.sin(t * 7) * 1.5 : 0; R.linea(X - 5, Y + 2, ri(X - 6 + sw), Y + 7, hex('#5a3418')); R.linea(X - 1, Y + 2, ri(X - 1 + sw), Y + 6, hex('#5a3418')); };
+// el toldo de cuero cuelga de cuatro cuerdas: entre ellas hace comba (y ahí se encharca el agua)
+const TIE6 = [0, 92, 180, 270];
+const comba6 = (x) => { let a = 0, b = 270; for (let k = 0; k < TIE6.length - 1; k++) if (x >= TIE6[k] && x <= TIE6[k + 1]) { a = TIE6[k]; b = TIE6[k + 1]; } return 24 + Math.sin((x - a) / (b - a) * Math.PI) * 10 + Math.sin(x * 0.3) * 0.6; };
+const TIENDAS6 = [[22, 118, 15], [66, 112, 11], [112, 121, 17], [160, 110, 10], [206, 117, 14], [246, 108, 9], [298, 120, 16]];
+const p6 = (t) => {
+  fijo('toldo', () => {
+    degradado(0, 319, [[0, hex('#3a404e')], [60, hex('#5a6270')], [100, hex('#7a828e')]]);
+    for (const [cx, cy, w] of [[290, 66, 36], [200, 54, 44]]) cumulo(cx, cy, w, hex('#3a404e'), hex('#4e5664'), hex('#6a7280'));
+    cordillera((x) => Math.max(x > 268 ? 54 : 0, 82 - 14 * (0.5 + 0.5 * Math.sin(x * 0.026 + 0.7)) - 5 * Math.sin(x * 0.08 + 1)), hex('#6a7484'), hex('#566070'), hex('#8a94a4'), hex('#465060'), 61, 1, 0);
+    nevero((x) => Math.max(x > 268 ? 54 : 0, 82 - 14 * (0.5 + 0.5 * Math.sin(x * 0.026 + 0.7)) - 5 * Math.sin(x * 0.08 + 1)), 70, 0.5, 63);
+    // el campamento empapado: hierba y barro con charcos, el camino de las pisadas
+    for (let y = 96; y < 132; y++) for (let x = 0; x < 320; x++) { let c = mez(hex('#4a5a3a'), hex('#3a3a2e'), (y - 96) / 36 + (hh(x >> 1, y, 62) - 0.5) * 0.2); if (Math.sin(x * 0.05 + y * 0.2) + hh(x >> 2, y >> 1, 69) > 1.1) c = mez(c, hex('#5a4a38'), 0.6); if (hh(x, y >> 1, 70) > 0.9) c = mez(c, hex('#6a7a4a'), 0.5); R.pset(x, y, c); }
+    for (let k = 0; k < 300; k++) { const u = k / 300, x = 236 + Math.sin(u * 9) * 30 * (1 - u) - u * 20, y = lerp(130, 96, u), w = lerp(8, 1, u); for (let i = -w; i <= w; i++) R.pset(ri(x + i), ri(y), mez(hex('#6a5442'), hex('#5a4636'), hh(ri(x + i), ri(y), 63))); if (k % 7 === 0) ps(x - w * 0.3, y, hex('#3a2a1e')); if (k % 7 === 3) ps(x + w * 0.3, y, hex('#3a2a1e')); }
+    for (const [x, y, rx] of [[40, 126, 8], [140, 128, 6], [190, 104, 4], [286, 112, 5]]) for (let j = -1; j <= 1; j++) for (let i = -rx; i <= rx; i++) if ((i / rx) ** 2 + (j / 1.6) ** 2 <= 1) ps(x + i, y + j, j < 0 ? hex('#8a94a4') : hex('#6a7484'));
+    // las tiendas: lona con su lado en sombra, la costura de la cumbrera, los vientos con sus estacas y la puerta abierta
+    for (const [x, b, w] of TIENDAS6) { const h = ri(w * 1.05), c = hex('#8a6a4a'), cs = hex('#5e4632');
+      R.poligono([[x - w, b], [x, b - h], [x + w, b]], c); R.poligono([[x, b - h], [x + w, b], [x + 1, b]], cs);
+      for (let k = 1; k < 4; k++) { const yy = b - h + ri(h * k / 4); R.linea(ri(x - w * k / 4), yy, x, yy, mez(c, K, 0.18)); }
+      R.linea(x, b - h, x, b, hex('#4a3424')); ps(x, b - h - 1, hex('#3a2a1a')); ps(x, b - h - 2, hex('#a8302a'));
+      R.poligono([[x - 3, b], [x, b - ri(h * 0.55)], [x + 3, b]], hex('#2a1e18'));
+      R.linea(x - w, b, x - w - 5, b + 1, hex('#5a4a38')); R.linea(x + w, b, x + w + 5, b + 1, hex('#5a4a38')); ps(x - w - 5, b + 1, hex('#2a1e18')); ps(x + w + 5, b + 1, hex('#2a1e18'));
+      for (let i = -w; i <= w; i++) osc(x + i, b + 1, 0.3); }
+    // el suelo bajo el toldo: paja pisada y barro, con pisadas y briznas sueltas
+    for (let y = 132; y < 180; y++) for (let x = 0; x < 320; x++) { let c = mez(hex('#8a7048'), hex('#6a5434'), (y - 132) / 48 + (hh(x >> 1, y, 64) - 0.5) * 0.2); if (hh(x, y >> 1, 65) > 0.82) c = mez(c, hex('#c8a860'), 0.5); else if (hh(x >> 1, y, 71) > 0.93) c = mez(c, hex('#4a3a24'), 0.5); R.pset(x, y, c); }
+    for (let k = 0; k < 160; k++) { const x = hh(k, 1, 72) * 320, y = 134 + hh(k, 2, 72) * 45, a = hh(k, 3, 72) * 3; R.linea(ri(x), ri(y), ri(x + Math.cos(a) * 3), ri(y + Math.sin(a) * 1.5), k % 2 ? hex('#d8b868') : hex('#a88848')); }
+    for (let k = 0; k < 14; k++) { const x = 60 + k * 15 + (k % 2) * 3, y = 172 - (k % 3) * 2; ps(x, y, hex('#5a4428')); ps(x + 1, y, hex('#5a4428')); ps(x, y + 1, hex('#4a3420')); }
+    for (const [x, y, rx] of [[44, 176, 12], [208, 177, 9], [134, 140, 7]]) for (let j = -2; j <= 2; j++) for (let i = -rx; i <= rx; i++) if ((i / rx) ** 2 + (j / 2.5) ** 2 <= 1) ps(x + i, y + j, j === -2 ? hex('#8a98a8') : mez(hex('#4a5060'), hex('#6a7484'), (i + rx) / (2 * rx)));
+    // EL TOLDO de cuero: paños cosidos con puntadas, una costura de través, la comba mojada y su orilla
+    for (let x = 0; x <= 270; x++) { const yb = ri(comba6(x)), pa = (yb - 24) / 10; for (let y = 0; y <= yb; y++) {
+      let c = mez(hex('#6a4a30'), hex('#8a6440'), y / 34 * 0.7 + (hh(x >> 2, y >> 1, 66) - 0.5) * 0.18);
+      if (y > yb - 7) c = mez(c, hex('#3a2818'), 0.2 + pa * 0.3);
+      if (y === yb - 3 && pa > 0.55 && hh(x >> 1, 3, 67) > 0.3) c = mez(c, hex('#a8b8c8'), 0.45);
+      const sx = x % 30; if (sx === 0) c = hex('#3a2818'); else if (sx === 1) c = mez(c, BL, 0.12); else if ((sx === 2 || sx === 29) && y % 3 === 0) c = hex('#d8c098');
+      if (y === 12) c = hex('#3a2818'); else if (y === 13 && x % 3 === 0) c = hex('#d8c098');
+      if (hh(x, y, 68) > 0.93) c = mez(c, hex('#2a1a10'), 0.4);
+      if (y === yb) c = hex('#2a1a10'); else if (y === yb - 1) c = hex('#4a3220');
+      R.pset(x, y, c); } }
+    for (const [px0, py0, w, h] of [[38, 3, 14, 7], [196, 15, 12, 8], [124, 16, 10, 6]]) { rr(px0, py0, px0 + w, py0 + h, hex('#9a7048')); rr(px0 + 1, py0 + 1, px0 + w - 1, py0 + 2, hex('#b08a5a')); for (let i = 0; i <= w; i += 2) { ps(px0 + i, py0, hex('#3a2818')); ps(px0 + i, py0 + h, hex('#3a2818')); } for (let j = 0; j <= h; j += 2) { ps(px0, py0 + j, hex('#3a2818')); ps(px0 + w, py0 + j, hex('#3a2818')); } }
+    for (const x of TIE6.slice(1, 3)) { const yb = ri(comba6(x)); R.linea(x, 0, x, yb - 2, hex('#3a2a1a')); R.disco(x, yb - 1, 2, hex('#2a1a10')); ps(x - 1, yb - 2, hex('#7a5a36')); }
+    // el canto de la derecha, atado al mástil; a la derecha, el cielo (la zona de Atom queda tranquila)
+    R.linea(270, ri(comba6(270)), 274, 40, hex('#3a2a1a'));
+    // los mástiles, las lanzas apoyadas en el de la izquierda y los escudos apilados
+    for (const x of [26, 274]) { rr(x - 2, ri(comba6(x)) - 2, x + 2, 168, hex('#5a3e24')); rr(x - 2, ri(comba6(x)) - 2, x - 1, 168, hex('#7a5a36')); for (let y = 40; y < 168; y += 13) ps(x + 1, y, hex('#3a2818')); sombra(x, 169, 4); }
+    for (let k = 0; k < 4; k++) { const x = 32 + k * 3; R.linea(x, 168, 22 + k, 50 + k * 4, hex('#6a4a2a')); ps(22 + k, 49 + k * 4, hex('#c8c8d0')); ps(22 + k, 48 + k * 4, hex('#e8e8f0')); }
+    for (const [x, y] of [[40, 158], [48, 160], [56, 162]]) { sombra(x, y + 7, 6, 0.35); R.disco(x, y, 7, hex('#6a4a1a')); R.disco(x, y, 6, hex('#c89a3a')); R.disco(x - 1, y - 1, 3, hex('#e8c060')); ps(x, y, hex('#8a6020')); }
+    // el tronco del banco (a la derecha) y el anillo de piedras de la hoguera, delante
+    for (let x = 206; x <= 262; x++) for (let y = 150; y <= 158; y++) R.pset(x, y, y === 150 ? hex('#a87a4a') : (x + (y >> 1)) % 9 === 0 ? hex('#4a3020') : y > 156 ? hex('#4a3020') : hex('#7a5232'));
+    R.disco(206, 154, 4, hex('#c89a6a')); R.disco(206, 154, 2, hex('#8a6038')); for (let x = 204; x <= 264; x++) osc(x, 159, 0.4);
+    for (let k = 0; k < 9; k++) { const a = k / 9 * Math.PI * 2; R.disco(ri(240 + Math.cos(a) * 10), ri(172 + Math.sin(a) * 3), 2, k % 2 ? hex('#7a7068') : hex('#8a8078')); }
+    // los cestos
+    for (const [x, y] of [[92, 174], [292, 170]]) { sombra(x, y + 1, 7, 0.4); for (let j = 0; j < 8; j++) for (let i = -6 + (j < 2 ? 1 : 0); i <= 6 - (j < 2 ? 1 : 0); i++) ps(x + i, y - j, (i + j) % 2 ? hex('#a87a3a') : hex('#c89a50')); R.linea(x - 6, y - 8, x + 6, y - 8, hex('#6a4a20')); for (let i = -4; i <= 4; i += 2) ps(x + i, y - 9, hex('#c8c060')); }
+    // lo que cuelga del toldo: cascos en sus cuerdas
+    for (const [x, L] of [[58, 8], [116, 6], [214, 9]]) { const yb = ri(comba6(x)) - 2; R.linea(x, yb, x, yb + L, hex('#3a2a1a')); for (let i = -3; i <= 3; i++) for (let j = -3; j <= 0; j++) if ((i / 3.5) ** 2 + (j / 3.5) ** 2 <= 1) ps(x + i, yb + L + 3 + j, j < -2 ? hex('#f0d080') : hex('#b8863a')); ps(x, yb + L - 1, hex('#c83a2a')); ps(x, yb + L - 2, hex('#a82a1a')); }
+  });
+  // el campamento: la lluvia, las puertas de las tiendas con la luz de dentro, las hogueras humeantes y la gente que pasa
+  lluvia(t, 120, hex('#c8d0e0'), 36, 132, 67, 7, 1.5, 0.3, 0, 319);
+  for (const [x, b, w] of TIENDAS6) { const f = 0.5 + 0.5 * Math.sin(t * 7 + x); ps(x, b - 1, mez(hex('#f8a830'), hex('#c8601a'), f)); ps(x - 1, b - 1, hex('#a8501a')); ps(x + 1, b - 1, hex('#a8501a')); ps(x, b - 2, mez(hex('#f8c048'), hex('#a8501a'), f)); }
+  fuego(88, 124, t, 0.45); humo(88, 118, t, hex('#8a8a90'), 4, 26); fuego(182, 122, t, 0.4); humo(182, 117, t, hex('#8a8a90'), 3, 22);
+  for (let k = 0; k < 3; k++) { const x = ((t * (5 + k * 2) + k * 90) % 300); soldadito(x, 126 + (k % 2) * 3, t, { anda: true, dir: 1, escudo: k !== 1 }); }
+  // las combas gotean (de lo más hondo) y el agua encharcada tiembla
+  for (const [x0, x1] of [[0, 92], [92, 180], [180, 270]]) { const xm = (x0 + x1) / 2, yb = ri(comba6(xm)); for (let k = 0; k < 3; k++) { const u = (t * 1.1 + k / 3 + x0 * 0.01) % 1, yy = yb + 1 + u * u * (170 - yb); ps(xm + (k - 1) * 2, yy, hex('#a8c0d8')); ps(xm + (k - 1) * 2, yy + 1, hex('#c8d8e8')); }
+    for (let i = -10; i <= 10; i++) if (Math.sin(t * 5 + i * 0.8 + x0) > 0.6) aclara(xm + i, yb - 3, hex('#c8d8e8'), 0.5);
+    const u = (t * 1.1 + x0 * 0.01) % 1, r = u * 6; for (let a = 0; a < 6.3; a += 0.4) aclara(xm + Math.cos(a) * r, 172 + Math.sin(a) * r * 0.3, hex('#a8b8c8'), 0.5 * (1 - u)); }
+  for (let k = 0; k < 14; k++) { const x = 8 + k * 19, yb = ri(comba6(x)), u = (t * 1.2 + hh(k, 1, 68)) % 1; if (x > 266 || (x % 30) < 3) continue; ps(x, yb + 1 + u * 30, hex('#a8c0d8')); }
+  // la lámpara de aceite que cuelga del toldo y oscila
+  { const ox = 150, oy = ri(comba6(150)) - 1, a = Math.sin(t * 1.6) * 0.18, lx = ox + Math.sin(a) * 14, ly = oy + Math.cos(a) * 14; R.linea(ox, oy, ri(lx), ri(ly), hex('#3a2a1a'));
+    halo(lx, ly + 2, 12, hex('#ffd080'), 0.6, 0.25); R.disco(ri(lx), ri(ly + 2), 2, hex('#8a6024')); ps(lx - 1, ly + 1, hex('#c8963e')); const fl = Math.sin(t * 13) > 0; ps(lx + 2, ly, hex('#fff2b0')); ps(lx + 2, ly - 1, fl ? hex('#f8a830') : hex('#ffd060')); }
+  // la hoguera de delante, y el soldado sentado tras el tronco (asoman cabeza y hombros), que habla
+  R.actor(EL.soldadoAM, 226, 160, t, { dir: -1, habla: t > en('hifasis', 0.1976) && t < en('hifasis', 0.2369) && parla(t, 1) });
+  for (let x = 216; x <= 252; x++) for (let y = 150; y <= 158; y++) R.pset(x, y, y === 150 ? hex('#a87a4a') : (x + (y >> 1)) % 9 === 0 ? hex('#4a3020') : y > 156 ? hex('#4a3020') : hex('#7a5232'));
+  fuego(240, 172, t, 1); humo(240, 158, t, hex('#8a8a90'), 5, 40);
+  // EL MONTÓN DE SANDALIAS gastadas, en medio, delante
+  sombra(176, 178, 32, 0.5); for (let j = 0; j < 14; j++) for (let i = -34; i <= 34; i++) if ((i / 34) ** 2 + (j / 14) ** 2 <= 1) ps(176 + i, 177 - j, mez(hex('#4a3420'), hex('#2e2014'), j / 14));
+  { const L = []; for (let k = 0; k < 34; k++) { const u = hh(k, 1, 73) * 2 - 1, v = hh(k, 2, 73), al = Math.sqrt(1 - u * u) * 12; L.push([176 + u * 30, 178 - v * al, k]); } L.sort((p, q) => p[1] - q[1]); for (const [x, y, k] of L) sandaliaP(x, y, k); }
+  // el soldado que escurre la capa: la retuerce y el agua cae al charco
+  const es = R.actor(EL.soldadoAM, 60, 166, t, { dir: 1, sostiene: [82, 140 + ri(Math.sin(t * 6))], triste: true }); sombra(67, 167, 6);
+  { const [mx, my] = es.mano, tw = t * 6; for (let j = 0; j < 14; j++) { const w = j < 3 ? 2 : j < 10 ? 1 : 0; for (let i = -w; i <= w; i++) ps(mx + i + Math.sin(tw + j * 0.7) * 0.7, my + 1 + j, ((j + ri(tw)) % 3 === 0) ? hex('#6a1818') : i < 0 ? hex('#c8403a') : hex('#a8302a')); }
+    for (let k = 0; k < 5; k++) { const u = (t * 2.6 + k / 5) % 1; ps(mx + (k % 2), my + 15 + u * (162 - my - 15), hex('#a8c8e0')); } const u = (t * 2.6) % 1; for (let a = 0; a < 6.3; a += 0.5) aclara(mx + Math.cos(a) * (2 + u * 5), 165 + Math.sin(a) * (1 + u), hex('#a8b8c8'), 0.6 * (1 - u)); }
+  // el que enseña la sandalia rota («8»: ocho años a pie) y la tira al montón
+  const SH = en('hifasis', 0.1402), tira = tramo(t, en('hifasis', 0.2248), en('hifasis', 0.2399)), ens = t < en('hifasis', 0.2248);
+  const so = R.actor(EL.soldadoAM, 110, 168, t, { dir: 1, sostiene: ens ? (t < SH ? [128, 146] : [130, 128]) : tira < 1 ? [134, 136] : false, sorpresa: t > SH && t < en('hifasis', 0.1614), habla: t > en('hifasis', 0.1614) && t < en('hifasis', 0.2158) && parla(t) }); sombra(117, 169, 6);
+  if (ens) sandaliaG(so.mano[0] + 2, so.mano[1] - 3, t, t > SH);
+  else if (tira < 1) sandalia(lerp(so.mano[0], 178, tira), lerp(so.mano[1], 166, tira) - Math.sin(tira * Math.PI) * 26);
+  else { sandalia(178, 166); const u = tramo(t, en('hifasis', 0.2399), en('hifasis', 0.2399) + 0.5); if (u < 1) for (let k = 0; k < 6; k++) ps(178 + (k - 2.5) * u * 4, 166 - Math.sin(u * Math.PI) * 4 - (k % 2), hex('#a88848')); }
+  numeroSube('8', 120, 106, tramo(t, SH, en('hifasis', 0.1493)), tramo(t, en('hifasis', 0.1916), en('hifasis', 0.2007)));
+};
+
+// ── 7 · el Hífasis: se niegan; los escudos al barro ──
+const p7 = (t) => {
+  const o = { encuadre: 'hifasis', camara: 'general' }, g = T.india(R, t, o), NIEGA = en('hifasis', 0.2653);
+  const SOL = [[44, 172, 0], [80, 166, 1], [112, 176, 2]];
+  for (const [x, s, k] of SOL) {
+    const cae = tramo(t, NIEGA + k * 0.15, NIEGA + k * 0.15 + 0.3), sienta = k === 1 && t > en('hifasis', 0.2974);
+    const op = { dir: 1, enfado: t > NIEGA, sostiene: cae === 0 ? [x + 17, s - 13] : false, habla: t > NIEGA + 0.4 && t < en('hifasis', 0.3125) && parla(t, k) };
+    let r; if (sienta) r = arrodillado(EL.soldadoAM, x, s, t, hex('#a8302a'), { ...op, quieto: false }); else { r = R.actor(EL.soldadoAM, x, s, t, op); sombra(x + 7, s + 1, 6); }
+    if (cae === 0) escudo(r.mano[0] + 2, r.mano[1]); else if (cae < 1) escudo(lerp(x + 19, x + 20, cae), lerp(s - 13, s - 2, cae * cae)); else escudo(x + 20, s - 1, true);
+  }
+  const va = tramo(t, en('hifasis', 0.3608), en('hifasis', 0.4122)), xa = lerp(164, 196, ease(va));
+  R.actor(EL.alejandroAM, ri(xa), 164, t, { dir: va > 0 ? 1 : -1, anda: va > 0 && va < 1, dedo: t < NIEGA + 0.5, habla: t < NIEGA && parla(t), sorpresa: t > NIEGA && t < en('hifasis', 0.2943), triste: t > en('hifasis', 0.2943) }); sombra(ri(xa) + 7, 165, 6);
+  T.indiaDelante(R, t, o);
+};
+
+// ── 8 · la cresta: el océano soñado más allá de los montes ──
+// ruido suave 0–1 (manchas, no granos) y el umbral de la trama (0–1)
+const ruido = (x, y, esc, sem) => { const fx = x / esc, fy = y / esc, ix = Math.floor(fx), iy = Math.floor(fy), u = fx - ix, v = fy - iy, su = u * u * (3 - 2 * u), sv = v * v * (3 - 2 * v), a = hh(ix, iy, sem), b = hh(ix + 1, iy, sem), c = hh(ix, iy + 1, sem), d = hh(ix + 1, iy + 1, sem); return a + (b - a) * su + (c - a) * sv + (a - b - c + d) * su * sv; };
+const umbral = (x, y) => (BY[((y & 3) << 2) | (x & 3)] + 0.5) / 16;
+// la cresta de una cordillera desde sus picos [[x, y, pendiente], …], con dientes y collados (se calcula una vez)
+const crestaDe = (picos, sem, dn = 4) => { const yt = new Float32Array(320), pk = new Int8Array(320); for (let x = 0; x < 320; x++) { let m = 9999, j = 0; for (let i = 0; i < picos.length; i++) { const [px, py, s] = picos[i], y = py + Math.abs(x - px) * s; if (y < m) { m = y; j = i; } } yt[x] = m + (ruido(x, 0, 9, sem) - 0.5) * dn + (hh(x >> 1, 3, sem) - 0.5) * 1.4; pk[x] = j; } return { yt, pk, picos }; };
+// UNA CORDILLERA CON RELIEVE (como g_monte del decorado, con la luz por la DERECHA, donde está el sol): la cara se parte
+// en espolones y quebradas que bajan en diagonal hacia fuera de cada pico; la ladera que mira al sol clara y la otra en
+// sombra, cada espolón con su cara de luz y su cara de sombra, el filo con brillo y la quebrada oscura; la nieve baja en
+// lenguas por las quebradas y deja asomar rocas. P: cinco tonos de roca (oscuro → claro); NV: nieve [sombra, media, luz,
+// filo]; bru(c, x, y, d): la bruma de lejanía (d: px bajo la cresta)
+const montes = (C, y1, sem, P, o = {}) => { const { yt, pk, picos } = C, paso = o.paso ?? 11, incl = o.incl ?? 0.9, gr = o.grieta ?? P[0], NV = o.nieveC, bru = o.bruma || ((c) => c);
+  for (let x = 0; x < 320; x++) { const [px, py] = picos[pk[x]], lado = x < px ? -1 : 1, luz = lado > 0;
+    for (let y = Math.max(0, Math.ceil(yt[x])); y <= y1; y++) {
+      const d = y - yt[x], u = (x - lado * d * incl) / paso + ruido(x, y, 8, sem + 1) * 1.3 + pk[x] * 0.37, esp = Math.floor(u), f = u - esp;
+      const l = (luz ? 0.62 : 0.3) + (f > 0.5 ? 0.17 : -0.15) + (ruido(x, y, 3, sem + 2) - 0.5) * 0.34 - Math.min(0.14, d * 0.004);
+      const filo = Math.abs(f - 0.5) < 0.06, queb = f < 0.07 || f > 0.93;
+      let c = P[cl(Math.floor(l * 4.4 + umbral(x, y) - 0.55), 0, 4)];
+      if (filo && luz && hh(esp, y >> 2, sem) < 0.7) c = P[4];
+      if (queb && hh(esp, y >> 1, sem + 4) < 0.8) c = gr;
+      if (d < 1) c = luz ? P[4] : P[2];
+      if (o.nieve) { const cota = py + o.nieve + (ruido(x, 0, 7, sem + 3) - 0.5) * 9 + (queb ? 10 : f < 0.2 || f > 0.8 ? 5 : 0);
+        if (y < cota) { const roca = hh(x >> 1, y >> 1, sem + 5) < 0.06 || (filo && d > 5 && hh(esp, y >> 2, sem + 6) < 0.35);
+          if (!roca) c = d < 1 && luz ? NV[3] : l > 0.62 ? NV[2] : l > 0.4 ? NV[1] : NV[0]; else if (y > cota - 2) c = P[1]; } }
+      R.pset(x, y, bru(c, x, y, d)); } } };
+// las tres cordilleras: la lejana nevada (por encima se dibuja el océano), la media azulada y las lomas de pinos
+const C8 = crestaDe([[14, 72, 0.5], [66, 62, 0.62], [122, 68, 0.52], [178, 57, 0.6], [236, 64, 0.56], [292, 60, 0.6]], 81, 4);
+const Cm8 = crestaDe([[30, 96, 0.32], [96, 88, 0.4], [160, 98, 0.3], [222, 86, 0.42], [288, 94, 0.36]], 84, 3);
+const Cc8 = crestaDe([[10, 118, 0.2], [74, 112, 0.24], [150, 120, 0.18], [214, 110, 0.22], [300, 116, 0.2]], 87, 3);
+const YT8 = C8.yt, NEB1 = hex('#7686a4'), NEB2 = hex('#d8c6aa'), neb = (x) => mez(NEB1, NEB2, (x / 320) ** 2);
+const TIENDAS8 = [[240, 167], [256, 174], [270, 163], [286, 171], [303, 165]], FUEGOS8 = [[262, 170], [295, 168]];
+const p8 = (t) => {
+  fijo('cresta', () => {
+    for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) { const u = x / 320, v = Math.min(1, y / 96); let c = mez(mez(hex('#2e3650'), hex('#5e6a84'), v), mez(hex('#6a8ab8'), hex('#f4d8a0'), v), u * u); if (!tr(x, y, (u * 7 + v * 5) % 1)) c = mez(c, K, 0.04); R.pset(x, y, c); }
+    halo(296, 92, 26, hex('#ffe8b0'), 0.6, 0.3);
+    // la sierra lejana: nieve en lenguas, luz cálida en las caras que miran al sol y la base que se pierde en la bruma
+    montes(C8, 132, 81, [hex('#3e4866'), hex('#525c7a'), hex('#687290'), hex('#848ca6'), hex('#a8a6b4')], { nieve: 15, paso: 10, grieta: hex('#2e3650'),
+      nieveC: [hex('#9aa8c4'), hex('#c4d0e4'), hex('#f2ece4'), hex('#fff6e4')], bruma: (c, x, y) => mez(mez(c, neb(x), 0.2), neb(x), cl((y - 82) / 34) * 0.62) });
+    // la cordillera media, azulada, con poca nieve; su base se hunde en la bruma del valle
+    montes(Cm8, 152, 84, [hex('#26304a'), hex('#323e5c'), hex('#445274'), hex('#5c6a8a'), hex('#7a849e')], { nieve: 6, paso: 9, incl: 0.8, grieta: hex('#1e2640'),
+      nieveC: [hex('#7a88a6'), hex('#a2b0c8'), hex('#d4d8e2'), hex('#ece6dc')], bruma: (c, x, y) => mez(mez(c, neb(x), 0.1), neb(x), cl((y - 102) / 26) * 0.55) });
+    // las lomas de delante, verdes y oscuras, con un velo de bruma en el filo
+    montes(Cc8, 179, 87, [hex('#1a2824'), hex('#243630'), hex('#2e4638'), hex('#3e5a42'), hex('#56744a')], { paso: 7, incl: 0.6, grieta: hex('#14201e'),
+      bruma: (c, x, y, d) => mez(c, neb(x), cl(0.32 - d * 0.016)) });
+    // el claro del campamento, abajo a la derecha: tierra pisada con matas
+    for (let y = 156; y < 180; y++) for (let x = 222; x < 320; x++) { const e = ((x - 272) / 54) ** 2 + ((y - 172) / 16) ** 2; if (e > 1 + (ruido(x, y, 4, 92) - 0.5) * 0.5) continue; const n = ruido(x, y, 3, 93); R.pset(x, y, n > 0.62 ? hex('#6a6648') : n < 0.3 ? hex('#3e4232') : (x + y) % 5 === 0 ? hex('#4a4a36') : hex('#58583e')); }
+    // los pinos de las lomas, a manchas (bosque y claros), de lejos a cerca, con la cara del sol clara
+    const PIN = []; for (let k = 0; k < 320; k++) { const x = ri(hh(k, 1, 90) * 319), y0 = Cc8.yt[x] + 2, y = ri(y0 + hh(k, 2, 90) * (179 - y0)); if (ruido(x, y, 16, 91) < 0.44) continue; if (x > 218 && y > 152) continue; PIN.push([x, y]); }
+    PIN.sort((a, b) => a[1] - b[1]);
+    for (const [x, y] of PIN) { const s = 2 + ri((y - 110) / 18), hgt = ri(s * 1.7); ps(x, y + 1, hex('#121c18')); for (let j = 0; j < hgt; j++) { const w = ri(j * s / hgt); for (let i = -w; i <= w; i++) ps(x + i, y - hgt + j, i > 0 ? (j % 2 && i === w ? hex('#4a6a44') : hex('#3e5c3e')) : i === 0 ? hex('#2a4232') : hex('#1a2a24')); } if (hgt > 3) ps(x + 1, y - hgt + 1, hex('#6a8a58')); ps(x, y, hex('#2a1e18')); }
+    // las tiendas del campamento: lona clara por el lado del sol, sombra a la izquierda, la puerta oscura y su sombra
+    for (const [x, y] of TIENDAS8) { for (let i = -6; i <= 8; i++) ps(x + i, y + 1, hex('#2e3226')); for (let j = 0; j < 6; j++) for (let i = -j; i <= j; i++) ps(x + i, y - 5 + j, i > 0 ? hex('#e4d8bc') : i === 0 ? hex('#fff4dc') : hex('#a49476')); ps(x - 1, y, K); ps(x - 1, y - 1, K); ps(x, y, hex('#4a3c2e')); ps(x, y - 6, hex('#6a5038')); ps(x, y - 7, hex('#c83a2a')); }
+    // la roca de la cresta donde está Alejandro, con matas y líquenes
+    const TR = (x) => x < 128 ? 136 + Math.sin(x * 0.2) * 1.5 : 136 + (x - 128) * 0.62 + Math.sin(x * 0.1) * 3;
+    for (let x = 0; x < 320; x++) { const top = ri(TR(x)); for (let y = top; y < 180; y++) { const e = (y + ri(x * 0.3)) % 7, d = y - top; let c = y === top ? hex('#b8ae9a') : e === 0 ? hex('#4a4440') : hh(x >> 1, y >> 1, 73) > 0.55 ? hex('#6a645c') : hex('#7a746a'); if (d > 0 && d < 3) c = mez(c, hex('#a89e8a'), 0.4); if (hh(x >> 2, y >> 2, 77) > 0.86) c = mez(c, hex('#8a9a5a'), 0.45); R.pset(x, y, c); } }
+    for (let k = 0; k < 9; k++) { const x = 14 + k * 33 + ri(hh(k, 1, 78) * 12), y = ri(TR(x)) + 8 + ri(hh(k, 2, 78) * 24); if (y > 176) continue; R.linea(x, y, x + 5 + (k % 3), y + 2, hex('#3a3430')); ps(x + 1, y - 1, hex('#a8a090')); }
+    for (let k = 0; k < 34; k++) { const x = ri(hh(k, 1, 74) * 310), top = ri(TR(x)); for (let j = 0; j < 4; j++) ps(x + (j % 2), top - j, j > 2 ? hex('#8aa84a') : hex('#5a7a3a')); ps(x - 1, top - 1, hex('#4a6a32')); }
+    sombra(20, 160, 10, 0.35); R.disco(20, 155, 7, hex('#5a544c')); R.disco(18, 153, 5, hex('#8a8274')); ps(16, 151, hex('#b8ae9a'));
+  });
+  // EL OCÉANO que imagina: aparece detrás de los montes nevados, con bordes suaves, olas y brillos
+  const oc = ease(tramo(t, en('hifasis', 0.4230), en('hifasis', 0.4575)));
+  if (oc > 0) for (let x = 0; x < 320; x++) { const ys = YT8[x]; for (let y = 54; y < ys; y++) { const a = oc * Math.min(1, (y - 53) / 4, x / 50, (319 - x) / 50); if (!tr(x, y, a)) continue; const w = (y % 3 === 0) && hh((x + ri(t * 7 * (y % 2 ? 1 : -1))) >> 3, y, 75) > 0.62; R.pset(x, y, y <= 55 ? hex('#c8e0f4') : w ? hex('#a8d8f4') : mez(hex('#4a8ac4'), hex('#2a5a98'), Math.min(1, (y - 56) / 24))); } }
+  if (oc > 0.6) for (let k = 0; k < 12; k++) { const x = 40 + hh(k, 1, 75) * 240, y = 58 + hh(k, 2, 75) * 12; if (y < YT8[ri(x)] - 1 && Math.sin(t * 5 + k * 2) > 0.6) estrella(x, y, 0.5, BL); }
+  // los bancos de bruma que suben del valle y se deslizan despacio, a dos alturas, siempre detrás de las lomas de pinos
+  for (let k = 0; k < 6; k++) { const w = 60 + hh(k, 1, 91) * 60, cx = ((hh(k, 2, 91) * 440 + t * (2.2 + k * 0.8)) % 440) - 60, cy = k < 3 ? 100 + k * 3 : 109 + (k - 3) * 3, hw = w / 2, c = neb(ri(cx));
+    for (let y = ri(cy - 4); y <= ri(cy + 4); y++) for (let x = Math.max(0, ri(cx - hw)); x <= Math.min(319, ri(cx + hw)); x++) { if (y >= Cc8.yt[x] - 1) continue; const a = (1 - ((x - cx) / hw) ** 2) * (1 - ((y - cy) / 4.6) ** 2) * (0.3 + 0.12 * Math.sin(x * 0.09 + t + k)); if (a > 0) aclara(x, y, c, a); } }
+  // las hogueras del campamento: la llama que parpadea y el humo que sube y se tuerce con el viento
+  for (const [fx, fy] of FUEGOS8) { const b = 0.5 + 0.5 * Math.sin(t * 11 + fx); ps(fx, fy, hex('#4a2a1a')); ps(fx + 1, fy, hex('#4a2a1a')); ps(fx, fy - 1, b > 0.5 ? hex('#ffd060') : hex('#f08a30')); ps(fx + 1, fy - 1, hex('#e05a20')); if (b > 0.3) ps(fx + (b > 0.7 ? 1 : 0), fy - 2, hex('#ffe890')); halo(fx, fy - 1, 4, hex('#ffb060'), 0.3 + 0.2 * b, 0.25);
+    for (let k = 0; k < 9; k++) { const u = ((t * 0.35 + k / 9) % 1), y = fy - 3 - u * 22, x = fx + Math.sin(u * 5 + t * 0.8 + fx) * 2 + u * u * 8; aclara(x, y, hex('#b8bcc4'), 0.75 * (1 - u)); aclara(x + 1, y, hex('#8a8e98'), 0.55 * (1 - u)); aclara(x, y - 1, hex('#c8ccd4'), 0.45 * (1 - u)); if (u > 0.35) { aclara(x - 1, y - 1, hex('#a8acb4'), 0.45 * (1 - u)); aclara(x + 2, y - 1, hex('#a8acb4'), 0.35 * (1 - u)); } } }
+  R.recorte([0, 22, 170, 52]); nubesC(t, [[0, 36, 34, 2], [100, 44, 26, 1.6], [210, 32, 22, 2.2]], hex('#2a3044'), hex('#454c60'), hex('#68708a')); R.recorte(null);
+  cirros(t, [[150, 30, 60, 1.2], [240, 40, 44, 0.9]], hex('#f8e0c0'), 0.4);
+  lluvia(t, 40, hex('#c8d0e0'), 22, 179, 76, 6, 1.4, 0.3, 0, 110, 0.35);
+  { const a = t * 0.5; pajaro(ri(200 + Math.cos(a) * 30), ri(84 + Math.sin(a) * 6), t, hex('#2a2a36'), 1); }
+  if (oc > 0.5) pajaros(t, [[120, 62, 6, 1], [130, 64, 6, 2]], hex('#f4f6fa'));
+  // el camino de puntos dorados hasta el mar («a few days away»)
+  const cam = tramo(t, en('hifasis', 0.4816), en('hifasis', 0.5149));
+  for (let k = 0; k < 28; k++) { const u = k / 27; if (u > cam) break; const x = lerp(112, 236, u), y = lerp(132, 68, u) - Math.sin(u * Math.PI) * 18; if (k % 2 === 0) { ps(x, y, hex('#f8d860')); ps(x + 1, y, hex('#c89a30')); ps(x, y + 1, hex('#8a6a20')); } }
+  if (cam >= 1) { const b = 0.5 + 0.5 * Math.sin(t * 6); halo(236, 66, 6, hex('#fff0a0'), b, 0.6); estrella(236, 66, b); }
+  const va = tramo(t, P8, en('hifasis', 0.4454)), xa = lerp(40, 94, ease(va));
+  R.actor(EL.alejandroAM, ri(xa), 137, t, { dir: 1, anda: va > 0 && va < 1, dedo: t > en('hifasis', 0.4363) && t < en('hifasis', 0.5511), sonrisa: t > en('hifasis', 0.4514), sorpresa: t > en('hifasis', 0.4242) && t < en('hifasis', 0.4514) }); sombra(ri(xa) + 7, 138, 6);
+  { const sw = Math.sin(t * 1.4) * 1.5; estandarte(66, 137, t, { largo: 26, ancho: 10, tipo: 1 }); }
+  for (let k = 0; k < 8; k++) { const x = 4 + k * 7, sw = Math.sin(t * 2 + k) * 1.5; for (let j = 0; j < 12; j++) ps(x + sw * j / 12, 179 - j, j > 8 ? hex('#8aa84a') : hex('#4a6a32')); }
+};
+
+// ── 9 · el recuerdo: Aristóteles y su tablero del mundo ──
+const p9 = (t) => {
+  fijo('liceo', () => {
+    // la pared de estuco: manchas, desconchones, grietas finas, la sombra de la viga arriba; abajo el zócalo rojo con paneles
+    for (let y = 0; y < 140; y++) for (let x = 0; x < 320; x++) { const m = Math.sin(x * 0.04 + y * 0.03) + Math.sin(x * 0.013 - y * 0.05 + 1) + hh(x >> 3, y >> 3, 87) * 0.8;
+      let c = mez(hex('#dcbc94'), hex('#c4a076'), y / 140 * 0.6 + m * 0.12 + (hh(x >> 1, y >> 1, 81) - 0.5) * 0.12); if (y < 30) c = mez(c, hex('#8a6a4a'), (30 - y) / 30 * 0.35); if (hh(x, y, 88) > 0.985) c = mez(c, hex('#8a6a4a'), 0.5);
+      if (y >= 112) { c = (x % 40 === 0 || x % 40 === 39) ? hex('#5a2014') : (x % 40 === 2 || x % 40 === 37 || y === 116 || y === 136) ? hex('#a8503a') : mez(hex('#8a3424'), hex('#7a2c1e'), hh(x >> 2, y >> 1, 89)); }
+      if (y === 112 || y === 113) c = hex('#3a1a12'); if (y >= 106 && y < 112) c = (x + (y - 106) * 2) % 8 < 3 ? hex('#5a2a1a') : hex('#e8d4a8'); R.pset(x, y, c); }
+    for (const [x0, y0, n] of [[104, 60, 14], [178, 96, 10], [8, 128, 0], [310, 40, 12]]) { let x = x0, y = y0; for (let k = 0; k < n; k++) { ps(x, y, hex('#8a6a4a')); x += hh(k, 1, x0) > 0.5 ? 1 : 0; y += 1; if (hh(k, 2, x0) > 0.7) ps(x + 1, y, hex('#a88a68')); } }
+    for (let x = 0; x < 320; x++) for (let y = 30; y <= 35; y++) { const m = ((x >> 2) + (y - 30)) % 4; R.pset(x, y, y === 30 || y === 35 ? hex('#5a2a1a') : (m === 0 || ((x >> 1) % 4 === 0)) ? hex('#2a3a6a') : hex('#e8d4a8')); }
+    // los nichos de los rollos (con sus etiquetas colgando)
+    rr(8, 40, 96, 120, hex('#5a3a22')); rr(8, 40, 96, 41, hex('#7a5232')); for (let j = 0; j < 5; j++) for (let i = 0; i < 6; i++) { const x = 11 + i * 14, y = 43 + j * 15; rr(x, y, x + 11, y + 12, hex('#2a1a10')); for (let k = 0; k < 3; k++) { R.disco(x + 3 + k * 3, y + 9 - (k % 2) * 3, 2, k % 2 ? hex('#e8d8b0') : hex('#d0bc90')); ps(x + 3 + k * 3, y + 9 - (k % 2) * 3, hex('#8a6a3a')); } if ((i + j) % 3 === 0) { ps(x + 6, y + 12, hex('#a8302a')); ps(x + 6, y + 13, hex('#a8302a')); } }
+    // la ventana con el olivo y su alféizar; la luz que entra dibuja en el suelo el hueco con el parteluz
+    rr(118, 42, 160, 92, hex('#5a3a22')); for (let y = 45; y <= 89; y++) for (let x = 121; x <= 157; x++) R.pset(x, y, mez(hex('#8ab8e0'), hex('#d8e8f0'), (y - 45) / 44)); sierra(121, 157, 89, 10, 0.2, 82, hex('#8aa070'), hex('#7a9060'));
+    rr(138, 45, 139, 89, hex('#5a3a22')); rr(115, 92, 163, 95, hex('#e8d8b8')); rr(115, 95, 163, 96, hex('#8a6a4a'));
+    // el TABLERO DEL MUNDO: la tierra en óvalo, el mar de dentro, los ríos, las montañas del este, y el OCÉANO alrededor
+    rr(194, 50, 304, 128, hex('#4a2a14')); rr(196, 52, 302, 126, hex('#e8d8b0'));
+    for (let y = 54; y <= 124; y++) for (let x = 198; x <= 300; x++) { const dx = (x - 249) / 49, dy = (y - 89) / 33, d = dx * dx + dy * dy; if (d <= 1 && d > 0.62) R.pset(x, y, (x + y * 2) % 7 === 0 ? hex('#8ac0e8') : hex('#3a7ab8')); else if (d <= 0.62) R.pset(x, y, hh(x >> 1, y >> 1, 83) > 0.7 ? hex('#c8a86a') : hex('#d8bc80')); }
+    R.disco(232, 92, 7, hex('#3a7ab8')); R.disco(238, 88, 5, hex('#3a7ab8')); R.disco(226, 96, 4, hex('#3a7ab8'));
+    R.linea(252, 86, 262, 100, hex('#3a7ab8')); R.linea(256, 84, 266, 98, hex('#3a7ab8'));
+    for (const [x, y] of [[274, 78], [280, 84], [276, 92], [282, 98], [270, 86]]) { R.poligono([[x - 4, y + 3], [x, y - 4], [x + 4, y + 3]], hex('#6a4a2a')); ps(x, y - 3, BL); ps(x - 1, y - 2, BL); }
+    // el suelo de losas en perspectiva, gastadas y con grietas; la alfombra con su greca y sus flecos
+    for (let y = 140; y < 180; y++) for (let x = 0; x < 320; x++) { const px = (x - 160) * 40 / (y - 100), bx = Math.floor(px / 14), by = Math.floor((y - 140) / 9); let c = px % 14 < 0.9 && px % 14 > -0.9 || (y - 140) % 9 === 0 ? hex('#8a7a62') : (bx + by) % 2 ? hex('#c8b898') : hex('#b8a888'); if (hh(bx, by, 90) > 0.7) c = mez(c, hex('#a89878'), 0.4); if (hh(x, y, 91) > 0.96) c = mez(c, hex('#7a6a52'), 0.5); R.pset(x, y, c); }
+    for (let y = 150; y < 179; y++) { const u = (y - 150) / 28, xa = ri(lerp(158, 140, u)), xb = ri(lerp(286, 306, u)); for (let x = xa; x <= xb; x++) { const bi = Math.min(x - xa, xb - x, (y - 150) * 2, (178 - y) * 2); let c = bi < 2 ? hex('#5a2014') : bi < 5 ? ((x + y * 2) % 6 < 3 ? hex('#e8c060') : hex('#3a5a8a')) : bi < 6 ? hex('#5a2014') : mez(hex('#a83a2a'), hex('#8a2a1e'), hh(x >> 2, y >> 1, 92)); if (bi >= 6 && (Math.abs((x - 223) % 18) < 1 || (y - 150) % 7 === 0) && hh(x >> 1, y, 93) > 0.3) c = hex('#c86a3a'); R.pset(x, y, c); } }
+    for (let x = 158; x <= 286; x += 2) ps(x, 149, hex('#e8d8b0')); for (let x = 140; x <= 306; x += 2) ps(x, 179, hex('#e8d8b0'));
+    // el atril, la cesta de rollos, las tablillas apiladas y el taburete
+    rr(146, 126, 160, 128, hex('#6a4024')); R.linea(153, 128, 153, 158, hex('#5a3a22')); R.linea(152, 128, 152, 158, hex('#7a5232')); rr(146, 158, 160, 159, hex('#5a3a22')); rr(147, 124, 159, 125, hex('#e8dcb8')); sombra(153, 160, 7);
+    sombra(92, 177, 9, 0.45); for (let j = 0; j < 10; j++) for (let i = -8; i <= 8; i++) ps(92 + i, 176 - j, (i + j) % 2 ? hex('#a87a3a') : hex('#c89a50')); for (let k = 0; k < 5; k++) { R.linea(86 + k * 3, 166, 84 + k * 3 + (k % 2) * 2, 158 - (k % 3) * 2, hex('#e8d8b0')); ps(84 + k * 3 + (k % 2) * 2, 157 - (k % 3) * 2, hex('#a8302a')); }
+    for (let k = 0; k < 4; k++) { sombra(124, 178, 7, 0.3); rr(118 + k, 175 - k * 2, 130 + k, 176 - k * 2, k % 2 ? hex('#6a4a2a') : hex('#8a6a3a')); rr(119 + k, 175 - k * 2, 129 + k, 175 - k * 2, hex('#3a3a2a')); }
+    sombra(302, 175, 8, 0.4); rr(294, 160, 310, 162, hex('#8a5a32')); rr(294, 160, 310, 160, hex('#b08050')); for (const lx of [296, 308]) R.linea(lx, 163, lx + (lx < 300 ? -2 : 2), 175, hex('#5a3a22'));
+    for (let k = 0; k < 6; k++) R.disco(30 + k * 5, 176, 2, hex('#d8c8a0'));
+    rr(0, 0, 319, 9, hex('#4a2a14')); rr(0, 8, 319, 9, hex('#2a160a')); for (let x = 0; x < 320; x++) if (hh(x >> 3, 1, 85) > 0.6) ps(x, 3 + (x >> 3) % 4, hex('#6a4024'));
+    for (const x of [20, 110, 180, 300]) { rr(x - 4, 10, x + 4, 15, hex('#5a3418')); rr(x - 4, 10, x + 4, 10, hex('#7a4a24')); }
+    rr(172, 60, 174, 66, hex('#3a2a1a')); R.linea(173, 66, 180, 66, hex('#3a2a1a')); R.disco(181, 68, 2, hex('#b8863a')); rr(179, 69, 183, 70, hex('#8a6020'));
+    for (const [x, y] of [[166, 44], [176, 48], [186, 42]]) { R.disco(x, y, 3, hex('#f0e0c8')); ps(x, y - 2, hex('#c8a888')); R.linea(x - 2, y, x + 2, y, hex('#c8a888')); ps(x, y + 3, hex('#8a6a4a')); }
+    rr(166, 84, 186, 86, hex('#6a4024')); R.disco(176, 80, 4, hex('#6a5a4a')); R.disco(173, 78, 2, hex('#6a5a4a')); ps(172, 77, hex('#e8c040')); R.linea(170, 78, 167, 79, hex('#c89a3a')); R.linea(178, 82, 182, 77, hex('#4a3a2a')); R.linea(176, 84, 176, 86, hex('#3a2a1a'));
+    // las ánforas y la estantería baja con el compás, la escuadra y el reloj de agua
+    for (const [x, h] of [[104, 22], [114, 18], [312, 20]]) { sombra(x, 141, 6, 0.4); for (let j = 0; j < h; j++) { const w = ri(Math.sin(j / h * Math.PI) * 5) + 1; for (let i = -w; i <= w; i++) ps(x + i, 140 - j, i < -w + 2 ? hex('#d88a5a') : i > w - 1 ? hex('#8a4a2a') : hex('#b8663a')); } rr(x - 2, 140 - h - 2, x + 2, 140 - h, hex('#8a4a2a')); R.linea(x - 4, 140 - ri(h * 0.5), x + 4, 140 - ri(h * 0.5), hex('#8a3a1a')); }
+    rr(164, 100, 190, 102, hex('#6a4024')); rr(164, 100, 190, 100, hex('#8a5a32')); R.linea(168, 99, 171, 92, hex('#4a4a5a')); R.linea(171, 92, 174, 99, hex('#4a4a5a')); ps(171, 91, hex('#c8a040'));
+    R.linea(178, 99, 178, 93, hex('#8a6a3a')); R.linea(178, 99, 184, 99, hex('#8a6a3a')); rr(185, 93, 189, 99, hex('#b8863a')); rr(186, 94, 188, 96, hex('#5a8ab8'));
+  });
+  // la luz de la ventana en el suelo (con la sombra del parteluz) y las motas de polvo que flotan en ella
+  for (let y = 142; y < 180; y++) { const u = (y - 142) / 38, xa = lerp(124, 150, u), xb = lerp(160, 214, u), xm = (xa + xb) / 2; for (let x = ri(xa); x <= ri(xb); x++) if (Math.abs(x - xm) > 1.5 && tr(x, y, 0.55)) aclara(x, y, hex('#fff4d8'), 0.3); }
+  for (let k = 0; k < 34; k++) { const u = hh(k, 2, 84), x = 124 + ((hh(k, 1, 84) * 40 + t * 3 + Math.sin(t * 0.7 + k) * 3) % 40) + u * 40, y = 96 + u * 70 + Math.sin(t * 0.9 + k * 1.3) * 3; aclara(x, y, hex('#fff4d8'), 0.35 + 0.35 * Math.sin(t * 2 + k)); }
+  for (let k = 0; k < 6; k++) { const sw = Math.sin(t * 1.2 + k) * 1.5; R.disco(ri(126 + k * 6 + sw), ri(50 + (k % 3) * 4), 3, k % 2 ? hex('#6a8a4a') : hex('#8aa860')); }
+  // el gato sobre los nichos, con su cola, y la esfera armilar a su lado, que gira despacio
+  { rr(70, 34, 84, 39, hex('#6a5a4a')); R.disco(84, 34, 3, hex('#6a5a4a')); ps(85, 31, hex('#6a5a4a')); ps(83, 31, hex('#6a5a4a')); ps(84, 34, hex('#f0d060')); const c = Math.sin(t * 2.4) * 3; for (let j = 0; j < 7; j++) ps(70 - j * 0.6, 38 + j + (j > 4 ? c * 0.4 : 0), hex('#6a5a4a')); }
+  { const cx = 32, cy = 31; R.linea(cx, cy + 6, cx, 39, hex('#5a3a22')); rr(cx - 3, 38, cx + 3, 39, hex('#5a3a22')); for (let a = 0; a < 6.3; a += 0.12) { ps(cx + Math.cos(a) * 6, cy + Math.sin(a) * 6, hex('#b8863a')); ps(cx + Math.cos(a) * 6 * Math.cos(t * 0.8), cy + Math.sin(a) * 6, hex('#d8a84a')); ps(cx + Math.cos(a) * 6, cy + Math.sin(a) * 6 * Math.sin(0.5) + Math.cos(a) * 2, hex('#8a6020')); } R.disco(cx, cy, 1, hex('#3a7ab8')); }
+  // la lámpara de aceite que cuelga de la viga y oscila, con su halo en la pared
+  { const ox = 107, oy = 15, a = Math.sin(t * 1.3) * 0.16, lx = ox + Math.sin(a) * 26, ly = oy + Math.cos(a) * 26; for (let k = 0; k <= 26; k += 2) ps(ox + Math.sin(a) * k, oy + Math.cos(a) * k, hex('#3a2a1a'));
+    halo(lx, ly + 2, 16, hex('#ffe0a0'), 0.6, 0.3); for (let i = -4; i <= 4; i++) { ps(lx + i, ly + 2, hex('#8a6024')); if (Math.abs(i) < 3) ps(lx + i, ly + 3, hex('#6a4818')); } ps(lx - 3, ly + 1, hex('#c8963e')); const fl = Math.sin(t * 11) > 0; ps(lx + 4, ly + 1, hex('#fff2b0')); ps(lx + 4, ly, fl ? hex('#f8a830') : hex('#ffd060')); ps(lx + 5, ly - 1, hex('#f8c048')); }
+  // el alumno, detrás de su mesa
+  R.actor(EL.alejandroJovenAM, 34, 160, t, { dir: 1, sonrisa: t > en('hifasis', 0.6629), sorpresa: t > en('hifasis', 0.6539) && t < en('hifasis', 0.6629), habla: t > en('hifasis', 0.5995) && t < en('hifasis', 0.6236) && parla(t, 2) });
+  rr(20, 146, 70, 150, hex('#7a5232')); rr(20, 146, 70, 146, hex('#a87a4a')); rr(22, 151, 25, 166, hex('#5a3a22')); rr(65, 151, 68, 166, hex('#5a3a22')); rr(36, 143, 50, 145, hex('#e8dcb8')); for (let x = 20; x <= 70; x++) osc(x, 167, 0.35);
+  // Aristóteles: escribe en el atril, se vuelve al tablero y señala las montañas del borde
+  const vu = t > en('hifasis', 0.5965), va = tramo(t, en('hifasis', 0.5995), en('hifasis', 0.6267)), xa = lerp(162, 186, ease(va));
+  const ar = R.actor(EL.aristotelesAM, ri(xa), 164, t, { dir: vu ? 1 : -1, anda: va > 0 && va < 1, sostiene: !vu ? [154, 126] : t > en('hifasis', 0.6297) && t < en('hifasis', 0.6523) ? true : false, dedo: t > en('hifasis', 0.6523), habla: t > en('hifasis', 0.6327) && t < en('hifasis', 0.6901) && parla(t) }); sombra(ri(xa) + 7, 165, 6);
+  if (!vu) { const [mx, my] = ar.mano; R.linea(mx, my, mx - 2, my - 4, hex('#3a2a1a')); }
+  if (t > en('hifasis', 0.6297) && t < en('hifasis', 0.6523)) { const [mx, my] = ar.mano; rr(mx - 1, my - 6, mx + 1, my, hex('#e8dcb8')); ps(mx, my - 7, hex('#8a6a3a')); }
+  // la línea de la vista: de la cumbre del borde al océano
+  const vi = tramo(t, en('hifasis', 0.6629), en('hifasis', 0.6871)); if (vi > 0) { for (let k = 0; k < 14; k++) { const u = k / 13; if (u > vi) break; const x = ri(lerp(276, 300, u)), y = ri(lerp(74, 66, u)); if (k % 2 === 0) { ps(x, y, hex('#e83a2a')); ps(x + 1, y, hex('#e83a2a')); ps(x, y - 1, hex('#ff8060')); } } if (vi >= 1) { estrella(300, 66, 0.6 + 0.4 * Math.sin(t * 6), hex('#ffe080')); } ps(276, 72, hex('#1a1a1a')); ps(275, 72, BL); ps(277, 72, BL); }
+  sepia(0.55); vineta(1);
+};
+
+// ── 10 · la tienda: se encierra; tres días y tres noches ──
+const p10 = (t) => {
+  const cierra = ease(tramo(t, en('hifasis', 0.7309), en('hifasis', 0.7536))), abre = ease(tramo(t, en('hifasis', 0.8669), en('hifasis', 0.8829)));
+  const ab = Math.max(1 - cierra, abre * 0.4), so = ease(tramo(t, en('hifasis', 0.7566), en('hifasis', 0.7687))) * (1 - abre);
+  const o = { encuadre: 'hifasis', camara: 'cerca', abierta: ab, sombra: so }, g = T.india(R, t, o);
+  if (g.hueco && ab > 0.05) { const [x0, y0, x1, y1] = g.hueco, wc = ri((1 - ab) * 17 + 2) * 1.4; R.recorte([ri(x0 + wc), y0, ri(x1 - wc), y1]); R.actor(EL.alejandroAM, 189, g.sueloDentro, t, { dir: -1, triste: true }); R.recorte(null); }
+  // el guardia de la puerta, con su sarisa
+  const NO = en('hifasis', 0.8427), gu = R.actor(EL.soldadoAM, 226, 162, t, { dir: -1, sostiene: t > NO && t < NO + 0.9 ? false : true, dedo: t > NO && t < NO + 0.9 }); sombra(233, 163, 6);
+  if (!(t > NO && t < NO + 0.9)) { const [mx, my] = gu.mano; R.linea(mx, my + 6, mx, my - 46, hex('#6a4a2a')); ps(mx, my - 47, hex('#e0e0e8')); ps(mx, my - 48, hex('#e0e0e8')); }
+  // un soldado se acerca con un cuenco; el guardia no le deja pasar
+  const ve = tramo(t, en('hifasis', 0.8049), en('hifasis', 0.8382)), vu = tramo(t, NO + 0.5, NO + 1.4), xs = lerp(20, 150, ease(ve)) - lerp(0, 150, ease(vu));
+  if (ve > 0 && vu < 1) { const sd = R.actor(EL.soldadoAM, ri(xs), 166, t, { dir: vu > 0 ? -1 : 1, anda: (ve > 0 && ve < 1) || (vu > 0 && vu < 1), sostiene: true, triste: t > NO }); sombra(ri(xs) + 7, 167, 6); const [mx, my] = sd.mano; R.disco(mx, my, 2, hex('#8a5a2a')); rr(mx - 2, my - 1, mx + 2, my - 1, hex('#e8dcb8')); }
+  T.indiaDelante(R, t, o);
+  // tres días y tres noches
+  const d0 = en('hifasis', 0.7656), d1 = en('hifasis', 0.8638), ph = cl((t - d0) / (d1 - d0)) * 3, noche = t > d0 && t < d1 ? Math.pow(Math.sin(ph * Math.PI), 2) : 0;
+  if (noche > 0.02) { tintar(hex('#101838'), 0.55 * noche); if (noche > 0.4) halo(196, 128, 22, hex('#ffd890'), noche * 0.8, 0.35); }
+  if (t > d0 + 0.2) { const n = Math.min(3, Math.floor(ph + 0.5) + 1), u = (ph + 0.5) % 1; R.numero(String(n), 56, 80, { tam: 16, centro: true }); if (u < 0.15 && t < d1) halo(56, 72, 12, hex('#fff0a0'), 1 - u / 0.15, 0.5); }
+};
+
+// ── 11 · el mapa de cerca: Atom da la vuelta a la ficha de avance; el océano se borra ──
+const p11 = (t) => {
+  const pa = pasos(), CEDE = en('hifasis', 0.9385), VUELVE = en('hifasis', 0.9632), BAJA = en('hifasis', 0.9953);
+  const oc = 1 - ease(tramo(t, en('hifasis', 0.9650), en('gedrosia', -0.0053)));
+  const g = T.mapaRuta(R, t, { camara: 'cerca', centro: 'hifasis', luz: 'lampara', ruta: pa.hifasis ?? 1, oceano: oc });
+  const [hx, hy] = g.lugares.hifasis, dest = [hx - 60, hy + 12];
+  // la flecha dorada de la vuelta, punteada, hacia el oeste
+  const fl = tramo(t, VUELVE, BAJA); R.recorte(g.mapa);
+  for (let k = 0; k < 30; k++) { const u = k / 29; if (u > fl) break; const x = lerp(hx - 6, dest[0] - 6, u), y = lerp(hy + 2, dest[1] + 2, u) - Math.sin(u * Math.PI) * 6; if (k % 3 !== 2) { R.disco(ri(x), ri(y), 1, hex('#f0c040')); ps(ri(x), ri(y) - 1, hex('#fff0a0')); } }
+  if (fl >= 1) { const x = dest[0] - 8, y = dest[1] + 2; for (let i = 0; i < 6; i++) { ps(x + i, y - i * 0.8, hex('#f0c040')); ps(x + i, y + i * 0.8, hex('#f0c040')); ps(x + i, y - i * 0.8 + 1, hex('#a8822a')); } }
+  R.recorte(null);
+  // Atom: piensa junto a la ficha; la coge al ceder; la lleva hacia atrás y la deja
+  const lev = ease(tramo(t, CEDE, CEDE + 0.3)), lleva = ease(tramo(t, VUELVE, BAJA - 0.15));
+  const ax = lerp(hx - 34, dest[0] - 34, lleva);
+  const pose = lleva > 0 && lleva < 1 ? 'camina' : t > CEDE && t < BAJA + 0.1 ? 'sostiene' : t > BAJA + 0.3 ? 'senala' : 'piensa';
+  const ra = T.AT.atom(R, ri(ax), 150, t, { s: 2, dir: lleva > 0 && lleva < 1 ? -1 : 1, pose, cara: t > BAJA ? 'sonrisa' : t > CEDE ? 'triste' : 'normal', habla: E.energia(t) });
+  let fx = hx, fy = hy; if (t > CEDE && t < BAJA) { const [mx, my] = ra.mano; fx = lerp(hx, mx + 2, lev); fy = lerp(hy, my - 4, lev); } else if (t >= BAJA) { const u = ease(tramo(t, BAJA, BAJA + 0.15)); fx = dest[0]; fy = dest[1] - 4 * (1 - u); }
+  T.c_ficha(R, ri(fx), ri(fy), t, { s: 2, tipo: 'macedonia' });
+  { const u = (t - BAJA - 0.1) / 0.5; if (u > 0 && u < 1) R.anillo(dest[0] + 0.5, dest[1] + 0.5, 8 + u * 12, u < 0.5 ? hex('#fff0a0') : hex('#e0b440'), 2); }
+};
+
+// ── 12 · Gedrosia: la columna cruza el desierto ──
+const p12 = (t) => {
+  const o = { encuadre: 'gedrosia', camara: 'general' }; T.india(R, t, o);
+  const dx = (t - P12) * 22;
+  const M = [[-12, 172, 'sol', 0], [28, 164, 'al', 1], [62, 176, 'mula', 2], [96, 168, 'sol', 3], [130, 162, 'sol', 4]].sort((a, b) => a[1] - b[1]);
+  for (const [x0, s, q, k] of M) { const x = ri(x0 + dx);
+    if (q === 'mula') { sombra(x + 13, s + 1, 12, 0.38); R.caballo(x, s, t, { dir: 1, color: hex('#7a6a5a') }); for (let i = 4; i <= 20; i++) ps(x + i, s - 14, hex('#a8302a')); rr(x + 6, s - 18, x + 16, s - 14, hex('#c8b080')); continue; }
+    R.actor(q === 'al' ? EL.alejandroAM : EL.soldadoAM, x, s, t, { dir: 1, anda: true, triste: q !== 'al', dedo: k === 3 && Math.sin(t * 1.3) > 0.6 }); sombra(x + 7, s + 1, 6); }
+  T.indiaDelante(R, t, o);
+};
+
+// ── 13 · la sombra de la roca: el odre vacío ──
+// la roca: arriba, un perfil roto de arenisca (y 26–40) que acaba en la visera; a la derecha, la cara que se adelanta
+const TOPE13 = (x) => 30 + 2.5 * Math.sin(x * 0.11) + 1.8 * Math.sin(x * 0.31 + 1) + Math.max(0, x - 60) * 0.18;
+const BORDE13 = (y) => y < 60 ? 96 + (y - 34) * 0.55 : y < 100 ? 110 + (y - 60) * 0.9 : y < 128 ? 146 - (y - 100) * 0.8 : 124 + (y - 128) * 0.4;
+const p13 = (t) => {
+  fijo('roca', () => {
+    degradado(0, 319, [[0, hex('#7a9ac0')], [54, hex('#d8dcd8')], [104, hex('#fff6e0')]]);
+    halo(236, 36, 26, BL, 0.8, 0.5); R.disco(236, 36, 9, hex('#fffcf0')); R.disco(236, 36, 7, BL);
+    // las mesetas lejanas en la calima: dos términos, la de atrás azulada; con estratos y caras en sombra
+    cordillera((x) => x < 150 ? 200 : 94 - (x > 176 && x < 232 ? 12 : x > 262 && x < 300 ? 8 : 0) - Math.sin(x * 0.4) * 0.6, hex('#d8c8b8'), hex('#c8b4a0'), hex('#ece0d0'), hex('#b8a490'), 96, 1, 0);
+    cordillera((x) => x < 150 ? 200 : 100 - (x > 196 && x < 252 ? 7 + ri(Math.sin(x * 0.7)) : x > 286 ? 5 : 0), hex('#d8a880'), hex('#c4946a'), hex('#f0c898'), hex('#a87a56'), 97, 1, 0);
+    // EL LLANO DE ARENA: dunas bajas con su cara de luz y de sombra, ondas del viento, granos oscuros
+    for (let y = 100; y < 180; y++) for (let x = 0; x < 320; x++) { const u = (y - 100) / 80, du = Math.sin(x * 0.035 + 0.8) * 6 + Math.sin(x * 0.011) * 4, cara = Math.cos(x * 0.035 + 0.8);
+      const o2 = Math.sin(x * 0.12 + y * 0.9 + Math.sin(x * 0.02) * 4 + du * 0.3); let c = mez(hex('#f0d49c'), hex('#d8b47a'), u + (hh(x >> 2, y >> 1, 92) - 0.5) * 0.12);
+      if (y > 112 + du && y < 126 + du) c = mez(c, cara > 0 ? hex('#fff0c8') : hex('#c49a64'), 0.3 * Math.abs(cara));
+      if (o2 > 0.86) c = mez(c, hex('#fff0c8'), 0.6); else if (o2 < -0.88) c = mez(c, hex('#b8945e'), 0.45); if (hh(x, y, 96) > 0.975) c = hex('#a8845a'); R.pset(x, y, c); }
+    for (let y = 98; y < 112; y++) for (let x = 150; x < 320; x++) if (tr(x, y, 0.45 - (y - 98) / 32)) aclara(x, y, hex('#f8f0e0'), 0.4);
+    // LA GRAN ROCA de arenisca: perfil roto arriba con el filo de luz, estratos, grietas y regueros oscuros; sombra al pie
+    for (let y = 24; y < 150; y++) { const xb = BORDE13(y); for (let x = 0; x <= xb; x++) { const tp = TOPE13(x); if (y < tp) continue; const e = (y + ri(Math.sin(x * 0.05) * 3)) % 9, lado = x > xb - 4;
+      let c = e < 1 ? hex('#8a5a3a') : e < 4 ? hex('#c88a5a') : hex('#b87a4a'); if (lado) c = hex('#d8a070'); if (y - tp < 1.5) c = hex('#f4c48a'); else if (y - tp < 3) c = hex('#e0a470');
+      if (y > 118 && x > xb - 30) c = mez(c, K, 0.25); if (hh(x >> 1, y, 93) > 0.94) c = hex('#6a4028'); if ((x * 5 + 3) % 37 === 0 && y > tp + 6 && hh(x, y >> 3, 97) > 0.4) c = hex('#6a4028'); R.pset(x, y, c); } }
+    for (let y = 24; y < 150; y++) { const xb = BORDE13(y); for (let k = 0; k < 26; k++) { const x = ri(hh(k, 1, 95) * xb), y0 = 40 + ri(hh(k, 2, 95) * 50), L = 8 + ri(hh(k, 3, 95) * 26); if (y > y0 && y < y0 + L && x < xb - 2 && y > TOPE13(x) + 3 && tr(x, y, 0.8 - (y - y0) / L)) osc(x, y, 0.22); } }
+    for (let y = 136; y < 166; y++) { const xe = 170 - (y - 136) * 0.8 + Math.sin(y * 0.7) * 2; for (let x = 0; x < xe + 8; x++) { const a = x < xe - 4 ? 1 : (xe + 8 - x) / 12; if (tr(x, y, a)) osc(x, y, 0.3); } }
+    // una mata seca agarrada al filo de la roca
+    for (let k = 0; k < 7; k++) R.linea(44, ri(TOPE13(44)), 40 + k * 1.5, ri(TOPE13(44)) - 3 - (k % 3) * 2, k % 2 ? hex('#8a6a3a') : hex('#6a4a2a'));
+    // matas secas, piedras con su sombra y una calavera de buey blanqueada medio enterrada
+    for (const [x, y] of [[262, 172], [178, 142], [312, 166], [120, 176], [222, 128], [300, 120], [250, 140]]) { sombra(x, y + 1, 6, 0.35); for (let k = 0; k < 8; k++) R.linea(x, y, x - 6 + k * 1.7, y - 3 - (k % 3) * 2, k % 2 ? hex('#8a6a3a') : hex('#6a4a2a')); ps(x - 3, y - 5, hex('#a8a050')); ps(x + 3, y - 6, hex('#a8a050')); }
+    for (let k = 0; k < 46; k++) { const x = 156 + hh(k, 1, 98) * 160, y = 108 + hh(k, 2, 98) * 70, w = (y - 100) / 40 + hh(k, 3, 98) * 1.4; if (w < 0.8) { ps(x, y, hex('#9a7a52')); continue; } sombra(ri(x + 1), ri(y + w), ri(w + 1), 0.35); R.disco(ri(x), ri(y), ri(w), hex('#a08058')); ps(x - 1, y - 1, hex('#e0c898')); }
+    { const x = 284, y = 156; sombra(x, y + 3, 8, 0.4); rr(x - 4, y - 3, x + 4, y + 1, hex('#f0e8d8')); rr(x - 3, y + 2, x + 3, y + 3, hex('#d8d0c0')); ps(x - 2, y - 1, hex('#3a2a2a')); ps(x + 2, y - 1, hex('#3a2a2a')); ps(x, y + 2, hex('#8a7a6a'));
+      R.linea(x - 4, y - 3, x - 9, y - 6, hex('#f0e8d8')); R.linea(x - 9, y - 6, x - 10, y - 9, hex('#d8d0c0')); R.linea(x + 4, y - 3, x + 9, y - 6, hex('#f0e8d8')); R.linea(x + 9, y - 6, x + 10, y - 9, hex('#d8d0c0')); for (let i = -4; i <= 4; i++) ps(x + i, y + 4, hex('#d8b47a')); }
+    // las huellas de los que llegan, desde la derecha
+    for (let k = 0; k < 18; k++) { const x = 318 - k * 7, y = 172 + (k % 2) * 3; ps(x, y, hex('#b8945e')); ps(x + 1, y, hex('#b8945e')); ps(x, y - 1, hex('#fff0c8')); }
+    // cascos y una sarisa abandonados en la arena; una rueda medio enterrada
+    for (const [x, y] of [[226, 150], [262, 158], [292, 146]]) { for (let i = -4; i <= 4; i++) for (let j = -3; j <= 0; j++) if ((i / 4.5) ** 2 + (j / 3.5) ** 2 <= 1) ps(x + i, y + j, j < -2 ? hex('#f0d080') : hex('#b8863a')); for (let i = -4; i <= 4; i++) ps(x + i, y + 1, hex('#d8b47a')); }
+    R.linea(240, 160, 300, 128, hex('#6a4a2a')); R.linea(240, 161, 300, 129, hex('#8a6a3a'));
+    for (let a = Math.PI; a < Math.PI * 2; a += 0.1) { ps(200 + Math.cos(a) * 9, 168 + Math.sin(a) * 9, hex('#6a4a2a')); ps(200 + Math.cos(a) * 8, 168 + Math.sin(a) * 8, hex('#8a6a3a')); } for (let k = 0; k < 4; k++) { const a = Math.PI + k * 0.8 + 0.3; R.linea(200, 168, ri(200 + Math.cos(a) * 8), ri(168 + Math.sin(a) * 8), hex('#6a4a2a')); }
+  });
+  cirros(t, [[120, 26, 80, 1], [220, 34, 60, 1.4]], BL, 0.5);
+  // la calima: la reverberación del horizonte y un velo que respira
+  for (let y = 94; y < 112; y++) { const d = ri(Math.sin(t * 6 + y * 0.9) * 1.2); if (d) for (let x = 150; x < 319; x++) R.pset(x, y, R.pget(Math.min(319, Math.max(0, x + d)), y)); }
+  for (let y = 112; y < 124; y++) for (let x = 150; x < 320; x += 2) if (tr(x + ri(t * 4), y, 0.25 + 0.15 * Math.sin(t + x * 0.03))) aclara(x, y, hex('#fff4e0'), 0.3);
+  { const a = t * 0.6; for (const [cx, cy, r] of [[190, 64, 30], [150, 52, 18]]) { const x = ri(cx + Math.cos(a + r) * r), y = ri(cy + Math.sin(a + r) * r * 0.3); for (let i = -4; i <= 4; i++) ps(x + i, y + Math.abs(i) * (Math.sin(t * 2) > 0 ? -0.4 : 0.3), hex('#3a2a2a')); ps(x, y + 1, hex('#3a2a2a')); } }
+  // la arena que vuela y la mata rodadora que cruza
+  for (let k = 0; k < 18; k++) { const x = (hh(k, 1, 94) * 340 + t * 40) % 340 - 10, y = 160 + hh(k, 2, 94) * 18; ps(x, y, hex('#fff4d8')); ps(x - 1, y, hex('#f0dcb0')); }
+  { const x = ((t - P13) * 26) % 420 + 140, y = 150 - Math.abs(Math.sin((t - P13) * 3)) * 3, g = (t - P13) * 4; if (x < 330) { sombra(ri(x), 152, 4, 0.3); for (let k = 0; k < 7; k++) { const a = g + k * 0.9; R.linea(ri(x), ri(y - 3), ri(x + Math.cos(a) * 4), ri(y - 3 + Math.sin(a) * 4), k % 2 ? hex('#8a6a3a') : hex('#a88a5a')); } } }
+  // la mula en la sombra
+  sombra(130, 159, 12, 0.3); R.caballo(116, 158, t, { dir: -1, color: hex('#7a6a5a') });
+  // los dos soldados sentados contra la roca
+  const SED = en('gedrosia', 0.3610);
+  const s1 = arrodillado(EL.soldadoAM, 36, 156, t, hex('#a8302a'), { dir: 1, quieto: false, sostiene: [52, 128 + ri(Math.sin(t * 14) * (t < SED + 0.3 ? 1.5 : 0))], triste: t > SED + 0.2 });
+  { const [mx, my] = s1.mano; R.disco(mx, my - 4, 3, hex('#8a5a2a')); R.disco(mx - 1, my - 5, 2, hex('#a87a4a')); rr(mx - 1, my, mx + 1, my + 1, hex('#6a4020')); const u = tramo(t, SED, SED + 0.6); if (u > 0 && u < 1) { ps(mx, my + 2 + u * 22, hex('#7ab8e8')); ps(mx, my + 3 + u * 22, hex('#c8e4f8')); } if (u >= 1 && u < 2) ps(mx, my + 25, hex('#a88a5a')); }
+  arrodillado(EL.soldadoAM, 76, 160, t, hex('#a8302a'), { dir: 1, quieto: false, dedo: Math.sin(t * 5) > 0, triste: true });
+  // Alejandro pasa a pie con su gente, y los mira
+  const va = tramo(t, P13, en('gedrosia', 0.3556)), xa = lerp(330, 182, va);
+  R.actor(EL.alejandroAM, ri(xa), 170, t, { dir: -1, anda: va > 0 && va < 1, triste: t > en('gedrosia', 0.3011) }); sombra(ri(xa) + 7, 171, 6);
+  R.actor(EL.soldadoAM, ri(xa) + 24, 166, t, { dir: -1, anda: va > 0 && va < 1, triste: true }); sombra(ri(xa) + 31, 167, 6);
+};
+
+// ── 14 · el charco: «!» y el casco que se llena (plano bajo, a ras del charco, con la roca delante a la derecha) ──
+const CH14 = [176, 156, 46, 7], SOL14 = [196, 48];
+const MESA14 = (x) => 110 - (x < 40 ? 20 : x < 48 ? 20 - (x - 40) * 2.2 : x > 72 && x < 128 ? 15 - (x > 120 ? (x - 120) * 1.8 : 0) : x > 226 && x < 246 ? 9 : 0) - Math.sin(x * 0.5) * 0.5;
+const enCharco = (x, y) => ((x - CH14[0]) / CH14[2]) ** 2 + ((y - CH14[1]) / CH14[3]) ** 2 <= 1;
+// la roca de primer término: un canto rodado grande de arenisca, cortado por el borde, con su luz arriba a la izquierda
+const ROCA14 = (x) => 118 + (x < 262 ? ((262 - x) / 26) ** 2 * 62 : ((x - 262) / 56) ** 2 * 26) + Math.sin(x * 0.3) * 1.2 + hh(x >> 2, 3, 141) * 2;
+const p14 = (t) => {
+  fijo('charco', () => {
+    degradado(0, 319, [[0, hex('#5a82b4')], [40, hex('#8eaed0')], [84, hex('#d0dce2')], [118, hex('#f8eed8')]]);
+    halo(SOL14[0], SOL14[1], 34, BL, 0.8, 0.45); R.disco(SOL14[0], SOL14[1], 9, hex('#fffcf0')); R.disco(SOL14[0], SOL14[1], 7, BL);
+    // las mesetas del horizonte en la calima (dos términos), a la izquierda; dunas a la derecha
+    cordillera(MESA14, hex('#d0b8b0'), hex('#c0a498'), hex('#f4e0d0'), hex('#9a8494'), 141, 1, 0);
+    for (let x = 0; x < 250; x++) if ((x % 5 === 0 || x % 7 === 3) && (x < 128 || x > 226)) for (let y = ri(MESA14(x)) + 2; y < 112; y++) if (tr(x, y, 0.6)) osc(x, y, 0.16);
+    cordillera((x) => 114 - (x > 10 && x < 58 ? 8 + (x % 9 < 1 ? 1 : 0) : 0) - Math.sin(x * 0.05 + 1) * 2, hex('#e0b888'), hex('#d0a070'), hex('#f8dcb0'), hex('#b88a60'), 142, 1, 0);
+    for (let y = 100; y < 118; y++) for (let x = 0; x < 320; x++) if (tr(x, y, 0.45 - (y - 100) / 40)) aclara(x, y, hex('#f8f0e0'), 0.4);
+    // EL LLANO a ras de suelo: las ondas se aprietan hacia el horizonte; granos, guijarros
+    for (let y = 118; y < 180; y++) { const p = (y - 118) / 62; for (let x = 0; x < 320; x++) { const o2 = Math.sin((x - 160) * 0.08 / (0.2 + p) + y * (1.6 - p) + Math.sin(x * 0.03) * 2);
+      let c = mez(hex('#f0d49c'), hex('#d0a46a'), p + (hh(x >> 2, y >> 1, 143) - 0.5) * 0.14); if (o2 > 0.82) c = mez(c, hex('#fff0c8'), 0.55); else if (o2 < -0.86) c = mez(c, hex('#a87a4a'), 0.45); if (hh(x, y, 144) > 0.975) c = hex('#8a6a44'); R.pset(x, y, c); } }
+    // el barro seco cuarteado alrededor del charco (losetas con sus grietas y los bordes levantados)
+    for (let y = 144; y < 172; y++) for (let x = 110; x < 250; x++) { const e = ((x - CH14[0]) / (CH14[2] + 22)) ** 2 + ((y - CH14[1]) / (CH14[3] + 9)) ** 2; if (e > 1) continue;
+      const cx = Math.floor(x / 9 + Math.sin(y * 0.4) * 0.4), cy = Math.floor(y / 4 + Math.sin(x * 0.2) * 0.3), bx = x / 9 + Math.sin(y * 0.4) * 0.4 - cx, by = y / 4 + Math.sin(x * 0.2) * 0.3 - cy;
+      let c = mez(hex('#b89068'), hex('#a07850'), hh(cx, cy, 145)); if (bx < 0.12 || by < 0.18) c = hex('#5a3a24'); else if (bx < 0.24 || by < 0.36) c = mez(c, hex('#e0c098'), 0.5); R.pset(x, y, mez(c, R.pget(x, y), cl((e - 0.75) * 4))); }
+    // EL CHARCO: refleja el cielo (al revés), el sol y las mesetas; orilla mojada y oscura
+    for (let y = 148; y <= 164; y++) for (let x = 128; x <= 224; x++) { const e = ((x - CH14[0]) / (CH14[2] + 2)) ** 2 + ((y - CH14[1]) / (CH14[3] + 1.5)) ** 2; if (e > 1) continue;
+      if (!enCharco(x, y)) { R.pset(x, y, hex('#6a4a30')); continue; } const yr = ri(117 - (y - (CH14[1] - CH14[3])) * 6); R.pset(x, y, mez(R.pget(x, Math.max(0, yr)), hex('#3a5a7a'), 0.25)); }
+    // juncos verdes en la orilla de atrás, guijarros, matas secas y las pisadas de los soldados
+    for (const [x, y, w] of [[24, 168, 4], [70, 176, 3], [104, 132, 2], [238, 140, 2], [150, 128, 1], [86, 150, 2], [40, 140, 1], [228, 170, 3]]) { sombra(x, y + w, w + 1, 0.4); R.disco(x, y, w, hex('#a08058')); R.disco(x - 1, y - 1, Math.max(1, w - 1), hex('#d0b080')); }
+    for (const [x, y] of [[60, 132], [12, 150], [118, 124], [252, 126]]) { sombra(x, y + 1, 6, 0.35); for (let k = 0; k < 8; k++) R.linea(x, y, x - 6 + k * 1.7, y - 3 - (k % 3) * 2, k % 2 ? hex('#8a6a3a') : hex('#6a4a2a')); }
+    for (let k = 0; k < 14; k++) { const x = 6 + k * 7.5, y = 172 - k * 0.9 + (k % 2) * 3; ps(x, y, hex('#a87a4a')); ps(x + 1, y, hex('#a87a4a')); ps(x, y - 1, hex('#fff0c8')); }
+  });
+  // las nubes de tres tonos a tres velocidades, los cirros y los pájaros
+  R.recorte([0, 26, 319, 96]); nubesC(t, [[20, 74, 30, 1.1], [170, 64, 22, 0.7], [300, 86, 26, 1.5]], hex('#b8c4d4'), hex('#e4eaf0'), BL); nubesC(t, [[100, 88, 16, 2.2], [260, 80, 12, 1.8]], hex('#c8ccd4'), hex('#f0f0f0'), BL); R.recorte(null);
+  cirros(t, [[10, 36, 90, 1.4], [150, 30, 70, 0.9]], BL, 0.45);
+  pajaros(t, [[40, 52, 8, 1], [54, 56, 8, 2]], hex('#3a3040'));
+  for (let y = 102; y < 118; y++) { const d = ri(Math.sin(t * 6 + y * 0.9) * 1.2); if (d) for (let x = 0; x < 319; x++) R.pset(x, y, R.pget(Math.min(319, Math.max(0, x + d)), y)); }
+  // el agua: destellos del sol, la brisa que la riza y los juncos de la orilla que se mecen
+  for (let k = 0; k < 16; k++) { const x = SOL14[0] + (hh(k, 1, 146) - 0.5) * 26, y = CH14[1] - 4 + hh(k, 2, 146) * 9, b = Math.sin(t * (3 + hh(k, 3, 146) * 4) + k * 2); if (b > 0.3 && enCharco(x, y)) { ps(x, y, BL); if (b > 0.8) { aclara(x - 1, y, BL, 0.5); aclara(x + 1, y, BL, 0.5); } } }
+  for (let k = 0; k < 5; k++) { const y = CH14[1] - 4 + k * 2, x0 = 140 + ((t * 9 + k * 37) % 70); for (let i = 0; i < 8; i++) if (enCharco(x0 + i, y)) aclara(x0 + i, y, hex('#e8f0f8'), 0.35); }
+  canas(196, 226, 150, 12, t, 9, hex('#4a6a2a'), hex('#7a9a3a'), hex('#8a6a3a')); canas(132, 146, 150, 9, t, 10, hex('#4a6a2a'), hex('#7a9a3a'), hex('#8a6a3a'));
+  // la libélula sobre el charco
+  { const x = 200 + Math.sin(t * 0.9) * 18, y = 138 + Math.sin(t * 1.7) * 4, a = Math.sin(t * 40) > 0; ps(x, y, hex('#2a6a8a')); ps(x + 1, y, hex('#2a6a8a')); ps(x + 2, y, hex('#3a8aaa')); ps(x - 1, y, hex('#3a8aaa')); aclara(x, y - (a ? 1 : 2), BL, 0.7); aclara(x + 1, y - (a ? 1 : 2), BL, 0.7); }
+  // los dos soldados que llegan; uno señala el agua («!») y el otro se arrodilla y llena el casco
+  const AGUA = en('gedrosia', 0.5592), LLENA = en('gedrosia', 0.5851);
+  const va = tramo(t, en('gedrosia', 0.3828), en('gedrosia', 0.5463)), xa = lerp(-20, 108, va), xb = lerp(-50, 70, tramo(t, en('gedrosia', 0.3965), en('gedrosia', 0.5531)));
+  R.actor(EL.soldadoAM, ri(xb), 170, t, { dir: 1, anda: xb < 70, dedo: t > AGUA + 0.1, sonrisa: t > AGUA + 0.2, triste: t < AGUA }); sombra(ri(xb) + 7, 171, 6);
+  let ra;
+  if (t < AGUA + 0.25) { ra = R.actor(EL.soldadoAM, ri(xa), 164, t, { dir: 1, anda: va < 1, sorpresa: t > AGUA - 0.1, sostiene: true, triste: t < AGUA - 0.1 }); sombra(ri(xa) + 7, 165, 6); casco(ra.mano[0] + 2, ra.mano[1] - 1, { gira: 0 }); }
+  else { const mete = ease(tramo(t, AGUA + 0.3, LLENA)); ra = arrodillado(EL.soldadoAM, 112, 162, t, hex('#a8302a'), { dir: 1, quieto: false, sostiene: [lerp(128, 134, mete), lerp(146, 153, mete)], sonrisa: true }); casco(ra.mano[0] + 2, ra.mano[1] + 1, { gira: mete * 0.4, agua: tramo(t, LLENA, LLENA + 0.3) }); }
+  if (t > AGUA - 0.05 && t < AGUA + 0.9) R.bocadillo(ri(xa) + 8, 130, { icono: '!' });
+  { const u = ((t - LLENA) % 1.2) / 1.2; if (t > LLENA - 0.3) for (let q = 0; q < 2; q++) { const uu = (u + q * 0.5) % 1; for (let a = 0; a < 6.3; a += 0.2) { const x = 138 + Math.cos(a) * (3 + uu * 14), y = 155 + Math.sin(a) * (1 + uu * 3); if (enCharco(x, y)) aclara(x, y, BL, 0.6 * (1 - uu)); } } }
+  // LA ROCA de primer término, delante de todo, con su lagartija que asoma y mira
+  for (let x = 236; x < 320; x++) { const top = ri(ROCA14(x)); for (let y = Math.max(top, 46); y < 180; y++) { const dd = y - top, e = (y + ri(Math.sin(x * 0.07) * 4)) % 11;
+    let c = e < 1 ? hex('#7a4a2e') : e < 5 ? hex('#b87a4a') : hex('#a86a3e'); if (dd < 2) c = hex('#f0c08a'); else if (dd < 5 && x < 290) c = mez(c, hex('#e8b080'), 0.5); if (x > 296) c = mez(c, K, 0.25 + (x - 296) / 60); if (y > 160) c = mez(c, K, (y - 160) / 40);
+    if (hh(x >> 1, y >> 1, 147) > 0.92) c = mez(c, hex('#5a3420'), 0.6); if ((x * 3 + y) % 29 === 0 && dd > 6) c = hex('#6a3a22'); R.pset(x, y, c); } }
+  for (let x = 236; x < 262; x++) osc(x, 179, 0.3);
+  { const x = 270, y = ri(ROCA14(270)) - 1, m = Math.sin(t * 1.4) > 0.2 ? 1 : 0; for (let i = -5; i <= 4; i++) ps(x + i, y, hex('#6a7a3a')); for (let i = -3; i <= 3; i++) ps(x + i, y - 1, hex('#8a9a4a')); ps(x + 5, y - 1 - m, hex('#8a9a4a')); ps(x + 6, y - 1 - m, hex('#6a7a3a')); ps(x + 5, y - 2 - m, hex('#1a1a1a')); for (let j = 0; j < 5; j++) ps(x - 6 - j, y + (j > 2 ? 1 : 0) + ri(Math.sin(t * 2 + j) * 0.5), hex('#6a7a3a')); ps(x - 2, y + 1, hex('#4a5a2a')); ps(x + 2, y + 1, hex('#4a5a2a')); }
+};
+
+// ── 15 · el ejército: le llevan el agua al rey en un casco ──
+// un soldado lejano del ejército formado (8 px): casco con cimera, capa roja, coraza, escudo y la sarisa
+const soldadoLejos = (x, y, t, o = {}) => { const d = o.dir ?? 1, X = ri(x), Y = ri(y), Cp = hex('#a8302a'), Bz = hex('#c89a4a'), Pi = hex('#d89a68');
+  osc(X - 1, Y + 1, 0.3); osc(X, Y + 1, 0.35); osc(X + 1, Y + 1, 0.3);
+  ps(X - 1, Y, K); ps(X + 1, Y, K);
+  for (let i = -1; i <= 1; i++) { ps(X + i, Y - 1, mez(Cp, K, 0.2)); ps(X + i, Y - 2, Cp); ps(X + i, Y - 3, Bz); }
+  ps(X - d * 2, Y - 2, mez(Cp, K, 0.35)); ps(X - d * 2, Y - 3, Cp);
+  ps(X, Y - 4, Pi); ps(X + d, Y - 4, Pi); ps(X - d, Y - 4, Bz);
+  ps(X - 1, Y - 5, Bz); ps(X, Y - 5, mez(Bz, BL, 0.3)); ps(X + 1, Y - 5, Bz); ps(X, Y - 6, Cp); ps(X - d, Y - 6, Cp); ps(X - d, Y - 5 + (Math.sin(t * 3 + x) > 0.7 ? 1 : 0), Cp);
+  ps(X + d * 2, Y - 2, mez(Bz, K, 0.3)); ps(X + d * 2, Y - 3, Bz);
+  if (o.sarisa) { const al = o.alza ?? 0; R.linea(X + d * 2, Y - 1, X + d * 3, Y - 14 - al, hex('#6a4a2a')); ps(X + d * 3, Y - 15 - al, hex('#e0e0e8')); } };
+const p15 = (t) => {
+  fijo('ejercito', () => {
+    degradado(0, 319, [[0, hex('#9ab0c8')], [50, hex('#e0e2dc')], [98, hex('#f8f0d8')]]);
+    halo(64, 42, 22, BL, 0.8, 0.5); R.disco(64, 42, 8, hex('#fffcf0')); R.disco(64, 42, 6, BL);
+    sierra(0, 319, 92, 16, 0.025, 101, hex('#d8b088'), hex('#c49a74'), 0, BL, (x) => x > 270 ? 50 : 0);
+    for (let y = 76; y < 96; y++) for (let x = 0; x < 320; x++) if (tr(x, y, 0.5 - Math.abs(y - 88) / 24)) aclara(x, y, hex('#fff4e0'), 0.35);
+    arena(0, 92, 319, 179, hex('#ecd09a'), hex('#d8b07a'), hex('#fff0c8'), hex('#b8945e'), 102);
+    // la arena de cerca: dunas suaves con su cara en sombra, huellas de la marcha, guijarros, matas y un escudo caído
+    for (let y = 120; y < 180; y++) for (let x = 0; x < 320; x++) { const du = Math.sin(x * 0.03 + y * 0.05 + 1.2); if (du > 0.8 && hh(x >> 1, y >> 1, 104) > 0.3) osc(x, y, 0.12); else if (du < -0.85) aclara(x, y, hex('#fff4d8'), 0.25); }
+    for (let k = 0; k < 30; k++) { const u = k / 30, x = lerp(318, 176, u) + (k % 2) * 3, y = lerp(172, 158, u) + (k % 2) * 2; ps(x, y, hex('#a8844e')); ps(x + 1, y, hex('#a8844e')); ps(x, y - 1, hex('#fff0c8')); }
+    for (let k = 0; k < 40; k++) { const x = 4 + k * 8, y = 122 + (k % 3) * 2; ps(x, y, hex('#b8945e')); ps(x, y - 1, hex('#fff0c8')); }
+    for (let k = 0; k < 34; k++) { const x = hh(k, 1, 105) * 320, y = 124 + hh(k, 2, 105) * 54, w = 0.8 + (y - 120) / 40 + hh(k, 3, 105); if (x > 128 && x < 176 && y > 144 && y < 162) continue; sombra(ri(x + 1), ri(y + w), ri(w + 1), 0.35); R.disco(ri(x), ri(y), ri(w), hex('#a08058')); ps(x - 1, y - 1, hex('#e0c898')); }
+    for (const [x, y] of [[24, 170], [96, 160], [232, 176], [300, 150], [60, 140], [280, 128]]) { sombra(x, y + 1, 6, 0.35); for (let k = 0; k < 8; k++) R.linea(x, y, x - 6 + k * 1.7, y - 3 - (k % 3) * 2, k % 2 ? hex('#8a6a3a') : hex('#6a4a2a')); ps(x - 3, y - 5, hex('#a8a050')); }
+    escudo(110, 172, true); R.linea(40, 178, 70, 168, hex('#6a4a2a')); R.linea(40, 179, 70, 169, hex('#8a6a3a')); ps(71, 168, hex('#c8c8d0'));
+    // la roca donde está el rey
+    for (let x = 136; x <= 168; x++) { const top = 150 + ri(Math.abs(x - 152) * 0.18 + hh(x, 1, 103) * 1.5); for (let y = top; y <= 158; y++) R.pset(x, y, y === top ? hex('#d8a070') : (y + x) % 5 === 0 ? hex('#8a5a3a') : hex('#b87a4a')); } for (let x = 134; x <= 170; x++) osc(x, 159, 0.35);
+  });
+  // las nubes del desierto (tres tonos, tres velocidades), los cirros y la reverberación del horizonte
+  R.recorte([0, 26, 319, 84]); nubesC(t, [[100, 60, 26, 0.9], [250, 68, 20, 1.3], [380, 58, 22, 0.6]], hex('#c8ccd0'), hex('#eceef0'), BL); nubesC(t, [[30, 74, 12, 2], [190, 70, 10, 2.4]], hex('#d0d4d8'), hex('#f4f4f4'), BL); R.recorte(null);
+  cirros(t, [[150, 30, 80, 1.2], [20, 40, 60, 0.8]], BL, 0.45);
+  for (let y = 86; y < 96; y++) { const d = ri(Math.sin(t * 6 + y * 0.9) * 1.2); if (d) for (let x = 0; x < 319; x++) R.pset(x, y, R.pget(Math.min(319, Math.max(0, x + d)), y)); }
+  { const a = t * 0.55, x = ri(200 + Math.cos(a) * 34), y = ri(60 + Math.sin(a) * 8); for (let i = -4; i <= 4; i++) ps(x + i, y + Math.abs(i) * (Math.sin(t * 2) > 0 ? -0.4 : 0.3), hex('#3a2a2a')); }
+  // las filas del ejército, lejos (arriba y pequeñas, con un buen hueco hasta el rey); se vuelven a mirarle
+  const MIRA = en('gedrosia', 0.7301);
+  for (let f = 0; f < 4; f++) { const y = 100 + f * 5; for (let k = 0; k < 29; k++) { const x = 5 + k * 11 + (f % 2) * 5; if (x > 315) continue; const vuelve = t > MIRA + (Math.abs(x - 153) / 160) * 0.6; soldadoLejos(x, y, t, { dir: vuelve ? (x < 153 ? 1 : -1) : 1, sarisa: (k + f) % 3 === 0 }); } }
+  estandarte(4, 118, t, { largo: 20, ancho: 9 }); estandarte(300, 118, t, { largo: 20, ancho: 9 });
+  // los dos soldados que traen el casco; Alejandro lo coge
+  const LLEGA = en('gedrosia', 0.6409), DA = en('gedrosia', 0.6859);
+  const va = tramo(t, P15 + 0.1, LLEGA), x1 = lerp(330, 178, ease(va)), x2 = lerp(354, 204, ease(va));
+  R.actor(EL.soldadoAM, ri(x2), 162, t, { dir: -1, anda: va > 0 && va < 1, sonrisa: t > DA }); sombra(ri(x2) + 7, 163, 6);
+  const r1 = R.actor(EL.soldadoAM, ri(x1), 168, t, { dir: -1, anda: va > 0 && va < 1, sostiene: t < DA ? (t > LLEGA + 0.3 ? [ri(x1) - 6, 150] : true) : false, sonrisa: t > LLEGA }); sombra(ri(x1) + 7, 169, 6);
+  const al = R.actor(EL.alejandroAM, 146, 152, t, { dir: 1, sostiene: t > DA ? true : t > LLEGA + 0.4 ? [166, 142] : false, sorpresa: t > LLEGA && t < DA, sonrisa: t > DA + 0.5 }); sombra(153, 153, 6);
+  const [cx, cy] = t < DA ? r1.mano : al.mano; casco(cx + (t < DA ? -1 : 2), cy - 1, { agua: 1 });
+  { const u = (t - en('gedrosia', 0.6600)) / 0.6; if (u > 0 && u < 1) for (let k = 0; k < 6; k++) { const a = k / 6 * 6.28 + u; ps(cx + Math.cos(a) * (3 + u * 6), cy - 2 + Math.sin(a) * (2 + u * 4), hex('#fff6c0')); } }
+};
+
+// ── 16 · derrama el agua en la arena (contraluz bajo: la cámara a ras de suelo y el sol blanco detrás de Alejandro) ──
+const HZ16 = 162, DUNA16 = (x) => HZ16 - 7 - 4 * (0.5 + 0.5 * Math.sin(x * 0.03 + 1)) - Math.sin(x * 0.11) * 1.5;
+const p16 = (t) => {
+  fijo('derrama', () => {
+    degradado(0, 319, [[0, hex('#3e5c8e')], [44, hex('#7a98b8')], [100, hex('#d4d4c4')], [140, hex('#fff0c8')], [HZ16, hex('#fff6dc')]]);
+    halo(152, 134, 64, hex('#ffe8a0'), 0.7, 0.35); halo(152, 134, 32, hex('#fff6d0'), 0.9, 0.5); R.disco(152, 134, 13, hex('#ffe890')); R.disco(152, 134, 11, hex('#fffbe8'));
+    // el banco de nubes altas, quieto al fondo (tres tonos)
+    for (const [cx, cy, w] of [[40, 72, 60], [262, 80, 54]]) cumulo(cx, cy, w, hex('#a8b4c4'), hex('#d0d8e0'), hex('#f0f4f4'));
+    for (const [cx, cy, w] of [[54, 128, 40], [258, 124, 46]]) cumulo(cx, cy, w, hex('#d8c0a8'), hex('#f0dcc4'), hex('#fff4e4'));
+    // la calima del horizonte, tramada
+    for (let y = 128; y < HZ16; y++) for (let x = 0; x < 320; x++) if (tr(x, y, (y - 128) / (HZ16 - 128) * 0.6)) aclara(x, y, hex('#fff4e0'), 0.3);
+    // las dunas lejanas, bajas, y la arena a ras de suelo: granos grandes, ondas, huellas, piedras y matas en primer término
+    cordillera(DUNA16, hex('#ecc898'), hex('#d8ae7c'), hex('#fff0d0'), hex('#c49a6a'), 161, 1, 0);
+    for (let y = HZ16; y < 180; y++) { const p = (y - HZ16) / 18; for (let x = 0; x < 320; x++) { const o2 = Math.sin(x * (0.4 - p * 0.25) + y * 1.3 + Math.sin(x * 0.05) * 2);
+      let c = mez(hex('#e0b47e'), hex('#b8885a'), p * 0.8 + (hh(x >> 1, y, 111) - 0.5) * 0.15); if (o2 > 0.8) c = mez(c, hex('#fff0c8'), 0.5); else if (o2 < -0.85) c = mez(c, hex('#8a603a'), 0.45); if (hh(x, y, 112) > 0.97) c = hex('#7a5434'); R.pset(x, y, c); } }
+    for (let x = 0; x < 320; x++) ps(x, HZ16, hex('#fff4d8'));
+    for (let k = 0; k < 26; k++) { const x = 6 + k * 12 + (k % 2) * 4, y = 166 + (k % 2) * 4 + (k % 3); if (x > 120 && x < 176) continue; rr(x, y, x + 2, y, hex('#9a6e44')); ps(x, y - 1, hex('#fff0c8')); ps(x + 1, y - 1, hex('#fff0c8')); }
+    for (const [x, y, w] of [[18, 175, 5], [292, 176, 6], [78, 178, 3], [246, 170, 2], [104, 169, 2], [228, 177, 3]]) { sombra(x, y + w - 1, w + 2, 0.45); R.disco(x, y, w, hex('#8a6a4a')); R.disco(x - 1, y - 1, Math.max(1, w - 2), hex('#b8946a')); ps(x - 2, y - w + 1, hex('#fff0c8')); }
+    R.linea(30, 176, 40, 128, hex('#5a4030')); R.linea(31, 176, 41, 128, hex('#7a5a40')); ps(40, 127, hex('#c8c8d0')); ps(41, 126, hex('#e8e8f0')); ps(40, 126, hex('#a8a8b0')); sombra(31, 177, 4, 0.4);
+  });
+  // los rayos del sol que giran despacio, las nubes a tres velocidades, los cirros y los pájaros
+  for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2 + t * 0.05; for (let r = 16; r < 62; r++) { const x = ri(152 + Math.cos(a) * r), y = ri(134 + Math.sin(a) * r * 0.85); if (y > HZ16 - 2 || !libre(x, y) || !tr(x, y, 0.5 - r / 124)) continue; aclara(x, y, BL, 0.35); } }
+  R.recorte([0, 26, 319, 100]); nubesC(t, [[0, 54, 30, 1.2], [160, 48, 22, 0.8], [300, 64, 26, 1.6]], hex('#9aaac0'), hex('#d4dce6'), BL); nubesC(t, [[90, 62, 14, 2.4], [230, 54, 12, 2]], hex('#b0bccc'), hex('#e8ecf0'), BL); R.recorte(null);
+  cirros(t, [[10, 32, 80, 1.4], [140, 24, 60, 1]], BL, 0.45);
+  pajaros(t, [[60, 64, 10, 1], [74, 68, 10, 2], [200, 84, -7, 3]], hex('#3a3040'));
+  for (let y = HZ16 - 14; y < HZ16; y++) { const d = ri(Math.sin(t * 6 + y * 0.9) * 1.2); if (d) for (let x = 0; x < 319; x++) R.pset(x, y, R.pget(Math.min(319, Math.max(0, x + d)), y)); }
+  // el ejército en la loma del horizonte, a contraluz y pequeño (a los lados: el centro queda para el rey); alzan las lanzas al final
+  const VIVA = en('gedrosia', 0.9447);
+  for (let k = 0; k < 40; k++) { const x = 4 + k * 8; if (x > 112 && x < 242) continue; const top = ri(DUNA16(x)) + 1, alza = t > VIVA + (k % 5) * 0.08 ? 3 + ri(Math.abs(Math.sin(t * 6 + k)) * 2) : 0;
+    soldadoLejos(x, top, t, { dir: x < 152 ? 1 : -1, sarisa: k % 2 === 0 || alza > 0, alza }); }
+  // Alejandro les da las gracias, se vuelve y DERRAMA el agua del casco (grande, para que se lea)
+  const GRACIAS = en('gedrosia', 0.8010), VIERTE = en('gedrosia', 0.8255), FIN = en('gedrosia', 0.8698), DEVUELVE = en('gedrosia', 0.9379);
+  const giro = t > VIERTE - 0.2 && t < DEVUELVE, inc = ease(tramo(t, VIERTE, VIERTE + 0.4)) * (1 - ease(tramo(t, FIN, FIN + 0.4)));
+  const s2 = R.actor(EL.soldadoAM, 216, 172, t, { dir: -1, sorpresa: t > VIERTE + 0.2 && t < en('gedrosia', 0.9004), sonrisa: t > en('gedrosia', 0.9004), dedo: t > VIERTE + 0.2 && t < VIERTE + 1.2 }); sombra(223, 173, 6);
+  const s1 = R.actor(EL.soldadoAM, 190, 176, t, { dir: -1, sorpresa: t > VIERTE + 0.1 && t < en('gedrosia', 0.8970), sonrisa: t > en('gedrosia', 0.8970), sostiene: t > DEVUELVE + 0.3 ? true : false }); sombra(197, 177, 6);
+  const al = R.actor(EL.alejandroAM, 144, 174, t, { dir: giro ? -1 : 1, sostiene: t < DEVUELVE + 0.3 ? (giro ? [128, 148] : t > DEVUELVE ? [178, 154] : true) : false, habla: t > GRACIAS && t < GRACIAS + 0.6 && parla(t), sonrisa: t > en('gedrosia', 0.8800) }); sombra(151, 175, 6);
+  const enAl = t < DEVUELVE + 0.3, [hxm, hym] = enAl ? al.mano : s1.mano, a = -inc * 1.15, s = 1.6, cxh = hxm + (enAl && giro ? -6 : 6), cyh = hym - 2;
+  casco(cxh, cyh, { gira: a, agua: t < VIERTE + 0.2 ? 1 : 0, s });
+  // el chorro sale del labio de abajo, brilla a contraluz, salpica y deja una mancha oscura que se extiende y humea
+  const lx = cxh - 6 * Math.cos(a) * s, ly = cyh - 6 * Math.sin(a) * s, SU = 176;
+  const ch = tramo(t, VIERTE + 0.25, FIN + 0.2); if (ch > 0 && ch < 1) { for (let y = ri(ly); y < SU; y++) { const w = Math.sin(t * 30 + y) > 0 ? 1 : 0, xx = ri(lx - (y - ly) * 0.08); ps(xx - 1 + w, y, hex('#2a6ab8')); ps(xx + w, y, hex('#7ab8e8')); ps(xx + 1 + w, y, hex('#3a8ad8')); if ((y + ri(t * 40)) % 4 === 0) ps(xx + w, y, BL); }
+    const bx = ri(lx - (SU - ly) * 0.08); for (let k = 0; k < 8; k++) { const u = (t * 3 + k / 8) % 1; ps(bx + (k - 3.5) * u * 4, SU - 1 - Math.sin(u * Math.PI) * 5, k % 2 ? BL : hex('#c8e4f8')); } }
+  const mo = ease(tramo(t, VIERTE + 0.4, FIN + 0.6)); if (mo > 0) { const bx = ri(lx - (SU - ly) * 0.08), rx = 3 + mo * 10; for (let j = -2; j <= 2; j++) for (let i = -rx; i <= rx; i++) if ((i / rx) ** 2 + (j / 2.4) ** 2 <= 1) { const X = ri(bx + i), Y = SU + j; R.pset(X, Y, mez(R.pget(X, Y), hex('#5a3a20'), 0.6 * (1 - tramo(t, en('gedrosia', 0.9481), en('gedrosia', 1.0060)) * 0.4))); }
+    for (let k = 0; k < 5; k++) { const u = (t * 0.8 + k / 5) % 1; aclara(bx - 6 + k * 3 + Math.sin(u * 6 + k) * 2, SU - 3 - u * 18, BL, 0.45 * (1 - u) * mo); } }
+  // una mata seca delante, en la esquina, que se mece
+  canas(286, 320, 180, 16, t, 12, hex('#6a4a2a'), hex('#8a6a3a'), hex('#a88a5a'));
+};
+
+// el cincel del cantero del plano 4 da en la piedra cuando |sin(5t)| pasa por cero
+const golpeCincel = (t0) => Math.ceil(t0 * 5 / Math.PI) * Math.PI / 5;
+const efectos = [
+  [0.4, 'pajaros', { n: 4 }], [en('bucefalo', 0.0367), 'pasos', { n: 4, ritmo: 0.45 }], [3.0, 'viento', { dur: 2.6 }],
+  [P2 + 0.6, 'pajaros', { n: 3 }], [en('bucefalo', 0.3883), 'brillo'],
+  ...ALEJ.map(([, s], k) => [s, 'aldea', { k }]), [en('bucefalo', 0.5956), 'aldea', { k: 4 }], [en('bucefalo', 0.6087), 'aldea', { k: 5 }],
+  [en('bucefalo', 0.7608), 'toc'],
+  [golpeCincel(P4 + 0.2), 'golpecito'], [en('bucefalo', 0.7949), 'maquina', { dur: 2.2, ritmo: 4 }], [golpeCincel(P4 + 2.9), 'golpecito'],
+  [en('bucefalo', 0.9046), 'toc'], [en('bucefalo', 0.9104), 'pasos', { n: 3, ritmo: 0.4 }],
+  [P5 + 0.1, 'lluvia'], [en('hifasis', 0.0164), 'trueno'], [P5 + 1.5, 'lluvia'], [P5 + 2.9, 'lluvia'], [en('hifasis', 0.1088), 'pasos', { n: 3, ritmo: 0.5 }],
+  [P6 + 0.1, 'lluvia'], [en('hifasis', 0.1418), 'pop'], [P6 + 1.8, 'lluvia'], [en('hifasis', 0.2399), 'chof'],
+  [en('hifasis', 0.2671), 'toc'], [en('hifasis', 0.2732), 'publico', { dur: 1.2 }], [P7 + 2.2, 'lluvia'], [P7 + 3.6, 'trueno'],
+  [P8 + 0.2, 'viento', { dur: 3 }], [en('hifasis', 0.4303), 'ola'], [en('hifasis', 0.4303) + 1.6, 'brillo'],
+  [P9 + 0.3, 'lapiz'], [en('hifasis', 0.6315), 'papel'],
+  [P10 + 0.1, 'lluvia'], [en('hifasis', 0.7324), 'whoosh'], [en('hifasis', 0.7838), 'tic'], [en('hifasis', 0.8155), 'tic'], [en('hifasis', 0.8472), 'tic'], [P10 + 3.4, 'lluvia'],
+  [en('hifasis', 0.9394), 'toc'], [en('hifasis', 0.9650), 'whoosh'], [en('hifasis', 0.9959), 'toc'],
+  [P12 + 0.2, 'viento', { dur: 4 }], [P12 + 1.0, 'pasos', { n: 6, ritmo: 0.55 }],
+  [en('gedrosia', 0.3624), 'golpecito'],
+  [P14 + 0.3, 'pasos', { n: 5, ritmo: 0.4 }], [en('gedrosia', 0.5599), 'pop'], [en('gedrosia', 0.5854), 'burbujas', { dur: 1 }],
+  [P15 + 0.2, 'pasos', { n: 5 }], [en('gedrosia', 0.6603), 'brillo'], [en('gedrosia', 0.7336), 'publico', { dur: 1.2 }],
+  [P16 + 0.2, 'viento', { dur: 2.4 }], [en('gedrosia', 0.8357), 'chof'], [en('gedrosia', 0.9481), 'publico', { dur: 1.6 }],
+];
+const año = (t) => t >= P12 ? -325 : -326;
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4], [P5, p5], [P6, p6], [P7, p7], [P8, p8], [P9, p9], [P10, p10], [P11, p11], [P12, p12], [P13, p13], [P14, p14], [P15, p15], [P16, p16]], { efectos, año });
+</script>
+</body>
+</html>

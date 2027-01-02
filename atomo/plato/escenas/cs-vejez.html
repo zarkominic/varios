@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vejez · ep55</title>
+<style>html, body { margin: 0; height: 100%; background: #04050d; overflow: hidden; } canvas { display: block; position: fixed; inset: 0; }</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<script type="module">
+// CS-VEJEZ (frase 25), cartela «1822». Cuatro planos:
+// 1. «never went back to sea… with Zhang Bao in Fujian»: el patio de Fujian de día; por encima del muro pasa un junco de
+//    velas rojas; ella lo mira un instante en «sea», le da la espalda y barre la veranda; Zhang Bao saca el cubo del pozo
+//    y se lo lleva; en «Fujian» los dos se sonríen.
+// 2. «where their son was born, and when he died she returned to Canton»: la puerta de la casa al atardecer; el niño
+//    sale corriendo en «son» y ella le da la mano; en «died» ella baja la vista y el farol se apaga; en «returned to
+//    Canton» un sampán con su farolillo se va por el mar hacia Cantón y ellos echan a andar.
+// 3. «and the story goes, ran a gambling house. She died peacefully in 1844»: la casa de juego; ella, anciana, cuenta
+//    fichas en la mesa del fondo; en «gambling» un jugador gana y levanta los brazos; una moza cruza con el té; en
+//    «peacefully» ella deja de contar, sonríe y la luz se vuelve cálida; la barra corre hasta 1844.
+// 4. «At about 69, something almost no pirate in history managed»: la mesa de contar de cerca; las pilas de fichas
+//    crecen; Atom entra por la derecha y en «managed» le hace un saludo; ella le sonríe; brilla la moneda del biombo.
+import * as T from '/atomo/plato/escenas/cs-comun.js';
+import { ELENCO_CHIBI as EL } from '/atomo/plato/kits/pixel-chibi.js';
+const { E, R, M } = await T.preparar('cs-vejez');
+const { tramo, lerp, hex } = R;
+const en = (k, f) => T.momento(M, k, f);
+const W = (f) => en('fujian', f);
+const P2 = W(0.2756), P3 = W(0.4688), P4 = W(0.7823);
+const mar = W(0.0825), nunca = W(0.0262), zb = W(0.1864), fujian = W(0.2291);
+const hijo = W(0.2873), murio = W(0.3708), vuelve = W(0.3970), canton = W(0.4309);
+const juego = W(0.5736), paz = W(0.6532), anyo = W(0.6998);
+const sesenta = W(0.8017), logro = W(0.9667), historia = W(0.9521);
+// un cubo de madera con su asa colgado de la mano (hx, hy)
+const cubo = (hx, hy, lleno) => {
+  R.linea(hx - 3, hy + 1, hx, hy - 1, T.C.k); R.linea(hx + 3, hy + 1, hx, hy - 1, T.C.k);
+  R.rect(hx - 4, hy + 2, hx + 4, hy + 9, T.C.k); R.rect(hx - 3, hy + 3, hx + 3, hy + 8, T.C.teca); R.rect(hx - 3, hy + 3, hx - 2, hy + 8, T.C.tecaL);
+  R.rect(hx - 3, hy + 5, hx + 3, hy + 5, T.C.tecaS); if (lleno) { R.rect(hx - 3, hy + 3, hx + 3, hy + 3, T.C.marCL); }
+};
+// la escoba de bambú: el palo desde la mano hasta el suelo y las ramitas abiertas
+const escoba = (hx, hy, suelo, dir, k) => {
+  const bx = hx + dir * (7 + k), by = suelo;
+  R.linea(hx, hy - 3, bx, by - 5, T.C.k); R.linea(hx + 1, hy - 3, bx + 1, by - 5, T.C.bambuS); R.linea(hx, hy - 4, bx, by - 6, T.C.bambu);
+  for (let i = -3; i <= 3; i++) R.linea(bx, by - 5, bx + i * 1.4 + dir * 2, by, i % 2 ? T.C.bambuS : T.C.bambu);
+  R.linea(bx - 2, by - 4, bx + 2, by - 4, T.C.lacaS);
+  for (let i = 0; i < 3; i++) { const u = ((k * 0.3 + i * 0.33 + 5) % 1); R.pset(Math.round(bx - dir * (2 + u * 8)), Math.round(by - u * 4), T.C.arenaS); }
+};
+const p1 = (t) => {
+  T.despues(R, t, { encuadre: 'casa', camara: 'general', hora: 'dia' });
+  // el junco que pasa por el mar, por encima del muro (de derecha a izquierda, fuera de la copa del ficus)
+  const j = tramo(t, 1.4, P2 - 0.2); T.c_junco(R, Math.round(lerp(204, 112, j)), 69, t, { escala: 0.24, dir: -1, lejos: 0.15, gente: false });
+  // Ching en la veranda: mira el junco hasta «sea», le da la espalda y barre hacia la izquierda; en «Fujian» se vuelve
+  const barre = tramo(t, mar + 0.3, zb + 0.4), mira = t < mar + 0.3 || t > fujian - 0.2;
+  const cx = Math.round(lerp(58, 38, barre)), k = barre > 0 && barre < 1 ? Math.sin(t * 9) * 3 : 0;
+  const ch = R.actor(EL.chingCS, cx, 140, t, { dir: mira ? 1 : -1, sostiene: !mira || t < nunca ? [cx + (mira ? 17 : -3) + k, 131] : undefined, sonrisa: t > fujian, anda: barre > 0 && barre < 1 && Math.sin(t * 4.5) > 0.3, sorpresa: t > mar - 0.4 && t < mar + 0.3 });
+  if (!mira || t < nunca) escoba(ch.mano[0], ch.mano[1], 140, mira ? 1 : -1, k);
+  else { R.linea(cx - 6, 139, cx - 2, 123, T.C.bambuS); R.linea(cx - 7, 139, cx - 9, 140, T.C.bambu); }   // la escoba apoyada en la pared
+  // Zhang Bao en el pozo: sube el cubo con el torno y, en «Zhang Bao», se lo lleva hasta el escalón de la veranda
+  const lleva = tramo(t, zb, fujian + 0.2), zx = Math.round(lerp(164, 96, lleva));
+  const gira = lleva === 0 ? Math.sin(t * 5) * 2 : 0;
+  const z = R.actor(EL.zhangbaoCS, zx, 154, t, { dir: -1, anda: lleva > 0 && lleva < 1, sostiene: lleva > 0 ? [zx - 4, 141] : [zx - 5, 132 + gira], sonrisa: t > fujian - 0.3 });
+  if (lleva > 0) cubo(z.mano[0], z.mano[1], true);
+  else { R.linea(zx - 5, 132 + gira, zx - 5, 126, T.C.cafe ?? T.C.k); }   // la cuerda del torno, que sube con el cubo
+  T.despuesDelante(R, t, { encuadre: 'casa', camara: 'general', hora: 'dia' });
+};
+const p2 = (t) => {
+  T.despues(R, t, { encuadre: 'casa', camara: 'cerca', hora: 'atardecer' });
+  // el farol de la puerta se apaga en «when he died»
+  const apaga = tramo(t, murio, murio + 0.8);
+  if (apaga > 0) for (let y = 58; y <= 84; y++) for (let x = 84; x <= 104; x++) {
+    const c = R.pget(x, y), r = c & 255, g = (c >> 8) & 255, b = (c >> 16) & 255;
+    if (r > 150 && r - b > 70 && g < r * 0.8) { const f = 1 - 0.55 * apaga; R.pset(x, y, (0xff000000 | (Math.round(b * f) << 16) | (Math.round(g * f * 0.9) << 8) | Math.round(r * f)) >>> 0); }
+  }
+  // el sampán con su farolillo que se va por el mar hacia Cantón (a la izquierda), en «returned to Canton»
+  const s = tramo(t, vuelve - 0.6, P3); if (s > 0 && s < 1) T.c_sampan(R, Math.round(lerp(286, 150, s)), 112, t, { escala: 0.5, dir: -1, luz: 'atardecer', lejos: 0.2 });
+  // el niño sale por la puerta en «son» y le da la mano; en «returned» echan a andar hacia la terraza
+  const sale = tramo(t, hijo, hijo + 1.1), anda = tramo(t, canton - 0.2, P3 + 0.3);
+  const nx = Math.round(lerp(40, 72, sale) + anda * 40), cx = Math.round(54 + anda * 40);
+  R.actor(EL.ninoPirataCS, nx, 160, t, { dir: t > murio && t < canton - 0.2 ? -1 : 1, anda: (sale > 0 && sale < 1) || (anda > 0 && anda < 1), sonrisa: sale >= 1 && t < murio, salto: sale > 0.7 && sale < 1 ? 1 : 0 });
+  R.actor(EL.chingCS, cx, 160, t, { dir: 1, sostiene: sale > 0.85 ? [nx + 2, 152] : undefined, sonrisa: sale > 0.6 && t < murio, triste: t > murio && t < canton, anda: anda > 0 && anda < 1 });
+  T.despuesDelante(R, t, { encuadre: 'casa', camara: 'cerca', hora: 'atardecer' });
+};
+const p3 = (t) => {
+  T.despues(R, t, { encuadre: 'juego', camara: 'general' });
+  // ella, anciana, en la mesa elevada del fondo: cuenta fichas hasta «peacefully», y entonces se queda quieta y sonríe
+  const cuenta = t < paz;
+  R.actor(EL.chingMayorCS, 153, 110, t, { dir: 1, sostiene: cuenta ? [170 + Math.round(Math.sin(t * 6) * 3), 99] : undefined, sonrisa: t > juego - 0.3, habla: false });
+  // los jugadores tras las mesas; en «gambling» el de los dados gana y el de al lado se enfada
+  const gana = t > juego && t < juego + 1.6;
+  R.actor(EL.pescadorCS, 58, 156, t, { dir: 1, habla: Math.sin(t * 5) > 0.3 });
+  R.actor(EL.mercader2CS, 90, 156, t, { dir: -1, dedo: t > juego + 1.5 && t < paz });
+  R.actor(EL.mercaderCantonCS, 216, 156, t, { dir: 1, enfado: gana });
+  R.actor(EL.campesinoCS, 250, 156, t, { dir: -1, brazos: gana, sonrisa: t > juego, salto: gana && Math.floor(t * 6) % 2 ? 2 : 0 });
+  // la moza cruza el pasillo con el té
+  const m = tramo(t, P3 + 0.6, P3 + 4.6), mx = Math.round(lerp(122, 190, m));
+  const mo = R.actor(EL.cocineraCS, mx, 168, t, { dir: 1, anda: m > 0 && m < 1, sostiene: [mx + 17, 156] });
+  T.c_gagCS(R, mo.mano[0] + 2, mo.mano[1] + 2, t, { tipo: 'te' });
+  T.despuesDelante(R, t, { encuadre: 'juego', camara: 'general' });
+  // en «peacefully» la luz se vuelve cálida y quieta
+  const c = tramo(t, paz, paz + 1.2); if (c > 0) T.tinte(R, 22, 179, [255, 190, 110], 0.16 * c);
+};
+const p4 = (t) => {
+  const fichas = lerp(0.5, 1, tramo(t, P4 + 0.3, logro));
+  T.despues(R, t, { encuadre: 'juego', camara: 'cerca', fichas });
+  // la moneda del biombo brilla en «managed»
+  const b = tramo(t, logro - 0.1, logro + 0.6); if (b > 0 && b < 1) { const r = Math.round(2 + Math.sin(b * Math.PI) * 6); R.linea(153 - r, 62, 153 + r, 62, T.C.doradoL); R.linea(153, 62 - r, 153, 62 + r, T.C.doradoL); R.pset(153, 62, T.C.blanco); }
+  // el humo del incensario sube por delante del biombo y se va con la corriente hacia la derecha
+  for (let k = 0; k < 3; k++) for (let j = 0; j < 46; j++) {
+    const u = ((t * 0.22 + k / 3) % 1), y = Math.round(146 - j * 2 - u * 10); if (y < 30) continue;
+    const x = Math.round(112 + Math.sin(j * 0.21 + t * 1.3 + k * 2) * (3 + j * 0.25) + j * j * 0.012 + k * 3);
+    if ((j + k) % 3 !== 0) R.pset(x, y, j < 20 ? hex('#d8d0c8') : hex('#b8a8a0'));
+  }
+  // cuenta fichas hasta «history»; entonces coge la taza y la levanta hacia Atom en «managed»
+  const cuenta = t < historia, brinda = t > historia;
+  const ch = R.actor(EL.chingMayorCS, 154, 158, t, { dir: 1, sostiene: cuenta ? [178 + Math.round(Math.sin(t * 5) * 3), 150] : [172, Math.round(lerp(150, 140, tramo(t, historia, logro)))], sonrisa: t > sesenta });
+  T.despuesDelante(R, t, { encuadre: 'juego', camara: 'cerca', fichas });
+  if (brinda) { const [hx, hy] = ch.mano; R.rect(hx - 2, hy - 5, hx + 3, hy, T.C.k); R.rect(hx - 1, hy - 4, hx + 2, hy - 1, T.C.blanco); R.pset(hx, hy - 3, hex('#3a5aa8')); R.pset(hx + 1, hy - 2, hex('#3a5aa8'));
+    for (let k = 0; k < 2; k++) { const v = (t * 0.8 + k * 0.5) % 1; R.pset(Math.round(hx + Math.sin(v * 6 + k) * 1.5), Math.round(hy - 7 - v * 6), hex('#e8e4e0')); } }
+  // el incensario de bronce sobre el mostrador
+  R.rect(108, 150, 116, 155, T.C.k); R.rect(109, 151, 115, 154, hex('#8a6a3a')); R.rect(109, 151, 115, 151, T.C.dorado); R.rect(107, 155, 117, 156, T.C.k);
+  R.linea(112, 149, 112, 144, hex('#6a3a2a')); R.pset(112, 143, Math.sin(t * 9) > 0 ? T.C.fuego : T.C.farolL);
+  // Atom entra por la derecha por el suelo libre y saluda en «managed»
+  const a = tramo(t, P4 + 1.0, P4 + 2.4), ax = Math.round(lerp(330, 292, a));
+  T.AT.atom(R, ax, 172, t, { pose: a > 0 && a < 1 ? 'camina' : t > logro - 0.3 ? 'saluda' : 'quieto', dir: -1, cara: t > historia - 0.5 ? 'sonrisa' : 'normal' });
+};
+const efectos = [[mar - 0.6, 'ola'], [zb + 0.1, 'burbujas'], [hijo + 0.2, 'pasos'], [murio + 0.1, 'interruptor'], [juego + 0.1, 'palmada'], [paz + 0.1, 'campana'], [P4 + 1.1, 'pasos'], [logro, 'brillo']];
+const año = (t) => t < P3 ? 1822 : Math.round(lerp(1822, 1844, tramo(t, P3 + 0.4, anyo)));
+T.rodar(E, R, [[0, p1], [P2, p2], [P3, p3], [P4, p4]], { cartela: '1822', efectos, año });
+</script>
+</body>
+</html>
