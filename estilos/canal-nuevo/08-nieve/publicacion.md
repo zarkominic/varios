@@ -84,3 +84,6 @@ Los dos salen del vídeo terminado (`motor/corto.py nieve 1|2`), con el vídeo l
 
 1. **El gancho** (capítulo 0 entero). ES: `Si dicen tu nombre, no contestes #Shorts` · EN: `If They Say Your Name, Don't Answer #Shorts`
 2. **Tu madre** (capítulo 11, párrafos 2 y 3). ES: `Tu madre te llama desde el techo #Shorts` · EN: `Your Mother Is Calling from the Roof #Shorts`
+
+## Estado (02/01/2027)
+Terminado y entregado en el chat; sin publicar hasta que el usuario lo vea. Medido: 44:33, −14,0 LUFS en las dos pistas (pico −2,6 y −2,9 dB), sin fotogramas congelados ni silencios dentro; el negro de 20:17 es el de los ojos que se abren. Un fotograma de cada trozo mirado. Falta pasarlo por Gemini (hace falta el Mac con la pantalla abierta).
