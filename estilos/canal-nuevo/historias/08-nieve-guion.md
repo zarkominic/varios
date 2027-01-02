@@ -70,7 +70,7 @@ Antes de volverse a su sitio se queda un momento en cuclillas a tu lado. Te preg
 
 ## 7 · Día 4: Las cuentas de Santi
 
-El cuarto día Santi amanece midiéndolo todo, porque la cabaña tenía diez pasos y ahora, con las mismas botas, le salen ocho, y Mateo, que el primer día cabía de pie con el gorro puesto, tiene que quitarse el gorro. Las vigas se han curvado hacia dentro, y de las juntas asoman ramitas verdes, como si la madera se hubiera puesto a brotar. Entre Mateo y tú meten la mesa debajo de la viga del centro, con dos libros en la pata coja, y la viga deja de quejarse. No es una solución, pero tiene mucha personalidad.
+El cuarto día Santi amanece midiéndolo todo, porque la cabaña tenía diez pasos y ahora, con las mismas botas, le salen ocho, y Mateo, que el primer día entraba de pie con el gorro puesto, tiene que quitarse el gorro. Las vigas se han curvado hacia dentro, y de las juntas asoman ramitas verdes, como si la madera se hubiera puesto a brotar. Entre Mateo y tú meten la mesa debajo de la viga del centro, con dos libros en la pata coja, y la viga deja de quejarse. No es una solución, pero tiene mucha personalidad.
 
 Luego Santi se pone con las mandarinas, y esas cuentas no le salen nada bien. Llevan cuatro días encerrados, son seis, y según el reparto de Olga el estante tendría que estar vacío desde ayer. Pero quedan trece, y faltan once, y las once cáscaras están en tu rincón, en un montoncito. Lo anuncia en voz alta, sin acusar a nadie, con la extrañeza del que encuentra un calcetín de más. Todos miran las cáscaras, y luego te miran, y Olga dice muy deprisa que ella come cuando nadie la ve, e Irene dice que también, y Mateo mira al techo.
 

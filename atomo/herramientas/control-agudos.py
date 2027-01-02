@@ -36,11 +36,12 @@ def agudos(x, sr, ref=None, tope=TOPE, dur=DUR):
             i = b + 1
         else: i += 1
     return ref, out
+CLIP = 13.8      # en una toma suelta, algo más estricto: la nieve (13:16, 02/01/2027) pasaba por décimas en la toma y fallaba en la pista entera
 def trozo(a): f, i, j, ref = a; x, sr = sf.read(f, start=i, stop=j, dtype='float32'); return i / sr, agudos(x if x.ndim == 1 else x[:, 0], sr, ref)[1]
 if __name__ == '__main__':
     if sys.argv[1] == '--clip':
         f = sys.argv[2]; x, sr = lee(f); w = f[:-4] + '.whisper2.json'; P = json.load(open(w)) if os.path.exists(w) else []
-        print(json.dumps([f"se vuelve aguda de golpe a los {a:.1f} s ({m:+.0f} st): «{' '.join(q[0] for q in P if q[2] > a - .2 and q[1] < b + .2)}»" for a, b, m in agudos(x, sr, float(sys.argv[3]))[1] for _ in range(3)], ensure_ascii=False)); sys.exit()
+        print(json.dumps([f"se vuelve aguda de golpe a los {a:.1f} s ({m:+.0f} st): «{' '.join(q[0] for q in P if q[2] > a - .2 and q[1] < b + .2)}»" for a, b, m in agudos(x, sr, float(sys.argv[3]), CLIP)[1] for _ in range(3)], ensure_ascii=False)); sys.exit()
     d, l = sys.argv[1:3]; f = f'{d}/voz-{l}.wav'; I = sf.info(f); sr, N = I.samplerate, I.frames
     x, _ = sf.read(f, stop=min(N, 240 * sr), dtype='float32'); ref, _ = agudos(x if x.ndim == 1 else x[:, 0], sr)
     T = [(f, int(a), min(N, a + 61 * sr), ref) for a in range(0, N, 60 * sr)]
