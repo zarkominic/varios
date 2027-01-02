@@ -77,7 +77,14 @@
      ]
     ]
    },
-   "srt_ajustes": [],
+   "srt_ajustes": [
+    {
+     "idioma": "en",
+     "ini": 1611.9,
+     "fin": 1613.58,
+     "texto": "You put your head back in the tunnel,"
+    }
+   ],
    "duracion": 30.5,
    "x": "11=590"
   }
@@ -367,7 +374,14 @@
      ]
     ]
    },
-   "srt_ajustes": [],
+   "srt_ajustes": [
+    {
+     "idioma": "en",
+     "ini": 1007.85,
+     "fin": 1010.42,
+     "texto": "and then a silence that's waiting for something."
+    }
+   ],
    "duracion": 30.5,
    "x": "1=0,3=60,9=100",
    "ancho": "0,5,8,11"
@@ -511,7 +525,14 @@
      ]
     ]
    },
-   "srt_ajustes": [],
+   "srt_ajustes": [
+    {
+     "idioma": "en",
+     "ini": 1280.13,
+     "fin": 1282.05,
+     "texto": ""
+    }
+   ],
    "duracion": 48.7,
    "x": "0=260,4=560,7=560,9=570,10=570",
    "sin": "0",
@@ -596,7 +617,20 @@
      ]
     ]
    },
-   "srt_ajustes": [],
+   "srt_ajustes": [
+    {
+     "idioma": "es",
+     "ini": 419.78,
+     "fin": 421.7,
+     "texto": "y las piernas deciden por ti."
+    },
+    {
+     "idioma": "en",
+     "ini": 420.78,
+     "fin": 422.65,
+     "texto": "and your legs decide for you."
+    }
+   ],
    "duracion": 35.5,
    "x": "0=80,1=560,2=368,4=1000,5=592,8=230,12=430,13=500",
    "sin": "0,1",

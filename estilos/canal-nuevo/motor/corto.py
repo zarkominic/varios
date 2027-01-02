@@ -11,10 +11,10 @@ import os, re, shutil, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw
 V, TR, SAL = sys.argv[1:4]; S = 'atomo/build/salida/'
-CA = {}; AJ = []   # con «1» o «2» en vez de tramos, los de shorts/tramos.json, con su recorte (x, sin) y sus subtítulos corregidos
+MU = True; CA = {}; AJ = []   # con «1» o «2» en vez de tramos, los de shorts/tramos.json, con su recorte (x, sin) y sus subtítulos corregidos
 if '-' not in TR:
     import json
-    q = next(z for z in json.load(open('estilos/canal-nuevo/shorts/tramos.json'))[V] if z['n'] == int(TR)); TR = ','.join(f'{a}-{b}' for a, b in q['tramos']); AJ = q.get('srt_ajustes') or []; CA = q.get('callar') or {}
+    q = next(z for z in json.load(open('estilos/canal-nuevo/shorts/tramos.json'))[V] if z['n'] == int(TR)); TR = ','.join(f'{a}-{b}' for a, b in q['tramos']); AJ = q.get('srt_ajustes') or []; CA = q.get('callar') or {}; MU = bool(q.get('mudo'))
     for k in ('x', 'sin', 'ancho', 'congela'):
         if q.get(k) and '--' + k not in sys.argv: sys.argv += ['--' + k, str(q[k])]
 tr = [tuple(map(float, t.split('-'))) for t in TR.split(',')]; dur = sum(b - a for a, b in tr)
@@ -79,7 +79,7 @@ def mide(f):
 def callada(f, idi):
     # «callar» de tramos.json: la cola (o el principio) de otra frase que entra en el corte. Se resta del sonido acabado la voz suelta
     # (voz-<idi>.wav del build), con el filtro que mejor la explica ahí: la música y los efectos siguen sonando.
-    B = {'zombis': 'panaderia', 'peluches': 'peluches-v', 'cine': 'cine-v', 'nieve': 'nieve-v'}.get(V, V); sr = 48000; r = []
+    B = {'zombis': 'panaderia', 'peluches': 'peluches-v', 'nieve': 'nieve-v'}.get(V, V); sr = 48000; r = []
     lee = lambda g, i, t, c: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{i:.4f}', '-t', f'{t:.4f}', '-i', g, '-vn', '-ac', str(c), '-ar', str(sr), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).reshape(-1, c).astype(float)
     for k, (a, b) in enumerate(tr):
         y = lee(f, a, b - a, 2).copy()
@@ -97,7 +97,7 @@ def callada(f, idi):
         r.append(f'{SAL}-{idi}-{k}.wav'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(sr), '-ac', '2', '-i', '-', '-c:a', 'pcm_f32le', r[-1]], input=y.astype(np.float32).tobytes(), check=True)
     return r
 for idi, f in (('es', vid), ('en', f'{S}{V}-audio-en.mp3')):
-    c = f"{S}{V}-corto-{idi}.{'m4a' if idi == 'es' else 'mp3'}"; f = c if os.path.exists(c) else f      # con la voz callada donde el corte la pisa (mudos.py)
+    c = f"{S}{V}-corto-{idi}.{'m4a' if idi == 'es' else 'mp3'}"; f = c if MU and os.path.exists(c) else f      # con la voz callada donde el corte la pisa (mudos.py)
     if CA.get(idi): f = callada(f, idi)
     w = f'{SAL}-{idi}.wav'; pista(f, w); vol = -14 - mide(w)[0]
     for _ in range(3): pista(f, w, vol, True); i, p = mide(w); vol += -14 - i
@@ -144,6 +144,7 @@ for idi in ('es', 'en'):
     B.sort(key=lambda x: x[1])
     for a, b in tr:
         for x in B:
+            if x[2:] == ['']: continue
             t0, t1 = map(sg, x[1].split(' --> ')); m = (t0 + t1) / 2
             if a <= m <= b: o.append((max(t0, a) - a + base, min(t1, b) - a + base, '\n'.join(x[2:])))
             elif t0 < b and t1 > a and min(t1, b) - max(t0, a) > .15: print('MAL', idi, 'subtítulo cortado:', x[2:])
