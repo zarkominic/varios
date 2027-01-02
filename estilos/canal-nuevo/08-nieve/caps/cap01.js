@@ -38,10 +38,10 @@ capitulo(1, m=>{ const {P,E,en,ini,S,FIN}=m, CA=c01_cabana();
   { const t=en(2,'No hace señas',-.05); Q(t,()=>carretera8({cam:'figura',van:1,k:.25,x:380,nieve:1.3}),[1180,430,720],[1260,490,560],[.2,'viento',{dur:1.8,g:.6}],[1,'latido',{n:1,g:.7}]) }
   { const t=en(2,'está de pie',-.05), z=en(2,'mirándolos',-.05); Q(t,u=>c01_viene(t,en(2,'Mateo gira')),[60,34,1800],[220,130,1480],[.1,'viento',{dur:2.4,g:.5}],[1.2,'carro',{dur:1.6,g:.7}]) }
   { const t=en(2,'Mateo gira',-.05); Q(t,u=>furgo8({cam:'dentro',animo:'susto',giro:sv(t+.15,t+.7)*.8}),[820,330,980],[900,390,820],[.1,'roce',{dur:.6,g:1}],[.32,'crujido',{dur:.5,g:.8}]) }
-  { const t=en(2,'y durante un',-.05); Q(t,u=>carretera8({cam:'figura',k:1,giro:c01(u/1)}),[240,200,1500],[420,320,1300],[.02,'rafaga',{g:.9}]) }
+  { const t=en(2,'y durante un',-.12); Q(t,u=>carretera8({cam:'figura',k:1,giro:c01(u/1)}),[240,200,1500],[420,320,1300],[.02,'rafaga',{g:.9}]) }
   // un segundo sin ruido: aquí no suena nada
   { const t=en(2,'no suena nada',-.05), a=en(2,'ni el motor',-.05), b=en(2,'ni la radio',-.05);
-    P(t,u=>furgo8({cam:'parabrisas',frena:1,dial:{toFixed:()=>''},giro:.5,figura:0,flota:.25*sv(t,a+1),post:D=>D.v(rr(1112,692,170,40,5),'#26302c',3.6,0,0)}),[60,60,1700],[150,100,1560]);
+    P(t,u=>furgo8({cam:'parabrisas',frena:1,dial:{toFixed:()=>''},giro:.5,figura:0,flota:0,post:D=>D.v(rr(1112,692,170,40,5),'#26302c',3.6,0,0)}),[60,60,1700],[150,100,1560]);
     P(b,u=>furgo8({cam:'atras',giro:.35,flota:.02,santi:{animo:'susto',boca:'o',grita:.3},lucas:{animo:'susto',mx:-.6}}),[380,300,900],[420,320,820]) }
   { const t=en(2,'y ves las',-.05), z=en(2,'y quedarse',-.05); Q(t,()=>flotaC8({...E,k:.62*sv2((tt-t)/(z-t+.2)),bolsa:1}),[200,112,1520],[90,50,1740],[1,'pop',{g:.25}],[1.7,'pop',{g:.2}],[2.3,'pop',{g:.2}]) }
   { const t=en(2,'y quedarse',-.05), z=en(2,'una por una',-.05); Q(t,()=>furgo8({cam:'atras',giro:.32,flota:.45+.45*sv2((tt-t)/(z-t)),santi:{animo:'susto'},lucas:{animo:'susto',mx:.5*Math.sin(tt*1.3),my:-.3}}),[200,110,1520],[420,210,1180]) }
